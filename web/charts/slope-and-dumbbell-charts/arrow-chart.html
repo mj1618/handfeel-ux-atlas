@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arrow chart, from old to new</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  h1, p, ul { margin: 0; padding: 0; } ul { list-style: none; }
+  .demo { max-width: 960px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-10); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+  .top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+  .top > div { min-width: 0; } .top h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; } .top p { color: var(--text-muted); }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+  .key { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-5); } .key li { display: flex; align-items: center; gap: 8px; }
+  .sw { flex: none; display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--g); }
+  .g1 { --g: var(--c1); } .g2 { --g: var(--c2); } .g3 { --g: var(--c3); } .g4 { --g: var(--c4); }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-8); gap: var(--sp-5); } }
+
+  .rows { display: grid; } .row { display: grid; grid-template-columns: 110px minmax(0, 1fr) 76px; gap: 0 var(--sp-5); align-items: center; min-height: 46px; border-top: 1px solid var(--line); }
+  .row > b { text-align: right; font-variant-numeric: tabular-nums; } .row--head { min-height: 32px; border: 0; font-size: var(--fs-13); color: var(--text-muted); } .row--head > :last-child { text-align: right; }
+  .track { position: relative; height: 46px; margin: 0 34px; } .track > * { position: absolute; top: 50%; } .axis { position: relative; margin: 0 34px; height: 20px; font-variant-numeric: tabular-nums; } .axis span { position: absolute; left: var(--x); transform: translateX(-50%); }
+  .tick { top: 0 !important; bottom: 0; left: var(--x); border-left: 1px solid var(--line); }
+  .val { transform: translateY(-50%); font-size: var(--fs-13); line-height: 18px; font-variant-numeric: tabular-nums; white-space: nowrap; } .val--l { right: calc(100% - var(--x) + 13px); } .val--r { left: calc(var(--x) + 13px); }
+  @media (max-width: 640px) { .row { grid-template-columns: minmax(0, 1fr) auto; padding: 8px 0 2px; } .row .track, .row .axis { grid-column: 1 / -1; grid-row: 2; height: 34px; margin: 0 28px; } .row--head > :first-child, .row--head > :last-child { display: none; } .row--head { padding: 0; min-height: 20px; } .row .axis { height: 20px; grid-row: 1; } .tools, .tools .ui-select { width: 100%; } }
+
+  .arrow { left: var(--x); width: var(--w); height: 3px; margin-top: -1.5px; background: var(--g); } .arrow::after { content: ""; position: absolute; top: 50%; width: 11px; height: 14px; margin-top: -7px; background: var(--g); }
+  .arrow--up::after { right: -1px; clip-path: polygon(0 0, 100% 50%, 0 100%); } .arrow--down::after { left: -1px; clip-path: polygon(100% 0, 0 50%, 100% 100%); }
+  .up { --g: var(--text); } .down { --g: var(--bad); } .down > b { color: var(--bad); } .old { color: var(--text-muted); } .new { font-weight: var(--fw-strong); }
+  .only { left: var(--x); width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; border: 3px solid var(--text); background: var(--surface); }
+  .row > b small { display: block; font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); }
+  .how { display: inline-flex; align-items: center; gap: 8px; } .how .arrow { position: relative; display: inline-block; width: 44px; margin: 0; }
+</style>
+</head>
+<body>
+<main class="demo">
+  <header class="top"><div><h1>Orders on time, by shop</h1><p class="how">2025 <span class="arrow arrow--up up" role="img" aria-label="to"></span> 2026</p></div><div class="tools">
+    <span class="ui-select"><select id="sort" aria-label="Order"><option value="rise">Biggest rise first</option><option value="fall">Biggest fall first</option><option value="now">Highest in 2026 first</option><option value="name">A to Z</option></select></span></div></header>
+  <div><div class="row row--head" aria-hidden="true"><span>Shop</span><div class="axis" id="axis"></div><span>Change</span></div><ul class="rows" id="rows"></ul></div>
+</main>
+<script>
+/* An invented homeware retailer. Every option of this type uses the same orders of 2026: home delivery against click and collect, and its shops year against year. */
+  const $ = id => document.getElementById(id), esc = ui.escape, MINUS = '\u2212';
+  const signed = n => (n > 0 ? '+' : n < 0 ? MINUS : '') + Math.abs(n);
+
+  /* share of orders delivered on time, in per cent: shop, 2024, 2025, 2026 */
+  const SHOPS = [['Adelaide', 84, 88, 91], ['Ballarat', 85, 83, 74], ['Bendigo', 73, 75, 86], ['Brisbane', 90, 89, 90], ['Canberra', 82, 87, 87], ['Geelong', 70, 72, 89], ['Hobart', 86, 85, 79], ['Perth', 71, 78, 85], ['Newcastle', null, null, 81]]
+    .map(([name, a, b, c]) => ({ name, y: [a, b, c], from: b, to: c, change: b == null ? null : c - b }));
+  let sort = 'rise';
+  const x = v => (v - 60) / 40 * 100, ticks = [60, 70, 80, 90, 100].map(v => `<span class="tick" style="--x:${x(v)}%"></span>`).join('');
+  $('axis').innerHTML = [60, 70, 80, 90, 100].map(v => `<span style="--x:${x(v)}%">${v}%</span>`).join('');
+
+  function draw() {
+    const last = (a, b) => (a.change == null) - (b.change == null), by = { rise: (a, b) => last(a, b) || b.change - a.change, fall: (a, b) => last(a, b) || a.change - b.change, now: (a, b) => b.to - a.to, name: (a, b) => a.name.localeCompare(b.name) }[sort];
+    $('rows').innerHTML = [...SHOPS].sort(by).map(s => {
+      if (!s.change) return `<li class="row"><span>${s.name}</span><div class="track" aria-hidden="true">${ticks}<span class="only" style="--x:${x(s.to)}%"></span><span class="val val--r new" style="--x:${x(s.to)}%">${s.to}</span></div><span class="ui-sr">${s.to}% in 2026, </span><b><small>${s.change == null ? 'New' : 'Same'}</small></b></li>`;
+      const up = s.change >= 0, lo = Math.min(s.from, s.to), hi = Math.max(s.from, s.to);
+      return `<li class="row ${up ? 'up' : 'down'}"><span>${s.name}</span><div class="track" aria-hidden="true">${ticks}<span class="arrow arrow--${up ? 'up' : 'down'}" style="--x:${x(lo)}%;--w:${x(hi) - x(lo)}%"></span><span class="val val--l ${up ? 'old' : 'new'}" style="--x:${x(lo)}%">${lo}</span><span class="val val--r ${up ? 'new' : 'old'}" style="--x:${x(hi)}%">${hi}</span></div><span class="ui-sr">from ${s.from}% to ${s.to}%, </span><b>${signed(s.change)}</b></li>`; }).join('');
+  }
+  $('sort').onchange = e => { sort = e.target.value; draw(); };
+  document.addEventListener('ui:state', () => { sort = { 'falls-first': 'fall', 'highest-first': 'now' }[ui.state] || 'rise'; $('sort').value = sort; draw(); });
+</script>
+</body>
+</html>

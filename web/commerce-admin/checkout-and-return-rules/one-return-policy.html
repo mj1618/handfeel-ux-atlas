@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One return policy for the whole shop</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,var(--side,400px));gap:var(--sp-10);align-items:start}
+.two>*{min-width:0}
+.b{position:sticky;top:var(--sp-6)}
+.swap{display:none}
+@media(max-width:859px){.two{grid-template-columns:minmax(0,1fr)}.b{position:static}.swap{display:flex}.swap button{flex:1}.two[data-show=a]>.b,.two[data-show=b]>.a{display:none}}
+.fee{display:grid;grid-template-columns:140px;margin:var(--sp-1) 0 0 calc(var(--sp-6) + var(--sp-1))}
+.said{font-size:var(--fs-20);line-height:1.45;margin:0 0 var(--sp-6)}
+.said p{margin:0 0 var(--sp-2)}
+.ex{border-top:1px solid var(--line);padding-top:var(--sp-5)}
+.narrow{max-width:200px}
+@media(max-width:859px){.two{gap:var(--sp-8)}.two>.b{order:-1}.said{font-size:var(--fs-16);margin-bottom:var(--sp-4)}}
+</style>
+</head>
+<body>
+<main class="ui-page" style="max-width:1000px">
+<header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Returns</h1></div><p class="ui-pagehead__lead">One rule for everything you sell.</p></header>
+<div class="two" style="--side:420px">
+<form class="ui-stack ui-stack--lg a" id="f" novalidate>
+<div class="ui-field"><label class="ui-label" for="win">Customers can return within</label><div class="ui-row ui-row--wrap"><span class="ui-select"><select id="win"><option value="0">No returns</option><option value="14">14 days</option><option value="30">30 days</option><option value="60">60 days</option><option value="90">90 days</option><option value="x">Other</option></select></span>
+<div class="ui-control narrow" id="ownbox" hidden><input class="ui-input ui-input--num" id="own" inputmode="numeric" aria-label="Number of days" aria-describedby="own-e" value="45"><span class="ui-control__affix">days</span></div></div><p class="ui-error" id="own-e" hidden><i data-ui-icon="alert sm"></i><span>Write a whole number from 1 to 365.</span></p></div>
+<div class="ui-stack ui-stack--lg" id="rest">
+<fieldset class="ui-choices"><legend>Counted from</legend>
+<label class="ui-choice"><input class="ui-radio" type="radio" name="from" value="delivered" checked><span>The day it is delivered</span></label>
+<label class="ui-choice"><input class="ui-radio" type="radio" name="from" value="ordered"><span>The day it is ordered</span></label></fieldset>
+<fieldset class="ui-choices"><legend>Return postage</legend>
+<label class="ui-choice"><input class="ui-radio" type="radio" name="post" value="free"><span>You pay it</span></label>
+<div><label class="ui-choice"><input class="ui-radio" type="radio" name="post" value="flat" checked><span>Take a fixed amount off the refund</span></label><div class="fee" id="flatbox"><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="flat" inputmode="decimal" value="9.95" aria-label="Postage taken off"></div></div></div>
+<label class="ui-choice"><input class="ui-radio" type="radio" name="post" value="self"><span>Customers send it at their own cost</span></label></fieldset>
+<div class="ui-field"><label class="ui-label" for="re">Restocking fee</label><div class="ui-control narrow"><input class="ui-input ui-input--num" id="re" inputmode="decimal" value="0" aria-describedby="re-h"><span class="ui-control__affix">%</span></div><p class="ui-help" id="re-h">Of the price paid. 0 means none.</p></div>
+<fieldset class="ui-choices"><legend>Never returned</legend>
+<label class="ui-choice"><input class="ui-check" type="checkbox" name="no" value="gift cards" checked><span>Gift cards</span></label>
+<label class="ui-choice"><input class="ui-check" type="checkbox" name="no" value="items made to order" checked><span>Items made to order</span></label>
+<label class="ui-choice"><input class="ui-check" type="checkbox" name="no" value="opened bedding"><span>Opened bedding</span></label></fieldset></div>
+<div class="ui-savebar" id="bar" hidden><p>Counts for orders from now on</p><button class="ui-btn" type="button" id="undo">Discard</button><button class="ui-btn ui-btn--primary">Save</button></div>
+</form>
+<aside class="b" aria-label="What customers read" aria-live="polite"><p class="ui-small ui-muted">Customers read</p><div class="said" id="said"></div>
+<div class="ex" id="ex"><p><b>Example:</b> a throw and a vase, <span class="ui-num">$153.00</span>, ordered 23 December, delivered today.</p><dl class="ui-totals" id="sum"></dl></div></aside>
+</div></main>
+<script>
+const $=i=>document.getElementById(i),f=$('f'),v=n=>f.querySelector(`[name=${n}]:checked`).value,num=x=>parseFloat(x.replace(/[^\d.]/g,''))||0;
+const read=()=>JSON.stringify([$('win').value,$('own').value,v('from'),v('post'),$('flat').value,$('re').value,[...f.querySelectorAll('[name=no]:checked')].map(x=>x.value)]);
+function put(s){const a=JSON.parse(s);$('win').value=a[0];$('own').value=a[1];f.querySelector(`[name=from][value=${a[2]}]`).checked=true;f.querySelector(`[name=post][value=${a[3]}]`).checked=true;$('flat').value=a[4];$('re').value=a[5];f.querySelectorAll('[name=no]').forEach(x=>x.checked=a[6].includes(x.value));draw()}
+$('win').value='30';let saved=read();
+function days(){return $('win').value==='x'?+$('own').value:+$('win').value}
+const bad=()=>$('win').value==='x'&&!(Number.isInteger(+$('own').value)&&+$('own').value>=1&&+$('own').value<=365);
+function draw(){const d=days(),b=bad(),post=v('post'),flat=Math.min(num($('flat').value),153),re=Math.min(num($('re').value),100),no=[...f.querySelectorAll('[name=no]:checked')].map(x=>x.value);
+ $('ownbox').hidden=$('win').value!=='x';$('own-e').hidden=!b;$('own').setAttribute('aria-invalid',b);$('rest').hidden=$('win').value==='0';$('flatbox').hidden=post!=='flat';
+ $('bar').hidden=read()===saved;if(b)return;
+ $('ex').hidden=!d;
+ if(!d){$('said').innerHTML='<p><b>We do not take returns.</b></p><p>If something is faulty, write to us and we will put it right.</p>';return}
+ const list=no.length>1?no.slice(0,-1).join(', ')+' and '+no.at(-1):no[0];
+ $('said').innerHTML=`<p><b>You have ${d} ${d===1?'day':'days'} from ${v('from')==='delivered'?'delivery':'your order'} to send things back.</b></p><p>${post==='free'?'Return postage is free.':post==='flat'&&flat?`We take ${ui.money(flat)} off the refund for postage.`:post==='flat'?'Return postage is free.':'You pay the return postage.'}${re?` A restocking fee of ${re}% applies.`:''}</p>${list?`<p>We cannot take back ${list}, unless faulty.</p>`:''}`;
+ const from=v('from')==='delivered'?ui.date.today():ui.date.fromIso('2026-12-23'),fee=153*re/100,p=post==='flat'?flat:0;
+ $('sum').innerHTML=`<dt>Last day to return</dt><dd>${ui.date.text(ui.date.addDays(from,d))}</dd>${p?`<dt>Postage</dt><dd>${ui.money(-p)}</dd>`:''}${re?`<dt>Restocking, ${re}%</dt><dd>${ui.money(-fee)}</dd>`:''}<div class="ui-totals__sum"><dt>Refund</dt><dd>${ui.money(Math.max(0,153-p-fee))}</dd></div>`}
+f.addEventListener('input',draw);f.addEventListener('change',e=>{if(e.target===$('win')&&$('win').value==='x')$('own').focus();draw()});
+$('flat').onblur=()=>ui.write($('flat'),num($('flat').value).toFixed(2));$('re').onblur=()=>ui.write($('re'),String(Math.min(num($('re').value),100)));
+f.onsubmit=e=>{e.preventDefault();if(bad()){$('own').focus();return}const old=saved;saved=read();draw();ui.toast('Saved for orders from now on',{action:'Undo',onAction(){saved=old;put(old)}})};
+$('undo').onclick=()=>put(saved);
+if(ui.state==='no-returns')$('win').value='0';
+if(ui.state==='with-fees'){$('win').value='14';$('re').value='15';f.querySelector('[value=ordered]').checked=true}
+if(ui.state==='bad-number'){$('win').value='x';$('own').value='0'}
+draw();
+</script>
+</body>
+</html>

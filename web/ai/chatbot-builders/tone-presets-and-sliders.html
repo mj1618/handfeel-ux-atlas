@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tone presets with sliders</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,var(--side,400px));gap:var(--sp-10);align-items:start}
+.two>*{min-width:0}
+.b{position:sticky;top:var(--sp-6)}
+.swap{display:none}
+@media(max-width:859px){.two{grid-template-columns:minmax(0,1fr)}.b{position:static}.swap{display:flex}.swap button{flex:1}.two[data-show=a]>.b,.two[data-show=b]>.a{display:none}}
+.sl{display:grid;gap:var(--sp-5)}
+.ends{display:flex;justify-content:space-between;font-size:var(--fs-13);color:var(--text-muted)}
+.sl label{font-weight:var(--fw-medium)}
+.sample{border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--sp-6)}
+.sample .ui-bubble{font-size:var(--fs-16);line-height:1.5;max-width:100%}
+.sample .ui-select{margin-bottom:var(--sp-5);display:block}
+.old{margin-top:var(--sp-5);border-top:1px solid var(--line);padding-top:var(--sp-4)}
+.vo{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+@media(max-width:859px){.two>.b{order:-1;position:sticky;top:0;z-index:2;background:var(--bg)}.sample{padding:var(--sp-4)}.old{display:none}}
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+<header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Tone of voice</h1></div></header>
+<div class="two" style="--side:480px"><form class="a ui-stack ui-stack--lg" id="f">
+<fieldset class="ui-choices"><legend class="ui-heading">Start from a voice</legend><div class="ui-cards vo" id="vo"></div></fieldset>
+<div class="sl"><div class="ui-heading" style="margin:0"><h2>Fine-tune</h2></div><div id="sls" class="sl"></div></div>
+<div class="ui-savebar" id="bar" hidden><p>Customers still hear the old voice</p><button class="ui-btn" type="button" id="undo">Discard</button><button class="ui-btn ui-btn--primary">Use this voice</button></div>
+</form>
+<aside class="b sample" aria-label="Sample answer"><span class="ui-select"><select id="q" aria-label="Customer question"><option value="0">Where is my order?</option><option value="1">My refund has not arrived</option><option value="2">Can I wash the linen throw?</option></select></span><div class="ui-chat"><div class="ui-bubble ui-bubble--me" id="qq"></div><div class="ui-bubble" id="an" aria-live="polite"></div></div><div class="old" id="old" hidden><p class="ui-small ui-muted">Customers hear now</p><p id="ol" class="ui-small"></p></div></aside>
+</div></main>
+<script>
+const $=i=>document.getElementById(i),V={Neutral:[1,1,1,'Polite and plain'],Friendly:[0,2,1,'Warm, like a colleague'],Professional:[2,1,2,'Formal and complete'],Direct:[1,0,0,'Only the answer'],Caring:[1,2,2,'Patient, takes its time']},SL=[['Formality','Casual','Formal'],['Warmth','Matter-of-fact','Warm'],['Length','Short','Detailed']];
+const Q=[{hi:['Hey!','Hello.','Good afternoon.'],w:['','Thanks for asking.','I know waiting is no fun.'],c:[['Your parcel’s out for delivery today.','Your parcel is out for delivery today.','Your parcel is out for delivery today.'],['Track it from your order email.','You can follow it from your order email.','You may follow its progress from your order email.'],['It usually turns up before 6 pm.','It normally arrives before 6 pm.','Delivery normally takes place before 6 pm.']]},
+{hi:['Hey!','Hello.','Good afternoon.'],w:['','Thanks for letting us know.','I’m sorry, that’s annoying.'],c:[['We sent your $64.00 back on 22 December.','We sent your refund of $64.00 on 22 December.','Your refund of $64.00 was issued on 22 December.'],['Banks take up to 7 days, so it should land by tomorrow.','Banks can take 7 days, so it should arrive by tomorrow.','Banks may require up to 7 days, so please expect it by tomorrow.'],['Nothing by Wednesday? Tell us and we’ll chase it.','If it is not there by Wednesday, write to us and we will follow it up.','Should it not have arrived by Wednesday, please contact us and we will investigate.']]},
+{hi:['Hey!','Hello.','Good afternoon.'],w:['','Good question.','Good question, and it’s lovely that you want it to last.'],c:[['Yep, 30 degrees in the machine is fine.','Yes, you can machine wash it at 30 degrees.','Yes, the throw may be machine washed at 30 degrees.'],['Dry it flat, not in the dryer.','Dry it flat and keep it out of the dryer.','Please dry it flat and avoid the tumble dryer.'],['It gets softer every time.','It becomes softer with each wash.','The linen becomes softer with each wash.']]}];
+const end=[['Shout if you need anything!','Tell me if I can help with anything else.','Please let me know if I can be of further assistance.']];
+let S=[1,1,1];if(ui.state==='fine-tuned')S=[0,2,2];let saved=ui.state==='default'?[1,1,1]:[2,1,2];
+function text(s,q){const x=Q[q],[f,w,l]=s,o=[];if(l||w)o.push(x.hi[f]);if(x.w[w])o.push(f===2?x.w[w].replace('I’m sorry, that’s annoying.','I apologise for the inconvenience.').replace('I know waiting is no fun.','I understand that waiting is unpleasant.').replace('it’s','it is'):x.w[w]);for(let i=0;i<=l;i++)o.push(x.c[i][f]);if(w===2)o.push(end[0][f]);return o.join(' ')}
+const name=s=>Object.keys(V).find(k=>V[k].slice(0,3).join()===s.join());
+$('vo').innerHTML=Object.entries(V).map(([k,v])=>`<label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="v" value="${k}"><span class="ui-choice__text"><b>${k}</b><span class="ui-small ui-muted">${v[3]}</span></span></label>`).join('');
+$('sls').innerHTML=SL.map(([n,a,b],i)=>`<div><label for="r${i}">${n}</label><input class="ui-range" type="range" id="r${i}" min="0" max="2" step="1"><div class="ends" aria-hidden="true"><span>${a}</span><span>${b}</span></div></div>`).join('');
+function draw(){const n=name(S);document.querySelectorAll('[name=v]').forEach(r=>r.checked=r.value===n);S.forEach((v,i)=>{const r=$('r'+i);r.value=v;r.setAttribute('aria-valuetext',v===1?'In between':SL[i][v?2:1])});
+ const q=$('q').value;$('qq').textContent=$('q').selectedOptions[0].text;const t=text(S,q);if($('an').textContent!==t)$('an').textContent=t;const d=S.join()!==saved.join();$('bar').hidden=$('old').hidden=!d;$('ol').textContent=text(saved,q)}
+$('vo').onchange=e=>{S=V[e.target.value].slice(0,3);draw()};$('sls').oninput=e=>{S[e.target.id[1]]=+e.target.value;draw()};$('q').onchange=draw;
+$('f').onsubmit=e=>{e.preventDefault();const old=saved;saved=[...S];draw();ui.toast(`${name(S)||'Your own voice'} is used from the next answer on`,{action:'Undo',onAction(){saved=old;S=[...old];draw()}})};$('undo').onclick=()=>{S=[...saved];draw()};draw();
+</script>
+</body>
+</html>

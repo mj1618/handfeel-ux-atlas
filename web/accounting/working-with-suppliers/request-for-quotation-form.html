@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Request for quotation form</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl { margin: 0; } ul.plain { padding: 0; list-style: none; }
+  h1[tabindex]:focus, h2[tabindex]:focus { outline: none; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-12); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); }
+  .wrap[hidden] { display: none; } .wrap--slim { max-width: 760px; }
+  .head { display: grid; gap: 4px; } .head h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.01em; overflow-wrap: anywhere; } .head p { color: var(--text-muted); }
+  .h { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .part { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); min-width: 0; }
+  .bad { color: var(--bad); } .warn { color: var(--warn); } .ok { color: var(--good); flex: none; }
+  .foot { position: sticky; bottom: 0; z-index: 4; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-5); padding: var(--sp-4) 0; border-top: 1px solid var(--line-press); background: var(--surface); } .foot > div { min-width: 0; } .foot b { font-size: var(--fs-16); line-height: 24px; }
+  html:has(.foot) { --bar-bottom: 92px; }
+  @media (max-width: 860px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-6); gap: var(--sp-6); } .head h1 { font-size: 22px; line-height: 28px; } .foot { padding: var(--sp-3) 0; } }
+  @media (max-width: 640px) { .foot > .ui-btn, .foot > .acts { flex: 1 1 100%; } .foot .acts .ui-btn { flex: 1 1 auto; } html:has(.foot) { --bar-bottom: 132px; } }
+  .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 56px; align-items: start; }
+  .ln { display: grid; grid-template-columns: minmax(0, 1fr) 110px 36px; gap: 8px; align-items: center; } .lines { display: grid; gap: 8px; } .ln--h { font-size: var(--fs-13); color: var(--text-muted); } .ln--h span:nth-child(2) { text-align: right; padding-right: 12px; }
+  .dates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; } .files { display: grid; gap: 6px; } .files li { display: flex; align-items: center; gap: 8px; } .files li span { min-width: 0; overflow-wrap: anywhere; }
+  .who { display: grid; } .who .ui-choice { padding: 10px 0; border-bottom: 1px solid var(--line); } .new { display: flex; gap: 8px; align-items: end; } .new .ui-field { flex: 1; min-width: 0; }
+  .st { display: grid; } .st li { display: grid; grid-template-columns: minmax(0, 1fr) 170px 100px; gap: 12px; align-items: center; min-height: 60px; border-top: 1px solid var(--line); } .st li > :last-child { justify-self: end; }
+  .mail { display: grid; gap: 14px; } .mail table { width: 100%; border-collapse: collapse; } .mail td { padding: 6px 0; border-top: 1px solid var(--line); } .mail td:last-child { text-align: right; }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+  @media (max-width: 640px) { .foot > .ui-btn { flex: 1 1 auto; } html:has(.foot) { --bar-bottom: 84px; } .ln { grid-template-columns: minmax(0, 1fr) 84px 40px; } .dates { grid-template-columns: minmax(0, 1fr); } .st li { grid-template-columns: minmax(0, 1fr) auto; padding: 10px 0; gap: 2px 12px; } .st li > :nth-child(2) { grid-row: 2; } .st li > :last-child { grid-row: 1 / 3; grid-column: 2; } }
+</style>
+</head>
+<body>
+<main>
+<form class="wrap" id="form" novalidate autocomplete="off">
+  <header class="head"><h1>Request for quotation</h1><p>Ask several suppliers for a price. They do not see each other.</p></header>
+  <div class="two">
+    <div class="part" style="gap:32px">
+      <section class="part" aria-labelledby="h1"><h2 class="h" id="h1">What you need</h2><div class="lines"><div class="ln ln--h" aria-hidden="true"><span>Item</span><span>Quantity</span></div><div class="lines" id="lines"></div></div><p class="ui-error" id="lines-e" hidden><i data-ui-icon="alert sm"></i><span></span></p><div><button class="ui-btn" type="button" id="addline"><i data-ui-icon="plus"></i>Add item</button></div></section>
+      <section class="part" aria-labelledby="h2"><h2 class="h" id="h2">Dates</h2><div class="dates"><div class="ui-field"><label class="ui-label" for="due">Prices by</label><div class="ui-control" data-ui-date id="due-box"><input class="ui-input" id="due" data-value="2027-01-08" data-min="2026-12-29" aria-describedby="due-e"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div><p class="ui-error" id="due-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><div class="ui-field"><label class="ui-label" for="need">Goods needed by</label><div class="ui-control" data-ui-date id="need-box"><input class="ui-input" id="need" data-value="2027-01-25" data-min="2026-12-29" aria-describedby="need-e"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div><p class="ui-error" id="need-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div></div></section>
+      <section class="part" aria-labelledby="h3"><h2 class="h" id="h3">Drawings and notes</h2><ul class="files plain" id="files"></ul><label class="ui-drop ui-drop--sm"><i data-ui-icon="upload"></i><b>Add files</b><span>up to 20 MB each</span><input type="file" multiple aria-label="Add files"></label><div class="ui-field"><label class="ui-label" for="note">Note to suppliers <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="note" rows="3"></textarea></div></section>
+    </div>
+    <section class="part" aria-labelledby="h4"><h2 class="h" id="h4">Who to ask</h2><div class="who" id="who" role="group" aria-labelledby="h4"></div><p class="ui-error" id="who-e" hidden><i data-ui-icon="alert sm"></i><span></span></p>
+      <div class="new"><div class="ui-field "><label class="ui-label" for="mail">Somebody new</label><input class="ui-input" id="mail" aria-describedby="mail-e" type="email" placeholder="sales@company.example"><p class="ui-error" id="mail-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div></div><div><button class="ui-btn" type="button" id="addmail">Add to the list</button></div></section>
+  </div>
+  <div class="foot"><button class="ui-btn ui-btn--ghost" type="button" id="see">See what they get</button><button class="ui-btn ui-btn--primary ui-btn--lg" id="send"></button></div>
+</form>
+<section class="wrap wrap--slim" id="sent" hidden><header class="head"><h1 id="sent-h" tabindex="-1"></h1><p id="sent-p"></p></header><ul class="st plain" id="st"></ul><div class="acts"><button class="ui-btn" type="button" id="change">Change the request</button></div></section>
+</main>
+<dialog class="ui-dialog" id="pre" aria-labelledby="pre-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="pre-t">What suppliers get</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body mail" id="pre-b"></div></dialog>
+<script>
+/* Fernhill Homewares, an invented shop, buys its packaging. Every option of this type follows the same request, RFQ-0118, and the same supplier, Larkfield Packaging. */
+  const $ = id => document.getElementById(id), esc = ui.escape, D = ui.date;
+  const day = iso => D.text(D.fromIso(iso)), num = v => { const n = parseFloat(String(v).replace(/[^0-9.]/g, '')); return Number.isFinite(n) ? n : null; };
+  const ITEMS = [['Small shipping box', 2000], ['Medium shipping box', 3000], ['Large shipping box', 800], ['White tissue paper, ream', 120], ['Paper tape, roll', 360]].map(([name, qty], i) => ({ id: i, name, qty }));
+  const bad = (id, text) => { const e = $(id + '-e'), i = $(id); if (e) { e.hidden = !text; e.querySelector('span').textContent = text || ''; } if (i) { text ? i.setAttribute('aria-invalid', 'true') : i.removeAttribute('aria-invalid'); } return !text; };
+  /* Messages come and go a moment after a field is left, so the button being pressed does not move away. */
+  const later = fn => setTimeout(fn, 220);
+
+  let who = [['Larkfield Packaging', 'Boxes, paper, tape. Answers in about 2 days', 1], ['Cartwright Box Company', 'Boxes, tape. Answers in about 4 days', 1], ['Northgate Paper and Board', 'Boxes, paper, tape. Answers in about 3 days', 1], ['Everpak Supplies', 'Tape. Did not answer the last 2 requests', 0]].map(([name, sub, on]) => ({ name, sub, on: !!on }));
+  let files = ['Box sizes and print 2027.pdf'], key = 0;
+  const row = (n = '', q = '') => { const d = document.createElement('div'), k = ++key; d.className = 'ln'; d.innerHTML = `<input class="ui-input" data-n aria-label="Item ${k}" value="${esc(n)}"><input class="ui-input ui-input--num" data-q inputmode="numeric" aria-label="Quantity ${k}" value="${q && q.toLocaleString('en-AU')}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-x aria-label="Remove item ${k}">${ui.icon('x', 'sm')}</button>`; $('lines').append(d); return d; };
+  const lines = () => [...$('lines').children].map(d => ({ d, n: d.querySelector('[data-n]').value.trim(), q: num(d.querySelector('[data-q]').value) }));
+  const count = () => { const n = who.filter(w => w.on).length; $('send').textContent = n ? `Send to ${n} ${n === 1 ? 'supplier' : 'suppliers'}` : 'Send request'; };
+  function drawWho() { $('who').innerHTML = who.map((w, i) => `<label class="ui-choice"><input class="ui-check" type="checkbox" data-w="${i}"${w.on ? ' checked' : ''}><span class="ui-choice__text"><span>${esc(w.name)}</span><span class="ui-small ui-muted">${esc(w.sub)}</span></span></label>`).join(''); count(); }
+  const drawFiles = () => { $('files').innerHTML = files.map((f, i) => `<li>${ui.icon('file')}<span>${esc(f)}</span><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-f="${i}" aria-label="Remove ${esc(f)}">${ui.icon('x', 'sm')}</button></li>`).join(''); };
+  $('addline').onclick = () => row().querySelector('input').focus();
+  $('lines').addEventListener('click', e => { const b = e.target.closest('[data-x]'); if (!b) return; const d = b.parentNode, next = d.nextElementSibling; d.remove(); (next?.querySelector('input') || $('addline')).focus(); ui.toast('Item removed', { action: 'Undo', onAction() { $('lines').insertBefore(d, next && next.isConnected ? next : null); } }); });
+  $('lines').addEventListener('keydown', e => { if (e.key !== 'Enter') return; e.preventDefault(); const d = e.target.closest('.ln'); if (e.target.matches('[data-n]')) d.querySelector('[data-q]').focus(); else (d.nextElementSibling || row()).querySelector('input').focus(); });
+  $('lines').addEventListener('change', e => { e.target.removeAttribute('aria-invalid'); later(() => { if (!document.querySelector('#lines [aria-invalid]')) bad('lines', ''); }); if (e.target.matches('[data-q]')) { const n = num(e.target.value); if (n) ui.write(e.target, Math.round(n).toLocaleString('en-AU')); } });
+  $('who').addEventListener('change', e => { who[e.target.dataset.w].on = e.target.checked; later(() => { if (who.some(w => w.on)) bad('who', ''); }); count(); });
+  ['due', 'need'].forEach(id => $(id + '-box').addEventListener('ui:change', () => later(() => { const a = $('due-box').uiValue, b = $('need-box').uiValue; if (a) bad('due', ''); if (b && !(a && b <= a)) bad('need', ''); })));
+  const addMail = () => { const v = $('mail').value.trim(); if (!/^\S+@\S+\.\S+$/.test(v)) return bad('mail', 'Write an email address, like sales@company.example'); if (who.some(w => w.name === v)) return bad('mail', 'This address is already on the list'); bad('mail', ''); who.push({ name: v, sub: 'New. Asked for company and bank details only if you order', on: true }); ui.write($('mail'), ''); drawWho(); bad('who', ''); ui.say(v + ' added'); };
+  $('addmail').onclick = addMail; $('mail').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); addMail(); } });
+  $('form').addEventListener('ui:files', e => { files.push(...e.detail.files.map ? [...e.detail.files].map(f => f.name) : []); drawFiles(); });
+  $('files').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (b) { files.splice(b.dataset.f, 1); drawFiles(); } });
+  function check() {
+    let first = null; const fail = el => { first ||= el; };
+    const ls = lines(), full = ls.filter(l => l.n || l.q); let msg = full.length ? '' : 'Add at least one item';
+    ls.forEach(l => { const N = l.d.querySelector('[data-n]'), Q = l.d.querySelector('[data-q]'); N.toggleAttribute('aria-invalid', false); Q.toggleAttribute('aria-invalid', false); if (l.q && !l.n) { N.setAttribute('aria-invalid', 'true'); msg = 'Write what the item is'; fail(N); } if (l.n && !l.q) { Q.setAttribute('aria-invalid', 'true'); msg = 'Write how many you need'; fail(Q); } });
+    if (!full.length) fail(ls[0]?.d.querySelector('input') || $('addline')); bad('lines', msg);
+    const a = $('due-box').uiValue, b = $('need-box').uiValue;
+    if (!bad('due', a ? '' : 'Choose the day you want the prices by')) fail($('due'));
+    if (!bad('need', !b ? 'Choose the day you need the goods' : a && b <= a ? 'Goods cannot be needed before the prices are in' : '')) fail($('need'));
+    if (!bad('who', who.some(w => w.on) ? '' : 'Choose at least one supplier')) fail($('who').querySelector('input'));
+    first?.focus(); return !first;
+  }
+  function sent(list, title) {
+    $('form').hidden = true; $('sent').hidden = false; $('sent-h').textContent = title; $('sent-p').textContent = `RFQ-0118. Prices by ${day($('due-box').uiValue || '2027-01-08')}. We tell you when an answer comes in.`;
+    $('st').innerHTML = list.map(([n, s, k]) => `<li><b>${esc(n)}</b><span class="${k === 'ok' ? '' : 'ui-muted'}">${s}</span>${k === 'ok' ? '<button class="ui-btn ui-btn--sm" type="button" data-open>See prices</button>' : k === 'late' ? `<button class="ui-btn ui-btn--sm" type="button" data-remind="${esc(n)}">Remind</button>` : '<span></span>'}</li>`).join(''); scrollTo(0, 0);
+  }
+  $('form').onsubmit = e => { e.preventDefault(); if (!check()) return; const l = who.filter(w => w.on); sent(l.map(w => [w.name, 'Emailed just now', '']), `Sent to ${l.length} ${l.length === 1 ? 'supplier' : 'suppliers'}`); $('sent-h').focus(); };
+  $('st').addEventListener('click', e => { const b = e.target.closest('[data-remind]'); if (b) { const s = b.previousElementSibling; s.textContent = 'Reminded just now'; b.replaceWith(document.createElement('span')); $('change').focus(); ui.toast('Reminder sent to ' + b.dataset.remind); } if (e.target.closest('[data-open]')) ui.toast('The prices open side by side with the others'); });
+  $('change').onclick = () => { $('sent').hidden = true; $('form').hidden = false; $('lines').querySelector('input')?.focus(); };
+  $('see').onclick = () => { const a = $('due-box').uiValue, b = $('need-box').uiValue; $('pre-b').innerHTML = `<p><b>Fernhill Homewares asks for your prices</b></p><p>${a ? `Please answer by ${day(a)}.` : ''} ${b ? `We need the goods by ${day(b)}.` : ''}</p><table>${lines().filter(l => l.n).map(l => `<tr><td>${esc(l.n)}</td><td class="ui-num">${l.q ? l.q.toLocaleString('en-AU') : ''}</td></tr>`).join('')}</table>${$('note').value.trim() ? `<p>${esc($('note').value)}</p>` : ''}${files.length ? `<p class="ui-muted">${files.map(esc).join(', ')}</p>` : ''}<p class="ui-muted">A button opens a page where they type their prices. No account needed.</p>`; ui.open('pre'); };
+  document.addEventListener('ui:state', () => { const s = ui.state; $('lines').innerHTML = ''; key = 0; $('form').hidden = false; $('sent').hidden = true;
+    if (s === 'empty' || s === 'error') { who.forEach(w => { w.on = false; }); files = []; row(s === 'error' ? 'Small shipping box' : ''); } else { who.forEach((w, i) => { w.on = i < 3; }); ITEMS.forEach(i => row(i.name, i.qty)); $('note').value = 'Boxes with our one-colour print. Please give the price with delivery to Geelong.'; }
+    drawWho(); drawFiles(); queueMicrotask(() => { if (s === 'empty' || s === 'error') { $('due-box').uiSet(''); $('need-box').uiSet(''); } if (s === 'error') check();
+      if (s === 'sent') sent(who.filter(w => w.on).map(w => [w.name, 'Emailed just now', '']), 'Sent to 3 suppliers'); if (s === 'waiting') sent([['Larkfield Packaging', 'Answered 27 Dec', 'ok'], ['Cartwright Box Company', 'Opened 24 Dec, no prices yet', 'late'], ['Northgate Paper and Board', 'Not opened yet', 'late']], '1 of 3 has answered'); }); });
+</script>
+</body>
+</html>

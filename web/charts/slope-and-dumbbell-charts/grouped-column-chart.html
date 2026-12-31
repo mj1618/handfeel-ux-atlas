@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grouped column chart</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  h1, p, ul { margin: 0; padding: 0; } ul { list-style: none; }
+  .demo { max-width: 960px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-10); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+  .top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+  .top > div { min-width: 0; } .top h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; } .top p { color: var(--text-muted); }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+  .key { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-5); } .key li { display: flex; align-items: center; gap: 8px; }
+  .sw { flex: none; display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--g); }
+  .g1 { --g: var(--c1); } .g2 { --g: var(--c2); } .g3 { --g: var(--c3); } .g4 { --g: var(--c4); }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-8); gap: var(--sp-5); } }
+
+  .plot { position: relative; padding-left: 48px; }
+  .grid { position: absolute; inset: 24px 0 auto 0; height: 300px; } .grid span { position: absolute; left: 48px; right: 0; bottom: var(--at); border-top: 1px solid var(--line); } .grid b { position: absolute; right: calc(100% + 10px); top: -10px; font-weight: var(--fw-regular); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .cols { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding-top: 24px; }
+  .bars { height: 300px; display: flex; align-items: flex-end; justify-content: center; gap: 4px; padding: 0 10%; }
+  .bar { position: relative; flex: 1 1 0; max-width: 52px; height: var(--v); min-height: 2px; border-radius: 3px 3px 0 0; background: var(--g); }
+  .bar b { position: absolute; left: 50%; bottom: 100%; transform: translateX(-50%); padding-bottom: 2px; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .is-few .bar__f, .sw.is-few { background: repeating-linear-gradient(45deg, var(--g) 0 3px, var(--surface) 3px 6px); box-shadow: inset 0 0 0 1px var(--g); } .bar.is-few { background: none; } .bar__f { position: absolute; inset: 0; border-radius: inherit; }
+  .name { margin-top: 10px; padding: 0 6px; text-align: center; line-height: 20px; }
+  .chips { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); } .chip { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 12px; border-radius: var(--r-md); background: var(--surface-2); } .chip .ui-btn { margin-right: -10px; }
+  @media (max-width: 640px) {
+    .grid { display: none; } .plot { padding: 0; } .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); padding: 0; } .m { display: grid; gap: 6px; }
+    .name { order: -1; margin: 0; padding: 0; text-align: left; font-weight: var(--fw-medium); } .bars { height: auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 0 44px 0 0; }
+    .bar { max-width: none; height: 18px; width: var(--v); min-width: 2px; border-radius: 0 3px 3px 0; } .bar b { left: 100%; bottom: auto; top: 0; transform: none; padding: 0 0 0 8px; } .chip { min-height: 44px; }
+  }
+</style>
+</head>
+<body>
+<main class="demo">
+  <header class="top"><div><h1 id="h">Home delivery and click and collect</h1><p>Share of orders in 2026</p></div></header>
+  <div class="chips" id="chips" role="group" aria-label="Groups compared"></div>
+  <div class="plot"><div class="grid" aria-hidden="true"><span style="--at:0%"><b>0%</b></span><span style="--at:25%"><b>25%</b></span><span style="--at:50%"><b>50%</b></span><span style="--at:75%"><b>75%</b></span><span style="--at:100%"><b>100%</b></span></div><ul class="cols" id="cols"></ul></div>
+  <p class="ui-small ui-muted" id="few" hidden></p>
+</main>
+<div class="ui-menu" id="more" popover></div>
+<script>
+/* An invented homeware retailer. Every option of this type uses the same orders of 2026: home delivery against click and collect, and its shops year against year. */
+  const $ = id => document.getElementById(id), esc = ui.escape, MINUS = '\u2212';
+  const signed = n => (n > 0 ? '+' : n < 0 ? MINUS : '') + Math.abs(n);
+
+  const NAMES = ['On time', 'Nothing missing', 'Rated 4 or 5 stars', 'Bought again', 'Kept everything'];
+  const GROUPS = [{ id: 1, name: 'Home delivery', n: 12480, v: [82, 97, 71, 38, 86] }, { id: 2, name: 'Click and collect', n: 7910, v: [94, 98, 88, 52, 93] }, { id: 3, name: 'Express', n: 1260, v: [90, 96, 79, 44, 84] }, { id: 4, name: 'Marketplace', n: 24, v: [75, 92, 58, 13, 79] }];
+  const START = { default: [1, 2], 'three-groups': [1, 2, 3], 'small-group': [1, 4] };
+  let on = [1, 2];
+  const few = g => g.n < 30 ? ' is-few' : '';
+  function draw() {
+    const gs = GROUPS.filter(g => on.includes(g.id)), rest = GROUPS.filter(g => !on.includes(g.id));
+    $('chips').innerHTML = gs.map(g => `<span class="chip g${g.id}"><span class="sw${few(g)}"></span><span>${g.name}</span>${gs.length > 2 ? `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-off="${g.id}" aria-label="Remove ${g.name}">${ui.icon('x', 'sm')}</button>` : ''}</span>`).join('')
+      + (rest.length ? `<button class="ui-btn" type="button" id="add" data-ui-menu="more">${ui.icon('plus')}Add a group</button>` : '');
+    $('more').innerHTML = rest.map(g => `<button class="ui-menu__item" type="button" data-on="${g.id}"><span>${g.name}</span><span class="ui-menu__end">${g.n.toLocaleString('en-AU')} orders</span></button>`).join('');
+    $('cols').innerHTML = NAMES.map((name, i) => `<li class="m"><div class="bars">${gs.map(g => `<div class="bar g${g.id}${few(g)}" style="--v:${g.v[i]}%"><span class="bar__f"></span><span class="ui-sr">${g.name} </span><b>${g.v[i]}%</b></div>`).join('')}</div><p class="name">${name}</p></li>`).join('');
+    const names = gs.map((g, i) => i ? g.name.toLowerCase() : g.name); $('h').textContent = names.slice(0, -1).join(', ') + ' and ' + names.at(-1);
+    const small = gs.filter(g => g.n < 30); $('few').hidden = !small.length; $('few').textContent = small.map(g => `${g.name} has only ${g.n} orders, so its figures can change a lot.`).join(' ');
+  }
+  document.addEventListener('click', e => {
+    const off = e.target.closest('[data-off]'), add = e.target.closest('[data-on]');
+    if (off) { const g = GROUPS.find(x => x.id == off.dataset.off); on = on.filter(x => x !== g.id); draw(); $('add').focus(); ui.say(g.name + ' removed'); }
+    if (add) { const g = GROUPS.find(x => x.id == add.dataset.on); ui.hide($('more')); on.push(g.id); draw(); ($('add') || document.querySelector('[data-off]')).focus(); ui.say(g.name + ' added'); }
+  });
+  document.addEventListener('ui:state', () => { on = [...(START[ui.state] || START.default)]; draw(); });
+</script>
+</body>
+</html>

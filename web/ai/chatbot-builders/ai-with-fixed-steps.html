@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI agent with fixed steps</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,var(--side,400px));gap:var(--sp-10);align-items:start}
+.two>*{min-width:0}
+.b{position:sticky;top:var(--sp-6)}
+.swap{display:none}
+@media(max-width:859px){.two{grid-template-columns:minmax(0,1fr)}.b{position:static}.swap{display:flex}.swap button{flex:1}.two[data-show=a]>.b,.two[data-show=b]>.a{display:none}}
+.tp{border-top:1px solid var(--line)}
+.tp:last-child{border-bottom:1px solid var(--line)}
+.hd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--sp-3);align-items:center;padding:var(--sp-3) 0}
+.fx{padding:0 0 var(--sp-5);display:grid;gap:var(--sp-2)}
+.cl{display:flex;gap:var(--sp-3);align-items:center;justify-content:space-between;flex-wrap:wrap;padding-bottom:var(--sp-3)}
+.fx ol{margin:0;padding:0;list-style:none;display:grid;gap:var(--sp-2);counter-reset:s}
+.fx li{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:var(--sp-2);align-items:center;counter-increment:s}
+.fx li::before{content:counter(s);color:var(--text-muted);text-align:center}
+.fx>.ui-btn{justify-self:start;margin-left:28px}
+.chat{border:1px solid var(--line);border-radius:var(--r-lg);display:flex;flex-direction:column;height:min(640px,calc(100vh - 48px));min-height:0}
+.chat>.ui-heading{padding:var(--sp-3) var(--sp-4);border-bottom:1px solid var(--line);margin:0}
+.chat .ui-chat{flex:1;overflow:auto;padding:var(--sp-4);min-height:0}
+.chat form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--sp-2);padding:var(--sp-3) var(--sp-4);border-top:1px solid var(--line)}
+@media(max-width:640px){.hd{grid-template-columns:minmax(0,1fr)}.hd .ui-segment{display:flex}.hd .ui-segment button{flex:1}.chat{height:calc(100vh - 180px)}}
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+<header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Larkfield assistant</h1></div><p class="ui-pagehead__lead">The AI answers freely. Fix the steps where it must do the same thing every time.</p></header>
+<div class="ui-segment swap" role="group" aria-label="View"><button aria-pressed="true" data-value="a">Topics</button><button aria-pressed="false" data-value="b">Test chat</button></div>
+<div class="two" id="two" data-show="a"><section class="a"><div class="ui-heading"><h2>What people ask about</h2><button class="ui-btn ui-btn--sm" data-ui-popover="newp"><i data-ui-icon="plus sm"></i>Add topic</button></div><div id="tps"></div></section>
+<aside class="b chat"><div class="ui-heading"><h2>Test chat</h2><button class="ui-btn ui-btn--sm" id="again">Start again</button></div><div class="ui-chat" id="lg" role="log" tabindex="0" aria-label="Test chat"></div><form id="fm"><input class="ui-input" id="in" aria-label="Ask as a customer" placeholder="Ask as a customer" autocomplete="off"><button class="ui-btn ui-btn--lg">Send</button></form></aside></div></main>
+<div class="ui-popover ui-popover--sheet" id="newp" popover><form class="ui-stack" id="nf"><div class="ui-field"><label class="ui-label" for="nn">Topic</label><input class="ui-input" id="nn" placeholder="Gift wrapping" maxlength="50"></div><button class="ui-btn">Add topic</button></form></div>
+<script>
+const $=i=>document.getElementById(i);
+let T=[{n:'Delivery times',m:'ai',w:'deliver arrive shipping long',r:'Most parcels take 2 to 4 working days. Larger furniture is booked with you by phone.'},{n:'Product questions',m:'ai',w:'wash care size material linen',r:'Yes, the linen throw can go in the machine at 30 degrees. Dry it flat and it keeps its shape.'},{n:'Returns',m:'fix',w:'return refund back exchange',s:['Ask for the order number','Check that it was delivered less than 30 days ago','Offer a refund or an exchange, let the customer choose'],r:'You can send it back within 30 days of delivery.'},{n:'Cancel an order',m:'fix',w:'cancel stop',s:['Ask for the order number','Check that it has not been sent','Ask “Shall I cancel it?” before doing it'],r:'I can cancel it as long as it has not been sent.'},{n:'Complaints',m:'person',w:'complaint broken angry damaged unhappy',s:[],r:'I am sorry to hear that. Can you tell me what happened?'}];
+const BOT={'Ask for the order number':'Sure. What is your order number?','Check that it was delivered less than 30 days ago':'Thanks. It was delivered 6 days ago, so it can come back.','Check that it has not been sent':'Thanks. It has not been sent yet, so I can still cancel it.','Offer a refund or an exchange, let the customer choose':'Would you like a refund or an exchange?','Ask “Shall I cancel it?” before doing it':'Shall I cancel it?'};
+if(ui.state==='all-ai')T.forEach(t=>t.m='ai');let open=ui.state==='default'?2:null;
+function draw(){$('tps').innerHTML=T.map((t,i)=>`<div class="tp" data-i="${i}"><div class="hd"><b id="t${i}">${ui.escape(t.n)}</b><span class="ui-segment" role="group" aria-labelledby="t${i}">${[['ai','AI answers'],['fix','Fixed steps'],['person','A person']].map(([v,l])=>`<button data-value="${v}" aria-pressed="${t.m===v}">${l}</button>`).join('')}</span></div>${t.m==='fix'?open===i?`<div class="fx"><ol>${t.s.map((s,j)=>`<li><input class="ui-input" value="${ui.escape(s)}" data-j="${j}" aria-label="${ui.escape(t.n)}, step ${j+1}"><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--lg" data-rm="${j}" aria-label="Remove step ${j+1}">${ui.icon('x','sm')}</button></li>`).join('')}</ol><button class="ui-btn ui-btn--sm" data-add>Add a step</button></div>`:`<div class="cl"><span class="ui-small ui-muted">${t.s.length} ${t.s.length===1?'step':'steps'}, always in this order</span><button class="ui-btn ui-btn--sm" data-open aria-label="Change steps: ${ui.escape(t.n)}">Change steps</button></div>`:''}</div>`).join('')}
+const idx=e=>+e.target.closest('[data-i]').dataset.i;
+$('tps').addEventListener('ui:change',e=>{const i=idx(e),t=T[i],o=t.m;t.m=e.detail.value;if(t.m===o)return;if(t.m==='fix'){open=i;t.s=t.s?.length?t.s:['Ask for the order number']}draw();document.querySelector(`[data-i="${i}"] [data-value=${t.m}]`).focus();start()});
+$('tps').addEventListener('input',e=>{if(e.target.dataset.j)T[idx(e)].s[e.target.dataset.j]=e.target.value});
+$('tps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=idx(e),t=T[i],q=x=>document.querySelector(`[data-i="${i}"] ${x}`);if('open'in b.dataset){open=i;draw();q('input').focus()}
+ if('add'in b.dataset){t.s.push('');draw();[...document.querySelectorAll(`[data-i="${i}"] input`)].at(-1).focus()}
+ if(b.dataset.rm){const j=+b.dataset.rm,s=t.s.splice(j,1)[0];draw();q('[data-add]').focus();ui.toast('Step removed',{action:'Undo',onAction(){t.s.splice(j,0,s);draw()}})}});
+$('nf').onsubmit=e=>{e.preventDefault();const n=$('nn').value.trim();if(!n){$('nn').focus();return}T.push({n,m:'ai',w:n.toLowerCase(),r:`Here is what our help pages say about ${n.toLowerCase()}.`,s:[]});$('nn').value='';ui.hide($('newp'));draw();ui.toast(`${n} added. The AI answers it for now.`)};
+let log,run,done;
+function start(){log=[['bot','Hi, how can I help?','']];run=null;done=false;chat(true)}
+function chat(tips){$('lg').innerHTML=log.map(([w,t,s])=>`<div class="ui-bubble ${w==='me'?'ui-bubble--me':''}">${ui.escape(t)}</div>${s?`<span class="ui-chat__meta">${ui.escape(s)}</span>`:''}`).join('')+(tips?`<div class="ui-row ui-row--wrap">${['How long is delivery?','I want to return a vase','My lamp arrived broken'].map(q=>`<button class="ui-btn">${q}</button>`).join('')}</div>`:'');$('lg').scrollTop=1e5}
+function fixed(){const t=run.t,steps=t.s.filter(Boolean);for(;run.j<steps.length;){const s=steps[run.j++];log.push(['bot',BOT[s]||s,`${t.n}, fixed step ${run.j} of ${steps.length}`]);if(!/^check/i.test(s))return}run=null;log.push(['bot','Done. You get an email about it in a minute.','End of the fixed steps'])}
+function ask(q){if(done)start();log.push(['me',q]);const l=q.toLowerCase();if(run)fixed();else{const t=['person','fix','ai'].flatMap(m=>T.filter(t=>t.m===m)).find(t=>t.w.split(' ').some(w=>l.includes(w)));if(!t)log.push(['bot','I could not find that in the help pages. Shall I ask a person?','AI answer, no topic fits']);else if(t.m==='person'){log.push(['bot','I am sorry about that. I am passing you to someone from the shop now.',`${t.n}, goes to a person`]);done=true}else if(t.m==='ai')log.push(['bot',t.r,`${t.n}, AI answer`]);else{run={t,j:0};fixed()}}chat()}
+$('lg').onclick=e=>{const b=e.target.closest('button');if(b){ask(b.textContent);$('in').focus()}};$('fm').onsubmit=e=>{e.preventDefault();const v=$('in').value.trim();if(v){$('in').value='';ask(v)}};$('again').onclick=start;
+document.querySelector('.swap').addEventListener('ui:change',e=>$('two').dataset.show=e.detail.value);
+draw();start();if(ui.state==='tested')['I want to return a vase','4182'].forEach(ask);
+</script>
+</body>
+</html>

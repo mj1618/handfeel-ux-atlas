@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Health summary with cards</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-16); }
+  h1 { margin: 0; font-size: 28px; font-weight: 600; line-height: 1.2; letter-spacing: -.015em; } h2 { margin: 0; font-size: 18px; font-weight: 600; line-height: 1.3; } p { margin: 0; }
+  @media (max-width: 860px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-12); } h1 { font-size: 24px; } }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); } .top p { color: var(--text-muted); }
+  .out { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: var(--sp-10); align-items: center; margin-top: var(--sp-6); padding: var(--sp-8); border-radius: var(--r-lg); background: var(--surface-2); }
+  .out h2 { font-size: 26px; letter-spacing: -.015em; line-height: 1.25; text-wrap: balance; } .out p { margin-top: 10px; font-size: 16px; line-height: 1.5; } .out .ui-btn { margin-top: var(--sp-5); }
+  .out.calm { display: block; padding: var(--sp-6) var(--sp-8); }
+  .wk { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; position: relative; } .wk span { display: grid; gap: 6px; justify-items: center; color: var(--text-muted); font-size: 13px; } .wk i { display: flex; align-items: flex-end; width: 100%; height: 110px; } .wk i::before { content: ""; width: 100%; height: calc(var(--v) * 1%); border-radius: 4px; background: var(--line-press); } .wk .now i::before { background: var(--accent); } .wk .now { color: var(--text); font-weight: 600; } .wk::before { content: ""; position: absolute; inset-inline: 0; top: calc(110px * (1 - var(--u) / 100)); border-top: 1.5px dashed var(--text-muted); }
+  .sec { display: flex; align-items: center; justify-content: space-between; margin: var(--sp-8) 0 var(--sp-3); }
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-4); margin: 0; padding: 0; list-style: none; }
+  .c { display: grid; grid-template-columns: minmax(0, 1fr) 76px; align-items: end; gap: 4px 12px; width: 100%; height: 100%; padding: var(--sp-5); border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: var(--text); font: inherit; text-align: left; cursor: pointer; } .c:hover { background: var(--wash-1); }
+  .c .n { grid-column: 1 / -1; font-size: 15px; font-weight: 500; } .c .v { margin-top: 8px; font-size: 28px; font-weight: 600; line-height: 1.15; letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .c .v small { font-size: 15px; font-weight: 500; letter-spacing: 0; } .c .u { color: var(--text-muted); font-size: 14px; }
+  .wk.pt i::before { width: 9px; height: 9px; margin: 0 auto calc(var(--h, 110px) * var(--v) / 100 - 4px); border-radius: 50%; } .wk.pt i { overflow: hidden; }
+  dialog .wk { --h: 140px; } .c .wk { --h: 40px; gap: 3px; grid-row: 2 / 4; grid-column: 2; } .c .wk i { height: 40px; } .c .wk i::before { border-radius: 2px; } .c .wk.pt i::before { width: 6px; height: 6px; border-radius: 50%; margin-bottom: calc(40px * var(--v) / 100 - 3px); } .c .wk::before { display: none; }
+  .pick { margin: 0; padding: 0; list-style: none; } .pick li { display: flex; align-items: center; gap: 4px; border-bottom: 1px solid var(--line); } .pick .ui-choice { flex: 1; padding: 12px 0; }
+  .big { color: var(--text); font-size: 32px; font-weight: 600; letter-spacing: -.02em; } dialog .wk { margin-top: var(--sp-5); } dialog .wk i { height: 140px; } dialog .wk::before { top: calc(140px * (1 - var(--u) / 100)); }
+  @media (max-width: 860px) { .out { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); margin-inline: calc(-1 * var(--sp-4)); padding: var(--sp-6) var(--sp-4); border-radius: 0; } .out.calm { padding: var(--sp-5) var(--sp-4); } .out h2 { font-size: 22px; } .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .c { grid-template-columns: minmax(0, 1fr); padding: 14px; } .c .wk { display: none; } .c .v { font-size: 24px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top"><div><h1>Today</h1><p>Monday 28 December</p></div></header>
+  <div id="out"></div>
+  <div class="sec"><h2>Your cards</h2><button class="ui-btn" type="button" data-ui-dialog="choose" id="chb">Choose cards</button></div>
+  <ul class="cards" id="cards"></ul>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="choose" aria-labelledby="cht"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="cht">Choose cards</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><ul class="pick" id="pick"></ul></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" data-ui-close>Done</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="one" aria-labelledby="onet"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="onet"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="oneb"></div></dialog>
+<script>
+const D = ['T', 'W', 'T', 'F', 'S', 'S', 'M'], LONG = ['Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday', 'Today'];
+const hm = m => `${Math.floor(m / 60)} <small>h</small> ${m % 60} <small>min</small>`, n = (u, d = 0) => v => `${v.toLocaleString('en-AU', { minimumFractionDigits: d })} <small>${u}</small>`;
+const M = {
+  sleep: { name: 'Sleep', w: [440, 455, 430, 450, 470, 445, 350], usual: 445, f: hm, max: 540 },
+  steps: { name: 'Steps', w: [8200, 7400, 9100, 6900, 11300, 5200, 6240], usual: 7900, f: n('steps'), max: 12000, soFar: true },
+  heart: { name: 'Resting heart rate', w: [57, 58, 57, 56, 58, 58, 59], usual: 57, f: n('bpm'), min: 52, max: 62 },
+  exercise: { name: 'Exercise', w: [30, 0, 45, 0, 62, 20, 22], usual: 26, f: n('min'), max: 70, soFar: true },
+  water: { name: 'Water', w: [1.8, 2.1, 1.6, 1.9, 2.2, 1.7, 1.2], usual: 1.9, f: n('L', 1), max: 2.4, soFar: true },
+  weight: { name: 'Weight', w: [72.6, 72.4, 72.7, 72.2, 72.3, 72.1, 72.0], usual: 72.4, f: n('kg', 1), min: 71, max: 73.4 },
+  pressure: { name: 'Blood pressure', w: [121, 119, 122, 118, 120, 121, 119], usual: 120, f: v => `${v}/78`, min: 110, max: 128 },
+  breath: { name: 'Breathing rate', w: [14, 14, 15, 14, 14, 15, 14], usual: 14, f: n('a minute'), min: 11, max: 18 }
+};
+let on = ['sleep', 'steps', 'heart', 'exercise', 'water', 'weight'], order = Object.keys(M);
+const plain = h => h.replace(/<[^>]+>/g, ''), $ = id => document.getElementById(id);
+const at = () => ui.state === 'old' ? 4 : 6; // the newest day we have
+const pc = (m, v) => (v - (m.min || 0)) / (m.max - (m.min || 0)) * 100; // readings that never get near zero are dots, not bars
+const week = (m, lab) => `<span class="wk ${m.min ? 'pt' : ''}" style="--u:${pc(m, m.usual)}" aria-hidden="true">${m.w.map((v, i) => `<span class="${i === at() ? 'now' : ''}"><i style="--v:${i > at() ? -20 : Math.max(2, pc(m, v))}"></i>${lab ? D[i] : ''}</span>`).join('')}</span>`;
+function draw() {
+  const st = ui.state, empty = st === 'empty'; if (st === 'quiet') M.sleep.w[6] = 440; else M.sleep.w[6] = 350;
+  $('out').innerHTML = empty ? '<div class="ui-empty"><i data-ui-art="box"></i><h3>Nothing measured yet</h3><p>Connect a watch or phone, or type your first figure. What stands out shows after 7 days.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" type="button" id="con">Connect a device</button></div></div>'
+    : st === 'quiet' ? '<section class="out calm"><h2>Nothing unusual today</h2><p>All six figures are in your usual range.</p></section>'
+    : st === 'old' ? '<section class="out calm"><h2>Last reading: Saturday, 9:10 pm</h2><p>Your watch has not sent anything since. The cards show Saturday’s figures.</p><button class="ui-btn ui-btn--primary" type="button" id="sync">Sync now</button></section>'
+    : `<section class="out"><div><h2>You slept 1 hour 35 minutes less than usual</h2><p>5 h 50 min last night. Your usual is 7 h 25 min.</p><button class="ui-btn ui-btn--primary" type="button" data-one="sleep">See last night</button></div>${week(M.sleep, true)}</section>`;
+  document.querySelector('.sec').hidden = $('cards').hidden = empty;
+  $('cards').innerHTML = order.filter(k => on.includes(k)).map(k => { const m = M[k]; return `<li><button class="c" type="button" data-one="${k}"><span class="n">${m.name}</span><span class="v">${m.f(m.w[at()])}</span><span class="u">${st === 'old' ? 'Saturday' : 'Usual ' + plain(m.f(m.usual))}</span>${week(m)}</button></li>`; }).join('') || '<li class="ui-muted">No cards chosen. Press Choose cards to bring some back.</li>';
+  if ($('con')) $('con').onclick = () => { ui.setState('default'); ui.toast('Watch connected'); }; if ($('sync')) $('sync').onclick = () => { ui.setState('default'); ui.toast('Up to date'); };
+}
+function picks() { $('pick').innerHTML = order.map((k, i) => `<li><label class="ui-choice"><input class="ui-check" type="checkbox" value="${k}" ${on.includes(k) ? 'checked' : ''}><span>${M[k].name}</span></label><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-mv="${k}" data-by="-1" ${i ? '' : 'disabled'} aria-label="Move ${M[k].name} up"><i data-ui-icon="arrow-up sm"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-mv="${k}" data-by="1" ${i < order.length - 1 ? '' : 'disabled'} aria-label="Move ${M[k].name} down"><i data-ui-icon="arrow-down sm"></i></button></li>`).join(''); }
+picks();
+$('pick').onchange = e => { const k = e.target.value; on = e.target.checked ? [...on, k] : on.filter(x => x !== k); draw(); };
+$('pick').onclick = e => { const b = e.target.closest('[data-mv]'); if (!b) return; const k = b.dataset.mv, i = order.indexOf(k), j = i + +b.dataset.by; order.splice(i, 1); order.splice(j, 0, k); picks(); draw(); const s = [...document.querySelectorAll(`[data-mv="${k}"]`)], x = s.find(z => z.dataset.by === b.dataset.by && !z.disabled) || s.find(z => !z.disabled); x.focus(); ui.say(`${M[k].name}, place ${j + 1}`); };
+document.addEventListener('click', e => { const b = e.target.closest('[data-one]'); if (!b) return; const k = b.dataset.one, m = M[k], w = m.w.slice(0, at() + 1), hi = w.indexOf(Math.max(...w)), lo = w.indexOf(Math.min(...w));
+  $('onet').textContent = m.name; $('oneb').innerHTML = `<p class="big">${m.f(m.w[at()])}</p><p class="ui-muted">${at() < 6 ? 'Saturday' : m.soFar ? 'So far today' : 'Today'}. The dashed line is your usual, ${plain(m.f(m.usual))}.</p>${week(m, true)}<dl class="ui-dl ui-dl--rows" style="margin-top:16px"><div><dt>Highest</dt><dd>${plain(m.f(m.w[hi]))}, ${LONG[hi]}</dd></div><div><dt>Lowest</dt><dd>${plain(m.f(m.w[lo]))}, ${LONG[lo]}</dd></div></dl>`; ui.open('one', b); });
+document.addEventListener('ui:state', draw); draw();
+</script>
+</body>
+</html>

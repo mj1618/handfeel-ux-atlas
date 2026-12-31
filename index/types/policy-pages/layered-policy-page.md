@@ -91,6 +91,7 @@ The same column with 16 px at the sides. All six points fit on about one screen.
 - [Cookie consent banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners/consent-choices.md) in Banners and site-wide notices: A panel at the bottom asks about cookies, with equal buttons for yes and no.
 - Alternative to [Consent settings page](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices/consent-settings-page.md) in Privacy settings and data requests: Each use of your data has a Yes and a No, with what is stored and for how long.
 - Alternative to [What leaves your device](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices/what-leaves-your-device.md) in Privacy settings and data requests: Each kind of data has a row: it stays on this device, or it goes to someone, and when.
+- Alternative to [House rules as a yes and no list](https://mj1618.github.io/handfeel-ux-atlas/index/types/holiday-rental-websites/house-rules-yes-and-no.md) in Holiday rental websites: Three lists: Yes, Ask first and No. Press a rule for the detail, or ask the owner.
 
 ## Tested by agents, not by people
 

@@ -107,6 +107,7 @@ Card and box become one sheet at the bottom edge, one question at a time, and yo
 - [Agent assumptions log](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work/it-guesses-and-notes.md) in Agents at work: A list of what it assumed instead of asking. Correct one, and all records based on it change.
 - [Auto-advance choices](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists/answer-moves-on.md) in Radio groups and choice cards: Click an answer and the next question appears. No Continue button.
 - Alternative to [Plan before building](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-builders/plan-before-building.md) in App builders by prompt: It first writes what it would build, line by line. You change the lines, then it builds.
+- Alternative to [Improve prompt button](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-checks/improve-button.md) in Checks before a prompt is sent: Press Improve and your rough request is rewritten in the box, with Undo beside it.
 
 ## Tested by agents, not by people
 

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mail and calendar accounts</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .page { max-width: 1040px; margin: 0 auto; padding: 32px 32px 48px; display: grid; gap: 28px; } .page > * { min-width: 0; }
+  .top { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 24px; } .top > div { flex: 1 1 320px; min-width: 0; } h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; text-wrap: balance; } .top p { margin: 4px 0 0; color: var(--text-muted); max-width: 64ch; }
+  .sect { display: grid; gap: 12px; min-width: 0; } .sect > h2, .h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .mark { background: var(--surface-2); color: var(--text); }
+  @media (max-width: 640px) { .page { padding: 20px 16px 40px; gap: 24px; } h1 { font-size: 22px; line-height: 28px; } }
+  .accs { display: grid; gap: 16px; }
+  .acc { border: 1px solid var(--line-press); border-radius: var(--r-lg); }
+  .acc header { display: flex; align-items: center; gap: 12px; padding: 14px 16px; } .acc header .ui-two { flex: 1; min-width: 0; } .acc header .ui-two > :first-child { font-weight: var(--fw-strong); white-space: normal; overflow-wrap: anywhere; }
+  .kinds { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); } .kinds .ui-choice { padding: 14px 16px; align-items: flex-start; min-width: 0; } .kinds .ui-choice + .ui-choice { border-left: 1px solid var(--line); } .kinds .ui-choice__text { min-width: 0; } .kinds .ui-choice__text > :first-child { font-weight: var(--fw-medium); }
+  .broke { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 0 16px 14px 60px; } .broke p { flex: 1 1 260px; margin: 0; color: var(--bad); }
+  .new { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; border-top: 1px solid var(--line-press); padding-top: 24px; } .new .ui-choices { gap: 4px; } .new .ui-btn { justify-self: start; } .new .sect { align-content: start; }
+  .send { display: flex; align-items: center; gap: 8px; } .send .ui-choice { flex: 1; min-width: 0; } .send .ui-choice span { overflow-wrap: anywhere; }
+  .provs { display: grid; gap: 8px; } .prov { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; text-align: left; cursor: pointer; } .prov:hover { background: var(--wash-1); } .prov .ui-two { flex: 1; }
+  .asks { display: grid; gap: 4px; } .asks .ui-choice { padding: 6px 0; }
+  .none .provs { margin-top: 16px; width: min(360px, 100%); margin-inline: auto; text-align: left; }
+  @media (max-width: 760px) { .kinds { grid-template-columns: repeat(2, minmax(0, 1fr)); } .kinds .ui-choice { padding: 12px; } .kinds .ui-choice:nth-child(odd) { border-left: 0; } .kinds .ui-choice:nth-child(n + 3) { border-top: 1px solid var(--line); } .new { grid-template-columns: minmax(0, 1fr); gap: 24px; } .broke { padding-left: 16px; } .top .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="page">
+  <header class="top"><div><h1>Mail and calendar accounts</h1><p>Switch on what each account shows here.</p></div><button class="ui-btn ui-btn--primary" id="add"><i data-ui-icon="plus"></i>Add account</button></header>
+  <div class="accs" id="accs"></div>
+  <div class="new" id="new">
+    <section class="sect"><h2 id="sf">New mail is sent from</h2><div class="ui-choices" role="radiogroup" aria-labelledby="sf" id="from"></div><button class="ui-btn ui-btn--sm" id="addas">Send from another address</button></section>
+    <section class="sect"><h2 id="ev">New events go in</h2><span class="ui-select"><select id="cal" aria-labelledby="ev"></select></span></section>
+  </div>
+</main>
+<dialog class="ui-dialog" id="dlg" aria-labelledby="dt"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="db"></div><div class="ui-dialog__foot" id="df"></div></dialog>
+<div class="ui-menu ui-menu--sheet" id="more" popover><button class="ui-menu__item" data-do="sync"><i data-ui-icon="refresh"></i><span>Sync now</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-do="remove"><i data-ui-icon="trash"></i><span>Remove account</span></button></div>
+<!-- handfeel:component:end -->
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+/* ---- three invented mail companies, and any other server ---- */
+const PROV = { mailwell: ['Mailwell', 'Mail, calendar, contacts and files'], officeline: ['Officeline', 'Mail, calendar, contacts and files'], homepost: ['Homepost', 'Mail and calendar'], other: ['Other mail server', 'With the server address from your provider'] };
+const KIND = { mail: 'Mail', calendar: 'Calendar', contacts: 'Contacts', files: 'Files' };
+const START = () => [
+  { id: 'a1', at: 'imogen@northside.example', p: 'mailwell', when: 'synced 2 min ago', has: { mail: '12,480 messages', calendar: '3 calendars', contacts: '1,284 people', files: '640 files' }, on: ['mail', 'calendar', 'contacts'] },
+  { id: 'a2', at: 'accounts@northside.example', p: 'mailwell', when: 'synced 2 min ago', has: { mail: '3,907 messages', calendar: '1 calendar', contacts: '212 people', files: '58 files' }, on: ['mail'] },
+  { id: 'a3', at: 'imogen.kerr@homepost.example', p: 'homepost', when: 'synced 9 min ago', has: { mail: '21,066 messages', calendar: '2 calendars' }, on: ['calendar'] }];
+let accs = [], alias = [], from = '', cal = '', current, fresh = 0;
+const byId = (id) => accs.find((a) => a.id === id), mk = (p) => `<span class="ui-avatar ui-avatar--square mark" aria-hidden="true">${p === 'other' ? icon('mail', 'sm') : PROV[p][0][0]}</span>`;
+const small = (a, k) => a.broken && a.on.includes(k) ? 'Stopped' : a.on.includes(k) ? a.has[k] : 'Off';
+function draw() {
+  const none = !accs.length; $('#new').hidden = none; $('#add').hidden = none;
+  $('#accs').innerHTML = none ? `<div class="ui-empty none"><h3>Which account do you use?</h3><p>Its mail, calendar, contacts and files show here. You choose which.</p>${provs()}</div>`
+    : accs.map((a) => `<section class="acc" aria-label="${esc(a.at)}" data-id="${a.id}"><header>${mk(a.p)}<span class="ui-two"><span>${esc(a.at)}</span><small>${a.broken ? PROV[a.p][0] : `${PROV[a.p][0]}, ${a.when}`}</small></span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="more" data-ui-align="end" data-more aria-label="More for ${esc(a.at)}">${icon('more')}</button></header>
+      ${a.broken ? `<div class="broke"><p>Mailwell ended the sign-in on Sunday. New mail waits there and is not lost.</p><button class="ui-btn ui-btn--sm" data-again>Sign in again</button></div>` : ''}
+      <div class="kinds">${Object.keys(a.has).map((k) => `<label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" data-kind="${k}"${a.on.includes(k) ? ' checked' : ''}><span class="ui-choice__text"><span>${KIND[k]}</span><span class="ui-small ui-muted">${small(a, k)}</span></span></label>`).join('')}</div></section>`).join('');
+  drawNew();
+}
+function drawNew() {
+  const mails = accs.filter((a) => a.on.includes('mail')).map((a) => a.at), all = [...mails, ...alias.map((x) => x.at)];
+  if (!all.includes(from) || alias.find((x) => x.at === from)?.wait) from = mails[0] || '';
+  $('#from').innerHTML = all.map((at) => { const w = alias.find((x) => x.at === at); return `<div class="send"><label class="ui-choice"><input class="ui-radio" type="radio" name="from" value="${esc(at)}"${at === from ? ' checked' : ''}${w?.wait ? ' disabled' : ''}><span>${esc(at)}</span></label>${w?.wait ? `<button class="ui-btn ui-btn--sm" data-code="${esc(at)}">Enter code</button>` : ''}</div>`; }).join('') || '<p class="ui-muted">Switch on Mail for an account first.</p>';
+  const cals = accs.filter((a) => a.on.includes('calendar')); if (!cals.find((a) => a.id === cal)) cal = cals[0]?.id;
+  $('#cal').innerHTML = cals.map((a) => `<option value="${a.id}"${a.id === cal ? ' selected' : ''}>${esc(a.at)}</option>`).join('') || '<option>No calendar is on</option>'; $('#cal').disabled = !cals.length;
+}
+const provs = () => `<div class="provs">${Object.entries(PROV).map(([k, [n, d]]) => `<button class="prov" type="button" data-prov="${k}">${mk(k)}<span class="ui-two"><span>${n}</span><small>${d}</small></span>${icon('chevron-right', 'sm')}</button>`).join('')}</div>`;
+/* ---- adding: whose account, sign in there, what to use here ---- */
+function dlg(title, body, foot) { $('#dt').textContent = title; $('#db').innerHTML = body; $('#df').innerHTML = foot || ''; $('#df').hidden = !foot; if (!$('#dlg').open) ui.open('dlg'); else ($('#db input:not([type=checkbox])') || $('#df .ui-btn--primary') || $('#db button')).focus(); ui.settle($('#dlg')); }
+const step1 = () => dlg('Whose account is it?', provs());
+function step2(p) {
+  if (p === 'other') return dlg('Sign in to your mail server', `<form class="ui-stack" id="srv" novalidate><div class="ui-field"><label class="ui-label" for="o1">Email</label><input class="ui-input" id="o1" type="email" autocomplete="off"><p class="ui-error" id="o1e" hidden>${icon('alert', 'sm')}<span>Write the whole address, such as name@company.example</span></p></div><div class="ui-field"><label class="ui-label" for="o2">Password</label><input class="ui-input" id="o2" type="password" autocomplete="off"></div><div class="ui-field"><label class="ui-label" for="o3">Server <span class="ui-label__hint">Filled in from your address</span></label><input class="ui-input" id="o3" placeholder="mail.company.example"></div></form>`, '<button class="ui-btn" data-back>Back</button><button class="ui-btn ui-btn--primary" form="srv" data-srv>Sign in</button>');
+  dlg(`Sign in at ${PROV[p][0]}`, `<p>A window of ${PROV[p][0]} opens. Sign in there and press Allow. We never see your password.</p>`, `<button class="ui-btn" data-back>Back</button><button class="ui-btn ui-btn--primary" data-allow="${p}">Open ${PROV[p][0]}${icon('external', 'sm')}</button>`);
+}
+function step3(p, at) {
+  const has = p === 'other' ? { mail: '1,930 messages' } : p === 'homepost' ? { mail: '864 messages', calendar: '1 calendar' } : { mail: '2,218 messages', calendar: '2 calendars', contacts: '96 people', files: '310 files' };
+  current = { p, at, has };
+  dlg('What should show here?', `<p class="ui-muted" style="margin-top:0">${esc(at)}</p><div class="asks">${Object.entries(has).map(([k, n]) => `<label class="ui-choice"><input class="ui-check" type="checkbox" value="${k}"${k === 'files' ? '' : ' checked'}><span class="ui-choice__text"><span>${KIND[k]}</span><span class="ui-small ui-muted">${n}</span></span></label>`).join('')}</div>`, '<button class="ui-btn ui-btn--primary" data-add>Add account</button>');
+}
+function sendAs(at) {
+  if (!at) return dlg('Send from another address', '<form id="asf" novalidate><div class="ui-field"><label class="ui-label" for="as1">Address</label><input class="ui-input" id="as1" type="email" autocomplete="off" aria-describedby="as1h" autofocus><p class="ui-help" id="as1h">We send a code there, to check that it is yours.</p></div></form>', '<button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" form="asf">Send code</button>');
+  dlg('Enter the code', `<form id="cf" novalidate data-at="${esc(at)}"><div class="ui-field"><label class="ui-label" for="cd">Code sent to ${esc(at)}</label><input class="ui-input ui-input--code" id="cd" inputmode="numeric" maxlength="6" autocomplete="one-time-code" aria-describedby="cdh"><p class="ui-help" id="cdh">In this demo any six digits work.</p></div></form>`, '<button class="ui-btn" data-ui-close>Later</button><button class="ui-btn ui-btn--primary" form="cf">Confirm address</button>'); $('#cd').focus();
+}
+const bad = (input, text) => { input.setAttribute('aria-invalid', 'true'); let e = input.parentElement.querySelector('.ui-error'); if (!e) { input.parentElement.insertAdjacentHTML('beforeend', `<p class="ui-error">${icon('alert', 'sm')}<span></span></p>`); e = input.parentElement.querySelector('.ui-error'); } e.hidden = false; e.querySelector('span').textContent = text; input.focus(); };
+const isMail = (t) => /^\S+@\S+\.\S+$/.test(t);
+document.addEventListener('submit', (e) => {
+  e.preventDefault(); const f = e.target;
+  if (f.id === 'srv') { const at = $('#o1').value.trim(); if (!isMail(at)) return bad($('#o1'), 'Write the whole address, such as name@company.example'); if (!$('#o2').value) return bad($('#o2'), 'Enter the password of this mail account'); step3('other', at); }
+  if (f.id === 'asf') { const at = $('#as1').value.trim(); if (!isMail(at)) return bad($('#as1'), 'Write the whole address, such as sales@company.example'); if ([...accs, ...alias].some((x) => x.at === at)) return bad($('#as1'), 'You already send from this address'); alias.push({ at, wait: true }); drawNew(); sendAs(at); }
+  if (f.id === 'cf') { if (!/^\d{6}$/.test($('#cd').value)) return bad($('#cd'), 'The code has six digits'); const x = alias.find((y) => y.at === f.dataset.at); x.wait = false; ui.close('dlg'); drawNew(); ui.toast(`You can now send from ${x.at}`); }
+});
+document.addEventListener('focusout', (e) => { if (e.target.id === 'o1' && isMail(e.target.value) && !$('#o3').value) $('#o3').value = `mail.${e.target.value.split('@')[1]}`; });
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const card = b.closest('[data-id]');
+  if (b.id === 'add') step1(); if (b.id === 'addas') sendAs();
+  if ('back' in b.dataset) step1(); if (b.dataset.prov) step2(b.dataset.prov); if (b.dataset.code) sendAs(b.dataset.code);
+  if (b.dataset.allow) { b.setAttribute('aria-busy', 'true'); const p = b.dataset.allow; setTimeout(() => { if ($('#dlg').open) step3(p, p === 'homepost' ? 'northside.orders@homepost.example' : 'sales@northside.example'); }, 900); }
+  if ('add' in b.dataset) { const on = $$('.asks :checked').map((c) => c.value); accs.push({ id: `n${++fresh}`, ...current, on, when: 'first sync is running' }); ui.close('dlg'); draw(); ui.toast(`${current.at} added`); $(`[data-id="n${fresh}"]`).scrollIntoView({ block: 'nearest' }); }
+  if ('more' in b.dataset) current = byId(card.dataset.id);
+  if ('again' in b.dataset) { b.setAttribute('aria-busy', 'true'); const a = byId(card.dataset.id); setTimeout(() => { a.broken = false; a.when = '23 waiting messages came in'; draw(); ui.say('Signed in again'); $(`[data-id="${a.id}"] .ui-btn`).focus(); }, 900); }
+  if (b.dataset.do === 'sync') { const a = current; a.when = 'syncing'; draw(); setTimeout(() => { a.when = 'synced just now'; draw(); ui.say('Synced'); }, 1200); }
+  if (b.dataset.do === 'remove') { const i = accs.indexOf(current), gone = current; accs.splice(i, 1); draw(); ($('#add').hidden ? $('.prov') : $('#add')).focus(); ui.toast(`${gone.at} removed. Everything stays at ${PROV[gone.p][0]}`, { action: 'Undo', ms: 10000, onAction() { accs.splice(i, 0, gone); draw(); } }); }
+});
+document.addEventListener('change', (e) => {
+  const t = e.target, k = t.dataset.kind;
+  if (k) { const a = byId(t.closest('[data-id]').dataset.id); a.on = t.checked ? [...a.on, k] : a.on.filter((x) => x !== k); t.closest('label').querySelector('.ui-small').textContent = small(a, k); drawNew();
+    if (!t.checked) ui.toast(`${KIND[k]} of ${a.at} no longer shows here. It stays at ${PROV[a.p][0]}`, { action: 'Undo', onAction() { a.on.push(k); draw(); } }); }
+  if (t.name === 'from') from = t.value; if (t.id === 'cal') cal = t.value;
+});
+document.addEventListener('ui:state', () => {
+  const s = ui.state; accs = s === 'empty' ? [] : START(); alias = [{ at: 'sales@northside.example', wait: false }, { at: 'quotes@northside.example', wait: true }]; from = accs[0]?.at; cal = 'a1';
+  if (s === 'sign-in-ended') accs[1].broken = true; if ($('#dlg').open) ui.close('dlg'); draw();
+  if (s === 'choose-provider') step1(); if (s === 'choose-data') step3('mailwell', 'sales@northside.example');
+});
+</script>
+</body>
+</html>

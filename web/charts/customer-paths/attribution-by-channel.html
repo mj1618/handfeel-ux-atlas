@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attribution report by channel</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-4) var(--sp-8); }
+  .top > div:first-child { flex: 1 1 340px; min-width: 0; }
+  .top h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; text-wrap: balance; }
+  .top p { margin: var(--sp-1) 0 0; color: var(--text-muted); }
+  .ctl { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+  .ctl label { display: inline-flex; align-items: center; gap: var(--sp-2); color: var(--text-muted); white-space: nowrap; }
+  .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  @media (max-width: 640px) { .top h1 { font-size: 22px; line-height: 28px; } .ctl { width: 100%; } }
+
+  .ui-table td { height: 56px; } .ui-table th.is-num { white-space: normal; }
+  .name { display: inline-flex; align-items: center; gap: var(--sp-2); padding: 6px 0; border: 0; background: none; color: var(--text); font: inherit; font-weight: var(--fw-medium); cursor: pointer; text-align: left; } .name .ui-icon { color: var(--text-muted); transition: transform var(--dur-1); } .name[aria-expanded=true] .ui-icon { transform: rotate(90deg); }
+  .diff { display: grid; grid-template-columns: 1fr 1fr 84px; align-items: center; min-width: 230px; } .diff i { display: block; height: 14px; width: var(--w); min-width: 2px; } .diff .m { display: flex; justify-content: flex-end; border-right: 1px solid var(--line-field); height: 26px; align-items: center; } .diff .m i { background: color-mix(in oklab, var(--text) 32%, var(--surface)); border-radius: 3px 0 0 3px; } .diff .q i { background: var(--accent); border-radius: 0 3px 3px 0; } .diff span:last-child { text-align: right; }
+  .role { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-8); padding: var(--sp-1) 0 var(--sp-2) 24px; } .role span { color: var(--text-muted); } .role b { color: var(--text); font-weight: var(--fw-strong); }
+  tfoot td { font-weight: var(--fw-strong); border-top: 1px solid var(--line-field); }
+  .phone { display: none; }
+  @media (max-width: 760px) { .wide { display: none; } .phone { display: block; border-top: 1px solid var(--line); } .card { padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); } .card dl { display: grid; grid-template-columns: 1fr auto; gap: 2px var(--sp-3); margin: 0 0 0 24px; } .card dt { color: var(--text-muted); } .card dd { margin: 0; text-align: right; } .name { min-height: 44px; font-size: var(--fs-16); } .role { padding-top: var(--sp-3); gap: 2px var(--sp-5); } .ctl label { justify-content: space-between; width: 100%; } .ctl .ui-select { width: 220px; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+
+<header class="top" data-ui-when="default one-rule">
+  <div><h1 id="ans"></h1><p id="scope"></p></div>
+  <div class="ctl"><label>Credit by <span class="ui-select"><select id="a"><option value="last" selected>Last click</option><option value="first">First click</option><option value="even">Equal share</option><option value="ends">First and last most</option></select></span></label><label>Compare with <span class="ui-select"><select id="b"><option value="">Nothing</option><option value="last">Last click</option><option value="first" selected>First click</option><option value="even">Equal share</option><option value="ends">First and last most</option></select></span></label></div>
+</header>
+<section data-ui-when="default one-rule" aria-label="Attribution by channel"><div class="ui-tablewrap wide"><table class="ui-table" id="table"></table></div><div class="phone" id="phone"></div><p class="ui-small ui-muted" id="note" style="margin:12px 0 0"></p></section>
+<div class="ui-empty" data-ui-when="empty" hidden><i data-ui-art="search"></i><h3>No visits counted yet</h3><p>The report appears about an hour after the first visit. The counter was added today at 9:12 am.</p><div class="ui-empty__actions"><button class="ui-btn" type="button" onclick="ui.toast('Counter is working. Last check just now.')">Check the counter</button></div></div>
+<div class="ui-alert ui-alert--bad" data-ui-when="error" hidden><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">The figures did not load</p><p>Nothing is lost. The visits are still being counted.</p></div><button class="ui-btn ui-btn--sm" type="button" onclick="ui.setState('default')">Try again</button></div>
+
+</main>
+<script>
+// First orders of new customers, by the channels they came through, first to last
+const CHANNEL = { S: 'Social ads', A: 'Search ads', G: 'Unpaid search', E: 'Email', P: 'Partner sites', D: 'Direct visits' };
+const SPENT = { S: 6400, A: 5200, G: 0, E: 240, P: 1150, D: 0 };
+const PATHS = `SG 118 96 6|S 64 82 0|A 141 104 0|G 126 99 0|SE 92 91 9|SA 84 108 5|GE 71 112 11|SGE 63 118 14|D 88 94 0|PA 47 101 4|PG 38 97 8|E 102 76 0|SED 41 121 16|GA 52 109 3|SSA 36 115 12|AE 44 98 7|PSE 19 126 18|AD 33 90 2`
+  .split('|').map(r => { const [keys, n, each, days] = r.split(' '); return { keys: [...keys], n: +n, value: n * each, days: +days }; });
+const RULES = { last: 'Last click', first: 'First click', even: 'Equal share', ends: 'First and last most' };
+const RULE_SAYS = { last: 'All credit goes to the last channel before the order.', first: 'All credit goes to the channel that brought them first.', even: 'Every channel on the way gets the same share.', ends: 'First and last get 40% each, those between share 20%.' };
+// The share of one sale for each step of a path
+const shares = (len, rule) => Array.from({ length: len }, (_, i) => len === 1 ? 1 : rule === 'last' ? +(i === len - 1) : rule === 'first' ? +(i === 0) : rule === 'even' ? 1 / len : len === 2 ? .5 : i === 0 || i === len - 1 ? .4 : .2 / (len - 2));
+const credit = rule => { const c = { S: 0, A: 0, G: 0, E: 0, P: 0, D: 0 }; for (const p of PATHS) shares(p.keys.length, rule).forEach((s, i) => c[p.keys[i]] += s * p.value); return c; };
+const fmt = n => Math.round(n).toLocaleString('en-AU');
+const cash = n => (n < 0 ? '\u2212' : '') + '$' + fmt(Math.abs(n));
+const pct = (n, of) => Math.round(of ? n / of * 100 : 0) + '%';
+const $ = id => document.getElementById(id);
+
+const S = { a: 'last', b: 'first', open: '' };
+const total = PATHS.reduce((a, p) => a + p.value, 0), orders = PATHS.reduce((a, p) => a + p.n, 0);
+const place = k => { const r = { first: 0, middle: 0, last: 0, only: 0 }; for (const p of PATHS) if (p.keys.includes(k)) { if (p.keys.length === 1) r.only += p.n; else { if (p.keys[0] === k) r.first += p.n; if (p.keys.at(-1) === k) r.last += p.n; if (p.keys.slice(1, -1).includes(k)) r.middle += p.n; } } return '<div class="role"><span>Started <b>' + r.first + '</b></span><span>In between <b>' + r.middle + '</b></span><span>Finished <b>' + r.last + '</b></span><span>The only one <b>' + r.only + '</b></span><span>orders</span></div>'; };
+function draw() {
+  const a = credit(S.a), b = S.b && S.b !== S.a ? credit(S.b) : null, keys = Object.keys(CHANNEL).sort((x, y) => a[y] - a[x]), d = k => b[k] - a[k], big = b && Math.max(...keys.map(k => Math.abs(d(k))));
+  const back = k => SPENT[k] ? '$' + (a[k] / SPENT[k]).toFixed(2) : 'No cost', name = k => '<button class="name" type="button" data-k="' + k + '" aria-expanded="' + (S.open === k) + '">' + ui.icon('chevron-right', 'sm') + CHANNEL[k] + '</button>', held = document.activeElement?.closest?.('.name')?.dataset.k, plus = n => (Math.round(n) > 0 ? '+' : '') + cash(n);
+  const cols = b ? 6 : 5;
+  $('table').innerHTML = '<caption class="ui-sr">Sales credited to each channel</caption><thead><tr><th>Channel</th><th class="is-num">Spent</th><th class="is-num">' + RULES[S.a] + '</th>' + (b ? '<th class="is-num">' + RULES[S.b] + '</th><th class="is-num">Difference</th>' : '<th class="is-num">Share</th>') + '<th class="is-num">Back per $1</th></tr></thead><tbody>' +
+    keys.map(k => '<tr><td>' + name(k) + '</td><td class="is-num">' + (SPENT[k] ? cash(SPENT[k]) : '') + '</td><td class="is-num"><b>' + cash(a[k]) + '</b></td>' + (b ? '<td class="is-num">' + cash(b[k]) + '</td><td><div class="diff"><span class="m">' + (d(k) < 0 ? '<i style="--w:' + -d(k) / big * 100 + '%"></i>' : '') + '</span><span class="q">' + (d(k) > 0 ? '<i style="--w:' + d(k) / big * 100 + '%"></i>' : '') + '</span><span class="ui-num">' + plus(d(k)) + '</span></div></td>' : '<td class="is-num">' + pct(a[k], total) + '</td>') + '<td class="is-num">' + (SPENT[k] ? back(k) : '<span class="ui-muted">No cost</span>') + '</td></tr>' + (S.open === k ? '<tr><td colspan="' + cols + '">' + place(k) + '</td></tr>' : '')).join('') +
+    '</tbody><tfoot><tr><td>All channels</td><td class="is-num">' + cash(Object.values(SPENT).reduce((x, y) => x + y)) + '</td><td class="is-num">' + cash(total) + '</td>' + (b ? '<td class="is-num">' + cash(total) + '</td><td class="is-num">$0</td>' : '<td class="is-num">100%</td>') + '<td class="is-num">$' + (total / 12990).toFixed(2) + '</td></tr></tfoot>';
+  $('phone').innerHTML = keys.map(k => '<div class="card">' + name(k) + '<dl><dt>' + RULES[S.a] + '</dt><dd class="num"><b>' + cash(a[k]) + '</b></dd>' + (b ? '<dt>' + RULES[S.b] + '</dt><dd class="num">' + cash(b[k]) + '</dd><dt>Difference</dt><dd class="num">' + plus(d(k)) + '</dd>' : '') + '<dt>Back per $1</dt><dd class="num">' + back(k) + '</dd></dl>' + (S.open === k ? place(k) : '') + '</div>').join('');
+  if (held) [...document.querySelectorAll('.name')].find(x => x.dataset.k === held && x.offsetParent)?.focus({ preventScroll: true });
+  if (b) { const top = [...keys].sort((x, y) => d(y) - d(x))[0]; $('ans').textContent = CHANNEL[top] + (/s$/.test(CHANNEL[top]) ? ' get ' : ' gets ') + cash(d(top)) + ' more by ' + RULES[S.b].toLowerCase(); }
+  else $('ans').textContent = CHANNEL[keys[0]] + (/s$/.test(CHANNEL[keys[0]]) ? ' bring' : ' brings') + ' the most: ' + cash(a[keys[0]]);
+  $('scope').textContent = cash(total) + ' from ' + fmt(orders) + ' first orders, 1 to 27 December';
+  $('note').textContent = RULES[S.a] + ': ' + RULE_SAYS[S.a] + (b ? ' ' + RULES[S.b] + ': ' + RULE_SAYS[S.b] : '') + ' Channels count for 30 days before the order.';
+}
+document.querySelector('section').addEventListener('click', e => { const n = e.target.closest('.name'); if (n) { S.open = S.open === n.dataset.k ? '' : n.dataset.k; draw(); } });
+const bar = () => { for (const o of $('b').options) o.disabled = o.value === S.a; };
+$('a').onchange = e => { S.a = e.target.value; if (S.b === S.a) { S.b = ''; $('b').value = ''; } bar(); draw(); }; $('b').onchange = e => { S.b = e.target.value; draw(); };
+document.addEventListener('ui:state', () => { S.b = ui.state === 'one-rule' ? '' : 'first'; $('b').value = S.b; bar(); draw(); });
+bar(); draw();
+</script>
+</body>
+</html>

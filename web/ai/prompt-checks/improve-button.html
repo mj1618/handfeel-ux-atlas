@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Improve prompt button</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the same in every option of this type ---- */
+  body { background: var(--surface); }
+  .room { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); max-width: 800px; margin: 0 auto; padding: 48px 24px 40px; }
+  .talk { display: grid; gap: var(--sp-4); min-width: 0; } .talk:empty { display: none; }
+  .talk .ui-bubble--me { justify-self: end; max-width: 88%; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .reply { display: grid; gap: var(--sp-3); line-height: 1.6; } .reply p { margin: 0; max-width: 66ch; overflow-wrap: anywhere; } .wait { display: flex; align-items: center; gap: 8px; color: var(--text-muted); font-size: var(--fs-13); }
+  .cap { margin: 0 0 10px; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .pb { display: grid; gap: 12px; padding: 14px; border: 1px solid var(--line-field); border-radius: 14px; background: var(--surface); cursor: text; min-width: 0; }
+  .pb:focus-within { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+  .pb__text { position: relative; min-width: 0; }
+  .pb__in, .pb__under { display: block; box-sizing: border-box; width: 100%; min-height: 58px; margin: 0; padding: 2px 6px; border: 0; font: inherit; font-size: var(--fs-16); line-height: 27px; letter-spacing: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .pb__in { position: relative; outline: 0; resize: none; overflow: hidden; background: none; color: var(--text); } .pb__in::placeholder { color: var(--text-muted); opacity: 1; }
+  .pb__under { position: absolute; inset: 0; color: transparent; pointer-events: none; user-select: none; } .pb__under mark { color: transparent; border: 0; border-radius: 4px; padding: 0; font-weight: inherit; box-shadow: none; text-decoration: none; background: color-mix(in oklab, var(--warn) 24%, transparent); }
+  .pb__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .pb__start { display: flex; flex: 1; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
+  .under { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 10px 0 0; padding-inline: 6px; min-height: 28px; font-size: var(--fs-14); line-height: 20px; } .under p { margin: 0; min-width: 0; flex: 0 1 auto; } .under:empty { display: none; } .under .is-bad { color: var(--bad); }
+  @media (max-width: 640px) { .room { padding: 24px 16px 32px; } }
+  /* ---- this option ---- */
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr)); gap: 32px; align-items: start; } .two > * { min-width: 0; }
+  .room { max-width: 1080px; } .room.is-one { max-width: 800px; }
+  .pb__under mark { background: var(--wash-accent); } .pb__under mark.gap { background: color-mix(in oklab, var(--warn) 24%, transparent); }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="room" id="room">
+  <div class="two">
+    <section id="a"><h2 class="cap">Before</h2><div data-box></div><div class="under" role="status"></div></section>
+    <section id="b"><h2 class="cap">After one press</h2><div data-box></div><div class="under" role="status"></div></section>
+  </div>
+</main>
+<!-- handfeel:component:end -->
+<script>
+/* ---- the business: Northside Supplies, a wholesaler, writes to a customer who pays late. The same request in every option of this type. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+/* The box: grows with the text, Enter sends (not on a touch screen), Shift+Enter makes a line. marks(text) colours passages behind the text; the text itself is never redrawn. */
+function promptBox(host, { text = '', label = 'Your request', placeholder = 'Ask for a text, a list or an answer', start = '', marks, typed, send }) {
+  host.innerHTML = `<form class="pb" novalidate><div class="pb__text"><div class="pb__under" aria-hidden="true"></div><textarea class="pb__in" rows="2" aria-label="${esc(label)}" placeholder="${esc(placeholder)}"></textarea></div><div class="pb__foot"><div class="pb__start">${start}</div><button class="ui-btn ui-btn--primary ui-btn--icon" data-send aria-label="Send">${icon('arrow-up')}</button></div></form>`;
+  const form = $('.pb', host), input = $('.pb__in', host), under = $('.pb__under', host), btn = $('[data-send]', host), touch = matchMedia('(pointer: coarse)');
+  const box = { form, input, btn, stop: false,
+    get text() { return input.value; },
+    draw() {
+      input.style.height = 'auto'; if (input.scrollHeight) input.style.height = `${input.scrollHeight}px`;
+      if (marks) { let at = 0, h = ''; for (const m of marks(input.value)) { h += esc(input.value.slice(at, m.start)) + `<mark class="${m.cls ?? ''}">${esc(input.value.slice(m.start, m.end))}</mark>`; at = m.end; } under.innerHTML = h + esc(input.value.slice(at)); }
+      if (!input.value.trim() || box.stop) btn.setAttribute('aria-disabled', 'true'); else btn.removeAttribute('aria-disabled');
+    },
+    write(t) { ui.write(input, t); box.draw(); }, focus() { input.focus({ preventScroll: true }); },
+    go() { const t = input.value.trim(); if (!t) return box.focus(); send?.(t, box); } };
+  form.onsubmit = (e) => { e.preventDefault(); box.go(); };
+  form.onclick = (e) => { if (!e.target.closest('button, input, textarea, a, select, label')) input.focus(); };
+  input.onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && !touch.matches) { e.preventDefault(); if (!e.repeat) box.go(); } };
+  input.oninput = () => { box.draw(); typed?.(input.value, box); };
+  let w = 0; new ResizeObserver(() => { if (input.clientWidth !== w) { w = input.clientWidth; box.draw(); } }).observe(input);
+  input.value = text; box.draw(); return box;
+}
+const MAIL = (who = 'Dana') => `Hello ${who}, a friendly reminder that invoice INV-2042 for $6,415 was due a week ago. Could you let me know when we can expect the payment? If it is already on its way, please ignore this.`;
+/* The message goes up as a bubble; the answer follows. */
+function answer(talk, q, html = `<p>${esc(MAIL())}</p>`, done) {
+  talk.innerHTML = `<div class="ui-bubble ui-bubble--me">${esc(q)}</div><div class="reply"><p class="wait"><span class="ui-spinner ui-spinner--sm" aria-hidden="true"></span>Writing</p></div>`; ui.say('Sent');
+  const el = $('.reply', talk); setTimeout(() => { if (!el.isConnected) return; el.innerHTML = html; ui.say('The answer is ready'); done?.(el); }, 900); return el;
+}
+/* ---- this option ---- */
+const ROUGH = 'write email to royal hotel about late invoice', DATE = '[new due date]';
+const CLEAR = 'Already clear: write a friendly email to the Royal Hotel about invoice INV-2042, under 90 words, and ask when they will pay.';
+const RULES = [[/email|mail|write|reminder/i, 'Keep it under 90 words.', 'length'], [/late|overdue|invoice/i, `Ask them to pay by ${DATE}.`, 'date'], [/./, 'Be friendly and direct, with no legal threats.', 'tone']];
+/* A stand-in for the model: tidies the sentence, keeps every fact, and adds only what was missing. What it does not know stays an open gap. */
+function improve(t) {
+  let s = t.trim().replace(/\s+/g, ' ').replace(/^write (an? )?e?-?mail to (the )?/i, 'Write an email to ').replace(/royal hotel/i, 'the Royal Hotel').replace(/the the/i, 'the').replace(/about (the |our |an? )?late invoice/i, 'about their late invoice'); s = s[0].toUpperCase() + s.slice(1); if (!/[.?!]$/.test(s)) s += '.';
+  const add = RULES.filter(([re, , k]) => re.test(t) && !{ length: /words|short|sentences/i, date: /\bby \w+day|due by|pay by|when they/i, tone: /friendly|polite|firm|formal/i }[k].test(t)).map((r) => r[1]);
+  return { text: [s, ...add].join(' '), add };
+}
+function make(sec, start) {
+  const host = $('[data-box]', sec), line = $('.under', sec); let mine = null, better = null, add = [], timer;
+  const marks = (t) => add.flatMap((a) => { const i = t.indexOf(a); if (i < 0) return []; const g = a.indexOf(DATE); return g < 0 ? [{ start: i, end: i + a.length }] : [{ start: i, end: i + g }, { start: i + g, end: i + g + DATE.length, cls: 'gap' }, { start: i + g + DATE.length, end: i + a.length }]; });
+  const box = promptBox(host, { text: start, marks, start: `<button class="ui-btn" type="button" data-improve>${icon('sparkle', 'sm')}Improve</button>`, typed: () => say(), send: (t) => {
+    const g = t.indexOf(DATE); if (g >= 0) { box.focus(); const i = box.input.value.indexOf(DATE); box.input.setSelectionRange(i, i + DATE.length); line.innerHTML = '<p class="is-bad">Fill in the date, or take it out, then send.</p>'; return; }
+    line.innerHTML = '<p>Sent.</p>'; mine = null; add = []; box.write(''); btn.setAttribute('aria-disabled', 'true'); } });
+  const btn = $('[data-improve]', host);
+  const say = () => { const empty = box.text.trim().split(/\s+/).length < 3; empty ? btn.setAttribute('aria-disabled', 'true') : btn.removeAttribute('aria-disabled');
+    if (mine === null) { line.innerHTML = ''; return; }
+    line.innerHTML = box.text === mine ? '<p>Your own words are back.</p><button class="ui-btn ui-btn--sm" type="button" data-again>Use the improved one</button>' : `<p>${box.text.includes(DATE) ? 'Improved. Fill in the marked date.' : 'Improved.'}</p><button class="ui-btn ui-btn--sm" type="button" data-undo>${icon('undo', 'sm')}Undo</button>`; };
+  const run = (fail) => { const t = box.text; if (btn.getAttribute('aria-disabled') || btn.getAttribute('aria-busy')) return; btn.setAttribute('aria-busy', 'true'); box.input.readOnly = true; line.innerHTML = ''; clearTimeout(timer);
+    timer = setTimeout(() => { btn.removeAttribute('aria-busy'); box.input.readOnly = false;
+      if (fail) { line.innerHTML = '<p class="is-bad">It could not be improved just now. Your words are unchanged.</p>'; return; }
+      const r = improve(t); if (!r.add.length) { line.innerHTML = '<p>Nothing to add. It already says who, what and how long.</p>'; return; }
+      put(t, r); }, 900); };
+  const put = (t, r) => { mine = t; better = r.text; add = r.add; box.write(better); say(); };
+  btn.onclick = () => run(ui.state === 'failed');
+  line.onclick = (e) => { if (e.target.closest('[data-undo]')) { better = box.text; box.write(mine); say(); box.focus(); } else if (e.target.closest('[data-again]')) { box.write(better); say(); box.focus(); } };
+  box.input.addEventListener('focus', () => { const i = box.text.indexOf(DATE); if (i >= 0) setTimeout(() => { const p = box.input.selectionStart; if (p >= i && p <= i + DATE.length) box.input.setSelectionRange(i, i + DATE.length); }); });
+  say(); return { box, run, put };
+}
+const a = make($('#a'), ROUGH), b = make($('#b'), '');
+b.put(ROUGH, improve(ROUGH));
+document.addEventListener('ui:state', () => {
+  const one = ui.state !== 'default'; $('#b').hidden = one; $('#room').classList.toggle('is-one', one); $('#a .cap').hidden = one;
+  if (ui.state === 'nothing-to-add') { a.box.write(CLEAR.replace('Already clear: w', 'W')); a.run(); }
+  if (ui.state === 'failed') a.run(true);
+  if (ui.state === 'empty') a.box.write(''), a.box.input.dispatchEvent(new Event('input'));
+});
+</script>
+</body>
+</html>

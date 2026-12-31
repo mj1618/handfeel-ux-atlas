@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI model library</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .page { max-width: 1120px; margin: 0 auto; padding: 32px 32px 48px; display: grid; gap: 24px; } .page > * { min-width: 0; }
+  h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; text-wrap: balance; }
+  .tile { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--r-md); background: var(--surface-2); color: var(--text); } .tile--sm { width: 28px; height: 28px; }
+  @media (max-width: 640px) { .page { padding: 20px 16px 40px; gap: 20px; } h1 { font-size: 22px; line-height: 28px; } }
+  .wrap { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 40px; align-items: start; }
+  .top { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; } .top h1 { flex: 1 1 240px; } .top .ui-control { flex: 0 1 280px; min-width: 0; } #filt { display: none; }
+  .rail { display: grid; gap: 24px; } .rail fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 8px; } .rail legend { padding: 0; margin-bottom: 10px; font-weight: var(--fw-strong); } .rail .ui-choice > span { flex: 1; display: flex; justify-content: space-between; } .rail .ui-btn { justify-self: start; }
+  .bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; margin-bottom: 14px; } .bar p { margin: 0; color: var(--text-muted); } .bar .ui-select { width: 190px; }
+  .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 16px; }
+  .m { position: relative; display: grid; grid-template-rows: auto 1fr auto; gap: 12px; padding: 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); min-width: 0; } .m:has(.nm:hover) { background: var(--wash-1); } .m header { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+  .nm { padding: 0; border: 0; background: none; font: inherit; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); color: inherit; cursor: pointer; text-align: left; } .nm::after { content: ""; position: absolute; inset: 0; border-radius: var(--r-lg); } .m p { margin: 0; color: var(--text-muted); }
+  .score { text-align: right; font-size: var(--fs-20); line-height: 24px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .score small { display: block; font-size: var(--fs-12); line-height: 16px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .m dl, .card dl { margin: 0; display: grid; gap: 4px; font-size: var(--fs-13); } .m dl div, .card dl div { display: flex; justify-content: space-between; gap: 12px; } dt { color: var(--text-muted); } dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+  .card { display: grid; gap: 20px; } .card p, .card h3 { margin: 0; } .card h3 { font-size: var(--fs-14); margin-bottom: 8px; } .card dl { font-size: var(--fs-14); gap: 0; } .card dl div { padding: 8px 0; border-bottom: 1px solid var(--line); } .card ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; } .dl { display: grid; gap: 6px; }
+  @media (max-width: 860px) { .wrap { grid-template-columns: minmax(0, 1fr); } .wrap > .rail { display: none; } #filt { display: inline-flex; } .top .ui-control { flex: 1 1 180px; } .top h1 { flex-basis: 100%; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="page">
+  <header class="top"><h1>Models</h1><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" placeholder="Find a model" aria-label="Find a model" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div><button class="ui-btn ui-btn--lg" id="filt" data-ui-dialog="fd"><i data-ui-icon="filter"></i><span>Filter</span></button></header>
+  <div class="wrap"><form class="rail" id="rail" aria-label="Filters"></form><section><div class="bar"><p id="cnt" role="status"></p><span class="ui-select ui-select--sm"><select id="sort" aria-label="Sort"><option value="score">Best score</option><option value="price">Lowest price</option><option value="speed">Fastest</option><option value="ctx">Reads the most</option></select></span></div><ul class="grid" id="grid" aria-label="Models"></ul>
+    <div class="ui-empty" id="none" hidden><h3>No model fits all of this</h3><p id="why"></p><div class="ui-empty__actions"><button class="ui-btn" id="clr">Clear the filters</button></div></div></section></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="fd" aria-labelledby="fdt"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="fdt">Filter</h2></div><div class="ui-dialog__body" id="fb"></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" data-ui-close id="fshow"></button></div></dialog>
+<dialog class="ui-dialog ui-dialog--drawer" id="card" aria-labelledby="mt"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="mt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="card" id="mb"></div></div><div class="ui-dialog__foot" id="mf"></div></dialog>
+<!-- handfeel:component:end -->
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+/* ---- twelve invented models: the same in the library and in the table.
+   price: dollars per million tokens, in and out. ctx: thousand tokens it can read at once. speed: tokens per second. ---- */
+const MODELS = [
+  { id: 'corvus-large', name: 'Corvus Large', by: 'Corvus', jobs: ['Chat', 'Documents', 'Code'], good: 'Hard questions and long reasoning', price: [3, 15], ctx: 500, speed: 70, score: 91 },
+  { id: 'lumen-pro', name: 'Lumen Pro', by: 'Lumen', jobs: ['Chat', 'Documents', 'Images'], good: 'Reads pictures, tables and long files', price: [2.5, 10], ctx: 1000, speed: 95, score: 89 },
+  { id: 'heron-code', name: 'Heron Code', by: 'Heron', jobs: ['Code'], good: 'Writes and repairs code', price: [1.2, 6], ctx: 256, speed: 120, score: 86 },
+  { id: 'tern-120', name: 'Tern 120B', by: 'Tern', jobs: ['Chat', 'Code'], good: 'Strong all-rounder you can run yourself', price: [0.6, 0.9], ctx: 128, speed: 110, score: 84, open: '68 GB' },
+  { id: 'quill-long', name: 'Quill Long', by: 'Quill', jobs: ['Documents'], good: 'Whole contracts and reports at once', price: [1.5, 6], ctx: 2000, speed: 60, score: 82 },
+  { id: 'pallas', name: 'Pallas Vision', by: 'Pallas', jobs: ['Images', 'Documents'], good: 'Receipts, forms and handwriting', price: [0.8, 2.4], ctx: 64, speed: 85, score: 80 },
+  { id: 'corvus-mini', name: 'Corvus Mini', by: 'Corvus', jobs: ['Chat', 'Documents'], good: 'Everyday chat at a low price', price: [0.25, 1.25], ctx: 200, speed: 190, score: 78 },
+  { id: 'lumen-flash', name: 'Lumen Flash', by: 'Lumen', jobs: ['Chat', 'Images'], good: 'Fast answers and simple sorting', price: [0.1, 0.4], ctx: 1000, speed: 260, score: 74 },
+  { id: 'tern-8', name: 'Tern 8B', by: 'Tern', jobs: ['Chat'], good: 'Small enough for a laptop, works offline', price: [0.05, 0.08], ctx: 128, speed: 340, score: 63, open: '4.7 GB' },
+  { id: 'heron-embed', name: 'Heron Embed', by: 'Heron', jobs: ['Search'], good: 'Finds similar texts for search', price: [0.02, 0], ctx: 8, speed: null, score: null },
+  { id: 'murmur', name: 'Murmur', by: 'Murmur', jobs: ['Speech'], good: 'Turns recordings into text, 40 languages', unit: '$0.36 per hour', price: null, ctx: null, speed: null, score: null, open: '3.1 GB' },
+  { id: 'osprey', name: 'Osprey Image', by: 'Osprey', jobs: ['Make pictures'], good: 'Makes pictures from a description', unit: '$0.04 per picture', price: null, ctx: null, speed: null, score: null }];
+const usd = (n) => `$${n < 1 ? n.toFixed(2) : n % 1 ? n.toFixed(2) : n}`;
+const priceText = (m) => m.unit || (m.price[1] ? `${usd(m.price[0])} in, ${usd(m.price[1])} out` : usd(m.price[0]));
+const pages = (k) => k >= 1000 ? `${(k / 1000 * 1500).toLocaleString('en-AU')} pages` : `${Math.round(k * 1.5)} pages`;
+const JOBS = ['Chat', 'Documents', 'Code', 'Images', 'Speech', 'Search', 'Make pictures'], COST = [['any', 'Any price', () => true], ['low', 'Under $1', (m) => m.price && m.price[1] < 1], ['mid', '$1 to $10', (m) => m.price && m.price[1] >= 1 && m.price[1] <= 10], ['high', 'Over $10', (m) => m.price && m.price[1] > 10]];
+let job, cost, open, have, load, timer, used, cur;
+const ok = (m, skip) => (skip === 'job' || !job || m.jobs.includes(job)) && (skip === 'cost' || COST.find((c) => c[0] === cost)[2](m)) && (skip === 'open' || !open || m.open) && (!$('#q').value.trim() || ui.matches(`${m.name} ${m.by} ${m.good} ${m.jobs.join(' ')}`, $('#q').value));
+function filters() {
+  const n = (f, s) => MODELS.filter((m) => ok(m, s) && f(m)).length, rad = (name, v, l, c, on) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="${name}" value="${v}"${on ? ' checked' : ''}><span><span>${l}</span><span class="ui-num ui-muted">${c}</span></span></label>`;
+  const f = document.activeElement?.closest?.('#rail') ? [document.activeElement.name, document.activeElement.value] : null;
+  $('#rail').innerHTML = `<fieldset><legend>Good for</legend>${rad('job', '', 'Everything', n(() => true, 'job'), !job)}${JOBS.map((j) => rad('job', j, j, n((m) => m.jobs.includes(j), 'job'), job === j)).join('')}</fieldset><fieldset><legend>Price per million tokens out</legend>${COST.map(([v, l, t]) => rad('cost', v, l, n(t, 'cost'), cost === v)).join('')}</fieldset><label class="ui-choice"><input class="ui-check" type="checkbox" name="open" value="1"${open ? ' checked' : ''}><span>Runs on my computer</span></label>`;
+  if (f) $$('#rail input').find((i) => i.name === f[0] && i.value === f[1])?.focus({ preventScroll: true });
+}
+const low = (m) => m.price ? m.price[1] || m.price[0] : 1e9, SORT = { score: (a, b) => (b.score || 0) - (a.score || 0), price: (a, b) => low(a) - low(b), speed: (a, b) => (b.speed || 0) - (a.speed || 0), ctx: (a, b) => (b.ctx || 0) - (a.ctx || 0) };
+function draw() {
+  filters(); const hit = MODELS.filter((m) => ok(m)).sort(SORT[$('#sort').value]), on = !!job + (cost !== 'any') + !!open;
+  $('#cnt').textContent = `${hit.length} ${hit.length === 1 ? 'model' : 'models'}`; $('#filt span').textContent = on ? `Filter (${on})` : 'Filter'; $('#fshow').textContent = `Show ${hit.length} ${hit.length === 1 ? 'model' : 'models'}`;
+  $('#grid').innerHTML = hit.map((m) => `<li class="m"><header><div><button class="nm" type="button" data-id="${m.id}">${ui.mark(m.name, $('#q').value)}</button><p class="ui-small">${m.jobs.join(', ')}</p></div>${m.score ? `<div class="score">${m.score}<small>score</small></div>` : ''}</header><p>${m.good}</p><dl><div><dt>Price</dt><dd>${priceText(m)}</dd></div>${m.ctx ? `<div><dt>Reads at once</dt><dd>${pages(m.ctx)}</dd></div>` : ''}${m.open ? `<div><dt>${have.has(m.id) ? 'On this computer' : 'To download'}</dt><dd>${load && load.id === m.id ? `${Math.round(load.p)}%` : m.open}</dd></div>` : m.speed ? `<div><dt>Speed</dt><dd>${m.speed} tokens a second</dd></div>` : ''}</dl></li>`).join('');
+  $('#none').hidden = !!hit.length; $('#why').textContent = [job && `good for ${job.toLowerCase()}`, cost !== 'any' && COST.find((c) => c[0] === cost)[1].toLowerCase(), open && 'runs on my computer', $('#q').value && `“${$('#q').value}”`].filter(Boolean).join(', ');
+}
+function card(m) {
+  cur = m; $('#mt').textContent = m.name;
+  const weak = m.jobs.includes('Code') ? 'It cannot look at the web by itself' : m.open ? 'Weaker in languages other than English' : m.score ? 'Figures in long tables need a second look' : 'It does one thing only: it does not chat';
+  $('#mb').innerHTML = `<p>${m.good}. Made by ${m.by}.</p><section><h3>Not so good</h3><p>${weak}.</p></section><dl>${m.score ? `<div><dt>Score, from 0 to 100</dt><dd>${m.score}</dd></div>` : ''}<div><dt>Price per million tokens</dt><dd>${priceText(m)}</dd></div>${m.ctx ? `<div><dt>Reads at once</dt><dd>${m.ctx >= 1000 ? `${m.ctx / 1000} million` : `${m.ctx},000`} tokens, about ${pages(m.ctx)}</dd></div>` : ''}${m.speed ? `<div><dt>Speed</dt><dd>${m.speed} tokens a second</dd></div>` : ''}<div><dt>Licence</dt><dd>${m.open ? 'Free to run and to change' : 'Only through its maker'}</dd></div><div><dt>Newest version</dt><dd>${m.id === 'tern-8' ? '3.1, 2 Dec 2026' : '4, 19 Nov 2026'}</dd></div></dl><div class="dl" id="mdl"></div>`; foot();
+}
+function foot() {
+  const m = cur, busy = load && load.id === m.id, got = have.has(m.id);
+  $('#mdl').innerHTML = busy ? `<progress class="ui-progress ui-progress--thick" max="100" value="${load.p}" aria-label="Downloading ${m.name}"></progress><p class="ui-small ui-muted">${(parseFloat(m.open) * load.p / 100).toFixed(1)} of ${m.open}. You can close this.</p>` : got ? `<p class="ui-small ui-muted">On this computer, ${m.open}.</p>` : '';
+  $('#mf').innerHTML = `${m.open ? busy ? '<button class="ui-btn" data-a="stop">Stop the download</button>' : got ? '<button class="ui-btn" data-a="del">Remove from this computer</button>' : `<button class="ui-btn" data-a="get">${icon('download', 'sm')}Download ${m.open}</button>` : ''}${used === m.id ? `<button class="ui-btn ui-btn--done" aria-disabled="true">${icon('check')}In use</button>` : '<button class="ui-btn ui-btn--primary" data-a="use">Use this model</button>'}`;
+}
+function download(id, p = 0) { load = { id, p }; clearInterval(timer); timer = setInterval(() => { if (hf.paused) return; load.p = Math.min(100, load.p + 2); const m = MODELS.find((x) => x.id === load.id), end = load.p >= 100; if (end) { have.add(load.id); load = null; clearInterval(timer); ui.toast(`${m.name} is on this computer`); } if ($('#card').open && cur === m) { if (end) foot(); else { $('#mdl progress').value = load.p; $('#mdl p').textContent = `${(parseFloat(m.open) * load.p / 100).toFixed(1)} of ${m.open}. You can close this.`; } } if (end) draw(); }, 400); }
+document.addEventListener('change', (e) => { const t = e.target; if (t.name === 'job') job = t.value; else if (t.name === 'cost') cost = t.value; else if (t.name === 'open') open = t.checked; else if (t.id !== 'sort') return; draw(); });
+$('#q').oninput = draw; $('#clr').onclick = () => { job = ''; cost = 'any'; open = false; $('#q').value = ''; draw(); $('#q').focus(); }; $('#rail').onsubmit = (e) => e.preventDefault();
+/* on a phone the same filters stand in a sheet */
+$('#fd').addEventListener('ui:open', () => $('#fb').append($('#rail'))); $('#fd').addEventListener('close', () => $('.wrap').prepend($('#rail')));
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; if (b.dataset.id) { card(MODELS.find((m) => m.id === b.dataset.id)); ui.open('card', b); }
+  const a = b.dataset.a; if (!a) return; if (a === 'get') { download(cur.id); draw(); } if (a === 'stop') { clearInterval(timer); load = null; draw(); } if (a === 'del') { const id = cur.id; have.delete(id); draw(); ui.toast(`${cur.name} is removed from this computer`, { action: 'Undo', onAction() { have.add(id); draw(); foot(); } }); } if (a === 'use') { const was = used; used = cur.id; ui.toast(`New chats use ${cur.name}`, { action: 'Undo', onAction() { used = was; foot(); } }); } foot(); ($('#mf .ui-btn--primary') || $('#mf .ui-btn')).focus();
+});
+document.addEventListener('ui:state', () => {
+  const s = ui.state; clearInterval(timer); load = null; if ($('#card').open) ui.close('card'); if ($('#fd').open) ui.close('fd'); have = new Set(['murmur']); used = 'corvus-mini'; job = s === 'filtered' ? 'Documents' : s === 'nothing-fits' ? 'Images' : ''; cost = s === 'filtered' ? 'mid' : 'any'; open = s === 'nothing-fits'; $('#q').value = ''; $('#sort').value = 'score'; draw();
+  if (s === 'model-card') { card(MODELS[1]); ui.open('card'); } if (s === 'downloading') { download('tern-8', 38); card(MODELS.find((m) => m.id === 'tern-8')); ui.open('card'); }
+});
+</script>
+</body>
+</html>

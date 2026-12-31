@@ -239,7 +239,7 @@ Generated from `map/basics.json` and the files. Mapped: we know it exists. Built
 | Category colour mark `category-mark` | element | 36 | built | `text-marks` | 1 of 3 | Ties things of one kind together by a small colour or shape |
 | Changed from default mark `changed-mark` | element | 36 | built | `text-marks` | 2 of 5 | Shows a value is not the default and puts it back |
 | Two fields that make one answer `joined-fields` | component | 36 | built | `field-helpers` | 1 of 3 | Short boxes in a row that are read as one value |
-| Bar above the phone keyboard `keyboard-accessory-bar` | component | 36 | mapped |  | 0 of 3 | Tools or steps that sit on top of the keyboard |
+| Bar above the phone keyboard `keyboard-accessory-bar` | component | 36 | built | `on-screen-keyboards` | 3 of 3 | Tools or steps that sit on top of the keyboard |
 | Mixed value field `mixed-value-field` | component | 36 | built | `side-panels` | 1 of 2 | Shows that the chosen things differ, and changes them all |
 | Region and city picker `region-picker` | component | 36 | reviewed | `selects` | 1 of 7 | Pick region, city and district, each from the one before |
 | Fill in the blanks `sentence-field` | component | 36 | reviewed | `table-filters` `rule-builders` | 3 of 4 | Answer inside a sentence |
@@ -262,7 +262,7 @@ Generated from `map/basics.json` and the files. Mapped: we know it exists. Built
 | Drawing field `drawing-field` | component | 32 | mapped |  | 1 of 2 | Answer with a sketch or marks on a picture |
 | Eyedropper `eyedropper` | element | 32 | reviewed | `colour-pickers` | 0 of 3 | Take a colour from anything on screen |
 | Picture with a full text version `long-image-description` | component | 32 | mapped |  | 0 of 3 | Gives a complex picture in words nearby |
-| On-screen keyboard `onscreen-keyboard` | component | 32 | mapped |  | 0 of 7 | Type by touching drawn keys |
+| On-screen keyboard `onscreen-keyboard` | component | 32 | built | `on-screen-keyboards` | 5 of 7 | Type by touching drawn keys |
 | Opacity slider `opacity-control` | element | 32 | mapped |  | 0 of 1 | Sets how see-through something is |
 | Two logos together `partner-lockup` | element | 32 | mapped |  | 0 of 2 | Shows two bodies that share one service |
 | Vehicle plate or VIN field `plate-field` | component | 32 | mapped |  | 0 of 4 | Type a plate or chassis number and see the vehicle |

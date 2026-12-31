@@ -195,7 +195,7 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Profile visibility setting `profile-visibility` | component | 36 | built | `visibility-settings` | 4 of 5 | Who can find me and see my profile |
 | Settings change history `settings-changes` | component | 36 | built | `setting-changes` | 3 of 3 | Who changed this setting, and put it back |
 | Subscription revenue report `subscription-metrics` | page | 36 | built | `subscription-metrics` | 4 of 5 | New, grown, shrunk and lost income per month |
-| Sync direction and conflict rules `sync-conflict-rules` | component | 36 | mapped |  | 0 of 4 | Which side wins when both changed |
+| Sync direction and conflict rules `sync-conflict-rules` | component | 36 | built | `sync-setup` | 4 of 4 | Which side wins when both changed |
 | System log viewer `system-logs` | page | 36 | reviewed | `log-explorers` | 3 of 3 | Raw lines from the system, with filter |
 | Change phone number `change-phone-number` | flow | 35 | mapped |  | 0 of 3 | Move my account to another number and keep chats, groups and profile |
 | Consent and cookie setup `consent-setup` | page | 35 | mapped |  | 0 of 4 | Texts, purposes and rules of our consent notice |
@@ -221,7 +221,7 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Focus mode setup `focus-mode` | flow | 33 | reviewed | `notification-preferences` | 1 of 5 | Choose who and what may interrupt, and when |
 | Go-live check `go-live-request` | flow | 33 | mapped |  | 0 of 2 | Prove that a new account is ready, then leave trial mode |
 | Maintenance mode `maintenance-mode` | component | 33 | mapped |  | 0 of 5 | Close the product to visitors for a while, with a message |
-| Mail and calendar accounts `online-accounts` | page | 33 | mapped |  | 0 of 2 | Add accounts whose mail, calendar or files show here |
+| Mail and calendar accounts `online-accounts` | page | 33 | built | `sync-setup` | 1 of 2 | Add accounts whose mail, calendar or files show here |
 | Password check-up `password-checkup` | page | 33 | built | `password-vaults` | 1 of 4 | Which passwords are weak, used twice or leaked |
 | Do not sell my data link `privacy-optout` | element | 33 | built | `privacy-choices` | 0 of 3 | A lasting way to refuse the sale of personal data |
 | Record visibility rules `record-rules` | page | 33 | mapped |  | 0 of 5 | Which records a role may see: own, team or all |
@@ -233,9 +233,9 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Trial timeline `trial-timeline` | component | 33 | built | `plan-pickers` | 0 of 2 | What happens on which day of a trial |
 | Wi-Fi settings `wifi-settings` | page | 33 | mapped |  | 0 of 7 | Nearby networks, join one and manage saved ones |
 | Colour filters and contrast `colour-vision-settings` | component | 32 | mapped |  | 0 of 2 | Change colours so they can be told apart |
-| Compliance checklist `compliance-checklist` | screen | 32 | mapped |  | 0 of 0 | Rules with pass, fail and proof |
+| Compliance checklist `compliance-checklist` | screen | 32 | built | `risk-and-compliance` | 3 of 3 | Rules with pass, fail and proof |
 | Custom code settings `custom-code` | page | 32 | mapped |  | 0 of 5 | Add own CSS or scripts to a site or portal |
-| History import choice `data-backfill` | component | 32 | mapped |  | 1 of 3 | How far back a new connection fetches data |
+| History import choice `data-backfill` | component | 32 | built | `sync-setup` | 3 of 3 | How far back a new connection fetches data |
 | Settings for one item `per-item-settings` | component | 32 | reviewed | `settings-pages` | 1 of 3 | Own speed, alerts or view for one show, chat or project |
 | Policy acknowledgement `policy-acknowledgement` | flow | 32 | built | `terms-consent` | 1 of 3 | Staff confirm that they read a rule |
 | Till settings `pos-settings` | page | 32 | mapped |  | 0 of 2 | What a till shows, prints and asks |

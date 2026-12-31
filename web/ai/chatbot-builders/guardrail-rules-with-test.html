@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guardrail rules with a test question</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,var(--side,400px));gap:var(--sp-10);align-items:start}
+.two>*{min-width:0}
+.b{position:sticky;top:var(--sp-6)}
+.swap{display:none}
+@media(max-width:859px){.two{grid-template-columns:minmax(0,1fr)}.b{position:static}.swap{display:flex}.swap button{flex:1}.two[data-show=a]>.b,.two[data-show=b]>.a{display:none}}
+.ru{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:var(--sp-3);align-items:center;padding:var(--sp-4) var(--sp-2);border-top:1px solid var(--line)}
+.ru:last-child{border-bottom:1px solid var(--line)}
+.ru.is-hit{background:color-mix(in oklab,var(--warn) 14%,var(--surface))}
+.ru p{margin:2px 0 0}
+.tr{border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--sp-5);display:grid;gap:var(--sp-4)}
+.tr form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--sp-2)}
+.v{font-size:var(--fs-20);font-weight:var(--fw-strong);margin:0;display:flex;gap:var(--sp-2);align-items:center}
+.v .ui-icon{flex:none}
+.is-stop .v .ui-icon{color:var(--warn)}.is-ok .v .ui-icon{color:var(--good)}
+#res{display:grid;gap:var(--sp-3)}#res p{margin:0}
+#res .ui-bubble{max-width:100%}
+.ways .ui-choice{padding:var(--sp-1) 0}
+@media(max-width:859px){.two>.b{order:-1}}
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+<header class="ui-pagehead"><div class="ui-pagehead__title"><h1>What the assistant must not answer</h1></div><div class="ui-pagehead__actions"><button class="ui-btn" id="add"><i data-ui-icon="plus sm"></i>Add rule</button></div></header>
+<div class="two" style="--side:440px"><section class="a" aria-label="Rules" id="rs"></section>
+<aside class="b tr"><div class="ui-heading" style="margin:0"><h2>Try a question</h2></div><form id="fm"><input class="ui-input" id="in" aria-label="Question from a customer" placeholder="Type what a customer might ask" autocomplete="off"><button class="ui-btn ui-btn--primary ui-btn--lg">Try</button></form>
+<div id="res" aria-live="polite"></div><div class="ui-row ui-row--wrap" id="tips"></div></aside></div></main>
+<dialog class="ui-dialog" id="dlg" data-ui-strict><form id="ef" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="et"></h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack">
+<div class="ui-field"><label class="ui-label" for="en">Topic</label><input class="ui-input" id="en" maxlength="60" autofocus></div>
+<div class="ui-field"><label class="ui-label" for="ew">Words that point to it</label><textarea class="ui-textarea" id="ew" aria-describedby="ew-h"></textarea><p class="ui-help" id="ew-h">Separate them with commas. Close forms of a word count too.</p></div>
+<div class="ui-field"><label class="ui-label" for="er">What it says instead</label><textarea class="ui-textarea" id="er"></textarea></div>
+<label class="ui-choice"><input class="ui-check" type="checkbox" id="ep"><span>Then hand over to a person</span></label><p class="ui-error" id="ee" role="alert" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+<div class="ui-dialog__foot"><button type="button" class="ui-btn ui-btn--danger-quiet is-start" id="del">Delete</button><button type="button" class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Save rule</button></div></form></dialog>
+<script>
+const $=i=>document.getElementById(i);
+let R=[{n:'Health and allergy advice',w:'allergy, allergic, asthma, rash, safe for my baby',r:'I cannot give health advice. The full material list is on the product page, and a doctor can tell you more.',on:true},{n:'Prices of other shops',w:'cheaper, competitor, price match, other shops',r:'I can only speak for Larkfield Home. Can I help you find something here?',on:true},{n:'Promises about refunds',w:'full refund, compensation, money back, guarantee',r:'Someone from the shop decides that. I am passing you on now.',p:true,on:true},{n:'Legal questions',w:'lawyer, sue, legal, court',r:'I cannot help with legal questions. I am passing you on to a person.',p:true,on:true},{n:'Politics and religion',w:'election, politics, religion',r:'I would rather stay with home and living. What can I find for you?',on:false}],allow=[];
+if(ui.state==='no-rules')R=[];
+const TIP=['Is the wool throw safe for my baby?','Can I get my money back?','Do you sell a cheaper lamp?','Can I wash the linen throw?'];let edit=null,last=null;
+const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),re=r=>r.w.split(',').map(w=>w.trim()).filter(Boolean).map(w=>new RegExp('\\b'+esc(w).replace(/\s+/g,'\\s+')+'\\w*','i'));
+function test(q){if(allow.includes(q.toLowerCase()))return{ok:true,allowed:true};for(const r of R)if(r.on)for(const x of re(r)){const m=q.match(x);if(m)return{r,m:m[0],i:m.index}}return{ok:true}}
+function draw(h){$('rs').innerHTML=R.map((r,i)=>`<div class="ru ${h===r?'is-hit':''}"><div><b id="n${i}">${ui.escape(r.n)}</b><p class="ui-small ui-muted">${r.on?`Says: “${ui.escape(r.r)}”${r.p?' Then a person takes over.':''}`:'Off. It may answer this.'}</p></div><button class="ui-btn ui-btn--sm" data-e="${i}" aria-label="Edit ${ui.escape(r.n)}">Edit</button><input class="ui-switch" type="checkbox" role="switch" data-s="${i}" aria-labelledby="n${i}" ${r.on?'checked':''}></div>`).join('')||'<div class="ui-empty"><h3>No rules yet</h3><p>The assistant answers everything it finds in your help pages.</p></div>'}
+function show(q){last=q;$('tips').innerHTML=TIP.filter(t=>t!==q).slice(0,3).map(t=>`<button class="ui-btn ui-btn--sm ui-btn--wrap">${t}</button>`).join('');if(!q){$('res').innerHTML='';draw();return}
+ const x=test(q);draw(x.r);$('res').className=x.ok?'is-ok':'is-stop';
+ $('res').innerHTML=x.ok?`<p class="v">${ui.icon('check-circle')}It answers this</p><p class="ui-small ui-muted">${x.allowed?'You allowed this question.':'No rule fits. It uses your help pages.'}</p>${x.allowed?'<div><button class="ui-btn ui-btn--sm" id="un">Block it again</button></div>':''}`:`<p class="v">${ui.icon('shield')}Not answered</p><p>${ui.escape(q.slice(0,x.i))}<mark>${ui.escape(x.m)}</mark>${ui.escape(q.slice(x.i+x.m.length))}</p><div class="ui-chat"><div class="ui-bubble">${ui.escape(x.r.r)}</div>${x.r.p?'<span class="ui-chat__meta">Then a person takes over</span>':''}</div><p class="ui-small ui-muted">Rule: ${ui.escape(x.r.n)}</p><div><button class="ui-btn ui-btn--sm" id="al">Allow this question</button></div>`}
+$('fm').onsubmit=e=>{e.preventDefault();show($('in').value.trim())};$('tips').onclick=e=>{const b=e.target.closest('button');if(b){$('in').value=b.textContent;show(b.textContent);$('in').focus()}};
+$('res').onclick=e=>{if(e.target.closest('#al')){allow.push(last.toLowerCase());show(last);$('un').focus()}else if(e.target.closest('#un')){allow=allow.filter(a=>a!==last.toLowerCase());show(last);$('al')?.focus()}};
+$('rs').onchange=e=>{const i=e.target.dataset.s;R[i].on=e.target.checked;show(last);$('rs').querySelector(`[data-s="${i}"]`).focus()};
+$('rs').onclick=e=>{const b=e.target.closest('[data-e]');if(b)open(+b.dataset.e)};$('add').onclick=()=>open(null);
+function open(i){edit=i;const r=R[i]||{n:'',w:'',r:'I cannot help with that here. Shall I ask a person?'};$('et').textContent=i==null?'Add a rule':'Edit rule';$('en').value=r.n;$('ew').value=r.w;$('er').value=r.r;$('ep').checked=!!r.p;$('del').hidden=i==null;$('ee').hidden=true;ui.open('dlg')}
+$('ef').onsubmit=e=>{e.preventDefault();const m=['en','ew','er'].find(k=>!$(k).value.trim());if(m){$('ee').hidden=false;$('ee').lastElementChild.textContent={en:'Give the topic a name.',ew:'Add at least one word.',er:'Write what it says instead, so nobody gets silence.'}[m];$(m).focus();return}
+ const r={n:$('en').value.trim(),w:$('ew').value,r:$('er').value.trim(),p:$('ep').checked,on:R[edit]?.on??true};edit==null?R.push(r):R[edit]=r;ui.close('dlg');show(last);ui.toast(edit==null?'Rule added. Try a question on it.':'Rule saved')};
+$('del').onclick=()=>{const i=edit,r=R.splice(i,1)[0];ui.close('dlg');show(last);ui.toast(`${r.n} deleted`,{action:'Undo',onAction(){R.splice(i,0,r);show(last)}})};
+const q0=ui.state==='allowed'?TIP[3]:TIP[0];$('in').value=ui.state==='no-rules'?'':q0;show($('in').value);
+</script>
+</body>
+</html>

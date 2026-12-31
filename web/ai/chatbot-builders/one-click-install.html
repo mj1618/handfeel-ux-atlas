@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One-click install</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.card{width:100%;max-width:600px;margin:0 auto;display:grid;gap:var(--sp-6)}
+.card h1{font-size:var(--fs-24);margin:0}
+.site{display:flex;gap:var(--sp-3);align-items:center;border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--sp-4)}
+.site>.ui-two{flex:1}
+.may{list-style:none;margin:0;padding:0;display:grid;gap:var(--sp-2)}
+.may li{display:flex;gap:var(--sp-2);align-items:flex-start}.may .ui-icon{flex:none;margin-top:2px}
+.yes .ui-icon{color:var(--good)}.no .ui-icon{color:var(--text-muted)}
+.big{display:flex;gap:var(--sp-3);align-items:center}.big .ui-icon{width:32px;height:32px;color:var(--good);flex:none}
+.adr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--sp-2)}
+.card p{margin:0}
+.ui-code pre{white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main class="ui-page"><div class="card" id="m"></div></main>
+<script>
+const $=i=>document.getElementById(i),m=$('m'),P={'larkfield.example':['Shop builder',1],'blog.larkfield.example':['Blog builder',1],'old.larkfield.example':['',0]};
+let host='larkfield.example',step=({'default':'ready','start':'ask','installed':'live','other-site':'code','failed':'failed'})[ui.state]||'ready',pages='shop',timer;if(step==='code')host='old.larkfield.example';
+const siteRow=(s,b)=>`<div class="site">${ui.icon('globe')}<span class="ui-two"><span>${ui.escape(host)}</span><small>${s}</small></span>${b||''}</div>`;
+const change='<button class="ui-btn ui-btn--sm" data-go="ask">Change</button>';
+function draw(f){const k=P[host]?.[0]||'';m.innerHTML={
+ask:`<h1>Where is your site?</h1><form class="ui-field" id="f" novalidate><label class="ui-label" for="a">Web address</label><div class="adr"><input class="ui-input" id="a" value="${ui.escape(host)}" autocomplete="url" aria-describedby="h"><button class="ui-btn ui-btn--primary ui-btn--lg" id="find">Continue</button></div><p class="ui-help" id="h">We look up what your site runs on.</p></form>`,
+ready:`<h1>Add the chat to your site</h1>${siteRow('Runs on '+k,change)}<ul class="may"><li class="yes">${ui.icon('check','sm')}Adds the chat button to your pages</li><li class="no">${ui.icon('x','sm')}Cannot see orders, customers or payments</li><li class="no">${ui.icon('x','sm')}Does not change your design</li></ul><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block ui-btn--wrap" data-go="run">Add to ${ui.escape(host)}</button><p class="ui-small ui-muted">You can remove it with one press.</p><div><button class="ui-btn ui-btn--link" data-go="code">Use code instead</button></div>`,
+run:`<h1>Adding the chat</h1>${siteRow('Runs on '+k)}<progress class="ui-progress" max="100" value="60" aria-label="Adding the chat"></progress><p class="ui-muted">This takes a few seconds.</p>`,
+live:`<div class="big">${ui.icon('check-circle')}<h1 tabindex="-1" id="t">The chat is live</h1></div>${siteRow('Seen on your home page just now','<span class="ui-badge ui-badge--good">Live</span>')}<fieldset class="ui-choices"><legend>Show it on</legend>${[['all','Every page'],['shop','Every page except checkout'],['help','Only the help and contact pages']].map(([v,t])=>`<label class="ui-choice"><input class="ui-radio" type="radio" name="pg" value="${v}" ${pages===v?'checked':''}><span>${t}</span></label>`).join('')}</fieldset><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--danger-quiet" data-go="rm">Remove from site</button></div>`,
+failed:`<h1 tabindex="-1" id="t">The chat was not added</h1>${siteRow('Runs on '+k,change)}<div class="ui-alert ui-alert--bad">${ui.icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">Only the site’s owner can add apps</p><p>You are signed in as staff. Nothing on the site was changed.</p></div></div><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" data-go="ask-owner">Ask the owner</button><button class="ui-btn" data-go="run">Try again</button></div>`,
+code:`<h1 tabindex="-1" id="t">Add this line to your site</h1>${siteRow(k?'Runs on '+k:'We could not tell what it runs on',change)}<div class="ui-code"><div class="ui-code__head">Just before &lt;/body&gt;<button class="ui-btn ui-btn--sm" data-ui-copy="#sn">Copy</button></div><pre id="sn" tabindex="0"><code>&lt;script async src=&quot;https://chat.larkfield.example/widget.js&quot; data-bot=&quot;lf-2046&quot;&gt;&lt;/script&gt;</code></pre></div><form class="ui-field" id="s" novalidate><label class="ui-label" for="e">Or send it to whoever looks after the site</label><div class="adr"><input class="ui-input" id="e" type="email" placeholder="name@company.example" aria-describedby="ee"><button class="ui-btn ui-btn--lg">Send</button></div><p class="ui-error" id="ee" hidden>${ui.icon('alert','sm')}<span>Write an email address, such as name@company.example</span></p></form>`}[step];
+ if(f)(m.querySelector('#a,#t')||m.querySelector('.ui-btn--primary'))?.focus()}
+function go(s){clearTimeout(timer);step=s;draw(true)}
+m.onclick=e=>{const b=e.target.closest('[data-go]');if(!b)return;const g=b.dataset.go;if(g==='run'){go('run');ui.say('Adding the chat');timer=setTimeout(()=>{go('live');ui.settle(m)},1400)}
+ else if(g==='rm'){go('ready');ui.settle(m);ui.toast('Removed. The chat is no longer on your site.',{action:'Undo',onAction(){go('live')}})}
+ else if(g==='ask-owner'){b.className='ui-btn ui-btn--done';b.setAttribute('aria-disabled','true');b.innerHTML=ui.icon('check')+'Owner asked';delete b.dataset.go;ui.say('The owner has been asked')}else go(g)};
+m.onchange=e=>{if(e.target.name==='pg'){pages=e.target.value;ui.toast('Saved. '+e.target.closest('label').textContent.trim()+'.')}};
+m.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='f'){const v=$('a').value.trim().toLowerCase().replace(/^https?:\/\//,'').replace(/\/.*$/,'');if(!/^[\w-]+(\.[\w-]+)+$/.test(v)){$('h').className='ui-error';$('h').textContent='Write the address like larkfield.example';$('a').setAttribute('aria-invalid','true');$('a').focus();return}host=v;$('find').setAttribute('aria-busy','true');timer=setTimeout(()=>go(P[host]?.[1]?'ready':'code'),700)}
+ else{const ok=/^\S+@\S+\.\S+$/.test($('e').value);$('ee').hidden=ok;$('e').setAttribute('aria-invalid',!ok);if(!ok){$('e').focus();return}ui.toast(`Sent to ${$('e').value}`,{kind:'good'});$('e').value=''}});
+draw();
+</script>
+</body>
+</html>

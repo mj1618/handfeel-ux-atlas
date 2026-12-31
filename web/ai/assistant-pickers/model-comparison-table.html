@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare AI models in a table</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .page { max-width: 1120px; margin: 0 auto; padding: 32px 32px 48px; display: grid; gap: 24px; } .page > * { min-width: 0; }
+  h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; text-wrap: balance; }
+  .tile { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--r-md); background: var(--surface-2); color: var(--text); } .tile--sm { width: 28px; height: 28px; }
+  @media (max-width: 640px) { .page { padding: 20px 16px 40px; gap: 20px; } h1 { font-size: 22px; line-height: 28px; } }
+  .use { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 20px; } .use .ui-field { flex: 0 1 230px; min-width: 0; }
+  .ph { display: none; } @container (max-width: 640px) { .ph { display: inline; } } td .best { font-weight: var(--fw-strong); } .side { display: grid; } .side table { width: 100%; border-collapse: collapse; table-layout: fixed; } .side th, .side td { padding: 10px 12px 10px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; } .side thead th { font-size: var(--fs-16); border-color: var(--line-press); } .side tbody th { width: 26%; font-weight: var(--fw-regular); color: var(--text-muted); } .side .best { font-weight: var(--fw-strong); } .side td small { display: block; color: var(--text-muted); }
+  .note { margin: 0; color: var(--text-muted); font-size: var(--fs-13); } #bulk { position: sticky; top: 0; z-index: 3; }
+  @media (max-width: 640px) { .use .ui-field { flex: 1 1 140px; } .side th, .side td { padding-right: 8px; font-size: var(--fs-13); } .side thead th { font-size: var(--fs-14); } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="page">
+  <h1>Which model for the job?</h1>
+  <div class="use"><div class="ui-field"><label class="ui-label" for="job">Job</label><span class="ui-select"><select id="job"><option value="">All jobs</option><option>Chat</option><option>Documents</option><option>Code</option><option>Images</option></select></span></div><div class="ui-field"><label class="ui-label" for="vol">Questions a month</label><input class="ui-input ui-input--num" id="vol" inputmode="numeric" value="20,000" aria-describedby="vh"></div></div>
+  <div><div class="ui-bulk" id="bulk" hidden><b id="bn"></b><span class="ui-bulk__sep"></span><button class="ui-btn ui-btn--sm" id="cmp">Compare side by side</button><button class="ui-btn ui-btn--sm" id="clr">Clear</button></div>
+  <div class="ui-tablewrap"><table class="ui-table ui-table--reflow" data-ui-sort><thead><tr><th class="is-check"><span class="ui-sr">Compare</span></th><th>Model</th><th class="is-num" aria-sort="descending"><button class="ui-sort">Score<i data-ui-icon="arrow-down"></i></button></th><th class="is-num" aria-sort="none"><button class="ui-sort">Your month<i data-ui-icon="arrow-down"></i></button></th><th class="is-num" aria-sort="none"><button class="ui-sort">Speed<i data-ui-icon="arrow-down"></i></button></th><th class="is-num" aria-sort="none"><button class="ui-sort">Reads at once<i data-ui-icon="arrow-down"></i></button></th></tr></thead><tbody id="tb"></tbody></table></div></div>
+  <p class="note" id="vh">Counted with 1,000 tokens in and 300 out for each question. Score: 1,200 test tasks for the chosen job, December 2026.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--lg" id="dlg" aria-labelledby="dt"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dt">Side by side</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body side" id="db"></div></dialog>
+<!-- handfeel:component:end -->
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+/* ---- twelve invented models: the same in the library and in the table.
+   price: dollars per million tokens, in and out. ctx: thousand tokens it can read at once. speed: tokens per second. ---- */
+const MODELS = [
+  { id: 'corvus-large', name: 'Corvus Large', by: 'Corvus', jobs: ['Chat', 'Documents', 'Code'], good: 'Hard questions and long reasoning', price: [3, 15], ctx: 500, speed: 70, score: 91 },
+  { id: 'lumen-pro', name: 'Lumen Pro', by: 'Lumen', jobs: ['Chat', 'Documents', 'Images'], good: 'Reads pictures, tables and long files', price: [2.5, 10], ctx: 1000, speed: 95, score: 89 },
+  { id: 'heron-code', name: 'Heron Code', by: 'Heron', jobs: ['Code'], good: 'Writes and repairs code', price: [1.2, 6], ctx: 256, speed: 120, score: 86 },
+  { id: 'tern-120', name: 'Tern 120B', by: 'Tern', jobs: ['Chat', 'Code'], good: 'Strong all-rounder you can run yourself', price: [0.6, 0.9], ctx: 128, speed: 110, score: 84, open: '68 GB' },
+  { id: 'quill-long', name: 'Quill Long', by: 'Quill', jobs: ['Documents'], good: 'Whole contracts and reports at once', price: [1.5, 6], ctx: 2000, speed: 60, score: 82 },
+  { id: 'pallas', name: 'Pallas Vision', by: 'Pallas', jobs: ['Images', 'Documents'], good: 'Receipts, forms and handwriting', price: [0.8, 2.4], ctx: 64, speed: 85, score: 80 },
+  { id: 'corvus-mini', name: 'Corvus Mini', by: 'Corvus', jobs: ['Chat', 'Documents'], good: 'Everyday chat at a low price', price: [0.25, 1.25], ctx: 200, speed: 190, score: 78 },
+  { id: 'lumen-flash', name: 'Lumen Flash', by: 'Lumen', jobs: ['Chat', 'Images'], good: 'Fast answers and simple sorting', price: [0.1, 0.4], ctx: 1000, speed: 260, score: 74 },
+  { id: 'tern-8', name: 'Tern 8B', by: 'Tern', jobs: ['Chat'], good: 'Small enough for a laptop, works offline', price: [0.05, 0.08], ctx: 128, speed: 340, score: 63, open: '4.7 GB' },
+  { id: 'heron-embed', name: 'Heron Embed', by: 'Heron', jobs: ['Search'], good: 'Finds similar texts for search', price: [0.02, 0], ctx: 8, speed: null, score: null },
+  { id: 'murmur', name: 'Murmur', by: 'Murmur', jobs: ['Speech'], good: 'Turns recordings into text, 40 languages', unit: '$0.36 per hour', price: null, ctx: null, speed: null, score: null, open: '3.1 GB' },
+  { id: 'osprey', name: 'Osprey Image', by: 'Osprey', jobs: ['Make pictures'], good: 'Makes pictures from a description', unit: '$0.04 per picture', price: null, ctx: null, speed: null, score: null }];
+const usd = (n) => `$${n < 1 ? n.toFixed(2) : n % 1 ? n.toFixed(2) : n}`;
+const priceText = (m) => m.unit || (m.price[1] ? `${usd(m.price[0])} in, ${usd(m.price[1])} out` : usd(m.price[0]));
+const pages = (k) => k >= 1000 ? `${(k / 1000 * 1500).toLocaleString('en-AU')} pages` : `${Math.round(k * 1.5)} pages`;
+/* the score depends on the job: what a model is made for counts more */
+const L = MODELS.filter((m) => m.price && m.speed), PLUS = { 'heron-code': { Code: 8 }, 'lumen-pro': { Images: 5, Documents: 3 }, 'quill-long': { Documents: 10 }, pallas: { Images: 9, Documents: 5 }, 'corvus-large': { Code: 2 } };
+let vol = 20000, pick = [], used = '', untested = false;
+const scoreOf = (m) => untested && m.id === 'pallas' ? null : Math.min(97, m.score + (PLUS[m.id]?.[$('#job').value] || 0)), month = (m) => vol * (1000 * m.price[0] + 300 * m.price[1]) / 1e6;
+const cash = (n) => n < 10 ? ui.money(n) : `$${Math.round(n).toLocaleString('en-AU')}`;
+const bestOf = (l) => ({ score: Math.max(...l.map((m) => scoreOf(m) || 0)), month: Math.min(...l.map(month)), speed: Math.max(...l.map((m) => m.speed)), ctx: Math.max(...l.map((m) => m.ctx)) });
+const b = (on, t) => on ? `<b class="best">${t}<span class="ui-sr">, best</span></b>` : t;
+function draw() {
+  const job = $('#job').value, l = L.filter((m) => !job || m.jobs.includes(job)), top = bestOf(l); pick = pick.filter((id) => l.some((m) => m.id === id));
+  const th = $$('thead th[aria-sort]'), on = th.findIndex((x) => x.getAttribute('aria-sort') !== 'none'), up = on >= 0 && th[on].getAttribute('aria-sort') === 'ascending', key = [scoreOf, month, (m) => m.speed, (m) => m.ctx][on < 0 ? 0 : on];
+  l.sort((x, y) => ((key(x) ?? -1) - (key(y) ?? -1)) * (up ? 1 : -1));
+  $('#tb').innerHTML = l.map((m) => { const s = scoreOf(m); return `<tr data-id="${m.id}"><td class="is-check" data-m="check"><input class="ui-check" type="checkbox" aria-label="Compare ${m.name}"${pick.includes(m.id) ? ' checked' : ''}></td><td data-m="title"><span class="ui-two"><span>${m.name}</span><small>${m.good}</small></span></td><td class="is-num" data-m="end" data-value="${s ?? -1}">${s ? b(s === top.score, s) : '<span class="ui-muted">Not tested</span>'}</td><td class="is-num" data-m="meta" data-value="${month(m)}">${b(month(m) === top.month, cash(month(m)))}<span class="ph"> a month</span></td><td class="is-num" data-value="${m.speed}">${b(m.speed === top.speed, `${m.speed} tokens/s`)}</td><td class="is-num" data-value="${m.ctx}">${b(m.ctx === top.ctx, pages(m.ctx))}</td></tr>`; }).join(''); bar();
+}
+function bar() { $('#bulk').hidden = !pick.length; $('#bn').textContent = pick.length === 1 ? '1 model. Tick one or two more' : `${pick.length} models`; $('#cmp').hidden = pick.length < 2; }
+function side() {
+  const l = pick.map((id) => L.find((m) => m.id === id)), t = bestOf(l), row = (n, f) => `<tr><th scope="row">${n}</th>${l.map((m) => `<td>${f(m)}</td>`).join('')}</tr>`;
+  $('#db').innerHTML = `<table><thead><tr><td></td>${l.map((m) => `<th scope="col">${m.name}</th>`).join('')}</tr></thead><tbody>${row('Good for', (m) => m.good)}${row('Score', (m) => scoreOf(m) ? b(scoreOf(m) === t.score, scoreOf(m)) : 'Not tested')}${row('Your month', (m) => `${b(month(m) === t.month, cash(month(m)))}${month(m) > t.month ? `<small>${(month(m) / t.month).toFixed(month(m) / t.month < 10 ? 1 : 0)} times the cheapest</small>` : ''}`)}${row('Speed', (m) => b(m.speed === t.speed, `${m.speed} tokens/s`))}${row('Reads at once', (m) => b(m.ctx === t.ctx, pages(m.ctx)))}${row('Reads pictures', (m) => m.jobs.includes('Images') ? 'Yes' : 'No')}${row('Runs on your computer', (m) => m.open ? `Yes, ${m.open}` : 'No')}<tr><td></td>${l.map((m) => `<td><button class="ui-btn ui-btn--sm" data-use="${m.id}" aria-label="Use ${m.name}">${used === m.id ? 'In use' : 'Use'}</button></td>`).join('')}</tr></tbody></table>`;
+  if (!$('#dlg').open) ui.open('dlg', $('#cmp'));
+}
+document.addEventListener('change', (e) => { const t = e.target, tr = t.closest('tr[data-id]'); if (t.id === 'job') return draw(); if (!tr) return; const id = tr.dataset.id; if (t.checked && pick.length === 3) { t.checked = false; ui.toast('Three at once is the limit. Untick one first', { kind: 'warn' }); return; } pick = t.checked ? [...pick, id] : pick.filter((x) => x !== id); bar(); });
+$('#vol').oninput = (e) => { const n = +e.target.value.replace(/\D/g, ''); if (n) { vol = n; draw(); } }; $('#vol').onchange = (e) => ui.write(e.target, vol.toLocaleString('en-AU'));
+$('#cmp').onclick = side; $('#clr').onclick = () => { pick = []; draw(); $('#tb input').focus(); };
+$('#db').onclick = (e) => { const x = e.target.closest('[data-use]'); if (!x) return; const was = used; used = x.dataset.use; side(); $(`[data-use="${used}"]`).focus(); ui.toast(`New chats use ${L.find((m) => m.id === used).name}`, { action: 'Undo', onAction() { used = was; if ($('#dlg').open) side(); } }); };
+document.addEventListener('ui:state', () => { const s = ui.state; if ($('#dlg').open) ui.close('dlg'); untested = s === 'not-tested'; used = 'corvus-mini'; vol = 20000; $('#vol').value = '20,000'; $('#job').value = { 'for-code': 'Code', 'not-tested': 'Images' }[s] || ''; pick = s === 'ticked' || s === 'side-by-side' ? ['corvus-large', 'lumen-pro', 'corvus-mini'] : []; draw(); if (s === 'side-by-side') side(); });
+</script>
+</body>
+</html>

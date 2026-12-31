@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Machine hours: one machine, a week of hours</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* shared by the options of this type */
+body { background: var(--surface); }
+.pg { gap: var(--sp-5); overflow-wrap: anywhere; }
+.pg p, .ui-dialog p { margin: 0; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--sp-3) var(--sp-4); }
+.head > div:first-child { flex: 1 1 200px; min-width: 0; display: grid; gap: 4px; }
+.head h1 { margin: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; text-wrap: balance; }
+.head p { color: var(--text-muted); }
+.name { border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-strong); text-align: left; padding: 0; margin: 0; cursor: pointer; border-radius: 3px; min-width: 0; min-height: 24px; }
+.name:hover { text-decoration: underline; text-underline-offset: 3px; }
+.num { font-variant-numeric: tabular-nums; }
+.is-bad { color: var(--bad); } .is-good { color: var(--good); }
+.ui-dialog__body { display: grid; gap: var(--sp-5); align-content: start; }
+.ui-dialog .ui-dl { margin: 0; }
+h2.h, h3.h { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+@media (max-width: 640px) { .head h1 { font-size: 22px; line-height: 28px; } .pg { gap: var(--sp-4); } }
+.mid { max-width: 1000px; margin-inline: auto; width: 100%; }
+.ui-segment { overflow-wrap: normal; } .ui-segment button { white-space: nowrap; } .ui-dialog__body { padding-top: 6px; }
+.days { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; margin-inline: -4px; padding: 4px; } .days button { flex: 1 0 60px; max-width: 110px; border: 1px solid transparent; border-radius: var(--r-md); background: none; color: inherit; font: inherit; padding: 6px 4px; min-height: 48px; cursor: pointer; display: grid; justify-items: center; }
+.days button:hover { background: var(--wash-1); } .days button[aria-pressed=true] { background: var(--wash-accent); border-color: var(--accent); } .days b { font-variant-numeric: tabular-nums; } .days small { font-size: var(--fs-13); color: var(--text-muted); }
+.tools { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-5); align-items: end; }
+.lab { display: grid; gap: 6px; } .lab > span:first-child { font-size: var(--fs-13); color: var(--text-muted); }
+/* this option */
+.grid { display: grid; gap: 4px; user-select: none; } .row { display: contents; }
+.hr { font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; text-align: right; padding-right: 8px; white-space: nowrap; }
+.colh { text-align: center; padding: 0 2px 6px; display: grid; min-width: 0; } .colh small { color: var(--text-muted); font-size: var(--fs-13); }
+.slot { min-height: 38px; border-radius: var(--r-sm); border: 1px solid var(--line-press); background: var(--surface); color: inherit; font: inherit; font-size: var(--fs-13); font-variant-numeric: tabular-nums; min-width: 0; padding: 0 4px; display: grid; place-items: center; cursor: pointer; touch-action: manipulation; }
+.slot:hover { border-color: var(--accent); background: var(--wash-accent); }
+.slot.no { background: var(--surface-2); border-color: transparent; color: var(--text-muted); cursor: default; } .slot.no span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+.slot.mine { background: var(--wash-accent); border-color: var(--accent); font-weight: var(--fw-strong); }
+.slot.sel { background: var(--primary); border-color: var(--primary); color: var(--on-primary); font-weight: var(--fw-strong); }
+.slot.down { margin-bottom: -5px; border-bottom-color: transparent; border-bottom-left-radius: 0; border-bottom-right-radius: 0; } .slot.upj { border-top-color: transparent; border-top-left-radius: 0; border-top-right-radius: 0; } .slot.sel.down { border-bottom-color: var(--primary); } .slot.sel.upj { border-top-color: var(--primary); }
+.pick { position: sticky; bottom: 0; background: var(--surface); border-top: 1px solid var(--line-press); padding: 14px 0; display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-5); align-items: center; z-index: 5; } .pick > p { flex: 1 1 220px; } .pick b.big { font-size: var(--fs-16); display: block; } .pick[hidden] { display: none; }
+@media (max-width: 640px) { .slot { min-height: 44px; } .hr { padding-right: 4px; } .pick { gap: var(--sp-3); padding-bottom: 16px; } .pick .ui-btn--primary { flex: 1; min-height: 44px; } }
+.lim { display: flex; gap: var(--sp-3); align-items: center; } .lim i { display: flex; gap: 3px; } .lim i > span { width: 18px; height: 8px; border-radius: 2px; background: var(--line-press); } .lim i > .u { background: var(--accent); }
+.slot { min-height: 34px; }
+.phone { display: none; }
+@media (max-width: 760px) { .phone { display: block; } .wk { display: none; } .slot { min-height: 44px; } .grid > .row:first-child { display: none; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide pg">
+  <header class="head"><div><h1 id="t"></h1><p class="lim" id="lim"></p></div><div class="ui-row"><span class="ui-select"><select id="mach" aria-label="Machine"><option value="laser">Laser cutter</option><option value="print">3D printer</option><option value="vinyl">Vinyl cutter</option></select></span></div></header>
+  <div class="ui-row wk" id="wk"><button class="ui-btn ui-btn--icon" id="prev" aria-label="Week before"><i data-ui-icon="chevron-left"></i></button><button class="ui-btn ui-btn--icon" id="next" aria-label="Next week"><i data-ui-icon="chevron-right"></i></button><b id="wl"></b></div>
+  <div class="phone"><div class="days" id="days" role="group" aria-label="Day"></div></div>
+  <div class="grid" id="grid" role="grid" aria-label="Hours of the machine"></div>
+  <div class="pick" id="pick" data-ui-foot hidden></div>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const h = ui.escape, icon = ui.icon, state = ui.state, D = s => ui.date.fromIso(s), TODAY = ui.date.iso(ui.date.today());
+// draw again and keep the focus on the same control
+function keep(draw) { const k = document.activeElement?.dataset?.k; draw(); if (k) $(`[data-k="${CSS.escape(k)}"]`)?.focus({ preventScroll: true }); }
+const add = (s, n) => ui.date.iso(ui.date.addDays(D(s), n)), day = s => `${D(s).getDate()} ${ui.date.MONTHS[D(s).getMonth()].slice(0, 3)}`;
+const gap = (a, b) => Math.round((D(b) - D(a)) / 864e5), n1 = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const DAYS = ui.date.DAYS.map(d => d.slice(0, 3)), dow = s => DAYS[(D(s).getDay() + (/^Mon/.test(DAYS[0]) ? 6 : 0)) % 7], long = s => s === TODAY ? 'today' : `${dow(s)} ${day(s)}`;
+const NOW = 13 + 20 / 60, t12 = (x, end = true) => { const H = Math.floor(x), m = Math.round((x - H) * 60); return `${H % 12 || 12}${m ? ':' + String(m).padStart(2, '0') : ''}${end ? H % 24 < 12 ? ' am' : ' pm' : ''}`; };
+const span = (a, b) => `${t12(a, (a < 12) !== (b < 12))} to ${t12(b)}`, cap = s => s[0].toUpperCase() + s.slice(1), $$$ = n => ui.money(n).replace(/\.00$/, '');
+const busy = (a, b, c) => { let x = (a * 73 + b * 151 + c * 283 + 17) * 2654435761 >>> 0; x ^= x >>> 15; return (x * 2246822519 >>> 0) % 100; };
+const dayStrip = (el, n, on) => { el.innerHTML = Array.from({ length: n }, (_, i) => add(TODAY, i)).map(d => `<button data-day="${d}" data-k="d${d}" aria-pressed="${d === on}"><small>${d === TODAY ? 'Today' : dow(d)}</small><b>${day(d)}</b></button>`).join(''); };
+
+// columns (courts or days) by hours. status(col, hr) gives { k: free | no | mine, t, tip }. Press, press further down, or drag.
+function slotGrid({ el, cols, hours, status, max, label, onpick }) {
+  let sel = null, drag = null, at = null;
+  const ok = (c, a, b) => { for (let x = a; x < b; x++) if (status(c, x).k !== 'free') return false; return true; };
+  const inSel = (c, x) => sel && sel.c === c && x >= sel.a && x < sel.b;
+  function draw() {
+    const C = cols(), H = hours(), f = document.activeElement?.closest?.('.slot') && el.contains(document.activeElement), firstFree = C.flatMap(c => H.map(x => [c.k, x])).find(([c, x]) => status(c, x).k !== 'no');
+    if (!at || !C.some(c => c.k === at[0]) || !H.includes(at[1]) || status(...at).k === 'no') at = sel ? [sel.c, sel.a] : firstFree || null;
+    el.style.gridTemplateColumns = `max-content repeat(${C.length}, minmax(0, 1fr))`;
+    el.innerHTML = `<div class="row" role="row"><span role="columnheader"><span class="ui-sr">Time</span></span>${C.map(c => `<div class="colh" role="columnheader"><b>${c.n}</b>${c.s ? `<small>${c.s}</small>` : ''}</div>`).join('')}</div>` + H.map(x => `<div class="row" role="row"><span class="hr" role="rowheader">${t12(x)}</span>${C.map(c => {
+      const s = status(c.k, x), on = inSel(c.k, x), p = status(c.k, x - 1), n = status(c.k, x + 1), same = o => o.k === s.k && s.k !== 'free' && o.t === s.t, dn = on ? inSel(c.k, x + 1) : same(n) && H.includes(x + 1), up = on ? inSel(c.k, x - 1) : same(p) && H.includes(x - 1);
+      const cl = `slot ${on ? 'sel' : s.k === 'free' ? '' : s.k} ${dn ? 'down' : ''} ${up ? 'upj' : ''}`, txt = on ? up ? '' : `<span>${span(sel.a, sel.b)}</span>` : up && s.k !== 'free' ? '' : `<span>${s.t || ''}</span>`;
+      return s.k === 'no' ? `<div class="${cl}" role="gridcell" aria-label="${label(c, x)}: ${h(s.t || 'taken')}">${txt}</div>` : `<div role="gridcell" style="display:grid;min-width:0"><button class="${cl}" data-c="${c.k}" data-x="${x}" tabindex="${at && at[0] === c.k && at[1] === x ? 0 : -1}" aria-pressed="${on}" aria-label="${label(c, x)}${s.k === 'mine' ? ', yours' : ''}${s.tip ? ', ' + s.tip : ''}">${txt}</button></div>`; }).join('')}</div>`).join('');
+    if (f && at) $(`.slot[data-c="${at[0]}"][data-x="${at[1]}"]`, el)?.focus({ preventScroll: true });
+  }
+  const set = s => { sel = s; draw(); onpick(sel); };
+  const upto = (c, a, x) => { let b = a + 1; while (b <= x && b - a < max(c, a) && ok(c, b, b + 1)) b++; return { c, a, b }; };
+  const hit = e => { const b = e.target.closest?.('.slot[data-c]'); return b && [b.dataset.c, +b.dataset.x, b]; };
+  const press = (c, x) => { at = [c, x]; const s = status(c, x); if (s.k === 'mine') return set({ mine: true, c, x }); if (max(c, x) < 1) return onpick({ none: true });
+    if (sel && !sel.mine && sel.c === c) { if (x === sel.a) return set(null); if (x > sel.a && ok(c, sel.a, x + 1)) { const n = upto(c, sel.a, x); return set(n); } } set({ c, a: x, b: x + 1 }); };
+  el.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button) return; const p = hit(e); if (p && status(p[0], p[1]).k === 'free') drag = { c: p[0], a: p[1], moved: false }; });
+  addEventListener('pointermove', e => { if (!drag) return; const p = hit({ target: document.elementFromPoint(e.clientX, e.clientY) || document.body }); if (!p || p[0] !== drag.c || (p[1] === drag.a && !drag.moved)) return; if (max(drag.c, drag.a) < 1) return; drag.moved = true; const n = upto(drag.c, drag.a, Math.max(p[1], drag.a)); if (!sel || sel.a !== n.a || sel.b !== n.b || sel.c !== n.c) set(n); });
+  addEventListener('pointerup', () => { const d = drag; drag = null; if (d?.moved) { el.dataset.skip = 1; setTimeout(() => delete el.dataset.skip, 0); } });
+  el.addEventListener('click', e => { if (el.dataset.skip) return; const p = hit(e); if (p) press(p[0], p[1]); });
+  el.addEventListener('keydown', e => { const p = hit(e); if (!p) return; const C = cols().map(c => c.k), H = hours(); let [c, x] = p, i = C.indexOf(c), j = H.indexOf(x); if (e.key === 'Escape' && sel) { e.preventDefault(); return set(null); }
+    const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!d) return; e.preventDefault();
+    if (e.shiftKey && d[1] && sel && !sel.mine && sel.c === c) { const n = upto(c, sel.a, Math.max(sel.a, sel.b - 1 + d[1])); at = [c, n.b - 1]; return set(n); }
+    do { i += d[0]; j += d[1]; } while (C[i] && H[j] !== undefined && status(C[i], H[j]).k === 'no'); if (C[i] && H[j] !== undefined) { at = [C[i], H[j]]; $$('.slot[data-c]', el).forEach(b => { b.tabIndex = b.dataset.c === at[0] && +b.dataset.x === at[1] ? 0 : -1; if (!b.tabIndex) b.focus(); }); } });
+  return { draw, set, ok, get sel() { return sel; }, focus() { $('.slot[tabindex="0"]', el)?.focus(); } };
+}
+const NAMES = { laser: 'Laser cutter', print: '3D printer', vinyl: 'Vinyl cutter' }, MAX = 4, WHO = ['Jonah W.', 'Ailsa M.', 'Malik O.', 'Rosa L.', 'Design class'];
+let mach = 'laser', week = 0, one = TODAY, done = null; const small = matchMedia('(max-width: 760px)');
+const mine = [{ m: 'laser', d: add(TODAY, 1), a: 10, b: state === 'limit-reached' ? 14 : 11 }];
+const wk = d => Math.floor(gap(TODAY, d) / 7), used = w => mine.filter(m => m.m === mach && wk(m.d) === w).reduce((a, m) => a + m.b - m.a, 0), left = d => MAX - used(wk(d));
+const status = (d, x) => { if (x < 8 || x > 19) return { k: 'none' }; const i = gap(TODAY, d); if (d === '2027-01-01') return { k: 'no', t: 'Closed' }; if (i === 0 && x < NOW) return { k: 'no', t: '' };
+  if (mine.some(m => m.m === mach && m.d === d && x >= m.a && x < m.b)) return { k: 'mine', t: 'You' }; if (mach === 'laser' && i === 3 && x < 12) return { k: 'no', t: 'Service' };
+  const v = busy(i + 2, mach.length, Math.floor(x / 2)); return v < 34 && !(i === 2 && x >= 13 && x < 17) ? { k: 'no', t: WHO[v % 5] } : { k: 'free', t: '' }; };
+const cols = () => (small.matches ? [one] : Array.from({ length: 7 }, (_, i) => add(TODAY, week * 7 + i))).map(d => ({ k: d, n: d === TODAY ? 'Today' : dow(d), s: day(d) }));
+const G = slotGrid({ el: $('#grid'), cols, hours: () => Array.from({ length: 12 }, (_, i) => i + 8), status, max: d => left(d), label: (c, x) => `${c.n} ${c.s}, ${span(x, x + 1)}`, onpick: bar });
+const words = m => `${cap(long(m.d))}, ${span(m.a, m.b)}`;
+function head() { const w = small.matches ? wk(one) : week, l = MAX - used(w); $('#t').textContent = `Book the ${NAMES[mach].replace('L', 'l').replace('V', 'v')}`; $('#lim').innerHTML = `<i aria-hidden="true">${Array.from({ length: MAX }, (_, i) => `<span class="${i < MAX - l ? 'u' : ''}"></span>`).join('')}</i><span>${l ? `${n1(l, 'hour')} left for you ${w ? 'that' : 'this'} week` : `You have used your ${MAX} hours for ${w ? 'that' : 'this'} week`}</span>`; $('#wl').textContent = `${day(add(TODAY, week * 7))} to ${day(add(TODAY, week * 7 + 6))}`; $('#prev').disabled = !week; $('#next').disabled = week > 2; dayStrip($('#days'), 14, one); }
+function bar(s) { const p = $('#pick'); if (s) done = null;
+  if (s?.none) { ui.toast(`You have used your ${MAX} hours for this week. Give some back, or choose the next week.`, { kind: 'warn', replace: true }); return; }
+  const m = s?.mine ? mine.find(m => m.m === mach && m.d === s.c && s.x >= m.a && s.x < m.b) : done;
+  if (m) { p.hidden = false; p.m = m; p.innerHTML = `<p role="status"><b class="big">${words(m)}${s ? '' : ' is yours'}</b><span class="ui-muted">Start within 15 minutes, or the hours go to somebody else.</span></p><button class="ui-btn" data-do="back">Give it back</button>`; return; }
+  p.hidden = !s; if (s) p.innerHTML = `<p><b class="big">${words({ d: s.c, a: s.a, b: s.b })}</b><span>${n1(s.b - s.a, 'hour')}${s.b - s.a === left(s.c) ? ', the last you have this week' : `, ${left(s.c) - s.b + s.a} left after that`}</span></p><button class="ui-btn ui-btn--lg" data-do="more" ${left(s.c) > s.b - s.a && G.ok(s.c, s.b, s.b + 1) ? '' : 'disabled'}>One hour more</button><button class="ui-btn ui-btn--primary ui-btn--lg" data-do="book">Book ${n1(s.b - s.a, 'hour')}</button>`; }
+$('#pick').addEventListener('click', e => { const a = e.target.closest('[data-do]')?.dataset.do, s = G.sel; if (a === 'more') { G.set({ ...s, b: s.b + 1 }); ($('#pick [data-do=more]:not(:disabled)') || $('#pick [data-do=book]')).focus(); }
+  if (a === 'book') { const m = { m: mach, d: s.c, a: s.a, b: s.b }; mine.push(m); G.set(null); done = m; bar(null); head(); $('#pick button').focus(); ui.settle($('#pick')); }
+  if (a === 'back') { const m = $('#pick').m; mine.splice(mine.indexOf(m), 1); done = null; G.set(null); head(); G.focus(); ui.toast(`${n1(m.b - m.a, 'hour')} given back`, { action: 'Undo', onAction() { mine.push(m); G.draw(); head(); } }); } });
+const draw = () => { done = null; head(); G.set(null); };
+$('#prev').onclick = () => { week--; draw(); }; $('#next').onclick = () => { week++; draw(); }; $('#mach').onchange = e => { mach = e.target.value; draw(); };
+$('#days').onclick = e => { const b = e.target.closest('[data-day]'); if (b) { one = b.dataset.day; keep(draw); $(`[data-k="d${one}"]`).scrollIntoView({ inline: 'center', block: 'nearest' }); } }; small.addEventListener('change', draw);
+if (state !== 'default') one = add(TODAY, state === 'hours-chosen' ? 2 : 1); draw(); if (state === 'hours-chosen') G.set({ c: add(TODAY, 2), a: 13, b: 15 }); if (state === 'my-booking') G.set({ mine: true, c: add(TODAY, 1), x: 10 });
+</script>
+</body>
+</html>

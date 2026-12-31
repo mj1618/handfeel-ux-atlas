@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paths before the sale</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-4) var(--sp-8); }
+  .top > div:first-child { flex: 1 1 340px; min-width: 0; }
+  .top h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; text-wrap: balance; }
+  .top p { margin: var(--sp-1) 0 0; color: var(--text-muted); }
+  .ctl { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+  .ctl label { display: inline-flex; align-items: center; gap: var(--sp-2); color: var(--text-muted); white-space: nowrap; }
+  .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  @media (max-width: 640px) { .top h1 { font-size: 22px; line-height: 28px; } .ctl { width: 100%; } }
+
+  .list { margin: 0; padding: 0; list-style: none; } .list > li { border-top: 1px solid var(--line); } .list > li:last-child { border-bottom: 1px solid var(--line); }
+  .h, .p { display: grid; grid-template-columns: minmax(0, 1fr) 80px 96px 96px 16px; gap: var(--sp-4); align-items: center; } .h { padding: 0 var(--sp-2) var(--sp-2); font-size: var(--fs-13); color: var(--text-muted); } .h span:not(:first-child), .p .num { text-align: right; }
+  .p { width: 100%; padding: var(--sp-3) var(--sp-2); border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; outline-offset: -2px; } .p:hover { background: var(--wash-1); } .p > .ui-icon { color: var(--text-muted); transition: transform var(--dur-1); } .p[aria-expanded=true] > .ui-icon { transform: rotate(90deg); } .p .num b { font-weight: var(--fw-strong); font-size: var(--fs-16); }
+  .way { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 170px)); gap: 6px 22px; } .t { position: relative; min-width: 0; padding: 6px 10px 8px; border-radius: var(--r-md); background: linear-gradient(90deg, color-mix(in oklab, var(--accent) 24%, var(--surface)) var(--c), var(--surface-2) var(--c)); line-height: 19px; } .t + .t::before { content: ""; position: absolute; left: -16px; top: 50%; width: 7px; height: 7px; border: solid var(--text-muted); border-width: 1.5px 1.5px 0 0; transform: translateY(-50%) rotate(45deg); } .t span { display: block; } .t b { font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .in { padding: 0 var(--sp-2) var(--sp-5); } .in ul { margin: 0; padding: 0; list-style: none; max-width: 760px; } .in li { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 2px var(--sp-4); padding: 8px 0; } .in li span:last-child { color: var(--text-muted); } .in p { margin: 0 0 var(--sp-1); color: var(--text-muted); }
+  @media (max-width: 760px) { .h { display: none; } .p { grid-template-columns: auto auto 1fr; gap: var(--sp-2) var(--sp-3); padding-inline: 0; } .p .way { grid-column: 1 / -1; gap: 6px 20px; } .p > .ui-icon { display: none; } .p .num { text-align: left; } .p .num::after { content: " " attr(data-u); color: var(--text-muted); font-size: var(--fs-13); } .t { padding-inline: 8px; font-size: var(--fs-13); } .in { padding-inline: 0; } .in li { grid-template-columns: 1fr; } .ctl label { justify-content: space-between; width: 100%; } .ctl .ui-select { width: 220px; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+
+<header class="top" data-ui-when="default one-order long-paths">
+  <div><h1 id="ans"></h1><p id="scope"></p></div>
+  <div class="ctl"><label>Credit by <span class="ui-select"><select id="a"><option value="last" selected>Last click</option><option value="first">First click</option><option value="even">Equal share</option><option value="ends">First and last most</option></select></span></label><label>Channels <span class="ui-select"><select id="len"><option value="1">1 or more</option><option value="2" selected>2 or more</option><option value="3">3 or more</option></select></span></label></div>
+</header>
+<section data-ui-when="default one-order long-paths" aria-label="Paths before the sale"><div class="h" aria-hidden="true"><span id="rule"></span><span>Orders</span><span>Sales</span><span>Days it took</span><span></span></div><ol class="list" id="list"></ol><p style="margin:16px 0 0"><button class="ui-btn" type="button" id="more"></button></p></section>
+<div class="ui-empty" data-ui-when="empty" hidden><i data-ui-art="search"></i><h3>No visits counted yet</h3><p>The list appears about an hour after the first visit. The counter was added today at 9:12 am.</p><div class="ui-empty__actions"><button class="ui-btn" type="button" onclick="ui.toast('Counter is working. Last check just now.')">Check the counter</button></div></div>
+<div class="ui-alert ui-alert--bad" data-ui-when="error" hidden><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">The figures did not load</p><p>Nothing is lost. The visits are still being counted.</p></div><button class="ui-btn ui-btn--sm" type="button" onclick="ui.setState('default')">Try again</button></div>
+
+</main>
+<script>
+// First orders of new customers, by the channels they came through, first to last
+const CHANNEL = { S: 'Social ads', A: 'Search ads', G: 'Unpaid search', E: 'Email', P: 'Partner sites', D: 'Direct visits' };
+const SPENT = { S: 6400, A: 5200, G: 0, E: 240, P: 1150, D: 0 };
+const PATHS = `SG 118 96 6|S 64 82 0|A 141 104 0|G 126 99 0|SE 92 91 9|SA 84 108 5|GE 71 112 11|SGE 63 118 14|D 88 94 0|PA 47 101 4|PG 38 97 8|E 102 76 0|SED 41 121 16|GA 52 109 3|SSA 36 115 12|AE 44 98 7|PSE 19 126 18|AD 33 90 2`
+  .split('|').map(r => { const [keys, n, each, days] = r.split(' '); return { keys: [...keys], n: +n, value: n * each, days: +days }; });
+const RULES = { last: 'Last click', first: 'First click', even: 'Equal share', ends: 'First and last most' };
+const RULE_SAYS = { last: 'All credit goes to the last channel before the order.', first: 'All credit goes to the channel that brought them first.', even: 'Every channel on the way gets the same share.', ends: 'First and last get 40% each, those between share 20%.' };
+// The share of one sale for each step of a path
+const shares = (len, rule) => Array.from({ length: len }, (_, i) => len === 1 ? 1 : rule === 'last' ? +(i === len - 1) : rule === 'first' ? +(i === 0) : rule === 'even' ? 1 / len : len === 2 ? .5 : i === 0 || i === len - 1 ? .4 : .2 / (len - 2));
+const credit = rule => { const c = { S: 0, A: 0, G: 0, E: 0, P: 0, D: 0 }; for (const p of PATHS) shares(p.keys.length, rule).forEach((s, i) => c[p.keys[i]] += s * p.value); return c; };
+const fmt = n => Math.round(n).toLocaleString('en-AU');
+const cash = n => (n < 0 ? '\u2212' : '') + '$' + fmt(Math.abs(n));
+const pct = (n, of) => Math.round(of ? n / of * 100 : 0) + '%';
+const $ = id => document.getElementById(id);
+
+const S = { a: 'last', len: 2, shown: 7, open: '' }, orders = PATHS.reduce((a, p) => a + p.n, 0);
+const WHO = ['Margaux Oyelaran', 'Bellbird Primary School', 'Tomasz Wieczorek', 'Priya Raghunathan', 'Hannah Lindqvist', 'Owen Castellanos', 'Ailsa McKinnon'];
+const DID = { S: 'pressed the winter lamps ad', A: 'searched \u201creading lamp\u201d, pressed the ad', G: 'found the lamps page by search', E: 'opened the December email', P: 'came from a home blog', D: 'typed the address' };
+function examples(p, i) {
+  const today = ui.date.today();
+  return '<div class="in"><p>Three of these ' + p.n + ' orders</p><ul>' + [0, 1, 2].map(x => { const last = ui.date.addDays(today, -(2 + x * 5 + i % 3)), gap = Math.max(p.keys.length - 1, p.days + (x - 1) * 2), day = j => p.keys.length === 1 ? last : ui.date.addDays(last, -Math.round(gap * (1 - j / (p.keys.length - 1)))); return '<li><span><b>' + WHO[(i * 3 + x) % 7] + '</b> <span class="num">#' + (4182 - i * 17 - x * 41) + '</span></span><span>' + p.keys.map((k, j) => '<span class="num">' + day(j).getDate() + ' ' + ui.date.MONTHS[day(j).getMonth()].slice(0, 3) + '</span> ' + DID[k]).join(', ') + ', ordered</span></li>'; }).join('') + '</ul></div>';
+}
+function draw() {
+  const rows = PATHS.filter(p => p.keys.length >= S.len).sort((a, b) => b.n - a.n), many = PATHS.filter(p => p.keys.length > 1).reduce((a, p) => a + p.n, 0), held = document.activeElement?.dataset?.p;
+  $('ans').textContent = S.len === 3 ? pct(rows.reduce((a, p) => a + p.n, 0), orders) + ' of first orders took three channels or more' : pct(many, orders) + ' of first orders took more than one channel';
+  $('scope').textContent = fmt(rows.reduce((a, p) => a + p.n, 0)) + ' of ' + fmt(orders) + ' orders shown, 1 to 27 December. ' + RULE_SAYS[S.a];
+  $('rule').textContent = 'Channels in order, with their credit';
+  $('list').innerHTML = rows.slice(0, S.shown).map((p, i) => { const id = p.keys.join(''), open = S.open === id; return '<li><button class="p" type="button" data-p="' + id + '" aria-expanded="' + open + '"><span class="way" style="--n:' + p.keys.length + '">' + shares(p.keys.length, S.a).map((s, j) => '<span class="t" style="--c:' + s * 100 + '%"><span>' + CHANNEL[p.keys[j]] + '</span><b>' + cash(s * p.value) + '</b></span>').join('') + '</span><span class="num" data-u="orders"><b>' + p.n + '</b></span><span class="num" data-u="sales">' + cash(p.value) + '</span><span class="num" data-u="days">' + (p.days || 'Same day').toString().replace('Same day', '0') + '</span>' + ui.icon('chevron-right', 'sm') + '</button>' + (open ? examples(p, i) : '') + '</li>'; }).join('');
+  if (held) $('list').querySelector('[data-p="' + held + '"]')?.focus({ preventScroll: true });
+  $('more').hidden = rows.length <= S.shown; $('more').textContent = 'Show ' + (rows.length - S.shown) + ' more';
+}
+$('list').addEventListener('click', e => { const b = e.target.closest('.p'); if (b) { S.open = S.open === b.dataset.p ? '' : b.dataset.p; draw(); } });
+$('a').onchange = e => { S.a = e.target.value; draw(); }; $('len').onchange = e => { S.len = +e.target.value; S.open = ''; S.shown = 7; draw(); };
+$('more').onclick = () => { const i = S.shown; S.shown = 99; draw(); $('list').children[i]?.firstElementChild.focus({ preventScroll: true }); };
+document.addEventListener('ui:state', () => { S.open = ui.state === 'one-order' ? 'SG' : ''; S.len = ui.state === 'long-paths' ? 3 : 2; $('len').value = S.len; draw(); });
+draw();
+</script>
+</body>
+</html>

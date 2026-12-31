@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Return rules by product group</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.ui-table td.win{font-weight:var(--fw-strong)}
+.chk{border-top:1px solid var(--line);padding-top:var(--sp-6);display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:var(--sp-8);align-items:start}
+.ans{font-size:var(--fs-20);margin:0 0 var(--sp-1);font-weight:var(--fw-strong)}
+tr.is-hit,tr.is-hit td{background:var(--wash-accent)}
+@media(max-width:700px){tr.is-hit td{background:none}}
+.ui-table td:first-child{white-space:normal}
+@media(max-width:700px){.chk{grid-template-columns:minmax(0,1fr);gap:var(--sp-4)}}
+</style>
+</head>
+<body>
+<main class="ui-page">
+<header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Return rules</h1></div><div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary" id="add">Add exception</button></div></header>
+<div class="ui-tablewrap"><table class="ui-table ui-table--roomy ui-table--reflow"><thead><tr><th>Applies to</th><th>Return within</th><th>Postage</th><th class="is-num">Fee</th><th><span class="ui-sr">Change</span></th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="ui-small ui-muted">A product in two groups follows the one with the shorter time.</p>
+<section class="chk"><div class="ui-field"><label class="ui-label" for="prod">Check a product</label><span class="ui-select"><select id="prod"></select></span></div><div id="ans" aria-live="polite"></div></section>
+</main>
+<dialog class="ui-dialog" id="dlg" data-ui-strict><form id="f" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dt"></h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+<div class="ui-dialog__body ui-stack">
+<div class="ui-field" id="gbox"><label class="ui-label" for="g">Product group</label><span class="ui-select"><select id="g"></select></span></div>
+<div class="ui-field"><label class="ui-label" for="d">Return within</label><span class="ui-select"><select id="d"><option value="0">No returns</option><option value="7">7 days</option><option value="14">14 days</option><option value="30">30 days</option><option value="60">60 days</option><option value="100">100 days</option></select></span></div>
+<div id="more" class="ui-stack"><div class="ui-field"><label class="ui-label" for="p">Postage</label><span class="ui-select"><select id="p"><option>You pay</option><option>$9.95 off the refund</option><option>Customer pays</option></select></span></div>
+<div class="ui-field"><label class="ui-label" for="fee">Restocking fee</label><div class="ui-control"><input class="ui-input ui-input--num" id="fee" inputmode="decimal" aria-describedby="fee-e"><span class="ui-control__affix">%</span></div><p class="ui-error" id="fee-e" hidden><i data-ui-icon="alert sm"></i><span>Write a number from 0 to 100.</span></p></div></div></div>
+<div class="ui-dialog__foot"><button type="button" class="ui-btn ui-btn--danger-quiet is-start" id="del">Remove</button><button type="button" class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="ok">Save</button></div></form></dialog>
+<script>
+const $=i=>document.getElementById(i),G={Sale:38,Bedding:64,'Made to order':12,'Gift cards':3,Furniture:51,Lighting:27};
+let R=[{g:'',d:30,p:'$9.95 off the refund',fee:0},{g:'Sale',d:14,p:'Customer pays',fee:0},{g:'Bedding',d:60,p:'You pay',fee:0},{g:'Furniture',d:30,p:'Customer pays',fee:15},{g:'Made to order',d:0,p:'',fee:0},{g:'Gift cards',d:0,p:'',fee:0}];
+if(ui.state==='no-exceptions')R=R.slice(0,1);
+const P=[['Stoneware vase',[]],['Linen duvet cover, queen',['Bedding','Sale']],['Oak side table',['Furniture']],['Wool throw',['Bedding']],['Curtains to measure',['Made to order','Sale']],['Gift card, $100',['Gift cards']]];
+$('prod').innerHTML=P.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join('');$('prod').value=ui.state==='cannot-be-returned'?4:ui.state==='no-exceptions'?0:1;
+let edit=null;const w=r=>r.d?r.d+' days':'No returns',nm=r=>r.g||'All other products';
+function draw(){const hit=find();
+ $('rows').innerHTML=[...R.slice(1),R[0]].map(r=>{const i=R.indexOf(r);return`<tr class="${r===hit.r?'is-hit':''}"><td data-m="title"><span class="ui-two"><span>${nm(r)}</span>${r.g?`<small>${G[r.g]} products</small>`:''}</span></td><td class="win" data-m="end">${w(r)}</td><td ${r.d?'data-m="meta"':''}>${r.d?r.p:'<span class="ui-muted">None</span>'}</td><td class="is-num" ${r.d&&r.fee?'data-m="meta-end"':''}>${r.d&&r.fee?r.fee+'% fee':'<span class="ui-muted">None</span>'}</td><td class="is-num" data-m="status-end"><button class="ui-btn ui-btn--sm" data-i="${i}" aria-label="Change ${nm(r)}">Change</button></td></tr>`}).join('');
+ const [n,gs]=P[$('prod').value],{r,all}=hit;
+ $('ans').innerHTML=`<p class="ans">${r.d?`${r.d} days to return`:'Cannot be returned'}</p><p>${all.length>1?`It is in ${all.map(x=>`${x.g} (${w(x).toLowerCase()})`).join(' and ')}. The shorter time counts.`:r.g?`Because it is in ${r.g}.`:'It is in no group with an exception.'}${r.d?` Postage: ${r.p.toLowerCase()}${r.fee?`, and a ${r.fee}% fee`:''}.`:''}</p>`}
+function find(){const all=R.filter(r=>r.g&&P[$('prod').value][1].includes(r.g)).sort((a,b)=>a.d-b.d);return{r:all[0]||R[0],all}}
+function open(i){edit=i;const r=i==null?null:R[i],free=Object.keys(G).filter(g=>!R.some(x=>x.g===g));if(i==null&&!free.length){ui.toast('Every group already has a rule');return}
+ $('dt').textContent=r?nm(r):'Add an exception';$('gbox').hidden=!!r;$('g').innerHTML=free.map(g=>`<option value="${g}">${g}, ${G[g]} products</option>`).join('');$('d').value=r?r.d:14;$('p').value=r?.p||'Customer pays';$('fee').value=r?r.fee:0;$('del').hidden=!r||!r.g;$('ok').textContent=r?'Save':'Add exception';$('fee-e').hidden=true;$('fee').removeAttribute('aria-invalid');$('more').hidden=$('d').value==='0';ui.open('dlg');$(r?'d':'g').focus()}
+$('d').onchange=()=>$('more').hidden=$('d').value==='0';
+$('add').onclick=()=>open(null);$('rows').onclick=e=>{const b=e.target.closest('[data-i]');if(b)open(+b.dataset.i)};$('prod').onchange=draw;
+$('f').onsubmit=e=>{e.preventDefault();const n=Number($('fee').value.trim()),bad=$('d').value!=='0'&&!(n>=0&&n<=100);$('fee-e').hidden=!bad;$('fee').setAttribute('aria-invalid',bad);if(bad){$('fee').focus();return}
+ const old=JSON.stringify(R),r={g:edit==null?$('g').value:R[edit].g,d:+$('d').value,p:$('p').value,fee:n};edit==null?R.push(r):R[edit]=r;ui.close('dlg');draw();undo(`${nm(r)}: ${w(r).toLowerCase()}, for new orders`,old)};
+$('del').onclick=()=>{const old=JSON.stringify(R),n=R[edit].g;R.splice(edit,1);ui.close('dlg');draw();undo(`${n} now follows the rule for all products`,old)};
+function undo(t,old){ui.toast(t,{action:'Undo',onAction(){R=JSON.parse(old);draw()}})}
+draw();if(ui.state==='adding')addEventListener('load',()=>open(null));
+</script>
+</body>
+</html>

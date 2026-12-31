@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connection risk and rebooking</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+:is(h1, h2, h3, p, ul, ol, dl, dd, figure) { margin: 0; }
+  .pg { max-width: 920px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-10); display: grid; gap: var(--sp-6); }
+  .big { font-size: var(--fs-32); line-height: 40px; font-weight: 600; letter-spacing: -.02em; text-wrap: balance; }
+  .is-late { color: var(--warn); } .is-off { color: var(--bad); }
+  .was { color: var(--text-muted); font-size: var(--fs-13); } .was s { text-decoration-thickness: 1px; }
+  @media (max-width: 859px) { .pg { padding: var(--sp-5) var(--sp-4) var(--sp-8); gap: var(--sp-5); } .big { font-size: 28px; line-height: 34px; } }
+  body { background: var(--surface); } .pg { max-width: 760px; }
+  .gap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1fr); align-items: end; } .gap .e b { display: block; font-size: var(--fs-24); line-height: 32px; font-weight: 600; font-variant-numeric: tabular-nums; } .gap .e small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .gap .e:last-child { text-align: right; }
+  .mid { text-align: center; padding: 0 var(--sp-2) 6px; } .mid b { font-size: var(--fs-14); font-weight: 600; display: block; } .walk { position: relative; height: 12px; margin-top: 6px; border-radius: 6px; background: color-mix(in oklab, var(--tone) 18%, var(--surface)); border: 1px solid var(--tone); box-sizing: border-box; } .walk i { position: absolute; inset: 0 auto 0 0; border-radius: 6px 0 0 6px; background: var(--tone); } .walk + small { display: block; font-size: var(--fs-13); line-height: 18px; margin-top: 4px; color: var(--text-muted); }
+  .opts { display: grid; gap: var(--sp-2); } .o { position: relative; display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 0 var(--sp-3); align-items: center; padding: var(--sp-3) var(--sp-4); border: 1px solid var(--line-press); border-radius: var(--r-lg); cursor: pointer; } .o:hover { background: var(--wash-1); } .o:has(:checked) { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); background: var(--wash-accent); } .o b { font-weight: 600; } .o small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .o__end { text-align: right; font-size: var(--fs-13); } .o:has(:disabled) { cursor: default; background: none; color: var(--text-muted); }
+  .steps { padding-left: 0; list-style: none; display: grid; gap: var(--sp-3); } .steps li { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; } .steps li span:last-child { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .go { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; }
+  @media (max-width: 639px) { .go .ui-btn { width: 100%; } .gap .e b { font-size: var(--fs-20); line-height: 28px; } }
+</style>
+</head>
+<body>
+<main class="pg" id="pg"></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, ic = ui.icon;
+const plane = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M18.500 10c0-.9-1-1.400-2.200-1.400h-3.900L7.500 2.600H5.700l2.200 6H4.300L2.600 6.600H1.300l1 3.400-1 3.400h1.300l1.700-2h3.600l-2.200 6h1.800l4.900-6h3.900c1.200 0 2.200-.5 2.200-1.400Z"/></svg>';
+const OPT = { late: { t: 'Tonight 8:10 pm', d: 'SL 1031, in Hobart at 9:25 pm. Seat 9C, held for you until 2:00 pm', end: 'Free', btn: 'Take the 8:10 pm flight', best: true }, morning: { t: 'Tomorrow 7:05 am', d: 'SL 1003, in Hobart at 8:20 am. Hotel and dinner in Melbourne are paid', end: 'Free', btn: 'Take the 7:05 am flight' }, run: { t: 'Keep the 5:55 pm flight and try', d: 'If you miss it, you get the next free seat. That may be tomorrow', end: '', btn: 'Keep the 5:55 pm flight' }, back: { t: 'Do not fly, money back', d: 'Both flights end. Back on the card ending 4471 within 7 days', end: '$389.00', btn: 'Cancel and get $389.00 back' } };
+let pick = 'late', full = false, note = '', view = 'default';
+const gap = (tone, lands, walk, mid, leaves, small, frac) => `<div class="gap" style="--tone:var(--${tone})"><div class="e"><small>Land in Melbourne</small><b>${lands}</b><small>Gate 12</small></div><div class="mid"><b>${mid}</b><div class="walk"><i style="width:${frac}%"></i></div><small>${walk}</small></div><div class="e"><small>Doors close</small><b>${leaves}</b><small>${small}</small></div></div>`;
+const route = '<p class="ui-small ui-muted">Brisbane to Hobart with a change in Melbourne, today</p>';
+const VIEW = {
+  default: () => `<div>${route}<h1 class="big" id="head" tabindex="-1">You will <span class="is-off">miss your flight</span> to Hobart</h1><p>SL 418 is 45 minutes late. You need 12 minutes to the next gate and have 5.</p></div>
+    ${gap('bad', '5:40 pm', 'You need 12 min', '5 min between', '5:45 pm', 'Gate 3', 100)}
+    ${note ? `<div class="ui-alert ui-alert--warn" role="alert">${ic('alert')}<div class="ui-alert__body"><p class="ui-alert__title">${note}</p></div></div>` : ''}
+    <div class="ui-stack ui-stack--sm"><h2 class="ui-title">What would you like to do?</h2><div class="opts" role="radiogroup" aria-label="What would you like to do?">${Object.entries(OPT).map(([k, o]) => { const off = k === 'late' && full; return `<label class="o"><input class="ui-radio" type="radio" name="o" value="${k}" ${k === pick ? 'checked' : ''} ${off ? 'disabled' : ''}><span><b>${o.t}</b>${o.best && !off ? ' <span class="ui-badge">Soonest</span>' : ''}<small>${off ? 'SL 1031 is full. You are number 3 on the waiting list' : o.d}</small></span><span class="o__end ui-num">${off ? 'Full' : o.end}</span></label>`; }).join('')}</div></div>
+    <div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg" id="do">${OPT[pick].btn}</button><button class="ui-btn ui-btn--ghost ui-btn--lg" id="call">${ic('phone')}Talk to somebody</button></div>`,
+  tight: () => `<div>${route}<h1 class="big" id="head" tabindex="-1">Go straight to <span class="is-late">gate 3</span></h1><p>You have 8 minutes more than you need. Do not stop on the way.</p></div>${gap('warn', '5:25 pm', '12 min on foot', '20 min between', '5:45 pm', 'Gate 3', 60)}
+    <ol class="steps"><li>${ic('arrow-left')}<span>Out of gate 12, turn left</span><span>1 min</span></li><li>${ic('arrow-down')}<span>Down the stairs, past belt 4</span><span>4 min</span></li><li>${ic('arrow-up')}<span>Straight on. No new security check</span><span>6 min</span></li><li>${ic('flag')}<span>Gate 3 is the first on the right</span><span>1 min</span></li></ol><p class="ui-muted">Your bag is moved for you. If you miss the flight, a seat on the 8:10 pm is kept for you.</p>`,
+  'enough-time': () => `<div>${route}<h1 class="big" id="head" tabindex="-1">You have time to change</h1><p>50 minutes between your flights. Gate 3 is 12 minutes on foot.</p></div>${gap('good', '4:55 pm', '12 min on foot', '50 min between', '5:45 pm', 'Gate 3', 24)}<p class="ui-muted">Your bag is moved for you.</p>`,
+  'flight-waits': () => `<div>${route}<h1 class="big" id="head" tabindex="-1">Your flight to Hobart waits for you</h1><p>SL 1027 leaves 12 minutes later, because 9 people come from Brisbane. Go straight to gate 3.</p></div>${gap('good', '5:40 pm', '12 min on foot', '17 min between', '5:57 pm', 'Gate 3, was 5:45 pm', 70)}<p class="ui-muted">Your bag is moved for you.</p>`,
+  done: () => { const o = OPT[pick]; const T = { late: ['You fly at 8:10 pm', 'SL 1031 to Hobart, gate 3, seat 9C. You land at 9:25 pm.', 'Your bag comes with you.', 'Show boarding pass'], morning: ['You fly tomorrow at 7:05 am', 'SL 1003 to Hobart, seat 6A. You land at 8:20 am.', 'Tonight: Tullamarine Lodge, 4 minutes from the terminal. Room and dinner are paid. Get your bag at belt 4.', 'Show hotel voucher'], run: ['You keep the 5:55 pm flight', 'Doors close at 5:45 pm at gate 3. Tell the crew on board that you change in Melbourne.', 'If you miss it, come back here to choose again.', ''], back: ['Your trip is cancelled', '$389.00 goes back to the card ending 4471 within 7 days.', 'If your bag is already dropped, collect it at belt 2 in Brisbane.', ''] }[pick];
+    return `<div>${route}<h1 class="big" id="head" tabindex="-1">${T[0]}</h1><p>${T[1]}</p></div><p class="ui-muted">${T[2]}</p><div class="go">${T[3] ? `<button class="ui-btn ui-btn--primary ui-btn--lg" id="show">${T[3]}</button>` : ''}<button class="ui-btn ui-btn--lg" id="again">Change this</button></div><p class="ui-small ui-muted">You can change it for free until 2:00 pm.</p>`; } };
+function draw() { $('#pg').innerHTML = VIEW[view](); }
+$('#pg').addEventListener('change', (e) => { if (e.target.name === 'o') { pick = e.target.value; $('#do').textContent = OPT[pick].btn; } });
+$('#pg').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'do') { b.setAttribute('aria-busy', 'true'); setTimeout(() => { note = ''; view = 'done'; draw(); $('#head').focus(); ui.settle($('#pg')); }, 700); }
+  if (b.id === 'again') { view = 'default'; draw(); $('.o :checked').focus(); ui.settle($('#pg')); }
+  if (b.id === 'call') ui.toast('We call you back in about 6 minutes. Your seat stays held'); if (b.id === 'show') ui.toast(pick === 'morning' ? 'The hotel voucher would open here' : 'The boarding pass would open here'); });
+document.addEventListener('ui:state', () => { const s = ui.state; full = s === 'evening-full'; pick = full ? 'morning' : 'late'; note = ''; view = s === 'rebooked' ? 'done' : VIEW[s] ? s : 'default'; draw(); if (s === 'seat-gone') { /* the last seat went while the person was reading */ full = true; pick = 'morning'; note = 'Somebody took the last seat at 8:10 pm. The next flight is tomorrow at 7:05 am.'; draw(); } });
+</script>
+</body>
+</html>

@@ -100,7 +100,7 @@ Same box at full width, fixed at the bottom of a conversation above the keyboard
 - [Prompt with visible assumptions](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes/shows-its-assumptions.md): While you type, it lists what it will use, marks what it assumed, and lets you change it.
 - Alternative to [AI chat answer](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers/chat-answer.md) in AI answers and sources: Your question, then a written answer you can stop, retry, copy or ask differently.
 - Alternative to [Model picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes/model-picker.md): A small menu in the box: Automatic, Fast, Balanced or Thorough, each with what it is good for.
-- Alternative to [AI-drafted reply](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers/draft-to-check.md) in Message composers: The reply is already written. You read it, say what to change, and send it.
+- Alternative to [AI text generator](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators/ai-text-generator.md) in AI generators: Choose kind, tone and length, write a few facts, and get a text beside the form.
 
 ## Tested by agents, not by people
 

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First sync, newest first</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .page { max-width: 1040px; margin: 0 auto; padding: 32px 32px 48px; display: grid; gap: 28px; } .page > * { min-width: 0; }
+  .top { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 24px; } .top > div { flex: 1 1 320px; min-width: 0; } h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; text-wrap: balance; } .top p { margin: 4px 0 0; color: var(--text-muted); max-width: 64ch; }
+  .sect { display: grid; gap: 12px; min-width: 0; } .sect > h2, .h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .mark { background: var(--surface-2); color: var(--text); }
+  @media (max-width: 640px) { .page { padding: 20px 16px 40px; gap: 24px; } h1 { font-size: 22px; line-height: 28px; } }
+  .page { max-width: 760px; }
+  .big { display: grid; gap: 6px; } .big p { margin: 0; color: var(--text-muted); } .big h1 { font-size: 28px; line-height: 36px; }
+  .line { display: grid; gap: 8px; } .line .ui-progress { width: 100%; } .ends { position: relative; display: flex; justify-content: space-between; gap: 16px; min-height: 40px; font-size: var(--fs-13); color: var(--text-muted); }
+  #mid { position: absolute; top: 20px; transform: translateX(-50%); color: var(--text); white-space: nowrap; }
+  .go { display: flex; flex-wrap: wrap; gap: 12px; }
+  .kinds { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-press); } .kinds li { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); min-height: 52px; } .kinds li > span:nth-child(2) { flex: 1; min-width: 0; } .kinds .ui-icon { color: var(--text-muted); }
+  .kinds .st { color: var(--text-muted); text-align: right; font-variant-numeric: tabular-nums; }
+  @media (max-width: 640px) { .big h1 { font-size: 24px; line-height: 32px; } .go .ui-btn { flex: 1 1 140px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="page">
+  <header class="big"><p>imogen@northside.example</p><h1 id="h"></h1><p id="s" role="status"></p></header>
+  <div class="line"><progress class="ui-progress ui-progress--thick" id="p" max="12480" aria-label="Emails brought in"></progress><div class="ends"><span>Today</span><span id="mid"></span><span>Jan 2022</span></div></div>
+  <div class="go" id="go"></div>
+  <section class="sect"><h2>What comes in</h2><ul class="kinds" id="kinds"></ul></section>
+</main>
+<!-- handfeel:component:end -->
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+const ALL = 12480, fmt = (n) => n.toLocaleString('en-AU');
+let n, mode, timer;
+/* the newest mail is dense, the oldest thin: how far back is n emails? */
+const backTo = (k) => ui.date.addDays(ui.date.today(), -Math.round(1822 * Math.pow(k / ALL, 1.25)));
+const say = (d) => `${d.getDate()} ${ui.date.MONTHS[d.getMonth()]}${d.getFullYear() === 2026 ? '' : ` ${d.getFullYear()}`}`;
+function draw(focus) {
+  const d = say(backTo(n)), left = Math.max(1, Math.round((ALL - n) / 460));
+  $('#h').textContent = mode === 'done' ? 'All your mail is here' : `Your mail is here back to ${d}`;
+  $('#s').textContent = { run: `${fmt(n)} of ${fmt(ALL)} emails. About ${left} minutes to go.`, paused: `Paused at ${fmt(n)} emails. New mail still arrives.`, slow: `Mailwell asked us to slow down. We go on by ourselves at 4:10 pm.`, stopped: `${fmt(n)} emails. Older ones stay at Mailwell, and search still finds them there.`, done: `${fmt(ALL)} emails, back to January 2022.` }[mode];
+  $('#p').value = n; $('#p').setAttribute('aria-valuetext', `Back to ${d}`); $('#mid').textContent = mode === 'done' ? '' : d; $('#mid').style.left = `${Math.min(80, Math.max(20, n / ALL * 100))}%`;
+  const btn = { run: [['pause', 'Pause', 'pause'], ['stop', 'This is enough', '']], paused: [['go', 'Go on', 'play'], ['stop', 'This is enough', '']], slow: [['go', 'Try now', 'refresh'], ['stop', 'This is enough', '']], stopped: [['go', 'Get older mail', '']], done: [] }[mode];
+  const html = `<button class="ui-btn ui-btn--primary" data-do="open">Open inbox</button>${btn.map(([k, t, i]) => `<button class="ui-btn" data-do="${k}">${i ? icon(i, 'sm') : ''}${t}</button>`).join('')}`;
+  if ($('#go').dataset.m !== mode) { $('#go').dataset.m = mode; $('#go').innerHTML = html; if (focus) ($('#go [data-do]:nth-child(2)') || $('#go [data-do]')).focus(); }
+  const mail = { run: `${fmt(n)} so far`, paused: 'Paused', slow: 'Waits until 4:10 pm', stopped: `${fmt(n)}, stopped by you`, done: fmt(ALL) }[mode], end = mode === 'done' || mode === 'stopped';
+  $('#kinds').innerHTML = [['users', 'Contacts', '1,284', 1], ['calendar', 'Calendar', '3 calendars', 1], ['mail', 'Mail', mail, end], ['paperclip', 'Attachments', end ? 'Come when you open them' : 'After the mail', 0]].map(([i, t, st, ok]) => `<li>${icon(i)}<span>${t}</span><span class="st">${st}</span>${ok ? `${icon('check', 'sm')}<span class="ui-sr">done</span>` : ''}</li>`).join('');
+}
+function loop() { clearInterval(timer); timer = setInterval(() => { if (mode !== 'run' || hf.paused) return; n = Math.min(ALL, n + 23); if (n === ALL) { mode = 'done'; ui.say('All your mail is here'); } draw(); }, 700); }
+$('#go').onclick = (e) => {
+  const k = e.target.closest('[data-do]')?.dataset.do; if (!k) return;
+  if (k === 'open') { ui.toast(mode === 'done' ? 'The inbox opens with all your mail' : 'The inbox opens. The import goes on behind it'); return; }
+  const was = mode; mode = { pause: 'paused', go: 'run', stop: 'stopped' }[k]; draw(true); ui.settle($('#go'));
+  if (k === 'stop') ui.toast(`Stopped at ${say(backTo(n))}`, { action: 'Undo', onAction() { mode = was; draw(); } });
+};
+document.addEventListener('ui:state', () => { mode = { paused: 'paused', 'slowed-down': 'slow', stopped: 'stopped', done: 'done' }[ui.state] || 'run'; n = mode === 'done' ? ALL : 4180; $('#go').dataset.m = ''; draw(); loop(); });
+</script>
+</body>
+</html>

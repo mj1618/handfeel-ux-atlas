@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Habit tracker with a week per habit</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-16); }
+  h1 { margin: 0; font-size: 28px; font-weight: 600; line-height: 1.2; letter-spacing: -.015em; } h2 { margin: 0; font-size: 18px; font-weight: 600; line-height: 1.3; } p { margin: 0; }
+  @media (max-width: 860px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-12); } h1 { font-size: 24px; } }
+  .wrap { max-width: 900px; } .top { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--sp-4); } .top p { margin-top: 4px; color: var(--text-muted); font-size: 16px; }
+  .hd, .r { display: grid; grid-template-columns: minmax(0, 1fr) repeat(6, 44px) 84px 36px; align-items: center; } .hd { margin-top: var(--sp-6); padding-bottom: 6px; color: var(--text-muted); font-size: 13px; text-align: center; line-height: 1.3; } .hd b { color: var(--text); font-weight: 600; }
+  .list { margin: 0; padding: 0; list-style: none; } .r { min-height: 76px; border-top: 1px solid var(--line); } .nm { min-width: 0; padding: 10px 12px 10px 0; } .nm b { display: block; font-size: 17px; font-weight: 600; } .nm span { color: var(--text-muted); font-size: 14px; }
+  .k { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--text); cursor: pointer; } .k i { display: grid; place-items: center; width: 26px; height: 26px; border: 1.5px solid var(--line-press); border-radius: 50%; } .k:hover i { border-color: var(--text); }
+  .k svg { width: 16px; height: 16px; } .k[aria-pressed="true"] i { border-color: transparent; background: color-mix(in oklab, var(--accent) 22%, var(--surface)); color: var(--text); } .k.off i { border-style: none; } .k.off i::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--line-press); } .k.skip i { border-style: dashed; } .k.skip i::before { content: ""; width: 10px; height: 2px; background: var(--text-muted); }
+  .k.now { justify-self: center; width: 60px; height: 60px; } .k.now i { width: 46px; height: 46px; border: 2px solid var(--line-field); } .k.now svg { width: 26px; height: 26px; } .k.now[aria-pressed="true"] i { border-color: transparent; background: var(--primary); color: var(--on-primary); } .k.now.off i, .k.now.skip i { border-color: var(--line-press); } .k.now.off i { border: 0; }
+  .year { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 11px); gap: 3px; overflow-x: auto; padding-bottom: 8px; } .year i { width: 11px; height: 11px; border-radius: 2px; background: var(--surface-2); } .year i.y { background: var(--accent); } .year i.s { background: color-mix(in oklab, var(--accent) 25%, var(--surface)); }
+  .figs { display: flex; flex-wrap: wrap; gap: 8px 32px; margin-bottom: var(--sp-5); } .figs b { display: block; font-size: 24px; font-weight: 600; } .figs span { color: var(--text-muted); font-size: 14px; } .key { display: flex; gap: 16px; margin-top: 6px; color: var(--text-muted); font-size: 13px; } .key span { display: flex; align-items: center; gap: 6px; } .key i { width: 11px; height: 11px; border-radius: 2px; background: var(--accent); } .key i.s { background: color-mix(in oklab, var(--accent) 25%, var(--surface)); } .key i.n { background: var(--surface-2); }
+  @media (max-width: 700px) { .hd { grid-template-columns: repeat(6, minmax(0, 1fr)) 64px; } .hd > span:first-child, .hd > span:last-child, .hd br, .hd small { display: none; } .r { grid-template-columns: repeat(6, minmax(0, 1fr)) 64px; padding: 12px 0; } .nm { grid-column: 1 / 6; padding: 0; } .r .more { grid-column: 6; grid-row: 1; justify-self: end; } .k.now { grid-column: 7; grid-row: 1 / 3; } .k { grid-row: 2; width: 100%; } .top .ui-btn span { display: none; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top"><div><h1 id="h" aria-live="polite"></h1><p id="lead"></p></div><button class="ui-btn" type="button" data-ui-dialog="new" aria-label="Add a habit"><i data-ui-icon="plus"></i><span>Add a habit</span></button></header>
+  <div class="hd" id="hd" aria-hidden="true"></div><ul class="list" id="list"></ul><div id="none"></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="more" popover><button class="ui-menu__item" data-do="skip"><i data-ui-icon="pause"></i><span id="skipt">Skip today</span></button><button class="ui-menu__item" data-do="year"><i data-ui-icon="calendar"></i><span>See the year</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-do="del"><i data-ui-icon="trash"></i><span>Remove habit</span></button></div>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--lg" id="yr" aria-labelledby="yrt"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="yrt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="yrb"></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="new" aria-labelledby="newt"><button class="ui-sheet__grip" type="button"></button><form id="nf"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="newt">Add a habit</h2></div><div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="nn">What do you want to do?</label><input class="ui-input" id="nn" placeholder="Stretch for 5 minutes" autocomplete="off" autofocus aria-describedby="ne"><p class="ui-error" id="ne" hidden><i data-ui-icon="alert sm"></i><span>Write a few words for the habit</span></p></div>
+  <div class="ui-field"><label class="ui-label" for="nt">How many days a week?</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="nt" type="number" min="1" max="7" value="3"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more"><i data-ui-icon="plus sm"></i></button></div><p class="ui-help">Start low. You can raise it later.</p></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="submit">Add habit</button></div></form></dialog>
+<script>
+const N = [['Tue', 22], ['Wed', 23], ['Thu', 24], ['Fri', 25], ['Sat', 26], ['Sun', 27], ['Today', 28]], LONG = ['Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday', 'today'], $ = id => document.getElementById(id);
+let H, cur; // y done, n missed, s skipped on purpose, - not planned
+function seed() { const st = ui.state;
+  H = st === 'empty' ? [] : [['Walk for 30 minutes', 5, 'yynyyyn', 24], ['Strength training', 3, 'n-y-y-n', 12], ['In bed by 11', 7, 'ynyysyn', 22], ['Read 10 pages', 7, 'yyyyyyy', 29], ['No phone at breakfast', 4, 'ynyny-n', 15]].map(([name, per, d, m]) => ({ name, per, d: [...d], m }));
+  if (st === 'done') H.forEach(h => { if (h.d[6] !== 'y') { h.d[6] = 'y'; h.m++; } }); if (st === 'back') H.forEach(h => { h.d = [...'nnnnnnn']; h.m -= 6; h.m = Math.max(7, h.m); }); draw(); }
+const word = { y: 'done', n: 'not done', s: 'skipped', '-': 'not planned' };
+function draw() {
+  const left = H.filter(h => h.d[6] === 'n').length;
+  $('h').textContent = !H.length ? 'Your habits' : !left ? 'Done for today' : ui.state === 'back' ? 'Good to see you again' : `${left} left today`;
+  $('lead').textContent = !H.length ? 'Monday 28 December' : ui.state === 'back' && left ? 'You were away for a week. Nothing is reset: pick one habit for today.' : 'Monday 28 December';
+  $('hd').hidden = !H.length; $('hd').innerHTML = '<span></span>' + N.map(([d, n], i) => i === 6 ? '<b>Today</b>' : `<span>${d}<br><small style="font-size:inherit">${n}</small></span>`).join('') + '<span></span>';
+  $('list').innerHTML = H.map((h, i) => `<li class="r"><div class="nm"><b>${ui.escape(h.name)}</b><span>${h.per === 7 ? 'Every day' : `${h.per} days a week`}, ${h.m} of the last 30 days</span></div>${h.d.map((v, d) => `<button type="button" class="k ${d === 6 ? 'now' : ''} ${v === '-' ? 'off' : v === 's' ? 'skip' : ''}" data-h="${i}" data-d="${d}" aria-pressed="${v === 'y'}" aria-label="${ui.escape(h.name)}, ${LONG[d]}, ${word[v]}"><i>${v === 'y' ? ui.icon('check') : ''}</i></button>`).join('')}<button class="ui-btn ui-btn--ghost ui-btn--icon more" type="button" data-ui-menu="more" data-ui-align="end" data-m="${i}" aria-label="More for ${ui.escape(h.name)}"><i data-ui-icon="more"></i></button></li>`).join('');
+  $('none').innerHTML = H.length ? '' : '<div class="ui-empty"><i data-ui-art="calendar"></i><h3>Start with one habit</h3><p>Small enough to do on a bad day, such as reading two pages.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" type="button" data-ui-dialog="new">Add a habit</button></div></div>';
+}
+$('list').onclick = e => { const m = e.target.closest('[data-m]'); if (m) { cur = +m.dataset.m; $('skipt').textContent = H[cur].d[6] === 's' ? 'Do not skip today' : 'Skip today'; return; } const b = e.target.closest('[data-h]'); if (!b) return; const h = H[b.dataset.h], d = +b.dataset.d, y = h.d[d] === 'y'; h.d[d] = y ? 'n' : 'y'; h.m += y ? -1 : 1; draw(); document.querySelector(`[data-h="${b.dataset.h}"][data-d="${d}"]`).focus(); };
+$('more').onclick = e => { const b = e.target.closest('[data-do]'); if (!b) return; ui.hide($('more')); const h = H[cur], a = b.dataset.do;
+  if (a === 'skip') { const was = h.d[6]; if (was === 'y') h.m--; h.d[6] = was === 's' ? 'n' : 's'; draw(); if (h.d[6] === 's') ui.toast(`${h.name} skipped today. It does not count as missed.`, { action: 'Undo', onAction() { h.d[6] = was; if (was === 'y') h.m++; draw(); } }); }
+  if (a === 'del') { const i = cur; H.splice(i, 1); draw(); ui.toast(`${h.name} removed`, { action: 'Undo', onAction() { H.splice(i, 0, h); draw(); } }); }
+  if (a === 'year') { let s = '', c = 0, seed = h.name.length * 7; for (let i = 0; i < 364; i++) { seed = (seed * 9301 + 49297) % 233280; const p = seed / 233280, x = i > 356 ? h.d[i - 357] : p < h.m / 30 * (.6 + i / 900) && !(i > 180 && i < 194) ? 'y' : i > 180 && i < 194 ? 's' : 'n'; if (x === 'y') c++; s += `<i class="${x}"></i>`; }
+    $('yrt').textContent = h.name; $('yrb').innerHTML = `<div class="figs"><div><b>${c} days</b><span>in the last 12 months</span></div><div><b>${h.m} of 30</b><span>in the last month</span></div></div><div class="year" tabindex="0" role="img" aria-label="${c} days done in the last year, two weeks skipped in June and July">${s}</div><div class="key"><span><i></i>Done</span><span><i class="s"></i>Skipped</span><span><i class="n"></i>Not done</span></div>`; ui.open('yr'); $('yrb').querySelector('.year').scrollLeft = 9999; } };
+$('nf').onsubmit = e => { e.preventDefault(); const v = $('nn').value.trim(); $('ne').hidden = !!v; $('nn').setAttribute('aria-invalid', !v); if (!v) return $('nn').focus(); H.push({ name: v, per: Math.min(7, Math.max(1, +$('nt').value || 3)), d: [...'------n'], m: 0 }); ui.close('new'); $('nn').value = ''; draw(); ui.toast(`${v} added`); };
+document.addEventListener('ui:state', seed); seed();
+</script>
+</body>
+</html>

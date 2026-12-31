@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Private data replaced with stand-ins</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the same in every option of this type ---- */
+  body { background: var(--surface); }
+  .room { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); max-width: 800px; margin: 0 auto; padding: 48px 24px 40px; }
+  .talk { display: grid; gap: var(--sp-4); min-width: 0; } .talk:empty { display: none; }
+  .talk .ui-bubble--me { justify-self: end; max-width: 88%; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .reply { display: grid; gap: var(--sp-3); line-height: 1.6; } .reply p { margin: 0; max-width: 66ch; overflow-wrap: anywhere; } .wait { display: flex; align-items: center; gap: 8px; color: var(--text-muted); font-size: var(--fs-13); }
+  .cap { margin: 0 0 10px; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .pb { display: grid; gap: 12px; padding: 14px; border: 1px solid var(--line-field); border-radius: 14px; background: var(--surface); cursor: text; min-width: 0; }
+  .pb:focus-within { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+  .pb__text { position: relative; min-width: 0; }
+  .pb__in, .pb__under { display: block; box-sizing: border-box; width: 100%; min-height: 58px; margin: 0; padding: 2px 6px; border: 0; font: inherit; font-size: var(--fs-16); line-height: 27px; letter-spacing: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .pb__in { position: relative; outline: 0; resize: none; overflow: hidden; background: none; color: var(--text); } .pb__in::placeholder { color: var(--text-muted); opacity: 1; }
+  .pb__under { position: absolute; inset: 0; color: transparent; pointer-events: none; user-select: none; } .pb__under mark { color: transparent; border: 0; border-radius: 4px; padding: 0; font-weight: inherit; box-shadow: none; text-decoration: none; background: color-mix(in oklab, var(--warn) 24%, transparent); }
+  .pb__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .pb__start { display: flex; flex: 1; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
+  .under { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 10px 0 0; padding-inline: 6px; min-height: 28px; font-size: var(--fs-14); line-height: 20px; } .under p { margin: 0; min-width: 0; flex: 0 1 auto; } .under:empty { display: none; } .under .is-bad { color: var(--bad); }
+  @media (max-width: 640px) { .room { padding: 24px 16px 32px; } }
+  /* ---- this option ---- */
+  .room { max-width: 1080px; }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; } .two[hidden] { display: none; } @media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); } }
+  .gets { margin: 0; padding: 16px 20px; border-radius: 14px; background: var(--surface-2); font-size: var(--fs-16); line-height: 30px; white-space: pre-wrap; overflow-wrap: anywhere; min-height: 116px; }
+  .swap { display: inline; border: 0; margin: 0; padding: 3px 6px; border-radius: 6px; background: var(--text); color: var(--surface); font: inherit; font-size: var(--fs-14); font-weight: var(--fw-medium); cursor: pointer; } .swap:hover { text-decoration: underline; } .swap[aria-pressed="false"] { background: color-mix(in oklab, var(--warn) 24%, transparent); color: var(--text); overflow-wrap: anywhere; }
+  .pb__under mark { background: var(--wash-3); } .pb__under mark.real { background: color-mix(in oklab, var(--warn) 24%, transparent); }
+  .reply mark { background: var(--wash-3); color: inherit; border-radius: 4px; padding: 1px 3px; } .reply mark.is-in { background: var(--text); color: var(--surface); }
+  @media (max-width: 760px) { .gets { line-height: 36px; padding: 14px 16px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="room">
+  <div class="talk" id="talk"></div>
+  <div class="two" id="two">
+    <section aria-labelledby="h1"><h2 class="cap" id="h1">You write</h2><div id="box"></div></section>
+    <section aria-labelledby="h2"><h2 class="cap" id="h2">The AI gets</h2><p class="gets" id="gets"></p><div class="under"><p class="ui-muted" id="line" role="status"></p></div></section>
+  </div>
+</main>
+<!-- handfeel:component:end -->
+<script>
+/* ---- the business: Northside Supplies, a wholesaler, writes to a customer who pays late. The same request in every option of this type. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+/* The box: grows with the text, Enter sends (not on a touch screen), Shift+Enter makes a line. marks(text) colours passages behind the text; the text itself is never redrawn. */
+function promptBox(host, { text = '', label = 'Your request', placeholder = 'Ask for a text, a list or an answer', start = '', marks, typed, send }) {
+  host.innerHTML = `<form class="pb" novalidate><div class="pb__text"><div class="pb__under" aria-hidden="true"></div><textarea class="pb__in" rows="2" aria-label="${esc(label)}" placeholder="${esc(placeholder)}"></textarea></div><div class="pb__foot"><div class="pb__start">${start}</div><button class="ui-btn ui-btn--primary ui-btn--icon" data-send aria-label="Send">${icon('arrow-up')}</button></div></form>`;
+  const form = $('.pb', host), input = $('.pb__in', host), under = $('.pb__under', host), btn = $('[data-send]', host), touch = matchMedia('(pointer: coarse)');
+  const box = { form, input, btn, stop: false,
+    get text() { return input.value; },
+    draw() {
+      input.style.height = 'auto'; if (input.scrollHeight) input.style.height = `${input.scrollHeight}px`;
+      if (marks) { let at = 0, h = ''; for (const m of marks(input.value)) { h += esc(input.value.slice(at, m.start)) + `<mark class="${m.cls ?? ''}">${esc(input.value.slice(m.start, m.end))}</mark>`; at = m.end; } under.innerHTML = h + esc(input.value.slice(at)); }
+      if (!input.value.trim() || box.stop) btn.setAttribute('aria-disabled', 'true'); else btn.removeAttribute('aria-disabled');
+    },
+    write(t) { ui.write(input, t); box.draw(); }, focus() { input.focus({ preventScroll: true }); },
+    go() { const t = input.value.trim(); if (!t) return box.focus(); send?.(t, box); } };
+  form.onsubmit = (e) => { e.preventDefault(); box.go(); };
+  form.onclick = (e) => { if (!e.target.closest('button, input, textarea, a, select, label')) input.focus(); };
+  input.onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && !touch.matches) { e.preventDefault(); if (!e.repeat) box.go(); } };
+  input.oninput = () => { box.draw(); typed?.(input.value, box); };
+  let w = 0; new ResizeObserver(() => { if (input.clientWidth !== w) { w = input.clientWidth; box.draw(); } }).observe(input);
+  input.value = text; box.draw(); return box;
+}
+const MAIL = (who = 'Dana') => `Hello ${who}, a friendly reminder that invoice INV-2042 for $6,415 was due a week ago. Could you let me know when we can expect the payment? If it is already on its way, please ignore this.`;
+/* The message goes up as a bubble; the answer follows. */
+function answer(talk, q, html = `<p>${esc(MAIL())}</p>`, done) {
+  talk.innerHTML = `<div class="ui-bubble ui-bubble--me">${esc(q)}</div><div class="reply"><p class="wait"><span class="ui-spinner ui-spinner--sm" aria-hidden="true"></span>Writing</p></div>`; ui.say('Sent');
+  const el = $('.reply', talk); setTimeout(() => { if (!el.isConnected) return; el.innerHTML = html; ui.say('The answer is ready'); done?.(el); }, 900); return el;
+}
+/* ---- this option ---- */
+/* What counts as private here: card numbers (with a valid check digit), emails, mobiles, and people in the contact list. */
+const PEOPLE = ['Dana Whitfield', 'Priya Raghunathan', 'Tom Okafor', 'Alessandra Marchetti-Vandenberg'];
+const luhn = (s) => [...s].reverse().reduce((n, c, i) => { let d = +c; if (i % 2) { d *= 2; if (d > 9) d -= 9; } return n + d; }, 0) % 10 === 0;
+const KINDS = { card: 'Card number', email: 'Email', phone: 'Mobile', name: 'Name' };
+function findPrivate(text) {
+  const out = [], add = (kind, re, ok = () => true) => { for (const m of text.matchAll(re)) if (ok(m[0]) && !out.some((o) => m.index < o.end && m.index + m[0].length > o.start)) out.push({ kind, start: m.index, end: m.index + m[0].length, text: m[0] }); };
+  add('card', /\b\d(?:[ -]?\d){12,18}\b/g, (s) => luhn(s.replace(/\D/g, '')));
+  add('email', /[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g);
+  add('phone', /(?:\+61[ -]?|\b0)4\d{2}[ -]?\d{3}[ -]?\d{3}\b/g);
+  add('name', new RegExp(PEOPLE.join('|'), 'g'));
+  return out.sort((a, b) => a.start - b.start);
+}
+const PRIVATE = 'Write a friendly reminder to Dana Whitfield. Invoice INV-2042 for $6,415 is 7 days late. Her email is dana.whitfield@royalhotel.example, her mobile 0491 570 156. Last time she paid with card 4111 1111 1111 1111.';
+const CLEAN = 'Write a friendly reminder for invoice INV-2042, $6,415, 7 days late.';
+const many = (n) => `${n} private detail${n === 1 ? '' : 's'}`;
+const real = new Set(); let map = new Map();
+const NAMES = { card: 'Card', email: 'Email', phone: 'Mobile', name: 'Person' };
+/* The same value always gets the same stand-in, in the order it appears: Person 1, Person 2. */
+function standIns(t) { const n = {}; map = new Map(); return findPrivate(t).map((x) => { if (!map.has(x.text)) map.set(x.text, `${NAMES[x.kind]} ${n[x.kind] = (n[x.kind] ?? 0) + 1}`); return { ...x, as: map.get(x.text), cls: real.has(x.text) ? 'real' : '' }; }); }
+const box = promptBox($('#box'), { text: PRIVATE, marks: standIns, typed: show, send });
+const filled = () => { const out = []; let at = 0; const t = box.text; for (const x of standIns(t)) { out.push(esc(t.slice(at, x.start)), real.has(x.text) ? esc(x.text) : esc(x.as)); at = x.end; } return out.join('') + esc(t.slice(at)); };
+function show() {
+  const t = box.text, f = standIns(t); let at = 0, h = '';
+  for (const x of f) { const on = !real.has(x.text); h += esc(t.slice(at, x.start)) + `<button class="swap" type="button" aria-pressed="${on}" data-v="${esc(x.text)}" data-ui-tip="${on ? 'Send the real one' : 'Hide it again'}">${esc(on ? x.as : x.text)}</button>`; at = x.end; }
+  $('#gets').innerHTML = h + esc(t.slice(at)) || '<span class="ui-muted">Nothing yet</span>';
+  const open = f.filter((x) => real.has(x.text)).length; $('#line').textContent = !t.trim() ? '' : !f.length ? 'Nothing private found. It goes as written.' : open ? `${open} real value${open === 1 ? '' : 's'} will be sent.` : 'The real ones stay on this computer.';
+}
+$('#gets').onclick = (e) => { const b = e.target.closest('.swap'); if (!b) return; const v = b.dataset.v, i = $$('.swap').indexOf(b); real.has(v) ? real.delete(v) : real.add(v); box.draw(); show(); $$('.swap')[i]?.focus(); };
+function send(t) {
+  const who = [...map].filter(([v]) => PEOPLE.includes(v))[0], mail = [...map].filter(([v]) => v.includes('@'))[0], went = filled();
+  const put = (x, raw) => x ? `<mark class="${raw && !real.has(x[0]) ? 'is-in' : ''}">${esc(raw && !real.has(x[0]) ? x[1] : x[0])}</mark>` : '';
+  const text = (raw) => `${mail ? `<p>To: ${put(mail, raw)}</p>` : ''}<p>Hello ${who ? put(who, raw) : 'there'}, a friendly reminder that invoice INV-2042 for $6,415 was due a week ago. Could you let me know when we can expect the payment?</p>`;
+  const n = [who, mail].filter((x) => x && !real.has(x[0])).length;
+  answer($('#talk'), t, `<div data-words>${text(false)}</div>${n ? `<div class="under" style="padding:0;margin:0"><p class="ui-muted">${n} real value${n === 1 ? '' : 's'} put back for you.</p><button class="ui-btn ui-btn--sm" type="button" data-raw aria-pressed="false">Show what the AI saw</button></div>` : ''}`, (el) => {
+    const b = $('[data-raw]', el); if (b) b.onclick = () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); b.textContent = on ? 'Show the real answer' : 'Show what the AI saw'; $('[data-words]', el).innerHTML = text(on); $('.ui-bubble', $('#talk')).innerHTML = on ? went : esc(t); }; });
+  box.write(''); real.clear(); show(); box.focus();
+}
+document.addEventListener('ui:state', () => { if (ui.state === 'nothing-private') box.write(CLEAN); if (ui.state === 'one-real') { real.add('Dana Whitfield'); box.draw(); } if (ui.state === 'answered') { send(PRIVATE); document.activeElement.blur(); } show(); });
+show();
+</script>
+</body>
+</html>

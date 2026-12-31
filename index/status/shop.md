@@ -246,12 +246,12 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Car hire results and page `car-hire-results` | page | 35 | reviewed | `availability-results-pages` | 0 of 3 | Compare cars by size, price and what cover includes |
 | Company buyers and approval `company-buyers` | screen | 35 | mapped |  | 1 of 3 | Who may buy for a firm, up to how much, and who says yes |
 | Flexible dates picker `flexible-dates` | component | 35 | built | `travel-search-forms` | 2 of 3 | Search without exact days |
-| Flight status tracker `flight-status` | component | 35 | mapped |  | 1 of 4 | On time or late, gate, belt, where the plane is |
+| Flight status tracker `flight-status` | component | 35 | built | `flight-and-ride-status` | 6 of 6 | On time or late, gate, belt, where the plane is |
 | My store picker `my-store-picker` | component | 35 | built | `store-finders` | 2 of 3 | Choose the shop whose stock, prices and hours you see |
 | Pay with points `points-at-checkout` | component | 35 | built | `rewards-referrals` | 1 of 3 | Use points for all or part of the price |
 | Rent a product `product-rental` | flow | 35 | mapped |  | 0 of 4 | Hire a thing by day, with dates, deposit and return |
 | Rebook after a cancellation `rebooking` | flow | 35 | mapped, brief ready |  | 0 of 4 | New options when a trip is cancelled |
-| Return rules settings `return-rules-settings` | screen | 35 | mapped |  | 0 of 2 | Sets how long, for what goods and at what fee people may return |
+| Return rules settings `return-rules-settings` | screen | 35 | built | `checkout-and-return-rules` | 2 of 2 | Sets how long, for what goods and at what fee people may return |
 | Sales channels and product feeds `sales-channels` | screen | 35 | built | `integrations` | 1 of 3 | Sell the same goods on marketplaces and see errors |
 | Self-checkout `self-checkout` | screen | 35 | mapped |  | 0 of 3 | Buyers scan and pay alone |
 | Get offers for a job `service-request` | flow | 35 | built | `enquiry-forms` | 1 of 4 | Describe a job and compare people who answer |
@@ -262,7 +262,7 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Table plan for the host `table-desk` | screen | 35 | built | `guest-check-in` | 5 of 6 | Seat guests, see who is coming and which table frees up |
 | Destination guide `destination-guide` | page | 34 | reviewed | `article-pages` | 1 of 5 | What a place is like, when to go and what to see |
 | Hold and bring back a sale `held-sales` | component | 34 | mapped |  | 0 of 2 | Put a sale aside for the next in line |
-| Order limits `order-limits` | component | 34 | mapped |  | 0 of 0 | Least and most that one may buy |
+| Order limits `order-limits` | component | 34 | built | `checkout-and-return-rules` | 1 of 1 | Least and most that one may buy |
 | Capture an authorised payment `payment-capture` | component | 34 | mapped |  | 0 of 3 | Takes money that was only reserved on a card, before the hold runs out |
 | 360-degree product view `product-spin` | component | 34 | built | `product-zoom` | 1 of 3 | Turn a product around by dragging |
 | Move stock between places `stock-transfer` | flow | 34 | built | `shipments` | 3 of 3 | Send goods from one shop or store to another and check them in |
@@ -271,8 +271,8 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Baggage allowance checker `baggage-allowance-checker` | section | 33 | built | `fare-choices` | 1 of 5 | Size, weight and number of bags for a ticket, and the cost of more |
 | Buyer protection notice `buyer-protection` | component | 33 | built | `shop-promises` | 1 of 2 | Tells what is covered if a purchase goes wrong |
 | Car hire booking `car-hire-booking` | flow | 33 | mapped |  | 0 of 3 | Place, times, extras, driver, deposit |
-| Checkout settings `checkout-settings` | page | 33 | mapped |  | 0 of 2 | Which fields, ways to pay and rules the checkout has |
-| Discount combination rules `discount-combination-rules` | component | 33 | mapped |  | 0 of 2 | Decides which offers may be used together in one order |
+| Checkout settings `checkout-settings` | page | 33 | built | `checkout-and-return-rules` | 2 of 2 | Which fields, ways to pay and rules the checkout has |
+| Discount combination rules `discount-combination-rules` | component | 33 | built | `checkout-and-return-rules` | 2 of 2 | Decides which offers may be used together in one order |
 | Place or tour listing editor `host-listing-editor` | screen | 33 | built | `holiday-rental-hosting` | 2 of 2 | Change photos, rules, prices and facts of what you rent out |
 | Lookbook `lookbook` | page | 33 | built | `campaign-pages` | 1 of 7 | Styled pictures of a season to leaf through, with links to buy |
 | Order fraud check `order-risk` | component | 33 | built | `fraud-reviews` | 1 of 4 | Shows why an order looks risky before it is sent |
@@ -281,7 +281,7 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Invoice for an order `request-invoice` | component | 33 | built | `order-detail-pages` | 1 of 2 | Get a tax invoice for something bought |
 | Change a delivery `reroute-parcel` | flow | 33 | mapped |  | 0 of 3 | Other day, neighbour, safe place or locker for a parcel on its way |
 | Age or licence check when buying `restricted-item-check` | flow | 33 | built | `identity-checks` | 1 of 4 | Stops or proves a buyer for alcohol, knives or medicine |
-| Ride in progress screen `ride-in-progress` | screen | 33 | mapped |  | 1 of 4 | Who comes, plate, where you are, share and help |
+| Ride in progress screen `ride-in-progress` | screen | 33 | built | `flight-and-ride-status` | 3 of 4 | Who comes, plate, where you are, share and help |
 | Send a parcel `send-parcel` | flow | 33 | mapped |  | 0 of 4 | Size, address, label and where to bring it |
 | Cinema showtimes `showtimes` | section | 33 | mapped |  | 0 of 4 | Films and times by day and cinema |
 | Walk-in waitlist place `walk-in-waitlist-place` | component | 33 | reviewed | `local-business-pages` | 1 of 3 | Your place in line and when to come back |

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make a report from your sales data</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; } h1, h2, h3 { text-wrap: balance; }
+  .pg { width: min(1200px, 100% - 64px); margin: 0 auto; padding: 32px 0 48px; } .muted { color: var(--text-muted); } h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.012em; } .t16 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  @media (max-width: 860px) { .pg { width: calc(100% - 32px); padding: 20px 0 40px; } h1 { font-size: 22px; line-height: 28px; } }
+  .two { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 40px; align-items: start; } form { position: sticky; top: 32px; } .pick .ui-choice { justify-content: flex-start; padding-block: 6px; } .pick .ui-choice > span:last-child { margin-left: auto; color: var(--text-muted); } .ui-segment { width: 100%; } .ui-segment button { flex: 1; }
+  .paper { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 40px 48px; min-height: 620px; } .paper h2 { font-size: 28px; line-height: 34px; letter-spacing: -.018em; font-weight: var(--fw-strong); } .paper .sub { margin: 4px 0 24px; } .paper h3 { font-size: var(--fs-16); line-height: 24px; margin: 28px 0 4px; } .paper .p { font-size: var(--fs-16); line-height: 27px; max-width: 640px; } .paper .big { font-size: 20px; line-height: 31px; }
+  .fig { appearance: none; border: 0; background: none; font: inherit; font-weight: var(--fw-strong); color: var(--text); padding: 0 3px; margin: 0 -3px; min-width: 26px; cursor: pointer; text-decoration: underline; text-decoration-style: dotted; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 5px; font-variant-numeric: tabular-nums; } .fig:hover, .fig[aria-expanded="true"] { background: var(--wash-accent); } .fig:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+  .why { display: flex; gap: 12px; align-items: center; background: var(--surface-2); border-radius: var(--r-md); padding: 10px 14px; margin-top: 10px; flex-wrap: wrap; } .why p { flex: 1 1 260px; } .why .ui-input { flex: 1 1 260px; } .top { display: flex; gap: 8px; justify-content: flex-end; margin-bottom: 12px; align-items: center; } .top p { margin-right: auto; } #src { width: 340px; max-width: calc(100vw - 32px); } #src table { width: 100%; border-collapse: collapse; margin-top: 8px; } #src td, #src th { padding: 6px 0; border-top: 1px solid var(--line); text-align: right; font-weight: 400; } #src th { text-align: left; } #src tr:last-child > * { font-weight: var(--fw-strong); }
+  .ui-chart { margin: 20px 0 0; } .mid { padding-top: 120px; }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: 20px; } form { position: static; } .paper { padding: 24px 16px; min-height: 320px; } .paper h2 { font-size: 24px; line-height: 30px; } .paper .big { font-size: 18px; line-height: 28px; } }
+</style>
+</head>
+<body>
+<main class="pg"><div class="two">
+  <form class="ui-stack ui-stack--lg" id="f"><h1>Make a report</h1>
+    <div class="ui-field"><label class="ui-label" for="month">Month</label><span class="ui-select"><select id="month"><option value="11">December, up to the 27th</option><option value="10">November 2026</option><option value="9">October 2026</option></select></span></div>
+    <fieldset class="ui-choices pick" id="pick"><legend>What goes in</legend></fieldset>
+    <div class="ui-field"><span class="ui-label" id="fl">For</span><span class="ui-segment" role="group" aria-labelledby="fl" id="who"><button type="button" data-value="team">The team</button><button type="button" data-value="bank">The bank</button></span></div>
+    <div><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="go">Make the report</button><p class="ui-error" id="none" hidden><i data-ui-icon="alert sm"></i><span>Tick at least one thing to report on</span></p></div>
+  </form>
+  <section aria-label="Report" id="out"></section>
+</div></main>
+<div class="ui-popover" id="src" popover aria-label="Where this figure comes from"></div>
+<script>
+const $ = (i) => document.getElementById(i), M = { 9: 'October', 10: 'November', 11: 'December' }, money = (n) => '$' + Math.round(n).toLocaleString('en-AU');
+const D = { 9: { shop: 9840, online: 21460, orders: 352, back: 14, stock: 8900, wages: 7200, rent: 2400, ads: 900, top: [['Linen cushion', 118], ['Oak tray', 74], ['Arlo desk lamp', 0]] }, 10: { shop: 11260, online: 26130, orders: 418, back: 17, stock: 11300, wages: 7200, rent: 2400, ads: 1600, top: [['Linen cushion', 131], ['Arlo desk lamp', 96], ['Oak tray', 70]] }, 11: { shop: 15920, online: 32290, orders: 541, back: 38, stock: 14250, wages: 8600, rent: 2400, ads: 2100, top: [['Arlo desk lamp', 187], ['Linen cushion', 122], ['Oak tray', 81]] }, 8: { shop: 9310, online: 20880, orders: 340, back: 12, stock: 8600, wages: 7200, rent: 2400, ads: 800, top: [['Linen cushion', 109], ['Oak tray', 69]] } };
+const PARTS = [['sales', 'Sales'], ['orders', 'Orders'], ['best', 'Best sellers'], ['back', 'Returns'], ['costs', 'Costs and profit']];
+const sum = (m) => D[m].shop + D[m].online, cost = (m) => D[m].stock + D[m].wages + D[m].rent + D[m].ads;
+let m = 11, who = 'team', on = new Set(['sales', 'best', 'back', 'costs']), made = null, notes = {}, SRC = [];
+const val = (k) => ({ sales: money(sum(m)), orders: D[m].orders, best: D[m].top[0][0], back: D[m].back, costs: money(cost(m)) })[k];
+const NAME = { 8: 'September', ...M };
+$('pick').insertAdjacentHTML('beforeend', PARTS.map(([k, n]) => `<label class="ui-choice"><input class="ui-check" type="checkbox" value="${k}" ${on.has(k) ? 'checked' : ''}><span>${n}</span><span class="ui-num ui-small" data-val="${k}"></span></label>`).join(''));
+const vals = () => document.querySelectorAll('[data-val]').forEach((e) => { e.textContent = val(e.dataset.val); }); vals();
+const press = () => $('who').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === who))); press();
+const fig = (text, title, rows) => { SRC.push({ title, rows }); return `<button class="fig" type="button" data-src="${SRC.length - 1}" aria-haspopup="dialog">${text}</button>`; };
+const pct = (a, b) => Math.round((a - b) / b * 100), way = (p) => (p === 0 ? 'the same as' : `${Math.abs(p)}% ${p > 0 ? 'more' : 'less'} than`);
+function report() {
+  SRC = []; const { month: k, who: w, on: set } = made, x = D[k], b = D[k - 1], s = sum(k), t = sum(k - 1), p = pct(s, t), prof = s - cost(k), We = w === 'team' ? 'We' : 'Fernhill Home', our = w === 'team' ? 'our' : 'its', h = [];
+  const tot = fig(money(s), `Sales in ${M[k]}`, [['Shop', money(x.shop)], ['Online', money(x.online)], ['Together', money(s)]]), up = fig(`${Math.abs(p)}% ${p >= 0 ? 'more' : 'less'}`, 'Change in sales', [[NAME[k - 1], money(t)], [M[k], money(s)], ['Change', (p > 0 ? '+' : '') + p + '%']]);
+  if (set.has('sales')) h.push(`<p class="p big">${We} sold for ${tot} in ${M[k]}, ${up} than in ${NAME[k - 1]}. ${fig(Math.round(x.online / s * 100) + '%', 'Share of online sales', [['Online', money(x.online)], ['All sales', money(s)], ['Share', Math.round(x.online / s * 100) + '%']])} of it came from the online shop.</p><figure class="ui-chart" id="ch"><figcaption>Sales by month</figcaption></figure>`);
+  if (set.has('orders')) h.push(`<h3>Orders</h3><p class="p">There were ${fig(x.orders, 'Orders', [[NAME[k - 1], b.orders], [M[k], x.orders]])} orders, worth ${fig(money(s / x.orders), 'Average order', [['Sales', money(s)], ['Orders', x.orders], ['Average', money(s / x.orders)]])} each on average.</p>`);
+  if (set.has('best')) { const a = x.top[0], c = (b.top.find((q) => q[0] === a[0]) || [0, 0])[1]; h.push(`<h3>Best sellers</h3><p class="p">The ${a[0]} came first with ${fig(a[1] + ' sold', a[0], [[NAME[k - 1], c], [M[k], a[1]]])}, then the ${x.top[1][0]} with ${fig(x.top[1][1], x.top[1][0], [[M[k], x.top[1][1]]])}.</p>`); }
+  if (set.has('back')) { const r = (x.back / x.orders * 100), q = (b.back / b.orders * 100); h.push(`<h3>Returns</h3><p class="p">${fig(x.back, 'Returns', [['Orders', x.orders], ['Sent back', x.back], ['Share', r.toFixed(1) + '%']])} orders came back, ${r.toFixed(1)}% of all orders. In ${NAME[k - 1]} it was ${fig(q.toFixed(1) + '%', `Returns in ${NAME[k - 1]}`, [['Orders', b.orders], ['Sent back', b.back], ['Share', q.toFixed(1) + '%']])}.</p>${notes.back ? `<p class="p">${ui.escape(notes.back)}</p>` : r > q + 1 ? `<div class="why" id="why"><p>Your data does not say why.</p><button class="ui-btn ui-btn--sm" type="button" id="add">Add the reason</button></div>` : ''}`); }
+  if (set.has('costs')) h.push(`<h3>Costs and profit</h3><p class="p">Costs were ${fig(money(cost(k)), `Costs in ${M[k]}`, [['Stock', money(x.stock)], ['Wages', money(x.wages)], ['Rent', money(x.rent)], ['Adverts', money(x.ads)], ['Together', money(cost(k))]])}, which leaves a profit of ${fig(money(prof), 'Profit', [['Sales', money(s)], ['Costs', '−' + money(cost(k))], ['Profit', money(prof)]])} before tax.${w === 'bank' ? ` That is ${fig(Math.round(prof / s * 100) + '%', 'Profit share', [['Profit', money(prof)], ['Sales', money(s)]])} of ${our} sales.` : ''}</p>`);
+  $('out').innerHTML = `<div class="top"><p class="ui-small muted">Press a figure to see where it comes from</p><button class="ui-btn" id="copy"><i data-ui-icon="copy"></i>Copy</button></div><article class="paper" id="paper" tabindex="-1"><h2>${M[k]} 2026${w === 'bank' ? ': results' : ' in short'}</h2><p class="sub muted">Fernhill Home, for ${w === 'team' ? 'the team' : 'the bank'}${k === 11 ? '. Sales up to 27 December.' : ''}</p>${h.join('')}</article>`;
+  if ($('ch')) ui.chart($('ch'), { type: 'bar', format: 'money', height: 170, labels: [8, 9, 10, 11].filter((q) => q <= k).map((q) => NAME[q].slice(0, 3)), series: [{ name: 'Sales', values: [8, 9, 10, 11].filter((q) => q <= k).map(sum) }] });
+  $('copy').onclick = () => { navigator.clipboard?.writeText($('paper').innerText).catch(() => {}); ui.toast('Report copied', { kind: 'good' }); };
+  if ($('add')) $('add').onclick = () => { $('why').innerHTML = `<input class="ui-input" id="reason" aria-label="Why more orders came back" placeholder="Such as: one box of lamps arrived scratched"><button class="ui-btn" id="keep" type="button">Add to the report</button>`; $('reason').focus(); const ok = () => { const v = $('reason').value.trim(); if (!v) return $('reason').focus(); notes.back = v[0].toUpperCase() + v.slice(1) + (/[.!?]$/.test(v) ? '' : '.'); report(); ui.toast('Your reason is in the report'); $('paper').focus({ preventScroll: true }); }; $('keep').onclick = ok; $('reason').onkeydown = (e) => { if (e.key === 'Enter') ok(); }; };
+}
+document.addEventListener('click', (e) => { const b = e.target.closest('.fig'); if (!b) return; const s = SRC[b.dataset.src]; $('src').innerHTML = `<b>${s.title}</b><table>${s.rows.map(([a, c]) => `<tr><th scope="row">${a}</th><td class="ui-num">${c}</td></tr>`).join('')}</table>`; ui.show($('src'), b, { width: 300 }); });
+function go(hold) {
+  if (!on.size) { $('none').hidden = false; $('pick').querySelector('input').focus(); return; }
+  made = { month: m, who, on: new Set(on) }; notes = {}; $('go').setAttribute('aria-busy', 'true');
+  $('out').innerHTML = `<div class="paper" aria-label="Making the report"><p class="ui-skel" style="width:45%;height:30px"></p>${[88, 94, 60, 0, 90, 72, 0, 84].map((w) => (w ? `<p style="margin-top:14px"><span class="ui-skel" style="width:${w}%"></span></p>` : '<p style="height:18px"></p>')).join('')}</div>`;
+  if (hold) return; setTimeout(() => { $('go').removeAttribute('aria-busy'); $('go').textContent = 'Make it again'; report(); ui.say('The report is ready'); if (innerWidth <= 860) $('out').scrollIntoView({ behavior: 'smooth' }); }, 900);
+}
+$('f').onsubmit = (e) => { e.preventDefault(); go(); }; $('month').onchange = () => { m = +$('month').value; vals(); };
+$('pick').onchange = (e) => { e.target.checked ? on.add(e.target.value) : on.delete(e.target.value); if (on.size) $('none').hidden = true; };
+$('who').addEventListener('ui:change', (e) => { who = e.detail.value; });
+document.addEventListener('ui:state', () => { const s = ui.state;
+  if (s === 'not-made') { $('out').innerHTML = '<div class="paper"><div class="ui-empty mid"><i data-ui-art="files"></i><h3>Your report appears here</h3><p>Every figure in it comes from your own sales and costs.</p></div></div>'; return; }
+  if (s === 'making') return go(true);
+  if (s === 'for-the-bank') { who = 'bank'; press(); on = new Set(['sales', 'orders', 'costs']); document.querySelectorAll('#pick input').forEach((i) => { i.checked = on.has(i.value); }); }
+  made = { month: m, who, on: new Set(on) }; $('go').textContent = 'Make it again'; report();
+  if (s === 'figure-open') setTimeout(() => document.querySelectorAll('.fig')[0].click(), 80);
+  if (s === 'reason-added') { notes.back = 'One box of lamps arrived scratched, and we have changed the packing.'; report(); if (innerWidth > 860) scrollTo(0, 260); } });
+</script>
+</body>
+</html>

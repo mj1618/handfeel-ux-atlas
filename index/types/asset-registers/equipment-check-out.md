@@ -74,6 +74,8 @@ One column: field, the things going out, then what is out. The camera button of 
 - phone: The camera reads one label after the other, then one sheet asks for person and date.
 - kiosk: A tablet at the store room door: scan your badge, then the things.
 - email: A reminder the day before, with a button for more time. See [Transactional emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md): Tell one person by email what happened to their thing, and let them act or stop worrying.
+- Equivalent to [Equipment booking by dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/court-and-equipment-booking/equipment-by-dates.md) in Court and equipment booking: Choose the item, the day you pick it up and the day you bring it back; the calendar shows how many are free.
+- Equivalent to [Equipment calendar](https://mj1618.github.io/handfeel-ux-atlas/index/types/court-and-equipment-booking/equipment-calendar.md) in Court and equipment booking: A row for each thing, days across, a bar for each loan; drag over free days to reserve.
 
 ## Also consider
 

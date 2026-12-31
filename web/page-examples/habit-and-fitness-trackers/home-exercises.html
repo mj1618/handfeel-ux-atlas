@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home exercises, one by one</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-16); }
+  h1 { margin: 0; font-size: 28px; font-weight: 600; line-height: 1.2; letter-spacing: -.015em; } h2 { margin: 0; font-size: 18px; font-weight: 600; line-height: 1.3; } p { margin: 0; }
+  @media (max-width: 860px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-12); } h1 { font-size: 24px; } }
+  .wrap { max-width: 1000px; } .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--text-muted); font-size: 15px; }
+  .cols { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--sp-10); align-items: center; margin-top: var(--sp-5); }
+  .vid { position: relative; padding: 5% 7%; border-radius: var(--r-lg); background: var(--surface-2); } .vid .ui-btn { position: absolute; left: 12px; top: 12px; }
+  .fig { display: block; width: 100%; height: auto; } .fig path { fill: none; stroke-linecap: round; stroke-linejoin: round; } .fig .floor, .fig .prop { stroke: var(--line-press); stroke-width: 2; } .fig .limb { stroke: var(--text); stroke-width: 9; } .fig .move { stroke: var(--accent); stroke-width: 9; } .fig .ghost { stroke: var(--line-press); stroke-width: 9; opacity: .45; } .fig .skull { fill: var(--text); }
+  .do h1 { font-size: 32px; } .dose { margin-top: 8px; font-size: 20px; font-weight: 500; } .how { margin: var(--sp-4) 0 0; padding: 0 0 0 20px; font-size: 16px; line-height: 1.55; } .how li + li { margin-top: 4px; }
+  .sets { display: flex; gap: 10px; margin: var(--sp-6) 0 var(--sp-4); } .sets i { display: grid; place-items: center; width: 44px; height: 44px; border: 1.5px solid var(--line-field); border-radius: 50%; font-style: normal; font-weight: 600; } .sets i.y { border-color: transparent; background: color-mix(in oklab, var(--accent) 22%, var(--surface)); } .sets i.n { border: 2.5px solid var(--accent); }
+  .acts { display: grid; gap: 8px; } .acts .ui-btn { height: 56px; font-size: 17px; } .acts .ui-btn--ghost { height: 44px; font-size: 15px; }
+  .fb { max-width: 620px; margin: var(--sp-6) auto 0; } .fb .q { margin-top: var(--sp-8); padding: 0; border: 0; min-width: 0; } .fb legend { padding: 0; font-size: 18px; font-weight: 600; } .sc { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 4px; margin-top: 12px; } .sc label, .di label { position: relative; display: grid; place-items: center; min-height: 48px; border: 1px solid var(--line-press); border-radius: var(--r-md); font-size: 17px; font-weight: 500; cursor: pointer; } .sc label:hover, .di label:hover { background: var(--wash-1); } .sc input, .di input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } :is(.sc, .di) label:has(:checked) { border-color: var(--primary); background: var(--primary); color: var(--on-primary); } :is(.sc, .di) label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; } .ends { display: flex; justify-content: space-between; margin-top: 6px; color: var(--text-muted); font-size: 14px; } .di { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+  .fb .ui-btn--primary { margin-top: var(--sp-8); } .fin { max-width: 520px; margin: var(--sp-12) auto; text-align: center; } .fin p { margin: 10px 0 var(--sp-6); font-size: 17px; line-height: 1.5; }
+  @media (max-width: 760px) { .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); margin-top: var(--sp-3); } .vid { margin-inline: calc(-1 * var(--sp-4)); padding: 0 14%; border-radius: 0; } .do h1 { font-size: 26px; } .sets { margin: var(--sp-4) 0; } .sc { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+</style>
+</head>
+<body>
+<main class="wrap" id="app"></main>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="hurt" aria-labelledby="ht"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ht">Stop this one</h2></div><div class="ui-dialog__body"><p id="hb"></p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Keep going</button><button class="ui-btn ui-btn--primary" type="button" id="skip">Leave it out and tell Priya</button></div></dialog>
+<script>
+// Drawn exercises. a = start, b = end of the movement; same points in both, so the figure can move between them.
+const EX = {
+  bridge: { a: { head: [36, 106], arm: [[52, 109], [94, 114]], body: [[52, 108], [104, 110]], leg: [[104, 110], [134, 76], [142, 114]] }, b: { body: [[52, 108], [106, 84]], leg: [[106, 84], [138, 72], [142, 114]] } },
+  raise: { a: { head: [28, 104], arm: [[44, 108], [82, 114]], body: [[44, 108], [98, 110]], rest: [[98, 110], [124, 80], [136, 114]], leg: [[98, 110], [136, 111], [174, 112]] }, b: { leg: [[98, 110], [132, 88], [166, 66]] } },
+  slide: { a: { head: [28, 104], arm: [[44, 108], [82, 114]], body: [[44, 108], [98, 110]], rest: [[98, 110], [136, 112], [176, 113]], leg: [[98, 110], [136, 104], [172, 111]] }, b: { leg: [[98, 110], [124, 70], [138, 111]] } },
+  wall: { prop: 'M58 4V118', a: { head: [72, 20], arm: [[70, 40], [74, 62], [72, 80]], body: [[70, 38], [70, 72]], leg: [[70, 72], [92, 92], [108, 114]] }, b: { head: [72, 40], arm: [[70, 60], [74, 82], [88, 90]], body: [[70, 58], [70, 92]], leg: [[70, 92], [108, 92], [108, 114]] } },
+  step: { prop: 'M108 118V94H168V118', a: { head: [80, 18], arm: [[80, 38], [72, 58], [80, 74]], body: [[80, 36], [82, 72]], rest: [[82, 72], [84, 94], [78, 114]], leg: [[82, 72], [114, 68], [122, 90]] }, b: { head: [126, 0], arm: [[126, 20], [118, 38], [126, 52]], body: [[126, 18], [126, 52]], rest: [[126, 52], [118, 72], [100, 88]], leg: [[126, 52], [130, 70], [126, 90]] } },
+  calf: { prop: 'M140 118V60M140 88H168V118', a: { head: [96, 22], arm: [[96, 44], [114, 60], [136, 60]], body: [[96, 42], [96, 76]], leg: [[96, 76], [96, 96], [96, 114], [110, 114]] }, b: { head: [98, 8], arm: [[98, 30], [116, 52], [136, 60]], body: [[98, 28], [98, 62]], leg: [[98, 62], [98, 82], [98, 101], [110, 114]] } },
+  clam: { a: { head: [30, 88], arm: [[48, 96], [60, 112], [38, 110]], body: [[46, 96], [100, 100]], rest: [[100, 102], [140, 112], [112, 114]], leg: [[100, 100], [140, 104], [112, 110]] }, b: { leg: [[100, 100], [130, 62], [112, 108]] } },
+  stand: { prop: 'M52 118V46M52 92H92V118', a: { head: [80, 34], arm: [[78, 54], [92, 68], [84, 60]], body: [[76, 52], [72, 86]], leg: [[72, 86], [110, 86], [110, 114]] }, b: { head: [106, 10], arm: [[106, 30], [120, 44], [110, 38]], body: [[106, 28], [106, 64]], leg: [[106, 64], [110, 90], [110, 114]] } }
+};
+const mix = (p, q, t) => p.map((v, i) => Array.isArray(v) ? mix(v, q[i], t) : v + (q[i] - v) * t);
+const path = p => 'M' + p.map(q => q.map(n => n.toFixed(1)).join(' ')).join('L');
+function pose(id, t) { const { a, b } = EX[id], o = {}; for (const k in a) o[k] = b[k] ? mix(a[k], b[k], t) : a[k]; return o; }
+function figure(id, t = 1, ghost = true) {
+  const e = EX[id], p = pose(id, t), g = pose(id, 0), line = (k, c, q = p) => q[k] ? `<path class="${c}" d="${path(q[k])}"/>` : '';
+  return `<svg class="fig" viewBox="0 -14 200 140" aria-hidden="true"><path class="floor" d="M8 121H192"/>${e.prop ? `<path class="prop" d="${e.prop}"/>` : ''}${ghost ? Object.keys(e.b).filter(k => k !== 'head').map(k => line(k, 'ghost', g)).join('') : ''}${line('rest', 'limb')}${line('body', 'limb')}${line('arm', 'limb')}${line('leg', 'move')}<circle class="skull" cx="${p.head[0].toFixed(1)}" cy="${p.head[1].toFixed(1)}" r="10"/></svg>`;
+}
+const $ = id => document.getElementById(id), STILL = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let P, i, view, play, raf, t0, note;
+function seed() { const s = ui.state; note = ''; play = !STILL; i = 0; view = s === 'feedback' ? 'fb' : s === 'done' ? 'fin' : 'do'; P = [['slide', 'Heel slide', 15, 0, 2, 0, ['Lie on your back', 'Slide the right heel towards you', 'Slide it back slowly']], ['raise', 'Straight leg raise', 10, 2, 3, 1, ['Bend the left leg, keep the right one straight', 'Lift the right leg to the height of the left knee', 'Lower it slowly']], ['bridge', 'Bridge', 10, 3, 3, 0, ['Bend both knees, feet flat', 'Lift your hips', 'Lower them slowly']]].map(([id, n, r, hold, sets, d, how]) => ({ id, n, r, hold, sets, d, how })); P[0].d = 2; i = 1; if (s === 'last') { P[1].d = 3; P[2].d = 2; i = 2; } draw(); }
+function draw() { cancelAnimationFrame(raf); const x = P[i];
+  if (view === 'fin') { $('app').innerHTML = `<div class="fin"><h1>Done for today</h1><p>${note || 'Priya sees how it went before your visit on Thursday at 10:30 am.'} That is 5 of the last 7 days.</p><button class="ui-btn" type="button" id="re">See today’s exercises</button></div>`; $('re').onclick = () => { ui.setState('default'); }; return; }
+  if (view === 'fb') { $('app').innerHTML = `<form class="fb" id="fb"><h1>How was it?</h1><fieldset class="q"><legend>Pain in your knee during the exercises</legend><div class="sc">${Array.from({ length: 11 }, (_, n) => `<label><input type="radio" name="p" value="${n}" aria-label="${n}${n ? n === 10 ? ', worst pain' : '' : ', no pain'}">${n}</label>`).join('')}</div><div class="ends"><span>0 is no pain</span><span>10 is the worst</span></div></fieldset><fieldset class="q"><legend>Effort</legend><div class="di">${['Too easy', 'Right', 'Too hard'].map(v => `<label><input type="radio" name="d" value="${v}">${v}</label>`).join('')}</div></fieldset><p class="ui-error" id="fe" hidden style="margin-top:16px"><i data-ui-icon="alert sm"></i><span>Choose a number for the pain</span></p><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" type="submit">Send to Priya</button></form>`; $('fb').onsubmit = e => { e.preventDefault(); const p = $('fb').elements.p.value; $('fe').hidden = !!p; if (!p) return document.querySelector('[name=p]').focus(); note = +p >= 6 ? 'Pain of 6 or more is worth a call. Priya gets a notice now and rings you today.' : ''; view = 'fin'; draw(); }; return; }
+  $('app').innerHTML = `<div class="top"><span>Exercise ${i + 1} of ${P.length}</span>${i ? '<button class="ui-btn ui-btn--ghost" type="button" id="bk">Go back one</button>' : ''}</div><div class="cols"><div class="vid"><div id="fg">${figure(x.id)}</div><button class="ui-btn" type="button" id="pp"></button></div><div class="do"><h1>${x.n}</h1><p class="dose">${x.r} times${x.hold ? `, hold ${x.hold} seconds` : ''}</p><ol class="how">${x.how.map(h => `<li>${h}</li>`).join('')}</ol><div class="sets" role="img" aria-label="${x.d} of ${x.sets} sets done">${Array.from({ length: x.sets }, (_, n) => `<i class="${n < x.d ? 'y' : n === x.d ? 'n' : ''}">${n < x.d ? ui.icon('check') : n + 1}</i>`).join('')}</div><div class="acts"><button class="ui-btn ui-btn--primary" type="button" id="ok">${x.d < x.sets ? `Set ${x.d + 1} done` : i < P.length - 1 ? 'Next exercise' : 'Say how it went'}</button><button class="ui-btn ui-btn--ghost" type="button" id="ow">This hurts</button></div></div></div>`;
+  $('ok').onclick = () => { if (x.d < x.sets) x.d++; if (x.d >= x.sets) next(); else draw(); if ($('ok')) { $('ok').focus({ focusVisible: false }); ui.settle(document.querySelector('.acts')); } }; if ($('bk')) $('bk').onclick = () => { i--; draw(); };
+  $('ow').onclick = e => { $('hb').textContent = `Leave out the ${x.n.toLowerCase()} today. Your physiotherapist Priya gets a message and may change it. If the knee swells or feels hot, call the clinic.`; ui.open('hurt', e.currentTarget); };
+  const pp = () => { $('pp').innerHTML = play ? `${ui.icon('pause', 'sm')}Pause` : `${ui.icon('play', 'sm')}Play`; }; pp(); $('pp').onclick = () => { play = !play; pp(); if (play) { t0 = performance.now(); run(); } }; t0 = performance.now(); if (play) run(); }
+function next() { i++; if (i >= P.length) { i = P.length - 1; view = 'fb'; } draw(); window.scrollTo(0, 0); }
+function run() { if (!play || !$('fg') || view !== 'do') return; if (!hf.paused) { const x = P[i], h = Math.max(.4, x.hold), c = 3.4 + h, s = ((performance.now() - t0) / 1000) % c, e = u => u * u * (3 - 2 * u); $('fg').innerHTML = figure(x.id, s < 1.2 ? e(s / 1.2) : s < 1.2 + h ? 1 : s < 2.8 + h ? 1 - e((s - 1.2 - h) / 1.6) : 0); } raf = requestAnimationFrame(run); }
+$('skip').onclick = () => { ui.close('hurt'); const n = P[i].n; P.splice(i, 1); note = `Priya knows that the ${n.toLowerCase()} hurt. She answers before your next session.`; if (i >= P.length) { i = P.length - 1; view = 'fb'; } draw(); ui.toast(`${n} left out, message sent to Priya`); };
+document.addEventListener('ui:state', seed); seed();
+</script>
+</body>
+</html>

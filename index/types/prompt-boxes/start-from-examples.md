@@ -84,7 +84,7 @@ Rows wrap to two lines and are at least 48 px high. The other values sit right a
 - [Voice input](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes/talk-to-it.md): Press Speak, see your words appear, fix the doubtful one, then send.
 - Alternative to [Follow-up suggestions](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers/follow-up-suggestions.md) in AI answers and sources: Under the answer stand up to three next questions. Press one to ask it, or change it first.
 - Alternative to [AI command bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/ask-bar.md) in Launchers and command menus: Type what you want in plain words, check the proposed changes, confirm.
-- Alternative to [Mode chips under the prompt box](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-mode-controls/mode-chips.md) in AI mode and model controls: Buttons under the box: Search the web, Plan first, Do the work. One press, for one message.
+- Alternative to [Image prompt box with chips](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators/image-prompt-chips.md) in AI generators: One box for the words, with chips for style, shape and number. Samples below start you off.
 
 ## Tested by agents, not by people
 

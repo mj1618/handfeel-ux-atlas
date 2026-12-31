@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tee times: a list of start times with the places left</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* shared by the options of this type */
+body { background: var(--surface); }
+.pg { gap: var(--sp-5); overflow-wrap: anywhere; }
+.pg p, .ui-dialog p { margin: 0; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--sp-3) var(--sp-4); }
+.head > div:first-child { flex: 1 1 200px; min-width: 0; display: grid; gap: 4px; }
+.head h1 { margin: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; text-wrap: balance; }
+.head p { color: var(--text-muted); }
+.name { border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-strong); text-align: left; padding: 0; margin: 0; cursor: pointer; border-radius: 3px; min-width: 0; min-height: 24px; }
+.name:hover { text-decoration: underline; text-underline-offset: 3px; }
+.num { font-variant-numeric: tabular-nums; }
+.is-bad { color: var(--bad); } .is-good { color: var(--good); }
+.ui-dialog__body { display: grid; gap: var(--sp-5); align-content: start; }
+.ui-dialog .ui-dl { margin: 0; }
+h2.h, h3.h { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+@media (max-width: 640px) { .head h1 { font-size: 22px; line-height: 28px; } .pg { gap: var(--sp-4); } }
+.mid { max-width: 1000px; margin-inline: auto; width: 100%; }
+.ui-segment { overflow-wrap: normal; } .ui-segment button { white-space: nowrap; } .ui-dialog__body { padding-top: 6px; }
+.days { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; margin-inline: -4px; padding: 4px; } .days button { flex: 1 0 60px; max-width: 110px; border: 1px solid transparent; border-radius: var(--r-md); background: none; color: inherit; font: inherit; padding: 6px 4px; min-height: 48px; cursor: pointer; display: grid; justify-items: center; }
+.days button:hover { background: var(--wash-1); } .days button[aria-pressed=true] { background: var(--wash-accent); border-color: var(--accent); } .days b { font-variant-numeric: tabular-nums; } .days small { font-size: var(--fs-13); color: var(--text-muted); }
+.tools { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-5); align-items: end; }
+.lab { display: grid; gap: 6px; } .lab > span:first-child { font-size: var(--fs-13); color: var(--text-muted); }
+/* this option */
+.secs { display: grid; gap: var(--sp-6); } .sec { display: grid; gap: var(--sp-1); }
+.tt { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .tt li { display: grid; grid-template-columns: 96px 88px minmax(0, 1fr) auto auto; gap: var(--sp-4); align-items: center; border-bottom: 1px solid var(--line); padding: 8px 0; min-height: 52px; }
+.tm { font-size: var(--fs-16); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .dots { display: inline-flex; gap: 4px; } .dots i { width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid var(--line-field); } .dots .x { background: var(--text-muted); border-color: var(--text-muted); } .dots .me { background: var(--primary); border-color: var(--primary); }
+.who { display: grid; gap: var(--sp-3); } .tot { display: flex; justify-content: space-between; font-size: var(--fs-16); font-weight: var(--fw-strong); border-top: 1px solid var(--line); padding-top: 12px; }
+@media (max-width: 640px) { .tt li { grid-template-columns: 76px minmax(0, 1fr) auto auto; gap: 0 var(--sp-3); } .tt .dots { grid-column: 2; grid-row: 1; align-self: end; margin-bottom: 4px; } .tt .lf { grid-column: 2; grid-row: 2; font-size: var(--fs-13); } .tt .tm, .tt .num, .tt .ui-btn { grid-row: 1 / 3; } .tools > * { flex: 1; } .tools .ui-segment { width: 100%; } .tools .ui-segment button { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page pg mid">
+  <header class="head"><div><h1>Tee times</h1></div><div class="tools"><div class="lab"><span id="pl">Players</span><span class="ui-segment" role="group" aria-labelledby="pl" id="players"><button data-value="1">1</button><button data-value="2">2</button><button data-value="3">3</button><button data-value="4">4</button></span></div><div class="lab"><span id="hl">Holes</span><span class="ui-segment" role="group" aria-labelledby="hl" id="holes"><button data-value="9">9</button><button data-value="18">18</button></span></div></div></header>
+  <div class="days" id="days" role="group" aria-label="Day"></div>
+  <div class="secs" id="list"></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="one" aria-labelledby="ot"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ot"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><p id="oi"></p><div class="who" id="who"></div><label class="ui-choice"><input class="ui-check" type="checkbox" id="cart"><span class="ui-choice__text"><span id="ct"></span></span></label><p class="tot"><span>Pay at the desk</span><span class="num" id="tot"></span></p></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" id="book"></button></div></dialog>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const h = ui.escape, icon = ui.icon, state = ui.state, D = s => ui.date.fromIso(s), TODAY = ui.date.iso(ui.date.today());
+// draw again and keep the focus on the same control
+function keep(draw) { const k = document.activeElement?.dataset?.k; draw(); if (k) $(`[data-k="${CSS.escape(k)}"]`)?.focus({ preventScroll: true }); }
+const add = (s, n) => ui.date.iso(ui.date.addDays(D(s), n)), day = s => `${D(s).getDate()} ${ui.date.MONTHS[D(s).getMonth()].slice(0, 3)}`;
+const gap = (a, b) => Math.round((D(b) - D(a)) / 864e5), n1 = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const DAYS = ui.date.DAYS.map(d => d.slice(0, 3)), dow = s => DAYS[(D(s).getDay() + (/^Mon/.test(DAYS[0]) ? 6 : 0)) % 7], long = s => s === TODAY ? 'today' : `${dow(s)} ${day(s)}`;
+const NOW = 13 + 20 / 60, t12 = (x, end = true) => { const H = Math.floor(x), m = Math.round((x - H) * 60); return `${H % 12 || 12}${m ? ':' + String(m).padStart(2, '0') : ''}${end ? H % 24 < 12 ? ' am' : ' pm' : ''}`; };
+const span = (a, b) => `${t12(a, (a < 12) !== (b < 12))} to ${t12(b)}`, cap = s => s[0].toUpperCase() + s.slice(1), $$$ = n => ui.money(n).replace(/\.00$/, '');
+const busy = (a, b, c) => { let x = (a * 73 + b * 151 + c * 283 + 17) * 2654435761 >>> 0; x ^= x >>> 15; return (x * 2246822519 >>> 0) % 100; };
+const dayStrip = (el, n, on) => { el.innerHTML = Array.from({ length: n }, (_, i) => add(TODAY, i)).map(d => `<button data-day="${d}" data-k="d${d}" aria-pressed="${d === on}"><small>${d === TODAY ? 'Today' : dow(d)}</small><b>${day(d)}</b></button>`).join(''); };
+
+let on = TODAY, players = state === 'four-players' ? 4 : 2, holes = 9, cur = null; const mine = [], gone = new Set(); const COST = { 9: 24, 18: 42 };
+[['#players', players], ['#holes', holes]].forEach(([id, v]) => $$(id + ' button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.value === v)));
+if (state === 'nothing-fits') on = add(TODAY, 5);
+const taken = (d, x) => { const n = gap(TODAY, d), v = busy(n, Math.round(x * 6), 3); if (n === 5) return v < 60 ? 4 : 3; return v < 34 ? 0 : v < 48 ? 1 : v < 70 ? 2 : v < 82 ? 3 : 4; };
+const times = d => Array.from({ length: 35 }, (_, i) => 7 + i / 3).filter(x => (d !== TODAY || x > NOW + .2) && (holes === 9 || x <= 14.01));
+if (state === 'nothing-fits') { players = 3; $$('#players button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === '3')); }
+const got = (d, x) => mine.find(m => m.d === d && m.x === x), leftAt = (d, x) => 4 - taken(d, x) - (got(d, x)?.n || 0);
+function draw() {
+  dayStrip($('#days'), 7, on); const all = times(on), l = all.filter(x => leftAt(on, x) >= players || got(on, x)), hid = all.filter(x => leftAt(on, x) > 0 && !l.includes(x)).length;
+  const row = x => { const t = taken(on, x), m = got(on, x), lf = leftAt(on, x), dots = Array.from({ length: 4 }, (_, i) => `<i class="${i < t ? 'x' : m && i < t + m.n ? 'me' : ''}"></i>`).join(''); return `<li><span class="tm">${t12(x)}</span><span class="dots" aria-hidden="true">${dots}</span><span class="lf ${m ? '' : 'ui-muted'}">${m ? `<b>You${m.n > 1 ? ` and ${m.n - 1} more` : ''}</b>` : lf === 4 ? 'All 4 places free' : `${n1(lf, 'place')} left`}</span><span class="num">${m ? '' : $$$(COST[holes])}</span>${m ? `<button class="ui-btn" data-k="x${x}" data-cancel="${x}">Cancel</button>` : `<button class="ui-btn" data-k="x${x}" data-x="${x}" aria-label="Book ${t12(x)}">Book</button>`}</li>`; };
+  const sec = (t, a, b) => { const p = l.filter(x => x >= a && x < b); return p.length ? `<section class="sec"><h2 class="h">${t}</h2><ul class="tt">${p.map(row).join('')}</ul></section>` : ''; };
+  $('#list').innerHTML = l.length ? sec('Morning', 0, 12) + sec('Afternoon', 12, 24) + (hid ? `<p class="ui-muted">${n1(hid, 'more time has', 'more times have')} fewer than ${n1(players, 'place')} left.</p>` : '') : `<div class="ui-empty"><h3>No time for ${n1(players, 'player')} on ${long(on)}</h3><p>${holes === 18 && on === TODAY ? 'A round of 18 has to start by 2 pm.' : hid ? `${n1(hid, 'time has', 'times have')} room for fewer players.` : 'Everything is taken.'}</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="nx"></button></div></div>`;
+  if (!l.length) { let d = null; for (let i = 1; i < 7 && !d; i++) { const c = add(on, i); if (gap(TODAY, c) < 14 && times(c).some(x => leftAt(c, x) >= players)) d = c; } $('#nx').textContent = `Go to ${long(d)}`; $('#nx').onclick = () => { on = d; draw(); $('#list button')?.focus(); }; }
+}
+function total() { $('#tot').textContent = $$$(COST[holes] * players + ($('#cart').checked ? 15 * Math.ceil(players / 2) : 0)); }
+function open(x) { cur = x; $('#ot').textContent = `${cap(long(on))}, ${t12(x)}`; const t = taken(on, x), free = 4 - t - players; $('#oi').textContent = `${holes} holes for ${players}. ${t ? `You play with ${n1(t, 'other')}.` : free ? `Others can still join: ${n1(free, 'place')} left.` : 'The group is yours.'}`;
+  $('#who').innerHTML = Array.from({ length: players - 1 }, (_, i) => `<div class="ui-field"><label class="ui-label" for="p${i}">Player ${i + 2} <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="p${i}" maxlength="60" placeholder="Name"></div>`).join(''); const c = Math.ceil(players / 2); $('#ct').textContent = `${c === 1 ? 'A golf cart' : c + ' golf carts'}, ${$$$(15 * c)}`; $('#cart').checked = false; total(); $('#book').textContent = `Book for ${players}`; ui.open('one', $(`[data-k="x${x}"]`)); }
+$('#cart').onchange = total;
+$('#book').onclick = () => { const x = cur, d = on; mine.push({ d, x, n: players }); ui.close('one'); draw(); $(`[data-k="x${x}"]`)?.focus(); ui.toast(`Booked: ${long(d)}, ${t12(x)}, ${n1(players, 'player')}`); ui.settle($('#list')); };
+$('#list').addEventListener('click', e => { const b = e.target.closest('[data-x]'), c = e.target.closest('[data-cancel]'); if (b) open(+b.dataset.x); if (c) { const m = got(on, +c.dataset.cancel); mine.splice(mine.indexOf(m), 1); keep(draw); ui.toast('Tee time cancelled', { action: 'Undo', onAction() { mine.push(m); draw(); } }); } });
+$('#days').onclick = e => { const b = e.target.closest('[data-day]'); if (b) { on = b.dataset.day; keep(draw); } };
+$('#players').addEventListener('ui:change', e => { players = +e.detail.value; draw(); }); $('#holes').addEventListener('ui:change', e => { holes = +e.detail.value; draw(); });
+if (state === 'booked') { const x = times(on).filter(x => leftAt(on, x) >= 2)[1]; mine.push({ d: on, x, n: 2 }); }
+draw(); if (state === 'booking') addEventListener('load', () => open(times(on).filter(x => leftAt(on, x) >= 2)[1]));
+</script>
+</body>
+</html>

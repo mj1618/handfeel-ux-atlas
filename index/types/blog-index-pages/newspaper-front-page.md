@@ -98,6 +98,7 @@ One column in the order the editor has set, not column by column: lead, How to g
 - [Live updates page (live blog)](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages/live-updates-page.md) in Article and blog post pages: Short entries with times, newest first, below a strip with the latest facts.
 - Alternative to [Large lead article](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-cards/large-lead-article.md) in Article cards, lists and related articles: One article large, three small ones beside it; the size says which matters most.
 - Alternative to [Editorial template collections](https://mj1618.github.io/handfeel-ux-atlas/index/types/template-gallery-pages/editorial-template-collections.md) in Template gallery pages: A magazine front: picked sets, new ones and the people who made them.
+- Alternative to [Magazine front page with a cover story](https://mj1618.github.io/handfeel-ux-atlas/index/types/magazine-and-member-websites/magazine-front-page.md) in Magazine and membership websites: One big story with a large picture opens the site; the others follow, then the sections.
 
 ## Tested by agents, not by people
 

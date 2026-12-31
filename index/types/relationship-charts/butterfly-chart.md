@@ -74,3 +74,4 @@ The name stands above its pair and the two bars meet in the middle.
 - [Diverging bar chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts/diverging-bar-chart.md): Bars go right when over plan and left when under, from one line in the middle.
 - [Grouped and stacked columns](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/parts-of-several-totals.md) in Bar and share charts: One column per total, split into the same few parts, stacked or side by side.
 - [Comparison table](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/all-facts-side-by-side.md) in Comparisons: Each thing is a column, each fact is a line; a switch hides what is the same.
+- Alternative to [Dumbbell chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/slope-and-dumbbell-charts/dumbbell-chart.md) in Slope, dumbbell and group comparison charts: One row per item with two dots. The bar between them is the gap.

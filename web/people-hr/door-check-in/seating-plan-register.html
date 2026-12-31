@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attendance on a seating plan</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-16); }
+  h1 { margin: 0; font-size: 28px; font-weight: 600; line-height: 1.2; letter-spacing: -.015em; } h2 { margin: 0; font-size: 18px; font-weight: 600; line-height: 1.3; } p { margin: 0; }
+  @media (max-width: 860px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-12); } h1 { font-size: 24px; } }
+  .wrap { max-width: 1080px; } .top { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 12px; } .top p { margin-top: 4px; font-size: 16px; color: var(--text-muted); }
+  .front { margin: var(--sp-6) auto var(--sp-5); padding: 6px; width: min(60%, 420px); border-bottom: 5px solid var(--line-press); color: var(--text-muted); font-size: 14px; text-align: center; }
+  .seats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) 28px repeat(2, minmax(0, 1fr)) 28px repeat(2, minmax(0, 1fr)); gap: 14px 10px; } .seats .gap { grid-row: 1 / span 4; }
+  .grid { grid-template-columns: repeat(6, minmax(0, 1fr)); margin-top: var(--sp-6); }
+  .p { position: relative; display: grid; justify-items: center; gap: 6px; min-width: 0; padding: 12px 6px 10px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: var(--text); font: inherit; cursor: pointer; } .p:hover { background: var(--wash-1); } .p .pic { width: 64px; height: 64px; border-radius: 50%; overflow: hidden; } .p b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 16px; font-weight: 600; } .p .st { font-size: 14px; font-weight: 500; min-height: 1.4em; color: var(--text-muted); }
+  .face { display: block; width: 100%; height: 100%; } .f0 { fill: color-mix(in oklab, var(--k) 16%, var(--surface)); } .f1 { fill: color-mix(in oklab, var(--k) 70%, var(--surface)); } .f2 { fill: color-mix(in oklab, var(--c2) 22%, var(--surface)); } .f3 { fill: color-mix(in oklab, var(--k) 30%, var(--text)); } .f4 { fill: none; stroke: var(--text); stroke-width: 2.2; stroke-linecap: round; }
+  .p.L { border-color: var(--warn); background: color-mix(in oklab, var(--warn) 16%, var(--surface)); box-shadow: inset 0 0 0 1px var(--warn); } .p.A { border-color: var(--bad); border-style: dashed; background: color-mix(in oklab, var(--bad) 9%, var(--surface)); } .p.A .pic { filter: grayscale(1); } .p.L .st, .p.A .st { color: var(--text); font-weight: 600; } .p.free { border-style: dashed; color: var(--text-muted); place-content: center; font-size: 14px; } .p[aria-pressed="true"].mv { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .bar { position: sticky; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: var(--sp-5); padding: 14px 0; border-top: 1px solid var(--line); background: var(--surface); } .bar p { font-size: 16px; font-weight: 500; } .tools { display: flex; gap: 8px; }
+  @media (max-width: 700px) { .seats { grid-template-columns: repeat(2, minmax(0, 1fr)) 6px repeat(2, minmax(0, 1fr)) 6px repeat(2, minmax(0, 1fr)); gap: 8px 4px; } .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; } .p { padding: 8px 2px 6px; border-radius: var(--r-md); } .p .pic { width: 40px; height: 40px; } .p b { font-size: 13px; } .p .st { font-size: 12px; } .p.free { font-size: 12px; } .tools { width: 100%; } .tools .ui-segment { flex: 1; } .tools .ui-segment button { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top"><div><h1 id="h" aria-live="polite"></h1><p id="s"></p></div><div class="tools"><span class="ui-segment" role="group" aria-label="View" id="view"><button type="button" aria-pressed="true" data-value="seats">Seats</button><button type="button" aria-pressed="false" data-value="az">A to Z</button></span><button class="ui-btn" type="button" id="ed" aria-pressed="false">Change seats</button></div></header>
+  <div class="front" id="front">Front of the room</div><div class="seats" id="g"></div>
+  <div class="bar" data-ui-foot><p id="b"></p><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="save">Save register</button></div>
+</main>
+<script>
+// Drawn portraits for the demo: hair and colour follow the number, so a person always looks the same.
+const HAIR = ['M14 30Q12 10 32 10T50 30Q44 20 32 20T14 30Z', 'M13 44Q8 9 32 9T51 44L46 44Q48 24 40 20Q28 26 18 22Q16 30 18 44Z', 'M14 28Q16 8 34 9Q52 11 50 28Q46 18 36 18Q26 24 14 28Z', 'M15 27Q10 14 20 12Q24 4 33 8Q44 4 46 13Q54 16 49 27Q44 18 32 18T15 27Z', 'M14 30Q14 11 32 11T50 30Q42 24 40 17Q30 26 14 30ZM26 11a7 7 0 1 1 12 0Z', 'M12 38Q9 9 32 9T52 38Q50 26 44 20Q30 22 20 19Q14 26 12 38Z'];
+const face = n => `<svg class="face" viewBox="0 0 64 64" style="--k:var(--c${n % 6 + 1})" aria-hidden="true"><rect class="f0" width="64" height="64"/><path class="f1" d="M8 66Q10 50 32 49T56 66Z"/><path class="f2" d="M26 40h12v12q-6 5-12 0Z"/><ellipse class="f2" cx="32" cy="30" rx="15" ry="17"/><path class="f3" d="${HAIR[(n * 5 + (n >> 2)) % 6]}"/><path class="f4" d="M26 31v1M38 31v1M27 38q5 ${3 + n % 3} 10 0"/></svg>`;
+const $ = id => document.getElementById(id), N = ['Ava Thornbury', 'Ben Okonkwo', 'Chloe Ferreira', 'Dylan Marsh', 'Esme Rahman', 'Finn Gallagher', 'Grace Tautahi', 'Hugo Petrov', 'Isla McKinnon', 'Jonah Adeyemi', 'Kaia Lindgren', 'Leo Marchetti', 'Mina Hosseini', 'Noah Whitlock', 'Olive Brandt', 'Paolo Reyes', 'Quinn Ashby', 'Ruby Nakamura', 'Sami Haddad', 'Tess Okafor', 'Uma Krishnan', 'Viktor Dahl'];
+const W = { H: 'Here', L: 'Late', A: 'Away' }; let S, st, view, edit, pick, saved;
+function seed() { const s = ui.state; S = [7, 2, 14, 0, 19, 11, 4, 16, 9, 21, 5, 12, 1, 18, 3, 10, 20, 8, 15, 6, null, 17, 13, null]; st = N.map(() => 'H'); st[3] = 'A'; if (s !== 'all-here') { st[9] = 'L'; st[18] = 'A'; } else st[3] = 'H'; view = s === 'photo-grid' ? 'az' : 'seats'; edit = s === 'change-seats'; pick = null; saved = false; draw(); }
+const first = i => N[i].split(' ')[0];
+function draw(f) {
+  const n = v => st.filter(x => x === v).length; $('h').textContent = edit ? 'Change seats' : `${n('H') + n('L')} of ${N.length} are here`; $('s').textContent = edit ? (pick === null ? 'Press a person, then the seat they move to.' : `Where does ${S[pick] === null ? 'the free seat' : first(S[pick])} go?`) : 'Course room 3, first aid for coaches. Press a face to change it.';
+  $('front').hidden = view === 'az'; $('g').className = view === 'az' ? 'seats grid' : 'seats'; [...$('view').children].forEach(b => b.setAttribute('aria-pressed', b.dataset.value === view)); $('view').hidden = edit; $('ed').textContent = edit ? 'Done' : 'Change seats'; $('ed').setAttribute('aria-pressed', edit); $('ed').hidden = view === 'az';
+  const card = (i, k) => i === null ? (edit ? `<button class="p free ${pick === k ? 'mv' : ''}" type="button" data-k="${k}" aria-pressed="${pick === k}">Free</button>` : '<span class="p free" style="cursor:default">Free</span>') : `<button class="p ${edit ? (pick === k ? 'mv' : '') : st[i]}" type="button" data-p="${i}" data-k="${k}" ${edit ? `aria-pressed="${pick === k}"` : ''} aria-label="${N[i]}${edit ? '' : ', ' + W[st[i]].toLowerCase()}"><span class="pic">${face(i + 1)}</span><b>${first(i)}</b>${edit ? '' : `<span class="st">${st[i] === 'H' ? '' : W[st[i]]}</span>`}</button>`;
+  let h = ''; if (view === 'az') h = N.map((_, i) => card(i, i)).join(''); else S.forEach((i, k) => { h += card(i, k); if (k < 6 && (k === 1 || k === 3)) h += `<span class="gap" style="grid-column:${k === 1 ? 3 : 6}" aria-hidden="true"></span>`; }); $('g').innerHTML = h;
+  document.querySelector('.bar').hidden = edit; const L = st.map((v, i) => [v, i]), w = v => L.filter(x => x[0] === v).map(x => first(x[1])).join(', '); $('b').textContent = [w('L') && `Late: ${w('L')}`, w('A') && `Away: ${w('A')}`].filter(Boolean).join('. ') || 'Nobody is late or away'; $('save').textContent = saved ? 'Saved' : 'Save register'; $('save').classList.toggle('ui-btn--primary', !saved);
+  if (f !== undefined) { const b = document.querySelector(`[data-k="${f}"]`); if (b) b.focus(); } }
+$('g').onclick = e => { const b = e.target.closest('button'); if (!b) return; const k = +b.dataset.k; if (edit) { if (pick === null) pick = k; else { const a = pick; [S[a], S[k]] = [S[k], S[a]]; pick = null; if (a !== k) ui.toast('Seats changed', { action: 'Undo', onAction() { [S[a], S[k]] = [S[k], S[a]]; draw(); } }); } return draw(k); } const i = +b.dataset.p; st[i] = { H: 'A', A: 'L', L: 'H' }[st[i]]; saved = false; draw(k); ui.say(`${N[i]}, ${W[st[i]].toLowerCase()}`); };
+$('g').onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 6, ArrowUp: -6 }[e.key]; if (!d) return; e.preventDefault(); let k = +e.target.dataset.k + d; const b = document.querySelector(`button[data-k="${k}"]`); if (b) b.focus(); };
+$('view').addEventListener('ui:change', e => { view = e.detail.value; draw(); }); $('ed').onclick = () => { edit = !edit; pick = null; draw(); };
+$('save').onclick = () => { if (saved) return; saved = true; draw(); ui.toast('Register saved', { action: 'Undo', onAction() { saved = false; draw(); } }); };
+document.addEventListener('ui:state', seed); seed();
+</script>
+</body>
+</html>

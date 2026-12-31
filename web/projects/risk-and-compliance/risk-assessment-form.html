@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Risk assessment: one risk before and after what you do about it</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* shared by the options of this type */
+body { background: var(--surface); }
+.pg { gap: var(--sp-5); overflow-wrap: anywhere; }
+.pg p, .ui-dialog p { margin: 0; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--sp-3) var(--sp-4); }
+.head > div:first-child { flex: 1 1 200px; min-width: 0; display: grid; gap: 4px; }
+.head h1 { margin: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; text-wrap: balance; }
+.head p { color: var(--text-muted); }
+.name { border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-strong); text-align: left; padding: 0; margin: 0; cursor: pointer; border-radius: 3px; min-width: 0; min-height: 24px; }
+.name:hover { text-decoration: underline; text-underline-offset: 3px; }
+.num { font-variant-numeric: tabular-nums; }
+.is-bad { color: var(--bad); } .is-good { color: var(--good); }
+.ui-dialog__body { display: grid; gap: var(--sp-5); align-content: start; }
+.ui-dialog .ui-dl { margin: 0; }
+h2.h, h3.h { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+@media (max-width: 640px) { .head h1 { font-size: 22px; line-height: 28px; } .pg { gap: var(--sp-4); } }
+.mid { max-width: 1000px; margin-inline: auto; width: 100%; }
+.ui-segment { overflow-wrap: normal; } .ui-segment button { white-space: nowrap; } .ui-dialog__body { padding-top: 6px; }
+.t-high { background: color-mix(in oklab, var(--bad) 20%, var(--surface)); } .t-mid { background: color-mix(in oklab, var(--warn) 15%, var(--surface)); } .t-low { background: var(--surface-2); }
+/* this option */
+.frm { display: grid; gap: var(--sp-8); }
+.part { display: grid; gap: var(--sp-4); }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-6); }
+.pick { border: 0; margin: 0; padding: 0; min-width: 0; } .pick legend { padding: 0 0 var(--sp-2); font-weight: var(--fw-medium); }
+.pick label { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 10px; align-items: center; padding: 8px 10px; border-radius: var(--r-md); cursor: pointer; }
+.pick label:hover { background: var(--wash-1); } .pick label:has(:checked) { background: var(--wash-accent); }
+.pick small { font-size: var(--fs-13); color: var(--text-muted); grid-column: 2; }
+.res { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; padding: 12px 16px; border-radius: var(--r-md); }
+.res b { font-size: var(--fs-20); line-height: 28px; }
+.steps { list-style: none; margin: 0; padding: 0; } .steps li { display: flex; gap: var(--sp-2); align-items: center; border-bottom: 1px solid var(--line); min-height: 44px; } .steps li > span { flex: 1; min-width: 0; }
+@media (max-width: 640px) { .duo { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); } .pick label { min-height: 44px; } .duo.sel { grid-template-columns: 1fr 1fr; } .foot .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--narrow pg">
+  <header class="head"><div><h1>Assess a risk</h1></div></header>
+  <form class="frm" id="f" novalidate>
+    <section class="part"><div class="ui-field"><label class="ui-label" for="n">What could happen?</label><input class="ui-input" id="n" maxlength="90" aria-describedby="ne"><p class="ui-error" id="ne" hidden><i data-ui-icon="alert sm"></i><span>Write what could happen, such as “Main supplier cannot deliver”</span></p></div></section>
+    <section class="part"><h2 class="h">If we do nothing</h2><div class="duo"><fieldset class="pick" id="c1"><legend>How likely?</legend></fieldset><fieldset class="pick" id="h1"><legend>How bad?</legend></fieldset></div><p class="res" id="r1" role="status"></p></section>
+    <section class="part"><h2 class="h">What we do about it</h2><ul class="steps" id="steps"></ul><div class="ui-field"><label class="ui-label" for="st">Add a step</label><div class="ui-row"><input class="ui-input" id="st" maxlength="90" placeholder="Such as “Sign a second supplier”"><button type="button" class="ui-btn ui-btn--lg" id="addst">Add</button></div></div></section>
+    <section class="part" id="after"><h2 class="h">With these steps</h2><div class="duo sel"><div class="ui-field"><label class="ui-label" for="c2">How likely?</label><span class="ui-select"><select id="c2"></select></span></div><div class="ui-field"><label class="ui-label" for="h2">How bad?</label><span class="ui-select"><select id="h2"></select></span></div></div><p class="res" id="r2" role="status"></p></section>
+    <div class="ui-row foot"><button class="ui-btn ui-btn--primary" id="save">Save risk</button></div>
+  </form>
+  <div class="ui-empty" id="done" hidden><h3 id="dt"></h3><p id="dp"></p><div class="ui-empty__actions"><button class="ui-btn" id="again">Change it</button></div></div>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const h = ui.escape, icon = ui.icon, state = ui.state, D = s => ui.date.fromIso(s), TODAY = ui.date.iso(ui.date.today());
+// draw again and keep the focus on the same control
+function keep(draw) { const k = document.activeElement?.dataset?.k; draw(); if (k) $(`[data-k="${CSS.escape(k)}"]`)?.focus({ preventScroll: true }); }
+const add = (s, n) => ui.date.iso(ui.date.addDays(D(s), n)), day = s => `${D(s).getDate()} ${ui.date.MONTHS[D(s).getMonth()].slice(0, 3)}`;
+const gap = (a, b) => Math.round((D(b) - D(a)) / 864e5), n1 = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const PEOPLE = { ik: ['Imogen Kerr', 'IK', 1], jw: ['Jonah Weiss', 'JW', 2], am: ['Ailsa McKinnon', 'AM', 5], mo: ['Malik Osei', 'MO', 4], rl: ['Rosa Lindqvist', 'RL', 3], pr: ['Priya Raghunathan', 'PR', 6] };
+const first = p => PEOPLE[p][0].split(' ')[0], face = (p, size = 'xs') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[p][2]}" aria-hidden="true">${PEOPLE[p][1]}</span>`;
+const options = pick => Object.entries(PEOPLE).map(([k, v]) => `<option value="${k}" ${k === pick ? 'selected' : ''}>${v[0]}</option>`).join('');
+
+const CHANCE = ['Rare', 'Unlikely', 'Possible', 'Likely', 'Almost certain'], HARM = ['Tiny', 'Small', 'Medium', 'Large', 'Severe'];
+// chance times harm; a severe harm is never low, however rare it is
+const level = ([c, m]) => c * m >= 15 ? 'high' : c * m >= 8 || m === 5 ? 'mid' : 'low', WORD = { high: 'High', mid: 'Medium', low: 'Low' };
+const badge = p => `<span class="ui-badge ${level(p) === 'high' ? 'ui-badge--bad' : level(p) === 'mid' ? '' : 'ui-badge--plain'}">${WORD[level(p)]} ${p[0] * p[1]}</span>`;
+const RISKS = [
+  { id: 'pay', n: 'Card payments stop during a sale', w: 'jw', raw: [4, 5], last: [2, 4], now: [4, 4], why: 'Two short outages since October.', todo: [['Add a second payment provider', '2027-01-15'], ['Test the switch before the next sale', '2027-02-05']] },
+  { id: 'data', n: 'Customer data is stolen', w: 'jw', raw: [5, 5], last: [4, 5], now: [3, 5], why: 'All staff now sign in with a second step.', todo: [['Delete customers who left two years ago', '2027-01-29'], ['Second sign-in step for all staff', '2026-11-30', 1]] },
+  { id: 'supplier', n: 'Main supplier cannot deliver', w: 'ik', raw: [4, 5], last: [3, 4], now: [3, 4], why: 'Still 60% of our stock from one supplier.', todo: [['Sign a second supplier for bed linen', '2026-12-18'], ['Keep four weeks of the 20 best sellers', '2026-10-30', 1]] },
+  { id: 'fire', n: 'Fire in the warehouse', w: 'mo', raw: [2, 5], last: [1, 5], now: [1, 5], why: 'Alarm and sprinklers were checked in October.', todo: [['Fire drill with the new team', '2027-02-12'], ['Yearly alarm check', '2026-10-14', 1]] },
+  { id: 'rate', n: 'A weak dollar makes stock dearer', w: 'am', raw: [3, 4], last: [3, 3], now: [3, 3], why: 'Prices are fixed until March.', todo: [['Agree prices in dollars from April', '2027-03-01']] },
+  { id: 'refund', n: 'Fake refund claims', w: 'rl', raw: [4, 3], last: [3, 2], now: [4, 2], why: '14 suspicious claims this quarter, 6 the one before.', todo: [['Ask for a photo above $80', '2027-01-08']] },
+  { id: 'van', n: 'Accident with a delivery van', w: 'mo', raw: [4, 4], last: [3, 4], now: [2, 4], why: 'All eight drivers have done the safety course.', todo: [['Service both vans', '2027-01-22'], ['Safety course for drivers', '2026-11-13', 1]] },
+  { id: 'payroll', n: 'Only one person can run payroll', w: 'am', raw: [3, 4], last: [3, 3], now: [2, 3], why: 'Rosa has done the last two pay runs with Ailsa.', todo: [['Rosa runs January payroll alone', '2027-01-20']] },
+  { id: 'reviews', n: 'Bad reviews after late parcels', w: 'rl', raw: [4, 3], last: [4, 2], now: [3, 2], why: 'Late parcels fell from 6% to 3%.', todo: [['Message people before a parcel is late', '2027-02-26']] },
+  { id: 'label', n: 'Product labels break the rules', w: 'ik', raw: [3, 3], last: [2, 2], now: [2, 2], why: 'No complaint this year.', todo: [['Check labels of the new children’s range', '2027-01-29']] }];
+const score = p => p[0] * p[1], risk = id => RISKS.find(r => r.id === id), next = r => r.todo.find(t => !t[2]);
+const LV = { high: 0, mid: 1, low: 2 }, byLevel = (a, b) => LV[level(a.now)] - LV[level(b.now)] || score(b.now) - score(a.now) || b.now[1] - a.now[1];
+const CS = ['Less than once in 20 years', 'Once in 5 to 20 years', 'Once in 1 to 5 years', 'About once a year', 'Several times a year'], HS = ['Under $1,000, nobody notices', 'Up to $10,000, a bad day', 'Up to $50,000, a bad month', 'Up to $250,000, customers leave', 'More, or somebody is badly hurt'];
+const m = { n: '', a: [0, 0], steps: [], b: [0, 0] };
+if (state !== 'new-risk') Object.assign(m, { n: 'Main supplier cannot deliver', a: [4, 5], steps: ['Keep four weeks of the 20 best sellers', 'Sign a second supplier for bed linen'], b: [3, 4] });
+if (state === 'still-high') m.b = [4, 4];
+const radios = (id, words, notes, v) => $(id).insertAdjacentHTML('beforeend', words.map((w, i) => `<label><input class="ui-radio" type="radio" name="${id.slice(1)}" value="${i + 1}" ${v === i + 1 ? 'checked' : ''}><span>${w}</span><small>${notes[i]}</small></label>`).join(''));
+radios('#c1', CHANCE, CS, m.a[0]); radios('#h1', HARM, HS, m.a[1]); $('#n').value = m.n;
+const tone = p => `res t-${level(p)}`;
+function results() {
+  const a = m.a[0] && m.a[1];
+  $('#r1').hidden = !a; if (a) { $('#r1').className = tone(m.a); $('#r1').innerHTML = `<b>${WORD[level(m.a)]}</b> <span>${score(m.a)} of 25</span>`; }
+  $('#after').hidden = !a || !m.steps.length; if (!a) return;
+  m.b = m.b[0] ? m.b.map((v, i) => Math.min(v, m.a[i])) : [...m.a];
+  [['#c2', CHANCE, 0], ['#h2', HARM, 1]].forEach(([id, w, i]) => { $(id).innerHTML = w.slice(0, m.a[i]).map((t, j) => `<option value="${j + 1}" ${m.b[i] === j + 1 ? 'selected' : ''}>${t}</option>`).join(''); });
+  const lv = level(m.b); $('#r2').className = tone(m.b); $('#r2').innerHTML = `<b>${WORD[lv]}</b> <span>${score(m.b)} of 25${score(m.b) < score(m.a) ? `, was ${score(m.a)}` : ', the steps change nothing yet'}</span>`;
+  $('#save').textContent = needs() ? 'Send to Priya to accept' : 'Save risk';
+}
+const needs = () => level(m.steps.length ? m.b : m.a) === 'high';
+function steps() { $('#steps').innerHTML = m.steps.map((s, i) => `<li><span>${h(s)}</span><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-i="${i}" aria-label="Remove ${h(s)}">${icon('x', 'sm')}</button></li>`).join(''); $('#steps').hidden = !m.steps.length; }
+$('#f').addEventListener('change', e => { const t = e.target; if (t.name === 'c1') m.a[0] = +t.value; else if (t.name === 'h1') m.a[1] = +t.value; else if (t.id === 'c2') m.b[0] = +t.value; else if (t.id === 'h2') m.b[1] = +t.value; else return; const f = document.activeElement; results(); f.focus(); });
+const addStep = () => { const v = $('#st').value.trim(); if (v) { m.steps.push(v); $('#st').value = ''; steps(); results(); } $('#st').focus(); };
+$('#addst').onclick = addStep; $('#st').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); addStep(); } });
+$('#steps').onclick = e => { const b = e.target.closest('[data-i]'); if (!b) return; const i = +b.dataset.i, [s] = m.steps.splice(i, 1); steps(); results(); $('#st').focus(); ui.toast('Step removed', { action: 'Undo', onAction() { m.steps.splice(i, 0, s); steps(); results(); } }); };
+$('#n').addEventListener('input', () => { if ($('#n').value.trim()) { $('#ne').hidden = true; $('#n').removeAttribute('aria-invalid'); } });
+$('#f').onsubmit = e => { e.preventDefault(); m.n = $('#n').value.trim(); if (!m.n) { $('#ne').hidden = false; $('#n').setAttribute('aria-invalid', 'true'); return $('#n').focus(); }
+  for (const [i, id, w] of [[0, 'c1', 'how likely it is'], [1, 'h1', 'how bad it would be']]) if (!m.a[i]) { ui.toast(`Choose ${w}`, { kind: 'bad' }); return $(`#${id} input`).focus(); }
+  finish(); };
+function finish() { const p = m.steps.length ? m.b : m.a; $('#f').hidden = $('.head').hidden = true; $('#done').hidden = false; $('#dt').textContent = needs() ? 'Priya has been asked' : `Saved as ${WORD[level(p)].toLowerCase()}`; $('#dp').textContent = needs() ? `“${m.n}” stays high, even with your steps. Priya Raghunathan accepts it or asks for more.` : `“${m.n}” is in the register. It is due for another look on 28 March.`; $('#again').focus(); }
+$('#again').onclick = () => { $('#f').hidden = $('.head').hidden = false; $('#done').hidden = true; $('#n').focus(); };
+steps(); results(); if (state === 'saved') finish();
+</script>
+</body>
+</html>

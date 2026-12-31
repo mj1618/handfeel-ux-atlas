@@ -89,6 +89,8 @@ The two columns stay side by side, because that is the point. Each record takes 
 - [Conflicting record comparison](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/which-one-is-right.md) in Comparisons: Two sources disagree: pick the right value for each fact that differs.
 - [Edit conflict: compare and choose](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes/someone-else-changed-it.md) in Saving changes: A colleague saved first: see both versions side by side and choose which to keep.
 - Alternative to [Connection status list](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/health-of-connections.md): One row per connection: working or not, what waits, and the button that repairs it.
+- Alternative to [Conflict rule per field](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-setup/rule-per-field.md) in Setting up a sync: For each field choose which system wins, between its two real values.
+- Alternative to [Ask each time: a list of conflicts](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-setup/ask-each-time.md) in Setting up a sync: Records changed on both sides wait in a list. Compare the two values and pick one.
 
 ## Tested by agents, not by people
 

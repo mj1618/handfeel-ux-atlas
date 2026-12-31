@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Water tracker with a filling glass</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-16); }
+  h1 { margin: 0; font-size: 28px; font-weight: 600; line-height: 1.2; letter-spacing: -.015em; } h2 { margin: 0; font-size: 18px; font-weight: 600; line-height: 1.3; } p { margin: 0; }
+  @media (max-width: 860px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-12); } h1 { font-size: 24px; } }
+  .wrap { max-width: 920px; } .cols { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: var(--sp-16); align-items: center; }
+  .glass { display: block; width: 100%; max-width: 280px; margin: 0 auto; } .glass .w { fill: color-mix(in oklab, var(--c1) 45%, var(--surface)); } .glass .s { fill: color-mix(in oklab, var(--c1) 65%, var(--surface)); } .glass .g { fill: none; stroke: var(--line-field); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; } .glass .lv { transition: transform .7s var(--ease-out); } .glass .m { stroke: var(--line-field); stroke-width: 1.5; } .glass text { fill: var(--text); font-size: 12px; }
+  .v { font-size: 64px; font-weight: 600; line-height: 1; letter-spacing: -.035em; font-variant-numeric: tabular-nums; } .v small { font-size: 28px; letter-spacing: -.01em; } .go { margin: 10px 0 0; font-size: 18px; color: var(--text-muted); } .go button { min-height: 28px; padding: 2px; font-size: inherit; }
+  .cups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: var(--sp-8); } .cup { display: grid; justify-items: center; align-content: end; gap: 2px; min-height: 124px; padding: 14px 6px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: var(--text); font: inherit; font-size: 15px; font-weight: 500; cursor: pointer; } .cup:hover { background: var(--wash-1); } .cup:active { background: var(--wash-3); } .cup svg { height: 44px; margin-bottom: 6px; } .cup path { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; } .cup path.f { fill: color-mix(in oklab, var(--c1) 40%, var(--surface)); stroke: none; } .cup span { color: var(--text-muted); font-size: 14px; font-weight: 400; }
+  .oth { margin-top: 10px; } .log { margin-top: var(--sp-10); } .log ul { margin: 8px 0 0; padding: 0; list-style: none; } .log li { display: flex; align-items: center; gap: 12px; min-height: 48px; border-top: 1px solid var(--line); font-size: 15px; } .log li span:first-child { width: 76px; color: var(--text-muted); } .log li b { flex: 1; font-weight: 500; }
+  @media (max-width: 760px) { .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .glass { max-width: 170px; } .v, .go { text-align: center; } .v { font-size: 52px; } .cups { margin-top: var(--sp-5); } .oth { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap"><h1 class="ui-sr">Water today</h1>
+  <div class="cols"><svg class="glass" viewBox="0 0 220 300" role="img" id="svg"><defs><clipPath id="in"><path d="M22 12H198L176 284Q175 290 168 290H52Q45 290 44 284Z"/></clipPath></defs><g clip-path="url(#in)"><g class="lv" id="lv"><rect class="w" y="0" width="220" height="300"/><ellipse class="s" cx="110" cy="0" rx="100" ry="7"/></g></g><path class="g" d="M20 10L44 284Q45 291 52 291H168Q175 291 176 284L200 10"/><path class="m" d="M150 40h38"/><text x="116" y="44" >Goal</text></svg>
+    <div><p class="v" id="v" aria-live="polite"></p><p class="go" id="go"></p>
+      <div class="cups" id="cups"></div>
+      <button class="ui-btn ui-btn--ghost oth" type="button" data-ui-dialog="other">Another amount</button></div></div>
+  <section class="log" id="log"></section>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="other" aria-labelledby="ot"><button class="ui-sheet__grip" type="button"></button><form id="of"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ot">Another amount</h2></div><div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="ml">How much?</label><div class="ui-control"><input class="ui-input ui-input--num" id="ml" inputmode="numeric" value="400" autofocus aria-describedby="me"><span class="ui-control__affix">ml</span></div><p class="ui-error" id="me" hidden><i data-ui-icon="alert sm"></i><span>Between 10 and 3,000 ml</span></p></div><label class="ui-choice"><input class="ui-check" type="checkbox" id="keep"><span>Use it instead of the bottle button</span></label></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="submit">Add</button></div></form></dialog>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="goal" aria-labelledby="gt"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="gt">Daily goal</h2></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="gl">Litres a day <output for="gl" data-text="{} L" class="ui-label__hint"></output></label><input class="ui-range" type="range" id="gl" min="1" max="4" step="0.25" value="2"><p class="ui-help">Most adults manage with about 2 litres. Ask your doctor if you have been told to drink less.</p></div></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" data-ui-close>Done</button></div></dialog>
+<script>
+const CUP = [['Glass', 250, 'M9 24L11 41H29L31 24Z', 'M7 6L11 42H29L33 6Z'], ['Mug', 350, 'M7 22H29V38Q29 42 25 42H11Q7 42 7 38Z', 'M7 10H29V38Q29 42 25 42H11Q7 42 7 38ZM29 16H34Q38 16 38 22V26Q38 32 32 32H29'], ['Bottle', 500, 'M11 22H29V39Q29 42 26 42H14Q11 42 11 39Z', 'M16 3H24V9L29 16V39Q29 42 26 42H14Q11 42 11 39V16L16 9Z']];
+const $ = id => document.getElementById(id), l = ml => (ml / 1000).toFixed(2).replace(/0$/, ''), clock = () => { const t = 15 * 60 + 12 + Math.floor(performance.now() / 60000); return `${(t / 60 | 0) - 12}:${String(t % 60).padStart(2, '0')} pm`; };
+let L, goal = 2000, all = false;
+function seed() { const s = ui.state; all = false; L = s === 'empty' ? [] : [['7:20 am', 'Glass', 250], ['9:05 am', 'Mug', 350], ['11:40 am', 'Glass', 250], ['1:15 pm', 'Mug', 350]]; if (s === 'reached') L.push(['2:10 pm', 'Bottle', 500], ['2:55 pm', 'Mug', 350]); draw(); }
+function draw() {
+  const sum = L.reduce((a, x) => a + x[2], 0), left = goal - sum;
+  $('v').innerHTML = `${l(sum)} <small>L</small>`; $('go').innerHTML = `${left > 0 ? `${l(left)} L to go of ` : left ? `${l(-left)} L over your goal of ` : 'Goal reached: '}<button type="button" class="ui-link" data-ui-dialog="goal">${l(goal)} L</button>`;
+  $('lv').style.transform = `translateY(${290 - Math.min(1.06, sum / goal) * 250}px)`; $('svg').setAttribute('aria-label', `${Math.round(sum / goal * 100)}% of the daily goal`);
+  $('cups').innerHTML = CUP.map(([n, m, f, p], i) => `<button class="cup" type="button" data-c="${i}" aria-label="Add a ${n.toLowerCase()}, ${m} ml"><svg viewBox="0 0 40 45" aria-hidden="true"><path class="f" d="${f}"/><path d="${p}"/></svg>${n}<span>${m} ml</span></button>`).join('');
+  const show = [...L].map((x, i) => [x, i]).reverse().slice(0, all ? 99 : 4);
+  $('log').innerHTML = L.length ? `<h2>Today</h2><ul>${show.map(([x, i]) => `<li><span class="ui-num">${x[0]}</span><b>${x[1]}, ${x[2]} ml</b><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-x="${i}" aria-label="Remove ${x[1]}, ${x[0]}"><i data-ui-icon="x sm"></i></button></li>`).join('')}</ul>${L.length > 4 && !all ? '<button class="ui-btn ui-btn--ghost" type="button" id="all">Show all</button>' : ''}` : '<p class="ui-muted">Nothing yet today. Press what you drank.</p>';
+}
+function add(n, m) { const e = [clock(), n, m]; L.push(e); draw(); ui.toast(`${n}, ${m} ml added`, { action: 'Undo', onAction() { L.splice(L.indexOf(e), 1); draw(); } }); }
+document.addEventListener('click', e => { const c = e.target.closest('[data-c]'), x = e.target.closest('[data-x]'); if (c) { add(CUP[c.dataset.c][0], CUP[c.dataset.c][1]); document.querySelector(`[data-c="${c.dataset.c}"]`).focus(); } if (x) { const i = +x.dataset.x, o = L.splice(i, 1)[0]; draw(); ui.toast(`${o[1]}, ${o[2]} ml removed`, { action: 'Undo', onAction() { L.splice(i, 0, o); draw(); } }); (document.querySelector('[data-x]') || document.querySelector('.cup')).focus(); } if (e.target.id === 'all') { all = true; draw(); } });
+$('of').onsubmit = e => { e.preventDefault(); const m = +$('ml').value.replace(/[^\d.]/g, ''), ok = m >= 10 && m <= 3000; $('me').hidden = ok; $('ml').setAttribute('aria-invalid', !ok); if (!ok) return $('ml').focus(); if ($('keep').checked) { CUP[2][1] = m; $('keep').checked = false; } ui.close('other'); add('Drink', m); };
+$('gl').oninput = () => { goal = +$('gl').value * 1000; draw(); };
+document.addEventListener('ui:state', seed); seed();
+</script>
+</body>
+</html>

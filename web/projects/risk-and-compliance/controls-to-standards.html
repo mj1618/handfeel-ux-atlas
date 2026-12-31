@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Controls mapped to standards: one proof counts for several</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* shared by the options of this type */
+body { background: var(--surface); }
+.pg { gap: var(--sp-5); overflow-wrap: anywhere; }
+.pg p, .ui-dialog p { margin: 0; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--sp-3) var(--sp-4); }
+.head > div:first-child { flex: 1 1 200px; min-width: 0; display: grid; gap: 4px; }
+.head h1 { margin: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; text-wrap: balance; }
+.head p { color: var(--text-muted); }
+.name { border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-strong); text-align: left; padding: 0; margin: 0; cursor: pointer; border-radius: 3px; min-width: 0; min-height: 24px; }
+.name:hover { text-decoration: underline; text-underline-offset: 3px; }
+.num { font-variant-numeric: tabular-nums; }
+.is-bad { color: var(--bad); } .is-good { color: var(--good); }
+.ui-dialog__body { display: grid; gap: var(--sp-5); align-content: start; }
+.ui-dialog .ui-dl { margin: 0; }
+h2.h, h3.h { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+@media (max-width: 640px) { .head h1 { font-size: 22px; line-height: 28px; } .pg { gap: var(--sp-4); } }
+.mid { max-width: 1000px; margin-inline: auto; width: 100%; }
+.ui-segment { overflow-wrap: normal; } .ui-segment button { white-space: nowrap; } .ui-dialog__body { padding-top: 6px; }
+.t-high { background: color-mix(in oklab, var(--bad) 20%, var(--surface)); } .t-mid { background: color-mix(in oklab, var(--warn) 15%, var(--surface)); } .t-low { background: var(--surface-2); }
+/* this option */
+.ui-table { table-layout: fixed; } .ui-table th:first-child { width: 36%; } .ui-table td, .ui-table th { vertical-align: middle; }
+.hd { border: 0; background: none; color: inherit; font: inherit; text-align: left; padding: 6px 8px; margin: -2px -8px; border-radius: var(--r-md); cursor: pointer; display: grid; gap: 2px; width: calc(100% + 8px); } .hd:hover { background: var(--wash-1); } .hd[aria-pressed=true] { background: var(--wash-accent); }
+.hd b { color: var(--text); font-size: var(--fs-14); } .hd span { font-weight: var(--fw-regular); font-size: var(--fs-13); color: var(--text-muted); }
+.ok, .no { display: inline-flex; gap: 6px; align-items: center; } .no { color: var(--bad); font-weight: var(--fw-medium); } .ok { color: var(--text-muted); }
+.ui-table tbody tr { cursor: pointer; } td.dim > * { visibility: hidden; }
+.sel { display: none; } .code { font-variant-numeric: tabular-nums; }
+.lst { list-style: none; padding: 0; margin: 0; } .lst li { display: flex; justify-content: space-between; gap: var(--sp-3); border-top: 1px solid var(--line); padding: 10px 0; }
+@media (max-width: 760px) { .sel { display: grid; flex: 1 1 100%; } .ui-table colgroup, .ui-table thead { display: none; } .ui-table, .ui-table tbody { display: block; } .ui-table tr { display: flex; gap: var(--sp-3); align-items: center; border-bottom: 1px solid var(--line); padding: 12px 0; min-height: 44px; } .ui-table td { border: 0; padding: 0; height: auto; } .ui-table td:first-child { flex: 1; min-width: 0; } .ui-table td:not(:first-child):not(.on) { display: none; } .ui-table tr.skip { display: none; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide pg">
+  <header class="head"><div><h1 id="t"></h1><p id="s"></p></div><div class="ui-field sel"><label class="ui-label" for="std">Standard</label><span class="ui-select"><select id="std"></select></span></div></header>
+  <div class="ui-tablewrap"><table class="ui-table ui-table--roomy"><thead><tr id="hd"></tr></thead><tbody id="rows"></tbody></table></div>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="one" aria-labelledby="ot"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ot"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="ob"></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" id="fix"></button></div></dialog>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const h = ui.escape, icon = ui.icon, state = ui.state, D = s => ui.date.fromIso(s), TODAY = ui.date.iso(ui.date.today());
+// draw again and keep the focus on the same control
+function keep(draw) { const k = document.activeElement?.dataset?.k; draw(); if (k) $(`[data-k="${CSS.escape(k)}"]`)?.focus({ preventScroll: true }); }
+const add = (s, n) => ui.date.iso(ui.date.addDays(D(s), n)), day = s => `${D(s).getDate()} ${ui.date.MONTHS[D(s).getMonth()].slice(0, 3)}`;
+const gap = (a, b) => Math.round((D(b) - D(a)) / 864e5), n1 = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const PEOPLE = { ik: ['Imogen Kerr', 'IK', 1], jw: ['Jonah Weiss', 'JW', 2], am: ['Ailsa McKinnon', 'AM', 5], mo: ['Malik Osei', 'MO', 4], rl: ['Rosa Lindqvist', 'RL', 3], pr: ['Priya Raghunathan', 'PR', 6] };
+const first = p => PEOPLE[p][0].split(' ')[0], face = (p, size = 'xs') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[p][2]}" aria-hidden="true">${PEOPLE[p][1]}</span>`;
+const options = pick => Object.entries(PEOPLE).map(([k, v]) => `<option value="${k}" ${k === pick ? 'selected' : ''}>${v[0]}</option>`).join('');
+
+const STD = [['ISO 27001', 'iso'], ['PCI DSS', 'pci'], ['SOC 2', 'soc'], ['Privacy Act', 'pri']];
+const C = [
+  ['mfa', 'Second step at sign-in', 'jw', 'ok', 'sign-in-settings.pdf', { iso: 'A.8.5', pci: '8.4', soc: 'CC6.1', pri: 'APP 11' }],
+  ['access', 'Access looked at every quarter', 'jw', 'old', 'access-list-september.xlsx', { iso: 'A.5.18', pci: '7.2', soc: 'CC6.3' }],
+  ['delete', 'Old customer data is deleted', 'jw', 'none', '', { iso: 'A.8.10', pci: '3.2', pri: 'APP 11' }],
+  ['crypt', 'Customer data is encrypted', 'jw', 'ok', 'encryption-report.pdf', { iso: 'A.8.24', pci: '4.2', soc: 'CC6.7', pri: 'APP 11' }],
+  ['train', 'Staff learn to handle data', 'rl', 'ok', 'training-list.xlsx', { iso: 'A.6.3', pci: '12.6', soc: 'CC1.4' }],
+  ['plan', 'Plan for a data leak', 'pr', 'ok', 'data-leak-plan.pdf', { iso: 'A.5.24', pci: '12.10', soc: 'CC7.4', pri: 'Part IIIC' }],
+  ['scan', 'Shop scanned for weak spots', 'jw', 'ok', 'scan-december.pdf', { iso: 'A.8.8', pci: '11.3', soc: 'CC7.1' }],
+  ['backup', 'Backups restored as a test', 'jw', 'ok', 'restore-test.pdf', { iso: 'A.8.13', soc: 'A1.3' }],
+  ['supply', 'Suppliers checked before we sign', 'ik', 'ok', 'supplier-checks.xlsx', { iso: 'A.5.19', pci: '12.8', soc: 'CC9.2', pri: 'APP 8' }]].map(([id, n, w, s, file, m]) => ({ id, n, w, s, file, m }));
+let col = state === 'one-standard' ? 'pri' : null, open = null, phone = 'iso'; if (col) phone = col; if (state === 'all-proven') C.forEach(c => { c.s = 'ok'; c.file ||= 'clean-up-log.pdf'; });
+const inp = Object.assign(document.createElement('input'), { type: 'file' }), label = s => s === 'old' ? 'Out of date' : 'No proof', met = k => [C.filter(c => c.m[k] && c.s === 'ok').length, C.filter(c => c.m[k]).length];
+$('#std').innerHTML = STD.map(([n, k]) => `<option value="${k}" ${k === phone ? 'selected' : ''}>${n}</option>`).join('');
+function draw() {
+  const bad = C.filter(c => c.s !== 'ok'), hit = bad.reduce((a, c) => a + Object.keys(c.m).length, 0);
+  $('#t').textContent = bad.length ? `${n1(bad.length, 'missing proof holds', 'missing proofs hold')} up ${hit} requirements` : 'Everything is proven for all four standards'; $('#s').textContent = 'Each row is one thing we do. Its proof counts for every standard in that row.';
+  $('#hd').innerHTML = '<th scope="col">What we do</th>' + STD.map(([n, k]) => { const [a, b] = met(k); return `<th scope="col"><button class="hd" data-c="${k}" data-k="h${k}" aria-pressed="${col === k}"><b>${n}</b><span>${a === b ? 'All ' + b : `${a} of ${b}`} met</span></button></th>`; }).join('');
+  $('#rows').innerHTML = C.filter(c => !col || c.m[col]).sort((a, b) => (a.s === 'ok') - (b.s === 'ok')).map(c => `<tr data-r="${c.id}" class="${c.m[phone] ? '' : 'skip'}"><td><span class="ui-two ui-two--wrap"><button class="name" data-k="${c.id}">${h(c.n)}</button><small>${PEOPLE[c.w][0]}</small></span></td>${STD.map(([n, k]) => `<td class="${k === phone ? 'on' : ''}">${c.m[k] ? c.s === 'ok' ? `<span class="ok">${icon('check', 'sm')}<span class="ui-sr">Met, </span><span class="code">${c.m[k]}</span></span>` : `<span class="no">${icon('x', 'sm')}<span>${label(c.s)}</span></span>` : `<span class="ui-sr">Not asked by ${n}</span>`}</td>`).join('')}</tr>`).join('');
+}
+function panel() { const c = open; $('#ot').textContent = c.n; $('#ob').innerHTML = `<dl class="ui-dl ui-dl--start"><dt>Owner</dt><dd>${PEOPLE[c.w][0]}</dd><dt>Proof</dt><dd>${c.file ? h(c.file) : 'None yet'}</dd><dt>State</dt><dd class="${c.s === 'ok' ? '' : 'is-bad'}">${c.s === 'ok' ? 'Valid' : c.s === 'old' ? 'Out of date since 22 Dec' : 'No proof'}</dd></dl><div><h3 class="h">Counts for ${Object.keys(c.m).length} requirements</h3><ul class="lst">${STD.filter(s => c.m[s[1]]).map(([n, k]) => `<li><span>${n}</span><span class="code">${c.m[k]}</span></li>`).join('')}</ul></div>`; $('#fix').textContent = c.s === 'ok' ? 'Replace proof' : 'Add proof'; $('#fix').classList.toggle('ui-btn--primary', c.s !== 'ok'); }
+const show = id => { open = C.find(c => c.id === id); panel(); ui.open('one', $(`[data-k="${id}"]`)); };
+$('#rows').onclick = e => { const r = e.target.closest('tr'); if (r) show(r.dataset.r); };
+$('#hd').onclick = e => { const b = e.target.closest('[data-c]'); if (b) { col = col === b.dataset.c ? null : b.dataset.c; keep(draw); } };
+$('#std').onchange = e => { phone = e.target.value; col = null; draw(); }; matchMedia('(max-width: 760px)').addEventListener('change', () => { col = null; draw(); });
+$('#fix').onclick = () => { inp.onchange = () => { if (!inp.files[0]) return; const c = open, old = { s: c.s, file: c.file }; c.file = inp.files[0].name; c.s = 'ok'; inp.value = ''; draw(); ui.close('one'); ui.toast(`Proof counts for ${Object.keys(c.m).length} requirements`, { action: 'Undo', onAction() { Object.assign(c, old); draw(); } }); }; inp.click(); };
+draw(); if (state === 'control-open') addEventListener('load', () => show('access'));
+</script>
+</body>
+</html>

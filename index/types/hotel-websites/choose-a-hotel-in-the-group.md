@@ -77,3 +77,4 @@ Must-haves scroll sideways in one row. A switch shows the list or the map. Under
 
 - [Map and list search pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages.md): Choose a place to rent, visit or collect from, by where it is and what it offers.
 - [Hotel website with booking bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-websites/hotel-website-with-booking-bar.md): A big picture of the hotel with a date box on it. Choose dates and every room shows its total.
+- Alternative to [Holiday houses by week](https://mj1618.github.io/handfeel-ux-atlas/index/types/holiday-rental-websites/weeks-by-house.md) in Holiday rental websites: Your houses down the side, weeks across, a price in every free week. Press one to ask for it.

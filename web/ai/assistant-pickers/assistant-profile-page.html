@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profile page of an assistant</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .page { max-width: 1120px; margin: 0 auto; padding: 32px 32px 48px; display: grid; gap: 24px; } .page > * { min-width: 0; }
+  h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; text-wrap: balance; }
+  .tile { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--r-md); background: var(--surface-2); color: var(--text); } .tile--sm { width: 28px; height: 28px; }
+  @media (max-width: 640px) { .page { padding: 20px 16px 40px; gap: 20px; } h1 { font-size: 22px; line-height: 28px; } }
+  .page { max-width: 1040px; } .back { justify-self: start; margin-left: -8px; }
+  .hero { display: flex; flex-wrap: wrap; gap: 16px 20px; align-items: center; } .hero .tile { width: 64px; height: 64px; border-radius: var(--r-lg); } .hero .tile .ui-icon { width: 28px; height: 28px; } .hero > div { flex: 1 1 320px; min-width: 0; } .hero p { margin: 2px 0 0; font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); } .hero > .acts { flex: none; display: flex; gap: 8px; }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 56px; align-items: start; } .main { display: grid; gap: 28px; min-width: 0; } h2 { margin: 0 0 10px; font-size: var(--fs-16); line-height: 24px; }
+  .can { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 32px; } .can ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; } .can li { display: flex; gap: 8px; } .can li > .ui-icon { flex: none; margin-top: 2px; color: var(--text-muted); }
+  .try { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 16px; display: grid; gap: 14px; } .try h2 { margin: 0; } .qs { display: flex; flex-wrap: wrap; gap: 8px; } .qs .ui-btn { height: auto; min-height: 32px; white-space: normal; text-align: left; padding-block: 5px; } .qs .ui-btn[aria-pressed="true"] { background: var(--wash-2); border-color: var(--text); }
+  .ans { display: grid; gap: 10px; min-height: 148px; align-content: start; line-height: 1.55; } .ans p { margin: 0; } .ans .ui-bubble--me { justify-self: end; }
+  .facts { font-size: var(--fs-13); } .facts dt { color: var(--text-muted); } .facts dd { margin: 0 0 12px; } .facts dl { margin: 0; }
+  @media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: 28px; } } @media (max-width: 640px) { .hero .tile { width: 48px; height: 48px; } .hero > div { flex-basis: 200px; } .hero > .acts { width: 100%; } .acts .ui-btn { flex: 1; } .can { grid-template-columns: minmax(0, 1fr); } .qs .ui-btn { min-height: 44px; width: 100%; justify-content: flex-start; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="page">
+  <a class="ui-btn ui-btn--ghost ui-btn--sm back" href="#all"><i data-ui-icon="chevron-left sm"></i>All assistants</a>
+  <header class="hero" id="hero"></header>
+  <div class="ui-alert ui-alert--warn" id="off" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">Switched off until Thursday</p><p>Amara Nwosu is updating what it reads. Sales reports can list unpaid invoices until then.</p></div></div>
+  <div class="cols"><div class="main">
+    <section class="try" aria-labelledby="th"><h2 id="th">See how it answers</h2><div class="qs" role="group" aria-label="Example questions" id="qs"></div><div class="ans" id="ans" aria-live="polite"></div></section>
+    <div class="can"><section><h2>Good at</h2><ul id="good"></ul></section><section><h2>Not for</h2><ul id="not"></ul></section></div>
+  </div><aside class="facts" aria-label="Facts"><dl><dt>Reads</dt><dd>Invoices, payments, customers</dd><dt>Does</dt><dd>Drafts reminders. It asks before it sends one</dd><dt>Used by</dt><dd>14 people here. 92% of its answers were marked as helpful</dd><dt>Looked after by</dt><dd>Amara Nwosu, accounts</dd><dt>Last changed</dt><dd>12 December 2026: knows part payments</dd></dl></aside></div>
+</main>
+<!-- handfeel:component:end -->
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+/* ---- the assistants of Northside Supplies: the same in every option. [question, answer, where it looked] ---- */
+const BOTS = {
+  late: { name: 'Late payments', job: 'Money', icon: 'receipt', uses: 14, good: 'Finds unpaid invoices and writes the reminders', words: /late|overdue|unpaid|owe|remind|chase|invoice|paid/i, ask: [['Who is more than three weeks late?', '3 customers, $7,295.00 in all: Marchetti Catering $4,290.00 (28 days), Delacroix Interiors $1,145.00 (24 days) and Okafor and Daughters $1,860.00 (22 days).', '46 open invoices, today'], ['Write a friendly reminder to Marchetti Catering', 'Hello Gina, invoice INV-2031 for $4,290.00 was due on 30 November. Could you tell us when we can expect it? The invoice is attached.', 'INV-2031']] },
+  sales: { name: 'Sales reports', job: 'Money', icon: 'chart', uses: 12, good: 'Answers questions about sales with figures', words: /sales|sold|revenue|best|month|quarter|report|customers? buy/i, ask: [['How did December go against last year?', 'Up 9%: $31,200.00 against $28,600.00. Paper goods grew most. Cleaning supplies fell by $1,400.00.', '612 orders, up to today'], ['Who are our five largest customers?', 'The Royal Hotel, Bellbird Primary School, Marchetti Catering, Banksia Dental Group and Delacroix Interiors. Together they are 41% of sales.', 'Orders of 2026']] },
+  reply: { name: 'Customer replies', job: 'Customers', icon: 'chat', uses: 11, good: 'Drafts answers in your tone, from past emails', words: /reply|answer|email|complain|customer|apolog/i, ask: [['Answer the email about the broken cups', 'Hello Priya, I am sorry the cups arrived broken. A new box leaves today and arrives on Wednesday. Please keep the old one, nobody needs it back.', 'Her email and your returns policy'], ['Say no to a refund after 90 days', 'Hello Tom, our returns run for 30 days, so I cannot refund this order. I can offer 15% off the next one instead.', 'Your returns policy'], ['Write to the customer about the late order', 'Hello Priya, your order leaves two days late, because the cups came in late. It arrives on Wednesday, and the freight is on us.', 'Order 4182 and your last emails'], ['Write a friendly reminder to Marchetti Catering', 'Hi Gina, a quick one before the new year: the November invoice is still open. Could you send it through this week? Tell me if anything on it is wrong.', 'Your last 6 emails to her']] },
+  stock: { name: 'Stock planner', job: 'Stock', icon: 'box', uses: 9, good: 'Says what runs out, and how much to order', words: /stock|runs? out|order more|reorder|supplier|shelf/i, ask: [['What runs out before the new year?', 'Two items: paper napkins on Wednesday and dish soap, 5 litres, on Thursday. Both take 3 days to arrive, so order today.', 'Stock and sales of the last 60 days'], ['How many boxes of cups should I order?', '24 boxes. You sell about 5 a week and the next delivery slot is in February.', 'Sales since July']] },
+  contract: { name: 'Contract reader', job: 'Documents', icon: 'file', uses: 7, good: 'Finds dates, prices and unusual clauses in a contract', words: /contract|clause|agreement|terms|lease|notice|renew/i, ask: [['When can we leave the warehouse lease?', 'On 30 June 2027, with notice in writing by 31 March. Without notice it runs on for two years.', 'Lease, page 6, clause 14.2'], ['Is anything unusual in the courier contract?', 'Yes, one thing: prices can rise twice a year without a limit. The other two courier contracts have a limit of 5%.', 'Courier contract, clause 8']] },
+  notes: { name: 'Meeting notes', job: 'Documents', icon: 'mic', uses: 7, good: 'Turns a recording into decisions and tasks', words: /meeting|recording|minutes|notes|decid/i, ask: [['What did we decide on Monday?', 'Two things: the price list changes on 1 February, and Malik calls the three late customers. Nothing was decided about the van.', 'Monday meeting, 34 minutes'], ['List my tasks from this week', 'Send the price list to print, ask for a second van quote, and approve the leave of Amara.', '3 meetings']] },
+  texts: { name: 'Product texts', job: 'Documents', icon: 'edit', uses: 5, good: 'Writes descriptions from a data sheet', words: /description|product text|describe|web ?shop|headline/i, ask: [['Describe the bamboo tray', 'A light tray for six cups, made of one piece of bamboo. It is safe for food, wipes clean and stacks flat.', 'Data sheet BT-6'], ['Shorten the text of the paper napkins', 'Soft, two layers, 33 cm. 1,200 in a box.', 'Product page']] },
+  leave: { name: 'Leave and pay', job: 'People', icon: 'calendar', uses: 5, good: 'Explains leave, pay days and the handbook', words: /days of leave|my leave|holiday|pay ?day|sick|handbook|salary/i, ask: [['How many days of leave do I have?', '11.5 days. 4 of them end on 30 June if you do not take them.', 'Your leave record'], ['When is the January pay day?', 'Thursday, 14 January.', 'Pay calendar']] },
+  translate: { name: 'Translator', job: 'Documents', icon: 'globe', uses: 4, good: 'Translates letters and keeps your product names', words: /translat|italian|french|german|spanish|vietnamese/i, ask: [['Say in Italian that the order is late', 'Buongiorno, il vostro ordine arriva con due giorni di ritardo, mercoledì. Ci scusiamo per il disagio.', 'Your word list'], ['Translate the return policy into Vietnamese', 'The translation is ready as a document of one page. Have the second paragraph checked: it has legal terms.', 'Returns policy']] },
+  payroll: { name: 'Payroll check', job: 'People', icon: 'lock', uses: 2, good: 'Finds mistakes before the pay run', locked: 'For the payroll team', words: /payroll/i, ask: [] },
+};
+const GENERAL = { name: 'General assistant', icon: 'sparkle', good: 'For everything else' };
+const b = BOTS.late, Q = [...b.ask, ['Which customers always pay late?', 'Marchetti Catering: 9 of its last 10 invoices came in late, by 21 days on average. Everybody else pays within a week of the date.', '24 months of payments']];
+const li = (i, l) => l.map((t) => `<li>${icon(i, 'sm')}<span>${t}</span></li>`).join('');
+$('#good').innerHTML = li('check', ['Who owes what, and since when', 'Reminders in three tones', 'Customers who often pay late']);
+$('#not').innerHTML = li('x', ['Bills you have to pay yourself', 'Legal steps against a customer', 'Sales figures: ask <a class="ui-link" href="#sales">Sales reports</a>']);
+$('#qs').innerHTML = Q.map(([q], i) => `<button class="ui-btn ui-btn--sm" type="button" aria-pressed="false" data-i="${i}">${esc(q)}</button>`).join('');
+let kept = false, wait, chat = false;
+function hero() { const s = ui.state, no = s === 'no-access', off = s === 'switched-off'; $('#hero').innerHTML = `<span class="tile">${icon(b.icon)}</span><div><h1>${b.name}</h1><p>${b.good}</p></div><div class="acts">${no ? `<button class="ui-btn ui-btn--primary" id="req">Ask for access</button>` : off ? `<button class="ui-btn" id="tell">Tell me when it is back</button>` : `<button class="ui-btn ui-btn--toggle" id="keep" aria-pressed="${kept}">${icon('pin', 'sm')}${kept ? 'In my list' : 'Add to my list'}</button><button class="ui-btn ui-btn--primary" id="go">Start chat</button>`}</div>`; }
+function show(i, now) {
+  $$('#qs button').forEach((x, k) => x.setAttribute('aria-pressed', k === i)); clearTimeout(wait);
+  const done = () => { $('#ans').innerHTML = `<div class="ui-bubble ui-bubble--me">${esc(Q[i][0])}</div><p>${esc(Q[i][1])}</p><p class="ui-small ui-muted">Looked at: ${esc(Q[i][2])}</p>`; };
+  if (now) return done(); $('#ans').innerHTML = `<div class="ui-bubble ui-bubble--me">${esc(Q[i][0])}</div><span class="ui-spinner ui-spinner--sm" role="img" aria-label="Looking"></span>`; wait = setTimeout(done, 500);
+}
+document.addEventListener('click', (e) => {
+  const x = e.target.closest('button'); if (!x) return; if (x.dataset.i) show(+x.dataset.i);
+  if (x.id === 'keep') { kept = !kept; hero(); $('#keep').focus(); ui.say(kept ? 'Added to your list' : 'Taken off your list'); }
+  if (x.id === 'go') { x.setAttribute('aria-busy', 'true'); setTimeout(() => { x.removeAttribute('aria-busy'); ui.toast('A new chat with Late payments opens'); }, 500); }
+  if (x.id === 'req' || x.id === 'tell') { x.outerHTML = `<button class="ui-btn ui-btn--done" aria-disabled="true" id="ok">${icon('check')}${x.id === 'req' ? 'Asked Amara Nwosu' : 'We will tell you'}</button>`; $('#ok').focus(); }
+});
+document.addEventListener('ui:state', () => { kept = ui.state === 'in-my-list'; $('#off').hidden = ui.state !== 'switched-off'; hero(); show(ui.state === 'other-question' ? 2 : 0, true); });
+</script>
+</body>
+</html>

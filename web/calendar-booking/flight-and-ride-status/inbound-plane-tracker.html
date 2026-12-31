@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inbound plane tracker</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+:is(h1, h2, h3, p, ul, ol, dl, dd, figure) { margin: 0; }
+  .pg { max-width: 920px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-10); display: grid; gap: var(--sp-6); }
+  .big { font-size: var(--fs-32); line-height: 40px; font-weight: 600; letter-spacing: -.02em; text-wrap: balance; }
+  .is-late { color: var(--warn); } .is-off { color: var(--bad); }
+  .was { color: var(--text-muted); font-size: var(--fs-13); } .was s { text-decoration-thickness: 1px; }
+  @media (max-width: 859px) { .pg { padding: var(--sp-5) var(--sp-4) var(--sp-8); gap: var(--sp-5); } .big { font-size: 28px; line-height: 34px; } }
+  .air { position: relative; overflow: hidden; background: color-mix(in oklab, oklch(from var(--c1) l .09 235) 20%, var(--surface)); }
+  .air svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .a-land { fill: color-mix(in oklab, var(--text) 5%, var(--surface)); stroke: color-mix(in oklab, var(--text) 26%, var(--surface)); stroke-width: 1px; }
+  .a-state { fill: none; stroke: color-mix(in oklab, var(--text) 20%, var(--surface)); stroke-width: 1px; stroke-dasharray: 3 3; }
+  .a-way { fill: none; stroke: var(--accent); stroke-width: 3px; stroke-linecap: round; } .a-way.is-ahead { stroke: color-mix(in oklab, var(--text) 55%, var(--surface)); stroke-width: 2px; stroke-dasharray: 1 7; } .a-way.is-next { stroke: color-mix(in oklab, var(--text) 55%, var(--surface)); stroke-width: 2px; }
+  .a-dot { fill: var(--surface); stroke: var(--text); stroke-width: 2.5px; } .a-dot.is-small { stroke-width: 1.5px; stroke: color-mix(in oklab, var(--text) 60%, var(--surface)); }
+  .air text { font: 600 13px/1 var(--font-ui); fill: var(--text); stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; paint-order: stroke; dominant-baseline: central; } .air text.is-small { font-weight: 400; font-size: 12px; }
+  .a-plane { fill: var(--text); stroke: var(--surface); stroke-width: 1px; }
+  .in { display: grid; grid-template-columns: 480px minmax(0, 1fr); min-height: 100dvh; } .side { padding: var(--sp-8) var(--sp-8) var(--sp-6); display: grid; gap: var(--sp-6); align-content: start; background: var(--surface); z-index: 1; border-right: 1px solid var(--line); } .in > .air { min-height: 300px; }
+  .vs { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); border-radius: var(--r-lg); } .vs > div { padding: var(--sp-3) var(--sp-4); } .vs > div + div { border-left: 1px solid var(--line); } .vs dt { font-size: var(--fs-13); color: var(--text-muted); } .vs dd { font-size: var(--fs-20); line-height: 28px; font-variant-numeric: tabular-nums; } .vs .is-ours dd { font-weight: 600; } .vs small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); font-weight: 400; }
+  .chain { list-style: none; padding: 0; } .chain li { position: relative; padding: 0 0 var(--sp-5) 40px; } .chain li:last-child { padding-bottom: 0; } .chain li::before { content: ""; position: absolute; left: 13px; top: 28px; bottom: 0; width: 2px; background: var(--line-press); } .chain li:last-child::before { display: none; }
+  .chain .m { position: absolute; left: 0; top: 0; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line-press); background: var(--surface); box-sizing: border-box; } .chain .is-done .m { background: var(--text); color: var(--surface); border-color: var(--text); } .chain .is-now .m { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+  .chain h2 { font-size: var(--fs-14); line-height: 28px; font-weight: 600; } .chain p { font-size: var(--fs-14); line-height: 20px; font-variant-numeric: tabular-nums; } .chain .ui-progress { margin-top: var(--sp-2); }
+  @media (max-width: 859px) { .in { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 280px; } .side { padding: var(--sp-5) var(--sp-4); gap: var(--sp-5); border: 0; } }
+</style>
+</head>
+<body>
+<main class="in"><section class="side" id="side"></section><div id="air"></div></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, ic = ui.icon;
+const plane = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M18.500 10c0-.9-1-1.400-2.200-1.400h-3.900L7.500 2.600H5.700l2.200 6H4.300L2.600 6.600H1.300l1 3.400-1 3.400h1.300l1.700-2h3.600l-2.200 6h1.800l4.900-6h3.900c1.200 0 2.200-.5 2.200-1.400Z"/></svg>';
+/* ---------- A map of eastern Australia, drawn from rough coordinates ---------- */
+const PORT = { CNS: ['Cairns', 145.75, -16.88], BNE: ['Brisbane', 153.12, -27.38], MEL: ['Melbourne', 144.84, -37.67], HBA: ['Hobart', 147.51, -42.84], SYD: ['Sydney', 151.18, -33.94] };
+const COAST = [[110, -31.700, 129, -31.700, 131.100, -31.500, 133.500, -32.100, 134.200, -33, 135.200, -34.500, 136, -34.800, 137.300, -33.600, 137.850, -32.700, 137.500, -34, 137, -35.200, 137.800, -35.100, 138.100, -34.200, 138.500, -35, 138.200, -35.600, 138.900, -35.600, 139.600, -36.200, 139.800, -37.200, 140.600, -38.050, 141.600, -38.350, 142.500, -38.400, 143.550, -38.850, 143.900, -38.550, 144.450, -38.330, 144.700, -38.270, 144.420, -38.120, 144.650, -37.950, 144.950, -37.780, 145.150, -38.100, 144.900, -38.380, 144.750, -38.330, 145.050, -38.500, 145.300, -38.350, 145.500, -38.650, 145.950, -38.720, 146.200, -38.850, 146.350, -39.150, 146.500, -39.050, 146.450, -38.750, 146.900, -38.600, 147.500, -38.150, 148, -37.880, 148.600, -37.800, 149.300, -37.750, 149.970, -37.300, 150.100, -36.400, 150.400, -35.500, 150.800, -34.700, 151.200, -34.100, 151.300, -33.600, 151.800, -32.900, 152.500, -32.300, 152.900, -31.400, 153, -30.600, 153.300, -29.500, 153.600, -28.700, 153.500, -28, 153.100, -27.300, 153.100, -26.700, 153.200, -25.900, 152.900, -25.400, 152.400, -24.900, 151.900, -24.300, 151.300, -23.900, 150.800, -23.400, 150.700, -22.600, 150, -22.200, 149.600, -22.200, 149.200, -21.200, 148.800, -20.600, 148.300, -20.100, 147.600, -19.800, 146.800, -19.200, 146.300, -18.800, 146.100, -17.700, 145.800, -16.900, 145.350, -16, 145.300, -15, 144.500, -14.200, 143.700, -14.300, 143.500, -13, 143.100, -12.300, 142.600, -10.750, 142.100, -11, 141.700, -12.700, 141.600, -15, 140.900, -17.500, 139.300, -17.400, 137, -15.900, 135.900, -15, 136.900, -12.300, 133, -11.500, 130.600, -12.400, 129, -14.900, 110, -14.900],
+  [144.650, -40.700, 145, -40.750, 145.400, -40.850, 146, -41.120, 146.600, -41.180, 146.850, -41.050, 147.400, -40.980, 147.900, -40.820, 148.350, -40.950, 148.300, -41.400, 148.300, -42, 148, -42.150, 148.050, -42.650, 147.850, -42.800, 148.050, -43.050, 147.750, -43.250, 147.600, -42.950, 147.350, -42.780, 147.350, -43.100, 147, -43.250, 146.950, -43.650, 146.300, -43.520, 146, -43.400, 145.750, -43.200, 145.450, -42.850, 145.250, -42.400, 145.200, -41.950, 144.800, -41.500, 144.600, -41.100], [147.800, -39.900, 148, -39.750, 148.300, -40, 148.350, -40.250, 148, -40.200], [143.850, -39.700, 144.100, -39.650, 144.150, -40, 143.900, -40.100]];
+const STATES = [[141, -26, 141, -38.050], [138, -16.500, 138, -26, 129, -26], [138, -26, 141, -26, 141, -29, 149, -29, 151.400, -28.800, 152.200, -28.300, 153.500, -28.150], [141, -34, 143, -35, 144.900, -36.100, 147, -36.050, 148.200, -36.800, 149.970, -37.500], [129, -31.700, 129, -14.900]];
+const merc = (lon, lat) => [lon, -Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360)) * 180 / Math.PI];
+const PLANE = 'M9 0C9-.9 8-1.400 6.800-1.400H2.900L-2-7.400h-1.800l2.200 6H-5.200L-6.900-3.400h-1.300L-7.200 0l-1 3.400h1.300l1.700-2h3.600l-2.200 6H-2L2.900 1.400H6.800C8 1.400 9 .9 9 0Z';
+/* o: legs [{ from, to, f (0 to 1, how far; 1 = flown, 0 = ahead) }], small: other towns, room: space kept free at a side, say: the words for a screen reader */
+function airMap(box, o) {
+  box.classList.add('air'); box.setAttribute('role', 'img');
+  const draw = () => {
+    const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return; box.setAttribute('aria-label', o.say || 'Map of the flight');
+    const pts = o.legs.flatMap((l) => [PORT[l.from], PORT[l.to]]).map((p) => merc(p[1], p[2])), xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]), a = Math.min(...xs), b = Math.max(...xs), c = Math.min(...ys), d = Math.max(...ys), pad = Math.min(56, h * .16), r = { left: 0, top: 0, ...o.room };
+    const k = Math.min((w - r.left - 2 * Math.max(pad, 70)) / Math.max(1, b - a), (h - r.top - 2 * pad) / Math.max(1, d - c)), ox = r.left + (w - r.left) / 2 - (a + b) / 2 * k, oy = r.top + (h - r.top) / 2 - (c + d) / 2 * k, px = (lon, lat) => { const m = merc(lon, lat); return [m[0] * k + ox, m[1] * k + oy]; };
+    const line = (n) => { const p = []; for (let i = 0; i < n.length; i += 2) p.push(px(n[i], n[i + 1])); return `M${p.map((q) => q.map((v) => v.toFixed(1)).join(' ')).join('L')}`; };
+    const soft = (n) => { const p = []; for (let i = 0; i < n.length; i += 2) p.push(px(n[i], n[i + 1])); const mid = (a, b) => `${((a[0] + b[0]) / 2).toFixed(1)} ${((a[1] + b[1]) / 2).toFixed(1)}`; return `M${mid(p.at(-1), p[0])}${p.map((q, i) => `Q${q[0].toFixed(1)} ${q[1].toFixed(1)} ${mid(q, p[(i + 1) % p.length])}`).join('')}Z`; };
+    const seen = new Set(); let out = `<path class="a-land" stroke-linejoin="round" d="${COAST.map(soft).join('')}"/><path class="a-state" d="${STATES.map((n) => line(n)).join('')}"/>`, plane = '';
+    o.legs.forEach((l) => { const p = px(...PORT[l.from].slice(1)), q = px(...PORT[l.to].slice(1)), mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2, dx = q[0] - p[0], dy = q[1] - p[1], c1 = [mx + dy * -.12 * (l.bend || 1), my + dx * .12 * (l.bend || 1)], at = (t) => [0, 1].map((i) => (1 - t) ** 2 * p[i] + 2 * t * (1 - t) * c1[i] + t * t * q[i]), run = (t0, t1) => `M${Array.from({ length: 25 }, (_, i) => at(t0 + (t1 - t0) * i / 24).map((v) => v.toFixed(1)).join(' ')).join('L')}`;
+      if (l.next) out += `<path class="a-way is-next" d="${run(0, 1)}"/>`; else { if (l.f < 1) out += `<path class="a-way is-ahead" d="${run(l.f, 1)}"/>`; if (l.f > 0) out += `<path class="a-way" d="${run(0, l.f)}"/>`; }
+      if (l.plane) { const e = at(l.f), g = at(Math.min(1, l.f + .02)), s = at(Math.max(0, l.f - .02)); plane = `<path class="a-plane" d="${PLANE}" transform="translate(${e[0].toFixed(1)} ${e[1].toFixed(1)}) rotate(${(Math.atan2(g[1] - s[1], g[0] - s[0]) * 57.3).toFixed(0)}) scale(1.9)"/>`; } });
+    const dot = (id, small) => { if (seen.has(id)) return; seen.add(id); const [x, y] = px(...PORT[id].slice(1)), left = x > w - 96 || id === 'MEL' && !small; out += `<circle class="a-dot ${small ? 'is-small' : ''}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${small ? 3 : 5}"/><text class="${small ? 'is-small' : ''}" x="${(x + (left ? -11 : 11)).toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${left ? 'end' : 'start'}">${PORT[id][0]}</text>`; };
+    o.legs.forEach((l) => { dot(l.from); dot(l.to); }); (o.small || []).forEach((i) => dot(i, true)); box.innerHTML = `<svg aria-hidden="true">${out}${plane}</svg>`; };
+  if (!box._air) { box._air = true; new ResizeObserver(() => box._draw()).observe(box); } box._draw = draw; draw(); }
+/* The plane's own day: the flight before yours, the time on the ground, then yours. */
+const S = {
+  default: { head: 'Your plane is <span class="is-late">45 min late</span>', say: 'It is on the way from Cairns and lands here at 1:25 pm.', air: ['1:30 pm', 'On time'], ours: ['2:15 pm', 'Between 2:10 and 2:30 pm'], legs: [['now', 'Cairns to Brisbane', 'In the air. Lands 1:25 pm, planned 12:40 pm', 52], ['', 'On the ground in Brisbane', '50 min for people, bags, cleaning and fuel'], ['', 'Your flight SL 418 to Melbourne', 'Leaves about 2:15 pm']], f: .52, map: 'Map: your plane is half way from Cairns to Brisbane' },
+  'on-time': { head: 'Your plane is on time', say: 'It lands here at 12:40 pm, 50 minutes before you leave.', air: ['1:30 pm', 'On time'], ours: ['1:30 pm', 'Same as the airline'], legs: [['now', 'Cairns to Brisbane', 'In the air. Lands 12:40 pm, as planned', 80], ['', 'On the ground in Brisbane', '50 min for people, bags, cleaning and fuel'], ['', 'Your flight SL 418 to Melbourne', 'Leaves 1:30 pm']], f: .8, map: 'Map: your plane is close to Brisbane' },
+  'not-left-yet': { head: 'Your plane is still in Cairns', say: 'It should have left at 10:25 am. No new time yet.', air: ['1:30 pm', 'On time'], ours: ['After 2:10 pm', 'It cannot be earlier'], legs: [['now', 'Cairns to Brisbane', 'Not left yet. The flight takes 2 h 15 min'], ['', 'On the ground in Brisbane', '50 min for people, bags, cleaning and fuel'], ['', 'Your flight SL 418 to Melbourne', 'Not before 2:10 pm']], f: 0, map: 'Map: your plane stands in Cairns' },
+  'on-the-ground': { head: 'Your plane is here', say: 'It came in at 1:25 pm to gate 24 and is being made ready.', air: ['2:15 pm', '45 min late'], ours: ['2:15 pm', 'Same as the airline'], legs: [['done', 'Cairns to Brisbane', 'Landed 1:25 pm, planned 12:40 pm'], ['now', 'On the ground in Brisbane', 'About 30 min to go', 40], ['', 'Your flight SL 418 to Melbourne', 'Boarding 1:45 pm, leaves 2:15 pm']], f: 1, map: 'Map: your plane is in Brisbane. Your flight goes on to Melbourne' },
+  'other-plane': { head: 'You get another plane', say: 'The airline changed it at 12:05 pm. The new one is already in Brisbane.', air: ['1:30 pm', 'On time'], ours: ['1:30 pm', 'Same as the airline'], legs: [['done', 'Sydney to Brisbane', 'Landed 11:10 am'], ['now', 'On the ground in Brisbane', 'Ready for boarding at 1:00 pm', 80], ['', 'Your flight SL 418 to Melbourne', 'Leaves 1:30 pm. Your seat is now 12A']], f: 1, from: 'SYD', map: 'Map: the new plane came from Sydney' },
+  'not-known': { head: 'No plane chosen yet', say: 'Airlines choose it about a day before. Look again on Sunday afternoon.', air: ['1:30 pm', 'On time'], ours: null, legs: [['', 'The flight before yours', 'Not known yet'], ['', 'Your flight SL 418 to Melbourne', 'Monday 28 December, 1:30 pm']], f: 0, only: true, map: 'Map: your flight from Brisbane to Melbourne' },
+};
+const ICON = ['', 'clock', '']; let told = false;
+function draw(s) {
+  $('#side').innerHTML = `<div><p class="ui-small ui-muted">SL 418, Brisbane to Melbourne, today</p><h1 class="big" id="head">${s.head}</h1><p>${s.say}</p></div>
+    <dl class="vs">${s.ours ? `<div class="is-ours"><dt>We expect you to leave</dt><dd class="${s.ours[0] === s.air[0] ? '' : 'is-late'}">${s.ours[0]}</dd><small>${s.ours[1]}</small></div>` : '<div class="is-ours"><dt>We expect you to leave</dt><dd>Too early to say</dd></div>'}<div><dt>The airline says</dt><dd>${s.air[0]}</dd><small>${s.air[1]}</small></div></dl>
+    <ol class="chain" aria-label="What your plane does today">${s.legs.map((l, i) => `<li class="${l[0] ? `is-${l[0]}` : ''}" ${l[0] === 'now' ? 'aria-current="step"' : ''}><span class="m">${l[0] === 'done' ? ic('check', 'sm') : l[1].startsWith('On the') ? ic('clock', 'sm') : plane}</span><h2>${l[1]}</h2><p class="ui-muted">${l[2]}</p>${l[3] ? `<progress class="ui-progress" max="100" value="${l[3]}" aria-label="${l[1]}"></progress>` : ''}</li>`).join('')}</ol>
+    ${s.f < 1 && !s.only ? `<div><button class="ui-btn ui-btn--lg ui-btn--toggle" id="tell" aria-pressed="${told}">${ic('bell')}<span>${told ? 'You will hear when it lands' : 'Tell me when it lands'}</span></button><p class="ui-help" style="margin-top:var(--sp-2)">Stay near the gate. The airline can still leave earlier with another plane.</p></div>` : ''}`;
+  const here = { from: 'BNE', to: 'MEL', next: true, bend: -1 }; airMap($('#air'), { legs: s.only ? [here] : [{ from: s.from || 'CNS', to: 'BNE', f: s.f, plane: true, bend: 1 }, here], say: s.map });
+}
+let cur = S.default; $('#side').addEventListener('click', (e) => { if (e.target.closest('#tell')) { told = !told; const b = $('#tell'); b.setAttribute('aria-pressed', told); b.lastElementChild.textContent = told ? 'You will hear when it lands' : 'Tell me when it lands'; } });
+document.addEventListener('ui:state', () => { told = false; cur = S[ui.state] || S.default; draw(cur); });
+</script>
+</body>
+</html>

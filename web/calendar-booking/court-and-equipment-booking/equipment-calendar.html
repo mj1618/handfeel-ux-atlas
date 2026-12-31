@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Equipment calendar: a row for each thing, days across</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* shared by the options of this type */
+body { background: var(--surface); }
+.pg { gap: var(--sp-5); overflow-wrap: anywhere; }
+.pg p, .ui-dialog p { margin: 0; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--sp-3) var(--sp-4); }
+.head > div:first-child { flex: 1 1 200px; min-width: 0; display: grid; gap: 4px; }
+.head h1 { margin: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; text-wrap: balance; }
+.head p { color: var(--text-muted); }
+.name { border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-strong); text-align: left; padding: 0; margin: 0; cursor: pointer; border-radius: 3px; min-width: 0; min-height: 24px; }
+.name:hover { text-decoration: underline; text-underline-offset: 3px; }
+.num { font-variant-numeric: tabular-nums; }
+.is-bad { color: var(--bad); } .is-good { color: var(--good); }
+.ui-dialog__body { display: grid; gap: var(--sp-5); align-content: start; }
+.ui-dialog .ui-dl { margin: 0; }
+h2.h, h3.h { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+@media (max-width: 640px) { .head h1 { font-size: 22px; line-height: 28px; } .pg { gap: var(--sp-4); } }
+.mid { max-width: 1000px; margin-inline: auto; width: 100%; }
+.ui-segment { overflow-wrap: normal; } .ui-segment button { white-space: nowrap; } .ui-dialog__body { padding-top: 6px; }
+.days { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; margin-inline: -4px; padding: 4px; } .days button { flex: 1 0 60px; max-width: 110px; border: 1px solid transparent; border-radius: var(--r-md); background: none; color: inherit; font: inherit; padding: 6px 4px; min-height: 48px; cursor: pointer; display: grid; justify-items: center; }
+.days button:hover { background: var(--wash-1); } .days button[aria-pressed=true] { background: var(--wash-accent); border-color: var(--accent); } .days b { font-variant-numeric: tabular-nums; } .days small { font-size: var(--fs-13); color: var(--text-muted); }
+.tools { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-5); align-items: end; }
+.lab { display: grid; gap: 6px; } .lab > span:first-child { font-size: var(--fs-13); color: var(--text-muted); }
+/* this option */
+.bar1 { display: flex; gap: var(--sp-2); align-items: center; }
+.tl { display: grid; --n: 14; user-select: none; } .ln { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: var(--sp-3); align-items: center; border-bottom: 1px solid var(--line); min-height: 48px; } .ln.hd { min-height: 0; padding-bottom: 6px; border-color: var(--line-press); }
+.tr { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); grid-template-rows: 36px; } .tr > * { grid-row: 1; min-width: 0; } .hd .tr { grid-template-rows: auto; }
+.dh { text-align: center; font-size: var(--fs-13); color: var(--text-muted); display: grid; font-variant-numeric: tabular-nums; } .dh b { color: var(--text); font-weight: var(--fw-medium); } .dh.now b { background: var(--primary); color: var(--on-primary); border-radius: var(--r-sm); padding: 0 6px; justify-self: center; }
+.f { border: 0; border-left: 1px solid var(--line); background: none; cursor: pointer; padding: 0; color: var(--accent); display: grid; place-items: center; } .f .ui-icon { visibility: hidden; } .f:hover, .f:focus-visible { background: var(--wash-accent); } .f:hover .ui-icon, .f:focus-visible .ui-icon { visibility: visible; } .f.past { cursor: default; background: none; } .f.past .ui-icon { visibility: hidden; } .f.s { background: var(--primary); }
+.bk { z-index: 1; margin: 2px; border: 1px solid var(--line-press); border-radius: var(--r-sm); background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-13); text-align: left; padding: 0 8px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; cursor: pointer; } .bk.out { background: var(--text); color: var(--surface); border-color: transparent; } .bk.late { background: var(--bad); color: var(--surface); border-color: transparent; font-weight: var(--fw-strong); } .bk:hover { text-decoration: underline; }
+.key { display: flex; gap: var(--sp-4); color: var(--text-muted); font-size: var(--fs-13); flex-wrap: wrap; } .key span { display: inline-flex; gap: 6px; align-items: center; } .key i { width: 18px; height: 12px; border-radius: 3px; border: 1px solid var(--line-press); } .key .o { background: var(--text); } .key .l { background: var(--bad); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); }
+@media (max-width: 860px) { .tl { --n: 7; } .ln { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 8px 0; } .ln.hd > :first-child { display: none; } .tr { grid-template-rows: 44px; } .ln.hd { position: sticky; top: 0; background: var(--surface); z-index: 3; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide pg">
+  <header class="head"><div><h1 id="t"></h1><p id="s"></p></div><div class="bar1"><button class="ui-btn ui-btn--icon" id="prev" aria-label="Week before"><i data-ui-icon="chevron-left"></i></button><button class="ui-btn" id="now">Today</button><button class="ui-btn ui-btn--icon" id="next" aria-label="Next week"><i data-ui-icon="chevron-right"></i></button></div></header>
+  <div class="tl" id="tl"></div>
+  <p class="key"><span><i></i>Reserved</span><span><i class="o"></i>Out now</span><span><i class="l"></i>Late</span></p>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="new" aria-labelledby="nt"><button class="ui-sheet__grip" type="button"></button><form id="nf" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="nt"></h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="nw">Who for?</label><input class="ui-input" id="nw" autofocus maxlength="60" aria-describedby="ne"><p class="ui-error" id="ne" hidden><i data-ui-icon="alert sm"></i><span>Write a name</span></p></div><div class="pair"><div class="ui-field"><label class="ui-label" for="na">Pick up</label><span class="ui-select"><select id="na"></select></span></div><div class="ui-field"><label class="ui-label" for="nb">Bring back</label><span class="ui-select"><select id="nb"></select></span></div></div><p class="ui-muted" id="nn"></p></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary">Reserve</button></div></form></dialog>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="one" aria-labelledby="ot"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ot"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="ob"></div><div class="ui-dialog__foot" id="of"></div></dialog>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const h = ui.escape, icon = ui.icon, state = ui.state, D = s => ui.date.fromIso(s), TODAY = ui.date.iso(ui.date.today());
+// draw again and keep the focus on the same control
+function keep(draw) { const k = document.activeElement?.dataset?.k; draw(); if (k) $(`[data-k="${CSS.escape(k)}"]`)?.focus({ preventScroll: true }); }
+const add = (s, n) => ui.date.iso(ui.date.addDays(D(s), n)), day = s => `${D(s).getDate()} ${ui.date.MONTHS[D(s).getMonth()].slice(0, 3)}`;
+const gap = (a, b) => Math.round((D(b) - D(a)) / 864e5), n1 = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const DAYS = ui.date.DAYS.map(d => d.slice(0, 3)), dow = s => DAYS[(D(s).getDay() + (/^Mon/.test(DAYS[0]) ? 6 : 0)) % 7], long = s => s === TODAY ? 'today' : `${dow(s)} ${day(s)}`;
+const NOW = 13 + 20 / 60, t12 = (x, end = true) => { const H = Math.floor(x), m = Math.round((x - H) * 60); return `${H % 12 || 12}${m ? ':' + String(m).padStart(2, '0') : ''}${end ? H % 24 < 12 ? ' am' : ' pm' : ''}`; };
+const span = (a, b) => `${t12(a, (a < 12) !== (b < 12))} to ${t12(b)}`, cap = s => s[0].toUpperCase() + s.slice(1), $$$ = n => ui.money(n).replace(/\.00$/, '');
+const busy = (a, b, c) => { let x = (a * 73 + b * 151 + c * 283 + 17) * 2654435761 >>> 0; x ^= x >>> 15; return (x * 2246822519 >>> 0) % 100; };
+const dayStrip = (el, n, on) => { el.innerHTML = Array.from({ length: n }, (_, i) => add(TODAY, i)).map(d => `<button data-day="${d}" data-k="d${d}" aria-pressed="${d === on}"><small>${d === TODAY ? 'Today' : dow(d)}</small><b>${day(d)}</b></button>`).join(''); };
+
+const T = [['p1', 'Projector 1'], ['p2', 'Projector 2'], ['p3', 'Projector 3'], ['s1', 'Speaker set 1'], ['s2', 'Speaker set 2'], ['t1', 'Party tent, 3 by 6 metres'], ['c1', 'Camera kit 1'], ['c2', 'Camera kit 2']];
+let B = [['p1', 'Rosa Lindqvist', '2026-12-22', '2026-12-26', 1], ['p1', 'Bellbird Primary School', '2026-12-29', '2026-12-31'], ['p2', 'Jonah Weiss', '2026-12-27', '2026-12-30', 1], ['p2', 'Northside Choir', '2027-01-06', '2027-01-08'], ['s1', 'New Year party', '2026-12-31', '2027-01-02'], ['s2', 'Ailsa McKinnon', '2027-01-04', '2027-01-06'], ['t1', 'New Year party', '2026-12-30', '2027-01-02'], ['c1', 'Priya Raghunathan', '2026-12-28', '2027-01-05', 1], ['c2', 'Malik Osei', '2026-12-30', '2026-12-31'], ['c2', 'Harbour Bakery', '2027-01-09', '2027-01-11']].map(([t, w, a, b, out], i) => ({ id: 'b' + i, t, w, a, b, out }));
+if (state === 'nothing-late') B[0].b = '2026-12-28'; if (state === 'empty') B = [];
+let from = add(TODAY, -2), cur = null, slot = null, drag = null; const small = matchMedia('(max-width: 860px)'), N = () => small.matches ? 7 : 14, nm = t => T.find(x => x[0] === t)[1], wd = d => `${dow(d)} ${day(d)}`;
+const late = b => b.out && b.b < TODAY, end = b => late(b) ? TODAY : b.b, at = (t, d) => B.find(b => b.t === t && d >= b.a && d <= end(b)), after = (t, d) => B.filter(b => b.t === t && b.a > d).sort((x, y) => x.a < y.a ? -1 : 1)[0];
+function draw() {
+  const n = N(), to = add(from, n - 1), ds = Array.from({ length: n }, (_, i) => add(from, i)), L = B.filter(late), need = L[0] && after(L[0].t, TODAY);
+  $('#t').textContent = L.length ? `${nm(L[0].t)} is ${n1(gap(L[0].b, TODAY), 'day')} late` : 'Equipment calendar'; $('#s').textContent = L.length ? `${L[0].w} has it.${need && gap(TODAY, need.a) < 3 ? ` ${need.w} needs it ${need.a === add(TODAY, 1) ? 'tomorrow' : wd(need.a)}.` : ''}` : B.length ? 'Nothing is late. Press or drag over free days to reserve.' : 'Everything is free. Press or drag over days to reserve.';
+  $('#tl').innerHTML = `<div class="ln hd"><span></span><div class="tr">${ds.map(d => `<span class="dh ${d === TODAY ? 'now' : ''}">${dow(d)}<b>${D(d).getDate()}</b></span>`).join('')}</div></div>` + T.map(([t, name]) => `<div class="ln" role="group" aria-label="${name}"><span>${name}</span><div class="tr">${ds.map((d, i) => at(t, d) ? '' : `<button class="f ${d < TODAY ? 'past' : ''}" style="grid-column:${i + 1}" data-t="${t}" data-d="${d}" data-k="${t}${d}" ${d < TODAY ? 'disabled' : ''} aria-label="Reserve ${name} from ${wd(d)}">${icon('plus', 'sm')}</button>`).join('')}${B.filter(b => b.t === t && b.a <= to && end(b) >= from).map(b => { const s = Math.max(0, gap(from, b.a)), e = Math.min(n - 1, gap(from, end(b))); return `<button class="bk ${late(b) ? 'late' : b.out ? 'out' : ''}" style="grid-column:${s + 1}/${e + 2}" data-b="${b.id}" data-k="${b.id}" aria-label="${name}, ${h(b.w)}, ${wd(b.a)} to ${wd(b.b)}, ${late(b) ? 'late' : b.out ? 'out now' : 'reserved'}" title="${h(b.w)}">${h(b.w)}</button>`; }).join('')}</div></div>`).join('');
+}
+function reserve(t, a, b) { slot = t; $('#nt').textContent = `Reserve ${nm(t)}`; const nx = after(t, a), max = nx ? add(nx.a, -1) : add(a, 13); $('#na').innerHTML = `<option value="${a}">${wd(a)}</option>`; let s = a; for (let k = 1; k < 7 && add(a, -k) >= TODAY && !at(t, add(a, -k)); k++) { s = add(a, -k); $('#na').insertAdjacentHTML('afterbegin', `<option value="${s}">${wd(s)}</option>`); } for (let d = add(a, 1); d <= max && gap(a, d) < 14; d = add(d, 1)) $('#na').insertAdjacentHTML('beforeend', `<option value="${d}">${wd(d)}</option>`); $('#na').value = a; ends(b < max ? b : max); $('#nn').textContent = nx ? `${nx.w} has it from ${wd(nx.a)}.` : ''; $('#nn').hidden = !nx; $('#nw').value = ''; $('#ne').hidden = true; $('#nw').removeAttribute('aria-invalid'); ui.open('new', $(`[data-k="${t}${a}"]`)); }
+function ends(v) { const a = $('#na').value, nx = after(slot, a), max = nx ? add(nx.a, -1) : add(a, 13); let o = ''; for (let d = a; d <= max && gap(a, d) < 14; d = add(d, 1)) o += `<option value="${d}">${wd(d)}</option>`; $('#nb').innerHTML = o; $('#nb').value = v >= a && v <= max ? v : a; }
+$('#na').onchange = () => ends($('#nb').value);
+$('#nf').onsubmit = e => { e.preventDefault(); const w = $('#nw').value.trim(); if (!w) { $('#ne').hidden = false; $('#nw').setAttribute('aria-invalid', 'true'); return $('#nw').focus(); } const b = { id: 'n' + Date.now(), t: slot, w, a: $('#na').value, b: $('#nb').value }; B.push(b); ui.close('new'); draw(); $(`[data-k="${b.id}"]`)?.focus(); ui.toast(`${nm(b.t)} is reserved for ${w}`, { action: 'Undo', onAction() { B = B.filter(x => x !== b); draw(); } }); };
+function show(id) { const b = cur = B.find(x => x.id === id), nx = after(b.t, end(b)); $('#ot').textContent = nm(b.t); $('#ob').innerHTML = `<dl class="ui-dl ui-dl--start"><dt>For</dt><dd>${h(b.w)}</dd><dt>Pick up</dt><dd>${wd(b.a)}</dd><dt>Bring back</dt><dd class="${late(b) ? 'is-bad' : ''}">${wd(b.b)}${late(b) ? `, ${n1(gap(b.b, TODAY), 'day')} late` : ''}</dd>${nx ? `<dt>Next</dt><dd>${h(nx.w)}, ${wd(nx.a)}</dd>` : ''}</dl>`; const early = !b.out && b.a > TODAY;
+  $('#of').innerHTML = b.out ? `${late(b) ? `<button class="ui-btn" data-a="remind">Remind ${h(b.w.split(' ')[0])}</button>` : ''}<button class="ui-btn ui-btn--primary" data-a="back">It is back</button>` : `<button class="ui-btn" data-a="cancel">Cancel reservation</button>${early ? '' : '<button class="ui-btn ui-btn--primary" data-a="out">Hand it out</button>'}`; ui.open('one', $(`[data-k="${id}"]`)); }
+$('#of').onclick = e => { const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return; const b = cur, old = { ...b }, undo = { action: 'Undo', onAction() { if (!B.includes(b)) B.push(b); Object.assign(b, old); draw(); } }; ui.close('one');
+  if (a === 'remind') { return ui.toast(`${b.w} has been reminded`); } if (a === 'back') { if (b.a >= TODAY) B = B.filter(x => x !== b); else { b.out = 0; b.b = add(TODAY, -1) < b.b ? add(TODAY, -1) : b.b; } } if (a === 'cancel') B = B.filter(x => x !== b); if (a === 'out') b.out = 1; draw(); ($(`[data-k="${b.t}${TODAY}"]`) || $('#now')).focus(); ui.toast({ back: `${nm(b.t)} is back and free`, cancel: 'Reservation cancelled', out: `${nm(b.t)} is out until ${wd(b.b)}` }[a], undo); };
+const tl = $('#tl'), cell = el => el?.closest?.('.f:not(.past)');
+tl.addEventListener('pointerdown', e => { const c = cell(e.target); if (e.pointerType === 'mouse' && !e.button && c) drag = { t: c.dataset.t, a: c.dataset.d, b: c.dataset.d }; });
+addEventListener('pointermove', e => { if (!drag) return; const row = $(`.f[data-t="${drag.t}"]`).closest('.tr').getBoundingClientRect(), d = add(from, Math.max(0, Math.min(N() - 1, Math.floor((e.clientX - row.left) / row.width * N())))); const nx = after(drag.t, drag.a); drag.b = d < drag.a ? drag.a : nx && d >= nx.a ? add(nx.a, -1) : d; if (drag.b > drag.a) $$('.f', tl).forEach(f => f.classList.toggle('s', f.dataset.t === drag.t && f.dataset.d >= drag.a && f.dataset.d <= drag.b)); });
+addEventListener('pointerup', () => { if (!drag) return; const g = drag; drag = null; $$('.f.s', tl).forEach(f => f.classList.remove('s')); if (g.b > g.a) { tl.dataset.skip = 1; setTimeout(() => { delete tl.dataset.skip; reserve(g.t, g.a, g.b); }, 0); } });
+tl.addEventListener('click', e => { if (tl.dataset.skip) return; const b = e.target.closest('[data-b]'), c = cell(e.target); if (b) show(b.dataset.b); else if (c) reserve(c.dataset.t, c.dataset.d, add(c.dataset.d, 1)); });
+tl.addEventListener('keydown', e => { const s = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key], c = e.target.closest('button'); if (!s || !c) return; e.preventDefault(); const tr = c.closest('.tr'), all = $$('button:not(:disabled)', tr).sort((x, y) => x.offsetLeft - y.offsetLeft); if (s[0]) return all[all.indexOf(c) + s[0]]?.focus(); const rows = $$('.ln:not(.hd) .tr', tl), r = rows[rows.indexOf(tr) + s[1]]; if (r) $$('button:not(:disabled)', r).sort((x, y) => Math.abs(x.offsetLeft - c.offsetLeft) - Math.abs(y.offsetLeft - c.offsetLeft))[0]?.focus(); });
+$('#prev').onclick = () => { from = add(from, -7); draw(); }; $('#next').onclick = () => { from = add(from, 7); draw(); }; $('#now').onclick = () => { from = add(TODAY, small.matches ? 0 : -2); draw(); }; small.addEventListener('change', () => $('#now').click());
+if (small.matches) from = TODAY; draw(); if (state === 'reserve') addEventListener('load', () => reserve('p3', add(TODAY, 2), add(TODAY, 4))); if (state === 'booking-open') addEventListener('load', () => show('b0'));
+</script>
+</body>
+</html>

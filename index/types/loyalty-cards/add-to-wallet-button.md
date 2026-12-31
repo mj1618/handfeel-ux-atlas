@@ -76,3 +76,4 @@ Buttons run the full width. The confirmation is the sheet of the phone itself.
 - [Order confirmation and thank-you pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-confirmation-pages.md): Know that the order worked, what happens next, and keep proof of it.
 - [Loyalty card with barcode](https://mj1618.github.io/handfeel-ux-atlas/index/types/loyalty-cards/card-with-barcode.md): Your card on the screen; press it and the code fills the phone for the till.
 - Alternative to [Card holder with stacked cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/loyalty-cards/stacked-card-holder.md): All your cards in one stack with their names showing; press one to get its code.
+- Alternative to [Membership card on the phone](https://mj1618.github.io/handfeel-ux-atlas/index/types/door-check-in/membership-card.md) in Checking people in at the door: Photo, a code that changes and the end date; press the code to fill the screen.

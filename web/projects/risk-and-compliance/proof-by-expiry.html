@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evidence renewals: proof in the order it runs out</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* shared by the options of this type */
+body { background: var(--surface); }
+.pg { gap: var(--sp-5); overflow-wrap: anywhere; }
+.pg p, .ui-dialog p { margin: 0; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--sp-3) var(--sp-4); }
+.head > div:first-child { flex: 1 1 200px; min-width: 0; display: grid; gap: 4px; }
+.head h1 { margin: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; text-wrap: balance; }
+.head p { color: var(--text-muted); }
+.name { border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-strong); text-align: left; padding: 0; margin: 0; cursor: pointer; border-radius: 3px; min-width: 0; min-height: 24px; }
+.name:hover { text-decoration: underline; text-underline-offset: 3px; }
+.num { font-variant-numeric: tabular-nums; }
+.is-bad { color: var(--bad); } .is-good { color: var(--good); }
+.ui-dialog__body { display: grid; gap: var(--sp-5); align-content: start; }
+.ui-dialog .ui-dl { margin: 0; }
+h2.h, h3.h { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+@media (max-width: 640px) { .head h1 { font-size: 22px; line-height: 28px; } .pg { gap: var(--sp-4); } }
+.mid { max-width: 1000px; margin-inline: auto; width: 100%; }
+.ui-segment { overflow-wrap: normal; } .ui-segment button { white-space: nowrap; } .ui-dialog__body { padding-top: 6px; }
+.t-high { background: color-mix(in oklab, var(--bad) 20%, var(--surface)); } .t-mid { background: color-mix(in oklab, var(--warn) 15%, var(--surface)); } .t-low { background: var(--surface-2); }
+/* this option */
+.sec { display: grid; gap: var(--sp-1); }
+.items { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .items > li { border-bottom: 1px solid var(--line); padding: 12px 0; display: grid; grid-template-columns: 132px minmax(0, 1fr) auto; gap: var(--sp-2) var(--sp-4); align-items: center; }
+.when b { display: block; font-variant-numeric: tabular-nums; } .when small { font-size: var(--fs-13); color: var(--text-muted); } .when.is-bad small { color: inherit; }
+.acts { display: flex; gap: var(--sp-2); }
+.new { grid-column: 2 / -1; display: grid; grid-template-columns: minmax(0, 1fr) 200px auto; gap: var(--sp-3); align-items: end; padding-top: 4px; }
+.new .f { display: flex; gap: var(--sp-2); align-items: center; min-height: var(--h-lg); min-width: 0; } 
+details.later summary { cursor: pointer; font-weight: var(--fw-strong); font-size: var(--fs-16); padding: 8px 0; min-height: 40px; }
+@media (max-width: 700px) { .items > li { grid-template-columns: minmax(0, 1fr); } .new { grid-column: 1; grid-template-columns: minmax(0, 1fr); } .acts > * { flex: 1; } .new > * { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page pg mid"><header class="head"><div><h1 id="t"></h1><p id="s"></p></div></header><div id="list" class="ui-stack ui-stack--lg"></div></main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const h = ui.escape, icon = ui.icon, state = ui.state, D = s => ui.date.fromIso(s), TODAY = ui.date.iso(ui.date.today());
+// draw again and keep the focus on the same control
+function keep(draw) { const k = document.activeElement?.dataset?.k; draw(); if (k) $(`[data-k="${CSS.escape(k)}"]`)?.focus({ preventScroll: true }); }
+const add = (s, n) => ui.date.iso(ui.date.addDays(D(s), n)), day = s => `${D(s).getDate()} ${ui.date.MONTHS[D(s).getMonth()].slice(0, 3)}`;
+const gap = (a, b) => Math.round((D(b) - D(a)) / 864e5), n1 = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const PEOPLE = { ik: ['Imogen Kerr', 'IK', 1], jw: ['Jonah Weiss', 'JW', 2], am: ['Ailsa McKinnon', 'AM', 5], mo: ['Malik Osei', 'MO', 4], rl: ['Rosa Lindqvist', 'RL', 3], pr: ['Priya Raghunathan', 'PR', 6] };
+const first = p => PEOPLE[p][0].split(' ')[0], face = (p, size = 'xs') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[p][2]}" aria-hidden="true">${PEOPLE[p][1]}</span>`;
+const options = pick => Object.entries(PEOPLE).map(([k, v]) => `<option value="${k}" ${k === pick ? 'selected' : ''}>${v[0]}</option>`).join('');
+
+let P = [
+  ['lic', 'Forklift licences', 'Forklift drivers have a valid licence', 'mo', '2026-12-14', 12],
+  ['ins', 'Liability insurance certificate', 'The business is insured', 'am', '2026-12-20', 12],
+  ['term', 'Check of the card terminals', 'Card terminals are checked every month', 'mo', '2026-12-31', 1],
+  ['acc', 'List of who can open customer data', 'Access is looked at every quarter', 'jw', '2027-01-09', 3],
+  ['pen', 'Security test of the shop', 'An outside company tests the shop once a year', 'jw', '2027-01-22', 12],
+  ['plan', 'Plan for a data leak', 'We have a written plan for a data leak', 'pr', '2027-08-19', 12],
+  ['pay', 'Certificate of the payment provider', 'We never store card numbers', 'jw', '2027-09-30', 12],
+  ['alarm', 'Report on the fire alarm', 'The fire alarm is checked once a year', 'mo', '2027-10-14', 12],
+  ['aid', 'First aid certificates', 'A first aider is there on every shift', 'rl', '2028-03-02', 36]].map(([id, n, rule, w, end, every]) => ({ id, n, rule, w, end, every }));
+if (state === 'all-valid') P.forEach(p => { if (p.end < '2027-02-01') p.end = ui.date.iso(ui.date.addMonths(D('2027-02-20'), p.every)); });
+let edit = null, later = false; const asked = new Set(), inp = Object.assign(document.createElement('input'), { type: 'file' });
+const EVERY = { 1: 'every month', 3: 'every 3 months', 12: 'every year', 36: 'every 3 years' }, soon = add(TODAY, 30), full = s => day(s) + (gap(TODAY, s) > 350 ? ' ' + s.slice(0, 4) : '');
+const left = p => { const d = gap(TODAY, p.end); return d < 0 ? `${n1(-d, 'day')} ago` : d === 0 ? 'today' : `in ${n1(d, 'day')}`; };
+const row = p => { const d = p.end < TODAY, near = p.end <= soon; return `<li data-p="${p.id}"><span class="when ${d ? 'is-bad' : ''}"><b>${full(p.end)}</b><small>${near ? `${d ? 'Ran out' : 'Runs out'} ${left(p)}` : `Renewed ${EVERY[p.every]}`}</small></span><span class="ui-two ui-two--wrap"><b>${h(p.n)}</b><small>${h(p.rule)}. ${PEOPLE[p.w][0]}</small></span><span class="acts">${edit?.id === p.id ? '' : `<button class="ui-btn" data-do="file" data-k="f${p.id}">Add new file</button>${near ? `<button class="ui-btn ui-btn--ghost" data-do="ask" ${asked.has(p.id) ? 'aria-disabled="true"' : ''} data-k="a${p.id}">${asked.has(p.id) ? `${first(p.w)} was asked` : `Ask ${first(p.w)}`}</button>` : ''}`}</span>${edit?.id === p.id ? `<form class="new" novalidate><span class="f">${icon('file')}<span>${h(edit.file)}</span></span><div class="ui-field"><label class="ui-label" for="until">Valid until</label><div class="ui-control" data-ui-date><input class="ui-input" id="until" data-value="${edit.until}" data-min="${add(TODAY, 1)}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar">${icon('calendar')}</button></div></div><span class="ui-row"><button class="ui-btn ui-btn--primary ui-btn--lg">Save</button><button type="button" class="ui-btn ui-btn--lg" data-do="stop">Cancel</button></span></form>` : ''}</li>`; };
+function draw() {
+  P.sort((a, b) => a.end < b.end ? -1 : 1); const out = P.filter(p => p.end < TODAY), near = P.filter(p => p.end >= TODAY && p.end <= soon), rest = P.filter(p => p.end > soon);
+  $('#t').textContent = out.length ? `${n1(out.length, 'proof has', 'proofs have')} run out` : near.length ? `${n1(near.length, 'proof runs', 'proofs run')} out this month` : 'All proof is valid';
+  $('#s').textContent = near.length && out.length ? `${near.length} more run out in the next 30 days` : near.length ? 'Nothing is out of date' : `The next one runs out on ${full(rest[0].end)}`;
+  const sec = (t, l) => l.length ? `<section class="sec"><h2 class="h">${t}</h2><ul class="items">${l.map(row).join('')}</ul></section>` : '';
+  $('#list').innerHTML = sec('Out of date', out) + sec('Next 30 days', near) + `<details class="later" ${later || !(out.length + near.length) ? 'open' : ''}><summary>Later: ${n1(rest.length, 'proof')}</summary><ul class="items">${rest.map(row).join('')}</ul></details>`;
+  $('details.later').addEventListener('toggle', e => { later = e.target.open; });
+}
+const start = (p, file) => { edit = { id: p.id, file, until: ui.date.iso(ui.date.addMonths(p.end < TODAY ? ui.date.today() : D(p.end), p.every)) }; draw(); };
+$('#list').addEventListener('click', e => { const b = e.target.closest('[data-do]'); if (!b || b.getAttribute('aria-disabled') === 'true') return; const p = P.find(x => x.id === b.closest('[data-p]').dataset.p);
+  if (b.dataset.do === 'ask') { asked.add(p.id); keep(draw); ui.say(`${first(p.w)} was asked for a new file`); }
+  if (b.dataset.do === 'stop') { edit = null; draw(); $(`[data-k="f${p.id}"]`).focus(); }
+  if (b.dataset.do === 'file') { inp.onchange = () => { if (inp.files[0]) { start(p, inp.files[0].name); $('.new .ui-btn--primary').focus(); } inp.value = ''; }; inp.click(); } });
+$('#list').addEventListener('submit', e => { e.preventDefault(); const box = $('[data-ui-date]', e.target); if (!box.uiValue) return $('#until').focus(); const p = P.find(x => x.id === edit.id), old = p.end; p.end = box.uiValue; edit = null; draw(); const k = $(`[data-k="f${p.id}"]`); if (!k.closest('details:not([open])')) k.focus(); else $('summary').focus(); ui.toast(`${p.n}: valid until ${full(p.end)}`, { action: 'Undo', onAction() { p.end = old; draw(); } }); });
+draw(); if (state === 'new-file') start(P.find(p => p.id === 'lic'), 'forklift-licences-2027.pdf');
+</script>
+</body>
+</html>

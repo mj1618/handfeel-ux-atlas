@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sync direction and conflict rule</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .page { max-width: 1040px; margin: 0 auto; padding: 32px 32px 48px; display: grid; gap: 28px; } .page > * { min-width: 0; }
+  .top { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 24px; } .top > div { flex: 1 1 320px; min-width: 0; } h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; text-wrap: balance; } .top p { margin: 4px 0 0; color: var(--text-muted); max-width: 64ch; }
+  .sect { display: grid; gap: 12px; min-width: 0; } .sect > h2, .h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .mark { background: var(--surface-2); color: var(--text); }
+  @media (max-width: 640px) { .page { padding: 20px 16px 40px; gap: 24px; } h1 { font-size: 22px; line-height: 28px; } }
+  .dirs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } .dirs .ui-choice { align-items: flex-start; min-width: 0; }
+  .flow { display: grid; grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr); align-items: center; gap: 8px; margin-bottom: 10px; font-size: var(--fs-13); text-align: center; } .flow span { padding: 8px 4px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); } .flow svg { width: 40px; height: 20px; }
+  .rule { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 40px; align-items: start; } .rule .ui-choices { gap: 14px; }
+  .ex { padding: 18px 20px; border-radius: var(--r-lg); background: var(--surface-2); display: grid; gap: 12px; } .ex p { margin: 0; } .ex dl { margin: 0; display: grid; gap: 10px; } .ex dl div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; } .ex dt small { display: block; font-size: var(--fs-13); color: var(--text-muted); } .ex dd { margin: 0; font-variant-numeric: tabular-nums; } .ex .lost dd { text-decoration: line-through; color: var(--text-muted); }
+  .out { border-top: 1px solid var(--line-press); padding-top: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; } .out b { font-size: var(--fs-20); line-height: 28px; font-variant-numeric: tabular-nums; }
+  .also { display: grid; gap: 14px; border-top: 1px solid var(--line-press); padding-top: 20px; } .also .ui-field { max-width: 420px; }
+  @media (max-width: 860px) { .rule { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
+  @media (max-width: 640px) { .dirs { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="page">
+  <header class="top"><div><h1>Sync customers with Bramble Books</h1></div></header>
+  <section class="sect"><h2 id="dh">Which way do changes go?</h2><div class="dirs" role="radiogroup" aria-labelledby="dh" id="dirs"></div></section>
+  <section class="rule"><div class="sect"><h2 id="rh"></h2><div class="ui-choices" role="radiogroup" aria-labelledby="rh" id="rules"></div><p class="ui-muted" id="oneway" style="margin:0" hidden></p></div>
+    <div class="ex"><p><b>Example</b><br><span class="ui-muted">Phone of Bellbird Primary School</span></p><dl id="vals"></dl><p class="out" role="status"><span id="outl"></span><b id="outv"></b></p></div></section>
+  <section class="also"><label class="ui-choice"><input class="ui-check" type="checkbox" checked id="blank"><span>An empty field never replaces a filled one</span></label>
+    <div class="ui-field"><label class="ui-label" for="del">If a customer is deleted on one side</label><span class="ui-select"><select id="del"><option>Keep it on the other side</option><option>Archive it on the other side</option><option>Delete it on both sides</option></select></span></div></section>
+  <div class="ui-savebar" id="bar" hidden><p id="cost"></p><button class="ui-btn" id="undo">Discard</button><button class="ui-btn ui-btn--primary" id="save">Save</button></div>
+</main>
+<!-- handfeel:component:end -->
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+const N = 'Northside', B = 'Bramble Books';
+const arrow = (l, r) => `<svg class="ui-icon" viewBox="0 0 40 20" aria-hidden="true"><path d="M3 10h34${l ? 'M9 4l-6 6 6 6' : ''}${r ? 'M31 4l6 6-6 6' : ''}"/></svg>`;
+const DIR = { both: ['Both ways', 'Either side can change a customer', arrow(1, 1)], to: [`Only to ${B}`, `${N} is the master`, arrow(0, 1)], from: [`Only from ${B}`, `${B} is the master`, arrow(1, 0)] };
+const RULE = { newest: ['The newest change wins', 'Whoever saved last. Good when both teams edit'], ours: [`${N} wins`, `Good when sales looks after customers`], theirs: [`${B} wins`, 'Good when accounts looks after customers'], ask: ['Ask me each time', 'Both sides keep their own value until you choose'] };
+/* What saving would do to the 214 customers that differ now: [changed here, changed there, waiting]. */
+const COST = { newest: [131, 83, 0], ours: [0, 214, 0], theirs: [214, 0, 0], ask: [0, 0, 214], to: [0, 214, 0], from: [214, 0, 0] };
+let saved = { dir: 'both', rule: 'newest', blank: true, del: 0 }, now = { ...saved };
+$('#dirs').innerHTML = Object.entries(DIR).map(([k, [n, d, a]]) => `<label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="dir" value="${k}"><span class="ui-choice__text"><span class="flow" aria-hidden="true"><span>${N}</span>${a}<span>${B}</span></span><b>${n}</b><span class="ui-small ui-muted">${d}</span></span></label>`).join('');
+$('#rules').innerHTML = Object.entries(RULE).map(([k, [n, d]]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="rule" value="${k}"><span class="ui-choice__text"><span>${n}</span><span class="ui-small ui-muted">${d}</span></span></label>`).join('');
+function show() {
+  const both = now.dir === 'both', win = both ? now.rule : now.dir === 'to' ? 'ours' : 'theirs';
+  $(`[name=dir][value=${now.dir}]`).checked = true; $(`[name=rule][value=${now.rule}]`).checked = true; $('#blank').checked = now.blank; $('#del').selectedIndex = now.del;
+  $('#rules').hidden = !both; $('#oneway').hidden = both; $('#rh').textContent = both ? 'If both sides changed the same field' : `If somebody changes it in ${now.dir === 'to' ? B : N}`;
+  $('#oneway').textContent = both ? '' : `The value of ${now.dir === 'to' ? N : B} replaces it at the next sync, within 15 minutes. The old value is kept for 30 days.`;
+  const row = (who, at, v, lost) => `<div${lost ? ' class="lost"' : ''}><dt>${who}<small>changed ${at}</small></dt><dd>${v}</dd></div>`, a = '03 9555 0142', b = '03 9555 0177';
+  $('#vals').innerHTML = row(N, 'today, 9:10 am', a, win === 'newest' || win === 'theirs') + row(B, 'today, 11:42 am', b, win === 'ours');
+  $('#outl').textContent = win === 'ask' ? 'Until you choose' : 'Both sides get'; $('#outv').textContent = win === 'ask' ? 'Both keep their own' : win === 'ours' ? a : b;
+  const [h, t, w] = COST[both ? now.rule : now.dir], changed = JSON.stringify(now) !== JSON.stringify(saved), moves = now.dir !== saved.dir || now.rule !== saved.rule;
+  $('#bar').hidden = !changed;
+  $('#cost').textContent = !moves ? 'You have changes that are not saved' : w ? `${w} customers differ now. They wait for your choice.` : `${h + t} customers differ now. Saving changes ${[h && `${h} in ${N}`, t && `${t} in ${B}`].filter(Boolean).join(' and ')}.`;
+}
+document.addEventListener('change', (e) => { const t = e.target; if (t.name) now[t.name] = t.value; if (t.id === 'blank') now.blank = t.checked; if (t.id === 'del') now.del = t.selectedIndex; show(); });
+$('#undo').onclick = () => { now = { ...saved }; show(); $(`[name=dir][value=${now.dir}]`).focus(); };
+$('#save').onclick = () => { const old = saved; saved = { ...now }; show(); $(`[name=dir][value=${now.dir}]`).focus(); ui.toast('Saved. Used from the next sync, 2:51 pm', { action: 'Undo', ms: 10000, onAction() { saved = old; now = { ...old }; show(); } }); };
+document.addEventListener('ui:state', () => { saved = { dir: 'both', rule: 'newest', blank: true, del: 0 }; now = { ...saved, ...({ 'one-side-wins': { rule: 'ours' }, 'one-way': { dir: 'from' }, ask: { rule: 'ask' } }[ui.state] || {}) }; show(); });
+</script>
+</body>
+</html>

@@ -79,3 +79,5 @@ The list comes up as a sheet with rows of 44 px. The ring keeps its figure.
 - [Prompt with attached context](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes/choose-what-it-reads.md) in Prompt boxes: Type @ to add customers, reports or files to the question, and see how much still fits.
 - [Usage and limits](https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits.md): See how much of a plan is used, and act before a limit or a high bill hits.
 - [Meters and gauges](https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges.md): Show how full, how far or how healthy something is against a limit or a goal.
+- Alternative to [Token and cost counter](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-checks/token-counter.md) in Checks before a prompt is sent: Under the box: what this message will cost, and how much still fits.
+- Alternative to [Coloured tokens (tokenizer view)](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-checks/coloured-tokens.md) in Checks before a prompt is sent: Your text cut into coloured pieces, one per token, with the count on top.

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Approve a new supplier</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl { margin: 0; } ul.plain { padding: 0; list-style: none; }
+  h1[tabindex]:focus, h2[tabindex]:focus { outline: none; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-12); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); }
+  .wrap[hidden] { display: none; } .wrap--slim { max-width: 760px; }
+  .head { display: grid; gap: 4px; } .head h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.01em; overflow-wrap: anywhere; } .head p { color: var(--text-muted); }
+  .h { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .part { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); min-width: 0; }
+  .bad { color: var(--bad); } .warn { color: var(--warn); } .ok { color: var(--good); flex: none; }
+  .foot { position: sticky; bottom: 0; z-index: 4; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-5); padding: var(--sp-4) 0; border-top: 1px solid var(--line-press); background: var(--surface); } .foot > div { min-width: 0; } .foot b { font-size: var(--fs-16); line-height: 24px; }
+  html:has(.foot) { --bar-bottom: 92px; }
+  @media (max-width: 860px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-6); gap: var(--sp-6); } .head h1 { font-size: 22px; line-height: 28px; } .foot { padding: var(--sp-3) 0; } }
+  @media (max-width: 640px) { .foot > .ui-btn, .foot > .acts { flex: 1 1 100%; } .foot .acts .ui-btn { flex: 1 1 auto; } html:has(.foot) { --bar-bottom: 132px; } }
+  .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+
+  .chk { display: grid; } .chk > li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 4px 14px; padding: 18px 0; border-top: 1px solid var(--line); } .chk > li > .ui-icon { margin-top: 2px; } .chk .bd { display: grid; gap: 12px; min-width: 0; }
+  .o { width: 20px; height: 20px; margin: 2px; border-radius: 50%; border: 2px solid var(--text); }
+  .proof { display: flex; flex-wrap: wrap; gap: 12px 40px; } .proof div { min-width: 0; } .proof dt { font-size: var(--fs-13); color: var(--text-muted); } .proof dd { margin: 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .vs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; max-width: 560px; } .is-open h2 { font-size: var(--fs-20); line-height: 28px; }
+  .is-quiet { padding: 12px 0 !important; } .call { display: flex; align-items: center; gap: 10px; font-size: var(--fs-16); }
+  @media (max-width: 480px) { .vs { gap: 12px; } }
+</style>
+</head>
+<body>
+<main>
+<section class="wrap wrap--slim" id="app">
+  <header class="head"><h1 id="t" tabindex="-1"></h1><p id="sub"></p></header>
+  <ul class="chk plain" id="chk"></ul>
+  <div class="foot" id="foot"><p class="ui-muted" id="why" aria-live="polite"></p><div class="acts"><button class="ui-btn ui-btn--lg" type="button" data-ui-menu="more" aria-label="More answers"><i data-ui-icon="more"></i></button><button class="ui-btn ui-btn--lg" type="button" id="ask">Ask for a change</button><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="yes"></button></div></div>
+</section>
+</main>
+<div class="ui-menu" id="more" popover><button class="ui-menu__item ui-menu__item--danger" type="button" data-ui-dialog="dec"><i data-ui-icon="x-circle"></i><span id="dec-m">Decline supplier</span></button></div>
+<dialog class="ui-dialog" id="askd" aria-labelledby="ask-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ask-t">What should they change?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><fieldset class="ui-choices" id="parts"><legend class="ui-sr">Parts</legend></fieldset><div class="ui-field"><label class="ui-label" for="msg">Message</label><textarea class="ui-textarea" id="msg" rows="4" aria-describedby="msg-e"></textarea><p class="ui-error" id="msg-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="button" id="ask-y">Send to Larkfield</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sm" id="dec" aria-labelledby="dec-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dec-t">Decline Larkfield Packaging?</h2></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="rea">Reason, for your team only</label><input class="ui-input" id="rea" aria-describedby="rea-e"><p class="ui-error" id="rea-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close autofocus>Go back</button><button class="ui-btn ui-btn--danger" type="button" id="dec-y">Decline</button></div></dialog>
+<script>
+/* Fernhill Homewares, an invented shop, buys its packaging. Every option of this type follows the same request, RFQ-0118, and the same supplier, Larkfield Packaging. */
+  const $ = id => document.getElementById(id), esc = ui.escape, D = ui.date;
+  const day = iso => D.text(D.fromIso(iso)), num = v => { const n = parseFloat(String(v).replace(/[^0-9.]/g, '')); return Number.isFinite(n) ? n : null; };
+  const ITEMS = [['Small shipping box', 2000], ['Medium shipping box', 3000], ['Large shipping box', 800], ['White tissue paper, ream', 120], ['Paper tape, roll', 360]].map(([name, qty], i) => ({ id: i, name, qty }));
+  const bad = (id, text) => { const e = $(id + '-e'), i = $(id); if (e) { e.hidden = !text; e.querySelector('span').textContent = text || ''; } if (i) { text ? i.setAttribute('aria-invalid', 'true') : i.removeAttribute('aria-invalid'); } return !text; };
+  /* Messages come and go a moment after a field is left, so the button being pressed does not move away. */
+  const later = fn => setTimeout(fn, 220);
+
+  const TEL = '03 5550 0100', NEW = [['Account name', 'Larkfield Packaging Pty Ltd'], ['BSB', '000-142'], ['Account number', '1234 5678']], OLD = [['Account name', 'Larkfield Packaging Pty Ltd'], ['BSB', '000-087'], ['Account number', '8765 4321']];
+  let bank = 'open', changed = false, end = '';
+  const dl = a => `<dl class="proof">${a.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`, col = (t, a) => `<div><b>${t}</b><dl class="part" style="gap:8px;margin-top:8px">${a.map(([k, v]) => `<div><dt class="ui-small ui-muted">${k}</dt><dd class="ui-num" style="margin:0;white-space:normal;overflow-wrap:anywhere">${v}</dd></div>`).join('')}</dl></div>`;
+  const okIcon = ui.icon('check-circle').replace('ui-icon', 'ui-icon ok');
+  function draw() {
+    $('t').textContent = end === 'yes' ? (changed ? 'New bank account approved' : 'Larkfield Packaging is approved') : end === 'ask' ? 'Sent back to Larkfield Packaging' : end === 'no' ? (changed ? 'The old bank account stays' : 'Larkfield Packaging was declined') : changed ? 'Larkfield Packaging wants a new bank account' : 'Approve Larkfield Packaging?';
+    $('sub').textContent = end === 'yes' ? (changed ? 'The next payment, $4,812.60 on Thu 7 Jan 2027, goes to the new account.' : 'You can order from them now. Tom Ardell gets an email with the way in to the supplier portal.') : end === 'ask' ? 'You see it here again when they have answered.' : end === 'no' ? (changed ? 'The request is closed. Payments go on as before.' : 'Nobody has told them yet. Your reason is saved for your team.') : changed ? 'Asked today. The payment of $4,812.60 on Thu 7 Jan 2027 waits until you decide.' : 'Boxes, paper and tape. Asked for by Priya Nair, sent in on 22 Dec 2026.';
+    const bankBox = bank === 'ok' ? `<li>${okIcon}<div class="bd"><div class="ui-spread"><h2 class="h">Bank account checked by phone</h2><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-bank="open">Undo</button></div><p class="ui-muted">You, today, with the number from their website</p></div></li>`
+      : `<li class="is-open">${bank === 'no' ? ui.icon('x-circle').replace('ui-icon', 'ui-icon bad') : '<span class="o"></span>'}<div class="bd"><h2 class="h">${bank === 'no' ? 'The bank account is not right' : 'Call to check the bank account'}</h2>${bank === 'no' ? '<p>Do not pay anything to it. Tell your manager if they did not send this themselves.</p>' : ''}${changed ? `<div class="vs">${col('Now', OLD)}${col('New', NEW)}</div>` : dl(NEW)}${bank === 'no' ? '<div><button class="ui-btn" type="button" data-bank="open">Check again</button></div>' : `<p class="call">${ui.icon('phone')}<b class="ui-num">${TEL}</b></p><p class="ui-muted">${changed ? 'The number we have had since 2024, not the one in the request.' : 'From their website, not from the form.'} Ask them to read the account number to you.</p><div class="acts"><button class="ui-btn" type="button" data-bank="ok">They read the same number</button><button class="ui-btn" type="button" data-bank="no">It is different</button></div>`}</div></li>`;
+    const rest = changed ? '' : `<li>${ui.icon('alert').replace('ui-icon', 'ui-icon warn')}<div class="bd"><h2 class="h">Insurance runs out on 14 Jan 2027</h2><p class="ui-muted">$20 million cover. We ask them for the new one by ourselves on 4 Jan.</p><div><button class="ui-btn ui-btn--sm" type="button" data-doc>See certificate</button></div></div></li><li class="is-quiet">${okIcon}<p>ABN 12 345 678 901 belongs to Larkfield Packaging Pty Ltd</p></li><li class="is-quiet">${okIcon}<p>Registered for GST</p></li><li class="is-quiet">${okIcon}<p>Agreed to the terms on 22 Dec 2026, payment after 30 days</p></li>`;
+    $('chk').innerHTML = end ? '' : bankBox + rest; $('foot').hidden = !!end; $('yes').textContent = changed ? 'Use new account' : 'Approve supplier'; $('dec-m').textContent = changed ? 'Keep the old account' : 'Decline supplier'; $('dec-t').textContent = changed ? 'Keep the old account?' : 'Decline Larkfield Packaging?'; $('dec-y').textContent = changed ? 'Keep old account' : 'Decline';
+    $('yes').setAttribute('aria-disabled', bank !== 'ok'); $('why').textContent = bank === 'ok' ? '' : bank === 'no' ? 'Cannot be approved with this account' : 'The bank account is not checked yet';
+  }
+  const finish = k => { end = k; draw(); scrollTo(0, 0); $('t').focus(); };
+  document.addEventListener('click', e => { const b = e.target.closest('[data-bank]'); if (b) { bank = b.dataset.bank; draw(); (bank === 'ok' ? $('yes') : document.querySelector('[data-bank]')).focus(); ui.settle($('foot')); } if (e.target.closest('[data-doc]')) ui.toast('The certificate opens in a new tab'); });
+  $('yes').onclick = () => { if (bank !== 'ok') { const n = document.querySelector('[data-bank]'); n.focus(); ui.say($('why').textContent); return; } finish('yes'); };
+  $('ask').onclick = () => { $('parts').innerHTML = '<legend class="ui-sr">Parts</legend>' + (changed ? ['Bank account'] : ['Insurance certificate', 'Bank account', 'Tax details', 'Company details']).map((t, i) => `<label class="ui-choice"><input class="ui-check" type="checkbox" value="${t}"${i ? '' : ' checked'}><span>${t}</span></label>`).join(''); $('msg').value = changed ? 'Please send us a letter from your bank that shows the new account.' : 'Your insurance certificate runs out on 14 January. Please send the new one.'; bad('msg', ''); ui.open('askd'); };
+  $('ask-y').onclick = () => { if (!bad('msg', $('msg').value.trim() ? '' : 'Write what they should do')) return $('msg').focus(); ui.close('askd'); finish('ask'); };
+  $('dec-y').onclick = () => { if (!bad('rea', $('rea').value.trim() ? '' : 'Write a short reason')) return $('rea').focus(); ui.close('dec'); finish('no'); };
+  document.addEventListener('ui:state', () => { const s = ui.state; changed = s === 'new-bank-account'; bank = s === 'checked' ? 'ok' : s === 'wrong-account' ? 'no' : 'open'; end = { approved: 'yes', 'sent-back': 'ask' }[s] || ''; draw(); });
+</script>
+</body>
+</html>

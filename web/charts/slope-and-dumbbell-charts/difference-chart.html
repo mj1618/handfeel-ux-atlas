@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Difference chart for two groups</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  h1, p, ul { margin: 0; padding: 0; } ul { list-style: none; }
+  .demo { max-width: 960px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-10); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+  .top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+  .top > div { min-width: 0; } .top h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; } .top p { color: var(--text-muted); }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+  .key { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-5); } .key li { display: flex; align-items: center; gap: 8px; }
+  .sw { flex: none; display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--g); }
+  .g1 { --g: var(--c1); } .g2 { --g: var(--c2); } .g3 { --g: var(--c3); } .g4 { --g: var(--c4); }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-8); gap: var(--sp-5); } }
+
+  .pick { display: flex; flex-wrap: wrap; align-items: end; gap: var(--sp-3); } .pick .ui-field { min-width: 0; flex: 0 1 220px; }
+  .row { display: grid; grid-template-columns: 150px 72px 72px minmax(0, 1fr); gap: 0 var(--sp-4); align-items: center; min-height: 50px; border-top: 1px solid var(--line); } .n { text-align: right; font-variant-numeric: tabular-nums; color: var(--text-muted); }
+  .row--head { min-height: 48px; border: 0; align-items: end; padding-bottom: 6px; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .sides { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; } .sides span:first-child { text-align: right; }
+  .track { position: relative; height: 50px; margin: 0 84px; } .track::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; border-left: 1px solid var(--text-muted); }
+  .bar { position: absolute; top: 14px; height: 22px; background: var(--c1); } .is-up .bar { left: 50%; width: var(--w); border-radius: 0 3px 3px 0; } .is-down .bar { right: 50%; width: var(--w); border-radius: 3px 0 0 3px; } .is-same .bar { background: color-mix(in oklab, var(--text) 26%, var(--surface)); }
+  .cut .bar::after { content: ""; position: absolute; top: -3px; bottom: -3px; width: 5px; background: var(--surface); transform: skewX(-18deg); } .cut.is-up .bar::after { right: 12px; } .cut.is-down .bar::after { left: 12px; }
+  .d { position: absolute; top: 50%; transform: translateY(-50%); width: max-content; line-height: 18px; font-variant-numeric: tabular-nums; } .is-up .d { left: calc(50% + var(--w) + 10px); } .is-down .d { right: calc(50% + var(--w) + 10px); text-align: right; } .d small { display: block; font-size: var(--fs-12); line-height: 15px; color: var(--text-muted); } .is-same .d { font-weight: var(--fw-regular); color: var(--text-muted); }
+  @media (max-width: 640px) { .pick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } .pick .ui-btn { grid-column: 1 / -1; } .row { grid-template-columns: minmax(0, 1fr) auto auto; padding-top: 10px; } .row .track { grid-column: 1 / -1; height: 44px; margin: 0 72px; } .bar { top: 11px; } .row--head { padding: 0 0 6px; min-height: 0; } .row--head .nm, .row--head .n { display: none; } .row > .n + .n { margin-left: calc(var(--sp-2) * -1); } .row > .n + .n::before { content: "against "; } .sides { grid-column: 1 / -1; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <header class="top"><div><h1 id="h"></h1><p>Orders in 2026, biggest difference first</p></div></header>
+  <div class="pick"><div class="ui-field"><label class="ui-label" for="a">Compare</label><span class="ui-select"><select id="a"></select></span></div><div class="ui-field"><label class="ui-label" for="b">With</label><span class="ui-select"><select id="b"></select></span></div><button class="ui-btn ui-btn--lg" type="button" id="swap"><i data-ui-icon="refresh"></i>Swap</button></div>
+  <div><div class="row row--head" id="head" aria-hidden="true"></div><ul id="rows"></ul></div>
+</main>
+<script>
+/* An invented homeware retailer. Every option of this type uses the same orders of 2026: home delivery against click and collect, and its shops year against year. */
+  const $ = id => document.getElementById(id), esc = ui.escape, MINUS = '\u2212';
+  const signed = n => (n > 0 ? '+' : n < 0 ? MINUS : '') + Math.abs(n);
+
+  const G = ['Home delivery', 'Click and collect', 'Express'], pc = v => v + '%', usd = v => ui.money(v), days = v => v + ' days';
+  /* what is measured, how it is written, better: 1 higher, -1 lower, 0 neither; one value per group */
+  const M = [['Delivered on time', pc, 1, [82, 94, 90]], ['Average order', usd, 0, [84, 61, 102]], ['Items per order', String, 0, [1.9, 1.8, 1.6]], ['Rated 4 or 5 stars', pc, 1, [71, 88, 79]], ['Bought again', pc, 1, [38, 52, 44]], ['Sent something back', pc, -1, [14, 7, 16]], ['Cost per order', usd, -1, [9.4, 2.1, 12.8]], ['Time to arrive', days, -1, [3.4, 1.1, 1]]];
+  let a = 0, b = 1; const CAP = 100;
+  function draw() {
+    for (const [id, v] of [['a', a], ['b', b]]) $(id).innerHTML = G.map((g, i) => `<option value="${i}"${i === v ? ' selected' : ''}>${g}</option>`).join('');
+    $('h').textContent = `${G[a]} against ${G[b].toLowerCase()}`;
+    $('head').innerHTML = `<span class="nm">Measure</span><span class="n">${G[a]}</span><span class="n">${G[b]}</span><span class="sides"><span>Lower</span><span>Higher</span></span>`;
+    $('rows').innerHTML = M.map(([name, f, good, v]) => ({ name, f, good, x: v[a], y: v[b], d: Math.round((v[a] - v[b]) / v[b] * 100) })).sort((p, q) => Math.abs(q.d) - Math.abs(p.d)).map(r => {
+      const same = Math.abs(r.d) <= 6, word = same ? 'about the same' : r.good ? (r.d > 0) === (r.good > 0) ? 'better' : 'worse' : '', cut = Math.abs(r.d) > CAP;
+      return `<li class="row ${r.d >= 0 ? 'is-up' : 'is-down'}${same ? ' is-same' : ''}${cut ? ' cut' : ''}"><span>${r.name}</span><span class="n"><span class="ui-sr">${G[a]} </span>${r.f(r.x)}</span><span class="n"><span class="ui-sr">${G[b]} </span>${r.f(r.y)}</span><div class="track" style="--w:${Math.min(CAP, Math.abs(r.d)) / CAP * 50}%"><span class="bar"></span><b class="d">${signed(r.d)}%${word ? `<small>${word}</small>` : ''}</b></div></li>`; }).join('');
+  }
+  $('a').onchange = e => { const v = +e.target.value; if (v === b) b = a; a = v; draw(); }; $('b').onchange = e => { const v = +e.target.value; if (v === a) a = b; b = v; draw(); };
+  $('swap').onclick = () => { [a, b] = [b, a]; draw(); ui.say($('h').textContent); };
+  document.addEventListener('ui:state', () => { [a, b] = { swapped: [1, 0], 'another-group': [2, 1] }[ui.state] || [0, 1]; draw(); });
+</script>
+</body>
+</html>

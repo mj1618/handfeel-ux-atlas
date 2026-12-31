@@ -16,7 +16,7 @@ For somebody starting a product. These types have options made for that kind of 
 ## CRM: contacts, deals, quotes
 
 - Screens: customer-profiles, support-inboxes, report-library-pages, quotes, customer-lists, crm-screen, review-management, automation-runs
-- Parts: timelines, attention-insights, pipelines, automation-builders, campaigns, funnel-retention-charts, lead-handling, sales-targets
+- Parts: attention-insights, pipelines, automation-builders, campaigns, funnel-retention-charts, lead-handling, sales-targets, customer-paths
 
 ## Help desk: inbox, tickets, help centre
 
@@ -31,7 +31,7 @@ For somebody starting a product. These types have options made for that kind of 
 ## Booking: appointments, reservations, calendars
 
 - Screens: checkouts, baskets, slot-pickers, my-bookings-pages, rewards-referrals, point-of-sale, availability-results-pages, booking-reports
-- Parts: working-hours, payouts, travel-search-forms, seat-maps, traveller-details, queues-check-in, fraud-reviews, guest-check-in
+- Parts: working-hours, payouts, travel-search-forms, seat-maps, traveller-details, queues-check-in, court-and-equipment-booking, guest-check-in
 
 ## Banking: accounts, payments, cards
 
@@ -46,7 +46,7 @@ For somebody starting a product. These types have options made for that kind of 
 ## Analytics: reports, charts, metrics
 
 - Screens: dashboards, dashboard-designs, docs-pages, analytics-report-pages, report-library-pages, analytics-screen, template-gallery-pages, social-dashboards
-- Parts: data-tables, table-filters, trend-charts, share-dialogs, report-builders, funnel-retention-charts, live-charts, session-replays
+- Parts: data-tables, trend-charts, share-dialogs, report-builders, funnel-retention-charts, live-charts, session-replays, customer-paths
 
 ## Content: articles, pages, media
 
@@ -56,12 +56,12 @@ For somebody starting a product. These types have options made for that kind of 
 ## Health: patients, records, appointments
 
 - Screens: slot-pickers, booking-screen, staff-booking-lists, people-directories, patient-forms, health-topic-pages, health-screen, health-record-pages
-- Parts: rosters, patient-records, booking-extras, queues-check-in, health-diaries, quizzes, vaccinations-allergies, patient-lists
+- Parts: patient-records, booking-extras, queues-check-in, health-diaries, quizzes, vaccinations-allergies, patient-lists, habit-and-fitness-trackers
 
 ## Education: courses, lessons, students
 
 - Screens: slot-pickers, directory-pages, social-feeds, page-builders, education-screen, course-home-pages, forum-home-pages, lesson-pages
-- Parts: text-editors, working-hours, content-moderation, campaigns, hiring, quizzes, video-galleries, course-builders
+- Parts: text-editors, content-moderation, campaigns, hiring, quizzes, video-galleries, course-builders, door-check-in
 
 ## Property: listings, tenants, viewings
 
@@ -71,4 +71,4 @@ For somebody starting a product. These types have options made for that kind of 
 ## Logistics: shipments, routes, warehouse
 
 - Screens: product-pages, order-handling, shop-orders-screen, my-bookings-pages, availability-results-pages, hr-screen, stock-dashboards, logistics-screen
-- Parts: data-tables, address-fields, rates-zones, stock-control, purchase-requests, order-entry, inspections, repeat-deliveries
+- Parts: address-fields, rates-zones, stock-control, purchase-requests, order-entry, inspections, repeat-deliveries, working-with-suppliers

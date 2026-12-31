@@ -93,6 +93,7 @@ The sign-up box moves above the issue, with field and button in one line, so the
 - [Newsletter sign-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/calls-to-action/mail-field.md) in Calls to action, newsletter and contact: One email field that says what comes and how often, and confirms in the same place.
 - [Single-column article](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages/single-column-article.md) in Article and blog post pages: Title, picture and text in one centred column, with nothing beside them.
 - [Lead capture page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages/lead-capture-page.md) in Landing pages: One offer and one email field, with no menu and nothing else to click.
+- Alternative to [Issue contents page](https://mj1618.github.io/handfeel-ux-atlas/index/types/magazine-and-member-websites/issue-contents-page.md) in Magazine and membership websites: The cover of an issue beside its list of stories with page numbers, like a printed magazine.
 
 ## Tested by agents, not by people
 

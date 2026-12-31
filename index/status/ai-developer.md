@@ -123,26 +123,26 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Preview with code `component-preview-code` | component | 35 | mapped |  | 0 of 3 | Live example and its code in one frame |
 | Deploy a project `deploy-project` | flow | 35 | mapped |  | 0 of 2 | From source to a live address |
 | Several agents side by side `parallel-agents` | component | 35 | built | `agent-controls` | 4 of 4 | Compare or watch agents that work at the same time |
-| Private data check before sending `private-data-check` | component | 35 | mapped |  | 0 of 3 | Find names and numbers before they reach an AI |
-| Prompt enhancer `prompt-enhancer` | element | 35 | mapped |  | 0 of 2 | Turn a rough request into a better one before sending |
-| AI text generator `text-generator` | page | 35 | mapped |  | 0 of 3 | Choose kind, tone and length and get a text |
-| Assistant gallery `agent-gallery` | page | 34 | mapped |  | 0 of 2 | Pick a ready assistant and see what it is good at |
+| Private data check before sending `private-data-check` | component | 35 | built | `prompt-checks` | 3 of 3 | Find names and numbers before they reach an AI |
+| Prompt enhancer `prompt-enhancer` | element | 35 | built | `prompt-checks` | 2 of 2 | Turn a rough request into a better one before sending |
+| AI text generator `text-generator` | page | 35 | built | `ai-generators` | 3 of 3 | Choose kind, tone and length and get a text |
+| Assistant gallery `agent-gallery` | page | 34 | built | `assistant-pickers` | 2 of 2 | Pick a ready assistant and see what it is good at |
 | Test bench for an assistant `agent-test-simulation` | screen | 34 | built | `assistant-setup` | 2 of 3 | Let made-up customers try an assistant before real ones do |
 | AI chat with several people `ai-chat-with-several-people` | screen | 34 | mapped |  | 0 of 2 | Colleagues join one running AI task, all give instructions and see the same answers |
 | Notes on a draft from an AI reader `ai-draft-notes` | component | 34 | mapped |  | 0 of 3 | An AI reads a whole text and leaves remarks beside it, each with a next step to take or ignore |
-| AI slide maker `ai-slide-maker` | flow | 34 | mapped |  | 0 of 3 | From a topic to an outline to slides |
-| Assistant tone and style settings `assistant-tone-settings` | component | 34 | mapped |  | 0 of 3 | Set how an assistant speaks, with a sample answer |
+| AI slide maker `ai-slide-maker` | flow | 34 | built | `ai-generators` | 3 of 3 | From a topic to an outline to slides |
+| Assistant tone and style settings `assistant-tone-settings` | component | 34 | built | `chatbot-builders` | 2 of 3 | Set how an assistant speaks, with a sample answer |
 | Conversation log of an assistant `bot-conversation-log` | screen | 34 | mapped |  | 1 of 2 | Read what an assistant told people, and find the bad ones |
 | Browser agent view `browser-agent-view` | screen | 34 | built | `agent-controls` | 2 of 4 | Watch an AI use web pages, stop it or take over |
-| Chatbot flow builder `chatbot-flow-builder` | screen | 34 | mapped |  | 0 of 3 | Draw what a bot asks and says next |
+| Chatbot flow builder `chatbot-flow-builder` | screen | 34 | built | `chatbot-builders` | 3 of 3 | Draw what a bot asks and says next |
 | Contribution calendar `contribution-calendar` | component | 34 | built | `pattern-charts` | 1 of 2 | A year of activity as small squares |
-| Put a chatbot on a site `embed-chatbot-setup` | flow | 34 | mapped |  | 0 of 3 | Set the look and greeting, copy the code and see it live |
+| Put a chatbot on a site `embed-chatbot-setup` | flow | 34 | built | `chatbot-builders` | 2 of 3 | Set the look and greeting, copy the code and see it live |
 | Form made from a table `form-made-from-a-table` | screen | 34 | built | `form-builders` | 1 of 1 | Choose fields to ask and share a link |
 | Formula from words `formula-from-words` | component | 34 | mapped |  | 0 of 2 | Say what to work out and get a formula with an explanation |
 | Insert a value from elsewhere `insert-variable` | component | 34 | built | `message-templates` | 3 of 3 | Put live data into a text field as a chip |
 | Link or video to summary `link-summary` | flow | 34 | mapped |  | 0 of 2 | Paste an address and get the main points |
 | Low-code app builder `low-code-app-builder` | screen | 34 | built | `page-builders` | 0 of 3 | Make an internal tool from parts and data |
-| AI model library `model-library` | page | 34 | mapped |  | 0 of 3 | Find a model by job, price, size and score |
+| AI model library `model-library` | page | 34 | built | `assistant-pickers` | 3 of 3 | Find a model by job, price, size and score |
 | Model settings panel `model-settings-panel` | component | 34 | built | `prompt-libraries` | 1 of 4 | Tune length, freedom and format of answers |
 | Prompt versions `prompt-versions` | screen | 34 | mapped |  | 0 of 3 | Keep old wordings, compare them and choose the live one |
 | Query bar with tokens `query-bar` | component | 34 | reviewed | `search-boxes` `table-filters` | 2 of 2 | Type field and value, with help while typing |
@@ -153,9 +153,9 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Search across files `search-across-files` | screen | 34 | mapped |  | 0 of 3 | Find each place in a project and change them safely |
 | Stack trace `stack-trace` | component | 34 | reviewed | `log-explorers` | 0 of 2 | Find the own line that led to the fault |
 | Sync connection setup `sync-connection-setup` | flow | 34 | built | `integrations` | 1 of 1 | Choose both ends, tables and how often |
-| Agent picker `agent-picker` | component | 33 | mapped |  | 0 of 3 | Choose which assistant to ask |
+| Agent picker `agent-picker` | component | 33 | built | `assistant-pickers` | 3 of 3 | Choose which assistant to ask |
 | Agent run controls `agent-run-controls` | component | 33 | built | `agent-controls` | 2 of 2 | Pause, resume or end a job that is running |
-| Guardrail settings `ai-guardrail-settings` | screen | 33 | mapped |  | 0 of 3 | Set topics an assistant must not touch and what it says then |
+| Guardrail settings `ai-guardrail-settings` | screen | 33 | built | `chatbot-builders` | 2 of 3 | Set topics an assistant must not touch and what it says then |
 | Change part of a picture with AI `inpainting` | component | 33 | built | `image-editors` | 1 of 4 | Paint over a spot and say what should be there |
 | Software test results `test-results` | screen | 33 | mapped |  | 0 of 3 | What failed, expected against got |
 | AI avatar `agent-avatar` | element | 32 | mapped |  | 0 of 2 | A sign that this speaker is a machine, and which one |
@@ -170,7 +170,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Evaluation results by version `eval-matrix` | screen | 32 | built | `prompt-libraries` | 1 of 4 | Cases down, versions across, better and worse marked |
 | Event stream `event-stream` | screen | 32 | mapped |  | 0 of 2 | Events as they arrive, to check that sending works |
 | Code editor window `ide-layout` | layout | 32 | mapped |  | 0 of 3 | Files, code, terminal and tools in one window |
-| Image prompt options `image-prompt-options` | component | 32 | mapped |  | 0 of 3 | Set look, shape and number of pictures beside the words |
+| Image prompt options `image-prompt-options` | component | 32 | built | `ai-generators` | 2 of 3 | Set look, shape and number of pictures beside the words |
 | Incident page `incident-page` | page | 32 | reviewed | `status-pages` | 0 of 6 | Work on an outage together: state, roles, timeline |
 | Uptime check set-up `monitor-setup` | flow | 32 | mapped |  | 0 of 2 | Which address to watch, how often, and whom to tell |
 | Ask about a photo `photo-question` | component | 32 | mapped |  | 0 of 3 | Send a picture and ask what is in it or what to do |
@@ -178,7 +178,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Result grid of a query `result-grid-of-a-query` | section | 32 | built | `code-editors` | 1 of 1 | Rows from a query with edit and copy |
 | Status page editor `status-page-editor` | screen | 32 | mapped |  | 0 of 2 | Write an update in a hurry and tell the right people |
 | Step settings `step-settings-panel` | component | 32 | reviewed | `automation-builders` | 1 of 2 | Fill in one step, with data from the steps before |
-| Token counter `token-counter` | element | 32 | mapped |  | 1 of 3 | Size and price of a request while it is written |
+| Token counter `token-counter` | element | 32 | built | `prompt-checks` | 3 of 3 | Size and price of a request while it is written |
 | Trace waterfall `trace-waterfall` | screen | 32 | reviewed | `log-explorers` | 1 of 4 | Where the time of one request went |
 | AI use by person or team `usage-by-person-ai` | screen | 32 | mapped |  | 0 of 2 | Who uses AI, for what, and what it costs |
 | Terminal in a page `web-terminal` | component | 32 | mapped |  | 0 of 3 | Type commands in the browser and read the replies |

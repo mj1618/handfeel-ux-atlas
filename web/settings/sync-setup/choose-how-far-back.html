@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How much history to import</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .page { max-width: 1040px; margin: 0 auto; padding: 32px 32px 48px; display: grid; gap: 28px; } .page > * { min-width: 0; }
+  .top { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 24px; } .top > div { flex: 1 1 320px; min-width: 0; } h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; text-wrap: balance; } .top p { margin: 4px 0 0; color: var(--text-muted); max-width: 64ch; }
+  .sect { display: grid; gap: 12px; min-width: 0; } .sect > h2, .h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .mark { background: var(--surface-2); color: var(--text); }
+  @media (max-width: 640px) { .page { padding: 20px 16px 40px; gap: 24px; } h1 { font-size: 22px; line-height: 28px; } }
+  .page { max-width: 960px; }
+  .two { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 48px; align-items: start; }
+  .opts .ui-choice { min-height: 32px; } .opts .ui-choice > span:last-child { flex: 1; display: flex; justify-content: space-between; gap: 12px; } .opts { display: grid; gap: 8px; border: 0; margin: 0; padding: 0; } .opts legend { padding: 0; margin-bottom: 12px; font-weight: var(--fw-strong); font-size: var(--fs-16); } .opts .ui-field { margin: 0 0 4px 28px; }
+  .est { display: grid; gap: 4px; min-width: 0; } .est output { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .est p { margin: 0; color: var(--text-muted); }
+  .bars { display: flex; align-items: flex-end; gap: 1px; height: 132px; margin-top: 20px; } .bars i { flex: 1; min-width: 0; background: var(--wash-3); border-radius: 2px 2px 0 0; } .bars i.in { background: var(--primary); } .bars i.have { background: var(--text-muted); }
+  .est .ui-range { width: 100%; margin: 0; } .est .ui-range::-webkit-slider-runnable-track { background: linear-gradient(to right, var(--wash-3) var(--v), var(--primary) 0); } .est .ui-range::-moz-range-track { background: linear-gradient(to right, var(--wash-3) var(--v), var(--primary) 0); }
+  .ends { display: flex; justify-content: space-between; font-size: var(--fs-13); color: var(--text-muted); }
+  .key { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: var(--fs-13); color: var(--text-muted); } .key span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; background: var(--primary); } .key .have::before { background: var(--text-muted); }
+  .go { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; } .go p { flex-basis: 100%; margin: 0; }
+  .wait { display: inline-block; width: 200px; height: 30px; }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: 28px; } .go .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="page">
+  <header class="top"><div><h1 id="h">How much old mail do you want here?</h1><p>imogen@northside.example is connected. New mail arrives from now on.</p></div></header>
+  <div class="two"><fieldset class="opts" id="opts"><legend id="lg">Import mail from</legend></fieldset>
+    <section class="est" aria-label="What comes in"><output id="n"></output><p id="t"></p><div class="bars" id="bars" aria-hidden="true"></div><input class="ui-range" type="range" id="from" min="0" max="59" aria-label="First month to import"><div class="ends"><span>Jan 2022</span><span>Today</span></div><p class="key" id="key" hidden><span class="have">Already here</span><span>Comes in now</span></p></section></div>
+  <div class="ui-alert ui-alert--warn" id="limit" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">Your plan holds 10,000 old emails</p><p id="limt"></p></div></div>
+  <div class="go" id="go"><button class="ui-btn ui-btn--primary ui-btn--lg" id="start"></button><button class="ui-btn ui-btn--lg" id="none">Only new mail</button><p class="ui-small ui-muted">You can bring in more later. No email arrives twice.</p></div>
+  <section class="sect" id="run" hidden><h2 id="rh" tabindex="-1"></h2><progress class="ui-progress ui-progress--thick" id="pr" aria-label="Import"></progress><p class="ui-muted" id="rt" style="margin:0"></p><div><button class="ui-btn" id="stop">Stop the import</button></div></section>
+</main>
+<!-- handfeel:component:end -->
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+/* 60 months of mail, January 2022 to December 2026, growing with the business: 12,480 in all */
+const M = Array.from({ length: 60 }, (_, i) => Math.round(96 + i * 3.4 + 34 * Math.sin(i * 1.7) + (i % 12 === 11 ? -40 : 0) + (i % 12 === 2 ? 38 : 0))); M[59] += 12480 - M.reduce((a, b) => a + b, 0);
+if (M[59] < 60 || M[59] > 420) { const off = M[59] - 262; M[59] = 262; for (let i = 0; i < 59; i++) M[i] += Math.trunc(off / 59); M[58] += 12480 - M.reduce((a, b) => a + b, 0); }
+const peak = Math.max(...M), today = ui.date.today(), name = (i) => `${ui.date.MONTHS[i % 12].slice(0, 3)} ${2022 + Math.floor(i / 12)}`;
+const O = [['30', 'The last 30 days', 59], ['182', 'The last 6 months', 54], ['365', 'The last year', 48], ['all', 'The beginning, Jan 2022', 0], ['date', 'A date I choose', null]];
+const fmt = (n) => n.toLocaleString('en-AU'), sum = (a, b) => M.slice(a, b).reduce((x, y) => x + y, 0);
+let pick, start, have, cap, scale, timer;
+$('#opts').insertAdjacentHTML('beforeend', O.map(([v, l]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="o" value="${v}"><span><span>${l}</span><span class="ui-num ui-muted" data-c="${v}"></span></span></label>`).join('') + `<div class="ui-field" id="df" hidden><label class="ui-label" for="d">From this day</label><div class="ui-control" data-ui-date id="dbox"><input class="ui-input" id="d" data-max="2026-12-27"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar">${icon('calendar')}</button></div></div>`);
+$('#bars').innerHTML = M.map((m) => `<i style="height:${Math.round(m / peak * 100)}%"></i>`).join('');
+const total = () => Math.max(0, sum(start, have)) * scale;
+function draw() {
+  const n = total(), over = n > cap, min = Math.max(1, Math.round(Math.min(n, cap) / 500)), counting = ui.state === 'counting';
+  $(`[value="${pick}"]`).checked = true; $('#from').value = start; $('#from').setAttribute('aria-valuetext', `From ${name(start)}, ${fmt(n)} emails`); $('#df').hidden = pick !== 'date';
+  /* above the limit only the newest months come in, so only those are dark */
+  let first = start; if (over) { first = have; for (let t = 0; first > start && t < cap;) t += M[--first] * scale; }
+  $$('#bars i').forEach((b, i) => { b.className = i >= have ? 'have' : i >= first ? 'in' : ''; });
+  $('#n').innerHTML = counting ? '<span class="ui-skel wait"></span><span class="ui-sr">Counting your mail</span>' : `${fmt(over ? cap : n)} emails`;
+  $('#t').textContent = counting ? 'Counting your mail. You can choose already.' : `${over ? `The newest ones, back to ${name(first)}` : `From ${name(start)}`}. Takes about ${min >= 90 ? `${Math.round(min / 60)} hours` : min === 1 ? 'a minute' : `${min} minutes`}.`;
+  O.forEach(([v, , s]) => { const c = $(`[data-c="${v}"]`), here = s !== null && s >= have, k = s === null || counting ? '' : here ? 'Already here' : fmt(Math.max(0, sum(s, have)) * scale); c.textContent = k; $(`[name=o][value="${v}"]`).disabled = here; });
+  $('#key').hidden = have === 60; $('#limit').hidden = !over; if (over) $('#limt').textContent = `The newest 10,000 of ${fmt(n)} come in. Choose a later month, or a larger plan.`;
+  $('#start').textContent = counting ? 'Import' : `Import ${fmt(over ? cap : n)} emails`; $('#start').toggleAttribute('disabled', !counting && !n);
+}
+const setDate = (i) => queueMicrotask(() => $('#dbox').uiSet?.(`${2022 + Math.floor(i / 12)}-${String(i % 12 + 1).padStart(2, '0')}-01`));
+$('#opts').addEventListener('change', (e) => { if (e.target.name !== 'o') return; pick = e.target.value; const s = O.find((o) => o[0] === pick)[2]; if (s !== null) start = Math.min(s, have); else setDate(start); draw(); });
+$('#dbox').addEventListener('ui:change', (e) => { if (!e.detail.value) return; const d = ui.date.fromIso(e.detail.value); start = Math.max(0, Math.min(have - 1, (d.getFullYear() - 2022) * 12 + d.getMonth())); draw(); });
+$('#from').oninput = (e) => { start = Math.min(+e.target.value, have - 1); const o = O.find((x) => x[2] === start); pick = o ? o[0] : 'date'; if (!o) setDate(start); draw(); };
+function run(done = 0) {
+  const n = Math.min(cap, total() || 12480); $('.two').hidden = true; $('#go').hidden = true; $('#limit').hidden = true; $('#run').hidden = false; $('#h').textContent = 'Old mail is on its way'; clearInterval(timer);
+  const tick = () => { done = Math.min(n, done); $('#pr').max = n; $('#pr').value = done; $('#rh').textContent = done >= n ? `All ${fmt(n)} emails are here` : `${fmt(done)} of ${fmt(n)} emails`; $('#rt').textContent = done >= n ? 'New mail keeps arriving by itself.' : 'The newest come first. You can leave this page.'; $('#stop').textContent = done >= n ? 'Import more' : 'Stop the import'; if (done >= n) { clearInterval(timer); $('#h').textContent = 'Your old mail is here'; ui.say(`All ${n} emails are here`); } };
+  tick(); timer = setInterval(() => { if (hf.paused) return; done += Math.ceil(n / 40); tick(); }, 400);
+}
+const back = () => { clearInterval(timer); $('.two').hidden = false; $('#go').hidden = false; $('#run').hidden = true; $('#h').textContent = have < 60 ? 'Import more old mail' : 'How much old mail do you want here?'; draw(); };
+$('#start').onclick = () => { run(); ui.settle($('#run')); $('#rh').focus(); };
+$('#stop').onclick = () => { const at = $('#pr').value, full = at >= $('#pr').max; if (full) have = Math.max(1, start); start = Math.max(0, Math.min(start, have - 1)); if (full) { start = 0; pick = 'all'; } back(); ui.settle($('#go')); $(`[value="${pick}"]`).focus(); if (!full) ui.toast(`Stopped. The newest ${fmt(at)} emails stay here`); };
+$('#none').onclick = () => { ui.toast('Only new mail arrives. You find old mail under Accounts, Import more'); };
+document.addEventListener('ui:state', () => { const s = ui.state; have = s === 'import-more' ? 54 : 60; scale = s === 'over-limit' ? 4 : 1; cap = s === 'over-limit' ? 10000 : 50000; pick = s === 'over-limit' || s === 'import-more' ? 'all' : s === 'from-a-date' ? 'date' : '182'; start = { 'over-limit': 0, 'import-more': 48, 'from-a-date': 39 }[s] ?? 54; if (s === 'import-more') pick = '365'; back(); if (s === 'from-a-date') setDate(39); if (s === 'importing') run(860); });
+</script>
+</body>
+</html>

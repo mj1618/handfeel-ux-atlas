@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model registry with stages</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .page { max-width: 1120px; margin: 0 auto; padding: 32px 32px 48px; display: grid; gap: 24px; } .page > * { min-width: 0; }
+  h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; text-wrap: balance; }
+  .tile { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--r-md); background: var(--surface-2); color: var(--text); } .tile--sm { width: 28px; height: 28px; }
+  @media (max-width: 640px) { .page { padding: 20px 16px 40px; gap: 20px; } h1 { font-size: 22px; line-height: 28px; } }
+  .top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; } .top .ui-field { flex: 0 1 300px; min-width: 0; }
+  .stages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; } .stage { display: grid; gap: 12px; padding: 12px; border-radius: var(--r-lg); background: var(--surface-2); min-height: 260px; align-content: start; } .stage > h2 { margin: 2px 4px; font-size: var(--fs-14); display: flex; justify-content: space-between; } .stage > h2 small { font-weight: var(--fw-regular); font-size: var(--fs-13); color: var(--text-muted); } .stage > p { margin: 0 4px; color: var(--text-muted); }
+  .v { background: var(--surface); border: 1px solid var(--line-press); border-radius: var(--r-md); padding: 14px; display: grid; gap: 10px; } .v.live { border-color: var(--text); } .v header { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; } .v header b { font-size: var(--fs-20); line-height: 28px; } .v p { margin: 0; } .v .ui-btn { justify-self: start; } .chk { display: flex; gap: 6px; align-items: flex-start; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .chk .ui-icon { flex: none; margin-top: 1px; } .chk.is-bad { color: var(--bad); }
+  .hist { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-press); } .hist li { display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 10px 0; border-bottom: 1px solid var(--line); align-items: center; min-height: 48px; } .hist b { width: 48px; } .hist span { flex: 1 1 200px; } h2.h { margin: 8px 0 8px; font-size: var(--fs-16); }
+  .cmp { width: 100%; border-collapse: collapse; } .cmp th, .cmp td { padding: 9px 0; border-bottom: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums; } .cmp :is(th, td):first-child { text-align: left; font-weight: var(--fw-regular); color: var(--text-muted); } .cmp .best { font-weight: var(--fw-strong); }
+  @media (max-width: 860px) { .stages { grid-template-columns: minmax(0, 1fr); } .stage { min-height: 0; } .stage[data-s="live"] { order: -2; } .stage[data-s="test"] { order: -1; } } @media (max-width: 640px) { .v .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="page">
+  <header class="top"><div><h1 id="h"></h1></div><div class="ui-field"><label class="ui-label" for="model">Model</label><span class="ui-select"><select id="model"></select></span></div></header>
+  <div class="stages" id="stages"></div>
+  <section><h2 class="h">Earlier versions</h2><ul class="hist" id="hist"></ul></section>
+</main>
+<dialog class="ui-dialog" id="dlg" aria-labelledby="dt"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="db"></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Not now</button><button class="ui-btn ui-btn--primary" data-ui-close="yes" id="yes"></button></div></dialog>
+<!-- handfeel:component:end -->
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+/* our own models. ok: right answers in percent, ms: time for one, cost: per 1,000 documents */
+const START = () => ({ 'Invoice sorter': { what: 'sorts incoming invoices', v: [{ n: 14, s: 'new', ok: 94.9, ms: 180, cost: 0.9, who: 'Malik Osei', at: 'today, 9:20 am', left: 2 }, { n: 13, s: 'test', ok: 95.6, ms: 210, cost: 1.1, who: 'Amara Nwosu', at: '18 Dec', left: 0 }, { n: 12, s: 'live', ok: 93.1, ms: 340, cost: 2.4, who: 'Malik Osei', at: '2 Nov', left: 0 }, { n: 11, s: 'old', ok: 92.4, ms: 350, cost: 2.4, at: '14 Aug to 2 Nov' }, { n: 10, s: 'old', ok: 88, ms: 330, cost: 2.4, at: '3 Aug to 14 Aug' }] },
+  'Late-payer forecast': { what: 'says who will pay late', v: [{ n: 5, s: 'live', ok: 81.2, ms: 40, cost: 0.1, who: 'Amara Nwosu', at: '9 Oct', left: 0 }, { n: 4, s: 'old', ok: 78.8, ms: 40, cost: 0.1, at: '1 Mar to 9 Oct' }] },
+  'Email router': { what: 'sends mail to the right team', v: [{ n: 1, s: 'new', ok: 90.3, ms: 95, cost: 0.4, who: 'Imogen Kerr', at: 'yesterday', left: 0 }] } });
+const STAGE = { new: ['New', 'Checked by itself'], test: ['In test', 'Runs beside the live one'], live: ['In use', 'Answers for customers'] };
+let D, m, plan; const at = (s) => D[m].v.filter((x) => x.s === s), live = () => at('live')[0], RO = () => ui.state === 'no-permission';
+$('#model').innerHTML = Object.keys(START()).map((n) => `<option>${n}</option>`).join('');
+const chk = (x) => x.fail ? `<p class="chk is-bad">${icon('x-circle', 'sm')}<span>${x.fail}</span></p>` : x.left ? `<p class="chk">${icon('clock', 'sm')}<span>8 of 10 checks passed, ${x.left} are running</span></p>` : `<p class="chk">${icon('check', 'sm')}<span>All 10 checks passed</span></p>`;
+function act(x) {
+  if (RO()) return ''; const back = x.s === 'live' && at('old').sort((a, b) => b.n - a.n)[0];
+  if (x.s === 'live') return back ? `<button class="ui-btn ui-btn--sm" data-put="${back.n}">Go back to v${back.n}</button>` : '';
+  const no = x.fail || x.left; if (x.s === 'new') return `<button class="ui-btn ui-btn--sm" data-test="${x.n}"${no ? ' disabled' : ''}>Move to test</button>`;
+  return `<button class="ui-btn ui-btn--primary ui-btn--sm" data-put="${x.n}"${no ? ' disabled' : ''}>Put in use</button>`;
+}
+function draw() {
+  $('#model').value = m; const l = live(); $('#h').textContent = l ? `${m}: v${l.n} is in use` : `${m}: not in use yet`;
+  $('#stages').innerHTML = Object.entries(STAGE).map(([s, [n, d]]) => `<section class="stage" data-s="${s}" aria-label="${n}"><h2>${n}<small>${d}</small></h2>${at(s).map((x) => `<article class="v${s === 'live' ? ' live' : ''}" aria-label="Version ${x.n}"><header><b>v${x.n}</b><span class="ui-num">${x.ok}% right</span></header><p class="ui-small ui-muted">${x.who}, ${x.at}</p>${s === 'live' ? '' : chk(x)}${act(x)}</article>`).join('') || `<p>${s === 'live' ? 'No version answers yet' : 'Empty'}</p>`}</section>`).join('');
+  const old = at('old').sort((a, b) => b.n - a.n); $('#hist').innerHTML = old.map((x) => `<li><b>v${x.n}</b><span>${x.at}</span><span class="ui-num" style="flex:none">${x.ok}% right</span></li>`).join('') || '<li class="ui-muted">None. The first version is still the only one</li>';
+}
+function ask(n) {
+  plan = D[m].v.find((x) => x.n === n); const l = live(), down = plan.s === 'old', row = (t, f, k, low) => { const a = l?.[k], b = plan[k]; return `<tr><td>${t}</td>${l ? `<td class="${low ? a < b ? 'best' : '' : a > b ? 'best' : ''}">${f(a)}</td>` : ''}<td class="${!l || (low ? b < a : b > a) ? 'best' : ''}">${f(b)}</td></tr>`; };
+  $('#dt').textContent = down ? `Go back to v${n}?` : `Put v${n} in use?`; $('#yes').textContent = down ? `Go back to v${n}` : `Put v${n} in use`;
+  $('#db').innerHTML = `<table class="cmp"><thead><tr><th></th>${l ? `<th>v${l.n}, in use now</th>` : ''}<th>v${n}</th></tr></thead><tbody>${row('Right answers', (x) => `${x}%`, 'ok')}${row('Wrong in 1,000', (x) => Math.round((100 - x) * 10), 'ok')}${row('Time for one', (x) => `${x} ms`, 'ms', 1)}${row('Cost of 1,000', (x) => ui.money(x), 'cost', 1)}</tbody></table><p style="margin-bottom:0">${l ? `v${n} answers from now on. v${l.n} is kept, and you can go back in one press.` : `v${n} starts to answer. You can switch it off again.`}</p>`; ui.open('dlg');
+}
+const undoable = (text, f) => { const old = JSON.stringify(D); f(); draw(); ui.toast(text, { action: 'Undo', ms: 10000, onAction() { D = JSON.parse(old); draw(); $('#model').focus(); } }); };
+$('#dlg').addEventListener('close', () => { if ($('#dlg').returnValue !== 'yes') return; const n = plan.n; undoable(`v${n} is in use`, () => { const l = live(); if (l) { l.at = `${l.at} to 28 Dec`; l.s = 'old'; } const x = D[m].v.find((y) => y.n === n); x.s = 'live'; x.who ||= 'Imogen Kerr'; x.at = 'just now'; }); $('#model').focus(); });
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.put) ask(+b.dataset.put); if (b.dataset.test) { const n = +b.dataset.test; undoable(`v${n} runs beside the live version`, () => { D[m].v.find((x) => x.n === n).s = 'test'; }); ($(`[data-put="${n}"]`) || $('#model')).focus(); } });
+$('#model').onchange = (e) => { m = e.target.value; draw(); };
+document.addEventListener('ui:state', () => { const s = ui.state; if ($('#dlg').open) ui.close('dlg'); D = START(); m = s === 'first-version' ? 'Email router' : 'Invoice sorter'; if (s === 'check-failed') { const x = D[m].v[1]; x.fail = 'Fails on handwritten invoices: 61% right, 85% needed'; } draw(); if (s === 'put-in-use') ask(13); });
+</script>
+</body>
+</html>

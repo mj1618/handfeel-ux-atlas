@@ -245,22 +245,22 @@ Generated from `map/sites.json` and the files. Mapped: we know it exists. Built:
 | Switch from another product page `switch-from-page` | page | 36 | built | `site-sections` | 1 of 2 | How to move over: what comes along, how long, who helps |
 | Tradesperson website `tradesperson-website` | page | 36 | built | `trades-websites` | 4 of 4 | Whole site for one trade: urgent call, jobs, area, proof |
 | Gym website `gym-website` | page | 35 | mapped |  | 0 of 4 | Whole site: classes, membership, trial |
-| House rules section `house-rules-section` | section | 35 | mapped |  | 0 of 2 | What is allowed, and when, at a place |
+| House rules section `house-rules-section` | section | 35 | built | `holiday-rental-websites` | 2 of 2 | What is allowed, and when, at a place |
 | Quiz landing page `quiz-landing-page` | page | 35 | built | `quiz-and-campaign-pages` | 3 of 3 | Start a short set of questions that ends in advice or a result |
 | Sitemap page `sitemap-page` | page | 35 | reviewed | `index-pages` | 1 of 5 | Every page of a site as an ordered list |
 | Student or start-up offer page `special-group-offer-page` | page | 35 | mapped |  | 0 of 2 | Special terms for one group and how to prove you belong |
 | Campaign microsite `campaign-microsite` | page | 34 | built | `quiz-and-campaign-pages` | 3 of 3 | Short-lived site for one idea or promotion |
 | Reviews beside a price `community-quotes-price-wall` | section | 34 | mapped |  | 0 of 2 | Quotes, stars and counts near an offer that asks for money |
 | Dentist website `dentist-website` | page | 34 | built | `clinic-websites` | 3 of 4 | Whole site: treatments, prices, team, emergency, booking |
-| Car repair garage website `garage-website` | page | 34 | mapped |  | 2 of 3 | Whole site: jobs, prices, booking by plate |
+| Car repair garage website `garage-website` | page | 34 | built | `garage-and-car-dealer-websites` | 3 of 3 | Whole site: jobs, prices, booking by plate |
 | Grocery shop website `grocery-website` | page | 34 | built | `shop-home-designs` | 2 of 2 | Aisles, basket, delivery slots |
 | Group and private booking page `group-booking-page` | page | 34 | mapped |  | 1 of 2 | Rooms, menus and prices for groups, with an enquiry |
 | Imprint page `imprint-page` | page | 34 | mapped |  | 0 of 1 | Who legally runs the site, address and registration |
 | Law firm website `law-firm-website` | page | 34 | mapped |  | 1 of 4 | Whole site: areas, lawyers, fees, first call |
-| Magazine website `magazine-website` | page | 34 | mapped |  | 1 of 3 | Whole site: long stories, sections, issues |
-| Membership website `membership-website` | page | 34 | mapped |  | 0 of 2 | A site whose content opens for members |
+| Magazine website `magazine-website` | page | 34 | built | `magazine-and-member-websites` | 3 of 3 | Whole site: long stories, sections, issues |
+| Membership website `membership-website` | page | 34 | built | `magazine-and-member-websites` | 3 of 3 | A site whose content opens for members |
 | Repeater `repeater` | component | 34 | mapped |  | 0 of 0 | One design repeated for every record |
-| School website `school-website` | page | 34 | mapped |  | 0 of 4 | Whole site: admissions, dates, lunch, news for parents |
+| School website `school-website` | page | 34 | built | `school-and-club-websites` | 4 of 4 | Whole site: admissions, dates, lunch, news for parents |
 | Venue section `venue-section` | section | 34 | built | `visit-pages` | 1 of 3 | The place of an event: rooms, way there, entry without steps |
 | Add listing form `add-listing-form` | flow | 33 | mapped |  | 0 of 0 | Puts a firm in a directory |
 | Bakery and cake shop website `bakery-website` | page | 33 | mapped |  | 1 of 3 | Whole site: goods, order ahead, branches; one landing page design shows a bakery |
@@ -268,10 +268,10 @@ Generated from `map/sites.json` and the files. Mapped: we know it exists. Built:
 | Nail and beauty salon website `beauty-salon-website` | page | 33 | mapped |  | 2 of 3 | Whole site: treatments, prices, booking |
 | Builder website `builder-website` | page | 33 | mapped |  | 2 of 4 | Whole site: projects, services, quote |
 | Facts about a place `business-attributes` | component | 33 | mapped |  | 0 of 3 | Wheelchair entry, parking, payment, outdoor seats and the like |
-| Car dealer website `car-dealer-website` | page | 33 | mapped |  | 1 of 3 | Whole site: stock, finance, part exchange, test drive |
+| Car dealer website `car-dealer-website` | page | 33 | built | `garage-and-car-dealer-websites` | 3 of 3 | Whole site: stock, finance, part exchange, test drive |
 | Causes section `causes-section` | section | 33 | built | `fundraising-pages` | 1 of 3 | Appeals a visitor can choose to give to, each with progress |
 | Certificates and licences section `certifications-section` | section | 33 | built | `proof-sections` | 1 of 3 | Papers that show a firm may do this work |
-| Club and community group website `club-website` | page | 33 | mapped |  | 0 of 3 | Whole site: meetings, members, joining |
+| Club and community group website `club-website` | page | 33 | built | `school-and-club-websites` | 3 of 3 | Whole site: meetings, members, joining |
 | Widget for other people's sites `embeddable-badge` | component | 33 | mapped |  | 0 of 3 | A small box or badge others can paste into their site |
 | Festival website `festival-website` | page | 33 | built | `event-page-designs` | 1 of 2 | Line-up, days, map, tickets and rules |
 | Personal fundraiser page `fundraiser-page` | page | 33 | built | `fundraising-pages` | 1 of 3 | Somebody's own goal, story and donors |
@@ -291,7 +291,7 @@ Generated from `map/sites.json` and the files. Mapped: we know it exists. Built:
 | Artist website `artist-website` | page | 32 | built | `portfolio-designs` | 1 of 3 | Whole site: works, series, shows, buying |
 | Consulting firm website `consultant-website` | page | 32 | mapped |  | 1 of 3 | Whole site: fields, cases, people, talk |
 | Council and town website `council-website` | page | 32 | mapped |  | 0 of 4 | Whole site: tasks, news, meetings, my area |
-| Holiday rental website `holiday-rental-website` | page | 32 | mapped |  | 1 of 3 | Whole site for one house or a few: photos, dates, rules |
+| Holiday rental website `holiday-rental-website` | page | 32 | built | `holiday-rental-websites` | 4 of 4 | Whole site for one house or a few: photos, dates, rules |
 | Museum website `museum-website` | page | 32 | mapped |  | 0 of 4 | Whole site: shows, tickets, visit, collection |
 | Official site banner `official-site-banner` | component | 32 | mapped |  | 0 of 4 | Tells how to know that a government site is real |
 | Photos by owner and visitors `place-photos` | component | 32 | mapped |  | 0 of 2 | Pictures of a place sorted by who took them and what they show |

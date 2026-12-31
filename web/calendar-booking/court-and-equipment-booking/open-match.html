@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open matches: join a match that still needs players</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* shared by the options of this type */
+body { background: var(--surface); }
+.pg { gap: var(--sp-5); overflow-wrap: anywhere; }
+.pg p, .ui-dialog p { margin: 0; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--sp-3) var(--sp-4); }
+.head > div:first-child { flex: 1 1 200px; min-width: 0; display: grid; gap: 4px; }
+.head h1 { margin: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; text-wrap: balance; }
+.head p { color: var(--text-muted); }
+.name { border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-strong); text-align: left; padding: 0; margin: 0; cursor: pointer; border-radius: 3px; min-width: 0; min-height: 24px; }
+.name:hover { text-decoration: underline; text-underline-offset: 3px; }
+.num { font-variant-numeric: tabular-nums; }
+.is-bad { color: var(--bad); } .is-good { color: var(--good); }
+.ui-dialog__body { display: grid; gap: var(--sp-5); align-content: start; }
+.ui-dialog .ui-dl { margin: 0; }
+h2.h, h3.h { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+@media (max-width: 640px) { .head h1 { font-size: 22px; line-height: 28px; } .pg { gap: var(--sp-4); } }
+.mid { max-width: 1000px; margin-inline: auto; width: 100%; }
+.ui-segment { overflow-wrap: normal; } .ui-segment button { white-space: nowrap; } .ui-dialog__body { padding-top: 6px; }
+.days { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; margin-inline: -4px; padding: 4px; } .days button { flex: 1 0 60px; max-width: 110px; border: 1px solid transparent; border-radius: var(--r-md); background: none; color: inherit; font: inherit; padding: 6px 4px; min-height: 48px; cursor: pointer; display: grid; justify-items: center; }
+.days button:hover { background: var(--wash-1); } .days button[aria-pressed=true] { background: var(--wash-accent); border-color: var(--accent); } .days b { font-variant-numeric: tabular-nums; } .days small { font-size: var(--fs-13); color: var(--text-muted); }
+.tools { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-5); align-items: end; }
+.lab { display: grid; gap: 6px; } .lab > span:first-child { font-size: var(--fs-13); color: var(--text-muted); }
+/* this option */
+.ms { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .ms > li { display: grid; grid-template-columns: minmax(150px, 1fr) auto minmax(130px, 1fr) 148px; gap: var(--sp-3) var(--sp-6); align-items: center; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.team { display: flex; align-items: center; gap: 6px; } .net { width: 1px; height: 44px; background: var(--line-field); margin: 0 6px; }
+.pl { display: grid; justify-items: center; gap: 2px; width: 52px; font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; } .pl .ui-avatar { width: 40px; height: 40px; }
+.hole { width: 40px; height: 40px; border-radius: 50%; border: 1.5px dashed var(--accent); color: var(--accent); display: grid; place-items: center; } 
+.me .ui-avatar { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ms .ui-btn { width: 100%; } .need { font-weight: var(--fw-strong); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); }
+@media (max-width: 760px) { .ms > li { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .court { grid-column: 1 / -1; grid-row: 2; justify-content: center; } .ms .act { grid-column: 1 / -1; } .ms > li > .lvl { text-align: right; } .head .ui-btn--primary { flex: 1; } .head .ui-segment { width: 100%; order: 3; } .head > div:first-child { flex-basis: 150px; } .head .ui-segment button { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page pg mid">
+  <header class="head"><div><h1>Open matches</h1><p>Your level is 3.4</p></div><span class="ui-segment" role="group" aria-label="Which matches" id="lv"><button aria-pressed="true" data-value="mine">My level</button><button aria-pressed="false" data-value="all">All levels</button></span><button class="ui-btn ui-btn--primary" id="start">Start a match</button></header>
+  <div id="list"></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="join" aria-labelledby="jt"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="jt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><p id="jp"></p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Not now</button><button class="ui-btn ui-btn--primary" id="jy"></button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="new" aria-labelledby="nt"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="nt">Start a match</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="pair"><div class="ui-field"><label class="ui-label" for="nd">Day</label><span class="ui-select"><select id="nd"></select></span></div><div class="ui-field"><label class="ui-label" for="nh">Time</label><span class="ui-select"><select id="nh"></select></span></div></div><div class="ui-field"><label class="ui-label" for="nl">Who can join</label><span class="ui-select"><select id="nl"><option value="2.9-3.9">Level 2.9 to 3.9, close to yours</option><option value="2.4-4.4">Level 2.4 to 4.4</option><option value="1-7">Everybody</option></select></span></div><p class="ui-muted">You pay $9 for your place. You get it back if nobody makes it four.</p></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" id="ny">Start and pay $9</button></div></dialog>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const h = ui.escape, icon = ui.icon, state = ui.state, D = s => ui.date.fromIso(s), TODAY = ui.date.iso(ui.date.today());
+// draw again and keep the focus on the same control
+function keep(draw) { const k = document.activeElement?.dataset?.k; draw(); if (k) $(`[data-k="${CSS.escape(k)}"]`)?.focus({ preventScroll: true }); }
+const add = (s, n) => ui.date.iso(ui.date.addDays(D(s), n)), day = s => `${D(s).getDate()} ${ui.date.MONTHS[D(s).getMonth()].slice(0, 3)}`;
+const gap = (a, b) => Math.round((D(b) - D(a)) / 864e5), n1 = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const DAYS = ui.date.DAYS.map(d => d.slice(0, 3)), dow = s => DAYS[(D(s).getDay() + (/^Mon/.test(DAYS[0]) ? 6 : 0)) % 7], long = s => s === TODAY ? 'today' : `${dow(s)} ${day(s)}`;
+const NOW = 13 + 20 / 60, t12 = (x, end = true) => { const H = Math.floor(x), m = Math.round((x - H) * 60); return `${H % 12 || 12}${m ? ':' + String(m).padStart(2, '0') : ''}${end ? H % 24 < 12 ? ' am' : ' pm' : ''}`; };
+const span = (a, b) => `${t12(a, (a < 12) !== (b < 12))} to ${t12(b)}`, cap = s => s[0].toUpperCase() + s.slice(1), $$$ = n => ui.money(n).replace(/\.00$/, '');
+const busy = (a, b, c) => { let x = (a * 73 + b * 151 + c * 283 + 17) * 2654435761 >>> 0; x ^= x >>> 15; return (x * 2246822519 >>> 0) % 100; };
+const dayStrip = (el, n, on) => { el.innerHTML = Array.from({ length: n }, (_, i) => add(TODAY, i)).map(d => `<button data-day="${d}" data-k="d${d}" aria-pressed="${d === on}"><small>${d === TODAY ? 'Today' : dow(d)}</small><b>${day(d)}</b></button>`).join(''); };
+
+const P = { am: ['Ailsa', 'AM', 5, 3.5], jw: ['Jonah', 'JW', 2, 3.1], mo: ['Malik', 'MO', 4, 3.6], rl: ['Rosa', 'RL', 3, 3.3], pr: ['Priya', 'PR', 6, 4.8], ik: ['Imogen', 'IK', 1, 4.6], th: ['Theo', 'TH', 2, 4.9], es: ['Esra', 'ES', 3, 2.9], bo: ['Bo', 'BO', 1, 2.1], me: ['You', 'YO', 4, 3.4] };
+let M = [['a', TODAY, 18, 'Padel 1', ['am', 'jw', 'mo', 0], 3, 4], ['b', TODAY, 20, 'Padel 2', ['rl', 0, 'es', 0], 2.5, 3.5], ['c', add(TODAY, 1), 19, 'Padel 1', ['pr', 'ik', 'th', 0], 4.5, 5.5], ['d', add(TODAY, 2), 7, 'Padel 2', ['mo', 0, 0, 0], 3, 4], ['e', add(TODAY, 2), 18, 'Padel 1', ['bo', 0, 'es', 0], 1.5, 3], ['f', add(TODAY, 5), 10, 'Padel 1', ['jw', 'rl', 0, 0], 3, 4]].map(([id, d, x, c, p, lo, hi]) => ({ id, d, x, c, p, lo, hi }));
+if (state === 'no-match') M = M.filter(m => m.lo > 3.4 || m.hi < 3.4); let lv = state === 'above-my-level' ? 'all' : 'mine', cur = null; if (state === 'joined') M[0].p[3] = 'me';
+$$('#lv button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === lv));
+const need = m => m.p.filter(p => !p).length, fit = m => 3.4 >= m.lo && 3.4 <= m.hi, inn = m => m.p.includes('me'), until = m => m.x - 2;
+const pl = p => p ? `<span class="pl ${p === 'me' ? 'me' : ''}"><span class="ui-avatar ui-avatar--${P[p][2]}" aria-hidden="true">${P[p][1]}</span><span>${P[p][0]}<br>${P[p][3].toFixed(1)}</span></span>` : `<span class="pl"><span class="hole">${icon('plus', 'sm')}</span><span>Free<br>&nbsp;</span></span>`;
+const what = m => { const n = need(m); return inn(m) ? n ? `Needs ${n} more by ${t12(until(m))}` : 'Four players, it is on' : `Needs ${n === 1 ? 'one player' : `${n} players`}`; };
+function draw() {
+  const l = M.filter(m => inn(m) || (need(m) && (lv === 'all' || fit(m)))).sort((a, b) => inn(b) - inn(a) || (a.d + String(a.x).padStart(2, 0) < b.d + String(b.x).padStart(2, 0) ? -1 : 1));
+  $('#list').innerHTML = l.length ? `<ul class="ms">${l.map(m => `<li><span class="ui-two ui-two--wrap"><b>${cap(long(m.d))}, ${t12(m.x)}</b><small>${m.c}, 90 minutes</small></span><span class="team court" role="img" aria-label="${m.p.map(p => p ? `${P[p][0]} ${P[p][3]}` : 'free place').join(', ')}">${pl(m.p[0])}${pl(m.p[1])}<span class="net"></span>${pl(m.p[2])}${pl(m.p[3])}</span><span class="ui-two ui-two--wrap lvl"><span class="need">${what(m)}</span><small>${m.lo <= 1 ? 'Every level' : `Level ${m.lo} to ${m.hi}`}</small></span><span class="act">${inn(m) ? `<button class="ui-btn" data-k="${m.id}" data-out="${m.id}">Leave match</button>` : m.asked ? `<button class="ui-btn ui-btn--done" data-k="${m.id}" aria-disabled="true">Asked to join</button>` : fit(m) ? `<button class="ui-btn" data-k="${m.id}" data-join="${m.id}">Join for $9</button>` : `<button class="ui-btn" data-k="${m.id}" data-join="${m.id}">Ask to join</button>`}</span></li>`).join('')}</ul>` : `<div class="ui-empty"><h3>No open match at your level this week</h3><p>Start one. We tell ${n1(23, 'player')} near level 3.4.</p><div class="ui-empty__actions"><button class="ui-btn" id="s2">Start a match</button></div></div>`;
+  $('#s2')?.addEventListener('click', begin);
+}
+$('#list').addEventListener('click', e => { const j = e.target.closest('[data-join]'), o = e.target.closest('[data-out]');
+  if (j) { cur = M.find(m => m.id === j.dataset.join); $('#jt').textContent = `${cap(long(cur.d))}, ${t12(cur.x)}`; $('#jp').textContent = fit(cur) ? need(cur) === 1 ? 'You are the fourth player, so the match is on. Free to leave until 2 hours before.' : `You pay $9 now. If there are not four players by ${t12(until(cur))}, you get it back.` : `Your level is 3.4 and this match is ${cur.lo} to ${cur.hi}. The players decide. You pay only if all say yes.`; $('#jy').textContent = fit(cur) ? 'Join and pay $9' : 'Ask to join'; ui.open('join', j); }
+  if (o) { const m = M.find(m => m.id === o.dataset.out), i = m.p.indexOf('me'), alone = need(m) === 3; m.p[i] = 0; if (alone) M = M.filter(x => x !== m); draw(); ($(`[data-k="${m.id}"]`) || $('#start')).focus(); ui.toast(alone ? 'Match cancelled. $9 is on its way back' : 'You left the match. $9 is on its way back', { action: 'Undo', onAction() { m.p[i] = 'me'; if (alone) M.push(m); draw(); } }); } });
+$('#jy').onclick = () => { if (fit(cur)) cur.p[cur.p.indexOf(0)] = 'me'; else cur.asked = 1; ui.close('join'); draw(); $(`[data-k="${cur.id}"]`)?.focus(); ui.toast(fit(cur) ? need(cur) ? 'You are in. We write when the match is full' : 'You are in, and the match is on' : 'The players have been asked'); };
+function begin(e) { $('#nd').innerHTML = [1, 2, 3, 5].map(i => add(TODAY, i)).map(d => `<option value="${d}">${long(d)}</option>`).join(''); $('#nh').innerHTML = [8, 12, 17, 20].map(x => `<option value="${x}">${t12(x)}</option>`).join(''); $('#nh').value = 17; ui.open('new', e.currentTarget); }
+$('#start').onclick = begin; $('#ny').onclick = () => { const [lo, hi] = $('#nl').value.split('-').map(Number), m = { id: 'n' + M.length, d: $('#nd').value, x: +$('#nh').value, c: 'Padel 2', p: ['me', 0, 0, 0], lo, hi }; M.push(m); ui.close('new'); draw(); $(`[data-k="${m.id}"]`).focus(); ui.toast('Your match is open. Three places are free'); };
+$('#lv').addEventListener('ui:change', e => { lv = e.detail.value; draw(); });
+draw(); if (state === 'join') addEventListener('load', () => $('[data-join="b"]').click());
+</script>
+</body>
+</html>

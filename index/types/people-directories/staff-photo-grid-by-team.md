@@ -84,6 +84,7 @@ Three faces side by side with name and job below. The teams at the left become a
 - [Searchable staff directory](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories/search-by-what-they-do.md): One search over all staff by name, job or topic, with who is working today in each row.
 - [Card grids](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids.md): Let people find and choose things they recognise by a picture or a few facts.
 - [Avatar with name and detail](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars/person-line.md) in People and avatars: A picture or initials, the name beside it, and one detail under it.
+- Alternative to [Attendance on a seating plan](https://mj1618.github.io/handfeel-ux-atlas/index/types/door-check-in/seating-plan-register.md) in Checking people in at the door: Faces sit where the people sit; press a face to mark it away or late.
 
 ## Tested by agents, not by people
 

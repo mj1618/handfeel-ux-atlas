@@ -76,3 +76,4 @@ Field, answer and times first, the map after them.
 - [Tradesperson website with urgent call first](https://mj1618.github.io/handfeel-ux-atlas/index/types/trades-websites/urgent-call-first-site.md): The first screen says when somebody can be there and shows the number as one large button.
 - [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md): Show where things are, and let someone choose, plan or compare by place.
 - [Request a quote page](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages/request-a-quote-page.md) in Small business website pages: Two questions and a photo. It says the usual cost and by when you get a price.
+- Alternative to [Garage website with number plate first](https://mj1618.github.io/handfeel-ux-atlas/index/types/garage-and-car-dealer-websites/number-plate-first.md) in Garage and car dealer websites: Type your number plate and see fixed prices for your own car. Tick jobs and book a day.

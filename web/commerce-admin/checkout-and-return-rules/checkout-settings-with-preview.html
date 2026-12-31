@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout settings with preview</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,var(--side,400px));gap:var(--sp-10);align-items:start}
+.two>*{min-width:0}
+.b{position:sticky;top:var(--sp-6)}
+.swap{display:none}
+@media(max-width:859px){.two{grid-template-columns:minmax(0,1fr)}.b{position:static}.swap{display:flex}.swap button{flex:1}.two[data-show=a]>.b,.two[data-show=b]>.a{display:none}}
+.ask{display:grid;gap:var(--sp-3);padding:var(--sp-3) 0;border-top:1px solid var(--line);grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.ask:last-of-type{border-bottom:1px solid var(--line)}
+.ask p{grid-column:1/-1;margin:0}
+.co{border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--sp-6);background:var(--surface);display:grid;gap:var(--sp-4)}
+.co h3{font-size:var(--fs-14);margin:var(--sp-2) 0 0}
+.box{border:1px solid var(--line-field);border-radius:var(--r-md);padding:var(--sp-2) var(--sp-3);font-size:var(--fs-13);color:var(--text-muted);transition:box-shadow var(--dur-3)}
+.half{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--sp-2)}
+.is-new{box-shadow:0 0 0 3px color-mix(in oklab,var(--accent) 35%,transparent)}
+.pay{border:1px solid var(--line);border-radius:var(--r-md)}
+.pay div{padding:var(--sp-2) var(--sp-3);font-size:var(--fs-13);display:flex;gap:var(--sp-2);align-items:center}
+.pay div+div{border-top:1px solid var(--line)}
+.dot{width:14px;height:14px;border-radius:50%;border:1px solid var(--line-field);flex:none}
+.pay div:first-child .dot{border:4px solid var(--primary)}
+.go{background:var(--primary);color:var(--on-primary);border-radius:var(--r-md);padding:var(--sp-3);text-align:center;font-weight:var(--fw-medium)}
+.quick{border:1px solid var(--line-press);border-radius:var(--r-md);padding:var(--sp-2);text-align:center;font-weight:var(--fw-medium);font-size:var(--fs-13)}
+.lines{display:grid;gap:var(--sp-3)}
+.lines>div:not(.ui-divider){display:grid;gap:var(--sp-2)}
+@media(max-width:640px){.ask{grid-template-columns:minmax(0,1fr)}.ask .ui-segment{display:flex}.ask .ui-segment button{flex:1}.co{padding:var(--sp-4)}}
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+<header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Checkout</h1></div></header>
+<div class="ui-segment swap" role="group" aria-label="View"><button aria-pressed="true" data-value="a">Settings</button><button aria-pressed="false" data-value="b">Preview</button></div>
+<div class="two" id="two" data-show="a">
+<form class="a ui-stack ui-stack--lg" id="f" novalidate>
+<section><div class="ui-heading"><h2>What checkout asks</h2></div><p class="ui-small ui-muted">Email, name and address are always asked.</p><div id="asks"></div></section>
+<fieldset class="ui-choices" id="pays"><legend class="ui-heading">Ways to pay</legend></fieldset>
+<p class="ui-error" id="pay-e" role="alert" hidden><i data-ui-icon="alert sm"></i><span>Leave at least one way to pay on.</span></p>
+<fieldset class="ui-choices" id="who"><legend class="ui-heading">Who may order</legend>
+<label class="ui-choice"><input class="ui-radio" type="radio" name="who" value="all" checked><span>Everyone, with or without an account</span></label>
+<label class="ui-choice"><input class="ui-radio" type="radio" name="who" value="acc"><span>Only customers with an account</span></label></fieldset>
+<fieldset class="ui-choices"><legend class="ui-heading">Before they pay</legend>
+<label class="ui-choice"><input class="ui-check" type="checkbox" id="terms"><span>They must agree to the terms</span></label>
+<label class="ui-choice"><input class="ui-check" type="checkbox" id="news" checked><span>Offer the newsletter, not ticked</span></label></fieldset>
+<div class="ui-savebar" id="bar" hidden><p>Not saved yet</p><button class="ui-btn" type="button" id="undo">Discard</button><button class="ui-btn ui-btn--primary">Save</button></div>
+</form>
+<aside class="b" aria-label="Preview of the checkout"><div class="co" id="co" inert></div></aside>
+</div></main>
+<script>
+const $=i=>document.getElementById(i),F=[['company','Company name','Wallet buttons cannot fill this in, so they are hidden.'],['unit','Apartment or unit',''],['phone','Phone for the courier','About the most common reason to leave a checkout. Ask only if your courier needs it.'],['note','Order note','']],
+P=[['card','Card','Visa, Mastercard and others'],['wallet','Wallet buttons','One press, at the top of checkout'],['later','Pay in 30 days','For orders over $50'],['bank','Bank transfer','You send the goods once the money is there']];
+P[0][2]='Credit and debit cards';F[2][2]='Some customers leave rather than give a number. Require it only if your courier does.';
+const S={company:'off',unit:'opt',phone:'opt',note:'off',card:true,wallet:true,later:true,bank:false,who:'all',terms:false,news:true};
+if(ui.state==='company-required')S.company='req';
+if(ui.state==='no-way-to-pay')Object.assign(S,{card:false,wallet:false,later:false});
+let saved=JSON.stringify(ui.state==='default'?S:{...S,company:'off',card:true,wallet:true,later:true}),last='';
+$('asks').innerHTML=F.map(([k,n])=>`<div class="ask" data-k="${k}"><span id="l-${k}">${n}</span><span class="ui-segment" role="group" aria-labelledby="l-${k}">${[['off','Don’t ask'],['opt','Optional'],['req','Required']].map(([v,t])=>`<button type="button" data-value="${v}" aria-pressed="${S[k]===v}">${t}</button>`).join('')}</span><p class="ui-small ui-muted" data-why aria-live="polite" hidden></p></div>`).join('');
+$('pays').insertAdjacentHTML('beforeend',P.map(([k,n,d])=>`<label class="ui-choice"><input class="ui-check" type="checkbox" id="${k}"><span class="ui-choice__text"><span>${n}</span><span class="ui-small ui-muted" id="d-${k}">${d}</span></span></label>`).join(''));
+const boxes=['card','wallet','later','bank','terms','news'];
+function put(){boxes.forEach(k=>$(k).checked=S[k]);document.querySelector(`[name=who][value=${S.who}]`).checked=true;F.forEach(([k])=>document.querySelectorAll(`[data-k=${k}] button`).forEach(b=>b.setAttribute('aria-pressed',b.dataset.value===S[k])))}
+function draw(hot){
+ F.forEach(([k,,w])=>{const p=document.querySelector(`[data-k=${k}] [data-why]`);p.textContent=w;p.hidden=!(w&&S[k]==='req')});
+ const o=k=>S[k]==='opt'?' (optional)':'',w=S.wallet&&S.company!=='req',f=(k,t)=>S[k]==='off'?'':`<div class="box" data-p="${k}">${t}${o(k)}</div>`;
+ $('d-wallet').textContent=S.wallet&&!w?'Hidden, because company name is required':P[1][2];
+ const pays=P.filter(([k])=>k!=='wallet'&&S[k]);
+ $('co').innerHTML=`<div class="ui-spread"><b>Larkfield Home</b><span class="ui-num">$165.00</span></div><div class="lines">${w?'<div data-p="wallet"><div class="quick">Pay with a wallet</div></div><div class="ui-divider ui-divider--label">or</div>':''}<div>${S.who==='acc'?'<div class="quick" data-p="who">Sign in to order</div>':''}<div class="box">Email</div>${S.news?'<span class="ui-small" data-p="news">☐ Send me news and offers</span>':''}</div><div><h3>Delivery</h3><div class="box">Full name</div>${f('company','Company name')}<div class="box">Street address</div>${f('unit','Apartment or unit')}<div class="half"><div class="box">Suburb</div><div class="box">Postcode</div></div>${f('phone','Phone')}${f('note','Order note')}</div><div><h3>Payment</h3>${pays.length?`<div class="pay">${pays.map(p=>`<div data-p="${p[0]}"><span class="dot"></span>${p[1]}</div>`).join('')}</div>`:'<p class="ui-small ui-muted">No other way to pay</p>'}</div></div>${S.terms?'<span class="ui-small" data-p="terms">☐ I agree to the terms</span>':''}<div class="go">Pay $165.00</div>`;
+ const el=hot&&$('co').querySelector(`[data-p="${hot}"]`);if(el){el.classList.add('is-new');setTimeout(()=>el.classList.remove('is-new'),900)}
+ $('pay-e').hidden=pays.length>0||w;$('bar').hidden=JSON.stringify(S)===saved}
+$('asks').addEventListener('ui:change',e=>{const k=e.target.closest('[data-k]').dataset.k;S[k]=e.detail.value;draw(k)});
+$('f').addEventListener('change',e=>{const t=e.target;if(t.name==='who')S.who=t.value;else if(boxes.includes(t.id))S[t.id]=t.checked;draw(t.name||t.id)});
+$('f').addEventListener('submit',e=>{e.preventDefault();if(!$('pay-e').hidden){$('card').focus();return}const old=saved;saved=JSON.stringify(S);draw();ui.toast('Saved. New customers see it now.',{action:'Undo',onAction(){Object.assign(S,JSON.parse(old));saved=old;put();draw()}})});
+$('undo').onclick=()=>{Object.assign(S,JSON.parse(saved));put();draw()};
+document.querySelector('.swap').addEventListener('ui:change',e=>$('two').dataset.show=e.detail.value);
+put();draw();
+</script>
+</body>
+</html>

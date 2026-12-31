@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare supplier quotes</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl { margin: 0; } ul.plain { padding: 0; list-style: none; }
+  h1[tabindex]:focus, h2[tabindex]:focus { outline: none; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-12); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); }
+  .wrap[hidden] { display: none; } .wrap--slim { max-width: 760px; }
+  .head { display: grid; gap: 4px; } .head h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.01em; overflow-wrap: anywhere; } .head p { color: var(--text-muted); }
+  .h { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .part { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); min-width: 0; }
+  .bad { color: var(--bad); } .warn { color: var(--warn); } .ok { color: var(--good); flex: none; }
+  .foot { position: sticky; bottom: 0; z-index: 4; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-5); padding: var(--sp-4) 0; border-top: 1px solid var(--line-press); background: var(--surface); } .foot > div { min-width: 0; } .foot b { font-size: var(--fs-16); line-height: 24px; }
+  html:has(.foot) { --bar-bottom: 92px; }
+  @media (max-width: 860px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-6); gap: var(--sp-6); } .head h1 { font-size: 22px; line-height: 28px; } .foot { padding: var(--sp-3) 0; } }
+  @media (max-width: 640px) { .foot > .ui-btn, .foot > .acts { flex: 1 1 100%; } .foot .acts .ui-btn { flex: 1 1 auto; } html:has(.foot) { --bar-bottom: 132px; } }
+  .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+
+  .bar { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; }
+  .cmp { width: 100%; border-collapse: collapse; table-layout: fixed; } .cmp th, .cmp td { padding: 0 16px; height: 52px; border-top: 1px solid var(--line); text-align: right; font-weight: var(--fw-regular); font-variant-numeric: tabular-nums; } .cmp th:first-child { text-align: left; padding-left: 0; width: 26%; } .cmp thead th { border: 0; vertical-align: top; padding-bottom: 14px; height: auto; padding-top: 14px; } .cmp small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); font-weight: var(--fw-regular); }
+  .sup { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; font-weight: var(--fw-strong); } label.sup { cursor: pointer; } .sup .t { font-size: var(--fs-20); line-height: 28px; } .sup input { margin-bottom: 6px; }
+  .cmp .is-on { background: var(--wash-accent); } .cell { display: flex; align-items: center; justify-content: flex-end; gap: 10px; min-height: 51px; cursor: pointer; } .low { font-weight: var(--fw-strong); }
+  .cards { display: grid; gap: 12px; } .card { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 14px 16px; display: grid; gap: 10px; } .card.is-on { border-color: var(--primary); background: var(--wash-accent); } .card .ui-choice__text { flex: 1; } .card .ui-spread { flex-wrap: nowrap; align-items: baseline; }
+  .card dl { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; } .card dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; } .card summary { min-height: 44px; display: flex; align-items: center; gap: 8px; cursor: pointer; } .card summary::-webkit-details-marker { display: none; } .card details[open] summary .ui-icon { transform: rotate(180deg); } .cmp small.warn { color: var(--warn); } .card dd small, .opt small { display: block; font-size: var(--fs-12); line-height: 15px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .opt { display: flex; align-items: center; gap: 12px; min-height: 44px; } .opt > span:nth-child(2) { flex: 1; min-width: 0; } .opt b, .opt em { font-style: normal; font-variant-numeric: tabular-nums; text-align: right; }
+  .orders { display: grid; gap: 14px; } .orders li { display: flex; justify-content: space-between; gap: 16px; }
+</style>
+</head>
+<body>
+<main>
+<section class="wrap" id="cmp">
+  <header class="bar"><div class="head"><h1>Packaging prices</h1><p id="sub"></p></div><span class="ui-segment" id="mode" role="group" aria-label="How to order"><button type="button" data-value="one" aria-pressed="true">One supplier</button><button type="button" data-value="split" aria-pressed="false">Split by item</button></span></header>
+  <div id="out"></div>
+  <div class="foot"><div aria-live="polite"><b id="f1"></b><p id="f2"></p></div><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="go"></button></div>
+</section>
+<section class="wrap wrap--slim" id="done" hidden><header class="head"><h1 id="done-h" tabindex="-1"></h1><p id="done-p"></p></header><ul class="ui-list ui-list--flush" id="done-l"></ul></section>
+</main>
+<dialog class="ui-dialog" id="conf" aria-labelledby="conf-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="conf-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><ul class="orders plain" id="conf-l"></ul><p class="ui-muted" id="conf-p"></p></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Not yet</button><button class="ui-btn ui-btn--primary" type="button" data-ui-close="yes" id="conf-y"></button></div></dialog>
+<script>
+/* Fernhill Homewares, an invented shop, buys its packaging. Every option of this type follows the same request, RFQ-0118, and the same supplier, Larkfield Packaging. */
+  const $ = id => document.getElementById(id), esc = ui.escape, D = ui.date;
+  const day = iso => D.text(D.fromIso(iso)), num = v => { const n = parseFloat(String(v).replace(/[^0-9.]/g, '')); return Number.isFinite(n) ? n : null; };
+  const ITEMS = [['Small shipping box', 2000], ['Medium shipping box', 3000], ['Large shipping box', 800], ['White tissue paper, ream', 120], ['Paper tape, roll', 360]].map(([name, qty], i) => ({ id: i, name, qty }));
+  const bad = (id, text) => { const e = $(id + '-e'), i = $(id); if (e) { e.hidden = !text; e.querySelector('span').textContent = text || ''; } if (i) { text ? i.setAttribute('aria-invalid', 'true') : i.removeAttribute('aria-invalid'); } return !text; };
+  /* Messages come and go a moment after a field is left, so the button being pressed does not move away. */
+  const later = fn => setTimeout(fn, 220);
+
+  const NEED = '2027-01-25', ALL = [{ id: 'l', name: 'Larkfield Packaging', p: [.62, .84, 1.46, 14.2, 3.1], ship: 0, on: '2027-01-19' }, { id: 'c', name: 'Cartwright Box Company', p: [.55, .78, 1.52, null, 3.4], ship: 180, on: '2027-01-22' }, { id: 'n', name: 'Northgate Paper and Board', p: [.66, .88, 1.4, 12.9, 2.85], ship: 95, on: '2027-01-29' }];
+  const phone = matchMedia('(max-width: 760px)'); let S = ALL, mode = 'one', one = 'l', split = [];
+  const lateBy = s => Math.round((D.fromIso(s.on) - D.fromIso(NEED)) / 864e5), goods = s => ITEMS.reduce((t, i) => t + (s.p[i.id] ?? 0) * i.qty, 0), total = s => goods(s) + s.ship, miss = s => ITEMS.filter(i => s.p[i.id] == null);
+  const got = () => S.filter(s => !s.wait), lowest = i => got().filter(s => s.p[i] != null).sort((a, b) => a.p[i] - b.p[i])[0].id, short = s => s.name.split(' ')[0];
+  const arrives = s => lateBy(s) > 0 ? `<span class="bad">${day(s.on)}, ${lateBy(s)} days late</span>` : day(s.on);
+  function orders() { if (mode === 'one') { const s = S.find(x => x.id === one); return [{ s, items: ITEMS.filter(i => s.p[i.id] != null) }]; } return S.map(s => ({ s, items: ITEMS.filter(i => split[i.id] === s.id) })).filter(o => o.items.length); }
+  const cost = o => o.items.reduce((t, i) => t + o.s.p[i.id] * i.qty, 0) + o.s.ship;
+  const price = (s, i) => s.wait ? '' : s.p[i] == null ? '<span class="ui-muted">Not offered</span>' : `<span class="${lowest(i) === s.id ? 'low' : ''}">${ui.money(s.p[i])}${lowest(i) === s.id ? '<small>lowest</small>' : ''}</span>`;
+  function table() {
+    const on = (s, i) => mode === 'one' ? s.id === one : split[i] === s.id, cls = b => b ? ' class="is-on"' : '';
+    return `<table class="cmp"><thead><tr><th scope="col"><span class="ui-sr">Item</span></th>${S.map(s => `<th scope="col"${cls(mode === 'one' && s.id === one)}>${s.wait ? `<span class="sup">${s.name}<small>No answer yet</small><button class="ui-btn ui-btn--sm" type="button" data-remind>Remind</button></span>` : mode === 'one' ? `<label class="sup"><input class="ui-radio" type="radio" name="s" value="${s.id}"${s.id === one ? ' checked' : ''}><span>${s.name}</span><span class="t">${ui.money(total(s))}</span>${miss(s).length ? '<small class="warn">without tissue paper</small>' : ''}</label>` : `<span class="sup">${s.name}</span>`}</th>`).join('')}</tr></thead><tbody>
+      ${ITEMS.map(i => `<tr><th scope="row">${i.name}<small>${i.qty.toLocaleString('en-AU')}</small></th>${S.map(s => `<td${cls(!s.wait && on(s, i.id))}>${mode === 'split' && !s.wait && s.p[i.id] != null ? `<label class="cell">${price(s, i.id)}<input class="ui-radio" type="radio" name="i${i.id}" value="${s.id}" aria-label="${i.name} from ${s.name}"${split[i.id] === s.id ? ' checked' : ''}></label>` : price(s, i.id)}</td>`).join('')}</tr>`).join('')}
+      <tr><th scope="row">Delivery</th>${S.map(s => `<td${cls(mode === 'one' && s.id === one)}>${s.wait ? '' : s.ship ? ui.money(s.ship) : 'Free'}</td>`).join('')}</tr><tr><th scope="row">Arrives</th>${S.map(s => `<td${cls(mode === 'one' && s.id === one)}>${s.wait ? '' : arrives(s)}</td>`).join('')}</tr></tbody></table>`;
+  }
+  function cards() {
+    if (mode === 'one') return `<div class="cards">${S.map(s => s.wait ? `<div class="card"><div class="ui-spread"><span><b>${s.name}</b><br><span class="ui-muted">No answer yet</span></span><button class="ui-btn ui-btn--sm" type="button" data-remind>Remind</button></div></div>` : `<div class="card${s.id === one ? ' is-on' : ''}"><label class="ui-choice"><input class="ui-radio" type="radio" name="s" value="${s.id}"${s.id === one ? ' checked' : ''}><span class="ui-choice__text"><b>${s.name}</b><b class="ui-num">${ui.money(total(s))}</b><span>Arrives ${arrives(s)}</span>${miss(s).length ? '<span class="warn">Without tissue paper</span>' : ''}</span></label><details><summary>${ui.icon('chevron-down', 'sm')}Prices per item</summary><dl>${ITEMS.map(i => `<dt>${i.name}</dt><dd>${price(s, i.id)}</dd>`).join('')}<dt>Delivery</dt><dd>${s.ship ? ui.money(s.ship) : 'Free'}</dd></dl></details></div>`).join('')}</div>`;
+    return `<div class="cards">${ITEMS.map(i => `<fieldset class="card" style="margin:0"><legend class="ui-sr">${i.name}</legend><div class="ui-spread" aria-hidden="true"><b>${i.name}</b><span class="ui-muted">${i.qty.toLocaleString('en-AU')}</span></div><div>${got().map(s => s.p[i.id] == null ? '' : `<label class="opt"><input class="ui-radio" type="radio" name="i${i.id}" value="${s.id}"${split[i.id] === s.id ? ' checked' : ''}><span>${short(s)}</span>${price(s, i.id)}</label>`).join('')}</div></fieldset>`).join('')}</div>`;
+  }
+  function draw() {
+    const keep = document.activeElement?.matches('#out input') ? [document.activeElement.name, document.activeElement.value] : null, wait = S.some(s => s.wait);
+    $('sub').textContent = `RFQ-0118, needed by ${day(NEED)}. ${wait ? 'Two of three have answered.' : 'All three have answered.'}`;
+    $('out').innerHTML = phone.matches ? cards() : table();
+    if (keep) document.querySelector(`#out input[name="${keep[0]}"][value="${keep[1]}"]`)?.focus();
+    foot();
+  }
+  function foot() {
+    const o = orders(), sum = o.reduce((t, x) => t + cost(x), 0), last = o.map(x => x.s).sort((a, b) => a.on < b.on ? 1 : -1)[0], full = got().filter(s => !miss(s).length).sort((a, b) => total(a) - total(b))[0], less = total(full) - sum, m = mode === 'one' ? miss(o[0].s) : [];
+    $('f1').textContent = `${ui.money(sum)} from ${o.length === 1 ? o[0].s.name : o.length + ' suppliers'}`;
+    $('f2').innerHTML = `${lateBy(last) > 0 ? `<span class="bad">${o.length > 1 ? 'Last goods arrive' : 'Arrives'} ${day(last.on)}, ${lateBy(last)} days late</span>` : `${o.length > 1 ? 'All here by' : 'Arrives'} ${day(last.on)}`}${m.length ? '. <span class="warn">You still need tissue paper</span>' : mode === 'split' && Math.abs(less) >= 1 ? `. ${ui.money(Math.abs(less))} ${less > 0 ? 'less' : 'more'} than all from ${short(full)}` : ''}`;
+    $('go').textContent = o.length === 1 ? `Order from ${short(o[0].s)}` : `Place ${o.length} orders`;
+  }
+  $('out').addEventListener('change', e => { if (e.target.name === 's') one = e.target.value; else split[+e.target.name.slice(1)] = e.target.value; const open = [...document.querySelectorAll('details')].map(d => d.open); draw(); document.querySelectorAll('details').forEach((d, i) => { d.open = open[i]; }); });
+  $('out').addEventListener('click', e => { const b = e.target.closest('[data-remind]'); if (b) { b.setAttribute('aria-disabled', 'true'); b.textContent = 'Reminded'; ui.toast('Reminder sent to Northgate Paper and Board'); } });
+  $('mode').addEventListener('ui:change', e => { mode = e.detail.value; draw(); });
+  const list = () => orders().map(o => `<li><span>${o.s.name}<br><span class="ui-muted">${o.items.length} ${o.items.length === 1 ? 'item' : 'items'}, arrives ${day(o.s.on)}</span></span><b class="ui-num">${ui.money(cost(o))}</b></li>`).join('');
+  $('go').onclick = () => { const o = orders(), lose = got().filter(s => !o.some(x => x.s === s)); $('conf-t').textContent = o.length === 1 ? `Order from ${o[0].s.name}?` : `Place ${o.length} orders?`; $('conf-l').innerHTML = list(); $('conf-p').textContent = lose.length ? `${lose.map(short).join(' and ')} will get an email that you chose somebody else. It does not name them or their price.` : 'Everybody who answered gets an order.'; $('conf-y').textContent = o.length === 1 ? 'Send order' : `Send ${o.length} orders`; ui.open('conf'); };
+  function done() { const o = orders(); $('cmp').hidden = true; $('done').hidden = false; $('done-h').textContent = o.length === 1 ? `Ordered from ${o[0].s.name}` : `${o.length} orders sent`; $('done-p').textContent = 'You hear from us when they confirm the day.'; $('done-l').innerHTML = o.map((x, i) => `<li class="ui-list__row"><span class="ui-two ui-two--wrap ui-list__main"><span>PO-${2291 + i}, ${x.s.name}</span><small>Arrives ${day(x.s.on)}, not confirmed yet</small></span><span class="ui-list__end ui-num">${ui.money(cost(x))}</span></li>`).join(''); }
+  $('conf').addEventListener('close', () => { if ($('conf').returnValue === 'yes') { done(); $('done-h').focus(); } });
+  phone.addEventListener('change', draw);
+  document.addEventListener('ui:state', () => { const s = ui.state; S = s === 'waiting' ? ALL.map(x => x.id === 'n' ? { ...x, wait: true } : x) : ALL; mode = s === 'split' ? 'split' : 'one'; one = 'l'; split = ITEMS.map(i => lowest(i.id)); $('mode').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === mode)); $('cmp').hidden = false; $('done').hidden = true; draw(); if (s === 'ordered') done(); });
+</script>
+</body>
+</html>

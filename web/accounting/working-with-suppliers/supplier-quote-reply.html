@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supplier types prices from an email link</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl { margin: 0; } ul.plain { padding: 0; list-style: none; }
+  h1[tabindex]:focus, h2[tabindex]:focus { outline: none; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-12); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); }
+  .wrap[hidden] { display: none; } .wrap--slim { max-width: 760px; }
+  .head { display: grid; gap: 4px; } .head h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.01em; overflow-wrap: anywhere; } .head p { color: var(--text-muted); }
+  .h { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .part { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); min-width: 0; }
+  .bad { color: var(--bad); } .warn { color: var(--warn); } .ok { color: var(--good); flex: none; }
+  .foot { position: sticky; bottom: 0; z-index: 4; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-5); padding: var(--sp-4) 0; border-top: 1px solid var(--line-press); background: var(--surface); } .foot > div { min-width: 0; } .foot b { font-size: var(--fs-16); line-height: 24px; }
+  html:has(.foot) { --bar-bottom: 92px; }
+  @media (max-width: 860px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-6); gap: var(--sp-6); } .head h1 { font-size: 22px; line-height: 28px; } .foot { padding: var(--sp-3) 0; } }
+  @media (max-width: 640px) { .foot > .ui-btn, .foot > .acts { flex: 1 1 100%; } .foot .acts .ui-btn { flex: 1 1 auto; } html:has(.foot) { --bar-bottom: 132px; } }
+  .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+
+  .ln { display: grid; grid-template-columns: minmax(0, 1fr) 150px 110px 120px; gap: 16px; align-items: center; min-height: 64px; border-top: 1px solid var(--line); } .ln .sum { text-align: right; font-variant-numeric: tabular-nums; } .ln--h { min-height: 32px; border: 0; font-size: var(--fs-13); color: var(--text-muted); } .ln--h span:nth-child(2) { text-align: right; } .ln--h span:nth-child(3) { text-align: right; }
+  .ln .ui-choice { justify-self: end; } .ln.is-no .ui-two span { color: var(--text-muted); text-decoration: line-through; }
+  .more { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; max-width: 560px; } .more .is-wide { grid-column: 1 / -1; }
+  @media (max-width: 640px) { .ln { grid-template-columns: minmax(0, 1fr) 132px; padding: 12px 0; gap: 6px 12px; } .ln--h { display: none; } .ln .ui-choice { justify-self: start; grid-row: 2; grid-column: 1; } .ln .sum { grid-row: 2; grid-column: 2; } .more { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main>
+<form class="wrap wrap--slim" id="form" novalidate autocomplete="off">
+  <header class="head"><h1>Your prices for Fernhill Homewares</h1><p>For Larkfield Packaging. Please answer by Fri 8 Jan 2027. <a class="ui-link" href="#file" id="file">Box sizes and print 2027.pdf</a></p></header>
+  <section class="part"><div class="ui-spread"><h2 class="h">Price for each, without GST</h2><button class="ui-btn ui-btn--sm" type="button" id="last">Use my prices from August</button></div>
+    <div><div class="ln ln--h" aria-hidden="true"><span></span><span>Price each</span><span>Together</span><span></span></div><div id="lines"></div></div><p class="ui-error" id="lines-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></section>
+  <section class="part"><h2 class="h">Delivery</h2><div class="more"><div class="ui-field"><label class="ui-label" for="on">You can deliver on</label><div class="ui-control" data-ui-date id="on-box"><input class="ui-input" id="on" data-value="" data-min="2026-12-29" aria-describedby="on-e"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div><p class="ui-help" id="on-h">They need it by Mon 25 Jan 2027.</p><p class="ui-error" id="on-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><div class="ui-field"><label class="ui-label" for="ship">Delivery cost</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="ship" inputmode="decimal" value="0.00"></div></div><div class="ui-field is-wide"><label class="ui-label" for="note">Note <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="note" rows="2"></textarea></div></div></section>
+  <div class="foot"><div><b id="tot"></b><p class="ui-muted" id="left"></p></div><div class="acts"><button class="ui-btn ui-btn--lg" type="button" data-ui-dialog="no">Decline</button><button class="ui-btn ui-btn--primary ui-btn--lg">Send prices</button></div></div>
+</form>
+<section class="wrap wrap--slim" id="end" hidden><header class="head"><h1 id="end-h" tabindex="-1"></h1><p id="end-p"></p></header><div id="end-b"></div><div class="acts"><button class="ui-btn" type="button" id="again"></button></div></section>
+</main>
+<dialog class="ui-dialog ui-dialog--sm" id="no" aria-labelledby="no-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="no-t">Decline this request?</h2></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="why">Reason <span class="ui-label__hint">Optional</span></label><span class="ui-select"><select id="why"><option value="">Choose</option><option>We are fully booked</option><option>We do not make these items</option><option>The order is too small for us</option></select></span></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Go back</button><button class="ui-btn ui-btn--primary" type="button" data-ui-close="yes">Decline request</button></div></dialog>
+<script>
+/* Fernhill Homewares, an invented shop, buys its packaging. Every option of this type follows the same request, RFQ-0118, and the same supplier, Larkfield Packaging. */
+  const $ = id => document.getElementById(id), esc = ui.escape, D = ui.date;
+  const day = iso => D.text(D.fromIso(iso)), num = v => { const n = parseFloat(String(v).replace(/[^0-9.]/g, '')); return Number.isFinite(n) ? n : null; };
+  const ITEMS = [['Small shipping box', 2000], ['Medium shipping box', 3000], ['Large shipping box', 800], ['White tissue paper, ream', 120], ['Paper tape, roll', 360]].map(([name, qty], i) => ({ id: i, name, qty }));
+  const bad = (id, text) => { const e = $(id + '-e'), i = $(id); if (e) { e.hidden = !text; e.querySelector('span').textContent = text || ''; } if (i) { text ? i.setAttribute('aria-invalid', 'true') : i.removeAttribute('aria-invalid'); } return !text; };
+  /* Messages come and go a moment after a field is left, so the button being pressed does not move away. */
+  const later = fn => setTimeout(fn, 220);
+
+  const LAST = [.6, .82, 1.44, 13.9, 3.05]; let p = ITEMS.map(() => null), none = ITEMS.map(() => false);
+  function lines() { $('lines').innerHTML = ITEMS.map((i, k) => `<div class="ln" data-k="${k}"><span class="ui-two ui-two--wrap"><span>${i.name}</span><small>${i.qty.toLocaleString('en-AU')}</small></span><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="p${k}" inputmode="decimal" aria-label="Price each, ${i.name}"></div><span class="sum"></span><label class="ui-choice"><input class="ui-check" type="checkbox" aria-label="Cannot supply ${i.name}"><span>Cannot supply</span></label></div>`).join(''); }
+  const total = () => ITEMS.reduce((t, i, k) => t + (none[k] ? 0 : (p[k] || 0) * i.qty), 0) + (num($('ship').value) || 0), open = () => ITEMS.filter((_, k) => !none[k] && !p[k]).length;
+  function sums() { document.querySelectorAll('[data-k]').forEach(d => { const k = +d.dataset.k; d.classList.toggle('is-no', none[k]); d.querySelector('.ui-input').disabled = none[k]; d.querySelector('.ui-check').checked = none[k]; d.querySelector('.sum').textContent = !none[k] && p[k] ? ui.money(p[k] * ITEMS[k].qty) : ''; }); $('tot').textContent = `${ui.money(total())} in total`; const n = open(); $('left').textContent = n ? `${n} ${n === 1 ? 'price' : 'prices'} missing` : 'Without GST, with delivery'; }
+  const fill = () => p.forEach((v, k) => { if (v != null) ui.write($('p' + k), v.toFixed(2)); });
+  $('lines').addEventListener('input', e => { const k = e.target.closest('[data-k]')?.dataset.k; if (k == null || !e.target.matches('.ui-input')) return; p[k] = num(e.target.value); sums(); });
+  $('lines').addEventListener('change', e => { const k = +e.target.closest('[data-k]').dataset.k; e.target.removeAttribute('aria-invalid'); if (e.target.matches('.ui-check')) none[k] = e.target.checked; else if (p[k] != null) ui.write(e.target, p[k].toFixed(2)); sums(); later(() => { if (!document.querySelector('#lines [aria-invalid]')) bad('lines', ''); }); });
+  $('lines').addEventListener('keydown', e => { if (e.key !== 'Enter' || !e.target.matches('.ui-input')) return; e.preventDefault(); const all = [...document.querySelectorAll('#lines .ui-input:not(:disabled)')], n = all[all.indexOf(e.target) + 1]; (n || $('on')).focus(); });
+  $('ship').addEventListener('input', sums); $('ship').addEventListener('change', () => ui.write($('ship'), (num($('ship').value) || 0).toFixed(2)));
+  $('last').onclick = () => { let n = 0; p = p.map((v, k) => v || none[k] ? v : (n++, LAST[k])); fill(); sums(); bad('lines', ''); ui.toast(n ? `${n} ${n === 1 ? 'price' : 'prices'} filled in. Check them before you send` : 'Every line already has a price'); };
+  $('file').onclick = e => { e.preventDefault(); ui.toast('The file opens in a new tab'); };
+  const lateNote = () => { const v = $('on-box').uiValue, late = v > '2027-01-25'; $('on-h').innerHTML = late ? '<span class="warn">Later than they need it (Mon 25 Jan 2027). You can still send.</span>' : 'They need it by Mon 25 Jan 2027.'; };
+  $('on-box').addEventListener('ui:change', () => later(() => { if ($('on-box').uiValue) bad('on', ''); lateNote(); }));
+  function check() { let first = null; ITEMS.forEach((_, k) => { const i = $('p' + k); if (!none[k] && !p[k]) { i.setAttribute('aria-invalid', 'true'); first ||= i; } else i.removeAttribute('aria-invalid'); }); const all = none.every(Boolean); bad('lines', all ? 'You cannot supply anything here. Choose Decline instead' : first ? 'Write a price, or tick Cannot supply' : ''); if (all) first ||= document.querySelector('#lines .ui-check'); if (!bad('on', $('on-box').uiValue ? '' : 'Choose the day you can deliver')) first ||= $('on'); first?.focus(); return !first; }
+  function end(kind) { $('form').hidden = true; $('end').hidden = false; const T = { sent: ['Prices sent', 'Fernhill Homewares decides after Fri 8 Jan 2027. Until then you can change your prices.', 'Change my prices'], declined: ['You declined this request', 'Fernhill Homewares has been told. You will still get their next requests.', 'Send prices after all'], closed: ['This request is closed', 'Prices were due by Fri 8 Jan 2027. If you still want to offer, write to Priya Nair at buying@fernhill.example.', ''] }[kind];
+    $('end-h').textContent = T[0]; $('end-p').textContent = T[1]; $('again').textContent = T[2]; $('again').hidden = !T[2]; $('end-b').innerHTML = kind === 'sent' ? `<dl class="ui-totals">${ITEMS.map((i, k) => `<dt>${i.qty.toLocaleString('en-AU')} × ${i.name}</dt><dd>${none[k] ? 'Not offered' : ui.money(p[k] * i.qty)}</dd>`).join('')}<dt>Delivery</dt><dd>${num($('ship').value) ? ui.money(num($('ship').value)) : 'Free'}</dd><div class="ui-totals__sum"><dt>Total without GST</dt><dd>${ui.money(total())}</dd></div></dl>` : ''; scrollTo(0, 0); }
+  $('form').onsubmit = e => { e.preventDefault(); if (check()) { end('sent'); $('end-h').focus(); } };
+  $('no').addEventListener('close', () => { if ($('no').returnValue === 'yes') { end('declined'); $('end-h').focus(); } });
+  $('again').onclick = () => { $('end').hidden = true; $('form').hidden = false; $('p0').focus(); };
+  document.addEventListener('ui:state', () => { const s = ui.state; $('form').hidden = false; $('end').hidden = true; const full = s === 'filled-in' || s === 'sent'; p = full ? [.62, .84, 1.46, null, 3.1] : ITEMS.map(() => null); none = ITEMS.map((_, k) => full && k === 3); lines(); queueMicrotask(() => { fill(); $('on-box').uiSet(full ? '2027-01-19' : ''); sums(); if (s === 'error') check(); if (s === 'sent' || s === 'closed' || s === 'declined') end(s); }); });
+</script>
+</body>
+</html>

@@ -347,7 +347,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Sticky note board `sticky-note-board` | component | 35 | built | `kanban` | 0 of 3 | Notes you stick, move and peel off |
 | Changed terms e-mail `terms-change-email` | page | 35 | built | `policy-pages` | 0 of 0 | Say what changes, from when, and the choice |
 | Video chapters `video-chapters` | component | 35 | reviewed | `video-pages` `videos-in-pages` | 0 of 0 | Named parts on the bar of a film |
-| Video upload and details `video-upload-details` | flow | 35 | mapped |  | 0 of 3 | Give title, picture and audience while the file loads |
+| Video upload and details `video-upload-details` | flow | 35 | built | `video-publishing` | 3 of 3 | Give title, picture and audience while the file loads |
 | Automatic moderation rules `automatic-moderation-rules` | screen | 34 | mapped |  | 0 of 4 | If a post matches this, then remove it, hold it or answer it |
 | Embedded document from cloud `embedded-document-from-cloud` | component | 34 | built | `text-editors` | 1 of 1 | A shared document in the page |
 | Flashcards `flashcards` | component | 34 | reviewed | `quizzes` `study-tape-recall` | 1 of 3 | Recall, turn, and see it again when due |
@@ -373,7 +373,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Who opened my document `document-tracking` | screen | 33 | reviewed | `share-dialogs` | 1 of 3 | See if and how long a sent paper was read |
 | Sender and authenticity details `email-sender-details` | component | 33 | mapped |  | 0 of 3 | Show who really sent a mail and whether it can be trusted |
 | Form inside a chat `form-in-chat` | component | 33 | mapped |  | 0 of 3 | Collect a few answers without leaving the talk |
-| Go live setup `go-live-setup` | screen | 33 | mapped |  | 0 of 3 | Name, check and start a broadcast |
+| Go live setup `go-live-setup` | screen | 33 | built | `video-publishing` | 4 of 4 | Name, check and start a broadcast |
 | Raised hands queue `hand-raise-queue` | component | 33 | mapped |  | 0 of 0 | Give the floor to people in order |
 | Live quiz game `live-quiz` | flow | 33 | built | `quizzes` | 1 of 1 | A host asks, all answer on their phones |
 | Offline downloads `offline-downloads` | screen | 33 | built | `digital-downloads` | 1 of 7 | Keep films, songs or maps for no connection |

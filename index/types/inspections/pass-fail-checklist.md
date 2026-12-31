@@ -79,6 +79,7 @@ The three answers take the full width under the text, 48 px high. Note and photo
 - tablet: Areas on the left, checks on the right.
 - watch: One check at a time with Pass and Fail, the photo waits for the phone.
 - voice: It reads each check aloud and hears "pass" or "fail". See [Hands-free form, one question at a time](https://mj1618.github.io/handfeel-ux-atlas/index/types/voice-input-fields/hands-free-form.md) in Speaking instead of typing: It reads each question aloud, hears your answer, says it back and moves on.
+- Equivalent to [Risk register with a matrix](https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance/risk-register.md) in Risk registers and compliance checks: A table of risks, the biggest first, with a small chance and harm matrix that filters it.
 
 ## Also consider
 
@@ -88,4 +89,3 @@ The three answers take the full width under the text, 48 px high. Note and photo
 - [Form and field builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders.md): Let someone make a form, or add fields to records, without help and without losing answers.
 - Alternative to [Checklist template](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections/reusable-checklist.md): Write the steps once, with a role and a day each. Start a copy and it gets real dates and people.
 - Alternative to [Job sheet on one page](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-sheets/job-sheet-page.md) in Job sheets: Customer, tasks, parts, photos and time on one page, filled in while you work.
-- Alternative to [Room by room, compared with last time](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections/room-by-room.md): Pick a room on the plan; each check shows last time's answer and photo beside today's.

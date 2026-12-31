@@ -87,6 +87,7 @@ One column. The button on top stays, the saved time goes. Way out: email, code, 
 - phone: The link opens in the browser of the phone. The code can be read aloud by a help line.
 - email: The way back itself: one button, how much is left and the last day.
 - voice: On the phone: "Your code is N B 7 K, 4 M 2 Q", so that staff can open the same application.
+- Equivalent to [Supplier onboarding form](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers/supplier-onboarding-form.md) in Working with suppliers: The supplier fills in company, tax, bank and papers in four short, saved steps.
 
 ## Also consider
 

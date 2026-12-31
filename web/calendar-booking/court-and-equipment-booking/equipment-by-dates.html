@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Equipment booking by dates: item, pick-up day, return day</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* shared by the options of this type */
+body { background: var(--surface); }
+.pg { gap: var(--sp-5); overflow-wrap: anywhere; }
+.pg p, .ui-dialog p { margin: 0; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--sp-3) var(--sp-4); }
+.head > div:first-child { flex: 1 1 200px; min-width: 0; display: grid; gap: 4px; }
+.head h1 { margin: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; text-wrap: balance; }
+.head p { color: var(--text-muted); }
+.name { border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-strong); text-align: left; padding: 0; margin: 0; cursor: pointer; border-radius: 3px; min-width: 0; min-height: 24px; }
+.name:hover { text-decoration: underline; text-underline-offset: 3px; }
+.num { font-variant-numeric: tabular-nums; }
+.is-bad { color: var(--bad); } .is-good { color: var(--good); }
+.ui-dialog__body { display: grid; gap: var(--sp-5); align-content: start; }
+.ui-dialog .ui-dl { margin: 0; }
+h2.h, h3.h { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+@media (max-width: 640px) { .head h1 { font-size: 22px; line-height: 28px; } .pg { gap: var(--sp-4); } }
+.mid { max-width: 1000px; margin-inline: auto; width: 100%; }
+.ui-segment { overflow-wrap: normal; } .ui-segment button { white-space: nowrap; } .ui-dialog__body { padding-top: 6px; }
+.days { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; margin-inline: -4px; padding: 4px; } .days button { flex: 1 0 60px; max-width: 110px; border: 1px solid transparent; border-radius: var(--r-md); background: none; color: inherit; font: inherit; padding: 6px 4px; min-height: 48px; cursor: pointer; display: grid; justify-items: center; }
+.days button:hover { background: var(--wash-1); } .days button[aria-pressed=true] { background: var(--wash-accent); border-color: var(--accent); } .days b { font-variant-numeric: tabular-nums; } .days small { font-size: var(--fs-13); color: var(--text-muted); }
+.tools { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-5); align-items: end; }
+.lab { display: grid; gap: 6px; } .lab > span:first-child { font-size: var(--fs-13); color: var(--text-muted); }
+/* this option */
+.two { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: var(--sp-10); align-items: start; }
+.its { display: grid; gap: 2px; border: 0; margin: 0; padding: 0; min-width: 0; } .its label { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: center; padding: 10px 12px; border-radius: var(--r-md); cursor: pointer; } .its label:hover { background: var(--wash-1); } .its label:has(:checked) { background: var(--wash-accent); }
+.phone { display: none; } .right { display: grid; gap: var(--sp-4); min-width: 0; }
+.calh { display: flex; align-items: center; gap: var(--sp-2); } .calh b { flex: 1; white-space: nowrap; font-size: var(--fs-16); }
+.cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px 0; text-align: center; } .cal > span { font-size: var(--fs-13); color: var(--text-muted); padding-bottom: 4px; }
+.cd { min-height: 54px; border: 0; background: none; color: inherit; font: inherit; border-radius: var(--r-md); cursor: pointer; display: grid; align-content: center; justify-items: center; font-variant-numeric: tabular-nums; padding: 0; min-width: 0; } .cd b { font-weight: var(--fw-medium); } .cd small { font-size: var(--fs-12); color: var(--text-muted); white-space: nowrap; }
+.cd:hover:not([aria-disabled=true]) { background: var(--wash-1); } .cd[aria-disabled=true] { cursor: default; } .cd[aria-disabled=true] b { color: var(--text-muted); font-weight: var(--fw-regular); text-decoration: line-through; }
+.cd.in { background: var(--wash-accent); border-radius: 0; } .cd.a, .cd.b { background: var(--primary) !important; color: var(--on-primary); } .cd.a small, .cd.b small { color: inherit; } .cd.a { border-radius: var(--r-md) 0 0 var(--r-md); } .cd.b { border-radius: 0 var(--r-md) var(--r-md) 0; } .cd.a.b { border-radius: var(--r-md); }
+.sum { border-top: 1px solid var(--line-press); padding-top: var(--sp-4); display: flex; flex-wrap: wrap; gap: var(--sp-4); align-items: center; } .sum > dl { flex: 1 1 300px; margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px var(--sp-4); } .sum dt { color: var(--text-muted); } .sum dd { margin: 0; font-weight: var(--fw-strong); }
+.loans { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .loans li { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; border-bottom: 1px solid var(--line); padding: 14px 0; } .loans li > .ui-two { flex: 1 1 260px; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .its { display: none; } .phone { display: grid; } }
+@media (max-width: 640px) { .calh { flex-wrap: wrap; } #qty { order: 3; width: 100%; justify-content: space-between; } .head .ui-segment { width: 100%; } .head .ui-segment button { flex: 1; } .sum .ui-btn--primary { flex: 1; } .loans li > .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page pg mid">
+  <header class="head"><div><h1>Equipment</h1></div><span class="ui-segment" role="group" aria-label="View" id="view"><button data-value="book" aria-pressed="true">Reserve</button><button data-value="loans" aria-pressed="false">My loans</button></span></header>
+  <div class="two" id="book"><fieldset class="its" id="its" aria-label="What do you need?"></fieldset><div class="ui-field phone"><label class="ui-label" for="is">What do you need?</label><span class="ui-select"><select id="is"></select></span></div>
+    <div class="right"><div class="calh"><b id="mo" aria-live="polite"></b><span id="qty" class="ui-row"></span><button class="ui-btn ui-btn--ghost ui-btn--icon" id="pm" aria-label="Month before"><i data-ui-icon="chevron-left"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="nm" aria-label="Next month"><i data-ui-icon="chevron-right"></i></button></div><p id="hint" role="status"></p><div class="cal" id="cal" role="group" aria-label="Days"></div><div class="sum" id="sum" hidden></div></div></div>
+  <section id="loans" hidden aria-label="My loans"></section>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="ret" aria-labelledby="rt"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="rt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><fieldset class="ui-choices" id="parts"><legend>What are you bringing back?</legend></fieldset><div class="ui-field"><label class="ui-label" for="dm">Anything broken? <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="dm" rows="2"></textarea></div></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" id="ry"></button></div></dialog>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const h = ui.escape, icon = ui.icon, state = ui.state, D = s => ui.date.fromIso(s), TODAY = ui.date.iso(ui.date.today());
+// draw again and keep the focus on the same control
+function keep(draw) { const k = document.activeElement?.dataset?.k; draw(); if (k) $(`[data-k="${CSS.escape(k)}"]`)?.focus({ preventScroll: true }); }
+const add = (s, n) => ui.date.iso(ui.date.addDays(D(s), n)), day = s => `${D(s).getDate()} ${ui.date.MONTHS[D(s).getMonth()].slice(0, 3)}`;
+const gap = (a, b) => Math.round((D(b) - D(a)) / 864e5), n1 = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const DAYS = ui.date.DAYS.map(d => d.slice(0, 3)), dow = s => DAYS[(D(s).getDay() + (/^Mon/.test(DAYS[0]) ? 6 : 0)) % 7], long = s => s === TODAY ? 'today' : `${dow(s)} ${day(s)}`;
+const NOW = 13 + 20 / 60, t12 = (x, end = true) => { const H = Math.floor(x), m = Math.round((x - H) * 60); return `${H % 12 || 12}${m ? ':' + String(m).padStart(2, '0') : ''}${end ? H % 24 < 12 ? ' am' : ' pm' : ''}`; };
+const span = (a, b) => `${t12(a, (a < 12) !== (b < 12))} to ${t12(b)}`, cap = s => s[0].toUpperCase() + s.slice(1), $$$ = n => ui.money(n).replace(/\.00$/, '');
+const busy = (a, b, c) => { let x = (a * 73 + b * 151 + c * 283 + 17) * 2654435761 >>> 0; x ^= x >>> 15; return (x * 2246822519 >>> 0) % 100; };
+const dayStrip = (el, n, on) => { el.innerHTML = Array.from({ length: n }, (_, i) => add(TODAY, i)).map(d => `<button data-day="${d}" data-k="d${d}" aria-pressed="${d === on}"><small>${d === TODAY ? 'Today' : dow(d)}</small><b>${day(d)}</b></button>`).join(''); };
+
+const IT = [['proj', 'Projector', 3, 15, ['Projector', 'Remote control', 'HDMI cable', 'Bag']], ['spk', 'Speaker set', 2, 25, ['2 speakers', 'Mixer', 'Microphone', '4 cables']], ['tab', 'Folding tables', 20, 2, ['Tables']], ['tent', 'Party tent, 3 by 6 metres', 1, 40, ['Frame', 'Roof', '6 side walls', 'Bag with pegs']], ['cam', 'Camera kit', 2, 30, ['Camera', 'Lens', '2 batteries', 'Charger', 'Bag']]].map(([id, n, q, p, parts]) => ({ id, n, q, p, parts }));
+const OUT = { proj: [['2026-12-28', '2026-12-31', 2], ['2027-01-06', '2027-01-08', 3], ['2027-01-14', '2027-01-20', 1]], spk: [['2026-12-31', '2027-01-02', 2], ['2027-01-15', '2027-01-17', 1]], tab: [['2027-01-08', '2027-01-10', 12], ['2027-01-23', '2027-01-26', 20]], tent: [['2026-12-30', '2027-01-02', 1], ['2027-01-15', '2027-01-18', 1], ['2027-01-23', '2027-01-26', 1]], cam: [['2026-12-28', '2027-01-05', 1], ['2027-01-11', '2027-01-13', 2]] };
+let it = IT[0], qty = 1, a = null, b = null, month = '2027-01-01', view = 'book', done = null; let loans = [{ it: IT[4], q: 1, a: '2026-12-22', b: TODAY, next: '2026-12-31' }]; const MAXD = 14;
+const free = d => it.q - OUT[it.id].filter(o => d >= o[0] && d <= o[1]).reduce((s, o) => s + o[2], 0), shut = d => D(d).getDay() === 0 || d === '2027-01-01' || d === '2027-01-26', okSpan = (x, y) => { for (let d = x; d <= y; d = add(d, 1)) if (free(d) < qty) return d; return null; };
+const wd = d => `${dow(d)} ${day(d)}`, count = (i, q) => q > 1 ? `${q} ${i.n.toLowerCase()}` : i.n;
+function items() { $('#its').innerHTML = IT.map(i => `<label><input class="ui-radio" type="radio" name="it" value="${i.id}" ${i === it ? 'checked' : ''}><span class="ui-two ui-two--wrap"><span>${i.n}</span><small>${$$$(i.p)} a day${i.q > 1 ? '' : ', we have one'}</small></span></label>`).join(''); $('#is').innerHTML = IT.map(i => `<option value="${i.id}" ${i === it ? 'selected' : ''}>${i.n}, ${$$$(i.p)} a day</option>`).join(''); }
+function qtyBox() { $('#qty').innerHTML = it.q > 1 ? `<label for="q" class="ui-muted">How many?</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer">${icon('minus', 'sm')}</button><input class="ui-input" id="q" type="number" min="1" max="${it.q}" value="${qty}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more">${icon('plus', 'sm')}</button></div>` : ''; }
+function draw() {
+  const m = D(month), first = add(month, -((m.getDay() + 6) % 7)), last = ui.date.iso(ui.date.addMonths(m, 1)); let c = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(x => `<span aria-hidden="true">${x}</span>`).join('');
+  for (let d = first; d < last; d = add(d, 1)) { if (d < month) { c += '<i></i>'; continue; } const f = free(d), past = d < TODAY, picking = a && !b, no = past || (picking && d > a ? !!okSpan(a, d) || shut(d) || gap(a, d) >= MAXD : f < qty || shut(d)), inn = a && b && d > a && d < b, cl = d === a ? b && b !== a ? 'a' : 'a b' : d === b ? 'b' : inn ? 'in' : '';
+    c += `<button class="cd ${cl}" data-d="${d}" data-k="d${d}" ${no && !cl ? 'aria-disabled="true"' : ''} ${cl.length === 1 || cl === 'a b' ? 'aria-pressed="true"' : ''} aria-label="${wd(d)}, ${past ? 'past' : f >= qty ? `${f} free` : 'none free'}${shut(d) ? ', desk closed' : ''}"><b>${D(d).getDate()}</b><small>${past ? '' : shut(d) ? 'Closed' : it.q === 1 ? f ? 'Free' : 'Out' : f ? `${f} free` : 'None'}</small></button>`; }
+  $('#cal').innerHTML = c; $('#mo').textContent = `${ui.date.MONTHS[m.getMonth()]} ${m.getFullYear()}`; $('#pm').disabled = month <= TODAY; $('#nm').disabled = month >= '2027-03-01';
+  $('#hint').textContent = done ? 'Need it again? Choose the next day you pick it up' : !a ? 'Choose the day you pick it up' : !b ? `Pick up ${wd(a)}. Now choose the day you bring it back` : 'Press another day to start again'; 
+  const n = a && b ? gap(a, b) + 1 : 0; $('#sum').hidden = !n && !done;
+  if (done) $('#sum').innerHTML = `<div style="flex:1 1 300px" role="status"><b>${count(done.it, done.q)} reserved</b><p>Pick up ${wd(done.a)} from 9 am, bring back ${wd(done.b)} by 5 pm.</p></div><button class="ui-btn" data-do="loans">See my loans</button>`;
+  else if (n) $('#sum').innerHTML = `<dl><dt>Pick up</dt><dd>${wd(a)}, from 9 am</dd><dt>Bring back</dt><dd>${wd(b)}, by 5 pm</dd><dt>Pay</dt><dd class="num">${$$$(n * it.p * qty)} <span class="ui-muted" style="font-weight:400">for ${n1(n, 'day')}</span></dd></dl><button class="ui-btn ui-btn--primary ui-btn--lg" data-do="book">Reserve ${qty > 1 ? count(it, qty) : it.n.split(',')[0].toLowerCase()}</button>`;
+}
+function drawLoans() { $('#loans').innerHTML = loans.length ? `<ul class="loans">${loans.map((l, i) => { const out = l.a <= TODAY, late = l.b < TODAY, can = l.next ? add(l.next, -1) : add(l.b, 3); return `<li><span class="ui-two ui-two--wrap"><b>${count(l.it, l.q)}</b><small ${late ? 'class="is-bad"' : ''}>${out ? `Bring back ${late ? `now, was due ${wd(l.b)}` : l.b === TODAY ? 'today by 5 pm' : `${wd(l.b)} by 5 pm`}` : `Pick up ${wd(l.a)}, bring back ${wd(l.b)}`}</small></span>${out ? `<button class="ui-btn" data-k="k${i}" data-keep="${i}" ${l.b >= can ? 'aria-disabled="true"' : ''}>${l.b >= can ? 'Reserved after you' : `Keep until ${wd(can)}`}</button><button class="ui-btn ui-btn--primary" data-k="r${i}" data-ret="${i}">Bring back</button>` : `<button class="ui-btn" data-k="c${i}" data-can="${i}">Cancel</button>`}</li>`; }).join('')}</ul>` : `<div class="ui-empty"><h3>You have nothing on loan</h3><p>What you reserve shows up here, with the day to bring it back.</p><div class="ui-empty__actions"><button class="ui-btn" data-res>Reserve something</button></div></div>`; }
+const go = v => { view = v; $$('#view button').forEach(x => x.setAttribute('aria-pressed', x.dataset.value === v)); $('#book').hidden = v !== 'book'; $('#book').style.display = v === 'book' ? '' : 'none'; $('#loans').hidden = v === 'book'; if (v !== 'book') drawLoans(); };
+const choose = id => { it = IT.find(i => i.id === id); qty = 1; a = b = done = null; items(); qtyBox(); draw(); };
+$('#its').onchange = e => { choose(e.target.value); $(`#its [value=${it.id}]`).focus(); }; $('#is').onchange = e => choose(e.target.value);
+$('#qty').addEventListener('input', e => { const v = Math.max(1, Math.min(it.q, Math.round(+e.target.value) || 1)); if (v === qty) return; qty = v; if (a && okSpan(a, b || a)) { a = b = null; } done = null; draw(); }); $('#qty').addEventListener('change', e => { if (+e.target.value !== qty) e.target.value = qty; });
+$('#cal').onclick = e => { const c = e.target.closest('[data-d]'); if (!c) return; const d = c.dataset.d; if (c.getAttribute('aria-disabled')) { if (d >= TODAY) $('#hint').textContent = shut(d) ? `The desk is closed on ${wd(d)}. Pick up and bring back on another day` : a && !b && gap(a, d) >= MAXD ? `You can keep it ${MAXD} days at most` : a && !b && d > a ? `Somebody else has it on ${wd(okSpan(a, d))}` : `Not enough free on ${wd(d)}`; return; } done = null; if (!a || b || d < a) { a = d; b = null; } else b = d; keep(draw); };
+$('#cal').addEventListener('keydown', e => { const c = e.target.closest('[data-d]'), s = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key]; if (!c || !s) return; e.preventDefault(); const t = add(c.dataset.d, s); if (t.slice(0, 7) !== month.slice(0, 7)) { const btn = s > 0 ? $('#nm') : $('#pm'); if (btn.disabled) return; btn.click(); } $(`[data-d="${t}"]`)?.focus(); });
+$('#pm').onclick = () => { month = ui.date.iso(ui.date.addMonths(D(month), -1)); draw(); }; $('#nm').onclick = () => { month = ui.date.iso(ui.date.addMonths(D(month), 1)); draw(); };
+$('#sum').onclick = e => { const x = e.target.closest('[data-do]')?.dataset.do; if (x === 'book') { done = { it, q: qty, a, b }; loans.push(done); OUT[it.id].push([a, b, qty]); a = b = null; draw(); $('#sum button').focus(); ui.settle($('#sum')); } if (x === 'loans') { go('loans'); $('#loans button').focus(); } };
+$('#view').addEventListener('ui:change', e => go(e.detail.value)); let back = null;
+const giveBack = i => { back = loans[i]; $('#rt').textContent = `Bring back: ${back.it.n}`; $$('#parts label').forEach(l => l.remove()); $('#parts').insertAdjacentHTML('beforeend', back.it.parts.map(p => `<label class="ui-choice"><input class="ui-check" type="checkbox" checked><span>${p}</span></label>`).join('')); $('#dm').value = ''; rlab(); ui.open('ret', $(`[data-ret="${i}"]`)); }, rlab = () => { const m = $$('#parts input:not(:checked)').length; $('#ry').textContent = m ? `Bring back with ${n1(m, 'part')} missing` : 'Hand in everything'; };
+$('#parts').onchange = rlab; $('#ry').onclick = () => { const m = $$('#parts input:not(:checked)').map(x => x.parentElement.textContent.trim().toLowerCase()); if (m.length === back.it.parts.length) return ui.toast('Tick at least one part', { kind: 'bad' }); if (m.length) { back.it = { ...back.it, n: `${back.it.n}: ${m.join(', ')}`, parts: back.it.parts.filter(p => m.includes(p.toLowerCase())) }; } else loans = loans.filter(l => l !== back); ui.close('ret'); drawLoans(); ($('#loans button')).focus(); ui.toast(m.length ? `Still out: ${m.join(', ')}` : 'Handed in. The desk checks it by tomorrow'); };
+$('#loans').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.getAttribute('aria-disabled') === 'true') return; const s = b.dataset; if (s.keep) { const l = loans[s.keep], old = l.b; l.b = l.next ? add(l.next, -1) : add(l.b, 3); keep(drawLoans); ui.toast(`Yours until ${wd(l.b)}, 5 pm`, { action: 'Undo', onAction() { l.b = old; drawLoans(); } }); } if (s.ret) giveBack(s.ret); if (s.can) { const [l] = loans.splice(+s.can, 1); const o = OUT[l.it.id], k = o.findIndex(x => x[0] === l.a && x[1] === l.b && x[2] === l.q), [r] = k >= 0 ? o.splice(k, 1) : []; draw(); drawLoans(); $('#loans button')?.focus(); ui.toast('Reservation cancelled', { action: 'Undo', onAction() { loans.push(l); if (r) o.push(r); draw(); drawLoans(); } }); } if ('res' in s) { go('book'); $('#its input:checked').focus(); } });
+if (state === 'days-chosen') { a = '2027-01-11'; b = '2027-01-13'; } if (state === 'late') loans[0].b = '2026-12-26';
+items(); qtyBox(); draw(); if (state === 'my-loans' || state === 'late' || state === 'bring-back') go('loans'); if (state === 'bring-back') addEventListener('load', () => giveBack(0));
+</script>
+</body>
+</html>

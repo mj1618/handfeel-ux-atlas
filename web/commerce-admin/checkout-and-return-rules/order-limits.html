@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order limits</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,var(--side,400px));gap:var(--sp-10);align-items:start}
+.two>*{min-width:0}
+.b{position:sticky;top:var(--sp-6)}
+.swap{display:none}
+@media(max-width:859px){.two{grid-template-columns:minmax(0,1fr)}.b{position:static}.swap{display:flex}.swap button{flex:1}.two[data-show=a]>.b,.two[data-show=b]>.a{display:none}}
+.g{display:grid;grid-template-columns:minmax(0,1fr) 88px 88px 88px 40px;gap:var(--sp-2);align-items:center}
+.g.hd{font-size:var(--fs-13);color:var(--text-muted);padding-bottom:var(--sp-1)}
+.row{border-top:1px solid var(--line);padding:var(--sp-3) 0}
+.row .ui-error{margin-top:var(--sp-2)}
+.lb{display:none;font-size:var(--fs-12);color:var(--text-muted)}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--sp-1) var(--sp-3);align-items:center;padding:var(--sp-3) 0;border-top:1px solid var(--line)}
+.it p{grid-column:1/-1;margin:0}
+.it .ui-stepper{width:128px}
+.shop{border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--sp-5);display:grid;gap:var(--sp-3)}
+@media(max-width:640px){.g.hd{display:none}.row .g{grid-template-columns:repeat(3,minmax(0,1fr))}.row .g>.nm{grid-column:1/3;font-weight:var(--fw-medium)}.row .g>.rm{grid-row:1;grid-column:3;justify-self:end}.lb{display:block}}
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+<header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Order limits</h1></div></header>
+<div class="ui-segment swap" role="group" aria-label="View"><button aria-pressed="true" data-value="a">Limits</button><button aria-pressed="false" data-value="b">Try a basket</button></div>
+<div class="two" id="two" data-show="a" style="--side:380px">
+<form class="a ui-stack ui-stack--lg" id="f" novalidate>
+<section><div class="ui-heading"><h2>Every order</h2></div><p class="ui-small ui-muted">Before delivery, after discounts. Leave empty for no limit.</p><div class="ui-fields">
+<div class="ui-field is-half is-keep"><label class="ui-label" for="min">Smallest order</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="min" inputmode="decimal" placeholder="None"></div></div>
+<div class="ui-field is-half is-keep"><label class="ui-label" for="max">Largest order</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="max" inputmode="decimal" placeholder="None"></div></div></div>
+<p class="ui-error" id="ord-e" hidden><i data-ui-icon="alert sm"></i><span>The smallest order is above the largest.</span></p></section>
+<section><div class="ui-heading"><h2>Single products</h2><button class="ui-btn ui-btn--sm" type="button" data-ui-menu="addm" id="addb"><i data-ui-icon="plus sm"></i>Add product</button></div>
+<div class="g hd" aria-hidden="true"><span>Product</span><span>At least</span><span>At most</span><span>Sold in sets of</span><span></span></div><div id="rows"></div></section>
+<div class="ui-savebar" id="bar" hidden><p>Not saved yet</p><button class="ui-btn" type="button" id="undo">Discard</button><button class="ui-btn ui-btn--primary">Save</button></div>
+</form>
+<aside class="b"><div class="shop"><div class="ui-heading"><h2>Try a basket</h2></div><div id="bas"></div><dl class="ui-totals"><div class="ui-totals__sum"><dt>Total</dt><dd id="tot"></dd></div></dl><p id="msg" class="ui-strong" role="status"></p><button class="ui-btn ui-btn--block ui-btn--lg" type="button" id="co">Check out</button></div></aside>
+</div></main>
+<div class="ui-menu" id="addm" popover></div>
+<script>
+const $=i=>document.getElementById(i),PR={'Wine glass':14,'Dining chair':120,'Outlet floor lamp':49,'Beeswax candle':9,'Linen napkin':12,'Stoneware vase':64};
+let S={min:'50',max:'',r:[['Wine glass','6','24','6'],['Dining chair','2','',''],['Outlet floor lamp','','2','']]};
+if(ui.state==='no-limits')S={min:'',max:'',r:[]};if(ui.state==='impossible')S.r[0]=['Wine glass','7','11','6'];
+let saved=JSON.stringify(S),B={'Beeswax candle':1,'Outlet floor lamp':0,'Wine glass':0};
+const n=x=>x===''?null:+x,fits=r=>{const a=n(r[1])||1,b=n(r[2])??Infinity,s=n(r[3])||1,first=Math.ceil(a/s)*s;return first<=b?first:null};
+function err(r){const a=n(r[1]),b=n(r[2]),s=n(r[3]);if([a,b,s].some(x=>x!==null&&(!Number.isInteger(x)||x<1)))return'Use whole numbers from 1.';if(a&&b&&a>b)return'At least is above at most, so nobody can buy it.';if(fits(r)===null)return`Nobody can buy it: no set of ${s} fits ${a&&b?`between ${a} and ${b}`:`under ${b}`}.`;return''}
+const ordErr=()=>n(S.min)&&n(S.max)&&n(S.min)>n(S.max);
+function rows(){$('rows').innerHTML=S.r.map((r,i)=>`<div class="row" data-i="${i}"><div class="g"><span class="nm">${r[0]}</span>${['At least','At most','Sets of'].map((l,k)=>`<label><span class="lb">${l}</span><input class="ui-input ui-input--num" inputmode="numeric" data-k="${k+1}" value="${r[k+1]}" placeholder="${k===2?'1':'Any'}" aria-label="${r[0]}, ${l.toLowerCase()}" aria-describedby="e${i}"></label>`).join('')}<button class="ui-btn ui-btn--ghost ui-btn--icon rm" type="button" aria-label="Remove limits of ${r[0]}"><i data-ui-icon="x sm"></i></button></div><p class="ui-error" id="e${i}" hidden>${ui.icon('alert','sm')}<span></span></p></div>`).join('')||'<p class="ui-muted">Any number of every product may be bought.</p>';
+ $('addm').innerHTML=Object.keys(PR).filter(p=>!S.r.some(r=>r[0]===p)).map(p=>`<button class="ui-menu__item"><span>${p}</span></button>`).join('');$('addb').disabled=!$('addm').innerHTML;chk()}
+function chk(){S.r.forEach((r,i)=>{const e=err(r),p=$('e'+i);p.hidden=!e;p.lastElementChild.textContent=e;document.querySelectorAll(`[data-i="${i}"] input`).forEach(x=>x.setAttribute('aria-invalid',!!e))});$('ord-e').hidden=!ordErr();$('min').setAttribute('aria-invalid',!!ordErr());$('bar').hidden=JSON.stringify(S)===saved;bas()}
+const rule=p=>S.r.find(r=>r[0]===p&&!err(r))||[p,'','',''];
+function shown(){return[...new Set([...S.r.map(r=>r[0]),'Beeswax candle'])]}
+function bas(){const L=shown(),f=document.activeElement?.dataset;let t=0,wrong='';
+ const html=L.map(p=>{const r=rule(p),q=B[p]||0,a=n(r[1]),b=n(r[2]),s=n(r[3])||1;t+=q*PR[p];const bits=[];if(s>1)bits.push(`Sold in sets of ${s}`);if(a>1&&a!==s)bits.push(`at least ${fits(r)}`);if(b)bits.push(`at most ${b}`);let x=bits.join(', ');x=x&&x[0].toUpperCase()+x.slice(1);const ok=!q||(q>=(fits(r)||1)&&q%s===0&&(!b||q<=b));if(!ok)wrong=p;
+ return`<div class="it"><span class="ui-two"><span>${p}</span><small>${ui.money(PR[p])}</small></span><span class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-p="${p}" data-d="-1" aria-label="Fewer: ${p}" ${q?'':'disabled'}>${ui.icon('minus','sm')}</button><output class="ui-input ui-num" style="text-align:center;display:grid;place-items:center" aria-label="${p}">${q}</output><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-p="${p}" data-d="1" aria-label="More: ${p}" ${b&&q+s>b?'disabled':''}>${ui.icon('plus','sm')}</button></span>${x?`<p class="ui-small ui-muted">${x}</p>`:''}</div>`}).join('');
+ $('bas').innerHTML=html;$('tot').textContent=ui.money(t);
+ const mn=ordErr()?null:n(S.min),mx=ordErr()?null:n(S.max),m=wrong?`Change the number of ${wrong.toLowerCase()}s to fit the limit.`:t&&mn&&t<mn?`Add ${ui.money(mn-t)} more to check out.`:mx&&t>mx?`Take out ${ui.money(t-mx)}, or write to us for large orders.`:t?'This order can check out.':'Your basket is empty.';
+ $('msg').textContent=m;$('co').disabled=m!=='This order can check out.';
+ if(f?.p){const q=[...$('bas').querySelectorAll(`[data-p="${f.p}"]`)],w=q.find(x=>x.dataset.d===f.d);(w.disabled?q.find(x=>!x.disabled):w)?.focus()}}
+$('bas').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const p=b.dataset.p,r=rule(p),s=n(r[3])||1,a=fits(r)||1,q=B[p]||0,d=+b.dataset.d;let x=q+d*s;if(d>0&&x<a)x=a;if(d<0&&x<a)x=0;b.focus();B[p]=Math.max(0,x);bas()};
+$('rows').addEventListener('input',e=>{const i=e.target.closest('[data-i]').dataset.i;S.r[i][e.target.dataset.k]=e.target.value.trim();chk()});
+['min','max'].forEach(k=>{$(k).value=S[k];$(k).oninput=()=>{S[k]=$(k).value.replace(/[^\d.]/g,'');chk()}});
+$('rows').onclick=e=>{const b=e.target.closest('.rm');if(!b)return;const i=+b.closest('[data-i]').dataset.i,old=S.r[i];S.r.splice(i,1);rows();$('addb').focus();ui.toast(`${old[0]} has no limits now`,{action:'Undo',onAction(){S.r.splice(i,0,old);rows()}})};
+$('addm').onclick=e=>{const b=e.target.closest('button');if(!b)return;const p=b.textContent;ui.hide($('addm'));S.r.push([p,'','','']);rows();$('rows').lastElementChild.querySelector('input').focus()};
+$('f').onsubmit=e=>{e.preventDefault();const bad=$('rows').querySelector('[aria-invalid=true]')||(ordErr()&&$('min'));if(bad){bad.focus();return}saved=JSON.stringify(S);chk();ui.toast('Saved for new orders',{kind:'good'})};
+$('undo').onclick=()=>{S=JSON.parse(saved);$('min').value=S.min;$('max').value=S.max;rows()};
+$('co').onclick=()=>ui.toast('This order would go through');
+document.querySelector('.swap').addEventListener('ui:change',e=>$('two').dataset.show=e.detail.value);
+rows();
+</script>
+</body>
+</html>

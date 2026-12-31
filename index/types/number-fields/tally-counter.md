@@ -83,3 +83,4 @@ The large button fills the width, so the thumb finds it without looking. Counter
 - [Number stepper](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/step-or-type.md): Minus and plus buttons around a number you can also type.
 - [Barcode stocktake](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/count-with-a-scanner.md) in Stock and receiving: Scan item after item along the shelf; only at the end you see which counts differ.
 - [Guest and passenger picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/guest-picker.md): One field reads "2 adults, 1 child"; press it for a plus and minus per kind.
+- Alternative to [Water tracker with a filling glass](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/water-tracker.md) in Habit and fitness trackers: Press the glass, mug or bottle you drank and the big glass fills to your goal.

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On-page checkout editor</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body{background:var(--surface-2)}
+.top{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line);padding:var(--sp-3) var(--sp-6);display:flex;gap:var(--sp-3);align-items:center;flex-wrap:wrap}
+.top h1{font-size:var(--fs-16);margin:0;margin-right:auto}
+.sheet{max-width:600px;margin:var(--sp-6) auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--sp-6);display:grid;gap:var(--sp-1);transition:max-width var(--dur-3) var(--ease-out)}
+.sheet.is-phone{max-width:375px}
+.sheet h2{font-size:var(--fs-16);margin:var(--sp-4) 0 var(--sp-1)}
+.part{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:var(--sp-2);padding:var(--sp-2);border-radius:var(--r-md);cursor:pointer;position:relative;min-height:44px}
+.part:hover{background:var(--wash-1)}
+.part:focus-visible,.part[aria-expanded=true]{outline:2px solid var(--accent);outline-offset:0}
+.part .in{flex:1;min-width:0;border:1px solid var(--line-field);border-radius:var(--r-md);padding:var(--sp-3);color:var(--text-muted);background:var(--surface);overflow-wrap:anywhere}
+.part.is-off .in{border-style:dashed;border-color:var(--line-press)}
+.part .ui-icon{color:var(--text-muted);flex:none}
+.part.go .in{background:var(--primary);color:var(--on-primary);border-color:transparent;text-align:center;font-weight:var(--fw-medium)}
+.part.quick .in{color:var(--text);text-align:center;font-weight:var(--fw-medium)}
+.ui-popover{width:min(340px,100vw)}
+.ui-popover .ui-segment{display:flex}.ui-popover .ui-segment button{flex:1}
+@media(max-width:640px){.top{padding:var(--sp-3) var(--sp-4)}.sheet{margin:0;border:0;border-radius:0;padding:var(--sp-4)}.wide{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><h1>Edit checkout</h1>
+<span class="ui-segment wide" role="group" aria-label="Width"><button aria-pressed="true" data-value="d">Desktop</button><button aria-pressed="false" data-value="p">Phone</button></span>
+<button class="ui-btn ui-btn--icon" id="undo" aria-label="Undo" data-ui-key="mod+z" disabled><i data-ui-icon="undo"></i></button>
+<button class="ui-btn ui-btn--primary" id="pub" disabled>Publish</button></header>
+<main class="sheet" id="sheet" aria-label="Checkout, press a part to change it"></main>
+<div class="ui-popover ui-popover--sheet" id="pop" popover aria-label="Change this part"><div class="ui-stack">
+<b id="pt"></b><p class="ui-small ui-muted" id="lock"></p>
+<span class="ui-segment" role="group" aria-label="Ask for it" id="mode"><button data-value="off">Don’t ask</button><button data-value="opt">Optional</button><button data-value="req">Required</button></span>
+<span class="ui-segment" role="group" aria-label="Show it" id="show"><button data-value="on">Shown</button><button data-value="off">Hidden</button></span>
+<div class="ui-field"><label class="ui-label" for="lab">Words</label><input class="ui-input" id="lab" maxlength="60"></div>
+<div class="ui-row" id="move"><button class="ui-btn" data-d="-1"><i data-ui-icon="arrow-up"></i>Move up</button><button class="ui-btn" data-d="1"><i data-ui-icon="arrow-down"></i>Move down</button></div>
+</div></div>
+<script>
+const $=i=>document.getElementById(i);
+let D=[['wallet','quick','Pay with a wallet','on'],['h1','head','Contact'],['email','field','Email','lock','Needed to send the receipt.'],['h2','head','Delivery'],['name','field','Full name','lock','Needed on the parcel.'],['company','field','Company name','off'],['street','field','Street address','lock','Needed on the parcel.'],['unit','field','Apartment or unit','opt'],['phone','field','Phone for the courier','opt'],['note','field','Order note','off'],['h3','head','Payment'],['card','pay','Card','on'],['later','pay','Pay in 30 days','on'],['bank','pay','Bank transfer','off'],['go','go','Pay $165.00','word','The amount is added by itself.']].map(([id,kind,label,mode,why])=>({id,kind,label,mode,why}));
+D.at(-1).label='Pay';
+let cur=null,hist=[],pub=JSON.stringify(D);
+const text=p=>p.kind==='go'?p.label+' $165.00':p.label+(p.mode==='opt'?' (optional)':'');
+function draw(){const f=document.activeElement?.dataset?.id;
+ $('sheet').innerHTML=D.map(p=>p.kind==='head'?`<h2>${p.label}</h2>`:`<button class="part ${p.kind} ${p.mode==='off'?'is-off':''}" data-id="${p.id}" aria-haspopup="dialog" aria-expanded="${cur===p.id&&$('pop').matches(':popover-open')}"><span class="in">${ui.escape(text(p))}${p.mode==='off'?`<span class="ui-small">, ${p.kind==='field'?'not asked':'hidden'}</span>`:''}</span>${ui.icon(p.mode==='lock'?'lock':'edit','sm')}</button>`).join('');
+ if(f)$('sheet').querySelector(`[data-id=${f}]`)?.focus();chk()}
+function chk(){$('undo').disabled=!hist.length;$('pub').disabled=JSON.stringify(D)===pub}
+const get=()=>D.find(p=>p.id===cur);
+function snap(){hist.push(JSON.stringify(D))}
+function fill(){const p=get();$('pt').textContent=p.label;$('lock').textContent=p.why||'';$('lock').hidden=!p.why;
+ $('mode').hidden=p.kind!=='field'||p.mode==='lock';$('show').hidden=!['pay','quick'].includes(p.kind);
+ [$('mode'),$('show')].forEach(s=>s.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.value===p.mode)));
+ $('lab').value=p.label;const same=D.filter(q=>q.kind==='pay'),i=same.indexOf(p);$('move').hidden=p.kind!=='pay';
+ const m=$('move').children;m[0].disabled=i<=0;m[1].disabled=i===same.length-1}
+function openPart(id){cur=id;fill();const b=()=>$('sheet').querySelector(`[data-id=${id}]`);ui.show($('pop'),b(),{side:'bottom',align:'start'});draw();}
+$('sheet').onclick=e=>{const b=e.target.closest('.part');if(!b)return;if($('pop').matches(':popover-open')&&cur===b.dataset.id){ui.hide($('pop'));return}openPart(b.dataset.id)};
+$('pop').addEventListener('toggle',e=>{if(e.newState==='closed'){$('sheet').querySelectorAll('[aria-expanded=true]').forEach(b=>b.setAttribute('aria-expanded','false'));setTimeout(()=>{const a=document.activeElement;if(a===document.body||$('pop').contains(a))$('sheet').querySelector(`[data-id=${cur}]`)?.focus({preventScroll:true})},30)}});
+function set(e){const p=get();if(p.mode===e.detail.value)return;
+ if(p.kind!=='field'&&e.detail.value==='off'&&D.filter(q=>q.kind==='pay'&&q.mode==='on').length===1&&p.kind==='pay'){fill();$('lock').hidden=false;$('lock').textContent='This is the last way to pay, so it stays.';ui.say($('lock').textContent);return}
+ snap();p.mode=e.detail.value;draw()}
+$('mode').addEventListener('ui:change',set);$('show').addEventListener('ui:change',set);
+let typing=false;
+$('lab').oninput=()=>{const p=get();if(!typing){snap();typing=true}p.label=$('lab').value.trim()||p.label;const el=$('sheet').querySelector(`[data-id=${cur}] .in`);el.firstChild.textContent=text(p);$('pt').textContent=p.label;chk()};
+$('lab').onblur=()=>{typing=false;$('lab').value=get().label};
+$('move').onclick=e=>{const b=e.target.closest('button');if(!b)return;snap();const i=D.indexOf(get()),j=i+ +b.dataset.d;[D[i],D[j]]=[D[j],D[i]];draw();fill();if(b.disabled)[...$('move').children].find(x=>!x.disabled).focus()};
+$('undo').onclick=()=>{D=JSON.parse(hist.pop());ui.hide($('pop'));draw();ui.say('Undone')};
+$('pub').onclick=()=>{pub=JSON.stringify(D);hist=[];chk();ui.toast('Published. New customers see it now.',{kind:'good'})};
+document.querySelector('.wide').addEventListener('ui:change',e=>$('sheet').classList.toggle('is-phone',e.detail.value==='p'));
+if(ui.state==='changed'){snap();D.find(p=>p.id==='company').mode='req';D.find(p=>p.id==='phone').label='Mobile number for the courier, so they can call from the street'}
+draw();
+if(ui.state!=='changed')addEventListener('load',()=>{if(ui.state==='part-open')openPart('phone')});
+</script>
+</body>
+</html>

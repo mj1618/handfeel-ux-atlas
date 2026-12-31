@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Write a product text with AI</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; } h1, h2, h3 { text-wrap: balance; }
+  .pg { width: min(1200px, 100% - 64px); margin: 0 auto; padding: 32px 0 48px; } .muted { color: var(--text-muted); } h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.012em; } .t16 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  @media (max-width: 860px) { .pg { width: calc(100% - 32px); padding: 20px 0 40px; } h1 { font-size: 22px; line-height: 28px; } }
+  .two { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 48px; align-items: start; margin-top: 24px; }
+  .kinds { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .kinds .ui-choice--card { padding: 12px; } .kinds input { position: absolute; opacity: 0; } .kinds .ui-choice { position: relative; font-weight: var(--fw-medium); } .kinds .ui-choice:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; } .kinds .ui-choice:has(:checked) { background: var(--wash-accent); border-color: var(--accent); }
+  .ui-segment { width: 100%; } .ui-segment button { flex: 1; } textarea { min-height: 128px; }
+  .out { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); min-height: 460px; display: flex; flex-direction: column; } .bar { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--line); flex-wrap: wrap; } .bar p { margin-right: auto; }
+  .txt { padding: 32px 40px; font-size: 18px; line-height: 30px; max-width: 700px; outline: 0; flex: 1; white-space: pre-wrap; overflow-wrap: anywhere; } .txt:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); border-radius: var(--r-md); } .txt b { display: block; font-size: 24px; line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.012em; margin-bottom: 12px; }
+  .gap { background: color-mix(in oklab, var(--warn) 18%, var(--surface)); border-radius: 4px; padding: 1px 4px; } .foot { display: flex; gap: 8px; flex-wrap: wrap; padding: 12px 16px; border-top: 1px solid var(--line); align-items: center; } .foot p { flex: 1 1 200px; } .mid { margin: auto; }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 16px; } .txt { padding: 20px 16px; font-size: 17px; line-height: 27px; } .out { min-height: 320px; } .foot .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="pg"><h1>Write a text</h1>
+<div class="two">
+  <form class="ui-stack ui-stack--lg" id="f" novalidate>
+    <div class="kinds" role="radiogroup" aria-label="Kind of text" id="kinds"></div>
+    <div class="ui-field"><label class="ui-label" for="about">What is it about?</label><textarea class="ui-textarea" id="about" aria-describedby="about-h"></textarea><p class="ui-help" id="about-h">The name first, then the facts. It uses only what stands here.</p><p class="ui-error" id="about-e" hidden><i data-ui-icon="alert sm"></i><span>Write what it is, and one fact about it</span></p></div>
+    <div class="ui-field"><span class="ui-label" id="tl">Tone</span><span class="ui-segment" role="group" aria-labelledby="tl" id="tone"><button type="button" data-value="plain">Plain</button><button type="button" data-value="warm">Friendly</button><button type="button" data-value="play">Playful</button></span></div>
+    <div class="ui-field"><span class="ui-label" id="ll">Length</span><span class="ui-segment" role="group" aria-labelledby="ll" id="len"><button type="button" data-value="0">Short</button><button type="button" data-value="1">Medium</button><button type="button" data-value="2">Long</button></span></div>
+    <button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="go">Write it</button>
+  </form>
+  <section class="out" id="out" aria-label="Text"></section>
+</div></main>
+<script>
+const $ = (i) => document.getElementById(i), KINDS = [['desc', 'Product description'], ['mail', 'Email'], ['post', 'Social post'], ['ad', 'Advert']];
+const START = 'Arlo desk lamp. Oak base and steel arm. Touch to dim. Warm light. USB-C port to charge a phone. $89.';
+let kind = 'desc', tone = 'warm', len = 1, list = [], at = 0, timer = 0, undo = null;
+$('about').value = START;
+$('kinds').innerHTML = KINDS.map(([k, n]) => `<label class="ui-choice ui-choice--card"><input type="radio" name="kind" value="${k}" ${k === kind ? 'checked' : ''}><span>${n}</span></label>`).join('');
+const press = (el, v) => el.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === String(v))));
+press($('tone'), tone); press($('len'), len);
+/* a small stand-in for the model: it builds sentences only from the facts in the box */
+const KNOWN = [
+  [/oak|steel|wood/i, { plain: 'The base is oak and the arm is steel.', warm: 'Solid oak at the bottom and a slim steel arm, so it stays where you put it.', play: 'An oak foot, a steel arm, and no wobble at all.' }],
+  [/dim|touch/i, { plain: 'Touch it to dim the light.', warm: 'One touch takes it from bright for work to soft for the evening.', play: 'Tap it: bright. Tap again: soft. Tap once more, just because.' }],
+  [/warm/i, { plain: 'The light is warm.', warm: 'The light is warm and easy on tired eyes.', play: 'The light is warm, like late afternoon on demand.' }],
+  [/usb|charg/i, { plain: 'A USB-C port charges a phone.', warm: 'Your phone charges at its foot, with no extra plug to look for.', play: 'It feeds your phone too. Good lamp.' }]];
+function write(n) {
+  const facts = $('about').value.split(/[.\n;]+(?!\d)/).map((s) => s.trim()).filter(Boolean), name = facts.shift(), price = (facts.join(' ').match(/\$\s?\d[\d,.]*\d|\$\d/) || [])[0];
+  const said = []; facts.filter((f) => !/^\$\s?[\d,.]+$/.test(f)).forEach((f) => { const k = KNOWN.find(([r]) => r.test(f)); const s = k ? k[1][tone] : f[0].toUpperCase() + f.slice(1) + '.'; if (!said.includes(s)) said.push(s); });
+  const turn = said.length ? n % said.length : 0, order = [...said.slice(turn), ...said.slice(0, turn)].slice(0, [1, 3, 9][len]);
+  const the = 'the ' + name, open = { plain: [`${name}: light where you work.`, `Meet ${the}.`, `This is ${the}.`], warm: [`Good light changes the whole evening.`, `Your desk deserves better light.`, `Some things just make a desk feel like yours.`], play: [`Your desk called. It wants ${the}.`, `Sorry, ceiling light. It is over.`, `Plot twist: you like your desk now.`] }[tone][n % 3];
+  const cost = price ? { plain: `It costs ${price}.`, warm: `Yours for ${price}.`, play: `${price}, and it never talks back.` }[tone] : `It costs [price].`, long = len === 2 ? ' It arrives in [delivery time], and you can send it back within [number of days] days.' : '';
+  const hi = { plain: 'Hello [first name],', warm: 'Hi [first name],', play: 'Psst, [first name],' }[tone], bye = { plain: 'Kind regards,\nFernhill Home', warm: 'Warm wishes,\nEveryone at Fernhill Home', play: 'Brightly yours,\nFernhill Home' }[tone];
+  if (kind === 'mail') return { title: { plain: `New: ${name}`, warm: `Something bright for your desk`, play: `We made your desk jealous` }[tone], body: `${hi}\n\n${open} ${name === facts[0] ? '' : `Our new ${name} is here.`}\n\n${order.join(' ')}\n\n${cost}${long}\n\n${bye}` };
+  if (kind === 'post') return { title: '', body: `${open}\n\n${order.join('\n')}\n\n${name}. ${cost}${long}\n\n#fernhillhome #${name.toLowerCase().replace(/[^a-z0-9]+/g, '')}` };
+  if (kind === 'ad') return { title: open, body: `${name}. ${order.slice(0, len + 1).join(' ')} ${cost}${long}` };
+  return { title: name, body: `${open} ${order.join(' ')}\n\n${cost}${long}` };
+}
+const mark = (t) => ui.escape(t).replace(/\[[^\]]+\]/g, '<span class="gap">$&</span>');
+const words = (t) => t.trim().split(/\s+/).filter(Boolean).length;
+function show() {
+  const v = list[at], gaps = ((v.title + v.body).match(/\[[^\]]+\]/g) || []).length;
+  $('out').innerHTML = `<div class="bar"><p class="muted" id="count"></p>${list.length > 1 ? `<button class="ui-btn ui-btn--ghost ui-btn--icon" id="prev" aria-label="Text before" ${at ? '' : 'disabled'}><i data-ui-icon="chevron-left"></i></button><span class="ui-num ui-small">${at + 1} of ${list.length}</span><button class="ui-btn ui-btn--ghost ui-btn--icon" id="next" aria-label="Next text" ${at < list.length - 1 ? '' : 'disabled'}><i data-ui-icon="chevron-right"></i></button>` : ''}</div>
+  <div class="txt" id="txt" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Your text, you can change it" spellcheck="false">${v.html || (v.title ? `<b>${mark(v.title)}</b>` : '') + mark(v.body)}</div>
+  <div class="foot"><p class="ui-small muted" id="gaps"></p><button class="ui-btn" id="again"><i data-ui-icon="refresh"></i>Another one</button><button class="ui-btn" id="copy"><i data-ui-icon="copy"></i>Copy</button></div>`;
+  const info = () => { const t = $('txt').innerText, g = (t.match(/\[[^\]]+\]/g) || []).length; $('count').textContent = `${words(t)} words`; $('gaps').textContent = g ? `${g} ${g === 1 ? 'gap' : 'gaps'} for you to fill. It does not guess.` : ''; };
+  info(); $('txt').oninput = () => { v.html = $('txt').innerHTML; info(); };
+  $('again').onclick = () => make(); $('copy').onclick = () => { navigator.clipboard?.writeText($('txt').innerText).catch(() => {}); ui.toast('Text copied', { kind: 'good' }); };
+  if ($('prev')) { $('prev').onclick = () => { at--; show(); ($('prev').disabled ? $('next') : $('prev')).focus(); }; $('next').onclick = () => { at++; show(); ($('next').disabled ? $('prev') : $('next')).focus(); }; }
+}
+function blank() { $('out').innerHTML = `<div class="ui-empty mid"><i data-ui-icon="edit"></i><h3>Your text appears here</h3><p>You can change every word of it.</p></div>`; }
+function failed() { busy(false); $('out').innerHTML = `<div class="ui-empty mid"><h3>The text was not written</h3><p>The connection dropped. What you typed is still here.</p><div class="ui-empty__actions"><button class="ui-btn" id="retry">Try again</button></div></div>`; $('retry').onclick = () => make(); }
+function busy(on) { $('go').textContent = on ? 'Stop' : list.length ? 'Write again' : 'Write it'; $('go').classList.toggle('ui-btn--primary', !on); $('go').type = on ? 'button' : 'submit'; }
+function make(hold) {
+  if (!$('about').value.trim().replace(/[.\s]/g, '')) { $('about').setAttribute('aria-invalid', 'true'); $('about').setAttribute('aria-describedby', 'about-e'); $('about-e').hidden = false; $('about-h').hidden = true; $('about').focus(); return; }
+  clearInterval(timer); const v = write(list.length), full = (v.title ? v.title + '\n' : '') + v.body, bits = full.match(/\S+\s*/g); let n = hold ? Math.ceil(bits.length * .45) : 0;
+  busy(true); $('out').innerHTML = `<div class="bar"><p class="muted">Writing</p><span class="ui-spinner" role="img" aria-label="Writing"></span></div><div class="txt" id="txt"></div>`;
+  const draw = () => { const t = bits.slice(0, n).join(''), cut = v.title ? t.indexOf('\n') : -1; $('txt').innerHTML = v.title ? (cut < 0 ? `<b>${mark(t)}</b>` : `<b>${mark(t.slice(0, cut))}</b>${mark(t.slice(cut + 1))}`) : mark(t); };
+  const end = (part) => { clearInterval(timer); timer = 0; if (part) { const t = bits.slice(0, n).join(''); list.push(v.title ? { title: v.title, body: t.slice(v.title.length + 1) } : { title: '', body: t }); } else list.push(v); at = list.length - 1; busy(false); show(); ui.say(part ? 'Stopped. What was written is kept.' : 'The text is ready'); if (innerWidth <= 860) $('out').scrollIntoView({ behavior: 'smooth' }); };
+  $('go').onclick = (e) => { if (timer || hold) { e.preventDefault(); hold = false; end(true); } };
+  draw(); if (innerWidth <= 860 && !hold) $('out').scrollIntoView({ behavior: 'smooth' }); if (hold) return;
+  timer = setInterval(() => { n += 2; if (n >= bits.length) end(); else draw(); }, 45);
+}
+$('f').onsubmit = (e) => { e.preventDefault(); if (!timer) make(); };
+$('about').oninput = () => { if (!$('about-e').hidden) { $('about').removeAttribute('aria-invalid'); $('about').setAttribute('aria-describedby', 'about-h'); $('about-e').hidden = true; $('about-h').hidden = false; } };
+$('kinds').onchange = (e) => { kind = e.target.value; };
+$('tone').addEventListener('ui:change', (e) => { tone = e.detail.value; }); $('len').addEventListener('ui:change', (e) => { len = +e.detail.value; });
+document.addEventListener('ui:state', () => { const s = ui.state;
+  if (s === 'blank') blank(); else if (s === 'writing') make(true); else if (s === 'failed') { failed(); }
+  else if (s === 'with-gaps') { kind = 'mail'; len = 2; press($('len'), 2); document.querySelector('[value=mail]').checked = true; list = [write(0)]; busy(false); show(); }
+  else if (s === 'three-texts') { list = [write(0), write(1), write(2)]; at = 2; busy(false); show(); }
+  else { list = [write(0)]; busy(false); show(); } });
+</script>
+</body>
+</html>

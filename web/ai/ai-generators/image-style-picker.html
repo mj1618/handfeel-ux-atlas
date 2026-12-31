@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make a picture: choose a style</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; } h1, h2, h3 { text-wrap: balance; }
+  .pg { width: min(1200px, 100% - 64px); margin: 0 auto; padding: 32px 0 48px; } .muted { color: var(--text-muted); } h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.012em; } .t16 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  @media (max-width: 860px) { .pg { width: calc(100% - 32px); padding: 20px 0 40px; } h1 { font-size: 22px; line-height: 28px; } }
+  .pic { display: block; width: 100%; height: 100%; }
+  .two { display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: 40px; align-items: start; } form { display: grid; gap: 20px; } form textarea { min-height: 76px; }
+  .styles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; } .styles label { position: relative; display: grid; gap: 4px; font-size: var(--fs-13); line-height: 18px; cursor: pointer; } .styles input, .shapes input { position: absolute; opacity: 0; } .styles i { display: block; aspect-ratio: 4 / 3; border-radius: var(--r-md); overflow: clip; box-shadow: 0 0 0 1px var(--line-press); } .styles label:hover i { box-shadow: 0 0 0 2px var(--line-field); } .styles :checked + i { box-shadow: 0 0 0 2px var(--surface), 0 0 0 5px var(--accent); } .styles :focus-visible + i { outline: 3px solid var(--accent); outline-offset: 6px; } .styles :checked ~ span { font-weight: var(--fw-strong); }
+  .shapes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; } .shapes label { position: relative; display: grid; justify-items: center; align-content: end; gap: 6px; height: 72px; padding: 8px 4px; border: 1px solid var(--line-press); border-radius: var(--r-md); cursor: pointer; font-size: var(--fs-13); } .shapes i { display: block; border: 2px solid currentColor; border-radius: 2px; } .shapes label:has(:checked) { background: var(--wash-accent); border-color: var(--accent); font-weight: var(--fw-strong); } .shapes label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .ends { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: end; } .res { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .res.n1 { grid-template-columns: minmax(0, 640px); } .res.sh-story, .res.sh-tall { grid-template-columns: repeat(auto-fit, minmax(150px, 300px)); } .res.sh-wide { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .res.sh-wide.n1 { grid-template-columns: minmax(0, 1fr); } .shot { appearance: none; border: 0; padding: 0; background: var(--surface-2); border-radius: var(--r-lg); overflow: clip; cursor: pointer; display: block; width: 100%; } .shot:hover { box-shadow: 0 0 0 3px var(--accent); } .shot:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; } .shot .ui-skel { height: 100%; border-radius: 0; display: block; }
+  .cap { display: flex; gap: 8px; align-items: center; margin-bottom: 12px; min-height: 32px; } .cap p { margin-right: auto; } #big { max-width: 760px; width: calc(100vw - 32px); } #big-p svg { height: auto; margin: 0 auto; border-radius: var(--r-md); } .bad { background: var(--surface-2); border-radius: var(--r-lg); display: grid; place-content: center; justify-items: center; gap: 10px; text-align: center; padding: 16px; }
+  @media (max-width: 960px) { .two { grid-template-columns: minmax(0, 1fr); gap: 28px; } } @media (max-width: 640px) { .styles { gap: 12px 10px; } .res { gap: 8px; } .ends { grid-template-columns: minmax(0, 1fr); } #n { justify-self: start; } }
+</style>
+</head>
+<body>
+<main class="pg"><div class="two">
+  <form id="f" novalidate><h1>Make a picture</h1>
+    <div class="ui-field"><label class="ui-label" for="w">What should it show?</label><textarea class="ui-textarea" id="w">A green desk lamp on an oak desk, with a coffee cup</textarea><p class="ui-error" id="we" hidden><i data-ui-icon="alert sm"></i><span>Say what the picture should show</span></p></div>
+    <div class="ui-field"><span class="ui-label" id="sl">Style</span><div class="styles" role="radiogroup" aria-labelledby="sl" id="styles"></div></div>
+    <div class="ui-field"><span class="ui-label" id="hl">Shape</span><div class="shapes" role="radiogroup" aria-labelledby="hl" id="shapes"></div></div>
+    <div class="ends"><div class="ui-field"><span class="ui-label" id="nl">How many</span><span class="ui-segment" role="group" aria-labelledby="nl" id="n"><button type="button" data-value="1">1</button><button type="button" data-value="2">2</button><button type="button" data-value="4">4</button></span></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="go"></button></div>
+  </form>
+  <section id="out" aria-label="Pictures"></section>
+</div></main>
+<dialog class="ui-dialog ui-dialog--lg" id="big" aria-label="Picture"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="big-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="big-p"></div><div class="ui-dialog__foot"><button class="ui-btn is-start" data-ui-popover="keep">Save this look</button><button class="ui-btn" id="more">Make more like this</button><button class="ui-btn ui-btn--primary" id="dl"><i data-ui-icon="download"></i>Download</button></div>
+<div class="ui-popover" id="keep" popover><form class="ui-stack" id="kf" novalidate><div class="ui-field"><label class="ui-label" for="kn">Name of the look</label><input class="ui-input" id="kn" value="Shop window" maxlength="24"><p class="ui-help">Same style and colours, for any picture.</p></div><button class="ui-btn ui-btn--primary">Save look</button></form></div></dialog>
+<script>
+/* the pictures: one desk, drawn new for every style, shape and try */
+let _n = 0;
+const mix = (hex, to, k) => '#' + [1, 3, 5].map((i) => Math.round(parseInt(hex.slice(i, i + 2), 16) * (1 - k) + parseInt(to.slice(i, i + 2), 16) * k).toString(16).padStart(2, '0')).join('');
+const PALS = [
+  { wall: '#e9dfd0', desk: '#b98a5e', shade: '#2f5d62', arm: '#3b4248', base: '#c79a6b', mug: '#d9714e', leaf: '#5b8a63', pot: '#efe7da', book: '#3f5f8a', book2: '#e0b04f' },
+  { wall: '#c9d8d6', desk: '#a9754c', shade: '#e2a63b', arm: '#40464b', base: '#b98457', mug: '#f4efe6', leaf: '#4c7b5b', pot: '#b8624a', book: '#8a4b4b', book2: '#2f5d62' },
+  { wall: '#d9c3b4', desk: '#7c5a45', shade: '#f3ece0', arm: '#33383c', base: '#c79a6b', mug: '#4f7c86', leaf: '#6a8f5a', pot: '#e9dfd0', book: '#d9a441', book2: '#7a3f3a' },
+  { wall: '#b9c6d6', desk: '#c79a6b', shade: '#b8513f', arm: '#3b4248', base: '#a9754c', mug: '#2f4d6b', leaf: '#54856a', pot: '#f4efe6', book: '#efe7da', book2: '#c4683f' }];
+function scene(style, W, H, seed = 0, words = '', name = '', pal = seed) {
+  const id = `s${++_n}`, night = /night|evening|dark|dusk/i.test(words), win = /window|morning|sun/i.test(words) || seed % 4 === 2, main = /mug|coffee|cup/i.test(words) && !/lamp/i.test(words) ? 'mug' : /plant|flower/i.test(words) && !/lamp/i.test(words) ? 'plant' : 'lamp';
+  let p = { ...PALS[pal % 4] }; if (night) p = { ...p, wall: mix(p.wall, '#1d2a3a', .78), desk: mix(p.desk, '#1d1a1c', .35) };
+  if (style === 'poster') p = { wall: seed % 2 ? '#2f6f73' : '#e8a13c', desk: '#8c2f26', shade: seed % 2 ? '#e8a13c' : '#2a4f56', arm: '#241d1c', base: '#241d1c', mug: '#f4e7cb', leaf: '#24443f', pot: '#f4e7cb', book: '#f4e7cb', book2: '#2a4f56' };
+  if (/green/i.test(words)) p.shade = style === 'poster' ? '#93c08a' : '#3f7a5c';
+  const u = Math.min(W, H) / 100, d0 = H * .76, flip = seed % 2 ? -1 : 1, cx = W * (seed % 3 === 1 ? .56 : .46), items = [];
+  const at = (x, y, s) => (pts) => pts.replace(/(-?[\d.]+),(-?[\d.]+)/g, (m, a, b) => `${(x + a * s * u * flip).toFixed(1)},${(y + b * s * u).toFixed(1)}`);
+  const add = (d, c, more = {}) => items.push({ d, c, ...more });
+  if (win) { const w = at(W * (flip > 0 ? .76 : .24), H * .1, 1); add(w('M-16,0L16,0L16,40L-16,40Z'), mix(p.wall, '#ffffff', .6)); add(w('M-14,2L-1,2L-1,38L-14,38Z'), night ? '#23344c' : '#bcdcea'); add(w('M1,2L14,2L14,38L1,38Z'), night ? '#23344c' : '#bcdcea'); }
+  if (style === 'poster') add(`M${W * .5 - 36 * u},${H * .4}a${36 * u} ${36 * u} 0 1 0 ${72 * u} 0a${36 * u} ${36 * u} 0 1 0 ${-72 * u} 0Z`, seed % 2 ? '#3f8a8b' : '#f2c46a');
+  add(`M0,${d0}H${W}V${H}H0Z`, p.desk, { desk: 1 });
+  const mug = (x, s) => { const a = at(x, d0 + 4 * u, s); add(a('M7,-11C13,-12 13,-3 6.5,-3L6.8,-5C9.8,-5.4 9.8,-9 7,-9Z'), p.mug); add(a('M-7,-14L7,-14L6,0L-6,0Z'), p.mug, { solid: 1 }); };
+  const plant = (x, s) => { const a = at(x, d0 + 3 * u, s); [[-14, -30], [-5, -38], [6, -36], [15, -27], [-18, -18], [18, -17]].forEach(([q, r]) => add(a(`M0,-10C${q * .2 - 4},${r * .6} ${q * .8 - 3},${r * .8} ${q},${r}C${q * .9 + 4},${r * .6} ${q * .4 + 4},${r * .5} 0,-10Z`), p.leaf)); add(a('M-8,-13L8,-13L6,0L-6,0Z'), p.pot, { solid: 1 }); };
+  const books = (x, s) => { const a = at(x, d0 + 5 * u, s); add(a('M-14,-5L14,-5L14,0L-14,0Z'), p.book, { solid: 1 }); add(a('M-12,-9L11,-9L11,-5L-12,-5Z'), p.book2); };
+  const lamp = (x, s) => { const a = at(x, d0 + 3 * u, s); if (!/unlit|\boff\b/.test(words)) add(a('M10,-51L31,-46L47,0L-9,0Z'), '#ffe2a0', { glow: 1 });
+    add(a('M-12,-3L6,-3L8,0L-14,0Z'), p.base, { solid: 1 }); add(a('M-4.2,-3L-13.2,-34L-11.2,-35L-2,-3Z'), p.arm); add(a('M-13.4,-34L16,-57L17.4,-55L-11.4,-32.6Z'), p.arm); add(a('M-14.6,-34C-14.6,-37 -10,-37 -10,-34C-10,-31 -14.6,-31 -14.6,-34Z'), p.arm);
+    add(a('M13,-52C14,-47 26,-43.6 29.5,-47C28.5,-51 16,-55 13,-52Z'), '#fff1c9'); add(a('M12,-59L18,-63L24,-61C31,-58 34,-52 32,-45C26,-49 18,-51 10,-50C9,-54 10,-57 12,-59Z'), p.shade, { solid: 1 }); };
+  const far = flip > 0 ? 1 : -1;
+  if (main === 'lamp') { if (seed % 4 !== 1) books(cx + far * W * .26, 1.05); else plant(cx - far * W * .27, .85); lamp(cx - far * 4 * u, 1.12); if (seed % 4 !== 3) mug(cx + far * W * .14 + far * 6 * u, .8); if (seed % 4 === 3 && W > H) plant(cx - far * W * .3, .8); }
+  else if (main === 'mug') { books(cx - far * W * .24, 1.1); mug(cx, 2.8); } else { plant(cx, 1.75); mug(cx + far * W * .28, .9); }
+  let defs = '', body = '', over = '', wall = p.wall, wrap = '';
+  const path = (d, f, more = '') => `<path d="${d}" fill="${f}" ${more}/>`, r = (f, more = '') => `<rect width="${W}" height="${H}" fill="${f}" ${more}/>`, sw = (.9 * u).toFixed(2);
+  if (style === 'photo' || style === 'mono') {
+    const cols = [...new Set(items.map((i) => i.c))];
+    defs = cols.map((c, i) => `<linearGradient id="${id}c${i}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${mix(c, '#ffffff', .3)}"/><stop offset=".45" stop-color="${c}"/><stop offset="1" stop-color="${mix(c, '#14100c', .42)}"/></linearGradient>`).join('') + `<radialGradient id="${id}w" cx=".55" cy=".35" r=".85"><stop stop-color="${mix(wall, '#fff4d8', .55)}"/><stop offset=".5" stop-color="${wall}"/><stop offset="1" stop-color="${mix(wall, '#1c1a1a', .45)}"/></radialGradient><filter id="${id}b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="${2.6 * u}"/></filter><filter id="${id}s" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="${.12 * u}"/></filter>`;
+    body = r(`url(#${id}w)`) + `<g filter="url(#${id}s)">` + items.map((i) => (i.solid ? path(i.d, '#120d0a', `opacity=".5" filter="url(#${id}b)" transform="translate(${1.5 * u} ${2 * u})"`) : '') + (i.glow ? path(i.d, i.c, `opacity=".55" filter="url(#${id}b)"`) : path(i.d, `url(#${id}c${cols.indexOf(i.c)})`))).join('') + '</g>';
+    if (style === 'mono') wrap = 'style="filter:grayscale(1) contrast(1.15)"';
+  } else if (style === 'line') body = r('#fbf9f4') + items.filter((i) => !i.glow).map((i) => path(i.d, i.desk ? 'none' : '#fbf9f4', `stroke="#23282c" stroke-width="${sw}" stroke-linejoin="round"`)).join('') + `<path d="M${W * .06},${d0 + 9 * u}h${W * .2}M${W * .6},${d0 + 13 * u}h${W * .28}" stroke="#23282c" stroke-width="${sw}" stroke-linecap="round"/>`;
+  else if (style === 'watercolour') { defs = `<filter id="${id}f" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="${(.045 / u * 2).toFixed(4)}" numOctaves="3" seed="${seed + 2}" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="${3.4 * u}" result="d"/><feColorMatrix in="n" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  .9 .9 0 0 -.74" result="w"/><feComposite in="w" in2="d" operator="in" result="k"/><feMerge><feMergeNode in="d"/><feMergeNode in="k"/></feMerge></filter>`; body = r('#fbf7ee') + `<g filter="url(#${id}f)">` + path(`M${W * .05},${H * .06}H${W * .95}V${H * .93}H${W * .05}Z`, mix(wall, '#ffffff', .25), 'opacity=".8"') + items.map((i) => path(i.desk ? `M${W * .04},${d0}H${W * .96}V${H * .94}H${W * .04}Z` : i.d, i.c, `opacity="${i.glow ? .6 : .82}"`)).join('') + '</g>'; }
+  else if (style === 'paper') { defs = `<filter id="${id}p" x="-20%" y="-20%" width="150%" height="150%"><feDropShadow dx="${.7 * u}" dy="${1.1 * u}" stdDeviation="${.8 * u}" flood-color="#2a1c12" flood-opacity=".42"/></filter>`; body = r(mix(wall, '#ffffff', .15)) + path(`M0,0H${W}V${H * .34}Q${W * .6},${H * .5} 0,${H * .3}Z`, mix(wall, '#ffffff', .5), `filter="url(#${id}p)"`) + items.map((i) => path(i.d, i.c, `filter="url(#${id}p)" ${i.glow ? 'opacity=".85"' : ''}`)).join(''); }
+  else if (style === 'clay') { defs = `<filter id="${id}k" x="-15%" y="-15%" width="130%" height="130%"><feMorphology in="SourceAlpha" operator="dilate" radius="${.55 * u}" result="m"/><feGaussianBlur in="m" stdDeviation="${1.3 * u}" result="b"/><feDiffuseLighting in="b" surfaceScale="${2.6 * u}" diffuseConstant="1.08" lighting-color="#ffffff" result="l"><feDistantLight azimuth="235" elevation="52"/></feDiffuseLighting><feMorphology in="SourceGraphic" operator="dilate" radius="${.55 * u}" result="g"/><feComposite in="l" in2="g" operator="arithmetic" k1="1.12" k2="0" k3=".1" k4="0" result="c"/><feComposite in="c" in2="g" operator="in" result="o"/><feDropShadow in="o" dx="${.6 * u}" dy="${1.6 * u}" stdDeviation="${1.6 * u}" flood-color="#3a2416" flood-opacity=".35"/></filter>`; body = r(mix(wall, '#ffffff', .35)) + items.map((i) => (i.glow ? path(i.d, i.c, 'opacity=".45"') : i.desk ? path(i.d, mix(i.c, '#ffffff', .35)) : path(i.d, mix(i.c, '#ffffff', .12), `filter="url(#${id}k)"`))).join(''); }
+  else body = r(wall) + items.map((i) => path(i.d, i.c, i.glow ? `opacity="${style === 'poster' ? .85 : .7}"` : '')).join('');
+  return `<svg class="pic" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" ${name ? `role="img" aria-label="${ui.escape(name)}"` : 'aria-hidden="true"'} ${wrap}><defs>${defs}</defs>${body}</svg>`;
+}
+const STYLES = [['photo', 'Photo'], ['mono', 'Black and white'], ['flat', 'Flat drawing'], ['line', 'Line drawing'], ['watercolour', 'Watercolour'], ['paper', 'Paper cut-out'], ['clay', 'Clay 3D'], ['poster', 'Retro poster']];
+const SHAPES = { square: ['Square', '1:1', 400, 400, 'Shop and posts'], tall: ['Tall', '4:5', 400, 500, 'Feed'], story: ['Story', '9:16', 360, 640, 'Phone, full screen'], wide: ['Wide', '16:9', 640, 360, 'Banner and slides'] };
+const $ = (i) => document.getElementById(i), own = [['own0', 'Fernhill look', 'photo', 1]]; let style = 'photo', shape = 'square', n = 4, made = null, seed = 0, timer = 0, open = 0;
+const all = () => [...own.map((o) => ({ id: o[0], name: o[1], base: o[2], pal: o[3] })), ...STYLES.map(([id, name]) => ({ id, name, base: id }))], st = (id) => all().find((s) => s.id === id);
+const styles = () => { $('styles').innerHTML = all().map((s) => `<label><input type="radio" name="style" value="${s.id}" ${s.id === style ? 'checked' : ''}><i>${scene(s.base, 240, 180, 0, 'mug and lamp, green', '', s.pal ?? 0)}</i><span>${ui.escape(s.name)}</span></label>`).join(''); }; styles();
+$('shapes').innerHTML = Object.entries(SHAPES).map(([k, s]) => { const m = 30 / Math.max(s[2], s[3]); return `<label><input type="radio" name="shape" value="${k}" ${k === shape ? 'checked' : ''}><i style="width:${s[2] * m}px;height:${s[3] * m}px"></i><span>${s[0]} <span class="muted">${s[1]}</span></span></label>`; }).join('');
+const press = () => { $('n').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.value === n))); $('go').textContent = n === 1 ? 'Make 1 picture' : `Make ${n} pictures`; }; press();
+const pic = (i, name) => { const s = SHAPES[made.shape], k = made.look; return scene(k.base, s[2], s[3], made.seed + i, made.words, name, k.pal ?? made.seed + i); };
+function show(done, fail) {
+  const s = SHAPES[made.shape], c = `res n${made.n} sh-${made.shape}`, r = `style="aspect-ratio:${s[2]}/${s[3]}"`;
+  $('out').innerHTML = `<div class="cap"><p class="muted">${done < made.n ? `${done} of ${made.n} ready` : `${ui.escape(made.look.name)}, ${s[0].toLowerCase()}`}</p>${done < made.n ? '<button class="ui-btn" id="stop">Stop</button>' : ''}</div><div class="${c}">${Array.from({ length: made.n }, (_, i) => (i === fail ? `<div class="bad" ${r}><p>This one did not work</p><button class="ui-btn" id="retry">Try again</button></div>` : i < done ? `<button class="shot" ${r} data-i="${i}" aria-label="Open picture ${i + 1}">${pic(i)}</button>` : `<div class="shot" ${r}><span class="ui-skel"></span></div>`)).join('')}</div>`;
+  if ($('stop')) $('stop').onclick = () => { clearInterval(timer); $('go').removeAttribute('aria-busy'); if (!done) return blank(); made.n = done; show(done); }; if ($('retry')) $('retry').onclick = () => { show(made.n); $('out').querySelector(`[data-i="${fail}"]`).focus(); };
+}
+function blank() { made = null; $('out').innerHTML = '<div class="cap"></div><div class="ui-empty"><i data-ui-icon="image"></i><h3>Your pictures appear here</h3><p>Choose a style first. The words say what, the style says how.</p></div>'; }
+function make(hold) { const w = $('w').value.trim(); if (!w) { $('we').hidden = false; $('w').setAttribute('aria-invalid', 'true'); $('w').setAttribute('aria-describedby', 'we'); return $('w').focus(); } clearInterval(timer); made = { words: w, look: st(style), shape, n, seed }; seed += n; let k = hold || 0; show(k); $('go').setAttribute('aria-busy', 'true'); if (hold) return; if (innerWidth <= 960) $('out').scrollIntoView({ behavior: 'smooth' }); timer = setInterval(() => { k++; show(k); if (k >= made.n) { clearInterval(timer); $('go').removeAttribute('aria-busy'); ui.say('The pictures are ready'); } }, 480); }
+$('f').onsubmit = (e) => { e.preventDefault(); if ($('go').getAttribute('aria-busy') !== 'true') make(); }; $('styles').onchange = (e) => { style = e.target.value; }; $('shapes').onchange = (e) => { shape = e.target.value; }; $('n').addEventListener('ui:change', (e) => { n = +e.detail.value; press(); });
+$('w').oninput = () => { $('we').hidden = true; $('w').removeAttribute('aria-invalid'); };
+function big(i) { open = i; $('big-t').textContent = `Picture ${i + 1} of ${made.n}`; $('big-p').innerHTML = pic(i, `${made.words}, as ${made.look.name.toLowerCase()}`); { const q = SHAPES[made.shape]; $('big-p').firstElementChild.style.maxWidth = `calc(min(58vh, 560px) * ${(q[2] / q[3]).toFixed(3)})`; } ui.open('big'); }
+$('out').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) big(+b.dataset.i); });
+$('more').onclick = () => { ui.close('big'); own.find((o) => o[0] === 'like') || 0; const k = made.look, pal = k.pal ?? made.seed + open; made = { ...made, look: { ...k, pal }, n: 4, seed: made.seed + 5 }; let j = 0; show(0); timer = setInterval(() => { show(++j); if (j >= 4) clearInterval(timer); }, 400); };
+$('dl').onclick = () => { ui.close('big'); ui.toast('Picture saved', { kind: 'good' }); };
+$('kf').onsubmit = (e) => { e.preventDefault(); const v = $('kn').value.trim(); if (!v) return $('kn').focus(); const id = `own${own.length}`; own.unshift([id, v, made.look.base, made.look.pal ?? made.seed + open]); style = id; styles(); ui.hide($('keep')); ui.close('big'); ui.toast(`“${v}” is now the first style`, { kind: 'good' }); };
+document.addEventListener('ui:state', () => { const s = ui.state; if (s === 'nothing-made') return blank(); if (s === 'making') return make(2); if (s === 'wide-watercolour') { style = 'watercolour'; shape = 'wide'; document.querySelector('[value=watercolour]').checked = document.querySelector('[value=wide]').checked = true; } made = { words: $('w').value, look: st(style), shape, n, seed: 0 }; seed = 4; show(4, s === 'one-failed' ? 2 : -1); if (s === 'picture-open') setTimeout(() => big(0), 60); });
+</script>
+</body>
+</html>

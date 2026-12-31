@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workout log with a table per exercise</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-16); }
+  h1 { margin: 0; font-size: 28px; font-weight: 600; line-height: 1.2; letter-spacing: -.015em; } h2 { margin: 0; font-size: 18px; font-weight: 600; line-height: 1.3; } p { margin: 0; }
+  @media (max-width: 860px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-12); } h1 { font-size: 24px; } }
+  .wrap { max-width: 720px; padding-bottom: 130px; } .top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); } .top p { margin-top: 4px; color: var(--text-muted); font-size: 15px; font-variant-numeric: tabular-nums; }
+  .ex { margin-top: var(--sp-8); } .ex header { display: flex; align-items: center; justify-content: space-between; gap: 8px; } .ex h2 { font-size: 19px; } .ex.end h2 { color: var(--text-muted); }
+  .g { display: grid; grid-template-columns: 48px minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr) 56px; gap: 8px; align-items: center; } .gh { padding: 8px 0 4px; color: var(--text-muted); font-size: 13px; text-align: center; } .gh span:nth-child(2) { text-align: left; }
+  .s { position: relative; padding: 5px 0; background: var(--surface); border-radius: var(--r-md); touch-action: pan-y; } .s.ok { background: color-mix(in oklab, var(--good) 11%, var(--surface)); }
+  .s .no { font-weight: 600; font-variant-numeric: tabular-nums; } .s .was { overflow: hidden; color: var(--text-muted); font-size: 15px; font-variant-numeric: tabular-nums; } .s .ui-input { height: 44px; padding: 0 4px; text-align: center; font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; } .s.ok .ui-input { border-color: transparent; background: none; }
+  .tick { display: grid; place-items: center; justify-self: center; width: 44px; height: 44px; padding: 0; border: 1.5px solid var(--line-field); border-radius: var(--r-md); background: var(--surface); color: transparent; cursor: pointer; } .tick:hover { background: var(--wash-2); color: var(--text-muted); } .tick[aria-pressed="true"] { border-color: transparent; background: var(--good); color: var(--surface); }
+  .lane { position: relative; overflow: hidden; border-radius: var(--r-md); } .lane::before { content: "Remove"; position: absolute; inset: 0; display: grid; align-items: center; justify-items: end; padding-right: 16px; background: var(--bad); color: var(--surface); font-weight: 600; visibility: hidden; } .lane.sw::before { visibility: visible; } .best { color: var(--text); font-weight: 600; }
+  .addr { margin-top: 6px; } .rest { position: fixed; inset: auto 0 0; display: flex; justify-content: center; border-top: 1px solid var(--line); background: var(--surface-float); box-shadow: var(--shadow); } .rest > div { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto auto; gap: 8px 12px; align-items: center; width: 100%; max-width: 720px; padding: 12px var(--sp-8); } .rest b { font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums; } .rest progress { grid-column: 1 / -1; } .rest span { color: var(--text-muted); font-size: 15px; }
+  .sum { margin: var(--sp-6) 0; } .sum .ui-dl { font-size: 16px; }
+  @media (max-width: 640px) { .g { grid-template-columns: 40px minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, .9fr) 48px; gap: 6px; } .rest > div { padding: 10px var(--sp-4); } .rest span { display: none; } .rest > div { grid-template-columns: minmax(0, 1fr) auto auto auto; } }
+</style>
+</head>
+<body>
+<main class="wrap" id="app"></main>
+<div class="rest" id="rest" hidden data-ui-foot><div><b id="rt" role="timer"></b><span id="rn"></span><button class="ui-btn" type="button" data-r="-15" aria-label="15 seconds less">−15</button><button class="ui-btn" type="button" data-r="15" aria-label="15 seconds more">+15</button><button class="ui-btn" type="button" data-r="0">Skip</button><progress class="ui-progress" id="rp" max="90" value="90" aria-label="Rest left"></progress></div></div>
+<div class="ui-menu ui-menu--sheet" id="exm" popover><button class="ui-menu__item" data-do="later"><i data-ui-icon="clock"></i><span>Machine is busy, do it later</span></button><button class="ui-menu__item" data-do="swap"><i data-ui-icon="refresh"></i><span>Swap for dumbbells</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-do="del"><i data-ui-icon="trash"></i><span>Remove exercise</span></button></div>
+<div class="ui-menu" id="sm" popover><button class="ui-menu__item" data-t="w"><span>Warm-up set</span></button><button class="ui-menu__item" data-t=""><span>Normal set</span></button><button class="ui-menu__item" data-t="d"><span>Drop set</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-t="x"><span>Remove set</span></button></div>
+<script>
+const $ = id => document.getElementById(id); let W, started, over, curE, curS, end = 0, len = 90, timer;
+const S = (kg, r, ok, t = '') => ({ kg, r, was: `${kg} × ${r}`, max: kg, ok, t });
+function seed() { started = ui.state !== 'start'; over = ui.state === 'finished'; const a = started, z = over; W = [
+  { n: 'Back squat', s: [S(40, 8, a, 'w'), S(60, 8, a), S(60, 8, z), S(60, 6, z)] }, { n: 'Bench press', s: [S(42.5, 10, z), S(42.5, 9, z), S(42.5, 8, z)] }, { n: 'Seated row', s: [S(45, 12, z), S(45, 12, z), S(45, 10, z)] }]; if (z) W[0].s[3].kg = 62.5; stop(); draw(); }
+const all = () => W.flatMap(e => e.s), mins = () => 18 + Math.floor(performance.now() / 60000);
+function draw() {
+  const done = all().filter(s => s.ok);
+  if (over) { const vol = done.reduce((a, s) => a + s.kg * s.r, 0), best = W.filter(e => e.s.some(s => s.ok && s.kg > s.max)); $('app').innerHTML = `<h1>Workout saved</h1><div class="sum"><dl class="ui-dl ui-dl--rows"><div><dt>Time</dt><dd>${mins() + 29} min</dd></div><div><dt>Sets</dt><dd>${done.length}</dd></div><div><dt>Lifted in all</dt><dd class="ui-num">${Math.round(vol).toLocaleString('en-AU')} kg</dd></div>${best.map(e => `<div><dt>New best</dt><dd>${ui.escape(e.n)}, ${Math.max(...e.s.map(s => s.kg))} kg</dd></div>`).join('')}</dl></div><button class="ui-btn" type="button" id="again">Back to the workout</button>`; $('again').onclick = () => { over = false; draw(); }; return; }
+  $('app').innerHTML = `<header class="top"><div><h1>Full body A</h1><p>${started ? `${mins()} min, ${done.length} of ${all().length} sets` : 'Last done Thursday 24 December'}</p></div><button class="ui-btn" type="button" id="fin">Finish</button></header>` + W.map((e, i) => `<section class="ex ${e.s.every(s => s.ok) ? 'end' : ''}"><header><h2>${ui.escape(e.n)}</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-menu="exm" data-ui-align="end" data-e="${i}" aria-label="More for ${ui.escape(e.n)}"><i data-ui-icon="more"></i></button></header><div class="g gh" aria-hidden="true"><span>Set</span><span>Last time</span><span>kg</span><span>Reps</span><span>Done</span></div>${e.s.map((s, j) => { const no = s.t === 'w' ? 'W' : s.t === 'd' ? 'D' : e.s.slice(0, j + 1).filter(x => !x.t).length, nm = `${ui.escape(e.n)} set ${j + 1}`; return `<div class="lane"><div class="g s ${s.ok ? 'ok' : ''}" data-e="${i}" data-s="${j}"><button class="ui-btn ui-btn--ghost no" type="button" data-ui-menu="sm" data-no aria-label="${nm}, kind of set">${no}</button><span class="was">${s.ok && s.kg > s.max ? '<span class="best">New best</span>' : s.was || 'New'}</span><input class="ui-input ui-input--num" inputmode="decimal" data-f="kg" value="${s.kg}" aria-label="${nm}, kilograms"><input class="ui-input ui-input--num" inputmode="numeric" data-f="r" value="${s.r}" aria-label="${nm}, repeats"><button class="tick" type="button" aria-pressed="${s.ok}" aria-label="${nm} done">${ui.icon('check')}</button></div></div>`; }).join('')}<button class="ui-btn ui-btn--ghost addr" type="button" data-add="${i}"><i data-ui-icon="plus sm"></i>Add set</button></section>`).join('');
+  $('fin').onclick = () => { if (!all().some(s => s.ok)) return ui.toast('Tick at least one set first'); const left = all().filter(s => !s.ok).length; stop(); over = true; draw(); ui.toast(left ? `Saved. ${left} sets were not ticked and are left out.` : 'Workout saved'); };
+}
+const start = (sec, next) => { len = sec; end = performance.now() + sec * 1000; $('rn').textContent = next ? `Next: ${next}` : 'Rest'; $('rest').hidden = false; clearInterval(timer); timer = setInterval(tick, 250); tick(); };
+const stop = () => { clearInterval(timer); $('rest').hidden = true; };
+function tick() { const l = Math.max(0, Math.ceil((end - performance.now()) / 1000)); $('rt').textContent = `${l / 60 | 0}:${String(l % 60).padStart(2, '0')}`; $('rp').max = len; $('rp').value = l; if (!l) { stop(); ui.toast('Rest is over'); } }
+const remove = (e, s) => { const x = W[e].s.splice(s, 1)[0]; draw(); ui.toast('Set removed', { action: 'Undo', onAction() { W[e].s.splice(s, 0, x); draw(); } }); };
+$('app').addEventListener('click', ev => {
+  const row = ev.target.closest('.s'), t = ev.target.closest('.tick'), a = ev.target.closest('[data-add]'), m = ev.target.closest('[data-ui-menu]'); if (m) { curE = +(row || m).dataset.e; curS = row ? +row.dataset.s : null; }
+  if (a) { const e = W[a.dataset.add], l = e.s[e.s.length - 1] || { kg: 20, r: 10 }; e.s.push({ kg: l.kg, r: l.r, was: '', max: 1e9, ok: false, t: '' }); draw(); document.querySelector(`[data-add="${a.dataset.add}"]`).focus(); }
+  if (t) { const e = +row.dataset.e, j = +row.dataset.s, s = W[e].s[j]; if (!s.ok && !(s.r > 0)) { const f = row.querySelector('[data-f="r"]'); f.setAttribute('aria-invalid', true); f.focus(); return ui.say('Write how many repeats'); } s.ok = !s.ok; started = true; draw(); document.querySelector(`.s[data-e="${e}"][data-s="${j}"] .tick`).focus(); if (s.ok) { const n = W.flatMap(x => x.s.map(y => [x, y])).find(q => !q[1].ok); n ? start(90, `${n[0].n}, ${n[1].kg} kg × ${n[1].r}`) : stop(); } else stop(); } });
+$('app').addEventListener('input', ev => { const f = ev.target.dataset.f; if (!f) return; const r = ev.target.closest('.s'); W[r.dataset.e].s[r.dataset.s][f] = parseFloat(ev.target.value.replace(',', '.')) || 0; ev.target.removeAttribute('aria-invalid'); });
+$('app').addEventListener('keydown', ev => { if (ev.key !== 'Enter' || !ev.target.dataset.f) return; ev.preventDefault(); ev.target.closest('.s').querySelector('.tick').click(); });
+let sw; $('app').addEventListener('pointerdown', e => { const r = e.target.closest('.s'); if (r && e.pointerType === 'touch') sw = { r, x: e.clientX, d: 0 }; });
+$('app').addEventListener('pointermove', e => { if (!sw) return; sw.d = Math.min(0, e.clientX - sw.x); if (sw.d < -10) { sw.r.parentNode.classList.add('sw'); sw.r.style.transform = `translateX(${sw.d}px)`; } });
+for (const n of ['pointerup', 'pointercancel']) document.addEventListener(n, () => { if (!sw) return; const { r, d } = sw; sw = null; if (n === 'pointerup' && d < -110) return remove(+r.dataset.e, +r.dataset.s); r.style.transform = ''; r.parentNode.classList.remove('sw'); });
+$('sm').onclick = e => { const b = e.target.closest('[data-t]'); if (!b) return; ui.hide($('sm')); if (b.dataset.t === 'x') return remove(curE, curS); W[curE].s[curS].t = b.dataset.t; draw(); };
+$('exm').onclick = e => { const b = e.target.closest('[data-do]'); if (!b) return; ui.hide($('exm')); const i = curE, x = W[i], d = b.dataset.do;
+  if (d === 'later') { if (i === W.length - 1) return ui.toast('It is already the last one'); W.splice(i, 1); W.push(x); draw(); ui.toast(`${x.n} moved to the end. Next: ${W[i].n}`, { action: 'Undo', onAction() { W.pop(); W.splice(i, 0, x); draw(); } }); }
+  if (d === 'del') { W.splice(i, 1); draw(); ui.toast(`${x.n} removed`, { action: 'Undo', onAction() { W.splice(i, 0, x); draw(); } }); } if (d === 'swap') { const n = x.n; x.n = `Dumbbell ${n.toLowerCase().replace('back ', '').replace('seated ', '')}`; draw(); ui.toast(`Swapped for ${x.n.toLowerCase()}`, { action: 'Undo', onAction() { x.n = n; draw(); } }); } };
+document.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { const r = +b.dataset.r; if (!r) return stop(); end += r * 1000; len = Math.max(len, (end - performance.now()) / 1000); tick(); });
+document.addEventListener('ui:state', seed); seed();
+</script>
+</body>
+</html>

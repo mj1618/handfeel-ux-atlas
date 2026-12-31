@@ -78,3 +78,4 @@ The sentence stays on one line with the slider below. Deposit and years side by 
 
 - [Insurance quotes and loan applications](https://mj1618.github.io/handfeel-ux-atlas/index/types/insurance-and-loans.md): Say what matters, see the price and know what happens next.
 - [Car cards with filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/vehicle-listings/car-cards-with-filters.md): Cars as a grid of pictures and prices. Tick filters at the side and the grid narrows at once.
+- Alternative to [Car dealer website with stock search first](https://mj1618.github.io/handfeel-ux-atlas/index/types/garage-and-car-dealer-websites/car-dealer-stock-search.md) in Garage and car dealer websites: Say what kind of car and how much, by price or by month. The cars stand right below.

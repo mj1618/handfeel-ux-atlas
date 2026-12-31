@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Path explorer tree</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-4) var(--sp-8); }
+  .top > div:first-child { flex: 1 1 340px; min-width: 0; }
+  .top h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; text-wrap: balance; }
+  .top p { margin: var(--sp-1) 0 0; color: var(--text-muted); }
+  .ctl { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+  .ctl label { display: inline-flex; align-items: center; gap: var(--sp-2); color: var(--text-muted); white-space: nowrap; }
+  .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  @media (max-width: 640px) { .top h1 { font-size: 22px; line-height: 28px; } .ctl { width: 100%; } }
+
+  .tree { display: grid; }
+  .r, .h { display: grid; grid-template-columns: minmax(0, 1fr) minmax(120px, 300px) 90px 110px 110px; gap: 0 var(--sp-4); align-items: center; }
+  .h { padding: 0 var(--sp-3) var(--sp-2); font-size: var(--fs-13); color: var(--text-muted); border-bottom: 1px solid var(--line); } .h span:nth-child(n+3), .r .num { text-align: right; }
+  .r { min-height: 40px; padding: 0 var(--sp-3); border-bottom: 1px solid var(--line); cursor: pointer; border-radius: 0; outline-offset: -2px; }
+  .r:hover { background: var(--wash-1); } .r.is-end { cursor: default; color: var(--text-muted); } .r.is-end:hover { background: none; }
+  .n { display: flex; align-items: center; gap: var(--sp-2); min-width: 0; padding-left: calc((var(--l) - 1) * 24px); } .n .ui-icon { flex: none; color: var(--text-muted); transition: transform var(--dur-1); } [aria-expanded=true] > .n .ui-icon { transform: rotate(90deg); } .n i, .n s { flex: none; width: 16px; }
+  .r[aria-expanded=true] .n > span { font-weight: var(--fw-strong); }
+  .b { height: 14px; border-radius: 3px; background: color-mix(in oklab, var(--accent) 60%, var(--surface)); width: max(2px, var(--w)); } .is-end .b { background: var(--line-field); }
+  .more { color: var(--accent); } .foot { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  @media (max-width: 720px) { .h { display: none; } .tree { border-top: 1px solid var(--line); } .r { grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--sp-3); padding: 8px 0; min-height: 52px; } .n { grid-column: 1; padding-left: calc((var(--l) - 1) * 14px); } .bb { grid-row: 2; grid-column: 1 / -1; padding-left: calc((var(--l) - 1) * 14px + 24px); } .b { height: 6px; } .r .v { font-weight: var(--fw-strong); } .r .p, .r .w { display: none; } .r .v::after { content: "  " attr(data-p); font-weight: 400; color: var(--text-muted); } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+
+<header class="top" data-ui-when="default all-closed">
+  <div><h1 id="ans"></h1><p id="scope"></p></div>
+  <div class="ctl"><label>Start at <span class="ui-select"><select id="page"><option value="H" selected>Home</option><option value="S">Sale</option><option value="R">Search results</option><option value="L">Category page</option><option value="P">Product page</option><option value="D">Delivery and returns</option><option value="B">Basket</option><option value="A">Create account</option><option value="C">Checkout</option></select></span></label><span class="ui-segment" role="group" aria-label="Device" id="device"><button type="button" aria-pressed="true" data-value="all">All devices</button><button type="button" aria-pressed="false" data-value="phone">Phone</button><button type="button" aria-pressed="false" data-value="computer">Computer</button></span></div>
+</header>
+<section data-ui-when="default all-closed" class="ui-stack" aria-label="Path explorer">
+  <div class="foot"><button class="ui-btn ui-btn--sm" type="button" id="busy">Open the busiest path</button><button class="ui-btn ui-btn--sm ui-btn--ghost" type="button" id="shut">Close all</button></div>
+  <div><div class="h" aria-hidden="true"><span>Page, then what people opened next</span><span></span><span>Visits</span><span>Of page before</span><span>Ordered</span></div>
+  <div class="tree" id="tree" role="tree" aria-label="Next steps"></div></div>
+</section>
+<div class="ui-empty" data-ui-when="empty" hidden><i data-ui-art="search"></i><h3>No visits counted yet</h3><p>The tree appears about an hour after the first visit. The counter was added today at 9:12 am.</p><div class="ui-empty__actions"><button class="ui-btn" type="button" onclick="ui.toast('Counter is working. Last check just now.')">Check the counter</button></div></div>
+<div class="ui-alert ui-alert--bad" data-ui-when="error" hidden><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">The figures did not load</p><p>Nothing is lost. The visits are still being counted.</p></div><button class="ui-btn ui-btn--sm" type="button" onclick="ui.setState('default')">Try again</button></div>
+
+</main>
+<script>
+// Every visit in December as the pages it went through. All figures on the page are counted from these.
+const NAME = { H: 'Home', S: 'Sale', R: 'Search results', L: 'Category page', P: 'Product page', D: 'Delivery and returns', B: 'Basket', A: 'Create account', C: 'Checkout', O: 'Order placed', X: 'Left the shop', I: 'Came to the shop', Z: 'Other pages' };
+const VISITS = `HLPBCO 2140 HRPBCO 1480 HPBCO 980 HSPBCO 860 PBCO 1720 SPBCO 640 HLPDPBCO 310 HRPDBCO 190 HLPBACO 420 PBACO 260 HLPLPBCO 340 PPBCO 280
+  HLPBA 690 HRPBA 410 PBA 520 H 6840 HL 3120 HLP 3980 HP 2350 P 5210 SP 1880 S 2460 HR 1940 HRR 870 HRP 1460 HSP 1310 HS 1250 HLPD 1120 PD 1340 PDPB 240
+  HLPB 1180 PB 1060 HRPB 480 HPB 520 HLPLP 760 HLPBC 610 PBC 470 HRPBC 260 HSPBD 330 SPBD 210 HLPBD 270 HD 390 PP 920`
+  .trim().split(/\s+/).reduce((all, x, i) => (i % 2 ? all.at(-1).n = +x : all.push({ keys: [...x] }), all), []);
+for (const v of VISITS) v.phone = Math.round(v.n * (v.keys.includes('A') ? .72 : v.keys.at(-1) === 'O' ? .44 : .61));
+const count = (v, device) => device === 'phone' ? v.phone : device === 'computer' ? v.n - v.phone : v.n;
+const fmt = n => Math.round(n).toLocaleString('en-AU');
+const pct = (n, of) => { const p = of ? n / of * 100 : 0; return p > 0 && p < 1 ? 'under 1%' : Math.round(p) + '%'; };
+const $ = id => document.getElementById(id);
+
+const S = { page: 'H', device: 'all', open: new Set(), more: new Set(), at: '' };
+const SHOWN = 5;
+let seqs;
+const visits = () => seqs = VISITS.filter(v => v.keys.includes(S.page)).map(v => { const s = v.keys.slice(v.keys.indexOf(S.page)); if (s.at(-1) !== 'O') s.push('X'); return { s: s.join(''), n: count(v, S.device), won: v.keys.at(-1) === 'O' }; });
+const sum = (path, won) => seqs.reduce((a, q) => a + (q.s.startsWith(path) && (!won || q.won) ? q.n : 0), 0);
+const next = path => [...new Set(seqs.filter(q => q.s.startsWith(path) && q.s.length > path.length).map(q => path + q.s[path.length]))].map(p => ({ p, n: sum(p) })).filter(o => o.n).sort((a, b) => (a.p.at(-1) === 'X') - (b.p.at(-1) === 'X') || b.n - a.n);
+
+function row(p, n, before, all, level) {
+  const k = p.at(-1), end = 'XO'.includes(k), open = S.open.has(p), won = pct(sum(p, true), n);
+  return '<div class="r' + (k === 'X' ? ' is-end' : '') + '" role="treeitem" tabindex="-1" aria-level="' + level + '"' + (end ? '' : ' aria-expanded="' + open + '"') + ' data-p="' + p + '" style="--l:' + level + '" aria-label="' + NAME[k] + ', ' + fmt(n) + ' visits, ' + pct(n, before) + ' of the page before, ' + won + ' ordered">' +
+    '<span class="n">' + (end ? k === 'O' ? ui.icon('check', 'sm') : '<s></s>' : ui.icon('chevron-right', 'sm')) + '<span>' + NAME[k] + '</span></span><span class="bb"><span class="b" style="--w:' + n / all * 100 + '%;display:block"></span></span><span class="num v" data-p="' + pct(n, before) + '">' + fmt(n) + '</span><span class="num p">' + (level > 1 ? pct(n, before) : '') + '</span><span class="num w">' + (k === 'X' ? '' : won) + '</span></div>';
+}
+function draw(focus) {
+  const all = sum(S.page); let html = '';
+  const walk = (p, n, before, level) => {
+    html += row(p, n, before, all, level);
+    if (!S.open.has(p)) return;
+    const kids = next(p), hide = !S.more.has(p) && kids.length > SHOWN + 1;
+    const shown = hide ? kids.filter((o, i) => i < SHOWN - 1 || o.p.endsWith('X')) : kids;
+    for (const o of shown.filter(o => !o.p.endsWith('X'))) walk(o.p, o.n, n, level + 1);
+    if (hide) html += '<div class="r more" role="treeitem" tabindex="-1" aria-level="' + (level + 1) + '" data-more="' + p + '" data-p="' + p + '+" style="--l:' + (level + 1) + '"><span class="n"><s></s><span>Show ' + (kids.length - shown.length) + ' more</span></span></div>';
+    for (const o of shown.filter(o => o.p.endsWith('X'))) walk(o.p, o.n, n, level + 1);
+  };
+  walk(S.page, all, all, 1);
+  $('tree').innerHTML = html;
+  const rows = [...$('tree').children], at = rows.find(r => r.dataset.p === S.at) || rows[0];
+  at.tabIndex = 0; if (focus) at.focus({ preventScroll: true });
+  const first = next(S.page).filter(o => !o.p.endsWith('X'))[0], left = next(S.page).find(o => o.p.endsWith('X'));
+  $('ans').textContent = first ? pct(first.n, all) + ' go from ' + NAME[S.page] + ' to ' + NAME[first.p.at(-1)] : 'Nobody went on from ' + NAME[S.page];
+  $('scope').textContent = fmt(all) + ' visits, 1 to 27 December. ' + (left ? pct(left.n, all) + ' left right away.' : 'Nobody left right away.');
+}
+function busiest() { S.open.clear(); let p = S.page; while (p) { S.open.add(p); const o = next(p).filter(o => !o.p.endsWith('X'))[0]; p = o && !o.p.endsWith('O') ? o.p : ''; } }
+function press(r) {
+  S.at = r.dataset.p;
+  if (r.dataset.more) { S.more.add(r.dataset.more); S.at = next(r.dataset.more).filter(o => !o.p.endsWith('X'))[SHOWN - 1].p; return draw(true); }
+  if (!r.hasAttribute('aria-expanded')) return draw(true);
+  S.open.has(S.at) ? S.open.delete(S.at) : S.open.add(S.at); draw(true);
+}
+$('tree').addEventListener('click', e => { const r = e.target.closest('.r'); if (r) press(r); });
+$('tree').addEventListener('keydown', e => {
+  const rows = [...$('tree').children], i = rows.indexOf(document.activeElement), r = rows[i]; if (!r) return;
+  const to = t => { if (!t) return; r.tabIndex = -1; t.tabIndex = 0; t.focus(); S.at = t.dataset.p; }, open = r.getAttribute('aria-expanded');
+  if (e.key === 'ArrowDown') to(rows[i + 1]); else if (e.key === 'ArrowUp') to(rows[i - 1]); else if (e.key === 'Home') to(rows[0]); else if (e.key === 'End') to(rows.at(-1));
+  else if (e.key === 'ArrowRight') open === 'false' ? press(r) : open && to(rows[i + 1]);
+  else if (e.key === 'ArrowLeft') open === 'true' ? press(r) : to(rows.slice(0, i).reverse().find(x => +x.ariaLevel < +r.ariaLevel));
+  else if (e.key === 'Enter' || e.key === ' ') press(r); else return;
+  e.preventDefault(); e.stopPropagation();
+});
+$('page').onchange = e => { S.page = e.target.value; S.at = ''; S.more.clear(); visits(); S.open = new Set([S.page]); draw(); };
+$('device').addEventListener('ui:change', e => { S.device = e.detail.value; visits(); draw(); });
+$('busy').onclick = () => { busiest(); draw(); }; $('shut').onclick = () => { S.open.clear(); S.more.clear(); draw(); };
+document.addEventListener('ui:state', () => { visits(); S.open = new Set(ui.state === 'all-closed' ? [] : ['H', 'HL', 'HLP']); draw(); });
+visits(); S.open = new Set(['H', 'HL', 'HLP']); draw();
+</script>
+</body>
+</html>

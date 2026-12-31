@@ -79,4 +79,5 @@ Questions first, the list under them. With the last answer the page scrolls to t
 
 - [How to apply: ways side by side](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-pages/ways-to-apply-side-by-side.md): Online, by phone or in person next to each other, each with the time it takes.
 - [Eligibility checker](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/eligibility-checker.md) in Checkers and calculators: Answer one question per page, then read yes or no, why, and what to do now.
+- Alternative to [School admissions page](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-and-club-websites/school-admissions.md) in School and club websites: Visit days are on the first screen. A birthday tells you the start year and the last day to apply.
 - Alternative to [Apply by deadline](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-pages/apply-by-deadline.md): Choose when to start. Every step gets its last day, counted back from the deadline.

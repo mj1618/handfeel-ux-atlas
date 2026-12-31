@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice learned from your texts</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,var(--side,400px));gap:var(--sp-10);align-items:start}
+.two>*{min-width:0}
+.b{position:sticky;top:var(--sp-6)}
+.swap{display:none}
+@media(max-width:859px){.two{grid-template-columns:minmax(0,1fr)}.b{position:static}.swap{display:flex}.swap button{flex:1}.two[data-show=a]>.b,.two[data-show=b]>.a{display:none}}
+.tx{display:grid;gap:var(--sp-5)}
+.trait{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--sp-3);padding:var(--sp-3) 0;border-top:1px solid var(--line);cursor:pointer}
+.trait span{display:grid;gap:2px}
+.trait q{color:var(--text-muted);font-size:var(--fs-13)}
+.bub{margin:var(--sp-3) 0 var(--sp-6)}
+.bub .ui-bubble{font-size:var(--fs-16);line-height:1.5;max-width:100%}
+.wait{border:1px dashed var(--line-press);border-radius:var(--r-lg);padding:var(--sp-8);text-align:center;color:var(--text-muted)}
+textarea.ui-textarea{min-height:132px}
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+<header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Learn our voice</h1></div><p class="ui-pagehead__lead">Paste two or three replies that sound right. The assistant will write like them.</p></header>
+<div class="two" style="--side:460px"><form class="tx a" id="f" novalidate><div id="ts" class="tx"></div><div><button class="ui-btn ui-btn--ghost" type="button" id="more"><i data-ui-icon="plus sm"></i>Add another text</button></div><p class="ui-small" id="cnt" aria-live="polite"></p><div><button class="ui-btn ui-btn--primary" id="go">Find our voice</button></div></form>
+<section class="b" id="out" aria-label="The voice"></section></div></main>
+<script>
+const $=i=>document.getElementById(i);
+let X=['Hi Priya, thanks for your patience. We’ve found the parcel and it’s back on the van. You’ll have it by Wednesday. If it doesn’t turn up, write straight back and we’ll send a new one. Cheers, the Larkfield team','Hi Tom, good news. The oak table is in stock again. We’ve put one aside for you until Friday. No rush, and no worries if you’ve changed your mind. Cheers, the Larkfield team'];
+if(ui.state==='empty')X=['',''];if(ui.state==='too-short')X=['Hi Priya, thanks. It’s on its way.',''];
+const words=t=>(t.match(/[\w’'-]+/g)||[]).length,all=()=>X.join('\n'),NEED=50;let off=new Set,found=null,used=false;
+function boxes(){$('ts').innerHTML=X.map((t,i)=>`<div class="ui-field"><label class="ui-label" for="x${i}">Text ${i+1}</label><textarea class="ui-textarea" id="x${i}" data-i="${i}">${ui.escape(t)}</textarea></div>`).join('')}
+function count(){const n=words(all());$('cnt').textContent=n<NEED?`${n} words. ${NEED-n} more to go.`:`${n} words. Enough to start with.`;$('cnt').className='ui-small '+(n<NEED?'ui-muted':'');return n}
+const sents=t=>t.split(/(?<=[.!?])\s+|\n+/).filter(s=>words(s)>1),short=s=>s.length>90?s.slice(0,88).replace(/\s\S*$/,'')+' …':s;
+function learn(){const t=all(),s=sents(t),avg=Math.round(words(t)/s.length),R=[],q=re=>s.find(x=>re.test(x));const add=(k,n,w)=>w&&R.push({k,n,w:short(w)});
+ avg<=13?add('short',`Short sentences, about ${avg} words`,[...s].sort((a,b)=>words(a)-words(b)).find(x=>words(x)>2&&!/^(cheers|kind|best|warm|thanks again|hi |hey |hello|dear)/i.test(x))||s[0]):add('long',`Longer sentences, about ${avg} words`,[...s].sort((a,b)=>words(b)-words(a))[0]);
+ const c=q(/\w[’'](ve|ll|re|s|t|d)\b/i);c?add('contr','Says “we’ve” and “it’s”',c):add('full','Writes words in full',s[0]);
+ const ti=q(/^(hi|hello|dear) (mr|ms|mrs|dr)\b/i);ti?add('title','Greets by title and surname',ti):add('name','Greets by first name',q(/^(hi|hey|hello|dear) [A-Z]/i));if(q(/\bwe\b/i))add('we','Says “we”, not “I”',q(/\bwe\b/i));else add('i','Says “I”',q(/\bI\b/));
+ add('ex','Uses exclamation marks',q(/!/));const e=t.match(/\b(cheers|kind regards|best wishes|warm regards|thanks again|see you)[^.\n]*/i);if(e)add('end',`Ends with “${e[1]}”`,e[0]);found=R;off=new Set}
+function sample(){const h=k=>found.some(r=>r.k===k)&&!off.has(k),c=h('contr'),we=!h('i');let p=[h('title')?'Dear Ms Alvarez,':h('name')?'Hi Rosa,':'Hello,'];const w=we?(c?'We’ve':'We have'):(c?'I’ve':'I have');
+ p.push(h('long')?`${w.toLowerCase().replace(/^i/,'I')} sent your refund of $64.00 today, and it should reach your account within 7 days because banks take a little while.`:`${w.toLowerCase().replace(/^i/,'I')} sent your $64.00 back today. ${c?'It’ll':'It will'} land within 7 days.`);
+ p.push(c?'If it doesn’t, just write back.':'If it does not, please write back.');let t=p.join(' ');if(h('ex'))t=t.replace(/\.$/,'!');if(h('end'))t+=' '+found.find(r=>r.k==='end').n.match(/“(.*)”/)[1]+', the Larkfield team';return t}
+function out(){if(!found){$('out').innerHTML=`<div class="wait">What the assistant learned appears here, with a sample answer.</div>`;return}
+ $('out').innerHTML=`<div class="ui-heading"><h2>It would answer like this</h2></div><div class="ui-chat bub"><div class="ui-bubble ui-bubble--me">Where is my refund?</div><div class="ui-bubble" id="sm" aria-live="polite">${ui.escape(sample())}</div></div><div class="ui-heading"><h2>What it learned</h2></div><div id="tr">${found.map(r=>`<label class="trait"><input class="ui-check" type="checkbox" data-k="${r.k}" ${off.has(r.k)?'':'checked'}><span>${ui.escape(r.n)}<q>${ui.escape(r.w)}</q></span></label>`).join('')}</div><p style="margin-top:var(--sp-5)"><button class="ui-btn ${used?'ui-btn--done':'ui-btn--primary'}" id="use" ${used?'aria-disabled="true"':''}>${used?ui.icon('check')+'In use':'Use this voice'}</button></p>`;$('go').className='ui-btn';$('go').textContent='Read the texts again'}
+$('ts').oninput=e=>{X[e.target.dataset.i]=e.target.value;count()};$('more').onclick=()=>{X.push('');boxes();$('x'+(X.length-1)).focus();$('more').hidden=X.length>=5};
+$('f').onsubmit=e=>{e.preventDefault();const n=count();if(n<NEED){$('cnt').className='ui-error';$('cnt').textContent=`Only ${n} words. Paste ${NEED-n} more, so it can hear a pattern.`;$('x'+Math.max(0,X.findIndex(t=>!t.trim()))).focus();return}
+ $('go').setAttribute('aria-busy','true');setTimeout(()=>{$('go').removeAttribute('aria-busy');used=false;learn();out();if(innerWidth<860)$('out').scrollIntoView({block:'start'});ui.say('Voice found')},700)};
+$('out').onchange=e=>{const k=e.target.dataset.k;e.target.checked?off.delete(k):off.add(k);$('sm').textContent=sample();if(used){used=false;const b=$('use');b.className='ui-btn ui-btn--primary';b.removeAttribute('aria-disabled');b.textContent='Use this voice'}};
+$('out').onclick=e=>{if(e.target.closest('#use')&&!used){used=true;out();$('use').focus();ui.toast('Used from the next answer on',{action:'Undo',onAction(){used=false;out()}})}};
+boxes();count();if(ui.state==='default')learn();out();
+</script>
+</body>
+</html>

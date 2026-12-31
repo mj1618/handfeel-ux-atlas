@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One-handed, split and floating keyboard</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the same in every option of this type ---- */
+  body { background: var(--surface); }
+  .kb { --k: 48px; --gap: 6px; display: grid; gap: var(--gap); padding: 10px 8px; background: var(--surface-2); box-sizing: border-box; min-width: 0; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  .kb__row { display: flex; gap: var(--gap); min-width: 0; }
+  .k { flex: 1 1 0; min-width: 0; height: var(--k); margin: 0; padding: 0; display: grid; place-items: center; border: 1px solid var(--line-press); border-radius: 8px; background: var(--surface-raised); color: var(--text); font: inherit; font-size: 20px; line-height: 1; cursor: pointer; touch-action: none; position: relative; }
+  .k:hover { background: var(--wash-1); } .k.is-down { background: var(--wash-3); } .k:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; z-index: 1; }
+  .k--fn { background: var(--wash-2); font-size: var(--fs-14); font-weight: var(--fw-medium); } .k--go { background: var(--primary); border-color: transparent; color: var(--on-primary); } .k--go:hover { background: color-mix(in oklab, var(--primary) 88%, var(--text)); } .k[aria-pressed="true"] { background: var(--text); color: var(--surface); }
+  .k[aria-disabled="true"] { color: var(--text-muted); background: none; border-color: var(--line); cursor: default; }
+  .k[data-k=".com"] { font-size: var(--fs-14); }
+  .kb__pad { flex: .5 1 0; min-width: 0; }
+  .more { position: fixed; z-index: 30; display: flex; gap: 4px; padding: 6px; border-radius: 12px; background: var(--surface-float); box-shadow: var(--shadow); } .more .k { flex: none; width: 44px; height: 48px; }
+  .bub { position: fixed; z-index: 30; display: grid; place-items: center; width: 52px; height: 56px; border-radius: 12px; background: var(--surface-float); box-shadow: var(--shadow); font-size: 28px; pointer-events: none; }
+  @media (max-width: 640px) { .kb { --gap: 5px; padding: 8px 4px; } .k { border-radius: 6px; } }
+  /* ---- this option ---- */
+  .stage { position: relative; display: flex; flex-direction: column; height: 100dvh; min-height: 520px; overflow: hidden; box-sizing: border-box; }
+  .page { flex: 1; min-height: 0; overflow: auto; width: 100%; max-width: 760px; margin: 0 auto; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px; } .page .ui-textarea { flex: 1; min-height: 90px; font-size: var(--fs-16); line-height: 26px; resize: none; }
+  .dock { flex: none; background: var(--surface-2); position: relative; padding: 0 8px 10px; } .kb { background: none; padding: 4px 0 0; }
+  .grip { display: grid; place-items: center; width: 100%; height: 24px; padding: 0; border: 0; background: none; cursor: ns-resize; touch-action: none; } .grip::before { content: ''; width: 44px; height: 5px; border-radius: 9px; background: var(--line-field); } .grip:hover::before { background: var(--text); }
+  .ways { display: flex; justify-content: center; gap: 4px; padding-bottom: 6px; } .ways .ui-btn { flex-direction: column; gap: 2px; height: auto; padding: 6px 10px; min-width: 60px; font-size: var(--fs-12); } .ways svg { width: 28px; height: 18px; } .ways [aria-pressed="true"] { background: var(--text); color: var(--surface); border-color: transparent; }
+  .body { display: flex; justify-content: center; } .body .kb { flex: 1; } .side { display: none; }
+  .dock[data-way="full"] .kb { max-width: 1100px; }
+  .dock[data-way="left"] .kb, .dock[data-way="right"] .kb { flex: 0 1 min(420px, calc(100% - 60px)); } .dock[data-way="left"] .body { justify-content: flex-start; } .dock[data-way="right"] .body { flex-direction: row-reverse; justify-content: flex-start; } .dock[data-way="left"] .side, .dock[data-way="right"] .side { display: grid; align-content: center; padding: 0 4px; } .side .ui-btn { width: 44px; height: 88px; }
+  .dock[data-way="split"] .kb__gap { flex: 0 1 38%; min-width: 24px; } .dock[data-way="split"] .kb__pad { display: none; }
+  .dock[data-way="float"] { position: absolute; z-index: 5; width: min(360px, calc(100% - 16px)); box-sizing: border-box; border-radius: 16px; box-shadow: var(--shadow); background: var(--surface-float); } .dock[data-way="float"] .grip { cursor: move; } .dock[data-way="float"] .k { font-size: 17px; } .dock[data-way="float"] .k--fn { font-size: var(--fs-13); } .dock[data-way="float"] .ways .ui-btn { min-width: 0; padding-inline: 8px; }
+  .is-land { outline: 2px dashed var(--accent); outline-offset: -4px; }
+  @media (max-width: 640px) { .page { padding: 16px; } .dock { padding-inline: 4px; } .ways .ui-btn { flex: 1; padding-inline: 2px; min-height: 48px; } [data-way-to="split"] { display: none; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="stage" id="stage">
+  <div class="page"><label class="ui-label" for="note">Reply to Dana Whitfield</label><textarea class="ui-textarea" id="note" autocapitalize="sentences" inputmode="none" spellcheck="false"></textarea></div>
+  <div class="dock" id="dock" data-way="split">
+    <button class="grip" type="button" id="grip"></button>
+    <div class="ways" id="ways" role="group" aria-label="Keyboard position"></div>
+    <div class="body"><div id="kb"></div><div class="side"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="other"></button></div></div>
+  </div>
+</main>
+<!-- handfeel:component:end -->
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+/* ---- a drawn keyboard, the same in every option of this type ----
+   Names: SHIFT BACK SPACE ENTER, and @name goes to another set of keys. The field keeps the focus and the cursor while keys are pressed, so undo and the computer's own keyboard go on working. */
+const SETS = {
+  letters: ['q w e r t y u i o p', '. a s d f g h j k l .', 'SHIFT z x c v b n m BACK', '@numbers , SPACE . ENTER'],
+  email: ['q w e r t y u i o p', '. a s d f g h j k l .', 'SHIFT z x c v b n m BACK', '@numbers @ SPACE . .com ENTER'],
+  numbers: ['1 2 3 4 5 6 7 8 9 0', '- / : ; ( ) $ & @ "', '@symbols . , ? ! \' BACK', '@letters SPACE ENTER'],
+  symbols: ['[ ] { } # % ^ * + =', '_ \\ | ~ < > € £ ¥ ·', '@numbers . , ? ! \' BACK', '@letters SPACE ENTER'],
+  phone: ['1 2 3', '4 5 6', '7 8 9', '+ 0 BACK'] };
+const GO = { numbers: '123', symbols: '#+=', letters: 'ABC' }, WIDTH = { SHIFT: 1.5, BACK: 1.5, SPACE: 5, ENTER: 2.2, '@': 1.6, '.com': 1.5 };
+const MORE = { a: 'àáâäãå', c: 'ç', e: 'èéêë', i: 'ìíîï', n: 'ñ', o: 'òóôöõø', s: 'ß', u: 'ùúûü', y: 'ýÿ', '.': '…', '-': '–', $: '€£¥', '"': '“”' };
+const UP = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M10 3.5 3.5 10.5H7V16h6v-5.5h3.5z"/></svg>', DEL = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.5h10v11H7L2.5 10zM10 8l4 4M14 8l-4 4"/></svg>';
+/* Types into a field through the browser, so that undo keeps working. */
+function put(el, text) {
+  const was = document.activeElement; if (was !== el) el.focus({ preventScroll: true });
+  if (!document.execCommand(text === null ? 'delete' : 'insertText', false, text ?? undefined) && text !== null && el.setRangeText) { el.setRangeText(text, el.selectionStart, el.selectionEnd, 'end'); el.dispatchEvent(new Event('input', { bubbles: true })); }
+  if (was !== el && was?.closest?.('.kb')) was.focus({ preventScroll: true });
+}
+/* o: field() → where to type, set, enter: words on the last key, onEnter, split, press(name) → true when it is dealt with */
+function keyboard(host, o) {
+  let set = o.set ?? 'letters', base = set, shift = 0, lastShift = 0, keys = [];
+  host.classList.add('kb'); host.setAttribute('role', 'group'); host.setAttribute('aria-label', 'On-screen keyboard');
+  const face = (k) => k === 'SHIFT' ? [UP, 'Shift'] : k === 'BACK' ? [DEL, 'Delete'] : k === 'SPACE' ? ['', 'Space'] : k === 'ENTER' ? [esc(o.enter ?? 'Return'), o.enter ?? 'Return'] : /^@./.test(k) ? [GO[k.slice(1)], { numbers: 'Numbers', symbols: 'More signs', letters: 'Letters' }[k.slice(1)]] : [esc(shift && k.length === 1 ? k.toUpperCase() : k), ''];
+  const key = (k, w = ((k === '@' && set === 'numbers') || set === 'phone' ? 1 : WIDTH[k]) ?? (/^@./.test(k) ? WIDTH['@'] : 1)) => { const [h, name] = face(k), fn = /^(SHIFT|BACK|ENTER)$|^@./.test(k); return `<button type="button" tabindex="-1" class="k${fn ? ' k--fn' : ''}${k === 'ENTER' && o.enter ? ' k--go' : ''}" data-k="${esc(k)}" style="flex-grow:${w}"${name ? ` aria-label="${esc(name)}"` : ''}${k === 'SHIFT' ? ` aria-pressed="${shift > 0}"` : ''}>${h}</button>`; };
+  function draw() {
+    host.innerHTML = SETS[set].map((row, r) => { let list = row.split(' '); if (r === 1 && list[0] === '.' && set !== 'numbers') list = ['PAD', ...list.slice(1, -1), 'PAD'];
+      if (o.split && list.length > 3) { const at = list.indexOf('SPACE') >= 0 ? list.indexOf('SPACE') : Math.ceil(list.length / 2); list = list[at] === 'SPACE' ? [...list.slice(0, at), 'SP', 'GAP', 'SP', ...list.slice(at + 1)] : [...list.slice(0, at), 'GAP', ...list.slice(at)]; }
+      return `<div class="kb__row">${list.map((k) => k === 'PAD' ? '<span class="kb__pad"></span>' : k === 'GAP' ? '<span class="kb__gap"></span>' : k === 'SP' ? key('SPACE', 2.4) : key(k)).join('')}</div>`; }).join('');
+    keys = $$('.k', host); (keys[0] ?? {}).tabIndex = 0;
+  }
+  const faces = () => keys.forEach((b) => { const k = b.dataset.k; if (/^[a-z]$/.test(k)) b.textContent = shift ? k.toUpperCase() : k; if (k === 'SHIFT') { b.setAttribute('aria-pressed', shift > 0); b.setAttribute('aria-label', shift === 2 ? 'Capitals locked' : 'Shift'); } });
+  const setShift = (n) => { if (n !== shift) { shift = n; faces(); } };
+  /* A capital at the start of a name or a sentence */
+  const auto = () => { const f = o.field?.(), c = f?.getAttribute('autocapitalize'); if (shift === 2 || !f) return; const t = f.value !== undefined ? f.value.slice(0, f.selectionStart ?? undefined) : before(f); setShift(c === 'words' ? +/(^|\s)$/.test(t) : c === 'sentences' ? +/(^|[.?!]\s|\n)$/.test(t) : 0); };
+  const before = (f) => { const s = getSelection(); if (!s.rangeCount || !f.contains(s.anchorNode)) return ''; const n = s.anchorNode.nodeType === 1 ? s.anchorNode : s.anchorNode.parentElement, block = n.closest('li, p, h1, h2, h3, div'), r = document.createRange(); r.selectNodeContents(f.contains(block) ? block : f); r.setEnd(s.anchorNode, s.anchorOffset); return r.toString(); };
+  function press(k) {
+    if (o.press?.(k)) return; const f = o.field?.();
+    if (k === 'SHIFT') { const now = Date.now(); setShift(shift === 2 ? 0 : now - lastShift < 350 ? 2 : shift ? 0 : 1); lastShift = now; return; }
+    if (/^@./.test(k)) { const had = host.contains(document.activeElement); set = k === '@letters' ? base : k.slice(1); draw(); if (had) keys[0].focus(); return; }
+    if (k === 'ENTER') return o.onEnter ? o.onEnter() : f && put(f, '\n'); if (!f) return;
+    put(f, k === 'BACK' ? null : k === 'SPACE' ? ' ' : shift && k.length === 1 ? k.toUpperCase() : k); if (shift === 1) shift = 0, faces(); auto();
+  }
+  /* A key counts when the finger leaves it. A second finger finishes the first key, so quick typing loses nothing. */
+  const down = new Map(); let repeat, long, pop, bub, handled = 0;
+  const gone = () => { bub?.remove(); bub = null; }; const shut = () => { pop?.remove(); pop = null; };
+  const lift = (p, commit = true) => { const d = down.get(p); if (!d) return; down.delete(p); clearTimeout(long); clearInterval(repeat); clearTimeout(repeat); gone(); d.el.classList.remove('is-down'); if (commit && !d.done) press(d.el.dataset.k); };
+  const start = (el, e) => { el.classList.add('is-down'); const k = el.dataset.k, r = el.getBoundingClientRect();
+    if (e.pointerType === 'touch' && k.length === 1) { gone(); bub = document.createElement('div'); bub.className = 'bub'; bub.textContent = el.textContent; bub.style.cssText = `left:${Math.max(4, Math.min(innerWidth - 56, r.left + r.width / 2 - 26))}px;top:${Math.max(4, r.top - 62)}px`; document.body.append(bub); } };
+  host.addEventListener('pointerdown', (e) => { e.preventDefault(); shut(); const el = e.target.closest('.k'); if (!el || e.button) return; for (const p of [...down.keys()]) lift(p); const d = { el }; down.set(e.pointerId, d); start(el, e); const k = el.dataset.k;
+    if (k === 'BACK') repeat = setTimeout(() => { d.done = true; press(k); repeat = setInterval(() => press(k), 70); }, 420);
+    else if (MORE[k]) long = setTimeout(() => { d.done = true; gone(); el.classList.remove('is-down'); choices(el, k); }, 450); });
+  host.addEventListener('pointermove', (e) => { const d = down.get(e.pointerId); if (!d || d.done) return; const el = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('.k'); if (el && el !== d.el && host.contains(el)) { clearTimeout(long); clearTimeout(repeat); gone(); d.el.classList.remove('is-down'); d.el = el; start(el, e); } });
+  addEventListener('pointerup', (e) => { if (down.has(e.pointerId)) { handled = Date.now(); lift(e.pointerId); } }); addEventListener('pointercancel', (e) => lift(e.pointerId, false));
+  host.addEventListener('click', (e) => { const el = e.target.closest('.k'); if (el && Date.now() - handled > 60) press(el.dataset.k); });
+  host.addEventListener('contextmenu', (e) => e.preventDefault());
+  /* Held letters offer their accents */
+  function choices(el, k) { const r = el.getBoundingClientRect(), list = [...MORE[k]].map((c) => shift && c !== 'ß' ? c.toUpperCase() : c); pop = document.createElement('div'); pop.className = 'more'; pop.setAttribute('role', 'group'); pop.setAttribute('aria-label', `More of ${k}`); pop.innerHTML = list.map((c) => `<button type="button" class="k" tabindex="-1">${c}</button>`).join(''); document.body.append(pop); const w = pop.offsetWidth; pop.style.left = `${Math.max(4, Math.min(innerWidth - w - 4, r.left + r.width / 2 - 28))}px`; pop.style.top = `${Math.max(4, r.top - 66)}px`;
+    pop.onpointerdown = (e) => e.preventDefault(); pop.onclick = (e) => { const b = e.target.closest('.k'); if (b) { put(o.field(), b.textContent); if (shift === 1) shift = 0, faces(); auto(); shut(); } }; ui.say(`More of ${k}: ${list.join(' ')}`); }
+  addEventListener('pointerdown', (e) => { if (pop && !pop.contains(e.target)) shut(); }, true);
+  /* Arrow keys walk over the drawn keys when one of them has the focus */
+  host.addEventListener('keydown', (e) => { const el = e.target.closest('.k'), d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (e.key === 'Escape' && pop) return shut(); if (!el || !d) return; e.preventDefault(); const to = near(el, d, keys); if (to) { keys.forEach((k) => { k.tabIndex = -1; }); to.tabIndex = 0; to.focus(); } });
+  /* Typing on a real keyboard lights the drawn key */
+  addEventListener('keydown', (e) => { if (e.metaKey || e.ctrlKey || e.altKey) return; const k = { ' ': 'SPACE', Backspace: 'BACK', Enter: 'ENTER', Shift: 'SHIFT' }[e.key] ?? e.key.toLowerCase(), b = keys.find((x) => x.dataset.k === k); if (b && !host.contains(e.target)) { b.classList.add('is-down'); setTimeout(() => b.classList.remove('is-down'), 120); } });
+  draw(); return { host, draw, auto, press, use(s) { base = s; set = s; shift = 0; draw(); auto(); }, get keys() { return keys; }, set split(v) { o.split = v; draw(); auto(); }, set enter(t) { if (t !== o.enter) { o.enter = t; draw(); auto(); } } };
+}
+/* The nearest key in a direction, by where it stands */
+function near(el, [dx, dy], keys) { const a = el.getBoundingClientRect(), ax = a.left + a.width / 2, ay = a.top + a.height / 2; let best = null, score = Infinity; for (const k of keys) { if (k === el) continue; const b = k.getBoundingClientRect(), x = b.left + b.width / 2 - ax, y = b.top + b.height / 2 - ay, far = dx ? x * dx : y * dy, side = dx ? Math.abs(y) : Math.abs(x); if (far < 4 || (dx && side > a.height / 2)) continue; const s = dx ? far : far * 10 + side; if (s < score) { score = s; best = k; } } return best; }
+/* ---- this option ---- */
+const WAYS = { full: ['Full', '<rect x="3" y="10" width="26" height="8" rx="1.5"/>'], left: ['Left', '<rect x="3" y="10" width="16" height="8" rx="1.5"/>'], right: ['Right', '<rect x="13" y="10" width="16" height="8" rx="1.5"/>'], split: ['Split', '<rect x="3" y="10" width="9" height="8" rx="1.5"/><rect x="20" y="10" width="9" height="8" rx="1.5"/>'], float: ['Floating', '<rect x="10" y="5" width="13" height="8" rx="1.5"/>'] };
+const stage = $('#stage'), dock = $('#dock'), note = $('#note'), grip = $('#grip'), html = document.documentElement; let way, high = {}, spot = null;
+const kb = keyboard($('#kb'), { field: () => note });
+$('#ways').innerHTML = Object.entries(WAYS).map(([k, [n, d]]) => `<button class="ui-btn ui-btn--ghost" type="button" data-way-to="${k}" aria-pressed="false"><svg viewBox="0 0 32 21" aria-hidden="true"><rect x="1" y="1" width="30" height="19" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><g fill="currentColor">${d}</g></svg>${n}</button>`).join('');
+const phone = () => innerWidth <= 640, usual = () => way === 'float' ? 38 : phone() ? 48 : 52;
+function tall(v) { high[way] = Math.max(34, Math.min(way === 'float' ? 52 : 84, v)); $('#kb').style.setProperty('--k', `${high[way]}px`); grip.setAttribute('aria-valuenow', Math.round(high[way])); }
+function place(x, y) { const w = stage.clientWidth - dock.offsetWidth - 8, h = stage.clientHeight - dock.offsetHeight - 8; spot = [Math.max(8, Math.min(w, x)), Math.max(8, Math.min(h, y))]; dock.style.left = `${spot[0]}px`; dock.style.top = `${spot[1]}px`; }
+function go(w, say = true) {
+  if (w === 'split' && phone()) w = 'right'; way = w; dock.dataset.way = w; kb.split = w === 'split'; kb.auto();
+  $$('[data-way-to]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.wayTo === w)); const l = w === 'left'; $('#other').innerHTML = icon(l ? 'chevron-right' : 'chevron-left'); $('#other').setAttribute('aria-label', l ? 'Move keyboard to the right' : 'Move keyboard to the left');
+  const f = w === 'float'; if (f) { grip.setAttribute('aria-label', 'Move the keyboard'); for (const a of ['role', 'aria-valuenow', 'aria-valuemin', 'aria-valuemax', 'aria-orientation']) grip.removeAttribute(a); }
+  else { grip.setAttribute('role', 'slider'); grip.setAttribute('aria-orientation', 'vertical'); grip.setAttribute('aria-label', 'Keyboard height'); grip.setAttribute('aria-valuemin', 34); grip.setAttribute('aria-valuemax', 84); }
+  tall(high[w] ?? usual()); if (f) place(...(spot ?? [stage.clientWidth - dock.offsetWidth - 24, stage.clientHeight - dock.offsetHeight - 24])); else dock.style.left = dock.style.top = ''; if (say) ui.say(`${WAYS[w][0]} keyboard`);
+}
+$('#ways').onclick = (e) => { const b = e.target.closest('button'); if (b) go(b.dataset.wayTo); }; $('#other').onclick = () => go(way === 'left' ? 'right' : 'left');
+$('#ways').onpointerdown = $('#other').onpointerdown = (e) => e.preventDefault();
+/* The line on top: height when the keyboard is docked, place when it floats. Let go at the bottom edge to dock it again. */
+grip.onpointerdown = (e) => { e.preventDefault(); grip.setPointerCapture(e.pointerId); const y = e.clientY, x = e.clientX, k = high[way], s = spot && [...spot]; let land = false;
+  grip.onpointermove = (m) => { if (way === 'float') { place(s[0] + m.clientX - x, s[1] + m.clientY - y); land = s[1] + m.clientY - y > stage.clientHeight - dock.offsetHeight + 40; dock.classList.toggle('is-land', land); } else tall(k + (y - m.clientY) / 4); };
+  grip.onpointerup = grip.onpointercancel = () => { grip.onpointermove = null; grip.onpointerup = grip.onpointercancel = null; dock.classList.remove('is-land'); if (land) { spot = null; go('full'); } }; };
+grip.ondblclick = () => { if (way !== 'float') tall(usual()); };
+grip.onkeydown = (e) => { const d = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }[e.key]; if (!d) return; e.preventDefault(); way === 'float' ? place(spot[0] + d[0] * 20, spot[1] + d[1] * 20) : tall(high[way] - (d[1] || -d[0]) * 4); };
+addEventListener('resize', () => { if (way === 'float') place(...spot); else if (way === 'split' && phone()) go('right', false); });
+note.addEventListener('pointerup', () => kb.auto()); note.addEventListener('keyup', () => kb.auto());
+document.addEventListener('ui:state', () => { const s = ui.state; note.value = 'Hello Dana, thank you for letting us know. We will send the missing box on '; note.focus({ preventScroll: true }); note.setSelectionRange(note.value.length, note.value.length); high = {}; spot = null; go({ 'one-handed': 'right', left: 'left', floating: 'float', full: 'full', taller: 'full' }[s] ?? 'split', false); if (s === 'taller') tall(phone() ? 64 : 76); });
+</script>
+</body>
+</html>

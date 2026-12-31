@@ -75,6 +75,7 @@ The video goes edge to edge at the top, the title in one row, and the chat fills
 - phone: Video fixed on top, chat below it.
 - tv: Video full, the chat as a narrow column that can be switched on.
 - tablet: Beside each other in landscape, below in portrait.
+- Equivalent to [Go live with preview and checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing/go-live-with-checks.md) in Publishing a video or live stream: See and hear yourself first, with ticks for camera, sound and connection, then go live.
 
 ## Also consider
 

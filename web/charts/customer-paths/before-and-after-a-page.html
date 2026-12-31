@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Before and after a page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-4) var(--sp-8); }
+  .top > div:first-child { flex: 1 1 340px; min-width: 0; }
+  .top h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; text-wrap: balance; }
+  .top p { margin: var(--sp-1) 0 0; color: var(--text-muted); }
+  .ctl { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+  .ctl label { display: inline-flex; align-items: center; gap: var(--sp-2); color: var(--text-muted); white-space: nowrap; }
+  .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  @media (max-width: 640px) { .top h1 { font-size: 22px; line-height: 28px; } .ctl { width: 100%; } }
+
+  .map { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 90px 260px 90px minmax(0, 1fr); align-items: center; }
+  .map svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; } .map path { fill: none; stroke: color-mix(in oklab, var(--accent) 24%, var(--surface)); } .map path.is-end { stroke: color-mix(in oklab, var(--text) 13%, var(--surface)); }
+  .side { position: relative; z-index: 1; } .side h2 { margin: 0 0 var(--sp-3); font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .side ul { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--sp-2); }
+  .side.in { grid-column: 1; } .side.out { grid-column: 5; }
+  .go { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 0 var(--sp-3); width: 100%; min-height: 52px; padding: 6px 14px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; text-align: left; }
+  button.go { cursor: pointer; } button.go:hover { background: linear-gradient(var(--wash-1), var(--wash-1)), var(--surface); } .go b { font-size: var(--fs-16); font-weight: var(--fw-strong); min-width: 44px; text-align: right; } .go small { color: var(--text-muted); font-size: var(--fs-13); }
+  div.go { border-color: transparent; background: var(--surface-2); }
+  .mid { position: relative; z-index: 1; grid-column: 3; padding: var(--sp-6) var(--sp-5); border: 2px solid var(--accent); border-radius: var(--r-lg); background: var(--surface); text-align: center; } .mid h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; outline: 0; } .mid .big { margin: var(--sp-2) 0 0; font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .mid p { margin: 0; color: var(--text-muted); }
+  .trail { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); min-height: 32px; }
+  @media (max-width: 860px) { .map { display: flex; flex-direction: column; align-items: stretch; gap: var(--sp-5); } .map svg { display: none; } .mid { padding: var(--sp-4); } .mid .big { margin: 0; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+
+<header class="top" data-ui-when="default end-page">
+  <div><h1 id="ans"></h1><p>Every view of the page, 1 to 27 December</p></div>
+  <div class="ctl"><label>Page <span class="ui-select"><select id="page"><option value="H">Home</option><option value="S">Sale</option><option value="R">Search results</option><option value="L">Category page</option><option value="P">Product page</option><option value="D">Delivery and returns</option><option value="B" selected>Basket</option><option value="A">Create account</option><option value="C">Checkout</option><option value="O">Order placed</option></select></span></label><span class="ui-segment" role="group" aria-label="Device" id="device"><button type="button" aria-pressed="true" data-value="all">All devices</button><button type="button" aria-pressed="false" data-value="phone">Phone</button><button type="button" aria-pressed="false" data-value="computer">Computer</button></span></div>
+</header>
+<section data-ui-when="default end-page" class="ui-stack ui-stack--lg" aria-label="Before and after">
+  <div class="trail"><button class="ui-btn ui-btn--sm" type="button" id="back" hidden><i data-ui-icon="arrow-left"></i><span></span></button><span class="ui-muted" id="hint">Press a page to put it in the middle.</span></div>
+  <div class="map" id="map"><svg aria-hidden="true" id="lines"></svg>
+    <div class="side in"><h2>Came from</h2><ul id="in"></ul></div>
+    <div class="mid"><h2 id="name" tabindex="-1"></h2><p class="big" id="views"></p><p>views</p></div>
+    <div class="side out"><h2>Went to</h2><ul id="out"></ul></div></div>
+</section>
+<div class="ui-empty" data-ui-when="empty" hidden><i data-ui-art="search"></i><h3>No visits counted yet</h3><p>What came before and after appears about an hour after the first visit. The counter was added today at 9:12 am.</p><div class="ui-empty__actions"><button class="ui-btn" type="button" onclick="ui.toast('Counter is working. Last check just now.')">Check the counter</button></div></div>
+<div class="ui-alert ui-alert--bad" data-ui-when="error" hidden><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">The figures did not load</p><p>Nothing is lost. The visits are still being counted.</p></div><button class="ui-btn ui-btn--sm" type="button" onclick="ui.setState('default')">Try again</button></div>
+
+</main>
+<script>
+// Every visit in December as the pages it went through. All figures on the page are counted from these.
+const NAME = { H: 'Home', S: 'Sale', R: 'Search results', L: 'Category page', P: 'Product page', D: 'Delivery and returns', B: 'Basket', A: 'Create account', C: 'Checkout', O: 'Order placed', X: 'Left the shop', I: 'Came to the shop', Z: 'Other pages' };
+const VISITS = `HLPBCO 2140 HRPBCO 1480 HPBCO 980 HSPBCO 860 PBCO 1720 SPBCO 640 HLPDPBCO 310 HRPDBCO 190 HLPBACO 420 PBACO 260 HLPLPBCO 340 PPBCO 280
+  HLPBA 690 HRPBA 410 PBA 520 H 6840 HL 3120 HLP 3980 HP 2350 P 5210 SP 1880 S 2460 HR 1940 HRR 870 HRP 1460 HSP 1310 HS 1250 HLPD 1120 PD 1340 PDPB 240
+  HLPB 1180 PB 1060 HRPB 480 HPB 520 HLPLP 760 HLPBC 610 PBC 470 HRPBC 260 HSPBD 330 SPBD 210 HLPBD 270 HD 390 PP 920`
+  .trim().split(/\s+/).reduce((all, x, i) => (i % 2 ? all.at(-1).n = +x : all.push({ keys: [...x] }), all), []);
+for (const v of VISITS) v.phone = Math.round(v.n * (v.keys.includes('A') ? .72 : v.keys.at(-1) === 'O' ? .44 : .61));
+const count = (v, device) => device === 'phone' ? v.phone : device === 'computer' ? v.n - v.phone : v.n;
+const fmt = n => Math.round(n).toLocaleString('en-AU');
+const pct = (n, of) => { const p = of ? n / of * 100 : 0; return p > 0 && p < 1 ? 'under 1%' : Math.round(p) + '%'; };
+const $ = id => document.getElementById(id);
+
+const S = { page: 'B', device: 'all', trail: [] };
+function draw() {
+  const before = new Map(), after = new Map(); let views = 0;
+  for (const v of VISITS) v.keys.forEach((k, i) => { if (k !== S.page) return; const n = count(v, S.device), a = v.keys[i - 1] || 'I', b = k === 'O' ? null : v.keys[i + 1] || 'X'; views += n; before.set(a, (before.get(a) || 0) + n); if (b) after.set(b, (after.get(b) || 0) + n); });
+  const list = m => [...m].filter(o => o[1]).sort((a, b) => 'XI'.includes(a[0]) - 'XI'.includes(b[0]) || b[1] - a[1]);
+  const li = ([k, n]) => { const inner = '<span>' + (k === S.page ? NAME[k] + ' again' : NAME[k]) + '</span><small class="num">' + fmt(n) + '</small><b class="num">' + pct(n, views).replace('under 1%', '&lt;1%') + '</b>'; return '<li data-n="' + n + '" data-k="' + k + '">' + ('XI'.includes(k) || k === S.page ? '<div class="go">' + inner + '</div>' : '<button class="go" type="button" data-go="' + k + '">' + inner + '</button>') + '</li>'; };
+  $('in').innerHTML = list(before).map(li).join(''); $('out').innerHTML = list(after).map(li).join('') || '<li><div class="go"><span>Nothing. The visit is done.</span></div></li>';
+  $('name').textContent = NAME[S.page]; $('views').textContent = fmt(views); $('page').value = S.page;
+  const left = after.get('X') || 0;
+  $('ans').textContent = S.page === 'O' ? 'Everybody here has ordered' : pct(left, views) + ' leave the shop from ' + NAME[S.page];
+  $('back').hidden = !S.trail.length; $('hint').hidden = !!S.trail.length; if (S.trail.length) $('back').lastElementChild.textContent = 'Back to ' + NAME[S.trail.at(-1)];
+  lines(views);
+}
+function lines(views = +$('views').textContent.replace(/\D/g, '')) {
+  const m = $('map').getBoundingClientRect(), c = document.querySelector('.mid').getBoundingClientRect(), y = r => r.top - m.top + r.height / 2;
+  let d = '';
+  for (const [id, x1, x2, side] of [['in', 'right', 'left', 1], ['out', 'left', 'right', -1]]) {
+    const rows = [...$(id).children].filter(l => l.dataset.n), room = c.height - 24, all = rows.map(l => Math.max(1.5, l.dataset.n / views * room)), sum = all.reduce((a, b) => a + b, 0); let at = c.top - m.top + (c.height - sum) / 2;
+    rows.forEach((l, i) => { const r = l.getBoundingClientRect(), a = [r[x1] - m.left, y(r)], b = [c[x2] - m.left, at + all[i] / 2], mid = (a[0] + b[0]) / 2; at += all[i]; d += '<path class="' + ('XI'.includes(l.dataset.k) ? 'is-end' : '') + '" stroke-width="' + Math.min(all[i], 44) + '" d="M' + a + 'C' + [mid, a[1], mid, b[1], ...b] + '"/>'; });
+  }
+  $('lines').innerHTML = d;
+}
+const go = k => { S.page = k; draw(); ui.settle($('map')); $('name').focus({ preventScroll: true }); ui.say(NAME[k] + ', ' + $('views').textContent + ' views. ' + $('ans').textContent); };
+$('map').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) { S.trail.push(S.page); go(b.dataset.go); } });
+$('back').onclick = () => { go(S.trail.pop()); };
+$('page').onchange = e => { S.trail = []; S.page = e.target.value; draw(); };
+$('device').addEventListener('ui:change', e => { S.device = e.detail.value; draw(); });
+new ResizeObserver(() => lines()).observe($('map'));
+document.addEventListener('ui:state', () => { S.trail = []; S.page = ui.state === 'end-page' ? 'O' : 'B'; draw(); });
+draw();
+</script>
+</body>
+</html>

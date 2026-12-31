@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer journey map</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-4) var(--sp-8); }
+  .top > div:first-child { flex: 1 1 340px; min-width: 0; }
+  .top h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; text-wrap: balance; }
+  .top p { margin: var(--sp-1) 0 0; color: var(--text-muted); }
+  .ctl { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+  .ctl label { display: inline-flex; align-items: center; gap: var(--sp-2); color: var(--text-muted); white-space: nowrap; }
+  .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  @media (max-width: 640px) { .top h1 { font-size: 22px; line-height: 28px; } .ctl { width: 100%; } }
+
+  .who { display: flex; align-items: center; gap: var(--sp-3); } .who p { margin: 0; }
+  .map { display: grid; grid-template-columns: 112px repeat(5, minmax(176px, 1fr)); min-width: 1000px; }
+  .map > * { min-width: 0; } .rh { padding: 12px 8px 12px 14px; font-size: var(--fs-13); color: var(--text-muted); border-top: 1px solid var(--line); }
+  .st { padding: 0 12px 12px; font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-strong); margin: 0; } .c { padding: 6px 4px; border-top: 1px solid var(--line); }
+  .cell { display: block; width: 100%; min-height: 32px; padding: 6px 8px; border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; line-height: 20px; text-align: left; white-space: pre-wrap; } button.cell { cursor: text; } button.cell:hover { background: var(--wash-1); } .cell.is-none { color: var(--text-muted); } textarea.cell { resize: none; border-radius: var(--r-md); box-shadow: 0 0 0 2px var(--accent); background: var(--surface); outline: 0; overflow: hidden; }
+  .is-low.c, .is-low.st { background: color-mix(in oklab, var(--bad) 6%, var(--surface)); } .is-low.st { border-radius: var(--r-md) var(--r-md) 0 0; padding-top: 12px; } .st { padding-top: 12px; }
+  .line { position: relative; grid-column: 2 / -1; height: 150px; border-top: 1px solid var(--line); touch-action: pan-x pan-y; } .line svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; } .line .mid { stroke: var(--line); stroke-dasharray: 3 4; } .line .ln { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; } .line .lowbg { fill: color-mix(in oklab, var(--bad) 6%, var(--surface)); }
+  .dot { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; padding: 0; border: 0; background: none; border-radius: 50%; cursor: ns-resize; touch-action: none; } .dot::before { content: ""; position: absolute; inset: 13px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--surface); } .dot.is-low::before { background: var(--bad); inset: 11px; } .dot span { position: absolute; left: 50%; bottom: 36px; transform: translateX(-50%); font-size: var(--fs-13); line-height: 18px; white-space: nowrap; color: var(--text); } .dot.is-low span { color: var(--bad); font-weight: var(--fw-strong); } .dot.is-under span { bottom: auto; top: 36px; }
+  .dot[aria-disabled=true] { cursor: default; } .fh { display: flex; flex-direction: column; justify-content: space-between; }
+  .own { display: inline-flex; margin: 2px 8px 4px; font-size: var(--fs-13); color: var(--text-muted); }
+  .one { display: none; }
+  @media (max-width: 860px) { .big { display: none; } .one { display: block; } .one .line { height: 170px; border: 0; margin: 0 -4px; } .one .dot { cursor: pointer; touch-action: auto; } .one .dot span { white-space: normal; width: 74px; text-align: center; font-size: var(--fs-12); line-height: 15px; bottom: 40px; } .one .dot[aria-selected=true]::before { inset: 9px; box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px currentColor; } .one h2 { margin: var(--sp-4) 0 var(--sp-2); font-size: var(--fs-20); line-height: 28px; outline: 0; } .one dl { margin: 0; } .one dl > div { padding: var(--sp-2) 0; border-top: 1px solid var(--line); } .one dt { font-size: var(--fs-13); color: var(--text-muted); } .one dd { margin: 0 -8px; } .one .cell { min-height: 44px; padding-block: 10px; } .one .own { margin-bottom: 8px; } .one .ui-segment { margin: 6px 8px; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+
+<header class="top">
+  <div><h1 id="ans"></h1><p>First order from the shop. From 14 interviews in November.</p></div>
+  <div class="who"><span class="ui-avatar ui-avatar--lg ui-avatar--2">DW</span><p><b>Dana Whitfield, 34</b><br><span class="ui-muted">Wants a lamp for a rented flat</span></p></div>
+</header>
+<section aria-label="Journey map"><div class="ui-tablewrap--scroll big" tabindex="0" role="region" aria-label="All stages" style="overflow-x:auto"><div class="map" id="map"></div></div>
+  <div class="one"><div class="line" id="mini" role="tablist" aria-label="Stages"></div><div id="stage"></div></div>
+  <p class="ui-small ui-muted" id="hint" style="margin:12px 0 0">Press any text to change it. Drag a point up or down to change the feeling.</p></section>
+
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const FEEL = ['', 'Very bad', 'Bad', 'So-so', 'Good', 'Very good'];
+const ROWS = [['does', 'Does'], ['thinks', 'Thinks'], ['where', 'Where'], ['wrong', 'Goes wrong'], ['idea', 'What we do']];
+const START = [
+  { name: 'Finds the shop', feel: 4, does: 'Sees a lamp in a post and opens the shop on her phone.', thinks: '\u201cThat would look good beside the sofa.\u201d', where: 'Social ad, home page', wrong: 'The ad opens the home page, not the lamp.', idea: 'Open the lamp from the ad.', own: 'Marketing, January' },
+  { name: 'Compares lamps', feel: 3, does: 'Opens five lamps and asks a friend which one.', thinks: '\u201cHow big is it really?\u201d', where: 'Category and product pages, chat with a friend', wrong: 'Sizes are only in a drawing.', idea: 'Show each lamp beside a chair.', own: 'Photos, February' },
+  { name: 'Orders', feel: 4, does: 'Puts one in the basket and pays by phone.', thinks: '\u201cWhy do I need an account for one lamp?\u201d', where: 'Basket, checkout', wrong: '9 of 14 did not want an account.', idea: 'Let people order as a guest.', own: 'Web team, January' },
+  { name: 'Waits for delivery', feel: 1, does: 'Looks for news three times, then writes to support.', thinks: '\u201cIs it coming today? I took the day off.\u201d', where: 'Email, courier page, support', wrong: 'Nothing is sent between payment and the doorbell.', idea: 'Send the day, then a two-hour window.', own: 'Delivery, this month' },
+  { name: 'Uses it', feel: 5, does: 'Puts it together in ten minutes and posts a photo.', thinks: '\u201cBetter than in the picture.\u201d', where: 'At home, social media', wrong: 'Nobody asks her how it went.', idea: 'Ask for a photo after a week.', own: 'Marketing, March' }];
+let S = structuredClone(START), at = 3, locked = false;
+const low = () => S.every(s => s.feel === S[0].feel) ? -1 : S.reduce((a, s, i) => s.feel < S[a].feel ? i : a, 0);
+const cell = (i, k) => { const t = S[i][k]; return (locked ? '<div class="cell">' + ui.escape(t || 'Nothing yet') + '</div>' : '<button type="button" class="cell' + (t ? '' : ' is-none') + '" data-i="' + i + '" data-k="' + k + '" aria-label="' + ROWS.find(r => r[0] === k)[1] + ', ' + S[i].name + ': ' + ui.escape(t || 'empty') + '. Edit">' + ui.escape(t || 'Add') + '</button>') + (k === 'idea' && S[i].own && t ? '<span class="own">' + S[i].own + '</span>' : ''); };
+function line(el, mini) {
+  const W = el.clientWidth, H = el.clientHeight, w = W / 5, l = low(), y = f => H - 34 - (f - 1) / 4 * (H - 78), pts = S.map((s, i) => [w * (i + .5), y(s.feel)]);
+  const held = el.contains(document.activeElement) ? document.activeElement.dataset.d : null;
+  const curve = pts.map((p, i) => { if (!i) return 'M' + p; const q = pts[i - 1], m = (q[0] + p[0]) / 2; return 'C' + [m, q[1], m, p[1], ...p]; }).join('');
+  el.innerHTML = '<svg aria-hidden="true">' + (mini || l < 0 ? '' : '<rect class="lowbg" x="' + l * w + '" width="' + w + '" height="' + H + '"/>') + '<line class="mid" x1="0" x2="' + W + '" y1="' + y(3) + '" y2="' + y(3) + '"/><path class="ln" d="' + curve + '"/></svg>' + S.map((s, i) => '<button type="button" data-d="' + i + '" class="dot' + (i === l ? ' is-low' : '') + '" style="left:' + pts[i][0] + 'px;top:' + pts[i][1] + 'px" ' + (mini ? 'role="tab" aria-selected="' + (i === at) + '" tabindex="' + (i === at ? 0 : -1) + '" aria-label="' + s.name + ', ' + FEEL[s.feel] + '"' : 'role="slider" aria-orientation="vertical" aria-valuemin="1" aria-valuemax="5" aria-valuenow="' + s.feel + '" aria-valuetext="' + FEEL[s.feel] + '" aria-label="Feeling, ' + s.name + '"' + (locked ? ' aria-disabled="true"' : '')) + '><span>' + (mini ? s.name : FEEL[s.feel]) + '</span></button>').join('');
+  if (held != null) el.querySelector('[data-d="' + held + '"]').focus({ preventScroll: true });
+}
+const lines = () => { if ($('line')?.clientWidth) line($('line')); if ($('mini').clientWidth) line($('mini'), true); $('ans').textContent = low() < 0 ? 'Dana\u2019s first order, step by step' : S[low()].name + ' is the low point'; };
+function draw() {
+  const l = low(), c = i => i === l ? ' is-low' : '';
+  $('map').innerHTML = '<span></span>' + S.map((s, i) => '<h2 class="st' + c(i) + '">' + s.name + '</h2>').join('') + ROWS.slice(0, 1).map(row).join('') + '<div class="rh fh"><span>Feels</span></div><div class="line" id="line"></div>' + ROWS.slice(1).map(row).join('');
+  function row([k, n]) { return '<div class="rh">' + n + '</div>' + S.map((s, i) => '<div class="c' + c(i) + '">' + cell(i, k) + '</div>').join(''); }
+  const s = S[at];
+  $('stage').innerHTML = '<h2 tabindex="-1">' + s.name + '</h2><dl><div><dt>Feels</dt><dd>' + (locked ? '<div class="cell">' + FEEL[s.feel] + '</div>' : '<span class="ui-segment" role="group" aria-label="Feeling from 1, very bad, to 5, very good" id="feel">' + [1, 2, 3, 4, 5].map(f => '<button type="button" aria-label="' + f + ', ' + FEEL[f] + '" aria-pressed="' + (f === s.feel) + '" data-value="' + f + '">' + f + '</button>').join('') + '</span>') + '</dd></div>' + ROWS.map(([k, n]) => '<div><dt>' + n + '</dt><dd>' + cell(at, k) + '</dd></div>').join('') + '</dl>';
+  $('hint').hidden = locked; lines();
+}
+const undoable = (what, was) => ui.toast(what, { action: 'Undo', onAction() { S = was; draw(); } });
+function feel(i, f, was) { f = Math.min(5, Math.max(1, f)); if (S[i].feel === f) return false; S[i].feel = f; if (was) undoable(S[i].name + ': ' + FEEL[f], was); return true; }
+// Text turns into a field in the same place. Enter or leaving saves, Escape puts the old words back
+function edit(b) {
+  const { i, k } = b.dataset, was = structuredClone(S), t = document.createElement('textarea'), host = b.closest('#map, #stage').id;
+  t.className = 'cell'; t.value = S[i][k]; t.rows = 1; t.setAttribute('aria-label', ROWS.find(r => r[0] === k)[1] + ', ' + S[i].name); b.replaceWith(t);
+  const fit = () => { t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; }; fit(); t.oninput = fit; t.focus(); t.select();
+  let done = false;
+  const end = (save, back) => { if (done) return; done = true; const v = t.value.trim(); const changed = save && v !== S[i][k]; if (changed) S[i][k] = v; draw(); if (back) $(host).querySelector('[data-i="' + i + '"][data-k="' + k + '"]')?.focus({ preventScroll: true }); if (changed) undoable('Saved', was); };
+  t.onblur = () => setTimeout(() => end(true)); t.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); end(true, true); } if (e.key === 'Escape') { e.stopPropagation(); end(false, true); } };
+}
+document.addEventListener('click', e => { const b = e.target.closest('button.cell'); if (b) setTimeout(() => b.isConnected && edit(b)); });
+$('stage').addEventListener('ui:change', e => { const was = structuredClone(S), v = +e.detail.value; if (feel(at, v, was)) { lines(); } });
+const pick = i => { at = i; draw(); $('mini').querySelector('[data-d="' + i + '"]').focus({ preventScroll: true }); };
+$('mini').addEventListener('click', e => { const d = e.target.closest('.dot'); if (d) pick(+d.dataset.d); });
+$('mini').addEventListener('keydown', e => { const n = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (n) { e.preventDefault(); e.stopPropagation(); pick((at + n + 5) % 5); } });
+$('map').addEventListener('keydown', e => { const d = e.target.closest('.dot'), n = { ArrowUp: 1, ArrowDown: -1 }[e.key]; if (!d || !n || locked) return; e.preventDefault(); e.stopPropagation(); const i = +d.dataset.d; if (feel(i, S[i].feel + n, structuredClone(S))) { draw(); $('line').querySelector('[data-d="' + i + '"]').focus({ preventScroll: true }); } });
+$('map').addEventListener('pointerdown', e => {
+  const d = e.target.closest('.dot'); if (!d || locked || e.button) return; const i = +d.dataset.d, was = structuredClone(S), box = $('line'); e.preventDefault(); d.focus({ preventScroll: true });
+  const move = ev => { const r = box.getBoundingClientRect(), f = Math.round((r.height - 34 - (ev.clientY - r.top)) / (r.height - 78) * 4 + 1); if (feel(i, f)) lines(); };
+  const up = () => { removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', stop); if (S[i].feel !== was[i].feel) { draw(); $('line').querySelector('[data-d="' + i + '"]').focus({ preventScroll: true }); undoable(S[i].name + ': ' + FEEL[S[i].feel], was); } }, stop = () => { S = was; up(); draw(); };
+  addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', stop);
+});
+new ResizeObserver(lines).observe(document.querySelector('main'));
+document.addEventListener('ui:state', () => { S = structuredClone(START); locked = ui.state === 'read-only'; if (ui.state === 'first-draft') S = S.map((s, i) => ({ ...s, feel: 3, thinks: '', wrong: '', idea: '', where: i < 2 ? s.where : '' })); draw(); });
+draw();
+</script>
+</body>
+</html>

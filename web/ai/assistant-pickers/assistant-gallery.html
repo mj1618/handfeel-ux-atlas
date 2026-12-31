@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assistant gallery</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .page { max-width: 1120px; margin: 0 auto; padding: 32px 32px 48px; display: grid; gap: 24px; } .page > * { min-width: 0; }
+  h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; text-wrap: balance; }
+  .tile { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--r-md); background: var(--surface-2); color: var(--text); } .tile--sm { width: 28px; height: 28px; }
+  @media (max-width: 640px) { .page { padding: 20px 16px 40px; gap: 20px; } h1 { font-size: 22px; line-height: 28px; } }
+  .head { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; } .head .ui-control { flex: 0 1 300px; min-width: 0; }
+  .jobs { display: flex; flex-wrap: wrap; gap: 8px; } .jobs .ui-btn[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 16px; list-style: none; margin: 0; padding: 0; }
+  .card { display: flex; flex-direction: column; gap: 14px; padding: 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); min-width: 0; } .card:has(.nm:hover) { background: var(--wash-1); }
+  .who { display: flex; gap: 12px; align-items: flex-start; } .who > div { min-width: 0; } .nm { padding: 0; border: 0; background: none; font: inherit; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); color: inherit; cursor: pointer; text-align: left; } .who p { margin: 0; color: var(--text-muted); text-wrap: pretty; }
+  .card .ui-btn { margin-top: auto; justify-content: space-between; height: auto; min-height: 40px; padding-block: 8px; white-space: normal; text-align: left; font-weight: var(--fw-regular); } .card .ui-btn .ui-icon { color: var(--text-muted); flex: none; }
+  .talk { display: grid; gap: 16px; align-content: start; } .talk p { margin: 0; } .starts { display: grid; gap: 8px; } .starts .ui-btn { height: auto; min-height: 40px; padding-block: 8px; white-space: normal; justify-content: flex-start; text-align: left; font-weight: var(--fw-regular); } .a { display: grid; gap: 4px; line-height: 1.55; }
+  .talk > .ui-bubble--me { justify-self: end; } .say { display: flex; gap: 8px; width: 100%; } .say .ui-input { flex: 1; min-width: 0; }
+  @media (max-width: 640px) { .nm { min-height: 44px; margin-top: -10px; } .who { align-items: flex-start; } .nm + p { margin-top: -10px; } .jobs { flex-wrap: nowrap; overflow-x: auto; margin-inline: -16px; padding: 2px 16px; scrollbar-width: none; } .jobs .ui-btn { flex: none; } .head .ui-control { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="page">
+  <header class="head"><h1>Assistants</h1><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" placeholder="What do you need done?" aria-label="Find an assistant" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></header>
+  <div class="jobs" role="group" aria-label="Kind of work" id="jobs"></div>
+  <ul class="grid" id="grid" aria-label="Assistants"></ul><p class="ui-sr" role="status" id="cnt"></p>
+  <div class="ui-empty" id="none" hidden><h3 id="nt"></h3><p>The general assistant can try, or ask Amara Nwosu for a new one.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="gen">Ask the general assistant</button><button class="ui-btn" id="clr">Show all assistants</button></div></div>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="chat" aria-labelledby="ct"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ct"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="talk" id="talk" role="log" aria-label="Conversation"></div></div><form class="ui-dialog__foot" id="f"><div class="say"><input class="ui-input" id="say" aria-label="Your question" autocomplete="off"><button class="ui-btn ui-btn--primary ui-btn--icon" aria-label="Send"><i data-ui-icon="arrow-up"></i></button></div></form></dialog>
+<!-- handfeel:component:end -->
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+/* ---- the assistants of Northside Supplies: the same in every option. [question, answer, where it looked] ---- */
+const BOTS = {
+  late: { name: 'Late payments', job: 'Money', icon: 'receipt', uses: 14, good: 'Finds unpaid invoices and writes the reminders', words: /late|overdue|unpaid|owe|remind|chase|invoice|paid/i, ask: [['Who is more than three weeks late?', '3 customers, $7,295.00 in all: Marchetti Catering $4,290.00 (28 days), Delacroix Interiors $1,145.00 (24 days) and Okafor and Daughters $1,860.00 (22 days).', '46 open invoices, today'], ['Write a friendly reminder to Marchetti Catering', 'Hello Gina, invoice INV-2031 for $4,290.00 was due on 30 November. Could you tell us when we can expect it? The invoice is attached.', 'INV-2031']] },
+  sales: { name: 'Sales reports', job: 'Money', icon: 'chart', uses: 12, good: 'Answers questions about sales with figures', words: /sales|sold|revenue|best|month|quarter|report|customers? buy/i, ask: [['How did December go against last year?', 'Up 9%: $31,200.00 against $28,600.00. Paper goods grew most. Cleaning supplies fell by $1,400.00.', '612 orders, up to today'], ['Who are our five largest customers?', 'The Royal Hotel, Bellbird Primary School, Marchetti Catering, Banksia Dental Group and Delacroix Interiors. Together they are 41% of sales.', 'Orders of 2026']] },
+  reply: { name: 'Customer replies', job: 'Customers', icon: 'chat', uses: 11, good: 'Drafts answers in your tone, from past emails', words: /reply|answer|email|complain|customer|apolog/i, ask: [['Answer the email about the broken cups', 'Hello Priya, I am sorry the cups arrived broken. A new box leaves today and arrives on Wednesday. Please keep the old one, nobody needs it back.', 'Her email and your returns policy'], ['Say no to a refund after 90 days', 'Hello Tom, our returns run for 30 days, so I cannot refund this order. I can offer 15% off the next one instead.', 'Your returns policy'], ['Write to the customer about the late order', 'Hello Priya, your order leaves two days late, because the cups came in late. It arrives on Wednesday, and the freight is on us.', 'Order 4182 and your last emails'], ['Write a friendly reminder to Marchetti Catering', 'Hi Gina, a quick one before the new year: the November invoice is still open. Could you send it through this week? Tell me if anything on it is wrong.', 'Your last 6 emails to her']] },
+  stock: { name: 'Stock planner', job: 'Stock', icon: 'box', uses: 9, good: 'Says what runs out, and how much to order', words: /stock|runs? out|order more|reorder|supplier|shelf/i, ask: [['What runs out before the new year?', 'Two items: paper napkins on Wednesday and dish soap, 5 litres, on Thursday. Both take 3 days to arrive, so order today.', 'Stock and sales of the last 60 days'], ['How many boxes of cups should I order?', '24 boxes. You sell about 5 a week and the next delivery slot is in February.', 'Sales since July']] },
+  contract: { name: 'Contract reader', job: 'Documents', icon: 'file', uses: 7, good: 'Finds dates, prices and unusual clauses in a contract', words: /contract|clause|agreement|terms|lease|notice|renew/i, ask: [['When can we leave the warehouse lease?', 'On 30 June 2027, with notice in writing by 31 March. Without notice it runs on for two years.', 'Lease, page 6, clause 14.2'], ['Is anything unusual in the courier contract?', 'Yes, one thing: prices can rise twice a year without a limit. The other two courier contracts have a limit of 5%.', 'Courier contract, clause 8']] },
+  notes: { name: 'Meeting notes', job: 'Documents', icon: 'mic', uses: 7, good: 'Turns a recording into decisions and tasks', words: /meeting|recording|minutes|notes|decid/i, ask: [['What did we decide on Monday?', 'Two things: the price list changes on 1 February, and Malik calls the three late customers. Nothing was decided about the van.', 'Monday meeting, 34 minutes'], ['List my tasks from this week', 'Send the price list to print, ask for a second van quote, and approve the leave of Amara.', '3 meetings']] },
+  texts: { name: 'Product texts', job: 'Documents', icon: 'edit', uses: 5, good: 'Writes descriptions from a data sheet', words: /description|product text|describe|web ?shop|headline/i, ask: [['Describe the bamboo tray', 'A light tray for six cups, made of one piece of bamboo. It is safe for food, wipes clean and stacks flat.', 'Data sheet BT-6'], ['Shorten the text of the paper napkins', 'Soft, two layers, 33 cm. 1,200 in a box.', 'Product page']] },
+  leave: { name: 'Leave and pay', job: 'People', icon: 'calendar', uses: 5, good: 'Explains leave, pay days and the handbook', words: /days of leave|my leave|holiday|pay ?day|sick|handbook|salary/i, ask: [['How many days of leave do I have?', '11.5 days. 4 of them end on 30 June if you do not take them.', 'Your leave record'], ['When is the January pay day?', 'Thursday, 14 January.', 'Pay calendar']] },
+  translate: { name: 'Translator', job: 'Documents', icon: 'globe', uses: 4, good: 'Translates letters and keeps your product names', words: /translat|italian|french|german|spanish|vietnamese/i, ask: [['Say in Italian that the order is late', 'Buongiorno, il vostro ordine arriva con due giorni di ritardo, mercoledì. Ci scusiamo per il disagio.', 'Your word list'], ['Translate the return policy into Vietnamese', 'The translation is ready as a document of one page. Have the second paragraph checked: it has legal terms.', 'Returns policy']] },
+  payroll: { name: 'Payroll check', job: 'People', icon: 'lock', uses: 2, good: 'Finds mistakes before the pay run', locked: 'For the payroll team', words: /payroll/i, ask: [] },
+};
+const GENERAL = { name: 'General assistant', icon: 'sparkle', good: 'For everything else' };
+let job = 'All', now = 'late', wait; const JOBS = ['All', ...new Set(Object.values(BOTS).map((b) => b.job))], list = Object.entries(BOTS).sort((a, b) => b[1].uses - a[1].uses);
+$('#jobs').innerHTML = JOBS.map((j) => `<button class="ui-btn ui-btn--sm" type="button" aria-pressed="false" data-job="${j}">${j}</button>`).join('');
+function draw() {
+  const q = $('#q').value.trim(), hit = list.filter(([, b]) => (job === 'All' || b.job === job) && (!q || ui.matches(`${b.name} ${b.good} ${b.job} ${b.ask.map((a) => a[0]).join(' ')}`, q) || b.words.test(q)));
+  $$('#jobs button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.job === job));
+  $('#grid').innerHTML = hit.map(([k, b]) => `<li class="card"><div class="who"><span class="tile">${icon(b.icon)}</span><div>${b.locked ? `<b class="nm" style="cursor:default">${b.name}</b>` : `<button class="nm" type="button" data-open="${k}">${ui.mark(b.name, q)}</button>`}<p>${ui.mark(b.good, q)}</p></div></div>${b.locked ? `<button class="ui-btn" type="button" data-req="${k}"><span>${asked ? 'Asked for access' : `${b.locked}. Ask for access`}</span></button>` : `<button class="ui-btn" type="button" data-open="${k}" data-q="0"><span>“${esc(b.ask[0][0])}”</span>${icon('arrow-right', 'sm')}</button>`}</li>`).join('');
+  $('#none').hidden = !!hit.length; $('#nt').textContent = `No assistant for “${q}”`; $('#cnt').textContent = `${hit.length} assistants`;
+}
+let asked = false;
+const add = (h) => { $('#talk').insertAdjacentHTML('beforeend', h); $('#talk').lastElementChild.scrollIntoView({ block: 'nearest' }); };
+function open(k, q) { now = k; const b = BOTS[k] || GENERAL; clearTimeout(wait); $('#ct').textContent = b.name; $('#say').placeholder = `Ask ${b.name}`; $('#say').value = ''; $('#talk').innerHTML = `<p class="ui-muted">${b.good}.</p>${b.ask && q == null ? `<div class="starts">${b.ask.slice(0, 2).map((a, i) => `<button class="ui-btn" type="button" data-s="${i}">${esc(a[0])}</button>`).join('')}</div>` : ''}`; if (!$('#chat').open) ui.open('chat'); if (q != null) ask(b.ask[q][0]); }
+function ask(q) {
+  const b = BOTS[now] || GENERAL, a = b.ask?.find((x) => x[0] === q); $('.starts')?.remove(); add(`<div class="ui-bubble ui-bubble--me">${esc(q)}</div>`); add(`<div class="a"><span class="ui-spinner ui-spinner--sm" role="img" aria-label="${b.name} is looking"></span></div>`); const el = $('#talk').lastElementChild;
+  wait = setTimeout(() => { el.innerHTML = a ? `<p>${esc(a[1])}</p><p class="ui-small ui-muted">From: ${esc(a[2])}</p>` : `<p>This demo answers the example questions only.</p>`; }, 700);
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.job) { job = b.dataset.job; draw(); } if (b.dataset.open) open(b.dataset.open, b.dataset.q); if (b.dataset.s) { const t = b.textContent; ask(t); $('#say').focus(); }
+  if (b.dataset.req && !asked) { asked = true; draw(); $('[data-req]').focus(); ui.toast('Amara Nwosu gets your request'); }
+  if (b.id === 'clr') { $('#q').value = ''; job = 'All'; draw(); $('#q').focus(); } if (b.id === 'gen') open('general');
+});
+$('#q').oninput = draw; $('#f').onsubmit = (e) => { e.preventDefault(); const t = $('#say').value.trim(); if (!t) return; $('#say').value = ''; ask(t); };
+document.addEventListener('ui:state', () => { const s = ui.state; if ($('#chat').open) ui.close('chat'); asked = false; job = s === 'one-kind' ? 'Money' : 'All'; $('#q').value = { search: 'contract', 'nothing-found': 'book a flight' }[s] || ''; draw(); if (s === 'opened') open('late'); if (s === 'answered') open('late', 0); });
+</script>
+</body>
+</html>

@@ -193,9 +193,9 @@ Generated from `map/work.json` and the files. Mapped: we know it exists. Built: 
 | Work in progress limit `wip-limit` | component | 36 | reviewed | `kanban` `wip-limit-kanban` | 1 of 3 | A column warns when it holds too much |
 | Booking report `booking-figures` | page | 35 | built | `booking-reports` | 3 of 6 | How full the diary is, missed visits and what brings most |
 | Search in a calendar `calendar-search` | component | 35 | mapped |  | 0 of 2 | Find an event by word, person or place, past or coming |
-| Equipment booking `equipment-booking` | flow | 35 | mapped |  | 0 of 3 | Reserve a tool or machine and bring it back |
+| Equipment booking `equipment-booking` | flow | 35 | built | `court-and-equipment-booking` | 4 of 4 | Reserve a tool or machine and bring it back |
 | Booking for a group `group-booking` | flow | 35 | mapped |  | 0 of 3 | One person books for many, with names and needs later |
-| Risk register `risk-register` | page | 35 | mapped |  | 0 of 2 | Risks by chance and harm, with what is done about each |
+| Risk register `risk-register` | page | 35 | built | `risk-and-compliance` | 3 of 3 | Risks by chance and harm, with what is done about each |
 | Save changes back to the template `save-changes-to-template` | component | 35 | mapped |  | 0 of 3 | After changing one run of a template, asks if the template should change too |
 | Daily site log `daily-log` | screen | 34 | mapped |  | 0 of 4 | People, weather, work and trouble of one day |
 | Morning brief `day-summary` | component | 34 | reviewed | `dashboards` | 1 of 3 | Weather, meetings and tasks of today in one glance |
@@ -208,7 +208,7 @@ Generated from `map/work.json` and the files. Mapped: we know it exists. Built: 
 | Change request `change-request` | flow | 33 | built | `work-requests` | 4 of 4 | A wish outside the plan with its cost and days, to agree or not |
 | Fix what an inspection found `corrective-action` | flow | 33 | built | `inspections` | 1 of 4 | A failed check becomes a job with owner, date and proof |
 | Next visit prompt `rebook-prompt` | component | 33 | mapped |  | 0 of 2 | Suggests the next appointment while the customer pays |
-| Courts by the hour `court-grid` | component | 32 | mapped |  | 0 of 3 | Free hours of courts, lanes or pitches side by side |
+| Courts by the hour `court-grid` | component | 32 | built | `court-and-equipment-booking` | 3 of 3 | Free hours of courts, lanes or pitches side by side |
 | Where the crew is `crew-location-map` | screen | 32 | reviewed | `maps` | 1 of 1 | People or vans on a map with job and state |
 | Focus timer `focus-timer` | component | 32 | mapped |  | 0 of 3 | Work and rest in turns, tied to a task |
 | Meeting type template `meeting-type-template` | screen | 32 | mapped |  | 0 of 3 | Decides per kind of call what to listen for and which parts the notes will have |

@@ -92,3 +92,5 @@ The keypad fills the width at the bottom third of the screen. Keys are at least 
 - [Passkey sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in/passkey-first.md) in Sign-in: One button, then your fingerprint, face or screen lock.
 - [Profile picker (who is watching?)](https://mj1618.github.io/handfeel-ux-atlas/index/types/entry-gates/profile-picker.md) in Choices before you enter: Pick your face at the start. Some ask for a PIN, and a child’s cannot be left.
 - [Step-up authentication](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks/just-before-it-matters.md) in Second factor and extra checks: A dialog asks you to confirm it is you, only when you do something risky.
+- Alternative to [On-screen keyboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/on-screen-keyboards/full-keyboard.md) in On-screen keyboards: Letters, numbers and signs drawn in the page. Touch the keys to fill the field above.
+- Alternative to [Numeric keypad](https://mj1618.github.io/handfeel-ux-atlas/index/types/on-screen-keyboards/number-keypad.md) in On-screen keyboards: Ten big digits and only the extra keys this number needs: 00, −1 or +.

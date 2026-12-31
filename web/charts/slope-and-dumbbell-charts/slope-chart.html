@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slope chart</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  h1, p, ul { margin: 0; padding: 0; } ul { list-style: none; }
+  .demo { max-width: 960px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-10); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+  .top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+  .top > div { min-width: 0; } .top h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; } .top p { color: var(--text-muted); }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+  .key { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-5); } .key li { display: flex; align-items: center; gap: 8px; }
+  .sw { flex: none; display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--g); }
+  .g1 { --g: var(--c1); } .g2 { --g: var(--c2); } .g3 { --g: var(--c3); } .g4 { --g: var(--c4); }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-8); gap: var(--sp-5); } }
+
+  .plot { position: relative; height: var(--h); } .plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .plot path { fill: none; stroke: color-mix(in oklab, var(--text) 30%, var(--surface)); stroke-width: 2; } .plot path.lead { stroke-width: 1; } .plot circle { fill: color-mix(in oklab, var(--text) 45%, var(--surface)); } .plot .post { stroke: var(--line); }
+  .s1 { --g: var(--c1); } .s2 { --g: var(--c2); } .plot .hot path { stroke: var(--g); } .plot .hot path.slope { stroke-width: 3.5; } .plot .hot circle { fill: var(--g); }
+  .yr { position: absolute; top: 0; transform: translateX(-50%); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .lab { position: absolute; transform: translateY(-50%); display: flex; align-items: center; gap: 8px; height: var(--lh); padding: 0 6px; border: 0; border-radius: var(--r-sm); background: none; color: var(--text); font: inherit; line-height: 20px; white-space: nowrap; font-variant-numeric: tabular-nums; cursor: pointer; } button.lab:hover { background: var(--wash-1); } .lab span { color: var(--text-muted); }
+  .lab.is-hot { font-weight: var(--fw-strong); } .lab.is-hot span { color: var(--text); } .lab--l { right: calc(100% - var(--x)); cursor: default; } .lab--r { left: var(--x); }
+  .hint { min-height: 24px; }
+</style>
+</head>
+<body>
+<main class="demo">
+  <header class="top"><div><h1>Orders on time, by shop</h1><p class="hint" id="hint" aria-live="polite"></p></div><div class="tools"><span class="ui-segment" id="how" role="group" aria-label="Years"><button type="button" data-value="2" aria-pressed="true">Two years</button><button type="button" data-value="3" aria-pressed="false">Three years</button></span></div></header>
+  <div class="plot" id="plot"></div>
+</main>
+<script>
+/* An invented homeware retailer. Every option of this type uses the same orders of 2026: home delivery against click and collect, and its shops year against year. */
+  const $ = id => document.getElementById(id), esc = ui.escape, MINUS = '\u2212';
+  const signed = n => (n > 0 ? '+' : n < 0 ? MINUS : '') + Math.abs(n);
+
+  /* share of orders delivered on time, in per cent: shop, 2024, 2025, 2026 */
+  const SHOPS = [['Adelaide', 84, 88, 91], ['Ballarat', 85, 83, 74], ['Bendigo', 73, 75, 86], ['Brisbane', 90, 89, 90], ['Canberra', 82, 87, 87], ['Geelong', 70, 72, 89], ['Hobart', 86, 85, 79], ['Perth', 71, 78, 85], ['Newcastle', null, null, 81]]
+    .map(([name, a, b, c]) => ({ name, y: [a, b, c], from: b, to: c, change: b == null ? null : c - b }));
+
+  let n = 2, pick = null;
+  function spread(items, gap, top, bottom) { items.sort((a, b) => a.y - b.y); let last = top - gap; for (const i of items) { i.ly = Math.max(i.y, last + gap); last = i.ly; } let over = last - bottom; if (over > 0) for (let k = items.length - 1, lim = bottom; k >= 0; k--) { items[k].ly = Math.min(items[k].ly, lim); lim = items[k].ly - gap; } return items; }
+  function draw() {
+    const W = $('plot').clientWidth, phone = W < 560, H = phone ? 470 : 460, gap = phone ? 40 : 28, L = phone ? 44 : 130, Rt = phone ? 158 : 190, T = 48, B = 20, all = SHOPS.flatMap(s => s.y.slice(3 - n)).filter(v => v != null), lo = Math.min(...all), hi = Math.max(...all);
+    const x = i => L + (W - L - Rt) * i / (n - 1), y = v => T + (H - T - B) * (hi - v) / (hi - lo), ch = s => { const f = s.y[3 - n]; return f == null ? null : s.to - f; };
+    const moved = SHOPS.filter(s => ch(s) != null).sort((a, b) => ch(b) - ch(a)), up = moved[0], down = moved.at(-1), hot = s => pick ? (s.name === pick ? 1 : 0) : s === up ? 1 : s === down ? 2 : 0;
+    const right = spread(SHOPS.map(s => ({ s, y: y(s.to) })), gap, T, H - B), left = spread(SHOPS.filter(s => s.y[3 - n] != null).map(s => ({ s, y: y(s.y[3 - n]) })), phone ? 22 : 24, T, H - B);
+    const years = ['2024', '2025', '2026'].slice(3 - n);
+    let svg = years.map((_, i) => `<path class="post" d="M${x(i)} ${T - 14}V${H - B + 8}"/>`).join('');
+    svg += [...right].sort((a, b) => hot(a.s) - hot(b.s)).map(({ s, ly }) => { const v = s.y.slice(3 - n), l = left.find(q => q.s === s), pts = v.map((a, i) => a == null ? null : [x(i), y(a)]).filter(Boolean); return `<g class="${hot(s) ? 'hot s' + hot(s) : ''}"><path class="slope" d="M${pts.map(p => p.join(' ')).join('L')}"/><path class="lead" d="M${x(n - 1)} ${y(s.to)}L${x(n - 1) + 18} ${ly}"/>${l ? `<path class="lead" d="M${x(0)} ${l.y}L${x(0) - 14} ${l.ly}"/>` : ''}${pts.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="${hot(s) ? 5.5 : 4}"/>`).join('')}</g>`; }).join('');
+    const focus = document.activeElement?.dataset?.s;
+    $('plot').style.setProperty('--h', H + 'px');
+    $('plot').innerHTML = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${svg}</svg>` + years.map((t, i) => `<span class="yr" style="left:${x(i)}px">${t}</span>`).join('')
+      + left.map(({ s, ly }) => `<span class="lab lab--l${hot(s) ? ' is-hot' : ''}" aria-hidden="true" style="--x:${x(0) - 12}px;--lh:22px;top:${ly}px">${phone ? '' : `<span>${s.name}</span>`}${s.y[3 - n]}</span>`).join('')
+      + right.map(({ s, ly }) => `<button type="button" class="lab lab--r${hot(s) ? ' is-hot' : ''}" data-s="${s.name}" aria-pressed="${pick === s.name}" aria-label="${s.name}, ${ch(s) == null ? `new in 2026, ${s.to}%` : `${s.y[3 - n]}% to ${s.to}%, ${signed(ch(s))}`}" style="--x:${x(n - 1) + 16}px;--lh:${gap}px;top:${ly}px">${s.to}<span>${s.name}</span>${ch(s) == null ? '<span>new</span>' : signed(ch(s))}</button>`).join('');
+    if (focus) document.querySelector(`[data-s="${focus}"]`)?.focus();
+    const p = pick && SHOPS.find(s => s.name === pick); $('hint').textContent = p ? (ch(p) == null ? `${p.name} opened in 2026: ${p.to}%.` : `${p.name} went from ${p.y[3 - n]}% to ${p.to}%.`) : `${up.name} rose most, ${down.name} fell most.`;
+  }
+  $('plot').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (b) pick = pick === b.dataset.s ? null : b.dataset.s; else if (pick) pick = null; else return; draw(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && pick) { pick = null; draw(); } });
+  $('how').addEventListener('ui:change', e => { n = +e.detail.value; draw(); });
+  document.addEventListener('ui:state', () => { n = ui.state === 'three-years' ? 3 : 2; pick = ui.state === 'one-picked' ? 'Hobart' : null; $('how').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value == n)); draw(); });
+  addEventListener('resize', draw);
+</script>
+</body>
+</html>

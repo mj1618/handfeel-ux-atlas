@@ -82,3 +82,4 @@ Job first, then firms, with the button in a bar at the bottom. Offers stand one 
 - [Comparisons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md): Let someone see how two or more things differ, and pick one.
 - [Good, better, best packages](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes/good-better-best.md) in Quotes and approvals by customers: Three versions side by side, extras to tick, and a total that follows.
 - [Compare two scenarios](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/scenario-comparison.md) in Checkers and calculators: Keep one case, change something in the other, and read the difference between them.
+- Alternative to [Request for quotation form](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers/request-for-quotation-form.md) in Working with suppliers: List what you need, tick who to ask, choose two dates and send one request to all.

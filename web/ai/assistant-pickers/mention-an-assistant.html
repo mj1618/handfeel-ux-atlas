@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Type @ to ask an assistant</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the prompt box and the answers ---- */
+  body { background: var(--surface); }
+  .room { display: flex; flex-direction: column; gap: 24px; max-width: 768px; margin: 0 auto; padding: 40px 24px 24px; }
+  .talk { display: flex; flex-direction: column; gap: var(--sp-5); min-width: 0; } .talk:empty { display: none; }
+  .talk .ui-bubble--me { max-width: 88%; white-space: pre-wrap; }
+  .pb { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 12px; border: 1px solid var(--line-field); border-radius: 14px; background: var(--surface); cursor: text; }
+  .pb:focus-within { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+  .pb__in { display: block; box-sizing: border-box; width: 100%; min-height: 56px; max-height: 212px; margin: 0; padding: 2px 6px; border: 0; outline: 0; resize: none; background: none; color: var(--text); font: inherit; font-size: var(--fs-16); line-height: 26px; overflow-wrap: anywhere; scrollbar-width: thin; }
+  .pb__in::placeholder { color: var(--text-muted); opacity: 1; }
+  .pb__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-height: 32px; }
+  .pb__start { display: flex; flex: 1 1 auto; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; } .pb__end { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+  .pb__send.is-stop { width: auto; padding-inline: 12px; }
+  .note { margin: 8px 0 0; padding-inline: 6px; min-height: 20px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .note.is-bad { color: var(--bad); } .note:empty { display: none; }
+  .reply { display: grid; gap: var(--sp-3); min-width: 0; line-height: 1.55; } .reply p { margin: 0; max-width: 66ch; overflow-wrap: anywhere; } .reply .ui-list { margin: 0; border-block: 1px solid var(--line); }
+  .reply .from, .from { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .reply ol { margin: 0; padding-left: 22px; display: grid; gap: 6px; } .reply ul.links { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+  .doing { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); }
+  .pick .ui-icon { color: var(--text-muted); }
+  .words { border: 0; padding: 2px 0; background: none; font: inherit; font-size: var(--fs-13); color: var(--text); text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 3px; cursor: pointer; min-height: 24px; text-align: left; } .words:hover { text-decoration-color: currentColor; }
+  @media (max-width: 640px) { .room { padding: 20px 16px; } .words { min-height: 44px; } }
+  .tile { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: var(--r-md); background: var(--surface-2); color: var(--text); }
+  .ui-menu__item > .tile { flex: 0 0 28px; }
+  .by { display: flex; align-items: center; gap: 8px; font-weight: var(--fw-strong); } .switch { margin: 0; text-align: center; font-size: var(--fs-13); color: var(--text-muted); }
+  .to { display: flex; flex-wrap: wrap; gap: 6px; } .to:empty { display: none; } .to .ui-token .ui-icon:first-child { margin-right: 2px; }
+  #ats { width: min(400px, calc(100vw - 32px)); max-height: 320px; } #ats .ui-two small { font-size: var(--fs-13); line-height: 18px; } #ats .ui-option { min-height: 52px; } .none { padding: 12px; color: var(--text-muted); }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="room"><div class="talk" id="talk" role="region" aria-label="Conversation"></div><div id="dock"></div></main>
+<div class="ui-listbox ui-popover ui-popover--flush" id="ats" role="listbox" aria-label="Assistants" popover="manual"></div>
+<!-- handfeel:component:end -->
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc, money } = ui;
+const HOTEL = 'The Royal Hotel and Conference Centre at Port Melbourne';
+const LATE = [[HOTEL, 'INV-2042', 6415, 7], ['Marchetti Catering', 'INV-2031', 4290, 28], ['Okafor and Daughters', 'INV-2037', 1860.5, 19], ['Delacroix Interiors', 'INV-2033', 1145, 24], ['Bellbird Primary School', 'INV-2040', 932, 10], ['Banksia Dental Group', 'INV-2038', 640, 17]];
+const OWED = LATE.reduce((n, l) => n + l[2], 0), LONG = LATE.filter((l) => l[3] > 21).sort((a, b) => b[3] - a[3]);
+const rows = (list) => ({ rows: list.map(([who, no, sum, days]) => [who, `${no}, ${days} days late`, money(sum)]) });
+const NOTHING = ['I could not find that in your invoices or customers, so I would only be guessing. Ask about late invoices, or name a customer.'];
+const about = (q) => /late|overdue|chase|remind|owe|unpaid|invoice|paid|pay/i.test(q);
+
+/* An answer is a list of blocks: text with **strong** words, { rows }, { steps }, { links }, { from }, { act: [label, run, main] }. */
+const strong = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+const block = (b) => typeof b === 'string' ? `<p>${strong(b)}</p>` : b.from ? `<p class="from">${esc(b.from)}</p>`
+  : b.steps ? `<ol>${b.steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>`
+  : b.links ? `<ul class="links">${b.links.map(([t, h]) => `<li><a class="ui-link" href="#source">${esc(t)}</a> <span class="ui-small ui-muted">${esc(h)}</span></li>`).join('')}</ul>`
+  : b.act ? `<div><button class="ui-btn${b.act[2] ? ' ui-btn--primary' : ''}" type="button" data-act>${esc(b.act[0])}</button></div>`
+  : `<ul class="ui-list ui-list--flush">${b.rows.map(([n, d, a]) => `<li class="ui-list__row"><span class="ui-two ui-two--wrap"><span>${esc(n)}</span><small>${esc(d)}</small></span><span class="ui-list__end ui-num">${esc(a)}</span></li>`).join('')}</ul>`;
+function fill(el, blocks) {
+  el.insertAdjacentHTML('beforeend', blocks.map(block).join(''));
+  const acts = blocks.filter((b) => b.act); $$('[data-act]', el).slice(-acts.length || Infinity).forEach((b, i) => { b.onclick = () => acts[i].act[1](el, b); });
+}
+const toEnd = () => scrollTo({ top: document.documentElement.scrollHeight });
+/* The question, a waiting line, then the answer. stop() ends the waiting and says so. */
+function reply({ q, doing = 'Looking through your invoices', wait = 1100, blocks, now, done, also = '' }) {
+  const talk = $('#talk'); if (q) talk.insertAdjacentHTML('beforeend', `<div class="ui-bubble ui-bubble--me">${esc(q)}</div>`);
+  const el = document.createElement('div'); el.className = 'reply'; talk.append(el);
+  const end = () => { el.innerHTML = ''; fill(el, blocks); done?.(el); };
+  if (now) { end(); return { el, stop() {} }; }
+  el.innerHTML = `<p class="doing"><span class="ui-spinner ui-spinner--sm" aria-hidden="true"></span><span>${esc(doing)}</span>${also}</p>`; ui.say(doing); toEnd();
+  const t = setTimeout(() => { end(); ui.say('The answer is ready'); toEnd(); }, wait);
+  return { el, stop() { clearTimeout(t); el.innerHTML = '<p class="from">You stopped it. Nothing was changed.</p>'; ui.say('Stopped'); done?.(null); } };
+}
+/* The box: grows with the text, Enter sends, Shift+Enter makes a line, Send turns into Stop while it works. */
+function promptBox({ label = 'Your message', placeholder = 'Ask about your invoices or customers', start = '', end = '', send, stop, typed }) {
+  const host = $('#dock'); host.innerHTML = `<form class="pb" novalidate><textarea class="pb__in" rows="2" aria-label="${esc(label)}" placeholder="${esc(placeholder)}"></textarea><div class="pb__foot"><div class="pb__start">${start}</div><div class="pb__end">${end}<button class="ui-btn ui-btn--primary ui-btn--icon pb__send" aria-label="Send">${icon('arrow-up')}</button></div></div></form><p class="note" role="status"></p>`;
+  const form = $('.pb', host), input = $('.pb__in', host), btn = $('.pb__send', host), note = $('.note', host), touch = matchMedia('(pointer: coarse)'); let since = 0;
+  const box = { form, input, busy: false, blocked: false,
+    draw() { input.style.height = 'auto'; if (input.scrollHeight) input.style.height = `${Math.min(212, input.scrollHeight)}px`; if (box.busy) btn.removeAttribute('aria-disabled'); else btn.setAttribute('aria-disabled', !input.value.trim() || box.blocked); },
+    set(t) { input.value = t; box.draw(); }, focus() { setTimeout(() => input.focus({ preventScroll: true })); },
+    note(html, bad) { note.classList.toggle('is-bad', !!bad); if (note.innerHTML !== html) note.innerHTML = html; },
+    work(on) { box.busy = on; since = Date.now(); btn.classList.toggle('is-stop', on); btn.classList.toggle('ui-btn--primary', !on); btn.classList.toggle('ui-btn--icon', !on); btn.innerHTML = on ? `${icon('stop')}<span>Stop</span>` : icon('arrow-up'); btn.setAttribute('aria-label', on ? 'Stop' : 'Send'); box.draw(); },
+    go() { const q = input.value.trim(); if (box.busy) { if (Date.now() - since > 600) stop?.(); return; } if (!q || box.blocked) { input.focus(); return; } send(q); } };
+  form.onsubmit = (e) => { e.preventDefault(); box.go(); };
+  form.onclick = (e) => { if (!e.target.closest('button, input, textarea, a')) input.focus(); };
+  input.onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && !touch.matches) { e.preventDefault(); if (!e.repeat && !box.busy) box.go(); } else if (e.key === 'Escape' && box.busy) { e.preventDefault(); box.go(); } };
+  input.oninput = () => { box.draw(); typed?.(input.value); };
+  let w = 0; new ResizeObserver(() => { if (input.clientWidth !== w) { w = input.clientWidth; box.draw(); } }).observe(input);
+  box.draw(); return box;
+}
+
+/* ---- the assistants of Northside Supplies: the same in every option. [question, answer, where it looked] ---- */
+const BOTS = {
+  late: { name: 'Late payments', job: 'Money', icon: 'receipt', uses: 14, good: 'Finds unpaid invoices and writes the reminders', words: /late|overdue|unpaid|owe|remind|chase|invoice|paid/i, ask: [['Who is more than three weeks late?', '3 customers, $7,295.00 in all: Marchetti Catering $4,290.00 (28 days), Delacroix Interiors $1,145.00 (24 days) and Okafor and Daughters $1,860.00 (22 days).', '46 open invoices, today'], ['Write a friendly reminder to Marchetti Catering', 'Hello Gina, invoice INV-2031 for $4,290.00 was due on 30 November. Could you tell us when we can expect it? The invoice is attached.', 'INV-2031']] },
+  sales: { name: 'Sales reports', job: 'Money', icon: 'chart', uses: 12, good: 'Answers questions about sales with figures', words: /sales|sold|revenue|best|month|quarter|report|customers? buy/i, ask: [['How did December go against last year?', 'Up 9%: $31,200.00 against $28,600.00. Paper goods grew most. Cleaning supplies fell by $1,400.00.', '612 orders, up to today'], ['Who are our five largest customers?', 'The Royal Hotel, Bellbird Primary School, Marchetti Catering, Banksia Dental Group and Delacroix Interiors. Together they are 41% of sales.', 'Orders of 2026']] },
+  reply: { name: 'Customer replies', job: 'Customers', icon: 'chat', uses: 11, good: 'Drafts answers in your tone, from past emails', words: /reply|answer|email|complain|customer|apolog/i, ask: [['Answer the email about the broken cups', 'Hello Priya, I am sorry the cups arrived broken. A new box leaves today and arrives on Wednesday. Please keep the old one, nobody needs it back.', 'Her email and your returns policy'], ['Say no to a refund after 90 days', 'Hello Tom, our returns run for 30 days, so I cannot refund this order. I can offer 15% off the next one instead.', 'Your returns policy'], ['Write to the customer about the late order', 'Hello Priya, your order leaves two days late, because the cups came in late. It arrives on Wednesday, and the freight is on us.', 'Order 4182 and your last emails'], ['Write a friendly reminder to Marchetti Catering', 'Hi Gina, a quick one before the new year: the November invoice is still open. Could you send it through this week? Tell me if anything on it is wrong.', 'Your last 6 emails to her']] },
+  stock: { name: 'Stock planner', job: 'Stock', icon: 'box', uses: 9, good: 'Says what runs out, and how much to order', words: /stock|runs? out|order more|reorder|supplier|shelf/i, ask: [['What runs out before the new year?', 'Two items: paper napkins on Wednesday and dish soap, 5 litres, on Thursday. Both take 3 days to arrive, so order today.', 'Stock and sales of the last 60 days'], ['How many boxes of cups should I order?', '24 boxes. You sell about 5 a week and the next delivery slot is in February.', 'Sales since July']] },
+  contract: { name: 'Contract reader', job: 'Documents', icon: 'file', uses: 7, good: 'Finds dates, prices and unusual clauses in a contract', words: /contract|clause|agreement|terms|lease|notice|renew/i, ask: [['When can we leave the warehouse lease?', 'On 30 June 2027, with notice in writing by 31 March. Without notice it runs on for two years.', 'Lease, page 6, clause 14.2'], ['Is anything unusual in the courier contract?', 'Yes, one thing: prices can rise twice a year without a limit. The other two courier contracts have a limit of 5%.', 'Courier contract, clause 8']] },
+  notes: { name: 'Meeting notes', job: 'Documents', icon: 'mic', uses: 7, good: 'Turns a recording into decisions and tasks', words: /meeting|recording|minutes|notes|decid/i, ask: [['What did we decide on Monday?', 'Two things: the price list changes on 1 February, and Malik calls the three late customers. Nothing was decided about the van.', 'Monday meeting, 34 minutes'], ['List my tasks from this week', 'Send the price list to print, ask for a second van quote, and approve the leave of Amara.', '3 meetings']] },
+  texts: { name: 'Product texts', job: 'Documents', icon: 'edit', uses: 5, good: 'Writes descriptions from a data sheet', words: /description|product text|describe|web ?shop|headline/i, ask: [['Describe the bamboo tray', 'A light tray for six cups, made of one piece of bamboo. It is safe for food, wipes clean and stacks flat.', 'Data sheet BT-6'], ['Shorten the text of the paper napkins', 'Soft, two layers, 33 cm. 1,200 in a box.', 'Product page']] },
+  leave: { name: 'Leave and pay', job: 'People', icon: 'calendar', uses: 5, good: 'Explains leave, pay days and the handbook', words: /days of leave|my leave|holiday|pay ?day|sick|handbook|salary/i, ask: [['How many days of leave do I have?', '11.5 days. 4 of them end on 30 June if you do not take them.', 'Your leave record'], ['When is the January pay day?', 'Thursday, 14 January.', 'Pay calendar']] },
+  translate: { name: 'Translator', job: 'Documents', icon: 'globe', uses: 4, good: 'Translates letters and keeps your product names', words: /translat|italian|french|german|spanish|vietnamese/i, ask: [['Say in Italian that the order is late', 'Buongiorno, il vostro ordine arriva con due giorni di ritardo, mercoledì. Ci scusiamo per il disagio.', 'Your word list'], ['Translate the return policy into Vietnamese', 'The translation is ready as a document of one page. Have the second paragraph checked: it has legal terms.', 'Returns policy']] },
+  payroll: { name: 'Payroll check', job: 'People', icon: 'lock', uses: 2, good: 'Finds mistakes before the pay run', locked: 'For the payroll team', words: /payroll/i, ask: [] },
+};
+const GENERAL = { name: 'General assistant', icon: 'sparkle', good: 'For everything else' };
+const bot = (k) => BOTS[k] || GENERAL, tile = (k) => `<span class="tile" aria-hidden="true">${icon(bot(k).icon, 'sm')}</span>`;
+/* what an assistant says: its example answers, or an honest word that the question is not its job */
+function answer(k, q) {
+  const b = bot(k), a = b.ask?.find((x) => x[0].toLowerCase() === q.toLowerCase());
+  return a ? [a[1], { from: `Looked at: ${a[2]}` }] : b.words?.test(q) ? [`This one is for me, but in this demo I only know: “${b.ask[0][0]}” and “${b.ask[1][0]}”`] : k === 'general' ? ['I can help with that, but I do not see your records. Name an assistant for invoices, stock or contracts.'] : [`That is not my job. What I do: ${b.good[0].toLowerCase()}${b.good.slice(1)}.`];
+}
+const say = (k, q, o = {}) => { const r = reply({ q: o.q === undefined ? q : o.q, doing: `${bot(k).name} is looking`, blocks: answer(k, q), now: o.now, wait: o.wait, done: (el) => { el?.insertAdjacentHTML('afterbegin', `<p class="by">${tile(k)}${bot(k).name}</p>`); o.done?.(el); } }); return r; };
+const list = document.getElementById('ats'); let to = [], runs = [], shut = false;
+const box = promptBox({ placeholder: 'Ask, or type @ for an assistant', start: '<button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" type="button" id="at" aria-label="Choose an assistant">' + icon('at') + '</button>', stop: () => runs.forEach((r) => r.stop()),
+  send(q) { const all = to.length ? [...to] : ['general']; box.set(''); box.note(''); box.work(true); close(); let left = all.length; runs = all.map((k, i) => say(k, q, { q: i ? '' : `${to.map((x) => `@${bot(x).name} `).join('')}${q}`, wait: 900 + i * 700, done: () => { if (!--left) box.work(false); } })); chips(); } });
+const input = box.input; box.form.insertAdjacentHTML('afterbegin', '<div class="to" id="to"></div>');
+input.setAttribute('role', 'combobox'); input.setAttribute('aria-controls', 'ats'); input.setAttribute('aria-expanded', 'false'); input.setAttribute('aria-autocomplete', 'list');
+const chips = () => { $('#to').innerHTML = to.map((k) => `<span class="ui-token">${icon(bot(k).icon, 'sm')}${bot(k).name}<button type="button" data-off="${k}" aria-label="Remove ${bot(k).name}">${icon('x', 'sm')}</button></span>`).join(''); };
+/* the word that starts with @ just before the cursor */
+const word = () => { const m = /(^|\s)@([^@\n]{0,24})$/.exec(input.value.slice(0, input.selectionStart)); return m && { q: m[2], from: input.selectionStart - m[2].length - 1 }; };
+/* start of the name, start of a word in it, start of a word in what it does */
+const rank = (b, q) => { const t = q.trim().toLowerCase(), n = b.name.toLowerCase(); return !t || n.startsWith(t) ? 0 : n.includes(` ${t}`) ? 1 : ` ${b.good.toLowerCase()}`.includes(` ${t}`) ? 2 : 3; };
+let last = null; const isOpen = () => list.matches(':popover-open'), close = () => { if (isOpen()) ui.hide(list); input.setAttribute('aria-expanded', 'false'); nav.set(null); };
+function look() {
+  const w = word(); if (!w) { shut = false; return close(); } if (shut) return;
+  const hit = Object.entries(BOTS).filter(([k, b]) => !b.locked && !to.includes(k) && (!w.q || rank(b, w.q) < 3)).sort((a, b) => rank(a[1], w.q) - rank(b[1], w.q)).slice(0, 6);
+  if (!hit.length && /\s/.test(w.q)) return close();
+  list.innerHTML = hit.map(([k, b]) => `<div class="ui-option" role="option" id="at-${k}" data-k="${k}">${tile(k)}<span class="ui-two"><span>${ui.mark(b.name, w.q)}</span><small>${b.good}</small></span></div>`).join('') || `<p class="none" style="margin:0">No assistant called “${esc(w.q)}”</p>`;
+  if (!isOpen()) { ui.show(list, box.form, { manual: true }); input.setAttribute('aria-expanded', 'true'); } nav.refresh();
+}
+const nav = ui.listbox(input, list, { first: true, pick(o) { const w = word(), t = input.value; if (!w) return; if (to.length === 3) { box.note('Three at once is the limit.'); return close(); } to.push(o.dataset.k); last = { k: o.dataset.k, t }; chips(); const end = input.selectionStart; ui.write(input, t.slice(0, w.from) + t.slice(end).replace(/^ /, '')); input.setSelectionRange(w.from, w.from); close(); box.draw(); input.focus(); ui.say(`${bot(o.dataset.k).name} will answer`); } });
+input.addEventListener('input', (e) => { if (e.inputType === 'historyUndo' && last && input.value === last.t) { to = to.filter((k) => k !== last.k); last = null; chips(); } look(); }); input.addEventListener('click', look); input.addEventListener('blur', () => setTimeout(() => { if (document.activeElement !== input) close(); }, 120)); list.addEventListener('pointerdown', (e) => e.preventDefault());
+input.addEventListener('keydown', (e) => {
+  if (isOpen() && e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); shut = true; close(); }
+  else if (isOpen() && (e.key === 'Enter' || e.key === 'Tab') && nav.active) { e.preventDefault(); e.stopImmediatePropagation(); nav.active.click(); }
+  else if (e.key === 'Backspace' && to.length && !input.selectionStart && !input.selectionEnd) { to.pop(); chips(); }
+}, true);
+$('#at').onclick = () => { const p = input.selectionStart, t = input.value, gap = p && !/\s/.test(t[p - 1]) ? ' ' : ''; input.focus(); ui.write(input, `${t.slice(0, p)}${gap}@${t.slice(p)}`); input.setSelectionRange(p + gap.length + 1, p + gap.length + 1); shut = false; look(); };
+$('#to').onclick = (e) => { const b = e.target.closest('[data-off]'); if (b) { to = to.filter((k) => k !== b.dataset.off); chips(); input.focus(); } };
+document.addEventListener('ui:state', () => {
+  const s = ui.state; runs.forEach((r) => r.stop()); runs = []; $('#talk').innerHTML = ''; box.work(false); to = { chosen: ['late'], 'two-answer': ['late', 'reply'] }[s] || []; chips(); shut = false;
+  box.set(s === 'default' ? 'When can we leave the warehouse lease? @' : s === 'searching' ? '@con' : s === 'chosen' ? 'Who is more than three weeks late?' : '');
+  if (s === 'two-answer') { const q = 'Write a friendly reminder to Marchetti Catering'; say('late', q, { now: true, q: `@Late payments @Customer replies ${q}` }); say('reply', q, { now: true, q: '' }); }
+  close(); if (s === 'default' || s === 'searching') setTimeout(() => { input.focus({ preventScroll: true }); input.setSelectionRange(99, 99); look(); }, 60);
+});
+</script>
+</body>
+</html>

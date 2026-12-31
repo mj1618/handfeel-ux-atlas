@@ -90,6 +90,7 @@ The map stays on top at 40% of the height, the list scrolls under it. Zoom with 
 - [Split list and map](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps/list-with-map.md): The same places as a list and as pins. Point at one and it lights up in the other.
 - [Live delivery map](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/live-until-the-door.md) in Progress and status trackers: Minutes left in large type, a moving van on a map, and how old its position is.
 - Alternative to [Dispatch board with map](https://mj1618.github.io/handfeel-ux-atlas/index/types/logistics-screen/dispatch-board-with-map.md) in Logistics and delivery pages: All rounds and a live map, with the van that will be late on top and one answer that saves the promise.
+- Alternative to [Inbound plane tracker](https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status/inbound-plane-tracker.md) in Flight and ride status: Shows where your plane is now, and what that means for your own departure time.
 
 ## Tested by agents, not by people
 

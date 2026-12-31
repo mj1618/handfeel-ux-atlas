@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overlaid line chart for groups</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  h1, p, ul { margin: 0; padding: 0; } ul { list-style: none; }
+  .demo { max-width: 960px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-10); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+  .top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+  .top > div { min-width: 0; } .top h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; } .top p { color: var(--text-muted); }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+  .key { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-5); } .key li { display: flex; align-items: center; gap: 8px; }
+  .sw { flex: none; display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--g); }
+  .g1 { --g: var(--c1); } .g2 { --g: var(--c2); } .g3 { --g: var(--c3); } .g4 { --g: var(--c4); }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-8); gap: var(--sp-5); } }
+
+  .read { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px var(--sp-6); min-height: 32px; } .read h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; min-width: 5.5em; } .read span { display: inline-flex; align-items: baseline; gap: 8px; } .read .sw { align-self: center; } .read b { font-size: var(--fs-20); line-height: 28px; font-variant-numeric: tabular-nums; }
+  .plot { position: relative; touch-action: pan-y; cursor: crosshair; border-radius: var(--r-md); } .plot svg { display: block; width: 100%; height: 380px; overflow: visible; }
+  .plot text { font: var(--fw-regular) 13px var(--font-ui); fill: var(--text-muted); } .plot .end { font-weight: var(--fw-strong); fill: var(--text); }
+  .plot path { fill: none; stroke: var(--g); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; } .plot path.gap { fill: color-mix(in oklab, var(--text) 6%, transparent); stroke: none; } .plot line { stroke: var(--line); } .plot .at { stroke: var(--text-muted); } .plot circle { fill: var(--g); stroke: var(--surface); stroke-width: 2; }
+  @media (max-width: 640px) { .plot svg { height: 320px; } .tools { width: 100%; } .read { display: grid; grid-template-columns: minmax(0, 1fr); } .read span { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; width: 100%; } .read .apart { display: block; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <header class="top"><div><h1>Orders delivered on time</h1><p>Per month in 2026</p></div><div class="tools" id="groups" role="group" aria-label="Groups shown"></div></header>
+  <div class="read" id="read" aria-live="polite"></div>
+  <div class="plot" id="plot" tabindex="0" role="slider" aria-label="Month" aria-valuemin="1" aria-valuemax="12"></div>
+</main>
+<script>
+/* An invented homeware retailer. Every option of this type uses the same orders of 2026: home delivery against click and collect, and its shops year against year. */
+  const $ = id => document.getElementById(id), esc = ui.escape, MINUS = '\u2212';
+  const signed = n => (n > 0 ? '+' : n < 0 ? MINUS : '') + Math.abs(n);
+
+  const MON = ui.date.MONTHS, G = [{ id: 1, name: 'Home delivery', v: [86, 85, 86, 84, 85, 83, 82, 83, 82, 80, 74, 71] }, { id: 2, name: 'Click and collect', v: [93, 94, 93, 94, 94, 95, 94, 95, 94, 95, 93, 94] }, { id: 3, name: 'Express', v: [null, null, null, 90, 91, 90, 90, 91, 90, 89, 88, 87] }];
+  let on = [1, 2], at = 11;
+  $('groups').innerHTML = G.map(g => `<button class="ui-btn ui-btn--toggle g${g.id}" type="button" data-g="${g.id}" aria-pressed="false"><span class="sw"></span>${g.name}</button>`).join('');
+  function draw() {
+    const gs = G.filter(g => on.includes(g.id)), W = $('plot').clientWidth, H = innerWidth <= 640 ? 320 : 380, phone = W < 560, L = 44, Rt = phone ? 40 : 150, T = 12, B = 34, lo = 60, hi = 100;
+    const x = i => L + (W - L - Rt) * i / 11, y = v => T + (H - T - B) * (hi - v) / (hi - lo);
+    document.querySelectorAll('[data-g]').forEach(b => { b.setAttribute('aria-pressed', on.includes(+b.dataset.g)); });
+    const line = v => { let p = '', up = true; v.forEach((n, i) => { if (n == null) { up = true; return; } p += (up ? 'M' : 'L') + x(i) + ' ' + y(n); up = false; }); return p; };
+    let s = [60, 70, 80, 90, 100].map(v => `<line x1="${L}" x2="${W - Rt}" y1="${y(v)}" y2="${y(v)}"/><text x="${L - 10}" y="${y(v) + 4}" text-anchor="end">${v}%</text>`).join('');
+    s += Array.from({ length: 12 }, (_, i) => phone && i % 3 !== 2 && i ? '' : phone && i === 0 ? `<text x="${x(0)}" y="${H - 8}" text-anchor="middle">${MON[0].slice(0, 3)}</text>` : `<text x="${x(i)}" y="${H - 8}" text-anchor="middle">${MON[i].slice(0, 3)}</text>`).join('');
+    if (gs.length === 2 && !gs.some(g => g.v[0] == null)) s += `<path class="gap" d="${line(gs[0].v)}L${gs[1].v.map((n, i) => [x(i), y(n)].join(' ')).reverse().join('L')}Z"/>`;
+    s += `<line class="at" x1="${x(at)}" x2="${x(at)}" y1="${T}" y2="${H - B}"/>`;
+    s += gs.map(g => `<g class="g${g.id}"><path d="${line(g.v)}"/>${g.v[at] == null ? '' : `<circle cx="${x(at)}" cy="${y(g.v[at])}" r="5.5"/>`}<text class="end" x="${x(11) + 12}" y="${y(g.v[11]) + 4 + (g.id === 3 && on.includes(2) ? 6 : 0)}">${phone ? g.v[11] : g.name}</text></g>`).join('');
+    $('plot').innerHTML = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${s}</svg>`; $('plot').x = x;
+    const have = gs.filter(g => g.v[at] != null), vals = have.map(g => g.v[at]), apart = Math.max(...vals) - Math.min(...vals);
+    $('read').innerHTML = `<h2>${MON[at]}</h2>` + gs.map(g => `<span class="g${g.id}"><i class="sw"></i>${g.name} <b>${g.v[at] == null ? 'not yet offered' : g.v[at] + '%'}</b></span>`).join('') + (have.length > 1 ? `<span class="apart ui-muted">${apart} ${apart === 1 ? 'point' : 'points'} apart</span>` : '');
+    $('plot').setAttribute('aria-valuenow', at + 1); $('plot').setAttribute('aria-valuetext', MON[at] + ': ' + gs.map(g => `${g.name} ${g.v[at] == null ? 'not yet offered' : g.v[at] + '%'}`).join(', '));
+  }
+  const pick = e => { const r = $('plot').getBoundingClientRect(), x = $('plot').x, i = Math.round((e.clientX - r.left - x(0)) / (x(1) - x(0))), n = Math.max(0, Math.min(11, i)); if (n !== at) { at = n; draw(); } };
+  $('plot').addEventListener('pointermove', pick); $('plot').addEventListener('pointerdown', pick);
+  $('plot').addEventListener('keydown', e => { const n = { ArrowLeft: at - 1, ArrowDown: at - 1, ArrowRight: at + 1, ArrowUp: at + 1, Home: 0, End: 11 }[e.key]; if (n == null) return; e.preventDefault(); at = Math.max(0, Math.min(11, n)); draw(); });
+  $('groups').addEventListener('click', e => { const b = e.target.closest('[data-g]'); if (!b) return; const id = +b.dataset.g; if (on.includes(id)) { if (on.length === 1) { ui.toast('One group has to stay'); return; } on = on.filter(x => x !== id); } else on.push(id); draw(); });
+  document.addEventListener('ui:state', () => { on = ui.state === 'three-groups' ? [1, 2, 3] : [1, 2]; at = ui.state === 'one-month' ? 5 : 11; draw(); });
+  addEventListener('resize', draw);
+</script>
+</body>
+</html>

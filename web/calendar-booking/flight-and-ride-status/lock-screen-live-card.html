@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lock screen live card</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+:is(h1, h2, h3, p, ul, ol, dl, dd, figure) { margin: 0; }
+  .pg { max-width: 920px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-10); display: grid; gap: var(--sp-6); }
+  .big { font-size: var(--fs-32); line-height: 40px; font-weight: 600; letter-spacing: -.02em; text-wrap: balance; }
+  .is-late { color: var(--warn); } .is-off { color: var(--bad); }
+  .was { color: var(--text-muted); font-size: var(--fs-13); } .was s { text-decoration-thickness: 1px; }
+  @media (max-width: 859px) { .pg { padding: var(--sp-5) var(--sp-4) var(--sp-8); gap: var(--sp-5); } .big { font-size: 28px; line-height: 34px; } }
+  body { background: var(--surface); } .lk { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: var(--sp-12); max-width: 1000px; min-height: 100dvh; margin: 0 auto; padding: var(--sp-6) var(--sp-8); box-sizing: border-box; align-items: center; justify-items: center; }
+  .ph { position: relative; width: 100%; max-width: 372px; height: 700px; border-radius: 48px; border: 9px solid color-mix(in oklab, var(--text) 88%, var(--surface)); overflow: hidden; box-sizing: border-box; background: linear-gradient(170deg, color-mix(in oklab, oklch(from var(--c1) .42 .08 240) 100%, transparent), oklch(from var(--c1) .3 .06 265) 60%, oklch(from var(--c1) .24 .05 285)); --w: oklch(from var(--c1) .985 0 0); color: var(--w); display: flex; flex-direction: column; }
+  .clk { text-align: center; padding-top: 72px; } .clk span { font-size: var(--fs-16); font-weight: 500; } .clk b { display: block; font-size: 84px; line-height: 88px; font-weight: 600; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .pill { position: absolute; top: 12px; left: 50%; translate: -50% 0; min-width: 110px; height: 34px; border-radius: 17px; background: oklch(from var(--c1) .1 0 0); color: var(--w); border: 0; font: 600 var(--fs-13)/34px var(--font-ui); display: flex; justify-content: space-between; align-items: center; gap: 56px; padding: 0 12px; box-sizing: border-box; font-variant-numeric: tabular-nums; } button.pill { cursor: pointer; min-width: 236px; height: 40px; border-radius: 20px; } .pill .ui-icon { width: 18px; height: 18px; } .pill span { display: flex; gap: 5px; align-items: center; white-space: nowrap; }
+  .lc { display: block; width: calc(100% - 20px); margin: auto 10px 76px; padding: 16px 18px; border: 0; border-radius: 26px; background: oklch(from var(--c1) .16 .012 265); color: var(--w); font: 400 var(--fs-14)/20px var(--font-ui); text-align: left; cursor: pointer; box-sizing: border-box; } .lc:focus-visible, button.pill:focus-visible { outline: 3px solid var(--w); outline-offset: 2px; } .lc small { font-size: var(--fs-13); line-height: 18px; color: oklch(from var(--c1) .8 .01 265); }
+  .lc__a { display: flex; justify-content: space-between; gap: var(--sp-2); } .lc__m { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: var(--sp-3); margin: 4px 0 10px; } .lc__m b { display: block; font-size: 30px; line-height: 36px; font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .lc__m .r { text-align: right; } .lc .is-w { color: oklch(from var(--warn) .84 .13 80); } .plate { font-family: var(--font-mono); letter-spacing: .03em; }
+  .trk { position: relative; height: 22px; } .trk::before, .trk i { content: ""; position: absolute; left: 0; top: 9px; height: 4px; border-radius: 2px; background: oklch(from var(--c1) .42 .01 265); width: 100%; } .trk i { background: var(--w); } .trk span { position: absolute; top: 0; margin-left: -11px; width: 22px; height: 22px; background: oklch(from var(--c1) .16 .012 265); display: grid; place-items: center; }
+  .app { flex: 1; padding: 72px 20px 20px; display: grid; gap: 14px; align-content: start; } .app i { display: block; height: 14px; border-radius: 7px; background: oklch(from var(--c1) .98 0 0 / .18); } .app i.t { height: 26px; width: 60%; } .app i.b { height: 150px; border-radius: 18px; }
+  .hm { position: absolute; bottom: 8px; left: 50%; translate: -50% 0; width: 120px; height: 5px; border-radius: 3px; background: var(--w); }
+  .rt { display: grid; gap: var(--sp-5); width: 100%; } .mo { display: grid; } .mo h2 { font-size: var(--fs-13); font-weight: 600; color: var(--text-muted); padding: var(--sp-3) 0 var(--sp-1); } .mo button { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-3); padding: 9px var(--sp-3); margin: 0 calc(var(--sp-3) * -1); border: 0; border-radius: var(--r-md); background: none; font: 400 var(--fs-14)/20px var(--font-ui); color: inherit; text-align: left; cursor: pointer; } .mo button span:last-child { color: var(--text-muted); font-variant-numeric: tabular-nums; } .mo button:hover { background: var(--wash-1); } .mo button[aria-pressed=true] { background: var(--wash-2); font-weight: 600; } .mo button:focus-visible { outline: 2px solid var(--accent); }
+  @media (max-width: 859px) { .lk { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); padding: var(--sp-4); } .ph { height: 520px; } .clk { padding-top: 56px; } .clk b { font-size: 68px; line-height: 72px; } .lc { margin-bottom: 36px; } .mo button { min-height: 44px; align-items: center; } }
+</style>
+</head>
+<body>
+<main class="lk"><div class="ph" id="ph"></div><div class="rt"><span class="ui-segment" role="group" aria-label="Phone" id="lock"><button aria-pressed="true" data-value="locked">Locked</button><button aria-pressed="false" data-value="open">In another app</button></span><div class="mo" id="mo"></div></div></main>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="full"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="full-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="full-b"></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, ic = ui.icon;
+const plane = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M18.500 10c0-.9-1-1.400-2.200-1.400h-3.900L7.500 2.600H5.700l2.200 6H4.300L2.600 6.600H1.300l1 3.400-1 3.400h1.300l1.700-2h3.600l-2.200 6h1.800l4.900-6h3.900c1.200 0 2.200-.5 2.200-1.400Z"/></svg>';
+const car = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M3.200 9 4.700 5.100C5 4.400 5.700 4 6.400 4h7.200c.7 0 1.400.4 1.700 1.100L16.800 9c.7.3 1.200 1 1.200 1.800V15c0 .6-.4 1-1 1h-1c-.6 0-1-.4-1-1v-.8H5v.8c0 .6-.4 1-1 1H3c-.6 0-1-.4-1-1v-4.200C2 10 2.500 9.300 3.200 9Zm2 0h9.600l-1.100-2.900H6.300ZM5 12.600a1.100 1.100 0 1 0 0-2.200 1.100 1.100 0 0 0 0 2.200Zm10 0a1.100 1.100 0 1 0 0-2.200 1.100 1.100 0 0 0 0 2.200Z"/></svg>';
+/* One fact on the left, one on the right, one line. Each moment chooses which. */
+const M = {
+  default: { g: 'Flight', n: 'Before boarding', t: '12:58', a: ['SL 418 to Melbourne', 'On time'], l: ['Gate', '24'], r: ['Boarding in', '17 min'], f: 0, full: ['Boarding pass', 'Seat 14A, gate 24, boarding 1:15 pm'], pill: ['Gate 24', '17 min'] },
+  late: { g: 'Flight', n: 'Late', t: '12:20', a: ['SL 418 to Melbourne', '45 min late', 1], l: ['Gate', '24'], r: ['Leaves', '2:15 pm'], f: 0, full: ['SL 418 is 45 min late', 'Leaves 2:15 pm. Boarding 1:45 pm at gate 24'], pill: ['Late', '2:15 pm'] },
+  'gate-changed': { g: 'Flight', n: 'Gate changed', t: '1:38', a: ['SL 418 to Melbourne', 'Was gate 24', 1], l: ['New gate', '31', 1], r: ['Boarding in', '7 min'], f: 0, full: ['Go to gate 31', '6 minutes on foot from gate 24'], pill: ['Gate 31', '7 min'] },
+  boarding: { g: 'Flight', n: 'Boarding', t: '1:52', a: ['SL 418 to Melbourne', 'Boarding now'], l: ['Seat', '14A'], r: ['Gate 24 closes in', '13 min'], f: 0, full: ['Boarding pass', 'Seat 14A, group 2, gate 24'], pill: ['14A', '13 min'] },
+  'in-the-air': { g: 'Flight', n: 'In the air', t: '4:32', a: ['SL 418 to Melbourne', '39 min late'], l: ['Lands at', '5:34 pm'], r: ['To go', '1 h 2 min'], f: .55, full: ['SL 418', 'Lands 5:34 pm at gate 12'], pill: ['5:34 pm', '1 h 2 min'] },
+  landed: { g: 'Flight', n: 'Landed', t: '5:41', a: ['SL 418 to Melbourne', 'Landed 5:36 pm'], l: ['Bags on belt', '4'], r: ['First bags', '14 min'], f: 1, full: ['Bags on belt 4', '5 minutes from gate 12, down the stairs'], pill: ['Belt 4', '14 min'] },
+  'driver-coming': { g: 'Ride', n: 'Driver on the way', t: '10:31', car: 1, a: ['White sedan, Dana', 'Main entrance'], l: ['Number plate', 'KZB 418'], r: ['Here in', '3 min'], f: .6, full: ['Dana is 3 min away', 'White sedan, KZB 418. Meet at the main entrance'], pill: ['KZB 418', '3 min'] },
+  'driver-here': { g: 'Ride', n: 'Driver is here', t: '10:34', car: 1, a: ['White sedan, Dana', 'Waits until 10:39 am'], l: ['Number plate', 'KZB 418'], r: ['Your code', '4821'], f: 1, full: ['Dana is here', 'White sedan, KZB 418. Tell her the code 4821'], pill: ['KZB 418', 'Here'] },
+  'on-the-ride': { g: 'Ride', n: 'On the way', t: '10:44', car: 1, a: ['To the airport, with Dana', 'KZB 418'], l: ['There at', '10:56 am'], r: ['To go', '12 min'], f: .45, full: ['There at 10:56 am', 'Airport, domestic terminal'], pill: ['10:56 am', '12 min'] },
+};
+let k = 'default', locked = true;
+function draw() { const m = M[k], i = m.car ? car : plane, sub = m.car ? 'Ride' : 'Flight';
+  $('#ph').innerHTML = locked ? `<span class="pill" aria-hidden="true"></span><div class="clk"><span>Monday 28 December</span><b>${m.t}</b></div><button class="lc" id="card" aria-label="${sub}. ${m.a[0]}, ${m.a[1]}. ${m.l.slice(0, 2).join(' ')}. ${m.r[0]} ${m.r[1]}. Press for more"><span class="lc__a"><span>${m.a[0]}</span><span class="${m.a[2] ? 'is-w' : ''}">${m.a[1]}</span></span><span class="lc__m"><span><small>${m.l[0]}</small><b class="${m.l[2] ? 'is-w' : ''} ${m.l[1].startsWith('KZB') ? 'plate' : ''}">${m.l[1]}</b></span><span class="r"><small>${m.r[0]}</small><b>${m.r[1]}</b></span></span><span class="trk" style="display:block"><i style="width:${m.f * 100}%"></i><span style="left:clamp(11px, ${m.f * 100}%, calc(100% - 11px))">${i}</span></span></button><span class="hm"></span>`
+    : `<button class="pill" id="card" aria-label="${sub}: ${m.pill.join(', ')}. Press for more"><span>${i}${m.pill[0]}</span><span>${m.pill[1]}</span></button><div class="app" aria-hidden="true"><i class="t"></i><i class="b"></i><i></i><i style="width:80%"></i><i class="b"></i><i style="width:70%"></i></div><span class="hm"></span>`;
+  $$('#mo button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.k === k)); }
+$('#mo').innerHTML = ['Flight', 'Ride'].map((g) => `<h2>${g}</h2>${Object.entries(M).filter(([, m]) => m.g === g).map(([id, m]) => `<button type="button" data-k="${id}" aria-pressed="false"><span>${m.n}</span><span>${m.pill[1]}</span></button>`).join('')}`).join('');
+$('#mo').addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (b) { k = b.dataset.k; draw(); ui.say(`${M[k].a.slice(0, 2).join(', ')}. ${M[k].l[0]} ${M[k].l[1]}, ${M[k].r[0]} ${M[k].r[1]}`); } });
+$('#lock').addEventListener('ui:change', (e) => { locked = e.detail.value === 'locked'; draw(); });
+$('#ph').addEventListener('click', (e) => { if (!e.target.closest('#card')) return; const m = M[k]; $('#full-t').textContent = m.full[0]; $('#full-b').innerHTML = `<p>${m.full[1]}</p><p class="ui-muted ui-small">The card opens the full ${m.car ? 'ride' : 'flight'} page.</p>`; ui.open('full', $('#card')); });
+document.addEventListener('ui:state', () => { k = M[ui.state] ? ui.state : 'default'; locked = ui.state !== 'small-form'; $$('#lock button').forEach((b) => b.setAttribute('aria-pressed', (b.dataset.value === 'locked') === locked)); draw(); });
+</script>
+</body>
+</html>

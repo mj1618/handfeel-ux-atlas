@@ -86,6 +86,8 @@ Each row has two lines, name over size. The list opened by @ is nearly as wide a
 - [AI project workspace](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages/ai-project-workspace.md) in AI assistant pages: One page holds the files, instructions and chats of one project.
 - [Slash menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/slash-menu.md) in Launchers and command menus: Type / while writing to insert a heading, a fact or saved text.
 - Alternative to [Context window meter](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-mode-controls/context-meter.md) in AI mode and model controls: A ring in the box shows how full the chat is. Press it to see what takes the room and free some.
+- Alternative to [Replace private data with stand-ins](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-checks/stand-ins.md) in Checks before a prompt is sent: The AI gets “Person 1” instead of the name. The answer comes back with the real one.
+- Alternative to [Token and cost counter](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-checks/token-counter.md) in Checks before a prompt is sent: Under the box: what this message will cost, and how much still fits.
 
 ## Tested by agents, not by people
 

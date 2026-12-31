@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dumbbell chart</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  h1, p, ul { margin: 0; padding: 0; } ul { list-style: none; }
+  .demo { max-width: 960px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-10); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+  .top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+  .top > div { min-width: 0; } .top h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; } .top p { color: var(--text-muted); }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+  .key { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-5); } .key li { display: flex; align-items: center; gap: 8px; }
+  .sw { flex: none; display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--g); }
+  .g1 { --g: var(--c1); } .g2 { --g: var(--c2); } .g3 { --g: var(--c3); } .g4 { --g: var(--c4); }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-8); gap: var(--sp-5); } }
+
+  .rows { display: grid; } .row { display: grid; grid-template-columns: 110px minmax(0, 1fr) 76px; gap: 0 var(--sp-5); align-items: center; min-height: 46px; border-top: 1px solid var(--line); }
+  .row > b { text-align: right; font-variant-numeric: tabular-nums; } .row--head { min-height: 32px; border: 0; font-size: var(--fs-13); color: var(--text-muted); } .row--head > :last-child { text-align: right; }
+  .track { position: relative; height: 46px; margin: 0 34px; } .track > * { position: absolute; top: 50%; } .axis { position: relative; margin: 0 34px; height: 20px; font-variant-numeric: tabular-nums; } .axis span { position: absolute; left: var(--x); transform: translateX(-50%); }
+  .tick { top: 0 !important; bottom: 0; left: var(--x); border-left: 1px solid var(--line); }
+  .val { transform: translateY(-50%); font-size: var(--fs-13); line-height: 18px; font-variant-numeric: tabular-nums; white-space: nowrap; } .val--l { right: calc(100% - var(--x) + 13px); } .val--r { left: calc(var(--x) + 13px); }
+  @media (max-width: 640px) { .row { grid-template-columns: minmax(0, 1fr) auto; padding: 8px 0 2px; } .row .track, .row .axis { grid-column: 1 / -1; grid-row: 2; height: 34px; margin: 0 28px; } .row--head > :first-child, .row--head > :last-child { display: none; } .row--head { padding: 0; min-height: 20px; } .row .axis { height: 20px; grid-row: 1; } .tools, .tools .ui-select { width: 100%; } }
+
+  .bar { left: var(--x); width: var(--w); height: 6px; margin-top: -3px; background: color-mix(in oklab, var(--text) 22%, var(--surface)); }
+  .dot { left: var(--x); width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: var(--g); } .dot--half { clip-path: inset(0 50% 0 0); }
+  .val--m { left: var(--x); top: 0 !important; transform: translateX(-50%); font-size: var(--fs-12); line-height: 15px; }
+  @media (max-width: 640px) { .is-three .track { height: 50px; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <header class="top"><div><h1>Orders on time, by shop</h1><p>2026</p></div><div class="tools">
+    <span class="ui-segment" id="how" role="group" aria-label="Dots per shop"><button type="button" data-value="2" aria-pressed="true">Two groups</button><button type="button" data-value="3" aria-pressed="false">Three groups</button></span>
+    <span class="ui-select"><select id="sort" aria-label="Order"><option value="gap">Widest gap first</option><option value="low">Lowest home delivery first</option><option value="name">A to Z</option></select></span></div></header>
+  <ul class="key" id="key" aria-label="Groups"></ul>
+  <div><div class="row row--head" aria-hidden="true"><span>Shop</span><div class="axis" id="axis"></div><span>Gap</span></div><ul class="rows" id="rows"></ul></div>
+</main>
+<script>
+/* An invented homeware retailer. Every option of this type uses the same orders of 2026: home delivery against click and collect, and its shops year against year. */
+  const $ = id => document.getElementById(id), esc = ui.escape, MINUS = '\u2212';
+  const signed = n => (n > 0 ? '+' : n < 0 ? MINUS : '') + Math.abs(n);
+
+  /* on time in per cent: home delivery, click and collect, express */
+  const DATA = [['Adelaide', 85, 96, 93], ['Ballarat', 66, 92, 81], ['Bendigo', 80, 95, 90], ['Brisbane', 88, 95, 92], ['Canberra', 84, 93, 89], ['Geelong', 87, 94, 90], ['Hobart', 75, 90, 84], ['Newcastle', 81, 81, null], ['Perth', 78, 97, 88]], NAME = ['Home delivery', 'Click and collect', 'Express'];
+  let n = 2, sort = 'gap';
+  const x = v => (v - 60) / 40 * 100, ticks = [60, 70, 80, 90, 100].map(v => `<span class="tick" style="--x:${x(v)}%"></span>`).join('');
+  $('axis').innerHTML = [60, 70, 80, 90, 100].map(v => `<span style="--x:${x(v)}%">${v}%</span>`).join('');
+
+  function draw() {
+    const gap = r => { const v = r.slice(1, n + 1).filter(a => a != null); return Math.max(...v) - Math.min(...v); };
+    const rows = [...DATA].sort({ gap: (a, b) => gap(b) - gap(a), low: (a, b) => a[1] - b[1], name: (a, b) => a[0].localeCompare(b[0]) }[sort]);
+    $('key').innerHTML = NAME.slice(0, n).map((t, i) => `<li class="g${i + 1}"><span class="sw"></span>${t}</li>`).join('');
+    $('rows').classList.toggle('is-three', n === 3);
+    $('rows').innerHTML = rows.map(r => {
+      const v = r.slice(1, n + 1).map((a, i) => ({ a, i })).filter(p => p.a != null), s = [...v].sort((p, q) => p.a - q.a), lo = s[0], hi = s.at(-1), same = lo.a === hi.a;
+      return `<li class="row"><span>${r[0]}</span><div class="track" aria-hidden="true">${ticks}<span class="bar" style="--x:${x(lo.a)}%;--w:${x(hi.a) - x(lo.a)}%"></span>${[...v].reverse().map(p => `<span class="dot g${p.i + 1}${same && !p.i ? ' dot--half' : ''}" style="--x:${x(p.a)}%"></span>`).join('')}${same ? '' : `<span class="val val--l" style="--x:${x(lo.a)}%">${lo.a}</span>`}<span class="val val--r" style="--x:${x(hi.a)}%">${hi.a}</span>${s.length === 3 ? `<span class="val val--m" style="--x:${x(s[1].a)}%">${s[1].a}</span>` : ''}</div><span class="ui-sr">${v.map(p => `${NAME[p.i]} ${p.a}%`).join(', ')}, gap </span><b>${same ? 'Same' : gap(r)}</b></li>`; }).join('');
+  }
+  $('how').addEventListener('ui:change', e => { n = +e.detail.value; draw(); });
+  $('sort').onchange = e => { sort = e.target.value; draw(); };
+  document.addEventListener('ui:state', () => { n = ui.state === 'three-groups' ? 3 : 2; sort = ui.state === 'a-to-z' ? 'name' : 'gap'; $('sort').value = sort; $('how').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value == n)); draw(); });
+</script>
+</body>
+</html>

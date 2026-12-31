@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Risk heat map with arrows: what moved since last time</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* shared by the options of this type */
+body { background: var(--surface); }
+.pg { gap: var(--sp-5); overflow-wrap: anywhere; }
+.pg p, .ui-dialog p { margin: 0; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--sp-3) var(--sp-4); }
+.head > div:first-child { flex: 1 1 200px; min-width: 0; display: grid; gap: 4px; }
+.head h1 { margin: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; text-wrap: balance; }
+.head p { color: var(--text-muted); }
+.name { border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-strong); text-align: left; padding: 0; margin: 0; cursor: pointer; border-radius: 3px; min-width: 0; min-height: 24px; }
+.name:hover { text-decoration: underline; text-underline-offset: 3px; }
+.num { font-variant-numeric: tabular-nums; }
+.is-bad { color: var(--bad); } .is-good { color: var(--good); }
+.ui-dialog__body { display: grid; gap: var(--sp-5); align-content: start; }
+.ui-dialog .ui-dl { margin: 0; }
+h2.h, h3.h { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+@media (max-width: 640px) { .head h1 { font-size: 22px; line-height: 28px; } .pg { gap: var(--sp-4); } }
+.mid { max-width: 1000px; margin-inline: auto; width: 100%; }
+.ui-segment { overflow-wrap: normal; } .ui-segment button { white-space: nowrap; } .ui-dialog__body { padding-top: 6px; }
+.t-high { background: color-mix(in oklab, var(--bad) 20%, var(--surface)); } .t-mid { background: color-mix(in oklab, var(--warn) 15%, var(--surface)); } .t-low { background: var(--surface-2); }
+/* this option */
+.bar { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-4); align-items: center; }
+.two { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(280px, 1fr); gap: var(--sp-8); align-items: start; }
+.mx { position: relative; display: grid; grid-template-columns: 64px repeat(5, minmax(0, 1fr)); grid-auto-rows: 96px; gap: 3px; }
+.cell { border-radius: var(--r-sm); display: flex; flex-wrap: wrap; gap: 6px; align-content: center; justify-content: center; padding: 4px; min-width: 0; }
+.y { align-self: center; color: var(--text-muted); font-size: var(--fs-13); }
+.xs { display: grid; grid-template-columns: 64px repeat(5, minmax(0, 1fr)); gap: 3px; margin-top: 6px; color: var(--text-muted); font-size: var(--fs-13); text-align: center; }
+.dot { position: relative; z-index: 2; width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--surface); background: var(--text); color: var(--surface); font: var(--fw-strong) var(--fs-14)/1 var(--font-ui); font-variant-numeric: tabular-nums; cursor: pointer; padding: 0; }
+.dot[aria-pressed=true] { background: var(--primary); color: var(--on-primary); outline: 2px solid var(--primary); outline-offset: 1px; }
+.mx svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; overflow: visible; }
+.mx path, .mx circle { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; } .up { stroke: var(--bad); } .down { stroke: var(--good); }
+.mx .off { stroke: var(--line-press); }
+.grp { display: grid; gap: var(--sp-1); } .side { display: grid; gap: var(--sp-5); }
+.grp ul { list-style: none; margin: 0; padding: 0; }
+.row { width: 100%; display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: var(--sp-2); align-items: center; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; padding: 8px; margin: 0 -8px; width: calc(100% + 16px); cursor: pointer; }
+.row:hover { background: var(--wash-1); } .row[aria-pressed=true] { background: var(--wash-accent); }
+.row > b { font-variant-numeric: tabular-nums; } .row .why { grid-column: 2 / -1; color: var(--text-muted); font-size: var(--fs-13); }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } }
+@media (max-width: 640px) { .mx { grid-template-columns: 54px repeat(5, minmax(0, 1fr)); grid-auto-rows: 58px; } .xs { grid-template-columns: 54px repeat(5, minmax(0, 1fr)); } .xs .m { visibility: hidden; } .xs span:last-child { white-space: nowrap; justify-self: end; } .dot { width: 26px; height: 26px; font-size: var(--fs-13); } .dot::after { content: ""; position: absolute; inset: -9px; } .cell { gap: 1px; padding: 0; } .row { min-height: 44px; } .bar, .bar .ui-segment { width: 100%; } .bar .ui-segment button { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide pg">
+  <header class="head"><div><h1 id="t"></h1><p id="s"></p></div>
+  <div class="bar"><span class="ui-segment" role="group" aria-label="Compare now with" id="cmp"><button aria-pressed="true" data-value="last">Since September</button><button aria-pressed="false" data-value="raw">Without our steps</button></span></div></header>
+  <div class="two"><section aria-label="Heat map"><div class="mx" id="mx"></div><p class="xs" id="xs" aria-hidden="true"></p></section><section class="side" id="side" aria-label="Risks"></section></div>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const h = ui.escape, icon = ui.icon, state = ui.state, D = s => ui.date.fromIso(s), TODAY = ui.date.iso(ui.date.today());
+// draw again and keep the focus on the same control
+function keep(draw) { const k = document.activeElement?.dataset?.k; draw(); if (k) $(`[data-k="${CSS.escape(k)}"]`)?.focus({ preventScroll: true }); }
+const add = (s, n) => ui.date.iso(ui.date.addDays(D(s), n)), day = s => `${D(s).getDate()} ${ui.date.MONTHS[D(s).getMonth()].slice(0, 3)}`;
+const gap = (a, b) => Math.round((D(b) - D(a)) / 864e5), n1 = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const PEOPLE = { ik: ['Imogen Kerr', 'IK', 1], jw: ['Jonah Weiss', 'JW', 2], am: ['Ailsa McKinnon', 'AM', 5], mo: ['Malik Osei', 'MO', 4], rl: ['Rosa Lindqvist', 'RL', 3], pr: ['Priya Raghunathan', 'PR', 6] };
+const first = p => PEOPLE[p][0].split(' ')[0], face = (p, size = 'xs') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[p][2]}" aria-hidden="true">${PEOPLE[p][1]}</span>`;
+const options = pick => Object.entries(PEOPLE).map(([k, v]) => `<option value="${k}" ${k === pick ? 'selected' : ''}>${v[0]}</option>`).join('');
+
+const CHANCE = ['Rare', 'Unlikely', 'Possible', 'Likely', 'Almost certain'], HARM = ['Tiny', 'Small', 'Medium', 'Large', 'Severe'];
+// chance times harm; a severe harm is never low, however rare it is
+const level = ([c, m]) => c * m >= 15 ? 'high' : c * m >= 8 || m === 5 ? 'mid' : 'low', WORD = { high: 'High', mid: 'Medium', low: 'Low' };
+const badge = p => `<span class="ui-badge ${level(p) === 'high' ? 'ui-badge--bad' : level(p) === 'mid' ? '' : 'ui-badge--plain'}">${WORD[level(p)]} ${p[0] * p[1]}</span>`;
+const RISKS = [
+  { id: 'pay', n: 'Card payments stop during a sale', w: 'jw', raw: [4, 5], last: [2, 4], now: [4, 4], why: 'Two short outages since October.', todo: [['Add a second payment provider', '2027-01-15'], ['Test the switch before the next sale', '2027-02-05']] },
+  { id: 'data', n: 'Customer data is stolen', w: 'jw', raw: [5, 5], last: [4, 5], now: [3, 5], why: 'All staff now sign in with a second step.', todo: [['Delete customers who left two years ago', '2027-01-29'], ['Second sign-in step for all staff', '2026-11-30', 1]] },
+  { id: 'supplier', n: 'Main supplier cannot deliver', w: 'ik', raw: [4, 5], last: [3, 4], now: [3, 4], why: 'Still 60% of our stock from one supplier.', todo: [['Sign a second supplier for bed linen', '2026-12-18'], ['Keep four weeks of the 20 best sellers', '2026-10-30', 1]] },
+  { id: 'fire', n: 'Fire in the warehouse', w: 'mo', raw: [2, 5], last: [1, 5], now: [1, 5], why: 'Alarm and sprinklers were checked in October.', todo: [['Fire drill with the new team', '2027-02-12'], ['Yearly alarm check', '2026-10-14', 1]] },
+  { id: 'rate', n: 'A weak dollar makes stock dearer', w: 'am', raw: [3, 4], last: [3, 3], now: [3, 3], why: 'Prices are fixed until March.', todo: [['Agree prices in dollars from April', '2027-03-01']] },
+  { id: 'refund', n: 'Fake refund claims', w: 'rl', raw: [4, 3], last: [3, 2], now: [4, 2], why: '14 suspicious claims this quarter, 6 the one before.', todo: [['Ask for a photo above $80', '2027-01-08']] },
+  { id: 'van', n: 'Accident with a delivery van', w: 'mo', raw: [4, 4], last: [3, 4], now: [2, 4], why: 'All eight drivers have done the safety course.', todo: [['Service both vans', '2027-01-22'], ['Safety course for drivers', '2026-11-13', 1]] },
+  { id: 'payroll', n: 'Only one person can run payroll', w: 'am', raw: [3, 4], last: [3, 3], now: [2, 3], why: 'Rosa has done the last two pay runs with Ailsa.', todo: [['Rosa runs January payroll alone', '2027-01-20']] },
+  { id: 'reviews', n: 'Bad reviews after late parcels', w: 'rl', raw: [4, 3], last: [4, 2], now: [3, 2], why: 'Late parcels fell from 6% to 3%.', todo: [['Message people before a parcel is late', '2027-02-26']] },
+  { id: 'label', n: 'Product labels break the rules', w: 'ik', raw: [3, 3], last: [2, 2], now: [2, 2], why: 'No complaint this year.', todo: [['Check labels of the new children’s range', '2027-01-29']] }];
+const score = p => p[0] * p[1], risk = id => RISKS.find(r => r.id === id), next = r => r.todo.find(t => !t[2]);
+const LV = { high: 0, mid: 1, low: 2 }, byLevel = (a, b) => LV[level(a.now)] - LV[level(b.now)] || score(b.now) - score(a.now) || b.now[1] - a.now[1];
+if (state === 'nothing-moved') RISKS.forEach(r => { r.last = r.now; });
+let from = state === 'without-our-steps' ? 'raw' : 'last', on = state === 'one-risk' ? 'pay' : null;
+const L = [...RISKS].sort(byLevel); L.forEach((r, i) => { r.i = i + 1; });
+const move = r => score(r.now) - score(r[from]);
+$('#xs').innerHTML = '<span></span>' + CHANCE.map((c, i) => `<span class="${i % 4 ? 'm' : ''}">${c}</span>`).join('');
+$$('#cmp button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === from));
+function draw() {
+  const worse = L.filter(r => move(r) > 0), better = L.filter(r => move(r) < 0), same = L.filter(r => !move(r));
+  $('#t').textContent = from === 'raw' ? `Our steps make ${better.length === L.length ? 'all ' + L.length : `${better.length} of ${L.length}`} risks smaller` : worse.length || better.length ? `${worse.length} risks got worse, ${better.length} got better` : 'No risk has moved since September';
+  $('#s').textContent = from === 'raw' ? 'Each arrow starts where the risk would be if we did nothing' : worse.length || better.length ? 'Each arrow starts where the risk was on 30 September' : 'All are where they were on 30 September';
+  let g = ''; for (let m = 5; m; m--) { g += `<span class="y">${HARM[m - 1]}</span>`; for (let c = 1; c <= 5; c++) g += `<div class="cell t-${level([c, m])}" data-c="${c}-${m}">${L.filter(r => r.now[0] === c && r.now[1] === m).map(r => `<button class="dot" data-k="d${r.id}" data-r="${r.id}" aria-pressed="${on === r.id}" aria-label="${r.i}, ${h(r.n)}: ${CHANCE[c - 1]}, ${HARM[m - 1].toLowerCase()} harm">${r.i}</button>`).join('')}</div>`; }
+  $('#mx').innerHTML = g + '<svg aria-hidden="true"></svg>';
+  const row = r => `<li><button class="row" data-k="l${r.id}" data-r="${r.id}" aria-pressed="${on === r.id}"><b>${r.i}</b><span>${h(r.n)}</span><span class="num ui-muted">${move(r) ? `${score(r[from])} to ${score(r.now)}` : score(r.now)}</span>${on === r.id ? `<span class="why">${h(from === 'raw' ? r.todo.map(t => t[0]).join('. ') + '.' : r.why)} ${PEOPLE[r.w][0]}</span>` : ''}</button></li>`;
+  const part = (t, l, c = '') => l.length ? `<div class="grp"><h2 class="h ${c}">${t}</h2><ul>${l.map(row).join('')}</ul></div>` : '';
+  $('#side').innerHTML = part(from === 'raw' ? 'Bigger' : 'Got worse', worse, 'is-bad') + part(from === 'raw' ? 'Made smaller by what we do' : 'Got better', better, 'is-good') + part('Same as before', same);
+  arrows();
+}
+function arrows() {
+  const box = $('#mx').getBoundingClientRect(), svg = $('#mx svg'); let s = '';
+  L.filter(move).forEach(r => {
+    const a = $(`[data-c="${r[from].join('-')}"]`).getBoundingClientRect(), b = $(`.dot[data-r="${r.id}"]`).getBoundingClientRect(), k = (r.i % 3 - 1) * a.width * .22;
+    const x1 = a.left - box.left + a.width / 2 + k, y1 = a.top - box.top + (a.height * (r.i % 2 ? .16 : .84)), cx = b.left - box.left + b.width / 2, cy = b.top - box.top + b.height / 2;
+    const d = Math.hypot(cx - x1, cy - y1), R = b.width / 2 + 4; if (d < R + 14) return;
+    const x2 = cx - (cx - x1) / d * R, y2 = cy - (cy - y1) / d * R, w = Math.atan2(cy - y1, cx - x1), p = q => `${(x2 - Math.cos(w + q) * 8).toFixed(1)} ${(y2 - Math.sin(w + q) * 8).toFixed(1)}`;
+    const cl = on && on !== r.id ? 'off' : move(r) > 0 ? 'up' : 'down';
+    s += `<g><circle class="${cl}" cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="4"/><path class="${cl}" d="M${x1.toFixed(1)} ${y1.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}M${p(.55)}L${x2.toFixed(1)} ${y2.toFixed(1)}L${p(-.55)}"/></g>`;
+  });
+  svg.innerHTML = s;
+}
+document.querySelector('.two').addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (!b) return; on = on === b.dataset.r ? null : b.dataset.r; keep(draw); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && on) { on = null; keep(draw); } });
+$('#cmp').addEventListener('ui:change', e => { from = e.detail.value; draw(); });
+draw(); addEventListener('load', arrows); new ResizeObserver(arrows).observe($('#mx'));
+</script>
+</body>
+</html>

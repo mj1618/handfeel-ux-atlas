@@ -75,3 +75,4 @@ All five stay in one row, at least 60 px wide each. The words stay.
 - [Star rating with follow-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings/score-then-why.md) in Ratings and reviews: Press a star and it is saved. Then a short question appears that fits your score.
 - [Mood meter with feeling words](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries/mood-meter.md): Feelings on a field: right is pleasant, up is high energy; press the word that fits.
 - Alternative to [Mood tracker](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries/mood-tracker.md): Press one face a day; a calendar fills up and shows what goes with your good days.
+- Alternative to [Home exercises with feedback](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/home-exercises.md) in Habit and fitness trackers: Watch the movement, tick each set, then say how much it hurt.

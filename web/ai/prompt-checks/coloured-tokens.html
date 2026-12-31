@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coloured tokens, a tokenizer view</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the same in every option of this type ---- */
+  body { background: var(--surface); }
+  .room { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); max-width: 800px; margin: 0 auto; padding: 48px 24px 40px; }
+  .talk { display: grid; gap: var(--sp-4); min-width: 0; } .talk:empty { display: none; }
+  .talk .ui-bubble--me { justify-self: end; max-width: 88%; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .reply { display: grid; gap: var(--sp-3); line-height: 1.6; } .reply p { margin: 0; max-width: 66ch; overflow-wrap: anywhere; } .wait { display: flex; align-items: center; gap: 8px; color: var(--text-muted); font-size: var(--fs-13); }
+  .cap { margin: 0 0 10px; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .pb { display: grid; gap: 12px; padding: 14px; border: 1px solid var(--line-field); border-radius: 14px; background: var(--surface); cursor: text; min-width: 0; }
+  .pb:focus-within { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+  .pb__text { position: relative; min-width: 0; }
+  .pb__in, .pb__under { display: block; box-sizing: border-box; width: 100%; min-height: 58px; margin: 0; padding: 2px 6px; border: 0; font: inherit; font-size: var(--fs-16); line-height: 27px; letter-spacing: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .pb__in { position: relative; outline: 0; resize: none; overflow: hidden; background: none; color: var(--text); } .pb__in::placeholder { color: var(--text-muted); opacity: 1; }
+  .pb__under { position: absolute; inset: 0; color: transparent; pointer-events: none; user-select: none; } .pb__under mark { color: transparent; border: 0; border-radius: 4px; padding: 0; font-weight: inherit; box-shadow: none; text-decoration: none; background: color-mix(in oklab, var(--warn) 24%, transparent); }
+  .pb__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .pb__start { display: flex; flex: 1; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
+  .under { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 10px 0 0; padding-inline: 6px; min-height: 28px; font-size: var(--fs-14); line-height: 20px; } .under p { margin: 0; min-width: 0; flex: 0 1 auto; } .under:empty { display: none; } .under .is-bad { color: var(--bad); }
+  @media (max-width: 640px) { .room { padding: 24px 16px 32px; } }
+  /* ---- this option ---- */
+  .room { max-width: 1080px; }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; } .two > section { display: flex; flex-direction: column; min-width: 0; } @media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); } }
+  .edit { flex: 1; min-height: 220px; font-size: var(--fs-16); line-height: 30px; padding: 14px 16px; border-radius: 14px; resize: vertical; }
+  .cut { flex: 1; margin: 0; min-height: 220px; padding: 15px 17px; border-radius: 14px; background: var(--surface-2); font-size: var(--fs-16); line-height: 30px; white-space: pre-wrap; overflow-wrap: anywhere; box-sizing: border-box; }
+  .cut span { padding: 4px 0; border-radius: 4px; } .cut span:hover { outline: 2px solid var(--text); } .cut .t0 { background: color-mix(in oklab, var(--c1) 22%, var(--surface)); } .cut .t1 { background: color-mix(in oklab, var(--c2) 22%, var(--surface)); } .cut .t2 { background: color-mix(in oklab, var(--c3) 22%, var(--surface)); } .cut .t3 { background: color-mix(in oklab, var(--c4) 22%, var(--surface)); }
+  .figs { display: flex; flex-wrap: wrap; gap: 8px 40px; margin: 0; } .figs div { display: flex; flex-direction: column-reverse; } .figs dt { color: var(--text-muted); font-size: var(--fs-13); } .figs dd { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .tries { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } @media (max-width: 760px) { .edit, .cut { min-height: 150px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="room">
+  <dl class="figs" id="figs"></dl>
+  <div class="two">
+    <section><label class="cap" for="edit">Your text</label><textarea class="ui-textarea edit" id="edit" spellcheck="false"></textarea></section>
+    <section aria-labelledby="ch"><h2 class="cap" id="ch">Cut into tokens</h2><p class="cut" id="cut" tabindex="0"></p></section>
+  </div>
+  <div class="tries"><span class="ui-small ui-muted">Try</span><button class="ui-btn ui-btn--sm" type="button" data-try="text">Plain English</button><button class="ui-btn ui-btn--sm" type="button" data-try="german">German</button><button class="ui-btn ui-btn--sm" type="button" data-try="table">A table</button><button class="ui-btn ui-btn--sm" type="button" data-try="short">Shortened</button></div>
+  <p class="ui-small ui-muted" style="margin:0">An estimate. Each AI model cuts text in its own way.</p>
+</main>
+<!-- handfeel:component:end -->
+<script>
+/* ---- the business: Northside Supplies, a wholesaler, writes to a customer who pays late. The same request in every option of this type. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+/* The box: grows with the text, Enter sends (not on a touch screen), Shift+Enter makes a line. marks(text) colours passages behind the text; the text itself is never redrawn. */
+function promptBox(host, { text = '', label = 'Your request', placeholder = 'Ask for a text, a list or an answer', start = '', marks, typed, send }) {
+  host.innerHTML = `<form class="pb" novalidate><div class="pb__text"><div class="pb__under" aria-hidden="true"></div><textarea class="pb__in" rows="2" aria-label="${esc(label)}" placeholder="${esc(placeholder)}"></textarea></div><div class="pb__foot"><div class="pb__start">${start}</div><button class="ui-btn ui-btn--primary ui-btn--icon" data-send aria-label="Send">${icon('arrow-up')}</button></div></form>`;
+  const form = $('.pb', host), input = $('.pb__in', host), under = $('.pb__under', host), btn = $('[data-send]', host), touch = matchMedia('(pointer: coarse)');
+  const box = { form, input, btn, stop: false,
+    get text() { return input.value; },
+    draw() {
+      input.style.height = 'auto'; if (input.scrollHeight) input.style.height = `${input.scrollHeight}px`;
+      if (marks) { let at = 0, h = ''; for (const m of marks(input.value)) { h += esc(input.value.slice(at, m.start)) + `<mark class="${m.cls ?? ''}">${esc(input.value.slice(m.start, m.end))}</mark>`; at = m.end; } under.innerHTML = h + esc(input.value.slice(at)); }
+      if (!input.value.trim() || box.stop) btn.setAttribute('aria-disabled', 'true'); else btn.removeAttribute('aria-disabled');
+    },
+    write(t) { ui.write(input, t); box.draw(); }, focus() { input.focus({ preventScroll: true }); },
+    go() { const t = input.value.trim(); if (!t) return box.focus(); send?.(t, box); } };
+  form.onsubmit = (e) => { e.preventDefault(); box.go(); };
+  form.onclick = (e) => { if (!e.target.closest('button, input, textarea, a, select, label')) input.focus(); };
+  input.onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && !touch.matches) { e.preventDefault(); if (!e.repeat) box.go(); } };
+  input.oninput = () => { box.draw(); typed?.(input.value, box); };
+  let w = 0; new ResizeObserver(() => { if (input.clientWidth !== w) { w = input.clientWidth; box.draw(); } }).observe(input);
+  input.value = text; box.draw(); return box;
+}
+const MAIL = (who = 'Dana') => `Hello ${who}, a friendly reminder that invoice INV-2042 for $6,415 was due a week ago. Could you let me know when we can expect the payment? If it is already on its way, please ignore this.`;
+/* The message goes up as a bubble; the answer follows. */
+function answer(talk, q, html = `<p>${esc(MAIL())}</p>`, done) {
+  talk.innerHTML = `<div class="ui-bubble ui-bubble--me">${esc(q)}</div><div class="reply"><p class="wait"><span class="ui-spinner ui-spinner--sm" aria-hidden="true"></span>Writing</p></div>`; ui.say('Sent');
+  const el = $('.reply', talk); setTimeout(() => { if (!el.isConnected) return; el.innerHTML = html; ui.say('The answer is ready'); done?.(el); }, 900); return el;
+}
+/* ---- this option ---- */
+/* An estimate of how a model cuts text: short words whole, long ones in pieces, numbers in threes, every sign alone. The space goes with the word after it. */
+const pieces = (t) => (t.match(/ ?[A-Za-z\u00C0-\u024F'’]+| ?\d{1,3}|\n+| ?[^\sA-Za-z\u00C0-\u024F\d]| +/g) ?? []).flatMap((w) => {
+  const s = w.trimStart(), sp = w.slice(0, w.length - s.length); if (!/^[A-Za-z\u00C0-\u024F]/.test(s) || (s.length <= 7 && !/[\u00C0-\u024F]/.test(s))) return [w];
+  const size = /[\u00C0-\u024F]/.test(s) ? 3 : 5, out = []; for (let i = 0; i < s.length; i += size) out.push(s.slice(i, i + size)); if (out.length > 1 && out.at(-1).length < 2) { const l = out.pop(); out[out.length - 1] += l; } out[0] = sp + out[0]; return out; });
+const num = (n) => n.toLocaleString('en-AU');
+const TRY = {
+  text: 'Write a friendly reminder to the Royal Hotel. Invoice INV-2042 for $6,415 is 7 days late. Ask when we can expect the payment, and keep it under 90 words.',
+  german: 'Schreibe eine freundliche Zahlungserinnerung an das Royal Hotel. Rechnung INV-2042 über 6.415 $ ist seit 7 Tagen überfällig. Frage, wann wir mit der Zahlung rechnen können, in höchstens 90 Wörtern.',
+  table: '| Customer | Invoice | Amount | Late |\n|---|---|---|---|\n| Royal Hotel | INV-2042 | $6,415.00 | 7 |\n| Okafor | INV-2037 | $1,860.50 | 19 |',
+  short: 'Friendly reminder to the Royal Hotel: INV-2042, $6,415, 7 days late. When will they pay? Max 90 words.' };
+const edit = $('#edit'), cut = $('#cut'); let wait;
+function show() {
+  const p = pieces(edit.value), words = (edit.value.match(/[^\s|]+/g) ?? []).length;
+  cut.innerHTML = p.slice(0, 1500).map((t, i) => `<span class="t${i % 4}">${esc(t).replace(/\n/g, '↵\n')}</span>`).join('') || '<em class="ui-muted" style="font-style:normal">Nothing to cut yet</em>'; if (p.length > 1500) cut.insertAdjacentText('beforeend', ` and ${num(p.length - 1500)} more`);
+  $('#figs').innerHTML = [['Tokens', p.length], ['Words', words], ['Characters', edit.value.length]].map(([a, b]) => `<div><dt>${a}</dt><dd>${num(b)}</dd></div>`).join('');
+}
+edit.oninput = () => { clearTimeout(wait); wait = setTimeout(show, 80); };
+$('.tries').onclick = (e) => { const b = e.target.closest('[data-try]'); if (b) { ui.write(edit, TRY[b.dataset.try]); show(); ui.say(`${pieces(edit.value).length} tokens`); } };
+document.addEventListener('ui:state', () => { const s = ui.state; if (s === 'empty') { edit.value = ''; } else edit.value = TRY[{ 'other-language': 'german', table: 'table', shortened: 'short' }[s] ?? 'text']; show(); });
+</script>
+</body>
+</html>

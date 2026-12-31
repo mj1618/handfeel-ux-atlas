@@ -1,6 +1,6 @@
 # State
 
-As of 2026-12-31. 545 web types with 3,876 options and 325 device components are built. Many waves were built that day: 34 types with 54 options from pieces rated 40 to 49, 105 types from pieces rated 32 to 39 (more are being built, see `backlog.json`), 114 options that are new ways of common pieces, found in rounds 6 to 8 of the map, and 24 device components for watch, TV, car, kiosk, terminal and phone. None of it is reviewed. Before anybody relies on them, an expert has to check the medical wording (`vaccinations-allergies`, `patient-lists`, `clinic-websites`, `health-topic-pages`) and the safety steps in `trades-websites`, gas above all.
+As of 2026-12-31. 565 web types with 4,015 options and 325 device components are built. Many waves were built that day: 34 types with 54 options from pieces rated 40 to 49, 125 types from pieces rated 32 to 39 (more are being built, see `backlog.json`), 114 options that are new ways of common pieces, found in rounds 6 to 8 of the map, and 24 device components for watch, TV, car, kiosk, terminal and phone. None of it is reviewed. Before anybody relies on them, an expert has to check the medical wording (`vaccinations-allergies`, `patient-lists`, `clinic-websites`, `health-topic-pages`) and the safety steps in `trades-websites`, gas above all. The requirement numbers in `risk-and-compliance/controls-to-standards` (ISO 27001, PCI DSS, SOC 2, Privacy Act) were written from memory: look them up.
 
 **Where the work stands**
 - **Mapping** is done as far as it pays (`map/README.md`). **Building** covers every piece rated 50 or more, bar three on purpose, and nearly all pieces rated 40 to 49. **Reviewing** has to be done again: see the next point.
@@ -78,6 +78,9 @@ Met in the waves of 2026-12-31, each reported by a builder and not fixed:
 - **`ui-table--reflow`** also hides cells of a table nested in an open row, and the open row itself unless its cell has a `data-m`.
 - **An error line that comes or goes on blur** moves the page during a press, so the button below loses its click.
 - **`[role=tree]`** throws when an item has neither an `aria-label` nor a `.ui-tree__row`. **`ui.chart`** knows no gaps in a line. **`ui-spinner`** collapses inside a line of text.
+- **Enter in a date box** also sends the form, so a dialog can open before the total was seen. **A dialog** puts the focus on its close button, not on the first field.
+- **`ui-segment`** in a page with `overflow-wrap: anywhere` breaks its words letter by letter on a phone. **`ui-menu__item`** stretches every direct `span`, also an icon tile.
+- **`--strong`** hardly shows in `plain-dark`; for a truly inverted control use `--text` with `--surface`. **`ui.icon('off')`** is in `kit/ui.md` but does not exist. Plane and car icons are missing.
 - **Missing:** tokens for a surface that stays dark, or always light (codes, slides), in every theme; `[hidden]` that wins over a local `display`.
 
 ## Faults in the test tools

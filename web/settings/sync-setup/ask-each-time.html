@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changed on both sides: you choose</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .page { max-width: 1040px; margin: 0 auto; padding: 32px 32px 48px; display: grid; gap: 28px; } .page > * { min-width: 0; }
+  .top { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 24px; } .top > div { flex: 1 1 320px; min-width: 0; } h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; text-wrap: balance; } .top p { margin: 4px 0 0; color: var(--text-muted); max-width: 64ch; }
+  .sect { display: grid; gap: 12px; min-width: 0; } .sect > h2, .h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .mark { background: var(--surface-2); color: var(--text); }
+  @media (max-width: 640px) { .page { padding: 20px 16px 40px; gap: 24px; } h1 { font-size: 22px; line-height: 28px; } }
+  .work { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 40px; align-items: start; }
+  .todo { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; } .todo button { width: 100%; } .todo .ui-two > :first-child { white-space: normal; }
+  .rec { display: grid; gap: 20px; } .rec h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; } .step { margin: 0; color: var(--text-muted); }
+  .sides { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+  .field { display: grid; gap: 8px; border: 0; margin: 0; padding: 0; min-width: 0; } .field legend { padding: 0; margin-bottom: 8px; font-weight: var(--fw-medium); } .field legend span { font-weight: var(--fw-regular); color: var(--text-muted); margin-left: 8px; font-size: var(--fs-13); }
+  .field .ui-choice { align-items: flex-start; min-width: 0; } .field .ui-choice__text { min-width: 0; } .field b { overflow-wrap: anywhere; font-weight: var(--fw-strong); }
+  .other { justify-self: start; } .foot { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 14px 0; background: var(--surface); border-top: 1px solid var(--line-press); } .foot .ui-choice { flex: 1 1 260px; }
+  .tip { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 12px 16px; border-radius: var(--r-lg); background: var(--surface-2); } .tip p { flex: 1 1 280px; margin: 0; } .tip .ui-btn { background: var(--surface); }
+  @media (max-width: 860px) { .work { grid-template-columns: minmax(0, 1fr); } .work nav { display: none; } }
+  @media (max-width: 640px) { .foot .ui-btn { flex: 1; } .sides .ui-btn { white-space: normal; height: auto; min-height: 44px; padding-block: 6px; } .sides .ui-choice { padding: 12px 10px; gap: 8px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="page">
+  <header class="top"><div><h1 id="h"></h1><p id="lead">Until you choose, each side keeps its own value.</p></div></header>
+  <div class="tip" id="tip" hidden><p>31 of them differ only in the phone number.</p><button class="ui-btn" id="bulk">Use the newest for all 31</button></div>
+  <div class="work" id="work"><nav aria-label="Waiting"><ul class="todo" id="todo"></ul></nav><section class="rec" id="rec" aria-labelledby="who"></section></div>
+  <div class="ui-empty" id="done" hidden><h3>Nothing waits for you</h3><p>Your choices went to both sides. New ones turn up here and in your daily email.</p><div class="ui-empty__actions"><button class="ui-btn" id="again">Undo the last choice</button></div></div>
+</main>
+<!-- handfeel:component:end -->
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+/* field: [name, value before, here, who and when, there, who and when] */
+const START = () => [
+  { n: 'Bellbird Primary School', f: [['Phone', '03 9555 0101', '03 9555 0142', 'Malik Osei, 9:10 am', '03 9555 0177', 'Amara Nwosu, 11:42 am'], ['Email', 'info@bellbird.example', 'office@bellbird.example', 'Malik Osei, 9:10 am', 'accounts@bellbird.example', 'Amara Nwosu, 11:42 am']] },
+  { n: 'The Royal Hotel and Conference Centre at Port Melbourne', f: [['Billing address', '88 Bay Street, Port Melbourne', '88 Bay Street, Port Melbourne VIC 3207', 'Imogen Kerr, yesterday', 'Level 2, 88 Bay Street, Port Melbourne', 'Amara Nwosu, yesterday']] },
+  { n: 'Marchetti Catering', f: [['Payment terms', '14 days', '30 days', 'Malik Osei, Thursday', '7 days', 'Amara Nwosu, Thursday']] },
+  { n: 'Okafor and Daughters', f: [['Phone', '03 9555 0166', '03 9555 0161', 'Imogen Kerr, Wednesday', '0491 570 156', 'Amara Nwosu, Wednesday']] }];
+let list = [], extra = 0, at = 0, pick = [], own = [], last = null;
+const waiting = () => list.length + extra, cnt = (n) => `${n} ${n === 1 ? 'customer was' : 'customers were'} changed on both sides`;
+function draw(focus) {
+  const n = waiting(); $('#work').hidden = !n; $('#done').hidden = !!n; $('#lead').hidden = !n; $('#tip').hidden = extra < 31; $('#h').textContent = n ? cnt(n) : 'Changed on both sides';
+  if (!n) { if (focus) $('#again').focus(); $('#again').hidden = !last; return; }
+  at = Math.min(at, list.length - 1); const r = list[at]; pick = r.f.map(() => ''); own = r.f.map(() => null);
+  $('#todo').innerHTML = list.map((x, i) => `<li><button class="ui-list__row ui-list__row--link" style="border:0;background:${i === at ? 'var(--wash-2)' : 'none'};text-align:left;font:inherit;color:inherit;border-radius:var(--r-md);cursor:pointer" data-go="${i}"${i === at ? ' aria-current="true"' : ''}><span class="ui-two ui-two--wrap"><span>${esc(x.n)}</span><small>${x.f.map((f) => f[0]).join(', ')}</small></span></button></li>`).join('') + (extra ? `<li class="ui-small ui-muted" style="padding:8px 12px">and ${extra} more</li>` : '');
+  $('#rec').innerHTML = `<div><p class="step">${at + 1} of ${n}</p><h2 id="who" tabindex="-1">${esc(r.n)}</h2></div>
+    ${r.f.length > 1 ? `<div class="sides"><button class="ui-btn" data-side="a">Use all from Northside</button><button class="ui-btn" data-side="b">Use all from Bramble Books</button></div>` : ''}
+    ${r.f.map((f, i) => `<fieldset class="field" data-i="${i}"><legend>${f[0]}<span>before: ${esc(f[1])}</span></legend><div class="sides">${[['a', 'Northside', 2], ['b', 'Bramble Books', 4]].map(([s, name, k]) => `<label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="f${i}" value="${s}"><span class="ui-choice__text"><span class="ui-small ui-muted">${name}</span><b>${esc(f[k]).replace('@', '@<wbr>')}</b><span class="ui-small ui-muted">${esc(f[k + 1])}</span></span></label>`).join('')}</div><button class="ui-btn ui-btn--link other" type="button" data-own>Write something else</button></fieldset>`).join('')}
+    <div class="foot"><label class="ui-choice" id="rest" hidden><input class="ui-check" type="checkbox"><span></span></label><button class="ui-btn" data-skip${n < 2 ? ' hidden' : ''}>Later</button><button class="ui-btn ui-btn--primary" data-save aria-disabled="true">Use on both sides</button></div>`;
+  if (focus) { $('#who').focus({ preventScroll: true }); scrollTo({ top: 0 }); ui.settle($('#rec')); }
+}
+function check() {
+  const full = pick.every((p, i) => p && (p !== 'own' || own[i]?.trim())), one = full && pick.every((p) => p === pick[0]) && pick[0] !== 'own' && list.length > 1;
+  $('[data-save]').setAttribute('aria-disabled', !full); $('#rest').hidden = !one; if (one) $('#rest span').textContent = `Take ${pick[0] === 'a' ? 'Northside' : 'Bramble Books'} for the other ${waiting() - 1} as well`; else $('#rest input').checked = false;
+}
+document.addEventListener('change', (e) => { const f = e.target.closest('.field'); if (!f || e.target.type !== 'radio') return; pick[f.dataset.i] = e.target.value; const t = $('.ui-field', f); if (t) { t.remove(); f.insertAdjacentHTML('beforeend', '<button class="ui-btn ui-btn--link other" type="button" data-own>Write something else</button>'); } check(); });
+document.addEventListener('input', (e) => { if (e.target.dataset.w) { own[e.target.dataset.w] = e.target.value; check(); } });
+function finish(text) { ui.toast(text, { action: 'Undo', ms: 10000, onAction: back }); }
+const back = () => { if (!last) return; [list, extra, at] = last; last = null; draw(true); };
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.go) { at = +b.dataset.go; draw(true); }
+  if (b.dataset.side) { $$(`.field [value=${b.dataset.side}]`).forEach((r) => { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); }); }
+  if ('own' in b.dataset) { const f = b.closest('.field'), i = f.dataset.i; $$('[type=radio]', f).forEach((r) => { r.checked = false; }); pick[i] = 'own'; own[i] = ''; b.outerHTML = `<div class="ui-field"><label class="ui-label" for="w${i}">${list[at].f[i][0]} for both sides</label><input class="ui-input" id="w${i}" data-w="${i}" autocomplete="off"></div>`; $(`#w${i}`).focus(); check(); }
+  if ('skip' in b.dataset) { at = (at + 1) % list.length; draw(true); }
+  if ('save' in b.dataset) {
+    if (b.getAttribute('aria-disabled') === 'true') { ui.say('Choose a value for each field first'); const i = pick.findIndex((p, k) => !p || (p === 'own' && !own[k]?.trim())); $(`[data-i="${i}"] input`).focus(); return; }
+    last = [[...list], extra, at]; const all = $('#rest input').checked && !$('#rest').hidden, name = list[at].n, n = waiting();
+    if (all) { list = []; extra = 0; } else { list.splice(at, 1); if (extra) { extra--; list.push({ n: 'Banksia Dental Group', f: [['Phone', '03 9555 0120', '03 9555 0121', 'Malik Osei, Monday', '03 9555 0129', 'Amara Nwosu, Monday']] }); } }
+    draw(true); finish(all ? `${n} customers are the same on both sides` : `${name} is the same on both sides`);
+  }
+  if (b.id === 'bulk') { last = [[...list], extra, at]; extra -= 31; draw(true); finish('31 phone numbers use the newest change'); }
+  if (b.id === 'again') back();
+});
+document.addEventListener('ui:state', () => { const s = ui.state; list = s === 'nothing-waits' ? [] : START(); extra = s === 'many' ? 34 : 0; at = 0; last = null; draw(); if (s === 'chosen') $$('.field [value=b]').forEach((r) => { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); }); });
+</script>
+</body>
+</html>

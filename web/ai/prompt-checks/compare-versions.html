@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Original and improved prompt side by side</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the same in every option of this type ---- */
+  body { background: var(--surface); }
+  .room { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); max-width: 800px; margin: 0 auto; padding: 48px 24px 40px; }
+  .talk { display: grid; gap: var(--sp-4); min-width: 0; } .talk:empty { display: none; }
+  .talk .ui-bubble--me { justify-self: end; max-width: 88%; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .reply { display: grid; gap: var(--sp-3); line-height: 1.6; } .reply p { margin: 0; max-width: 66ch; overflow-wrap: anywhere; } .wait { display: flex; align-items: center; gap: 8px; color: var(--text-muted); font-size: var(--fs-13); }
+  .cap { margin: 0 0 10px; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .pb { display: grid; gap: 12px; padding: 14px; border: 1px solid var(--line-field); border-radius: 14px; background: var(--surface); cursor: text; min-width: 0; }
+  .pb:focus-within { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+  .pb__text { position: relative; min-width: 0; }
+  .pb__in, .pb__under { display: block; box-sizing: border-box; width: 100%; min-height: 58px; margin: 0; padding: 2px 6px; border: 0; font: inherit; font-size: var(--fs-16); line-height: 27px; letter-spacing: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .pb__in { position: relative; outline: 0; resize: none; overflow: hidden; background: none; color: var(--text); } .pb__in::placeholder { color: var(--text-muted); opacity: 1; }
+  .pb__under { position: absolute; inset: 0; color: transparent; pointer-events: none; user-select: none; } .pb__under mark { color: transparent; border: 0; border-radius: 4px; padding: 0; font-weight: inherit; box-shadow: none; text-decoration: none; background: color-mix(in oklab, var(--warn) 24%, transparent); }
+  .pb__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .pb__start { display: flex; flex: 1; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
+  .under { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 10px 0 0; padding-inline: 6px; min-height: 28px; font-size: var(--fs-14); line-height: 20px; } .under p { margin: 0; min-width: 0; flex: 0 1 auto; } .under:empty { display: none; } .under .is-bad { color: var(--bad); }
+  @media (max-width: 640px) { .room { padding: 24px 16px 32px; } }
+  /* ---- this option ---- */
+  .room { max-width: 1080px; }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } @media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); } .ver.is-new { order: -1; } }
+  .ver { display: flex; flex-direction: column; gap: 12px; padding: 20px; border: 1px solid var(--line); border-radius: 14px; min-width: 0; } .ver.is-new { border-color: var(--line-field); }
+  .ver h2 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .ver .words { margin: 0; flex: 1; font-size: var(--fs-16); line-height: 30px; overflow-wrap: anywhere; outline: 0; } .ver:not(.is-new) .words { color: var(--text-muted); }
+  .adds { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; flex: 1; align-content: start; } .adds label { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: start; min-height: 32px; padding: 4px 0; font-size: var(--fs-16); line-height: 24px; cursor: pointer; } .adds input { margin-top: 3px; } .adds input:not(:checked) + span { color: var(--text-muted); text-decoration: line-through; }
+  .ver.is-new .words { flex: 0 1 auto; line-height: 26px; } .ver .words { line-height: 26px; }
+  .ver .ui-btn { align-self: start; } @media (max-width: 760px) { .ver { padding: 16px; } .ver .ui-btn { align-self: stretch; } .adds label { min-height: 44px; padding: 10px 0; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="room">
+  <div id="pick" hidden>
+    <div class="two">
+      <section class="ver is-new" aria-labelledby="h2"><h2 id="h2">Improved</h2><p class="words" id="new"></p><ul class="adds" id="adds" aria-label="Added for you"></ul><button class="ui-btn ui-btn--primary" type="button" id="use">Use improved</button></section>
+      <section class="ver" aria-labelledby="h1"><h2 id="h1">Yours</h2><p class="words" id="old"></p><button class="ui-btn" type="button" id="keep">Keep mine</button></section>
+    </div>
+  </div>
+  <div id="write" hidden><div id="box"></div><div class="under" role="status" id="line"></div></div>
+  <div class="talk" id="talk"></div>
+</main>
+<!-- handfeel:component:end -->
+<script>
+/* ---- the business: Northside Supplies, a wholesaler, writes to a customer who pays late. The same request in every option of this type. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+/* The box: grows with the text, Enter sends (not on a touch screen), Shift+Enter makes a line. marks(text) colours passages behind the text; the text itself is never redrawn. */
+function promptBox(host, { text = '', label = 'Your request', placeholder = 'Ask for a text, a list or an answer', start = '', marks, typed, send }) {
+  host.innerHTML = `<form class="pb" novalidate><div class="pb__text"><div class="pb__under" aria-hidden="true"></div><textarea class="pb__in" rows="2" aria-label="${esc(label)}" placeholder="${esc(placeholder)}"></textarea></div><div class="pb__foot"><div class="pb__start">${start}</div><button class="ui-btn ui-btn--primary ui-btn--icon" data-send aria-label="Send">${icon('arrow-up')}</button></div></form>`;
+  const form = $('.pb', host), input = $('.pb__in', host), under = $('.pb__under', host), btn = $('[data-send]', host), touch = matchMedia('(pointer: coarse)');
+  const box = { form, input, btn, stop: false,
+    get text() { return input.value; },
+    draw() {
+      input.style.height = 'auto'; if (input.scrollHeight) input.style.height = `${input.scrollHeight}px`;
+      if (marks) { let at = 0, h = ''; for (const m of marks(input.value)) { h += esc(input.value.slice(at, m.start)) + `<mark class="${m.cls ?? ''}">${esc(input.value.slice(m.start, m.end))}</mark>`; at = m.end; } under.innerHTML = h + esc(input.value.slice(at)); }
+      if (!input.value.trim() || box.stop) btn.setAttribute('aria-disabled', 'true'); else btn.removeAttribute('aria-disabled');
+    },
+    write(t) { ui.write(input, t); box.draw(); }, focus() { input.focus({ preventScroll: true }); },
+    go() { const t = input.value.trim(); if (!t) return box.focus(); send?.(t, box); } };
+  form.onsubmit = (e) => { e.preventDefault(); box.go(); };
+  form.onclick = (e) => { if (!e.target.closest('button, input, textarea, a, select, label')) input.focus(); };
+  input.onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && !touch.matches) { e.preventDefault(); if (!e.repeat) box.go(); } };
+  input.oninput = () => { box.draw(); typed?.(input.value, box); };
+  let w = 0; new ResizeObserver(() => { if (input.clientWidth !== w) { w = input.clientWidth; box.draw(); } }).observe(input);
+  input.value = text; box.draw(); return box;
+}
+const MAIL = (who = 'Dana') => `Hello ${who}, a friendly reminder that invoice INV-2042 for $6,415 was due a week ago. Could you let me know when we can expect the payment? If it is already on its way, please ignore this.`;
+/* The message goes up as a bubble; the answer follows. */
+function answer(talk, q, html = `<p>${esc(MAIL())}</p>`, done) {
+  talk.innerHTML = `<div class="ui-bubble ui-bubble--me">${esc(q)}</div><div class="reply"><p class="wait"><span class="ui-spinner ui-spinner--sm" aria-hidden="true"></span>Writing</p></div>`; ui.say('Sent');
+  const el = $('.reply', talk); setTimeout(() => { if (!el.isConnected) return; el.innerHTML = html; ui.say('The answer is ready'); done?.(el); }, 900); return el;
+}
+/* ---- this option ---- */
+const ROUGH = 'write email to royal hotel about late invoice';
+/* The improved text in pieces: a plain string is the person's own request, tidied; { t } is an addition that can be left out. */
+const PARTS = ['Write an email to the Royal Hotel about their late invoice.', { t: 'It is INV-2042 for $6,415, 7 days late.' }, { t: 'Ask when we can expect the payment.' }, { t: 'Be friendly and direct, with no legal threats.' }, { t: 'Keep it under 90 words.' }];
+let mine = ROUGH, parts = [], off = new Set(), timer;
+const make = (t) => /royal hotel/i.test(t) ? PARTS : [t.trim()[0].toUpperCase() + t.trim().slice(1).replace(/[.?!]*$/, '.'), ...[[/words|short|brief/i, 'Keep it under 150 words.'], [/friendly|formal|polite|firm/i, 'Use a friendly, direct tone.'], [/list|table|email|bullet/i, 'Start with the answer, then the reasons.']].filter(([re]) => !re.test(t)).map(([, s]) => ({ t: s }))];
+const joined = () => parts.filter((p, i) => !off.has(i)).map((p) => p.t ?? p).join(' ');
+const box = promptBox($('#box'), { text: ROUGH, start: `<button class="ui-btn" type="button" data-improve>${icon('sparkle', 'sm')}Improve</button>`, typed: () => { $('#line').innerHTML = ''; }, send: (t) => { $('#line').innerHTML = ''; answer($('#talk'), t); box.write(''); } });
+const btn = $('[data-improve]');
+function compare(t, quiet) {
+  mine = t; parts = make(t); off = new Set(); $('#old').textContent = t;
+  $('#new').textContent = parts[0]; $('#adds').innerHTML = parts.map((p, i) => p.t ? `<li><label><input class="ui-check" type="checkbox" checked data-i="${i}"><span>${esc(p.t)}</span></label></li>` : '').join('');
+  $('#write').hidden = true; $('#pick').hidden = false; if (!quiet) { ui.settle($('#pick')); $('#use').focus({ preventScroll: true }); ui.say('Improved version ready. Nothing is replaced yet.'); }
+}
+function back(t, words) { $('#pick').hidden = true; $('#write').hidden = false; box.write(t); $('#line').innerHTML = words; box.focus(); }
+btn.onclick = () => { const t = box.text.trim(); if (btn.getAttribute('aria-busy')) return; if (t.split(/\s+/).length < 3) { $('#line').innerHTML = '<p>Write a few words first.</p>'; return box.focus(); } btn.setAttribute('aria-busy', 'true'); clearTimeout(timer); timer = setTimeout(() => { btn.removeAttribute('aria-busy'); compare(t); }, 900); };
+$('#adds').onchange = (e) => { const i = +e.target.dataset.i; e.target.checked ? off.delete(i) : off.add(i); };
+const swap = (label) => `<p>${label}</p><button class="ui-btn ui-btn--sm" type="button" data-other>Compare again</button>`;
+$('#use').onclick = () => back(joined(), swap('Improved version in the box.')); $('#keep').onclick = () => back(mine, swap('Your own words, unchanged.'));
+$('#line').onclick = (e) => { if (e.target.closest('[data-other]')) { $('#write').hidden = true; $('#pick').hidden = false; ui.settle($('#pick')); $('#use').focus({ preventScroll: true }); } };
+$('#pick').onkeydown = (e) => { if (e.key === 'Escape') $('#keep').click(); };
+document.addEventListener('ui:state', () => {
+  if (ui.state === 'write') { $('#write').hidden = false; $('#pick').hidden = true; } else compare(ROUGH, true);
+  if (ui.state === 'one-left-out') $$('#adds input')[2].click();
+  if (ui.state === 'chosen') { $('#use').click(); }
+});
+</script>
+</body>
+</html>

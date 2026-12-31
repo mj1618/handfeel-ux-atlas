@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Booking for trained people: training unlocks the machine</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* shared by the options of this type */
+body { background: var(--surface); }
+.pg { gap: var(--sp-5); overflow-wrap: anywhere; }
+.pg p, .ui-dialog p { margin: 0; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--sp-3) var(--sp-4); }
+.head > div:first-child { flex: 1 1 200px; min-width: 0; display: grid; gap: 4px; }
+.head h1 { margin: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; text-wrap: balance; }
+.head p { color: var(--text-muted); }
+.name { border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-strong); text-align: left; padding: 0; margin: 0; cursor: pointer; border-radius: 3px; min-width: 0; min-height: 24px; }
+.name:hover { text-decoration: underline; text-underline-offset: 3px; }
+.num { font-variant-numeric: tabular-nums; }
+.is-bad { color: var(--bad); } .is-good { color: var(--good); }
+.ui-dialog__body { display: grid; gap: var(--sp-5); align-content: start; }
+.ui-dialog .ui-dl { margin: 0; }
+h2.h, h3.h { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+@media (max-width: 640px) { .head h1 { font-size: 22px; line-height: 28px; } .pg { gap: var(--sp-4); } }
+.mid { max-width: 1000px; margin-inline: auto; width: 100%; }
+.ui-segment { overflow-wrap: normal; } .ui-segment button { white-space: nowrap; } .ui-dialog__body { padding-top: 6px; }
+.days { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; margin-inline: -4px; padding: 4px; } .days button { flex: 1 0 60px; max-width: 110px; border: 1px solid transparent; border-radius: var(--r-md); background: none; color: inherit; font: inherit; padding: 6px 4px; min-height: 48px; cursor: pointer; display: grid; justify-items: center; }
+.days button:hover { background: var(--wash-1); } .days button[aria-pressed=true] { background: var(--wash-accent); border-color: var(--accent); } .days b { font-variant-numeric: tabular-nums; } .days small { font-size: var(--fs-13); color: var(--text-muted); }
+.tools { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-5); align-items: end; }
+.lab { display: grid; gap: 6px; } .lab > span:first-child { font-size: var(--fs-13); color: var(--text-muted); }
+/* this option */
+.sec { display: grid; gap: var(--sp-1); } .ml { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .ml > li { border-bottom: 1px solid var(--line); padding: 14px 0; display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; } .ml > li > .ui-icon { color: var(--text-muted); } .ml .yes { color: var(--good) !important; }
+.in { grid-column: 2 / -1; display: grid; gap: var(--sp-4); max-width: 560px; padding-bottom: 6px; } .path { margin: 0; }
+.opts { border: 0; padding: 0; margin: 0; display: grid; gap: 2px; min-width: 0; } .opts legend { font-weight: var(--fw-medium); padding: 0 0 6px; } .opts label { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 10px; min-height: 40px; border-radius: var(--r-md); cursor: pointer; } .opts label:hover { background: var(--wash-1); } .opts label:has(:checked) { background: var(--wash-accent); } .opts label:has(:disabled) { cursor: default; background: none; color: var(--text-muted); }
+@media (max-width: 640px) { .ml > li { grid-template-columns: 24px minmax(0, 1fr); } .ml > li > .ui-btn { grid-column: 2; } .in { grid-column: 1 / -1; } .opts label { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="ui-page pg mid"><header class="head"><div><h1 id="t"></h1><p>Some machines can hurt you, so they open after a training.</p></div></header><div class="ui-stack ui-stack--lg" id="list"></div></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="quiz" aria-labelledby="qt" data-ui-strict><button class="ui-sheet__grip" type="button"></button><form id="qf" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="qt">Refresher: embroidery machine</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="qb"></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary">Check my answers</button></div></form></dialog>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const h = ui.escape, icon = ui.icon, state = ui.state, D = s => ui.date.fromIso(s), TODAY = ui.date.iso(ui.date.today());
+// draw again and keep the focus on the same control
+function keep(draw) { const k = document.activeElement?.dataset?.k; draw(); if (k) $(`[data-k="${CSS.escape(k)}"]`)?.focus({ preventScroll: true }); }
+const add = (s, n) => ui.date.iso(ui.date.addDays(D(s), n)), day = s => `${D(s).getDate()} ${ui.date.MONTHS[D(s).getMonth()].slice(0, 3)}`;
+const gap = (a, b) => Math.round((D(b) - D(a)) / 864e5), n1 = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const DAYS = ui.date.DAYS.map(d => d.slice(0, 3)), dow = s => DAYS[(D(s).getDay() + (/^Mon/.test(DAYS[0]) ? 6 : 0)) % 7], long = s => s === TODAY ? 'today' : `${dow(s)} ${day(s)}`;
+const NOW = 13 + 20 / 60, t12 = (x, end = true) => { const H = Math.floor(x), m = Math.round((x - H) * 60); return `${H % 12 || 12}${m ? ':' + String(m).padStart(2, '0') : ''}${end ? H % 24 < 12 ? ' am' : ' pm' : ''}`; };
+const span = (a, b) => `${t12(a, (a < 12) !== (b < 12))} to ${t12(b)}`, cap = s => s[0].toUpperCase() + s.slice(1), $$$ = n => ui.money(n).replace(/\.00$/, '');
+const busy = (a, b, c) => { let x = (a * 73 + b * 151 + c * 283 + 17) * 2654435761 >>> 0; x ^= x >>> 15; return (x * 2246822519 >>> 0) % 100; };
+const dayStrip = (el, n, on) => { el.innerHTML = Array.from({ length: n }, (_, i) => add(TODAY, i)).map(d => `<button data-day="${d}" data-k="d${d}" aria-pressed="${d === on}"><small>${d === TODAY ? 'Today' : dow(d)}</small><b>${day(d)}</b></button>`).join(''); };
+
+const X = add(TODAY, 10), M = [{ id: 'print', n: '3D printer', ok: 1, next: [TODAY, 15] }, { id: 'vinyl', n: 'Vinyl cutter', ok: 1, next: [add(TODAY, 1), 9] },
+  { id: 'laser', n: 'Laser cutter', why: 'Fire and eye safety, 2 hours, free', s: [[add(TODAY, 2), 18, 'Jonah', 0], [add(TODAY, 8), 18, 'Jonah', 3], [add(TODAY, 12), 10, 'Malik', 6]] }, { id: 'saw', n: 'Table saw', why: 'Safe cutting, 3 hours, free', s: [[add(TODAY, 9), 17, 'Malik', 2], [add(TODAY, 16), 17, 'Malik', 4]] },
+  { id: 'emb', n: 'Embroidery machine', old: 1, why: 'Your training ran out on 30 November' }];
+let on = state === 'choose-training' ? 'laser' : null, pick = 0; if (state === 'training-booked') Object.assign(M[2], { tr: M[2].s[1] }); if (state === 'all-open') M.forEach(m => { Object.assign(m, { ok: 1, tr: null, old: 0, next: m.next || [add(TODAY, 1), 13] }); });
+const when = ([d, x]) => `${long(d)}, ${t12(x)}`, slot = m => [add(m.tr[0], 1), 14];
+const row = m => { if (m.ok) return `<li>${icon('check', '').replace('ui-icon', 'ui-icon yes')}<span class="ui-two ui-two--wrap"><b>${m.n}</b><small>${m.mine ? `Yours ${when(m.mine)}` : `Next free ${when(m.next)}`}</small></span>${m.mine ? `<button class="ui-btn" data-k="${m.id}" data-a="free" data-m="${m.id}">Cancel</button>` : `<button class="ui-btn" data-k="${m.id}" data-a="book" data-m="${m.id}">Book ${when(m.next)}</button>`}</li>`;
+  if (m.tr) return `<li>${icon('clock')}<span class="ui-two ui-two--wrap"><b>${m.n}</b><small>Opens for you after the training</small></span><button class="ui-btn" data-k="${m.id}" data-a="untrain" data-m="${m.id}">Cancel training</button><div class="in"><ol class="ui-timeline path"><li class="is-now"><b>Training with ${m.tr[2]}</b><time>${cap(when(m.tr))}</time></li><li class="is-next"><span>${m.held ? `The ${m.n.toLowerCase()} is held for you` : `Your first hour on the ${m.n.toLowerCase()}`}</span><time>${cap(when(slot(m)))}</time></li></ol><div>${m.held ? `<button class="ui-btn" data-k="h${m.id}" data-a="unhold" data-m="${m.id}">Let it go</button>` : `<button class="ui-btn ui-btn--primary" data-k="h${m.id}" data-a="hold" data-m="${m.id}">Hold that hour for me</button>`}</div></div></li>`;
+  if (m.old) return `<li>${icon('lock')}<span class="ui-two ui-two--wrap"><b>${m.n}</b><small>${m.why}</small></span><button class="ui-btn" data-k="${m.id}" data-a="quiz" data-m="${m.id}">Answer 3 questions</button></li>`;
+  return `<li>${icon('lock')}<span class="ui-two ui-two--wrap"><b>${m.n}</b><small>${m.why}</small></span><button class="ui-btn ui-btn--fold" data-k="${m.id}" data-a="open" data-m="${m.id}" aria-expanded="${on === m.id}">${on === m.id ? 'Close' : 'See trainings'}</button>${on === m.id ? `<form class="in" data-f="${m.id}"><fieldset class="opts"><legend>When can you come?</legend>${m.s.map((s, i) => `<label><input class="ui-radio" type="radio" name="s" value="${i}" ${s[3] ? '' : 'disabled'} ${i === pick ? 'checked' : ''}><span>${cap(when(s))}, with ${s[2]}</span><span class="ui-small">${s[3] ? `${n1(s[3], 'place')} left` : 'Full'}</span></label>`).join('')}</fieldset><div><button class="ui-btn ui-btn--primary">Book training</button></div></form>` : ''}</li>`; };
+function draw() { const ok = M.filter(m => m.ok), no = M.filter(m => !m.ok); $('#t').textContent = no.length ? `You can book ${ok.length} of ${M.length} machines` : 'You can book every machine'; const sec = (t, l) => l.length ? `<section class="sec"><h2 class="h">${t}</h2><ul class="ml">${l.map(row).join('')}</ul></section>` : ''; $('#list').innerHTML = sec('Open for you', ok) + sec('Training first', no); }
+const by = id => M.find(m => m.id === id), QS = [['The thread keeps breaking. What first?', ['Stop the machine and thread it again', 'Turn up the speed'], 0], ['When do you change the needle?', ['While it runs slowly', 'With the power off'], 1], ['Where are your hands while it sews?', ['Outside the marked frame', 'Holding the cloth beside the needle'], 0]];
+const quiz = () => { $('#qb').innerHTML = QS.map((q, i) => `<fieldset class="ui-choices" data-q="${i}"><legend>${q[0]}</legend>${q[1].map((a, j) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="q${i}" value="${j}"><span>${a}</span></label>`).join('')}<p class="ui-error" hidden>${icon('alert', 'sm')}<span></span></p></fieldset>`).join(''); ui.open('quiz', $('[data-k=emb]')); };
+$('#qf').onsubmit = e => { e.preventDefault(); let bad = null; $$('[data-q]').forEach((f, i) => { const v = $('input:checked', f), r = $('.ui-error', f), wrong = !v || +v.value !== QS[i][2]; r.hidden = !wrong; $('span', r).textContent = v ? 'Not safe. Choose the other one' : 'Choose an answer'; if (wrong && !bad) bad = $('input', f); }); if (bad) return bad.focus(); const m = by('emb'); Object.assign(m, { ok: 1, next: [add(TODAY, 1), 13] }); ui.close('quiz'); draw(); $('[data-k=emb]').focus(); ui.settle($('#list')); ui.toast('The embroidery machine is open for you until 28 December 2027', { kind: 'good' }); };
+$('#list').addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b) return; const m = by(b.dataset.m), a = b.dataset.a, old = { ...m }, undo = { action: 'Undo', onAction() { Object.keys(m).forEach(k => delete m[k]); Object.assign(m, old); draw(); } };
+  if (a === 'quiz') return quiz(); if (a === 'open') { on = on === m.id ? null : m.id; pick = m.s.findIndex(s => s[3]); } if (a === 'book') { m.mine = m.next; ui.toast(`${m.n} booked, ${when(m.mine)}`, undo); } if (a === 'free') { m.mine = null; ui.toast('Booking cancelled', undo); } if (a === 'untrain') { m.tr[3]++; m.tr = m.held = null; ui.toast('Training cancelled', { action: 'Undo', onAction() { Object.assign(m, old); m.tr[3]--; draw(); } }); } if (a === 'hold') m.held = 1; if (a === 'unhold') m.held = 0; draw(); if (a === 'hold') ui.say('Held. It is yours when the trainer says you passed'); $(`[data-k="${b.dataset.k}"]`)?.focus(); });
+$('#list').addEventListener('change', e => { if (e.target.name === 's') pick = +e.target.value; });
+$('#list').addEventListener('submit', e => { e.preventDefault(); const m = by(e.target.dataset.f); m.tr = m.s[pick]; m.tr[3]--; on = null; draw(); $(`[data-k="h${m.id}"]`).focus(); ui.settle($('#list')); ui.toast(`Training booked: ${when(m.tr)}`); });
+if (on) pick = 1; draw(); if (state === 'refresher') addEventListener('load', quiz);
+</script>
+</body>
+</html>

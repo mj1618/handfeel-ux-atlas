@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>User flow diagram</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-4) var(--sp-8); }
+  .top > div:first-child { flex: 1 1 340px; min-width: 0; }
+  .top h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; text-wrap: balance; }
+  .top p { margin: var(--sp-1) 0 0; color: var(--text-muted); }
+  .ctl { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+  .ctl label { display: inline-flex; align-items: center; gap: var(--sp-2); color: var(--text-muted); white-space: nowrap; }
+  .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  @media (max-width: 640px) { .top h1 { font-size: 22px; line-height: 28px; } .ctl { width: 100%; } }
+
+  .say { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); min-height: 40px; }
+  .say p { margin: 0; flex: 1 1 320px; } .say .ui-row { flex-wrap: wrap; }
+  .heads { display: flex; color: var(--text-muted); font-size: var(--fs-13); } .heads span { flex: 1 1 0; min-width: 0; }
+  .flow { position: relative; height: 470px; } .flow svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .band { fill: color-mix(in oklab, var(--accent) 17%, var(--surface)); transition: fill var(--dur-1); } .band.is-end { fill: color-mix(in oklab, var(--text) 8%, var(--surface)); }
+  .flow.is-on .band { fill: color-mix(in oklab, var(--text) 7%, var(--surface)); } .flow .hot { fill: color-mix(in oklab, var(--accent) 46%, var(--surface)); }
+  .bar { fill: var(--accent); } .bar.is-end { fill: var(--line-field); } .bar.is-goal { fill: var(--text); }
+  .node { position: absolute; display: block; padding: 2px 6px; margin: 0; border: 0; border-radius: var(--r-sm); background: none; color: var(--text); font: inherit; font-size: var(--fs-13); line-height: 17px; text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+  .node b { display: block; font-weight: var(--fw-strong); } .node:hover, .node[aria-pressed=true] { background: var(--surface); box-shadow: 0 0 0 1px var(--line-press); } .node[aria-pressed=true] { box-shadow: 0 0 0 2px var(--accent); }
+  .node.is-off b { font-weight: 400; }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+
+<header class="top" data-ui-when="default before-a-page one-page">
+  <div><h1 id="ans"></h1><p id="scope"></p></div>
+  <div class="ctl">
+    <span class="ui-segment" role="group" aria-label="Direction" id="dir"><button type="button" aria-pressed="true" data-value="after">After</button><button type="button" aria-pressed="false" data-value="before">Before</button></span>
+    <span class="ui-select"><select id="page" aria-label="Page"><option value="H" selected>Home</option><option value="S">Sale</option><option value="R">Search results</option><option value="L">Category page</option><option value="P">Product page</option><option value="D">Delivery and returns</option><option value="B">Basket</option><option value="A">Create account</option><option value="C">Checkout</option><option value="O">Order placed</option></select></span>
+    <span class="ui-segment" role="group" aria-label="Device" id="device"><button type="button" aria-pressed="true" data-value="all">All devices</button><button type="button" aria-pressed="false" data-value="phone">Phone</button><button type="button" aria-pressed="false" data-value="computer">Computer</button></span>
+  </div>
+</header>
+<section data-ui-when="default before-a-page one-page" class="ui-stack" aria-label="User flow">
+  <div class="say"><p id="say" aria-live="polite"></p><span class="ui-row" id="acts" hidden><button class="ui-btn ui-btn--sm" type="button" id="from">Paths after it</button><button class="ui-btn ui-btn--sm" type="button" id="to">Paths before it</button><button class="ui-btn ui-btn--sm ui-btn--ghost" type="button" id="all">Show all</button></span>
+    <label class="ui-row ui-muted" id="stepsbox">Steps <span class="ui-select ui-select--sm"><select id="steps"><option>3</option><option>4</option><option>5</option><option>6</option></select></span></label></div>
+  <div><div class="heads" id="heads" aria-hidden="true"></div><div class="flow" id="flow"></div></div>
+</section>
+<div class="ui-empty" data-ui-when="empty" hidden><i data-ui-art="search"></i><h3>No visits counted yet</h3><p>The flow appears about an hour after the first visit. The counter was added today at 9:12 am.</p><div class="ui-empty__actions"><button class="ui-btn" type="button" onclick="ui.toast('Counter is working. Last check just now.')">Check the counter</button></div></div>
+<div class="ui-alert ui-alert--bad" data-ui-when="error" hidden><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">The figures did not load</p><p>Nothing is lost. The visits are still being counted.</p></div><button class="ui-btn ui-btn--sm" type="button" onclick="ui.setState('default')">Try again</button></div>
+
+</main>
+<script>
+// Every visit in December as the pages it went through. All figures on the page are counted from these.
+const NAME = { H: 'Home', S: 'Sale', R: 'Search results', L: 'Category page', P: 'Product page', D: 'Delivery and returns', B: 'Basket', A: 'Create account', C: 'Checkout', O: 'Order placed', X: 'Left the shop', I: 'Came to the shop', Z: 'Other pages' };
+const VISITS = `HLPBCO 2140 HRPBCO 1480 HPBCO 980 HSPBCO 860 PBCO 1720 SPBCO 640 HLPDPBCO 310 HRPDBCO 190 HLPBACO 420 PBACO 260 HLPLPBCO 340 PPBCO 280
+  HLPBA 690 HRPBA 410 PBA 520 H 6840 HL 3120 HLP 3980 HP 2350 P 5210 SP 1880 S 2460 HR 1940 HRR 870 HRP 1460 HSP 1310 HS 1250 HLPD 1120 PD 1340 PDPB 240
+  HLPB 1180 PB 1060 HRPB 480 HPB 520 HLPLP 760 HLPBC 610 PBC 470 HRPBC 260 HSPBD 330 SPBD 210 HLPBD 270 HD 390 PP 920`
+  .trim().split(/\s+/).reduce((all, x, i) => (i % 2 ? all.at(-1).n = +x : all.push({ keys: [...x] }), all), []);
+for (const v of VISITS) v.phone = Math.round(v.n * (v.keys.includes('A') ? .72 : v.keys.at(-1) === 'O' ? .44 : .61));
+const count = (v, device) => device === 'phone' ? v.phone : device === 'computer' ? v.n - v.phone : v.n;
+const fmt = n => Math.round(n).toLocaleString('en-AU');
+const pct = (n, of) => { const p = of ? n / of * 100 : 0; return p > 0 && p < 1 ? 'under 1%' : Math.round(p) + '%'; };
+const $ = id => document.getElementById(id);
+
+const S = { dir: 'after', page: 'H', device: 'all', steps: innerWidth < 640 ? 3 : 5, pick: null };
+let cols, seqs, total;
+
+function count2() {
+  const back = S.dir === 'before';
+  seqs = [];
+  for (const v of VISITS) {
+    const i = back ? v.keys.lastIndexOf(S.page) : v.keys.indexOf(S.page);
+    if (i < 0) continue;
+    const s = back ? v.keys.slice(0, i + 1).reverse() : v.keys.slice(i);
+    if (back) s.push('I'); else if (s.at(-1) !== 'O') s.push('X');
+    seqs.push({ s: s.slice(0, S.steps), n: count(v, S.device), won: v.keys.at(-1) === 'O' });
+  }
+  total = seqs.reduce((a, q) => a + q.n, 0);
+  // Nodes per step: the five largest, the rest together, and people who left (or arrived) at the bottom
+  cols = Array.from({ length: S.steps }, (_, c) => {
+    const m = new Map();
+    for (const q of seqs) if (q.s[c]) m.set(q.s[c], (m.get(q.s[c]) || 0) + q.n);
+    const pages = [...m].filter(([k]) => !'XI'.includes(k)).sort((a, b) => b[1] - a[1]);
+    const keep = pages.length > 5 ? pages.slice(0, 4) : pages, rest = pages.slice(keep.length);
+    for (const q of seqs) if (rest.some(([k]) => k === q.s[c])) q.s[c] = 'Z';
+    const nodes = keep.map(([k, n]) => ({ k, n }));
+    if (rest.length) nodes.push({ k: 'Z', n: rest.reduce((a, r) => a + r[1], 0) });
+    for (const k of 'XI') if (m.has(k)) nodes.push({ k, n: m.get(k) });
+    return nodes;
+  }).filter(c => c.length);
+}
+
+function draw() {
+  const box = $('flow'), W = box.clientWidth, H = box.clientHeight, slot = W / cols.length < 135 ? 56 : 40, gap = W / cols.length < 135 ? 6 : 10;
+  if (!W) return;
+  const n = cols.length, cw = W / n, bar = 10, back = S.dir === 'before', x = c => (back ? n - 1 - c : c) * cw;
+  let lo = 0, hi = H / total;
+  for (let i = 0; i < 40; i++) { const k = (lo + hi) / 2; cols.every(c => c.reduce((a, o) => a + Math.max(o.n * k, slot) + gap, -gap) <= H) ? lo = k : hi = k; }
+  const k = lo;
+  for (const c of cols) { let y = 0; for (const o of c) { o.y = y; o.h = Math.max(o.n * k, 2); o.out = o.in = y; o.hot = 0; y += Math.max(o.h, slot) + gap; } }
+  const on = S.pick && cols[S.pick.c]?.some(o => o.k === S.pick.k) ? S.pick : S.pick = null;
+  const isHot = q => on && q.s[on.c] === on.k;
+  for (const q of seqs) if (isHot(q)) q.s.forEach((key, c) => { const o = cols[c]?.find(o => o.k === key); if (o) o.hot += q.n; });
+  let bands = '', hots = '';
+  for (let c = 0; c + 1 < n; c++) for (const a of cols[c]) for (const b of cols[c + 1]) {
+    let m = 0, h = 0;
+    for (const q of seqs) if (q.s[c] === a.k && q.s[c + 1] === b.k) { m += q.n; if (isHot(q)) h += q.n; }
+    if (!m) continue;
+    const shape = v => {
+      const [L, R] = back ? [b, a] : [a, b], yl = back ? b.in : a.out, yr = back ? a.out : b.in, x1 = x(back ? c + 1 : c) + bar, x2 = x(back ? c : c + 1), mid = (x1 + x2) / 2, t = Math.max(v * k, 1);
+      return 'M' + [x1, yl] + 'C' + [mid, yl, mid, yr, x2, yr] + 'V' + (yr + t) + 'C' + [mid, yr + t, mid, yl + t, x1, yl + t] + 'Z';
+    };
+    bands += '<path class="band' + ('XI'.includes(b.k) ? ' is-end' : '') + '" d="' + shape(m) + '"><title>' + NAME[back ? b.k : a.k] + ' to ' + NAME[back ? a.k : b.k] + ': ' + fmt(m) + '</title></path>';
+    if (h) hots += '<path class="hot" d="' + shape(h) + '"/>';
+    a.out += m * k; b.in += m * k;
+  }
+  const held = document.activeElement?.dataset?.n;
+  box.classList.toggle('is-on', !!on);
+  box.innerHTML = '<svg aria-hidden="true">' + bands + hots + cols.map((c, i) => c.map(o => '<rect class="bar' + ('XI'.includes(o.k) ? ' is-end' : o.k === 'O' ? ' is-goal' : '') + '" x="' + x(i) + '" y="' + o.y + '" width="' + bar + '" height="' + o.h + '" rx="2"/>').join('')).join('') + '</svg>' +
+    cols.map((c, i) => c.map(o => '<button type="button" class="node' + (on && !o.hot ? ' is-off' : '') + '" data-n="' + i + o.k + '" data-c="' + i + '" data-k="' + o.k + '" aria-pressed="' + !!(on && on.c === i && on.k === o.k) + '" style="left:' + (x(i) + bar + 3) + 'px;top:' + o.y + 'px;max-width:' + (cw - bar - 10) + 'px">' + NAME[o.k] + ' <b class="num">' + fmt(on ? o.hot : o.n) + '</b></button>').join('')).join('');
+  if (held) box.querySelector('[data-n="' + held + '"]')?.focus({ preventScroll: true });
+  $('heads').innerHTML = cols.map((_, i) => { const c = back ? n - 1 - i : i; return '<span>' + (c ? (back ? c + ' before' : 'Step ' + (c + 1)) : (back ? 'End' : 'Start')) + '</span>'; }).join('');
+  say();
+}
+
+function say() {
+  const on = S.pick, back = S.dir === 'before', won = seqs.reduce((a, q) => a + (q.won ? q.n : 0), 0), name = NAME[S.page];
+  const first = cols[1]?.filter(o => !'XI'.includes(o.k)).sort((a, b) => b.n - a.n)[0];
+  $('ans').textContent = !total ? 'No visits went through ' + name : back ? (first ? pct(first.n, total) + ' came to ' + name + ' from ' + NAME[first.k] : 'Everybody started at ' + name) : S.page === 'O' ? 'The visit ends here: see what came before' : pct(won, total) + ' of visits through ' + name + ' end in an order';
+  $('scope').textContent = fmt(total) + ' visits, 1 to 27 December';
+  $('acts').hidden = !on; $('stepsbox').hidden = !!on;
+  if (!on) return $('say').textContent = 'Press a page to follow the people who went through it.';
+  const o = cols[on.c].find(o => o.k === on.k), next = new Map();
+  let ended = 0;
+  for (const q of seqs) if (q.s[on.c] === on.k) { const t = q.s[on.c + 1]; if (t) next.set(t, (next.get(t) || 0) + q.n); if (q.won) ended += q.n; }
+  const top = [...next].sort((a, b) => b[1] - a[1]).slice(0, 2).map(([k, n]) => pct(n, o.n) + ' ' + (back ? (k === 'I' ? 'started there' : 'came from ' + NAME[k]) : k === 'X' ? 'left' : 'went to ' + NAME[k]));
+  const page = !'XIZ'.includes(on.k);
+  $('say').innerHTML = '<b>' + NAME[on.k] + ', ' + fmt(o.n) + ' visits.</b> ' + (top.length ? top.join(', ') + '. ' : '') + (on.k === 'X' || on.k === 'O' ? '' : pct(ended, o.n) + ' ordered in the end.');
+  $('from').hidden = !page || on.k === 'O'; $('to').hidden = !page;
+}
+function all() { count2(); $('page').value = S.page; $('steps').value = S.steps; for (const b of $('dir').children) b.setAttribute('aria-pressed', b.dataset.value === S.dir); draw(); }
+function go(dir, page) { S.dir = dir; S.page = page; S.pick = null; all(); $('page').focus({ preventScroll: true }); }
+
+$('dir').addEventListener('ui:change', e => { S.dir = e.detail.value; S.pick = null; if (S.dir === 'before' && S.page === 'H') S.page = 'O'; else if (S.dir === 'after' && S.page === 'O') S.page = 'H'; all(); });
+$('device').addEventListener('ui:change', e => { S.device = e.detail.value; all(); });
+$('page').onchange = e => { S.page = e.target.value; S.pick = null; if (S.page === 'O') S.dir = 'before'; all(); };
+$('steps').onchange = e => { S.steps = +e.target.value; S.pick = null; all(); };
+$('from').onclick = () => go('after', S.pick.k); $('to').onclick = () => go('before', S.pick.k);
+const clear = () => { const d = S.pick; S.pick = null; draw(); if (d) $('flow').querySelector('[data-n="' + d.c + d.k + '"]')?.focus({ preventScroll: true }); };
+$('all').onclick = clear;
+$('flow').addEventListener('click', e => { const b = e.target.closest('.node'); if (!b) return; const same = b.getAttribute('aria-pressed') === 'true'; S.pick = same ? null : { c: +b.dataset.c, k: b.dataset.k }; draw(); });
+$('flow').addEventListener('keydown', e => {
+  if (e.key === 'Escape') return clear();
+  const b = e.target.closest('.node'), side = { ArrowRight: 1, ArrowLeft: -1 }[e.key], up = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!b || !(side || up)) return;
+  e.preventDefault(); const c = +b.dataset.c, inCol = c => [...$('flow').querySelectorAll('[data-c="' + c + '"]')], i = inCol(c).indexOf(b);
+  if (up) inCol(c)[i + up]?.focus(); else { const t = inCol(c + side * (S.dir === 'before' ? -1 : 1)); t[Math.min(i, t.length - 1)]?.focus(); }
+});
+new ResizeObserver(() => cols && draw()).observe($('flow'));
+document.addEventListener('ui:state', () => { S.pick = null; if (ui.state === 'before-a-page') { S.dir = 'before'; S.page = 'O'; } if (ui.state === 'one-page') { S.steps = Math.max(S.steps, 5); count2(); S.pick = { c: 3, k: 'B' }; if (innerWidth < 640) { S.steps = 3; S.pick = { c: 1, k: 'L' }; } } all(); });
+all();
+</script>
+</body>
+</html>

@@ -79,6 +79,7 @@ The strip lies at the bottom as a row, with a plus button in front. Tool row scr
 - phone: The strip moves to the bottom and only small changes are expected.
 - tablet: The same layout; hold a thumbnail to drag it, and a pen or finger moves boxes.
 - desktop: The same way of working on one free artboard instead of a row of slides. See [Artboard with pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors/artboard.md) in Canvas, whiteboard and drawing editors: A page with real edges on a larger surface: place, size, and export what is on it.
+- Equivalent to [Prompt to presentation](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators/slides-at-once.md) in AI generators: One sentence makes the whole deck at once. Then change each slide in plain words.
 
 ## Also consider
 

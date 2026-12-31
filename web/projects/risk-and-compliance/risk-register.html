@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Risk register: a table of risks with a matrix beside it</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* shared by the options of this type */
+body { background: var(--surface); }
+.pg { gap: var(--sp-5); overflow-wrap: anywhere; }
+.pg p, .ui-dialog p { margin: 0; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--sp-3) var(--sp-4); }
+.head > div:first-child { flex: 1 1 200px; min-width: 0; display: grid; gap: 4px; }
+.head h1 { margin: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; text-wrap: balance; }
+.head p { color: var(--text-muted); }
+.name { border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-strong); text-align: left; padding: 0; margin: 0; cursor: pointer; border-radius: 3px; min-width: 0; min-height: 24px; }
+.name:hover { text-decoration: underline; text-underline-offset: 3px; }
+.num { font-variant-numeric: tabular-nums; }
+.is-bad { color: var(--bad); } .is-good { color: var(--good); }
+.ui-dialog__body { display: grid; gap: var(--sp-5); align-content: start; }
+.ui-dialog .ui-dl { margin: 0; }
+h2.h, h3.h { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+@media (max-width: 640px) { .head h1 { font-size: 22px; line-height: 28px; } .pg { gap: var(--sp-4); } }
+.mid { max-width: 1000px; margin-inline: auto; width: 100%; }
+.ui-segment { overflow-wrap: normal; } .ui-segment button { white-space: nowrap; } .ui-dialog__body { padding-top: 6px; }
+.t-high { background: color-mix(in oklab, var(--bad) 20%, var(--surface)); } .t-mid { background: color-mix(in oklab, var(--warn) 15%, var(--surface)); } .t-low { background: var(--surface-2); }
+/* this option */
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 312px; gap: var(--sp-8); align-items: start; }
+.sw { display: none; }
+.ui-table td { vertical-align: middle; } .ui-table tbody tr { cursor: pointer; }
+.who { display: inline-flex; gap: 6px; align-items: center; }
+.mx { display: grid; grid-template-columns: 58px repeat(5, minmax(0, 1fr)); gap: 3px; font-size: var(--fs-13); }
+.mx > .c { aspect-ratio: 1; border: 0; padding: 0; border-radius: var(--r-sm); display: grid; place-items: center; color: var(--text); font: var(--fw-strong) var(--fs-16)/1 var(--font-ui); min-width: 0; }
+.mx > button.c { cursor: pointer; } .mx > button.c:hover { box-shadow: inset 0 0 0 1px var(--text-muted); }
+.mx > .c[aria-pressed=true] { box-shadow: inset 0 0 0 2px var(--accent); }
+.mx .y { align-self: center; color: var(--text-muted); } .ax { display: flex; justify-content: space-between; padding-left: 61px; color: var(--text-muted); font-size: var(--fs-13); margin-top: 6px !important; }
+.map { display: grid; gap: var(--sp-3); }
+.chips { margin-bottom: var(--sp-3); }
+.ui-two > small.lt { color: var(--bad); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); }
+.res { display: flex; gap: var(--sp-2); align-items: center; }
+@media (max-width: 700px) { .ui-table--reflow td[data-m] .ui-two { display: block; } [data-m=meta] small, [data-m=title] small { display: block; } }
+@media (max-width: 860px) { .sw { display: flex; } .sw > * { flex: 1; } .two { grid-template-columns: minmax(0, 1fr); } .two[data-show=list] .map, .two[data-show=map] .list { display: none; } .map { max-width: 440px; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide pg">
+  <header class="head"><div><h1>Risks</h1><p id="sum"></p></div><button class="ui-btn ui-btn--primary" id="add">Add a risk</button></header>
+  <span class="ui-segment sw" role="group" aria-label="View" id="sw"><button aria-pressed="true" data-value="list">List</button><button aria-pressed="false" data-value="map">Matrix</button></span>
+  <div class="two" id="two" data-show="list">
+    <section class="list" aria-label="Register"><div class="chips" id="chips" hidden></div>
+      <div class="ui-tablewrap" id="wrap"><table class="ui-table ui-table--roomy ui-table--reflow" data-ui-sort><thead><tr><th aria-sort="none"><button class="ui-sort">Risk<i data-ui-icon="arrow-down"></i></button></th><th aria-sort="none"><button class="ui-sort">Level<i data-ui-icon="arrow-down"></i></button></th><th aria-sort="none"><button class="ui-sort">Next step<i data-ui-icon="arrow-down"></i></button></th></tr></thead><tbody id="rows"></tbody></table></div>
+      <div class="ui-empty" id="none" hidden><h3>No risks yet</h3><p>Start with the one that worries you most.</p><div class="ui-empty__actions"><button class="ui-btn" id="add2">Add a risk</button></div></div></section>
+    <aside class="map" id="map" aria-label="Matrix"><h2 class="h">Chance and harm</h2><div><div class="mx" id="mx"></div><p class="ax"><span>Rare</span><span>Almost certain</span></p></div></aside>
+  </div>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="one" aria-labelledby="ot"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ot"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="ob"></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="new" aria-labelledby="nt" data-ui-strict><form id="nf" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="nt">Add a risk</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="fn">What could happen?</label><input class="ui-input" id="fn" autofocus maxlength="90" aria-describedby="fe"><p class="ui-error" id="fe" hidden><i data-ui-icon="alert sm"></i><span>Write what could happen, such as “Main supplier cannot deliver”</span></p></div>
+  <div class="pair"><div class="ui-field"><label class="ui-label" for="fc">Chance</label><span class="ui-select"><select id="fc"></select></span></div><div class="ui-field"><label class="ui-label" for="fh">Harm</label><span class="ui-select"><select id="fh"></select></span></div></div><p class="res" id="fr"></p>
+  <div class="ui-field"><label class="ui-label" for="ft">First step against it <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="ft" maxlength="90"></div>
+  <div class="ui-field"><label class="ui-label" for="fw">Owner</label><span class="ui-select"><select id="fw"></select></span></div></div>
+  <div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Add risk</button></div></form></dialog>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const h = ui.escape, icon = ui.icon, state = ui.state, D = s => ui.date.fromIso(s), TODAY = ui.date.iso(ui.date.today());
+// draw again and keep the focus on the same control
+function keep(draw) { const k = document.activeElement?.dataset?.k; draw(); if (k) $(`[data-k="${CSS.escape(k)}"]`)?.focus({ preventScroll: true }); }
+const add = (s, n) => ui.date.iso(ui.date.addDays(D(s), n)), day = s => `${D(s).getDate()} ${ui.date.MONTHS[D(s).getMonth()].slice(0, 3)}`;
+const gap = (a, b) => Math.round((D(b) - D(a)) / 864e5), n1 = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const PEOPLE = { ik: ['Imogen Kerr', 'IK', 1], jw: ['Jonah Weiss', 'JW', 2], am: ['Ailsa McKinnon', 'AM', 5], mo: ['Malik Osei', 'MO', 4], rl: ['Rosa Lindqvist', 'RL', 3], pr: ['Priya Raghunathan', 'PR', 6] };
+const first = p => PEOPLE[p][0].split(' ')[0], face = (p, size = 'xs') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[p][2]}" aria-hidden="true">${PEOPLE[p][1]}</span>`;
+const options = pick => Object.entries(PEOPLE).map(([k, v]) => `<option value="${k}" ${k === pick ? 'selected' : ''}>${v[0]}</option>`).join('');
+
+const CHANCE = ['Rare', 'Unlikely', 'Possible', 'Likely', 'Almost certain'], HARM = ['Tiny', 'Small', 'Medium', 'Large', 'Severe'];
+// chance times harm; a severe harm is never low, however rare it is
+const level = ([c, m]) => c * m >= 15 ? 'high' : c * m >= 8 || m === 5 ? 'mid' : 'low', WORD = { high: 'High', mid: 'Medium', low: 'Low' };
+const badge = p => `<span class="ui-badge ${level(p) === 'high' ? 'ui-badge--bad' : level(p) === 'mid' ? '' : 'ui-badge--plain'}">${WORD[level(p)]} ${p[0] * p[1]}</span>`;
+const RISKS = [
+  { id: 'pay', n: 'Card payments stop during a sale', w: 'jw', raw: [4, 5], last: [2, 4], now: [4, 4], why: 'Two short outages since October.', todo: [['Add a second payment provider', '2027-01-15'], ['Test the switch before the next sale', '2027-02-05']] },
+  { id: 'data', n: 'Customer data is stolen', w: 'jw', raw: [5, 5], last: [4, 5], now: [3, 5], why: 'All staff now sign in with a second step.', todo: [['Delete customers who left two years ago', '2027-01-29'], ['Second sign-in step for all staff', '2026-11-30', 1]] },
+  { id: 'supplier', n: 'Main supplier cannot deliver', w: 'ik', raw: [4, 5], last: [3, 4], now: [3, 4], why: 'Still 60% of our stock from one supplier.', todo: [['Sign a second supplier for bed linen', '2026-12-18'], ['Keep four weeks of the 20 best sellers', '2026-10-30', 1]] },
+  { id: 'fire', n: 'Fire in the warehouse', w: 'mo', raw: [2, 5], last: [1, 5], now: [1, 5], why: 'Alarm and sprinklers were checked in October.', todo: [['Fire drill with the new team', '2027-02-12'], ['Yearly alarm check', '2026-10-14', 1]] },
+  { id: 'rate', n: 'A weak dollar makes stock dearer', w: 'am', raw: [3, 4], last: [3, 3], now: [3, 3], why: 'Prices are fixed until March.', todo: [['Agree prices in dollars from April', '2027-03-01']] },
+  { id: 'refund', n: 'Fake refund claims', w: 'rl', raw: [4, 3], last: [3, 2], now: [4, 2], why: '14 suspicious claims this quarter, 6 the one before.', todo: [['Ask for a photo above $80', '2027-01-08']] },
+  { id: 'van', n: 'Accident with a delivery van', w: 'mo', raw: [4, 4], last: [3, 4], now: [2, 4], why: 'All eight drivers have done the safety course.', todo: [['Service both vans', '2027-01-22'], ['Safety course for drivers', '2026-11-13', 1]] },
+  { id: 'payroll', n: 'Only one person can run payroll', w: 'am', raw: [3, 4], last: [3, 3], now: [2, 3], why: 'Rosa has done the last two pay runs with Ailsa.', todo: [['Rosa runs January payroll alone', '2027-01-20']] },
+  { id: 'reviews', n: 'Bad reviews after late parcels', w: 'rl', raw: [4, 3], last: [4, 2], now: [3, 2], why: 'Late parcels fell from 6% to 3%.', todo: [['Message people before a parcel is late', '2027-02-26']] },
+  { id: 'label', n: 'Product labels break the rules', w: 'ik', raw: [3, 3], last: [2, 2], now: [2, 2], why: 'No complaint this year.', todo: [['Check labels of the new children’s range', '2027-01-29']] }];
+const score = p => p[0] * p[1], risk = id => RISKS.find(r => r.id === id), next = r => r.todo.find(t => !t[2]);
+const LV = { high: 0, mid: 1, low: 2 }, byLevel = (a, b) => LV[level(a.now)] - LV[level(b.now)] || score(b.now) - score(a.now) || b.now[1] - a.now[1];
+let list = state === 'empty' ? [] : RISKS, cell = state === 'one-cell' ? '4-4' : null, open = null;
+const opts = (words, v) => words.map((t, i) => `<option value="${i + 1}" ${i + 1 === v ? 'selected' : ''}>${t}</option>`).join('');
+const late = t => t[1] && t[1] < TODAY;
+function draw() {
+  const l = [...list].sort(byLevel), shown = cell ? l.filter(r => r.now.join('-') === cell) : l;
+  const hi = l.filter(r => level(r.now) === 'high').length, lt = l.filter(r => next(r) && late(next(r))).length;
+  $('#sum').innerHTML = l.length ? `${hi} of ${l.length} ${hi === 1 ? 'is' : 'are'} high.${lt ? ` <span class="is-bad">${n1(lt, 'step is', 'steps are')} late.</span>` : ''}` : 'What could go wrong, and what you do about it';
+  $('#rows').innerHTML = shown.map(r => { const t = next(r); return `<tr data-r="${r.id}"><td data-m="title" data-value="${h(r.n)}"><span class="ui-two ui-two--wrap"><button class="name" data-k="${r.id}">${h(r.n)}</button><small>${PEOPLE[r.w][0]}</small></span></td><td data-m="end" data-value="${score(r.now)}">${badge(r.now)}</td><td data-m="meta" data-value="${t ? t[1] : '9'}">${t ? `<span class="ui-two ui-two--wrap"><span>${h(t[0])}</span><small ${late(t) ? 'class="lt"' : ''}>${t[1] ? `${late(t) ? `${n1(gap(t[1], TODAY), 'day')} late, was due ` : 'By '}${day(t[1])}` : 'No date yet'}</small></span>` : '<span class="ui-muted">Nothing planned</span>'}</td></tr>`; }).join('');
+  $('#wrap').hidden = !l.length; $('#none').hidden = !!l.length; $('#add').hidden = $('#map').hidden = !l.length; $('#sw').hidden = !l.length; if (!l.length) $('#sw').style.display = 'none'; else $('#sw').style.display = '';
+  $('#chips').hidden = !cell;
+  if (cell) { const [c, m] = cell.split('-'); $('#chips').innerHTML = `<span class="ui-chip"><button type="button" data-clear>${CHANCE[c - 1]}, ${HARM[m - 1].toLowerCase()} harm <b>${n1(shown.length, 'risk')}</b></button><button type="button" data-clear aria-label="Show all risks">${icon('x', 'sm')}</button></span>`; }
+  let g = '';
+  for (let m = 5; m; m--) { g += `<span class="y">${HARM[m - 1]}</span>`; for (let c = 1; c <= 5; c++) { const n = l.filter(r => r.now[0] === c && r.now[1] === m).length, k = `${c}-${m}`; g += n ? `<button class="c t-${level([c, m])}" data-k="c${k}" data-c="${k}" aria-pressed="${cell === k}" aria-label="${CHANCE[c - 1]}, ${HARM[m - 1].toLowerCase()} harm: ${n1(n, 'risk')}">${n}</button>` : `<span class="c t-${level([c, m])}"></span>`; } }
+  $('#mx').innerHTML = g;
+}
+function panel() {
+  const r = open; $('#ot').textContent = r.n;
+  $('#ob').innerHTML = `<div class="ui-stack"><div class="pair"><div class="ui-field"><label class="ui-label" for="oc">Chance</label><span class="ui-select"><select id="oc" data-k="oc">${opts(CHANCE, r.now[0])}</select></span></div><div class="ui-field"><label class="ui-label" for="oh">Harm</label><span class="ui-select"><select id="oh" data-k="oh">${opts(HARM, r.now[1])}</select></span></div></div><p class="res" id="or">${badge(r.now)}</p>${r.why ? `<p class="ui-muted">${h(r.why)}</p>` : ''}</div>
+  <fieldset class="ui-choices"><legend>What we do about it</legend>${r.todo.map((t, i) => `<label class="ui-choice"><input class="ui-check" type="checkbox" data-k="t${i}" data-t="${i}" ${t[2] ? 'checked' : ''}><span class="ui-choice__text"><span>${h(t[0])}</span><span class="ui-small ${!t[2] && late(t) ? 'is-bad' : 'ui-muted'}">${t[2] ? 'Done' : t[1] ? `${late(t) ? 'Was due' : 'By'} ${day(t[1])}` : 'No date yet'}</span></span></label>`).join('') || '<p class="ui-muted">Nothing yet.</p>'}</fieldset>
+  <form class="ui-field" id="sf"><label class="ui-label" for="st">Add a step</label><div class="ui-row"><input class="ui-input" id="st" maxlength="90"><button class="ui-btn ui-btn--lg">Add</button></div></form>
+  <div class="ui-field"><label class="ui-label" for="ow">Owner</label><span class="ui-select"><select id="ow">${options(r.w)}</select></span></div>`;
+}
+function show(id) { open = list.find(r => r.id === id); panel(); ui.open('one', $(`[data-k="${id}"]`)); }
+$('#rows').onclick = e => { const r = e.target.closest('tr'); if (r) show(r.dataset.r); };
+$('#mx').onclick = e => { const b = e.target.closest('[data-c]'); if (!b) return; cell = cell === b.dataset.c ? null : b.dataset.c; keep(draw); if (cell && innerWidth <= 860) { $('#two').dataset.show = 'list'; $$('#sw button').forEach((x, i) => x.setAttribute('aria-pressed', !i)); $('#chips button').focus(); } };
+$('#chips').onclick = e => { if (e.target.closest('[data-clear]')) { cell = null; draw(); $('#rows .name')?.focus(); } };
+$('#sw').addEventListener('ui:change', e => { $('#two').dataset.show = e.detail.value; });
+$('#ob').addEventListener('change', e => {
+  const r = open, t = e.target;
+  if (t.id === 'oc' || t.id === 'oh') { const old = r.now; r.now = [+$('#oc').value, +$('#oh').value]; cell = null; draw(); $('#or').innerHTML = badge(r.now); ui.say(`Now ${WORD[level(r.now)]}`); if (level(old) !== level(r.now)) ui.toast(`“${r.n}” is now ${WORD[level(r.now)].toLowerCase()}`, { action: 'Undo', onAction() { r.now = old; draw(); if (open === r) panel(); } }); }
+  if (t.dataset.t) { r.todo[t.dataset.t][2] = t.checked ? 1 : 0; draw(); keep(panel); }
+  if (t.id === 'ow') { r.w = t.value; draw(); }
+});
+$('#ob').addEventListener('submit', e => { e.preventDefault(); const v = $('#st').value.trim(); if (!v) return $('#st').focus(); open.todo.push([v, '']); draw(); panel(); $('#st').focus(); });
+const fres = () => { $('#fr').innerHTML = badge([+$('#fc').value, +$('#fh').value]); };
+const start = e => { $('#nf').reset(); $('#fc').innerHTML = opts(CHANCE, 3); $('#fh').innerHTML = opts(HARM, 3); $('#fw').innerHTML = options('ik'); $('#fe').hidden = true; $('#fn').removeAttribute('aria-invalid'); fres(); ui.open('new', e.currentTarget); };
+$('#add').onclick = $('#add2').onclick = start; $('#fc').onchange = $('#fh').onchange = fres;
+$('#nf').onsubmit = e => { e.preventDefault(); const n = $('#fn').value.trim(); $('#fe').hidden = !!n; if (!n) { $('#fn').setAttribute('aria-invalid', 'true'); return $('#fn').focus(); }
+  const t = $('#ft').value.trim(), r = { id: 'n' + Date.now(), n, w: $('#fw').value, now: [+$('#fc').value, +$('#fh').value], todo: t ? [[t, '']] : [] }; list = [...list, r]; cell = null; ui.close('new'); draw(); $(`[data-k="${r.id}"]`).focus(); ui.toast(`Added as ${WORD[level(r.now)].toLowerCase()}`); };
+draw(); if (state === 'risk-open') addEventListener('load', () => show('supplier'));
+</script>
+</body>
+</html>

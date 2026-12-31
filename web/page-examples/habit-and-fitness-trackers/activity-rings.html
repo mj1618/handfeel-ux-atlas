@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Activity rings</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-16); }
+  h1 { margin: 0; font-size: 28px; font-weight: 600; line-height: 1.2; letter-spacing: -.015em; } h2 { margin: 0; font-size: 18px; font-weight: 600; line-height: 1.3; } p { margin: 0; }
+  @media (max-width: 860px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-12); } h1 { font-size: 24px; } }
+  .days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; max-width: 460px; } .days button { display: grid; justify-items: center; gap: 4px; padding: 8px 2px; border: 0; border-radius: var(--r-md); background: none; color: var(--text-muted); font: inherit; font-size: 13px; cursor: pointer; } .days button:hover { background: var(--wash-1); } .days [aria-pressed="true"] { background: var(--wash-2); color: var(--text); font-weight: 600; } .days svg { width: 40px; }
+  .main { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: var(--sp-12); align-items: center; margin-top: var(--sp-8); } .rings { display: block; width: 100%; max-width: 380px; margin: 0 auto; }
+  .rings circle { fill: none; } .rings .t { stroke: color-mix(in oklab, var(--k) 16%, var(--surface)); } .rings .p { stroke: var(--k); stroke-linecap: round; transform: rotate(-90deg); transform-origin: 50% 50%; transition: stroke-dashoffset .6s var(--ease-out); } .rings .dim .p { stroke: color-mix(in oklab, var(--k) 45%, var(--surface)); }
+  h1 { text-wrap: balance; } .lead { margin-top: 8px; color: var(--text-muted); font-size: 16px; }
+  .rows { margin: var(--sp-6) 0; padding: 0; list-style: none; } .rows button { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; gap: 12px; align-items: center; width: 100%; padding: 14px 12px; border: 0; border-top: 1px solid var(--line); background: none; color: var(--text); font: inherit; font-size: 16px; text-align: left; cursor: pointer; } .rows button:hover { background: var(--wash-1); } .rows [aria-expanded="true"] { background: var(--wash-2); } .rows i { width: 14px; height: 14px; border-radius: 50%; background: var(--k); } .rows b { font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; } .rows span span { color: var(--text-muted); font-size: 15px; }
+  .hrs { padding: 8px 12px 16px; background: var(--wash-2); } .hrs div { display: grid; grid-template-columns: repeat(17, minmax(0, 1fr)); gap: 3px; align-items: end; height: 72px; } .hrs div span { min-height: 2px; border-radius: 2px 2px 0 0; background: var(--k); } .hrs p { display: flex; justify-content: space-between; margin-top: 4px; color: var(--text-muted); font-size: 13px; }
+  .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+  @media (max-width: 860px) { .main { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); margin-top: var(--sp-5); } .rings { max-width: 250px; } .days { max-width: none; } .rows { margin-block: var(--sp-5); } .txt { display: contents; } .txt h1, .txt .lead { text-align: center; } .main { row-gap: 0; } .txt h1 { margin-top: var(--sp-5); } .acts .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="days" id="days" role="group" aria-label="Day"></div>
+  <div class="main"><div id="ring"></div><div class="txt"><h1 id="h" aria-live="polite"></h1><p class="lead" id="lead"></p><ul class="rows" id="rows"></ul><div class="acts" id="acts"></div></div></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="add" aria-labelledby="addt"><button class="ui-sheet__grip" type="button"></button><form method="dialog"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="addt">Add activity</h2></div><div class="ui-dialog__body ui-stack">
+  <div class="ui-field"><label class="ui-label" for="kind">What</label><span class="ui-select"><select id="kind"><option value="110">Walk</option><option value="160">Run</option><option value="0">Swim</option><option value="0">Strength training</option><option value="0">Cycling</option></select></span></div>
+  <div class="ui-field"><label class="ui-label" for="min">Minutes</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-5" aria-label="Five fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="min" type="number" min="5" max="300" value="15"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="5" aria-label="Five more"><i data-ui-icon="plus sm"></i></button></div></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="submit" value="add">Add it</button></div></form></dialog>
+<script>
+const G = [{ id: 'steps', name: 'Steps', goal: 8000, u: 'steps', k: 'var(--c1)' }, { id: 'ex', name: 'Exercise', goal: 30, u: 'min', k: 'var(--c2)' }, { id: 'up', name: 'Hours with a walk', goal: 10, u: 'hours', k: 'var(--c3)' }];
+const N = ['Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun', 'Today'], L = ['Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday', 'Today'];
+let W, day = 6, open = null;
+const shape = [0, 1, 6, 9, 3, 2, 8, 4, 2, 3, 5, 0, 0, 0, 0, 0, 0], f = v => Math.round(v).toLocaleString('en-AU'), $ = id => document.getElementById(id);
+const ring = (v, big) => `<svg class="rings" viewBox="0 0 200 200" ${big ? 'role="img" aria-label="' + G.map((g, i) => `${g.name} ${Math.round(v[i] / g.goal * 100)}%`).join(', ') + '"' : 'aria-hidden="true"'}>${G.map((g, i) => { const r = 88 - i * 25, c = 2 * Math.PI * r, s = v[i] / g.goal, w = big ? 21 : 20; return `<g style="--k:${g.k}" class="${big && open && open !== g.id ? 'dim' : ''}"><circle class="t" cx="100" cy="100" r="${r}" stroke-width="${w}"/>${s > 0 ? `<circle class="p" data-i="${i}" cx="100" cy="100" r="${r}" stroke-width="${w}" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - Math.min(1, s))}"/>` : ''}</g>`; }).join('')}</svg>`;
+function reset() { W = [[8200, 30, 11], [7400, 12, 8], [9100, 45, 10], [6900, 0, 7], [11300, 62, 12], [5200, 20, 6], [6240, 22, 7]]; if (ui.state === 'closed') W[6] = [8420, 34, 10]; if (ui.state === 'morning') W[6] = [180, 0, 0]; day = 6; open = null; draw(); }
+function draw() {
+  const v = W[day], rest = ui.state === 'rest' && day === 6, left = G.map((g, i) => [g, g.goal - v[i]]).filter(x => x[1] > 0), t = ['steps', 'minutes of exercise', 'hours with a walk'];
+  $('days').innerHTML = N.map((d, i) => `<button type="button" aria-pressed="${i === day}" data-d="${i}" aria-label="${L[i]}">${ring(W[i])}<span>${d}</span></button>`).join('');
+  $('ring').innerHTML = ring(v, true);
+  $('h').textContent = rest ? 'Rest day' : !left.length ? 'All three goals reached' : day === 6 ? (left.length === 3 && v[0] < 500 ? 'Three goals for today' : `${f(left[0][1])} ${t[G.indexOf(left[0][0])]} to go`) : `${3 - left.length} of 3 goals reached`;
+  $('lead').textContent = rest ? 'Your goals wait until tomorrow. This day counts as planned rest.' : day === 6 ? (left.length > 1 && v[0] > 500 ? `And ${left.slice(1).map(x => `${f(x[1])} ${t[G.indexOf(x[0])]}`).join(', ')}` : left.length ? 'A 20 minute walk helps all of them.' : `That is ${W.filter(d => G.every((g, i) => d[i] >= g.goal)).length} of the last 7 days.`) : L[day];
+  $('rows').innerHTML = G.map((g, i) => `<li style="--k:${g.k}"><button type="button" data-g="${g.id}" aria-expanded="${open === g.id}"><i></i><span>${g.name}</span><span><b>${f(v[i])}</b> <span>of ${f(g.goal)} ${g.u === 'steps' ? '' : g.u}</span></span></button>${open === g.id ? `<div class="hrs" role="img" aria-label="${g.name} by hour, most at 9 am"><div>${shape.map((x, h) => `<span style="height:${v[i] ? (g.id === 'up' ? (x > 1 ? 60 : 0) : g.id === 'ex' ? (x > 5 ? x * 10 : 0) : x * 10) : 0}%"></span>`).join('')}</div><p><span>6 am</span><span>noon</span><span>6 pm</span><span>10 pm</span></p></div>` : ''}</li>`).join('');
+  $('acts').innerHTML = day < 6 ? '<button class="ui-btn" type="button" data-d="6">Back to today</button>' : rest ? '<button class="ui-btn" type="button" id="unrest">End rest day</button>' : '<button class="ui-btn ui-btn--primary" type="button" data-ui-dialog="add" id="addb">Add activity</button><button class="ui-btn" type="button" id="rest">Make today a rest day</button>';
+}
+document.addEventListener('click', e => { const d = e.target.closest('[data-d]'), g = e.target.closest('[data-g]');
+  if (d) { day = +d.dataset.d; draw(); (document.querySelector(`.days [data-d="${day}"]`)).focus(); } if (g) { open = open === g.dataset.g ? null : g.dataset.g; draw(); document.querySelector(`[data-g="${g.dataset.g}"]`).focus(); }
+  if (e.target.id === 'rest') { ui.setState('rest'); ui.toast('Today is a rest day', { action: 'Undo', onAction: () => ui.setState('default') }); } if (e.target.id === 'unrest') ui.setState('default'); });
+$('add').addEventListener('close', () => { if ($('add').returnValue !== 'add') return; const m = Math.max(0, +$('min').value || 0), s = m * +$('kind').value, was = [...W[6]], k = $('kind').selectedOptions[0].text; W[6] = [was[0] + s, was[1] + m, was[2]]; $('add').returnValue = '';
+  const c = [...$('ring').querySelectorAll('.p')].map(p => [p.dataset.i, p.getAttribute('stroke-dashoffset')]); draw(); c.forEach(([i, o]) => { const p = $('ring').querySelector(`.p[data-i="${i}"]`), to = p.getAttribute('stroke-dashoffset'); p.style.transition = 'none'; p.setAttribute('stroke-dashoffset', o); p.getBoundingClientRect(); p.style.transition = ''; p.setAttribute('stroke-dashoffset', to); });
+  ui.toast(`${k}, ${m} minutes added`, { action: 'Undo', onAction() { W[6] = was; draw(); } }); });
+document.addEventListener('ui:state', reset); reset();
+</script>
+</body>
+</html>

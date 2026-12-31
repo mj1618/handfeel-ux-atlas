@@ -92,5 +92,5 @@ Rebuild it with the product's own components. Not tested yet.
 - [Fixed price or by the meter](https://mj1618.github.io/handfeel-ux-atlas/index/types/ride-booking/fixed-price-or-meter.md): Fixed, metered with a limit, or by the meter: three prices on one scale.
 - [Live delivery map](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/live-until-the-door.md) in Progress and status trackers: Minutes left in large type, a moving van on a map, and how old its position is.
 - Alternative to [Ride for later](https://mj1618.github.io/handfeel-ux-atlas/index/types/ride-booking/ride-for-later.md): Say when to be picked up, or when you must be there. The price is fixed now.
+- Alternative to [Ride in progress with safety button](https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status/ride-in-progress.md) in Flight and ride status: Minutes and number plate over a live map, with call, message, share and safety below.
 - Alternative to [Shared ride](https://mj1618.github.io/handfeel-ux-atlas/index/types/ride-booking/shared-ride.md): Shared or just you: what you save, and between when and when you arrive.
-- Alternative to [Name your price](https://mj1618.github.io/handfeel-ux-atlas/index/types/ride-booking/name-your-price.md): Offer an amount. Drivers accept or ask for more, and you choose one.

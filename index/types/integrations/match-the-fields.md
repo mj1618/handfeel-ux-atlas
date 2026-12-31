@@ -90,6 +90,7 @@ The receiving field comes first as a label, with the select and the value below 
 - [Conflicting record comparison](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/which-one-is-right.md) in Comparisons: Two sources disagree: pick the right value for each fact that differs.
 - Alternative to [Settings of one connection](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/connection-settings.md): One page per connection: what is synced, which way, how often, and how the last run went.
 - Alternative to [Connect a social or store channel](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/connect-a-sales-channel.md): Four steps on one page: sign in there, choose the page, choose the products, publish.
+- Alternative to [Conflict rule per field](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-setup/rule-per-field.md) in Setting up a sync: For each field choose which system wins, between its two real values.
 
 ## Tested by agents, not by people
 

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chat widget setup with preview and code</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,var(--side,400px));gap:var(--sp-10);align-items:start}
+.two>*{min-width:0}
+.b{position:sticky;top:var(--sp-6)}
+.swap{display:none}
+@media(max-width:859px){.two{grid-template-columns:minmax(0,1fr)}.b{position:static}.swap{display:flex}.swap button{flex:1}.two[data-show=a]>.b,.two[data-show=b]>.a{display:none}}
+.sw{display:flex;gap:var(--sp-3);flex-wrap:wrap}
+.sw label{position:relative;width:44px;height:44px;cursor:pointer}
+.sw input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.sw span{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--k);color:var(--ko)}
+.sw .ui-icon{visibility:hidden}.sw input:checked+span .ui-icon{visibility:visible}
+.sw input:checked+span{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--k)}
+.sw input:focus-visible+span{outline:2px solid var(--accent);outline-offset:5px}
+.site{border:1px solid var(--line-press);border-radius:var(--r-lg);height:600px;position:relative;overflow:hidden;background:var(--surface)}
+.adr{border-bottom:1px solid var(--line);padding:var(--sp-2) var(--sp-4);font-size:var(--fs-13);color:var(--text-muted)}
+.fake{padding:var(--sp-6);display:grid;gap:var(--sp-4)}
+.fake div{background:var(--surface-2);border-radius:var(--r-md)}
+.win{position:absolute;bottom:84px;right:var(--sp-5);width:min(320px,calc(100% - 32px));border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface-float);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
+.win header{background:var(--k);color:var(--ko);padding:var(--sp-4);font-weight:var(--fw-strong);overflow-wrap:anywhere}
+.win .ui-chat{padding:var(--sp-4)}.win .ui-bubble{overflow-wrap:anywhere}
+.qs{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.qs button{max-width:100%}
+.ln{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;bottom:var(--sp-4);right:var(--sp-5);width:52px;height:52px;border-radius:50%;background:var(--k);color:var(--ko);display:grid;place-items:center;box-shadow:var(--shadow)}
+.ln:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.is-left .win,.is-left .ln{right:auto;left:var(--sp-5)}
+.code{border-top:1px solid var(--line);padding-top:var(--sp-6)}
+.ui-code pre{white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+<header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Put the chat on your site</h1></div></header>
+<div class="ui-segment swap" role="group" aria-label="View"><button aria-pressed="true" data-value="a">Settings</button><button aria-pressed="false" data-value="b">Preview</button></div>
+<div class="two" id="two" data-show="a" style="--side:560px"><div class="a ui-stack ui-stack--lg">
+<div class="ui-field"><label class="ui-label" for="nm">Name</label><input class="ui-input" id="nm" value="Larkfield assistant" maxlength="40"></div>
+<div class="ui-field"><label class="ui-label" for="gr">Greeting</label><textarea class="ui-textarea" id="gr" maxlength="200">Hi! Ask me about your order, delivery or our products.</textarea></div>
+<fieldset class="ui-choices"><legend>Colour</legend><div class="sw" id="sw"></div></fieldset>
+<div class="ui-field"><span class="ui-label" id="cl">Corner</span><div><span class="ui-segment" role="group" aria-labelledby="cl" id="co"><button data-value="left" aria-pressed="false">Left</button><button data-value="right" aria-pressed="true">Right</button></span></div></div>
+<div class="ui-field"><label class="ui-label" for="q1">First questions to offer</label><input class="ui-input" id="q1" value="Where is my order?" maxlength="40"><input class="ui-input" id="q2" value="How do returns work?" aria-label="Second question" maxlength="40"></div>
+<section class="code ui-stack"><div class="ui-heading" style="margin:0"><h2>Copy the code</h2></div><p>Paste it once, just before <code>&lt;/body&gt;</code>. Later changes here show up by themselves.</p>
+<div class="ui-code"><div class="ui-code__head">HTML<button class="ui-btn ui-btn--primary ui-btn--sm" data-ui-copy="#snip" id="cp">Copy code</button></div><pre id="snip" tabindex="0"><code>&lt;script async src=&quot;https://chat.larkfield.example/widget.js&quot; data-bot=&quot;lf-2046&quot;&gt;&lt;/script&gt;</code></pre></div>
+<div class="ui-field"><label class="ui-label" for="ad">Your site</label><div class="ui-row ui-row--wrap"><input class="ui-input" id="ad" value="larkfield.example" style="flex:1 1 180px;min-width:0"><button class="ui-btn ui-btn--lg" id="ck">Check it is there</button></div></div><div id="st" role="status"></div></section>
+</div>
+<aside class="b site" id="site" aria-label="Preview"><div class="adr">larkfield.example</div><div class="fake" aria-hidden="true"><div style="height:28px;width:45%"></div><div style="height:150px"></div><div style="height:16px;width:70%"></div><div style="height:16px;width:55%"></div></div>
+<div class="win" id="win"><header id="hn"></header><div class="ui-chat" id="lg"></div></div><button class="ln" id="ln" aria-expanded="true" aria-controls="win" aria-label="Chat"></button></aside></div></main>
+<script>
+const $=i=>document.getElementById(i),C=[['Blue','--primary'],['Contrast','--text'],['Green','--good'],['Red','--bad']];
+$('sw').innerHTML=C.map(([n,v],i)=>`<label title="${n}"><input type="radio" name="c" value="${v}" aria-label="${n}" ${i?'':'checked'}><span style="--k:var(${v});--ko:var(${i?'--surface':'--on-primary'})">${ui.icon('check','sm')}</span></label>`).join('');
+let asked=null,tries=0;const v=i=>$(i).value.trim();
+function draw(){$('hn').textContent=v('nm')||'Chat';const q=[v('q1'),v('q2')].filter(Boolean);
+ $('lg').innerHTML=(v('gr')?`<div class="ui-bubble">${ui.escape(v('gr'))}</div>`:'')+(asked?`<div class="ui-bubble ui-bubble--me">${ui.escape(asked)}</div><div class="ui-bubble">This is where the answer appears.</div>`:q.length?`<div class="qs">${q.map(t=>`<button class="ui-btn ui-btn--sm ui-btn--wrap">${ui.escape(t)}</button>`).join('')}</div>`:'')}
+function look(){const c=document.querySelector('[name=c]:checked').value;$('site').style.cssText=`--k:var(${c});--ko:var(${c==='--primary'?'--on-primary':'--surface'})`}
+function win(o){$('win').hidden=!o;$('ln').setAttribute('aria-expanded',o);$('ln').innerHTML=ui.icon(o?'chevron-down':'chat')}
+['nm','gr','q1','q2'].forEach(i=>$(i).oninput=()=>{asked=null;draw();win(true)});$('sw').onchange=look;
+$('co').addEventListener('ui:change',e=>$('site').classList.toggle('is-left',e.detail.value==='left'));
+$('ln').onclick=()=>{asked=null;draw();win($('win').hidden)};$('lg').onclick=e=>{const b=e.target.closest('button');if(b){asked=b.textContent;draw();$('ln').focus()}};
+function status(k){const h=ui.escape(v('ad'));$('st').innerHTML=k==='live'?`<div class="ui-alert ui-alert--good">${ui.icon('check-circle')}<div class="ui-alert__body"><p class="ui-alert__title">It is live on ${h}</p><p>Found on the home page a moment ago.</p></div></div>`:k==='bad'?`<p class="ui-error">${ui.icon('alert','sm')}<span>Write the address like larkfield.example</span></p>`:`<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">Not on ${h} yet</p><p>Save the page after pasting, and empty the site’s cache if it has one. Then check again.</p></div></div>`}
+$('ck').onclick=()=>{if(!/^[\w-]+(\.[\w-]+)+$/.test(v('ad').replace(/^https?:\/\//,'').replace(/\/$/,''))){status('bad');$('ad').focus();return}$('ck').setAttribute('aria-busy','true');setTimeout(()=>{$('ck').removeAttribute('aria-busy');status(++tries>1?'live':'no')},800)};
+document.querySelector('.swap').addEventListener('ui:change',e=>$('two').dataset.show=e.detail.value);
+draw();look();win(ui.state!=='closed');if(ui.state==='live')status('live');if(ui.state==='not-found')status('no');
+</script>
+</body>
+</html>

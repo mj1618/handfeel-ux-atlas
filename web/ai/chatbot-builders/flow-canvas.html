@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chatbot flow canvas</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+html,body{height:100%}
+body{display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) 340px;overflow:hidden}
+.bar{grid-column:1/-1;display:flex;gap:var(--sp-2);align-items:center;padding:var(--sp-3) var(--sp-5);border-bottom:1px solid var(--line)}
+.bar h1{font-size:var(--fs-16);margin:0;margin-right:auto}
+.cv{overflow:auto;background:var(--surface-2);position:relative;cursor:grab;touch-action:pan-x pan-y}
+.cv.is-pan{cursor:grabbing}
+.size{position:relative}
+.world{position:absolute;inset:0 auto auto 0;transform-origin:0 0}
+.world>svg{position:absolute;inset:0;overflow:visible;pointer-events:none}
+.world path{fill:none;stroke:var(--line-field);stroke-width:2}
+.world path.is-live{stroke:var(--accent);stroke-dasharray:5 5}
+.node{position:absolute;width:224px;background:var(--surface);border:1px solid var(--line-press);border-radius:var(--r-lg);box-shadow:0 1px 2px var(--line)}
+.node.is-sel,.node.is-over{outline:2px solid var(--accent);outline-offset:1px}
+.node.is-now{outline:3px solid var(--good);outline-offset:1px}
+.head{all:unset;box-sizing:border-box;display:block;width:100%;padding:var(--sp-3);cursor:move;touch-action:none;border-radius:var(--r-lg)}
+.head:focus-visible{outline:2px solid var(--accent)}
+.kind{display:flex;gap:var(--sp-2);align-items:center;color:var(--text-muted);font-size:var(--fs-12);margin-bottom:var(--sp-1)}
+.txt{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.out{display:flex;align-items:center;gap:var(--sp-2);border-top:1px solid var(--line);padding:0 0 0 var(--sp-3);min-height:36px;font-size:var(--fs-13)}
+.out>span{flex:1;min-width:0;overflow-wrap:anywhere}
+.out .dead{color:var(--bad);font-weight:var(--fw-medium)}
+.port{all:unset;width:28px;height:36px;margin-right:-14px;display:grid;place-items:center;cursor:crosshair;touch-action:none;position:relative}
+.port::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--surface);border:2px solid var(--line-field)}
+.port.is-on::before{background:var(--line-field)}
+.port:hover::before,.port:focus-visible::before{border-color:var(--accent);background:var(--accent);box-shadow:0 0 0 4px color-mix(in oklab,var(--accent) 25%,transparent)}
+.side{border-left:1px solid var(--line);padding:var(--sp-5);overflow:auto;display:flex;flex-direction:column;gap:var(--sp-4);min-height:0}
+.side .ui-chat{flex:1;overflow:auto;min-height:0}
+.ans{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--sp-2)}
+.zoom{position:absolute;left:var(--sp-4);bottom:var(--sp-4);z-index:2}
+.wrap{position:relative;min-height:0;min-width:0;display:grid}
+@media(max-width:859px){body{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr)}.bar{padding:var(--sp-2) var(--sp-4);flex-wrap:wrap}.side{border-left:0;border-top:1px solid var(--line);max-height:52vh;padding:var(--sp-4)}.side.is-chat{height:52vh}.side.is-none{display:none}body:has(.side:not(.is-none)) .zoom{display:none}}
+</style>
+</head>
+<body>
+<header class="bar"><h1>Larkfield assistant</h1><button class="ui-btn ui-btn--ghost" id="dead" hidden><i data-ui-icon="alert sm"></i><span></span></button><button class="ui-btn ui-btn--icon" id="undo" aria-label="Undo" data-ui-key="mod+z" disabled><i data-ui-icon="undo"></i></button><button class="ui-btn" id="test" aria-pressed="false"><i data-ui-icon="play sm"></i>Test</button><button class="ui-btn ui-btn--primary" id="pub">Publish</button></header>
+<main class="wrap"><div class="cv" id="cv" tabindex="0" role="region" aria-label="Flow"><div class="size" id="size"><div class="world" id="w"></div></div></div>
+<span class="ui-btn-group zoom"><button class="ui-btn ui-btn--icon" id="zo" aria-label="Zoom out"><i data-ui-icon="minus"></i></button><button class="ui-btn" id="zf">Fit</button><button class="ui-btn ui-btn--icon" id="zi" aria-label="Zoom in"><i data-ui-icon="plus"></i></button></span></main>
+<aside class="side" id="side" aria-label="Selected step"></aside>
+<div class="ui-menu" id="conn" popover aria-label="What comes next"></div>
+<script>
+const $=i=>document.getElementById(i),K={ask:['chat','Buttons'],input:['edit','Asks for text'],look:['search','Looks up an order'],say:['chat','Says'],person:['user','Hands to a person']};
+let N=[{id:'a',k:'ask',x:24,y:150,t:'Hi, I’m the Larkfield assistant. What can I help with?',o:[['Track an order','b'],['Return something','f'],['Something else',null]]},
+{id:'b',k:'input',x:310,y:24,t:'What is your order number?',o:[['After the answer','c']]},
+{id:'c',k:'look',x:596,y:24,t:'Order with that number',o:[['Found','d'],['Not found','e']]},
+{id:'d',k:'say',x:882,y:24,t:'It is on its way and should arrive on Wednesday.',o:[]},
+{id:'e',k:'person',x:882,y:210,t:'I’ll get someone from the shop to help.',o:[]},
+{id:'f',k:'say',x:310,y:300,t:'You have 30 days from delivery. Start a return from your order email.',o:[]}];
+if(ui.state==='no-dead-ends')N[0].o[2][1]='e';if(ui.state==='new-bot')N=[{id:'a',k:'ask',x:24,y:60,t:'Hi! What can I help with?',o:[['First answer',null]]}];
+let sel=null,z=1,hist=[],mode='edit',now=null,seq=1,drag=null;const by=i=>N.find(n=>n.id===i),el=i=>$('w').querySelector(`[data-n="${i}"]`);
+const snap=()=>hist.push(JSON.stringify(N)),dead=()=>N.flatMap(n=>n.o.filter(o=>!by(o[1])).map(()=>n));
+function draw(){const a=document.activeElement?.dataset||{},k=a.f;
+ $('w').innerHTML='<svg></svg>'+N.map(n=>`<div class="node ${sel===n.id&&mode==='edit'?'is-sel':''} ${now===n.id?'is-now':''}" data-n="${n.id}" style="left:${n.x}px;top:${n.y}px"><button class="head" data-f="h${n.id}" aria-label="${K[n.k][1]}: ${ui.escape(n.t)}"><span class="kind">${ui.icon(K[n.k][0],'sm')}${K[n.k][1]}</span><span class="txt">${ui.escape(n.t)}</span></button>${n.o.map((o,i)=>`<div class="out"><span>${ui.escape(o[0])}${by(o[1])?'':'<br><span class="dead">Goes nowhere</span>'}</span><button class="port ${by(o[1])?'is-on':''}" data-o="${i}" data-f="p${n.id}${i}" aria-haspopup="menu" aria-label="What comes after ${ui.escape(o[0])}"></button></div>`).join('')}</div>`).join('');
+ lines();if(k)$('w').querySelector(`[data-f="${k}"]`)?.focus({preventScroll:true});
+ const d=dead();$('dead').hidden=!d.length;$('dead').lastElementChild.textContent=d.length===1?'1 answer goes nowhere':`${d.length} answers go nowhere`;$('undo').disabled=!hist.length}
+function at(p){const n=p.closest('.node');return[n.offsetLeft+n.offsetWidth,n.offsetTop+p.parentElement.offsetTop+p.parentElement.offsetHeight/2]}
+const curve=(x1,y1,x2,y2)=>{const c=Math.max(40,Math.abs(x2-x1)/2);return`M${x1} ${y1}C${x1+c} ${y1} ${x2-c} ${y2} ${x2} ${y2}`};
+function lines(live){let W=0,H=0;$('w').querySelector('svg').innerHTML=N.flatMap(n=>n.o.map((o,i)=>{const t=o[1]&&el(o[1]);if(!t)return'';const[x,y]=at(el(n.id).querySelector(`[data-o="${i}"]`));return`<path d="${curve(x,y,t.offsetLeft,t.offsetTop+28)}"/>`})).join('')+(live?`<path class="is-live" d="${curve(...live)}"/>`:'');
+ N.forEach(n=>{W=Math.max(W,n.x+260);H=Math.max(H,n.y+el(n.id).offsetHeight+80)});$('w').style.width=W+'px';$('w').style.height=H+'px';$('w').style.transform=`scale(${z})`;$('size').style.cssText=`width:${W*z}px;height:${H*z}px`;return[W,H]}
+function fit(){const[W,H]=lines(),c=$('cv');z=Math.max(innerWidth<860?.8:.5,Math.min(1,c.clientWidth/W,c.clientHeight/H));lines()}
+function panel(){const s=$('side');s.classList.toggle('is-chat',mode==='test');s.classList.toggle('is-none',mode==='edit'&&!by(sel));if(mode==='test')return;const n=by(sel);
+ if(!n){s.innerHTML='<h2 class="ui-title">Choose a step</h2><p class="ui-muted">Press a box to change its words. Drag from a dot to the next box, or press the dot.</p>';return}
+ s.innerHTML=`<div class="ui-heading"><h2>${K[n.k][1]}</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" id="shut" aria-label="Close">${ui.icon('x')}</button></div><div class="ui-field"><label class="ui-label" for="tx">${n.k==='look'?'What it looks up':'Words'}</label><textarea class="ui-textarea" id="tx">${ui.escape(n.t)}</textarea></div>${n.k==='ask'?`<div class="ui-stack ui-stack--sm"><span class="ui-label">Buttons</span>${n.o.map((o,i)=>`<div class="ans"><input class="ui-input" data-a="${i}" value="${ui.escape(o[0])}" aria-label="Button ${i+1}" maxlength="40"><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--lg" data-rm="${i}" aria-label="Remove ${ui.escape(o[0])}" ${n.o.length<2?'disabled':''}>${ui.icon('x','sm')}</button></div>`).join('')}<button class="ui-btn" id="more">Add a button</button></div>`:''}${n.id==='a'?'<p class="ui-small ui-muted">The chat starts here.</p>':'<button class="ui-btn ui-btn--danger-quiet" id="del">Delete step</button>'}`}
+function pick(id){sel=id;if(mode==='test')stop();draw();panel()}
+let typing=false;
+$('side').addEventListener('input',e=>{const n=by(sel);if(!n||mode!=='edit')return;if(!typing){snap();typing=true}if(e.target.id==='tx')n.t=e.target.value;else if(e.target.dataset.a)n.o[e.target.dataset.a][0]=e.target.value;draw()});
+$('side').addEventListener('focusout',()=>typing=false);
+$('side').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const n=by(sel);
+ if(b.id==='shut')pick(null);else if(b.id==='del'){snap();N=N.filter(x=>x!==n);N.forEach(x=>x.o.forEach(o=>{if(o[1]===n.id)o[1]=null}));pick(null);ui.toast('Step deleted',{action:'Undo',onAction:undo})}
+ else if(b.id==='more'){snap();n.o.push(['New button',null]);draw();panel();const x=[...$('side').querySelectorAll('[data-a]')].at(-1);x.focus();x.select()}
+ else if(b.dataset.rm){snap();n.o.splice(b.dataset.rm,1);draw();panel();$('more').focus()}else if(b.dataset.say)answer(+b.dataset.say);else if(b.id==='again')run();});
+function undo(){if(!hist.length)return;N=JSON.parse(hist.pop());if(!by(sel))sel=null;draw();panel()}
+$('undo').onclick=undo;$('dead').onclick=()=>{const n=dead()[0];pick(n.id);el(n.id).scrollIntoView({block:'center',inline:'center'})};
+/* moving, connecting, panning */
+const pt=e=>{const r=$('w').getBoundingClientRect();return[(e.clientX-r.left)/z,(e.clientY-r.top)/z]};
+$('cv').addEventListener('pointerdown',e=>{if(e.button)return;const h=e.target.closest('.head'),p=e.target.closest('.port'),[x,y]=pt(e);if(!h&&!p&&(e.target.closest('.node')||e.pointerType==='touch'))return;
+ drag={x:e.clientX,y:e.clientY,on:false};if(h){const n=by(h.closest('.node').dataset.n);Object.assign(drag,{n,dx:x-n.x,dy:y-n.y})}else if(p)Object.assign(drag,{p,from:by(p.closest('.node').dataset.n),i:+p.dataset.o,s:at(p)});else Object.assign(drag,{pan:[$('cv').scrollLeft,$('cv').scrollTop]});
+ (h||p||$('cv')).setPointerCapture(e.pointerId)});
+$('cv').addEventListener('pointermove',e=>{const d=drag;if(!d)return;if(!d.on){if(Math.hypot(e.clientX-d.x,e.clientY-d.y)<5)return;d.on=true;if(d.n)snap();$('cv').classList.toggle('is-pan',!!d.pan)}
+ const[x,y]=pt(e);if(d.pan){$('cv').scrollLeft=d.pan[0]-(e.clientX-d.x);$('cv').scrollTop=d.pan[1]-(e.clientY-d.y)}
+ else if(d.n){d.n.x=Math.max(8,Math.round((x-d.dx)/8)*8);d.n.y=Math.max(8,Math.round((y-d.dy)/8)*8);const q=el(d.n.id);q.style.left=d.n.x+'px';q.style.top=d.n.y+'px';lines()}
+ else{lines([...d.s,x,y]);d.t=N.find(n=>{const q=el(n.id);return n!==d.from&&x>n.x-10&&x<n.x+234&&y>n.y-10&&y<n.y+q.offsetHeight+10});N.forEach(n=>el(n.id).classList.toggle('is-over',n===d.t))}});
+let skip=false;
+function up(e){const d=drag;drag=null;$('cv').classList.remove('is-pan');if(!d||!d.on)return;skip=true;setTimeout(()=>skip=false,50);if(d.p){if(d.t&&e.type==='pointerup'){snap();d.from.o[d.i][1]=d.t.id;draw();ui.say('Connected')}else if(e.type==='pointerup'){draw();const[x,y]=pt(e);menu(d.from,d.i,$('w').querySelector(`[data-f="p${d.from.id}${d.i}"]`),[x,y])}else draw()}else draw()}
+$('cv').addEventListener('pointerup',up);$('cv').addEventListener('pointercancel',up);
+$('cv').addEventListener('click',e=>{if(skip)return;const p=e.target.closest('.port'),h=e.target.closest('.head');if(p)menu(by(p.closest('.node').dataset.n),+p.dataset.o,p);else if(h)pick(h.closest('.node').dataset.n)});
+$('cv').addEventListener('keydown',e=>{const h=e.target.closest('.head'),m={ArrowLeft:[-8,0],ArrowRight:[8,0],ArrowUp:[0,-8],ArrowDown:[0,8]}[e.key];if(!h||!m)return;e.preventDefault();const n=by(h.closest('.node').dataset.n);if(!e.repeat)snap();n.x=Math.max(8,n.x+m[0]);n.y=Math.max(8,n.y+m[1]);draw()});
+let to=null;
+function menu(n,i,b,pos){to={n,i,pos};$('conn').innerHTML=`<div class="ui-menu__label">New step</div>${['say','ask','input','person'].map(k=>`<button class="ui-menu__item" data-new="${k}">${ui.icon(K[k][0])}<span>${{say:'Say something',ask:'Offer buttons',input:'Ask for text',person:'Hand to a person'}[k]}</span></button>`).join('')}<div class="ui-menu__sep"></div><div class="ui-menu__label">Go to a step</div>${N.filter(x=>x!==n).map(x=>`<button class="ui-menu__item" data-to="${x.id}"><span class="ui-truncate" style="max-width:220px">${ui.escape(x.t)}</span></button>`).join('')||''}${by(n.o[i][1])?'<div class="ui-menu__sep"></div><button class="ui-menu__item" data-to="">'+ui.icon('x')+'<span>Take the line away</span></button>':''}`;ui.show($('conn'),b,{side:'right',align:'start'});$('conn').querySelector('button').focus()}
+$('conn').onclick=e=>{const b=e.target.closest('button');if(!b)return;ui.hide($('conn'));const{n,i,pos}=to;snap();
+ if(b.dataset.new){const k=b.dataset.new,id='n'+seq++ +Date.now()%1e4;let x=pos?pos[0]:n.x+286,y=pos?pos[1]-28:n.y+i*40;while(!pos&&N.some(m=>Math.abs(m.x-x)<230&&Math.abs(m.y-y)<150))y+=24;N.push({id,k,x:Math.max(8,x),y:Math.max(8,y),t:{say:'New message',ask:'New question',input:'What should we know?',person:'I’ll get someone from the shop to help.'}[k],o:k==='ask'?[['Yes',null],['No',null]]:k==='input'?[['After the answer',null]]:[]});n.o[i][1]=id;pick(id);el(id).scrollIntoView({block:'nearest',inline:'nearest'});$('tx').focus();$('tx').select()}
+ else{n.o[i][1]=b.dataset.to||null;draw()}};
+/* test */
+let log=[];const say=(t,me)=>log.push([t,me]);
+function run(){mode='test';$('test').setAttribute('aria-pressed',true);log=[];panel();step('a')}
+function stop(){mode='edit';now=null;$('test').setAttribute('aria-pressed',false)}
+function step(id){now=id;const n=by(id);if(!n)say(null);else if(n.k!=='look')say(n.t);draw();chat();if(n)el(id).scrollIntoView({block:'nearest',inline:'nearest'})}
+function chat(){const n=by(now),s=$('side');s.innerHTML=`<div class="ui-heading"><h2>Test</h2><button class="ui-btn ui-btn--sm" id="again">Start again</button></div><div class="ui-chat" id="lg" role="log" tabindex="0" aria-label="Test chat">${log.map(([t,me])=>t===null?'<p class="ui-error">The chat stops here. This answer goes nowhere.</p>':`<div class="ui-bubble ${me?'ui-bubble--me':''}">${ui.escape(t)}</div>`).join('')}${n?.k==='ask'?`<div class="ui-row ui-row--wrap">${n.o.map((o,i)=>`<button class="ui-btn" data-say="${i+1}">${ui.escape(o[0])}</button>`).join('')}</div>`:''}${n&&!n.o.length?'<p class="ui-small ui-muted">End of the flow</p>':''}</div>${n?.k==='input'?'<form class="ans" id="fm"><input class="ui-input" id="in" value="4182" aria-label="Your answer"><button class="ui-btn ui-btn--lg">Send</button></form><p class="ui-help">4182 is found, any other number is not.</p>':''}`;const l=$('lg');l.scrollTop=l.scrollHeight;
+ if($('fm')){$('in').focus();$('fm').onsubmit=e=>{e.preventDefault();const v=$('in').value.trim();if(!v)return;say(v,1);const t=by(n.o[0][1]);if(t?.k==='look')step(t.o[v==='4182'?0:1][1]);else step(n.o[0][1])}}}
+function answer(i){const o=by(now).o[i-1];say(o[0],1);step(o[1]);$('side').querySelector('[data-say],#in')?.focus()}
+$('test').onclick=()=>{if(mode==='test'){stop();draw();panel()}else run()};
+$('pub').onclick=()=>{const d=dead();if(d.length){pick(d[0].id);ui.toast('Not published. Give every answer a next step first.',{kind:'warn'})}else ui.toast('Published. New chats use this flow.',{kind:'good'})};
+const zm=f=>{z=Math.max(.4,Math.min(1.5,z*f));lines()};$('zi').onclick=()=>zm(1.2);$('zo').onclick=()=>zm(1/1.2);$('zf').onclick=fit;
+if(ui.state==='step-chosen')sel='a';draw();panel();fit();if(ui.state==='testing')run();addEventListener('resize',fit);
+</script>
+</body>
+</html>

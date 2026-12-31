@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compliance checklist: every rule with pass, fail and proof</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* shared by the options of this type */
+body { background: var(--surface); }
+.pg { gap: var(--sp-5); overflow-wrap: anywhere; }
+.pg p, .ui-dialog p { margin: 0; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--sp-3) var(--sp-4); }
+.head > div:first-child { flex: 1 1 200px; min-width: 0; display: grid; gap: 4px; }
+.head h1 { margin: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; text-wrap: balance; }
+.head p { color: var(--text-muted); }
+.name { border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-strong); text-align: left; padding: 0; margin: 0; cursor: pointer; border-radius: 3px; min-width: 0; min-height: 24px; }
+.name:hover { text-decoration: underline; text-underline-offset: 3px; }
+.num { font-variant-numeric: tabular-nums; }
+.is-bad { color: var(--bad); } .is-good { color: var(--good); }
+.ui-dialog__body { display: grid; gap: var(--sp-5); align-content: start; }
+.ui-dialog .ui-dl { margin: 0; }
+h2.h, h3.h { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+@media (max-width: 640px) { .head h1 { font-size: 22px; line-height: 28px; } .pg { gap: var(--sp-4); } }
+.mid { max-width: 1000px; margin-inline: auto; width: 100%; }
+.ui-segment { overflow-wrap: normal; } .ui-segment button { white-space: nowrap; } .ui-dialog__body { padding-top: 6px; }
+.t-high { background: color-mix(in oklab, var(--bad) 20%, var(--surface)); } .t-mid { background: color-mix(in oklab, var(--warn) 15%, var(--surface)); } .t-low { background: var(--surface-2); }
+/* this option */
+.items { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .items > li { border-bottom: 1px solid var(--line); }
+.r { width: 100%; display: grid; grid-template-columns: 96px minmax(0, 1fr) minmax(0, 220px) 20px; gap: var(--sp-3); align-items: center; border: 0; background: none; color: inherit; font: inherit; text-align: left; padding: 12px 8px; cursor: pointer; border-radius: var(--r-md); }
+.r:hover { background: var(--wash-1); } .r .ui-icon { color: var(--text-muted); } .r[aria-expanded=true] > .ui-icon { rotate: 180deg; } .r[aria-expanded=true] .q { font-weight: var(--fw-strong); }
+.pf { font-size: var(--fs-13); color: var(--text-muted); }
+.more { padding: 4px 8px 20px 116px; display: grid; gap: var(--sp-4); max-width: 720px; }
+.file { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; } .file > span { flex: 1 1 180px; min-width: 0; }
+.fix { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); } .fix .w { grid-column: 1 / -1; }
+.sec { display: grid; gap: var(--sp-2); }
+@media (max-width: 640px) { #figs .ui-fig { flex: 1 1 0; min-width: 0; padding-inline: 8px; } .r { grid-template-columns: minmax(0, 1fr) 20px; gap: 4px var(--sp-3); } .r > * { grid-column: 1; } .r > .ui-icon { grid-column: 2; grid-row: 1 / 4; } .more { padding-left: 8px; } .fix { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main class="ui-page pg mid">
+  <header class="head"><div><h1 id="t"></h1><p id="s"></p></div><div class="ui-row"><button class="ui-btn" id="exp"><i data-ui-icon="download"></i>Export for the auditor</button></div></header>
+  <div class="ui-figs" role="tablist" aria-label="Rules by result" id="figs"></div>
+  <div id="list" class="ui-stack ui-stack--lg"></div>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const h = ui.escape, icon = ui.icon, state = ui.state, D = s => ui.date.fromIso(s), TODAY = ui.date.iso(ui.date.today());
+// draw again and keep the focus on the same control
+function keep(draw) { const k = document.activeElement?.dataset?.k; draw(); if (k) $(`[data-k="${CSS.escape(k)}"]`)?.focus({ preventScroll: true }); }
+const add = (s, n) => ui.date.iso(ui.date.addDays(D(s), n)), day = s => `${D(s).getDate()} ${ui.date.MONTHS[D(s).getMonth()].slice(0, 3)}`;
+const gap = (a, b) => Math.round((D(b) - D(a)) / 864e5), n1 = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const PEOPLE = { ik: ['Imogen Kerr', 'IK', 1], jw: ['Jonah Weiss', 'JW', 2], am: ['Ailsa McKinnon', 'AM', 5], mo: ['Malik Osei', 'MO', 4], rl: ['Rosa Lindqvist', 'RL', 3], pr: ['Priya Raghunathan', 'PR', 6] };
+const first = p => PEOPLE[p][0].split(' ')[0], face = (p, size = 'xs') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[p][2]}" aria-hidden="true">${PEOPLE[p][1]}</span>`;
+const options = pick => Object.entries(PEOPLE).map(([k, v]) => `<option value="${k}" ${k === pick ? 'selected' : ''}>${v[0]}</option>`).join('');
+
+const ST = { fail: ['Fail', 'ui-badge--bad'], proof: ['Needs proof', 'ui-badge--warn'], pass: ['Pass', 'ui-badge--plain'], na: ['Not for us', 'ui-badge--outline'] };
+const G = [['Customer data', [
+  ['delete', 'We delete customers who left two years ago', 'fail', 'jw', '', 'Nobody has run the clean-up since May. 2,140 old customers are still stored.', '2027-01-29', 'Keep personal details only as long as you need them.'],
+  ['signin', 'Staff sign in with a second step', 'pass', 'jw', 'sign-in-settings.pdf', '2026-12-01', '', 'A password alone must not open customer data.'],
+  ['plan', 'We have a written plan for a data leak', 'pass', 'pr', 'data-leak-plan.pdf', '2026-08-19', '', 'Who does what in the first 72 hours, and who tells customers.'],
+  ['train', 'New staff learn how to handle customer data', 'proof', 'rl', '', '', '', 'Everybody, in the first month. Keep a list with names and dates.']]],
+['Payments', [
+  ['cards', 'We never store card numbers', 'pass', 'jw', 'payment-provider-certificate.pdf', '2026-09-30', '', 'Card numbers go straight to the payment provider.'],
+  ['term', 'Card terminals are checked for damage every month', 'proof', 'mo', '', '', '', 'Look for loose parts and strange stickers. Write down who looked and when.'],
+  ['refunds', 'Refunds above $200 need two people', 'pass', 'am', 'refund-rule.png', '2026-10-12', '', 'One asks, another one approves.']]],
+['Safety at work', [
+  ['fork', 'Forklift drivers have a valid licence', 'fail', 'mo', 'licences-2026.pdf', 'One of four licences ran out on 14 December.', '2027-01-08', 'Every driver, checked twice a year.'],
+  ['alarm', 'The fire alarm is checked once a year', 'pass', 'mo', 'alarm-report-october.pdf', '2026-10-14', '', 'By a licensed company. Keep the report for five years.'],
+  ['aid', 'A first aider is there on every shift', 'pass', 'mo', 'first-aid-roster.xlsx', '2026-12-14', '', 'The certificate is valid for three years.'],
+  ['chem', 'Dangerous goods are stored apart', 'na', 'mo', '', '', '', 'Only for shops that store paint, gas or acid.']]]]
+  .map(([g, l]) => [g, l.map(([id, n, s, w, f, a, b, need]) => ({ id, n, s, w, need, file: f, when: s === 'pass' ? a : f ? '2026-06-30' : '', why: s === 'fail' ? a : '', by: s === 'fail' ? b : '' }))]);
+const ALL = G.flatMap(g => g[1]); if (state === 'all-pass') ALL.forEach(r => { if (r.s !== 'na') Object.assign(r, { s: 'pass', file: r.file || r.id + '-proof.pdf', when: '2026-12-22' }); });
+let pick = state === 'only-failed' ? 'fail' : 'all', on = state === 'rule-open' ? 'train' : null, failing = null;
+const count = s => ALL.filter(r => s === 'all' ? r.s !== 'na' : r.s === s).length;
+$('#figs').innerHTML = [['all', 'All rules'], ['fail', 'Fail'], ['proof', 'Need proof'], ['pass', 'Pass']].map(([k, t]) => `<button class="ui-fig ${k === 'fail' ? 'ui-fig--bad' : ''}" role="tab" data-value="${k}" aria-controls="list" aria-selected="${k === pick}"><b></b><span>${t}</span></button>`).join('');
+const body = r => {
+  if (r.s === 'na') return `<p>${h(r.need)}</p><div><button class="ui-btn" data-do="use">It is for us</button></div>`;
+  if (failing === r.id) return `<form class="fix" data-f="${r.id}" novalidate><div class="ui-field w"><label class="ui-label" for="why">What is wrong?</label><textarea class="ui-textarea" id="why" rows="2"></textarea><p class="ui-error" hidden>${icon('alert', 'sm')}<span>Say what is wrong, so that somebody can fix it</span></p></div><div class="ui-field"><label class="ui-label" for="fwho">Who fixes it?</label><span class="ui-select"><select id="fwho">${options(r.w)}</select></span></div><div class="ui-field"><label class="ui-label" for="fby">By</label><div class="ui-control" data-ui-date><input class="ui-input" id="fby" data-value="${add(TODAY, 14)}" data-min="${TODAY}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar">${icon('calendar')}</button></div></div><div class="ui-row w"><button class="ui-btn ui-btn--primary">Save as failed</button><button type="button" class="ui-btn" data-do="stop">Cancel</button></div></form>`;
+  const file = r.file ? `<div class="file">${icon('file')}<span class="ui-two ui-two--wrap"><span>${h(r.file)}</span><small>Added ${day(r.when || TODAY)}</small></span><button class="ui-btn ui-btn--sm" data-do="file" data-k="f${r.id}">Replace</button></div>` : '';
+  return `<p class="ui-muted">${h(r.need)}</p>${r.s === 'fail' ? `<p><b>${h(r.why)}</b> ${PEOPLE[r.w][0]} fixes it by ${day(r.by)}.</p>` : ''}${file}<div class="ui-row ui-row--wrap">${r.file ? '' : `<button class="ui-btn ui-btn--primary" data-do="file" data-k="f${r.id}">${icon('upload')}Add proof</button>`}${r.s !== 'pass' && r.file ? `<button class="ui-btn ui-btn--primary" data-do="pass" data-k="p${r.id}">Mark as passed</button>` : ''}${r.s === 'fail' ? '' : `<button class="ui-btn" data-do="fail">It fails</button>`}${r.s === 'proof' && !r.file ? `<button class="ui-btn" data-do="ask" ${r.asked ? 'aria-disabled="true"' : ''}>${r.asked ? `${first(r.w)} has been asked` : `Ask ${first(r.w)}`}</button>` : ''}</div>`;
+};
+function draw() {
+  const f = count('fail'), p = count('proof'), all = count('all'); $('#t').textContent = f || p ? `${count('pass')} of ${all} rules pass` : `All ${all} rules pass`;
+  $('#s').textContent = 'Privacy, payments and safety. The auditor comes on 9 February.';
+  $$('#figs button').forEach(b => { $('b', b).textContent = count(b.dataset.value); });
+  $('#list').innerHTML = G.map(([g, l]) => { const x = l.filter(r => pick === 'all' || r.s === pick || r.id === on); return x.length ? `<section class="sec"><h2 class="h">${g}</h2><ul class="items">${x.map(r => `<li><button class="r" data-k="${r.id}" data-r="${r.id}" aria-expanded="${on === r.id}"><span><span class="ui-badge ${ST[r.s][1]}">${ST[r.s][0]}</span></span><span class="q">${h(r.n)}</span><span class="pf">${r.s === 'fail' ? `${first(r.w)} fixes it by ${day(r.by)}` : r.s === 'proof' ? r.asked ? `${first(r.w)} has been asked` : 'No proof yet' : r.s === 'pass' ? `Proof from ${day(r.when)}` : ''}</span>${icon('chevron-down', 'sm')}</button>${on === r.id ? `<div class="more" data-b="${r.id}">${body(r)}</div>` : ''}</li>`).join('')}</ul></section>` : ''; }).join('') || `<div class="ui-empty"><h3>${pick === 'fail' ? 'Nothing fails' : 'No proof is missing'}</h3><p>Look at all rules again before the audit.</p><div class="ui-empty__actions"><button class="ui-btn" data-all>Show all rules</button></div></div>`;
+}
+const rule = id => ALL.find(r => r.id === id), inp = Object.assign(document.createElement('input'), { type: 'file' });
+$('#list').addEventListener('click', e => {
+  if (e.target.closest('[data-all]')) { $('#figs [data-value=all]').click(); return; }
+  const t = e.target.closest('[data-r]'); if (t) { on = on === t.dataset.r ? null : t.dataset.r; failing = null; keep(draw); return; }
+  const b = e.target.closest('[data-do]'); if (!b || b.getAttribute('aria-disabled') === 'true') return; const r = rule(b.closest('[data-b]').dataset.b), old = { ...r }, back = { action: 'Undo', onAction() { Object.assign(r, old); draw(); } }, a = b.dataset.do;
+  if (a === 'file') { const got = name => { Object.assign(r, { file: name, when: TODAY }); if (r.s === 'proof') r.s = 'pass'; draw(); $(`[data-r="${r.id}"]`)?.focus(); ui.toast(r.s === 'pass' ? 'Proof added. The rule passes' : 'Proof added. Mark it as passed when it is fixed', back); }; inp.onchange = () => { if (inp.files[0]) got(inp.files[0].name); inp.value = ''; }; inp.click(); return; }
+  if (a === 'pass') { Object.assign(r, { s: 'pass', why: '', when: TODAY }); ui.toast('Marked as passed', back); }
+  if (a === 'use') { r.s = 'proof'; ui.toast('Added to your rules', back); }
+  if (a === 'ask') { r.asked = 1; ui.toast(`${first(r.w)} has been asked for proof`); }
+  if (a === 'fail') failing = r.id; if (a === 'stop') failing = null;
+  draw(); (a === 'fail' ? $('#why') : $(`[data-r="${r.id}"]`))?.focus();
+});
+$('#list').addEventListener('submit', e => { e.preventDefault(); const f = e.target, r = rule(f.dataset.f), v = $('#why').value.trim(), box = $('[data-ui-date]', f); if (!v) { $('.ui-error', f).hidden = false; $('#why').setAttribute('aria-invalid', 'true'); return $('#why').focus(); } if (!box.uiValue) return $('#fby').focus();
+  const old = { ...r }; Object.assign(r, { s: 'fail', why: /[.!?]$/.test(v) ? v : v + '.', w: $('#fwho').value, by: box.uiValue }); failing = null; draw(); $(`[data-r="${r.id}"]`).focus(); ui.toast(`${first(r.w)} has been told`, { action: 'Undo', onAction() { Object.assign(r, old); draw(); } }); });
+$('#figs').addEventListener('ui:change', e => { pick = e.detail.value; on = null; failing = null; draw(); });
+$('#exp').onclick = () => { const l = count('fail') + count('proof'); ui.toast(l ? `Exported. ${n1(l, 'rule')} without a pass ${l === 1 ? 'is' : 'are'} marked` : 'Exported with all proof'); };
+draw();
+</script>
+</body>
+</html>

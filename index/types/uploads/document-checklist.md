@@ -83,6 +83,7 @@ One column. Status goes under the name and Upload fills the width. The camera is
 - phone: The same list with the camera first, page edges found by themselves, and a message when a paper is sent back.
 - tablet: The list at the left, the chosen paper large at the right.
 - kiosk: A flatbed or passport reader asks for one paper after another.
+- Equivalent to [Supplier onboarding form](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers/supplier-onboarding-form.md) in Working with suppliers: The supplier fills in company, tax, bank and papers in four short, saved steps.
 
 ## Also consider
 

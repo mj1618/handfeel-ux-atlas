@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who wins, field by field</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .page { max-width: 1040px; margin: 0 auto; padding: 32px 32px 48px; display: grid; gap: 28px; } .page > * { min-width: 0; }
+  .top { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 24px; } .top > div { flex: 1 1 320px; min-width: 0; } h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; text-wrap: balance; } .top p { margin: 4px 0 0; color: var(--text-muted); max-width: 64ch; }
+  .sect { display: grid; gap: 12px; min-width: 0; } .sect > h2, .h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .mark { background: var(--surface-2); color: var(--text); }
+  @media (max-width: 640px) { .page { padding: 20px 16px 40px; gap: 24px; } h1 { font-size: 22px; line-height: 28px; } }
+  .bar { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; } .bar .ui-field { flex: 0 1 340px; min-width: 0; }
+  .grid { display: grid; border-top: 1px solid var(--line-press); } .r { display: grid; grid-template-columns: 130px minmax(0, 1fr) 344px minmax(0, 1fr); gap: 20px; align-items: center; min-height: 60px; padding: 8px 0; border-bottom: 1px solid var(--line); } .r.head { min-height: 40px; font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); }
+  .r h3 { margin: 0; font-size: var(--fs-14); font-weight: var(--fw-medium); } .v { min-width: 0; overflow-wrap: anywhere; } .v small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .v.win > span:nth-child(2) { font-weight: var(--fw-strong); } .v.lose > span:nth-child(2) { color: var(--text-muted); text-decoration: line-through; } .r > .v:nth-child(2) { text-align: right; }
+  .ui-segment { display: flex; } .ui-segment button { flex: 1; padding-inline: 8px; } .fixed { display: flex; justify-content: center; align-items: center; gap: 8px; font-size: var(--fs-13); color: var(--text-muted); text-align: center; } .who { display: none; }
+  @media (max-width: 960px) { .r.head { display: none; } .r { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px 16px; padding: 14px 0; align-items: start; } .r h3 { grid-column: 1 / -1; } .r .mid { grid-column: 1 / -1; grid-row: 2; } .r > .v:nth-child(2) { text-align: left; } .fixed { justify-content: flex-start; text-align: left; } .who { display: block; font-size: var(--fs-13); color: var(--text-muted); } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="page">
+  <header class="top"><div><h1>Who wins when both sides changed</h1><p>For each field, the side that knows it best.</p></div></header>
+  <div class="bar"><div class="ui-field"><label class="ui-label" for="cust">Shown with a real customer</label><span class="ui-select"><select id="cust"></select></span></div><button class="ui-btn ui-btn--lg" data-ui-menu="all" id="allb">Set all fields<i data-ui-icon="chevron-down sm"></i></button></div>
+  <div class="grid"><div class="r head" aria-hidden="true"><span>Field</span><span style="text-align:right">Northside</span><span style="text-align:center">Who wins</span><span>Bramble Books</span></div><div id="rows"></div></div>
+  <div class="ui-savebar" id="bar" hidden><p id="what"></p><button class="ui-btn" id="undo">Discard</button><button class="ui-btn ui-btn--primary" id="save">Save</button></div>
+</main>
+<div class="ui-menu" id="all" popover><button class="ui-menu__item" data-all="ours"><span>Northside wins</span></button><button class="ui-menu__item" data-all="newest"><span>The newest change wins</span></button><button class="ui-menu__item" data-all="theirs"><span>Bramble Books wins</span></button><button class="ui-menu__item" data-all="ask"><span>Ask me each time</span></button></div>
+<!-- handfeel:component:end -->
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+const F = [['name', 'Company name', 'newest'], ['mail', 'Email', 'newest'], ['phone', 'Phone', 'ours'], ['addr', 'Billing address', 'theirs'], ['terms', 'Payment terms', 'theirs'], ['rep', 'Sales contact', 'ours'], ['limit', 'Credit limit', 'fixed']];
+const S = [['ours', 'Northside'], ['newest', 'Newest'], ['theirs', 'Bramble'], ['ask', 'Ask me']];
+/* per customer and field: [value here, changed, value there, changed, true if the change here is newer] */
+const C = { 'Bellbird Primary School': { name: ['Bellbird Primary School', '3 Dec', 'Bellbird Primary', '14 May', 1], mail: ['office@bellbird.example', '2 Nov', 'accounts@bellbird.example', 'today', 0], phone: ['03 9555 0142', '9:10 am', '03 9555 0177', '11:42 am', 0], addr: ['12 Fern Street, Coburg', '8 Aug', 'PO Box 418, Coburg', '19 Dec', 0], terms: ['14 days', '3 Mar', '30 days', '1 Dec', 0], rep: ['Malik Osei', '18 Dec', 'Imogen Kerr', '2 Feb', 1], limit: ['', '', '$8,000.00', '1 Dec', 0] },
+  'The Royal Hotel and Conference Centre at Port Melbourne': { name: ['The Royal Hotel and Conference Centre at Port Melbourne', '9 Dec', 'Royal Hotel Port Melb', '4 Jan', 1], mail: ['events@royalportmelbourne.example', 'today', 'payables@royalportmelbourne.example', '6 Oct', 1], phone: ['03 9555 0190', '4 Jun', '03 9555 0190', '4 Jun', 1], addr: ['88 Bay Street, Port Melbourne', '9 Dec', 'Level 2, 88 Bay Street, Port Melbourne', '20 Nov', 1], terms: ['30 days', '4 Jan', '45 days', '12 Dec', 0], rep: ['Imogen Kerr', '9 Dec', '', '', 1], limit: ['', '', '$25,000.00', '4 Jan', 0] } };
+let who, saved, now; const RO = () => ui.state === 'no-permission';
+$('#cust').innerHTML = Object.keys(C).map((n) => `<option>${esc(n)}</option>`).join('');
+const winner = (r, d) => r === 'ask' ? '' : r === 'newest' ? d[4] ? 'ours' : 'theirs' : r === 'fixed' ? 'theirs' : r;
+function paint(row) {
+  const f = row.dataset.f, r = now[f], d = C[who][f], w = d[0] === d[2] ? 'same' : winner(r, d);
+  /* an empty value never replaces a filled one */
+  const win = w !== 'same' && w && !d[w === 'ours' ? 0 : 2] ? w === 'ours' ? 'theirs' : 'ours' : w;
+  const v = (side, val, when) => `<span class="who">${side === 'ours' ? 'Northside' : 'Bramble Books'}</span><span>${esc(val).replace('@', '@<wbr>') || '<span class="ui-muted">Empty</span>'}</span>${when ? `<small>${win === 'same' ? 'the same' : when}</small>` : ''}`;
+  [['ours', 0], ['theirs', 2]].forEach(([s, i]) => { const el = $(`[data-s=${s}]`, row); el.className = `v ${win === 'same' || !win || !d[i] ? '' : win === s ? 'win' : 'lose'}`; el.innerHTML = v(s, d[i], d[i + 1]) + (win === s ? '<span class="ui-sr">, used on both sides</span>' : ''); });
+  $$('.ui-segment button', row).forEach((b) => { b.setAttribute('aria-pressed', b.dataset.value === r); });
+}
+function draw() {
+  $('#cust').value = who;
+  $('#rows').innerHTML = F.map(([f, n, r]) => `<section class="r" data-f="${f}" aria-label="${n}"><h3>${n}</h3><div data-s="ours"></div><div class="mid">${r === 'fixed' ? `<p class="fixed" style="margin:0">${icon('lock', 'sm')}Only Bramble Books can change this</p>` : RO() ? `<p class="fixed" style="margin:0">${{ ours: 'Northside wins', newest: 'The newest wins', theirs: 'Bramble Books wins', ask: 'Asks each time' }[now[f]]}</p>` : `<span class="ui-segment" role="group" aria-label="Who wins for ${n}">${S.map(([v, l]) => `<button type="button" aria-pressed="false" data-value="${v}">${l}</button>`).join('')}</span>`}</div><div data-s="theirs"></div></section>`).join('');
+  $$('.r[data-f]').forEach(paint); $('#allb').hidden = RO(); bar();
+}
+function bar() { const ch = F.filter(([f]) => now[f] !== saved[f]); $('#bar').hidden = !ch.length; $('#what').textContent = ch.length === 1 ? `${ch[0][1]} is changed` : `${ch.length} fields are changed`; }
+document.addEventListener('ui:change', (e) => { const row = e.target.closest('[data-f]'); if (!row) return; now[row.dataset.f] = e.detail.value; paint(row); bar(); ui.say(now[row.dataset.f] === 'ask' ? 'Both keep their own value until you choose' : `Both sides get ${$('.win > span:nth-child(2)', row)?.textContent || 'the same value'}`); });
+$('#cust').onchange = (e) => { who = e.target.value; $$('.r[data-f]').forEach(paint); };
+$('#all').onclick = (e) => { const b = e.target.closest('[data-all]'); if (!b) return; F.forEach(([f, , r]) => { if (r !== 'fixed') now[f] = b.dataset.all; }); $$('.r[data-f]').forEach(paint); bar(); };
+const back = () => { now = { ...saved }; $$('.r[data-f]').forEach(paint); bar(); };
+$('#undo').onclick = () => { back(); $('#allb').focus(); };
+$('#save').onclick = () => { const old = saved; saved = { ...now }; bar(); $('#allb').focus(); ui.toast('Saved. Used from the next sync, 2:51 pm', { action: 'Undo', ms: 10000, onAction() { saved = old; back(); } }); };
+document.addEventListener('ui:state', () => { who = Object.keys(C)[ui.state === 'long-names' ? 1 : 0]; saved = Object.fromEntries(F.map(([f, , r]) => [f, r])); now = { ...saved }; if (ui.state === 'changed') { now.phone = 'newest'; now.terms = 'ask'; } draw(); });
+</script>
+</body>
+</html>
