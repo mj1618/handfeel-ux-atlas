@@ -164,18 +164,18 @@ Generated from `map/navigation-layout.json` and the files. Mapped: we know it ex
 | Choose who you are `audience-navigation` | component | 38 | mapped |  | 1 of 3 | Leads each group of people to its own part |
 | Home screen made of doors `hub-screen` | screen | 38 | reviewed | `phone-navigation` | 1 of 3 | The first screen is a grid or list of separate parts; you return to it |
 | Page tools `page-tools` | component | 38 | mapped |  | 1 of 3 | Print, share, copy the link or save this page |
-| You are looking at a preview `preview-bar` | section | 38 | mapped |  | 0 of 3 | Tells you this is a draft or preview, and offers edit, share and publish |
+| You are looking at a preview `preview-bar` | section | 38 | built | `draft-previews` | 1 of 4 | Tells you this is a draft or preview, and offers edit, share and publish |
 | Quick settings `quick-settings` | screen | 38 | reviewed | `settings-pages-on-home` | 0 of 3 | Switches and sliders for the usual settings |
 | Return to what you left `return-to-draft` | component | 38 | reviewed | `wayfinding` | 1 of 3 | Takes you back to a half-done form after a side trip |
 | Menu in the title `title-menu` | component | 38 | reviewed | `page-headers` | 1 of 3 | Press the name of a page or file to rename, move or switch it |
 | Widget gallery `widget-gallery` | screen | 38 | reviewed | `breakpoint-widget-resizer` | 0 of 6 | Choose blocks to add to your own dashboard or home |
 | Acting for someone else mark `acting-for-someone` | component | 36 | reviewed | `switchers` | 1 of 6 | Shows whose affairs you are handling, so nothing is done in the wrong name |
-| Cover over a part while it works `blocked-area` | component | 36 | mapped |  | 0 of 2 | Stops presses in one part until it is ready |
+| Cover over a part while it works `blocked-area` | component | 36 | built | `locked-features` | 2 of 2 | Stops presses in one part until it is ready |
 | Add to home screen prompt `install-prompt` | component | 36 | built | `app-listings` | 4 of 11 | Offers to put a website on the phone or computer like an app |
-| Menu items you cannot open `locked-nav-item` | element | 36 | mapped |  | 0 of 4 | Shows, hides or explains places outside your plan or role |
+| Menu items you cannot open `locked-nav-item` | element | 36 | built | `locked-features` | 2 of 4 | Shows, hides or explains places outside your plan or role |
 | Magazine layout `magazine` | layout | 36 | reviewed | `blog-index-pages` | 0 of 3 | One large story with smaller ones around it |
 | Speed dial `speed-dial` | component | 36 | built | `phone-main-actions` | 1 of 7 | A floating button that opens a few named actions |
-| Number on an app icon `icon-badge` | element | 35 | mapped |  | 0 of 4 | Shows on the icon that something waits in the app |
+| Number on an app icon `icon-badge` | element | 35 | built | `count-badges` | 1 of 5 | Shows on the icon that something waits in the app |
 | Back and forward `back-forward` | element | 34 | mapped |  | 0 of 3 | Goes to where you were before, inside one app |
 | Full-screen menu `full-screen-menu` | component | 34 | mapped |  | 0 of 3 | A menu that covers the whole page with large links |
 | Go to box `go-to-dialog` | component | 34 | mapped |  | 0 of 3 | Jumps to an exact place by number, date, name or address |

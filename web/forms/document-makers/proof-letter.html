@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proof of account or income letter</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the same in every option of this type */
+  body { margin: 0; background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; } ul, ol, fieldset { padding: 0; } ul, ol { list-style: none; } fieldset { border: 0; min-width: 0; }
+  p, li { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; } [hidden] { display: none !important; }
+  h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+  .ui-page { max-width: 1120px; margin-inline: auto; width: 100%; box-sizing: border-box; }
+  .top { display: grid; gap: 4px; } .top p { color: var(--text-muted); max-width: 64ch; }
+  @media (max-width: 860px) { h1 { font-size: 22px; line-height: 28px; } .ui-page { padding-top: var(--sp-5); } }
+  /* this option */
+  .split { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: var(--sp-10); align-items: start; } .set { display: grid; gap: var(--sp-5); } .set .ui-segment { display: flex; } .set .ui-segment button { flex: 1; }
+  .part { display: grid; gap: var(--sp-5); } .get { display: grid; gap: var(--sp-2); }
+  .desk { background: var(--surface-2); border-radius: var(--r-lg); padding: var(--sp-6); } .ui-paper { max-width: 600px; padding: 40px 44px; box-sizing: border-box; display: grid; gap: 18px; font-size: 14px; line-height: 22px; }
+  .lh { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 14px; border-bottom: 2px solid var(--text); } .lh b { font-size: 16px; } .lh span { font-size: 12px; line-height: 16px; color: var(--text-muted); text-align: right; } .ui-paper h2 { font-size: 17px; }
+  .ui-paper table { width: 100%; border-collapse: collapse; } .ui-paper :is(td, th) { padding: 7px 0; border-top: 1px solid var(--line); text-align: left; font-weight: 400; vertical-align: top; } .ui-paper th { color: var(--text-muted); padding-right: 16px; } .ui-paper td { font-weight: 600; } .ui-paper .r { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; } .ui-paper tfoot :is(th, td) { border-top: 1px solid var(--text); color: var(--text); font-weight: 600; } .foot { font-size: 12px; line-height: 17px; color: var(--text-muted); }
+  @media (max-width: 860px) { .split { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .desk { padding: var(--sp-2); } .ui-paper { padding: 24px 20px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="ui-page">
+  <header class="top"><h1>Get a letter from your bank</h1><p>An official letter for a landlord, an employer or an office.</p></header>
+  <div class="split">
+    <form class="set" id="set" novalidate>
+      <span class="ui-segment" role="group" aria-label="What the letter proves" id="kind"><button type="button" data-value="account" aria-pressed="true">Your account</button><button type="button" data-value="income" aria-pressed="false">Your income</button></span>
+      <div class="part" id="p-account"><fieldset class="ui-choices"><legend class="ui-label">The letter shows</legend>
+        <label class="ui-choice"><input class="ui-check" type="checkbox" checked disabled><span>Name and account number</span></label>
+        <label class="ui-choice"><input class="ui-check" type="checkbox" id="address"><span>Home address</span></label>
+        <label class="ui-choice"><input class="ui-check" type="checkbox" id="opened"><span>Customer since</span></label>
+        <label class="ui-choice"><input class="ui-check" type="checkbox" id="balance"><span class="ui-choice__text"><span>Balance today</span><span class="ui-small ui-muted">Only if they asked for it</span></span></label></fieldset></div>
+      <div class="part" id="p-income" hidden><fieldset class="ui-choices" id="period"><legend class="ui-label">Period</legend>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="period" value="3"><span class="ui-choice__text"><span>Last 3 months</span><span class="ui-small ui-muted">Landlords usually ask for this</span></span></label>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="period" value="6"><span>Last 6 months</span></label>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="period" value="year"><span class="ui-choice__text"><span>Last tax year</span><span class="ui-small ui-muted">July 2025 to June 2026</span></span></label></fieldset></div>
+      <div class="ui-field"><label class="ui-label" for="to">Who is it for? <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="to" autocomplete="off" placeholder="Harrow Property Group"></div>
+      <div class="get" id="get"></div>
+    </form>
+    <div class="desk"><article class="ui-paper" id="paper" aria-label="The letter" aria-live="off"></article></div>
+  </div>
+</main>
+<!-- handfeel:component:end -->
+<script>
+{
+  /* the same in every option of this type */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast, money } = ui, h = ui.escape, D = ui.date;
+  const long = (iso) => { const d = D.fromIso(iso); return `${d.getDate()} ${D.MONTHS[d.getMonth()]} ${d.getFullYear()}`; };
+  const see = (el) => { if (!el) return; el.focus({ preventScroll: true }); const r = el.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) scrollTo(0, 0); };
+  document.addEventListener('click', (e) => { if (e.target.closest('[data-demo]')) { e.preventDefault(); toast('That page is not part of this demo', { kind: 'info' }); } });
+  /* this option */
+  const PAY = [['2025-07', 5120], ['2025-08', 5120], ['2025-09', 5120], ['2025-10', 5120], ['2025-11', 5120], ['2025-12', 6300], ['2026-01', 5120], ['2026-02', 5120], ['2026-03', 5240], ['2026-04', 5240], ['2026-05', 5240], ['2026-06', 5240], ['2026-07', 5240], ['2026-08', 5240], ['2026-09', 5240], ['2026-10', 5240], ['2026-11', 5240], ['2026-12', 6420]];
+  let A, made = null;
+  const month = (m) => `${D.MONTHS[+m.slice(5) - 1]} ${m.slice(0, 4)}`;
+  const rows = () => A.period === 'year' ? PAY.slice(0, 12) : PAY.slice(-+A.period);
+  const old = () => ui.state === 'address-changed' && !A.sure;
+  function paper() {
+    const to = A.to.trim(), inc = A.kind === 'income', r = rows(), sum = r.reduce((s, [, n]) => s + n, 0);
+    const facts = [['Account holder', 'Priya Raghunathan'], ['Account', 'Everyday account'], ['BSB', '083 214'], ['Account number', '5550 1984'], A.address && ['Home address', '4/18 Rae Street, Fitzroy North VIC 3068'], A.opened && ['Customer since', '3 February 2019'], A.balance && ['Balance on 28 December 2026', '$8,412.77']].filter(Boolean);
+    $('#paper').innerHTML = `<div class="lh"><b>Bellhaven Bank</b><span>28 December 2026<br>Letter 4471 0928</span></div>
+      <div>${to ? `<p>${h(to)}</p><br>` : ''}<h2>${inc ? 'Income paid into a Bellhaven account' : 'Confirmation of account'}</h2></div>
+      <p>${to ? 'We confirm' : 'To whom it may concern: we confirm'} that Priya Raghunathan ${inc ? 'received this pay from Pellrowe Coffee Pty Ltd into account 5550 1984.' : 'holds this account with us. It is open and in good order.'}</p>
+      ${inc ? `<table><thead class="ui-sr"><tr><th>Month</th><th>Pay</th></tr></thead><tbody>${r.map(([m, n]) => `<tr><th scope="row">${month(m)}</th><td class="r">${money(n)}</td></tr>`).join('')}</tbody><tfoot><tr><th scope="row">Total after tax</th><td class="r">${money(sum)}</td></tr><tr><th scope="row">Average for a month</th><td class="r">${money(sum / r.length)}</td></tr></tfoot></table>` : `<table><tbody>${facts.map(([t, v]) => `<tr><th scope="row">${t}</th><td>${v}</td></tr>`).join('')}</tbody></table>`}
+      <p>Helena Marsh<br>Head of customer service</p><p class="foot">Questions about this letter: (03) 5550 0177. Bellhaven Bank, 1 Quay Street, Melbourne.</p>`;
+  }
+  function foot() {
+    $('#get').innerHTML = old() ? `<div class="ui-alert ui-alert--warn">${icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">Do you still live at 4/18 Rae Street?</p><p>Post to you came back on 9 December. A letter with an old address may be turned down.</p></div></div><button type="button" class="ui-btn ui-btn--primary ui-btn--lg" id="still">Yes, I live there</button><button type="button" class="ui-btn ui-btn--lg" data-demo>No, change my address</button>`
+      : made ? `<button type="button" class="ui-btn ui-btn--done ui-btn--lg" id="again">${icon('check')}Downloaded</button><button type="button" class="ui-btn ui-btn--lg" id="other">Make another letter</button><p class="ui-small ui-muted">Bellhaven letter 4471 0928.pdf. You find it for 12 months under Documents.</p>`
+      : `<button class="ui-btn ui-btn--primary ui-btn--lg" id="down">${icon('download')}Download PDF</button><p class="ui-small ui-muted">Free, signed by the bank, ready at once.</p>`;
+  }
+  function draw() { $('#p-account').hidden = A.kind !== 'account'; $('#p-income').hidden = A.kind !== 'income'; paper(); }
+  const touch = () => { if (made) { made = null; foot(); } paper(); };
+  $('#set').addEventListener('input', (e) => { const el = e.target; if (el.name === 'period') A.period = el.value; else if (el.id in A) A[el.id] = el.type === 'checkbox' ? el.checked : el.value; touch(); });
+  $('#kind').addEventListener('ui:change', (e) => { A.kind = e.detail.value; draw(); touch(); });
+  $('#set').addEventListener('submit', (e) => { e.preventDefault(); const b = $('#down'); if (!b || b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { made = true; foot(); $('#again').focus(); ui.say('The letter is downloaded'); }, 800); });
+  document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b?.id === 'still') { A.sure = true; foot(); $('#down').focus(); } if (b?.id === 'again') toast('Downloaded again', { kind: 'good' }); if (b?.id === 'other') { start(); $('#kind button').focus(); } });
+  function start() { made = null; A = { kind: 'account', address: true, opened: true, balance: false, period: '3', to: '', sure: false }; fill(); }
+  function fill() { for (const k of ['address', 'opened', 'balance']) $('#' + k).checked = A[k]; $('#to').value = A.to; $$('[name=period]').forEach((r) => { r.checked = r.value === A.period; }); $$('#kind button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === A.kind)); foot(); draw(); }
+  document.addEventListener('ui:state', () => { start(); if (ui.state === 'income') A.kind = 'income'; if (ui.state === 'downloaded') { A.to = 'Harrow Property Group'; made = true; } fill(); });
+}
+</script>
+</body>
+</html>

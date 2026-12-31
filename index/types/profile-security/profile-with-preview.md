@@ -94,6 +94,7 @@ One column. A switch at the top right, Edit / Preview, shows the form or the car
 - [Unsaved changes bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes/bar-when-changed.md) in Saving changes: A bar comes up with the first change: 3 unsaved changes, Discard, Save.
 - Alternative to [Details with invoice preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/organisation-settings/details-with-invoice-preview.md) in Organisation and branch settings: Type a detail and see it change on a sample invoice, email or packing slip.
 - Alternative to [Profile completeness meter](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists/profile-completeness.md) in Setup checklists: A ring shows how much of your profile is filled in, what to add next and what that brings.
+- Alternative to [Profile visibility levels](https://mj1618.github.io/handfeel-ux-atlas/index/types/visibility-settings/profile-visibility-levels.md) in Who can see and reach you: Choose who sees your profile, from everyone to only you, and look at it as a stranger.
 
 ## Tested by agents, not by people
 

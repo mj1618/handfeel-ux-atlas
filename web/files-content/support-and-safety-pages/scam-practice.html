@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice run: a scam made from your own details</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, h4, p, figure { margin: 0; text-wrap: pretty; } [hidden] { display: none !important; }
+  main { max-width: 1064px; margin: 0 auto; padding: 32px; } h1 { font-size: var(--fs-32); line-height: 40px; font-weight: 600; letter-spacing: -.015em; }
+  h2 { font-size: var(--fs-20); line-height: 28px; font-weight: 600; } h3 { font-size: var(--fs-16); line-height: 24px; font-weight: 600; } .lead { margin-top: 8px; color: var(--text-muted); font-size: var(--fs-16); line-height: 24px; }
+  .pic { display: block; width: 100%; height: 100%; }
+  @media (max-width: 860px) { main { padding: 20px 16px 40px; } h1 { font-size: 26px; line-height: 32px; } }
+  main { max-width: 960px; } .two { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; margin-top: 24px; align-items: start; }
+  .facts { display: grid; gap: 16px; } .fact { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; } .priv { display: flex; gap: 8px; margin-top: 20px; color: var(--text-muted); font-size: var(--fs-14); line-height: 20px; } .priv svg { flex: none; }
+  .phone { display: flex; flex-direction: column; min-height: 460px; padding: 16px 14px; border: 8px solid var(--strong); border-radius: 34px; background: var(--surface-2); } .phone > p { text-align: center; color: var(--text-muted); font-size: var(--fs-13); margin-bottom: 12px; } .phone p.who { color: var(--text); font-weight: 600; font-size: var(--fs-14); margin: 0; }
+  .sms { margin-top: 8px; padding: 12px 14px; border-radius: 16px 16px 16px 4px; background: var(--surface); font-size: 15px; line-height: 21px; overflow-wrap: anywhere; } .sms.me { align-self: flex-end; border-radius: 16px 16px 4px 16px; background: var(--accent); color: var(--on-accent); } .sms u { text-underline-offset: 3px; } .site { margin-top: 8px; padding: 14px; border-radius: var(--r-lg); background: var(--surface); font-size: var(--fs-14); line-height: 20px; } .site small { display: block; padding-bottom: 8px; margin-bottom: 10px; border-bottom: 1px solid var(--line); color: var(--text-muted); overflow-wrap: anywhere; } .site i { display: block; height: 34px; margin-top: 8px; padding: 7px 10px; border: 1px solid var(--line-field); border-radius: var(--r-md); color: var(--text-muted); font-style: normal; font-size: var(--fs-13); line-height: 18px; }
+  .sms mark, .site mark { padding: 0 2px; }
+  .do { display: grid; gap: 8px; margin-top: 16px; } .do .ui-btn { justify-content: flex-start; height: auto; min-height: 48px; padding-block: 10px; text-align: left; white-space: normal; } .step { color: var(--text-muted); font-size: var(--fs-14); }
+  .why { margin: 16px 0 0; padding: 0; list-style: none; } .why li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 4px 24px; padding: 12px 0; border-top: 1px solid var(--line); font-size: var(--fs-14); line-height: 20px; } .why b { font-weight: 600; }
+  .flow > * + * { margin-top: 16px; }
+  @media (max-width: 800px) { .two { grid-template-columns: minmax(0, 1fr); gap: 24px; } .two.is-play .side { order: -1; } .phone { min-height: 0; width: 100%; max-width: 360px; margin: 0 auto; } .is-start .side { display: none; } .why li { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main id="main"></main>
+<script>
+const $ = (id) => document.getElementById(id);
+const F = [['first', 'First name', 'Priya', 'On your profile'], ['work', 'Where you work', 'Bellbird Primary School', 'On your work page'], ['suburb', 'Suburb', 'Fitzroy', 'In a post, or in the phone book'], ['kit', 'Something you own', 'Duo 20 coffee machine', 'In a photo or a review']];
+let v = {}, step = 'start', path = [];
+const has = (k) => (v[k] || '').trim(), m = (k, on) => { const t = ui.escape(has(k)); return on ? `<mark>${t}</mark>` : t; };
+const sms = (on) => `${has('first') ? `Hi ${m('first', on)}, ` : ''}Pellrowe here. ${has('kit') ? `The recall of your ${m('kit', on)}` : 'A recall of your machine'} ends today. ${has('suburb') ? `Our van is in ${m('suburb', on)} until 6 pm. ` : ''}${has('work') ? `We can swap it at ${m('work', on)}. ` : ''}Confirm here: <u>pellrowe-recall.example</u>`;
+const msg = (t, me) => `<div class="sms ${me ? 'me' : ''}">${t}</div>`;
+const site = (on) => `<div class="site"><small>pellrowe-recall.example</small><b>Welcome back${has('first') ? `, ${m('first', on)}` : ''}</b><br>A deposit of $1.00 holds your new machine.<i>Card number</i><i>Expiry and code</i></div>`;
+const S = {
+  sms: { q: 'This arrives while you are at work. What do you do?', a: [['Press the link to see what it is', 'link'], ['Answer: “Who is this?”', 'reply'], ['Look up Pellrowe’s number and call', 'good'], ['Delete it', 'gone']] },
+  link: { q: 'The page knows you. It asks for one dollar.', a: [['Type the card number, it is only a dollar', 'paid'], ['Close the page and call the bank', 'near'], ['Close it and look up Pellrowe’s number', 'near']] },
+  reply: { q: 'They answer within a minute, and they are kind.', a: [['Press the link', 'link'], ['Send my address so they can come', 'paid2'], ['Stop, and look up Pellrowe’s number', 'good']] },
+};
+const END = { good: ['You stopped it', 'You used a number you looked up yourself. That is the one thing they cannot fake.'], gone: ['You stopped it', 'Deleting works. Reporting it as well helps the next person.'], near: ['You stopped it just in time', 'Pressing the link told them the number is real. Expect more messages.'], paid: ['This one got you', 'A dollar was never the point. They now have the card, and use it tonight.'], paid2: ['This one got you', 'They know where you live and that you believe them. A call comes next.'] };
+function draw(focus) {
+  const mark = !!END[step], shots = [msg(sms(mark))]; if (path.includes('reply')) shots.push(msg('Who is this?', true), msg('Sorry, I am Dana from the recall team. I have 4 swaps left today, shall I keep one for you?')); if (path.includes('link')) shots.push(site(mark));
+  const phone = `<div class="side"><div class="phone" aria-label="Your phone"><p class="who">Pellrowe</p><p>Today, 2:14 pm</p>${shots.join('')}</div></div>`;
+  if (step === 'start') $('main').innerHTML = `<h1>Would this scam catch you?</h1><p class="lead">Fill in what a stranger could find out about you. We turn it into a text message.</p><form class="two is-start" id="f"><div><div class="facts">${F.map(([k, l, p, w]) => `<div class="ui-field"><label class="ui-label" for="${k}">${l} <span class="ui-label__hint">${w}</span></label><input class="ui-input ui-input--lg" id="${k}" value="${ui.escape(v[k] || '')}" placeholder="${p}" autocomplete="off" maxlength="40"></div>`).join('')}</div><p class="priv">${ui.icon('lock')}<span>Nothing you type leaves this page. Leave empty what nobody can find.</span></p><p style="margin-top:20px"><button class="ui-btn ui-btn--primary ui-btn--xl" type="submit">Send me the message</button></p></div><div class="side" aria-hidden="true"><div class="phone"><p class="who">Pellrowe</p><p>Today, 2:14 pm</p><div class="sms" id="live">${sms(true)}</div></div></div></form>`;
+  else if (S[step]) $('main').innerHTML = `<div class="two is-play" style="margin-top:0"><div class="flow"><p class="step">Practice, nothing here is real</p><h1 tabindex="-1" id="h">${S[step].q}</h1><div class="do">${S[step].a.map(([t, n]) => `<button class="ui-btn" type="button" data-n="${n}">${t}</button>`).join('')}</div></div>${phone}</div>`;
+  else { const used = F.filter(([k]) => has(k)); const tip = { first: 'Everybody can see it. A name proves nothing.', work: 'Ask for your page to show the team, not each person.', suburb: 'Take places out of old posts and out of your profile.', kit: 'Crop photos, and use a nickname in reviews.' };
+    $('main').innerHTML = `<div class="two" style="margin-top:0"><div class="flow"><h1 tabindex="-1" id="h">${END[step][0]}</h1><p class="lead">${END[step][1]}</p>${used.length ? `<h2 style="margin-top:28px">What made it believable</h2><ul class="why">${used.map(([k, l]) => `<li><b>${l}: ${ui.escape(has(k))}</b><span>${tip[k]}</span></li>`).join('')}</ul>` : '<p>You gave us nothing, so the message was vague. That is the best protection there is.</p>'}<h2 style="margin-top:28px">What always gives it away</h2><p>It rushes you, and the address is not pellrowe.example.</p><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" type="button" data-n="again">Try another answer</button><button class="ui-btn" type="button" data-n="start">Change my details</button></div></div>${phone}</div>`; }
+  if (focus) { ($('h') || $('first'))?.focus({ preventScroll: true }); scrollTo(0, 0); ui.settle($('main')); }
+}
+$('main').addEventListener('input', (e) => { if (F.some(([k]) => k === e.target.id)) { v[e.target.id] = e.target.value; $('live').innerHTML = sms(true); } });
+$('main').addEventListener('submit', (e) => { e.preventDefault(); path = ['sms']; step = 'sms'; draw(true); });
+$('main').addEventListener('click', (e) => { const n = e.target.closest('[data-n]')?.dataset.n; if (!n) return; if (n === 'again') { step = 'sms'; path = ['sms']; } else { step = n; path.push(n); if (n === 'start') path = []; } draw(true); });
+document.addEventListener('ui:state', () => { const s = ui.state; v = s === 'default' || s === 'nothing-public' ? {} : Object.fromEntries(F.map(([k, , p]) => [k, p])); step = { message: 'sms', page: 'link', caught: 'paid', stopped: 'good', 'nothing-public': 'gone' }[s] || 'start'; path = { page: ['sms', 'link'], caught: ['sms', 'link'] }[s] || ['sms']; draw(); });
+</script>
+</body>
+</html>

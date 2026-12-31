@@ -119,7 +119,7 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Chart in an article `chart-in-an-article` | section | 37 | mapped |  | 0 of 3 | A picture of data with title, key, note and source inside text |
 | Compare groups side by side `compare-groups-side-by-side` | section | 37 | mapped |  | 1 of 3 | Two or more groups of people or shops against each other on the same measures |
 | Daily sales summary `daily-sales-summary` | screen | 37 | built | `subscription-metrics` | 2 of 2 | End of day: sales, tax, tips, refunds, cash |
-| Dashboard states for new accounts `dashboard-states-for-new-accounts` | component | 37 | mapped |  | 0 of 3 | What a dashboard shows before there is any data |
+| Dashboard states for new accounts `dashboard-states-for-new-accounts` | component | 37 | reviewed | `empty-states` | 1 of 4 | What a dashboard shows before there is any data |
 | Decomposition tree `decomposition-tree` | component | 37 | reviewed | `analytics-report-pages` | 1 of 2 | Split a number by one cause after another |
 | Diverging bar chart `diverging-bar-chart` | component | 37 | built | `relationship-charts` | 2 of 3 | Amounts above and below zero or a target |
 | Full-screen chart `full-screen-chart` | component | 37 | built | `chart-tools` | 2 of 3 | Opens one chart large, with more tools |
@@ -149,22 +149,22 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Dashboard templates `dashboard-templates` | screen | 34 | built | `dashboard-designs` | 0 of 3 | Start from a ready-made board for your job |
 | Data source picker `data-source-picker` | screen | 34 | mapped |  | 0 of 3 | Connect or choose the data a report uses |
 | Diverging stacked bar `diverging-stacked-bar` | component | 34 | mapped |  | 0 of 2 | Agree to disagree answers to either side of neutral |
-| Keyboard-readable chart `keyboard-readable-chart` | component | 34 | mapped |  | 0 of 2 | Move through the points with keys and hear each value |
-| Leaderboard by figures `leaderboard-by-figures` | component | 34 | mapped |  | 0 of 6 | People, shops or teams ranked by a result |
+| Keyboard-readable chart `keyboard-readable-chart` | component | 34 | reviewed | `trend-charts` | 1 of 3 | Move through the points with keys and hear each value |
+| Leaderboard by figures `leaderboard-by-figures` | component | 34 | built | `stacked-lists` | 1 of 7 | People, shops or teams ranked by a result |
 | User flow chart `user-flow-chart` | component | 34 | mapped |  | 0 of 4 | The routes people take through pages or steps |
 | Screen click path `screen-click-path` | screen | 33 | mapped |  | 0 of 0 | Next steps after a page |
 | Alert rules list `alert-rules-list` | screen | 32 | mapped |  | 0 of 2 | All rules, their state and when they last fired |
-| Calendar chart `calendar-chart` | component | 32 | mapped |  | 0 of 0 | Values or icons on a calendar page |
-| Combined score card `combined-score-card` | component | 32 | mapped |  | 0 of 3 | One score from many things, with what raised or lowered it |
+| Calendar chart `calendar-chart` | component | 32 | built | `pattern-charts` | 1 of 1 | Values or icons on a calendar page |
+| Combined score card `combined-score-card` | component | 32 | built | `sales-targets` | 1 of 4 | One score from many things, with what raised or lowered it |
 | Dashboard variables `dashboard-variables` | component | 32 | mapped |  | 0 of 3 | Choices on top that swap server, region or customer everywhere |
 | Dumbbell chart `dumbbell-chart` | component | 32 | mapped |  | 0 of 3 | The gap between two values for each item |
 | Logistics dashboard `logistics-dashboard` | page | 32 | reviewed | `logistics-screen` | 2 of 2 | Vehicles, parcels and delays |
-| Personal finance dashboard `personal-finance-dashboard` | page | 32 | mapped |  | 0 of 2 | Balance, spending and budgets of a person |
-| Platform admin dashboard `platform-admin-dashboard` | page | 32 | mapped |  | 0 of 2 | Clients, plans and income of a whole platform |
+| Personal finance dashboard `personal-finance-dashboard` | page | 32 | reviewed | `bank-overview-pages` | 1 of 3 | Balance, spending and budgets of a person |
+| Platform admin dashboard `platform-admin-dashboard` | page | 32 | built | `admin-panels` | 1 of 3 | Clients, plans and income of a whole platform |
 | Rolling average chart `rolling-average-chart` | component | 32 | mapped |  | 0 of 2 | A smooth line over noisy daily values |
 | Slicer `slicer` | component | 32 | mapped |  | 0 of 6 | A filter that lives on the page as its own block |
 | Slope chart `slope-chart` | component | 32 | mapped |  | 0 of 2 | How each item moved between two moments |
-| Stacked or grouped switch `stacked-or-grouped-switch` | element | 32 | mapped |  | 0 of 2 | Change how bars of several series stand |
+| Stacked or grouped switch `stacked-or-grouped-switch` | element | 32 | built | `chart-tools` | 1 of 3 | Change how bars of several series stand |
 | Step line chart `step-line-chart` | component | 32 | mapped |  | 0 of 3 | A value that holds, then jumps, such as price or stock |
 | About the data note `about-the-data-note` | section | 30 | mapped |  | 0 of 3 | Where the numbers come from, how they were counted and when |
 | Content dashboard `content-dashboard` | page | 30 | mapped |  | 0 of 3 | Posts, readers and comments, and what does well |

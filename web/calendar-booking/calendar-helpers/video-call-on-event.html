@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Online meeting switch</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, h3, p, ul, ol { margin: 0; } h1[tabindex]:focus { outline: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; }
+  body { background: var(--bg); }
+  .stage { width: min(var(--w, 1040px), 100% - 64px); margin-inline: auto; padding-block: 40px 56px; }
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 24px; min-width: 0; }
+  .grid { position: relative; background: repeating-linear-gradient(to bottom, var(--line) 0 1px, transparent 1px var(--hour)); }
+  .times { position: relative; font-size: var(--fs-12); color: var(--text-muted); } .times span { position: absolute; right: 8px; translate: 0 -50%; white-space: nowrap; }
+  .ev { position: absolute; left: 3px; right: 3px; box-sizing: border-box; padding: 3px 8px; border: 1px solid var(--surface); border-radius: 6px; overflow: hidden; background: color-mix(in oklab, var(--k, var(--c1)) 20%, var(--surface)); color: var(--text); font: inherit; font-size: var(--fs-13); line-height: 18px; text-align: left; display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; }
+  .ev b, .ev small { display: block; font-weight: var(--fw-medium); } .ev small { font-weight: var(--fw-regular); font-size: var(--fs-12); line-height: 16px; }
+  .dot { flex: none; display: inline-block; width: 12px; height: 12px; border-radius: 4px; background: var(--k); }
+  @media (max-width: 860px) { .stage { width: calc(100% - 32px); padding-block: 16px 40px; } .panel { padding: 16px; } }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 40px; align-items: start; } .two h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); } .facts { margin: 2px 0 20px; color: var(--text-muted); }
+  .opt { padding: 16px 0; border-top: 1px solid var(--line); } .opt .ui-choice { min-height: 32px; font-weight: var(--fw-medium); } .more { padding: 12px 0 4px; }
+  .link { display: flex; gap: 8px; } .link .ui-input { flex: 1; min-width: 0; } .more .ui-field + .ui-field, .more .ui-field + .link, .more .link + p, #ownF { margin-top: 12px; }
+  .see h2 { font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); color: var(--text-muted); margin-bottom: 8px; } .inv h3 { font-size: var(--fs-16); line-height: 24px; } .inv > p { color: var(--text-muted); } .inv .how { margin-top: 16px; } .inv .ui-btn { margin-top: 16px; } .inv .line { display: flex; gap: 10px; margin-top: 12px; } .inv .line .ui-icon { flex: none; color: var(--text-muted); } .inv .line span { min-width: 0; overflow-wrap: anywhere; }
+  .acts { padding-top: 20px; border-top: 1px solid var(--line); }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
+</style>
+</head>
+<body>
+<main>
+<!-- handfeel:component:start -->
+<div class="stage" style="--w:960px"><div class="two"><form class="panel" id="f"><h1>Year-end review</h1><p class="facts">Tuesday 12 January, 10:00 to 10:45 am, with Dana Whitlock</p>
+  <div class="opt"><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="vid" aria-controls="vMore"><span>Video call</span></label>
+    <div class="more" id="vMore"><div class="ui-field"><label class="ui-label" for="with">Call in</label><span class="ui-select"><select id="with"><option value="room">Our video rooms</option><option value="own">Another tool, I have a link</option></select></span></div>
+      <div class="link" id="made"><input class="ui-input" readonly aria-label="Link to the call" id="url" value="https://meet.pellrowe.example/kfw-ordn-qet"><button class="ui-btn ui-btn--lg" type="button" data-ui-copy="#url">Copy</button></div>
+      <div class="ui-field" id="ownF" hidden><label class="ui-label" for="own">Link</label><input class="ui-input" id="own" type="url" inputmode="url" placeholder="https://" aria-describedby="ownE"><p class="ui-error" id="ownE" hidden></p></div></div></div>
+  <div class="opt"><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="pl" aria-controls="pMore"><span>In person</span></label>
+    <div class="more" id="pMore" hidden><div class="ui-field"><label class="ui-label" for="where">Where</label><input class="ui-input" id="where" value="Level 2, 41 Harrow Street, Geelong"></div></div></div>
+  <div class="opt" id="chO" hidden><label class="ui-choice"><input class="ui-check" type="checkbox" id="ch"><span class="ui-choice__text"><span>Let Dana choose one of them</span></span></label></div>
+  <div class="acts"><button class="ui-btn ui-btn--primary">Send invitation</button></div></form>
+  <aside class="see"><h2>What Dana gets</h2><div class="panel inv" id="inv" aria-live="polite"></div></aside></div></div>
+<!-- handfeel:component:end -->
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const tm = (m) => { const h = Math.floor(m / 60), x = m % 60; return `${h % 12 || 12}:${String(x).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+const span = (a, b) => ((a < 720) === (b < 720) ? `${tm(a).slice(0, -3)} to ${tm(b)}` : `${tm(a)} to ${tm(b)}`);
+const pt = (t) => { const m = /^(\d{1,2})(?::(\d{2}))?\s*(am|pm)/i.exec(t.trim()); return m ? (+m[1] % 12 + (/p/i.test(m[3]) ? 12 : 0)) * 60 + +(m[2] || 0) : null; };
+let picked = null, answered = false; const g = (id) => $(id).checked;
+const goodLink = (v) => { try { const u = new URL(v); return u.protocol === 'https:' && u.hostname.includes('.') && u.pathname.length > 1; } catch { return false; } };
+const link = () => ($('with').value === 'own' ? $('own').value.trim() : $('url').value);
+function draw() {
+  const v = g('vid'), p = g('pl'), both = v && p, own = $('with').value === 'own'; $('vMore').hidden = !v; $('pMore').hidden = !p; $('chO').hidden = !both; $('made').hidden = own; $('ownF').hidden = !own; if (!both) $('ch').checked = false;
+  const choose = both && g('ch'), where = ui.escape($('where').value.trim() || 'Place to follow'), ok = !own || goodLink(link());
+  const call = ok ? `<span>${ui.escape(link().replace('https://', ''))}</span>` : '<span class="ui-muted">Link to follow</span>', line = (i, t) => `<div class="line">${ui.icon(i)}${t}</div>`, join = ok ? `<button type="button" class="ui-btn ui-btn--block" data-join>${ui.icon('video')}Join video call</button>` : '';
+  const act = document.activeElement?.value, inInv = $('inv').contains(document.activeElement);
+  $('inv').innerHTML = `<h3>Year-end review</h3><p>Tuesday 12 January, 10:00 am</p>` + (answered ? `${picked === 'v' ? line('video', call) : line('map-pin', `<span>${where}</span>`)}<p class="how">${ui.icon('check', 'sm')} You chose ${picked === 'v' ? 'the video call' : 'to meet in person'}. <button type="button" class="ui-link" data-change>Change</button></p>${picked === 'v' ? join : ''}` : choose ? `<p class="how" id="hw">How would you like to meet?</p><div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="hw" style="margin-top:8px"><label class="ui-choice"><input class="ui-radio" type="radio" name="h" value="v" ${picked === 'v' ? 'checked' : ''}><span class="ui-choice__text"><span>Video call</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="h" value="p" ${picked === 'p' ? 'checked' : ''}><span class="ui-choice__text"><span>In person</span><span class="ui-small ui-muted">${where}</span></span></label></div><button type="button" class="ui-btn ui-btn--block" data-ok aria-disabled="${!picked}">Accept</button>` : (p ? line('map-pin', `<span>${where}</span>`) : '') + (v ? line('video', call) + join : '') + (v || p ? '' : line('info', '<span class="ui-muted">No place and no call yet</span>')));
+  if (inInv && act) $('inv').querySelector(`[value="${act}"]`)?.focus();
+}
+['vid', 'pl', 'ch'].forEach((i) => { $(i).onchange = () => { picked = null; answered = false; draw(); }; });
+$('with').onchange = () => { draw(); if ($('with').value === 'own') $('own').focus(); };
+const check = () => { const t = $('own').value.trim(), bad = t && !goodLink(t); $('ownE').hidden = !bad; $('ownE').textContent = bad ? 'Paste the whole link, starting with https://' : ''; $('own').toggleAttribute('aria-invalid', !!bad); if (bad) $('own').setAttribute('aria-invalid', 'true'); return !bad; };
+$('own').addEventListener('input', () => { if (goodLink(link())) check(); draw(); }); $('own').addEventListener('blur', check); $('where').addEventListener('input', draw);
+$('inv').addEventListener('change', (e) => { picked = e.target.value; draw(); });
+$('inv').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if ('ok' in b.dataset) { if (!picked) { ui.toast('Choose how to meet first'); return; } answered = true; draw(); $('inv').querySelector('[data-change]').focus(); } if ('change' in b.dataset) { answered = false; draw(); $('inv').querySelector(':checked').focus(); } if ('join' in b.dataset) ui.toast('The call opens in a new window'); });
+$('f').onsubmit = (e) => { e.preventDefault(); if (g('vid') && $('with').value === 'own' && !goodLink(link())) { $('ownE').hidden = false; $('ownE').textContent = 'Paste the whole link, starting with https://'; $('own').setAttribute('aria-invalid', 'true'); $('own').focus(); return; } ui.toast('Invitation sent to Dana Whitlock', { kind: 'good', action: 'Undo', onAction() {} }); };
+document.addEventListener('ui:state', () => { const s = ui.state; $('vid').checked = s !== 'in-person'; $('pl').checked = /in-person|guest/.test(s); picked = null; answered = false; $('with').value = s === 'own-link' ? 'own' : 'room'; $('own').value = s === 'own-link' ? 'dana whitlock call' : ''; $('ch').checked = s === 'guest-chooses'; draw(); if (s === 'guest-chooses') { $('chO').hidden = false; $('ch').checked = true; draw(); } check(); });
+</script>
+</body>
+</html>

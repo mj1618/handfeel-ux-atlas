@@ -134,10 +134,10 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 | Language choice at the start `start-language` | screen | 40 | built | `entry-gates` | 2 of 3 | Pick a language before anything else |
 | Lead capture form builder `lead-capture-form-builder` | screen | 39 | built | `form-builders` | 0 of 0 | Makes a form that feeds leads |
 | Security step demanded by the company `company-policy-enrolment` | flow | 38 | mapped |  | 0 of 3 | Set up what an employer requires before going on |
-| Type it twice to confirm `confirm-field` | section | 38 | mapped |  | 0 of 3 | Ask for an email or account number again to catch typing mistakes |
-| Contact details section `contact-details-section` | section | 38 | mapped |  | 1 of 4 | Name, email, phone and how to be reached, as one group |
+| Type it twice to confirm `confirm-field` | section | 38 | built | `field-helpers` | 2 of 3 | Ask for an email or account number again to catch typing mistakes |
+| Contact details section `contact-details-section` | section | 38 | built | `field-helpers` | 3 of 4 | Name, email, phone and how to be reached, as one group |
 | ID document scanner `id-document-scanner` | component | 38 | mapped |  | 0 of 0 | Photograph an identity document |
-| Example file for an import `import-sample-file` | element | 38 | mapped |  | 0 of 3 | Give a file with the right columns to fill in |
+| Example file for an import `import-sample-file` | element | 38 | reviewed | `imports-exports` | 1 of 4 | Give a file with the right columns to fill in |
 | Faces scale `mood-scale` | component | 38 | built | `health-diaries` | 1 of 6 | Say how you feel with a face |
 | Accessibility issue report `accessibility-issue-report` | screen | 37 | built | `reading-settings` | 2 of 2 | Problem, place, fix |
 | Continue on another device `device-handoff` | flow | 37 | reviewed | `identity-checks` `uploads` `signature-fields` | 3 of 8 | Carry on the same task on the phone or the computer |
@@ -147,37 +147,37 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 | Child account set-up `child-account` | flow | 36 | built | `parental-controls` | 1 of 3 | Make and supervise an account for a child |
 | Copy of what was sent `copy-of-answers` | component | 36 | built | `form-sent-pages` | 0 of 3 | Keep a record of a sent form |
 | Correct and send again `correct-and-resubmit` | flow | 36 | mapped |  | 1 of 3 | Fix what was refused in a sent form |
-| Submit a post or listing `front-end-submission` | flow | 36 | mapped |  | 0 of 3 | Let visitors send something to be checked before it is shown |
+| Submit a post or listing `front-end-submission` | flow | 36 | built | `content-moderation` | 1 of 4 | Let visitors send something to be checked before it is shown |
 | Interactive tutorial `interactive-tutorial` | flow | 36 | built | `product-tours` | 3 of 5 | Learn by doing the real thing once; steps beside the work check what you did |
 | Request for missing papers `missing-documents-request` | flow | 36 | reviewed | `uploads` | 1 of 2 | Ask for a document later, and take the upload |
 | Form that works offline `offline-form` | flow | 36 | built | `sync-presence` | 2 of 3 | Fill a form without a connection and send it later |
 | Report a problem in a place `report-problem` | flow | 36 | mapped |  | 0 of 6 | Tell those responsible about a fault, and see it get fixed |
 | Welcome back after a long time `returning-user-welcome` | flow | 36 | mapped |  | 0 of 3 | Help someone who comes back after months to find the thread |
 | Skip the introduction `skip-onboarding` | component | 36 | mapped |  | 0 of 3 | Let people pass the first steps and find them again later |
-| Where to find a number `where-to-find-a-number` | component | 36 | mapped |  | 0 of 3 | Shows where on a letter or card a number is printed |
+| Where to find a number `where-to-find-a-number` | component | 36 | built | `field-helpers` | 1 of 3 | Shows where on a letter or card a number is printed |
 | Decision table `rule-table` | component | 35 | reviewed | `rule-builders` | 1 of 2 | Conditions and results as rows |
 | Card scanner `card-scanner` | component | 34 | mapped |  | 0 of 0 | Read a payment card with the camera |
 | Reason for a change `change-reason` | component | 34 | mapped |  | 1 of 3 | Ask why before a sensitive change is saved |
-| Embedded calculator `embedded-calculator` | component | 34 | mapped |  | 0 of 0 | Sums on the reader's own figures inside a page |
+| Embedded calculator `embedded-calculator` | component | 34 | reviewed | `checkers-calculators` | 1 of 1 | Sums on the reader's own figures inside a page |
 | Form closed or full `form-closed` | page | 34 | mapped |  | 0 of 3 | Say that a form takes no more answers, and what to do instead |
 | Other ways than the online form `offer-another-route` | flow | 34 | mapped |  | 0 of 3 | Offer phone, post, paper or in person to those who cannot use a form |
 | Parental consent `parental-consent` | flow | 34 | mapped |  | 0 of 6 | Let a child ask, and a parent prove who they are and agree |
-| Pause motion `pause-motion` | component | 34 | mapped |  | 0 of 0 | Stops moving things |
-| Restore a closed account `reactivate-account` | flow | 34 | mapped |  | 0 of 2 | Come back after closing or pausing an account |
+| Pause motion `pause-motion` | component | 34 | built | `single-job-buttons` | 1 of 1 | Stops moving things |
+| Restore a closed account `reactivate-account` | flow | 34 | mapped |  | 0 of 3 | Come back after closing or pausing an account |
 | Form filled by several people `second-signer` | flow | 34 | mapped |  | 1 of 3 | Each person fills and confirms a part of one form |
-| Choose or change a PIN `set-pin` | flow | 34 | mapped |  | 0 of 3 | Set a short code for a device, card or till, and repeat it once |
-| You are all set `setup-finished` | section | 34 | mapped |  | 1 of 3 | Close the set-up with a clear first thing to do |
+| Choose or change a PIN `set-pin` | flow | 34 | built | `id-number-fields` | 1 of 4 | Set a short code for a device, card or till, and repeat it once |
+| You are all set `setup-finished` | section | 34 | built | `result-messages` | 2 of 4 | Close the set-up with a clear first thing to do |
 | Touch gestures `touch-gestures` | component | 34 | mapped |  | 0 of 0 | Finger moves as input |
 | Tell us about a change `update-details-everywhere` | flow | 34 | mapped |  | 0 of 0 | Change a detail once for several bodies |
 | Complaint form `complaint-form` | flow | 33 | mapped |  | 1 of 3 | Send a formal complaint and get a number and a date |
-| Join with a code `join-with-code` | flow | 33 | mapped |  | 1 of 3 | Type a short code or scan to get into a room, class or game |
+| Join with a code `join-with-code` | flow | 33 | built | `polls` | 2 of 4 | Type a short code or scan to get into a room, class or game |
 | Survey question step `survey-question-step` | screen | 33 | built | `multi-step-forms` | 0 of 0 | One question or test per screen |
 | Client onboarding portal `client-onboarding` | flow | 32 | reviewed | `setup-checklists` `client-portal-pages` | 2 of 2 | Bring a new client through papers, signature, payment and first meeting |
 | Family and household questions `family-relationships-question` | flow | 32 | mapped |  | 1 of 3 | Say who lives together, children, and how they are related |
 | Occupation and work history `occupation-question` | component | 32 | mapped |  | 0 of 3 | Say what work someone does or did, with dates |
 | Signed in somewhere else `signed-in-elsewhere` | screen | 32 | mapped |  | 1 of 3 | Say that the account is in use on another device, and choose where to go on |
-| Guided answer (decision tree) `smart-answer` | flow | 32 | mapped |  | 1 of 3 | Lead through questions to one answer that fits |
-| Choose the look at the start `theme-choice-step` | component | 32 | mapped |  | 1 of 2 | Pick light, dark or colours during set-up |
+| Guided answer (decision tree) `smart-answer` | flow | 32 | reviewed | `help-centres` | 2 of 4 | Lead through questions to one answer that fits |
+| Choose the look at the start `theme-choice-step` | component | 32 | reviewed | `profile-security` | 1 of 2 | Pick light, dark or colours during set-up |
 | Move to a new version `upgrade-wizard` | flow | 32 | mapped |  | 0 of 3 | Prepare, check and move to a new version or plan with little risk |
 | Tick each statement `acknowledgement-checklist` | component | 30 | mapped |  | 0 of 2 | Make sure that every point was seen before going on |
 | Claim a business page `claim-listing` | flow | 30 | mapped |  | 0 of 6 | Prove that a listed business or profile is yours, and take it over |
@@ -198,7 +198,7 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 | Unit converter `unit-converter` | component | 27 | mapped |  | 0 of 0 | Change one measure into another |
 | Computer sign-in screen `computer-sign-in` | screen | 26 | mapped |  | 0 of 3 | Choose a person and get into the computer |
 | Questions on a field `field-queries` | section | 26 | mapped |  | 1 of 2 | Ask and settle a doubt about one answer in a form |
-| Book a set-up call `kickoff-call-step` | flow | 26 | mapped |  | 1 of 3 | Offer help from a person during set-up |
+| Book a set-up call `kickoff-call-step` | flow | 26 | mapped |  | 1 of 4 | Offer help from a person during set-up |
 | What changed since last time `previous-answer-compare` | component | 26 | mapped |  | 1 of 2 | Show last answers beside the new ones in a yearly or repeated form |
 | One question at a time over weeks `progressive-profiling` | component | 26 | mapped |  | 0 of 2 | Ask for a detail only when it is of use, not at sign-up |
 | Trusted recovery contacts `recovery-contact` | flow | 26 | mapped |  | 0 of 3 | Name people who can help you back in or take over later |

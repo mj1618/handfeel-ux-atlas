@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create deal wizard</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the same in every option of this type */
+  body { margin: 0; background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; } ul, ol, fieldset { padding: 0; } ul, ol { list-style: none; } fieldset { border: 0; min-width: 0; }
+  p, li { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; } [hidden] { display: none !important; }
+  h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+  .ui-page { max-width: 1120px; margin-inline: auto; width: 100%; box-sizing: border-box; }
+  .top { display: grid; gap: 4px; } .top p { color: var(--text-muted); max-width: 64ch; }
+  @media (max-width: 860px) { h1 { font-size: 22px; line-height: 28px; } .ui-page { padding-top: var(--sp-5); } }
+  /* this option */
+  .ui-page { max-width: 960px; } .split { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: var(--sp-10); align-items: start; } .ask { display: grid; gap: var(--sp-6); } .ask h2 { font-size: var(--fs-20); line-height: 28px; } .do { display: flex; gap: var(--sp-2); }
+  .sum { position: sticky; top: var(--sp-6); display: grid; gap: var(--sp-4); padding-left: var(--sp-6); border-left: 1px solid var(--line); } .sum dt { color: var(--text-muted); font-size: var(--fs-13); } .sum dd { font-weight: var(--fw-strong); overflow-wrap: anywhere; } .sum .big, .total { font-weight: var(--fw-strong); font-size: var(--fs-24); line-height: 32px; font-variant-numeric: tabular-nums; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-5); align-items: start; } .kinds { display: grid; gap: var(--sp-3); } .calc { display: flex; justify-content: space-between; gap: var(--sp-3); align-items: baseline; padding-top: var(--sp-4); border-top: 1px solid var(--line); flex-wrap: wrap; }
+  .short { display: none; } .made { display: grid; gap: var(--sp-6); max-width: 620px; }
+  @media (max-width: 860px) { .split { grid-template-columns: minmax(0, 1fr); } .sum { display: none; } .short { display: block; } .bar { position: sticky; bottom: 0; background: var(--surface); border-top: 1px solid var(--line); margin: 0 calc(-1 * var(--sp-4)); padding: var(--sp-3) var(--sp-4); display: grid; gap: var(--sp-2); } .bar .ui-btn--primary { flex: 1; } html { --bar-bottom: 110px; } } @media (max-width: 480px) { .two { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="ui-page">
+  <div id="form"><header class="top" style="margin-bottom:24px"><h1>New deal with Brightwater Physio</h1></header>
+    <ol class="ui-steps" id="steps" style="margin-bottom:32px"><li><button type="button">Kind</button></li><li><button type="button">Worth</button></li><li><button type="button">Terms</button></li><li><button type="button">Check</button></li></ol>
+    <div class="split"><form class="ask" id="ask" novalidate>
+      <section data-step="0" class="ui-stack ui-stack--lg"><h2 tabindex="-1" id="k-t">What are you selling?</h2><div class="kinds" role="radiogroup" aria-labelledby="k-t" id="kinds"></div></section>
+      <section data-step="1" class="ui-stack ui-stack--lg" hidden><h2 tabindex="-1">What is it worth?</h2>
+        <div class="two"><div class="ui-field"><label class="ui-label" for="amount" id="a-l"></label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="amount" inputmode="decimal"></div></div>
+          <div class="ui-field" id="len-f"><label class="ui-label" for="len" id="len-l"></label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="len" type="number" min="1" max="60"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more"><i data-ui-icon="plus sm"></i></button></div></div></div>
+        <div class="ui-field" style="max-width:220px"><label class="ui-label" for="off">Discount</label><div class="ui-control"><input class="ui-input ui-input--num" id="off" inputmode="decimal" aria-describedby="off-h"><span class="ui-control__affix">%</span></div></div><p class="ui-help" id="off-h" role="status" style="margin-top:-16px"></p>
+        <div class="calc"><span class="ui-muted" id="calc"></span><span class="total" id="total" role="status"></span></div></section>
+      <section data-step="2" class="ui-stack ui-stack--lg" hidden><h2 tabindex="-1">On which terms?</h2>
+        <div class="two"><div class="ui-field"><label class="ui-label" for="close">You expect a yes by</label><div class="ui-control" data-ui-date><input class="ui-input" id="close" data-value="2027-01-29" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+          <div class="ui-field"><label class="ui-label" for="owner">Who looks after it</label><span class="ui-select"><select id="owner"><option>Malik Osei</option><option>Priya Raghunathan</option></select></span></div>
+          <div class="ui-field"><label class="ui-label" for="pay">They pay</label><span class="ui-select"><select id="pay"></select></span></div>
+          <div class="ui-field"><label class="ui-label" for="valid">The price holds for</label><span class="ui-select"><select id="valid"><option>14 days</option><option>30 days</option><option>60 days</option></select></span></div></div></section>
+      <section data-step="3" class="ui-stack ui-stack--lg" hidden><h2 tabindex="-1">Is this right?</h2><div id="check"></div></section>
+      <div class="bar"><p class="short ui-small" id="short"></p><p class="ui-error" id="stop" role="alert" hidden><span></span></p><div class="do"><button class="ui-btn ui-btn--lg" type="button" id="back">Back</button><button class="ui-btn ui-btn--primary ui-btn--lg" id="next">Next</button></div></div>
+    </form><dl class="sum" id="sum"></dl></div></div>
+  <section class="made" id="made" hidden></section>
+</main>
+<!-- handfeel:component:end -->
+<script>
+{
+  /* the same in every option of this type */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast, money } = ui, h = ui.escape, D = ui.date;
+  const long = (iso) => { const d = D.fromIso(iso); return `${d.getDate()} ${D.MONTHS[d.getMonth()]} ${d.getFullYear()}`; };
+  const see = (el) => { if (!el) return; el.focus({ preventScroll: true }); const r = el.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) scrollTo(0, 0); };
+  document.addEventListener('click', (e) => { if (e.target.closest('[data-demo]')) { e.preventDefault(); toast('That page is not part of this demo', { kind: 'info' }); } });
+  /* this option */
+  const KIND = {
+    once: { t: 'One order', s: 'Paid once, such as furniture for a clinic', a: 'Price of the order', d: '12,000.00', pay: ['Half now, half on delivery', '14 days after delivery', 'All before delivery'] },
+    repeat: { t: 'Repeat order', s: 'The same every month, such as paper and toner', a: 'Price each month', len: 'Months', n: 12, d: '640.00', pay: ['Every month by card', 'Every month by invoice'] },
+    service: { t: 'Service contract', s: 'Paid by the year, such as repairs and cleaning', a: 'Price each year', len: 'Years', n: 2, d: '3,900.00', pay: ['Each year in advance', 'Every three months'] } };
+  let A, step = 0, seen = {};
+  const num = (s) => Number(String(s).replace(/[^\d.]/g, '')) || 0, K = () => KIND[A.kind];
+  const gross = () => num(A.amount) * (K().len ? A.len : 1), total = () => gross() * (1 - A.off / 100), boss = () => A.off > 10;
+  const per = () => K().len ? `${money(num(A.amount))} × ${A.len} ${A.len === 1 ? K().len.toLowerCase().slice(0, -1) : K().len.toLowerCase()}` : money(num(A.amount));
+  function sum() {
+    $('#sum').innerHTML = `<div><dt>Kind</dt><dd>${K().t}</dd></div>${seen[1] ? `<div><dt>Worth</dt><dd class="big">${money(total())}</dd></div>` : ''}${seen[2] ? `<div><dt>Yes by</dt><dd>${A.close ? long(A.close) : 'No date'}</dd></div><div><dt>Looks after it</dt><dd>${A.owner}</dd></div>` : ''}`;
+    $('#short').innerHTML = seen[1] ? `${K().t}, <b>${money(total())}</b>` : K().t;
+  }
+  function worth() {
+    $('#a-l').textContent = K().a; $('#len-f').hidden = !K().len; if (K().len) $('#len-l').textContent = K().len;
+    $('#calc').textContent = A.off ? `${per()}, less ${A.off}%` : K().len ? per() : 'Without GST'; $('#total').textContent = money(total());
+    $('#off-h').textContent = boss() ? 'Above 10% Priya has to say yes before the quote goes out.' : 'Up to 10% you decide yourself.';
+  }
+  function kind(k) { const was = A.kind; A.kind = k; if (was !== k || !A.amount) { A.amount = K().d; A.len = K().n || 1; } $('#amount').value = A.amount; $('#len').value = A.len; $('#pay').innerHTML = K().pay.map((p) => `<option>${p}</option>`).join(''); A.pay = K().pay.includes(A.pay) ? A.pay : K().pay[0]; $('#pay').value = A.pay; }
+  function check() {
+    const rows = [['Kind', K().t, 0], ['Price', per() + (A.off ? `, less ${A.off}%` : ''), 1], ['Yes by', long(A.close), 2], ['Looks after it', A.owner, 2], ['They pay', A.pay, 2], ['Price holds for', A.valid, 2]];
+    $('#check').innerHTML = `<div class="ui-stack ui-stack--lg"><div><p class="total">${money(total())}</p><p class="ui-muted">Worth without GST</p></div>${boss() ? `<div class="ui-alert ui-alert--warn">${icon('user')}<div class="ui-alert__body"><p class="ui-alert__title">Priya has to say yes to ${A.off}%</p><p>She is asked when you create the deal. Until then no quote can go out.</p></div></div>` : ''}<dl class="ui-dl ui-dl--rows">${rows.map(([t, v, s]) => `<div><dt>${t}</dt><dd>${h(v)}</dd><button type="button" class="ui-btn ui-btn--link" data-go="${s}" aria-label="Change ${t.toLowerCase()}">Change</button></div>`).join('')}</dl></div>`;
+  }
+  function go(n, focus = true) {
+    step = n; for (let i = 0; i <= n; i++) seen[i] = true; $$('[data-step]').forEach((el) => { el.hidden = +el.dataset.step !== n; });
+    $$('#steps li').forEach((li, i) => { li.classList.toggle('is-done', i < n); i === n ? li.setAttribute('aria-current', 'step') : li.removeAttribute('aria-current'); });
+    $('#back').hidden = !n; $('#next').textContent = n < 3 ? 'Next' : boss() ? 'Create deal and ask Priya' : 'Create deal'; stop(''); worth(); if (n === 3) check(); sum(); $('.split').style.gridTemplateColumns = n === 3 ? 'minmax(0, 1fr)' : ''; $('#sum').hidden = n === 3; $('#short').hidden = n === 3;
+    if (focus) { scrollTo(0, 0); $(`[data-step="${n}"] h2`).focus({ preventScroll: true }); }
+  }
+  const stop = (t) => { $('#stop').hidden = !t; $('#stop span').textContent = t; };
+  const wrong = (i) => i === 1 && !num(A.amount) ? ['Write a price, also when it is a guess', '#amount'] : i === 1 && A.off >= 100 ? ['A discount is less than 100%', '#off'] : i === 2 && !A.close ? ['Choose a day. You can move it later.', '#close'] : null;
+  function to(n) { for (let i = 0; i < n; i++) { const w = wrong(i); if (w) { if (step !== i) go(i); stop(w[0]); $(w[1]).focus(); return; } } go(n); ui.settle($('.bar')); }
+  function made(focus) {
+    $('#form').hidden = true; const m = $('#made'); m.hidden = false; const b = boss();
+    m.innerHTML = `<header class="top"><h1 tabindex="-1">${b ? 'Deal created. Priya is asked about the discount.' : 'Deal created'}</h1><p>${b ? 'You get a message when she has answered.' : 'It is in the first column of your pipeline.'}</p></header><ul class="ui-list ui-list--flush"><li><a class="ui-list__row" href="#x" data-demo><span class="ui-two"><span>Brightwater Physio, ${K().t.toLowerCase()}</span><small>${A.owner}, yes by ${long(A.close)}</small></span><span class="ui-list__end"><b class="ui-num">${money(total())}</b>${icon('chevron-right', 'sm')}</span></a></li></ul><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary ui-btn--lg" data-demo>${b ? 'Open deal' : 'Write the quote'}</button><button class="ui-btn ui-btn--lg" id="undo">Undo</button></div>`;
+    if (focus) { scrollTo(0, 0); $('h1', m).focus({ preventScroll: true }); }
+  }
+  $('#ask').addEventListener('input', (e) => { const el = e.target; stop(''); if (el.name === 'kind') { kind(el.value); sum(); } else if (el.id === 'len') A.len = Math.min(60, Math.max(1, Math.round(+el.value) || 1)); else if (el.id === 'off') A.off = Math.min(100, num(el.value)); else if (el.id in A && el.id !== 'close') A[el.id] = el.value; worth(); sum(); });
+  $('#amount').addEventListener('change', (e) => { const n = num(e.target.value); ui.write(e.target, n ? money(n, '') : ''); A.amount = e.target.value; });
+  $('#ask').addEventListener('ui:change', (e) => { if (e.target.closest?.('[data-ui-date]')) { A.close = e.detail.bad ? '' : e.detail.value; stop(''); sum(); } });
+  $('#ask').addEventListener('submit', (e) => { e.preventDefault(); if (step < 3) return to(step + 1); const b = $('#next'); if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); made(true); }, 700); });
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return; if (b.closest('#steps')) { const n = $$('#steps button').indexOf(b); n < step ? go(n) : to(n); }
+    if (b.id === 'back') go(step - 1); if (b.dataset.go) go(+b.dataset.go);
+    if (b.id === 'undo') { $('#made').hidden = true; $('#form').hidden = false; go(3); toast('Undone. Nothing was created, and your answers are still here.'); }
+  });
+  $('#kinds').innerHTML = Object.entries(KIND).map(([k, v]) => `<label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="kind" value="${k}"><span class="ui-choice__text"><b>${v.t}</b><span class="ui-small ui-muted">${v.s}</span></span></label>`).join('');
+  document.addEventListener('ui:state', () => {
+    const s = ui.state; seen = {}; A = { kind: '', amount: '', len: 1, off: 0, close: '2027-01-29', owner: 'Malik Osei', pay: '', valid: '30 days' }; kind(s === 'repeat-order' ? 'repeat' : 'once'); if (s === 'needs-a-yes') A.off = 15;
+    $(`[name=kind][value=${A.kind}]`).checked = true; $('#off').value = A.off; $('#owner').value = A.owner; $('#valid').value = A.valid; $('#form').hidden = false; $('#made').hidden = true;
+    go({ 'repeat-order': 1, 'needs-a-yes': 3, check: 3, created: 3 }[s] ?? 0, false); if (s === 'created') made();
+  });
+}
+</script>
+</body>
+</html>

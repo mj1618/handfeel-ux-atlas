@@ -84,6 +84,7 @@ Two views with a switch: Answer, and "Tickets 10, 2 to check". The preview stand
 - [Service status pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages.md): Find out whether the problem is on their side or mine, and when it will work again.
 - [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md): Change many records at once, without changing the wrong ones.
 - Alternative to [Support manager dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen/support-manager-dashboard.md) in Help desk pages: Who waits too long, what everybody writes about, and who has too much, with a button for each.
+- Alternative to [Merge tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/lead-handling/merge-tickets.md) in Leads and new enquiries: Tick the tickets that belong together and see the one thread they become before you merge.
 
 ## Tested by agents, not by people
 

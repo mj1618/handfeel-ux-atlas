@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changed from default mark</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--bg); }
+  .demo { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-6); }
+  :where(.demo) :where(p, h2, h3, h4, ul, ol, dl, dd, pre) { margin: 0; } :where(.demo) :where(ul, ol) { padding: 0; list-style: none; }
+  .cap.cap { margin: 0 0 var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .forms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6); align-items: start; } .forms > * { min-width: 0; } .wide { grid-column: 1 / -1; }
+  .pane { padding: var(--sp-5); overflow-wrap: anywhere; }
+  @media (max-width: 760px) { .demo { padding: var(--sp-4); } .forms { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .pane { padding: var(--sp-4); } }
+
+  .top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); padding: var(--sp-3) var(--sp-5); border-bottom: 1px solid var(--line); } .top h2 { flex: 1 1 160px; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .set > li { display: grid; grid-template-columns: minmax(0, 1fr) 220px 36px; align-items: center; gap: 0 var(--sp-3); min-height: 72px; padding: 10px var(--sp-5); border-bottom: 1px solid var(--line); } .set > li:last-child { border: 0; } .set > li[hidden] { display: none; }
+  .lab { min-width: 0; } .lab label { display: flex; align-items: center; gap: 8px; line-height: 22px; } .lab label::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; } .is-changed .lab label { font-weight: var(--fw-strong); } .is-changed .lab label::before { background: var(--accent); }
+  .lab small { display: block; padding-left: 16px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .ctl { min-width: 0; } .ctl .ui-choice { display: flex; align-items: center; justify-content: flex-start; min-height: 36px; padding: 0; } .ctl .ui-switch { margin: 0; }
+  .set .ui-btn--icon { visibility: hidden; } .set .is-changed .ui-btn--icon { visibility: visible; }
+  .none { padding: var(--sp-8) var(--sp-5); color: var(--text-muted); text-align: center; }
+  .ways { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-4); margin-top: var(--sp-6); } .way { padding: var(--sp-4); } .way p { display: flex; align-items: center; gap: 8px; min-height: 28px; } .way p + p { margin-top: 2px; color: var(--text); font-size: 18px; } .way .d { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); } .way.edge { box-shadow: inset 3px 0 var(--accent); border-radius: 0 var(--r-lg) var(--r-lg) 0; }
+  @media (max-width: 760px) { .set > li { grid-template-columns: minmax(0, 1fr) 44px; padding: 12px var(--sp-4); } .top { padding: var(--sp-3) var(--sp-4); } .lab { grid-column: 1 / -1; margin-bottom: 8px; } .ways { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <h1 class="ui-sr">Changed from default mark</h1>
+<div class="ui-card">
+    <div class="top"><h2>Invoice settings</h2><span class="ui-segment" role="group" aria-label="Show"><button aria-pressed="true" data-value="all">All</button><button aria-pressed="false" data-value="changed">Changed <span id="n" class="ui-num"></span></button></span><button class="ui-btn" id="all">Reset all</button></div>
+    <ul class="set" id="set" role="list"></ul><p class="none" id="none" hidden>Every setting is at its default.</p>
+  </div>
+  <h2 class="cap" style="margin-top:var(--sp-6)">Other ways to mark the same thing</h2>
+  <div class="ways" style="margin-top:0">
+    <div class="ui-card way"><p><span class="d"></span>Terms</p><p>14 days</p></div>
+    <div class="ui-card way"><p><b>Terms</b></p><p>14 days</p></div>
+    <div class="ui-card way"><p>Terms <span class="ui-badge">Changed</span></p><p>14 days</p></div>
+    <div class="ui-card way edge"><p>Terms</p><p>14 days</p></div>
+  </div>
+</main>
+<script>
+const defs = [
+  { id: 'terms', name: 'Payment terms', type: 'select', of: ['7 days', '14 days', '30 days'], def: '30 days', val: '14 days' },
+  { id: 'fee', name: 'Late fee', type: 'text', def: '0%', val: '2%' },
+  { id: 'prefix', name: 'Number starts with', type: 'text', def: 'INV-', val: 'INV-' },
+  { id: 'remind', name: 'Remind late payers', type: 'switch', def: true, val: false },
+  { id: 'copyto', name: 'Send a copy to', type: 'text', def: '', val: '' }];
+const set = document.getElementById('set'), say = (d, v) => d.type === 'switch' ? (v ? 'On' : 'Off') : v || 'Nobody';
+set.innerHTML = defs.map((d) => `<li data-id="${d.id}"><div class="lab"><label for="${d.id}">${d.name}<span class="ui-sr"></span></label><small></small></div><div class="ctl">${d.type === 'select' ? `<span class="ui-select"><select id="${d.id}" aria-describedby="${d.id}-d">${d.of.map((o) => `<option>${o}</option>`).join('')}</select></span>` : d.type === 'switch' ? `<span class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="${d.id}" aria-describedby="${d.id}-d"></span>` : `<input class="ui-input" id="${d.id}" placeholder="${d.def || 'Nobody'}" autocomplete="off" aria-describedby="${d.id}-d">`}</div><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-tip="Back to ${say(d, d.def)}"><i data-ui-icon="undo"></i></button></li>`).join('');
+const row = (d) => set.querySelector(`[data-id="${d.id}"]`), el = (d) => document.getElementById(d.id);
+const read = (d) => d.type === 'switch' ? el(d).checked : el(d).value.trim();
+const write = (d, v) => { if (d.type === 'switch') el(d).checked = v; else if (d.type === 'text' && document.activeElement === el(d)) ui.write(el(d), v); else el(d).value = v; };
+let view = 'all';
+const mark = () => {
+  let n = 0;
+  for (const d of defs) { const on = read(d) !== d.def, r = row(d); n += on; r.classList.toggle('is-changed', on); r.querySelector('small').textContent = on ? 'Default: ' + say(d, d.def) : ''; r.querySelector('small').id = d.id + '-d'; r.querySelector('.ui-sr').textContent = on ? ', changed' : ''; }
+  document.getElementById('n').textContent = n; document.getElementById('all').hidden = !n; return n;
+};
+/* The filter is applied when it is chosen, not at every change: a row that was just reset stays where it is. */
+const show = () => { const n = mark(); defs.forEach((d) => { row(d).hidden = view === 'changed' && read(d) === d.def; }); document.getElementById('none').hidden = !(view === 'changed' && !n); };
+set.addEventListener('input', mark); set.addEventListener('change', mark);
+set.addEventListener('click', (e) => { const b = e.target.closest('.ui-btn--icon'); if (!b) return; const d = defs.find((x) => x.id === b.closest('li').dataset.id), old = read(d); write(d, d.def); mark(); el(d).focus(); ui.toast(`${d.name}: ${say(d, d.def)}`, { action: 'Undo', onAction() { write(d, old); mark(); el(d).focus(); } }); });
+document.getElementById('all').addEventListener('click', () => { const old = defs.map(read), n = mark(); defs.forEach((d) => write(d, d.def)); show(); document.querySelector('.ui-segment button').focus(); ui.toast(`${n} ${n === 1 ? 'setting' : 'settings'} back to default`, { action: 'Undo', ms: 10000, onAction() { defs.forEach((d, i) => write(d, old[i])); show(); } }); });
+const seg = document.querySelector('.ui-segment'); seg.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { view = b.dataset.value; show(); } });
+document.addEventListener('ui:state', () => { defs.forEach((d) => write(d, ui.state === 'nothing-changed' ? d.def : d.val)); view = ui.state === 'changed-only' ? 'changed' : 'all'; [...seg.children].forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === view)); show(); });
+defs.forEach((d) => write(d, d.val)); show();
+</script>
+</body>
+</html>

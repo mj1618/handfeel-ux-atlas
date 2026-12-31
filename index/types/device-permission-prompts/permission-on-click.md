@@ -88,6 +88,7 @@ Rows stack and buttons fill the width at 48 px. The browser’s question stands 
 - [Manual option alongside](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-permission-prompts/manual-option-alongside.md): The way without permission stands next to the button: type it, choose a file, get an email.
 - [Allow once or always](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions/allow-once-or-always.md) in AI approvals and permissions: A small question in the chat: allow this action once, always, or not at all.
 - Alternative to [Permission asked at first use](https://mj1618.github.io/handfeel-ux-atlas/index/types/connected-app-access/ask-at-first-use.md) in Apps and people with access: The add-on asks at the moment it needs something: only this time, always, or not.
+- Alternative to [App permissions by app](https://mj1618.github.io/handfeel-ux-atlas/index/types/visibility-settings/app-permissions-by-app.md) in Who can see and reach you: Pick an app and see all it may use, each with its reason and its own answer.
 
 ## Tested by agents, not by people
 

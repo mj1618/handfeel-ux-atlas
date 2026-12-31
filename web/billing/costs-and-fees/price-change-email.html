@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Price change email</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.wrap { max-width: 640px; margin: 0 auto; padding: var(--sp-10) var(--sp-6) var(--sp-12); }
+h1 { font-size: 28px; line-height: 1.2; margin: 0; text-wrap: balance; } h1:focus { outline: none; } p { margin: 0; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-6) var(--sp-4) var(--sp-10); } h1 { font-size: 24px; } }
+body { background: var(--surface-2); }
+.mail { max-width: 640px; margin: 0 auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); }
+.out { padding: var(--sp-8) var(--sp-4); }
+.head { padding: var(--sp-5) var(--sp-8); border-bottom: 1px solid var(--line); } .head h1 { font-size: var(--fs-24); line-height: 1.25; margin-bottom: var(--sp-4); }
+.body { padding: var(--sp-6) var(--sp-8) var(--sp-8); font-size: var(--fs-16); line-height: 1.55; } .body > * + * { margin-top: var(--sp-4); } .body p { max-width: 58ch; }
+table { width: 100%; border-collapse: collapse; } th, td { text-align: left; padding: 10px 0; font-weight: var(--fw-regular); border-bottom: 1px solid var(--line); vertical-align: baseline; } thead th { font-size: var(--fs-13); color: var(--text-muted); padding-block: 4px; }
+.n { text-align: right; padding-left: var(--sp-4); } .sum th, .sum td { font-weight: var(--fw-strong); border-bottom: 0; } .sum .n:last-child { font-size: var(--fs-24); }
+.body ul { padding-left: 20px; } .foot { padding-top: var(--sp-4); border-top: 1px solid var(--line); font-size: var(--fs-13); color: var(--text-muted); }
+@media (max-width: 640px) { .out { padding: 0; } .mail { border-width: 0; border-radius: 0; } .head, .body { padding-inline: var(--sp-4); } .body .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="out"><article class="mail">
+  <header class="head"><h1 id="subj"></h1><div class="ui-person"><span class="ui-avatar ui-avatar--square ui-avatar--mark">H</span><span class="ui-two ui-two--wrap"><span>Harbourline Billing</span><small>billing@harbourline.example to priya@pellrowe.example, <span id="when"></span></small></span></div></header>
+  <div class="body" id="body"></div>
+</article></main>
+<main class="wrap" id="page" hidden><h1 id="page-t" tabindex="-1">What would you like to do?</h1><p style="margin:var(--sp-2) 0 var(--sp-5)" id="page-d"></p>
+  <form id="form"><div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="page-t" id="opts" style="background:var(--surface)"></div><div class="ui-row ui-row--wrap" style="margin-top:var(--sp-5)"><button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Keep my plan</button><button class="ui-btn ui-btn--ghost ui-btn--lg" type="button" id="back">Back to the email</button></div></form></main>
+<script>
+const $ = (id) => document.getElementById(id);
+const table = (from) => `<table><thead><tr><th scope="col">Pellrowe Interiors</th><th scope="col" class="n">Now</th><th scope="col" class="n">${from}</th></tr></thead><tbody><tr><th scope="row">Each person</th><td class="n ui-num">$24</td><td class="n ui-num">$28</td></tr><tr class="sum"><th scope="row">Your 34 people, a month</th><td class="n ui-num">$816</td><td class="n ui-num">$952</td></tr></tbody></table>`;
+const link = (words) => `<p><a class="ui-btn ui-btn--primary ui-btn--xl" href="#choices" id="see">${words}</a></p>`;
+const foot = '<p class="foot">Questions? Reply to this email. It goes to a person in our billing team.<br>Harbourline Pty Ltd, 12 Quay Street, Hobart</p>';
+const M = {
+  monthly: ['You will pay $136 more a month from 1 March', '28 December 2026', `<p>Hello Priya,</p><p>Your Harbourline price goes up on <b>1 March 2027</b>. Your bills until then stay the same.</p>${table('From 1 March')}
+    <p>Our costs for lines and support have gone up, and this is the first increase since 2023. Calls and texts cost the same as before.</p>
+    <p>You do not have to do anything. If you would rather keep today’s price for another year, choose a smaller plan or cancel, please do it by 28 February.</p>${link('See my choices')}${foot}`],
+  yearly: ['Your price goes up when your year ends, on 1 August', '28 December 2026', `<p>Hello Priya,</p><p>You have paid for the year, so <b>nothing changes until 1 August 2027</b>. From then on your year costs more.</p>${table('From 1 August').replace('a month', 'a year').replace('$816', '$9,792').replace('$952', '$11,424').replace('$24<', '$288<').replace('$28<', '$336<')}
+    <p>We remind you again on 1 July. You can choose a smaller plan or cancel until 31 July.</p>${link('See my choices')}${foot}`],
+  reminder: ['In one week you pay $952 a month', '22 February 2027', `<p>Hello Priya,</p><p>We wrote to you on 28 December. This is the last reminder before your price goes up on <b>1 March</b>.</p>${table('From 1 March')}<p>Fine with you? Then there is nothing to do. Changes are possible until Sunday, 28 February.</p>${link('See my choices')}${foot}`],
+  same: ['Your price stays the same', '28 December 2026', `<p>Hello Priya,</p><p>You may read that our prices go up on 1 March 2027. <b>Yours does not.</b> You still pay $816 a month for your 34 people.</p><p>This holds until at least 30 June 2028, also for people you add. We tell you two months before anything changes.</p>${foot}`],
+};
+const WHICH = { 'paid-yearly': 'yearly', 'week-before': 'reminder', 'price-stays': 'same' };
+/* the button leads to the billing page; here only its choices */
+const CH = (y) => y ? [['Stay as I am', '$11,424 a year', 'Keep my plan', 'Your plan stays as it is.'], ['Move to Basic', '$7,344 a year', 'Move to Basic', 'You move to Basic when your year ends.']] : [['Stay as I am', '$952 a month', 'Keep my plan', 'Your plan stays as it is.'], ['Pay by the year', '$816 a month', 'Keep today’s price', 'You keep today’s price until 28 February 2028.'], ['Move to Basic', '$612 a month', 'Move to Basic', 'You move to Basic on 1 March.']];
+let list = [];
+const page = (on) => { document.querySelector('.out').hidden = on; $('page').hidden = !on; };
+document.addEventListener('click', (e) => {
+  if (e.target.closest('#see')) { e.preventDefault(); const y = ui.state === 'paid-yearly'; list = CH(y); $('page-t').textContent = 'What would you like to do?'; $('page-d').textContent = `Your price goes up on 1 ${y ? 'August' : 'March'} 2027. You are signed in as Priya Raghunathan.`; $('opts').hidden = $('go').hidden = false; $('go').textContent = list[0][2];
+    $('opts').innerHTML = list.map(([t, sum], i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="${i}" ${i ? '' : 'checked'}><span class="ui-choice__text" style="flex:1"><span class="ui-spread"><span>${t}</span><span class="ui-num">${sum}</span></span></span></label>`).join(''); page(true); ui.settle($('form')); $('page-t').focus({ preventScroll: true }); scrollTo(0, 0); }
+  if (e.target.closest('#back')) { page(false); $('see').focus(); }
+});
+$('opts').addEventListener('change', (e) => { $('go').textContent = list[e.target.value][2]; });
+$('form').onsubmit = (e) => { e.preventDefault(); $('page-t').textContent = list[$('opts').querySelector(':checked').value][3]; $('page-d').textContent = 'You can change this on the billing page until the day before.'; $('opts').hidden = $('go').hidden = true; $('page-t').focus({ preventScroll: true }); };
+document.addEventListener('ui:state', () => { const m = M[WHICH[ui.state] ?? 'monthly']; $('subj').textContent = m[0]; $('when').textContent = m[1]; $('body').innerHTML = m[2]; });
+</script>
+</body>
+</html>

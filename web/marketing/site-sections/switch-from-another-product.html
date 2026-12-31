@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Switch from another product</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; }
+  body { background: var(--surface); }
+  .wrap { width: min(1120px, 100% - 64px); margin-inline: auto; padding-block: 56px 64px; }
+  h2 { font-family: var(--font-display); font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; text-wrap: balance; } .lead { margin-top: 8px; font-size: var(--fs-16); line-height: 26px; color: var(--text-muted); max-width: 60ch; }
+  @media (max-width: 860px) { .wrap { width: calc(100% - 32px); padding-block: 28px 44px; } h2 { font-size: 26px; line-height: 32px; } }
+.q { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 20px; font-size: var(--fs-16); }
+  .ans { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 64px; margin-top: 36px; padding-top: 32px; border-top: 1px solid var(--line-press); } .ans h3 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); }
+  .steps { margin-top: 16px; counter-reset: s; } .steps li { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 0 14px; padding-bottom: 22px; position: relative; } .steps li:not(:last-child)::before { content: ""; position: absolute; left: 15.5px; top: 32px; bottom: 0; width: 1px; background: var(--line-press); } .steps .no { display: grid; place-items: center; width: 32px; height: 32px; box-sizing: border-box; border-radius: 50%; border: 1px solid var(--line-press); font-weight: var(--fw-strong); font-size: var(--fs-13); } .steps li.you .no { background: var(--strong); color: var(--on-strong); border-color: var(--strong); } .steps b { display: block; padding-top: 5px; line-height: 22px; font-weight: var(--fw-medium); } .steps small { grid-column: 2; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .steps .t { padding-top: 5px; line-height: 22px; white-space: nowrap; } .steps li:not(.you) .t { color: var(--text-muted); }
+  .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+  .mv { margin-top: 12px; } .mv li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); } .mv li:first-child { border-top: 0; } .mv .ui-icon { margin-top: 1px; } .mv .yes .ui-icon { color: var(--good); } .mv .no2 .ui-icon { color: var(--text-muted); } .mv b { font-weight: var(--fw-medium); line-height: 22px; } .mv small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .stay { margin-top: 24px; }
+  @media (max-width: 860px) { .ans { grid-template-columns: minmax(0, 1fr); gap: 32px; margin-top: 24px; padding-top: 24px; } .q .ui-segment { display: grid; width: 100%; grid-template-columns: 1fr 1fr; } .acts .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main>
+<!-- handfeel:component:start -->
+<section class="wrap"><h2 id="h"></h2><p class="lead">Your old site stays online until you press the button in the last step.</p>
+  <div class="q"><span id="ql">You use now</span><span class="ui-segment" role="group" aria-labelledby="ql" id="from"></span></div>
+  <div class="ans" id="ans" aria-live="polite"></div></section>
+<!-- handfeel:component:end -->
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+/* Invented products. "you" marks what the customer does. Times are what the last 200 moves took, not a promise from marketing. */
+const Y = 'yes', N = 'no2', OLD = {
+  pagecraft: { n: 'Pagecraft', you: '25 minutes', all: 'the same day', steps: [['Paste the address of your site', '', '1 min', 1], ['We copy pages, pictures and prices', 'You get an email when it is done', '2 hours'], ['Look through it and fix what you like', 'Anything we were unsure about is marked', '20 min', 1], ['Point your web address here', 'We show the exact line to change', '4 min', 1]], mv: [[Y, 'Pages, pictures and menu', ''], [Y, 'Your web address', 'It stays the same, and so do links from search engines'], [Y, 'Products and customers', ''], [N, 'Customers’ passwords', 'They get an email and choose a new one'], [N, 'Colours and fonts, one to one', 'We choose the closest design. You can change it']] },
+  blogbase: { n: 'Blogbase', you: '40 minutes', all: 'the next day', steps: [['Download your posts from Blogbase', 'Settings, Export, then drop the file here', '5 min', 1], ['We bring in posts, comments and pictures', 'You get an email when it is done', '1 night'], ['Look through it and fix what you like', 'Add-ons we could not copy are listed', '30 min', 1], ['Point your web address here', 'We show the exact line to change', '4 min', 1]], mv: [[Y, 'Posts, pages and comments', ''], [Y, 'Your web address and every old link', ''], [Y, 'Newsletter readers', 'Without a second question to them'], [N, 'Add-ons', 'Forms, gallery and shop are built in. Others need a replacement'], [N, 'Visitor figures', 'Download them first. Here they start at zero']] },
+  files: { n: 'a site somebody built for you', you: '1 hour', all: 'two days', steps: [['Tell us the address, and who built it', 'We ask them for the files if you like', '5 min', 1], ['A person here rebuilds your pages', 'Usually by the next working day', '1 to 2 days'], ['Look through it together on a call', 'Lena from our moving team shares her screen', '40 min', 1], ['Point your web address here', 'We talk to whoever looks after it', '10 min', 1]], mv: [[Y, 'Words and pictures', ''], [Y, 'Your web address', 'If it belongs to you. We check that first'], [N, 'Special functions', 'Tell us what they do, and we say what replaces them'], [N, 'Email addresses', 'They stay where they are and keep working']] },
+  none: { n: 'only a social media page', you: '30 minutes', all: 'the same day', steps: [['Connect your page', 'We only read. We never post', '2 min', 1], ['We make a first site from it', 'With your photos, hours and address', '10 min'], ['Look through it and fix what you like', '', '20 min', 1], ['Choose a web address', 'From $18 a year', '5 min', 1]], mv: [[Y, 'Photos, opening hours, address', ''], [Y, 'Reviews', 'As quotes, with a link to where they were written'], [N, 'Followers', 'They stay there. Put the new address in your profile']] } };
+const L = { pagecraft: 'Pagecraft', blogbase: 'Blogbase', files: 'A custom site', none: 'Social media only' }; let from = 'pagecraft';
+function draw() { const o = OLD[from]; $('h').textContent = from === 'none' ? 'From a social media page to your own site' : from === 'files' ? 'Move your custom site to Sitewell' : `Move from ${o.n} to Sitewell`; $('from').innerHTML = Object.entries(L).map(([k, t]) => `<button data-value="${k}" aria-pressed="${k === from}">${t}</button>`).join('');
+  $('ans').innerHTML = `<div><h3>${o.you} of your time, online ${o.all === 'two days' ? 'in two days' : o.all}</h3><ol class="steps">${o.steps.map(([b, s, t, y], i) => `<li class="${y ? 'you' : ''}"><span class="no">${i + 1}</span><b>${b}</b><span class="t">${y ? '' : '<span class="ui-sr">We need </span>'}${t}</span>${s ? `<small>${s}</small>` : ''}</li>`).join('')}</ol><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" data-go>Start the move</button><button class="ui-btn ui-btn--link" data-help>Have somebody do it for you, free</button></div></div><div><h3>What comes along</h3><ul class="mv">${o.mv.filter((m) => m[0] === Y).map(row).join('')}</ul><h3 class="stay">What does not</h3><ul class="mv">${o.mv.filter((m) => m[0] === N).map(row).join('')}</ul></div>`; }
+const row = ([k, b, s]) => `<li class="${k}">${ui.icon(k === Y ? 'check' : 'minus')}<span><b>${b}</b>${s ? `<small>${s}</small>` : ''}</span></li>`;
+$('from').addEventListener('ui:change', (e) => { from = e.detail.value; draw(); $('from').querySelector('[aria-pressed=true]').focus(); });
+$('ans').addEventListener('click', (e) => { if (e.target.closest('[data-go]')) ui.toast('Step 1 opens. Nothing changes on your old site.'); if (e.target.closest('[data-help]')) ui.toast('Lena from the moving team calls you. Choose a time next.'); });
+document.addEventListener('ui:state', () => { from = { 'from-a-blog': 'blogbase', 'custom-site': 'files', 'social-media-only': 'none' }[ui.state] || 'pagecraft'; draw(); });
+</script>
+</body>
+</html>

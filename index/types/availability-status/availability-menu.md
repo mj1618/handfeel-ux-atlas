@@ -81,3 +81,4 @@ The menu is a sheet over the lower half. Lengths are 40 px high.
 - [Status with a message](https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-status/custom-status.md): Pick an emoji, write a few words, and choose when they go away by themselves.
 - [Quiet hours, with what the sender sees](https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-status/quiet-hours.md): Set when messages may make a sound. Outside it, the sender sees when you will read them.
 - Alternative to [Status from the calendar](https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-status/status-from-calendar.md): Events of the day set your status, and you decide what others see for each.
+- Alternative to [Incognito profile for a set time](https://mj1618.github.io/handfeel-ux-atlas/index/types/visibility-settings/hide-me-for-a-while.md) in Who can see and reach you: Take your profile out of sight for an hour, a day or a week; it comes back by itself.

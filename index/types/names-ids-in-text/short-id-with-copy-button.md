@@ -79,3 +79,4 @@ Same short form. The ID and the copy button are 44 px high. In a list the name g
 
 - [Truncated text](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles/truncated-text.md) in Text styles and lists: Long text ends in dots; point at it or press Show more to see all of it.
 - [Code block with copy button](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-blocks/copyable-code-block.md) in Code blocks and snippets: A box with code and a Copy button that takes the code only, not the $ or line numbers.
+- Alternative to [Inline code and preformatted text](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-marks/inline-code.md) in Marks on text and rows: Equal-width letters on pale grey for a bit of code; a block that keeps every space.

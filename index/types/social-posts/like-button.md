@@ -77,3 +77,4 @@ At least 44 by 44 px, also for the heart alone. The list of people comes up from
 - [Reactions and quick poll](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments/quick-voices.md) in Comments and mentions: One press answers: a thumb under a comment, or a vote in a small poll.
 - [Ratings and reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings.md): Let someone say how good something was, or see what others thought and why.
 - [Message actions bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-actions/actions-on-hover.md) in Message actions, replies and read receipts: Point at a message and a small bar offers react, reply, copy and more. On a phone, hold it.
+- Alternative to [Live embedded post](https://mj1618.github.io/handfeel-ux-atlas/index/types/embeds/live-social-post.md) in Embedded content and consent: The network’s own post in your page, with today’s likes, replies and Follow.

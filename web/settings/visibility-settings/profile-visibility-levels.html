@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profile visibility levels</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--bg); }
+  .demo { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-6); } .demo :is(h1, h2, h3, p, ul, dl, dd) { margin: 0; } .demo ul { padding: 0; list-style: none; }
+  h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; } .lead { margin-top: 4px !important; color: var(--text-muted); line-height: 22px; text-wrap: pretty; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-10); align-items: start; } .two > * { min-width: 0; }
+  .cap { min-height: 32px; display: flex; align-items: center; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .demo .ui-choices--list { background: var(--surface); overflow: clip; } .mt { margin-top: var(--sp-5) !important; } .pane { padding: var(--sp-5); overflow-wrap: anywhere; }
+  @media (max-width: 760px) { .demo { padding: var(--sp-4) var(--sp-4) var(--sp-12); } h1 { font-size: 22px; line-height: 28px; } .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .pane { padding: var(--sp-4); } }
+
+  .d { display: grid; grid-template-columns: minmax(0, 1fr) 180px; align-items: center; gap: 8px var(--sp-4); padding: 8px 0; border-top: 1px solid var(--line); } .d:first-of-type { border: 0; } .sub { margin-top: var(--sp-6) !important; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: var(--sp-3); }
+  .prof { min-height: 372px; padding: var(--sp-6); } .prof .who { display: flex; align-items: center; gap: var(--sp-4); } .prof .who b { display: block; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); } .prof .ab { margin: var(--sp-4) 0; line-height: 22px; } .prof dl { border-top: 1px solid var(--line); } .prof dl > div { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: var(--sp-3); padding: 10px 0; border-bottom: 1px solid var(--line); } .prof dt { color: var(--text-muted); } .prof .no { display: inline-flex; align-items: center; gap: 6px; color: var(--text-muted); }
+  .shut { display: grid; justify-items: center; align-content: center; gap: 6px; min-height: 320px; text-align: center; } .shut .ui-icon { width: 28px; height: 28px; color: var(--text-muted); margin-bottom: 6px; } .shut h3 { font-size: var(--fs-16); line-height: 24px; } .shut p { max-width: 32ch; color: var(--text-muted); }
+  @media (max-width: 760px) { .d { grid-template-columns: minmax(0, 1fr) 160px; } .prof { min-height: 0; padding: var(--sp-4); } .shut { min-height: 220px; } .bar .ui-segment { width: 100%; } .bar .ui-segment button { flex: 1; padding: 0 6px; } }
+</style>
+</head>
+<body>
+<main class="demo">
+<div class="two">
+    <section><h1 id="q">Who can see your profile</h1>
+      <div class="ui-choices ui-choices--list mt" role="radiogroup" aria-labelledby="q" id="lev">
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="lev" value="0" checked><span class="ui-choice__text"><span>Everyone</span><span class="ui-small ui-muted">Also found through search engines</span></span></label>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="lev" value="1"><span class="ui-choice__text"><span>Members</span><span class="ui-small ui-muted">Anyone who is signed in</span></span></label>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="lev" value="2"><span class="ui-choice__text"><span>My contacts</span><span class="ui-small ui-muted">212 people you have accepted</span></span></label>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="lev" value="3"><span class="ui-choice__text"><span>Only me</span><span class="ui-small ui-muted">Nobody finds you or sees the page</span></span></label>
+      </div>
+      <h2 class="sub">Details can be more private</h2><div id="det"></div>
+    </section>
+    <section><div class="bar"><h2 class="cap">What they see</h2><span class="ui-segment" role="group" aria-label="See it as" id="as"><button aria-pressed="true" data-value="0">Stranger</button><button aria-pressed="false" data-value="1">Member</button><button aria-pressed="false" data-value="2">Contact</button></span></div>
+      <div class="ui-card prof" id="prof"></div></section>
+  </div>
+</main>
+<script>
+const names = ['Everyone', 'Members', 'My contacts', 'Only me'];
+const det = [{ id: 'town', name: 'Town', value: 'Fitzroy, Melbourne', want: 0 }, { id: 'mail', name: 'Email', value: 'nadia@rahman-interiors.example', want: 1 }, { id: 'phone', name: 'Phone', value: '0491 572 549', want: 2 }];
+let level = 0, as = 0;
+/* A detail is never wider than the profile. Its own choice is remembered and comes back when the profile opens up again. */
+const now = (d) => Math.max(d.want, level);
+document.getElementById('det').innerHTML = det.map((d) => `<div class="d"><label for="${d.id}">${d.name}</label><span class="ui-select"><select id="${d.id}"></select></span></div>`).join('');
+const paint = () => {
+  det.forEach((d) => { const s = document.getElementById(d.id); s.innerHTML = names.map((n, i) => i < level ? '' : `<option value="${i}">${n}</option>`).join(''); s.value = now(d); s.disabled = level === 3; });
+  const see = as >= level;
+  document.getElementById('prof').innerHTML = see ? `<div class="who"><span class="ui-avatar ui-avatar--xl ui-avatar--3">NR</span><div><b>Nadia Rahman</b><span class="ui-muted">Joiner, Rahman Interiors</span></div></div><p class="ab">Kitchens, shelves and built-in wardrobes. Twelve years in the trade.</p><dl>${det.map((d) => `<div><dt>${d.name}</dt><dd>${as >= now(d) ? d.value : `<span class="no">${ui.icon('lock', 'sm')}Not shown</span>`}</dd></div>`).join('')}</dl>` : `<div class="shut">${ui.icon(level === 3 ? 'search' : 'lock')}<h3>${level === 3 ? 'Nobody by that name' : level === 2 ? 'Nadia Rahman shares this with contacts' : 'Sign in to see this profile'}</h3><p>${level === 3 ? 'The page and the name are gone for others.' : level === 2 ? 'They see your name and can ask to connect.' : 'Without an account they see no name.'}</p></div>`;
+};
+const set = (v) => { level = v; document.querySelector(`[name=lev][value="${v}"]`).checked = true; paint(); };
+document.getElementById('lev').addEventListener('change', (e) => { const old = level; set(+e.target.value); ui.toast(`Saved. Your profile: ${names[level].toLowerCase()}`, { action: 'Undo', onAction() { set(old); } }); });
+document.getElementById('det').addEventListener('change', (e) => { const d = det.find((x) => x.id === e.target.id), old = d.want; d.want = +e.target.value; paint(); ui.toast(`Saved. ${d.name}: ${names[d.want].toLowerCase()}`, { action: 'Undo', onAction() { d.want = old; paint(); } }); });
+document.getElementById('as').addEventListener('ui:change', (e) => { as = +e.detail.value; paint(); });
+document.addEventListener('ui:state', () => set({ 'members-only': 1, 'contacts-only': 2, 'only-me': 3 }[ui.state] || 0));
+paint();
+</script>
+</body>
+</html>

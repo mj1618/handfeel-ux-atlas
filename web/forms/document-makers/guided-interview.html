@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guided interview for a court form</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the same in every option of this type */
+  body { margin: 0; background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; } ul, ol, fieldset { padding: 0; } ul, ol { list-style: none; } fieldset { border: 0; min-width: 0; }
+  p, li { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; } [hidden] { display: none !important; }
+  h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+  .ui-page { max-width: 1120px; margin-inline: auto; width: 100%; box-sizing: border-box; }
+  .top { display: grid; gap: 4px; } .top p { color: var(--text-muted); max-width: 64ch; }
+  @media (max-width: 860px) { h1 { font-size: 22px; line-height: 28px; } .ui-page { padding-top: var(--sp-5); } }
+  /* this option */
+  .ui-page { max-width: 640px; gap: var(--sp-5); } .ui-page:has(#done:not([hidden])) { max-width: 960px; }
+  #q { display: grid; gap: var(--sp-5); } #q h1 { font-size: var(--fs-24); } #q .hint { color: var(--text-muted); margin-top: calc(-1 * var(--sp-3)); } #q .ui-choice { min-height: 28px; }
+  .lead { display: grid; } #lead + .far { margin-bottom: var(--sp-3); } .do { display: flex; gap: var(--sp-2); flex-wrap: wrap; } .far { display: flex; align-items: center; gap: var(--sp-3); color: var(--text-muted); font-size: var(--fs-13); } .far progress { flex: 1; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-4); } .say { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .ready { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: var(--sp-8); align-items: start; } .next { counter-reset: n; display: grid; gap: var(--sp-5); } .next li { counter-increment: n; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 2px var(--sp-3); } .next li::before { content: counter(n); grid-row: span 3; font-weight: var(--fw-strong); font-size: var(--fs-16); line-height: 24px; } .next b { font-size: var(--fs-16); line-height: 24px; } .next p { color: var(--text-muted); } .next .ui-btn { justify-self: start; margin-top: var(--sp-2); grid-column: 2; }
+  .desk { background: var(--surface-2); border-radius: var(--r-lg); padding: var(--sp-4); } .ui-paper { padding: 22px; box-sizing: border-box; font-size: 12px; line-height: 17px; display: grid; gap: 10px; } .ui-paper h2 { font-size: 15px; line-height: 20px; } .ui-paper dl { display: grid; border: 1px solid var(--text); } .ui-paper dl > div { padding: 6px 8px; border-top: 1px solid var(--text); } .ui-paper dl > div:first-child { border-top: 0; } .ui-paper dt { color: var(--text-muted); } .ui-paper dd { font-weight: 600; font-size: 13px; line-height: 18px; overflow-wrap: anywhere; } .ui-paper .sig { background: color-mix(in oklab, var(--warn) 20%, var(--surface)); min-height: 44px; }
+  @media (max-width: 860px) { .ready { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } } @media (max-width: 640px) { .pair { grid-template-columns: minmax(0, 1fr); } #q .do .ui-btn--primary { flex: 1; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="ui-page">
+  <header class="lead" id="lead"><b>Claim money you are owed</b><span class="ui-muted">We fill in court form 4A for you.</span></header>
+  <div class="far" id="far"><progress class="ui-progress" id="prog" max="6" value="1" aria-label="How far you are"></progress><span id="n"></span></div>
+  <form id="q" novalidate></form>
+  <section id="done" hidden></section>
+</main>
+<!-- handfeel:component:end -->
+<script>
+{
+  /* the same in every option of this type */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast, money } = ui, h = ui.escape, D = ui.date;
+  const long = (iso) => { const d = D.fromIso(iso); return `${d.getDate()} ${D.MONTHS[d.getMonth()]} ${d.getFullYear()}`; };
+  const see = (el) => { if (!el) return; el.focus({ preventScroll: true }); const r = el.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) scrollTo(0, 0); };
+  document.addEventListener('click', (e) => { if (e.target.closest('[data-demo]')) { e.preventDefault(); toast('That page is not part of this demo', { kind: 'info' }); } });
+  /* this option */
+  const START = { kind: 'company', name: 'Harrow Property Group', amount: '2,340.00', date: '12 October 2026', asked: 'yes', what: 'I catered their opening on 9 October 2026 for 60 guests. They were happy with it. I sent invoice PC-0318 on 12 October. It was due after 14 days. They have not paid.', you: 'Priya Raghunathan' };
+  const EMPTY = { kind: '', name: '', amount: '', date: '', asked: '', what: '', you: 'Priya Raghunathan' };
+  let A, at, back = false;
+  const ORDER = ['kind', 'name', 'amount', 'asked', 'what', 'check'], line = (id, text, attr = '') => `<input class="ui-input ui-input--xl" id="${id}" value="${h(text)}" autocomplete="off" ${attr}>`;
+  const num = (s) => Number(String(s).replace(/[^\d.]/g, '')) || 0;
+  const radio = (k, list) => `<div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="t" aria-describedby="err">${list.map(([v, t, s]) => `<label class="ui-choice"><input class="ui-radio ui-radio--lg" type="radio" name="${k}" value="${v}" ${A[k] === v ? 'checked' : ''}><span class="ui-choice__text"><span>${t}</span>${s ? `<span class="ui-small ui-muted">${s}</span>` : ''}</span></label>`).join('')}</div>`;
+  const Q = {
+    kind: { t: 'Who owes you money?', body: () => radio('kind', [['company', 'A company', 'Its name ends in Pty Ltd, Ltd or similar'], ['person', 'A person'], ['unsure', 'I am not sure', 'We help you look it up']]), check: () => A.kind ? '' : 'Choose one to go on' },
+    name: { t: () => A.kind === 'person' ? 'What is the person’s full name?' : A.kind === 'unsure' ? 'What name do they use?' : 'What is the company called?', hint: () => A.kind === 'person' ? 'As on a letter or invoice to them.' : A.kind === 'unsure' ? 'Copy it from their last email or letter. If it ends in Pty Ltd or Ltd, it is a company.' : 'The exact name is on their orders or letters.', body: () => line('name', A.name, 'aria-labelledby="t" aria-describedby="err"'), check: () => A.name.trim() ? '' : 'Write the name. Without it nobody can be asked to pay.' },
+    amount: { t: 'How much do they owe you?', hint: () => 'Without interest. The court adds that later.', body: () => `<div class="pair"><div class="ui-field"><label class="ui-label" for="amount">Amount</label><div class="ui-control ui-control--xl"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="amount" inputmode="decimal" value="${h(A.amount)}" aria-describedby="err"></div></div><div class="ui-field"><label class="ui-label" for="date">Date on the invoice</label>${line('date', A.date, 'placeholder="12 October 2026"')}</div></div>`, check: () => !num(A.amount) ? 'Write the amount, such as 2,340' : num(A.amount) > 10000 ? 'This form is for up to $10,000. For more, the court has another form.' : !D.parse(A.date) ? 'Write the date, such as 12 October 2026' : '' },
+    asked: { t: 'Have you asked them in writing to pay?', hint: () => 'An email or a letter that gave them a last day counts.', body: () => radio('asked', [['yes', 'Yes'], ['no', 'No, not yet']]), check: () => A.asked ? '' : 'Choose one to go on' },
+    what: { t: 'What happened?', hint: () => 'Say what you did, when, and what they did not do. Four or five sentences are enough.', body: () => `<div class="ui-stack ui-stack--sm"><textarea class="ui-textarea" id="what" rows="6" aria-labelledby="t" aria-describedby="err">${h(A.what)}</textarea><div class="say"><button type="button" class="ui-btn ui-btn--sm" data-say="I did this work: ">What I did</button><button type="button" class="ui-btn ui-btn--sm" data-say="I sent the invoice on ">The invoice</button><button type="button" class="ui-btn ui-btn--sm" data-say="They told me ">What they said</button></div></div>`, check: () => A.what.trim().length > 20 ? '' : 'Write at least one full sentence about what happened' }
+  };
+  const word = () => A.kind === 'person' || A.kind === 'unsure' && !/\b(ltd|limited|inc|group)\b/i.test(A.name) ? 'A person' : 'A company';
+  const val = (x) => typeof x === 'function' ? x() : x || '';
+  function ask(k, focus = true, err = '') {
+    at = k; $('#done').hidden = true; $('#q').hidden = false; $('#far').hidden = $('#lead').hidden = false; $('#far').style.visibility = k === 'stop' ? 'hidden' : '';
+    const i = ORDER.indexOf(k); $('#prog').value = i + 1; $('#n').textContent = k === 'check' ? 'All answered' : `Question ${i + 1} of 5`;
+    if (k === 'stop') $('#q').innerHTML = `<h1 tabindex="-1">Write to them first</h1><p>The court sends a claim back if nobody was asked in writing. Most people pay after this letter.</p><div class="ui-alert">${icon('mail')}<div class="ui-alert__body"><p class="ui-alert__title">We have the letter ready</p><p>${h(A.name || 'They')} is asked to pay ${money(num(A.amount))} by ${long(D.iso(D.addDays(D.today(), 14)))}.</p></div></div><div class="do"><button type="button" class="ui-btn ui-btn--primary ui-btn--lg" id="letter">${icon('download')}Download the letter</button><button type="button" class="ui-btn ui-btn--lg" data-to="asked">Back</button></div><p class="ui-muted">Your answers are kept. Come back when the 14 days are over.</p>`;
+    else if (k === 'check') $('#q').innerHTML = `<h1 id="t" tabindex="-1">Check your answers</h1><dl class="ui-dl ui-dl--rows">${[['kind', 'Who owes you', word()], ['name', 'Name', A.name], ['amount', 'Amount', `${money(num(A.amount))}, invoice of ${A.date}`], ['asked', 'Asked in writing', 'Yes'], ['what', 'What happened', A.what]].map(([q, t, v]) => `<div><dt>${t}</dt><dd>${h(v)}</dd><button type="button" class="ui-btn ui-btn--link" data-to="${q}" data-back aria-label="Change ${t.toLowerCase()}">Change</button></div>`).join('')}</dl><div class="do"><button class="ui-btn ui-btn--primary ui-btn--lg">Make the court form</button></div>`;
+    else { const q = Q[k]; $('#q').innerHTML = `<h1 id="t" tabindex="-1">${val(q.t)}</h1>${q.hint ? `<p class="hint">${val(q.hint)}</p>` : ''}<div class="ui-stack ui-stack--sm">${q.body()}<p class="ui-error" id="err" role="alert" ${err ? '' : 'hidden'}><span>${err}</span></p></div><div class="do"><button class="ui-btn ui-btn--primary ui-btn--lg">Continue</button>${i ? `<button type="button" class="ui-btn ui-btn--lg" data-to="${ORDER[i - 1]}">Back</button>` : ''}</div>`; }
+    if (focus) { scrollTo(0, 0); const f = $('#q input[type=text], #q input:not([type]), #q textarea'); (f || $('#q h1')).focus({ preventScroll: true }); }
+  }
+  function done(focus = true) {
+    $('#q').hidden = $('#far').hidden = $('#lead').hidden = true; const d = $('#done'); d.hidden = false;
+    d.innerHTML = `<div class="ready"><div class="ui-stack ui-stack--lg"><header class="top"><h1 tabindex="-1">Your form is ready. Three things are left.</h1></header><ol class="next"><li><b>Print and sign it</b><p>Sign in the yellow box on page 1.</p><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="get">${icon('download')}Download form 4A</button></li><li><b>Add two copies</b><p>Your invoice, and the letter in which you asked for the money.</p></li><li><b>Take it to the registry</b><p>Small Claims Registry, 80 Court Street. The fee is $165.10. You get it back if you win.</p></li></ol><button class="ui-btn ui-btn--link" type="button" data-to="check" style="justify-self:start">Change an answer</button></div>
+      <div class="desk"><article class="ui-paper" aria-label="The filled-in form"><h2>Form 4A: Small claim</h2><dl><div><dt>1 Person who claims</dt><dd>${h(A.you)}</dd></div><div><dt>2 Claim against</dt><dd>${h(A.name)} ${`(${word().toLowerCase().replace(/^an? /, '')})`}</dd></div><div><dt>3 Amount claimed</dt><dd>${money(num(A.amount))}</dd></div><div><dt>4 Owed since</dt><dd>${h(A.date)}</dd></div><div><dt>5 Asked in writing</dt><dd>Yes</dd></div><div><dt>6 Reasons for the claim</dt><dd style="font-weight:400">${h(A.what)}</dd></div><div class="sig"><dt>7 Signature and date</dt></div></dl></article></div></div>`;
+    if (focus) { scrollTo(0, 0); $('h1', d).focus({ preventScroll: true }); }
+  }
+  $('#q').addEventListener('input', (e) => { const k = e.target.name || e.target.id; if (k in A) { A[k] = e.target.value; $('#err').hidden = true; e.target.removeAttribute('aria-invalid'); } });
+  $('#q').addEventListener('change', (e) => { if (e.target.id === 'amount' && num(e.target.value)) { ui.write(e.target, money(num(e.target.value), '')); A.amount = e.target.value; } if (e.target.id === 'date') { const d = D.parse(e.target.value); if (d) { ui.write(e.target, long(D.iso(d))); A.date = e.target.value; } } });
+  $('#q').addEventListener('submit', (e) => {
+    e.preventDefault(); if (at === 'stop') return; if (at === 'check') return done();
+    const err = Q[at].check(); if (err) { $('#err span').textContent = err; $('#err').hidden = false; const f = $('#q input, #q textarea'); f.focus(); f.setAttribute('aria-invalid', 'true'); return; }
+    if (at === 'asked' && A.asked === 'no') return ask('stop'); const n = back ? 'check' : ORDER[ORDER.indexOf(at) + 1]; back = false; ask(n); ui.settle($('#q'));
+  });
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.to) { back = b.hasAttribute('data-back'); ask(b.dataset.to); }
+    if (b.dataset.say) { const t = $('#what'), v = t.value.replace(/\s*$/, ''); ui.write(t, (v ? v + ' ' : '') + b.dataset.say); A.what = t.value; t.focus(); t.setSelectionRange(t.value.length, t.value.length); }
+    if (b.id === 'get' || b.id === 'letter') { b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); toast(b.id === 'get' ? 'Form 4A.pdf is downloaded' : 'Letter asking for payment.pdf is downloaded', { kind: 'good' }); }, 700); }
+  });
+  document.addEventListener('ui:state', () => {
+    const s = ui.state; back = false; A = s === 'default' ? { ...EMPTY } : { ...START }; if (s === 'write-first') A.asked = 'no';
+    s === 'form-ready' ? done(false) : ask({ 'write-first': 'stop', 'check-answers': 'check', 'what-happened': 'what' }[s] ?? 'kind', false);
+  });
+}
+</script>
+</body>
+</html>

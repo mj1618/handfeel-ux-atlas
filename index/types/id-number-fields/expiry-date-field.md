@@ -82,3 +82,4 @@ Number keyboard. On a phone the card number and the date stand under each other,
 - [Single-line card field](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields/single-line-card-field.md) in Payment fields: Number, expiry and code in one box that moves on by itself.
 - [Date and time fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md): Let someone enter a date, a time or a length, and see what was understood.
 - [Fill from a photo](https://mj1618.github.io/handfeel-ux-atlas/index/types/id-number-fields/fill-from-photo.md): Take a photo of the paper, then check each number beside its cut-out.
+- Alternative to [Split input (two fields, one answer)](https://mj1618.github.io/handfeel-ux-atlas/index/types/field-helpers/split-input.md) in Fields for hard-to-type things: Short boxes in a row that are read as one answer, such as a number and its unit.

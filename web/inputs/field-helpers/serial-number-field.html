@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Serial number field</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.stage { max-width: 960px; margin: 0 auto; padding: 48px 32px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 44px 56px; align-items: start; } .grid > * { min-width: 0; } .grid[hidden] { display: none; }
+.cap { margin: 0 0 14px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); }
+.form { display: grid; gap: 20px; align-content: start; min-width: 0; } .form[hidden] { display: none; } .one { max-width: 460px; margin: 0 auto; }
+.form > .ui-btn { justify-self: start; }
+.say { margin: 6px 0 0; display: flex; gap: 6px; font-size: var(--fs-13); line-height: 20px; } .say[hidden] { display: none; } .say .ui-icon { flex: none; margin-top: 2px; } .say span { min-width: 0; overflow-wrap: anywhere; } .is-good .ui-icon { color: var(--good); } .is-warn .ui-icon { color: var(--warn); }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+@media (max-width: 640px) { .stage { padding: 24px 16px 48px; } .grid { gap: 36px; } .form > .ui-btn { --_h: var(--h-xl); justify-self: stretch; } }
+.code .ui-input { font-family: var(--font-mono); font-size: var(--fs-16); letter-spacing: .04em; }
+.note:empty { display: none; } .note .say b { font-family: var(--font-mono); font-weight: var(--fw-strong); letter-spacing: .03em; } .note mark { background: color-mix(in oklab, var(--warn) 26%, var(--surface)); color: var(--text); padding: 0 1px; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="stage">
+<div class="grid" data-ui-when="default">
+  <section><h2 class="cap">Half typed: groups of four, as printed</h2><div class="ui-field code" data-kind="serial"><label class="ui-label" for="a">Serial number <output class="ui-label__hint ui-num" for="a"></output></label><p class="ui-help" id="a-h">16 letters and digits, on the label under the lid.</p><input class="ui-input" id="a" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" value="HT7K 204B 9" aria-describedby="a-h a-e"><p class="ui-error" id="a-e" hidden></p><div class="note"></div></div></section>
+  <section><h2 class="cap">Right: it names the product</h2><div class="ui-field code" data-kind="serial"><label class="ui-label" for="b">Serial number <output class="ui-label__hint ui-num" for="b"></output></label><p class="ui-help" id="b-h">16 letters and digits, on the label under the lid.</p><input class="ui-input" id="b" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" value="HT7K 204B 9QXM 223F" aria-describedby="b-h b-e"><p class="ui-error" id="b-e" hidden></p><div class="note"></div></div></section>
+  <section><h2 class="cap">One wrong character: a fix is offered</h2><div class="ui-field code" data-kind="serial"><label class="ui-label" for="c">Serial number <output class="ui-label__hint ui-num" for="c"></output></label><p class="ui-help" id="c-h">16 letters and digits, on the label under the lid.</p><input class="ui-input" id="c" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" value="HT7K 2048 9QXM 223F" aria-describedby="c-h c-e"><p class="ui-error" id="c-e" hidden></p><div class="note"></div></div></section>
+  <section><h2 class="cap">Tracking number: it names the courier</h2><div class="ui-field code" data-kind="track"><label class="ui-label" for="d">Tracking number <output class="ui-label__hint ui-num" for="d"></output></label><p class="ui-help" id="d-h">From the shipping email or the slip on the parcel.</p><input class="ui-input" id="d" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" value="PW 4417 2085 9360" aria-describedby="d-h d-e"><p class="ui-error" id="d-e" hidden></p><div class="note"></div></div></section>
+</div>
+<form class="form one" data-ui-when="try-it wrong-character unknown" hidden novalidate aria-label="Register a product">
+  <div class="ui-field code" data-kind="serial"><label class="ui-label" for="m">Serial number <output class="ui-label__hint ui-num" for="m"></output></label><p class="ui-help" id="m-h">16 letters and digits, on the label under the lid.</p><input class="ui-input" id="m" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" value="" aria-describedby="m-h m-e"><p class="ui-error" id="m-e" hidden></p><div class="note"></div></div>
+  <button class="ui-btn ui-btn--primary ui-btn--lg">Register product</button><p class="say" id="done" hidden></p>
+</form>
+</main>
+<!-- handfeel:component:end -->
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+/* Pressing a button leaves the field too. The press lands first, then the message is shown, so nothing moves under the pointer. */
+let down = false; addEventListener('pointerdown', () => { down = true; }, true);
+for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => { down = false; }, true);
+const landed = (then) => (down ? addEventListener('pointerup', () => setTimeout(then, 30), { once: true }) : then());
+const line = (el, kind, text) => { el.hidden = !text; el.className = 'say' + (kind ? ' is-' + kind : ''); el.innerHTML = text ? ui.icon({ good: 'check-circle', warn: 'alert', none: 'info' }[kind], 'sm') + '<span>' + text + '</span>' : ''; };
+const wrong = (el, text) => { const e = document.getElementById(el.id + '-e'); e.hidden = !text; e.innerHTML = text ? ui.icon('alert', 'sm') + '<span>' + text + '</span>' : ''; text ? el.setAttribute('aria-invalid', 'true') : el.removeAttribute('aria-invalid'); return text; };
+const ABC = '0123456789ABCDEFGHJKLMNPQRSTUVWXYZ', TWINS = ['8B', '5S', '2Z', '6G', '17', 'UV', '0D', '0Q']; // the letters I and O are never printed
+const check = (s) => ABC[[...s.slice(0, 15)].reduce((n, c, i) => n + ABC.indexOf(c) * (i + 1), 0) % 34] === s[15];
+const PRODUCTS = { HT: 'Hartwell stand mixer, 4.8 L', KD: 'Kestrel desk lamp' }, COURIERS = { PW: ['Parcelway', 14], SL: ['Swiftline', 14], RF: ['Roadfast', 12] };
+const group = (s, k) => (k === 'track' ? [s.slice(0, 2), ...(s.slice(2).match(/.{1,4}/g) || [])].filter(Boolean).join(' ') : (s.match(/.{1,4}/g) || []).join(' '));
+function codeField(box) {
+  const i = $('input', box), n = $('output', box), note = $('.note', box), kind = box.dataset.kind; let shown = '';
+  const clean = (v) => { v = v.toUpperCase().replace(/[^A-Z0-9]/g, ''); return kind === 'serial' ? v.replace(/O/g, '0').replace(/I/g, '1') : v; };
+  const draw = (h) => { if (h !== shown) { note.innerHTML = h; shown = h; } };
+  const say = (k, t) => { const p = document.createElement('p'); line(p, k, t); return p.outerHTML; };
+  /* One look-alike changed that makes the number right */
+  const repair = (s) => { const hits = []; [...s].forEach((c, at) => TWINS.forEach((t) => { if (t.includes(c)) { const x = s.slice(0, at) + t.replace(c, '') + s.slice(at + 1); if (check(x)) hits.push([x, at]); } })); return hits.length === 1 ? hits[0] : null; };
+  function look(left) {
+    const s = clean(i.value), courier = kind === 'track' && COURIERS[s.slice(0, 2)], len = kind === 'serial' ? 16 : courier ? courier[1] : 0;
+    n.textContent = s && len ? s.length + ' of ' + len : ''; wrong(i, '');
+    if (kind === 'track') { draw(courier ? say(s.length === len ? 'good' : 'none', courier[0]) : ''); if (left && s && !courier) return wrong(i, 'We do not know this courier. Tracking numbers start with two letters, such as PW.'); if (left && s && s.length !== len) return wrong(i, s.length < len ? (len - s.length) + ' characters are missing.' : (s.length - len) + ' characters too many.'); return ''; }
+    if (s.length === 16) {
+      if (check(s)) { draw(say('good', PRODUCTS[s.slice(0, 2)] || 'This number is right')); return ''; }
+      const r = repair(s);
+      if (r) { const b = group(r[0]), at = r[1] + Math.floor(r[1] / 4); draw(say('warn', 'Not a number we made. Is it <b>' + b.slice(0, at) + '<mark>' + b[at] + '</mark>' + b.slice(at + 1) + '</b>?') + '<div class="acts"><button type="button" class="ui-btn ui-btn--sm" data-use="' + b + '">Use ' + b[at] + '</button></div>'); return 'close'; }
+      draw(''); return wrong(i, 'We never made this number. Compare it with the label: 8 and B, 5 and S look alike.');
+    }
+    draw(''); if (s.length > 16) return wrong(i, (s.length - 16) + ' too many. The number has 16 characters.');
+    if (left && s) return wrong(i, (16 - s.length) + ' characters are missing. The number has 16.'); return '';
+  }
+  i.addEventListener('input', (e) => {
+    if (!/^history/.test(e.inputType || '')) { const before = clean(i.value.slice(0, i.selectionStart)).length, out = group(clean(i.value), kind); if (out !== i.value) { ui.write(i, out); let p = 0, k = 0; while (k < before && p < out.length) { if (out[p] !== ' ') k++; p++; } i.setSelectionRange(p, p); } }
+    look(false);
+  });
+  i.addEventListener('blur', () => landed(() => { if (document.activeElement !== i && i.value) { const r = look(true); if (r) ui.say(note.textContent || r); } }));
+  note.addEventListener('click', (e) => { const u = e.target.closest('[data-use]'); if (u) { ui.write(i, u.dataset.use); look(true); i.focus({ focusVisible: false }); ui.say(note.textContent); } });
+  box.look = look; look(false);
+}
+$$('.code').forEach(codeField);
+const form = $('form'), done = $('#done'), box = $('.code', form), m = $('#m');
+form.addEventListener('submit', (e) => { e.preventDefault(); if (!m.value.trim()) { wrong(m, 'Enter the serial number.'); return m.focus(); } const r = box.look(true); if (r === 'close') return $('[data-use]', box).focus(); if (r) return m.focus(); line(done, 'good', 'Registered. Your guarantee runs until 28 December 2028.'); ui.say(done.textContent); });
+form.addEventListener('input', () => line(done, '', ''));
+document.addEventListener('ui:state', () => { m.value = { 'wrong-character': 'HT7K 2048 9QXM 223F', unknown: 'HT7K 2222 WWWW 3339' }[ui.state] || ''; box.look(!!m.value); line(done, '', ''); });
+</script>
+</body>
+</html>

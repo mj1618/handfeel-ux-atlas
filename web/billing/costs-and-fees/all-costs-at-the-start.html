@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All costs shown at the start</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.wrap { max-width: 640px; margin: 0 auto; padding: var(--sp-10) var(--sp-6) var(--sp-12); }
+h1 { font-size: 28px; line-height: 1.2; margin: 0; text-wrap: balance; } h1:focus { outline: none; } p { margin: 0; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-6) var(--sp-4) var(--sp-10); } h1 { font-size: 24px; } }
+.wrap { max-width: 600px; }
+.answer { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-6); margin: var(--sp-6) 0 var(--sp-5); padding-block: var(--sp-5); border-block: 1px solid var(--line); }
+.answer dt { font-weight: var(--fw-medium); } .answer dd { margin: 0; } .answer b { display: block; font-size: 40px; line-height: 1.15; } .answer span { color: var(--text-muted); font-size: var(--fs-13); }
+.count { display: flex; align-items: center; gap: var(--sp-4); flex-wrap: wrap; margin-top: var(--sp-5); } .count .ui-stepper { width: 132px; }
+.maybe { margin-bottom: var(--sp-6); } .maybe h2, .need h2 { font-size: var(--fs-16); margin: 0 0 var(--sp-1); } .maybe p { max-width: 60ch; }
+.need { margin-top: var(--sp-6); } .need ul { margin: 0; padding-left: 20px; } .need li { padding: 2px 0; }
+.keep { display: flex; justify-content: space-between; gap: var(--sp-2) var(--sp-5); flex-wrap: wrap; padding: 10px 14px; background: var(--surface-2); border-radius: var(--r-md); margin: var(--sp-4) 0 var(--sp-6); }
+.step h1 { font-size: 24px; } .step .ui-form__actions { margin-top: var(--sp-6); }
+.nums { display: grid; gap: var(--sp-4); max-width: 320px; }
+@media (max-width: 640px) { .answer { gap: var(--sp-4); } .answer b { font-size: 32px; } #go { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section id="start">
+    <h1 id="ttl" tabindex="-1">Move your phone numbers to us</h1>
+    <div class="count" id="count"><label class="ui-label" for="n" style="margin:0">How many numbers?</label>
+      <div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="n" type="number" min="1" max="20" value="3"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more"><i data-ui-icon="plus sm"></i></button></div></div>
+    <dl class="answer" id="answer"><div><dt>Today</dt><dd><b class="ui-num" id="once"></b><span id="once-t"></span></dd></div><div><dt>Then every month</dt><dd><b class="ui-num" id="month"></b><span id="month-t"></span></dd></div></dl>
+    <div class="maybe" id="maybe"></div>
+    <button class="ui-btn ui-btn--primary ui-btn--xl" id="go">Start moving numbers</button>
+    <div class="need"><h2>Have ready</h2><ul><li>Your last bill from the old provider</li><li>10 minutes</li></ul></div>
+  </section>
+  <form class="step" id="step" hidden novalidate>
+    <ol class="ui-steps" id="steps"><li>Numbers</li><li>Old provider</li><li>Check and pay</li></ol>
+    <div class="keep" id="keep" role="status"></div>
+    <h1 id="step-t" tabindex="-1" style="margin-bottom:var(--sp-5)"></h1>
+    <div id="body"></div>
+    <div class="ui-form__actions"><button class="ui-btn ui-btn--primary ui-btn--lg" id="next"></button><button class="ui-btn ui-btn--ghost ui-btn--lg" type="button" id="back">Back</button></div>
+  </form>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), ONCE = 15, MONTH = 9, EXTRA = 20;
+const free = ui.state === 'nothing-to-pay';
+let n = 3, at = 0, numbers = ['03 5550 0148', '03 5550 0149', '1800 555 014'], provider = '', account = '', told = 3;
+const s = (k, w) => `${k} ${w}${k === 1 ? '' : 's'}`;
+const once = () => free ? 0 : n * ONCE, month = () => n * MONTH;
+function costs() {
+  $('once').textContent = ui.money(once()); $('month').textContent = ui.money(month());
+  $('once-t').textContent = free ? 'Free until 31 January, usually $15 each' : `$15 for each number`; $('month-t').textContent = '$9 for each number';
+  $('maybe').innerHTML = `<h2>Possibly also: up to <span class="ui-num">${ui.money(n * EXTRA)}</span></h2><p>Some old providers charge up to $20 a number for leaving. That is on their bill, not ours. Ask them before you start.</p>`;
+}
+function keep(changed) {
+  $('keep').innerHTML = `<span><b class="ui-num">${ui.money(once())}</b> today</span><span><b class="ui-num">${ui.money(month())}</b> a month</span>${changed ? `<span class="ui-small" style="flex-basis:100%">Changed: ${s(n, 'number')} instead of ${told}</span>` : ''}`;
+}
+const field = (i) => `<div class="ui-field"><label class="ui-label" for="p${i}">Number ${i + 1}</label><input class="ui-input" id="p${i}" inputmode="tel" value="${ui.escape(numbers[i] ?? '')}"></div>`;
+function step(k, focus = true) {
+  at = k; $('start').hidden = k > 0; $('step').hidden = !k; if (!k) { costs(); if (focus) $('ttl').focus({ preventScroll: true }); return; }
+  [...$('steps').children].forEach((li, i) => { li.className = i < k - 1 ? 'is-done' : ''; li.toggleAttribute('aria-current', false); if (i === k - 1) li.setAttribute('aria-current', 'step'); });
+  keep(n !== told);
+  $('step-t').textContent = ['Which numbers?', 'Who is your provider now?', 'Check and pay'][k - 1];
+  if (k === 1) $('body').innerHTML = `<div class="nums" id="nums">${Array.from({ length: n }, (_, i) => field(i)).join('')}</div><button class="ui-btn" type="button" id="more" style="margin-top:var(--sp-4)">${ui.icon('plus')}Add a number for ${free ? '$9 a month' : '$15 and $9 a month'}</button>`;
+  if (k === 2) $('body').innerHTML = `<div class="nums"><div class="ui-field"><label class="ui-label" for="prov">Provider</label><input class="ui-input" id="prov" value="${ui.escape(provider)}"></div><div class="ui-field"><label class="ui-label" for="acc">Account number with them</label><input class="ui-input" id="acc" aria-describedby="acc-h" value="${ui.escape(account)}"><p class="ui-help" id="acc-h">On your last bill, near the top.</p></div></div>`;
+  if (k === 3) $('body').innerHTML = `<dl class="ui-totals"><dt>Moving ${s(n, 'number')}</dt><dd>${ui.money(once())}</dd><div class="ui-totals__sum"><dt>To pay today</dt><dd>${ui.money(once())}</dd></div></dl><p style="margin-top:var(--sp-4)">From 28 January: ${ui.money(month())} a month, on your normal bill.</p>`;
+  $('next').textContent = k === 3 ? (once() ? `Pay ${ui.money(once())} and move` : 'Move my numbers') : 'Continue'; $('next').hidden = false; $('back').hidden = false;
+  if (focus) $('step-t').focus({ preventScroll: true }); scrollTo(0, 0);
+}
+function store() { if (at === 1) numbers = [...document.querySelectorAll('#nums input')].map((i) => i.value.trim()); if (at === 2) { provider = $('prov').value.trim(); account = $('acc').value.trim(); } }
+function missing() {
+  let first = null; $('body').querySelectorAll('.ui-error').forEach((e) => e.remove());
+  $('body').querySelectorAll('input').forEach((i) => { const bad = !i.value.trim(); if (bad) i.setAttribute('aria-invalid', 'true'); else i.removeAttribute('aria-invalid'); if (bad) { i.insertAdjacentHTML('afterend', `<p class="ui-error">${ui.icon('alert', 'sm')}<span>${at === 1 ? 'Type the number, or go back and choose fewer' : 'Fill this in to go on'}</span></p>`); first ??= i; } });
+  first?.focus(); return !!first;
+}
+$('n').addEventListener('input', () => { const v = Math.round(+$('n').value); if (v >= 1 && v <= 20) { n = v; costs(); } });
+$('n').addEventListener('change', () => { $('n').value = n; costs(); });
+$('go').onclick = () => { told = n; step(1); ui.settle($('step')); };
+$('back').onclick = () => { store(); if (at === 1) $('n').value = n; step(at - 1); };
+$('step').onsubmit = (e) => { e.preventDefault(); if (at < 3) { if (missing()) return; store(); step(at + 1); ui.settle($('step')); return; }
+  $('steps').hidden = true; $('keep').hidden = true; $('step-t').textContent = 'Your numbers are moving'; $('body').innerHTML = `<p>${once() ? `You paid ${ui.money(once())}. ` : ''}It takes 5 to 10 business days, and your phones keep working. From 28 January you pay ${ui.money(month())} a month.</p>`; $('next').hidden = true; $('back').hidden = true; $('step-t').focus(); };
+document.addEventListener('click', (e) => { if (!e.target.closest('#more')) return; if (n >= 20) return ui.toast('20 numbers at most. Call us for more.'); const i = n++; $('nums').insertAdjacentHTML('beforeend', field(i)); $('p' + i).focus(); keep(n !== told); });
+document.addEventListener('ui:state', () => { if (ui.state === 'cost-changed') { n = 4; numbers.push('03 5550 0177'); step(1, false); } else if (ui.state === 'last-step') { provider = 'Old Telco'; account = '77 104 552'; step(3, false); } else step(0, false); });
+</script>
+</body>
+</html>

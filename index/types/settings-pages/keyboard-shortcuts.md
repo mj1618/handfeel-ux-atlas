@@ -80,6 +80,7 @@ A note on top says that shortcuts need a keyboard, and that what you set counts 
 - terminal: A file with one line per action, and a command that lists clashes.
 - phone: Left out, or read only. Swipes on a row are what people set there instead.
 - gamepad: A picture of the controller. Choose a button, then the action.
+- Equivalent to [Keyboard shortcut editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/workspace-defaults/keyboard-shortcut-editor.md) in Defaults, layouts and shortcuts: A drawn keyboard shows which keys are free. Pick an action, then press its new key.
 
 ## Also consider
 

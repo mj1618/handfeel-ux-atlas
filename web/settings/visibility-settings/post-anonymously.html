@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Post anonymously</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--bg); }
+  .demo { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-6); } .demo :is(h1, h2, h3, p, ul, dl, dd) { margin: 0; } .demo ul { padding: 0; list-style: none; }
+  h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; } .lead { margin-top: 4px !important; color: var(--text-muted); line-height: 22px; text-wrap: pretty; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-10); align-items: start; } .two > * { min-width: 0; }
+  .cap { min-height: 32px; display: flex; align-items: center; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .demo .ui-choices--list { background: var(--surface); overflow: clip; } .mt { margin-top: var(--sp-5) !important; } .pane { padding: var(--sp-5); overflow-wrap: anywhere; }
+  @media (max-width: 760px) { .demo { padding: var(--sp-4) var(--sp-4) var(--sp-12); } h1 { font-size: 22px; line-height: 28px; } .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .pane { padding: var(--sp-4); } }
+
+  .as { margin-top: var(--sp-5); } .tx { margin-top: var(--sp-5); } .ui-textarea { min-height: 112px; } .tell { display: flex; flex-wrap: wrap; align-items: center; gap: 8px var(--sp-3); margin-top: var(--sp-3); } .tell[hidden] { display: none; } .tell p { flex: 1 1 200px; line-height: 20px; } .go { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); margin-top: var(--sp-4); }
+  .post { padding: var(--sp-5); } .post .fr { display: flex; align-items: center; gap: var(--sp-3); } .post .body { margin: var(--sp-4) 0; font-size: 16px; line-height: 26px; white-space: pre-wrap; overflow-wrap: anywhere; } .post .ft { display: flex; gap: var(--sp-5); padding-top: var(--sp-3); border-top: 1px solid var(--line); color: var(--text-muted); font-size: var(--fs-13); } .mine { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: var(--sp-3); padding: 8px 8px 8px 16px; border-radius: var(--r-lg); background: var(--surface-2); } .mine[hidden] { display: none; } .mine p { flex: 1 1 160px; }
+</style>
+</head>
+<body>
+<main class="demo">
+<div class="two">
+    <form id="f"><h1>Ask the group</h1>
+      <div class="ui-field tx"><label class="ui-label" for="t">Your question</label><textarea class="ui-textarea" id="t">A customer has not paid Rahman Interiors for three months. What worked for you?</textarea></div>
+      <div class="ui-alert ui-alert--warn tell" id="tell" hidden><p id="tell-t"></p><button class="ui-btn ui-btn--sm" type="button" id="cut">Take it out</button></div>
+      <fieldset class="ui-choices as"><legend>Post as</legend><div class="ui-choices--list ui-choices" id="as">
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="as" value="anon" checked><span class="ui-choice__text"><span>Anonymous member</span><span class="ui-small ui-muted">Moderators still see your name</span></span></label>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="as" value="first"><span class="ui-choice__text"><span>Nadia, Fitzroy</span><span class="ui-small ui-muted">First name and town</span></span></label>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="as" value="full"><span class="ui-choice__text"><span>Nadia Rahman</span><span class="ui-small ui-muted">With a link to your profile</span></span></label></div></fieldset>
+      <div class="go"><button class="ui-btn ui-btn--primary" id="go"></button></div></form>
+    <section><h2 class="cap" id="cap">What the group will see</h2><article class="ui-card post"><div class="fr"><span id="av"></span><span class="ui-two"><span id="nm"></span><small id="wh"></small></span></div><p class="body" id="body"></p><div class="ft"><span>Trades in Melbourne</span><span id="re">No replies yet</span></div></article>
+      <div class="mine" id="mine" hidden><p class="ui-small">Only you see this: it is your post.</p><button class="ui-btn ui-btn--sm" id="reveal">Show my name</button><button class="ui-btn ui-btn--sm ui-btn--danger-quiet" id="del">Delete</button></div></section>
+  </div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), t = $('t'); let as = 'anon', posted = false;
+const who = { anon: ['Anonymous member', `<span class="ui-avatar ui-avatar--lg ui-avatar--none">${ui.icon('user')}</span>`, 'Post anonymously'], first: ['Nadia, Fitzroy', '<span class="ui-avatar ui-avatar--lg">N</span>', 'Post as Nadia'], full: ['Nadia Rahman', '<span class="ui-avatar ui-avatar--lg ui-avatar--3">NR</span>', 'Post as Nadia Rahman'] };
+/* Words that would give the writer away, and what stands in for them. */
+const tells = [['Rahman Interiors', 'my business'], ['Nadia Rahman', 'me'], ['rahman-interiors.example', 'my site'], ['0491 572 549', 'my phone'], ['Nadia', 'me'], ['Rahman', 'me']];
+const found = () => as === 'full' ? null : tells.find(([w]) => t.value.toLowerCase().includes(w.toLowerCase()) && !(as === 'first' && w === 'Nadia'));
+const paint = () => {
+  $('nm').textContent = who[as][0]; $('av').innerHTML = who[as][1]; $('go').textContent = who[as][2]; $('wh').textContent = posted ? 'Just now' : 'Preview'; $('body').textContent = t.value.trim() || 'Your question';
+  const f = found(); $('tell').hidden = !f || posted; if (f) $('tell-t').textContent = `Your text says “${f[0]}”. People could tell it is you.`;
+  $('go').disabled = !t.value.trim() || posted; t.readOnly = posted; document.querySelectorAll('[name=as]').forEach((r) => { r.checked = r.value === as; r.disabled = posted; }); $('go').classList.toggle('ui-btn--done', posted); if (posted) $('go').textContent = 'Posted';
+  $('cap').textContent = posted ? 'What the group sees' : 'What the group will see'; $('mine').hidden = !posted; $('reveal').hidden = as === 'full';
+};
+t.addEventListener('input', paint); $('as').addEventListener('change', (e) => { as = e.target.value; paint(); });
+$('cut').addEventListener('click', () => { const f = found(); if (!f) return; ui.write(t, t.value.replace(new RegExp(f[0].replace(/\./g, '\\.'), 'gi'), f[1])); paint(); t.focus(); });
+$('f').addEventListener('submit', (e) => { e.preventDefault(); if (!t.value.trim()) return; posted = true; paint(); ui.say('Posted as ' + who[as][0]); (as === 'full' ? $('del') : $('reveal')).focus(); ui.settle($('mine')); });
+$('reveal').addEventListener('click', () => { const old = as; as = 'full'; paint(); $('del').focus(); ui.toast('Your name is on the post now', { action: 'Undo', onAction() { as = old; paint(); } }); });
+$('del').addEventListener('click', () => { posted = false; paint(); t.focus(); ui.toast('Post deleted. Your text is still here', { action: 'Undo', onAction() { posted = true; paint(); } }); });
+document.addEventListener('ui:state', () => { as = ui.state === 'with-your-name' ? 'full' : 'anon'; posted = ui.state === 'posted'; if (posted) t.value = 'A customer has not paid my business for three months. What worked for you?'; paint(); });
+paint();
+</script>
+</body>
+</html>

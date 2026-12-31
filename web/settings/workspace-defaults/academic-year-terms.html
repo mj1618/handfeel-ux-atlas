@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terms and holidays</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, h4, p, ul, ol, dl, dd, fieldset { margin: 0; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page { max-width: 1000px; margin-inline: auto; }
+.line { position: relative; padding-top: 24px; } .axis { position: absolute; inset: 0 0 auto; height: 20px; font-size: var(--fs-13); color: var(--text-muted); } .axis span { position: absolute; }
+.track { position: relative; height: 56px; border-radius: var(--r-md); background: var(--surface-2); } .term { position: absolute; top: 0; bottom: 0; background: var(--primary); color: var(--on-primary); border-radius: var(--r-md); display: grid; place-items: center; font-weight: var(--fw-medium); overflow: hidden; } .term.bad { background: var(--bad); color: var(--surface); }
+.hd { position: absolute; top: 0; bottom: 0; width: 24px; cursor: ew-resize; touch-action: none; border-radius: 6px; z-index: 2; display: grid; place-items: center; } .hd::after { content: ""; width: 3px; height: 20px; border-radius: 2px; background: var(--on-primary); } .hd.a { margin-left: 0; } .hd.b { margin-left: -24px; } .hd:focus-visible { outline: 2px solid var(--text); outline-offset: 1px; }
+.off { position: absolute; bottom: -8px; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: var(--text); }
+.rows { list-style: none; padding: 0; } .t { display: grid; grid-template-columns: 180px minmax(0, 300px) minmax(0, 1fr); gap: 4px var(--sp-4); align-items: center; padding: 8px 0; } .t .ui-error { grid-column: 2 / -1; } .brk { padding: 6px 0 6px 12px; border-left: 2px solid var(--line); color: var(--text-muted); font-size: var(--fs-13); }
+.days { list-style: none; padding: 0; } .days li { display: flex; align-items: center; gap: var(--sp-3); min-height: 44px; } .days li + li { border-top: 1px solid var(--line); } .days span:first-child { width: 120px; flex: none; } .days span + span { flex: 1; min-width: 0; }
+.add { display: grid; grid-template-columns: 180px minmax(0, 1fr) auto; gap: var(--sp-2); align-items: end; }
+@media (max-width: 640px) { .hd { display: none; } .axis span:nth-child(even) { display: none; } .t { grid-template-columns: minmax(0, 1fr) auto; } .t .ui-field { grid-column: 1 / -1; grid-row: 2; } .t .ui-error { grid-column: 1 / -1; } .add { grid-template-columns: minmax(0, 1fr); } .term { font-size: var(--fs-13); } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-stack ui-stack--lg">
+  <div class="ui-spread"><h1>School year 2027</h1><div class="ui-row"><label class="ui-label" for="kind">Divided into</label><span class="ui-select"><select id="kind"><option value="4">4 terms</option><option value="3">3 terms</option><option value="2">2 semesters</option></select></span></div></div>
+  <div class="line" id="line"><div class="axis" id="axis" aria-hidden="true"></div><div class="track" id="track"></div></div>
+  <section><h2 class="ui-sr">Dates</h2><ul class="rows" id="rows"></ul></section>
+  <section class="ui-stack ui-stack--sm"><h2 class="ui-heading">Days without school in term time</h2><ul class="days" id="days"></ul>
+    <form class="add" id="add" novalidate><div class="ui-field"><label class="ui-label" for="dd">Day</label><div class="ui-control" data-ui-date id="ddb"><input class="ui-input" id="dd" data-min="2027-01-01" data-max="2027-12-31" placeholder="Fri 11 June"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div><div class="ui-field"><label class="ui-label" for="dn">What for</label><input class="ui-input" id="dn" maxlength="50" placeholder="Teachers’ planning day"></div><button class="ui-btn ui-btn--lg">Add day</button></form></section>
+  <div class="ui-savebar" id="bar" hidden><p id="bp">Families still see the old dates</p><button type="button" class="ui-btn" id="disc">Discard</button><button type="button" class="ui-btn ui-btn--primary" id="save">Save dates</button></div>
+</main>
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], D = ui.date, S = ui.state, esc = ui.escape, copy = o => JSON.parse(JSON.stringify(o));
+const P = { 4: [['Term 1', '2027-01-28', '2027-03-25'], ['Term 2', '2027-04-12', '2027-06-25'], ['Term 3', '2027-07-12', '2027-09-17'], ['Term 4', '2027-10-04', '2027-12-17']], 3: [['Term 1', '2027-01-28', '2027-05-07'], ['Term 2', '2027-05-24', '2027-08-27'], ['Term 3', '2027-09-13', '2027-12-17']], 2: [['Semester 1', '2027-02-01', '2027-06-25'], ['Semester 2', '2027-07-19', '2027-12-10']] };
+const T = k => P[k].map(([n, a, b]) => ({ n, a, b }));
+let saved = { k: 4, t: T(4), d: S === 'no-days' ? [] : [['2027-03-08', 'Labour Day'], ['2027-06-14', 'King’s Birthday'], ['2027-11-02', 'Melbourne Cup Day']] }; if (S === 'semesters') saved = { ...saved, k: 2, t: T(2) }; let now = copy(saved); if (S === 'overlap') now.t[1].a = '2027-03-22';
+const Y0 = D.fromIso('2027-01-01'), day = s => Math.round((D.fromIso(s) - Y0) / 864e5), iso = n => D.iso(D.addDays(Y0, n)), pc = n => n / 365 * 100, MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], short = s => { const d = D.fromIso(s); return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getDay()] + ' ' + d.getDate() + ' ' + MON[d.getMonth()]; };
+$('#axis').innerHTML = MON.map((m, i) => `<span style="left:${pc(day(`2027-${String(i + 1).padStart(2, '0')}-01`))}%">${m}</span>`).join('');
+const clash = i => i && now.t[i].a <= now.t[i - 1].b, turned = i => now.t[i].b < now.t[i].a, weeks = t => Math.max(1, Math.ceil((day(t.b) - day(t.a) + 1 + (D.fromIso(t.a).getDay() + 6) % 7) / 7)), wd = n => { const w = Math.round(n / 7); return n < 7 ? n + (n === 1 ? ' day' : ' days') : w + (w === 1 ? ' week' : ' weeks'); };
+function line() { $('#track').innerHTML = now.t.map((t, i) => `<div class="term${clash(i) ? ' bad' : ''}" style="left:${pc(day(t.a))}%;width:${pc(day(t.b) - day(t.a) + 1)}%">${esc(t.n)}</div>`).join('') + now.t.map((t, i) => ['a', 'b'].map(k => `<span class="hd ${k}" role="slider" tabindex="0" data-i="${i}" data-k="${k}" aria-label="${esc(t.n)} ${k === 'a' ? 'starts' : 'ends'}" aria-valuemin="0" aria-valuemax="364" aria-valuenow="${day(t[k])}" aria-valuetext="${short(t[k])}" style="left:${pc(day(t[k]) + (k === 'b' ? 1 : 0))}%"></span>`).join('')).join('') + now.d.map(([d]) => `<i class="off" style="left:${pc(day(d))}%"></i>`).join(''); }
+function rows() { $('#rows').innerHTML = now.t.map((t, i) => `<li class="t" data-i="${i}"><b>${esc(t.n)}</b><div class="ui-field"><div class="ui-control" data-ui-date="range"><input class="ui-input" id="r${i}" aria-label="${esc(t.n)}, first and last day" data-value="${t.a}/${t.b}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div><span class="ui-num wk"></span><p class="ui-error" id="e${i}" hidden></p></li>${i < now.t.length - 1 ? `<li class="brk" data-b="${i}"></li>` : ''}`).join(''); notes(); }
+function notes() { now.t.forEach((t, i) => { const r = $(`.t[data-i="${i}"]`), e = $('#e' + i), inp = $('#r' + i), bad = clash(i); r.querySelector('.wk').textContent = weeks(t) + ' weeks'; e.hidden = !bad; if (bad) { e.innerHTML = `${ui.icon('alert', 'sm')}<span>Starts before ${esc(now.t[i - 1].n)} ends, on ${short(now.t[i - 1].b)}</span>`; inp.setAttribute('aria-invalid', 'true'); inp.setAttribute('aria-describedby', 'e' + i); } else if (inp.getAttribute('aria-describedby') === 'e' + i) { inp.removeAttribute('aria-invalid'); inp.removeAttribute('aria-describedby'); }
+    const b = $(`[data-b="${i}"]`); if (b) { const g = day(now.t[i + 1].a) - day(t.b) - 1; b.textContent = g > 0 ? 'Holidays: ' + wd(g) : 'No holidays'; } });
+  $('#days').innerHTML = now.d.length ? [...now.d].sort().map(([d, n]) => `<li><span class="ui-num">${short(d)}</span><span>${esc(n)}${now.t.some(t => d >= t.a && d <= t.b) ? '' : ' <span class="ui-muted">(in the holidays anyway)</span>'}</span><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-del="${d}" aria-label="Remove ${esc(n)}"><i data-ui-icon="x sm"></i></button></li>`).join('') : '<li class="ui-muted">None yet. Add public holidays and planning days.</li>';
+  $('#kind').value = now.k; $('#bar').hidden = JSON.stringify(now) === JSON.stringify(saved); }
+const draw = () => { line(); rows(); };
+$('#rows').addEventListener('ui:change', e => { const i = e.target.closest('.t')?.dataset.i; if (i === undefined || e.detail.bad || !e.detail.value?.includes('/')) return; const [a, b] = e.detail.value.split('/'); if (!a || !b) return; now.t[i].a = a; now.t[i].b = b; line(); notes(); });
+$('#kind').onchange = e => { const was = copy(now), u = was.t.length; now.k = +e.target.value; now.t = T(now.k); draw(); ui.toast('Now ' + e.target.selectedOptions[0].textContent + ', with usual dates', { action: 'Undo', onAction() { now = was; draw(); } }); };
+function setH(i, k, n, f) { const t = now.t[i]; n = Math.max(0, Math.min(364, n)); if (k === 'a') n = Math.min(n, day(t.b) - 6); else n = Math.max(n, day(t.a) + 6); t[k] = iso(n); line(); $('#r' + i).closest('[data-ui-date]').uiSet(t.a + '/' + t.b); notes(); if (f) $(`.hd[data-i="${i}"][data-k="${k}"]`).focus(); }
+$('#track').addEventListener('keydown', e => { const h = e.target.closest('.hd'); if (!h) return; const s = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1, PageUp: 7, PageDown: -7 }[e.key]; if (!s) return; e.preventDefault(); const { i, k } = h.dataset; setH(+i, k, day(now.t[i][k]) + s, true); });
+let g = null; $('#track').addEventListener('pointerdown', e => { const h = e.target.closest('.hd'); if (!h) return; e.preventDefault(); const { i, k } = h.dataset; h.focus(); g = { i: +i, k, x: e.clientX, d: day(now.t[i][k]) }; });
+addEventListener('pointermove', e => { if (g) setH(g.i, g.k, g.d + Math.round((e.clientX - g.x) / $('#track').clientWidth * 365), true); }); addEventListener('pointerup', () => g = null); addEventListener('pointercancel', () => g = null);
+$('#days').addEventListener('click', e => { const d = e.target.closest('[data-del]')?.dataset.del; if (!d) return; const was = copy(now), n = now.d.find(x => x[0] === d)[1]; now.d = now.d.filter(x => x[0] !== d); line(); notes(); ($('[data-del]') || $('#dd')).focus(); ui.toast(n + ' is removed', { action: 'Undo', onAction() { now = was; draw(); } }); });
+$('#add').addEventListener('submit', e => { e.preventDefault(); const b = $('#ddb'), v = b.uiValue; if (!v) { $('#dd').focus(); return; } now.d = now.d.filter(x => x[0] !== v).concat([[v, $('#dn').value.trim() || 'No school']]); line(); notes(); b.uiSet(''); $('#dn').value = ''; $('#dd').focus(); ui.say('Added'); });
+$('#save').onclick = () => { const i = now.t.findIndex((_, i) => clash(i)); if (i > 0) { $('#r' + i).focus(); return; } saved = copy(now); notes(); $('#kind').focus(); ui.toast('Dates saved. Timetables and the family calendar use them now.'); }; $('#disc').onclick = () => { now = copy(saved); draw(); $('#kind').focus(); };
+draw();
+</script>
+</body>
+</html>

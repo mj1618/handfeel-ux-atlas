@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muted words and number ranges</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--bg); }
+  .demo { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-6); } .demo :is(h1, h2, h3, p, ul, dl, dd) { margin: 0; } .demo ul { padding: 0; list-style: none; }
+  h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; } .lead { margin-top: 4px !important; color: var(--text-muted); line-height: 22px; text-wrap: pretty; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-10); align-items: start; } .two > * { min-width: 0; }
+  .cap { min-height: 32px; display: flex; align-items: center; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .demo .ui-choices--list { background: var(--surface); overflow: clip; } .mt { margin-top: var(--sp-5) !important; } .pane { padding: var(--sp-5); overflow-wrap: anywhere; }
+  @media (max-width: 760px) { .demo { padding: var(--sp-4) var(--sp-4) var(--sp-12); } h1 { font-size: 22px; line-height: 28px; } .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .pane { padding: var(--sp-4); } }
+
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) 140px; gap: var(--sp-3); margin: var(--sp-4) 0 var(--sp-3); } .opts { display: grid; gap: 4px; } .opts [hidden] { display: none; } .go { margin-top: var(--sp-4); } .ui-segment { margin-top: var(--sp-5); }
+  .rules { margin-top: var(--sp-8) !important; } .h { margin-bottom: var(--sp-2) !important; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .ui-list__row .ui-two span, .ui-list__row .ui-two small { white-space: normal; overflow-wrap: anywhere; }
+  .big { display: block; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; margin-bottom: var(--sp-3) !important; } .hit li { padding: 10px var(--sp-4); border-bottom: 1px solid var(--line); line-height: 20px; overflow-wrap: anywhere; } .hit li:last-child { border: 0; } .hit small { display: block; color: var(--text-muted); font-size: var(--fs-13); } .hit .safe small { color: var(--good); } .none { padding: var(--sp-8) var(--sp-4); text-align: center; color: var(--text-muted); } .warn { margin-bottom: var(--sp-3); }
+  @media (max-width: 760px) { .two { display: flex; flex-direction: column; align-items: stretch; } .two > section:first-child { display: contents; } .two > section:first-child > * { order: 0; margin-bottom: calc(var(--sp-3) * -1); } .two > section:last-child { order: 1; } .two > section:first-child > .rules { order: 2; margin-top: 0 !important; } .row { grid-template-columns: minmax(0, 1fr); margin-top: 0; } .ui-segment { display: flex; margin-top: 0; } .ui-segment button { flex: 1; padding: 0 4px; } }
+</style>
+</head>
+<body>
+<main class="demo">
+<div class="two">
+    <section><h1>Hide messages and calls with</h1>
+      <span class="ui-segment" role="group" aria-label="What to look for" id="kind"><button aria-pressed="true" data-value="word">A word</button><button aria-pressed="false" data-value="num">A number range</button><button aria-pressed="false" data-value="dom">An address ending</button></span>
+      <form id="f"><div class="row"><div class="ui-field"><label class="ui-label" for="q" id="ql">Word or phrase</label><input class="ui-input" id="q" value="win" autocomplete="off" spellcheck="false"></div><div class="ui-field"><label class="ui-label" for="t">For</label><span class="ui-select"><select id="t"><option>Always</option><option>1 week</option><option>30 days</option></select></span></div></div>
+      <div class="opts"><label class="ui-choice" id="wl"><input class="ui-check" type="checkbox" id="whole" checked><span>Whole words only</span></label><label class="ui-choice"><input class="ui-check" type="checkbox" id="safe" checked><span>Never hide my contacts</span></label></div>
+      <button class="ui-btn ui-btn--primary go" id="add"></button></form>
+      <section class="rules"><h2 class="h">Hidden now</h2><div class="ui-card"><ul class="ui-list" id="rules"></ul></div></section></section>
+    <section><p class="big" id="sum" role="status"></p><div class="ui-alert ui-alert--warn warn" id="wide" hidden><div class="ui-alert__body"><p>That is a lot. Try a longer word.</p></div></div><div class="ui-card"><ul class="hit" id="hit"></ul></div></section>
+  </div>
+</main>
+<script>
+const mail = [['Harvest Prizes', 'You win a $500 gift card', 'claims@harvest-prizes.example'], ['Priya Raghunathan', 'Did we win the Rae Street job?', 'priya@pellrowe.example', 1], ['Okafor and Daughters', 'Window sill, new size', 'office@okafor.example'], ['0491 570 156', 'Missed call, 9 seconds', ''], ['Crest Solar Deals', 'Last chance: 40% off panels', 'offers@crest-solar.example'], ['Harvest Prizes', 'Win again this week', 'claims@harvest-prizes.example'], ['Margaux Oyelaran', 'Winter opening hours?', 'margaux@oyelaran.example', 1], ['0491 570 159', 'Missed call, 6 seconds', ''], ['Bellbird Primary School', 'Order for 24 lockers', 'office@bellbird.example'], ['0491 571 804', 'Voicemail: about the quote', ''], ['Trade Lotto', 'Your chance to win a van', 'draw@trade-lotto.example'], ['Tomasz Wierzbicki', 'Drawing for the shower wall', 'tomasz@brunswick-plumbing.example', 1], ['Crest Solar Deals', 'Nadia, did you see this?', 'offers@crest-solar.example'], ['Malik Osei', 'Invoice INV-2046', 'malik@osei.example']];
+const $ = (id) => document.getElementById(id), q = $('q'); let kind = 'word', rules = [];
+const start = () => [['“crypto”', 'Always. 12 hidden this month'], ['1900 *** ***', 'Until 14 January. 5 calls hidden'], ['...@premier-listings.example', 'Always. 3 hidden this month']];
+const label = { word: 'Word or phrase', num: 'First digits of the number', dom: 'Everything after the @' }, given = { word: 'win', num: '0491 570', dom: 'crest-solar.example' }, digits = (t) => t.replace(/\D/g, '');
+const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const hits = () => { const v = q.value.trim().toLowerCase(); if (!v) return []; if (kind === 'word') { const r = new RegExp($('whole').checked ? `(?<![\\p{L}\\p{N}])${esc(v)}(?![\\p{L}\\p{N}])` : esc(v), 'iu'); return mail.filter((m) => r.test(m[1])); } if (kind === 'num') return digits(v).length < 3 ? [] : mail.filter((m) => !m[2] && digits(m[0]).startsWith(digits(v))); return mail.filter((m) => m[2].endsWith('@' + v.replace(/^@/, ''))); };
+/* Marks the words with the same rule that finds them. */
+const show = (t) => { if (kind !== 'word') return ui.escape(t); const v = q.value.trim(), r = new RegExp($('whole').checked ? `(?<![\\p{L}\\p{N}])${esc(v)}(?![\\p{L}\\p{N}])` : esc(v), 'giu'); let o = '', n = 0; for (const m of t.matchAll(r)) { o += ui.escape(t.slice(n, m.index)) + '<mark>' + ui.escape(m[0]) + '</mark>'; n = m.index + m[0].length; } return o + ui.escape(t.slice(n)); };
+const paint = () => {
+  const all = hits(), gone = all.filter((m) => !(m[3] && $('safe').checked)), v = q.value.trim();
+  $('sum').textContent = !v ? 'Type something to see what it hides' : `Would hide ${gone.length} of your last ${mail.length}`;
+  $('hit').innerHTML = all.length ? all.map((m) => { const safe = m[3] && $('safe').checked; return `<li class="${safe ? 'safe' : ''}">${show(m[1])}<small>${ui.escape(m[0])}${safe ? ', a contact: stays' : ''}</small></li>`; }).join('') : `<li class="none">${v ? 'Nothing you got lately has it. New messages will be checked.' : 'Matching messages show up here.'}</li>`;
+  $('wide').hidden = gone.length < 5; $('add').disabled = !v || (kind === 'num' && digits(v).length < 3); $('add').textContent = kind === 'num' ? 'Hide these numbers' : kind === 'dom' ? 'Hide this ending' : v ? `Hide “${v.length > 24 ? v.slice(0, 22) + '...' : v}”` : 'Hide this word';
+};
+const list = () => { $('rules').innerHTML = rules.length ? rules.map((r, i) => `<li><div class="ui-list__row"><span class="ui-two"><span>${ui.escape(r[0])}</span><small>${r[1]}</small></span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-i="${i}" aria-label="Remove ${ui.escape(r[0])}">${ui.icon('x')}</button></div></li>`).join('') : '<li class="none">Nothing is hidden.</li>'; };
+const to = (k, v) => { kind = k; [...$('kind').children].forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === k)); $('ql').textContent = label[k]; q.value = v; q.inputMode = k === 'num' ? 'tel' : 'text'; $('wl').hidden = k !== 'word'; paint(); };
+$('kind').addEventListener('ui:change', (e) => to(e.detail.value, given[e.detail.value]));
+q.addEventListener('input', paint); ['whole', 'safe'].forEach((i) => $(i).addEventListener('change', paint));
+$('f').addEventListener('submit', (e) => { e.preventDefault(); const v = q.value.trim(); if ($('add').disabled) return; const d = digits(v), n = kind === 'word' ? `“${v}”` : kind === 'num' ? `${(d + '**********').slice(0, 10).replace(/(.{4})(.{3})(.{3})/, '$1 $2 $3')}` : '...@' + v.replace(/^@/, ''), days = { '1 week': 'Until 4 January', '30 days': 'Until 27 January' }[$('t').value] || 'Always'; const had = rules.find((r) => r[0] === n); if (had) { ui.toast(n + ' is hidden already'); return; } rules.unshift([n, days + '. New']); list(); ui.write(q, ''); paint(); q.focus(); ui.toast('Hidden messages go to their own folder', { action: 'Undo', onAction() { rules = rules.filter((r) => r[0] !== n); list(); } }); });
+$('rules').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.i, r = rules[i]; rules.splice(i, 1); list(); ($('rules').querySelectorAll('button')[Math.min(i, rules.length - 1)] || q).focus(); ui.toast(r[0] + ' is no longer hidden', { action: 'Undo', onAction() { rules.splice(i, 0, r); list(); } }); });
+document.addEventListener('ui:state', () => { rules = start(); list(); $('whole').checked = ui.state !== 'too-wide'; $('safe').checked = ui.state !== 'too-wide'; ui.state === 'number-range' ? to('num', given.num) : to('word', 'win'); });
+rules = start(); list(); paint();
+</script>
+</body>
+</html>

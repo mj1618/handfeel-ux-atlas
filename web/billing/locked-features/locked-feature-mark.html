@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Locked feature mark</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, h4, p, ul, ol, dl, dd, fieldset { margin: 0; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page { max-width: 960px; margin-inline: auto; }
+.six { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-8); } .six section { display: grid; gap: var(--sp-3); align-content: start; min-width: 0; } .six h2 { font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); }
+.box { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 6px; display: grid; } .box button { min-height: 40px; display: flex; align-items: center; gap: 10px; padding: 6px 10px; border: 0; background: none; color: inherit; font: inherit; text-align: left; border-radius: var(--r-md); cursor: pointer; } .box button:hover { background: var(--wash-1); } .box button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .box button > span:first-of-type { flex: 1; min-width: 0; }
+.mk { display: inline-flex; align-items: center; gap: 4px; } .ui-badge .ui-icon { width: 12px; height: 12px; }
+.ib { position: relative; } .ib .lk { position: absolute; right: -5px; bottom: -5px; width: 18px; height: 18px; border-radius: 50%; background: var(--surface); border: 1px solid var(--line-press); display: grid; place-items: center; } .ib .lk svg { width: 11px; height: 11px; }
+.ui-choice { justify-content: start; } .ui-choice .ui-badge { margin-left: 4px; }
+.offer { width: 320px; max-width: 100%; display: grid; gap: var(--sp-3); } .offer h3 { font-size: var(--fs-16); }
+@media (max-width: 860px) { .six { grid-template-columns: repeat(2, minmax(0, 1fr)); } } @media (max-width: 640px) { .six { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .offer { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-stack ui-stack--lg">
+  <div class="ui-spread"><h1>INV-2046</h1><p class="ui-muted" id="plan"></p></div>
+  <div class="six" id="six"></div>
+</main>
+<div class="ui-popover ui-popover--sheet" id="pop" popover aria-labelledby="pt"><div class="offer"><h3 id="pt"></h3><p id="pd"></p><div id="pa" class="ui-stack ui-stack--sm"></div></div></div>
+<script>
+const $ = s => document.querySelector(s), S = ui.state, $$ = s => [...document.querySelectorAll(s)];
+const F = { xls: ['Export to Excel', 'All lines with cost and profit, ready to sort.', 'INV-2046.xlsx is in your downloads'], rep: ['Repeat every month', 'A new invoice is made and sent on the day you choose.', 'INV-2046 repeats on the 28th of each month'], own: ['Your own design', 'Your logo, colours and paper, on every invoice.', 'Your own design is chosen'], rem: ['Payment reminders', 'A friendly email 3 days after the due date, until it is paid.', 'Reminders are on'], fc: ['Forecast', 'What is likely to come in, for the next 90 days.', 'The forecast is open'], tr: ['See when it is opened', 'A note when Bellbird Primary School opens this invoice.', 'You get a note when it is opened'] };
+let trial = S === 'trial', asked = S === 'asked', own = S !== 'member' && S !== 'asked', cur = null, by = null;
+const plus = () => trial ? '' : `<span class="ui-badge">${ui.icon('lock', 'sm')}Plus</span>`, sr = () => trial ? '' : '<span class="ui-sr">, on the Plus plan</span>';
+function draw() { $('#plan').textContent = trial ? 'Plus trial, 14 days left' : 'Basic plan';
+  $('#six').innerHTML = `<section><h2>On a button</h2><div><button type="button" class="ui-btn ui-btn--lg" data-f="xls">${ui.icon(trial ? 'download' : 'lock')}Export to Excel${sr()}</button></div></section>
+  <section><h2>In a menu</h2><div class="box"><button type="button" data-ok="Copied to INV-2047"><span>Copy invoice</span></button><button type="button" data-ok="Sent to the printer"><span>Print</span></button><button type="button" data-f="rep"><span>Repeat every month</span>${plus()}</button></div></section>
+  <section><h2>On a switch</h2><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" data-f="rem"><span class="ui-choice__text"><span>Payment reminders ${plus()}</span><span class="ui-small ui-muted">3 days after the due date</span></span></label></section>
+  <section><h2>In a set of choices</h2><fieldset class="ui-choices"><legend>Invoice design</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="d" checked><span>Plain</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="d"><span>Classic</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="d" data-f="own"><span>Your own design ${plus()}</span></label></fieldset></section>
+  <section><h2>On a tab</h2><nav class="ui-tabs" aria-label="Invoice"><button type="button" class="ui-tab" aria-current="page" data-tab>Lines</button><button type="button" class="ui-tab" data-tab>History</button><button type="button" class="ui-tab" data-f="fc"><span class="mk">Forecast${trial ? '' : ui.icon('lock', 'sm')}${sr()}</span></button></nav></section>
+  <section><h2>On an icon</h2><div class="ui-row"><button type="button" class="ui-btn ui-btn--icon ui-btn--lg" data-ui-tip="Print" data-ok="Sent to the printer">${ui.icon('printer')}</button><button type="button" class="ui-btn ui-btn--icon ui-btn--lg ib" data-f="tr" data-ui-tip="${trial ? 'See when it is opened' : 'See when it is opened, on Plus'}">${ui.icon('eye')}${trial ? '' : `<span class="lk">${ui.icon('lock', 'sm')}</span>`}</button></div></section>`; }
+function offer() { const f = F[cur]; $('#pt').textContent = f[0]; $('#pd').textContent = f[1];
+  $('#pa').innerHTML = own ? `<p class="ui-small ui-muted">On Plus, $59 a month. You pay $29 now.</p><button type="button" class="ui-btn ui-btn--primary ui-btn--block" id="go">Try Plus free for 14 days</button><p class="ui-small ui-muted">No card. After 14 days you are back on Basic.</p>` : asked ? `<p>${ui.icon('check', 'sm')} Imogen was asked today.</p><button type="button" class="ui-btn ui-btn--block" id="back">Take it back</button>` : `<p class="ui-small ui-muted">On the Plus plan. Imogen Kerr decides about the plan.</p><button type="button" class="ui-btn ui-btn--primary ui-btn--block" id="go">Ask Imogen</button>`; }
+function use(k) { if (k === 'rem') { $('[data-f=rem]').checked = true; } if (k === 'own') $('[data-f=own]').checked = true; if (k === 'fc') tab($('[data-f=fc]')); ui.toast(F[k][2]); }
+const tab = t => $$('.ui-tabs .ui-tab').forEach(x => x === t ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current'));
+function show(b) { cur = b.dataset.f; by = b; offer(); ui.show($('#pop'), b.matches('input') ? b.closest('label') : b, {}); queueMicrotask(() => ($('#go') || $('#back'))?.focus()); }
+$('#six').addEventListener('click', e => { const b = e.target.closest('[data-f], [data-ok], [data-tab]'); if (!b) return; if (b.dataset.ok) return ui.toast(b.dataset.ok); if ('tab' in b.dataset) return tab(b);
+  if (trial) { if (!b.matches('input')) use(b.dataset.f); return; } if (b.matches('input')) e.preventDefault(); show(b); });
+$('#pa').addEventListener('click', e => { const t = e.target.closest('button'); if (!t) return; if (t.id === 'back') { asked = false; offer(); $('#go').focus(); return; }
+  if (own) { trial = true; const k = cur; ui.hide($('#pop')); draw(); $(`[data-f=${k}]`).focus(); use(k); } else { asked = true; offer(); $('#back').focus(); ui.say('Imogen was asked'); } });
+$('#pop').addEventListener('toggle', e => { if (e.newState === 'closed' && by?.isConnected && (document.activeElement === document.body)) by.focus(); });
+draw(); if (S === 'offer-open' || S === 'member' || S === 'asked') addEventListener('load', () => setTimeout(() => show($('[data-f=xls]')), 60));
+</script>
+</body>
+</html>

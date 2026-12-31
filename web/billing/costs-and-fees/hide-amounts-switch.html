@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hide amounts switch</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.wrap { max-width: 640px; margin: 0 auto; padding: var(--sp-10) var(--sp-6) var(--sp-12); }
+h1 { font-size: 28px; line-height: 1.2; margin: 0; text-wrap: balance; } h1:focus { outline: none; } p { margin: 0; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-6) var(--sp-4) var(--sp-10); } h1 { font-size: 24px; } }
+.head { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-4); margin-bottom: var(--sp-6); }
+.due { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--sp-4); padding-bottom: var(--sp-6); } .due p { color: var(--text-muted); } .due .big { font-size: 44px; line-height: 56px; height: 56px; font-weight: var(--fw-strong); }
+.amt { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; } button.amt { cursor: pointer; border-radius: var(--r-sm); letter-spacing: .12em; padding: 0 6px; margin-right: -6px; min-height: 28px; } .big button.amt { margin: 0 0 0 -6px; } button.amt:hover { background: var(--wash-2); }
+.ui-list__end { min-width: 110px; justify-content: flex-end; } .hint { margin-top: var(--sp-4); min-height: 20px; }
+@media (max-width: 640px) { .due .big { font-size: 36px; } .due .ui-btn { width: 100%; } button.amt { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><h1>Billing</h1><button class="ui-btn ui-btn--lg" id="eye" data-ui-key="shift+h"></button></header>
+  <section class="due"><div><p>To pay by 5 January</p><div class="big ui-num" data-amt="0"></div></div><button class="ui-btn ui-btn--primary ui-btn--lg" data-ui-dialog="pay">Pay</button></section>
+  <ul class="ui-list ui-list--flush" id="list"></ul>
+  <p class="ui-small ui-muted hint" id="hint"></p>
+</main>
+<dialog class="ui-dialog ui-dialog--sm" id="pay" aria-labelledby="pay-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="pay-t">Pay December bill?</h2></div><div class="ui-dialog__body"><p style="font-size:32px;line-height:1.2;font-weight:var(--fw-strong)" class="ui-num">$1,486.40</p><p class="ui-muted">Card ending 4471</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Cancel</button><button class="ui-btn ui-btn--primary" data-ui-close="yes">Pay now</button></div></dialog>
+<script>
+const $ = (id) => document.getElementById(id), KEY = 'hf-costs-hide-amounts';
+const A = [['December bill', 'Due 5 January', 1486.4], ['November', 'Paid 4 December', 1391.75], ['October', 'Paid 5 November', 1402.1], ['September', 'Paid 4 October', 988], ['All of 2026', '12 bills', 16204.55]];
+let hidden = true, open = -1, timer, secs = 5000;
+const store = (v) => { try { localStorage.setItem(KEY, v); } catch { /* private window: lasts for this visit */ } };
+$('list').innerHTML = A.slice(1).map(([t, d], i) => `<li><div class="ui-list__row"><span class="ui-two ui-list__main"><span>${t}</span><small>${d}</small></span><span class="ui-list__end ui-num" data-amt="${i + 1}"></span></div></li>`).join('');
+/* the same six dots for every amount, so the length gives nothing away */
+function draw() {
+  document.querySelectorAll('[data-amt]').forEach((el) => { const i = +el.dataset.amt; el.innerHTML = hidden && open !== i ? `<button class="amt" aria-label="Show amount: ${A[i][0]}">••••••</button>` : `<span class="amt" ${hidden ? 'tabindex="-1"' : ''}>${ui.money(A[i][2])}</span>`; });
+  $('eye').innerHTML = `${ui.icon(hidden ? 'eye' : 'eye-off')}${hidden ? 'Show amounts' : 'Hide amounts'}`;
+  $('hint').textContent = hidden ? 'Press one amount to see it for 5 seconds.' : '';
+}
+function set(v) { hidden = v; open = -1; clearTimeout(timer); store(v ? '1' : '0'); draw(); ui.say(v ? 'Amounts hidden' : 'Amounts shown'); }
+$('eye').onclick = () => set(!hidden);
+function peek(i) {
+  open = i; clearTimeout(timer); draw(); const el = document.querySelector(`[data-amt="${i}"]`); el.firstChild.focus?.({ preventScroll: true });
+  timer = setTimeout(() => { const had = el.contains(document.activeElement); open = -1; draw(); if (had) el.firstChild.focus({ preventScroll: true }); }, secs);
+}
+document.addEventListener('click', (e) => { const b = e.target.closest('button.amt'); if (b) peek(+b.parentElement.dataset.amt); });
+$('pay').addEventListener('close', () => { if ($('pay').returnValue !== 'yes') return; $('pay').returnValue = ''; A[0][1] = ''; const d = document.querySelector('.due'); d.querySelector('p').textContent = 'Paid today'; d.querySelector('.ui-btn')?.remove(); $('eye').focus(); });
+document.addEventListener('ui:state', () => {
+  let kept = null; try { kept = localStorage.getItem(KEY); } catch { /* nothing kept */ }
+  hidden = ui.state === 'shown' ? false : ui.state === 'default' ? kept !== '0' : true; open = -1; draw();
+  if (ui.state === 'one-shown') { open = 1; draw(); clearTimeout(timer); timer = setTimeout(() => { open = -1; draw(); }, 60000); }
+});
+</script>
+</body>
+</html>

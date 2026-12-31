@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suggested stock transfers</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--bg); } .ui-page { max-width: 1080px; margin-inline: auto; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 20px; } .panel h2, .panel h3 { margin: 0 0 12px; font-size: var(--fs-16); line-height: var(--lh-16); } .panel p { margin: 0; } .panel[hidden] { display: none; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start; } .two[hidden] { display: none; } .two > * { min-width: 0; } .stack { display: grid; gap: 16px; min-width: 0; }
+.sum { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; } .big { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.pagehead { display: grid; gap: 4px; } .pagehead h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); overflow-wrap: anywhere; } .pagehead p { margin: 0; color: var(--text-muted); }
+[tabindex="-1"]:focus { outline: none; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .panel { padding: 16px; } .ui-page { padding-bottom: 40px; } }
+.rt h2 { display: flex; align-items: center; gap: 8px; margin: 0; flex-wrap: wrap; } .rt h2 .ui-icon { color: var(--text-muted); } .hd { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+.sg { display: grid; grid-template-columns: 24px minmax(0, 1fr) 130px 150px; gap: 14px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); } .sg b { font-weight: var(--fw-medium); } .sg small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .sg .days { font-variant-numeric: tabular-nums; text-align: right; } .sg .days b { font-weight: var(--fw-strong); } .sg.is-off b, .sg.is-off .days { color: var(--text-muted); } .soon { color: var(--bad); font-weight: var(--fw-strong); }
+@media (max-width: 640px) { .sg { grid-template-columns: 24px minmax(0, 1fr); gap: 8px 12px; } .sg > :nth-child(n+3) { grid-column: 2; text-align: left; } .hd .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="ui-page"><header class="pagehead"><h1 id="h1" tabindex="-1">Suggested transfers</h1><p id="lead"></p></header><div class="stack" id="out"></div></main>
+<!-- handfeel:component:end -->
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const L = { lamp: { n: 'Desk lamp, brass', kg: 1.4 }, wool: { n: 'Wool throw, charcoal', kg: 0.9 }, cush: { n: 'Linen cushion cover, 50 × 50 cm', kg: 0.2 }, dish: { n: 'Dinner set, 16 pieces', kg: 8.6 } };
+const kg = (n) => (Math.round(n * 10) / 10).toFixed(1) + ' kg', many = (n, one, more) => n + ' ' + (n === 1 ? one : more || one + 's');
+const day = (d) => ui.date.DAYS[d.getDay()].slice(0, 3) + ' ' + d.getDate() + ' ' + ui.date.MONTHS[d.getMonth()].slice(0, 3);
+const T = ui.date.today(), $id = (x) => document.getElementById(x), out = $id('out');
+let routes = [];
+const D0 = () => [{ id: 0, from: 'Warehouse', to: 'Collins Street shop', l: [{ k: 'wool', q: 6, here: 1, day: 0.7, there: 19 }, { k: 'lamp', q: 5, here: 2, day: 0.5, there: 24 }, { k: 'cush', q: 8, here: 6, day: 1.1, there: 30 }] }, { id: 1, from: 'Northcote shop', to: 'Collins Street shop', l: [{ k: 'dish', q: 2, here: 1, day: 0.2, there: 5 }] }].map((r) => ({ ...r, l: r.l.map((x) => ({ ...x, on: true })) }));
+const lasts = (n, day) => Math.floor(n / day), days = (n) => many(n, 'day');
+function draw() {
+  $id('lead').textContent = routes.some((r) => !r.done) ? 'What sells fast in one place and lies still in another.' : '';
+  if (!routes.length) { const none = ui.state === 'nothing-to-spare'; out.innerHTML = '<div class="panel ui-empty">' + (none ? '' : ui.art('done')) + '<h3>' + (none ? '3 products run out soon, and no place can spare any' : 'Every place has enough for two weeks') + '</h3><p>' + (none ? 'Moving stock would only empty another shop. Order from the supplier instead.' : 'We look again tonight, after the shops close.') + '</p>' + (none ? '<div class="ui-empty__actions"><button type="button" class="ui-btn ui-btn--primary" data-order>Order from supplier</button></div>' : '') + '</div>'; return; }
+  out.innerHTML = routes.map((r) => r.done ? '<section class="panel rt"><div class="hd" style="margin:0"><h2 tabindex="-1">' + r.from + ui.icon('arrow-right', 'sm') + r.to + '</h2><span class="ui-status ui-status--part">Transfer T-' + (118 + r.id) + ' created</span></div><p class="ui-muted" style="margin-top:6px">' + many(r.l.filter((x) => x.on).reduce((a, x) => a + x.q, 0), 'item') + '. ' + r.from + ' has the packing list.</p></section>'
+    : '<section class="panel rt" data-r="' + r.id + '"><div class="hd"><h2>' + r.from + ui.icon('arrow-right', 'sm') + r.to + '</h2><button type="button" class="ui-btn' + (r === routes.find((x) => !x.done) ? ' ui-btn--primary' : '') + '" data-go></button></div>' + r.l.map((x, i) => '<div class="sg" data-i="' + i + '"><input class="ui-check" type="checkbox" aria-label="Move ' + L[x.k].n + '"' + (x.on ? ' checked' : '') + '><span><b>' + L[x.k].n + '</b><small data-why></small></span><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer">' + ui.icon('minus', 'sm') + '</button><input class="ui-input" type="number" min="1" max="' + x.there + '" value="' + x.q + '" aria-label="' + L[x.k].n + ', how many"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more">' + ui.icon('plus', 'sm') + '</button></div><span class="days"></span></div>').join('') + '</section>').join('');
+  routes.forEach((r) => !r.done && sums(r));
+}
+function sums(r) { const s = $('[data-r="' + r.id + '"]'); r.l.forEach((x, i) => { const el = $('[data-i="' + i + '"]', s), d = lasts(x.here, x.day); el.classList.toggle('is-off', !x.on); $('[data-why]', el).innerHTML = x.here + ' left, gone ' + (d < 1 ? '<span class="soon">tomorrow</span>' : 'in ' + (d < 4 ? '<span class="soon">' + days(d) + '</span>' : days(d))) + '. ' + r.from.split(' ')[0] + ' keeps ' + (x.there - (x.on ? x.q : 0)) + '.'; $('.days', el).innerHTML = x.on ? 'then lasts <b>' + days(lasts(x.here + x.q, x.day)) + '</b>' : 'not moved'; }); const n = r.l.filter((x) => x.on).reduce((a, x) => a + x.q, 0), b = $('[data-go]', s); b.textContent = n ? 'Move ' + many(n, 'item') : 'Move'; b.disabled = !n; }
+const at = (e) => { const s = e.target.closest('[data-r]'), r = s && routes.find((x) => x.id === +s.dataset.r), i = e.target.closest('[data-i]'); return [r, r && i && r.l[+i.dataset.i]]; };
+out.addEventListener('input', (e) => { const [r, x] = at(e); if (!x) return; if (e.target.type === 'checkbox') x.on = e.target.checked; else x.q = Math.max(1, Math.min(Math.floor(+e.target.value) || 1, x.there)); sums(r); });
+out.addEventListener('change', (e) => { const [, x] = at(e); if (x && e.target.type === 'number' && +e.target.value !== x.q) e.target.value = x.q; });
+out.addEventListener('click', (e) => { if (e.target.closest('[data-order]')) return ui.toast('A draft order opens here'); if (!e.target.closest('[data-go]')) return; const [r] = at(e), i = routes.indexOf(r); r.done = true; draw(); $('h2', out.children[i]).focus(); ui.settle(out); ui.toast('Transfer created', { action: 'Undo', onAction() { r.done = false; draw(); } }); });
+document.addEventListener('ui:state', () => { const s = ui.state; routes = s === 'balanced' || s === 'nothing-to-spare' ? [] : D0(); if (s === 'one-created') routes[0].done = true; draw(); });
+</script>
+</body>
+</html>

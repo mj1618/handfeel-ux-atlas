@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blurred preview</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, h4, p, ul, ol, dl, dd, fieldset { margin: 0; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page { max-width: 860px; margin-inline: auto; }
+.wrap { position: relative; } .ui-table td, .ui-table th { height: 46px; } .fz td > * { filter: blur(6px); user-select: none; -webkit-user-select: none; display: inline-block; }
+.lock { position: absolute; left: 50%; top: 58%; transform: translate(-50%, -50%); width: 380px; max-width: calc(100% - 24px); background: var(--surface-float); border: 1px solid var(--line-press); border-radius: var(--r-lg); box-shadow: var(--shadow); padding: var(--sp-6); display: grid; gap: var(--sp-3); text-align: center; justify-items: center; } .lock h2 { font-size: var(--fs-20); line-height: var(--lh-20); } .lock .ui-btn { white-space: normal; }
+.more { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--sp-3); padding: var(--sp-3) 0; }
+@media (max-width: 640px) { .ui-table th, .ui-table td { padding-inline: 8px; } .hm { display: none; } .lock { padding: var(--sp-5); } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-stack">
+  <h1 id="h1" tabindex="-1">Profit by customer</h1><p class="ui-muted" id="sub"></p>
+  <div class="wrap"><table class="ui-table"><thead><tr><th>Customer</th><th class="is-num hm">Sales</th><th class="is-num hm">Costs</th><th class="is-num">Profit</th></tr></thead><tbody id="b"></tbody></table><div id="lk"></div></div>
+</main>
+<script>
+const $ = s => document.querySelector(s), S = ui.state, m = ui.money;
+const D = [['Bellbird Primary School', 13777, 8120], ['Café Lumen', 9412.5, 6233], ['Okafor and Daughters', 8204, 5990], ['Hotel Marchmont', 7718, 5120], ['Northside Community Kitchen and Garden', 6640, 5204], ['Pell and Rowe', 5190, 3388], ['Sunday Bakers', 4402, 3615], ['Tram Stop Espresso', 3980, 2471], ['Willow Street Deli', 3311, 2640]];
+let open = S === 'unlocked', own = S !== 'member' && S !== 'asked', asked = S === 'asked', small = S === 'put-away', none = S === 'no-data';
+const row = (r, z) => `<tr${z ? ' class="fz" aria-hidden="true"' : ''}><td><span>${r[0]}</span></td>${[r[1], r[2]].map(v => `<td class="is-num hm"><span>${m(v)}</span></td>`).join('')}<td class="is-num"><span>${m(r[1] - r[2])}</span></td></tr>`;
+/* placeholders: the real rows are never sent to somebody who may not see them */
+const fake = n => Array.from({ length: n }, (_, i) => [['Lorimer and Sons', 'Example Trading', 'Placeholder Foods', 'Sample Street Store', 'Another Customer', 'Some Company', 'One More Shop'][i % 7], 4200 - i * 210, 2900 - i * 150]);
+function act() { return own ? `<button type="button" class="ui-btn ui-btn--primary" id="go">Try Plus free for 14 days</button>` : asked ? `<p>${ui.icon('check', 'sm')} Imogen was asked today</p><button type="button" class="ui-btn" id="undo">Take it back</button>` : `<button type="button" class="ui-btn ui-btn--primary" id="go">Ask Imogen for Plus</button>`; }
+function draw(focus) { $('#sub').textContent = open ? 'This year, 48 customers. Plus trial, 14 days left.' : none ? 'You have no invoices yet. These figures are an example.' : 'This year, your 2 best customers';
+  $('#b').innerHTML = open ? D.map(r => row(r)).join('') : none ? [['Example customer A', 5200, 3100], ['Example customer B', 3900, 2800], ['Example customer C', 2100, 1650]].map(r => row(r)).join('') : D.slice(0, 2).map(r => row(r)).join('') + (small ? '' : fake(7).map(r => row(r, true)).join(''));
+  $('#lk').innerHTML = open ? '' : none ? `<div class="more"><p>With Plus, this fills up from your first invoice.</p><button type="button" class="ui-btn" id="go">Try Plus free for 14 days</button></div>` : small ? `<div class="more"><p class="ui-muted">46 more customers with Plus</p><button type="button" class="ui-btn" id="show">Show me</button></div>` : `<section class="lock" aria-labelledby="lh"><h2 id="lh">See the profit of all 48 customers</h2><p class="ui-muted">${own ? 'Part of Plus, $59 a month. No card for the trial.' : 'Part of the Plus plan. Imogen Kerr decides about it.'}</p>${act()}<button type="button" class="ui-btn ui-btn--ghost" id="no">Not now</button></section>`;
+  if (focus) $(focus)?.focus(); }
+$('#lk').addEventListener('click', e => { const i = e.target.closest('button')?.id; if (i === 'go') { if (own) { const n = none; none = false; open = true; draw('#h1'); ui.toast(n ? 'Plus is on for 14 days' : 'Here are all 48 customers. The trial ends on 11 January.'); } else { asked = true; draw('#undo'); } } if (i === 'undo') { asked = false; draw('#go'); } if (i === 'no') { small = true; draw('#show'); } if (i === 'show') { small = false; draw(asked ? '#undo' : '#go'); } });
+draw();
+</script>
+</body>
+</html>

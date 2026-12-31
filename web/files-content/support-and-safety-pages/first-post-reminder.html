@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rules shown while writing the first post</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, h4, p, figure { margin: 0; text-wrap: pretty; } [hidden] { display: none !important; }
+  main { max-width: 1064px; margin: 0 auto; padding: 32px; } h1 { font-size: var(--fs-32); line-height: 40px; font-weight: 600; letter-spacing: -.015em; }
+  h2 { font-size: var(--fs-20); line-height: 28px; font-weight: 600; } h3 { font-size: var(--fs-16); line-height: 24px; font-weight: 600; } .lead { margin-top: 8px; color: var(--text-muted); font-size: var(--fs-16); line-height: 24px; }
+  .pic { display: block; width: 100%; height: 100%; }
+  @media (max-width: 860px) { main { padding: 20px 16px 40px; } h1 { font-size: 26px; line-height: 32px; } }
+  main { max-width: 760px; } .grp { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 16px; align-items: center; } .grp h1 { font-size: var(--fs-24); line-height: 32px; } .grp p { color: var(--text-muted); font-size: var(--fs-14); line-height: 20px; }
+  @media (max-width: 560px) { .grp { grid-template-columns: auto minmax(0, 1fr); gap: 12px; } .grp h1 { font-size: 22px; line-height: 28px; } }
+  main { max-width: 960px; } .grp { padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+  .new { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 32px; margin-top: 24px; align-items: start; } .new.is-plain { grid-template-columns: minmax(0, 1fr); max-width: 628px; } .write { display: grid; gap: 16px; min-width: 0; } .write .ui-textarea { min-height: 168px; }
+  .tips { padding: 20px; border-radius: var(--r-lg); background: var(--surface-2); } .tips ul { display: grid; gap: 12px; margin: 12px 0 0; padding: 0; list-style: none; } .tips li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; font-size: var(--fs-14); line-height: 20px; } .tips li svg { color: var(--text-muted); } .tips li.is-ok { color: var(--text-muted); } .tips li.is-ok svg { color: var(--good); }
+  .stop { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 12px 14px; border-radius: var(--r-md); background: color-mix(in oklab, var(--warn) 14%, var(--surface)); font-size: var(--fs-14); line-height: 20px; } .stop + .stop { margin-top: 8px; } .stop > svg { flex: none; align-self: flex-start; } .stop p { flex: 1 1 220px; } .stop b { font-weight: 600; }
+  .posts { display: grid; gap: 16px; margin-top: 24px; } .p { padding: 16px 0; border-top: 1px solid var(--line); } .p p { margin-top: 8px; white-space: pre-line; overflow-wrap: anywhere; } .p h3 { margin-top: 8px; }
+  @media (max-width: 800px) { .new { grid-template-columns: minmax(0, 1fr); gap: 16px; } .tips { order: -1; padding: 14px 16px; } .tips ul { gap: 8px; margin-top: 8px; } .foot .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main>
+  <header class="grp"><span class="ui-avatar ui-avatar--xl ui-avatar--square ui-avatar--4">PO</span><div><h1>Pellrowe Owners</h1><p>You joined today</p></div></header>
+  <form class="new" id="f" novalidate><div class="write"><h2 id="t" tabindex="-1">Your first post</h2>
+    <div class="ui-field"><label class="ui-label" for="ti">Title</label><input class="ui-input ui-input--lg" id="ti" maxlength="120" autocomplete="off" aria-describedby="ti-e"><p class="ui-error" id="ti-e" hidden><i data-ui-icon="alert sm"></i><span>Give it a title</span></p></div>
+    <div class="ui-field"><label class="ui-label" for="tx">What is it about?</label><textarea class="ui-textarea" id="tx"></textarea></div>
+    <div id="stops" aria-live="polite"></div>
+    <div class="ui-row foot"><button class="ui-btn ui-btn--primary" type="submit" id="go">Post</button><button class="ui-btn ui-btn--ghost" type="button" id="photo" aria-pressed="false"><i data-ui-icon="image"></i><span>Add a photo</span></button></div></div>
+    <aside class="tips" id="tips" aria-label="Three rules for a first post"></aside></form>
+  <section class="posts" id="posts" aria-label="Posts"></section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const MODEL = /\b(duo|mini|grinder|pd ?20|pm ?10|pg ?0?5)\b/i;
+const RULES = [
+  { key: 'model', say: 'Say which machine you have', ok: (t) => MODEL.test(t) },
+  { key: 'tried', say: 'Say what you tried, or add a photo', ok: (t) => photo || /\b(tried|cleaned|descaled?|changed|checked|already|reset)\b/i.test(t) },
+  { key: 'private', say: 'No phone numbers or addresses', ok: (t) => t.length > 20 && !PHONE.test(t) && !HOME.test(t) },
+];
+const PHONE = /(?<![\w-])(?:\+\d|0)(?:[ -]?\d){7,12}(?!\w)/, HOME = /\b\d{1,4} [A-Z][a-z]+ (?:Street|St|Road|Rd|Avenue|Ave|Lane)\b/;
+const WATCH = [
+  { r: PHONE, say: () => '<b>There is a phone number in it.</b> Everybody can read this post.', fix: 'Take it out' },
+  { r: HOME, say: () => '<b>There is an address in it.</b> Everybody can read this post.', fix: 'Take it out' },
+  { r: /\b(for sale|selling|sell my|\$\d+|discount)\b/i, say: () => '<b>Selling goes in Buy and sell.</b> We can move it there for you.', fix: 'Move it there', move: true },
+];
+let photo = false, first = true, place = 'Questions', skip = new Set(), shown = '', timer;
+const text = () => `${$('ti').value}\n${$('tx').value}`;
+function tips() { const t = text(); $('tips').hidden = !first; $('f').classList.toggle('is-plain', !first); if (!first) return; const html = `<h3>Three things for a first post</h3><ul>${RULES.map((r) => { const ok = r.ok(t); return `<li class="${ok ? 'is-ok' : ''}">${ui.icon(ok ? 'check-circle' : 'circle')}<span>${r.say}${ok ? '<span class="ui-sr">, done</span>' : ''}</span></li>`; }).join('')}</ul>`; if ($('tips').dataset.was !== html) { $('tips').innerHTML = html; $('tips').dataset.was = html; } }
+const found = () => WATCH.map((w, i) => ({ ...w, i })).filter((w) => w.r.test(text()) && !skip.has(w.i) && !(w.move && place !== 'Questions'));
+function stops() { const l = found(), key = l.map((w) => w.i).join(); if (key === shown) return; shown = key; $('stops').innerHTML = l.map((w) => `<div class="stop">${ui.icon('alert')}<p>${w.say()}</p><button class="ui-btn ui-btn--sm" type="button" data-fix="${w.i}">${w.fix}</button><button class="ui-btn ui-btn--sm ui-btn--ghost" type="button" data-skip="${w.i}">${w.move ? 'I am not selling' : 'Leave it in'}</button></div>`).join(''); }
+function post(p) { return `<article class="p"><span class="ui-person"><span class="ui-avatar ui-avatar--${p.c}">${p.ini}</span><span class="ui-two"><span>${p.who}</span><small>${p.at}, in ${p.place}</small></span></span><h3>${ui.escape(p.t)}</h3><p>${ui.escape(p.x)}</p>${p.photo ? '<p class="ui-small ui-muted">1 photo</p>' : ''}</article>`; }
+const OLD = { who: 'Ailsa McKinnon', ini: 'AM', c: 3, at: 'Yesterday', place: 'Questions', t: 'Duo 20 hums but no water', x: 'Descaled on Sunday. The pump runs, nothing comes out.' };
+const live = () => { tips(); clearTimeout(timer); timer = setTimeout(stops, 500); };
+$('f').addEventListener('input', () => { $('ti-e').hidden = true; $('ti').removeAttribute('aria-invalid'); live(); });
+$('photo').addEventListener('click', () => { photo = !photo; $('photo').setAttribute('aria-pressed', photo); $('photo').lastElementChild.textContent = photo ? '1 photo added' : 'Add a photo'; tips(); });
+$('stops').addEventListener('click', (e) => {
+  const f = e.target.closest('[data-fix]'), s = e.target.closest('[data-skip]'); if (!f && !s) return;
+  if (s) skip.add(+s.dataset.skip); else { const w = WATCH[+f.dataset.fix]; if (w.move) { place = 'Buy and sell'; ui.toast('It will be posted in Buy and sell', { action: 'Undo', onAction() { place = 'Questions'; stops(); } }); } else { const r = new RegExp(w.r.source, w.r.flags.replace('g', '') + 'g'); for (const id of ['ti', 'tx']) { const n = $(id).value.replace(r, '').replace(/ {2,}/g, ' ').trimEnd(); if (n !== $(id).value) ui.write($(id), n); } } }
+  tips(); stops(); $('tx').focus({ preventScroll: true });
+});
+$('f').addEventListener('submit', (e) => {
+  e.preventDefault(); if (!$('ti').value.trim()) { $('ti-e').hidden = false; $('ti').setAttribute('aria-invalid', 'true'); $('ti').focus(); return; }
+  stops(); const hard = found().filter((w) => !w.move); if (hard.length) { $('stops').querySelector('button').focus(); return; }
+  $('posts').insertAdjacentHTML('afterbegin', post({ who: 'Priya Raghunathan', ini: 'PR', c: 5, at: 'Just now', place, t: $('ti').value.trim(), x: $('tx').value.trim(), photo })); const was = first; ui.write($('ti'), ''); ui.write($('tx'), ''); photo = false; $('photo').setAttribute('aria-pressed', false); $('photo').lastElementChild.textContent = 'Add a photo'; place = 'Questions'; skip.clear(); first = false; $('t').textContent = 'New post'; tips(); stops(); $('t').focus({ preventScroll: true }); ui.settle($('f')); ui.toast(was ? 'Posted. The tips will not come back' : 'Posted');
+});
+document.addEventListener('ui:state', () => { const s = ui.state; $('posts').innerHTML = post(OLD); $('ti').value = { good: 'Water under my Duo 20', warning: 'Drip tray for the Duo 20' }[s] || ''; $('tx').value = { good: 'I cleaned the ring and pushed the tray right in. There is still a small puddle every morning.', warning: 'I am selling my old tray for $20. Call me on 0491 570 006.' }[s] || ''; first = s !== 'second-post'; $('t').textContent = first ? 'Your first post' : 'New post'; photo = false; place = 'Questions'; skip.clear(); shown = ''; $('stops').innerHTML = ''; tips(); stops(); });
+</script>
+</body>
+</html>

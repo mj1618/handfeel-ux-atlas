@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code beside its result</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; }
+  body { background: var(--surface); }
+  .wrap { width: min(1120px, 100% - 64px); margin-inline: auto; padding-block: 56px 64px; }
+  h2 { font-family: var(--font-display); font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; text-wrap: balance; } .lead { margin-top: 8px; font-size: var(--fs-16); line-height: 26px; color: var(--text-muted); max-width: 60ch; }
+  @media (max-width: 860px) { .wrap { width: calc(100% - 32px); padding-block: 28px 44px; } h2 { font-size: 26px; line-height: 32px; } }
+.tok-t { color: color-mix(in oklab, var(--c1) 72%, var(--text)); } .tok-a { color: color-mix(in oklab, var(--c3) 70%, var(--text)); } .tok-s { color: color-mix(in oklab, var(--c6) 66%, var(--text)); } .tok-c { color: var(--text-muted); }
+
+  .live { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-top: 28px; border: 1px solid var(--line-press); border-radius: calc(var(--r-lg) * 1.3); overflow: hidden; } .live > div { min-width: 0; display: flex; flex-direction: column; } .left { background: var(--bg); border-right: 1px solid var(--line); }
+  .hd { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 8px 0 20px; border-bottom: 1px solid var(--line); font-size: var(--fs-13); color: var(--text-muted); } .hd > :first-child { margin-right: auto; }
+  textarea { flex: 1; display: block; width: 100%; min-height: 330px; box-sizing: border-box; margin: 0; padding: 18px 20px; border: 0; outline: 0; resize: none; background: transparent; color: var(--text); font: 15px/26px var(--font-mono); tab-size: 2; } .left:focus-within { box-shadow: inset 0 0 0 2px var(--accent); }
+  .msg { display: flex; gap: 8px; padding: 10px 20px; border-top: 1px solid var(--line); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); min-height: 20px; } .msg.bad { color: var(--bad); } .msg .ui-icon { flex: none; }
+  .stagey { flex: 1; display: grid; place-items: center; align-content: center; gap: 20px; padding: 24px; position: relative; }
+  .bb { border: 0; border-radius: var(--rad); background: color-mix(in oklab, var(--k) 70%, var(--text)); color: var(--surface); font: 600 var(--f)/1.2 var(--font-ui); padding: .85em 1.5em; cursor: pointer; max-width: 100%; overflow-wrap: anywhere; } .bb:hover { filter: brightness(1.1); } .bb:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .form { width: min(300px, 100%); padding: 18px; box-sizing: border-box; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .form b { display: block; font-size: var(--fs-16); line-height: 24px; } .form .t { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 12px; } .form p { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .tries { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 16px; }
+  @media (max-width: 860px) { .live { grid-template-columns: minmax(0, 1fr); } .left { border-right: 0; border-bottom: 1px solid var(--line); order: 2; } .stagey { min-height: 240px; } textarea { min-height: 220px; padding: 14px; font-size: 16px; line-height: 25px; } .hd { padding-left: 14px; } .msg { padding-inline: 14px; } }
+</style>
+</head>
+<body>
+<main>
+<!-- handfeel:component:start -->
+<section class="wrap"><h2>Change the code, see the button</h2>
+  <div class="live"><div class="left"><div class="hd"><label for="src">Code, yours to edit</label><button class="ui-btn ui-btn--ghost ui-btn--sm" id="reset" hidden>Start again</button><button class="ui-btn ui-btn--ghost ui-btn--sm" id="cp">Copy</button></div><textarea id="src" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="soft" aria-describedby="msg"></textarea><p class="msg" id="msg" role="status"></p></div>
+  <div><div class="hd"><span>Result</span></div><div class="stagey" id="out"></div></div></div>
+  <div class="tries"><span class="ui-small ui-muted">Try</span><button class="ui-btn ui-btn--sm" data-set="colour=green">Green</button><button class="ui-btn ui-btn--sm" data-set="size=large">Large</button><button class="ui-btn ui-btn--sm" data-set="open=true">Open at once</button><button class="ui-btn ui-btn--sm" data-set="people=6">For 6 people</button></div></section>
+<!-- handfeel:component:end -->
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const FIRST = `<booking-button
+  place="Harbour Kitchen"
+  label="Book a table"
+  colour="blue"
+  size="medium"
+  people="2">
+</booking-button>`;
+const COL = { blue: 'c1', orange: 'c2', green: 'c6', pink: 'c5' }, SIZE = { small: 14, medium: 17, large: 22 }, KNOWN = ['place', 'label', 'colour', 'size', 'people', 'open'];
+let last = {}, open = false, touched = false, booked = null;
+const lineOf = (t, s) => t.slice(0, Math.max(0, t.indexOf(s))).split('\n').length;
+/* Reads the tag without running it. A mistake never empties the result: the last version that worked stays, and one line says what is wrong. */
+function read(t) {
+  const a = {}, tag = /<booking-button([\s\S]*?)>/.exec(t); if (!/<booking-button/.test(t)) return { bad: 'Line 1: start with <booking-button' }; if (!tag) return { bad: 'The tag is not closed: add > at the end' };
+  const rest = tag[1].replace(/([\w-]+)\s*=\s*"([^"]*)"/g, (m, k, v) => { a[k] = v; return ''; }).trim(); if (rest) return rest === 'open' ? { a: { ...a, open: 'true' } } : { bad: `Line ${lineOf(t, rest.split(/\s/)[0])}: put the value in quotes, like label="Book"` };
+  for (const k of Object.keys(a)) if (!KNOWN.includes(k)) return { bad: `Line ${lineOf(t, k + '=')}: there is no “${k}”. Use ${KNOWN.slice(1).join(', ')}` };
+  if (a.colour && !COL[a.colour]) return { bad: `Line ${lineOf(t, 'colour')}: colour can be ${Object.keys(COL).join(', ')}` }; if (a.size && !SIZE[a.size]) return { bad: `Line ${lineOf(t, 'size')}: size can be small, medium or large` };
+  if (a.people && !(+a.people >= 1 && +a.people <= 20)) return { bad: `Line ${lineOf(t, 'people')}: people is a number from 1 to 20` }; return { a };
+}
+function result() { const a = last; $('out').innerHTML = `<button class="bb" data-open aria-expanded="${open}" style="--k:var(--${COL[a.colour] || 'c1'});--f:${SIZE[a.size] || 17}px;--rad:var(--r-md)">${ui.escape(a.label || 'Book')}</button>` + (open ? `<div class="form"><b>${ui.escape(a.place || 'Your place')}</b><p>Tonight, for ${a.people || 2} ${+a.people === 1 ? 'person' : 'people'}</p>${booked ? `<p style="margin-top:12px;color:var(--text)">${ui.icon('check', 'sm')} Table booked for ${booked}. This was only a try.</p>` : `<div class="t">${['6:00', '6:30', '7:45'].map((x) => `<button class="ui-btn" data-time="${x} pm">${x}</button>`).join('')}</div>`}</div>` : ''); }
+function run() { const t = $('src').value, r = read(t); $('msg').className = 'msg' + (r.bad ? ' bad' : ''); $('msg').innerHTML = r.bad ? `${ui.icon('alert', 'sm')}<span>${ui.escape(r.bad)}. The result still shows the last version that worked.</span>` : 'The result changes while you type.'; $('src').toggleAttribute('aria-invalid', false); if (r.bad) $('src').setAttribute('aria-invalid', 'true'); $('reset').hidden = t === FIRST; if (!r.a) return; const was = last.open; last = r.a; if (r.a.open !== was) open = r.a.open === 'true'; result(); }
+$('src').addEventListener('input', run);
+/* Tab must leave the field, so the page is not a trap. Two spaces at a new line come by themselves. */
+$('src').addEventListener('keydown', (e) => { if (e.key === 'Escape') { $('src').blur(); $('cp').focus(); } });
+$('out').addEventListener('click', (e) => { if (e.target.closest('[data-open]')) { open = !open; booked = null; result(); $('out').querySelector('.bb').focus(); } const t = e.target.closest('[data-time]'); if (t) { booked = t.dataset.time; result(); $('out').querySelector('.bb').focus(); ui.say(`Table booked for ${booked}`); } });
+document.querySelector('.tries').addEventListener('click', (e) => { const b = e.target.closest('[data-set]'); if (!b) return; const [k, v] = b.dataset.set.split('='); let t = $('src').value; if (read(t).bad) t = FIRST; const re = new RegExp(`${k}\\s*=\\s*"[^"]*"`); t = re.test(t) ? t.replace(re, `${k}="${v}"`) : t.replace(/<booking-button([\s\S]*?)>/, (m, i) => `<booking-button${i}\n  ${k}="${v}">`); ui.write($('src'), t); if (k === 'people') open = true; run(); if (k === 'people') { open = true; result(); } });
+$('reset').onclick = () => { ui.write($('src'), FIRST); open = false; booked = null; run(); $('src').focus(); };
+$('cp').onclick = async () => { try { await navigator.clipboard.writeText($('src').value); } catch { /* not allowed in a frame */ } $('cp').textContent = 'Copied'; setTimeout(() => { $('cp').textContent = 'Copy'; }, 1600); };
+document.addEventListener('ui:state', () => { open = ui.state === 'opened'; last = {}; $('src').value = FIRST; run(); if (ui.state === 'opened') { open = true; result(); } if (ui.state === 'mistake') { $('src').value = FIRST.replace('"blue"', '"purpel"'); run(); } });
+</script>
+</body>
+</html>

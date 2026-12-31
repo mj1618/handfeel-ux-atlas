@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Event type and colour picker</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, h3, p, ul, ol { margin: 0; } h1[tabindex]:focus { outline: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; }
+  body { background: var(--bg); }
+  .stage { width: min(var(--w, 1040px), 100% - 64px); margin-inline: auto; padding-block: 40px 56px; }
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 24px; min-width: 0; }
+  .grid { position: relative; background: repeating-linear-gradient(to bottom, var(--line) 0 1px, transparent 1px var(--hour)); }
+  .times { position: relative; font-size: var(--fs-12); color: var(--text-muted); } .times span { position: absolute; right: 8px; translate: 0 -50%; white-space: nowrap; }
+  .ev { position: absolute; left: 3px; right: 3px; box-sizing: border-box; padding: 3px 8px; border: 1px solid var(--surface); border-radius: 6px; overflow: hidden; background: color-mix(in oklab, var(--k, var(--c1)) 20%, var(--surface)); color: var(--text); font: inherit; font-size: var(--fs-13); line-height: 18px; text-align: left; display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; }
+  .ev b, .ev small { display: block; font-weight: var(--fw-medium); } .ev small { font-weight: var(--fw-regular); font-size: var(--fs-12); line-height: 16px; }
+  .dot { flex: none; display: inline-block; width: 12px; height: 12px; border-radius: 4px; background: var(--k); }
+  @media (max-width: 860px) { .stage { width: calc(100% - 32px); padding-block: 16px 40px; } .panel { padding: 16px; } }
+.two { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 48px; } h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); } .sub { color: var(--text-muted); margin-bottom: 16px; }
+  .kinds label { display: flex; align-items: flex-start; gap: 12px; padding: 10px 12px; border-radius: var(--r-md); cursor: pointer; } .kinds label:hover { background: var(--wash-1); } .kinds label:has(:checked) { background: var(--wash-accent); } .kinds label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; } .kinds input { position: absolute; opacity: 0; } .kinds .dot { width: 16px; height: 16px; margin-top: 2px; } .kinds b { display: block; font-weight: var(--fw-medium); line-height: 20px; } .kinds small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .kinds .ui-icon { margin-left: auto; color: var(--accent); visibility: hidden; } .kinds :checked ~ .ui-icon { visibility: visible; }
+  .cols { display: grid; grid-template-columns: 52px minmax(0, 1fr) minmax(0, 1fr); column-gap: 8px; --hour: 56px; } .cols h2 { font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); padding-bottom: 14px; } .cols .grid + .grid .ev { cursor: default; }
+  button.ev { cursor: pointer; } button.ev:hover { filter: brightness(.97); } button.ev.on { outline: 2px solid var(--accent); outline-offset: -1px; } button.ev:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; z-index: 2; }
+  .ev.off { background: repeating-linear-gradient(135deg, var(--surface-2) 0 6px, var(--surface) 6px 12px); color: var(--text-muted); } .hint { margin: 14px 0 0 60px; }
+  .swatches { display: grid; grid-template-columns: repeat(6, 40px); gap: 2px; padding: 4px; } .swatches button { display: grid; place-items: center; height: 40px; border: 0; background: none; border-radius: var(--r-md); cursor: pointer; color: var(--surface); } .swatches button:hover { background: var(--wash-1); } .swatches .dot { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; } .swatches .ui-icon { width: 16px; height: 16px; stroke-width: 2.6; }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: 24px; } .day { order: -1; } .cols { grid-template-columns: 44px minmax(0, 1fr) minmax(0, 1fr); column-gap: 4px; --hour: 46px; } .hint { margin-left: 0; } .kinds label { min-height: 44px; box-sizing: border-box; } }
+</style>
+</head>
+<body>
+<main>
+<!-- handfeel:component:start -->
+<div class="stage" style="--w:980px"><section class="panel two"><div><h1 id="t"></h1><p class="sub" id="s"></p><div class="kinds" id="kinds" role="radiogroup" aria-labelledby="t"></div></div>
+  <div class="day"><div class="cols" id="cols"></div><p class="hint ui-small ui-muted">Press an event to change its kind. Right-click, or hold, for a colour of its own.</p></div></section></div>
+<div class="ui-popover" id="colMenu" popover aria-label="Colour"><div class="swatches" id="sw"></div><button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--block" id="auto">Back to the colour of its kind</button></div>
+<!-- handfeel:component:end -->
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const tm = (m) => { const h = Math.floor(m / 60), x = m % 60; return `${h % 12 || 12}:${String(x).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+const span = (a, b) => ((a < 720) === (b < 720) ? `${tm(a).slice(0, -3)} to ${tm(b)}` : `${tm(a)} to ${tm(b)}`);
+const pt = (t) => { const m = /^(\d{1,2})(?::(\d{2}))?\s*(am|pm)/i.exec(t.trim()); return m ? (+m[1] % 12 + (/p/i.test(m[3]) ? 12 : 0)) * 60 + +(m[2] || 0) : null; };
+/* The kind carries the rules. The colour comes with it, and one event may have its own. */
+const KIND = { meeting: ['Meeting', 'Others see title and people', 'c1'], focus: ['Focus time', 'Busy. Messages are muted', 'c5'], travel: ['Travel', 'Busy. No calls offered in this time', 'c2'], private: ['Private', 'Others see only “Busy”', 'c6'], reminder: ['Reminder', 'Stays free. Others do not see it', 'c4'] };
+const NAME = { c1: 'Blue', c2: 'Orange', c3: 'Indigo', c4: 'Yellow', c5: 'Pink', c6: 'Green' };
+let ev, sel, at; const F = 540, colour = (e) => e.own || KIND[e.k][2];
+function drawKinds() { const e = ev[sel]; $('t').textContent = e.t; $('s').textContent = `Tuesday 12 January, ${span(e.a, e.b)}`; $('kinds').innerHTML = Object.entries(KIND).map(([id, k]) => `<label style="--k:var(--${k[2]})"><input type="radio" name="k" value="${id}" ${e.k === id ? 'checked' : ''}><i class="dot"></i><span><b>${k[0]}</b><small>${k[1]}</small></span>${ui.icon('check')}</label>`).join(''); }
+function drawDay() {
+  const H = innerWidth <= 860 ? 46 : 56, box = (e) => `top:${(e.a - F) / 60 * H}px;height:${(e.b - e.a) / 60 * H}px;--k:var(--${colour(e)})`, f = document.activeElement?.dataset?.i;
+  $('cols').innerHTML = `<span></span><h2>You see</h2><h2>Others see</h2><div class="times" style="height:${H * 8}px">${Array.from({ length: 7 }, (_, i) => `<span style="top:${(i + 1) * H}px">${tm(F + 60 * (i + 1)).replace(':00', '')}</span>`).join('')}</div><div class="grid">${ev.map((e, i) => `<button class="ev ${i === sel ? 'on' : ''}" data-i="${i}" aria-pressed="${i === sel}" style="${box(e)}"><b>${e.t}</b><span class="ui-sr">, ${KIND[e.k][0]}, ${span(e.a, e.b)}</span></button>`).join('')}</div><div class="grid">${ev.map((e) => e.k === 'reminder' ? '' : e.k === 'meeting' ? `<div class="ev" style="${box(e)};--k:var(--c1)"><b>${e.t}</b></div>` : `<div class="ev off" style="${box(e)}"><b>${e.k === 'private' ? 'Busy' : KIND[e.k][0]}</b></div>`).join('')}</div>`;
+  if (f !== undefined) $('cols').querySelector(`[data-i="${f}"]`)?.focus({ preventScroll: true });
+}
+$('kinds').addEventListener('change', (x) => { const e = ev[sel], was = { k: e.k, own: e.own }; e.k = x.target.value; e.own = null; drawDay(); ui.say(`${e.t} is now ${KIND[e.k][0]}. ${KIND[e.k][1]}`); });
+$('cols').addEventListener('click', (x) => { const b = x.target.closest('[data-i]'); if (!b || held) { held = false; return; } sel = +b.dataset.i; drawKinds(); drawDay(); });
+let held = false, timer; // touch: the menu opens when the finger leaves, or the same press would close it again
+function menu(b) { at = +b.dataset.i; const e = ev[at]; $('sw').innerHTML = Object.entries(NAME).map(([c, n]) => `<button aria-label="${n}" title="${n}" aria-pressed="${colour(e) === c}" data-c="${c}" style="--k:var(--${c})"><i class="dot">${colour(e) === c ? ui.icon('check') : ''}</i></button>`).join(''); $('auto').hidden = !e.own; ui.show($('colMenu'), b, { align: 'start' }); $('sw').querySelector('[aria-pressed=true]').focus(); }
+$('cols').addEventListener('contextmenu', (x) => { const b = x.target.closest('[data-i]'); if (!b) return; x.preventDefault(); if (x.pointerType === 'touch' || held !== false) return; menu(b); });
+$('cols').addEventListener('pointerdown', (x) => { const b = x.target.closest('[data-i]'); held = false; if (b && x.pointerType === 'touch') timer = setTimeout(() => { held = b; b.classList.add('on'); navigator.vibrate?.(10); }, 500); }); $('cols').addEventListener('pointerup', () => { const b = held; if (b) setTimeout(() => menu(b), 60); }); // after the click that follows, which would close it ['pointerup', 'pointermove', 'pointercancel'].forEach((t) => $('cols').addEventListener(t, (e) => { if (t !== 'pointermove' || Math.abs(e.movementY) > 3) clearTimeout(timer); }));
+const own = (c) => { ev[at].own = c === KIND[ev[at].k][2] ? null : c; ui.hide($('colMenu')); drawDay(); $('cols').querySelector(`[data-i="${at}"]`).focus(); };
+$('sw').addEventListener('click', (x) => { const b = x.target.closest('button'); if (b) own(b.dataset.c); }); $('sw').addEventListener('keydown', (x) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[x.key], a = [...$('sw').children]; if (d) { x.preventDefault(); a[(a.indexOf(document.activeElement) + d + a.length) % a.length].focus(); } }); $('auto').onclick = () => own(null);
+addEventListener('resize', drawDay);
+document.addEventListener('ui:state', () => { ev = [{ t: 'Team stand-up', a: 540, b: 585, k: 'meeting' }, { t: 'Tax returns', a: 600, b: 720, k: 'focus' }, { t: 'Dentist', a: 750, b: 810, k: 'meeting' }, { t: 'Train to Geelong', a: 840, b: 900, k: 'travel' }, { t: 'Harbour Bakery', a: 915, b: 975, k: 'meeting' }]; sel = 2; if (ui.state === 'private') ev[2].k = 'private'; if (ui.state === 'own-colour') { sel = 4; ev[4].own = 'c3'; } drawKinds(); drawDay(); if (ui.state === 'own-colour') requestAnimationFrame(() => menu($('cols').querySelector('[data-i="4"]'))); });
+</script>
+</body>
+</html>

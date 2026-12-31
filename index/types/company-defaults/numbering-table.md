@@ -79,3 +79,4 @@ Each kind is a block: name and result on top, then prefix and number side by sid
 
 - [Number pattern builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-defaults/number-pattern-builder.md): Put text, year, branch and number together as parts, and see the next real numbers.
 - [Details with invoice preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/organisation-settings/details-with-invoice-preview.md) in Organisation and branch settings: Type a detail and see it change on a sample invoice, email or packing slip.
+- Alternative to [Financial year and period locks](https://mj1618.github.io/handfeel-ux-atlas/index/types/workspace-defaults/financial-year-periods.md) in Defaults, layouts and shortcuts: Say when the year starts, then lock the months that are finished, one by one.

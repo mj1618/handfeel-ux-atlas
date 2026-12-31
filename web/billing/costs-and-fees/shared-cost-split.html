@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Split a shared cost</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.wrap { max-width: 640px; margin: 0 auto; padding: var(--sp-10) var(--sp-6) var(--sp-12); }
+h1 { font-size: 28px; line-height: 1.2; margin: 0; text-wrap: balance; } h1:focus { outline: none; } p { margin: 0; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-6) var(--sp-4) var(--sp-10); } h1 { font-size: 24px; } }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--sp-2) var(--sp-5); margin-bottom: var(--sp-5); } .top .sum { font-size: 32px; line-height: 1.2; font-weight: var(--fw-strong); }
+.how { margin-bottom: var(--sp-5); }
+.ui-shares { height: 14px; margin-bottom: var(--sp-2); } .left { flex: 1; }
+table { width: 100%; border-collapse: collapse; } th, td { padding: 8px 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: var(--fw-regular); } thead th { font-size: var(--fs-13); color: var(--text-muted); } th small { display: block; color: var(--text-muted); font-size: var(--fs-13); }
+.n { text-align: right; padding-left: var(--sp-4); } td.n { height: 53px; } .pc .ui-control { width: 96px; margin-left: auto; } .amt { width: 110px; font-weight: var(--fw-medium); }
+tfoot th, tfoot td { border-bottom: 0; font-weight: var(--fw-strong); } tfoot td.n { height: auto; }
+.off { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); align-items: center; min-height: 40px; margin: var(--sp-2) 0 var(--sp-3); } .off[hidden] { display: none; } .off .ui-error { margin: 0; }
+.acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); margin-top: var(--sp-4); }
+.sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 8px; background: var(--s); }
+@media (max-width: 640px) { .amt { width: 84px; } .n { padding-left: var(--sp-2); } .how .ui-segment { display: flex; } .how .ui-segment button { flex: 1; } .acts .ui-btn--primary { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap"><form id="form" novalidate>
+  <div class="top"><h1 id="ttl" tabindex="-1">Main number and internet</h1><p><span class="sum ui-num">$240.00</span> a month</p></div>
+  <div class="how" id="how"><span class="ui-segment" role="group" aria-label="Split" id="mode"><button type="button" data-value="people" aria-pressed="true">By people</button><button type="button" data-value="even" aria-pressed="false">Evenly</button><button type="button" data-value="own" aria-pressed="false">Own shares</button></span></div>
+  <div class="ui-shares" id="bar" role="img"></div>
+  <table><thead><tr><th scope="col">Team</th><th scope="col" class="n">Share</th><th scope="col" class="n">Pays</th></tr></thead><tbody id="rows"></tbody><tfoot><tr><th scope="row">Together</th><td class="n ui-num" id="t-pc"></td><td class="n ui-num" id="t-am"></td></tr></tfoot></table>
+  <div class="off" id="off" role="status" hidden><p class="ui-error"><i data-ui-icon="alert sm"></i><span id="off-t"></span></p><button class="ui-btn ui-btn--sm" type="button" id="fix"></button></div>
+  <div class="acts" id="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="save">Split from January</button><span class="ui-small ui-muted" id="note">Bills up to December stay as they are.</span></div>
+</form></main>
+<script>
+const $ = (id) => document.getElementById(id), COST = 24000, TEAM = [['Support', 12], ['Sales', 10], ['Warehouse', 6], ['Office', 6]], OWN = [40, 30, 20, 10];
+let mode = 'people', share = [], saved = false;
+/* tenths of a percent by weight; the rounding goes to the largest */
+const byWeight = (w) => { const sum = w.reduce((a, b) => a + b), r = w.map((x) => Math.round(x / sum * 1000) / 10); r[0] = Math.round((r[0] + 100 - r.reduce((a, b) => a + b)) * 10) / 10; return r; };
+const total = () => Math.round(share.reduce((a, b) => a + (b || 0), 0) * 10) / 10;
+function cents() {
+  const w = mode === 'people' ? TEAM.map((t) => t[1]) : mode === 'even' ? TEAM.map(() => 1) : share.map((x) => x || 0), sum = mode === 'own' ? 100 : w.reduce((a, b) => a + b), c = w.map((x) => Math.round(x / sum * COST));
+  if (mode !== 'own' || total() === 100) c[0] += COST - c.reduce((a, b) => a + b); return c;
+}
+const pc = (n) => `${n}%`;
+function figures(strict) {
+  const c = cents(), t = total(), left = Math.round((100 - t) * 10) / 10, ok = left === 0;
+  TEAM.forEach((_, i) => { $('m' + i).textContent = ui.money(c[i] / 100); });
+  $('bar').innerHTML = share.map((x, i) => !x ? '' : `<span class="ui-s${i + 1}" style="--v:${Math.max(0, x || 0)}"></span>`).join('') + (left > 0 ? `<span style="--v:${left};background:var(--surface-2)"></span>` : '');
+  $('bar').setAttribute('aria-label', TEAM.map((x, i) => `${x[0]} ${pc(share[i] || 0)}`).join(', '));
+  $('t-pc').textContent = pc(t); $('t-am').textContent = ui.money(c.reduce((a, b) => a + b) / 100);
+  $('off').hidden = ok || saved; $('off-t').textContent = left > 0 ? `${pc(left)} is not shared yet` : `${pc(-left)} too much`;
+  $('fix').textContent = left > 0 ? `Give it to ${TEAM[last][0]}` : `Take it from ${TEAM[last][0]}`; $('fix').hidden = !ok && share[last] + left < 0;
+  if (strict && !ok) { $('p' + last).focus(); $('p' + last).select(); ui.say($('off-t').textContent); } return ok;
+}
+let last = 3;
+function draw() {
+  $('rows').innerHTML = TEAM.map(([n, p], i) => `<tr><th scope="row"><span class="sw" style="--s:var(--c${i + 1})"></span>${n}${mode === 'people' ? `<small style="padding-left:18px">${p} people</small>` : ''}</th><td class="n pc ui-num">${mode === 'own' && !saved ? `<div class="ui-control"><input class="ui-input ui-input--num" id="p${i}" data-i="${i}" inputmode="decimal" aria-label="Share of ${n}" value="${share[i]}"><span class="ui-control__affix">%</span></div>` : pc(share[i])}</td><td class="n amt ui-num" id="m${i}"></td></tr>`).join('');
+  $('how').hidden = saved; $('save').textContent = saved ? 'Change the split' : 'Split from January'; $('save').className = 'ui-btn ui-btn--lg' + (saved ? '' : ' ui-btn--primary');
+  $('note').textContent = saved ? 'Starts with the January bill.' + (mode === 'people' ? ' Follows the number of people each month.' : '') : 'Bills up to December stay as they are.';
+  figures();
+}
+function set(m, keepShares) { mode = m; if (m === 'people') share = byWeight(TEAM.map((t) => t[1])); if (m === 'even') share = TEAM.map(() => 25); if (m === 'own' && !keepShares) share = share.map((x) => Math.round(x)); if (m === 'own' && !keepShares) share[0] += 100 - total(); [...$('mode').children].forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === m)); draw(); }
+$('mode').addEventListener('ui:change', (e) => set(e.detail.value));
+const read = (v) => { const n = parseFloat(String(v).replace(',', '.')); return n >= 0 && n <= 100 ? Math.round(n * 10) / 10 : n > 100 ? 100 : 0; };
+$('rows').addEventListener('input', (e) => { const i = +e.target.dataset.i; share[i] = read(e.target.value); last = i === 3 ? 0 : 3; figures(); });
+$('rows').addEventListener('change', (e) => { const i = +e.target.dataset.i; ui.write(e.target, String(share[i])); });
+$('fix').onclick = () => { share[last] = Math.round((share[last] + 100 - total()) * 10) / 10; ui.write($('p' + last), String(share[last])); figures(); $('save').focus(); };
+$('form').onsubmit = (e) => { e.preventDefault(); if (saved) { saved = false; draw(); $('ttl').focus({ preventScroll: true }); return; } if (!figures(true)) return; saved = true; draw(); $('ttl').focus({ preventScroll: true }); ui.settle($('acts')); ui.say('Saved. Starts with the January bill.'); };
+document.addEventListener('ui:state', () => { saved = ui.state === 'saved'; if (/own|add-up/.test(ui.state)) { share = ui.state === 'own-shares' ? [...OWN] : [40, 30, 20, 0]; set('own', true); } else set('people'); });
+</script>
+</body>
+</html>

@@ -59,18 +59,18 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Affinity map `affinity-map` | component | 36 | mapped |  | 0 of 0 | Notes into themes |
 | Selection box with handles `selection-box-with-handles` | component | 36 | mapped |  | 0 of 3 | Box with grips to move, size and turn the chosen thing |
 | Caption editor `caption-editor` | component | 35 | mapped |  | 0 of 4 | Words with times beside the film |
-| Connector lines `connector-lines` | component | 35 | mapped |  | 0 of 4 | A line that stays joined to two things |
+| Connector lines `connector-lines` | component | 35 | built | `diagram-editors` | 1 of 5 | A line that stays joined to two things |
 | Export progress and share `export-progress-and-share` | flow | 35 | mapped |  | 0 of 0 | How far it is, then where to send it |
 | Floating toolbar `floating-toolbar` | component | 35 | reviewed | `toolbars` | 0 of 4 | A bar of tools you can move out of the way or dock |
 | Full-page map `full-page-map` | page | 35 | reviewed | `map-search-pages` | 1 of 3 | A map that fills the screen with tools on it |
 | Palette generator `palette-generator` | component | 35 | reviewed | `colour-pickers` | 1 of 4 | Make a set of colours that fit, lock the ones you like |
 | QR code maker `qr-code-maker` | screen | 35 | mapped |  | 0 of 2 | Choose the content, style it, test and download |
-| Shape tools `shape-tools` | component | 35 | mapped |  | 0 of 2 | Draw basic shapes by dragging |
-| Address not found on a map `address-not-found-on-a-map` | component | 33 | mapped |  | 0 of 0 | Offers likely places when a search fails |
-| Artboards on a canvas `artboards-on-a-canvas` | component | 33 | mapped |  | 0 of 3 | Several framed pages lying on one surface |
+| Shape tools `shape-tools` | component | 35 | reviewed | `toolbars` | 1 of 3 | Draw basic shapes by dragging |
+| Address not found on a map `address-not-found-on-a-map` | component | 33 | reviewed | `address-fields` | 1 of 1 | Offers likely places when a search fails |
+| Artboards on a canvas `artboards-on-a-canvas` | component | 33 | built | `canvas-editors` | 1 of 4 | Several framed pages lying on one surface |
 | Blur or censor areas `blur-or-censor-areas` | component | 33 | reviewed | `file-viewers` `image-editors` | 2 of 5 | Hide faces, names or numbers in a picture or film |
 | Canvas grid settings `canvas-grid-settings` | component | 33 | mapped |  | 0 of 4 | Show a grid, set its size and whether things stick to it |
-| Canvas minimap `canvas-minimap` | component | 33 | mapped |  | 0 of 2 | A tiny copy of a big board; drag the frame to move there |
+| Canvas minimap `canvas-minimap` | component | 33 | built | `pan-and-zoom` | 1 of 3 | A tiny copy of a big board; drag the frame to move there |
 | Clip trimmer `clip-trimmer` | component | 33 | mapped |  | 0 of 3 | Pull in the start and end of a clip |
 | Edit a picture by words `edit-a-picture-by-words` | component | 33 | built | `image-editors` | 1 of 1 | Write what should change and choose among the results |
 | Game main menu `game-main-menu` | screen | 33 | reviewed | `app-shells-on-console` | 0 of 4 | Play, options and quit |
@@ -78,7 +78,7 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Hotspot editor for pictures `hotspot-editor-for-pictures` | component | 33 | mapped |  | 0 of 2 | Place spots with notes or links on a picture |
 | Image size dialog `image-size-dialog` | component | 33 | built | `image-editors` | 1 of 3 | Change pixels or print size with ratio kept |
 | Magic resize `magic-resize` | component | 33 | mapped |  | 0 of 2 | One design turned into many formats |
-| Map legend `map-legend` | component | 33 | mapped |  | 0 of 0 | What the colours and signs mean |
+| Map legend `map-legend` | component | 33 | reviewed | `maps` | 1 of 1 | What the colours and signs mean |
 | Pause menu `pause-menu` | screen | 33 | mapped |  | 0 of 2 | Go on, options, leave |
 | Route on map `route-on-map` | component | 33 | reviewed | `maps` | 1 of 3 | The way between places, drawn |
 | Split view of one document `split-view-of-one-document` | component | 33 | mapped |  | 0 of 0 | The same work at two zooms or two places |

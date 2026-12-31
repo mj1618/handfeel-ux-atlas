@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merge tickets</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the same in every option of this type */
+  body { margin: 0; background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; } ul, ol, fieldset { padding: 0; } ul, ol { list-style: none; } fieldset { border: 0; min-width: 0; }
+  p, li { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; } [hidden] { display: none !important; }
+  h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+  .ui-page { max-width: 1120px; margin-inline: auto; width: 100%; box-sizing: border-box; }
+  .top { display: grid; gap: 4px; } .top p { color: var(--text-muted); max-width: 64ch; }
+  @media (max-width: 860px) { h1 { font-size: 22px; line-height: 28px; } .ui-page { padding-top: var(--sp-5); } }
+  /* this option */
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-10); align-items: start; } .left { display: grid; gap: var(--sp-6); } .list li { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 2px var(--sp-3); padding: var(--sp-4) 0; border-top: 1px solid var(--line); align-items: start; } .list li > label { display: grid; gap: 2px; cursor: pointer; overflow-wrap: anywhere; } .list small { color: var(--text-muted); font-size: var(--fs-13); } .list .ui-check { margin-top: 2px; } .list .keep { min-width: 92px; display: flex; justify-content: flex-end; }
+  .add { display: flex; gap: var(--sp-2); align-items: end; } .add .ui-field { flex: 1; min-width: 0; } .foot { display: grid; gap: var(--sp-4); }
+  .one { background: var(--surface-2); border-radius: var(--r-lg); padding: var(--sp-5); display: grid; gap: var(--sp-4); } .msgs { display: grid; gap: var(--sp-4); } .msgs li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 2px var(--sp-3); } .msgs p { grid-column: 2; } .msgs .who { display: flex; gap: var(--sp-2); flex-wrap: wrap; align-items: baseline; } .msgs .who span { color: var(--text-muted); font-size: var(--fs-13); } .msgs .ui-avatar { grid-row: span 2; }
+  .done { display: grid; gap: var(--sp-6); max-width: 680px; }
+  @media (max-width: 860px) { .split { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="ui-page" id="view"></main>
+<!-- handfeel:component:end -->
+<script>
+{
+  /* the same in every option of this type */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast, money } = ui, h = ui.escape, D = ui.date;
+  const long = (iso) => { const d = D.fromIso(iso); return `${d.getDate()} ${D.MONTHS[d.getMonth()]} ${d.getFullYear()}`; };
+  const see = (el) => { if (!el) return; el.focus({ preventScroll: true }); const r = el.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) scrollTo(0, 0); };
+  document.addEventListener('click', (e) => { if (e.target.closest('[data-demo]')) { e.preventDefault(); toast('That page is not part of this demo', { kind: 'info' }); } });
+  /* this option */
+  const NF = ['NF', 3, 'Nadia Ferreira'], MO = ['MO', 2, 'Malik Osei'], SB = ['SB', 5, 'Sam Bright'];
+  const T = {
+    4182: { t: 'Desks came in the wrong colour', who: NF, by: 'Email', n: 2, m: [['0905', NF, '9:05 am', 'We ordered 24 desks in oak. All of them are white. Can you change them before 1 March?'], ['0940', MO, '9:40 am', 'Sorry, Nadia. I am asking the warehouse now.']] },
+    4186: { t: 'Wrong desks', who: NF, by: 'Website chat', n: 1, m: [['1112', NF, '11:12 am', 'Hello, is somebody looking at our white desks?']] },
+    4189: { t: 'Order 4188, photo of the desks', who: NF, by: 'Website form', n: 1, m: [['1326', NF, '1:26 pm', 'Here is a photo of the label. It says white oak.']] },
+    4175: { t: 'Invoice for order 4188', who: SB, by: 'Email', n: 1, m: [['0830', SB, '8:30 am', 'Please send the invoice again, to accounts@brightwaterphysio.example.']] } };
+  const NOTE = (n) => `Hi Nadia, I put your ${n === 2 ? 'two' : 'three'} messages together. You get one answer here, today by 5 pm.`;
+  let S;
+  const face = (p, c = '') => `<span class="ui-avatar ${c} ui-avatar--${p[1]}" aria-hidden="true">${p[0]}</span>`;
+  const on = () => S.list.filter((id) => S.on.has(id)), msgs = () => on().flatMap((id) => T[id].m.map((m) => [...m, id])).sort((a, b) => a[0].localeCompare(b[0]));
+  const other = () => on().find((id) => T[id].who !== T[S.keep].who);
+  const thread = () => msgs().map(([, p, at, text, id]) => `<li>${face(p, 'ui-avatar--sm')}<div class="who"><b>${p[2]}</b><span>${at}, ${T[id].by.toLowerCase()}, #${id}</span></div><p>${text}</p></li>`).join('');
+  const list = () => { $('#list').innerHTML = S.list.map((id) => { const t = T[id], c = S.on.has(id); return `<li><input class="ui-check" type="checkbox" id="c${id}" data-c="${id}" ${c ? 'checked' : ''}><label for="c${id}"><b>${t.t}</b><small>#${id}, ${t.who[2]}, ${t.by.toLowerCase()}, ${t.m[0][2]}</small></label><span class="keep">${id === S.keep ? '<span class="ui-badge ui-badge--accent">Stays open</span>' : c ? `<button type="button" class="ui-btn ui-btn--sm" data-keep="${id}" aria-label="Keep #${id} open">Keep this</button>` : ''}</span></li>`; }).join(''); };
+  function rest() {
+    const n = on().length, o = other(); $('#thread').innerHTML = thread(); if (!S.own) { S.note = NOTE(n); $('#note').value = S.note; } $('#one-t').textContent = `#${S.keep} ${T[S.keep].t}`; $('#go').textContent = n > 1 ? `Merge ${n} tickets` : 'Merge'; $('#go').disabled = n < 2;
+    $('#warn').innerHTML = o ? `<div class="ui-alert ui-alert--warn">${icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">Two different people</p><p>${T[o].who[2]} would get every answer to ${T[S.keep].who[2]}, and the other way round.</p></div></div>` : n < 2 ? '<p class="ui-muted">Tick at least two tickets.</p>' : ''; $('#tell-t').textContent = `Tell ${T[S.keep].who[2].split(' ')[0]}`;
+  }
+  function form() {
+    $('#view').innerHTML = `<header class="top"><h1 tabindex="-1">Merge tickets</h1><p>Several tickets about the same thing become one.</p></header><div class="split"><form class="left" id="form" novalidate><div><h2 style="margin-bottom:8px">Which belong together?</h2><ul class="list" id="list"></ul></div>
+      <div class="add"><div class="ui-field"><label class="ui-label" for="no">Another ticket</label><input class="ui-input" id="no" inputmode="numeric" placeholder="Number, such as 4175" autocomplete="off" aria-describedby="no-e"></div><button type="button" class="ui-btn ui-btn--lg" id="add">Add</button></div><p class="ui-error" id="no-e" role="alert" hidden style="margin-top:-16px"></p>
+      <div class="foot"><div id="warn" role="status"></div><label class="ui-choice"><input class="ui-check" type="checkbox" id="tell" ${S.tell ? 'checked' : ''}><span id="tell-t"></span></label><div class="ui-field" id="note-f" ${S.tell ? '' : 'hidden'}><textarea class="ui-textarea" id="note" rows="2" aria-label="Message to the customer">${h(S.note)}</textarea></div><div class="ui-row"><button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Merge</button><button class="ui-btn ui-btn--lg" type="button" data-demo>Cancel</button></div></div></form>
+      <section class="one" aria-label="The ticket after merging"><div><p class="ui-small ui-muted">After merging</p><h2 id="one-t"></h2></div><ul class="msgs" id="thread"></ul></section></div>`;
+    list(); rest();
+  }
+  function done(focus) {
+    const gone = on().filter((id) => id !== S.keep);
+    $('#view').innerHTML = `<section class="done"><header class="top"><h1 tabindex="-1">${gone.length + 1} tickets are now #${S.keep}</h1><p>${gone.map((id) => '#' + id).join(' and ')} ${gone.length === 1 ? 'is closed and opens' : 'are closed and open'} this one. ${S.tell && S.note.trim() ? `${T[S.keep].who[2].split(' ')[0]} got your message.` : 'The customer was not told.'}</p></header><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary ui-btn--lg" data-demo>Answer ${T[S.keep].who[2].split(' ')[0]}</button><button class="ui-btn ui-btn--lg" id="undo">Separate them again</button></div><section class="one"><h2>${T[S.keep].t}</h2><ul class="msgs">${thread()}</ul></section></section>`;
+    if (focus) { scrollTo(0, 0); $('#view h1').focus({ preventScroll: true }); }
+  }
+  const err = (t) => { $('#no-e').textContent = t; $('#no-e').hidden = !t; $('#no').setAttribute('aria-invalid', String(!!t)); };
+  function add() {
+    const v = +$('#no').value.replace(/\D/g, ''); if (!v) { err('Write the number of the ticket'); return $('#no').focus(); } if (S.list.includes(v)) { S.on.add(v); err(''); $('#no').value = ''; list(); rest(); return $('#c' + v).focus(); }
+    if (!T[v]) { err(`There is no open ticket #${v}`); return $('#no').focus(); } S.list.push(v); S.on.add(v); $('#no').value = ''; err(''); list(); rest(); $('#c' + v).focus();
+  }
+  document.addEventListener('change', (e) => { const el = e.target; if (el.dataset.c) { const id = +el.dataset.c; el.checked ? S.on.add(id) : S.on.delete(id); if (!S.on.has(S.keep)) S.keep = on()[0] ?? id; if (!S.on.size) S.on.add(S.keep); list(); rest(); $('#c' + id).focus(); } if (el.id === 'tell') { S.tell = el.checked; $('#note-f').hidden = !S.tell; } });
+  document.addEventListener('input', (e) => { if (e.target.id === 'note') { S.note = e.target.value; S.own = true; } if (e.target.id === 'no') err(''); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.id === 'no') { e.preventDefault(); add(); } });
+  document.addEventListener('submit', (e) => { e.preventDefault(); const b = $('#go'); if (b.disabled || b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true'); setTimeout(() => done(true), 700); });
+  document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'add') add(); if (b.dataset.keep) { S.keep = +b.dataset.keep; list(); rest(); $('#c' + S.keep).focus(); ui.say(`#${S.keep} stays open`); } if (b.id === 'undo') { form(); scrollTo(0, 0); $('#view h1').focus({ preventScroll: true }); toast(S.tell ? 'Separated. The message to Nadia was sent already.' : 'Separated. They are single tickets again.'); } });
+  document.addEventListener('ui:state', () => { const s = ui.state; S = { list: [4182, 4186, 4189], on: new Set([4182, 4186, 4189]), keep: 4182, tell: true, note: NOTE(3) }; if (s === 'two-people') { S.list.push(4175); S.on = new Set([4182, 4175]); S.tell = false; } if (s === 'only-one') S.on = new Set([4182]); s === 'merged' ? done() : form(); });
+}
+</script>
+</body>
+</html>

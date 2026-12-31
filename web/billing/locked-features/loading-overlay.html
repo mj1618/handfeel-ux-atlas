@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loading overlay</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, h4, p, ul, ol, dl, dd, fieldset { margin: 0; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page { max-width: 900px; margin-inline: auto; }
+.two { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--sp-6); align-items: start; }
+.part { position: relative; border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; } .part > .in { padding: var(--sp-5); display: grid; gap: var(--sp-4); }
+.cover { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; background: color-mix(in oklab, var(--surface) 78%, transparent); cursor: progress; animation: ci .18s var(--ease-out); } @keyframes ci { from { opacity: 0; } } .cover.page { position: fixed; z-index: 40; } .cover[hidden] { display: none; }
+.cover > div { background: var(--surface-float); border: 1px solid var(--line-press); border-radius: var(--r-lg); box-shadow: var(--shadow); padding: var(--sp-4) var(--sp-5); display: grid; gap: var(--sp-3); justify-items: center; text-align: center; max-width: min(300px, calc(100% - 24px)); cursor: default; } .cover b { font-variant-numeric: tabular-nums; } .cover > div:focus { outline: 0; }
+.ui-dialog .part { border: 0; border-radius: 0; margin: calc(-1 * var(--sp-2)); padding: var(--sp-2); }
+@media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); } .tools .ui-segment { display: flex; width: 100%; } .tools .ui-segment button { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-stack ui-stack--lg" id="main">
+  <div class="ui-spread tools"><h1>Prices</h1><span class="ui-segment" id="kind" role="group" aria-label="What is covered"><button type="button" data-value="part" aria-pressed="true">One part</button><button type="button" data-value="dialog" aria-pressed="false">A window</button><button type="button" data-value="page" aria-pressed="false">Whole page</button></span></div>
+  <div class="two">
+    <section class="part" id="p1" aria-labelledby="ph"><div class="in"><div class="ui-spread"><h2 class="ui-heading" id="ph">Trade price list</h2><button type="button" class="ui-btn" id="run">Raise by 5%</button></div><table class="ui-table ui-table--compact"><thead><tr><th>Product</th><th class="is-num">Price</th></tr></thead><tbody id="b"></tbody></table></div><div class="cover" id="c1" hidden></div></section>
+    <section class="ui-stack ui-stack--sm"><div class="ui-field"><label class="ui-label" for="note">Note to customers</label><textarea class="ui-textarea" id="note" rows="6">New prices from 1 January. Orders placed before then keep the old ones.</textarea></div><p class="ui-small ui-muted" id="hint"></p></section>
+  </div>
+</main>
+<dialog class="ui-dialog" id="dlg" data-ui-strict><div class="ui-dialog__head"><h2 class="ui-dialog__title">Raise trade prices</h2></div><div class="ui-dialog__body"><div class="part" id="p2"><div class="in" style="padding:0"><div class="ui-field"><label class="ui-label" for="by">By how much</label><div class="ui-control"><input class="ui-input ui-input--num" id="by" inputmode="decimal" value="5"><span class="ui-control__affix">%</span></div></div><label class="ui-choice"><input class="ui-check" type="checkbox" checked><span>Round to 5 cents</span></label><div class="ui-row" style="justify-content:end"><button type="button" class="ui-btn" data-ui-close>Cancel</button><button type="button" class="ui-btn ui-btn--primary" id="run2">Raise 48 prices</button></div></div><div class="cover" id="c2" hidden></div></div></div></dialog>
+<div class="cover page" id="c3" hidden></div>
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], S = ui.state, m = ui.money;
+const P = [['Tumbler, 300 ml', 8.5], ['Espresso cup with saucer', 12.9], ['Milk jug, 600 ml', 34], ['Barista cloths, 12', 19.8], ['Dinner plate, 27 cm', 16.4], ['Serving tray, oak', 58]]; let f = 1, kind = 'part', tick, job = null;
+const rows = () => $('#b').innerHTML = P.map(p => `<tr><td>${p[0]}</td><td class="is-num">${m(Math.round(p[1] * f * 20) / 20)}</td></tr>`).join('');
+const C = { part: ['#c1', '#p1 .in', '#run'], dialog: ['#c2', '#p2 .in', '#run2'], page: ['#c3', '#main', '#run'] };
+function face(h) { const c = $(C[job.k][0]); c.innerHTML = `<div tabindex="-1" role="${job.bad ? 'alert' : 'status'}">${h}</div>`; }
+function paint() { const slow = job.t >= 100; face(`<span class="ui-spinner" aria-hidden="true"></span><b>${job.n} of 48 prices changed</b>${slow ? '<span class="ui-small ui-muted">This takes longer than usual.</span><button type="button" class="ui-btn ui-btn--sm" data-c="stop">Stop and undo</button>' : ''}`); }
+function start(o = {}) { if (job) return; job = { k: kind, t: 0, n: 0, slow: S === 'slow' && o.first, fail: S === 'failed' && o.first, ...o }; const [c, inn, btn] = C[job.k], i = $(inn), had = i.contains(document.activeElement); i.inert = true; const on = () => { if (!job) return; $(c).hidden = false; if (!job.bad) paint(); if (had) $(c + ' > div').focus({ preventScroll: true }); };
+  if (o.first) { if (job.slow) { job.t = 100; job.n = 31; } on(); if (job.fail) return fail(); } else setTimeout(on, 300);
+  tick = setInterval(() => { job.t++; if (hf?.paused) return; const was = job.n; job.n = Math.min(48, job.slow ? 31 + Math.floor((job.t - 100) / 12) : Math.floor(job.t * 48 / 60)); if (job.n >= 48) return done(); if ((job.n !== was && !$(c).hidden) || job.t === 100) { const b = $(c + ' b'); if (b && job.t !== 100) b.textContent = job.n + ' of 48 prices changed'; else paint(); } }, 100); }
+function end() { clearInterval(tick); const [c, inn, btn] = C[job.k]; $(c).hidden = true; $(inn).inert = false; const k = job.k; job = null; return [k, btn]; }
+function done() { f *= 1.05; rows(); const [k, btn] = end(); if (k === 'dialog') ui.close('dlg'); if (document.activeElement === document.body || k === 'dialog') $(k === 'dialog' ? '#run' : btn).focus({ preventScroll: true }); ui.toast('48 prices are 5% higher', { action: 'Undo', onAction() { f /= 1.05; rows(); } }); }
+function fail() { clearInterval(tick); job.bad = true; job.n = 0; face(`${ui.icon('x-circle')}<b>The prices did not change</b><span class="ui-small ui-muted">The connection broke. All 48 are as before.</span><div class="ui-row"><button type="button" class="ui-btn ui-btn--sm" data-c="close">Close</button><button type="button" class="ui-btn ui-btn--sm ui-btn--primary" data-c="again">Try again</button></div>`); }
+$$('.cover').forEach(c => c.addEventListener('click', e => { const a = e.target.closest('[data-c]')?.dataset.c; if (!a) return; const [, b] = end(); $(b).focus(); if (a === 'again') start(); if (a === 'stop') ui.toast('Stopped. All prices are as before.'); }));
+$('#run').onclick = () => { if (kind === 'dialog') ui.open('dlg'); else start(); }; $('#run2').onclick = () => start();
+$('#dlg').addEventListener('cancel', e => { if (job) e.preventDefault(); });
+function set(k) { kind = k; $$('#kind button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.value === k))); $('#run').textContent = k === 'dialog' ? 'Raise prices…' : 'Raise by 5%'; $('#hint').textContent = k === 'page' ? '' : 'You can write here while the prices change.'; }
+$('#kind').addEventListener('ui:change', e => { if (job) { const b = end()[1]; } set(e.detail.value); if (kind === 'dialog') { ui.open('dlg'); } setTimeout(() => start(kind === 'dialog' ? {} : {}), 60); });
+rows(); set({ 'in-a-window': 'dialog', 'whole-page': 'page' }[S] || 'part'); if (S !== 'finished') addEventListener('load', () => { if (kind === 'dialog') ui.open('dlg'); start({ first: true }); });
+</script>
+</body>
+</html>

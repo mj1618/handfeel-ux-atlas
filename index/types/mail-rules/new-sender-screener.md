@@ -82,3 +82,4 @@ No and Yes are two wide buttons under each card. The setting fills the width abo
 - [Spam folder with reasons](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-rules/spam-folder-with-reasons.md): Messages that may be real stand on top, each with why it is here and a Not spam button.
 - [Rule from a message](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-rules/rule-from-a-message.md): Open a mail, press Make a rule, and pick which others like it should go the same way.
 - [Caller ID, spam warning and call screening](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens/caller-id-and-call-screening.md) in Voice and video calls: Shows what is known about a number, and can ask the caller first.
+- Alternative to [Block list](https://mj1618.github.io/handfeel-ux-atlas/index/types/visibility-settings/block-list.md) in Who can see and reach you: Everyone you blocked in one list with Unblock, and Block right at the message.

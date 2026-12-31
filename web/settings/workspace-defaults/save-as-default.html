@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Save as my default</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, h4, p, ul, ol, dl, dd, fieldset { margin: 0; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page { max-width: 640px; margin-inline: auto; }
+#fs { display: grid; } .ui-field { min-width: 0; } .d { min-height: 38px; padding-bottom: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: var(--fs-13); color: var(--text-muted); }
+.d .ui-btn { margin-left: -8px; } .d svg { flex: none; }
+</style>
+</head>
+<body>
+<main class="ui-page ui-stack ui-stack--lg">
+  <h1 id="h" tabindex="-1">New order</h1>
+  <form class="ui-stack" id="f" autocomplete="off">
+    <div class="ui-field"><label class="ui-label" for="cust">Customer</label><input class="ui-input" id="cust" value="Café Lumen"></div>
+    <div id="fs"></div>
+    <div class="ui-field"><label class="ui-label" for="ref">Their reference <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="ref"></div>
+    <div><button class="ui-btn ui-btn--primary">Create order</button></div>
+  </form>
+</main>
+<div class="ui-popover" id="pop" popover><p id="popt"></p><div class="ui-row ui-row--wrap" style="margin-top:12px"><button type="button" class="ui-btn" id="stop">Stop filling it in</button></div></div>
+<script>
+const $ = s => document.querySelector(s), S = ui.state;
+const R = [['wh', 'Send from', ['Dandenong warehouse', 'Fitzroy warehouse', 'Showroom']], ['del', 'Delivery', ['In 2 working days', 'Next working day', 'In one week']], ['pay', 'Payment terms', ['14 days', '30 days', 'On order']]];
+const co = k => R.find(r => r[0] === k)[2][0]; let mine = {}, val = {}, just = {}, no = 4182, asked = '';
+if (S === 'saved') { mine = { wh: 'Fitzroy warehouse' }; just = { wh: 1 }; } if (S === 'next-order') { mine = { wh: 'Fitzroy warehouse' }; no = 4183; }
+const reset = () => R.forEach(r => val[r[0]] = mine[r[0]] || co(r[0])); reset(); if (S === 'default') val.wh = 'Fitzroy warehouse';
+$('#fs').innerHTML = R.map(r => `<div class="ui-field"><label class="ui-label" for="v-${r[0]}">${r[1]}</label><span class="ui-select"><select id="v-${r[0]}" data-k="${r[0]}">${r[2].map(o => `<option>${o}</option>`).join('')}</select></span><div class="d" id="d-${r[0]}" aria-live="polite"></div></div>`).join('');
+function line(k) { const v = val[k], d = mine[k], h = $('#d-' + k); $('#v-' + k).value = v;
+  h.innerHTML = just[k] && v === d ? `${ui.icon('check', 'sm')}<span>${v} will be filled in every time</span><button type="button" class="ui-btn ui-btn--link ui-btn--sm" style="margin:0" data-undo="${k}">Undo</button>` : v !== (d || co(k)) ? `<button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-save="${k}">${ui.icon('pin', 'sm')}Always use ${v}</button>` : d ? `<span>Filled in for you</span><button type="button" class="ui-btn ui-btn--link ui-btn--sm" style="margin:0" data-ui-popover="pop" data-why="${k}">Change</button>` : ''; }
+const all = () => R.forEach(r => line(r[0]));
+$('#fs').addEventListener('change', e => { const k = e.target.dataset.k; val[k] = e.target.value; delete just[k]; line(k); });
+$('#fs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const k = b.dataset.save, u = b.dataset.undo;
+  if (k) { just[k] = { was: mine[k] }; mine[k] = val[k]; line(k); $(`[data-undo=${k}]`).focus(); } if (u) { const w = just[u].was; w ? mine[u] = w : delete mine[u]; delete just[u]; line(u); ($(`[data-save=${u}]`) || $('#v-' + u)).focus(); }
+  if (b.dataset.why) { asked = b.dataset.why; $('#popt').textContent = `You chose ${mine[asked]} as your default. The company uses ${co(asked)}. Pick another above to replace it, or`; } });
+$('#stop').onclick = () => { const k = asked, was = mine[k]; ui.hide($('#pop')); delete mine[k]; val[k] = co(k); line(k); $('#v-' + k).focus(); ui.toast(co(k) + ' again, like everybody', { action: 'Undo', onAction() { mine[k] = val[k] = was; line(k); } }); };
+$('#f').addEventListener('submit', e => { e.preventDefault(); const n = no++; just = {}; reset(); all(); $('#cust').value = ''; $('#ref').value = ''; $('#h').focus(); ui.settle($('#f')); scrollTo(0, 0); const m = Object.keys(mine); ui.toast(`Order #${n} is created. The next one starts ${m.length ? 'with ' + m.map(k => mine[k]).join(', ') : 'with the company’s values'}.`); });
+if (S === 'next-order') $('#cust').value = ''; if (S === 'saved') val.wh = mine.wh; all();
+</script>
+</body>
+</html>

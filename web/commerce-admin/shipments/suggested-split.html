@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suggested shipping plan</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--bg); } .ui-page { max-width: 1080px; margin-inline: auto; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 20px; } .panel h2, .panel h3 { margin: 0 0 12px; font-size: var(--fs-16); line-height: var(--lh-16); } .panel p { margin: 0; } .panel[hidden] { display: none; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start; } .two[hidden] { display: none; } .two > * { min-width: 0; } .stack { display: grid; gap: 16px; min-width: 0; }
+.sum { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; } .big { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.pagehead { display: grid; gap: 4px; } .pagehead h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); overflow-wrap: anywhere; } .pagehead p { margin: 0; color: var(--text-muted); }
+[tabindex="-1"]:focus { outline: none; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .panel { padding: 16px; } .ui-page { padding-bottom: 40px; } }
+.plans { display: grid; gap: 12px; } .pl { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 2px 14px; padding: 16px 18px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); cursor: pointer; } .pl:has(:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); } .pl b { font-size: var(--fs-16); line-height: var(--lh-16); } .pl .pr { font-size: var(--fs-16); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .pl small { grid-column: 2 / -1; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .pl .ui-badge { margin-left: 8px; vertical-align: 1px; }
+.from { padding: 14px 0; border-top: 1px solid var(--line); } .from:first-child { border-top: 0; padding-top: 0; } .from h3 { margin: 0 0 4px; display: flex; justify-content: space-between; gap: 12px; } .from h3 span { font-weight: var(--fw-regular); font-size: var(--fs-13); color: var(--text-muted); } .from ul { list-style: none; margin: 0; padding: 0; } .from li { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 36px; } .from li > span { min-width: 0; }
+.side .ui-btn--primary { margin-top: 12px; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="ui-page"><header class="pagehead"><h1 id="h1" tabindex="-1">Send order #4182</h1><p id="lead"></p></header>
+<div class="two" id="work"><div class="plans" id="plans" role="radiogroup" aria-label="How to send it"></div><aside class="side"><section class="panel"><div id="det"></div><button type="button" class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="go"></button></section></aside></div>
+<section class="panel" id="after" hidden></section><div class="ui-menu" id="mv" popover></div></main>
+<!-- handfeel:component:end -->
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const L = { lamp: { n: 'Desk lamp, brass', kg: 1.4 }, wool: { n: 'Wool throw, charcoal', kg: 0.9 }, cush: { n: 'Linen cushion cover, 50 × 50 cm', kg: 0.2 }, dish: { n: 'Dinner set, 16 pieces', kg: 8.6 } };
+const kg = (n) => (Math.round(n * 10) / 10).toFixed(1) + ' kg', many = (n, one, more) => n + ' ' + (n === 1 ? one : more || one + 's');
+const day = (d) => ui.date.DAYS[d.getDay()].slice(0, 3) + ' ' + d.getDate() + ' ' + ui.date.MONTHS[d.getMonth()].slice(0, 3);
+const T = ui.date.today(), D = (n) => ui.date.addDays(T, n), $id = (x) => document.getElementById(x), mv = $id('mv'), ORDER = { lamp: 1, wool: 2, cush: 4, dish: 2 };
+const PLACE = { w: ['Warehouse', 2, 8.2], c: ['Collins Street shop', 1, 9.4], n: ['Northcote shop', 1, 15.4] }; // name, days, price of a parcel
+let STOCK, plans, now = 0;
+const cost = (p) => Object.entries(p.from).reduce((a, [k, l]) => a + PLACE[k][2] + 1.1 * l.reduce((x, i) => x + ORDER[i] * L[i].kg, 0), 0), last = (p) => D(Math.max(...Object.keys(p.from).map((k) => PLACE[k][1])) + (p.wait || 0));
+const placeOf = (p, i) => Object.keys(p.from).find((k) => p.from[k].includes(i)), can = (i) => Object.keys(PLACE).filter((k) => (STOCK[k][i] || 0) >= ORDER[i]);
+function plansDraw() { $id('plans').innerHTML = plans.map((p, i) => { const n = Object.keys(p.from).length; return '<label class="pl"><input class="ui-radio" type="radio" name="p" value="' + i + '"' + (i === now ? ' checked' : '') + '><span><b>Arrives ' + day(last(p)) + '</b>' + (p.tag ? '<span class="ui-badge">' + p.tag + '</span>' : '') + '</span><span class="pr">' + ui.money(cost(p)) + '</span><small>' + many(n, 'parcel') + (p.wait ? ', sent when the dinner sets are back in the warehouse' : n > 1 ? ', from ' + Object.keys(p.from).map((k) => PLACE[k][0]).join(' and ') : ', from ' + PLACE[Object.keys(p.from)[0]][0]) + '</small></label>'; }).join(''); }
+function det() { const p = plans[now], ks = Object.keys(p.from); $id('det').innerHTML = ks.map((k) => '<div class="from"><h3>' + PLACE[k][0] + '<span>' + (p.wait ? 'waits until ' + day(D(p.wait)) : 'sends today') + '</span></h3><ul>' + p.from[k].map((i) => '<li><span>' + ORDER[i] + ' × ' + L[i].n + '</span>' + (can(i).length > 1 && !p.wait ? '<button type="button" class="ui-btn ui-btn--sm ui-btn--ghost" data-i="' + i + '" aria-label="Send ' + L[i].n + ' from another place">Change</button>' : '') + '</li>').join('') + '</ul></div>').join(''); $id('go').textContent = p.wait ? 'Wait and send 1 parcel' : 'Send ' + many(ks.length, 'parcel'); }
+$id('plans').addEventListener('change', (e) => { now = +e.target.value; det(); });
+$id('det').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (!b) return; const i = b.dataset.i, at = placeOf(plans[now], i); mv.dataset.i = i; mv.innerHTML = can(i).filter((k) => k !== at).map((k) => '<button class="ui-menu__item" data-to="' + k + '"><span>From ' + PLACE[k][0] + '</span><span class="ui-menu__end ui-muted">' + STOCK[k][i] + ' there</span></button>').join(''); ui.show(mv, b, { align: 'end' }); $('button', mv).focus({ focusVisible: false }); });
+/* Changing one item makes a plan of your own. The suggestions stay as they are, to go back to. */
+mv.addEventListener('click', (e) => { const b = e.target.closest('[data-to]'); if (!b) return; ui.hide(mv); const i = mv.dataset.i, src = plans[now], from = {}; for (const k in src.from) { const l = src.from[k].filter((x) => x !== i); if (l.length) from[k] = l; } (from[b.dataset.to] = from[b.dataset.to] || []).push(i); plans = plans.filter((p) => p.tag !== 'Yours'); plans.push({ from, tag: 'Yours' }); now = plans.length - 1; plansDraw(); det(); $('[name=p]:checked').focus({ focusVisible: false }); ui.say('Your own plan: ' + day(last(plans[now])) + ', ' + ui.money(cost(plans[now]))); });
+$id('go').addEventListener('click', () => { after(); $id('h1').focus(); ui.settle($id('after')); });
+function after() { const p = plans[now]; $id('work').hidden = true; $id('after').hidden = false; $id('h1').textContent = p.wait ? 'Order #4182 waits until ' + day(D(p.wait)) : 'Order #4182 goes out today'; $id('lead').textContent = 'Margaux knows: ' + (p.wait ? 'one parcel' : many(Object.keys(p.from).length, 'parcel')) + ', the last one by ' + day(last(p)) + '.'; $id('after').innerHTML = Object.keys(p.from).map((k) => '<div class="from"><h3>' + PLACE[k][0] + '<span>' + (p.wait ? 'packs on ' + day(D(p.wait)) : 'has the packing list') + '</span></h3><ul>' + p.from[k].map((i) => '<li><span>' + L[i].n + '</span><span class="ui-num">' + ORDER[i] + '</span></li>').join('') + '</ul></div>').join('') + '<button type="button" class="ui-btn" id="undo" style="margin-top:12px">Change the plan</button>'; $id('undo').addEventListener('click', () => { start(true); $id('h1').focus(); }); }
+function start(keep) { $id('work').hidden = false; $id('after').hidden = true; $id('h1').textContent = 'Send order #4182'; if (!keep) now = 0; $id('lead').textContent = ui.state === 'one-place' ? 'The warehouse has everything. One parcel is enough.' : 'No place has everything. When should it arrive?'; plansDraw(); det(); }
+document.addEventListener('ui:state', () => { const s = ui.state; STOCK = s === 'one-place' ? { w: { lamp: 24, wool: 9, cush: 30, dish: 6 }, c: { lamp: 3, wool: 2 }, n: { cush: 11 } } : { w: { wool: 9, cush: 30, dish: 0 }, c: { lamp: 3, wool: 4, dish: 2 }, n: { lamp: 5, cush: 11 } };
+  plans = s === 'one-place' ? [{ from: { w: ['lamp', 'wool', 'cush', 'dish'] }, tag: 'Suggested' }] : [{ from: { w: ['cush'], c: ['lamp', 'wool', 'dish'] }, tag: 'Suggested' }, { from: { n: ['cush'], c: ['lamp', 'wool', 'dish'] }, tag: 'Fastest' }, { from: { w: ['lamp', 'wool', 'cush', 'dish'] }, wait: 8, tag: 'Cheapest' }];
+  if (s === 'sold-out') { delete STOCK.c.dish; plans = [{ from: { w: ['lamp', 'wool', 'cush', 'dish'] }, wait: 8, tag: 'Only way' }]; } start(); if (s === 'sold-out') $id('lead').textContent = 'The dinner sets are sold out everywhere. More arrive on ' + day(D(8)) + '.'; if (s === 'planned') after(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hidden menu items</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, h4, p, ul, ol, dl, dd, fieldset { margin: 0; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); }
+[tabindex="-1"]:focus { outline: 0; }
+.shell { display: grid; grid-template-columns: 264px minmax(0, 1fr); min-height: 100vh; }
+.side { background: var(--surface-2); border-right: 1px solid var(--line); padding: var(--sp-4) var(--sp-3); display: flex; flex-direction: column; gap: var(--sp-3); } .brand { display: flex; align-items: center; gap: 10px; padding: 4px 8px; font-weight: var(--fw-strong); }
+.side .ui-nav__item { width: 100%; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; } .side .ui-nav__item[aria-current=page] { background: var(--wash-2); } .ui-nav__label { padding: 12px 8px 4px; }
+.hid { margin-top: auto; justify-content: start; color: var(--text-muted); } .hid[hidden] { display: none; }
+.who { display: grid; gap: 6px; } .pg { padding: var(--sp-8); max-width: 680px; display: grid; gap: var(--sp-5); align-content: start; } .msg { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: var(--sp-4); display: grid; gap: var(--sp-2); justify-items: start; } .back { display: none; justify-self: start; margin-left: -12px; }
+.places { list-style: none; padding: 0; width: 300px; max-width: 100%; display: grid; gap: var(--sp-3); } .places li { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-3); }
+@media (max-width: 860px) { .shell { grid-template-columns: minmax(0, 1fr); } .side { border: 0; background: var(--surface); padding: var(--sp-4); } .side .ui-nav__item { min-height: 48px; } .hid { margin-top: 0; } .pg { padding: var(--sp-4); } .shell.in .side, .shell:not(.in) .pg { display: none; } .back { display: inline-flex; } }
+</style>
+</head>
+<body>
+<div class="shell" id="sh"><aside class="side"><div class="brand"><span class="ui-avatar ui-avatar--square ui-avatar--mark">H</span>Harrow Street</div>
+  <div class="who"><label class="ui-small ui-muted" for="as">See the menu as</label><span class="ui-select"><select id="as"><option value="wh">Malik, warehouse</option><option value="sales">Priya, sales</option><option value="own">Imogen, owner</option></select></span></div>
+  <nav aria-label="Main" id="nav"></nav><button type="button" class="ui-btn ui-btn--ghost hid" id="hid" data-ui-popover="pl" data-ui-tip-side="right"></button></aside><main class="pg" id="pg"></main></div>
+<div class="ui-popover ui-popover--sheet" id="pl" popover aria-label="Places you do not see"><ul class="places" id="ps"></ul></div>
+<script>
+const $ = s => document.querySelector(s), S = ui.state;
+const G = [['', [['home', 'Home', 'home', 'wh sales own'], ['ord', 'Orders', 'inbox', 'wh sales own'], ['stk', 'Stock', 'box', 'wh own'], ['cus', 'Customers', 'users', 'sales own']]], ['Money', [['inv', 'Invoices', 'receipt', 'sales own'], ['pay', 'Payroll', 'cash', 'own'], ['bank', 'Bank accounts', 'bank', 'own']]], ['Company', [['team', 'Team', 'user-plus', 'own'], ['set', 'Settings', 'settings', 'own']]]], ALL = G.flatMap(g => g[1]);
+let as = S === 'owner' ? 'own' : 'wh', at = S === 'shared-link' || S === 'asked' ? 'pay' : 'home', asked = new Set(S === 'asked' ? ['pay'] : []);
+const may = n => n[3].split(' ').includes(as);
+function nav() { $('#as').value = as; $('#nav').innerHTML = G.map(([t, l]) => { const v = l.filter(may); return v.length ? (t ? `<p class="ui-nav__label">${t}</p>` : '') + `<ul class="ui-nav">${v.map(n => `<li><button type="button" class="ui-nav__item" data-n="${n[0]}" ${n[0] === at ? 'aria-current="page"' : ''}>${ui.icon(n[2])}<span>${n[1]}</span></button></li>`).join('')}</ul>` : ''; }).join('');
+  const h = ALL.filter(n => !may(n)); $('#hid').hidden = !h.length; $('#hid').textContent = h.length + ' places you do not see'; places(h); }
+function places(h) { $('#ps').innerHTML = h.map(n => `<li><span>${n[1]}</span>${asked.has(n[0]) ? '<span class="ui-small ui-muted">Asked today</span>' : `<button type="button" class="ui-btn ui-btn--sm" data-ask="${n[0]}" aria-label="Ask for ${n[1]}">Ask</button>`}</li>`).join(''); }
+function page(focus) { const n = ALL.find(x => x[0] === at), back = `<button type="button" class="ui-btn ui-btn--ghost back" id="bk">${ui.icon('chevron-left')}Menu</button>`;
+  $('#pg').innerHTML = back + (!may(n) ? `<h1 tabindex="-1">You do not have access to ${n[1]}</h1>${asked.has(at) ? `<p>${ui.icon('check', 'sm')} You asked Imogen today. This page opens by itself when she says yes.</p><div><button type="button" class="ui-btn" id="undo">Take it back</button></div>` : `<p>Somebody sent you a link to it. Imogen Kerr can let you in.</p><div class="ui-row ui-row--wrap"><button type="button" class="ui-btn ui-btn--primary" id="ask">Ask Imogen</button><button type="button" class="ui-btn" id="home">Go to Home</button></div>`}` : at === 'home' ? `<h1 tabindex="-1">Home</h1><div class="msg"><p><b>Priya Raghunathan</b> <span class="ui-small ui-muted">9:12 am</span></p><p>Your hours for December are in. Can you check them?</p><button type="button" class="ui-btn" id="link">${ui.icon('link', 'sm')}Payroll, December</button></div>` : `<h1 tabindex="-1">${n[1]}</h1><p class="ui-muted">This part is open for you.</p>`); if (focus) $('#pg h1').focus(); }
+const go = (k, f) => { at = k; nav(); page(f); $('#sh').classList.add('in'); };
+$('#nav').addEventListener('click', e => { const b = e.target.closest('[data-n]'); if (!b) return; const k = b.dataset.n; go(k, innerWidth < 861); if (innerWidth > 860) $(`[data-n=${k}]`).focus(); else scrollTo(0, 0); });
+$('#as').onchange = e => { as = e.target.value; if (!may(ALL.find(n => n[0] === at)) && at !== 'pay') at = 'home'; nav(); page(); ui.say(ALL.filter(may).length + ' places in the menu'); };
+$('#pg').addEventListener('click', e => { const i = e.target.closest('button')?.id; if (i === 'bk') { $('#sh').classList.remove('in'); ($(`[data-n=${at}]`) || $('#as')).focus(); } if (i === 'link') go('pay', true); if (i === 'home') go('home', true); if (i === 'ask') { asked.add(at); nav(); page(); $('#undo').focus(); ui.toast('Imogen gets your question'); } if (i === 'undo') { asked.delete(at); nav(); page(); $('#ask').focus(); } });
+$('#ps').addEventListener('click', e => { const k = e.target.closest('[data-ask]')?.dataset.ask; if (!k) return; asked.add(k); places(ALL.filter(n => !may(n))); page(); ($('#ps [data-ask]') || $('#hid')).focus(); ui.toast('Imogen gets your question about ' + ALL.find(n => n[0] === k)[1]); });
+if (at !== 'home') $('#sh').classList.add('in'); nav(); page();
+</script>
+</body>
+</html>

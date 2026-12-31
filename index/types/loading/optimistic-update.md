@@ -100,6 +100,7 @@ Each row is a card: customer and total, then number and status, then Packed. The
 - [Autosave with a status line](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes/saves-itself.md) in Saving changes: No Save button. A line beside the title says Saving, Saved or Not saved.
 - Alternative to [Offline queue indicator](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence/waiting-to-send.md) in Offline, sync and live presence: “4 changes waiting” opens to show what has not been sent, and counts down when it goes.
 - Alternative to [Loading overlay on one part](https://mj1618.github.io/handfeel-ux-atlas/index/types/result-messages/loading-overlay.md) in Results, celebrations and error details: A veil covers only the form or card that is being saved. The rest of the page works on.
+- Alternative to [Buttons off while saving](https://mj1618.github.io/handfeel-ux-atlas/index/types/locked-features/buttons-off-while-saving.md) in Locked features: Only the buttons stop working for a moment. Everything stays readable.
 
 ## Tested by agents, not by people
 

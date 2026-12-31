@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security hub: report, check and learn about scams</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, h4, p, figure { margin: 0; text-wrap: pretty; } [hidden] { display: none !important; }
+  main { max-width: 1064px; margin: 0 auto; padding: 32px; } h1 { font-size: var(--fs-32); line-height: 40px; font-weight: 600; letter-spacing: -.015em; }
+  h2 { font-size: var(--fs-20); line-height: 28px; font-weight: 600; } h3 { font-size: var(--fs-16); line-height: 24px; font-weight: 600; } .lead { margin-top: 8px; color: var(--text-muted); font-size: var(--fs-16); line-height: 24px; }
+  .pic { display: block; width: 100%; height: 100%; }
+  @media (max-width: 860px) { main { padding: 20px 16px 40px; } h1 { font-size: 26px; line-height: 32px; } }
+  main { max-width: 960px; } .head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px 24px; }
+  .now { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-top: 24px; padding: 20px 24px; border-radius: var(--r-lg); background: color-mix(in oklab, var(--bad) 9%, var(--surface)); } .now h2 { font-size: var(--fs-20); } .now p { font-size: var(--fs-14); } .now > div { flex: 1 1 300px; }
+  .tasks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 16px; } .tasks button { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 12px; align-items: center; padding: 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: inherit; font: 600 var(--fs-16)/24px var(--font-ui); text-align: left; cursor: pointer; } .tasks small { grid-column: 2; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: 400; } .tasks svg { grid-row: 1 / 3; width: 26px; height: 26px; } .tasks button:hover { border-color: var(--text); } .tasks button[aria-selected="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); } .tasks button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .panel { margin-top: 28px; max-width: 680px; } .panel > * + * { margin-top: 16px; } .ui-textarea { min-height: 112px; }
+  .res h2 { display: flex; gap: 10px; align-items: center; } .res h2 svg { width: 26px; height: 26px; flex: none; } .res.is-bad h2 { color: var(--bad); } .res ul { margin: 12px 0 0; padding-left: 20px; } .res li + li { margin-top: 6px; } .res blockquote { margin: 16px 0 0; padding: 14px 16px; border-radius: var(--r-lg); background: var(--surface-2); overflow-wrap: anywhere; } .res .ui-row { margin-top: 20px; flex-wrap: wrap; } mark { padding: 0 2px; }
+  .never { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; } .never li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); } .never svg { color: var(--bad); }
+  @media (max-width: 700px) { .tasks { grid-template-columns: minmax(0, 1fr); gap: 8px; } .tasks button { padding: 12px 16px; } .now { padding: 16px; margin-top: 16px; } .now .ui-btn { width: 100%; } .head .ui-segment { width: 100%; } .head .ui-segment button { flex: 1; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="head"><h1>Think it is a scam?</h1><span class="ui-segment" role="group" aria-label="Who is it for" id="who"><button type="button" aria-pressed="true" data-value="me">For me</button><button type="button" aria-pressed="false" data-value="biz">For my business</button></span></div>
+  <div class="now"><div><h2 id="nowh"></h2><p id="nowp"></p></div><a class="ui-btn ui-btn--danger ui-btn--lg" href="tel:1800160402"><i data-ui-icon="phone"></i>Call 1800 160 402</a></div>
+  <div class="tasks" role="tablist" aria-label="What do you want to do?" id="tasks"></div>
+  <section class="panel" id="panel" role="tabpanel" aria-labelledby="t-check"></section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+let who = 'me', task = 'check', msg = '', view = '';
+const W = {
+  me: { h: 'Already paid, or gave your details?', p: 'Call your bank first, then us. Day and night, free.', ph: 'Paste the text or email here', ex: 'PELLROWE: your refund of $180 is waiting. Confirm your card within 24 hours at pellrowe-refund.example', never: ['Ask for your card number by text, email or phone', 'Ask you to pay with gift cards or by bank transfer', 'Ask to control your phone or computer', 'Call you about a problem you did not report'], what: ['I clicked a link', 'I paid money', 'I gave my card or password', 'Nothing, I only got it'] },
+  biz: { h: 'Already paid a false invoice?', p: 'Call your bank first, then us. Every hour counts.', ph: 'Paste the email or the text of the invoice', ex: 'Dear customer, Pellrowe has changed its bank account. Please pay invoice 40117 urgently to the new account today and keep this confidential.', never: ['Change our bank details by email', 'Ask you to pay to an account in another name', 'Send an invoice for a service visit you did not book', 'Ask staff to keep a payment secret'], what: ['We paid a false invoice', 'We changed bank details', 'Somebody gave a password', 'Nothing, we only got it'] },
+};
+const T = [['report', 'flag', 'Report it', 'Takes a minute'], ['check', 'search', 'Check a message', 'Paste it, see the signs'], ['learn', 'shield', 'What we never ask', 'Four things to remember']];
+const SIGNS = [
+  [/(?<![\w.@-])(?!(?:www\.)?pellrowe\.example\b)(?:[a-z0-9-]+\.)+[a-z]{2,}(?![\w-])/i, (m) => `The address <b>${ui.escape(m)}</b> is not ours. We only use pellrowe.example.`],
+  [/\b(within \d+ hours?|urgent(?:ly)?|immediately|today|final notice|last chance)\b/i, () => 'It rushes you. We give you at least 14 days for anything.'],
+  [/\b(gift cards?|bitcoin|crypto|bank transfer|new (?:bank )?account|changed its bank account)\b/i, () => 'It wants money another way. Our bank details never change by message.'],
+  [/\b(confirm|verify|update) your (card|account|details|password|identity)\b/i, () => 'It asks for your details. We never do that by message.'],
+  [/\b(confidential|do not tell|keep this secret)\b/i, () => 'It wants you to keep it secret.'],
+];
+function tabs() { if (!$('t-check')) $('tasks').innerHTML = T.map(([k, i, n, d]) => `<button type="button" role="tab" id="t-${k}" data-task="${k}" aria-controls="panel" aria-selected="${k === task}" tabindex="${k === task ? 0 : -1}">${ui.icon(i)}<span>${n}</span><small>${d}</small></button>`).join(''); T.forEach(([k]) => { $(`t-${k}`).setAttribute('aria-selected', k === task); $(`t-${k}`).tabIndex = k === task ? 0 : -1; }); $('panel').setAttribute('aria-labelledby', `t-${task}`); }
+function check() {
+  const hits = SIGNS.map(([r, f]) => { const m = msg.match(r); return m && [m[0], f(m[0])]; }).filter(Boolean);
+  let q = ui.escape(msg); for (const [w] of hits) q = q.replace(ui.escape(w), (x) => `<mark>${x}</mark>`);
+  const bad = hits.length > 1;
+  return `<div class="res ${bad ? 'is-bad' : ''}"><h2 tabindex="-1" id="ans">${ui.icon(bad ? 'alert' : 'info')}${bad ? 'This looks like a scam' : hits.length ? 'Be careful with this one' : 'We cannot tell from the words'}</h2>${hits.length ? `<ul>${hits.map((h) => `<li>${h[1]}</li>`).join('')}</ul>` : '<p class="lead">That does not mean it is safe. Do not press the link. Open our site yourself, or ask us.</p>'}<blockquote>${q}</blockquote><div class="ui-row">${hits.length ? '<button class="ui-btn ui-btn--primary" type="button" data-do="to-report">Report it</button>' : '<a class="ui-btn" href="tel:1800160402">Ask us: 1800 160 402</a>'}<button class="ui-btn" type="button" data-do="again">Check another</button></div></div>`;
+}
+function draw(focus) {
+  const w = W[who]; $('nowh').textContent = w.h; $('nowp').textContent = w.p; tabs();
+  $('panel').innerHTML = task === 'learn' ? `<h2>Pellrowe will never</h2><ul class="never">${w.never.map((x) => `<li>${ui.icon('x-circle')}<span>${x}</span></li>`).join('')}</ul><p>If somebody does, stop. Then call us on the number at the top of this page.</p>`
+    : task === 'report' ? (view === 'sent' ? `<div class="res"><h2 tabindex="-1" id="ans">${ui.icon('check-circle')}Thank you. We have your report</h2><p class="lead">Number S-20418. We ask the web host to take the page down and warn other owners.</p><ul id="next"></ul><div class="ui-row"><button class="ui-btn" type="button" data-do="again">Report another</button></div></div>`
+      : `<form id="rep" class="ui-stack ui-stack--lg" novalidate><fieldset class="ui-fieldset" style="border:0;margin:0;padding:0"><legend class="ui-label" style="margin-bottom:8px">What happened?</legend><div class="ui-stack ui-stack--sm">${w.what.map((x, i) => `<label class="ui-row" style="min-height:32px;cursor:pointer"><input class="ui-radio" type="radio" name="what" value="${i}">${x}</label>`).join('')}</div><p class="ui-error" id="rep-e" hidden><i data-ui-icon="alert sm"></i><span>Choose what happened</span></p></fieldset><div class="ui-field"><label class="ui-label" for="rm">The message <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="rm" placeholder="${w.ph}">${ui.escape(msg)}</textarea></div><div><button class="ui-btn ui-btn--primary" type="submit">Send report</button></div></form>`)
+    : view === 'result' ? check()
+    : `<form id="chk" class="ui-stack" novalidate><div class="ui-field"><label class="ui-label" for="cm">What does it say?</label><textarea class="ui-textarea" id="cm" placeholder="${w.ph}" aria-describedby="cm-e">${ui.escape(msg)}</textarea><p class="ui-error" id="cm-e" hidden><i data-ui-icon="alert sm"></i><span>Paste or type the message first</span></p></div><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" type="submit">Check it</button><button class="ui-btn ui-btn--ghost" type="button" data-do="example">Try an example</button></div></form>`;
+  if (focus) ($('ans') || $(`t-${task}`)).focus({ preventScroll: true });
+}
+const go = (t, v = '', f = true) => { task = t; view = v; draw(f); };
+$('tasks').addEventListener('ui:change', (e) => { const t = e.target.closest('[data-task]')?.dataset.task; if (t && (t !== task || view)) go(t, '', false); });
+$('who').addEventListener('ui:change', (e) => { who = e.detail.value; msg = ''; view = ''; draw(); });
+$('panel').addEventListener('input', (e) => { if (e.target.matches('textarea')) msg = e.target.value; });
+$('panel').addEventListener('change', () => { if ($('rep-e')) $('rep-e').hidden = true; });
+$('panel').addEventListener('submit', (e) => {
+  e.preventDefault();
+  if (e.target.id === 'chk') { msg = $('cm').value.trim(); if (!msg) { $('cm-e').hidden = false; $('cm').setAttribute('aria-invalid', 'true'); $('cm').focus(); return; } go('check', 'result'); ui.settle($('panel')); return; }
+  const v = e.target.querySelector('input:checked')?.value; if (v === undefined) { $('rep-e').hidden = false; e.target.querySelector('input').focus(); return; }
+  go('report', 'sent'); msg = ''; $('next').innerHTML = [['Do not type anything on the page that opened.', 'Clear the browsing data of today.'], ['Call your bank now and ask them to stop the payment.', 'Keep the message and the receipt.'], ['Call your bank and block the card.', 'Change the password everywhere you use it.'], ['Delete the message.']][+v].map((x) => `<li>${x}</li>`).join(''); ui.settle($('panel'));
+});
+$('panel').addEventListener('click', (e) => { const d = e.target.closest('[data-do]')?.dataset.do; if (d === 'example') { ui.write($('cm'), W[who].ex); msg = W[who].ex; $('cm').focus(); } if (d === 'again') { msg = ''; view = ''; draw(); $('panel').querySelector('textarea, input').focus(); } if (d === 'to-report') go('report'); });
+document.addEventListener('ui:state', () => { const s = ui.state; who = s === 'business' ? 'biz' : 'me'; msg = s === 'result' ? W.me.ex : ''; task = s === 'report' ? 'report' : s === 'business' || s === 'learn' ? 'learn' : 'check'; view = s === 'result' ? 'result' : ''; $('who').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === who)); draw(); });
+</script>
+</body>
+</html>

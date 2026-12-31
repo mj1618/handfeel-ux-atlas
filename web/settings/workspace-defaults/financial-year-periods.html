@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Financial year and period locks</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, h4, p, ul, ol, dl, dd, fieldset { margin: 0; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page { max-width: 1000px; margin-inline: auto; }
+.when { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: var(--sp-3) var(--sp-6); align-items: end; } .when p { padding-bottom: 8px; }
+#upto { display: flex; align-items: center; gap: 6px; }
+.yr { display: flex; align-items: center; gap: var(--sp-1); } .yr h2 { font-size: var(--fs-20); line-height: var(--lh-20); margin-right: var(--sp-2); }
+.qs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-5); } .q h3 { font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); margin-bottom: var(--sp-2); } .q ul { list-style: none; padding: 0; display: grid; gap: var(--sp-2); }
+.m { min-height: 104px; border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--sp-3); display: grid; grid-template-rows: auto auto 1fr; gap: 2px; align-content: start; } .m b { font-size: var(--fs-16); font-weight: var(--fw-strong); display: flex; justify-content: space-between; align-items: center; } .m .ui-btn { justify-self: start; align-self: end; margin-top: 6px; }
+.m.locked { background: var(--surface-2); border-color: transparent; } .m.locked b { font-weight: var(--fw-regular); } .m.next { border: 2px solid var(--accent); padding: 11px; } .m.soon b { font-weight: var(--fw-regular); }
+.m small { font-size: var(--fs-13); color: var(--text-muted); }
+.left { list-style: none; padding: 0; } .left li { padding: 10px 0; display: flex; justify-content: space-between; gap: var(--sp-4); } .left li + li { border-top: 1px solid var(--line); }
+@media (max-width: 860px) { .qs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .when { grid-template-columns: minmax(0, 1fr); } .when p { padding: 0; } .qs { grid-template-columns: minmax(0, 1fr); } .m { min-height: 52px; grid-template: auto auto / minmax(0, 1fr) auto; align-items: center; } .m b { justify-content: start; gap: 8px; } .m small { grid-row: 2; } .m .ui-btn { grid-column: 2; grid-row: 1 / span 2; align-self: center; margin: 0; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-stack ui-stack--lg">
+  <h1>Financial year</h1>
+  <div class="ui-stack ui-stack--sm"><div class="when"><div class="ui-field"><label class="ui-label" for="start">The year starts on</label><span class="ui-select"><select id="start"></select></span></div><p id="says" class="ui-muted"></p></div><div id="ask" aria-live="polite"></div></div>
+  <section class="ui-stack" aria-labelledby="yh"><div class="ui-spread"><div class="yr"><h2 id="yh"></h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" id="prev" aria-label="Year before"><i data-ui-icon="chevron-left"></i></button><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" id="nxt" aria-label="Year after"><i data-ui-icon="chevron-right"></i></button></div><p id="upto"></p></div>
+  <div class="qs" id="qs"></div><p class="ui-small ui-muted">In a locked month nobody can add, change or delete anything. Reports that you sent stay right.</p></section>
+</main>
+<dialog class="ui-dialog" id="lock"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="lt"></h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack" id="lb"></div><div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>Cancel</button><button type="button" class="ui-btn ui-btn--primary" id="lgo"></button></div></dialog>
+<dialog class="ui-dialog" id="open" data-ui-strict><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ot"></h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><p>Figures that you already reported can change. Your accountant gets a message.</p><div class="ui-field"><label class="ui-label" for="why">Reason</label><input class="ui-input" id="why" autofocus maxlength="80" placeholder="A supplier bill came late" aria-describedby="whye"><p class="ui-error" id="whye" hidden><i data-ui-icon="alert sm"></i><span>Write why, so others understand it later</span></p></div></div><div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>Cancel</button><button type="button" class="ui-btn ui-btn--primary" id="ogo"></button></div></dialog>
+<script>
+const $ = s => document.querySelector(s), D = ui.date, today = D.today(), S = ui.state, MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const at = (y, m) => new Date(y, m, 1), end = d => new Date(d.getFullYear(), d.getMonth() + 1, 0), long = d => d.getDate() + ' ' + MON[d.getMonth()] + ' ' + d.getFullYear(), id = d => d.getFullYear() * 12 + d.getMonth();
+let start = 6, from = at(2026, 6), len = 12, upto = id(at(2026, S === 'new-company' ? 5 : 9)), first = S === 'new-company' ? id(at(2026, 6)) : 0, left = S === 'items-left' ? { [id(at(2026, 10))]: 1 } : {}, act = 0, switchTo = null, moved = {};
+$('#start').innerHTML = MON.map((m, i) => `<option value="${i}">1 ${m}</option>`).join('');
+const nm = i => MON[i % 12], full = i => MON[i % 12] + ' ' + Math.floor(i / 12);
+function span(f = from, l = len) { return f.getMonth() === 0 && l === 12 ? 'January to December ' + f.getFullYear() : long(f) + ' to ' + long(end(at(f.getFullYear(), f.getMonth() + l - 1))); }
+const label = () => { const e = at(from.getFullYear(), from.getMonth() + len - 1); return from.getFullYear() === e.getFullYear() ? '' + e.getFullYear() : from.getFullYear() + '–' + String(e.getFullYear()).slice(2); };
+function draw(focus) { $('#start').value = switchTo ?? start; $('#says').innerHTML = switchTo === null ? 'This year runs from ' + span(S && from, len) + '.' : '';
+  $('#yh').textContent = 'Year ' + label(); const i0 = id(from), now = id(today), ended = upto + 1 < now;
+  $('#upto').innerHTML = upto < first ? '<span class="ui-muted">Nothing is locked yet</span>' : `${ui.icon('lock', 'sm')} <b>Locked up to ${long(end(at(0, upto + 0)))}</b>`.replace(/up to .*?</, 'up to ' + long(end(at(Math.floor(upto / 12), upto % 12))) + '<');
+  let h = ''; for (let q = 0; q < len; q += 3) { h += `<section class="q"><h3>Quarter ${q / 3 + 1}</h3><ul>`; for (let k = q; k < Math.min(q + 3, len); k++) { const i = i0 + k, lk = i <= upto && i >= first, nx = i === upto + 1 && ended, st = lk ? 'locked' : nx ? 'next' : i > now ? 'soon' : '';
+    h += `<li class="m ${st}" data-i="${i}"><b>${nm(i)}${lk ? ui.icon('lock', 'sm') : ''}</b><small>${lk ? 'Locked' : i === now ? 'This month' : i > now ? 'Not started' : left[i] ? '4 things left' : 'Ready to lock'}</small>${nx ? `<button type="button" class="ui-btn ui-btn--primary ui-btn--sm" data-lock="${i}">Lock ${nm(i)}</button>` : lk && i === upto ? `<button type="button" class="ui-btn ui-btn--sm" data-open="${i}">Reopen</button>` : ''}</li>`; } h += '</ul></section>'; }
+  $('#qs').innerHTML = h; if (focus) ($(focus) || $('[data-lock]') || $('[data-open]') || $('#prev')).focus(); }
+function year(d) { from = at(from.getFullYear() + d, from.getMonth()); draw(); }
+$('#prev').onclick = () => year(-1); $('#nxt').onclick = () => year(1);
+$('#start').onchange = e => { const v = +e.target.value; if (v === start) { switchTo = null; $('#ask').innerHTML = ''; draw(); return; } switchTo = v; ask(); draw(); };
+function ask() { const now = at(today.getFullYear(), today.getMonth()), y0 = at(2026, 6); let n = at(now.getFullYear(), switchTo); if (n <= now) n = at(now.getFullYear() + 1, switchTo); const cut = Math.min(12, id(n) - id(y0)); const short = cut || 12;
+  $('#ask').innerHTML = `<div class="ui-alert ui-alert--info"><i data-ui-icon="info"></i><div class="ui-alert__body"><p class="ui-alert__title">This year would end early, on ${long(end(at(n.getFullYear(), n.getMonth() - 1)))}</p><p>It becomes a short year of ${short} ${short === 1 ? 'month' : 'months'}. The next one runs from ${span(n, 12)}. Locked months stay locked.</p><div class="ui-row ui-row--wrap" style="margin-top:12px"><button type="button" class="ui-btn" id="yes">Change to 1 ${MON[switchTo]}</button><button type="button" class="ui-btn ui-btn--ghost" id="no">Keep 1 ${MON[start]}</button></div></div></div>`;
+  $('#yes').onclick = () => { const was = [start, from, len]; start = switchTo; switchTo = null; from = y0; len = short; $('#ask').innerHTML = ''; draw(); $('#start').focus(); ui.toast('Years start on 1 ' + MON[start], { action: 'Undo', onAction() { [start, from, len] = was; draw(); } }); };
+  $('#no').onclick = () => { switchTo = null; $('#ask').innerHTML = ''; draw(); $('#start').focus(); }; }
+function lockAsk(i) { act = i; $('#lt').textContent = `Lock ${full(i)}?`; $('#lb').innerHTML = left[i] ? `<p>4 things in ${nm(i)} are not finished. If you lock now, they get the date 1 ${nm(i + 1)}.</p><ul class="left"><li><span>3 invoices not sent</span><span class="ui-num">$2,140.00</span></li><li><span>1 payment without an invoice</span><span class="ui-num">$318.40</span></li></ul>` : `<p>Everything in ${nm(i)} is finished. Nobody can change it afterwards. You can reopen the last locked month.</p>`; $('#lgo').textContent = left[i] ? 'Lock and move 4 things' : 'Lock ' + nm(i); ui.open('lock'); }
+$('#qs').addEventListener('click', e => { const l = e.target.closest('[data-lock]'), o = e.target.closest('[data-open]'); if (l) lockAsk(+l.dataset.lock); if (o) { act = +o.dataset.open; $('#ot').textContent = `Reopen ${full(act)}?`; $('#ogo').textContent = 'Reopen ' + nm(act); $('#why').value = ''; $('#whye').hidden = true; $('#why').removeAttribute('aria-invalid'); ui.open('open'); } });
+$('#lgo').onclick = () => { const n = left[act]; delete left[act]; upto = act; ui.close('lock'); draw('[data-open]'); ui.toast(nm(act) + ' is locked' + (n ? '. 4 things moved to 1 ' + nm(act + 1) : ''), { action: 'Undo', onAction() { upto = act - 1; if (n) left[act] = 1; draw('[data-lock]'); } }); };
+$('#ogo').onclick = () => { if (!$('#why').value.trim()) { $('#whye').hidden = false; $('#why').setAttribute('aria-invalid', 'true'); $('#why').focus(); return; } upto = act - 1; ui.close('open'); draw(); $('[data-lock]')?.focus(); ui.toast(nm(act) + ' is open again. The reason is in the history.'); };
+$('#why').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('#ogo').click(); } }); $('#why').addEventListener('input', () => { $('#whye').hidden = true; $('#why').removeAttribute('aria-invalid'); });
+draw(); if (S === 'start-changed') { switchTo = 0; ask(); draw(); }
+</script>
+</body>
+</html>

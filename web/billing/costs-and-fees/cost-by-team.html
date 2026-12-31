@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cost by team or project</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.wrap { max-width: 640px; margin: 0 auto; padding: var(--sp-10) var(--sp-6) var(--sp-12); }
+h1 { font-size: 28px; line-height: 1.2; margin: 0; text-wrap: balance; } h1:focus { outline: none; } p { margin: 0; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-6) var(--sp-4) var(--sp-10); } h1 { font-size: 24px; } }
+.wrap { max-width: 760px; }
+.head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--sp-4); margin-bottom: var(--sp-5); } .head h1 { font-size: var(--fs-16); font-weight: var(--fw-medium); } .head .sum { font-size: 40px; line-height: 1.15; font-weight: var(--fw-strong); }
+.tools { display: flex; gap: var(--sp-2); flex-wrap: wrap; }
+.g summary, .rest { display: grid; grid-template-columns: 20px minmax(110px, 1fr) minmax(80px, 2fr) 96px; align-items: center; gap: 0 var(--sp-3); min-height: 52px; padding: 6px 4px; }
+.g { border-bottom: 1px solid var(--line); } .g summary { cursor: pointer; list-style: none; border-radius: var(--r-md); } .g summary::-webkit-details-marker { display: none; } .g summary:hover { background: var(--wash-1); } .g[open] summary > .ui-icon { transform: rotate(90deg); }
+.g summary > .ui-num, .rest > .ui-num { text-align: right; font-weight: var(--fw-medium); } .nm { min-width: 0; overflow-wrap: anywhere; } .nm small { display: block; color: var(--text-muted); font-size: var(--fs-13); }
+.bar { height: 10px; border-radius: 3px; background: var(--c1); min-width: 3px; }
+.g dl { margin: 0 4px var(--sp-3) 36px; } .g dl div { display: flex; justify-content: space-between; gap: var(--sp-4); padding: 5px 0; color: var(--text-muted); } .g dd { margin: 0; }
+.rest { border-bottom: 1px solid var(--line); min-height: 64px; } .rest .bar { background: repeating-linear-gradient(135deg, var(--warn) 0 3px, transparent 3px 6px); outline: 1px solid var(--warn); outline-offset: -1px; } .rest > .ui-icon { color: var(--warn); } .rest .mid { display: flex; align-items: center; gap: var(--sp-4); } .rest .mid .ui-btn { margin-left: auto; }
+.more { margin-top: var(--sp-3); }
+.asg { display: grid; gap: var(--sp-4); } .asg > div { display: grid; grid-template-columns: 1fr 160px; gap: 4px var(--sp-4); align-items: center; } .asg .ui-two span { white-space: normal; }
+@media (max-width: 640px) { .g summary, .rest { grid-template-columns: 20px 1fr auto; } .g summary .track, .rest .mid { grid-column: 2 / -1; grid-row: 2; } .track { margin: 4px 0 6px; } .rest .mid { margin: 6px 0; flex-wrap: wrap; } .rest .bar { flex: none; } .asg > div { grid-template-columns: 1fr; } .tools { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><div><h1>December bill</h1><p class="sum ui-num" id="sum"></p></div>
+    <div class="tools"><span class="ui-segment" role="group" aria-label="Split by" id="by"><button aria-pressed="true" data-value="team">By team</button><button aria-pressed="false" data-value="project">By project</button></span><button class="ui-btn" id="exp" data-ui-dialog="out"><i data-ui-icon="download"></i>For accounting</button></div></header>
+  <div id="list"></div>
+</main>
+<dialog class="ui-dialog" id="assign" aria-labelledby="as-t"><form id="as-f"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="as-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="asg" id="as"></div><label class="ui-choice" style="margin-top:var(--sp-5)"><input class="ui-check" type="checkbox" checked id="always"><span>Do the same on every bill</span></label></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Save</button></div></form></dialog>
+<dialog class="ui-dialog ui-dialog--lg" id="out" aria-labelledby="out-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="out-t">December bill for accounting</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="ui-tablewrap ui-tablewrap--scroll" tabindex="0" role="region" aria-label="Lines for accounting" style="--max:380px"><table class="ui-table ui-table--compact"><thead><tr><th>Cost centre</th><th id="out-k"></th><th>Account</th><th class="is-num">Amount</th></tr></thead><tbody id="out-b"></tbody></table></div><p class="ui-small ui-muted" id="out-n" style="margin-top:var(--sp-3)"></p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" id="cp">Copy table</button><button class="ui-btn ui-btn--primary" id="dl">Download CSV</button></div></dialog>
+<script>
+const $ = (id) => document.getElementById(id), money = ui.money;
+/* what, team, project, amount */
+const BILL = [
+  ['12 people', 'Support', 'Online shop', 288], ['Text messages', 'Support', 'Online shop', 142.6], ['Calls', 'Support', 'Online shop', 96.4], ['Number 1800 555 014', 'Support', 'Online shop', 39],
+  ['10 people', 'Sales', 'Trade customers', 240], ['Calls abroad', 'Sales', 'Trade customers', 118.2], ['Calls', 'Sales', 'Showroom', 64.3], ['2 numbers', 'Sales', 'Showroom', 18],
+  ['6 people', 'Warehouse', 'Online shop', 144], ['Text messages', 'Warehouse', 'Online shop', 31.4], ['Calls', 'Warehouse', 'Trade customers', 22.1],
+  ['6 people', 'Office', '', 144], ['Calls', 'Office', '', 18.4],
+  ['Text messages “Order updates”', '', 'Online shop', 64], ['Calls from 03 5550 0148', '', 'Showroom', 47], ['Number 03 5550 0148', '', 'Showroom', 9]];
+const TEAMS = { Support: 210, Sales: 220, Warehouse: 230, Office: 240 }, PROJECTS = { 'Online shop': 'P-01', 'Trade customers': 'P-02', Showroom: 'P-03' };
+let rows = BILL.map((r) => [...r]), by = 'team', codes, all = false;
+const at = () => by === 'team' ? 1 : 2, total = (l) => l.reduce((n, r) => n + Math.round(r[3] * 100), 0) / 100, s = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+function groups() { const m = new Map(); rows.forEach((r) => { const k = r[at()]; if (!m.has(k)) m.set(k, []); m.get(k).push(r); }); const none = m.get('') ?? []; m.delete(''); return { list: [...m].map(([k, l]) => [k, l, total(l)]).sort((a, b) => b[2] - a[2]), none, rest: total(none) }; }
+function draw() {
+  codes = by === 'team' ? (ui.state === 'many-teams' ? MANY : TEAMS) : PROJECTS;
+  const { list, none, rest } = groups(), sum = total(rows), max = Math.max(rest, ...list.map((g) => g[2])), cut = list.length > 9 && !all ? 8 : list.length, w = (n) => `width:${(n / max * 100).toFixed(1)}%`;
+  const open = new Set([...$('list').querySelectorAll('details[open]')].map((d) => d.dataset.k));
+  $('sum').textContent = money(sum);
+  $('list').innerHTML = list.slice(0, cut).map(([k, l, n]) => `<details class="g" data-k="${k}" ${open.has(k) ? 'open' : ''}><summary>${ui.icon('chevron-right', 'sm')}<span class="nm">${k}</span><span class="track"><span class="bar" style="display:block;${w(n)}"></span></span><span class="ui-num">${money(n)}</span></summary><dl>${l.sort((a, b) => b[3] - a[3]).map((r) => `<div><dt>${r[0]}</dt><dd class="ui-num">${money(r[3])}</dd></div>`).join('')}</dl></details>`).join('')
+    + (cut < list.length ? `<button class="ui-btn more" id="more">Show ${list.length - cut} more, ${money(list.slice(cut).reduce((n, g) => n + g[2], 0))}</button>` : '')
+    + (none.length ? `<div class="rest">${ui.icon('alert', 'sm')}<span class="nm"><b>No ${by} yet</b><small>${s(none.length, 'cost')}</small></span><span class="mid"><span class="bar" style="${w(rest)};max-width:calc(100% - 90px)"></span><button class="ui-btn ui-btn--sm" id="give">Assign</button></span><span class="ui-num">${money(rest)}</span></div>` : '');
+}
+function openAssign() {
+  const none = rows.filter((r) => !r[at()]); $('as-t').textContent = `Which ${by} pays for these?`;
+  $('as').innerHTML = none.map((r) => { const i = rows.indexOf(r); return `<div><label class="ui-two" for="a${i}"><span>${r[0]}</span><small class="ui-num">${money(r[3])}</small></label><span class="ui-select"><select id="a${i}" data-i="${i}"><option value="">Not yet</option>${Object.keys(codes).map((k) => `<option>${k}</option>`).join('')}</select></span></div>`; }).join('');
+  ui.open('assign', $('give')); $('as').querySelector('select').focus();
+}
+$('list').addEventListener('click', (e) => { if (e.target.closest('#give')) openAssign(); if (e.target.closest('#more')) { const k = groups().list[8][0]; all = true; draw(); $('list').querySelector(`[data-k="${k}"] summary`).focus(); } });
+$('as-f').onsubmit = (e) => { e.preventDefault(); const before = rows.map((r) => [...r]); let n = 0; $('as').querySelectorAll('select').forEach((x) => { if (x.value) { rows[x.dataset.i][at()] = x.value; n++; } }); ui.close('assign'); if (!n) return; draw();
+  ($('give') ?? $('list').querySelector('summary')).focus({ preventScroll: true });
+  ui.toast(`${s(n, 'cost')} assigned${$('always').checked ? ', also on the next bills' : ''}`, { action: 'Undo', onAction: () => { rows = before; draw(); } }); };
+$('by').addEventListener('ui:change', (e) => { by = e.detail.value; draw(); });
+const lines = () => { const { list, rest } = groups(); const l = list.map(([k, , n]) => [codes[k], k, '6210 Phone', n]).sort((a, b) => a[0] > b[0] ? 1 : -1); if (rest) l.push(['999', 'Not assigned', '6210 Phone', rest]); return l; };
+$('out').addEventListener('ui:open', () => { const l = lines(); $('out-k').textContent = by === 'team' ? 'Team' : 'Project'; $('out-b').innerHTML = l.map((r) => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td class="is-num">${money(r[3], '')}</td></tr>`).join('') + `<tr><td colspan="3"><b>Total</b></td><td class="is-num"><b>${money(total(rows), '')}</b></td></tr>`; $('out-n').textContent = `The total is the same as on bill HL 20418.${groups().rest ? ' What has no ' + by + ' goes to cost centre 999.' : ''}`; });
+const text = (sep) => [['Cost centre', by === 'team' ? 'Team' : 'Project', 'Account', 'Amount'], ...lines().map((r) => [...r.slice(0, 3), r[3].toFixed(2)])].map((r) => r.join(sep)).join('\n');
+$('cp').onclick = async () => { try { await navigator.clipboard.writeText(text('\t')); } catch { const t = document.createElement('textarea'); t.value = text('\t'); $('out').append(t); t.select(); document.execCommand('copy'); t.remove(); } $('cp').textContent = 'Copied'; ui.say('Copied'); setTimeout(() => { $('cp').textContent = 'Copy table'; }, 2000); };
+$('dl').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text(',')], { type: 'text/csv' })); a.download = `december-2026-by-${by}.csv`; a.click(); ui.close('out'); ui.toast('Downloaded as a CSV file'); };
+const NAMES = 'Support,Sales,Warehouse,Office,Marketing,Finance,Purchasing,Showroom Fitzroy,Showroom Geelong,Showroom Hobart,Installations north,Installations south,Trade customers,Online shop,Returns and repairs,Design studio,People and culture,IT,Kitchen projects,Bathroom projects,Commercial fit-outs and long-term maintenance,Delivery,Training,Night desk'.split(',');
+const MANY = Object.fromEntries(NAMES.map((n, i) => [n, 210 + i * 10]));
+document.addEventListener('ui:state', () => {
+  rows = BILL.map((r) => [...r]); all = false;
+  if (ui.state === 'all-assigned') { rows[13][1] = 'Warehouse'; rows[14][1] = rows[15][1] = 'Sales'; }
+  if (ui.state === 'nothing-assigned') rows.forEach((r) => { r[1] = ''; r[2] = ''; });
+  if (ui.state === 'many-teams') rows = NAMES.flatMap((n, i) => [[`${26 - i} people`, n, '', (26 - i) * 24], ['Calls', n, '', 12.35 + (i * 37 % 90)]]).concat(BILL.slice(13).map((r) => [...r]));
+  $('by').hidden = ui.state === 'many-teams'; draw();
+});
+</script>
+</body>
+</html>

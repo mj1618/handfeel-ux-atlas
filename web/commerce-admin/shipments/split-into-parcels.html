@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Split an order into parcels</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--bg); } .ui-page { max-width: 1080px; margin-inline: auto; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 20px; } .panel h2, .panel h3 { margin: 0 0 12px; font-size: var(--fs-16); line-height: var(--lh-16); } .panel p { margin: 0; } .panel[hidden] { display: none; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start; } .two[hidden] { display: none; } .two > * { min-width: 0; } .stack { display: grid; gap: 16px; min-width: 0; }
+.sum { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; } .big { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.pagehead { display: grid; gap: 4px; } .pagehead h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); overflow-wrap: anywhere; } .pagehead p { margin: 0; color: var(--text-muted); }
+[tabindex="-1"]:focus { outline: none; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .panel { padding: 16px; } .ui-page { padding-bottom: 40px; } }
+.board { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 16px; align-items: stretch; } .col { display: flex; flex-direction: column; gap: 12px; min-height: 340px; } .col.is-over { border-color: var(--accent); background: var(--wash-accent); } .col.is-loose { background: transparent; border-style: dashed; border-color: var(--line-press); }
+.chead { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; } .chead h2 { margin: 0; } .chead .bad { color: var(--bad); font-weight: var(--fw-strong); }
+.items { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; align-content: start; flex: 1; } .it { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 8px 6px 8px 8px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); cursor: grab; user-select: none; } .it.is-up { opacity: .35; } .it .n { font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .grip { touch-action: none; color: var(--text-muted); display: grid; place-items: center; height: 40px; }
+.ghost { position: fixed; z-index: 50; pointer-events: none; box-shadow: var(--shadow); width: 260px; margin: 0; } .hint { flex: 1; display: grid; place-items: center; text-align: center; color: var(--text-muted); font-size: var(--fs-13); padding: 16px; }
+.foot { display: flex; align-items: center; gap: 12px 16px; flex-wrap: wrap; } .foot p { margin: 0; flex: 1 1 240px; } .foot b { font-size: var(--fs-16); }
+@media (max-width: 640px) { .col { min-height: 0; } .foot .ui-btn { flex: 1 1 140px; } .it { min-height: 56px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="ui-page"><header class="pagehead"><h1 id="h1" tabindex="-1">Pack order #4182</h1><p>Drag the items into parcels. Each parcel gets its own label.</p></header>
+<div class="board" id="board"></div>
+<div class="foot" data-ui-foot><p><b id="sum"></b><br><span class="ui-small ui-muted" id="why"></span></p><button type="button" class="ui-btn ui-btn--lg" id="add"><i data-ui-icon="plus"></i>Add parcel</button><button type="button" class="ui-btn ui-btn--primary ui-btn--lg" id="buy"></button></div>
+<div class="ui-menu" id="mv" popover></div></main>
+<!-- handfeel:component:end -->
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const L = { lamp: { n: 'Desk lamp, brass', kg: 1.4 }, wool: { n: 'Wool throw, charcoal', kg: 0.9 }, cush: { n: 'Linen cushion cover, 50 × 50 cm', kg: 0.2 }, dish: { n: 'Dinner set, 16 pieces', kg: 8.6 } };
+const kg = (n) => (Math.round(n * 10) / 10).toFixed(1) + ' kg', many = (n, one, more) => n + ' ' + (n === 1 ? one : more || one + 's');
+const day = (d) => ui.date.DAYS[d.getDay()].slice(0, 3) + ' ' + d.getDate() + ' ' + ui.date.MONTHS[d.getMonth()].slice(0, 3);
+const $id = (x) => document.getElementById(x), board = $id('board'), mv = $id('mv'), MAX = 20; let cols = [], bought = false; // cols[0] is what is not packed yet
+const weight = (c) => Object.entries(c).reduce((a, [k, n]) => a + n * L[k].kg, 0), count = (c) => Object.values(c).reduce((a, b) => a + b, 0), title = (i) => (i ? 'Parcel ' + i : 'Not packed yet');
+const price = (c) => 8.2 + 1.1 * weight(c);
+function draw() {
+  board.innerHTML = cols.map((c, i) => { const w = weight(c), over = i && w > MAX; return '<section class="panel col' + (i ? '' : ' is-loose') + '" data-c="' + i + '" aria-label="' + title(i) + '"><div class="chead"><h2>' + title(i) + '</h2>' + (count(c) ? '<span class="ui-num ' + (over ? 'bad' : 'ui-muted') + '">' + kg(w) + '</span>' : i > 1 && !bought ? '<button type="button" class="ui-btn ui-btn--sm ui-btn--ghost" data-rm="' + i + '">Remove</button>' : '') + '</div>' + (over ? '<p class="ui-error">' + ui.icon('alert', 'sm') + '<span>Over ' + MAX + ' kg. Move something out.</span></p>' : '') +
+    (count(c) ? '<ul class="items">' + Object.entries(c).map(([k, n]) => '<li class="it" data-k="' + k + '"><span class="grip" aria-hidden="true">' + ui.icon('grip', 'sm') + '</span><span class="ui-two ui-two--wrap"><span><span class="n">' + n + ' ×</span> ' + L[k].n + '</span></span>' + (bought ? '<span></span>' : '<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-mv="' + k + '" aria-label="Move ' + L[k].n + '">' + ui.icon('more') + '</button>') + '</li>').join('') + '</ul>' : '<div class="hint">' + (i ? 'Drop items here' : 'Everything is in a parcel') + '</div>') + '</section>'; }).join('');
+  const full = cols.slice(1).filter(count), over = full.some((c) => weight(c) > MAX), left = count(cols[0]), b = $id('buy');
+  $id('sum').textContent = full.length ? many(full.length, 'parcel') + ', ' + ui.money(full.reduce((a, c) => a + price(c), 0)) : 'No parcel yet'; $id('why').textContent = over ? 'One parcel is too heavy for the courier.' : left && full.length ? many(left, 'item') + ' not packed: ' + (left === 1 ? 'it stays' : 'they stay') + ' on the order for later.' : !full.length ? 'Put something in parcel 1.' : 'Parcelway Standard, arrives ' + day(ui.date.addDays(ui.date.today(), 3)); b.disabled = over || !full.length; b.textContent = full.length > 1 ? 'Buy ' + full.length + ' labels' : 'Buy label';
+}
+function move(k, from, to, n) { if (from === to) return; const was = JSON.stringify(cols); cols[from][k] -= n; if (!cols[from][k]) delete cols[from][k]; cols[to][k] = (cols[to][k] || 0) + n; draw(); ui.say(n + ' ' + L[k].n + ' moved to ' + title(to)); ui.toast(n + ' × ' + L[k].n + ' to ' + title(to).toLowerCase(), { action: 'Undo', onAction() { cols = JSON.parse(was); draw(); } }); const b = $('[data-c="' + to + '"] [data-mv=' + k + ']'); if (b) b.focus({ focusVisible: false }); }
+let from = 0, key = '';
+board.addEventListener('click', (e) => { const r = e.target.closest('[data-rm]'); if (r) { cols.splice(+r.dataset.rm, 1); draw(); $id('add').focus({ focusVisible: false }); return; } const b = e.target.closest('[data-mv]'); if (!b) return; key = b.dataset.mv; from = +b.closest('[data-c]').dataset.c; const n = cols[from][key], to = cols.map((c, i) => i).filter((i) => i !== from), it = (i, q, t) => '<button class="ui-menu__item" data-to="' + i + '" data-n="' + q + '"><span>' + t + '</span></button>', where = (i) => (i === cols.length ? 'a new parcel' : i ? 'parcel ' + i : 'not packed');
+  if (cols.length < 7) to.push(cols.length); mv.innerHTML = to.map((i) => it(i, n, (n > 1 ? (n === 2 ? 'Both' : 'All ' + n) + ' to ' : 'Move to ') + where(i))).join('') + (n > 1 ? '<hr class="ui-menu__sep">' + to.map((i) => it(i, 1, 'Only 1 to ' + where(i))).join('') : ''); ui.show(mv, b, { align: 'end' }); $('button', mv).focus({ focusVisible: false }); });
+mv.addEventListener('click', (e) => { const b = e.target.closest('[data-to]'); if (!b) return; ui.hide(mv); const to = +b.dataset.to; if (to === cols.length) cols.push({}); move(key, from, to, +b.dataset.n); });
+/* Drag with a mouse from anywhere on the item, with a finger from the grip, so the page still scrolls */
+let drag = null;
+board.addEventListener('pointerdown', (e) => { const li = e.target.closest('.it'); if (bought || !li || e.button || e.target.closest('button') || (e.pointerType !== 'mouse' && !e.target.closest('.grip'))) return; drag = { li, k: li.dataset.k, c: +li.closest('[data-c]').dataset.c, x: e.clientX, y: e.clientY, id: e.pointerId }; });
+addEventListener('pointermove', (e) => { if (!drag || e.pointerId !== drag.id) return; if (!drag.g) { if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 5) return; const r = drag.li.getBoundingClientRect(); drag.g = drag.li.cloneNode(true); drag.g.classList.add('ghost'); drag.g.style.width = r.width + 'px'; drag.dx = drag.x - r.left; drag.dy = drag.y - r.top; document.body.append(drag.g); drag.li.classList.add('is-up'); } drag.g.style.left = e.clientX - drag.dx + 'px'; drag.g.style.top = e.clientY - drag.dy + 'px'; const o = document.elementFromPoint(e.clientX, e.clientY), t = o && o.closest('[data-c]'); $$('.col').forEach((c) => c.classList.toggle('is-over', c === t && +c.dataset.c !== drag.c)); drag.to = t ? +t.dataset.c : -1; if (e.clientY > innerHeight - 50) scrollBy(0, 12); else if (e.clientY < 50) scrollBy(0, -12); });
+const drop = (ok) => { if (!drag) return; const d = drag; drag = null; if (d.g) d.g.remove(); d.li.classList.remove('is-up'); $$('.col').forEach((c) => c.classList.remove('is-over')); if (ok && d.g && d.to >= 0 && d.to !== d.c) move(d.k, d.c, d.to, cols[d.c][d.k]); };
+addEventListener('pointerup', () => drop(true)); addEventListener('pointercancel', () => drop(false)); addEventListener('keydown', (e) => { if (e.key === 'Escape') drop(false); });
+$id('add').addEventListener('click', () => { if (cols.length > 6) return ui.toast('Six parcels is the most for one order'); cols.push({}); draw(); board.lastElementChild.scrollIntoView({ block: 'nearest' }); ui.say('Parcel ' + (cols.length - 1) + ' added'); });
+$id('buy').addEventListener('click', () => { const n = cols.slice(1).filter(count).length; if (bought) return ui.toast('Sent to the label printer'); done(); $id('h1').focus(); ui.settle($('.foot')); ui.say(many(n, 'label') + ' bought'); });
+function done() { bought = true; const left = count(cols[0]); cols = [cols[0], ...cols.slice(1).filter(count)]; const n = cols.length - 1; draw(); $id('h1').textContent = many(n, 'label') + ' bought for order #4182'; $('.pagehead p').textContent = left ? many(left, 'item') + ' still to send. The order stays open.' : 'Print them, and stick each one on its parcel.'; if (!left) $('.is-loose').remove(); $$('.col[data-c]:not([data-c="0"]) .chead h2').forEach((h, i) => { h.textContent += ' of ' + n; }); $id('add').hidden = true; $id('buy').textContent = n > 1 ? 'Print ' + n + ' labels' : 'Print label'; $id('why').textContent = left ? 'Paid. The courier comes at 4:00 pm.' : 'The courier comes at 4:00 pm.'; }
+document.addEventListener('ui:state', () => { const s = ui.state; bought = false; $id('add').hidden = false; $id('h1').textContent = 'Pack order #4182'; $('.pagehead p').textContent = 'Drag the items into parcels. Each parcel gets its own label.';
+  cols = s === 'start' ? [{ lamp: 1, wool: 2, cush: 4, dish: 2 }, {}] : s === 'too-heavy' ? [{}, { dish: 2, wool: 2, lamp: 1, cush: 1 }, { cush: 3 }] : s === 'bought' ? [{}, { dish: 2 }, { lamp: 1, wool: 2, cush: 4 }] : [{ cush: 4, lamp: 1 }, { dish: 2 }, { wool: 2 }]; draw(); if (s === 'bought') done(); });
+</script>
+</body>
+</html>

@@ -88,6 +88,7 @@ A block per opening: name and role with the time at the right, then â€œOpened: â
 - [Access review](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/access-review.md) in Roles and permissions: Every few months, keep or remove access, with the odd cases listed first.
 - [Connection status list](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/health-of-connections.md) in Integrations, API keys and webhooks: One row per connection: working or not, what waits, and the button that repairs it.
 - Alternative to [Sealed or masked item](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/sealed-item.md) in Sharing and access: Others do not find it in lists, search or counts, or see only a line without a name.
+- Alternative to [Permissions by type, with recent use](https://mj1618.github.io/handfeel-ux-atlas/index/types/visibility-settings/permissions-by-type.md) in Who can see and reach you: Choose camera or location and see which apps used it today, when, and may they again.
 
 ## Tested by agents, not by people
 

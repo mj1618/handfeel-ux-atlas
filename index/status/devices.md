@@ -563,6 +563,7 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Copy settings screen `copy-settings-screen` | screen | 19 | mapped |  | 0 of 2 | Number, sides, size, start |
 | Date and time wheels on a half fold `date-and-time-wheels-on-a-half-fold` | component | 19 | reviewed | `date-time-fields-on-foldable` | 0 of 0 | Wheels on the flat half, the day you fill on the standing half |
 | Date picker with a gamepad `date-picker-with-a-gamepad` | component | 19 | reviewed | `date-time-fields-on-console` | 0 of 0 | Month moved with the D-pad, months turned with the shoulders |
+| Hand a connected device to its next owner `device-ownership-transfer` | flow | 19 | mapped |  | 0 of 4 | Free a sold or given device from the old account so that it works in the new one |
 | Direct touch poke `direct-touch-poke` | component | 19 | mapped |  | 0 of 0 | Press a floating button with depth feedback |
 | Door, boot and seat belt picture `door-boot-and-seat-belt-picture` | component | 19 | mapped |  | 0 of 0 | Car from above with what is open and who is not belted |
 | Drive mode selector `drive-mode-selector` | component | 19 | mapped |  | 0 of 3 | Choose how the car behaves, with a hint of what changes |
@@ -926,6 +927,7 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | One-shot button `one-shot-button` | element | 14 | mapped |  | 0 of 0 | Sends once and stays busy until the machine answers |
 | Own bag question `own-bag-question` | component | 14 | mapped |  | 0 of 0 | How many bags, before or after scanning |
 | Parking bay guidance `parking-bay-guidance` | screen | 14 | mapped |  | 0 of 0 | Count and arrows per level |
+| Repair mode for a phone `phone-repair-mode` | flow | 14 | mapped |  | 0 of 3 | Hide my things behind an empty phone while it is repaired, then unlock and have all back |
 | Pick by light and put wall `pick-by-light-and-put-wall` | component | 14 | mapped |  | 0 of 0 | Lamp and count at the shelf, press when done |
 | Pick by voice `pick-by-voice` | flow | 14 | mapped |  | 0 of 0 | Hear place, say check digits, say count |
 | Pin position on the green `pin-position-on-the-green` | component | 14 | reviewed | `green-flag-yardage-drag` | 0 of 0 | Drag the flag to where the hole is today and the yardage follows |
@@ -1376,7 +1378,7 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Fire pump pressure calculator `fire-pump-pressure` | component | 7 | mapped |  | 0 of 2 | Hose, nozzle and height give the pressure the pump operator must set |
 | Glider climb helper `glider-climb-helper` | component | 7 | mapped |  | 0 of 0 | Climb rate by needle and sound, with thermal centre and glide reach |
 | Heading repeater `heading-repeater` | component | 7 | mapped |  | 0 of 0 | Ship heading with set course |
-| Hearing aid fitting `hearing-aid-fitting` | screen | 7 | mapped |  | 0 of 2 | Wanted and measured loudness by pitch, nudged by complaint while the client listens |
+| Hearing aid fitting `hearing-aid-fitting` | screen | 7 | mapped |  | 0 of 3 | Wanted and measured loudness by pitch, nudged by complaint while the client listens |
 | Heat exchanger symbol `heat-exchanger-symbol` | element | 7 | mapped |  | 0 of 0 | Two flows meeting, with values |
 | Level the caravan `level-the-caravan` | component | 7 | mapped |  | 0 of 2 | How much to raise each wheel or corner until it stands flat |
 | MDI line entry `mdi-line-entry` | screen | 7 | mapped |  | 0 of 0 | Type one command and run it |

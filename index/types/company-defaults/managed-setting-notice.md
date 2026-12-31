@@ -78,3 +78,4 @@ Bar with the button under the text. Value, reason and Ask under the name. The di
 - [Inherited settings with overrides](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/set-for-everyone-or-here.md) in Settings pages: Each store follows the shared settings, and every row says what was changed there.
 - [Roles and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md): Decide who may see and do what, and check that it is right.
 - [Changed setting with reset](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-defaults/changed-setting-reset.md): A dot marks what was changed. Under it stands the default, with Reset beside it.
+- Alternative to [Inherited or own value](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-marks/inherited-or-own-value.md) in Marks on text and rows: Each field says whether it follows the company or has its own value, and can go back.

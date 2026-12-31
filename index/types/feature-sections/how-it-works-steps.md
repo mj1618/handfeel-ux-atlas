@@ -78,6 +78,7 @@ Under 1080 px the line turns and runs down the left side with the numbers on it.
 - [Service start page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages/service-start-page.md) in Landing pages: Plain text says what it does, time, cost and what you need, then one Start button.
 - [Setup checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
 - Alternative to [Checklist of short demos](https://mj1618.github.io/handfeel-ux-atlas/index/types/feature-sections/checklist-of-short-demos.md): Pick a task from a list and click through it in the product. Each finished one gets a tick.
+- Alternative to [Switch from another product page](https://mj1618.github.io/handfeel-ux-atlas/index/types/site-sections/switch-from-another-product.md) in More sections for a website: Say what you use now and read how long moving takes and what comes along.
 - Alternative to [Tap-through web story](https://mj1618.github.io/handfeel-ux-atlas/index/types/stories/web-story.md) in Stories: One story as a page with its own link; press through six pictures at your own pace.
 
 ## Tested by agents, not by people

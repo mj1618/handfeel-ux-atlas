@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Next event banner</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, h3, p, ul, ol { margin: 0; } h1[tabindex]:focus { outline: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; }
+  body { background: var(--bg); }
+  .stage { width: min(var(--w, 1040px), 100% - 64px); margin-inline: auto; padding-block: 40px 56px; }
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 24px; min-width: 0; }
+  .grid { position: relative; background: repeating-linear-gradient(to bottom, var(--line) 0 1px, transparent 1px var(--hour)); }
+  .times { position: relative; font-size: var(--fs-12); color: var(--text-muted); } .times span { position: absolute; right: 8px; translate: 0 -50%; white-space: nowrap; }
+  .ev { position: absolute; left: 3px; right: 3px; box-sizing: border-box; padding: 3px 8px; border: 1px solid var(--surface); border-radius: 6px; overflow: hidden; background: color-mix(in oklab, var(--k, var(--c1)) 20%, var(--surface)); color: var(--text); font: inherit; font-size: var(--fs-13); line-height: 18px; text-align: left; display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; }
+  .ev b, .ev small { display: block; font-weight: var(--fw-medium); } .ev small { font-weight: var(--fw-regular); font-size: var(--fs-12); line-height: 16px; }
+  .dot { flex: none; display: inline-block; width: 12px; height: 12px; border-radius: 4px; background: var(--k); }
+  @media (max-width: 860px) { .stage { width: calc(100% - 32px); padding-block: 16px 40px; } .panel { padding: 16px; } }
+.bar { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 20px; padding: 14px 32px; background: var(--surface); border-bottom: 1px solid var(--line); }
+  .bar[data-m="now"] { background: var(--strong); color: var(--on-strong); border-color: var(--strong); }
+  .when { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; white-space: nowrap; min-width: 116px; }
+  .bar .t { display: block; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-medium); overflow-wrap: anywhere; } .bar small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .bar[data-m="now"] small { color: inherit; }
+  .bar .acts { display: flex; gap: 8px; }
+  .bar[data-m="now"] .ui-btn--primary { background: var(--on-strong); color: var(--strong); border-color: transparent; }
+  .day h2 { font-size: var(--fs-16); line-height: 24px; margin-bottom: 8px; } .day li { display: grid; grid-template-columns: 82px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); } .day time { color: var(--text-muted); font-variant-numeric: tabular-nums; } .day li.past { color: var(--text-muted); } .day li.is { font-weight: var(--fw-strong); } .day li.is time { color: inherit; }
+  .card { width: min(400px, 100%); box-sizing: border-box; margin: 0 auto 36px; padding: 28px; text-align: center; } .card .k { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .card h2 { font-size: var(--fs-20); line-height: 28px; margin-top: 2px; text-wrap: balance; } .card .ui-btn { margin-top: 20px; }
+  .count { display: flex; justify-content: center; gap: 20px; margin-top: 18px; } .count div { min-width: 60px; } .count b { display: block; font-size: 40px; line-height: 46px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .count span { font-size: var(--fs-13); color: var(--text-muted); }
+  .live { display: inline-flex; align-items: center; gap: 10px; margin-top: 18px; font-size: 32px; line-height: 46px; font-weight: var(--fw-strong); } .live i { width: 12px; height: 12px; border-radius: 50%; background: var(--bad); }
+  .try { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 48px; font-size: var(--fs-13); color: var(--text-muted); }
+  @media (max-width: 860px) { .bar { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; padding: 12px 16px; } .bar .when { grid-column: 1; } .bar .what { grid-column: 1 / -1; grid-row: 2; } .bar .acts { display: contents; } .bar .acts [data-join], .bar .acts [data-place] { grid-column: 1 / -1; grid-row: 3; margin-top: 10px; } .bar .acts [data-x] { grid-column: 2; grid-row: 1; } .card { padding: 20px 16px; } .count { gap: 8px; } .try { margin-top: 32px; } }
+</style>
+</head>
+<body>
+<main>
+<!-- handfeel:component:start -->
+<section aria-label="Next event" id="barBox"></section>
+<div class="stage" style="--w:640px"><section class="panel card" id="card" aria-label="Next event" hidden></section><section class="day"><h2>Today, Monday 28 December</h2><ul id="day"></ul></section>
+<div class="try"><span class="ui-segment" role="group" aria-label="Shape" id="shape"><button data-value="bar" aria-pressed="true">Bar</button><button data-value="card" aria-pressed="false">Card</button></span><span id="tl">The time is</span><span class="ui-segment" role="group" aria-labelledby="tl" id="jump"><button data-value="later">9:15</button><button data-value="default">9:52</button><button data-value="live">10:05</button><button data-value="nothing-left">5:10</button></span></div></div>
+<!-- handfeel:component:end -->
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const tm = (m) => { const h = Math.floor(m / 60), x = m % 60; return `${h % 12 || 12}:${String(x).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+const span = (a, b) => ((a < 720) === (b < 720) ? `${tm(a).slice(0, -3)} to ${tm(b)}` : `${tm(a)} to ${tm(b)}`);
+const pt = (t) => { const m = /^(\d{1,2})(?::(\d{2}))?\s*(am|pm)/i.exec(t.trim()); return m ? (+m[1] % 12 + (/p/i.test(m[3]) ? 12 : 0)) * 60 + +(m[2] || 0) : null; };
+/* One clock drives both forms. In a product: the server's time, checked again whenever the page comes back into view. */
+const EV = [{ a: 600, b: 645, t: 'Year-end review with Harbour Bakery', w: 'Video call', who: 'Dana Whitlock and 2 more', call: 1 }, { a: 690, b: 720, t: 'Payroll questions', w: 'Phone', who: 'Malik Osei', call: 0 }, { a: 840, b: 900, t: 'Budget for January', w: 'Room 2, first floor', who: 'the whole team', call: 0 }];
+const NEXT = { a: 1440 + 570, b: 1440 + 600, t: 'Week plan', w: 'Video call', who: 'Priya Raghunathan', call: 1 };
+const START = { later: 555 * 60, default: 592 * 60 - 1, live: 605 * 60, 'nothing-left': 1030 * 60 };
+let now = START.default, card = false, gone = null, inCall = null, last = '';
+const find = () => EV.find((e) => e.b * 60 > now) || NEXT;
+const words = (s) => { const m = Math.floor(s / 60); return s >= 3600 ? null : m < 1 ? 'in under 1 minute' : m === 1 ? 'in 1 minute' : `in ${m} minutes`; };
+function facts() { const e = find(), s = e.a * 60 - now, m = s <= 0 ? 'now' : s <= 600 ? 'soon' : e === NEXT ? 'tomorrow' : 'later'; return { e, s, m, when: m === 'now' ? 'Now' : m === 'tomorrow' ? 'Tomorrow' : words(s)?.replace('in', 'In').replace('minutes', 'min').replace('minute', 'min') || tm(e.a) }; }
+const btn = (f, big) => f.e.call ? (f.m === 'now' || f.m === 'soon' ? `<button class="ui-btn ui-btn--primary ${big ? 'ui-btn--lg ui-btn--block' : ''}" data-join>${ui.icon('video')}${inCall === f.e ? 'Back to the call' : 'Join video call'}</button>` : '') : f.m === 'now' || f.m === 'soon' ? `<button class="ui-btn ${big ? 'ui-btn--lg ui-btn--block' : ''}" data-place>${f.e.w === 'Phone' ? 'Show number' : 'Show on the floor plan'}</button>` : '';
+function draw() {
+  const f = facts(), { e, m } = f, at = `${span(e.a % 1440, e.b % 1440)}`, key = [e.t, m, gone === e, inCall === e, card].join();
+  /* Only the words that change are written every second. The buttons are drawn again only when the moment changes, so a press is never lost. */
+  if (key !== last) {
+    last = key; const late = m === 'now' && EV[EV.indexOf(e) + 1];
+    $('card').hidden = !card; $('barBox').innerHTML = card || m === 'tomorrow' || gone === e ? '' : `<div class="bar" data-m="${m}"><b class="when" data-w></b><div class="what"><span class="t">${e.t}</span><small>${m === 'now' ? `Until ${tm(e.b)}` : at}, ${e.w.toLowerCase()} with ${e.who}</small></div><div class="acts">${btn(f)}${m === 'now' ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-x aria-label="Hide until it starts">${ui.icon('x')}</button>`}</div></div>`;
+    $('card').innerHTML = `<p class="k">${m === 'tomorrow' ? 'Nothing more today. Next:' : m === 'now' ? `Until ${tm(e.b)}` : `${tm(e.a)}, ${e.w.toLowerCase()}`}</p><h2>${e.t}</h2><div data-c></div>${btn(f, 1) || `<button class="ui-btn ui-btn--lg ui-btn--block" data-remind>${ui.icon('bell')}Remind me 10 minutes before</button>`}`;
+    $('day').innerHTML = EV.map((x) => `<li class="${x.b * 60 <= now ? 'past' : x === e ? 'is' : ''}"><time>${tm(x.a)}</time><span>${x.t}${x.b * 60 <= now ? '<span class="ui-sr">, over</span>' : ''}</span></li>`).join('');
+    ui.say(m === 'now' ? `${e.t} has started` : m === 'soon' ? `${e.t} starts ${words(f.s)}` : '');
+  }
+  document.querySelectorAll('[data-w]').forEach((x) => { x.textContent = f.when; });
+  const c = $('card').querySelector('[data-c]'), s = Math.max(0, f.s), two = (n) => String(n).padStart(2, '0'); if (m === 'now') { if (!c.firstChild || !c.querySelector('.live')) c.innerHTML = '<p class="live"><i></i>Live now</p>'; }
+  else { const p = s >= 3600 ? [[Math.floor(s / 3600), 'hours'], [Math.floor(s / 60) % 60, 'minutes']] : [[Math.floor(s / 60), 'minutes'], [s % 60, 'seconds']]; c.innerHTML = `<div class="count" role="timer" aria-label="Starts at ${tm(e.a % 1440)}">${p.map(([n, w], i) => `<div aria-hidden="true"><b>${i ? two(n) : n}</b><span>${w}</span></div>`).join('')}</div>`; }
+}
+document.addEventListener('click', (ev) => { const b = ev.target.closest('button'); if (!b) return; const e = find();
+  if (b.matches('[data-join]')) { inCall = e; draw(); ui.toast('The call opens in a new window'); (card ? $('card') : $('barBox')).querySelector('[data-join]')?.focus(); }
+  if (b.matches('[data-x]')) { gone = e; draw(); $('jump').querySelector('[aria-pressed=true]').focus(); ui.toast('Hidden until it starts', { action: 'Undo', onAction() { gone = null; draw(); } }); }
+  if (b.matches('[data-remind]')) { b.outerHTML = `<button class="ui-btn ui-btn--lg ui-btn--block ui-btn--done" aria-disabled="true">${ui.icon('check')}Reminder set for ${tm((e.a - 10) % 1440)}</button>`; }
+  if (b.matches('[data-place]')) ui.toast(e.w === 'Phone' ? 'Malik Osei: 03 5550 0142' : 'Room 2 is on the first floor, left of the lift'); });
+$('jump').addEventListener('ui:change', (e) => { const c = card; ui.setState(e.detail.value); card = c; shape(); });
+const shape = () => { document.querySelectorAll('#shape button').forEach((b) => b.setAttribute('aria-pressed', (b.dataset.value === 'card') === card)); draw(); };
+$('shape').addEventListener('ui:change', (e) => { card = e.detail.value === 'card'; draw(); });
+document.addEventListener('ui:state', () => { now = START[ui.state] ?? START.default; gone = inCall = null; last = ''; card = /card|nothing/.test(ui.state); document.querySelectorAll('#jump button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === (START[ui.state] ? ui.state : 'default'))); shape(); });
+setInterval(() => { if (hf?.paused) return; const was = facts().m; now++; if (gone && facts().m === 'now' && was !== 'now') gone = null; draw(); }, 1000);
+</script>
+</body>
+</html>

@@ -18,14 +18,14 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Settings action panel `settings-panel` | component | 72 | built | `action-panels` | 4 of 4 | A box in settings for one action or value, with its explanation |
 | Upgrade prompt `upgrade-prompt` | component | 72 | reviewed | `usage-limits` | 1 of 5 | Offer a bigger plan at the moment a limit or paid feature is met |
 | Roles and permissions `roles-permissions` | page | 71 | reviewed | `permissions` | 4 of 4 | Decide what each kind of user may see and do |
-| Cancel a subscription `cancel-subscription` | flow | 70 | reviewed | `billing-pages` | 1 of 5 | Stop paying, know the last day and what is kept |
+| Cancel a subscription `cancel-subscription` | flow | 70 | reviewed | `billing-pages` | 1 of 7 | Stop paying, know the last day and what is kept |
 | Import and export `imports-exports` | flow | 69 | reviewed | `imports-exports` | 8 of 13 | Bring data in from a file or another app, and take it out again |
 | Signed-in devices `active-sessions` | component | 68 | reviewed | `profile-security` | 1 of 3 | Where my account is signed in, with sign out |
 | Language and region settings `language-region-settings` | page | 68 | reviewed | `language-region-pickers` | 2 of 4 | Language, time zone, date, number and money form |
 | Saved payment methods `payment-methods` | component | 68 | reviewed | `billing-pages` `payment-fields` | 2 of 4 | Add, replace, remove or choose the default card or account |
 | Usage meter `usage-meter` | component | 68 | reviewed | `usage-limits` `meters-gauges` | 4 of 5 | How much of an allowance is used and when it starts again |
 | Plan change preview `change-plan-preview` | component | 67 | reviewed | `plan-pickers` | 1 of 2 | What changes, what it costs today and from the next bill |
-| Delete account `delete-account` | flow | 67 | reviewed | `profile-security` | 1 of 5 | Close my account, knowing what goes and until when I can return |
+| Delete account `delete-account` | flow | 67 | reviewed | `profile-security` | 1 of 6 | Close my account, knowing what goes and until when I can return |
 | Audit log `audit-log` | page | 66 | reviewed | `change-history` | 2 of 6 | Who changed what and when, for checks and disputes |
 | Connect an account `connect-account` | flow | 66 | built | `connect-and-verify` | 2 of 3 | Let this product use my account at another service |
 | Failed payment recovery `failed-payment` | flow | 66 | reviewed | `billing-pages` | 1 of 7 | The card was refused: fix it before access stops |
@@ -42,7 +42,7 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Danger zone `danger-zone` | section | 61 | built | `action-panels` | 1 of 3 | Keep acts that cannot be undone apart from the rest |
 | Connected service status `connection-status` | component | 60 | reviewed | `integrations` | 1 of 2 | Is the link working, when did it last sync, and how to repair it |
 | Download my data `data-export-request` | flow | 60 | reviewed | `privacy-choices` | 1 of 2 | Ask for a copy of everything held about me and collect it later |
-| Approve new members `member-approval` | flow | 60 | built | `team-members` | 1 of 3 | Let people in one by one |
+| Approve new members `member-approval` | flow | 60 | built | `team-members` | 1 of 4 | Let people in one by one |
 | Paywall `paywall` | screen | 60 | built | `plan-pickers` `usage-limits` | 0 of 18 | Ask for payment before going on, with a clear way back |
 | Seats and licences `seats` | component | 60 | built | `seats-licences` | 5 of 5 | Buy, give out and take back paid places |
 | Settings dialog `settings-dialog` | component | 60 | reviewed | `settings-pages` | 1 of 3 | Change settings without leaving the page |
@@ -110,7 +110,7 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Account on hold screen `account-restricted` | screen | 46 | built | `sign-in-messages` | 2 of 4 | Why the account does not work, what still does, and how to fix it |
 | Developer settings `developer-settings` | page | 46 | built | `integrations` | 0 of 2 | Keys, webhooks, test mode and logs for people who build on the product |
 | Transfer ownership `ownership-transfer` | flow | 46 | built | `confirmations` | 0 of 3 | Hand a workspace, project or account to someone else |
-| Pause a subscription `pause-subscription` | flow | 46 | built | `subscription-changes` | 2 of 4 | Stop paying and come back on a date |
+| Pause a subscription `pause-subscription` | flow | 46 | built | `subscription-changes` | 2 of 5 | Stop paying and come back on a date |
 | Sign-in history `sign-in-history` | page | 46 | built | `security-settings` | 2 of 2 | When and from where an account was used, and what looks odd |
 | Connect an AI assistant `ai-connector` | flow | 45 | built | `integrations` | 1 of 3 | Let an AI client use this product's tools and data |
 | Business verification `business-verification` | flow | 45 | built | `selling-forms` | 3 of 7 | Show that my company is real and who owns it |
@@ -157,7 +157,7 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Cost estimate before running `cost-estimate` | component | 40 | reviewed | `usage-limits` | 1 of 3 | What this will cost before I press start |
 | What leaves your device `data-flow-disclosure` | section | 40 | built | `privacy-choices` | 1 of 3 | Table of each kind of data: stays here, or goes where and when |
 | Settings of one add-on `plugin-settings` | page | 40 | built | `plugin-managers` | 2 of 2 | Options of one plug-in or extension |
-| Reactivate a subscription `reactivate-subscription` | flow | 40 | built | `subscription-changes` | 1 of 3 | Come back to a plan I left |
+| Reactivate a subscription `reactivate-subscription` | flow | 40 | built | `subscription-changes` | 1 of 4 | Come back to a plan I left |
 | Keyboard shortcut settings `shortcut-settings` | page | 40 | built | `settings-pages` | 1 of 4 | See, change and reset key combinations |
 | Spreadsheet export settings `spreadsheet-export-settings` | component | 40 | built | `imports-exports` | 0 of 0 | File name, format and columns before export |
 | Client accounts under one parent `sub-accounts` | page | 40 | built | `client-accounts` | 6 of 6 | Look after many client or branch accounts in one place (switchers only moves between them) |
@@ -165,45 +165,46 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | System health page `system-health` | page | 40 | reviewed | `status-pages` `alert-watch` | 2 of 3 | Is each part of our installation working |
 | Workspace data deletion `workspace-data-deletion` | flow | 40 | built | `storage-and-backups` | 1 of 3 | Delete all data of a company, with proof and waiting time |
 | A/B test setup `experiment-setup` | page | 39 | built | `experiments-rollouts` | 0 of 2 | Try two versions on part of the people and pick the better |
-| Locked feature mark `locked-feature-mark` | component | 39 | mapped |  | 0 of 3 | Shows a paid thing in place |
+| Locked feature mark `locked-feature-mark` | component | 39 | built | `locked-features` | 3 of 3 | Shows a paid thing in place |
 | System announcement composer `announcement-manager` | page | 38 | built | `push-campaigns` | 3 of 3 | Write a notice for all or some users, with start and end |
 | Automatic top-up rule `auto-recharge` | component | 38 | reviewed | `usage-limits` | 1 of 2 | Buy more by itself when the balance is low |
-| Record layout editor `form-layout-editor` | page | 38 | mapped |  | 0 of 3 | Which fields show on a record, in what order and for whom |
+| Record layout editor `form-layout-editor` | page | 38 | built | `workspace-defaults` | 1 of 3 | Which fields show on a record, in what order and for whom |
 | Import text wizard `import-text-wizard` | flow | 38 | mapped |  | 0 of 2 | Set separator and kinds of column, see result |
 | Licence activation `licence-key` | flow | 38 | built | `licence-keys` | 5 of 5 | Enter a key or sign in to unlock bought software |
 | Reduce motion switch `motion-setting` | component | 38 | built | `settings-pages` | 1 of 2 | Stop or lessen movement |
 | Parental controls `parental-controls` | page | 38 | built | `parental-controls` | 7 of 10 | Limits for a child on time, content, spending and contacts |
 | Payout schedule settings `payout-settings` | component | 38 | built | `payouts` | 1 of 1 | How often money goes to my bank, and to which account |
 | Price tier editor `tier-pricing-editor` | component | 38 | built | `price-setup` | 2 of 3 | Prices that change with the amount, without gaps |
-| Widget configurator `widget-configurator` | screen | 38 | mapped |  | 0 of 4 | Set the look and behaviour of a chat, form or booking widget, then copy it |
+| Widget configurator `widget-configurator` | screen | 38 | built | `workspace-defaults` | 1 of 4 | Set the look and behaviour of a chat, form or booking widget, then copy it |
 | API usage and request log `api-usage` | page | 37 | reviewed | `log-explorers` `usage-limits` | 2 of 6 | Calls by key and day, with errors and slow ones |
-| App permissions page `app-permissions-page` | page | 37 | mapped |  | 0 of 4 | Which apps or sites may use camera, place, files and more |
-| Cost by team or project `cost-by-team` | screen | 37 | mapped |  | 0 of 3 | Share the bill between departments |
-| Personal default values `default-values` | component | 37 | mapped |  | 0 of 2 | Values filled in for me every time |
+| App permissions page `app-permissions-page` | page | 37 | built | `visibility-settings` | 2 of 4 | Which apps or sites may use camera, place, files and more |
+| Cost by team or project `cost-by-team` | screen | 37 | built | `costs-and-fees` | 2 of 3 | Share the bill between departments |
+| Personal default values `default-values` | component | 37 | built | `workspace-defaults` | 2 of 2 | Values filled in for me every time |
 | Free trial ended page `free-trial-ended-page` | page | 37 | built | `trial-status` | 0 of 0 | What stops and how to go on |
 | IP allow list `ip-allow-list` | component | 37 | built | `domain-settings` | 2 of 2 | Only let people in from known networks |
 | Scheduled jobs `scheduled-jobs` | page | 37 | built | `automation-runs` | 3 of 5 | What runs by itself, when, and how it went |
-| Site visibility and password `site-visibility` | component | 37 | mapped |  | 0 of 1 | Public, hidden from search, with password or members only |
-| Block list `contact-block-list` | page | 36 | mapped |  | 0 of 3 | People, numbers or words I do not want to hear from |
+| Site visibility and password `site-visibility` | component | 37 | built | `visibility-settings` | 1 of 1 | Public, hidden from search, with password or members only |
+| Block list `contact-block-list` | page | 36 | built | `visibility-settings` | 2 of 3 | People, numbers or words I do not want to hear from |
 | Data request desk `data-request-desk` | page | 36 | reviewed | `privacy-choices` | 1 of 2 | Answer people who want their data shown, corrected or deleted |
-| Financial or academic year setup `fiscal-year-settings` | component | 36 | mapped |  | 0 of 3 | Start, end and periods of the year, and which are closed |
+| Financial or academic year setup `fiscal-year-settings` | component | 36 | built | `workspace-defaults` | 2 of 3 | Start, end and periods of the year, and which are closed |
 | Fraud review `fraud-review` | page | 36 | built | `fraud-reviews` | 6 of 6 | Check risky orders or sign-ups before they go on |
-| Keyboard shortcut editor `keyboard-shortcut-editor` | screen | 36 | mapped |  | 0 of 0 | Find an action, press new keys, see clashes |
+| Keyboard shortcut editor `keyboard-shortcut-editor` | screen | 36 | built | `workspace-defaults` | 1 of 1 | Find an action, press new keys, see clashes |
 | Overview of links given out `links-given-out` | page | 36 | mapped |  | 0 of 2 | Every open link the team made to its files: what, by whom, since when; change it or switch it off |
 | Password manager `password-vault` | page | 36 | built | `password-vaults` | 6 of 6 | Saved logins with search, sharing and checks |
-| Price change notice `price-change-notice` | component | 36 | mapped |  | 0 of 3 | Prices go up: when, how much for me, and my choices |
-| Profile visibility setting `profile-visibility` | component | 36 | mapped |  | 0 of 5 | Who can find me and see my profile |
+| Price change notice `price-change-notice` | component | 36 | built | `costs-and-fees` | 3 of 3 | Prices go up: when, how much for me, and my choices |
+| Profile visibility setting `profile-visibility` | component | 36 | built | `visibility-settings` | 4 of 5 | Who can find me and see my profile |
 | Settings change history `settings-changes` | component | 36 | mapped |  | 0 of 3 | Who changed this setting, and put it back |
 | Subscription revenue report `subscription-metrics` | page | 36 | built | `subscription-metrics` | 4 of 5 | New, grown, shrunk and lost income per month |
 | Sync direction and conflict rules `sync-conflict-rules` | component | 36 | mapped |  | 0 of 4 | Which side wins when both changed |
 | System log viewer `system-logs` | page | 36 | reviewed | `log-explorers` | 3 of 3 | Raw lines from the system, with filter |
+| Change phone number `change-phone-number` | flow | 35 | mapped |  | 0 of 3 | Move my account to another number and keep chats, groups and profile |
 | Consent and cookie setup `consent-setup` | page | 35 | mapped |  | 0 of 4 | Texts, purposes and rules of our consent notice |
 | Record types and data model editor `data-model-editor` | page | 35 | mapped |  | 0 of 2 | Create own kinds of record and how they relate |
 | Domain name search `domain-search` | component | 35 | mapped |  | 0 of 6 | Find a free web address and buy it |
 | Give credit or extend a trial `manual-credit` | flow | 35 | built | `admin-panels` | 1 of 2 | Help a customer with days, credit or a higher limit, with a reason |
-| Pay by invoice instead of card `pay-by-invoice` | flow | 35 | mapped |  | 1 of 3 | A company pays by transfer, with order number |
+| Pay by invoice instead of card `pay-by-invoice` | flow | 35 | reviewed | `checkouts` | 2 of 4 | A company pays by transfer, with order number |
 | Register an app `register-app` | flow | 35 | mapped |  | 0 of 4 | Create an OAuth app with name, return address and rights |
-| Shortcut recorder `shortcut-recorder` | component | 35 | mapped |  | 0 of 4 | Press the keys you want and they are noted |
+| Shortcut recorder `shortcut-recorder` | component | 35 | built | `settings-pages` | 1 of 5 | Press the keys you want and they are noted |
 | Claim a company domain `company-domain-claim` | flow | 34 | mapped |  | 1 of 3 | Proves a company owns its mail domain and brings those accounts under its rules |
 | Sample data switch `demo-data` | component | 34 | mapped |  | 0 of 2 | Fill with examples and take them out again |
 | Forwarding address `inbound-email` | component | 34 | mapped |  | 0 of 2 | A mail address that turns messages into records |
@@ -217,31 +218,31 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Conditional access rules `conditional-access` | page | 33 | mapped |  | 0 of 3 | If this person, device and place, then allow, ask more or block |
 | Device inventory `device-fleet` | page | 33 | mapped |  | 0 of 3 | Company devices with owner, state and last contact |
 | Accept an agreement for the company `dpa-signing` | flow | 33 | mapped |  | 0 of 3 | Someone with authority signs data or service terms |
-| Focus mode setup `focus-mode` | flow | 33 | mapped |  | 0 of 4 | Choose who and what may interrupt, and when |
+| Focus mode setup `focus-mode` | flow | 33 | reviewed | `notification-preferences` | 1 of 5 | Choose who and what may interrupt, and when |
 | Go-live check `go-live-request` | flow | 33 | mapped |  | 0 of 2 | Prove that a new account is ready, then leave trial mode |
 | Maintenance mode `maintenance-mode` | component | 33 | mapped |  | 0 of 5 | Close the product to visitors for a while, with a message |
 | Mail and calendar accounts `online-accounts` | page | 33 | mapped |  | 0 of 2 | Add accounts whose mail, calendar or files show here |
-| Password check-up `password-checkup` | page | 33 | mapped |  | 0 of 3 | Which passwords are weak, used twice or leaked |
+| Password check-up `password-checkup` | page | 33 | built | `password-vaults` | 1 of 4 | Which passwords are weak, used twice or leaked |
 | Do not sell my data link `privacy-optout` | element | 33 | built | `privacy-choices` | 0 of 3 | A lasting way to refuse the sale of personal data |
 | Record visibility rules `record-rules` | page | 33 | mapped |  | 0 of 5 | Which records a role may see: own, team or all |
 | Restore purchases `restore-purchases` | component | 33 | mapped |  | 0 of 2 | Get back what I paid for on a new phone |
-| Screen time limits `screen-time` | page | 33 | mapped |  | 0 of 4 | Hours per app or kind, and a bedtime |
+| Screen time limits `screen-time` | page | 33 | built | `parental-controls` | 1 of 5 | Hours per app or kind, and a bedtime |
 | Start page setting `start-page-setting` | component | 33 | mapped |  | 0 of 3 | Choose what opens first |
 | Subscription refund request `subscription-refund` | flow | 33 | mapped |  | 0 of 2 | Ask for money back for a plan, and know the answer |
-| Text shortcuts `text-shortcuts` | page | 33 | mapped |  | 0 of 2 | Short typing that becomes a longer text |
+| Text shortcuts `text-shortcuts` | page | 33 | built | `text-snippets` | 1 of 3 | Short typing that becomes a longer text |
 | Trial timeline `trial-timeline` | component | 33 | built | `plan-pickers` | 0 of 2 | What happens on which day of a trial |
 | Wi-Fi settings `wifi-settings` | page | 33 | mapped |  | 0 of 7 | Nearby networks, join one and manage saved ones |
 | Colour filters and contrast `colour-vision-settings` | component | 32 | mapped |  | 0 of 2 | Change colours so they can be told apart |
 | Compliance checklist `compliance-checklist` | screen | 32 | mapped |  | 0 of 0 | Rules with pass, fail and proof |
 | Custom code settings `custom-code` | page | 32 | mapped |  | 0 of 5 | Add own CSS or scripts to a site or portal |
 | History import choice `data-backfill` | component | 32 | mapped |  | 1 of 3 | How far back a new connection fetches data |
-| Settings for one item `per-item-settings` | component | 32 | mapped |  | 0 of 2 | Own speed, alerts or view for one show, chat or project |
+| Settings for one item `per-item-settings` | component | 32 | reviewed | `settings-pages` | 1 of 3 | Own speed, alerts or view for one show, chat or project |
 | Policy acknowledgement `policy-acknowledgement` | flow | 32 | built | `terms-consent` | 1 of 3 | Staff confirm that they read a rule |
 | Till settings `pos-settings` | page | 32 | mapped |  | 0 of 2 | What a till shows, prints and asks |
 | Printer and hardware setup `printer-setup` | flow | 32 | mapped |  | 0 of 3 | Find a receipt, label or office printer and test it |
 | Redirect manager `redirects` | page | 32 | mapped |  | 0 of 3 | Send old addresses to new ones |
-| Restore from earlier copies `restore-browser` | screen | 32 | mapped |  | 0 of 3 | Go back through dates and take one thing out |
-| Saved signature settings `saved-signature` | component | 32 | mapped |  | 0 of 3 | Keep my signature or stamp for documents |
+| Restore from earlier copies `restore-browser` | screen | 32 | built | `storage-and-backups` | 1 of 4 | Go back through dates and take one thing out |
+| Saved signature settings `saved-signature` | component | 32 | built | `signature-fields` | 1 of 4 | Keep my signature or stamp for documents |
 | Adoption report for admins `adoption-report` | page | 31 | mapped |  | 0 of 3 | Who uses what we pay for |
 | Clear stored data `clear-stored-data` | flow | 31 | mapped |  | 0 of 3 | Delete cookies, history or cache of a browser or app |
 | Consent record `consent-record` | page | 31 | mapped |  | 0 of 3 | Prove who agreed to what and when |
@@ -305,6 +306,7 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Rename terms `custom-terminology` | component | 24 | mapped |  | 0 of 2 | Call things what our company calls them |
 | Installed apps list `installed-apps` | page | 24 | mapped |  | 0 of 2 | All apps on a device with size, repair and removal |
 | Kiosk mode setup `kiosk-mode` | flow | 24 | mapped |  | 0 of 2 | Lock a device to one app |
+| Parallel run of old and new system `parallel-run` | flow | 24 | mapped |  | 0 of 3 | Do one real period in both systems, compare the results, then stop the old one |
 | Release channel picker `release-channel-picker` | component | 24 | mapped |  | 0 of 3 | Choose how early you get new versions: stable, beta or daily, with the risk of each |
 | Sound settings `sound-settings` | page | 24 | mapped |  | 0 of 3 | Volume, input and output, per app or device |
 | File storage settings `storage-location` | component | 24 | mapped |  | 0 of 1 | Where files are kept: ours, theirs or a bucket |
@@ -332,12 +334,13 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Update history `update-history` | page | 22 | mapped |  | 0 of 2 | Past updates, with a way back |
 | Ask for more time `ask-for-more-time` | flow | 21 | mapped |  | 0 of 1 | Child asks, parent answers |
 | Add to voice assistant `assistant-shortcut-setup` | flow | 21 | mapped |  | 0 of 2 | Turn an action of the app into a phrase or phone shortcut |
+| Change the country of an account `change-account-country` | flow | 21 | mapped |  | 0 of 3 | Move to the shop of another country: clear what blocks it, save purchases, new address and card |
 | Hardware diagnostics `hardware-diagnostics` | page | 21 | mapped |  | 0 of 2 | Test the parts of a device one by one |
 | Network details and proxy `network-details` | screen | 21 | mapped |  | 0 of 2 | Address, name servers and proxy by hand |
 | Night light schedule `night-light` | component | 21 | mapped |  | 0 of 3 | Warmer or red screen at night |
 | Privacy usage timeline `privacy-timeline` | page | 21 | mapped |  | 0 of 0 | Which apps used camera, place or microphone, and when |
 | Security investigation `security-investigation` | screen | 21 | mapped |  | 0 of 0 | Linked signals with who, where and when |
-| Site security scan `site-malware` | page | 21 | mapped |  | 0 of 2 | Threats found on my website, and rules against attacks |
+| Site security scan `site-malware` | page | 21 | mapped |  | 0 of 3 | Threats found on my website, and rules against attacks |
 | Tax exemption `tax-exemption` | flow | 21 | mapped |  | 0 of 2 | Show that our organisation pays no tax |
 | Who got which lead, and why `assignment-history` | screen | 20 | mapped |  | 0 of 0 | Each automatic hand-out with time, person, who was skipped or away, and the rule that decided |
 | Cookie scan results `cookie-scanner` | screen | 20 | mapped |  | 0 of 1 | Which cookies my site sets, by purpose |
@@ -375,10 +378,12 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Web filter for children `web-filter-for-children` | screen | 17 | mapped |  | 0 of 3 | Block sites by kind, allow single ones and answer a child's request for a page |
 | Clients on the Wi-Fi `wifi-clients-list` | screen | 17 | mapped |  | 0 of 0 | Every joined device with signal, access point, speed, history and block |
 | DHCP leases and fixed addresses `address-leases-list` | screen | 16 | mapped |  | 0 of 0 | Devices with their network address, until when, and a button to keep it fixed |
+| Move a plan from an app store to direct billing `app-store-to-direct-billing` | flow | 16 | mapped |  | 0 of 2 | Pay the maker instead of the app store, and end the old plan so that nothing is charged twice |
 | Auto-sharing setting `auto-share-setting` | component | 16 | mapped |  | 0 of 0 | Let a product tell others what you do, or not |
 | Block sign-ups by mail domain or IP `block-signups-by-domain-or-ip` | screen | 16 | mapped |  | 0 of 3 | Rules that refuse or hold new accounts from an address range or mail provider |
 | Default app request `default-app-request` | component | 16 | mapped |  | 0 of 2 | Asks to become the app for a kind of link |
 | Software deployment to devices `deploy-app-to-devices` | flow | 16 | mapped |  | 0 of 0 | Choose app, groups, must or may, and by when; then see who has it |
+| Get an expired web address back `expired-domain-rescue` | flow | 16 | mapped |  | 0 of 3 | After the end date: normal price for some weeks, then a rescue fee, then free for others |
 | External tools set-up `external-tools-setup` | component | 16 | mapped |  | 0 of 2 | Add other programs to a menu, with the command and what is handed over |
 | Input devices settings `input-devices` | page | 16 | mapped |  | 0 of 2 | Which pen, MIDI or 3D mouse does what |
 | Move to a new domain `move-to-new-domain` | flow | 16 | mapped |  | 0 of 3 | Changes the domain of all stored addresses at once: old, new, test, then go |
@@ -390,6 +395,8 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Software portfolio `app-review-grid` | screen | 15 | mapped |  | 0 of 2 | All company software by value and fit: keep, drop, move |
 | Data loss rules `data-loss-rules` | page | 15 | mapped |  | 0 of 2 | Stop certain data from leaving by mail or file |
 | Company device enrolment `device-enrolment` | flow | 15 | mapped |  | 0 of 4 | Join a phone or laptop to a company, and see what the company can and cannot see |
+| Identity theft recovery plan `identity-theft-recovery` | flow | 15 | mapped |  | 0 of 2 | Own list of steps over months, with letters, calls and answers kept until the record is clean |
+| Leave a shared account for safety `leave-shared-account-for-safety` | flow | 15 | mapped |  | 0 of 3 | Someone in danger at home gets their lines out of a shared plan, with a safe way to be reached |
 | Top talkers on a network `traffic-by-device-or-app` | component | 15 | mapped |  | 0 of 3 | Devices and apps ranked by traffic, now or over a month |
 | User risk view `admin-user-risk` | page | 14 | mapped |  | 0 of 1 | Odd acts by one person over days |
 | Conflicting rights check `conflicting-duties` | screen | 14 | mapped |  | 0 of 4 | Finds people whose rights together let them pay and hide a payment |
@@ -408,6 +415,7 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Ask for a device log `request-device-log` | component | 14 | mapped |  | 0 of 1 | Staff ask one user's phone for its log of today, then find the file in a list |
 | Show hidden messages again `reset-hidden-messages` | element | 14 | mapped |  | 0 of 2 | Bring back all hints and questions that were ticked away with do not show again |
 | Server hardware health `server-hardware-health` | screen | 14 | mapped |  | 0 of 2 | Heat, fans, power supplies, memory and disks of one server, without its system |
+| Claim credit for downtime `service-credit-claim` | flow | 14 | mapped |  | 0 of 2 | A customer reports an outage; promised and real uptime are compared; credit or a no |
 | Apps that bypass the VPN `split-tunnelling` | component | 14 | mapped |  | 0 of 2 | Which apps go through the protected line |
 | Failover to the standby `standby-switch-over` | component | 14 | mapped |  | 0 of 2 | Main and spare copy with how far behind the spare is, and a guarded switch |
 | Traffic priority rules (QoS) `traffic-priority-rules` | component | 14 | mapped |  | 0 of 3 | Which device or use goes first when the line is full, and speed limits |
@@ -435,7 +443,9 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Security rating of a supplier `supplier-security-rating` | page | 12 | mapped |  | 0 of 0 | Outside view of a company's security: grade, reasons and change over time |
 | Battery left per app `battery-left-per-app` | component | 11 | mapped |  | 0 of 0 | How much power each app will use, in plain terms |
 | Haptics settings `haptics-settings` | component | 11 | mapped |  | 0 of 0 | How strongly the pad shakes |
+| Carry on an old backup from a new computer `inherit-backup` | flow | 11 | mapped |  | 0 of 3 | The new computer takes over the old one's backup, so that not all is sent again |
 | Orientation lock `orientation-lock` | element | 11 | mapped |  | 0 of 0 | Holds portrait or landscape |
+| First steps after an attack on my computer `ransomware-first-steps` | flow | 11 | mapped |  | 0 of 1 | Record the ransom message, switch off, cut off other devices, new passwords, get files back |
 | Network routing table `routing-table` | component | 11 | mapped |  | 0 of 0 | Which way traffic to each network goes, and which way wins |
 | VLAN and port grid `vlan-port-grid` | component | 11 | mapped |  | 0 of 2 | Which ports belong to which virtual network, tagged or not |
 | Own voice commands `custom-voice-commands` | page | 10 | mapped |  | 0 of 3 | Teach a phrase or a sound that starts an action, and practise it |

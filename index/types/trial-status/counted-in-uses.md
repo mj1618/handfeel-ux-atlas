@@ -84,3 +84,4 @@ The strip stands on top with the button in full width. The marks share the width
 - [Extend trial button](https://mj1618.github.io/handfeel-ux-atlas/index/types/trial-status/extend-trial.md): One press adds 14 days; the new end date shows before and after.
 - [Usage meters with reset date](https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits/meters-with-a-date.md) in Usage and limits: One bar per resource: how much is left, when it resets, and whether it lasts until then.
 - [Cost estimate before you run it](https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits/estimate-before-run.md) in Usage and limits: Beside the button stands what this run will cost, and it changes with every setting.
+- Alternative to [Try it once free](https://mj1618.github.io/handfeel-ux-atlas/index/types/locked-features/try-once-free.md) in Locked features: The paid thing works once with your own data. After that it asks for the plan.

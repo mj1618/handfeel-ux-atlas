@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu items on another plan or role</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, h4, p, ul, ol, dl, dd, fieldset { margin: 0; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); }
+[tabindex="-1"]:focus { outline: 0; }
+html, body { height: 100%; }
+.shell { display: grid; grid-template-columns: 264px minmax(0, 1fr); min-height: 100vh; }
+.side { background: var(--surface-2); border-right: 1px solid var(--line); padding: var(--sp-4) var(--sp-3); display: grid; align-content: start; gap: var(--sp-3); } .brand { display: flex; align-items: center; gap: 10px; padding: 4px 8px; font-weight: var(--fw-strong); }
+.side .ui-nav__item { width: 100%; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; } .side .ui-nav__item > span:first-of-type { flex: 1; min-width: 0; } .side .ui-nav__item[aria-current=page] { background: var(--wash-2); }
+.off, .off svg { color: var(--text-muted) !important; } .two small { display: block; font-size: var(--fs-12); color: var(--text-muted); } .ui-badge .ui-icon { width: 12px; height: 12px; }
+.pg { padding: var(--sp-10) var(--sp-8); max-width: 640px; display: grid; gap: var(--sp-4); align-content: start; } .pg h1:focus { outline: 0; } .pg ul { padding-left: 20px; display: grid; gap: 6px; } .back { display: none; justify-self: start; margin-left: -12px; }
+@media (max-width: 860px) { .shell { grid-template-columns: minmax(0, 1fr); } .side { border: 0; background: var(--surface); padding: var(--sp-4); } .side .ui-nav__item { min-height: 48px; } .pg { padding: var(--sp-4); } .shell.in .side, .shell:not(.in) .pg { display: none; } .back { display: inline-flex; } }
+</style>
+</head>
+<body>
+<div class="shell" id="sh"><aside class="side"><div class="brand"><span class="ui-avatar ui-avatar--square ui-avatar--mark">H</span>Harrow Street</div><nav aria-label="Main"><ul class="ui-nav" id="nav"></ul></nav></aside><main class="pg" id="pg"></main></div>
+<script>
+const $ = s => document.querySelector(s), S = ui.state;
+const N = [['home', 'Home', 'home'], ['ord', 'Orders', 'inbox'], ['inv', 'Invoices', 'receipt'], ['cus', 'Customers', 'users'], ['fc', 'Forecast', 'trend-up', 'plus', 'See what is likely to come in', ['Expected payments for the next 90 days', 'A warning before the account runs low', 'Made from your own invoices and bills']], ['auto', 'Automations', 'bolt', 'plus', 'Let routine work run by itself', ['Reminders for late invoices', 'Orders sent to the right warehouse', 'A record of everything that ran']], ['pay', 'Payroll', 'cash', 'role', 'Ailsa McKinnon'], ['bank', 'Bank accounts', 'bank', 'role', 'Ailsa McKinnon']];
+let owner = S !== 'member', trial = S === 'trial', at = S === 'no-access' || S === 'asked' ? 'pay' : S === 'member' ? 'auto' : 'fc', asked = new Set(S === 'asked' ? ['pay'] : []);
+const lock = n => n[3] === 'plus' && !trial, no = n => n[3] === 'role';
+function nav() { $('#nav').innerHTML = N.map(n => `<li><button type="button" class="ui-nav__item${no(n) ? ' off' : ''}" data-n="${n[0]}" ${n[0] === at ? 'aria-current="page"' : ''}>${ui.icon(n[2])}<span class="two">${n[1]}${no(n) || (lock(n) && asked.has(n[0])) ? `<small>${asked.has(n[0]) ? 'You asked today' : 'Only for accountants'}</small>` : ''}</span>${lock(n) ? `<span class="ui-badge">${ui.icon('lock', 'sm')}Plus</span>` : ''}</button></li>`).join(''); }
+function page(focus) { const n = N.find(x => x[0] === at), back = `<button type="button" class="ui-btn ui-btn--ghost back" id="bk">${ui.icon('chevron-left')}Menu</button>`; let h;
+  if (lock(n)) h = `<p class="ui-muted">${n[1]}, on the Plus plan</p><h1 tabindex="-1">${n[4]}</h1><ul>${n[5].map(x => `<li>${x}</li>`).join('')}</ul>` + (owner ? `<div class="ui-row ui-row--wrap"><button type="button" class="ui-btn ui-btn--primary ui-btn--lg" id="try">Try Plus free for 14 days</button></div><p class="ui-small ui-muted">Then $59 a month, or back to Basic. No card now.</p>` : ask(n, 'Imogen Kerr', 'decides about the plan'));
+  else if (no(n)) h = `<h1 tabindex="-1">You cannot open ${n[1]}</h1><p>It is only for accountants, because it shows what people earn or own.</p>`.replace('what people earn or own', n[0] === 'pay' ? 'what everybody earns' : 'account numbers') + ask(n, n[4], 'can let you in');
+  else h = `<h1 tabindex="-1">${n[1]}</h1><p class="ui-muted">${at === 'home' ? '12 orders to pack, 2 invoices late.' : n[3] === 'plus' ? 'It is open. Plus trial, 14 days left.' : 'This part is open for you.'}</p>`;
+  $('#pg').innerHTML = back + h; if (focus) $('#pg h1').focus(); }
+const ask = (n, who, what) => asked.has(n[0]) ? `<p>${ui.icon('check', 'sm')} You asked ${who} today. You get a message with the answer.</p><div><button type="button" class="ui-btn" id="undo">Take it back</button></div>` : `<p>${who} ${what}.</p><div class="ui-field"><label class="ui-label" for="why">What do you need it for? <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="why" maxlength="120"></div><div><button type="button" class="ui-btn ui-btn--primary" id="ask">Ask ${who.split(' ')[0]}</button></div>`;
+$('#nav').addEventListener('click', e => { const b = e.target.closest('[data-n]'); if (!b) return; at = b.dataset.n; nav(); page(); $('#sh').classList.add('in'); if (innerWidth < 861) { $('#pg h1').focus(); scrollTo(0, 0); } else $(`[data-n=${at}]`).focus(); ui.say($('#pg h1').textContent); });
+$('#pg').addEventListener('click', e => { const i = e.target.closest('button')?.id; if (i === 'bk') { $('#sh').classList.remove('in'); $(`[data-n=${at}]`).focus(); } if (i === 'try') { trial = true; nav(); page(true); ui.toast('Plus is on until 11 January'); } if (i === 'ask') { asked.add(at); nav(); page(); $('#undo').focus(); ui.toast('Your question is sent'); } if (i === 'undo') { asked.delete(at); nav(); page(); $('#ask').focus(); } });
+if (S !== 'default' && S !== 'trial') $('#sh').classList.add('in'); nav(); page();
+</script>
+</body>
+</html>

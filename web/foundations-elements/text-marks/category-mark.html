@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Category colour mark</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--bg); }
+  .demo { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-6); }
+  :where(.demo) :where(p, h2, h3, h4, ul, ol, dl, dd, pre) { margin: 0; } :where(.demo) :where(ul, ol) { padding: 0; list-style: none; }
+  .cap.cap { margin: 0 0 var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .forms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6); align-items: start; } .forms > * { min-width: 0; } .wide { grid-column: 1 / -1; }
+  .pane { padding: var(--sp-5); overflow-wrap: anywhere; }
+  @media (max-width: 760px) { .demo { padding: var(--sp-4); } .forms { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .pane { padding: var(--sp-4); } }
+
+  .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-5); }
+  .k1 { --k: var(--c1); } .k2 { --k: var(--c2); } .k3 { --k: var(--c3); } .k4 { --k: var(--c4); }
+  .m { flex: none; width: 12px; height: 12px; fill: var(--k); overflow: visible; }
+  .card h3 { margin-bottom: var(--sp-3); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .ev { display: grid; gap: 10px; } .ev li { display: flex; align-items: flex-start; gap: 10px; min-height: 44px; min-width: 0; line-height: 20px; } .ev .ui-two--wrap { flex: 1; min-width: 0; } .ev .m { margin-top: 4px; }
+  .ev.bar li { gap: 12px; } .ev.bar li::before { content: ""; flex: none; align-self: stretch; width: 4px; border-radius: 2px; background: var(--k); }
+  .name { display: inline-flex; align-items: center; gap: 6px; padding: 1px 8px 1px 7px; border-radius: 10px; background: color-mix(in oklab, var(--k) 14%, var(--surface)); color: var(--text); font-size: var(--fs-12); line-height: 18px; font-weight: var(--fw-medium); white-space: nowrap; } .name .m { width: 8px; height: 8px; margin: 0; } .ev.word li { flex-direction: column; gap: 4px; }
+  .leg { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); margin-bottom: var(--sp-4); } .leg button .ui-num { color: var(--text-muted); } .leg .ui-choice { margin-left: auto; }
+  .leg button { gap: 8px; } .leg button[aria-pressed="true"] { background: color-mix(in oklab, var(--k) 14%, var(--surface)); border-color: var(--k); color: var(--text); }
+  .week { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; } .week > section { padding: 12px 10px; border-left: 1px solid var(--line); min-width: 0; } .week > section:first-child { border: 0; } .week h3 { margin-bottom: 8px; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); color: var(--text-muted); }
+  .wk { display: grid; gap: 6px; } .wk li { display: flex; gap: 8px; align-items: flex-start; font-size: var(--fs-13); line-height: 18px; padding: 4px 2px; border-radius: 4px; } .wk .m { width: 10px; height: 10px; margin-top: 4px; } .wk li.off { color: var(--text-muted); } .wk li.off .m { fill: none; stroke: var(--text-muted); stroke-width: 1.2; } .wk li.on { font-weight: var(--fw-strong); }
+  @media (max-width: 760px) { .three { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); } .week { grid-template-columns: minmax(0, 1fr); } .week > section { border-left: 0; border-top: 1px solid var(--line); } .leg .ui-choice { margin-left: 0; width: 100%; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <h1 class="ui-sr">Category colour mark</h1>
+<h2 class="cap">The same four jobs, tied to their kind in three ways</h2>
+  <div class="three">
+    <section class="ui-card pane card"><h3>Dot</h3><ul class="ev dot" role="list"></ul></section>
+    <section class="ui-card pane card"><h3>Bar at the side</h3><ul class="ev bar" role="list"></ul></section>
+    <section class="ui-card pane card"><h3>With its name</h3><ul class="ev word" role="list"></ul></section>
+  </div>
+  <section style="margin-top:var(--sp-6)"><h2 class="cap">A legend says what the colours mean. Press a kind to find its jobs</h2>
+    <div class="ui-card pane"><div class="leg" id="leg" role="group" aria-label="Show one kind"></div><div class="week" id="week"></div></div></section>
+</main>
+<script>
+const kinds = { sales: ['Sales', 1], support: ['Support', 2], visit: ['Site visit', 3], admin: ['Admin', 4] };
+/* One shape per kind, so the kinds can be told apart without seeing the colour. */
+const shape = ['', '<circle cx="6" cy="6" r="5.5"/>', '<rect x="1" y="1" width="10" height="10" rx="1"/>', '<path d="M6 .4 11.8 11H.2z"/>', '<path d="M6 0l6 6-6 6-6-6z"/>'];
+let shapes = false, only = '';
+const mark = (k) => `<svg class="m" viewBox="0 0 12 12" aria-hidden="true">${shape[shapes ? kinds[k][1] : 1]}</svg>`;
+const four = [['visit', 'Measure the kitchen', '14 Rae Street, 9:00 am'], ['sales', 'Quote for Okafor and Daughters', 'Due today'], ['support', 'Label printer does not print', 'Bellbird Primary School'], ['admin', 'Approve timesheets', '6 people']];
+const days = [['Mon 28', [['visit', 'Measure 14 Rae Street'], ['sales', 'Quote for Okafor'], ['admin', 'Approve timesheets']]], ['Tue 29', [['support', 'Label printer, Bellbird'], ['sales', 'Call Pellrowe']]], ['Wed 30', [['visit', 'Fit benchtop, Brunswick'], ['support', 'Reset till 3'], ['sales', 'Send samples']]], ['Thu 31', [['admin', 'Close the month'], ['admin', 'Pay super']]], ['Fri 1', [['support', 'On call: Priya']]]];
+const paint = () => {
+  document.querySelectorAll('.ev').forEach((ul) => { ul.innerHTML = four.map(([k, a, b]) => `<li class="k${kinds[k][1]}">${ul.matches('.dot') ? mark(k) + `<span class="ui-sr">${kinds[k][0]}: </span>` : ''}${ul.matches('.word') ? `<span class="name">${mark(k)}${kinds[k][0]}</span>` : ''}${ul.matches('.bar') ? `<span class="ui-sr">${kinds[k][0]}: </span>` : ''}<span class="ui-two ui-two--wrap"><span>${a}</span>${ul.matches('.word') ? '' : `<small>${b}</small>`}</span></li>`).join(''); });
+  document.getElementById('week').innerHTML = days.map(([d, l]) => `<section><h3>${d}</h3><ul class="wk" role="list">${l.map(([k, a]) => `<li class="k${kinds[k][1]} ${only ? (only === k ? 'on' : 'off') : ''}">${mark(k)}<span><span class="ui-sr">${kinds[k][0]}: </span>${a}</span></li>`).join('')}</ul></section>`).join('');
+  document.querySelectorAll('#leg button').forEach((b) => { b.setAttribute('aria-pressed', b.dataset.k === only); b.querySelector('.m').outerHTML = mark(b.dataset.k); });
+};
+const n = (k) => days.reduce((s, d) => s + d[1].filter((x) => x[0] === k).length, 0);
+document.getElementById('leg').innerHTML = Object.keys(kinds).map((k) => `<button class="ui-btn k${kinds[k][1]}" data-k="${k}" aria-pressed="false">${mark(k)}${kinds[k][0]} <span class="ui-num">${n(k)}</span></button>`).join('') + '<label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="shapes"><span>A shape for each kind</span></label>';
+document.getElementById('leg').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; only = only === b.dataset.k ? '' : b.dataset.k; paint(); ui.say(only ? `${n(only)} jobs: ${kinds[only][0]}` : 'All kinds'); });
+const sw = document.getElementById('shapes'); sw.addEventListener('change', () => { shapes = sw.checked; paint(); });
+document.addEventListener('ui:state', () => { shapes = sw.checked = ui.state === 'shapes'; only = ui.state === 'one-kind' ? 'sales' : ''; paint(); });
+paint();
+</script>
+</body>
+</html>

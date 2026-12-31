@@ -229,22 +229,22 @@ Generated from `map/basics.json` and the files. Mapped: we know it exists. Built
 | Pick from my contacts `contact-picker` | component | 38 | mapped |  | 0 of 2 | Choose people from the phone's address book without sharing it all |
 | Cycle button `cycle-button` | element | 38 | reviewed | `segmented-controls` | 1 of 1 | One button that moves to the next value with each press |
 | GIF and sticker picker `gif-picker` | component | 38 | mapped |  | 0 of 5 | Find a moving picture or sticker to send |
-| Grade or score label `grade-label` | element | 38 | mapped |  | 0 of 3 | A letter or number that sums up quality or risk |
+| Grade or score label `grade-label` | element | 38 | built | `text-marks` | 1 of 3 | A letter or number that sums up quality or risk |
 | Picture magnifier `image-magnifier` | component | 38 | built | `product-zoom` | 1 of 4 | Enlarges the part under the pointer |
-| Inline code `inline-code` | element | 38 | mapped |  | 0 of 2 | A bit of code or a file name in a sentence |
+| Inline code `inline-code` | element | 38 | built | `text-marks` | 1 of 2 | A bit of code or a file name in a sentence |
 | One per line field `line-list-field` | component | 38 | built | `paste-to-fill` | 1 of 1 | Type or paste a plain list, one item on each line |
 | Open in another app button `open-in-app-button` | element | 38 | built | `in-between-pages` | 2 of 3 | Hands this over to the app that can work on it |
-| Serial or tracking number field `serial-number-field` | component | 38 | mapped |  | 0 of 3 | Type a long code printed on a thing |
+| Serial or tracking number field `serial-number-field` | component | 38 | built | `field-helpers` | 3 of 3 | Type a long code printed on a thing |
 | Voice note field `voice-note-field` | component | 38 | reviewed | `voice-input-fields` `hold-slide-lock-voice-note` | 1 of 2 | Record an answer and keep the sound with its words |
-| Category colour mark `category-mark` | element | 36 | mapped |  | 0 of 3 | Ties things of one kind together by a small colour or shape |
-| Changed from default mark `changed-mark` | element | 36 | mapped |  | 0 of 5 | Shows a value is not the default and puts it back |
-| Two fields that make one answer `joined-fields` | component | 36 | mapped |  | 0 of 3 | Short boxes in a row that are read as one value |
+| Category colour mark `category-mark` | element | 36 | built | `text-marks` | 1 of 3 | Ties things of one kind together by a small colour or shape |
+| Changed from default mark `changed-mark` | element | 36 | built | `text-marks` | 2 of 5 | Shows a value is not the default and puts it back |
+| Two fields that make one answer `joined-fields` | component | 36 | built | `field-helpers` | 1 of 3 | Short boxes in a row that are read as one value |
 | Bar above the phone keyboard `keyboard-accessory-bar` | component | 36 | mapped |  | 0 of 3 | Tools or steps that sit on top of the keyboard |
 | Mixed value field `mixed-value-field` | component | 36 | built | `side-panels` | 1 of 2 | Shows that the chosen things differ, and changes them all |
 | Region and city picker `region-picker` | component | 36 | reviewed | `selects` | 1 of 7 | Pick region, city and district, each from the one before |
 | Fill in the blanks `sentence-field` | component | 36 | reviewed | `table-filters` `rule-builders` | 3 of 4 | Answer inside a sentence |
 | Text from a photo `text-from-camera` | component | 36 | mapped |  | 0 of 3 | Read printed text into a field with the camera |
-| Bank picker `bank-picker` | component | 34 | mapped |  | 0 of 1 | Find your bank before you connect or pay |
+| Bank picker `bank-picker` | component | 34 | built | `connect-and-verify` | 1 of 2 | Find your bank before you connect or pay |
 | Country flag `flag` | element | 34 | mapped |  | 0 of 2 | A small flag for a country, never for a language |
 | Lock toggle `lock-toggle` | element | 34 | mapped |  | 0 of 2 | Stops a thing from being moved or changed |
 | Random or suggest button `random-button` | element | 34 | mapped |  | 0 of 2 | Gives another suggestion or a chance pick |
@@ -258,7 +258,7 @@ Generated from `map/basics.json` and the files. Mapped: we know it exists. Built
 | Age field `age-field` | component | 32 | mapped |  | 0 of 3 | Ask for an age, or ages of several people |
 | Angle field `angle-field` | component | 32 | mapped |  | 0 of 2 | Set a direction in degrees |
 | Moving picture with pause `animated-image` | element | 32 | built | `videos-in-pages` | 1 of 2 | A short loop people can stop |
-| Colour sample with its code `colour-sample` | element | 32 | mapped |  | 0 of 2 | Shows one colour with a name or code to copy |
+| Colour sample with its code `colour-sample` | element | 32 | built | `brand-kits` | 1 of 3 | Shows one colour with a name or code to copy |
 | Drawing field `drawing-field` | component | 32 | mapped |  | 1 of 2 | Answer with a sketch or marks on a picture |
 | Eyedropper `eyedropper` | element | 32 | reviewed | `colour-pickers` | 0 of 3 | Take a colour from anything on screen |
 | Picture with a full text version `long-image-description` | component | 32 | mapped |  | 0 of 3 | Gives a complex picture in words nearby |

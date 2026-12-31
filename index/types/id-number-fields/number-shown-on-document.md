@@ -79,3 +79,4 @@ The drawing stands on top, 300 px wide, and stays there while you scroll. With t
 - [Fill from a photo](https://mj1618.github.io/handfeel-ux-atlas/index/types/id-number-fields/fill-from-photo.md): Take a photo of the paper, then check each number beside its cut-out.
 - [Field labels, help text and required marks](https://mj1618.github.io/handfeel-ux-atlas/index/types/field-labels.md): Tell people what a field wants and whether it can stay empty.
 - [ID photo capture](https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks/id-photo-capture.md) in Identity verification (ID and selfie): Hold your ID in the frame. It says what is wrong, and takes the photo when it is good.
+- Alternative to [Where to find the number](https://mj1618.github.io/handfeel-ux-atlas/index/types/field-helpers/where-to-find-it.md) in Fields for hard-to-type things: A picture of the label, the box or the letter, with a ring around the number.

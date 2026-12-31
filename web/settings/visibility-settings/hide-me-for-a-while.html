@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Incognito profile for a set time</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--bg); }
+  .demo { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-6); } .demo :is(h1, h2, h3, p, ul, dl, dd) { margin: 0; } .demo ul { padding: 0; list-style: none; }
+  h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; } .lead { margin-top: 4px !important; color: var(--text-muted); line-height: 22px; text-wrap: pretty; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-10); align-items: start; } .two > * { min-width: 0; }
+  .cap { min-height: 32px; display: flex; align-items: center; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .demo .ui-choices--list { background: var(--surface); overflow: clip; } .mt { margin-top: var(--sp-5) !important; } .pane { padding: var(--sp-5); overflow-wrap: anywhere; }
+  @media (max-width: 760px) { .demo { padding: var(--sp-4) var(--sp-4) var(--sp-12); } h1 { font-size: 22px; line-height: 28px; } .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .pane { padding: var(--sp-4); } }
+
+  .hide .ui-btn--primary { margin-top: var(--sp-5); } .on { display: grid; gap: 4px; padding: var(--sp-6); border-radius: var(--r-lg); background: var(--strong); color: var(--on-strong); } .on .ui-icon { width: 28px; height: 28px; margin-bottom: 8px; } .on h1:focus { outline: 0; } .on p { line-height: 22px; } .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: var(--sp-4); } .keep { margin-top: var(--sp-5); } [hidden].hide, [hidden].on { display: none; }
+  .srch { padding: var(--sp-3) var(--sp-4); border-bottom: 1px solid var(--line); } .rs li { display: flex; align-items: center; gap: var(--sp-3); min-height: 64px; padding: 8px var(--sp-4); border-bottom: 1px solid var(--line); } .rs li:last-child { border: 0; } .rs .me { background: var(--wash-accent); } .rs .gone { min-height: 64px; color: var(--text-muted); box-shadow: inset 0 0 0 1px var(--surface); } .rs .slot { flex: none; width: 32px; height: 32px; border: 1px dashed var(--line-field); border-radius: 50%; } .see { margin-top: var(--sp-4) !important; } .see li { display: flex; gap: var(--sp-3); padding: 6px 0; line-height: 22px; } .see .ui-icon { flex: none; margin-top: 1px; color: var(--text-muted); }
+</style>
+</head>
+<body>
+<main class="demo">
+<div class="two">
+    <div><section class="hide" id="hide"><h1 id="q">Hide your profile for a while</h1><p class="lead">It comes back by itself, with everything in it.</p>
+      <div class="ui-choices ui-choices--list mt" role="radiogroup" aria-labelledby="q" id="len">
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="len" value="hour"><span>1 hour</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="len" value="day" checked><span>Until tomorrow, 8 am</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="len" value="week"><span>1 week</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="len" value="open"><span>Until I turn it off</span></label></div>
+      <button class="ui-btn ui-btn--primary ui-btn--lg" id="go"><i data-ui-icon="eye-off"></i>Hide my profile</button></section>
+      <section class="on" id="on" hidden><i data-ui-icon="eye-off"></i><h1 tabindex="-1" id="until"></h1><p id="then"></p><div class="acts"><button class="ui-btn" id="show">Show me again</button><button class="ui-btn" id="more">One more day</button></div></section>
+      <label class="ui-choice keep"><input class="ui-switch" type="checkbox" role="switch" id="keep" checked><span class="ui-choice__text"><span>My contacts still see me</span><span class="ui-small ui-muted">212 people</span></span></label></div>
+    <section><h2 class="cap">When somebody searches for you</h2><div class="ui-card"><div class="srch"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" value="nadia" readonly aria-label="Example search by another member"></div></div><ul class="rs" id="rs" role="list"></ul></div><ul class="see" id="see" role="list"></ul></section>
+  </div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id); let end = null, on = false; const now = new Date(2026, 11, 28, 14, 14);
+const time = (d) => `${d.getHours() % 12 || 12}:${String(d.getMinutes()).padStart(2, '0')} ${d.getHours() < 12 ? 'am' : 'pm'}`;
+const when = (d) => { const days = Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - new Date(2026, 11, 28)) / 864e5); return days === 0 ? time(d) : days === 1 ? 'tomorrow, ' + time(d) : `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}, ${time(d)}`; };
+const paint = () => {
+  $('hide').hidden = on; $('on').hidden = !on; $('until').textContent = end ? 'Hidden until ' + when(end) : 'Hidden until you turn it off'; $('then').textContent = end ? 'Then everybody sees you again.' : 'We remind you once a month.'; $('more').hidden = !end;
+  const c = $('keep').checked;
+  $('rs').innerHTML = (on ? '<li class="gone"><span class="slot"></span><span>You are not in the list</span></li>' : '<li class="me"><span class="ui-avatar ui-avatar--3">NR</span><span class="ui-two"><span>Nadia Rahman <span class="ui-muted">(you)</span></span><small>Joiner in Fitzroy</small></span></li>') + '<li><span class="ui-avatar ui-avatar--5">NP</span><span class="ui-two"><span>Nadia Petrov</span><small>Electrician in Carlton</small></span></li><li><span class="ui-avatar ui-avatar--6">NB</span><span class="ui-two"><span>Nadia Belkacem</span><small>Tiler in Preston</small></span></li>';
+  $('see').innerHTML = [c ? ['users', 'Contacts find you as before.'] : ['users', 'Contacts do not find you either.'], ['chat', 'Chats you already have go on.']].map(([i, t]) => `<li>${ui.icon(i)}<span>${t}</span></li>`).join('');
+};
+const start = (v) => { const d = new Date(now); end = { hour: () => { d.setHours(15); return d; }, day: () => new Date(2026, 11, 29, 8), week: () => { d.setDate(d.getDate() + 7); return d; }, open: () => null }[v](); on = true; paint(); };
+$('go').addEventListener('click', () => { start(document.querySelector('[name=len]:checked').value); $('until').focus(); ui.settle($('on')); });
+$('show').addEventListener('click', () => { on = false; paint(); $('go').focus(); ui.settle($('hide')); ui.toast('Everybody sees you again'); });
+$('more').addEventListener('click', () => { end = new Date(end); end.setDate(end.getDate() + 1); paint(); ui.say($('until').textContent); });
+$('keep').addEventListener('change', paint);
+document.addEventListener('ui:state', () => { on = false; if (ui.state === 'hidden') start('day'); else if (ui.state === 'no-end') start('open'); else paint(); });
+paint();
+</script>
+</body>
+</html>

@@ -85,6 +85,7 @@ One column: who, result, quote, then the two weeks side by side at half width, t
 - [Testimonial tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections/testimonial-tabs.md): Press the customer most like you; one large quote and one figure change below.
 - [Before and after comparison](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/before-and-after.md) in Comparisons: One place at two moments; drag the divider or read the list of changes.
 - Alternative to [Video testimonial](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections/customer-video.md): A customer says it on film. The quote beside it, parts to jump to, and short tall clips below.
+- Alternative to [Showcase gallery](https://mj1618.github.io/handfeel-ux-atlas/index/types/site-sections/showcase-gallery.md) in More sections for a website: What others made with it, sorted by kind. Open one to see how it was made.
 
 ## Tested by agents, not by people
 

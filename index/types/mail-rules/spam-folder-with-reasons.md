@@ -84,3 +84,4 @@ Rows become cards: address and reason wrap, Not spam stands under the text. No s
 - [New sender screener](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-rules/new-sender-screener.md): The first time somebody writes, you say yes or no. After that they get in, or never again.
 - [Reporting and moderating content](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation.md): Say that a post is wrong, decide on it fairly, and tell both sides.
 - [Manage subscriptions by sender](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox/manage-by-sender.md) in Inbox pages: One row per sender with how much they send. Unsubscribe or clear all their mail in one press.
+- Alternative to [Block list](https://mj1618.github.io/handfeel-ux-atlas/index/types/visibility-settings/block-list.md) in Who can see and reach you: Everyone you blocked in one list with Unblock, and Block right at the message.

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waiting for a bank transfer</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.wrap { max-width: 640px; margin: 0 auto; padding: var(--sp-10) var(--sp-6) var(--sp-12); }
+h1 { font-size: 28px; line-height: 1.2; margin: 0; text-wrap: balance; } h1:focus { outline: none; } p { margin: 0; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-6) var(--sp-4) var(--sp-10); } h1 { font-size: 24px; } }
+.wrap { max-width: 520px; }
+.lead { margin: var(--sp-2) 0 var(--sp-6); font-size: var(--fs-16); line-height: var(--lh-16); }
+.to { border: 1px solid var(--line-press); border-radius: var(--r-lg); margin: 0; }
+.to > div { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 var(--sp-3); padding: 10px 10px 10px 16px; } .to > div + div { border-top: 1px solid var(--line); }
+.to dt { font-size: var(--fs-13); color: var(--text-muted); } .to dd { margin: 0; font-size: var(--fs-16); font-weight: var(--fw-strong); overflow-wrap: anywhere; } .to .txt { min-width: 0; }
+.to .big dd { font-size: 32px; line-height: 1.2; }
+.next { margin-top: var(--sp-5); display: grid; gap: var(--sp-3); } .next .ui-btn { justify-self: start; }
+.state { display: flex; gap: var(--sp-3); align-items: flex-start; margin-bottom: var(--sp-2); } .state .ui-icon { flex: none; margin-top: 7px; }
+.good { color: var(--good); } .warn { color: var(--warn); }
+.log { margin-top: var(--sp-6); }
+@media (max-width: 640px) { .next .ui-btn { justify-self: stretch; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1 id="ttl" tabindex="-1"></h1>
+  <p class="lead" id="lead"></p>
+  <dl class="to" id="to"></dl>
+  <div class="next" id="next"></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), SUM = 1486.4, GOT = 1468.4;
+const row = (label, value, copy, big) => `<div${big ? ' class="big"' : ''}><div class="txt"><dt>${label}</dt><dd class="ui-num" style="white-space:normal">${value}</dd></div><button class="ui-btn ui-btn--sm" data-ui-copy="${copy}" aria-label="Copy ${label.toLowerCase()}">Copy</button></div>`;
+const bank = (sum, first = 'Amount') => row(first, ui.money(sum), sum.toFixed(2), true) + row('Reference', 'HL 20418', 'HL 20418') + row('BSB', '999 042', '999042') + row('Account number', '5550 0142', '55500142') + row('Account name', 'Harbourline Pty Ltd', 'Harbourline Pty Ltd');
+const undo = '<button class="ui-btn ui-btn--ghost" id="unsent">I have not sent it yet</button>';
+const VIEW = {
+  'to-send': ['Transfer this from your bank', 'By 5 January. The reference tells us the money is yours.', bank(SUM), '<button class="ui-btn ui-btn--primary ui-btn--lg" id="sent">I have sent it</button>'],
+  'on-its-way': ['Waiting for your transfer', 'It should be here on Tuesday 29 December. You can close this page: we email accounts@pellrowe.example when it arrives.', null, `<details><summary class="ui-link" style="cursor:pointer;min-height:44px;align-content:center">Check the details you used</summary><dl class="to" style="margin-top:8px">${bank(SUM)}</dl></details>${undo}`],
+  'part-arrived': [`${ui.money(SUM - GOT)} is still missing`, `${ui.money(GOT)} arrived today at 9:20 am. The bill is ${ui.money(SUM)}. Send the rest with the same reference.`, bank(SUM - GOT, 'Still to send'), '<button class="ui-btn ui-btn--primary ui-btn--lg" id="sent">I have sent the rest</button>'],
+  'not-seen': ['We cannot find your transfer', 'You said on Monday 28 December that you sent it. Most arrive within one business day. Please check these two in your bank app.', row('Reference', 'HL 20418', 'HL 20418') + row('Account number', '5550 0142', '55500142'), '<button class="ui-btn ui-btn--primary ui-btn--lg" data-ui-dialog="proof">Send us the bank receipt</button><p class="ui-small ui-muted">Your phone lines stay on while we look.</p>'],
+  arrived: ['Your transfer has arrived', `${ui.money(SUM)} came in on Tuesday 29 December at 9:20 am. Your December bill is paid.`, null, '<button class="ui-btn" id="receipt">Email me the receipt</button>'],
+};
+const MARK = { 'on-its-way': ['clock', ''], 'part-arrived': ['alert', 'warn'], 'not-seen': ['alert', 'warn'], arrived: ['check-circle', 'good'] };
+function draw(name, focus) {
+  const [t, l, d, n] = VIEW[name] ?? VIEW['to-send'], m = MARK[name];
+  $('ttl').innerHTML = m ? `<span class="${m[1]}" style="display:inline-block;vertical-align:-3px;margin-right:8px">${ui.icon(m[0])}</span>${t}` : t; $('lead').textContent = l; $('to').hidden = !d; $('to').innerHTML = d ?? ''; $('next').innerHTML = n;
+  if (focus) { $('ttl').focus({ preventScroll: true }); scrollTo(0, 0); ui.settle($('next')); }
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'sent') draw('on-its-way', true);
+  if (b.id === 'unsent') draw('to-send', true);
+  if (b.id === 'receipt') { b.className = 'ui-btn ui-btn--done'; b.setAttribute('aria-disabled', 'true'); b.innerHTML = ui.icon('check') + 'Sent to accounts@pellrowe.example'; b.id = ''; ui.say('Receipt sent'); }
+});
+document.addEventListener('ui:state', () => draw(ui.state));
+</script>
+<dialog class="ui-dialog" id="proof" aria-labelledby="proof-t"><form method="dialog"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="proof-t">Send us the bank receipt</h2></div>
+  <div class="ui-dialog__body"><label class="ui-drop"><i data-ui-icon="upload"></i><b>Drop the receipt here</b><span id="file">PDF or photo from your bank app</span><input type="file" accept="image/*,.pdf" aria-label="Choose the receipt"></label></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="button" id="send">Send</button></div></form></dialog>
+<script>
+let picked = '';
+$('proof').addEventListener('ui:files', (e) => { picked = e.detail.files[0]?.name ?? ''; $('file').textContent = picked || 'PDF or photo from your bank app'; $('file').className = ''; });
+$('send').onclick = () => { if (!picked) { $('file').textContent = 'Choose the receipt first'; $('file').className = 'ui-error'; ui.say('Choose the receipt first'); return; } ui.close('proof'); $('next').innerHTML = '<p>We have your receipt and look for the money today. You will hear from us by 5 pm.</p>'; $('ttl').focus({ preventScroll: true }); };
+</script>
+</body>
+</html>

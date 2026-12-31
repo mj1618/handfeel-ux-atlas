@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code example section</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; }
+  body { background: var(--surface); }
+  .wrap { width: min(1120px, 100% - 64px); margin-inline: auto; padding-block: 56px 64px; }
+  h2 { font-family: var(--font-display); font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; text-wrap: balance; } .lead { margin-top: 8px; font-size: var(--fs-16); line-height: 26px; color: var(--text-muted); max-width: 60ch; }
+  @media (max-width: 860px) { .wrap { width: calc(100% - 32px); padding-block: 28px 44px; } h2 { font-size: 26px; line-height: 32px; } }
+.tok-t { color: color-mix(in oklab, var(--c1) 72%, var(--text)); } .tok-a { color: color-mix(in oklab, var(--c3) 70%, var(--text)); } .tok-s { color: color-mix(in oklab, var(--c6) 66%, var(--text)); } .tok-c { color: var(--text-muted); }
+
+  .both { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: center; } .say .ui-link { display: inline-block; margin-top: 16px; padding-block: 4px; }
+  .cmd { display: flex; align-items: center; gap: 8px; margin-top: 24px; padding: 4px 4px 4px 16px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--bg); } .cmd code { flex: 1; min-width: 0; font: 14px/22px var(--font-mono); overflow-wrap: anywhere; background: none; padding: 0; border: 0; } .cmd code::before { content: "$ "; color: var(--text-muted); }
+  .pm { display: flex; gap: 4px; margin-top: 10px; } .pm button { border: 0; background: none; padding: 4px 8px; min-height: 28px; border-radius: var(--r-sm); color: var(--text-muted); font: inherit; font-size: var(--fs-13); cursor: pointer; } .pm button:hover { background: var(--wash-1); } .pm button[aria-pressed="true"] { color: var(--text); font-weight: var(--fw-strong); background: var(--wash-2); }
+  .ui-code__head { padding: 0 6px 0 10px; } .ui-code__head .ui-tabs { flex: 1; min-width: 0; border: 0; margin: 0; } .ui-code pre { min-height: 280px; box-sizing: border-box; padding: 18px 20px; font-size: 14px; line-height: 23px; } .wrapon pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; font-size: var(--fs-13); color: var(--text-muted); min-height: 28px; }
+  @media (max-width: 860px) { .both { grid-template-columns: minmax(0, 1fr); gap: 28px; } .ui-code pre { min-height: 0; font-size: 13px; line-height: 21px; padding: 14px; } .pm button { min-height: 44px; padding: 0 12px; } }
+</style>
+</head>
+<body>
+<main>
+<!-- handfeel:component:start -->
+<section class="wrap both"><div class="say"><h2>Put a booking button on any page</h2><p class="lead">Install it, paste a few lines, and guests can book a table without leaving your site.</p>
+  <div class="cmd"><code id="cmd">npm install @sitewell/booking</code><button class="ui-btn ui-btn--ghost" data-ui-copy="#cmd">Copy</button></div>
+  <div class="pm" role="group" aria-label="Package manager" id="pm"><button aria-pressed="true" data-v="npm install">npm</button><button aria-pressed="false" data-v="pnpm add">pnpm</button><button aria-pressed="false" data-v="yarn add">yarn</button></div>
+  <a class="ui-link" href="#docs">Read the guide</a></div>
+  <div><div class="ui-code" id="box"><div class="ui-code__head"><div class="ui-tabs" role="tablist" aria-label="Language" id="tabs"></div><button class="ui-btn ui-btn--ghost ui-btn--sm" id="copy" data-ui-copy="#snip">Copy</button></div><pre id="snip" tabindex="0" role="tabpanel" aria-label="Code"><code id="code"></code></pre></div>
+  <p class="foot"><span id="note"></span><button class="ui-btn ui-btn--ghost ui-btn--sm" id="wrapB" aria-pressed="false" data-ui-press hidden>Wrap lines</button></p></div></section>
+<!-- handfeel:component:end -->
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const CODE = {
+  HTML: ['Works on any site. No install needed.', `<!-- where the button should stand -->
+<booking-button
+  place="harbour-kitchen"
+  label="Book a table">
+</booking-button>
+
+<script type="module"
+  src="${'https:'}//cdn.sitewell.example/booking.js">
+</`+`script>`],
+  React: ['React 18 or later.', `import { BookingButton } from '@sitewell/booking/react';
+
+export function Header() {
+  return (
+    <BookingButton
+      place="harbour-kitchen"
+      label="Book a table"
+      onBooked={(table) => console.log(table.time)}
+    />
+  );
+}`],
+  Vue: ['Vue 3 or later.', `<script setup>
+import { BookingButton } from '@sitewell/booking/vue';
+</`+`script>
+
+<template>
+  <BookingButton
+    place="harbour-kitchen"
+    label="Book a table"
+    @booked="(table) => save(table)"
+  />
+</template>`],
+  cURL: ['Your key is under Settings, Keys. Keep it on the server.', `curl https://api.sitewell.example/v1/bookings \\
+  -H "Authorization: Bearer $SITEWELL_KEY" \\
+  -d place="harbour-kitchen" \\
+  -d time="2027-01-12T19:00" \\
+  -d people=4`] };
+const named = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const paint = (t) => named(t).replace(/(&lt;!--.*?--&gt;)|(&quot;.*?&quot;|&#39;.*?&#39;|"[^"]*"|'[^']*')|(&lt;\/?[\w-]+|\/?&gt;)|\b(import|from|export|function|return|const|curl)\b|(\s)(@?[\w-]+)(?==)/g, (m, c, s, t2, k, sp, a) => c ? `<span class="tok-c">${c}</span>` : s ? `<span class="tok-s">${s}</span>` : t2 ? `<span class="tok-t">${t2}</span>` : k ? `<span class="tok-a">${k}</span>` : `${sp}<span class="tok-a">${a}</span>`);
+$('tabs').innerHTML = Object.keys(CODE).map((k) => `<button class="ui-tab" role="tab" aria-selected="false" data-value="${k}">${k}</button>`).join('');
+/* The language is kept for the next visit and for every other code box on the site. */
+let lang = 'HTML';
+function show(l) { lang = l; $('tabs').querySelectorAll('button').forEach((b) => { const on = b.dataset.value === l; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; }); $('code').innerHTML = paint(CODE[l][1]); $('note').textContent = CODE[l][0]; wide(); }
+const wide = () => { $('wrapB').hidden = !$('box').classList.contains('wrapon') && $('snip').scrollWidth <= $('snip').clientWidth + 1; };
+$('tabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) show(b.dataset.value); });
+$('tabs').addEventListener('keydown', (e) => { const a = [...$('tabs').children], d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); e.stopPropagation(); const n = a[(a.findIndex((b) => b.dataset.value === lang) + d + a.length) % a.length]; show(n.dataset.value); n.focus(); });
+$('wrapB').onclick = () => $('box').classList.toggle('wrapon');
+$('pm').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; $('pm').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b)); $('cmd').textContent = `${b.dataset.v} @sitewell/booking`; });
+document.querySelector('[href="#docs"]').onclick = (e) => { e.preventDefault(); ui.toast('Opens the guide'); };
+addEventListener('resize', wide);
+document.addEventListener('ui:state', () => show({ react: 'React', 'on-the-server': 'cURL' }[ui.state] || 'HTML'));
+</script>
+</body>
+</html>

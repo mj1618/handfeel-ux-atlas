@@ -87,3 +87,4 @@ The four levels stand under each other. Below them only the chosen level’s lis
 - [Consent settings page](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices/consent-settings-page.md): Each use of your data has a Yes and a No, with what is stored and for how long.
 - [What leaves your device](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices/what-leaves-your-device.md): Each kind of data has a row: it stays on this device, or it goes to someone, and when.
 - [Privacy checkup](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices/privacy-checkup.md): One question per screen about your settings. Keep each answer or change it.
+- Alternative to [Hide amounts automatically](https://mj1618.github.io/handfeel-ux-atlas/index/types/costs-and-fees/hide-amounts-automatically.md) in Costs, fees and price changes: Amounts hide when you leave the page, turn the phone face down or do nothing for a while.

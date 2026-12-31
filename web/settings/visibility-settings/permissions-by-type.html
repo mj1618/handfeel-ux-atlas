@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Permissions by type, with recent use</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--bg); }
+  .demo { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-6); } .demo :is(h1, h2, h3, p, ul, dl, dd) { margin: 0; } .demo ul { padding: 0; list-style: none; }
+  h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; } .lead { margin-top: 4px !important; color: var(--text-muted); line-height: 22px; text-wrap: pretty; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-10); align-items: start; } .two > * { min-width: 0; }
+  .cap { min-height: 32px; display: flex; align-items: center; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .demo .ui-choices--list { background: var(--surface); overflow: clip; } .mt { margin-top: var(--sp-5) !important; } .pane { padding: var(--sp-5); overflow-wrap: anywhere; }
+  @media (max-width: 760px) { .demo { padding: var(--sp-4) var(--sp-4) var(--sp-12); } h1 { font-size: 22px; line-height: 28px; } .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .pane { padding: var(--sp-4); } }
+
+  .top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .ui-tabs { margin-top: var(--sp-4); } .all { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-3) var(--sp-5); border-bottom: 1px solid var(--line); } .all label { flex: 1; font-weight: var(--fw-medium); }
+  .g { display: grid; grid-template-columns: 190px minmax(0, 1fr) 170px; gap: 4px var(--sp-6); align-items: center; padding: 12px var(--sp-5); border-bottom: 1px solid var(--line); } .g:last-child { border: 0; } .g.hd { min-height: 0; padding-block: 8px; color: var(--text-muted); font-size: var(--fs-13); } .scale { position: relative; height: 20px; } .scale > span { position: absolute; left: var(--x, 0); translate: -50%; } .scale > span:first-child { translate: 0; } .scale > span:last-child { left: auto; right: 0; translate: 0; }
+  .who { display: flex; align-items: center; gap: var(--sp-3); min-width: 0; font-weight: var(--fw-medium); } .track { position: relative; height: 28px; border-radius: var(--r-sm); background: linear-gradient(var(--line-press), var(--line-press)) 42.2% 0 / 1px 100% no-repeat, linear-gradient(var(--line-press), var(--line-press)) 84.3% 0 / 1px 100% no-repeat, var(--surface-2); } .track i { position: absolute; top: 5px; bottom: 5px; min-width: 6px; border-radius: 3px; background: var(--accent); } .track i.odd { background: var(--bad); }
+  .use { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; margin-top: 4px !important; } .use.odd { color: var(--bad); }
+  @media (max-width: 760px) { .g { grid-template-columns: minmax(0, 1fr) 150px; padding: 12px var(--sp-4); gap: 8px var(--sp-3); } .g .t { grid-column: 1 / -1; grid-row: 2; } .g.hd { grid-template-columns: minmax(0, 1fr); } .g.hd > :not(.t) { display: none; } .g.hd .t { grid-row: 1; } .all { padding: var(--sp-3) var(--sp-4); } }
+</style>
+</head>
+<body>
+<main class="demo">
+<h1>What apps used today</h1>
+  <div class="ui-tabs" role="tablist" aria-label="Kind of permission" id="tabs"></div>
+  <div class="ui-card" id="panel" style="margin-top:var(--sp-4)"><div class="all"><label for="all" id="all-t"></label><input class="ui-switch ui-switch--lg" type="checkbox" role="switch" id="all" checked></div>
+    <div class="g hd" aria-hidden="true"><span>App</span><span class="scale t"><span>Midnight</span><span style="--x:42.2%">6 am</span><span style="--x:84.3%">Noon</span><span>Now</span></span><span>May use it</span></div><div id="rows"></div></div>
+</main>
+<script>
+/* Times in hours since midnight; the track ends now, at 2:14 pm. */
+const NOW = 14.23, clock = (h) => { const m = Math.round((h % 1) * 60), x = Math.floor(h); return `${x % 12 || 12}:${String(m).padStart(2, '0')} ${x < 12 ? 'am' : 'pm'}`; };
+const kinds = [
+  { id: 'camera', name: 'Camera', icon: 'video', a: [['Meeting Room', 2, 'open', [[9, .75], [11.5, .5]]], ['Scan to PDF', 1, 'open', [[13.4, .05]]], ['Photo Print', 5, 'no', []]] },
+  { id: 'mic', name: 'Microphone', icon: 'mic', a: [['Meeting Room', 2, 'open', [[9, .75], [11.5, .5]]], ['Team Chat', 3, 'ask', [[12.1, .03]]], ['Voice Notes', 4, 'yes', []]] },
+  { id: 'place', name: 'Location', icon: 'map-pin', a: [['Route Planner', 6, 'yes', [[3.2, .1, 1], [7.4, .6], [13, .4]]], ['Shift Clock', 1, 'open', [[8.02, .02]]], ['Weather', 2, 'open', [[6.9, .02], [12.6, .02]]], ['Torch Plus', 4, 'no', []]] },
+  { id: 'people', name: 'Contacts', icon: 'users', a: [['Team Chat', 3, 'yes', [[8.3, .02]]], ['Route Planner', 6, 'ask', []]] }];
+const words = { yes: 'Always', open: 'While open', ask: 'Ask me', no: 'Never' }, off = {}; let at = kinds[0];
+document.getElementById('tabs').innerHTML = kinds.map((k) => `<button class="ui-tab" role="tab" aria-controls="panel" data-value="${k.id}" aria-selected="${k === at}">${ui.icon(k.icon, 'sm')}${k.name}</button>`).join('');
+const mins = (h) => h < 1 / 60 * 2 ? 'a moment' : Math.round(h * 60) + ' min';
+const paint = () => {
+  document.getElementById('all').checked = !off[at.id]; document.getElementById('all-t').textContent = off[at.id] ? `${at.name} is off for every app` : `${at.name} for apps`;
+  document.getElementById('rows').innerHTML = at.a.map(([n, c, w, u], i) => { const odd = u.find((x) => x[2]), last = u[u.length - 1]; return `<div class="g"><span class="who"><span class="ui-avatar ui-avatar--square ui-avatar--${c}" aria-hidden="true">${n[0]}</span>${n}</span><div class="t"><div class="track" aria-hidden="true">${u.map((x) => `<i class="${x[2] ? 'odd' : ''}" style="left:min(${x[0] / NOW * 100}%, 100% - 6px);width:${x[1] / NOW * 100}%"></i>`).join('')}</div><p class="use ${odd ? 'odd' : ''}">${odd ? `At ${clock(odd[0])} while it was closed` : last ? `Last at ${clock(last[0])}, ${mins(last[1])}` : 'Not used today'}</p></div><span class="ui-select"><select data-i="${i}" aria-label="${n} may use ${at.name.toLowerCase()}" ${off[at.id] ? 'disabled' : ''}>${Object.entries(words).filter(([k]) => k !== 'open' || at.id !== 'people').map(([k, t]) => `<option value="${k}" ${k === (off[at.id] ? 'no' : w) ? 'selected' : ''}>${t}</option>`).join('')}</select></span></div>`; }).join('');
+};
+document.getElementById('tabs').addEventListener('ui:change', (e) => { at = kinds.find((k) => k.id === e.detail.value) || at; paint(); });
+document.getElementById('all').addEventListener('change', (e) => { off[at.id] = !e.target.checked; paint(); ui.say(document.getElementById('all-t').textContent); });
+document.getElementById('rows').addEventListener('change', (e) => { const a = at.a[+e.target.dataset.i], old = a[2], k = at; a[2] = e.target.value; ui.toast(`${a[0]}: ${words[a[2]].toLowerCase()}`, { action: 'Undo', onAction() { a[2] = old; if (at === k) paint(); } }); });
+document.addEventListener('ui:state', () => queueMicrotask(() => { if (ui.state === 'off-for-all') off.camera = true; if (ui.state === 'used-while-closed') { at = kinds[2]; document.querySelectorAll('.ui-tab').forEach((t) => t.setAttribute('aria-selected', t.dataset.value === 'place')); } paint(); }));
+paint();
+</script>
+</body>
+</html>

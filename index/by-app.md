@@ -16,7 +16,7 @@ For somebody starting a product. These types have options made for that kind of 
 ## CRM: contacts, deals, quotes
 
 - Screens: customer-profiles, support-inboxes, report-library-pages, quotes, customer-lists, crm-screen, review-management, automation-runs
-- Parts: timelines, triage-queues, attention-insights, pipelines, automation-builders, campaigns, funnel-retention-charts, sales-targets
+- Parts: timelines, attention-insights, pipelines, automation-builders, campaigns, funnel-retention-charts, lead-handling, sales-targets
 
 ## Help desk: inbox, tickets, help centre
 

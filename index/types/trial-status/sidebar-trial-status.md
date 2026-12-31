@@ -79,3 +79,4 @@ The card moves out of the sidebar into the top bar as a small button. The panel 
 - [Usage meters with reset date](https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits/meters-with-a-date.md) in Usage and limits: One bar per resource: how much is left, when it resets, and whether it lasts until then.
 - [Sidebars](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars.md): Let people move between the pages of a product and see where they are.
 - Alternative to [Sidebar with a card](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars/card-in-the-menu.md) in Sidebars: One small card above your name shows plan use, trial days, set-up steps or news.
+- Alternative to [Locked menu items](https://mj1618.github.io/handfeel-ux-atlas/index/types/locked-features/locked-menu-items.md) in Locked features: The menu shows places you cannot open: a lock for a plan, grey with a reason for a role.

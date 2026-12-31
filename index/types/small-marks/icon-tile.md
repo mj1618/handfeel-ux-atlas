@@ -74,3 +74,4 @@ Same size, 40 px in lists. The time stays at the right and the text wraps.
 - [Icon with label](https://mj1618.github.io/handfeel-ux-atlas/index/types/icons-logos/icon-beside-a-word.md) in Icons, logos and illustrations: The word says it, and the icon beside it helps you find it again.
 - [Media list](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists/media-rows.md) in Lists and feeds: Rows led by a picture. Press the picture to play or add, the words to open.
 - [Feature sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/feature-sections.md): Show visitors what a product does for them, so they can find the part they care about.
+- Alternative to [Category colour mark](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-marks/category-mark.md) in Marks on text and rows: A small dot, a bar at the side or a named label in one colour ties things of one kind together.

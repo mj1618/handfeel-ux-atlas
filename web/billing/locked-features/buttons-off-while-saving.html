@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buttons off while saving</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, h4, p, ul, ol, dl, dd, fieldset { margin: 0; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page { max-width: 640px; margin-inline: auto; }
+.g { display: grid; gap: var(--sp-3); } .g > div { display: grid; grid-template-columns: minmax(0, 1fr) 140px; gap: var(--sp-4); align-items: center; }
+.foot { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; border-top: 1px solid var(--line); padding-top: var(--sp-5); } .foot .ui-btn--ghost { margin-left: auto; }
+.st { min-height: 24px; display: flex; gap: 6px; align-items: center; }
+@media (max-width: 480px) { .g > div { grid-template-columns: minmax(0, 1fr) 116px; } .foot .ui-btn { flex: 1 1 40%; } .foot .ui-btn--ghost { margin: 0; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-stack ui-stack--lg">
+  <h1>Trade price list</h1>
+  <form class="ui-stack ui-stack--lg" id="f" novalidate><div class="g" id="g"></div>
+    <div class="ui-stack ui-stack--sm"><div class="foot"><button class="ui-btn ui-btn--primary" id="save">Save prices</button><button type="button" class="ui-btn" id="disc">Discard changes</button><button type="button" class="ui-btn ui-btn--ghost" id="del">Copy list</button></div><p class="st ui-small" id="st" role="status"></p></div></form>
+</main>
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], S = ui.state;
+const P = [['Tumbler, 300 ml', 8.5], ['Espresso cup with saucer', 12.9], ['Milk jug, 600 ml', 34], ['Barista cloths, 12', 19.8]], fix = v => (+v).toFixed(2);
+let saved = P.map(p => fix(p[1])), t1, t2, on = false;
+$('#g').innerHTML = P.map((p, i) => `<div><label class="ui-label" for="p${i}">${p[0]}</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="p${i}" inputmode="decimal" value="${saved[i]}"></div></div>`).join('');
+const ins = () => $$('#g input'), changed = () => ins().filter((x, i) => x.value !== saved[i]).length;
+const say = (h, c = '') => { $('#st').className = 'st ui-small ' + c; $('#st').innerHTML = h; };
+function busy(v) { on = v; $('#save').toggleAttribute('aria-busy', v); if (v) $('#save').setAttribute('aria-busy', 'true'); $('#save').classList.toggle('ui-btn--spin', v); $('#save').textContent = v ? 'Saving' : 'Save prices'; ins().forEach(i => i.readOnly = v); for (const b of ['#disc', '#del']) v ? ($(b).setAttribute('aria-disabled', 'true'), $(b).setAttribute('aria-describedby', 'st')) : ($(b).removeAttribute('aria-disabled'), $(b).removeAttribute('aria-describedby')); if (!v) idle(); }
+function idle() { const n = changed(); $('#disc').disabled = !n; $('#save').toggleAttribute('aria-disabled', !n); if (!n) $('#save').setAttribute('aria-disabled', 'true'); }
+function save(ms = 2600, bad) { if (on || !changed()) { if (!on) say('Nothing has changed.', 'ui-muted'); return; } const n = changed(), w = n === 1 ? '1 price' : n + ' prices'; busy(true); say(`Saving ${w}. The other buttons work again in a moment.`, 'ui-muted'); clearTimeout(t1); clearTimeout(t2);
+  t2 = setTimeout(() => on && say(`Still saving ${w}. You can stay here or leave, it goes on.`, 'ui-muted'), 5000);
+  t1 = setTimeout(() => { clearTimeout(t2); if (bad) { busy(false); say(`${ui.icon('alert', 'sm')}<span>Not saved, the connection broke. Your prices are still here. Press Save prices again.</span>`, 'ui-error'); return; } saved = ins().map(i => i.value); busy(false); say(`${ui.icon('check', 'sm')}Saved ${w} just now`); }, ms); }
+$('#f').addEventListener('submit', e => { e.preventDefault(); save(); });
+$('#f').addEventListener('click', e => { const b = e.target.closest('#disc, #del'); if (!b) return; if (on) { ui.toast('Wait a moment, the prices are being saved'); return; } if (b.id === 'disc') { const was = ins().map(i => i.value); ins().forEach((x, i) => x.value = saved[i]); idle(); say(''); $('#p0').focus(); ui.toast('Changes discarded', { action: 'Undo', onAction() { ins().forEach((x, i) => x.value = was[i]); idle(); } }); } else ui.toast("Copied as Trade price list 2"); });
+$('#g').addEventListener('input', () => { idle(); say(''); }); $('#g').addEventListener('change', e => { const v = parseFloat(e.target.value.replace(',', '.')); if (!isNaN(v)) ui.write(e.target, fix(v)); else { ui.write(e.target, saved[+e.target.id.slice(1)]); } idle(); });
+idle(); if (S !== 'ready') { ins()[0].value = '8.95'; ins()[2].value = '35.70'; idle(); if (S === 'saved') { saved = ins().map(i => i.value); idle(); say(`${ui.icon('check', 'sm')}Saved 2 prices just now`); } else if (S === 'failed') say(`${ui.icon('alert', 'sm')}<span>Not saved, the connection broke. Your prices are still here. Press Save prices again.</span>`, 'ui-error'); else save(S === 'slow' ? 14000 : 6000); if (S === 'slow') { clearTimeout(t2); say('Still saving 2 prices. You can stay here or leave, it goes on.', 'ui-muted'); } }
+</script>
+</body>
+</html>

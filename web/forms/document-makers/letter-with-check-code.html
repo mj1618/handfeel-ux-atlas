@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Letter with a check code</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the same in every option of this type */
+  body { margin: 0; background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; } ul, ol, fieldset { padding: 0; } ul, ol { list-style: none; } fieldset { border: 0; min-width: 0; }
+  p, li { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; } [hidden] { display: none !important; }
+  h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+  .ui-page { max-width: 1120px; margin-inline: auto; width: 100%; box-sizing: border-box; }
+  .top { display: grid; gap: 4px; } .top p { color: var(--text-muted); max-width: 64ch; }
+  @media (max-width: 860px) { h1 { font-size: 22px; line-height: 28px; } .ui-page { padding-top: var(--sp-5); } }
+  /* this option */
+  .ui-page { max-width: 960px; } .head { display: flex; flex-wrap: wrap; gap: var(--sp-4); justify-content: space-between; align-items: end; }
+  .code { font: var(--fw-strong) 40px/48px var(--font-mono); letter-spacing: .02em; font-variant-numeric: tabular-nums; } .code.is-off { text-decoration: line-through; color: var(--text-muted); }
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-10); align-items: start; } .do { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .main { display: grid; gap: var(--sp-5); } .seen li { display: grid; gap: 0; padding: var(--sp-3) 0; border-top: 1px solid var(--line); } .seen span { color: var(--text-muted); font-size: var(--fs-13); }
+  .check #code { font-size: var(--fs-20); } .check { display: grid; gap: var(--sp-5); max-width: 420px; } .res { display: grid; gap: var(--sp-5); max-width: 560px; } .verdict { display: flex; gap: var(--sp-3); align-items: start; } .verdict svg { width: 32px; height: 32px; flex: none; color: var(--good); } .verdict.is-no svg { color: var(--bad); }
+  .ui-paper { width: 100%; padding: 28px; box-sizing: border-box; display: grid; gap: 14px; font-size: 13px; line-height: 20px; } .ui-paper h3 { margin: 0; font-size: 16px; line-height: 22px; } .ui-paper .stamp { border-top: 1px solid var(--text); padding-top: 12px; } .ui-paper .stamp b { font: 600 18px/26px var(--font-mono); display: block; }
+  @media (max-width: 860px) { .split { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } } @media (max-width: 400px) { .code { font-size: 32px; line-height: 40px; } } @media (max-width: 640px) { .head .ui-segment { display: flex; width: 100%; } .head .ui-segment button { flex: 1; } .main .do .ui-btn--primary { flex: 1; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="ui-page">
+  <div class="head"><div class="top"><h1 id="title" tabindex="-1"></h1><p id="lead"></p></div><span class="ui-segment" role="group" aria-label="Whose screen you see" id="side"><button data-value="mine" aria-pressed="true">Your screen</button><button data-value="theirs" aria-pressed="false">The landlord’s screen</button></span></div>
+  <div id="view"></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sm" id="stop"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Stop this code?</h2></div><div class="ui-dialog__body"><p>Nobody can check the letter with it any more. Who has the letter keeps it. You can make a new code.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep it</button><button class="ui-btn ui-btn--danger" data-ui-close="stop">Stop code</button></div></dialog>
+<!-- handfeel:component:end -->
+<script>
+{
+  /* the same in every option of this type */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast, money } = ui, h = ui.escape, D = ui.date;
+  const long = (iso) => { const d = D.fromIso(iso); return `${d.getDate()} ${D.MONTHS[d.getMonth()]} ${d.getFullYear()}`; };
+  const see = (el) => { if (!el) return; el.focus({ preventScroll: true }); const r = el.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) scrollTo(0, 0); };
+  document.addEventListener('click', (e) => { if (e.target.closest('[data-demo]')) { e.preventDefault(); toast('That page is not part of this demo', { kind: 'info' }); } });
+  /* this option */
+  let S, side = 'mine', typed = '', found = null;
+  const clean = (s) => s.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8), dash = (s) => s.length > 4 ? s.slice(0, 4) + '-' + s.slice(4) : s;
+  const letter = () => `<article class="ui-paper" aria-label="The letter"><h3>Confirmation of employment</h3><p>Priya Raghunathan has worked at Pellrowe Coffee Pty Ltd since 3 February 2022, full time, as operations manager. Her pay is $84,500 a year before tax.</p><p>Malik Osei<br>People and pay</p><p class="stamp">Check this letter at check.pellrowe.example<b>${S.code}</b></p></article>`;
+  function mine() {
+    $('#title').textContent = 'Your proof of employment letter'; $('#lead').textContent = 'Anyone with this code can check that the letter is real.';
+    $('#view').innerHTML = `<div class="split"><section class="main"><div><p class="ui-muted">Check code</p><p class="code ${S.on ? '' : 'is-off'}">${S.code}</p><p>${S.on ? `Works until <b>${long(S.until)}</b>` : 'You stopped this code on 28 December 2026.'}</p></div>
+      <div class="do">${S.on ? `<button class="ui-btn ui-btn--primary ui-btn--lg" data-ui-copy="check.pellrowe.example/${S.code}">${icon('link')}Copy link</button><button class="ui-btn ui-btn--lg" id="pdf">${icon('download')}Letter</button><button class="ui-btn ui-btn--ghost ui-btn--lg" data-ui-dialog="stop">Stop code</button>` : `<button class="ui-btn ui-btn--primary ui-btn--lg" id="fresh">Make a new code</button>`}</div>
+      <section><h2 style="margin-bottom:8px">Who checked it</h2>${S.seen.length ? `<ul class="seen">${S.seen.map(([w, t]) => `<li><b>${h(w)}</b><span>${t}</span></li>`).join('')}</ul>` : '<p class="ui-muted">Nobody yet. You get an email the first time.</p>'}</section></section>${letter()}</div>`;
+  }
+  function theirs(focus) {
+    $('#title').textContent = 'Check a letter'; $('#lead').textContent = found ? '' : 'The code is at the bottom of the letter.';
+    if (found?.ok) $('#view').innerHTML = `<section class="res"><div class="verdict">${icon('check-circle')}<div><h2 class="ui-title" tabindex="-1">This letter is real</h2><p class="ui-muted">Issued by Pellrowe Coffee Pty Ltd on 28 December 2026.</p></div></div><div><h2>It must say exactly this</h2><dl class="ui-dl ui-dl--rows"><div><dt>Name</dt><dd>Priya Raghunathan</dd></div><div><dt>Works there since</dt><dd>3 February 2022</dd></div><div><dt>Job</dt><dd>Operations manager, full time</dd></div><div><dt>Pay before tax</dt><dd class="ui-num">$84,500 a year</dd></div></dl></div><p class="ui-muted">Is something different on your copy? Then it was changed. Do not accept it.</p><div class="do"><button class="ui-btn ui-btn--lg" id="again">Check another letter</button></div></section>`;
+    else $('#view').innerHTML = `<form class="check" id="check" novalidate>${found ? `<div class="verdict is-no" role="alert">${icon('x-circle')}<div><h2 class="ui-title">${found.t}</h2><p class="ui-muted">${found.p}</p></div></div>` : ''}<div class="ui-field"><label class="ui-label" for="code">Check code</label><input class="ui-input ui-input--xl ui-mono" id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD-1234" value="${dash(typed)}" aria-describedby="c-e"><p class="ui-error" id="c-e" hidden><span></span></p></div><div class="ui-field"><label class="ui-label" for="by">Your name or company</label><input class="ui-input ui-input--xl" id="by" autocomplete="organization" value="Harrow Property Group" aria-describedby="by-h"><p class="ui-help" id="by-h">The person sees who checked the letter.</p></div><button class="ui-btn ui-btn--primary ui-btn--xl">Check letter</button></form>`;
+    if (focus) (found?.ok ? $('#view h2') : $('#code')).focus();
+  }
+  const draw = (focus) => { $$('#side button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === side)); side === 'mine' ? mine() : theirs(focus); };
+  function look(by) {
+    if (clean(typed) !== clean(S.code)) found = { t: 'No letter has this code', p: 'Look at the last line of the letter again. O and 0 are easy to mix up. If it is right, ask the person for a new letter.' };
+    else if (!S.on) found = { t: 'This code was stopped', p: 'The letter may still be real. Ask Priya Raghunathan for a new code.' };
+    else { found = { ok: true }; S.seen.unshift([by || 'Somebody without a name', 'Today, 2:41 pm']); }
+  }
+  document.addEventListener('submit', (e) => {
+    e.preventDefault(); if (e.target.id !== 'check') return; typed = clean($('#code').value); const er = $('#c-e');
+    if (typed.length < 8) { er.hidden = false; $('span', er).textContent = typed ? `A code has 8 letters and numbers. This has ${typed.length}.` : 'Write the code from the letter'; $('#code').setAttribute('aria-invalid', 'true'); $('#code').focus(); return; }
+    const b = $('#check .ui-btn--primary'), by = $('#by').value.trim(); if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { look(by); draw(true); }, 600);
+  });
+  document.addEventListener('change', (e) => { if (e.target.id === 'code') ui.write(e.target, dash(clean(e.target.value))); });
+  document.addEventListener('input', (e) => { if (e.target.id === 'code') { typed = clean(e.target.value); $('#c-e').hidden = true; e.target.removeAttribute('aria-invalid'); } });
+  $('#side').addEventListener('ui:change', (e) => { side = e.detail.value; if (side === 'theirs' && found?.ok) found = null; draw(); });
+  $('#stop').addEventListener('close', () => { if ($('#stop').returnValue !== 'stop') return; S.on = false; found = null; draw(); $('#fresh').focus(); });
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.id === 'fresh') { S.code = 'M4VT-8RKP'; S.on = true; S.seen = []; draw(); $('#view .ui-btn--primary').focus(); toast('New code made. The letter has it too.', { kind: 'good' }); }
+    if (b.id === 'pdf') toast('Proof of employment.pdf is downloaded', { kind: 'good' });
+    if (b.id === 'again') { found = null; typed = ''; draw(true); }
+  });
+  document.addEventListener('ui:state', () => {
+    const s = ui.state; S = { code: '7KQ4-M2XD', on: s !== 'stopped', until: '2027-01-27', seen: [['Bellhaven Bank, home loans', 'Today, 10:05 am']] }; typed = ''; found = null; side = ['default', 'stopped'].includes(s) ? 'mine' : 'theirs';
+    if (s === 'real') { typed = '7KQ4M2XD'; found = { ok: true }; } if (s === 'not-found') { typed = '7KO4M2XD'; look(); } draw();
+  });
+}
+</script>
+</body>
+</html>

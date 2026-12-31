@@ -75,3 +75,4 @@ The date stays at the left of each card, and the two buttons share the full widt
 - [Share a calendar with people](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-sharing/people-and-access-levels.md): Add people, choose what each may see, and look at your calendar through their eyes.
 - [Temporary access](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/temporary-access.md) in Roles and permissions: Give extra access until a set day or hour. It ends by itself.
 - [Reschedule or cancel with impact](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors/move-or-cancel.md) in Event forms and repeats: Choose a new time or cancel, and see beside it who is affected, the fee and the message.
+- Alternative to [Out of office and focus time](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-helpers/out-of-office-and-focus-time.md) in Calendar helpers: Block days or hours; new invitations get a no with your message.

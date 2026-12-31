@@ -85,6 +85,7 @@ One column. Call, Message and Email share a row, Make customer is as wide as the
 - watch: “New lead: Tobias Renner, 8 desks” with Call and Later.
 - car: The message read aloud, then “Call him?”.
 - voice: “What do we know about Tobias?” is answered with the request, the stage and what is still open.
+- Equivalent to [Convert lead](https://mj1618.github.io/handfeel-ux-atlas/index/types/lead-handling/convert-lead.md) in Leads and new enquiries: One page turns a lead into a contact, a company and a deal, and links what you have already.
 
 ## Also consider
 

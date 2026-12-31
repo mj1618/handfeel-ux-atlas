@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confirm field</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.stage { max-width: 960px; margin: 0 auto; padding: 48px 32px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 44px 56px; align-items: start; } .grid > * { min-width: 0; } .grid[hidden] { display: none; }
+.cap { margin: 0 0 14px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); }
+.form { display: grid; gap: 20px; align-content: start; min-width: 0; } .form[hidden] { display: none; } .one { max-width: 460px; margin: 0 auto; }
+.form > .ui-btn { justify-self: start; }
+.say { margin: 6px 0 0; display: flex; gap: 6px; font-size: var(--fs-13); line-height: 20px; } .say[hidden] { display: none; } .say .ui-icon { flex: none; margin-top: 2px; } .say span { min-width: 0; overflow-wrap: anywhere; } .is-good .ui-icon { color: var(--good); } .is-warn .ui-icon { color: var(--warn); }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+@media (max-width: 640px) { .stage { padding: 24px 16px 48px; } .grid { gap: 36px; } .form > .ui-btn { --_h: var(--h-xl); justify-self: stretch; } }
+.answer:empty { display: none; }
+.diff { margin: 8px 0 0; display: grid; gap: 4px; } .diff > div { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 8px; align-items: baseline; } .diff dt { color: var(--text-muted); font-size: var(--fs-13); } .diff dd { margin: 0; font-family: var(--font-mono); font-size: var(--fs-14); overflow-wrap: anywhere; }
+.diff mark { background: color-mix(in oklab, var(--bad) 16%, var(--surface)); color: var(--text); border-bottom: 2px solid var(--bad); padding: 0 1px; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="stage">
+<div class="grid" data-ui-when="default">
+  <section><h2 class="cap">Empty</h2><div class="form pair" data-kind="text">
+    <div class="ui-field"><label class="ui-label" for="a">Email</label><input class="ui-input" id="a" type="email" autocomplete="email" spellcheck="false" maxlength="254" value=""></div>
+    <div class="ui-field"><label class="ui-label" for="ab">Type your email again</label><input class="ui-input" id="ab" type="email" autocomplete="off" spellcheck="false" maxlength="254" value="" aria-describedby="ab-s"><div class="answer" id="ab-s"></div></div>
+  </div></section>
+  <section><h2 class="cap">Different: the place is marked</h2><div class="form pair" data-kind="text">
+    <div class="ui-field"><label class="ui-label" for="b">Email</label><input class="ui-input" id="b" type="email" autocomplete="email" spellcheck="false" maxlength="254" value="priya.r@postbox.example"></div>
+    <div class="ui-field"><label class="ui-label" for="bb">Type your email again</label><input class="ui-input" id="bb" type="email" autocomplete="off" spellcheck="false" maxlength="254" value="priya.r@postbx.example" aria-describedby="bb-s"><div class="answer" id="bb-s"></div></div>
+  </div></section>
+  <section><h2 class="cap">The same</h2><div class="form pair" data-kind="digits">
+    <div class="ui-field"><label class="ui-label" for="c">Account number</label><input class="ui-input" id="c" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="254" value="4417 2085 93"></div>
+    <div class="ui-field"><label class="ui-label" for="cb">Type the account number again</label><input class="ui-input" id="cb" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="254" value="4417 2085 93" aria-describedby="cb-s"><div class="answer" id="cb-s"></div></div>
+  </div></section>
+  <section><h2 class="cap">Pasted: a copy cannot show a mistake</h2><div class="form pair" data-kind="text">
+    <div class="ui-field"><label class="ui-label" for="d">Email</label><input class="ui-input" id="d" type="email" autocomplete="email" spellcheck="false" maxlength="254" value="priya.r@postbox.example"></div>
+    <div class="ui-field"><label class="ui-label" for="db">Type your email again</label><input class="ui-input" id="db" type="email" autocomplete="off" spellcheck="false" maxlength="254" value="" aria-describedby="db-s"><div class="answer" id="db-s"></div></div>
+  </div></section>
+</div>
+<form class="form one" data-ui-when="try-it different" hidden novalidate aria-label="Where to send the tickets">
+  <div class="form pair" data-kind="text">
+    <div class="ui-field"><label class="ui-label" for="m">Email</label><p class="ui-help" id="m-h">We send the tickets here, and nowhere else.</p><input class="ui-input" id="m" type="email" autocomplete="email" spellcheck="false" maxlength="254" value="" aria-describedby="m-h"></div>
+    <div class="ui-field"><label class="ui-label" for="mb">Type your email again</label><input class="ui-input" id="mb" type="email" autocomplete="off" spellcheck="false" maxlength="254" value="" aria-describedby="mb-s"><div class="answer" id="mb-s"></div></div>
+  </div>
+  <button class="ui-btn ui-btn--primary ui-btn--lg">Continue</button><p class="say" id="done" hidden></p>
+</form>
+</main>
+<!-- handfeel:component:end -->
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+/* Pressing a button leaves the field too. The press lands first, then the message is shown, so nothing moves under the pointer. */
+let down = false; addEventListener('pointerdown', () => { down = true; }, true);
+for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => { down = false; }, true);
+const landed = (then) => (down ? addEventListener('pointerup', () => setTimeout(then, 30), { once: true }) : then());
+const line = (el, kind, text) => { el.hidden = !text; el.className = 'say' + (kind ? ' is-' + kind : ''); el.innerHTML = text ? ui.icon({ good: 'check-circle', warn: 'alert', none: 'info' }[kind], 'sm') + '<span>' + text + '</span>' : ''; };
+const wrong = (el, text) => { const e = document.getElementById(el.id + '-e'); e.hidden = !text; e.innerHTML = text ? ui.icon('alert', 'sm') + '<span>' + text + '</span>' : ''; text ? el.setAttribute('aria-invalid', 'true') : el.removeAttribute('aria-invalid'); return text; };
+function confirm(box) {
+  const [a, b] = $$('input', box), out = $('.answer', box), digits = box.dataset.kind === 'digits'; let pasted = false, shown = '';
+  const norm = (v) => (digits ? v.replace(/\D/g, '') : v.trim().toLowerCase());
+  const draw = (html) => { if (html !== shown) { out.innerHTML = html; shown = html; } };
+  /* What is left when the same start and the same end are taken away */
+  function parts(x, y) { let i = 0, j = 0; while (i < x.length && i < y.length && x[i] === y[i]) i++; while (j < x.length - i && j < y.length - i && x[x.length - 1 - j] === y[y.length - 1 - j]) j++; if (x.length !== y.length && i) i--; const show = (s) => ui.escape(s.slice(0, i)) + '<mark>' + ui.escape(s.slice(i, s.length - j)) + '</mark>' + ui.escape(s.slice(s.length - j)); return [show(x), show(y)]; }
+  function look(left) {
+    const x = norm(a.value), y = norm(b.value); b.removeAttribute('aria-invalid');
+    if (!y) { draw(''); return left && x ? 'empty' : ''; }
+    if (x === y) { const p = document.createElement('p'); line(p, pasted ? 'none' : 'good', pasted ? 'Pasted, so a mistake in the first box would be here too. Read it once.' : 'Both are the same'); draw(p.outerHTML); return ''; }
+    if (!left && x.startsWith(y)) { draw(''); return ''; }        // still typing, right so far
+    if (!left && y.length < x.length) { draw(''); return ''; }    // wait for the end or for leaving the box
+    const [p, q] = parts(x, y); b.setAttribute('aria-invalid', 'true');
+    draw('<p class="ui-error" style="margin-top:6px">' + ui.icon('alert', 'sm') + '<span>These are different</span></p><dl class="diff"><div><dt>First</dt><dd>' + p + '</dd></div><div><dt>Second</dt><dd>' + q + '</dd></div></dl><div class="acts"><button type="button" class="ui-btn ui-btn--sm" data-use="0">Use the first</button><button type="button" class="ui-btn ui-btn--sm" data-use="1">Use the second</button></div>');
+    return 'different';
+  }
+  b.addEventListener('paste', () => { pasted = true; }); b.addEventListener('input', (e) => { if (e.inputType !== 'insertFromPaste') pasted = false; look(/^history/.test(e.inputType || '')); });
+  a.addEventListener('input', () => { if (b.value) look(false); });
+  for (const el of [a, b]) el.addEventListener('blur', () => landed(() => { if (document.activeElement !== el && b.value && look(true) === 'different' && el === b) ui.say('These are different'); }));
+  out.addEventListener('click', (e) => { const u = e.target.closest('[data-use]'); if (!u) return; const [from, to] = u.dataset.use === '0' ? [a, b] : [b, a]; pasted = false; ui.write(to, from.value); look(true); b.focus({ focusVisible: false }); ui.say('Both are the same'); });
+  box.look = look; box.paste = () => { b.value = a.value; pasted = true; look(true); }; if (b.value) look(true);
+}
+$$('.pair').forEach(confirm); $('#d').closest('.pair').paste();
+const form = $('form'), done = $('#done'), pair = $('.pair', form);
+form.addEventListener('submit', (e) => { e.preventDefault(); const r = $('#m').value.trim() ? pair.look(true) : 'first'; if (r === 'first') { line(done, 'warn', 'Enter your email address first.'); return $('#m').focus(); } if (r === 'empty') { line(done, 'warn', 'Type your email a second time.'); return $('#mb').focus(); } if (r) { line(done, '', ''); return $('[data-use]', pair).focus(); } line(done, 'good', 'Your tickets go to ' + ui.escape($('#m').value.trim()) + '.'); ui.say(done.textContent); });
+form.addEventListener('input', () => line(done, '', ''));
+document.addEventListener('ui:state', () => { const d = ui.state === 'different'; $('#m').value = d ? 'priya.raghunathan@postbox.example' : ''; $('#mb').value = d ? 'priya.ragunathan@postbox.example' : ''; pair.look(d); });
+</script>
+</body>
+</html>

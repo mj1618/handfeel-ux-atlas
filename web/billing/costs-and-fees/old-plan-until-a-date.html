@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keep the old plan until a date</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.wrap { max-width: 640px; margin: 0 auto; padding: var(--sp-10) var(--sp-6) var(--sp-12); }
+h1 { font-size: 28px; line-height: 1.2; margin: 0; text-wrap: balance; } h1:focus { outline: none; } p { margin: 0; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-6) var(--sp-4) var(--sp-10); } h1 { font-size: 24px; } }
+.lead { margin-top: var(--sp-2); font-size: var(--fs-16); line-height: var(--lh-16); max-width: 54ch; }
+.line { margin: var(--sp-8) 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: 3fr 2fr; } .line li { padding-top: var(--sp-4); border-top: 4px solid var(--text); position: relative; padding-right: var(--sp-4); min-width: 0; } .line li + li { border-color: var(--line-press); padding-left: var(--sp-4); padding-right: 0; }
+.line li + li::before { content: ''; position: absolute; left: -2px; top: -12px; width: 3px; height: 20px; background: var(--text); }
+.line small { display: block; font-size: var(--fs-13); color: var(--text-muted); } .line b { display: block; font-size: var(--fs-20); line-height: 1.3; } .line .ui-num { white-space: normal; }
+.diff { margin: var(--sp-6) 0 0; padding: 0; list-style: none; } .diff li { display: flex; gap: var(--sp-3); padding: 6px 0; } .diff .ui-icon { flex: none; margin-top: 1px; color: var(--text-muted); }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-6); }
+.ui-dialog .line2 { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--sp-4); font-weight: var(--fw-medium); } .ui-dialog .ui-choice__text { flex: 1; min-width: 0; }
+@media (max-width: 640px) { .line { grid-template-columns: 1fr; } .line li, .line li + li { padding: var(--sp-3) 0 var(--sp-3) var(--sp-4); border-top: 0; border-left: 4px solid var(--text); } .line li + li { border-color: var(--line-press); } .line li + li::before { left: -14px; top: -2px; width: 20px; height: 3px; } .acts .ui-btn { flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1 id="ttl" tabindex="-1"></h1><p class="lead" id="lead"></p>
+  <ol class="line" id="line"></ol>
+  <ul class="diff" id="diff"></ul>
+  <div class="acts" id="acts"><button class="ui-btn ui-btn--lg" data-ui-dialog="next" id="b-next">Change what comes next</button><button class="ui-btn ui-btn--ghost ui-btn--lg" data-ui-dialog="move" id="b-now">Move now</button></div>
+</main>
+<dialog class="ui-dialog" id="next" aria-labelledby="next-t"><form id="form"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="next-t">What comes after 30 June?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="next-t" id="opts"></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Save</button></div></form></dialog>
+<dialog class="ui-dialog" id="move" aria-labelledby="move-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="move-t"></h2></div><div class="ui-dialog__body"><p id="move-d"></p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep the old plan</button><button class="ui-btn ui-btn--primary" data-ui-close="yes" id="move-b">Move today</button></div></dialog>
+<script>
+const $ = (id) => document.getElementById(id);
+const NEXT = {
+  standard: ['Standard', '$952 a month', 'Closest to what you have now', [['check', 'Everyone keeps their number and their calls'], ['plus', 'New: call recording for everybody'], ['trend-up', '$136 more a month: $28 instead of $24 a person']]],
+  basic: ['Basic', '$612 a month', 'Without text messages', [['check', 'Everyone keeps their number and their calls'], ['minus', 'You lose text messages. 4 people used them in December'], ['trend-down', '$204 less a month: $18 instead of $24 a person']]],
+  leave: ['Nothing', 'Numbers switched off', 'Take your numbers with you before then', [['alert', 'Your 34 people cannot call from 1 July'], ['download', 'Your call history stays ready to download until 30 September']]],
+};
+let next = 'standard', moved = false, mode = 'default';
+function draw() {
+  const ended = mode === 'ended', soon = mode === 'last-month', ever = mode === 'no-end-date', [name, sum, , diff] = NEXT[next];
+  $('ttl').textContent = moved || ended ? `You are on ${name}${ended ? ' since 1 July 2027' : ''}` : ever ? 'You keep your old plan' : soon ? 'Your old plan ends in 28 days' : 'You keep your old plan until 30 June 2027';
+  $('lead').textContent = moved ? `Since today. ${sum}, first on your bill of 1 January.` : ended ? `Your old plan, Team 2023, ended on 30 June. You now pay ${sum}.` : ever ? 'We no longer sell Team 2023, but you stay on it at the same price. If you leave it, you cannot come back.' : 'We no longer sell Team 2023. Until then nothing changes: same price, same features, also for people you add.';
+  $('line').hidden = moved || ended || ever;
+  $('line').innerHTML = `<li><small>${soon ? 'Until 30 June' : 'Now, until 30 June'}</small><b>Team 2023</b><span class="ui-num">$816 a month</span></li><li><small>From 1 July</small><b>${name}</b><span class="ui-num">${sum}</span></li>`;
+  $('diff').hidden = ever; $('diff').innerHTML = diff.map(([i, t]) => `<li>${ui.icon(i)}<span>${t}</span></li>`).join('');
+  $('acts').hidden = moved || ended; $('b-next').hidden = ever; $('b-now').hidden = next === 'leave' && !ever; $('b-now').textContent = ever ? 'See new plans' : `Move to ${name} now`; $('b-now').className = 'ui-btn ui-btn--lg' + (ever ? '' : ' ui-btn--ghost');
+  $('b-now').dataset.uiDialog = ever ? 'next' : 'move'; $('next-t').textContent = ever ? 'New plans' : 'What comes after 30 June?';
+  $('move-t').textContent = `Move to ${name} today?`; $('move-d').textContent = `You pay ${sum} from 1 January instead of 1 July. You cannot go back to Team 2023, because we no longer sell it.`; $('move-b').textContent = `Move to ${name}`;
+  $('opts').innerHTML = Object.entries(NEXT).filter(([k]) => !ever || k !== 'leave').map(([k, [t, s, d]]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="n" value="${k}" ${k === next ? 'checked autofocus' : ''}><span class="ui-choice__text"><span class="line2"><span>${t}</span><span class="ui-num">${s}</span></span><span class="ui-small ui-muted">${d}</span></span></label>`).join('');
+}
+$('form').onsubmit = (e) => { e.preventDefault(); const before = next; next = $('opts').querySelector(':checked').value; ui.close('next'); draw();
+  if (mode === 'no-end-date') { setTimeout(() => { ui.open('move'); ui.settle($('move')); }, 50); return; }
+  if (next !== before) ui.toast(next === 'leave' ? 'Your phones stop on 30 June' : `You move to ${NEXT[next][0]} on 1 July`, { action: 'Undo', onAction: () => { next = before; draw(); } }); };
+$('move').addEventListener('close', () => { if ($('move').returnValue !== 'yes') return; $('move').returnValue = ''; moved = true; draw(); $('ttl').focus({ preventScroll: true }); });
+document.addEventListener('ui:state', () => { mode = ui.state; next = mode === 'other-plan-chosen' ? 'basic' : 'standard'; moved = false; draw(); });
+</script>
+</body>
+</html>

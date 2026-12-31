@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scan into a field</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.stage { max-width: 960px; margin: 0 auto; padding: 48px 32px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 44px 56px; align-items: start; } .grid > * { min-width: 0; } .grid[hidden] { display: none; }
+.cap { margin: 0 0 14px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); }
+.form { display: grid; gap: 20px; align-content: start; min-width: 0; } .form[hidden] { display: none; } .one { max-width: 460px; margin: 0 auto; }
+.form > .ui-btn { justify-self: start; }
+.say { margin: 6px 0 0; display: flex; gap: 6px; font-size: var(--fs-13); line-height: 20px; } .say[hidden] { display: none; } .say .ui-icon { flex: none; margin-top: 2px; } .say span { min-width: 0; overflow-wrap: anywhere; } .is-good .ui-icon { color: var(--good); } .is-warn .ui-icon { color: var(--warn); }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+@media (max-width: 640px) { .stage { padding: 24px 16px 48px; } .grid { gap: 36px; } .form > .ui-btn { --_h: var(--h-xl); justify-self: stretch; } }
+.one { max-width: 480px; }
+.cam { position: relative; margin-top: 12px; border-radius: var(--r-lg); overflow: hidden; background: var(--strong); color: var(--on-strong); height: 270px; display: grid; place-items: center; } .cam[hidden] { display: none; }
+.pap { fill: var(--surface); stroke: var(--line); } .ink { color: var(--text); fill: var(--text); font-family: var(--font-ui); } .no { font-family: var(--font-mono); letter-spacing: .04em; }
+.shots { display: grid; gap: 10px; justify-items: center; width: 100%; } .shots svg { width: min(74%, 280px); height: auto; transition: transform var(--dur-3) var(--ease-out); } .shots.two svg { width: min(56%, 196px); }
+.cam.is-looking .shots { transform: translate(18px, 14px) rotate(-3deg); } .shots { transition: transform 700ms var(--ease-out); }
+.frame { position: absolute; inset: 34px 40px 52px; pointer-events: none; } .frame i { position: absolute; width: 26px; height: 26px; border: 3px solid var(--on-strong); } .frame i:nth-child(1) { left: 0; top: 0; border-width: 3px 0 0 3px; } .frame i:nth-child(2) { right: 0; top: 0; border-width: 3px 3px 0 0; } .frame i:nth-child(3) { left: 0; bottom: 0; border-width: 0 0 3px 3px; } .frame i:nth-child(4) { right: 0; bottom: 0; border-width: 0 3px 3px 0; }
+.cam p { position: absolute; left: 0; right: 0; bottom: 14px; margin: 0; text-align: center; font-size: var(--fs-13); }
+.cam .x { position: absolute; right: 8px; top: 8px; color: var(--on-strong); }
+.cam.two { height: auto; min-height: 270px; padding: 16px; } .cam.two .frame { display: none; } .cam.two p { position: static; margin: 0 0 10px; }
+.pickme { display: block; width: 100%; border: 0; padding: 4px; background: none; border-radius: var(--r-md); cursor: pointer; } .pickme:hover { background: color-mix(in oklab, var(--on-strong) 18%, transparent); } .pickme svg { display: block; margin: 0 auto; }
+.cut { margin-top: 12px; display: grid; grid-template-columns: minmax(0, 210px) minmax(0, 1fr); gap: 16px; align-items: center; } .cut[hidden] { display: none; } .cut > svg { width: 100%; height: auto; display: block; } .cut p { margin: 0; }
+.no-cam { margin-top: 12px; } .no-cam[hidden] { display: none; }
+.scan .ui-input { font-family: var(--font-mono); font-size: var(--fs-16); }
+@media (max-width: 420px) { .cut { grid-template-columns: minmax(0, 1fr); } .cut > svg { max-width: 240px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="stage"><form class="form one" novalidate aria-label="Book in a parcel">
+  <div class="ui-field scan"><label class="ui-label" for="t">Tracking number</label><p class="ui-help" id="t-h">Scan the barcode on the parcel, or type the number under it.</p>
+    <div class="ui-row"><input class="ui-input" id="t" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="30" aria-describedby="t-h t-e" style="flex:1;min-width:0"><button type="button" class="ui-btn ui-btn--lg" id="scan" aria-expanded="false" aria-controls="cam"><i data-ui-icon="barcode"></i>Scan</button></div>
+    <p class="ui-error" id="t-e" hidden></p>
+    <div class="cam" id="cam" hidden></div>
+    <div class="cut" id="cut" hidden></div>
+    <div class="no-cam ui-alert ui-alert--warn" id="nocam" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">The camera is switched off for this site</p><p>Allow it in the browser’s address bar and scan again, or type the number.</p></div></div>
+  </div>
+  <button class="ui-btn ui-btn--primary ui-btn--lg">Book in parcel</button><p class="say" id="done" hidden></p>
+</form></main>
+<!-- handfeel:component:end -->
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+/* Pressing a button leaves the field too. The press lands first, then the message is shown, so nothing moves under the pointer. */
+let down = false; addEventListener('pointerdown', () => { down = true; }, true);
+for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => { down = false; }, true);
+const landed = (then) => (down ? addEventListener('pointerup', () => setTimeout(then, 30), { once: true }) : then());
+const line = (el, kind, text) => { el.hidden = !text; el.className = 'say' + (kind ? ' is-' + kind : ''); el.innerHTML = text ? ui.icon({ good: 'check-circle', warn: 'alert', none: 'info' }[kind], 'sm') + '<span>' + text + '</span>' : ''; };
+const wrong = (el, text) => { const e = document.getElementById(el.id + '-e'); e.hidden = !text; e.innerHTML = text ? ui.icon('alert', 'sm') + '<span>' + text + '</span>' : ''; text ? el.setAttribute('aria-invalid', 'true') : el.removeAttribute('aria-invalid'); return text; };
+const LABEL = { a: `<svg class="" viewBox="0 0 240 120" role="img" aria-label="A label with a barcode and the number PW 4417 2085 9360"><rect class="pap" x="1" y="1" width="238" height="118" rx="6"/><g class="ink"><text x="16" y="24" font-size="12">Parcelway</text><rect x="16" y="34" width="4" height="48" fill="currentColor"/><rect x="23" y="34" width="3" height="48" fill="currentColor"/><rect x="28" y="34" width="2" height="48" fill="currentColor"/><rect x="32" y="34" width="1" height="48" fill="currentColor"/><rect x="36" y="34" width="3" height="48" fill="currentColor"/><rect x="42" y="34" width="1" height="48" fill="currentColor"/><rect x="44" y="34" width="3" height="48" fill="currentColor"/><rect x="50" y="34" width="4" height="48" fill="currentColor"/><rect x="55" y="34" width="3" height="48" fill="currentColor"/><rect x="61" y="34" width="2" height="48" fill="currentColor"/><rect x="65" y="34" width="4" height="48" fill="currentColor"/><rect x="72" y="34" width="3" height="48" fill="currentColor"/><rect x="78" y="34" width="3" height="48" fill="currentColor"/><rect x="83" y="34" width="1" height="48" fill="currentColor"/><rect x="87" y="34" width="1" height="48" fill="currentColor"/><rect x="91" y="34" width="2" height="48" fill="currentColor"/><rect x="95" y="34" width="4" height="48" fill="currentColor"/><rect x="100" y="34" width="2" height="48" fill="currentColor"/><rect x="103" y="34" width="4" height="48" fill="currentColor"/><rect x="109" y="34" width="3" height="48" fill="currentColor"/><rect x="113" y="34" width="4" height="48" fill="currentColor"/><rect x="119" y="34" width="1" height="48" fill="currentColor"/><rect x="123" y="34" width="3" height="48" fill="currentColor"/><rect x="128" y="34" width="4" height="48" fill="currentColor"/><rect x="133" y="34" width="4" height="48" fill="currentColor"/><rect x="140" y="34" width="3" height="48" fill="currentColor"/><rect x="145" y="34" width="2" height="48" fill="currentColor"/><rect x="149" y="34" width="1" height="48" fill="currentColor"/><rect x="153" y="34" width="3" height="48" fill="currentColor"/><rect x="159" y="34" width="1" height="48" fill="currentColor"/><rect x="161" y="34" width="3" height="48" fill="currentColor"/><rect x="167" y="34" width="4" height="48" fill="currentColor"/><rect x="172" y="34" width="3" height="48" fill="currentColor"/><rect x="178" y="34" width="2" height="48" fill="currentColor"/><rect x="182" y="34" width="4" height="48" fill="currentColor"/><rect x="189" y="34" width="3" height="48" fill="currentColor"/><rect x="195" y="34" width="3" height="48" fill="currentColor"/><rect x="200" y="34" width="1" height="48" fill="currentColor"/><rect x="204" y="34" width="1" height="48" fill="currentColor"/><rect x="208" y="34" width="2" height="48" fill="currentColor"/><rect x="212" y="34" width="4" height="48" fill="currentColor"/><rect x="217" y="34" width="2" height="48" fill="currentColor"/><rect x="220" y="34" width="4" height="48" fill="currentColor"/><text class="no" x="120" y="104" font-size="15" text-anchor="middle">PW 4417 2085 9360</text></g></svg>`, b: `<svg class="" viewBox="0 0 240 120" role="img" aria-label="A label with a barcode and the number 4006 3813 3393 1"><rect class="pap" x="1" y="1" width="238" height="118" rx="6"/><g class="ink"><text x="16" y="24" font-size="12">Product code</text><rect x="16" y="34" width="4" height="48" fill="currentColor"/><rect x="23" y="34" width="4" height="48" fill="currentColor"/><rect x="29" y="34" width="3" height="48" fill="currentColor"/><rect x="34" y="34" width="3" height="48" fill="currentColor"/><rect x="39" y="34" width="2" height="48" fill="currentColor"/><rect x="44" y="34" width="1" height="48" fill="currentColor"/><rect x="48" y="34" width="4" height="48" fill="currentColor"/><rect x="53" y="34" width="3" height="48" fill="currentColor"/><rect x="57" y="34" width="1" height="48" fill="currentColor"/><rect x="60" y="34" width="1" height="48" fill="currentColor"/><rect x="64" y="34" width="1" height="48" fill="currentColor"/><rect x="66" y="34" width="3" height="48" fill="currentColor"/><rect x="70" y="34" width="3" height="48" fill="currentColor"/><rect x="74" y="34" width="4" height="48" fill="currentColor"/><rect x="81" y="34" width="1" height="48" fill="currentColor"/><rect x="85" y="34" width="4" height="48" fill="currentColor"/><rect x="91" y="34" width="2" height="48" fill="currentColor"/><rect x="95" y="34" width="2" height="48" fill="currentColor"/><rect x="99" y="34" width="3" height="48" fill="currentColor"/><rect x="103" y="34" width="1" height="48" fill="currentColor"/><rect x="105" y="34" width="2" height="48" fill="currentColor"/><rect x="110" y="34" width="2" height="48" fill="currentColor"/><rect x="114" y="34" width="2" height="48" fill="currentColor"/><rect x="117" y="34" width="4" height="48" fill="currentColor"/><rect x="124" y="34" width="4" height="48" fill="currentColor"/><rect x="131" y="34" width="4" height="48" fill="currentColor"/><rect x="137" y="34" width="3" height="48" fill="currentColor"/><rect x="142" y="34" width="3" height="48" fill="currentColor"/><rect x="147" y="34" width="2" height="48" fill="currentColor"/><rect x="152" y="34" width="1" height="48" fill="currentColor"/><rect x="156" y="34" width="4" height="48" fill="currentColor"/><rect x="161" y="34" width="3" height="48" fill="currentColor"/><rect x="165" y="34" width="1" height="48" fill="currentColor"/><rect x="168" y="34" width="1" height="48" fill="currentColor"/><rect x="172" y="34" width="1" height="48" fill="currentColor"/><rect x="174" y="34" width="3" height="48" fill="currentColor"/><rect x="178" y="34" width="3" height="48" fill="currentColor"/><rect x="182" y="34" width="4" height="48" fill="currentColor"/><rect x="189" y="34" width="1" height="48" fill="currentColor"/><rect x="193" y="34" width="4" height="48" fill="currentColor"/><rect x="199" y="34" width="2" height="48" fill="currentColor"/><rect x="203" y="34" width="2" height="48" fill="currentColor"/><rect x="207" y="34" width="3" height="48" fill="currentColor"/><rect x="211" y="34" width="1" height="48" fill="currentColor"/><rect x="213" y="34" width="2" height="48" fill="currentColor"/><rect x="218" y="34" width="2" height="48" fill="currentColor"/><text class="no" x="120" y="104" font-size="15" text-anchor="middle">4006 3813 3393 1</text></g></svg>` };
+const NO = { a: 'PW 4417 2085 9360', b: '4006 3813 3393 1' };
+const t = $('#t'), scan = $('#scan'), cam = $('#cam'), cut = $('#cut'), done = $('#done'); let timer = 0;
+const known = (v) => { const s = v.toUpperCase().replace(/[^A-Z0-9]/g, ''); return !s ? 'Scan or type the tracking number.' : !/^[A-Z]{2}/.test(s) ? 'This is a product code. The tracking number starts with two letters, such as PW.' : s.length !== 14 ? 'Tracking numbers have 14 characters. This has ' + s.length + '.' : ''; };
+function shut() { clearTimeout(timer); cam.hidden = true; cam.className = 'cam'; scan.setAttribute('aria-expanded', 'false'); }
+function found(k) { shut(); ui.write(t, NO[k]); wrong(t, known(NO[k])); cut.innerHTML = LABEL[k] + '<div><p class="say is-good" style="margin:0 0 8px">' + ui.icon('check-circle', 'sm') + '<span>Read from this label</span></p><button type="button" class="ui-btn ui-btn--sm" data-again>Scan again</button></div>'; cut.hidden = false; $('.ui-btn--primary').focus({ focusVisible: false }); ui.settle($('.ui-btn--primary')); ui.say('Scanned ' + NO[k]); }
+function look() {
+  clearTimeout(timer); cut.hidden = true; $('#nocam').hidden = true; wrong(t, ''); line(done, '', '');
+  if (ui.state === 'camera-off') { $('#nocam').hidden = false; ui.say('The camera is switched off'); return t.focus(); }
+  const two = ui.state === 'two-codes'; cam.className = 'cam is-looking'; cam.hidden = false; scan.setAttribute('aria-expanded', 'true');
+  cam.innerHTML = '<div class="shots">' + LABEL.a + '</div><div class="frame"><i></i><i></i><i></i><i></i></div><p>Hold the barcode in the frame</p><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon x" aria-label="Close the camera">' + ui.icon('x') + '</button>';
+  timer = setTimeout(() => { cam.classList.remove('is-looking'); timer = setTimeout(() => (two ? choose() : found('a')), 900); }, 1400);
+}
+function choose() { cam.hidden = false; scan.setAttribute('aria-expanded', 'true'); cam.className = 'cam two'; cam.innerHTML = '<p>Two barcodes. Which one is it?</p><div class="shots two">' + ['a', 'b'].map((k) => '<button type="button" class="pickme" data-k="' + k + '" aria-label="' + NO[k] + '">' + LABEL[k] + '</button>').join('') + '</div><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon x" aria-label="Close the camera">' + ui.icon('x') + '</button>'; $('.pickme', cam).focus({ focusVisible: false }); ui.settle(cam); ui.say('Two barcodes. Which one is it?'); }
+scan.addEventListener('click', () => (cam.hidden ? look() : shut()));
+cam.addEventListener('click', (e) => { const k = e.target.closest('[data-k]'); if (k) found(k.dataset.k); else if (e.target.closest('.x')) { shut(); scan.focus(); } });
+cut.addEventListener('click', (e) => { if (e.target.closest('[data-again]')) { look(); scan.focus({ focusVisible: false }); } });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !cam.hidden) { shut(); scan.focus(); } });
+t.addEventListener('input', () => { cut.hidden = true; line(done, '', ''); if (t.hasAttribute('aria-invalid')) wrong(t, known(t.value)); });
+t.addEventListener('blur', () => landed(() => { if (document.activeElement !== t && t.value) wrong(t, known(t.value)); }));
+/* A hand scanner types into the box and ends with Enter, so Enter sends the form */
+$('form').addEventListener('submit', (e) => { e.preventDefault(); shut(); if (wrong(t, known(t.value))) return t.focus(); line(done, 'good', 'Booked in ' + ui.escape(t.value.trim()) + '. Ready for the next one.'); ui.say(done.textContent); cut.hidden = true; ui.write(t, ''); t.focus({ focusVisible: false }); });
+document.addEventListener('ui:state', () => { shut(); cut.hidden = true; $('#nocam').hidden = true; t.value = ''; wrong(t, ''); line(done, '', ''); const s = ui.state;
+  if (s === 'closed') return; if (s === 'scanned') { t.value = NO.a; return found('a'); } if (s === 'two-codes') return choose(); if (s === 'camera-off') { $('#nocam').hidden = false; return; }
+  look(); });
+</script>
+</body>
+</html>

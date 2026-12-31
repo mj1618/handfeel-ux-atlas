@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hide amounts automatically</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.wrap { max-width: 640px; margin: 0 auto; padding: var(--sp-10) var(--sp-6) var(--sp-12); }
+h1 { font-size: 28px; line-height: 1.2; margin: 0; text-wrap: balance; } h1:focus { outline: none; } p { margin: 0; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-6) var(--sp-4) var(--sp-10); } h1 { font-size: 24px; } }
+.wrap { max-width: 560px; }
+.card { position: relative; border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: var(--sp-5); margin: var(--sp-5) 0 var(--sp-6); } .card .big { font-size: 40px; line-height: 48px; font-weight: var(--fw-strong); } .card.is-hid .big { letter-spacing: .12em; }
+.card .why { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--sp-2) var(--sp-4); min-height: 40px; margin-top: var(--sp-3); }
+.set { margin: 0; padding: 0; list-style: none; } .set li { display: flex; align-items: center; gap: var(--sp-3); padding: 12px 0; border-top: 1px solid var(--line); } .set .ui-choice { flex: 1; min-width: 0; align-items: center; } .set .ui-choice__text { flex: 1; min-width: 0; }
+.set .ui-select { width: 128px; } h2 { font-size: var(--fs-16); margin: 0 0 var(--sp-2); }
+@media (max-width: 640px) { .card .why .ui-btn { width: 100%; } .set li { flex-wrap: wrap; } .set .ui-choice { flex-basis: 60%; } .set li:has(.ui-select:not([hidden])) .ui-choice { flex-basis: 100%; } .set li .ui-select { margin-left: auto; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Hide amounts automatically</h1>
+  <section class="card" id="card" aria-label="Your bill"><p class="ui-muted">December bill, due 5 January</p><p class="big ui-num" id="amt"></p><div class="why"><span id="why" role="status"></span><button class="ui-btn ui-btn--primary" id="show"></button></div></section>
+  <h2 id="set-t">Hide them</h2>
+  <ul class="set" id="set" aria-labelledby="set-t"></ul>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const RULES = [
+  ['leave', 'When I leave this page', 'For another tab, window or app', 'Hidden when you left the page'],
+  ['down', 'When my phone lies face down', 'On phones and tablets', 'Hidden when you put the phone down'],
+  ['idle', 'When I do nothing for a while', '', 'Hidden after 1 minute without a press'],
+  ['start', 'Every time I open the app', '', 'Hidden because you just opened the app']];
+let on = { leave: true, down: true, idle: false, start: false }, hid = false, why = '', mins = 1, timer;
+$('set').innerHTML = RULES.map(([k, t, d]) => `<li><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" data-k="${k}"><span class="ui-choice__text"><span>${t}</span>${d ? `<span class="ui-small ui-muted">${d}</span>` : ''}</span></label>${k === 'idle' ? '<span class="ui-select ui-select--sm" id="mins-b" hidden><select id="mins" aria-label="How long"><option value="1">1 minute</option><option value="5">5 minutes</option><option value="15">15 minutes</option></select></span>' : ''}<button class="ui-btn ui-btn--sm" data-try="${k}" aria-label="Try it: ${t.toLowerCase()}">Try it</button></li>`).join('');
+function draw() {
+  $('card').classList.toggle('is-hid', hid); $('amt').innerHTML = hid ? '<span aria-hidden="true">••••••</span><span class="ui-sr">Amount hidden</span>' : ui.money(1486.4);
+  $('why').textContent = hid ? why : ''; $('show').innerHTML = ui.icon(hid ? 'eye' : 'eye-off') + (hid ? 'Show amounts' : 'Hide now'); $('show').className = 'ui-btn' + (hid ? ' ui-btn--primary' : '');
+  document.querySelectorAll('[data-k]').forEach((x) => { x.checked = on[x.dataset.k]; }); document.querySelectorAll('[data-try]').forEach((x) => { x.hidden = !on[x.dataset.try]; }); $('mins-b').hidden = !on.idle;
+}
+function hide(k, force) { if (hid || (!on[k] && !force)) return; hid = true; why = k === 'idle' ? `Hidden after ${mins} minute${mins === 1 ? '' : 's'} without a press` : RULES.find((r) => r[0] === k)[3]; draw(); }
+$('show').onclick = () => { if (hid) hid = false; else { hid = true; why = 'Hidden by you'; } draw(); wake(); };
+$('set').addEventListener('change', async (e) => {
+  if (e.target.id === 'mins') { mins = +e.target.value; wake(); return; }
+  const k = e.target.dataset.k; on[k] = e.target.checked; draw(); wake();
+  if (k === 'down' && on.down) try { await window.DeviceOrientationEvent?.requestPermission?.(); } catch { /* the phone said no: the switch still works by Try it */ }
+});
+$('set').addEventListener('click', (e) => { const b = e.target.closest('[data-try]'); if (!b) return; hid = false; hide(b.dataset.try, true); $('card').scrollIntoView({ block: 'nearest' }); });
+/* the real triggers */
+document.addEventListener('visibilitychange', () => { if (document.hidden) hide('leave'); }); addEventListener('blur', () => hide('leave')); addEventListener('pagehide', () => hide('leave'));
+addEventListener('deviceorientation', (e) => { if (Math.abs(e.beta ?? 0) > 150 && Math.abs(e.gamma ?? 0) < 30) hide('down'); });
+function wake() { clearTimeout(timer); if (on.idle && !hid) timer = setTimeout(() => hide('idle'), mins * 60000); }
+['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach((t) => addEventListener(t, wake, { passive: true }));
+document.addEventListener('ui:state', () => { hid = false; if (ui.state === 'just-opened') on.start = true; if (ui.state === 'idle-on') on.idle = true; if (ui.state === 'all-off') on = { leave: false, down: false, idle: false, start: false }; draw(); if (ui.state === 'hidden-after-leaving') hide('leave'); if (ui.state === 'just-opened') hide('start'); wake(); });
+</script>
+</body>
+</html>

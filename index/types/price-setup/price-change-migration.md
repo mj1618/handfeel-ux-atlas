@@ -74,6 +74,7 @@ Each group is a block: price, customers and total on top, the two buttons below.
 
 - phone: The same page, one block per group.
 - tablet: Table and days side by side.
+- Equivalent to [Keep the old plan until a date](https://mj1618.github.io/handfeel-ux-atlas/index/types/costs-and-fees/old-plan-until-a-date.md) in Costs, fees and price changes: Your old plan runs on until a date; the line shows what follows, and you can change it.
 
 ## Also consider
 
@@ -81,3 +82,4 @@ Each group is a block: price, customers and total on top, the two buttons below.
 - [Price update worksheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-lists/price-increase-worksheet.md) in Price lists: Raise many prices by a percentage, check old and new side by side, set the start day.
 - [Renewal reminder](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscription-changes/renewal-reminder.md) in Subscription changes: pause, renew, reactivate, redeem: Two weeks before the charge: the day, the sum, the card, and three ways to answer.
 - [Plan change with proration](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers/change-with-the-sum.md) in Pricing and plan pickers: Pick another plan and see what you pay today, what you pay next and what you lose.
+- Alternative to [Price change notice](https://mj1618.github.io/handfeel-ux-atlas/index/types/costs-and-fees/price-change-notice.md) in Costs, fees and price changes: On the billing page: price now, new price, from when, and your choices with their sums.

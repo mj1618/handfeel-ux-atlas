@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automatic first reply</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the same in every option of this type */
+  body { margin: 0; background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; } ul, ol, fieldset { padding: 0; } ul, ol { list-style: none; } fieldset { border: 0; min-width: 0; }
+  p, li { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; } [hidden] { display: none !important; }
+  h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+  .ui-page { max-width: 1120px; margin-inline: auto; width: 100%; box-sizing: border-box; }
+  .top { display: grid; gap: 4px; } .top p { color: var(--text-muted); max-width: 64ch; }
+  @media (max-width: 860px) { h1 { font-size: 22px; line-height: 28px; } .ui-page { padding-top: var(--sp-5); } }
+  /* this option */
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: var(--sp-10); align-items: start; } .set { display: grid; gap: var(--sp-6); } .on { display: flex; align-items: center; gap: var(--sp-3); font-weight: var(--fw-strong); font-size: var(--fs-16); }
+  .ins { display: flex; flex-wrap: wrap; gap: var(--sp-2); } .two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-5); }
+  .see { position: sticky; top: var(--sp-6); display: grid; gap: var(--sp-4); background: var(--surface-2); border-radius: var(--r-lg); padding: var(--sp-5); } .see .ui-spread { align-items: center; }
+  #chat .ui-bubble { white-space: pre-line; max-width: 92%; } .auto { color: var(--text-muted); font-size: var(--fs-13); } .see mark { background: none; color: inherit; font-weight: var(--fw-strong); text-decoration: underline dotted; text-underline-offset: 3px; }
+  .is-off #chat .ui-bubble--me, .is-off #chat .ui-chat__meta--me { display: none; }
+  @media (max-width: 860px) { .split { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .see { position: static; } } @media (max-width: 480px) { .two { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="ui-page" id="page">
+  <header class="top"><h1>Automatic first reply</h1><p>Goes out by itself when somebody asks for the first time.</p></header>
+  <div class="split">
+    <form class="set" id="set" data-ui-dirty="bar">
+      <label class="on"><input class="ui-switch ui-switch--lg" type="checkbox" role="switch" id="on"><span id="on-t">On</span></label>
+      <div class="ui-field"><label class="ui-label" for="text">Message</label><textarea class="ui-textarea" id="text" rows="7" aria-describedby="text-h"></textarea><div class="ins" role="group" aria-label="Insert into the message"><button type="button" class="ui-btn ui-btn--sm" data-ins="{first name}"><i data-ui-icon="plus sm"></i>First name</button><button type="button" class="ui-btn ui-btn--sm" data-ins="{what they want}"><i data-ui-icon="plus sm"></i>What they want</button><button type="button" class="ui-btn ui-btn--sm" data-ins="{who}"><i data-ui-icon="plus sm"></i>Who answers</button><button type="button" class="ui-btn ui-btn--sm" data-ins="{when}"><i data-ui-icon="plus sm"></i>By when</button></div><p class="ui-help" id="text-h" role="status"></p></div>
+      <div class="two"><div class="ui-field"><label class="ui-label" for="who">Who answers</label><span class="ui-select"><select id="who"><option value="Malik Osei">Malik Osei</option><option value="Priya Raghunathan">Priya Raghunathan</option><option value="one of us">Whoever is free</option></select></span></div>
+        <div class="ui-field"><label class="ui-label" for="within">Within</label><span class="ui-select"><select id="within"><option value="1">1 working hour</option><option value="2">2 working hours</option><option value="4">4 working hours</option></select></span></div></div>
+      <p class="ui-small ui-muted" id="task" style="margin-top:-12px"></p>
+      <div class="ui-savebar" id="bar" hidden><p>Not saved yet</p><button class="ui-btn" type="reset">Discard</button><button class="ui-btn ui-btn--primary">Save</button></div>
+    </form>
+    <section class="see" aria-label="What the customer gets"><div class="ui-spread"><h2>What Nadia gets</h2><span class="ui-select ui-select--sm"><select id="at" aria-label="If she writes"><option value="14:41">Monday 2:41 pm</option><option value="21:10">Monday 9:10 pm</option></select></span></div>
+      <div class="ui-chat" id="chat"></div></section>
+  </div>
+</main>
+<!-- handfeel:component:end -->
+<script>
+{
+  /* the same in every option of this type */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast, money } = ui, h = ui.escape, D = ui.date;
+  const long = (iso) => { const d = D.fromIso(iso); return `${d.getDate()} ${D.MONTHS[d.getMonth()]} ${d.getFullYear()}`; };
+  const see = (el) => { if (!el) return; el.focus({ preventScroll: true }); const r = el.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) scrollTo(0, 0); };
+  document.addEventListener('click', (e) => { if (e.target.closest('[data-demo]')) { e.preventDefault(); toast('That page is not part of this demo', { kind: 'info' }); } });
+  /* this option */
+  const TEXT = 'Hi {first name},\n\nThank you for asking about {what they want}. {who} will call you {when}.\n\nIs it urgent? Call us on (03) 5550 0142.\n\nHarbour Office';
+  const FIELDS = ['first name', 'what they want', 'who', 'when'];
+  let last = null;
+  const clock = (m) => `${((Math.floor(m / 60) + 11) % 12) + 1}${m % 60 ? ':' + String(m % 60).padStart(2, '0') : ''} ${m < 720 ? 'am' : 'pm'}`;
+  function due(at, hours) { const [H, M] = at.split(':').map(Number); let t = H * 60 + M, day = 0, left = hours * 60; if (t >= 1020) { day = 1; t = 540; } if (t < 540) t = 540; if (t + left > 1020) { left -= 1020 - t; day++; t = 540; } return [`${day ? 'tomorrow' : 'today'} by ${clock(t + left)}`, clock(H * 60 + M)]; }
+  const nameless = () => ui.state === 'no-name';
+  function draw() {
+    const on = $('#on').checked, at = $('#at').value, [when, time] = due(at, +$('#within').value), who = $('#who').value, t = $('#text').value;
+    const v = { 'first name': nameless() ? 'there' : 'Nadia', 'what they want': 'sit-stand desks', who: t.trimStart().startsWith('{who}') ? who[0].toUpperCase() + who.slice(1) : who, when };
+    const out = h(t).replace(/\{([^{}]*)\}/g, (m, k) => k in v ? `<mark>${h(v[k])}</mark>` : m).replace(/([.!?]\s+(?:<mark>)?)one of us/g, '$1One of us');
+    const bad = [...t.matchAll(/\{([^{}]*)\}/g)].map((m) => m[1]).find((k) => !(k in v)), lost = !/\{when\}/.test(t), el = $('#text-h');
+    el.className = bad !== undefined || !t.trim() ? 'ui-error' : 'ui-help'; el.textContent = !t.trim() ? 'Write a message, or switch the reply off' : bad !== undefined ? `{${bad}} is not one of the four fields, so people would see it like this` : lost ? 'Tip: people call somebody else when nobody says when. Add “By when”.' : 'Without a first name it says “Hi there”.'; $('#text').setAttribute('aria-invalid', String(el.className === 'ui-error'));
+    $('#page').classList.toggle('is-off', !on); $('#on-t').textContent = on ? 'On' : 'Off';
+    $('#task').textContent = on ? `${who === 'one of us' ? 'The whole team' : who.split(' ')[0]} gets a task with that time, and a reminder 15 minutes before it.` : '';
+    $('#chat').innerHTML = `<div class="ui-bubble">Do you have 24 sit-stand desks for our new clinic in Geelong?</div><span class="ui-chat__meta">${nameless() ? 'Somebody on the website' : 'Nadia Ferreira'}, ${time}</span>${out.trim() ? `<div class="ui-bubble ui-bubble--me">${out}</div><span class="ui-chat__meta ui-chat__meta--me">Sent by itself, ${time}</span>` : ''}${on ? '' : '<p class="auto">Nothing goes out. Nadia waits until somebody writes to her.</p>'}`;
+  }
+  const set = $('#set');
+  set.addEventListener('input', draw); set.addEventListener('change', draw); $('#at').addEventListener('change', draw);
+  set.addEventListener('reset', () => setTimeout(() => { apply(last); }));
+  const read = () => ({ on: $('#on').checked, text: $('#text').value, who: $('#who').value, within: $('#within').value });
+  function apply(s) { $('#on').checked = s.on; $('#text').value = s.text; $('#who').value = s.who; $('#within').value = s.within; draw(); }
+  set.addEventListener('submit', (e) => { e.preventDefault(); last = read(); toast(last.on ? 'Saved. The next person who asks gets this reply.' : 'Saved. No automatic reply goes out.', { kind: 'good' }); });
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-ins]'); if (!b) return; const t = $('#text'), a = t.selectionStart, z = t.selectionEnd; t.focus(); ui.write(t, t.value.slice(0, a) + b.dataset.ins + t.value.slice(z)); t.setSelectionRange(a + b.dataset.ins.length, a + b.dataset.ins.length); t.dispatchEvent(new Event('input', { bubbles: true })); });
+  document.addEventListener('ui:state', () => { last = { on: ui.state !== 'off', text: TEXT, who: 'Malik Osei', within: '1' }; $('#at').value = ui.state === 'at-night' ? '21:10' : '14:41'; apply(last); });
+}
+</script>
+</body>
+</html>

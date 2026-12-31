@@ -114,18 +114,18 @@ Generated from `map/feedback.json` and the files. Mapped: we know it exists. Bui
 | Beta banner `beta-banner` | component | 35 | mapped |  | 0 of 2 | Says the service is being tested and asks for feedback |
 | Blocked permission help `blocked-permission` | component | 35 | reviewed | `device-permission-prompts` | 2 of 2 | Shows how to turn a refused permission back on |
 | Troubleshooter `troubleshooter` | flow | 35 | reviewed | `help-centres` | 2 of 4 | Questions that lead to the cause of a problem and its cure |
-| Welcome back message `welcome-back` | component | 35 | mapped |  | 1 of 3 | Eases people in after time away |
+| Welcome back message `welcome-back` | component | 35 | reviewed | `notification-centres` | 1 of 3 | Eases people in after time away |
 | Request a call back `callback-request` | flow | 34 | built | `enquiry-forms` | 1 of 4 | Leave a number and a time to be phoned |
 | Grouped notifications `grouped-notifications` | component | 34 | reviewed | `notification-centres` `notification-centres-on-phone` | 1 of 2 | Several messages about one thing fold into one |
 | Vibration feedback `haptic-feedback` | element | 34 | mapped |  | 0 of 3 | A short buzz confirms, warns or marks a step |
-| End of a feature notice `sunset-notice` | component | 34 | reviewed | `changelog-pages` | 1 of 3 | This goes away on a date; here is what to do |
+| End of a feature notice `sunset-notice` | component | 34 | reviewed | `changelog-pages` | 1 of 4 | This goes away on a date; here is what to do |
 | Changed terms notice `terms-changed` | component | 34 | built | `terms-consent` | 3 of 3 | Tells of new rules or prices, may ask to agree; only the full policy page exists |
 | Emergency banner `emergency-banner` | component | 33 | reviewed | `banners` | 1 of 3 | Site-wide notice of danger, closure or a serious event |
-| Live indicator `live-badge` | element | 33 | mapped |  | 0 of 3 | Marks something as happening now |
+| Live indicator `live-badge` | element | 33 | built | `live-stream-pages` | 1 of 4 | Marks something as happening now |
 | Incomplete results notice `partial-data` | component | 33 | mapped |  | 0 of 3 | Some of the data is missing or still coming |
 | Press and hover feedback `press-feedback` | element | 33 | mapped |  | 0 of 4 | Things react when pointed at, pressed or focused |
 | Reconnecting notice `reconnecting` | component | 33 | built | `sync-presence` | 1 of 3 | The live link broke and is being restored |
-| Answers while you write to support `suggested-answers` | component | 33 | mapped |  | 0 of 3 | Offers matching articles before the message is sent |
+| Answers while you write to support `suggested-answers` | component | 33 | built | `contact-pages` | 1 of 4 | Offers matching articles before the message is sent |
 | Achievement badge `achievement` | component | 32 | mapped |  | 0 of 10 | A thing earned, with date and level |
 | Not eligible page `not-eligible-page` | page | 32 | mapped |  | 0 of 2 | Stops people kindly and says what else they can do |
 | Continue an interrupted job `resume-job` | component | 32 | mapped |  | 0 of 3 | Picks up an upload, import or run where it stopped |
@@ -146,6 +146,7 @@ Generated from `map/feedback.json` and the files. Mapped: we know it exists. Bui
 | Tip of the day `tips` | component | 28 | mapped |  | 0 of 4 | A small lesson shown now and then |
 | Your idea was built `feedback-follow-up` | component | 27 | mapped |  | 0 of 3 | Tells people what became of their feedback |
 | Leaving this site notice `leaving-site` | component | 27 | mapped |  | 0 of 5 | Says that a link goes to another site |
+| Follow-up of a low score `low-score-follow-up` | flow | 27 | mapped |  | 0 of 3 | A bad rating goes to a person who answers, puts it right and notes the outcome |
 | Give support access `support-access` | component | 27 | mapped |  | 0 of 3 | Lets a support person look at your account for a time |
 | Something is blocked in your browser `blocked-by-browser` | component | 26 | mapped |  | 0 of 3 | Pop-up, script or storage is off, and how to allow it |
 | Device idle status `device-idle-status` | element | 26 | mapped |  | 0 of 0 | Shows that someone is away |

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Community rules to agree to before joining</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, h4, p, figure { margin: 0; text-wrap: pretty; } [hidden] { display: none !important; }
+  main { max-width: 1064px; margin: 0 auto; padding: 32px; } h1 { font-size: var(--fs-32); line-height: 40px; font-weight: 600; letter-spacing: -.015em; }
+  h2 { font-size: var(--fs-20); line-height: 28px; font-weight: 600; } h3 { font-size: var(--fs-16); line-height: 24px; font-weight: 600; } .lead { margin-top: 8px; color: var(--text-muted); font-size: var(--fs-16); line-height: 24px; }
+  .pic { display: block; width: 100%; height: 100%; }
+  @media (max-width: 860px) { main { padding: 20px 16px 40px; } h1 { font-size: 26px; line-height: 32px; } }
+  main { max-width: 760px; } .grp { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 16px; align-items: center; } .grp h1 { font-size: var(--fs-24); line-height: 32px; } .grp p { color: var(--text-muted); font-size: var(--fs-14); line-height: 20px; }
+  @media (max-width: 560px) { .grp { grid-template-columns: auto minmax(0, 1fr); gap: 12px; } .grp h1 { font-size: 22px; line-height: 28px; } }
+  .rules { margin-top: 28px; } .rules > h2 { font-size: var(--fs-24); line-height: 32px; }
+  .rules ol { margin: 16px 0 0; padding: 0; list-style: none; counter-reset: r; } .rules li { counter-increment: r; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 0 12px; padding: 14px 0; border-top: 1px solid var(--line); } .rules li::before { content: counter(r); font-size: var(--fs-16); line-height: 24px; font-weight: 600; color: var(--text-muted); font-variant-numeric: tabular-nums; } .rules li p { color: var(--text-muted); font-size: var(--fs-14); line-height: 20px; } .rules li > div { min-width: 0; } .rules li.is-new::before { color: var(--accent); }
+  .rules details { margin-top: 4px; font-size: var(--fs-14); line-height: 20px; } .rules summary { width: fit-content; padding: 4px 0; color: var(--accent); cursor: pointer; } .rules summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .rules dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; margin: 4px 0 6px; } .rules dd { margin: 0; } .rules dt { color: var(--text-muted); }
+  .yes { position: sticky; bottom: 0; display: grid; gap: 12px; margin-top: 8px; padding: 16px 0; border-top: 1px solid var(--line); background: var(--surface); } .yes label { display: flex; align-items: center; gap: 12px; min-height: 32px; font-size: var(--fs-16); line-height: 24px; cursor: pointer; } .yes .ui-row { flex-wrap: wrap; }
+  .in { display: grid; justify-items: start; gap: 16px; margin-top: 32px; } .in h2 { font-size: var(--fs-24); line-height: 32px; } .in ul { margin: 0; padding-left: 20px; }
+  @media (max-width: 560px) { .yes .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main>
+  <header class="grp"><span class="ui-avatar ui-avatar--xl ui-avatar--square ui-avatar--4">PO</span><div><h1>Pellrowe Owners</h1><p id="meta">8,214 members help each other with their coffee machines</p></div></header>
+  <div id="out"></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const R = [
+  ['Be kind', 'Everybody was new once.', 'Try this grind first, it fixed mine.', 'Did you even read the manual?'],
+  ['Show what you tried', 'A photo and the model save three questions.', 'Duo 20, descaled on Sunday, still drips. Photo below.', 'It is broken, help.'],
+  ['Selling goes in Buy and sell', 'Used machines and parts, by members, not shops.', 'In Buy and sell: grinder, two years old, $180.', 'Visit my shop for ten percent off.'],
+  ['No opened machines', 'Repairs behind the back panel can kill. Send people to us.', 'That sounds like the pump. Call Pellrowe.', 'Take the back off and bridge the fuse.'],
+  ['Keep phone numbers and addresses private', 'Yours too. Use messages to agree on a time.', 'I sent you a message.', 'Call me on my mobile, I live at number 12.'],
+];
+let view = 'rules', updated = false, busy = false;
+const rule = (r, i, isNew) => `<li class="${isNew ? 'is-new' : ''}"><div><h3>${r[0]}${isNew ? ' <span class="ui-badge ui-badge--accent">New</span>' : ''}</h3><p>${r[1]}</p><details ${isNew ? 'open' : ''}><summary>Examples</summary><dl><dt>Fine</dt><dd>${r[2]}</dd><dt>Not fine</dt><dd>${r[3]}</dd></dl></details></div></li>`;
+function draw(focus) {
+  $('meta').textContent = view === 'joined' ? 'You are a member' : '8,214 members help each other with their coffee machines';
+  if (view === 'joined') $('out').innerHTML = `<section class="in"><h2 tabindex="-1" id="h">${updated ? 'Thank you, carry on' : 'Welcome to Pellrowe Owners'}</h2><p>You find the rules under About at any time.</p><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" type="button" data-do="write">Write the first post</button><button class="ui-btn" type="button" data-do="look">Look around</button><button class="ui-btn ui-btn--ghost" type="button" data-do="leave">Leave the group</button></div></section>`;
+  else if (view === 'look') $('out').innerHTML = `<section class="in"><h2 tabindex="-1" id="h">You can read, but not write</h2><p>To write, answer or send messages, agree to the five rules. It takes a minute.</p><button class="ui-btn ui-btn--primary" type="button" data-do="back">See the rules</button></section>`;
+  else { const l = updated ? [R[4]] : R; $('out').innerHTML = `<form class="rules" id="f" novalidate><h2 tabindex="-1" id="h">${updated ? 'One new rule since you joined' : 'Five rules before you join'}</h2>${updated ? '<p class="lead">It starts on Monday 4 January 2027. The other four have not changed.</p>' : ''}<ol ${updated ? 'style="counter-reset:r 4"' : ''}>${l.map((r, i) => rule(r, i, updated)).join('')}</ol><div class="yes" data-ui-foot><label><input class="ui-check ui-check--lg" type="checkbox" id="ok" aria-describedby="e">I have read ${updated ? 'the new rule' : 'the rules'} and will keep to ${updated ? 'it' : 'them'}</label><p class="ui-error" id="e" hidden><i data-ui-icon="alert sm"></i><span>Tick the box to ${updated ? 'carry on' : 'join'}</span></p><div class="ui-row"><button class="ui-btn ui-btn--primary ui-btn--lg" type="submit" id="go">${updated ? 'Carry on' : 'Join the group'}</button><button class="ui-btn ui-btn--ghost ui-btn--lg" type="button" data-do="no">${updated ? 'Not now' : 'Only read'}</button></div></div></form>`; }
+  if (focus) { $('h').focus({ preventScroll: true }); scrollTo(0, 0); ui.settle($('out')); }
+}
+$('out').addEventListener('change', (e) => { if (e.target.id === 'ok') { $('e').hidden = true; $('ok').removeAttribute('aria-invalid'); } });
+$('out').addEventListener('submit', (e) => { e.preventDefault(); if (!$('ok').checked) { $('e').hidden = false; $('ok').setAttribute('aria-invalid', 'true'); $('ok').focus(); return; } $('go').setAttribute('aria-busy', 'true'); setTimeout(() => { view = 'joined'; draw(true); }, 600); });
+$('out').addEventListener('click', (e) => { const d = e.target.closest('[data-do]')?.dataset.do; if (d === 'no') { view = 'look'; draw(true); } if (d === 'back') { view = 'rules'; draw(true); } if (d === 'leave') { view = 'rules'; updated = false; draw(true); ui.toast('You left Pellrowe Owners', { action: 'Undo', onAction() { view = 'joined'; draw(true); } }); } if (d === 'write' || d === 'look') ui.toast(d === 'write' ? 'Opens a new post' : 'Opens the latest posts'); });
+document.addEventListener('ui:state', () => { const s = ui.state; updated = s === 'new-rule'; view = { joined: 'joined', 'read-only': 'look' }[s] || 'rules'; draw(); });
+</script>
+</body>
+</html>

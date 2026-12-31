@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emergency contact</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.stage { max-width: 960px; margin: 0 auto; padding: 48px 32px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 44px 56px; align-items: start; } .grid > * { min-width: 0; } .grid[hidden] { display: none; }
+.cap { margin: 0 0 14px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); }
+.form { display: grid; gap: 20px; align-content: start; min-width: 0; } .form[hidden] { display: none; } .one { max-width: 460px; margin: 0 auto; }
+.form > .ui-btn { justify-self: start; }
+.say { margin: 6px 0 0; display: flex; gap: 6px; font-size: var(--fs-13); line-height: 20px; } .say[hidden] { display: none; } .say .ui-icon { flex: none; margin-top: 2px; } .say span { min-width: 0; overflow-wrap: anywhere; } .is-good .ui-icon { color: var(--good); } .is-warn .ui-icon { color: var(--warn); }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+@media (max-width: 640px) { .stage { padding: 24px 16px 48px; } .grid { gap: 36px; } .form > .ui-btn { --_h: var(--h-xl); justify-self: stretch; } }
+.one { max-width: 560px; } .one h2 { margin: 0 0 4px; font-size: var(--fs-20); line-height: var(--lh-20); } .one > .lead { margin: 0 0 20px; }
+.who { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .who:empty { display: none; } .who li { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); align-items: center; }
+.who .no { font-size: var(--fs-16); color: var(--text-muted); text-align: center; } .who b { font-weight: var(--fw-strong); } .who .ui-two { white-space: normal; } .who a { white-space: nowrap; }
+.add { padding: 20px 0 0; } .add[hidden], .low[hidden], .none[hidden] { display: none; } .add h3 { margin: 0 0 14px; font-size: var(--fs-16); }
+.low { margin-top: 16px; display: grid; gap: 14px; justify-items: start; }
+.add .acts { margin-top: 20px; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="stage"><section class="one" aria-labelledby="h">
+  <h2 id="h">Emergency contact</h2><p class="lead ui-muted">Who do we ring if something happens to you at work?</p>
+  <ol class="who" id="who"></ol>
+  <form class="add" id="add" novalidate hidden aria-labelledby="add-h"><h3 id="add-h"></h3><div class="ui-fields">
+    <div class="ui-field"><label class="ui-label" for="n">Their name</label><input class="ui-input" id="n" autocomplete="off" maxlength="120" aria-describedby="n-e"><p class="ui-error" id="n-e" hidden></p></div>
+    <div class="ui-field is-half"><label class="ui-label" for="p">Phone</label><input class="ui-input" id="p" type="tel" autocomplete="off" maxlength="24" aria-describedby="p-e"><p class="ui-error" id="p-e" hidden></p></div>
+    <div class="ui-field is-half"><label class="ui-label" for="r">Who are they to you?</label><span class="ui-select"><select id="r" aria-describedby="r-e"><option value="">Choose</option><option>Partner</option><option>Parent</option><option>Child</option><option>Brother or sister</option><option>Friend</option><option>Neighbour</option><option>Someone else</option></select></span><p class="ui-error" id="r-e" hidden></p></div></div>
+    <div class="acts"><button class="ui-btn ui-btn--primary" id="save">Save contact</button><button type="button" class="ui-btn" id="cancel">Cancel</button></div></form>
+  <div class="low" id="low"><button type="button" class="ui-btn" id="more"><i data-ui-icon="plus"></i>Add another person</button></div>
+  <div class="none" id="noneBox" hidden><label class="ui-choice" style="margin-top:20px"><input class="ui-check" type="checkbox" id="none"><span class="ui-choice__text"><span>I have nobody to name</span><span class="ui-small ui-muted">That is fine. You can add someone later.</span></span></label></div>
+</section></main>
+<!-- handfeel:component:end -->
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+/* Pressing a button leaves the field too. The press lands first, then the message is shown, so nothing moves under the pointer. */
+let down = false; addEventListener('pointerdown', () => { down = true; }, true);
+for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => { down = false; }, true);
+const landed = (then) => (down ? addEventListener('pointerup', () => setTimeout(then, 30), { once: true }) : then());
+const line = (el, kind, text) => { el.hidden = !text; el.className = 'say' + (kind ? ' is-' + kind : ''); el.innerHTML = text ? ui.icon({ good: 'check-circle', warn: 'alert', none: 'info' }[kind], 'sm') + '<span>' + text + '</span>' : ''; };
+const wrong = (el, text) => { const e = document.getElementById(el.id + '-e'); e.hidden = !text; e.innerHTML = text ? ui.icon('alert', 'sm') + '<span>' + text + '</span>' : ''; text ? el.setAttribute('aria-invalid', 'true') : el.removeAttribute('aria-invalid'); return text; };
+const ANN = { n: 'Arun Raghunathan', p: '0412 555 077', r: 'Partner' }, MAY = { n: 'Maya Okonkwo-Fitzgerald', p: '03 9555 0163', r: 'Friend' };
+const who = $('#who'), form = $('#add'), f = { n: $('#n'), p: $('#p'), r: $('#r') }; let list = [], at = -1; // at: which one is being changed, -1 for a new one
+const rule = { n: (v) => (v ? '' : 'Enter their name.'), p: (v) => { const d = v.replace(/\D/g, ''); return !d ? 'Enter their phone number.' : d.length < 8 ? 'This number is too short.' : list.some((x, i) => i !== at && x.p.replace(/\D/g, '') === d) ? 'You already gave this number.' : ''; }, r: (v) => (v ? '' : 'Choose one.') };
+const look = (k) => wrong(f[k], rule[k](f[k].value.trim()));
+function paint() {
+  const open = !form.hidden; $('.lead').hidden = false;
+  who.innerHTML = list.map((x, i) => '<li' + (open && at === i ? ' hidden' : '') + '><span class="no ui-num">' + (i + 1) + '</span><span class="ui-two ui-two--wrap"><span><b>' + ui.escape(x.n) + '</b></span><small>' + ui.escape(x.r) + ' · ' + ui.escape(x.p) + (list.length > 1 ? (i ? ' · if the first does not answer' : ' · we ring first') : '') + '</small></span><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-menu="' + i + '" aria-label="Change ' + ui.escape(x.n) + '">' + ui.icon('more') + '</button></li>').join('');
+  $('#low').hidden = open || !list.length || list.length > 2; $('#more').lastChild.textContent = 'Add another person'; $('#noneBox').hidden = list.length > 0; $('#cancel').hidden = !list.length;
+  $('#add-h').textContent = at >= 0 ? 'Change contact' : list.length ? 'Another person' : ''; $('#add-h').hidden = !$('#add-h').textContent;
+}
+function start(i) { at = i; const x = list[i] || { n: '', p: '', r: '' }; for (const k in f) { f[k].value = x[k]; wrong(f[k], ''); } form.hidden = false; paint(); }
+function stop() { form.hidden = !!list.length; at = -1; paint(); }
+const menu = document.createElement('div'); menu.className = 'ui-menu'; menu.id = 'm'; menu.popover = 'auto'; document.body.append(menu); let row = 0;
+who.addEventListener('click', (e) => { const b = e.target.closest('[data-menu]'); if (!b) return; row = +b.dataset.menu; menu.innerHTML = '<button class="ui-menu__item" data-do="edit"><span>Change</span></button>' + (row ? '<button class="ui-menu__item" data-do="first"><span>Ring this person first</span></button>' : '') + '<button class="ui-menu__item" data-do="off"><span>Remove</span></button>'; ui.show(menu, b, { align: 'end' }); $('button', menu).focus({ focusVisible: false }); });
+menu.addEventListener('click', (e) => { const d = e.target.closest('[data-do]'); if (!d) return; ui.hide(menu); const x = list[row];
+  if (d.dataset.do === 'edit') { start(row); f.n.focus({ focusVisible: false }); }
+  if (d.dataset.do === 'first') { list.splice(row, 1); list.unshift(x); paint(); $('[data-menu="0"]').focus({ focusVisible: false }); ui.say('We ring ' + x.n + ' first'); }
+  if (d.dataset.do === 'off') { list.splice(row, 1); if (!list.length) start(-1); else paint(); (list.length ? $('#more') : f.n).focus({ focusVisible: false }); ui.toast('Removed ' + x.n, { action: 'Undo', onAction() { list.splice(row, 0, x); stop(); } }); } });
+for (const k in f) { f[k].addEventListener('blur', () => landed(() => { if (document.activeElement !== f[k] && f[k].value.trim()) look(k); })); f[k].addEventListener(k === 'r' ? 'change' : 'input', () => { if (f[k].hasAttribute('aria-invalid')) look(k); if ($('#none').checked) { $('#none').checked = false; } }); }
+form.addEventListener('submit', (e) => { e.preventDefault(); const bad = Object.keys(f).filter((k) => look(k)); if (bad.length) return f[bad[0]].focus(); const x = { n: f.n.value.trim(), p: f.p.value.trim(), r: f.r.value }; at >= 0 ? (list[at] = x) : list.push(x); $('#none').checked = false; stop(); const next = list.length > 2 ? $('[data-menu]') : $('#more'); next.focus({ focusVisible: false }); ui.settle($('#low')); ui.say('Saved ' + x.n); });
+$('#cancel').addEventListener('click', () => { stop(); $('#more').focus(); }); $('#more').addEventListener('click', () => { start(-1); f.n.focus({ focusVisible: false }); });
+$('#none').addEventListener('change', (e) => { form.hidden = e.target.checked; if (e.target.checked) ui.say('Saved: nobody to name'); });
+document.addEventListener('ui:state', () => { const s = ui.state; $('#none').checked = false; list = s === 'two-people' ? [ANN, MAY] : s === 'adding' ? [ANN] : []; if (s === 'nobody') { start(-1); $('#none').checked = true; form.hidden = true; return; } if (s === 'default' || s === 'errors' || s === 'adding') { start(-1); if (s === 'errors') { f.n.value = 'Arun Raghunathan'; f.p.value = '0412'; ['n', 'p', 'r'].forEach(look); } } else stop(); });
+</script>
+</body>
+</html>

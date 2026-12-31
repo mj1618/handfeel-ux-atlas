@@ -77,3 +77,4 @@ The next invoices come first, then the parts, which wrap. Move with the arrow bu
 ## Also consider
 
 - [Document numbering table](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-defaults/numbering-table.md): One row per kind of document: prefix, next number, yearly restart, and the result.
+- Alternative to [Widget configurator](https://mj1618.github.io/handfeel-ux-atlas/index/types/workspace-defaults/widget-configurator.md) in Defaults, layouts and shortcuts: Settings on the left, the working widget on the right, then one code to paste.

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Questions the admins read before letting someone in</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, h4, p, figure { margin: 0; text-wrap: pretty; } [hidden] { display: none !important; }
+  main { max-width: 1064px; margin: 0 auto; padding: 32px; } h1 { font-size: var(--fs-32); line-height: 40px; font-weight: 600; letter-spacing: -.015em; }
+  h2 { font-size: var(--fs-20); line-height: 28px; font-weight: 600; } h3 { font-size: var(--fs-16); line-height: 24px; font-weight: 600; } .lead { margin-top: 8px; color: var(--text-muted); font-size: var(--fs-16); line-height: 24px; }
+  .pic { display: block; width: 100%; height: 100%; }
+  @media (max-width: 860px) { main { padding: 20px 16px 40px; } h1 { font-size: 26px; line-height: 32px; } }
+  main { max-width: 760px; } .grp { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 16px; align-items: center; } .grp h1 { font-size: var(--fs-24); line-height: 32px; } .grp p { color: var(--text-muted); font-size: var(--fs-14); line-height: 20px; }
+  @media (max-width: 560px) { .grp { grid-template-columns: auto minmax(0, 1fr); gap: 12px; } .grp h1 { font-size: 22px; line-height: 28px; } }
+  main { max-width: 860px; } .side { margin-bottom: 24px; } .ask { margin-top: 28px; max-width: 600px; } .ask h2 { font-size: var(--fs-24); line-height: 32px; } .ask > * + * { margin-top: 24px; } .ask .lead { margin-top: 4px; }
+  fieldset { margin: 0; padding: 0; border: 0; } legend, .ask .ui-label { padding: 0; font-size: var(--fs-16); line-height: 24px; font-weight: 600; } .opts { display: grid; gap: 4px; margin-top: 8px; } .opts label, .tick { display: flex; align-items: center; gap: 12px; min-height: 36px; cursor: pointer; }
+  .wait dl { margin: 0; } .wait dt { margin-top: 12px; color: var(--text-muted); font-size: var(--fs-13); } .wait dd { margin: 2px 0 0; overflow-wrap: anywhere; } .wait .ui-row { flex-wrap: wrap; }
+  .q { margin-top: 24px; } .q > .ui-spread { margin-bottom: 8px; } .req { padding: 20px 0; border-top: 1px solid var(--line); } .req__top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; } .req__top .ui-two { flex: 1 1 180px; min-width: 0; } .req dl { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 6px 20px; margin: 14px 0 0 48px; font-size: var(--fs-14); line-height: 20px; } .req dt { color: var(--text-muted); } .req dd { margin: 0; overflow-wrap: anywhere; } .req .flag { color: var(--bad); font-weight: 600; }
+  @media (max-width: 640px) { .side { width: 100%; } .side button { flex: 1; } .req dl { grid-template-columns: minmax(0, 1fr); gap: 0; margin-left: 0; } .req dd { margin-bottom: 10px; } .req__top .ui-row { width: 100%; } .req__top .ui-row .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main>
+  <span class="ui-segment side" role="group" aria-label="Seen by" id="who"><button type="button" aria-pressed="true" data-value="new">Person who joins</button><button type="button" aria-pressed="false" data-value="admin">Admin</button></span>
+  <header class="grp"><span class="ui-avatar ui-avatar--xl ui-avatar--square ui-avatar--4">PO</span><div><h1>Pellrowe Owners</h1><p>Private group, 8,214 members</p></div></header>
+  <div id="out"></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const Q = ['Which machine do you have?', 'What do you hope to find here?', 'Do you sell coffee machines or parts?'];
+const mine = () => ({ id: 0, who: 'Priya Raghunathan', ini: 'PR', c: 5, at: 'Just now', a: ['', '', ''] });
+let who = 'new', me = mine(), at = 'form', queue = [], decided = null;
+const LIST = [
+  { id: 1, who: 'Malik Osei', ini: 'MO', c: 2, at: 'Asked 20 min ago', a: ['Mini 10', 'Mine drips after descaling. I would like to see how others clean the ring.', 'No'] },
+  { id: 2, who: 'Best Deals Coffee Parts and Accessories', ini: 'BD', c: 1, at: 'Asked 2 h ago', a: ['Other', 'promo', 'Yes'], bad: 2 },
+  { id: 3, who: 'Ailsa McKinnon', ini: 'AM', c: 3, at: 'Asked yesterday', a: ['Duo 20', 'We run a small café and keep three machines going. Happy to help too.', 'No'] },
+];
+function form() {
+  return `<form class="ask" id="f" novalidate><div><h2 tabindex="-1" id="h">Three questions before you join</h2><p class="lead">Only the four admins see your answers. They usually reply within a day.</p></div>
+    <fieldset><legend>${Q[0]}</legend><div class="opts">${['Duo 20', 'Mini 10', 'Grinder 5', 'None yet'].map((x) => `<label><input class="ui-radio" type="radio" name="kit" value="${x}" ${me.a[0] === x ? 'checked' : ''}>${x}</label>`).join('')}</div><p class="ui-error" id="kit-e" hidden><i data-ui-icon="alert sm"></i><span>Choose your machine</span></p></fieldset>
+    <div class="ui-field"><label class="ui-label" for="why">${Q[1]}</label><textarea class="ui-textarea" id="why" maxlength="300" aria-describedby="why-e">${ui.escape(me.a[1])}</textarea><p class="ui-error" id="why-e" hidden><i data-ui-icon="alert sm"></i><span>Write a few words, so the admins know you are a person</span></p></div>
+    <fieldset><legend>${Q[2]}</legend><div class="opts">${['No', 'Yes'].map((x) => `<label><input class="ui-radio" type="radio" name="sell" value="${x}" ${me.a[2] === x ? 'checked' : ''}>${x}</label>`).join('')}</div><p class="ui-error" id="sell-e" hidden><i data-ui-icon="alert sm"></i><span>Choose yes or no</span></p></fieldset>
+    <div><button class="ui-btn ui-btn--primary ui-btn--lg" type="submit" id="go">Ask to join</button></div></form>`;
+}
+const answers = (r) => `<dl>${Q.map((q, i) => `<dt>${q}</dt><dd class="${r.bad === i ? 'flag' : ''}">${ui.escape(r.a[i])}</dd>`).join('')}</dl>`;
+const waiting = () => at === 'in' ? '<section class="ask wait"><h2 tabindex="-1" id="h">You are in</h2><p>An admin let you in. Say hello, or look around first.</p><button class="ui-btn ui-btn--primary" type="button" data-do="hello">Write a post</button></section>'
+  : at === 'no' ? '<section class="ask wait"><h2 tabindex="-1" id="h">Not this time</h2><p>The admins wrote: “This group is for owners. Shops are welcome on our partner page.”</p><button class="ui-btn" type="button" data-do="edit">Change my answers and ask again</button></section>'
+  : `<section class="ask wait"><h2 tabindex="-1" id="h">Waiting for an admin</h2><p>Sent today. We email you, usually within a day.</p>${answers(me)}<div class="ui-row"><button class="ui-btn" type="button" data-do="edit">Change answers</button><button class="ui-btn ui-btn--ghost" type="button" data-do="withdraw">Take it back</button></div></section>`;
+function admin() {
+  return `<section class="q"><div class="ui-spread"><h2 tabindex="-1" id="h">${queue.length ? `${queue.length} ${queue.length === 1 ? 'person asks' : 'people ask'} to join` : 'Nobody is waiting'}</h2></div>${queue.length ? queue.map((r) => `<article class="req" data-id="${r.id}" aria-label="${r.who}"><div class="req__top"><span class="ui-avatar ui-avatar--${r.c}">${r.ini}</span><span class="ui-two ui-two--wrap"><b>${r.who}</b><small>${r.at}</small></span><div class="ui-row"><button class="ui-btn" type="button" data-do="in" aria-label="Let ${r.who} in">Let in</button><button class="ui-btn ui-btn--ghost" type="button" data-do="no" aria-label="Decline ${r.who}">Decline</button></div></div>${answers(r)}</article>`).join('') : '<p class="ui-muted">New requests show up here with their answers.</p>'}</section>`;
+}
+function draw(focus) { $('out').innerHTML = who === 'admin' ? admin() : at === 'form' ? form() : waiting(); if (focus) { $('h').focus({ preventScroll: true }); ui.settle($('out')); } }
+$('who').addEventListener('ui:change', (e) => { who = e.detail.value; draw(); });
+$('out').addEventListener('change', (e) => { if (e.target.name === 'kit') me.a[0] = e.target.value; if ($(`${e.target.name}-e`)) $(`${e.target.name}-e`).hidden = true; if (e.target.name === 'sell') me.a[2] = e.target.value; });
+$('out').addEventListener('input', (e) => { if (e.target.id === 'why') { me.a[1] = e.target.value; $('why-e').hidden = true; $('why').removeAttribute('aria-invalid'); } });
+$('out').addEventListener('submit', (e) => { e.preventDefault(); me.a[1] = me.a[1].trim(); const miss = [['kit', !me.a[0]], ['why', me.a[1].length < 5], ['sell', !me.a[2]]].filter((x) => x[1]).map((x) => x[0]); if (miss.length) { for (const k of miss) $(`${k}-e`).hidden = false; if (miss.includes('why')) $('why').setAttribute('aria-invalid', 'true'); (miss[0] === 'why' ? $('why') : $('f').elements[miss[0]][0]).focus(); return; } $('go').setAttribute('aria-busy', 'true'); setTimeout(() => { at = 'wait'; me.bad = me.a[2] === 'Yes' ? 2 : undefined; queue = [me, ...queue.filter((r) => r.id)]; draw(true); }, 600); });
+$('out').addEventListener('click', (e) => {
+  const d = e.target.closest('[data-do]')?.dataset.do; if (!d) return;
+  if (d === 'edit' || d === 'withdraw') { queue = queue.filter((r) => r.id); at = 'form'; if (d === 'withdraw') me = mine(); draw(true); if (d === 'withdraw') ui.toast('Your request is taken back'); }
+  if (d === 'hello') ui.toast('Opens a new post');
+  if (d === 'in' || d === 'no') { const id = +e.target.closest('.req').dataset.id, i = queue.findIndex((r) => r.id === id), r = queue[i], was = at; queue.splice(i, 1); if (!id) at = d; draw(true); ui.toast(`${r.who} ${d === 'in' ? 'is in' : 'was declined'}`, { action: 'Undo', onAction() { queue.splice(i, 0, r); if (!id) at = was; draw(true); } }); }
+});
+document.addEventListener('ui:state', () => { const s = ui.state; me = mine(); queue = [...LIST]; who = s === 'admin' || s === 'admin-empty' ? 'admin' : 'new'; at = { waiting: 'wait', declined: 'no', accepted: 'in' }[s] || 'form'; if (at !== 'form') me.a = ['Duo 20',  'My Duo 20 is two years old and I want to learn to look after it.', 'No']; if (at === 'wait') queue.unshift(me); if (s === 'admin-empty') queue = []; $('who').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === who)); draw(); });
+</script>
+</body>
+</html>

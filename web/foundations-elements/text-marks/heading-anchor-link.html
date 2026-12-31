@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Link to a heading</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--bg); }
+  .demo { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-6); }
+  :where(.demo) :where(p, h2, h3, h4, ul, ol, dl, dd, pre) { margin: 0; } :where(.demo) :where(ul, ol) { padding: 0; list-style: none; }
+  .cap.cap { margin: 0 0 var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .forms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6); align-items: start; } .forms > * { min-width: 0; } .wide { grid-column: 1 / -1; }
+  .pane { padding: var(--sp-5); overflow-wrap: anywhere; }
+  @media (max-width: 760px) { .demo { padding: var(--sp-4); } .forms { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .pane { padding: var(--sp-4); } }
+  .win { border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); overflow: clip; } .addr { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 10px 16px; border-bottom: 1px solid var(--line); background: var(--surface-2); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .addr b { color: var(--text); font-weight: var(--fw-strong); }
+  .doc { position: relative; height: 520px; overflow: auto; padding: var(--sp-6) var(--sp-10) 220px; overscroll-behavior: contain; } .doc p { max-width: 62ch; color: var(--text); font-size: 16px; line-height: 26px; }
+
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); margin-bottom: var(--sp-3); } .bar .ui-btn { margin-left: auto; }
+  .part { max-width: 700px; margin: 0 auto var(--sp-5); padding: var(--sp-3) var(--sp-4); border-radius: var(--r-lg); transition: background 1.2s; } .part.is-here { background: color-mix(in oklab, var(--accent) 12%, var(--surface)); transition: none; }
+  .h { display: flex; flex-wrap: wrap; align-items: center; gap: 0 6px; min-height: 40px; } .h h2 { font-size: 22px; line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.012em; } .h h2 button { padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; text-underline-offset: 5px; } .h h2 button:hover { text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--accent); }
+  .h .ui-btn { color: var(--text-muted); } .h .ui-btn:hover { color: var(--accent); } .h .ok { display: inline-flex; align-items: center; gap: 4px; color: var(--good); font-size: var(--fs-13); font-weight: var(--fw-medium); }
+  .doc[data-way="hover"] .h .ui-btn { opacity: 0; } .doc[data-way="hover"] .part:hover .h .ui-btn, .doc[data-way="hover"] .h .ui-btn:focus-visible { opacity: 1; } .doc[data-way="whole"] .h .ui-btn { display: none; } .doc.is-first .part:nth-child(2) .h .ui-btn { opacity: 1; background: var(--wash-1); }
+  @media (hover: none), (max-width: 760px) { .doc[data-way="hover"] .h .ui-btn { opacity: 1; } }
+  @media (max-width: 760px) { .doc { padding: var(--sp-3) var(--sp-1) 200px; height: 540px; } .h h2 { font-size: 19px; line-height: 28px; } .bar .ui-btn { margin-left: 0; width: 100%; } .bar .ui-segment { width: 100%; } .bar .ui-segment button { flex: 1; padding: 0 4px; } .h h2 button { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <h1 class="ui-sr">Link to a heading</h1>
+<div class="bar"><span class="ui-segment" role="group" aria-label="How the link shows"><button aria-pressed="true" data-value="hover">Sign on hover</button><button aria-pressed="false" data-value="always">Always there</button><button aria-pressed="false" data-value="whole">Press the heading</button></span><button class="ui-btn" id="open"><i data-ui-icon="external"></i>Open the link</button></div>
+  <div class="win"><div class="addr"><i data-ui-icon="lock sm"></i><span id="url" class="ui-truncate"></span></div><article class="doc" id="doc" data-way="hover" tabindex="0" aria-label="Help page: Invoices"></article></div>
+</main>
+<script>
+const parts = [['send-an-invoice', 'Send an invoice', 'Open the invoice and choose Send. The customer gets an email with a Pay button and the invoice as a PDF. You can send it again at any time.'], ['late-fees', 'Late fees', 'A late fee is added the day after the invoice was due. Set it once under Invoice settings, as an amount or as a percentage. Change or remove it on a single invoice before you send the reminder.'], ['send-reminders-by-themselves', 'Send reminders by themselves', 'Turn on reminders and late payers get a short email after 3, 10 and 21 days. The third one asks them to call you. Reminders stop as soon as the money arrives.'], ['write-off-an-invoice', 'Write off an invoice that will not be paid', 'Choose More, then Write off. The amount leaves your sales for this month, and the customer keeps a note.']];
+const doc = document.getElementById('doc'), url = document.getElementById('url'); let at = 'late-fees', timer;
+doc.innerHTML = parts.map(([id, h, t]) => `<section class="part" id="${id}" aria-labelledby="h-${id}"><div class="h"><h2 id="h-${id}" tabindex="-1">${h}</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-link="${id}" aria-label="Copy link to ${h}">${ui.icon('link')}</button></div><p>${t}</p></section>`).join('');
+/* Until the pointer comes, one sign shows, as if someone pointed at that part. */
+doc.classList.add('is-first'); ['pointerenter', 'focusin'].forEach((n) => doc.addEventListener(n, () => doc.classList.remove('is-first'), { once: true }));
+const showUrl = (id) => { url.innerHTML = 'help.harrow.example/invoices' + (id ? `<b>#${id}</b>` : ''); };
+const way = (v) => { doc.dataset.way = v; parts.forEach(([id, h]) => { document.getElementById('h-' + id).innerHTML = v === 'whole' ? `<button data-link="${id}" title="Copy link to this part">${h}</button>` : h; }); };
+const copied = async (id, quiet) => {
+  at = id; showUrl(id); doc.querySelectorAll('.ok').forEach((x) => x.remove());
+  document.querySelector(`#${id} .h`).insertAdjacentHTML('beforeend', `<span class="ok">${ui.icon('check', 'sm')}Link copied</span>`);
+  if (quiet) return; ui.say('Link copied'); clearTimeout(timer); timer = setTimeout(() => doc.querySelectorAll('.ok').forEach((x) => x.remove()), 2500);
+  try { await navigator.clipboard.writeText('https://help.harrow.example/invoices#' + id); } catch { /* opened from disk */ }
+};
+const land = (id, stay) => { const p = document.getElementById(id); showUrl(id); doc.querySelectorAll('.ok').forEach((x) => x.remove()); doc.scrollTop = p.offsetTop - 16; p.classList.add('is-here'); document.getElementById('h-' + id).focus({ preventScroll: true }); if (!stay) setTimeout(() => p.classList.remove('is-here'), 2500); };
+doc.addEventListener('click', (e) => { const b = e.target.closest('[data-link]'); if (b) copied(b.dataset.link); });
+document.getElementById('open').addEventListener('click', () => { doc.scrollTop = 0; land(at); });
+document.querySelector('.ui-segment').addEventListener('ui:change', (e) => way(e.detail.value));
+document.addEventListener('ui:state', () => { showUrl(''); if (ui.state === 'copied') copied('late-fees', true); if (ui.state === 'landed') requestAnimationFrame(() => land('late-fees', true)); });
+showUrl('');
+</script>
+</body>
+</html>

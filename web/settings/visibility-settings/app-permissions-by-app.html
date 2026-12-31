@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App permissions by app</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--bg); }
+  .demo { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-6); } .demo :is(h1, h2, h3, p, ul, dl, dd) { margin: 0; } .demo ul { padding: 0; list-style: none; }
+  h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; } .lead { margin-top: 4px !important; color: var(--text-muted); line-height: 22px; text-wrap: pretty; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-10); align-items: start; } .two > * { min-width: 0; }
+  .cap { min-height: 32px; display: flex; align-items: center; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .demo .ui-choices--list { background: var(--surface); overflow: clip; } .mt { margin-top: var(--sp-5) !important; } .pane { padding: var(--sp-5); overflow-wrap: anywhere; }
+  @media (max-width: 760px) { .demo { padding: var(--sp-4) var(--sp-4) var(--sp-12); } h1 { font-size: 22px; line-height: 28px; } .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .pane { padding: var(--sp-4); } }
+
+  .ap { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: var(--sp-6); align-items: start; margin-top: var(--sp-5); } .ap > * { min-width: 0; } .list button.ui-list__row { font: inherit; } .ui-avatar { font-weight: var(--fw-strong); }
+  .det { padding: var(--sp-6); } .det .hd { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-4); margin-bottom: var(--sp-4); } .det .hd .ui-two { flex: 1 1 160px; } .det h2 { font-size: var(--fs-20); line-height: 28px; } .det h2:focus { outline: 0; }
+  .p { display: grid; grid-template-columns: 20px minmax(0, 1fr) 190px; gap: 4px var(--sp-4); align-items: center; min-height: 68px; padding: 10px 0; border-top: 1px solid var(--line); } .p > .ui-icon { color: var(--text-muted); } .p .fx { grid-column: 2 / -1; display: flex; gap: 8px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .p .fx[hidden] { display: none; } .p .fx .ui-icon { flex: none; margin-top: 2px; }
+  .back { display: none; } .det .ui-alert { margin-bottom: var(--sp-4); }
+  @media (max-width: 860px) { .ap { grid-template-columns: minmax(0, 1fr); } .ap[data-at="list"] .det, .ap[data-at="app"] .list { display: none; } .back { display: inline-flex; margin: 0 0 var(--sp-2) calc(var(--sp-2) * -1); } .det { padding: var(--sp-4); } }
+  @media (max-width: 520px) { .p { grid-template-columns: 20px minmax(0, 1fr); } .p .ui-select { grid-column: 1 / -1; } .p .fx { grid-column: 1 / -1; } }
+</style>
+</head>
+<body>
+<main class="demo">
+<h1>App permissions</h1><p class="lead">What each app may use on this phone and computer.</p>
+  <div class="ap" id="ap" data-at="list"><div class="ui-card list"><ul class="ui-list" id="list"></ul></div><section class="ui-card det" id="det" aria-live="off"></section></div>
+</main>
+<script>
+const kinds = { camera: ['Camera', 'video', 'black pictures'], mic: ['Microphone', 'mic', 'silence'], place: ['Location', 'map-pin', 'a point in the city centre'], people: ['Contacts', 'users', 'an empty address book'], files: ['Files', 'folder', 'an empty folder'] };
+const ways = { yes: 'Allow', open: 'Only while open', ask: 'Ask every time', no: 'Do not allow', blank: 'Give empty data' };
+const first = () => [
+  { id: 'scan', name: 'Scan to PDF', c: 1, used: 'Opened today', p: { camera: ['open', 'To photograph receipts'], files: ['yes', 'To save the PDF'] } },
+  { id: 'meet', name: 'Meeting Room', c: 2, used: 'Opened today', p: { camera: ['open', 'So others see you'], mic: ['open', 'So others hear you'], people: ['no', 'To find colleagues'] } },
+  { id: 'torch', name: 'Torch Plus', c: 4, used: 'Opened yesterday', p: { people: ['blank', 'It does not say why'], place: ['no', 'It does not say why'] } },
+  { id: 'route', name: 'Route Planner', c: 6, used: 'Opened Tuesday', p: { place: ['yes', 'To guide you, also in the background'], people: ['ask', 'To look up an address'] } },
+  { id: 'print', name: 'Photo Print', c: 5, used: 'Not opened since 14 August', gone: true, p: { camera: ['no', 'To take pictures'], files: ['no', 'To pick pictures'] }, was: { camera: 'open', files: 'yes' } }];
+let apps = first(), at = 'scan'; const ap = document.getElementById('ap'), list = document.getElementById('list'), det = document.getElementById('det');
+const sum = (a) => { const y = Object.entries(a.p).filter(([, v]) => v[0] !== 'no').map(([k, v]) => kinds[k][0] + (v[0] === 'blank' ? ' (empty)' : '')); return y.length ? y.join(', ') : a.gone ? 'Taken away, not used' : 'Nothing'; };
+const mk = (a, big) => `<span class="ui-avatar ui-avatar--square ui-avatar--${a.c} ${big ? 'ui-avatar--lg' : ''}" aria-hidden="true">${a.name[0]}</span>`;
+const drawList = () => { apps.forEach((a) => { const b = list.querySelector(`[data-id="${a.id}"]`); if (a.id === at) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); b.querySelector('small').textContent = sum(a); }); };
+const fx = (k, v) => v === 'blank' ? `${ui.icon('eye-off', 'sm')}<span>It thinks you said yes, and gets ${kinds[k][2]}.</span>` : '';
+const drawApp = () => {
+  const a = apps.find((x) => x.id === at);
+  det.innerHTML = `<button class="ui-btn ui-btn--ghost back" id="back">${ui.icon('chevron-left')}All apps</button><div class="hd">${mk(a, true)}<div class="ui-two"><h2 tabindex="-1">${a.name}</h2><small>${a.used}</small></div><button class="ui-btn" id="none">Take all away</button></div>${a.gone ? `<div class="ui-alert"><div class="ui-alert__body"><p class="ui-alert__title">Its permissions were taken away</p><p>That happens after 3 months without use.</p></div><button class="ui-btn ui-btn--sm" id="give">Give back</button></div>` : ''}` + Object.entries(a.p).map(([k, v]) => `<div class="p">${ui.icon(kinds[k][1])}<label class="ui-two ui-two--wrap" for="s-${k}"><span>${kinds[k][0]}</span><small>${v[1]}</small></label><span class="ui-select"><select id="s-${k}" data-k="${k}" aria-describedby="f-${k}">${Object.entries(ways).filter(([w]) => w !== 'open' || ['camera', 'mic', 'place'].includes(k)).map(([w, t]) => `<option value="${w}" ${w === v[0] ? 'selected' : ''}>${t}</option>`).join('')}</select></span><p class="fx" id="f-${k}" ${v[0] === 'blank' ? '' : 'hidden'}>${fx(k, v[0])}</p></div>`).join('');
+  document.getElementById('none').hidden = !Object.values(a.p).some((v) => v[0] !== 'no');
+};
+list.innerHTML = apps.map((a) => `<li><button class="ui-list__row" data-id="${a.id}">${mk(a)}<span class="ui-two"><span>${a.name}</span><small></small></span></button></li>`).join('');
+const go = (id, move) => { at = id; drawList(); drawApp(); if (move) { ap.dataset.at = 'app'; if (matchMedia('(max-width: 860px)').matches) det.querySelector('h2').focus(); } };
+list.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) go(b.dataset.id, true); });
+const undo = (a, text, old) => ui.toast(text, { action: 'Undo', onAction() { Object.keys(old).forEach((k) => { a.p[k][0] = old[k]; }); drawList(); drawApp(); } });
+const snap = (a) => Object.fromEntries(Object.entries(a.p).map(([k, v]) => [k, v[0]]));
+det.addEventListener('change', (e) => { const a = apps.find((x) => x.id === at), k = e.target.dataset.k, f = document.getElementById('f-' + k); a.p[k][0] = e.target.value; f.innerHTML = fx(k, e.target.value); f.hidden = !f.innerHTML; document.getElementById('none').hidden = Object.values(a.p).every((v) => v[0] === 'no'); drawList(); ui.say(`Saved. ${kinds[k][0]}: ${ways[e.target.value]}`); });
+det.addEventListener('click', (e) => { const b = e.target.closest('button'), a = apps.find((x) => x.id === at); if (!b) return;
+  if (b.id === 'back') { ap.dataset.at = 'list'; list.querySelector('[aria-current="true"]').focus(); }
+  if (b.id === 'none') { const old = snap(a); Object.values(a.p).forEach((v) => { v[0] = 'no'; }); drawList(); drawApp(); det.querySelector('h2').focus(); undo(a, a.name + ' may use nothing now', old); }
+  if (b.id === 'give') { Object.entries(a.was).forEach(([k, v]) => { a.p[k][0] = v; }); a.gone = false; drawList(); drawApp(); det.querySelector('h2').focus(); } });
+document.addEventListener('ui:state', () => { apps = first(); const to = { 'empty-data': 'torch', 'unused-app': 'print' }[ui.state]; go(to || 'scan', !!to); });
+go('scan');
+</script>
+</body>
+</html>

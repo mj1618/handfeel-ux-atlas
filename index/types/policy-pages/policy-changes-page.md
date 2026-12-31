@@ -95,7 +95,7 @@ Old wording above new in one box. The switch takes the full width; one marked te
 - [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md): See what changed in a text, say yes or no to each change, and go back if needed.
 - Alternative to [Updated terms prompt](https://mj1618.github.io/handfeel-ux-atlas/index/types/terms-consent/terms-have-changed.md) in Terms and consent checkboxes: At your next visit it shows what changed, old beside new, and until when you can wait.
 - Alternative to [Upcoming changes by deadline](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages/upcoming-changes-by-deadline.md) in Changelog and release pages: Only changes you must act on, sorted by the day they stop working, with a checklist.
-- Alternative to [Fee change: old and new side by side](https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-and-fees-pages/fee-change-old-and-new.md) in Rates and fees pages: Only the fees that change: price now, new price, and what it means for you.
+- Alternative to [Price change email](https://mj1618.github.io/handfeel-ux-atlas/index/types/costs-and-fees/price-change-email.md) in Costs, fees and price changes: An email with the reader’s own sums, now and then, the date, and one button to the choices.
 
 ## Tested by agents, not by people
 

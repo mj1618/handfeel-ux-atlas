@@ -91,6 +91,7 @@ The list of articles folds into one line on top: “Wi-Fi and connection, 1 of 4
 - [Article and blog post pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md): Let someone read an article, or find one part of it, without distraction.
 - [FAQ links to answer pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/faq-pages/faq-links-to-answer-pages.md) in FAQ pages: The page lists only questions, and each one links to a page with the full answer.
 - Alternative to [Best answer first (Q&A)](https://mj1618.github.io/handfeel-ux-atlas/index/types/discussion-pages/best-answer-first.md) in Discussion and question pages: The accepted answer comes right under the question, the others follow by votes.
+- Alternative to [Product support page](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-and-safety-pages/product-support-page.md) in Product support and safety pages: One page per product: fixes, manual, parts and a person to ask.
 
 ## Tested by agents, not by people
 

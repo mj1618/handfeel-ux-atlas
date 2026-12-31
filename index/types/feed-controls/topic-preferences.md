@@ -77,3 +77,4 @@ Name and value in one line, the slider below over the full width.
 - [Not interested, with Why am I seeing this](https://mj1618.github.io/handfeel-ux-atlas/index/types/feed-controls/not-interested-menu.md): In the menu of a post: hide it, say why, and see the reason it was shown.
 - [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md): Let someone find a setting, change it, and see that it was saved.
 - [Mute and block list](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation/mute-and-block.md) in Reporting and moderating content: Hide words, people or threads for yourself, and see all of it in one list.
+- Alternative to [Muted words and number ranges](https://mj1618.github.io/handfeel-ux-atlas/index/types/visibility-settings/muted-words-and-numbers.md) in Who can see and reach you: Hide messages by a word, a number range or an address ending, and see what it would catch.

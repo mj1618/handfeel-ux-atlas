@@ -80,3 +80,4 @@ Free times stand as buttons by day, three per row; what is taken is left out. Th
 - [Booking link](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-sharing/booking-link.md): Copy one link; whoever gets it picks a free time. It can work always, or only once.
 - [Classes and guest lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings.md): Fill the places of a class or event, keep a waiting list and know who is coming.
 - [Next available slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/first-free.md) in Booking pages and time slots: The next few free times as large buttons, with no calendar to search.
+- Alternative to [AI meeting time finder](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-helpers/ai-meeting-time-finder.md) in Calendar helpers: Write who, how long and when; get three times with everybody’s calendar beside them.

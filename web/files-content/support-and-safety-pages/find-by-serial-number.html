@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find support by model or serial number</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, h4, p, figure { margin: 0; text-wrap: pretty; } [hidden] { display: none !important; }
+  main { max-width: 1064px; margin: 0 auto; padding: 32px; } h1 { font-size: var(--fs-32); line-height: 40px; font-weight: 600; letter-spacing: -.015em; }
+  h2 { font-size: var(--fs-20); line-height: 28px; font-weight: 600; } h3 { font-size: var(--fs-16); line-height: 24px; font-weight: 600; } .lead { margin-top: 8px; color: var(--text-muted); font-size: var(--fs-16); line-height: 24px; }
+  .pic { display: block; width: 100%; height: 100%; }
+  @media (max-width: 860px) { main { padding: 20px 16px 40px; } h1 { font-size: 26px; line-height: 32px; } }
+  main { max-width: 880px; } .find { margin-top: 24px; } .find .ui-label { font-size: var(--fs-16); line-height: 24px; } .line { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; } .line input { font-size: 18px; } 
+  .hint { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 10px; } #sug { margin: 6px 0 0; padding: 4px; border: 1px solid var(--line); border-radius: var(--r-lg); list-style: none; } #sug .ui-option { min-height: 48px; }
+  .where { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 16px; padding: 20px; border-radius: var(--r-lg); background: var(--surface-2); } .where figure { position: relative; } .where figcaption { margin-top: 8px; font-size: var(--fs-14); line-height: 20px; text-align: center; } .where b { display: block; }
+  .spot { position: absolute; width: 26px; height: 26px; border: 3px solid var(--accent); border-radius: 50%; background: color-mix(in srgb, var(--accent) 25%, transparent); translate: -50% -50%; }
+  .hit { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 32px; margin-top: 32px; align-items: start; } .hit > .shot { padding: 12px; border-radius: var(--r-lg); background: var(--surface-2); } .hit h2 { font-size: var(--fs-24); line-height: 32px; } .hit dl { margin: 12px 0 20px; }
+  .links { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .links li { border-bottom: 1px solid var(--line); } .links button { display: grid; grid-template-columns: 24px minmax(0, 1fr) 20px; gap: 0 12px; align-items: center; width: 100%; padding: 12px 4px; border: 0; background: none; color: inherit; font: 600 var(--fs-14)/20px var(--font-ui); text-align: left; cursor: pointer; } .links button:hover { background: var(--wash-1); } .links button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .links small { grid-column: 2; color: var(--text-muted); font-size: var(--fs-13); font-weight: 400; } .links svg { grid-column: 1; grid-row: 1 / 3; } .links svg:last-of-type { grid-column: 3; } .links span { grid-column: 2; grid-row: 1; }
+  .pick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 16px; } .pick button { display: grid; gap: 4px; padding: 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: inherit; font: 600 var(--fs-14)/20px var(--font-ui); cursor: pointer; } .pick button:hover { border-color: var(--text); } .pick button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .pick small { color: var(--text-muted); font-weight: 400; font-size: var(--fs-13); } .pick .pic { height: 110px; }
+  .is-away { display: none; } .block { margin-top: 36px; } .block > p { margin-top: 4px; color: var(--text-muted); }
+  @media (max-width: 640px) { .line { grid-template-columns: minmax(0, 1fr); } .where { grid-template-columns: minmax(0, 1fr); } .where .pic { height: 130px; } .hit { grid-template-columns: minmax(0, 1fr); gap: 16px; } .hit > .shot { height: 150px; } .pick { grid-template-columns: minmax(0, 1fr); gap: 8px; } .pick button { grid-template-columns: 72px minmax(0, 1fr); text-align: left; padding: 8px 12px; } .pick .pic { height: 56px; grid-row: 1 / 3; } .pick span { align-self: end; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Find your machine</h1><p class="lead">Its manual, parts and warranty, for exactly the one you own.</p>
+  <form class="find" id="form" novalidate><label class="ui-label" for="num">Serial or model number</label>
+    <div class="line"><input class="ui-input ui-input--xl" id="num" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="err" placeholder="PD20-2419-00873"><button class="ui-btn ui-btn--primary ui-btn--xl" type="submit">Find it</button></div>
+    <p class="ui-error" id="err" hidden></p><div id="sugbox" hidden></div>
+    <div class="hint"><button class="ui-btn ui-btn--link" type="button" id="wh" aria-expanded="false" aria-controls="where">Where is the number?</button><button class="ui-btn ui-btn--link" type="button" id="scan">Scan the label</button></div></form>
+  <div class="where" id="where" hidden></div>
+  <div id="out" aria-live="polite"></div>
+</main>
+<script>
+/* ---- The machines, drawn here. In a product these are photos. ---- */
+const c = (h, s, l, a = 1) => `hsl(${h} ${s}% ${l}% / ${a})`;
+const rect = (x, y, w, h, f, r = 0) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`;
+const machine = (kind = 'duo', label = '') => {
+  const steel = c(200, 8, 74), dark = c(200, 14, 22), mid = c(200, 8, 58);
+  const cup = (x, y) => `<path d="M${x} ${y} h46 c0 24 -8 34 -23 34 c-15 0 -23 -10 -23 -34 Z" fill="${c(30, 20, 96)}"/><path d="M${x + 46} ${y + 6} c16 0 16 18 -4 18" fill="none" stroke="${c(30, 20, 96)}" stroke-width="5"/>`;
+  const head = (x) => rect(x, 128, 60, 18, dark, 4) + rect(x + 16, 146, 28, 12, mid, 3) + rect(x + 26, 146, 88, 10, dark, 5);
+  const body = kind === 'grinder' ? `<path d="M150 40 H250 L232 120 H168 Z" fill="${c(200, 20, 80)}"/><path d="M160 74 H240 L232 120 H168 Z" fill="${c(24, 44, 26)}"/>` + rect(156, 120, 88, 160, steel, 10) + rect(176, 190, 48, 56, dark, 6) + `<circle cx="200" cy="152" r="16" fill="${dark}"/>`
+    : kind === 'mini' ? rect(130, 70, 140, 210, steel, 14) + rect(144, 122, 112, 128, c(200, 10, 34), 8) + `<circle cx="162" cy="96" r="11" fill="${dark}"/>` + rect(186, 88, 66, 16, dark, 8) + head(170) + cup(177, 212) + rect(136, 250, 128, 22, dark, 5)
+    : rect(70, 60, 260, 220, steel, 14) + rect(84, 122, 232, 126, c(200, 10, 34), 8) + `<circle cx="108" cy="92" r="16" fill="${c(0, 0, 97)}"/><path d="M108 92 L116 84" stroke="${c(4, 66, 46)}" stroke-width="3"/>` + rect(146, 82, 60, 20, dark, 10) + rect(220, 82, 60, 20, dark, 10) + `<circle cx="302" cy="92" r="8" fill="${dark}"/>` + head(114) + head(222) + cup(121, 210) + cup(229, 210) + rect(78, 250, 244, 22, dark, 5) + `<path d="M318 122 C340 126 342 170 334 206" fill="none" stroke="${mid}" stroke-width="7" stroke-linecap="round"/>`;
+  return `<svg class="pic" viewBox="0 0 400 300" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'}>${body}<rect x="60" y="282" width="280" height="6" rx="3" fill="${c(200, 10, 50, .3)}"/></svg>`;
+};
+const $ = (id) => document.getElementById(id);
+const MOD = { PD20: { name: 'Duo 20', what: 'Two-cup coffee machine', art: 'duo' }, PM10: { name: 'Mini 10', what: 'One-cup coffee machine', art: 'mini' }, PG05: { name: 'Grinder 5', what: 'Coffee grinder', art: 'grinder' } };
+const UNITS = { 'PD20-2419-00873': { v: 'B', made: 'May 2024', till: '14 May 2027', left: true, up: 'Update 3.2 is ready' }, 'PD20-2208-01140': { v: 'A', made: 'February 2022', till: '3 March 2025', left: false, up: '' }, 'PM10-2533-00219': { v: 'A', made: 'August 2025', till: '20 September 2028', left: true, up: '' } };
+const clean = (t) => { let s = t.toUpperCase().replace(/[^A-Z0-9]/g, ''); if (/^P[DMG]/.test(s)) s = s.slice(0, 2) + s.slice(2).replace(/O/g, '0').replace(/[IL]/g, '1'); return s.length > 4 ? [s.slice(0, 4), s.slice(4, 8), s.slice(8)].filter(Boolean).join('-') : s; };
+const models = (q) => Object.entries(MOD).filter(([k, m]) => q.trim().length > 1 && ui.matches(`${k} ${m.name} ${m.what}`, q));
+function links(m, u) { return `<ul class="links">${[['file', 'Manual', `For version ${u.v}, PDF, 4.1 MB`], ...(u.up ? [['refresh', u.up, 'Yours still has 3.1']] : []), ['cart', 'Parts that fit', `${m.art === 'duo' ? 14 : 8} parts, from $9.00`], ['settings', u.left ? 'Book a free repair' : 'Book a repair', u.left ? 'Covered by the warranty' : 'From $85.00']].map(([i, t, d]) => `<li><button type="button" data-go="${t}">${ui.icon(i)}<span>${t}</span>${ui.icon('chevron-right', 'sm')}<small>${d}</small></button></li>`).join('')}</ul>`; }
+function hit(n) { const u = UNITS[n], m = MOD[n.slice(0, 4)]; $('out').innerHTML = `<section class="hit"><div class="shot">${machine(m.art, m.name)}</div><div><h2 tabindex="-1" id="got">${m.name}, version ${u.v}</h2><dl class="ui-dl ui-dl--start"><dt>Made</dt><dd>${u.made}</dd><dt>Warranty</dt><dd>${u.left ? `Until ${u.till}` : `Ended on ${u.till}`}</dd></dl>${links(m, u)}</div></section>`; }
+function which(k) { const m = MOD[k]; $('out').innerHTML = `<section class="block"><h2 tabindex="-1" id="got">Which ${m.name} is it?</h2><p>Look at the buttons, or type the serial number.</p><div class="pick"><button type="button" data-ver="A"><span>Version A</span><small>Round buttons, 2022 to 2023</small></button><button type="button" data-ver="B"><span>Version B</span><small>Long buttons, since 2024</small></button></div></section>`; $('out').dataset.model = k; }
+function pick(title) { $('out').innerHTML = `<section class="block"><h2>${title}</h2><div class="pick">${Object.entries(MOD).map(([k, m]) => `<button type="button" data-model="${k}">${machine(m.art)}<span>${m.name}</span><small>${m.what}, ${k}</small></button>`).join('')}</div></section>`; }
+function error(t) { $('err').hidden = !t; $('err').innerHTML = t ? `${ui.icon('alert', 'sm')}<span>${t}</span>` : ''; $('num').toggleAttribute('aria-invalid', !!t); if (t) $('num').setAttribute('aria-invalid', 'true'); }
+function find(focus = true) {
+  const n = clean($('num').value); $('sugbox').hidden = true; $('out').classList.remove('is-away'); error('');
+  if (!n) { error('Type the number, or choose your machine below'); return; }
+  if (UNITS[n]) { ui.write($('num'), n); hit(n); } else if (MOD[n]) which(n); else if (models($('num').value).length === 1) which(models($('num').value)[0][0]);
+  else { error(/^P[DMG]\d\d-/.test(n) ? `We have no machine with ${ui.escape(n)}. A serial number has 12 characters, such as PD20-2419-00873.` : `Nothing found for “${ui.escape($('num').value.trim())}”. Our numbers start with PD, PM or PG.`); pick('Or choose it by its picture'); $('num').focus(); return; }
+  if (focus) { $('got').focus({ preventScroll: true }); $('out').scrollIntoView({ block: 'nearest' }); }
+}
+function suggest() { const l = models($('num').value); $('sugbox').hidden = !l.length; $('sugbox').innerHTML = l.length ? `<ul id="sug">${l.map(([k, m]) => `<li><button class="ui-btn ui-btn--ghost ui-btn--block" style="justify-content:flex-start" type="button" data-model="${k}"><span>${m.name}, ${m.what.toLowerCase()} <span class="ui-muted">${k}</span></span></button></li>`).join('')}</ul>` : ''; error(''); }
+function where(on) { $('where').hidden = !on; $('out').classList.toggle('is-away', on && !!$('out').querySelector('[data-model]')); $('wh').setAttribute('aria-expanded', on); }
+$('where').innerHTML = [['duo', 'Duo 20', 'Under the drip tray', 50, 87], ['mini', 'Mini 10', 'On the back, at the bottom', 62, 84], ['grinder', 'Grinder 5', 'On the underside', 50, 92]].map(([a, n, t, x, y]) => `<figure>${machine(a)}<span class="spot" style="left:${x}%;top:calc((100% - 48px) * ${y / 100})"></span><figcaption><b>${n}</b>${t}</figcaption></figure>`).join('');
+$('num').addEventListener('input', suggest);
+$('form').addEventListener('submit', (e) => { e.preventDefault(); find(); });
+$('wh').addEventListener('click', () => where($('where').hidden));
+$('scan').addEventListener('click', (e) => { const b = e.currentTarget; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); ui.write($('num'), 'PD20-2419-00873'); where(false); find(); ui.toast('Read from the label: PD20-2419-00873'); }, 1000); });
+document.addEventListener('click', (e) => {
+  const m = e.target.closest('[data-model]'); if (m && m.tagName === 'BUTTON') { ui.write($('num'), m.dataset.model); find(); ui.settle($('out')); }
+  const v = e.target.closest('[data-ver]'); if (v) { const k = $('out').dataset.model, mm = MOD[k]; $('out').innerHTML = `<section class="hit"><div class="shot">${machine(mm.art, mm.name)}</div><div><h2 tabindex="-1" id="got">${mm.name}, version ${v.dataset.ver}</h2><p class="lead" style="margin-bottom:16px">Type the serial number to see your warranty.</p>${links(mm, { v: v.dataset.ver, up: '', left: false })}</div></section>`; $('got').focus({ preventScroll: true }); ui.settle($('out')); }
+  const g = e.target.closest('[data-go]'); if (g) ui.toast(`${g.dataset.go}: opens for this machine`);
+});
+document.addEventListener('ui:state', () => { const s = ui.state; $('num').value = { found: 'PD20-2419-00873', versions: 'PD20', 'not-found': 'PD20-2499-0087' }[s] || ''; error(''); $('sugbox').hidden = true; where(s === 'where'); if (['found', 'versions', 'not-found'].includes(s)) find(false); else { pick('Or choose it by its picture'); where(s === 'where'); } if (s === 'not-found') document.activeElement.blur(); });
+</script>
+</body>
+</html>

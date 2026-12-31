@@ -80,3 +80,4 @@ The link takes the full width with Copy link below it, 44 px high. The guest vie
 - [Send chosen times in a message](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-sharing/send-chosen-times.md): Press a few free times in your week; they become links in a message you paste.
 - [Team booking page (round robin)](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-sharing/team-booking-page.md): One link for a whole team: the next person in turn takes it, or all of them come.
 - [Calendar then time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/day-then-time.md) in Booking pages and time slots: Pick a day in a calendar; that day’s free times appear beside it.
+- Alternative to [Online meeting switch](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-helpers/video-call-on-event.md) in Calendar helpers: Switch on Video call and the event gets a link. You see what the guest gets.

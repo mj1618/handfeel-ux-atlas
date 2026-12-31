@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Out of office and focus time</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, h3, p, ul, ol { margin: 0; } h1[tabindex]:focus { outline: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; }
+  body { background: var(--bg); }
+  .stage { width: min(var(--w, 1040px), 100% - 64px); margin-inline: auto; padding-block: 40px 56px; }
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 24px; min-width: 0; }
+  .grid { position: relative; background: repeating-linear-gradient(to bottom, var(--line) 0 1px, transparent 1px var(--hour)); }
+  .times { position: relative; font-size: var(--fs-12); color: var(--text-muted); } .times span { position: absolute; right: 8px; translate: 0 -50%; white-space: nowrap; }
+  .ev { position: absolute; left: 3px; right: 3px; box-sizing: border-box; padding: 3px 8px; border: 1px solid var(--surface); border-radius: 6px; overflow: hidden; background: color-mix(in oklab, var(--k, var(--c1)) 20%, var(--surface)); color: var(--text); font: inherit; font-size: var(--fs-13); line-height: 18px; text-align: left; display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; }
+  .ev b, .ev small { display: block; font-weight: var(--fw-medium); } .ev small { font-weight: var(--fw-regular); font-size: var(--fs-12); line-height: 16px; }
+  .dot { flex: none; display: inline-block; width: 12px; height: 12px; border-radius: 4px; background: var(--k); }
+  @media (max-width: 860px) { .stage { width: calc(100% - 32px); padding-block: 16px 40px; } .panel { padding: 16px; } }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; } h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); margin: 0 0 20px; }
+  form > * + *, form > .ui-choices { margin-top: 20px; } form > .ui-choices { padding-top: 4px; } .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .ui-segment { display: flex; } .ui-segment button { flex: 1; }
+  .out h2 { font-size: var(--fs-16); line-height: 24px; } .out > p { color: var(--text-muted); margin-bottom: 8px; } .out li { display: grid; grid-template-columns: 104px minmax(0, 1fr) auto; gap: 12px; align-items: baseline; padding: 12px 0; border-top: 1px solid var(--line); } .out li time, .out li small { color: var(--text-muted); font-size: var(--fs-13); } .out li small { display: block; line-height: 20px; } .out li em { font-style: normal; font-weight: var(--fw-medium); white-space: nowrap; } .out li em.no { color: var(--bad); } .out li.stay em { color: var(--text-muted); font-weight: var(--fw-regular); }
+  .done { text-align: center; padding: 48px 24px; } .done p { color: var(--text-muted); margin: 6px auto 20px; max-width: 44ch; }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: 28px; } .out li { grid-template-columns: 96px minmax(0, 1fr) auto; } }
+</style>
+</head>
+<body>
+<main>
+<!-- handfeel:component:start -->
+<div class="stage" style="--w:980px"><section class="panel two" id="edit"><form id="f"><h1>Block time</h1>
+  <span class="ui-segment" role="group" aria-label="What for" id="kind"><button type="button" aria-pressed="true" data-value="ooo">Out of office</button><button type="button" aria-pressed="false" data-value="focus">Focus time</button></span>
+  <div class="ui-field" data-for="ooo"><label class="ui-label" for="days">Days</label><div class="ui-control" data-ui-date="range" id="dB"><input class="ui-input" id="days" data-value="2027-01-13/2027-01-15" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+  <div class="row" data-for="focus" hidden><div class="ui-field"><label class="ui-label" for="fd">When</label><span class="ui-select"><select id="fd"><option value="2">Tuesday 12 January</option><option value="3">Wednesday 13 January</option><option value="4">Thursday 14 January</option></select></span></div><div class="ui-field"><label class="ui-label" for="fh">Time</label><span class="ui-select"><select id="fh"><option value="540-720">9:00 to 12:00</option><option value="780-1020">1:00 to 5:00 pm</option></select></span></div></div>
+  <fieldset class="ui-choices"><legend>Invitations for that time</legend>
+    <label class="ui-choice"><input class="ui-radio" type="radio" name="dec" value="new" checked><span>Decline new ones</span></label>
+    <label class="ui-choice"><input class="ui-radio" type="radio" name="dec" value="all"><span>Decline new ones and those I accepted</span></label>
+    <label class="ui-choice"><input class="ui-radio" type="radio" name="dec" value="none"><span>Decline nothing</span></label></fieldset>
+  <div class="ui-field" id="msgF"><label class="ui-label" for="msg">Message with the no</label><textarea class="ui-textarea" id="msg" rows="3"></textarea></div>
+  <label class="ui-choice" data-for="focus" hidden><input class="ui-switch" type="checkbox" role="switch" id="mute" checked><span>Mute messages meanwhile</span></label>
+  <div><button class="ui-btn ui-btn--primary" id="go">Block 3 days</button></div></form>
+  <section class="out" aria-live="polite"><h2 id="oh"></h2><p id="op"></p><ul id="ol"></ul></section></section>
+<section class="panel done" id="done" hidden><h1 id="dh" tabindex="-1" style="margin:0"></h1><p id="dp"></p><button class="ui-btn" id="undo">Undo</button></section></div>
+<!-- handfeel:component:end -->
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const tm = (m) => { const h = Math.floor(m / 60), x = m % 60; return `${h % 12 || 12}:${String(x).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+const span = (a, b) => ((a < 720) === (b < 720) ? `${tm(a).slice(0, -3)} to ${tm(b)}` : `${tm(a)} to ${tm(b)}`);
+const pt = (t) => { const m = /^(\d{1,2})(?::(\d{2}))?\s*(am|pm)/i.exec(t.trim()); return m ? (+m[1] % 12 + (/p/i.test(m[3]) ? 12 : 0)) * 60 + +(m[2] || 0) : null; };
+/* mine: a meeting you called yourself. It is never declined for you, because nobody else would be left to run it. */
+const EV = [[2, 570, 'Payroll with Malik', 'Malik Osei'], [2, 660, 'Budget review', 'Priya Raghunathan'], [2, 840, 'Hiring interview', 'You', 1], [3, 600, 'Bellbird Primary School', 'Rosa Bell'], [3, 840, 'Client reports', 'You', 1], [4, 630, 'Budget for January', 'Priya Raghunathan'], [5, 570, 'Pell Rowe, first call', 'Malik Osei']];
+const MSG = { ooo: 'I am out of office until Monday 18 January. For anything urgent, please ask Malik Osei.', focus: 'I keep this time free for work that needs quiet. Please choose another time.' };
+let kind = 'ooo', from = '2027-01-13', to = '2027-01-15', typed = false; const D = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const dec = () => $('f').elements.dec.value, day = (iso) => ui.date.fromIso(iso), nice = (iso) => day(iso).toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'long' });
+function hit() { if (kind === 'focus') { const [a, b] = $('fh').value.split('-').map(Number); return EV.filter((e) => e[0] === +$('fd').value && e[1] >= a && e[1] < b); } return EV.filter((e) => { const iso = `2027-01-${10 + e[0]}`; return iso >= from && iso <= to; }); }
+const count = () => { let n = 0; for (let d = day(from); ui.date.iso(d) <= to; d = ui.date.addDays(d, 1)) n++; return n; };
+function draw() {
+  document.querySelectorAll('[data-for]').forEach((x) => { x.hidden = x.dataset.for !== kind; }); document.querySelectorAll('#kind button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === kind));
+  $('msgF').hidden = dec() === 'none'; if (!typed) $('msg').value = kind === 'ooo' ? MSG.ooo.replace('Monday 18 January', back()) : MSG.focus;
+  const h = hit(), no = h.filter((e) => dec() === 'all' && !e[4]).length, own = h.filter((e) => e[4]).length;
+  $('go').textContent = kind === 'focus' ? 'Block this time' : count() === 1 ? 'Block 1 day' : `Block ${count()} days`;
+  $('oh').textContent = !h.length ? 'Nothing planned then' : no ? `${no} ${no === 1 ? 'meeting is' : 'meetings are'} declined` : `${h.length} ${h.length === 1 ? 'meeting stays' : 'meetings stay'}`;
+  $('op').textContent = !h.length ? 'Nobody has to be told.' : own ? 'You called some yourself. Those you move or cancel.' : no ? 'Whoever called them gets your message.' : 'They are still in your calendar.';
+  $('ol').innerHTML = h.map((e) => { const n = dec() === 'all' && !e[4]; return `<li class="${n || e[4] ? '' : 'stay'}"><time>${D[e[0]]} ${tm(e[1]).replace(':00', '')}</time><span>${e[2]}<small>${e[4] ? 'You called this one' : `Called by ${e[3]}`}</small></span>${e[4] ? `<button type="button" class="ui-btn ui-btn--sm" data-move="${ui.escape(e[2])}">Move</button>` : `<em class="${n ? 'no' : ''}">${n ? 'Declined' : 'Stays'}</em>`}</li>`; }).join('');
+}
+const back = () => { let d = ui.date.addDays(day(to), 1); while ([0, 6].includes(d.getDay())) d = ui.date.addDays(d, 1); return nice(ui.date.iso(d)); };
+$('kind').addEventListener('ui:change', (e) => { kind = e.detail.value; typed = false; draw(); });
+$('dB').addEventListener('ui:change', (e) => { if (!e.detail.value) return; [from, to] = e.detail.value.split('/'); to ||= from; draw(); });
+$('f').addEventListener('change', (e) => { if (e.target.matches('select, [name=dec]')) draw(); }); $('msg').addEventListener('input', () => { typed = true; });
+$('ol').addEventListener('click', (e) => { const b = e.target.closest('[data-move]'); if (b) ui.toast(`Choose a new time for ${b.dataset.move}`); });
+$('f').onsubmit = (e) => { e.preventDefault(); const n = hit().filter((x) => dec() === 'all' && !x[4]).length; $('edit').hidden = true; $('done').hidden = false; $('dh').textContent = kind === 'focus' ? `${$('fd').selectedOptions[0].text} is blocked for focus` : `You are out ${from === to ? 'on ' + nice(from) : `until ${back()}`}`; $('dp').textContent = [n ? `${n} ${n === 1 ? 'meeting' : 'meetings'} declined.` : 'Nothing was declined.', dec() === 'none' ? 'New invitations still reach you.' : 'New invitations get your message.', kind === 'focus' && $('mute').checked ? 'Messages wait until you are done.' : ''].join(' '); ui.settle($('done')); $('dh').focus(); };
+$('undo').onclick = () => { $('edit').hidden = false; $('done').hidden = true; $('go').focus(); ui.toast('Your time is open again'); };
+document.addEventListener('ui:state', () => { const s = ui.state; typed = false; $('edit').hidden = false; $('done').hidden = true; kind = /focus/.test(s) ? 'focus' : 'ooo'; $('f').elements.dec.value = s === 'decline-all' || kind === 'focus' ? 'all' : 'new'; draw(); if (s === 'blocked') $('f').requestSubmit(); });
+</script>
+</body>
+</html>

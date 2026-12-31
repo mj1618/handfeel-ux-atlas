@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Images shown, trackers blocked</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, figure { margin: 0; text-wrap: pretty; } [hidden] { display: none !important; }
+  main { max-width: 1120px; margin: 0 auto; padding: 32px; }
+  .cap { margin-bottom: 8px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: 500; }
+  .forms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 32px; } .forms > div { min-width: 0; }
+  @media (max-width: 860px) { main { padding: 16px 16px 32px; } .forms { grid-template-columns: minmax(0, 1fr); } }
+  .mail { display: grid; grid-template-columns: 300px minmax(0, 1fr); max-width: 1160px; min-height: 100dvh; margin: 0 auto; }
+  .box { border-right: 1px solid var(--line); padding: 12px 8px; } .box h2 { padding: 4px 12px 8px; font-size: var(--fs-16); }
+  .box ul { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; } .box button { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 8px; width: 100%; padding: 10px 12px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: 400 var(--fs-14)/20px var(--font-ui); text-align: left; cursor: pointer; } .box button:hover { background: var(--wash-1); } .box button[aria-current="true"] { background: var(--wash-accent); } .box button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .box b { font-weight: 600; } .box time, .box span { color: var(--text-muted); font-size: var(--fs-13); } .box span { grid-column: 1 / -1; } .box b, .box span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .msg { min-width: 0; padding: 20px 32px 40px; } .msg h1 { font-size: var(--fs-20); line-height: 28px; } .from { display: flex; align-items: center; gap: 12px; margin: 12px 0 16px; } .from .ui-two { flex: 1; min-width: 0; } .from time { color: var(--text-muted); font-size: var(--fs-13); }
+  .back { display: none; margin: 0 0 8px -8px; }
+  .letter { max-width: 640px; margin: 24px auto 0; display: grid; gap: 20px; font-size: 15px; line-height: 24px; } .letter h2 { font-size: var(--fs-24); line-height: 32px; } .pic { display: block; width: 100%; height: 100%; }
+  .im { position: relative; overflow: hidden; aspect-ratio: 16 / 8; border-radius: var(--r-md); } .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } .pair p { margin-top: 8px; font-size: var(--fs-14); line-height: 20px; } .pair .im { aspect-ratio: 4 / 3; } .pair b { font-weight: 600; }
+  @media (max-width: 760px) { .mail { display: block; } .box { border: 0; } .mail.is-open .box, .mail:not(.is-open) .msg { display: none; } .msg { padding: 8px 16px 32px; } .back { display: inline-flex; } .box button { padding: 12px; } }
+  .shield { flex: none; } .shield svg { color: var(--good); } .from { flex-wrap: wrap; } .from .ui-two { flex: 1 1 160px; }
+  #why { width: min(360px, calc(100vw - 32px)); } #why h3 { font-size: var(--fs-16); line-height: 24px; } #why p, #why li { font-size: var(--fs-14); line-height: 20px; }
+  .got { margin: 12px 0; padding: 0; list-style: none; } .got li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); } .got span:last-child { color: var(--text-muted); }
+  .hold { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 12px 12px 12px 16px; border-radius: var(--r-lg); background: var(--surface-2); font-size: var(--fs-14); line-height: 20px; } .hold p { flex: 1 1 220px; } .hold p b { display: block; } .hold p span { color: var(--text-muted); }
+  .im.is-off { display: grid; place-content: center; justify-items: center; gap: 6px; padding: 12px; border: 1px dashed var(--line-field); color: var(--text-muted); font-size: var(--fs-13); text-align: center; }
+</style>
+</head>
+<body>
+<div class="mail is-open" id="mail">
+  <section class="box" aria-label="Inbox"><h2>Inbox</h2><ul id="list"></ul></section>
+  <main class="msg" id="msg"></main>
+</div>
+<div class="ui-popover ui-popover--sheet" id="why" popover></div>
+<script>
+/* ---- Pictures drawn here, so that nothing comes from elsewhere. In a product these are files. ---- */
+const c = (h, s, l, a = 1) => `hsl(${h} ${s}% ${l}% / ${a})`;
+const pic = (body, label, box = '0 0 800 450') => `<svg class="pic" viewBox="${box}" preserveAspectRatio="xMidYMid slice" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'}>${body}</svg>`;
+const rect = (x, y, w, h, f, r = 0) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`;
+const path = (d, f, s = 'none', w = 0) => `<path d="${d}" fill="${f}" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const art = {
+  /* oiling a table top, seen from above */
+  oil: () => rect(0, 0, 800, 450, c(30, 42, 60)) + [0, 1, 2, 3, 4].map((i) => rect(0, i * 92, 800, 90, c(30, 44, [62, 58, 64, 60, 57][i])) + path(`M0 ${i * 92 + 30} C200 ${i * 92 + 14} 340 ${i * 92 + 52} 800 ${i * 92 + 26} M0 ${i * 92 + 62} C260 ${i * 92 + 74} 480 ${i * 92 + 44} 800 ${i * 92 + 66}`, 'none', c(28, 40, 49, .45), 2)).join('')
+    + path('M-20 470 L-20 300 C120 210 250 250 430 160 C500 126 560 150 540 214 C500 320 300 380 210 470 Z', c(26, 52, 40, .5))
+    + `<g transform="translate(470 196) rotate(-18)">` + path('M-86 -34 C-60 -58 60 -60 88 -30 C102 0 92 46 62 54 C20 64 -50 62 -80 44 C-100 20 -100 -12 -86 -34 Z', c(42, 30, 92)) + path('M-60 -20 C-20 -34 30 -30 62 -14 M-66 16 C-20 2 30 6 70 22', 'none', c(38, 18, 78), 4) + '</g>'
+    + `<g transform="translate(560 236) rotate(24)">` + path('M-60 -34 C-20 -58 40 -46 90 -22 L330 40 L310 150 L60 66 C0 60 -56 20 -60 -34 Z', c(18, 46, 66)) + path('M-52 -30 C-84 -26 -96 -6 -80 6 C-60 14 -30 4 -10 2 M-46 -4 C-84 4 -92 26 -72 34 C-50 38 -20 28 0 24', c(18, 46, 66), c(16, 40, 54), 3) + path('M150 -14 L360 44 L336 172 L120 92 Z', c(212, 28, 36)) + '</g>'
+    + `<g transform="translate(150 118)">` + `<circle r="66" fill="${c(28, 30, 38, .35)}" cx="8" cy="10"/><circle r="62" fill="${c(150, 22, 30)}"/><circle r="44" fill="${c(150, 20, 38)}"/><circle r="20" fill="${c(44, 30, 88)}"/>` + '</g>',
+  /* the finished table in a room */
+  room: () => rect(0, 0, 800, 450, c(40, 28, 90)) + rect(0, 330, 800, 120, c(30, 22, 74)) + rect(470, 40, 230, 190, c(200, 34, 82), 4) + path('M585 40 V230 M470 135 H700', 'none', c(40, 30, 97), 10) + path('M470 40 h230 v190 h-230 Z', 'none', c(40, 30, 97), 12)
+    + path('M150 262 H650 L664 288 H136 Z', c(30, 50, 56)) + rect(136, 286, 528, 14, c(28, 46, 44)) + path('M168 300 L156 420 H178 L196 300 Z M632 300 L644 420 H622 L604 300 Z', c(28, 44, 40))
+    + path('M250 262 C236 232 244 196 270 196 C296 196 304 232 290 262 Z', c(172, 24, 40)) + path('M268 196 C250 150 226 140 214 104 M271 196 C274 150 268 110 282 74 M274 196 C292 160 316 150 326 118', 'none', c(110, 22, 34), 5) + [[214, 104], [240, 142], [282, 74], [272, 118], [326, 118], [302, 150]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="20" ry="10" transform="rotate(-38 ${x} ${y})" fill="${c(112, 28, 42)}"/>`).join('')
+    + path('M420 246 H520 C520 262 500 262 470 262 C440 262 420 262 420 246 Z', c(14, 46, 56)) + path('M60 330 V210 H110 V330 M60 270 H110', 'none', c(28, 40, 42), 10),
+  /* a street map with one pin */
+  map: () => rect(0, 0, 800, 450, c(44, 22, 90)) + path('M0 330 C160 300 220 390 420 380 S700 440 800 400 V450 H0 Z', c(200, 42, 80)) + rect(500, 40, 190, 130, c(110, 28, 80), 14)
+    + path('M0 110 H800 M0 250 H800 M130 0 V330 M330 0 V380 M470 0 V390 M720 0 V410 M0 20 L330 250 L560 450', 'none', c(0, 0, 100), 18) + path('M330 0 V380', 'none', c(42, 70, 74), 14)
+    + [[30, 150, 70, 70], [160, 140, 60, 40], [230, 30, 70, 50], [370, 140, 70, 80], [500, 280, 90, 70], [620, 280, 70, 60], [370, 30, 60, 50], [30, 280, 70, 30], [370, 280, 70, 60]].map(([x, y, w, h]) => rect(x, y, w, h, c(40, 18, 82), 4)).join('')
+    + path('M405 250 C360 196 366 150 405 150 C444 150 450 196 405 250 Z', c(4, 62, 48)) + `<circle cx="405" cy="185" r="14" fill="${c(0, 0, 100)}"/>`,
+  bowl: () => rect(0, 0, 800, 450, c(204, 24, 84)) + rect(0, 300, 800, 150, c(30, 40, 60)) + path('M0 330 C260 318 500 344 800 326 M0 390 C260 402 500 374 800 392', 'none', c(28, 38, 50, .5), 3) + `<ellipse cx="400" cy="366" rx="190" ry="20" fill="${c(28, 34, 40, .4)}"/>` + path('M210 210 H590 C590 310 510 364 400 364 C290 364 210 310 210 210 Z', c(214, 40, 38)) + `<ellipse cx="400" cy="210" rx="190" ry="34" fill="${c(214, 34, 54)}"/><ellipse cx="400" cy="216" rx="164" ry="24" fill="${c(214, 38, 30)}"/>` + [[330, 196, 48, 14], [410, 178, 54, 24], [478, 200, 44, 44]].map(([x, y, r, h]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c(h, 68, 56)}"/>`).join('') + path('M236 262 C300 300 500 300 564 262', 'none', c(214, 36, 62), 8),
+  chair: () => rect(0, 0, 800, 450, c(150, 16, 82)) + rect(0, 340, 800, 110, c(150, 12, 68)) + `<ellipse cx="400" cy="408" rx="150" ry="16" fill="${c(150, 12, 48, .5)}"/>` + path('M320 60 L300 400 M480 60 L500 400 M336 260 L352 404 M464 260 L448 404', 'none', c(28, 46, 40), 16) + path('M322 70 H478 M320 120 H480 M318 170 H482', 'none', c(28, 50, 50), 18) + path('M296 246 H504 L516 276 H284 Z', c(36, 40, 82)),
+};
+const $ = (id) => document.getElementById(id);
+const M = [
+  { id: 1, who: 'Harrow Street', mail: 'news@harrowstreet.example', at: '9:12 am', sub: 'Twenty percent off oak this week', px: ['pixel.mailmetric.example'], links: 2 },
+  { id: 2, who: 'Harrow Street', mail: 'news@harrowstreet.example', at: '21 Dec', sub: 'Opening hours over the holidays', px: ['pixel.mailmetric.example'], links: 0 },
+  { id: 3, who: 'Bellbird Primary School', mail: 'office@bellbird.example', at: '20 Dec', sub: 'Table for the staff room', px: [], links: 0 },
+  { id: 4, who: 'Priya Raghunathan', mail: 'priya@pellrowe.example', at: '19 Dec', sub: 'Minutes from Friday', px: [], links: 0 },
+];
+let open = 1, bad = false, direct = new Set();
+const m = () => M.find((x) => x.id === open), num = (x) => x.px.length + x.links;
+const im = (on, name, alt) => on ? `<div class="im">${pic(art[name](), alt)}</div>` : `<div class="im is-off">${ui.icon('image')}<span>${alt}</span></div>`;
+const text = (x, on) => ({
+  1: `<h2>Twenty percent off everything in oak</h2>${im(on, 'room', 'Oak table by a window')}<p>From today until Sunday 3 January, in the shop and online. The price is taken off in the basket.</p><div class="pair"><div>${im(on, 'chair', 'Ladder-back chair')}<p><b>Ladder-back chair</b><br>$224.00, was $280.00</p></div><div>${im(on, 'bowl', 'Stoneware bowl')}<p><b>Stoneware bowl</b><br>$46.00</p></div></div>`,
+  2: `<h2>We close for four days</h2>${im(on, 'bowl', 'Bowl of oranges')}<p>Closed from Thursday 31 December to Sunday 3 January. Orders placed in between leave on Monday.</p>`,
+  3: `<p>Hello, this is the table we have now. Can you make one the same size?</p>${im(on, 'room', 'The staff room table')}<p>Thank you, Imogen</p>`,
+  4: '<p>Hi all, the minutes are in the shared folder. The main point: we open the Brunswick shop on Monday 1 February, not in January.</p><p>Priya</p>',
+}[x.id]);
+function draw(focus) {
+  const x = m(), off = bad && !direct.has(x.id) && x.id !== 4;
+  $('list').innerHTML = M.map((y) => `<li><button type="button" data-id="${y.id}" ${y.id === open ? 'aria-current="true"' : ''}><b>${y.who}</b><time>${y.at}</time><span>${y.sub}</span></button></li>`).join('');
+  $('msg').innerHTML = `<button class="ui-btn ui-btn--ghost back" data-do="back">${ui.icon('arrow-left')}Inbox</button><h1>${x.sub}</h1><div class="from"><span class="ui-avatar ui-avatar--${x.id}">${x.who.split(' ').slice(0, 2).map((w) => w[0]).join('')}</span><span class="ui-two"><span>${x.who}</span><small>${x.mail}</small></span>${num(x) ? `<button class="ui-btn shield" id="sh" data-ui-popover="why" data-ui-align="end">${ui.icon('shield')}${num(x)} ${num(x) === 1 ? 'tracker' : 'trackers'} blocked</button>` : `<time>${x.at}</time>`}</div>${off ? `<div class="hold" role="alert">${ui.icon('alert')}<p><b>Pictures could not be loaded privately</b><span>Loading them directly shows the sender your IP address.</span></p><button class="ui-btn" data-do="again">Try again</button><button class="ui-btn ui-btn--ghost" data-do="direct">Load directly</button></div>` : ''}<div class="letter">${text(x, !off)}</div>`;
+  $('why').innerHTML = num(x) ? `<h3>${x.who} cannot tell that you read this</h3><ul class="got">${x.px.length ? `<li><span>Hidden picture that reports the opening</span><span>Removed</span></li>` : ''}${x.links ? `<li><span>Codes in ${x.links} links that point to you</span><span>Removed</span></li>` : ''}<li><span>Your IP address and place</span><span>Not sent</span></li></ul><p class="ui-muted">Pressing a link still tells them that somebody came.</p>` : '';
+  if (focus) $('msg').querySelector('.hold button, .shield')?.focus({ preventScroll: true });
+}
+document.addEventListener('click', (e) => {
+  const row = e.target.closest('[data-id]'); if (row) { open = +row.dataset.id; $('mail').classList.add('is-open'); draw(); $('list').querySelector('[aria-current]')?.focus({ preventScroll: true }); scrollTo(0, 0); return; }
+  const b = e.target.closest('[data-do]'), d = b?.dataset.do; if (!d) return;
+  if (d === 'back') { $('mail').classList.remove('is-open'); $('list').querySelector('[aria-current]').focus(); }
+  if (d === 'again') { b.setAttribute('aria-busy', 'true'); setTimeout(() => { bad = false; draw(true); ui.settle($('msg')); ui.say('Pictures loaded privately'); }, 900); }
+  if (d === 'direct') { direct.add(open); draw(true); ui.settle($('msg')); ui.toast('Loaded directly, for this message only'); }
+});
+document.addEventListener('ui:state', () => { const s = ui.state; bad = s === 'error'; direct = new Set(); open = s === 'none' ? 3 : 1; draw(); if (s === 'details') queueMicrotask(() => ui.show($('why'), $('sh'), { align: 'end' })); });
+</script>
+</body>
+</html>

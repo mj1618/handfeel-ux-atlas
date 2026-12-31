@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Showcase gallery</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; }
+  body { background: var(--surface); }
+  .wrap { width: min(1120px, 100% - 64px); margin-inline: auto; padding-block: 56px 64px; }
+  h2 { font-family: var(--font-display); font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; text-wrap: balance; } .lead { margin-top: 8px; font-size: var(--fs-16); line-height: 26px; color: var(--text-muted); max-width: 60ch; }
+  @media (max-width: 860px) { .wrap { width: calc(100% - 32px); padding-block: 28px 44px; } h2 { font-size: 26px; line-height: 32px; } }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; justify-content: space-between; margin: 24px 0; }
+  .g { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 24px; } .c { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: var(--r-lg); } .c:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; } .shot { display: block; width: 100%; height: auto; border-radius: var(--r-lg); border: 1px solid var(--line); box-sizing: border-box; overflow: hidden; transition: translate var(--dur-2) var(--ease-out); } .c:hover .shot { translate: 0 -3px; } .c b { display: block; margin-top: 12px; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-medium); } .c small { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .big { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: center; margin-bottom: 8px; } .big b { margin: 6px 0 4px; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); } .big small { font-size: var(--fs-14); } .big .go { display: block; margin-top: 14px; font-weight: var(--fw-medium); color: var(--accent); }
+  .more { display: flex; justify-content: center; margin-top: 32px; }
+  @media (min-width: 641px) { #d { width: min(860px, calc(100vw - 32px)); max-width: none; } } .det { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 32px; } .det dl { display: grid; gap: 12px; } .det dt { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .det dd { line-height: 22px; } .det .ui-btn { margin-top: 20px; }
+  .p-bg { fill: var(--p0); } .p-1 { fill: var(--p1); } .p-2 { fill: var(--p2); } .p-ink { fill: var(--p3); } .p-w { fill: var(--p4); }
+  @media (max-width: 860px) { .g { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; } .big { grid-template-columns: minmax(0, 1fr); gap: 12px; } .big .go { margin-top: 6px; } .det { grid-template-columns: minmax(0, 1fr); gap: 20px; } } @media (max-width: 640px) { .g { grid-template-columns: minmax(0, 1fr); } .chips { display: flex; overflow-x: auto; margin-inline: -16px; padding-inline: 16px; scrollbar-width: none; } .chips .ui-segment { flex: none; } }
+  @media (prefers-reduced-motion: reduce) { .c:hover .shot { translate: 0; } }
+</style>
+</head>
+<body>
+<main>
+<!-- handfeel:component:start -->
+<section class="wrap"><h2>Made with Sitewell</h2><div class="bar" style="margin-top:16px"><div class="chips"><span class="ui-segment" role="group" aria-label="Kind of place" id="kinds"></span></div></div><div class="g" id="g" aria-live="polite"></div><div class="more"><button class="ui-btn ui-btn--lg" id="more">Show more</button></div></section>
+<dialog class="ui-dialog ui-dialog--sheet" id="d" aria-labelledby="dt"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dt" style="letter-spacing:0;font-family:inherit"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" id="pv" aria-label="Site before"><i data-ui-icon="chevron-left"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="nx" autofocus aria-label="Next site"><i data-ui-icon="chevron-right"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="db"></div></dialog>
+<!-- handfeel:component:end -->
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+/* The pictures are drawn for the example. In a product they are screenshots, taken again every month so they never show a site that is gone. */
+const mix = (c, n, w = 'white') => `color-mix(in oklab, var(--${c}) ${n}%, ${w})`;
+const look = (c, dark) => dark ? `--p0:${mix(c, 34, 'black')};--p1:${mix(c, 62, 'white')};--p2:${mix(c, 60, 'black')};--p3:white;--p4:${mix(c, 20, 'white')}` : `--p0:${mix(c, 12)};--p1:${mix(c, 88, 'black')};--p2:${mix(c, 38)};--p3:${mix(c, 24, 'black')};--p4:white`;
+const nav = '<rect class="p-ink" x="24" y="20" width="58" height="8" rx="4"/><rect class="p-ink" x="250" y="21" width="24" height="5" rx="2"/><rect class="p-ink" x="284" y="21" width="24" height="5" rx="2"/><rect class="p-1" x="324" y="14" width="52" height="18" rx="9"/>';
+const LAY = {
+  plate: nav + '<rect class="p-ink" x="24" y="82" width="142" height="16" rx="4"/><rect class="p-ink" x="24" y="106" width="104" height="16" rx="4"/><rect class="p-2" x="24" y="138" width="130" height="6" rx="3"/><rect class="p-1" x="24" y="160" width="72" height="24" rx="12"/><circle class="p-2" cx="292" cy="146" r="92"/><circle class="p-w" cx="292" cy="146" r="70"/><path class="p-1" d="M252 150c4-32 42-46 66-22s14 56-18 62-52-12-48-40z"/><circle class="p-2" cx="286" cy="146" r="16"/><circle class="p-ink" cx="318" cy="160" r="7"/>',
+  shelf: nav + '<rect class="p-ink" x="100" y="58" width="200" height="14" rx="4"/>' + [0, 1, 2].map((i) => `<rect class="p-w" x="${24 + i * 120}" y="96" width="112" height="96" rx="6"/><path class="${i % 2 ? 'p-1' : 'p-2'}" d="M${62 + i * 120} 180c-16-28-6-62 18-68 24 6 34 40 18 68z"/><rect class="p-ink" x="${24 + i * 120}" y="202" width="58" height="6" rx="3"/><rect class="p-1" x="${24 + i * 120}" y="216" width="30" height="6" rx="3"/>`).join(''),
+  wave: '<rect class="p-2" width="400" height="250"/><path class="p-1" d="M0 140c60-50 110 30 200 0s140-30 200 10v100H0z"/><path class="p-bg" d="M0 190c70-40 120 24 200 0s130-20 200 6v54H0z"/>' + nav + '<rect class="p-ink" x="80" y="70" width="240" height="22" rx="5"/><rect class="p-ink" x="136" y="102" width="128" height="8" rx="4"/>',
+  book: nav + '<rect class="p-1" x="24" y="50" width="352" height="96" rx="8"/><rect class="p-w" x="44" y="72" width="150" height="14" rx="4"/><rect class="p-w" x="44" y="94" width="104" height="8" rx="4"/><path class="p-2" d="M262 66c22-6 38-2 50 8 12-10 28-14 50-8v62c-22-5-38-2-50 8-12-10-28-13-50-8z"/>' + [0, 1, 2, 3].map((i) => `<rect class="p-w" x="${24 + i * 90}" y="160" width="82" height="66" rx="6"/><rect class="p-ink" x="${34 + i * 90}" y="174" width="42" height="6" rx="3"/><rect class="p-2" x="${34 + i * 90}" y="188" width="58" height="5" rx="2"/><rect class="p-2" x="${34 + i * 90}" y="200" width="46" height="5" rx="2"/>`).join(''),
+  tools: '<rect class="p-1" width="190" height="250"/><path class="p-w" d="M106 74 62 142h28l-10 50 52-72h-30l12-46z"/><rect class="p-ink" x="214" y="56" width="150" height="16" rx="4"/><rect class="p-ink" x="214" y="80" width="112" height="16" rx="4"/><rect class="p-2" x="214" y="112" width="140" height="6" rx="3"/><rect class="p-2" x="214" y="126" width="120" height="6" rx="3"/><rect class="p-1" x="214" y="156" width="150" height="34" rx="6"/><rect class="p-w" x="240" y="169" width="98" height="8" rx="4"/>',
+  door: nav + '<path class="p-2" d="M210 226V118l78-54 78 54v108z"/><path class="p-1" d="M196 124l92-66 92 66-8 10-84-58-84 58z"/><rect class="p-w" x="270" y="160" width="36" height="66"/><rect class="p-w" x="228" y="138" width="28" height="28"/><rect class="p-w" x="320" y="138" width="28" height="28"/><rect class="p-ink" x="24" y="88" width="150" height="15" rx="4"/><rect class="p-ink" x="24" y="111" width="118" height="15" rx="4"/><rect class="p-2" x="24" y="142" width="128" height="6" rx="3"/><rect class="p-1" x="24" y="166" width="82" height="24" rx="5"/>' };
+const shot = (s) => `<svg class="shot" viewBox="0 0 400 250" role="img" aria-label="Home page of ${s.n}" style="${look(s.c, s.dark)}"><rect class="p-bg" width="400" height="250"/>${LAY[s.l]}</svg>`;
+const K = ['All', 'Food', 'Shops', 'Trades', 'Schools and clubs'];
+const S = [
+  { n: 'Harbour Kitchen', p: 'Cafe, Geelong', k: 'Food', l: 'plate', c: 'c2', by: 'Rosa Bell, the owner', t: 'Two evenings', u: 'Menu, table booking, opening hours', q: 'I changed the breakfast menu from my phone while the coffee was running.' },
+  { n: 'Fernleigh Nursery', p: 'Garden shop, Ballarat', k: 'Shops', l: 'shelf', c: 'c6', by: 'Ondine Fernleigh', t: 'One weekend', u: 'Shop with 140 plants, pick-up', q: 'Saturday orders are ready before we open.' }, { n: 'Tidewater Swim', p: 'Swimming club, Lorne', k: 'Schools and clubs', l: 'wave', c: 'c1', by: 'Two parents', t: 'Three evenings', u: 'Timetable, sign-up, notices', q: 'Nobody rings about lane times any more.' },
+  { n: 'Ridge Electrical', p: 'Electricians, Colac', k: 'Trades', l: 'tools', c: 'c3', by: 'Malik Osei', t: 'One afternoon', u: 'Quote form, area map', q: 'The form asks what I used to ask on the phone.' }, { n: 'Bellbird Primary School', p: 'School, Torquay', k: 'Schools and clubs', l: 'book', c: 'c4', by: 'The school office', t: 'One week', u: 'Notices, term dates, forms', q: 'Parents find the dates without writing to us.' },
+  { n: 'Okafor and Daughters', p: 'Builders, Geelong', k: 'Trades', l: 'door', c: 'c2', by: 'Ada Okafor', t: 'Two days', u: 'Finished work, quote form', q: 'People come with a picture of what they want.' }, { n: 'Quay Coffee', p: 'Cafe, Portarlington', k: 'Food', l: 'plate', c: 'c1', dark: 1, by: 'Sam Whitlock', t: 'One evening', u: 'Menu, opening hours', q: 'One page was enough.' },
+  { n: 'Corner Books', p: 'Bookshop, Queenscliff', k: 'Shops', l: 'shelf', c: 'c5', by: 'Priya Raghunathan', t: 'Four evenings', u: 'Shop, events, gift cards', q: 'Readings fill up a week earlier.' }, { n: 'Marlow Plumbing', p: 'Plumbers, Anglesea', k: 'Trades', l: 'tools', c: 'c1', by: 'Jo Marlow', t: 'One afternoon', u: 'Call button, prices', q: 'The price list saves me ten calls a week.' }, { n: 'Barwon Rowing', p: 'Rowing club, Barwon Heads', k: 'Schools and clubs', l: 'wave', c: 'c3', dark: 1, by: 'The club secretary', t: 'Two evenings', u: 'Results, sign-up', q: 'Results are up before the boats are dry.' }];
+let kind = 'All', n = 6, at = 0; const list = () => S.filter((s) => kind === 'All' || s.k === kind);
+function draw() {
+  $('kinds').innerHTML = K.map((k) => `<button data-value="${k}" aria-pressed="${k === kind}">${k}</button>`).join(''); const a = list(), top = kind === 'All', max = top ? n + 1 : n;
+  $('g').innerHTML = a.slice(0, max).map((s, i) => top && !i ? `<button class="c big" data-i="${S.indexOf(s)}">${shot(s)}<span><small>Pick of the week</small><b>${s.n}</b><small>${s.p}. Made by ${s.by.replace(', the owner', '')} in ${s.t.toLowerCase()}.</small><span class="go">How it was made</span></span></button>` : `<button class="c" data-i="${S.indexOf(s)}">${shot(s)}<b>${s.n}</b><small>${s.p}</small></button>`).join('');
+  $('more').hidden = a.length <= max; $('more').textContent = `Show ${a.length - max} more`;
+}
+function detail() { const s = S[at]; $('dt').textContent = s.n; $('db').innerHTML = `<div class="det">${shot(s)}<div><dl><div><dt>Made by</dt><dd>${s.by}</dd></div><div><dt>Time it took</dt><dd>${s.t}</dd></div><div><dt>Uses</dt><dd>${s.u}</dd></div></dl><p style="margin-top:16px">“${s.q}”</p><button class="ui-btn ui-btn--primary ui-btn--block" data-start>Start with this layout</button></div></div>`; }
+const step = (d) => { const a = list(), i = a.indexOf(S[at]); at = S.indexOf(a[(i + d + a.length) % a.length]); detail(); ui.say(S[at].n); };
+$('kinds').addEventListener('ui:change', (e) => { kind = e.detail.value; n = 6; draw(); $('kinds').querySelector('[aria-pressed=true]').focus(); ui.say(`${list().length} sites`); });
+$('g').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) { at = +b.dataset.i; detail(); ui.open('d', b); } });
+$('more').onclick = () => { const was = $('g').children.length; n = 99; draw(); $('g').children[was]?.focus(); };
+$('pv').onclick = () => step(-1); $('nx').onclick = () => step(1); $('d').addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
+$('db').addEventListener('click', (e) => { if (e.target.closest('[data-start]')) { ui.close('d'); ui.toast(`A copy of the layout of ${S[at].n} opens, with your own words`); } });
+document.addEventListener('ui:state', () => { kind = ui.state === 'filtered' ? 'Trades' : 'All'; n = 6; draw(); if (ui.state === 'how-it-was-made') { at = 0; detail(); requestAnimationFrame(() => ui.open('d', $('g').firstChild)); } });
+</script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Permit application</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the same in every option of this type */
+  body { margin: 0; background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; } ul, ol, fieldset { padding: 0; } ul, ol { list-style: none; } fieldset { border: 0; min-width: 0; }
+  p, li { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; } [hidden] { display: none !important; }
+  h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+  .ui-page { max-width: 1120px; margin-inline: auto; width: 100%; box-sizing: border-box; }
+  .top { display: grid; gap: 4px; } .top p { color: var(--text-muted); max-width: 64ch; }
+  @media (max-width: 860px) { h1 { font-size: 22px; line-height: 28px; } .ui-page { padding-top: var(--sp-5); } }
+  /* this option */
+  .ui-page { max-width: 1000px; } .split { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: var(--sp-10); align-items: start; } .ask { display: grid; gap: var(--sp-6); } .ask h2 { font-size: var(--fs-20); line-height: 28px; } .do { display: flex; gap: var(--sp-2); }
+  .sum { position: sticky; top: var(--sp-6); display: grid; gap: var(--sp-4); padding-left: var(--sp-6); border-left: 1px solid var(--line); } .sum dt { color: var(--text-muted); font-size: var(--fs-13); } .sum dd { font-weight: var(--fw-strong); } .sum .big { font-size: var(--fs-24); line-height: 32px; font-variant-numeric: tabular-nums; }
+  .kinds { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); }
+  .plan { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); } .plan text { font: 13px var(--font-ui); fill: var(--text); } .plan .m { fill: var(--text-muted); } .plan .shop { fill: var(--surface-2); } .plan .road { fill: var(--wash-2); } .plan .t { fill: var(--wash-accent); stroke: var(--accent); } .plan .way { stroke: var(--good); stroke-width: 2; } .plan .way.is-bad { stroke: var(--bad); } .plan .w { font-weight: 600; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-5); } .docs li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-2) var(--sp-4); align-items: center; padding: var(--sp-4) 0; border-top: 1px solid var(--line); } .docs p { color: var(--text-muted); font-size: var(--fs-13); } .docs p.is-ok { color: var(--good); } .docs p.is-bad { color: var(--bad); } .docs .ui-row { flex-wrap: wrap; }
+  .after { display: grid; gap: var(--sp-6); max-width: 620px; } .win { display: grid; gap: 4px; padding: var(--sp-6); text-align: center; border: 2px solid var(--text); border-radius: 4px; } .win b { font-size: var(--fs-24); line-height: 32px; }
+  .short { display: none; }
+  @media (max-width: 860px) { .split { grid-template-columns: minmax(0, 1fr); } .sum { display: none; } .short { display: block; } .bar { position: sticky; bottom: 0; background: var(--surface); border-top: 1px solid var(--line); margin: 0 calc(-1 * var(--sp-4)); padding: var(--sp-3) var(--sp-4); display: grid; gap: var(--sp-2); } .bar .ui-btn--primary { flex: 1; } html { --bar-bottom: 110px; } }
+  @media (max-width: 640px) { .kinds { grid-template-columns: minmax(0, 1fr); } .plan text { font-size: 17px; } .docs li { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="ui-page">
+  <div id="form">
+    <header class="top" style="margin-bottom:24px"><h1>Apply for a permit</h1></header>
+    <ol class="ui-steps" id="steps" style="margin-bottom:32px"><li><button type="button">Kind</button></li><li><button type="button">Place</button></li><li><button type="button">Plans</button></li><li><button type="button">Fee</button></li></ol>
+    <div class="split"><form class="ask" id="ask" novalidate>
+      <section data-step="0" class="ui-stack ui-stack--lg"><h2 tabindex="-1" id="k-t">What do you want to do?</h2><div class="kinds" role="radiogroup" aria-labelledby="k-t" id="kinds"></div></section>
+      <section data-step="1" class="ui-stack ui-stack--lg" hidden><h2 tabindex="-1">Where, and how much space?</h2>
+        <div class="ui-field"><label class="ui-label" for="where">Address</label><input class="ui-input" id="where" autocomplete="street-address"></div>
+        <div id="space" class="ui-stack ui-stack--lg"><div class="two"><div class="ui-field"><label class="ui-label" for="tables">Tables</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="tables" type="number" min="1" max="6" value="4"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more"><i data-ui-icon="plus sm"></i></button></div></div>
+          <div class="ui-field"><label class="ui-label" for="deep">Out from the wall</label><span class="ui-select"><select id="deep"><option value="0.8">0.8 m, one row of chairs</option><option value="1.2">1.2 m, chairs on two sides</option><option value="1.8">1.8 m, large tables</option></select></span></div></div>
+          <div id="map"></div><div id="rule" role="status"></div></div></section>
+      <section data-step="2" class="ui-stack ui-stack--lg" hidden><h2 tabindex="-1">Add your plans and papers</h2><ul class="docs" id="docs"></ul></section>
+      <section data-step="3" class="ui-stack ui-stack--lg" hidden><h2 tabindex="-1">Check, then pay</h2><div id="check"></div></section>
+      <div class="bar"><p class="short ui-small" id="short"></p><div class="do"><button class="ui-btn ui-btn--lg" type="button" id="back">Back</button><button class="ui-btn ui-btn--primary ui-btn--lg" id="next">Next</button></div><p class="ui-error" id="stop" role="alert" hidden><span></span></p></div>
+    </form><dl class="sum" id="sum"></dl></div>
+  </div>
+  <section class="after" id="after" hidden></section>
+</main>
+<input type="file" id="file" hidden accept=".pdf,.jpg,.jpeg,.png" aria-label="Choose a file">
+<!-- handfeel:component:end -->
+<script>
+{
+  /* the same in every option of this type */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast, money } = ui, h = ui.escape, D = ui.date;
+  const long = (iso) => { const d = D.fromIso(iso); return `${d.getDate()} ${D.MONTHS[d.getMonth()]} ${d.getFullYear()}`; };
+  const see = (el) => { if (!el) return; el.focus({ preventScroll: true }); const r = el.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) scrollTo(0, 0); };
+  document.addEventListener('click', (e) => { if (e.target.closest('[data-demo]')) { e.preventDefault(); toast('That page is not part of this demo', { kind: 'info' }); } });
+  /* this option */
+  const KIND = { tables: ['Put tables outside', 'On the footpath or the street', 126, 20], sign: ['Put up a sign', 'On the wall, the window or an awning', 98, 10], event: ['Hold an event', 'In a street or a park', 240, 30], build: ['Build or change a building', 'Walls, roof, drains or use', 610, 60] };
+  let A, step = 0, slot = '', after = '';
+  const footpath = 3.2, free = () => +(footpath - A.deep).toFixed(1), tight = () => A.kind === 'tables' && free() < 1.5;
+  const fee = () => { const base = KIND[A.kind]?.[2] ?? 0; return A.kind === 'tables' ? [['Application', base], [`${A.tables} tables, 12 months`, A.tables * 15]] : [['Application', base]]; };
+  const total = () => fee().reduce((s, [, n]) => s + n, 0);
+  const by = () => { let d = D.today(), n = KIND[A.kind]?.[3] ?? 0; while (n) { d = D.addDays(d, 1); if (d.getDay() % 6) n--; } return long(D.iso(d)); };
+  const NEED = () => [A.kind === 'tables' ? ['plan', 'Drawing of the space', 'Made from step 2'] : ['plan', 'Drawing with sizes', 'PDF or photo, up to 20 MB'], ['cover', 'Public liability insurance', 'For at least $10 million'], ['photo', 'Photo of the place', 'Taken from across the street']];
+  const missing = () => NEED().filter(([k]) => !A.docs[k]?.ok);
+  function kinds() { $('#kinds').innerHTML = Object.entries(KIND).map(([k, [t, s]]) => `<label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="kind" value="${k}" ${A.kind === k ? 'checked' : ''}><span class="ui-choice__text"><b>${t}</b><span class="ui-small ui-muted">${s}</span></span></label>`).join(''); }
+  function sum() {
+    $('#sum').innerHTML = A.kind ? `<div><dt>Fee</dt><dd class="big">${money(total())}</dd></div><div><dt>Decision by</dt><dd>${by()}</dd></div><div><dt>You need</dt><dd>${NEED().map((n) => n[1]).join('<br>')}</dd></div>` : `<div><dt>Fee and time</dt><dd style="font-weight:400">Choose a kind to see them.</dd></div>`;
+    $('#short').innerHTML = A.kind ? `<b>${money(total())}</b>, decision by ${by()}` : '';
+  }
+  function map() {
+    const y = 60, s = 45, d = A.deep * s, f = free() * s, n = A.tables, w = 420 / n;
+    $('#space').hidden = A.kind !== 'tables';
+    $('#map').innerHTML = `<svg class="plan" viewBox="0 0 560 252" role="img" aria-label="Plan from above: ${n} tables, ${A.deep} metres deep. ${free()} metres stay free to walk."><rect class="shop" width="560" height="${y}"/><text x="20" y="36">Your shop</text>${Array.from({ length: n }, (_, i) => `<rect class="t" x="${20 + i * w + 5}" y="${y + 5}" width="${w - 10}" height="${d - 10}" rx="4"/>`).join('')}<line class="way ${tight() ? 'is-bad' : ''}" x1="480" x2="480" y1="${y + d + 3}" y2="${y + d + f - 3}"/><text class="w" x="490" y="${y + d + f / 2 + 5}">${free()} m</text><text class="m" x="20" y="${y + d + f / 2 + 5}">Free to walk</text><rect class="road" y="${y + footpath * s}" width="560" height="60"/><text class="m" x="20" y="${y + footpath * s + 34}">Street</text></svg>`;
+    $('#rule').innerHTML = tight() ? `<div class="ui-alert ui-alert--bad">${icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">Too narrow: 1.5 m must stay free to walk</p><p>Choose 1.2 m from the wall or less.</p></div></div>` : `<p class="ui-row"><span style="color:var(--good);display:inline-flex">${icon('check')}</span>Enough space to walk past. The rule is 1.5 m.</p>`;
+  }
+  function docs() {
+    $('#docs').innerHTML = NEED().map(([k, t, s]) => { const d = A.docs[k]; return `<li><div><b>${t}</b><p class="${d ? (d.ok ? 'is-ok' : 'is-bad') : ''}">${d ? h(d.t) : s}</p></div><div class="ui-row">${d?.ok ? `<button type="button" class="ui-btn" data-off="${k}" aria-label="Remove ${t.toLowerCase()}">Remove</button>` : `${k === 'cover' ? '<button type="button" class="ui-btn" id="last">Use last year’s</button>' : ''}<button type="button" class="ui-btn" data-file="${k}" aria-label="Add ${t.toLowerCase()}">${icon('upload')}Add file</button>`}</div></li>`; }).join('');
+  }
+  function check() {
+    $('#check').innerHTML = `<div class="ui-stack ui-stack--lg"><dl class="ui-dl ui-dl--rows">${[['Permit', KIND[A.kind][0], 0], ['Place', A.where, 1], ...(A.kind === 'tables' ? [['Space', `${A.tables} tables, ${A.deep} m from the wall`, 1]] : []), ['Papers', NEED().map((n) => n[1]).join(', '), 2]].map(([t, v, s]) => `<div><dt>${t}</dt><dd>${h(v)}</dd><button type="button" class="ui-btn ui-btn--link" data-go="${s}" aria-label="Change ${t.toLowerCase()}">Change</button></div>`).join('')}</dl><dl class="ui-totals">${fee().map(([t, n]) => `<dt>${t}</dt><dd>${money(n, '')}</dd>`).join('')}<div class="ui-totals__sum"><dt>Total AUD</dt><dd>${money(total(), '')}</dd></div></dl><p class="ui-muted">Card ending 4471. If the permit is refused, you get the fee for the tables back, not the ${money(KIND[A.kind][2])} for the application.</p></div>`;
+  }
+  function draw() { sum(); if (step === 1) map(); if (step === 2) docs(); if (step === 3) check(); $('#next').textContent = step === 3 ? `Pay ${money(total())} and send` : 'Next'; }
+  function go(n, focus = true) {
+    step = n; $$('[data-step]').forEach((el) => { el.hidden = +el.dataset.step !== n; });
+    $$('#steps li').forEach((li, i) => { li.classList.toggle('is-done', i < n); i === n ? li.setAttribute('aria-current', 'step') : li.removeAttribute('aria-current'); });
+    $('#back').hidden = !n; $('#stop').hidden = true; draw(); if (focus) { scrollTo(0, 0); $(`[data-step="${n}"] h2`).focus({ preventScroll: true }); }
+  }
+  const block = (n) => n === 0 && !A.kind ? 'Choose what you want to do' : n === 1 && !A.where.trim() ? 'Write the address' : n === 1 && tight() ? 'Leave 1.5 m free to walk, then go on' : n === 2 && missing().length ? `Still to add: ${missing().map((m) => m[1].toLowerCase()).join(', ')}` : '';
+  function to(n) { for (let i = 0; i < n; i++) { const b = block(i); if (b) { if (step !== i) go(i); $('#stop').hidden = false; $('#stop span').textContent = b; return; } } go(n); }
+  function status(s, focus) {
+    after = s; $('#form').hidden = true; const el = $('#after'); el.hidden = false;
+    const more = s === 'more-needed', ok = s === 'approved', when = by();
+    const T = [['Received and paid', 'Today, 2:41 pm', 1], ['Papers checked', ok ? '30 December 2026' : more ? 'Waiting for you' : 'By 4 January 2027', ok ? 1 : 2], ['Neighbours asked', ok ? '18 January 2027' : 'Two weeks', ok ? 1 : 0], ['Decision', ok ? '21 January 2027' : `By ${when}`, ok ? 1 : 0]];
+    el.innerHTML = `<header class="top"><h1 tabindex="-1">${ok ? 'You have the permit' : more ? 'Send one more paper by 11 January' : 'We have your application'}</h1><p>${ok ? 'Put it in the window where people can read it.' : more ? 'The insurance is for $5 million. The rule is $10 million.' : `You need to do nothing now. You hear from us by ${when}.`}</p></header>
+      ${ok ? `<div class="win"><span>Permit OT-2027-0318</span><b>4 tables on the footpath</b><span>214 Harrow Street, Fitzroy</span><span>Until 20 January 2028</span></div><div class="do"><button class="ui-btn ui-btn--primary ui-btn--lg" data-got>${icon('printer')}Print for the window</button></div>` : ''}
+      ${more ? `<div class="do"><button class="ui-btn ui-btn--primary ui-btn--lg" data-file="cover">${icon('upload')}Add new insurance</button><button class="ui-btn ui-btn--lg" data-demo>Ask the council</button></div>` : ''}
+      <ol class="ui-timeline">${T.map(([t, d, n]) => `<li class="${n === 1 ? 'is-done' : n === 2 ? 'is-now' : 'is-next'}">${n === 2 ? `<b>${t}</b>` : `<span>${t}</span>`}<time>${d}</time></li>`).join('')}</ol>
+      <dl class="ui-dl ui-dl--rows"><div><dt>Reference</dt><dd class="ui-num">OT-2027-0318</dd></div><div><dt>Permit</dt><dd>${KIND[A.kind][0]}</dd></div><div><dt>Paid</dt><dd class="ui-num">${money(total())}</dd></div></dl>`;
+    if (focus) { scrollTo(0, 0); $('h1', el).focus({ preventScroll: true }); }
+  }
+  $('#ask').addEventListener('change', (e) => { if (e.target.name === 'kind') { A.kind = e.target.value; A.docs.plan = A.kind === 'tables' ? { ok: 1, t: 'Made from step 2' } : null; $('#stop').hidden = true; draw(); } if (e.target.id === 'deep') { A.deep = +e.target.value; draw(); } });
+  $('#ask').addEventListener('input', (e) => { if (e.target.id === 'where') A.where = e.target.value; if (e.target.id === 'tables') { A.tables = Math.min(6, Math.max(1, +e.target.value || 1)); draw(); } $('#stop').hidden = true; });
+  $('#ask').addEventListener('submit', (e) => { e.preventDefault(); if (step < 3) { to(step + 1); ui.settle($('.bar')); return; } const b = $('#next'); if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); status('waiting', true); }, 900); });
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.closest('#steps')) { const n = $$('#steps button').indexOf(b); n < step ? go(n) : to(n); }
+    if (b.id === 'back') go(step - 1); if (b.dataset.go) go(+b.dataset.go);
+    if (b.dataset.file) { slot = b.dataset.file; $('#file').value = ''; $('#file').click(); }
+    if (b.dataset.off) { const k = b.dataset.off; A.docs[k] = null; draw(); $(`[data-file="${k}"]`).focus(); }
+    if (b.id === 'last') { A.docs.cover = { ok: 1, t: 'Insurance 2026.pdf, runs until 30 June 2027' }; $('#stop').hidden = true; draw(); $('[data-off=cover]').focus(); }
+    if (b.hasAttribute('data-got')) toast('Permit OT-2027-0318.pdf is ready to print', { kind: 'good' });
+  });
+  $('#file').addEventListener('change', () => {
+    const f = $('#file').files[0]; if (!f) return; const size = f.size / 1048576, good = /\.(pdf|jpe?g|png)$/i.test(f.name) && size <= 20;
+    if (after) { if (good) { status('waiting', true); toast(`${f.name} is sent to the council`, { kind: 'good' }); } else toast('Choose a PDF or a photo of up to 20 MB', { kind: 'bad' }); return; }
+    A.docs[slot] = good ? { ok: 1, t: `${f.name}, ${size < .1 ? 'under 0.1' : size.toFixed(1)} MB` } : { t: size > 20 ? `${f.name} is ${Math.round(size)} MB. The limit is 20 MB.` : `${f.name} cannot be opened. Add a PDF or a photo.` }; $('#stop').hidden = true; draw(); ($(`[data-off="${slot}"]`) || $(`[data-file="${slot}"]`)).focus();
+  });
+  document.addEventListener('ui:state', () => {
+    const s = ui.state; after = ''; $('#form').hidden = false; $('#after').hidden = true;
+    A = { kind: 'tables', where: '214 Harrow Street, Fitzroy VIC 3065', tables: 4, deep: 1.2, docs: { plan: { ok: 1, t: 'Made from step 2' } } }; if (s === 'too-narrow') A.deep = 1.8;
+    if (!['default', 'place', 'too-narrow'].includes(s)) Object.assign(A.docs, { cover: { ok: 1, t: 'Insurance 2026.pdf, runs until 30 June 2027' }, photo: { ok: 1, t: 'Shopfront.jpg, 2.4 MB' } });
+    $('#where').value = A.where; $('#tables').value = A.tables; $('#deep').value = A.deep; kinds(); go({ place: 1, 'too-narrow': 1, pay: 3 }[s] ?? 0, false);
+    if (['waiting', 'more-needed', 'approved'].includes(s)) status(s, false);
+  });
+}
+</script>
+</body>
+</html>

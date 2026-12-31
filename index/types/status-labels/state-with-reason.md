@@ -85,6 +85,7 @@ Name on the first line, badge on the second, reason on the third at full width. 
 - [Approval chain tracker](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/who-has-it-now.md) in Progress and status trackers: The steps are people: who said yes, whose turn it is and how long they have had it.
 - Alternative to [Verified badge with who checked](https://mj1618.github.io/handfeel-ux-atlas/index/types/feed-controls/verified-badge.md) in Feed controls: A tick right after the name. Press it to see who checked, when and how.
 - Alternative to [Watch status with review date](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-labels/watching-with-a-plan.md): Says what is watched and until when. Then it changes to Decide now.
+- Alternative to [Grade or score label](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-marks/grade-label.md) in Marks on text and rows: A letter or a number with its word sums up quality or risk; press it to see why.
 
 ## Tested by agents, not by people
 

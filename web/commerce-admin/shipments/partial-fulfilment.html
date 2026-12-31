@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Send part of an order</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--bg); } .ui-page { max-width: 1080px; margin-inline: auto; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 20px; } .panel h2, .panel h3 { margin: 0 0 12px; font-size: var(--fs-16); line-height: var(--lh-16); } .panel p { margin: 0; } .panel[hidden] { display: none; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start; } .two[hidden] { display: none; } .two > * { min-width: 0; } .stack { display: grid; gap: 16px; min-width: 0; }
+.sum { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; } .big { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.pagehead { display: grid; gap: 4px; } .pagehead h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); overflow-wrap: anywhere; } .pagehead p { margin: 0; color: var(--text-muted); }
+[tabindex="-1"]:focus { outline: none; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .panel { padding: 16px; } .ui-page { padding-bottom: 40px; } }
+.ln { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 20px; padding: 14px 0; border-top: 1px solid var(--line); align-items: center; } .ln:first-of-type { border-top: 0; } .ln .ui-stepper { width: 124px; } .ln .q { display: flex; align-items: center; gap: 10px; } .ln .of { color: var(--text-muted); min-width: 34px; font-variant-numeric: tabular-nums; }
+.ln small { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .ln small.short { color: var(--text); display: flex; gap: 6px; } .ln small.short .ui-icon { color: var(--warn); flex: none; margin-top: 2px; } .ln b { font-weight: var(--fw-medium); }
+.plan { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; } .plan .ui-muted { display: block; } .side { position: sticky; top: 16px; }
+.done li { padding: 6px 0; display: flex; justify-content: space-between; gap: 16px; } .done ul { list-style: none; margin: 0; padding: 0; } .head { display: flex; justify-content: space-between; gap: 12px; align-items: center; margin-bottom: 8px; } .head h2 { margin: 0 !important; }
+@media (max-width: 640px) { .ln { grid-template-columns: minmax(0, 1fr); } .side { position: static; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="ui-page"><header class="pagehead"><h1 id="h1" tabindex="-1">Send order #4182</h1><p>Margaux Oyelaran · placed yesterday · paid $1,118.00</p></header>
+<form class="two" id="form" novalidate><section class="panel" aria-labelledby="t"><div class="head"><h2 id="t">How many go out now?</h2><button type="button" class="ui-btn ui-btn--sm" id="all">All we have</button></div><div id="lines"></div></section>
+<aside class="side"><section class="panel"><ul class="plan"><li><span class="big" id="now"></span><span class="ui-muted" id="nowkg"></span></li><li id="later"></li></ul><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="go" style="margin-top:16px"></button><label class="ui-choice" style="margin-top:14px"><input class="ui-check" type="checkbox" id="tell" checked><span class="ui-choice__text"><span>Email Margaux what comes when</span></span></label></section></aside></form>
+<div class="stack" id="after" hidden></div></main>
+<!-- handfeel:component:end -->
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const L = { lamp: { n: 'Desk lamp, brass', kg: 1.4 }, wool: { n: 'Wool throw, charcoal', kg: 0.9 }, cush: { n: 'Linen cushion cover, 50 × 50 cm', kg: 0.2 }, dish: { n: 'Dinner set, 16 pieces', kg: 8.6 } };
+const kg = (n) => (Math.round(n * 10) / 10).toFixed(1) + ' kg', many = (n, one, more) => n + ' ' + (n === 1 ? one : more || one + 's');
+const day = (d) => ui.date.DAYS[d.getDay()].slice(0, 3) + ' ' + d.getDate() + ' ' + ui.date.MONTHS[d.getMonth()].slice(0, 3);
+const T = ui.date.today(), $id = (x) => document.getElementById(x), form = $id('form'), lines = $id('lines');
+let order = [], sent = []; // order: what is still to send
+const have = (o) => Math.min(o.left, o.stock);
+function rows() {
+  lines.innerHTML = order.map((o, i) => '<div class="ln"><div><b>' + L[o.k].n + '</b><br><small></small></div><div class="q"><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer ' + L[o.k].n + '">' + ui.icon('minus', 'sm') + '</button><input class="ui-input" id="q' + i + '" type="number" min="0" max="' + have(o) + '" value="' + have(o) + '" aria-label="' + L[o.k].n + ', send now"' + (o.stock ? '' : ' disabled') + '><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more ' + L[o.k].n + '">' + ui.icon('plus', 'sm') + '</button></div><span class="of">of ' + o.left + '</span></div></div>').join('');
+  $$('.ln small', lines).forEach((s, i) => { const o = order[i], short = o.stock < o.left; s.className = short ? 'short' : ''; s.innerHTML = short ? ui.icon('clock', 'sm') + (o.stock ? 'Only ' + o.stock + ' on the shelf, more ' : 'None on the shelf, ') + (o.back ? 'expected ' + day(o.back) : 'no date yet') : 'On the shelf'; });
+}
+const take = () => order.map((o, i) => { const v = Math.floor(+$id('q' + i).value) || 0; return Math.max(0, Math.min(v, have(o))); });
+const names = (a) => a.map(([o, n]) => n + ' × ' + L[o.k].n).join(', ');
+function sum() {
+  const t = take(), n = t.reduce((a, b) => a + b, 0), all = order.reduce((a, o) => a + o.left, 0), rest = order.map((o, i) => [o, o.left - t[i]]).filter((x) => x[1]), w = order.reduce((a, o, i) => a + t[i] * L[o.k].kg, 0);
+  $id('now').textContent = n ? many(n, 'item') + ' now' : 'Nothing to send yet'; $id('nowkg').textContent = n ? kg(w) + ' in this parcel' : '';
+  const dates = rest.map(([o]) => o.back).filter(Boolean).sort((a, b) => b - a), all_dated = rest.every(([o, r]) => o.back || o.stock >= o.left);
+  $id('later').innerHTML = rest.length ? '<b>Still to send</b><span class="ui-muted">' + names(rest) + '</span><span class="ui-muted">' + (dates.length ? 'Expected ' + day(dates[0]) : all_dated ? 'On the shelf' : 'No date yet') + '. The order stays open.</span>' : '<b>That is the whole order</b><span class="ui-muted">It closes when the parcel is sent.</span>';
+  const go = $id('go'); const words = n ? 'Send ' + many(n, 'item') : 'Send'; if (go.textContent !== words) go.textContent = words; /* new words during a press would swallow the press */ go.disabled = !n; return { t, n, rest };
+}
+form.addEventListener('input', sum); form.addEventListener('change', () => { take().forEach((v, i) => { const q = $id('q' + i); if (+q.value !== v || q.value === '') { if (+q.value > v) ui.toast(order[i].stock < order[i].left ? 'Only ' + v + ' on the shelf' : 'Only ' + v + ' ordered', { kind: 'warn' }); q.value = v; } }); sum(); });
+$id('all').addEventListener('click', () => { order.forEach((o, i) => { $id('q' + i).value = have(o); }); sum(); });
+form.addEventListener('submit', (e) => { e.preventDefault(); const r = sum(); if (r.n) send(r); });
+function send(r) { const was = order.map((o) => ({ ...o })); sent.push(order.map((o, i) => [o, r.t[i]]).filter((x) => x[1])); order = r.rest.map(([o, n]) => ({ ...o, left: n, stock: o.stock - (o.left - n) })); after(); $id('h1').focus(); ui.settle($id('after')); ui.toast(many(r.n, 'item') + ' marked as sent', { action: 'Undo', onAction() { sent.pop(); order = was; back(); } }); }
+function after() { form.hidden = true; const a = $id('after'); a.hidden = false; $id('h1').textContent = order.length ? 'Order #4182 is partly sent' : 'Order #4182 is sent'; const li = (l) => '<ul>' + l.map(([o, n]) => '<li><span>' + L[o.k].n + '</span><span class="ui-num">' + n + '</span></li>').join('') + '</ul>';
+  a.innerHTML = (order.length ? '<section class="panel done"><div class="head"><h2>Still to send</h2><span class="ui-status">Waiting</span></div>' + li(order.map((o) => [o, o.left])) + '<p class="ui-small ui-muted" style="margin:8px 0 14px">' + (order.some((o) => o.stock) ? 'Some of it is on the shelf.' : order[0].back ? 'Expected ' + day(order[0].back) + '. We put the order back in the packing list that day.' : 'No date yet.') + '</p><div class="ui-row ui-row--wrap"><button type="button" class="ui-btn" id="more">Send more</button></div></section>' : '') + sent.map((s, i) => '<section class="panel done"><div class="head"><h2>Parcel ' + (i + 1) + '</h2><span class="ui-status ui-status--done">Sent today</span></div>' + li(s) + '</section>').reverse().join('');
+  const m = $id('more'); if (m) m.addEventListener('click', back); }
+function back() { $id('after').hidden = true; form.hidden = false; $id('h1').textContent = sent.length ? 'Send the rest of order #4182' : 'Send order #4182'; rows(); sum(); $id('h1').focus(); }
+document.addEventListener('ui:state', () => { const s = ui.state, d = ui.date.addDays(T, 8); sent = []; order = [{ k: 'lamp', left: 1, stock: 1 }, { k: 'wool', left: 2, stock: 2 }, { k: 'cush', left: 4, stock: 3, back: d }, { k: 'dish', left: 2, stock: 0, back: d }];
+  if (s === 'all-in-stock') order.forEach((o) => { o.stock = 9; }); if (s === 'nothing-in-stock') order.forEach((o) => { o.stock = 0; o.back = o.k === 'dish' ? null : d; });
+  if (s === 'partly-sent') { sent = [[[order[0], 1], [order[1], 2], [order[2], 3]]]; order = [{ k: 'cush', left: 1, stock: 0, back: d }, { k: 'dish', left: 2, stock: 0, back: d }]; after(); return; }
+  if (s === 'second-parcel') { sent = [[[order[0], 1], [order[1], 2], [order[2], 3]]]; order = [{ k: 'cush', left: 1, stock: 12 }, { k: 'dish', left: 2, stock: 6 }]; }
+  back(); document.activeElement.blur(); });
+</script>
+</body>
+</html>

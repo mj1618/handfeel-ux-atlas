@@ -86,3 +86,4 @@ The same. The keyboard has @ and dot, and starts without a capital. The two butt
 - [Text field](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields/hint-then-error.md) in Text fields: A label, a box and a hint. If the answer is wrong, the error replaces the hint.
 - [Validation and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md): Show people what is wrong in a form and how to fix it.
 - Alternative to [Username field](https://mj1618.github.io/handfeel-ux-atlas/index/types/personal-details-fields/username-field.md): It suggests a username from your name, checks it and offers free ones.
+- Alternative to [Type it twice to confirm](https://mj1618.github.io/handfeel-ux-atlas/index/types/field-helpers/confirm-field.md) in Fields for hard-to-type things: Type it again in a second box. If the two differ, the place is marked.

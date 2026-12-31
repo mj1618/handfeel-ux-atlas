@@ -91,3 +91,4 @@ One column. The similar topics are a button right under the title, 4 similar top
 - [Create post box above a feed](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers/create-post-box.md): One line above the feed that opens into a text field with photo, link and poll.
 - [Best answer first (Q&A)](https://mj1618.github.io/handfeel-ux-atlas/index/types/discussion-pages/best-answer-first.md) in Discussion and question pages: The accepted answer comes right under the question, the others follow by votes.
 - [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md): Find the answer to a problem yourself, or reach a person without starting over.
+- Alternative to [Rules at the first post](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-and-safety-pages/first-post-reminder.md) in Product support and safety pages: Three rules stand beside your first post and tick themselves off as you write.

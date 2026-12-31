@@ -47,6 +47,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - privacy-choices (Privacy settings and data requests; consent management): imports-exports, integrations, change-history, footers, confirmations
 - about-and-version (system information; about this device): help-blocks, menus, dialogs
 - client-accounts (agency account; reseller console): switchers, team-members, permissions, bulk-actions, confirmations
+- visibility-settings (Who can see and reach you; private account): connected-app-access, device-permission-prompts, feed-controls, content-moderation, share-dialogs
 
 ## Dashboards
 
@@ -131,6 +132,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - brand-kits (style guide; styleguide): colour-pickers, font-pickers, icons-logos, share-dialogs
 - glossary-pages (dictionary; A to Z of terms): names-ids-in-text, search-boxes
 - streaming-homes (Film and music start; film and series home): media-players, video-galleries
+- support-and-safety-pages (manuals and downloads; serial number lookup): help-blocks, content-moderation, post-composers
 - translations (Translated pages and texts; translate this): language-region-pickers, message-kinds
 
 ## Forms

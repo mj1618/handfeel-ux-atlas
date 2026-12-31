@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Link to selected text</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--bg); }
+  .demo { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-6); }
+  :where(.demo) :where(p, h2, h3, h4, ul, ol, dl, dd, pre) { margin: 0; } :where(.demo) :where(ul, ol) { padding: 0; list-style: none; }
+  .cap.cap { margin: 0 0 var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .forms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6); align-items: start; } .forms > * { min-width: 0; } .wide { grid-column: 1 / -1; }
+  .pane { padding: var(--sp-5); overflow-wrap: anywhere; }
+  @media (max-width: 760px) { .demo { padding: var(--sp-4); } .forms { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .pane { padding: var(--sp-4); } }
+  .win { border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); overflow: clip; } .addr { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 10px 16px; border-bottom: 1px solid var(--line); background: var(--surface-2); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .addr b { color: var(--text); font-weight: var(--fw-strong); }
+  .doc { position: relative; height: 520px; overflow: auto; padding: var(--sp-6) var(--sp-10) 220px; overscroll-behavior: contain; } .doc p { max-width: 62ch; color: var(--text); font-size: 16px; line-height: 26px; }
+
+  .doc { height: 560px; padding-top: var(--sp-8); } .doc h2 { max-width: 660px; margin: 0 auto var(--sp-3); font-size: 24px; line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; } .doc .p { position: relative; max-width: 660px; margin: 0 auto var(--sp-5); } .doc .p p { font-size: 18px; line-height: 30px; } .doc ::selection { background: color-mix(in oklab, var(--accent) 26%, var(--surface)); color: var(--text); }
+  .doc mark { padding: 2px 0; background: color-mix(in oklab, var(--c4) 34%, var(--surface)); color: var(--text); font-weight: inherit; text-decoration: none; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  .p > .ui-btn { position: absolute; top: -1px; right: -44px; color: var(--text-muted); opacity: 0; } .p:hover > .ui-btn, .p > .ui-btn:focus-visible { opacity: 1; }
+  .float { position: absolute; z-index: 5; display: flex; padding: 4px; border-radius: var(--r-md); background: var(--strong); box-shadow: var(--shadow); } .float[hidden] { display: none; } .float button { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 12px; border: 0; border-radius: calc(var(--r-md) - 3px); background: none; color: var(--on-strong); font: inherit; font-weight: var(--fw-medium); white-space: nowrap; cursor: pointer; } .float button:hover { background: color-mix(in oklab, var(--on-strong) 16%, transparent); } .float button:focus-visible { outline: 2px solid var(--on-strong); outline-offset: -3px; }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); min-height: 60px; margin-bottom: var(--sp-3); } .foot p { flex: 1 1 300px; min-width: 0; overflow-wrap: anywhere; } .old { margin: 0 auto var(--sp-5); max-width: 660px; } .old[hidden] { display: none; }
+  @media (max-width: 760px) { .doc { padding: var(--sp-5) var(--sp-4) 160px; height: 560px; } .doc .p p { font-size: 17px; line-height: 28px; } .p > .ui-btn { position: static; opacity: 1; margin-left: -10px; } .float button { min-height: 44px; } .foot .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <h1 class="ui-sr">Link to selected text</h1>
+<div class="foot"><p id="said" role="status">Select any words in the text to get a link to them.</p><button class="ui-btn" id="open" hidden><i data-ui-icon="external"></i>Open the link</button></div>
+  <div class="win"><div class="addr"><i data-ui-icon="lock sm"></i><span id="url" class="ui-truncate"></span></div><article class="doc" id="doc" tabindex="0" aria-label="Returns policy"><h2>Returns and refunds</h2><div class="ui-alert ui-alert--warn old" id="old" hidden><div class="ui-alert__body"><p class="ui-alert__title">These words have changed since the link was made</p><p id="was"></p></div></div><div id="text"></div><div class="float" id="float" hidden><button type="button"></button></div></article></div>
+</main>
+<script>
+const start = ['You can return anything within 30 days of the day it arrived. It has to be unused and in its box. Custom kitchens and cut benchtops cannot be returned.', 'We pay for the return if the item is faulty or we sent the wrong one. In every other case the customer pays, and the label costs $12.50 for up to 20 kg.', 'The refund goes back to the card or account the customer paid with, within 5 working days of the parcel reaching our warehouse. Weekends and public holidays do not count.', 'For orders over $2,000, call the customer first. A swap often suits them better than a refund.'];
+const doc = document.getElementById('doc'), box = document.getElementById('text'), float = document.getElementById('float'), said = document.getElementById('said'), openB = document.getElementById('open'), url = document.getElementById('url'), oldB = document.getElementById('old');
+let made = null, pick = null;
+float.firstElementChild.innerHTML = ui.icon('link', 'sm') + 'Copy link to this';
+const draw = (texts, hit) => { box.innerHTML = texts.map((t, i) => { const h = hit && i >= hit.p1 && i <= hit.p2 ? [i === hit.p1 ? hit.a : 0, i === hit.p2 ? hit.b : t.length] : null; return `<div class="p" data-i="${i}"><p>${h ? `${ui.escape(t.slice(0, h[0]))}<mark>${ui.escape(t.slice(...h))}</mark>${ui.escape(t.slice(h[1]))}` : ui.escape(t)}</p><button class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="Copy link to this paragraph">${ui.icon('link')}</button></div>`; }).join(''); };
+/* Long selections are named by their first and last words, short ones in full. */
+const words = (h) => { const t = h.p1 === h.p2 ? start[h.p1].slice(h.a, h.b) : start[h.p1].slice(h.a) + ' ' + start[h.p2].slice(0, h.b); const w = t.trim().split(/\s+/); return { full: t.trim(), code: w.length > 8 ? encodeURIComponent(w.slice(0, 4).join(' ')) + ',' + encodeURIComponent(w.slice(-4).join(' ')) : encodeURIComponent(t.trim()) }; };
+const showUrl = (h) => { url.innerHTML = 'help.harrow.example/returns' + (h ? `<b>#:~:text=${ui.escape(words(h).code)}</b>` : ''); };
+const offset = (node, off) => { const p = (node.nodeType === 1 ? node : node.parentElement).closest('.p p'); if (!p) return null; const r = document.createRange(); r.selectNodeContents(p); r.setEnd(node, off); return { i: +p.parentElement.dataset.i, n: r.toString().length }; };
+const look = () => {
+  const s = getSelection(); if (!s.rangeCount || s.isCollapsed || !box.contains(s.anchorNode)) { float.hidden = true; return; }
+  const r = s.getRangeAt(0), a = offset(r.startContainer, r.startOffset); let b = offset(r.endContainer, r.endOffset);
+  if (a && !b) b = { i: a.i, n: start[a.i].length };
+  if (!a || !r.toString().trim()) { float.hidden = true; return; }
+  if (b.n === 0 && b.i > a.i) b = { i: b.i - 1, n: start[b.i - 1].length };
+  /* Browsers find whole words only, so half a word at either end is completed. */
+  while (a.n > 0 && /\S/.test(start[a.i][a.n - 1]) && /\S/.test(start[a.i][a.n])) a.n -= 1;
+  while (b.n < start[b.i].length && /\S/.test(start[b.i][b.n]) && /\S/.test(start[b.i][b.n - 1])) b.n += 1;
+  pick = { p1: a.i, a: a.n, p2: b.i, b: b.n }; float.hidden = false;
+  const q = r.getBoundingClientRect(), d = doc.getBoundingClientRect(), touch = matchMedia('(pointer: coarse)').matches;
+  const above = q.top - d.top - float.offsetHeight - 8;
+  float.style.top = (touch || above < 0 ? q.bottom - d.top + 10 : above) + doc.scrollTop + 'px';
+  float.style.left = Math.max(8, Math.min(q.left - d.left + q.width / 2 - float.offsetWidth / 2, doc.clientWidth - float.offsetWidth - 8)) + 'px';
+};
+document.addEventListener('selectionchange', () => { clearTimeout(look.t); look.t = setTimeout(look, 120); });
+float.addEventListener('mousedown', (e) => e.preventDefault());
+const copy = async (h, quiet) => {
+  made = h; const w = words(h); float.hidden = true; if (!quiet) getSelection().removeAllRanges(); showUrl(h); openB.hidden = false; oldB.hidden = true;
+  said.innerHTML = `<b>Link copied</b> to “${ui.escape(w.full.length > 60 ? w.full.slice(0, 57).trim() + '...' : w.full)}”`; draw(start);
+  if (!quiet) { openB.focus({ preventScroll: true }); try { await navigator.clipboard.writeText('https://help.harrow.example/returns#:~:text=' + w.code); } catch { /* opened from disk */ } }
+};
+float.addEventListener('click', () => copy(pick));
+box.addEventListener('click', (e) => { const b = e.target.closest('.ui-btn'); if (b) { const i = +b.parentElement.dataset.i; copy({ p1: i, a: 0, p2: i, b: start[i].length }); } });
+const land = (h) => { showUrl(h); draw(start, h); const m = box.querySelector('mark'); doc.scrollTop = m.closest('.p').offsetTop - 120; said.textContent = 'What others see: the page opens at your words, marked.'; };
+openB.addEventListener('click', () => land(made));
+const demo = { p1: 2, a: start[2].indexOf('within 5'), p2: 2, b: start[2].indexOf(' of the parcel') };
+document.addEventListener('ui:state', () => requestAnimationFrame(() => {
+  if (ui.state === 'default') { const t = box.querySelector('[data-i="2"] p').firstChild, r = document.createRange(); r.setStart(t, demo.a); r.setEnd(t, demo.b); getSelection().removeAllRanges(); getSelection().addRange(r); }
+  if (ui.state === 'landed') { made = demo; openB.hidden = false; land(demo); }
+  if (ui.state === 'words-changed') { const now = [...start]; now[2] = start[2].replace('within 5 working days', 'within 3 working days'); showUrl(demo); draw(now); document.getElementById('was').textContent = 'The link pointed to “within 5 working days”. This is the page as it is today.'; oldB.hidden = false; said.textContent = 'What others see when the text was edited later.'; }
+}));
+showUrl(); draw(start);
+</script>
+</body>
+</html>

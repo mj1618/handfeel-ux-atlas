@@ -137,22 +137,22 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Chatbot flow builder `chatbot-flow-builder` | screen | 34 | mapped |  | 0 of 3 | Draw what a bot asks and says next |
 | Contribution calendar `contribution-calendar` | component | 34 | built | `pattern-charts` | 1 of 2 | A year of activity as small squares |
 | Put a chatbot on a site `embed-chatbot-setup` | flow | 34 | mapped |  | 0 of 3 | Set the look and greeting, copy the code and see it live |
-| Form made from a table `form-made-from-a-table` | screen | 34 | mapped |  | 0 of 0 | Choose fields to ask and share a link |
+| Form made from a table `form-made-from-a-table` | screen | 34 | built | `form-builders` | 1 of 1 | Choose fields to ask and share a link |
 | Formula from words `formula-from-words` | component | 34 | mapped |  | 0 of 2 | Say what to work out and get a formula with an explanation |
 | Insert a value from elsewhere `insert-variable` | component | 34 | built | `message-templates` | 3 of 3 | Put live data into a text field as a chip |
 | Link or video to summary `link-summary` | flow | 34 | mapped |  | 0 of 2 | Paste an address and get the main points |
 | Low-code app builder `low-code-app-builder` | screen | 34 | built | `page-builders` | 0 of 3 | Make an internal tool from parts and data |
 | AI model library `model-library` | page | 34 | mapped |  | 0 of 3 | Find a model by job, price, size and score |
-| Model settings panel `model-settings-panel` | component | 34 | mapped |  | 0 of 3 | Tune length, freedom and format of answers |
+| Model settings panel `model-settings-panel` | component | 34 | built | `prompt-libraries` | 1 of 4 | Tune length, freedom and format of answers |
 | Prompt versions `prompt-versions` | screen | 34 | mapped |  | 0 of 3 | Keep old wordings, compare them and choose the live one |
 | Query bar with tokens `query-bar` | component | 34 | reviewed | `search-boxes` `table-filters` | 2 of 2 | Type field and value, with help while typing |
-| Query written from a question `query-from-words` | component | 34 | mapped |  | 1 of 3 | Say it in words, check the query and why |
+| Query written from a question `query-from-words` | component | 34 | built | `code-editors` | 2 of 4 | Say it in words, check the query and why |
 | Repository page `repository-page` | page | 34 | reviewed | `project-home-pages` | 0 of 2 | What a project is, its files and its last changes |
 | Request inspector `request-log` | screen | 34 | reviewed | `log-explorers` | 1 of 2 | One call: what was sent, what came back, how long |
 | Roll back `rollback` | flow | 34 | mapped |  | 0 of 2 | Return to an earlier version fast and safely |
 | Search across files `search-across-files` | screen | 34 | mapped |  | 0 of 3 | Find each place in a project and change them safely |
 | Stack trace `stack-trace` | component | 34 | reviewed | `log-explorers` | 0 of 2 | Find the own line that led to the fault |
-| Sync connection setup `sync-connection-setup` | flow | 34 | mapped |  | 0 of 0 | Choose both ends, tables and how often |
+| Sync connection setup `sync-connection-setup` | flow | 34 | built | `integrations` | 1 of 1 | Choose both ends, tables and how often |
 | Agent picker `agent-picker` | component | 33 | mapped |  | 0 of 3 | Choose which assistant to ask |
 | Agent run controls `agent-run-controls` | component | 33 | mapped |  | 0 of 2 | Pause, resume or end a job that is running |
 | Guardrail settings `ai-guardrail-settings` | screen | 33 | mapped |  | 0 of 3 | Set topics an assistant must not touch and what it says then |
@@ -161,21 +161,21 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | AI avatar `agent-avatar` | element | 32 | mapped |  | 0 of 2 | A sign that this speaker is a machine, and which one |
 | Data clean-up suggestions `ai-cleanup-suggestions` | component | 32 | mapped |  | 1 of 5 | Find doubles, odd values and gaps and offer fixes |
 | Who wrote what: person or AI `ai-text-attribution` | component | 32 | reviewed | `writing-help` `ink-authorship-notes` | 1 of 2 | Show which passages a person wrote, and which nobody checked |
-| Artifact card in a chat `artifact-card` | element | 32 | mapped |  | 0 of 2 | Small card that opens the thing the AI made |
+| Artifact card in a chat `artifact-card` | element | 32 | reviewed | `ai-assistant-pages` | 1 of 3 | Small card that opens the thing the AI made |
 | Assistant performance report `assistant-analytics` | screen | 32 | mapped |  | 0 of 2 | How many talks an assistant solved, passed on or lost |
-| Comments on code lines `code-review-comments` | component | 32 | mapped |  | 0 of 3 | Talk about one line, offer a change, close the matter |
+| Comments on code lines `code-review-comments` | component | 32 | built | `code-reviews` | 1 of 4 | Talk about one line, offer a change, close the matter |
 | Component playground `component-playground` | component | 32 | mapped |  | 0 of 3 | Change a part's settings and see it |
 | Data labelling `data-labelling` | screen | 32 | mapped |  | 0 of 4 | Mark pictures or text so a machine can learn, fast and alike |
 | Deployment progress `deploy-progress` | screen | 32 | reviewed | `long-jobs` `status-trackers-on-terminal` | 1 of 3 | Follow a version going out and stop it if it is bad |
-| Evaluation results by version `eval-matrix` | screen | 32 | mapped |  | 0 of 3 | Cases down, versions across, better and worse marked |
+| Evaluation results by version `eval-matrix` | screen | 32 | built | `prompt-libraries` | 1 of 4 | Cases down, versions across, better and worse marked |
 | Event stream `event-stream` | screen | 32 | mapped |  | 0 of 2 | Events as they arrive, to check that sending works |
 | Code editor window `ide-layout` | layout | 32 | mapped |  | 0 of 3 | Files, code, terminal and tools in one window |
 | Image prompt options `image-prompt-options` | component | 32 | mapped |  | 0 of 3 | Set look, shape and number of pictures beside the words |
 | Incident page `incident-page` | page | 32 | reviewed | `status-pages` | 0 of 6 | Work on an outage together: state, roles, timeline |
 | Uptime check set-up `monitor-setup` | flow | 32 | mapped |  | 0 of 2 | Which address to watch, how often, and whom to tell |
 | Ask about a photo `photo-question` | component | 32 | mapped |  | 0 of 3 | Send a picture and ask what is in it or what to do |
-| Pipeline graph `pipeline-graph` | component | 32 | mapped |  | 0 of 4 | Stages of a build, what runs next to what, and what failed |
-| Result grid of a query `result-grid-of-a-query` | section | 32 | mapped |  | 0 of 0 | Rows from a query with edit and copy |
+| Pipeline graph `pipeline-graph` | component | 32 | built | `error-tracking` | 1 of 5 | Stages of a build, what runs next to what, and what failed |
+| Result grid of a query `result-grid-of-a-query` | section | 32 | built | `code-editors` | 1 of 1 | Rows from a query with edit and copy |
 | Status page editor `status-page-editor` | screen | 32 | mapped |  | 0 of 2 | Write an update in a hurry and tell the right people |
 | Step settings `step-settings-panel` | component | 32 | reviewed | `automation-builders` | 1 of 2 | Fill in one step, with data from the steps before |
 | Token counter `token-counter` | element | 32 | mapped |  | 1 of 3 | Size and price of a request while it is written |
@@ -410,6 +410,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Several cursors at once `multi-cursor` | component | 20 | reviewed | `next-match-multicursor` | 0 of 3 | Change many alike places in one go |
 | Notebook cell `notebook-cell` | component | 20 | mapped |  | 0 of 3 | One piece to run, with its output below |
 | Outlier list `outlier-list` | component | 20 | mapped |  | 0 of 0 | Points far from others to check |
+| Put a service to sleep and wake it `pause-and-resume-service` | flow | 20 | mapped |  | 0 of 3 | Stop an idle server or database, see what it still costs and cannot do, and start it again |
 | Rename everywhere `rename-everywhere` | flow | 20 | mapped |  | 0 of 2 | Change a name in all places after a look |
 | Sequence diagram `sequence-diagram` | component | 20 | mapped |  | 0 of 4 | Who asks whom, in which order |
 | Start from an existing website `site-from-address` | flow | 20 | mapped |  | 0 of 3 | Give an address and get a rebuilt first version of that site to change |

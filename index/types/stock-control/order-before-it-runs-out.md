@@ -87,6 +87,7 @@ Each product is a card: name, the bar at full width, the amount with minus and p
 - [Line item grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items/keyboard-grid.md) in Repeating rows and line items: A table you type straight into; Enter starts the next line.
 - Alternative to [Late orders by supplier](https://mj1618.github.io/handfeel-ux-atlas/index/types/purchase-requests/late-orders-by-supplier.md) in Purchase requests and suppliers: Late orders grouped by supplier, with one ready message about all of them.
 - Alternative to [Low stock dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-dashboards/low-stock-dashboard.md) in Stock dashboards: Only what must be ordered today, dearest gap first, with the order built beside it.
+- Alternative to [Suggested stock transfers](https://mj1618.github.io/handfeel-ux-atlas/index/types/shipments/suggested-transfers.md) in Shipments and transfers: It finds what runs out in one shop and lies still in another. You say yes.
 
 ## Tested by agents, not by people
 

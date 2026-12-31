@@ -89,6 +89,7 @@ Only the list, with Add category on top. A row or the button opens the same form
 - [Category tree editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/shared-lists/category-tree-editor.md): Drag categories into one another; the menu beside it shows what customers will see.
 - [Tag picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-selects/shared-tags.md) in Multi-selects and tag inputs: Tick tags from a shared list, or type a new one; near matches are shown first.
 - Alternative to [Pipeline stages and statuses editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/shared-lists/stages-in-order.md): Drag the steps into order under Open, Active and Done, and give each a colour.
+- Alternative to [Category colour mark](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-marks/category-mark.md) in Marks on text and rows: A small dot, a bar at the side or a named label in one colour ties things of one kind together.
 - Alternative to [Delete a status and move its tasks](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-settings/delete-status-move-tasks.md) in Project settings: Deleting a value in use asks where its records go: all to one, each on its own, or left empty.
 
 ## Tested by agents, not by people

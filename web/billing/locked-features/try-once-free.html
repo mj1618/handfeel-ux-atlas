@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Try it once free</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, h4, p, ul, ol, dl, dd, fieldset { margin: 0; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page { max-width: 860px; margin-inline: auto; }
+.bills { list-style: none; padding: 0; } .bills > li { border-top: 1px solid var(--line); padding: 12px 0; } .bills > li:last-child { border-bottom: 1px solid var(--line); }
+.r { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; } .r > svg { color: var(--text-muted); }
+.out { margin: 12px 0 4px 32px; display: grid; gap: var(--sp-3); } .out table { max-width: 520px; } .fail { margin: 8px 0 0 32px; }
+.end { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: var(--sp-5); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--sp-4); } .end div { flex: 1 1 280px; } .end h2 { font-size: var(--fs-16); margin-bottom: 4px; }
+@media (max-width: 640px) { .r { grid-template-columns: auto minmax(0, 1fr); } .r .ui-row { grid-column: 1 / -1; } .r .ui-row .ui-btn { flex: 1; } .out, .fail { margin-left: 0; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-stack ui-stack--lg">
+  <header class="ui-stack ui-stack--sm"><h1 tabindex="-1">Bills to enter</h1><p class="ui-muted" id="lead"></p></header>
+  <ul class="bills" id="l"></ul>
+  <div id="end" aria-live="polite"></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="offer"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Your free scan is used</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><p>With Plus you scan every bill. $59 a month, you pay $29 now.</p></div><div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>Enter by hand</button><button type="button" class="ui-btn ui-btn--primary" id="buy">Try Plus for 14 days</button></div></dialog>
+<script>
+const $ = s => document.querySelector(s), S = ui.state, m = ui.money;
+const B = [['Merri Paper Co', 'merri-paper-1182.pdf', [['Paper bags, 500', 184], ['Tape, 24 rolls', 62.4]]], ['Coburg Glassworks', 'photo-of-receipt.jpg', [['Tumblers, box of 48', 312]]], ['Yarra Freight', 'yf-december.pdf', [['Deliveries, 14', 420], ['Fuel charge', 33.6]]], ['Unknown sender', 'scan0007.pdf', []]];
+let free = !['used', 'plus'].includes(S), plus = S === 'plus', st = {}, busy = -1, timer, want = 0; if (S === 'used' || S === 'plus') st[0] = 'read'; if (S === 'not-readable') st[3] = 'fail';
+const label = () => plus ? 'Scan' : free ? 'Scan free' : 'Scan', total = b => b[2].reduce((a, l) => a + l[1], 0) * 1.1;
+function draw(focus) { $('#l').innerHTML = B.map((b, i) => { const s = st[i], d = s === 'read' || s === 'saved'; return `<li><div class="r">${ui.icon('file')}<span class="ui-two"><span>${d ? b[0] : b[1]}</span><small>${s === 'saved' ? 'Entered, ' + m(total(b)) : d ? b[1] : 'Arrived by email today'}</small></span><span class="ui-row">${s === 'saved' ? `<span class="ui-status ui-status--done">Entered</span>` : d ? '' : `<button type="button" class="ui-btn" data-hand="${i}">Enter by hand</button><button type="button" class="ui-btn${free && !i ? ' ui-btn--primary' : ''}" data-scan="${i}" ${busy === i ? 'aria-busy="true"' : ''}>${!free && !plus ? ui.icon('lock', 'sm') : ''}${label()}${!free && !plus ? '<span class="ui-sr">, on the Plus plan</span>' : ''}</button>`}</span></div>
+  ${s === 'read' ? `<div class="out"><table class="ui-table ui-table--compact"><thead><tr><th>From the bill</th><th class="is-num">Amount</th></tr></thead><tbody>${b[2].map(l => `<tr><td>${l[0]}</td><td class="is-num">${m(l[1])}</td></tr>`).join('')}<tr><td><b>Total with GST</b></td><td class="is-num"><b>${m(total(b))}</b></td></tr></tbody></table><div><button type="button" class="ui-btn ui-btn--primary" data-save="${i}">Enter this bill</button></div></div>` : s === 'fail' ? `<p class="ui-error fail">${ui.icon('alert', 'sm')}<span>We could not read this one. It is too dark. ${plus ? '' : 'Your free scan is still there.'}</span></p>` : ''}</li>`; }).join('');
+  $('#lead').textContent = free ? 'A scan fills in the lines for you. Your first one is free.' : plus ? 'Plus trial, 14 days left.' : '';
+  $('#end').innerHTML = !free && !plus ? `<section class="end"><div><h2>That was your free scan</h2><p class="ui-muted">With Plus you scan every bill. $59 a month.</p></div><button type="button" class="ui-btn" id="more">Try Plus for 14 days</button></section>` : '';
+  if (focus) $(focus)?.focus(); }
+$('#l').addEventListener('click', e => { const t = e.target.closest('button'); if (!t || busy > -1) return; const d = t.dataset;
+  if (d.hand) { st[d.hand] = 'saved'; const i = d.hand, u = B[i]; if (!u[2].length) { delete st[i]; ui.toast('The empty form opens here, with the bill beside it'); return; } draw(); ($('[data-hand]') || $('h1')).focus(); ui.toast(u[1] + ' is entered', { action: 'Undo', onAction() { delete st[i]; draw(); } }); }
+  if (d.save) { st[d.save] = 'saved'; const i = d.save; draw('[data-scan]'); ui.toast(B[i][0] + ', ' + m(total(B[i])) + ' is entered', { action: 'Undo', onAction() { st[i] = 'read'; draw(); } }); }
+  if (d.scan) { const i = +d.scan; if (!free && !plus) { want = i; ui.open('offer'); return; } busy = i; delete st[i]; draw(`[data-scan="${i}"]`); clearTimeout(timer); timer = setTimeout(() => { busy = -1; if (!B[i][2].length) { st[i] = 'fail'; draw(`[data-scan="${i}"]`); ui.say('We could not read this one'); return; } st[i] = 'read'; if (!plus) free = false; draw(`[data-save="${i}"]`); ui.settle($('#l')); ui.say('The bill is read: ' + B[i][0]); }, 1600); } });
+const buy = go => { plus = true; draw(); ui.toast('Plus is on until 11 January. Nothing is charged before you say so.'); if (go) $(`[data-scan="${want}"]`)?.click(); else ($('[data-scan]') || $('h1')).focus(); };
+$('#end').addEventListener('click', e => { if (e.target.closest('#more')) buy(); }); $('#buy').onclick = () => { ui.close('offer'); setTimeout(() => buy(true), 60); };
+draw();
+</script>
+</body>
+</html>

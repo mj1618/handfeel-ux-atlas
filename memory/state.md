@@ -1,6 +1,6 @@
 # State
 
-As of 2026-12-31. **Nothing is half finished.** 512 web types with 3,651 options and 325 device components are built. Eight waves were built that day: 34 types with 54 options from pieces rated 40 to 49, 72 types from pieces rated 36 to 39, 114 options that are new ways of common pieces, found in rounds 6 to 8 of the map, and 24 device components for watch, TV, car, kiosk, terminal and phone. None of it is reviewed. Before anybody relies on them, an expert has to check the medical wording (`vaccinations-allergies`, `patient-lists`, `clinic-websites`, `health-topic-pages`) and the safety steps in `trades-websites`, gas above all.
+As of 2026-12-31. 525 web types with 3,750 options and 325 device components are built. Many waves were built that day: 34 types with 54 options from pieces rated 40 to 49, 85 types from pieces rated 32 to 39 (more are being built, see `backlog.json`), 114 options that are new ways of common pieces, found in rounds 6 to 8 of the map, and 24 device components for watch, TV, car, kiosk, terminal and phone. None of it is reviewed. Before anybody relies on them, an expert has to check the medical wording (`vaccinations-allergies`, `patient-lists`, `clinic-websites`, `health-topic-pages`) and the safety steps in `trades-websites`, gas above all.
 
 **Where the work stands**
 - **Mapping** is done as far as it pays (`map/README.md`). **Building** covers every piece rated 50 or more, bar three on purpose, and nearly all pieces rated 40 to 49. **Reviewing** has to be done again: see the next point.
@@ -69,6 +69,11 @@ Met in the waves of 2026-12-31, each reported by a builder and not fixed:
 - **`<output for>` beside a `ui-range`** is overwritten with the bare number: use a span.
 - **`autofocus`** in a dialog filled at `ui:open` is ignored: call `focus()` yourself.
 - **Reflowing tables:** use each `data-m` value once per row, or two cells lie on top of each other on a phone.
+- **Tabs redrawn on an arrow key** by the page make the kit throw: the key handler in `kit/ui.js` lacks the check that `pickTab` has.
+- **A menu opened by a long press** with `ui.show()` closes at once, because the click follows the finger. Open it 60 ms after `pointerup`.
+- **`ui.escape`** writes numeric entities (`&#60;`), so code that looks for `&lt;` finds nothing.
+- **`.ui-list__row[aria-current]`** also matches `aria-current="false"`: remove the attribute instead.
+- **`ui-choices--list`** has no ground of its own and looks grey beside white cards. **`ui-mono` with `ui-input--xl`** falls back to a small size. **`ui-paper`** keeps light tokens, but not `--accent` and `--warn`.
 - **Missing:** tokens for a surface that stays dark, or always light (codes, slides), in every theme; `[hidden]` that wins over a local `display`.
 
 ## Faults in the test tools

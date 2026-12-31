@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Split input</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.stage { max-width: 960px; margin: 0 auto; padding: 48px 32px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 44px 56px; align-items: start; } .grid > * { min-width: 0; } .grid[hidden] { display: none; }
+.cap { margin: 0 0 14px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); }
+.form { display: grid; gap: 20px; align-content: start; min-width: 0; } .form[hidden] { display: none; } .one { max-width: 460px; margin: 0 auto; }
+.form > .ui-btn { justify-self: start; }
+.say { margin: 6px 0 0; display: flex; gap: 6px; font-size: var(--fs-13); line-height: 20px; } .say[hidden] { display: none; } .say .ui-icon { flex: none; margin-top: 2px; } .say span { min-width: 0; overflow-wrap: anywhere; } .is-good .ui-icon { color: var(--good); } .is-warn .ui-icon { color: var(--warn); }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+@media (max-width: 640px) { .stage { padding: 24px 16px 48px; } .grid { gap: 36px; } .form > .ui-btn { --_h: var(--h-xl); justify-self: stretch; } }
+.join { border: 0; margin: 0; padding: 0; min-width: 0; } .join legend { padding: 0; margin-bottom: 6px; } .join .ui-help { margin: 0 0 6px; } .read { margin: 8px 0 0; min-height: 20px; } .join .ui-error { margin-top: 6px; }
+.row { display: flex; align-items: center; gap: 8px; } .row .ui-input { width: calc(var(--ch) * 1ch + 30px); font-variant-numeric: tabular-nums; text-align: center; } .row .is-wide { flex: 0 1 180px; min-width: 0; text-align: left; } .row span.sep { color: var(--text-muted); flex: none; }
+.row.is-one { gap: 0; } .row.is-one .ui-input { border-start-end-radius: 0; border-end-end-radius: 0; text-align: right; position: relative; } .row.is-one .ui-input:focus { z-index: 1; } .row.is-one .ui-select { margin-left: -1px; min-width: 116px; } .row.is-one select { border-start-start-radius: 0; border-end-start-radius: 0; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="stage"><div class="grid">
+  <section><h2 class="cap">Number and unit</h2><fieldset class="join" data-as="unit"><legend class="ui-label">Parcel weight</legend><div class="row is-one"><input class="ui-input" style="--ch:6" inputmode="decimal" aria-label="Number" autocomplete="off" value="2.5" data-dec><span class="ui-select"><select aria-label="Unit"><option value="kg">kg</option><option value="g">g</option><option value="lb">lb</option></select></span></div><p class="ui-error" hidden></p><p class="ui-small ui-muted read" aria-live="polite"></p></fieldset></section>
+  <section><h2 class="cap">Moves on when a box is full</h2><fieldset class="join" data-as="sort" data-lens="2 2 2"><legend class="ui-label">Bank sort code</legend><p class="ui-help">Six digits, on your card or statement.</p><div class="row"><input class="ui-input" style="--ch:2" inputmode="numeric" aria-label="First two digits" autocomplete="off" value="20" maxlength="2"><span class="sep">–</span><input class="ui-input" style="--ch:2" inputmode="numeric" aria-label="Middle two digits" autocomplete="off" value="44" maxlength="2"><span class="sep">–</span><input class="ui-input" style="--ch:2" inputmode="numeric" aria-label="Last two digits" autocomplete="off" value="" maxlength="2"></div><p class="ui-error" hidden></p><p class="ui-small ui-muted read" aria-live="polite"></p></fieldset></section>
+  <section><h2 class="cap">Area code and number</h2><fieldset class="join" data-as="phone" data-lens="2 8"><legend class="ui-label">Office phone</legend><div class="row"><input class="ui-input" style="--ch:3" inputmode="numeric" aria-label="Area code" autocomplete="off" value="03" maxlength="2" autocomplete="tel-area-code"><input class="ui-input is-wide" inputmode="tel" aria-label="Number" autocomplete="tel-local" maxlength="9" value="9555 0142"></div><p class="ui-error" hidden></p><p class="ui-small ui-muted read" aria-live="polite"></p></fieldset></section>
+  <section><h2 class="cap">Two units, one length of time</h2><fieldset class="join" data-as="time"><legend class="ui-label">Time spent</legend><div class="row"><input class="ui-input" style="--ch:3" inputmode="numeric" aria-label="Hours" autocomplete="off" value="1" maxlength="2"><span class="sep">h</span><input class="ui-input" style="--ch:2" inputmode="numeric" aria-label="Minutes" autocomplete="off" value="45" maxlength="2"><span class="sep">min</span></div><p class="ui-error" hidden></p><p class="ui-small ui-muted read" aria-live="polite"></p></fieldset></section>
+  <section><h2 class="cap">Error: only the wrong box is marked</h2><fieldset class="join" data-as="expiry" data-lens="2 2"><legend class="ui-label">Card expires</legend><p class="ui-help">As on the card, such as 04 / 28.</p><div class="row"><input class="ui-input" style="--ch:2" inputmode="numeric" aria-label="Month" autocomplete="off" value="13" maxlength="2"><span class="sep">/</span><input class="ui-input" style="--ch:2" inputmode="numeric" aria-label="Year" autocomplete="off" value="28" maxlength="2"></div><p class="ui-error" hidden></p><p class="ui-small ui-muted read" aria-live="polite"></p></fieldset></section>
+  <section><h2 class="cap">Error: a part is missing</h2><fieldset class="join" data-as="sort" data-lens="2 2 2"><legend class="ui-label">Bank sort code</legend><p class="ui-help">Six digits, on your card or statement.</p><div class="row"><input class="ui-input" style="--ch:2" inputmode="numeric" aria-label="First two digits" autocomplete="off" value="20" maxlength="2"><span class="sep">–</span><input class="ui-input" style="--ch:2" inputmode="numeric" aria-label="Middle two digits" autocomplete="off" value="" maxlength="2"><span class="sep">–</span><input class="ui-input" style="--ch:2" inputmode="numeric" aria-label="Last two digits" autocomplete="off" value="59" maxlength="2"></div><p class="ui-error" hidden></p><p class="ui-small ui-muted read" aria-live="polite"></p></fieldset></section>
+</div></main>
+<!-- handfeel:component:end -->
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const WORD = ['first', 'middle', 'last'];
+/* What is wrong, and in which boxes. Then what the boxes say together. */
+const READ = {
+  unit: ([a], u) => { const n = parseFloat(a.replace(',', '.')); if (!a) return { bad: [0], err: 'Enter the weight.' }; if (!(n > 0)) return { bad: [0], err: 'Enter a number above 0, such as 2.5.' }; const kg = n * { kg: 1, g: 0.001, lb: 0.4536 }[u]; return kg > 30 ? { bad: [0], err: 'We send parcels up to 30 kg. Is the unit right?' } : { ok: 'Read as ' + (u === 'kg' ? n + ' kg' : n + ' ' + u + ', or ' + +kg.toFixed(2) + ' kg') }; },
+  sort: (v) => { const bad = v.map((x, i) => (x.length === 2 ? -1 : i)).filter((i) => i >= 0); return bad.length === 3 ? { bad, err: 'Enter the sort code.' } : bad.length ? { bad, err: bad.length === 1 ? 'The ' + WORD[bad[0]] + ' two digits are missing.' : 'The ' + bad.map((i) => WORD[i]).join(' and ') + ' digits are missing.' } : { ok: 'Read as ' + v.join('–') }; },
+  phone: ([a, b]) => { const n = b.replace(/\D/g, ''); return a.length !== 2 ? { bad: [0], err: 'Add the area code, such as 03.' } : n.length !== 8 ? { bad: [1], err: 'The number has 8 digits. This has ' + n.length + '.' } : { ok: 'Read as (' + a + ') ' + n.slice(0, 4) + ' ' + n.slice(4) }; },
+  time: ([h, m]) => (!h && !m ? { bad: [0, 1], err: 'Enter the time you spent.' } : { ok: 'Read as ' + (Math.floor((+h * 60 + +m) / 60) + ' h ' + ((+h * 60 + +m) % 60) + ' min') }),
+  expiry: ([m, y]) => (!m || +m < 1 || +m > 12 ? { bad: [0], err: 'The month is between 01 and 12.' } : y.length < 2 ? { bad: [1], err: 'Add the year, such as 28.' } : +y < 26 ? { bad: [0, 1], err: 'This card has expired.' } : { ok: 'Read as ' + ui.date.MONTHS[m - 1] + ' 20' + y }),
+};
+$$('.join').forEach((f) => {
+  const boxes = $$('input', f), sel = $('select', f), err = $('.ui-error', f), read = $('.read', f), lens = (f.dataset.lens || '').split(' ').filter(Boolean).map(Number), as = READ[f.dataset.as];
+  const id = 'j' + $$('.join').indexOf(f); err.id = id + '-e'; boxes.forEach((b) => b.setAttribute('aria-describedby', err.id));
+  function look(left) { const r = as(boxes.map((b) => b.value.trim()), sel && sel.value); boxes.forEach((b, i) => (left && r.bad && r.bad.includes(i) ? b.setAttribute('aria-invalid', 'true') : b.removeAttribute('aria-invalid'))); err.hidden = !(left && r.err); err.innerHTML = left && r.err ? ui.icon('alert', 'sm') + '<span>' + r.err + '</span>' : ''; read.textContent = r.ok || ''; read.hidden = !err.hidden; }
+  const go = (i, end) => { const b = boxes[i]; if (!b) return; b.focus(); end === 'all' ? b.select() : b.setSelectionRange(end ? b.value.length : 0, end ? b.value.length : 0); };
+  /* A paste, or a box that gets more than fits, is spread over the boxes */
+  const spread = (i, text) => { let d = text.replace(/\D/g, ''); while (d && i < boxes.length) { ui.write(boxes[i], d.slice(0, lens[i])); d = d.slice(lens[i]); if (boxes[i].value.length < lens[i]) break; i++; } go(Math.min(i, boxes.length - 1), 'end'); look(false); };
+  boxes.forEach((b, i) => {
+    b.addEventListener('input', (e) => { const undo = /^history/.test(e.inputType || ''); if (!undo && !('dec' in b.dataset)) { const c = b.value.replace(b.classList.contains('is-wide') ? /[^\d ]/g : /\D/g, ''); if (c !== b.value) ui.write(b, c); } look(false);
+      if (!undo && lens.length && /^insert/.test(e.inputType || '') && b.value.length >= lens[i] && b.selectionStart === b.value.length && i < boxes.length - 1) go(i + 1, 'all'); });
+    b.addEventListener('paste', (e) => { const t = e.clipboardData.getData('text'); if (lens.length && t.replace(/\D/g, '').length > lens[i]) { e.preventDefault(); spread(0, t); } });
+    b.addEventListener('keydown', (e) => { const none = b.selectionStart === b.selectionEnd; if (e.key === 'Backspace' && none && b.selectionStart === 0 && i) { e.preventDefault(); go(i - 1, true); } else if (e.key === 'ArrowLeft' && none && b.selectionStart === 0 && i) { e.preventDefault(); go(i - 1, true); } else if (e.key === 'ArrowRight' && none && b.selectionEnd === b.value.length && i < boxes.length - 1) { e.preventDefault(); go(i + 1); } });
+  });
+  /* Leaving one box for the next is not leaving the answer */
+  f.addEventListener('focusout', (e) => { if (!f.contains(e.relatedTarget)) { if (f.dataset.as === 'expiry' && /^\d$/.test(boxes[0].value)) ui.write(boxes[0], '0' + boxes[0].value); look(boxes.some((b) => b.value)); } });
+  if (sel) sel.addEventListener('change', () => look(true));
+  look(boxes.every((b) => b.value) || f.dataset.as === 'sort' && !boxes[1].value);
+});
+document.addEventListener('ui:state', () => { if (ui.state === 'cleared') $$('.join').forEach((f) => { $$('input', f).forEach((b) => { b.value = ''; b.removeAttribute('aria-invalid'); }); $('.ui-error', f).hidden = true; $('.read', f).textContent = ''; }); });
+</script>
+</body>
+</html>

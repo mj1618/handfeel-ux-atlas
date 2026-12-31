@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keyboard shortcut editor</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, h4, p, ul, ol, dl, dd, fieldset { margin: 0; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page { max-width: 1200px; margin-inline: auto; }
+.work { display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: var(--sp-8); align-items: start; }
+.list { display: grid; gap: var(--sp-3); min-width: 0; } .acts { list-style: none; padding: 2px; max-height: 500px; overflow: auto; } .acts button { width: 100%; min-height: 40px; display: flex; align-items: center; justify-content: space-between; gap: 8px; border: 0; background: none; color: inherit; font: inherit; text-align: left; padding: 4px 10px; border-radius: var(--r-md); cursor: pointer; } .acts button:hover { background: var(--wash-1); } .acts button[aria-pressed=true] { background: var(--wash-accent); font-weight: var(--fw-strong); } .acts button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.kb { min-width: 0; display: grid; gap: var(--sp-4); position: sticky; top: var(--sp-5); } .say { min-height: 76px; display: grid; align-content: center; gap: 6px; } .say h2 { font-size: var(--fs-20); line-height: var(--lh-20); } .say .ui-row { min-height: 32px; }
+.keys { display: grid; gap: 6px; } .kr { display: flex; gap: 6px; } .kr:nth-child(2) { padding-left: 4%; } .kr:nth-child(3) { padding-left: 6%; } .kr:nth-child(4) { padding-left: 9%; }
+.k { flex: 1 1 0; min-width: 0; max-width: 64px; height: 60px; padding: 5px 5px 4px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; text-align: left; display: grid; align-content: space-between; cursor: pointer; overflow: hidden; } .k b { font-weight: var(--fw-medium); font-size: var(--fs-13); text-transform: uppercase; line-height: 1; } .k small { font-size: var(--fs-12); line-height: 1.1; overflow: hidden; text-overflow: ellipsis; }
+.k.used { background: var(--surface-2); border-color: var(--line-press); } .k.used b { color: var(--text-muted); } .k.no { background: repeating-linear-gradient(135deg, var(--surface-2) 0 4px, var(--surface) 4px 9px); color: var(--text-muted); border-color: var(--line); } .k.me { background: var(--primary); color: var(--on-primary); border-color: var(--primary); } .k.me b { color: inherit; } .k.want { outline: 3px solid var(--accent); outline-offset: 1px; } .k:hover:not(.me) { border-color: var(--text); } .k:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.leg { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: var(--fs-13); color: var(--text-muted); } .leg i { display: inline-block; width: 14px; height: 14px; border-radius: 4px; border: 1px solid var(--line-press); vertical-align: -2px; margin-right: 6px; } .leg .u { background: var(--surface-2); } .leg .n { background: repeating-linear-gradient(135deg, var(--surface-2) 0 3px, var(--surface) 3px 6px); }
+@media (max-width: 1000px) { .work { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .kb { order: -1; position: static; } .acts { max-height: none; } }
+@media (max-width: 640px) { .kr { gap: 4px; padding: 0 !important; justify-content: center; } .kr:nth-child(1), .sym { display: none; } .k { height: 46px; max-width: 34px; padding: 0; place-content: center; } .k small { display: none; } .k b { font-size: var(--fs-14); } .acts button { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-stack">
+  <div class="ui-spread"><h1>Keyboard shortcuts</h1><button type="button" class="ui-btn" id="all" hidden>Reset all</button></div>
+  <div class="work">
+    <section class="list" aria-label="Actions"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" placeholder="Find an action" aria-label="Find an action"></div><ul class="acts" id="acts"></ul><p class="ui-muted" id="none" hidden></p></section>
+    <section class="kb" aria-label="Keyboard"><div class="say" id="say" aria-live="polite"></div>
+      <span class="ui-segment" id="layer" style="justify-self:start" role="group" aria-label="Together with"></span>
+      <div class="keys" id="keys" role="group" aria-label="Keys"></div>
+      <p class="leg"><span><i></i>Free</span><span><i class="u"></i>In use</span><span><i class="n"></i>Kept by the browser</span></p></section>
+  </div>
+</main>
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], esc = ui.escape, S = ui.state;
+const ROWS = ['`1234567890-=', 'qwertyuiop[]\\', "asdfghjkl;'", 'zxcvbnm,./'], CODE = { Minus: '-', Equal: '=', BracketLeft: '[', BracketRight: ']', Backslash: '\\', Semicolon: ';', Quote: "'", Comma: ',', Period: '.', Slash: '/', Backquote: '`' };
+const LAY = [['', 'Key alone'], ['shift', 'With Shift'], ['mod', 'mod'], ['mod+shift', 'mod+shift']], NO = { mod: 'twnqrl', 'mod+shift': 'twnr' };
+const A = [['new', 'New order', 'New', 'n'], ['search', 'Search everything', 'Search', 'mod+k'], ['edit', 'Edit order', 'Edit', 'e'], ['pack', 'Mark as packed', 'Pack', 'p'], ['paid', 'Mark as paid', 'Paid', 'm'], ['label', 'Print delivery label', 'Label', 'shift+p'], ['slip', 'Print packing slip', 'Slip', 'shift+l'], ['next', 'Next order', 'Next', 'j'], ['prev', 'Previous order', 'Back', 'k'], ['sel', 'Select the order', 'Select', 'x'], ['assign', 'Assign to somebody', 'Assign', 'a'], ['note', 'Add a note', 'Note', 'shift+n'], ['reply', 'Reply to the customer', 'Reply', 'r'], ['refund', 'Refund', 'Refund', ''], ['filter', 'Filter the list', 'Filter', 'f'], ['dup', 'Copy the order', 'Copy', 'shift+d'], ['arch', 'Archive', 'Store', 'y'], ['save', 'Save', 'Save', 'mod+s'], ['undo', 'Undo', 'Undo', 'mod+z'], ['redo', 'Redo', 'Redo', 'mod+shift+z'], ['help', 'Show all shortcuts', 'Help', 'shift+/']].map(([id, n, s, k]) => ({ id, n, s, k, std: k }));
+const by = id => A.find(a => a.id === id), who = c => A.find(a => a.k === c), combo = (l, k) => (l ? l + '+' : '') + k, split = c => { const m = c.match(/^((?:mod\+)?(?:shift\+)?)(.)$/); return m ? [m[1].replace(/\+$/, ''), m[2]] : ['', '']; }, kt = c => c ? ui.keyText(c) : 'None';
+let sel = null, layer = '', want = '', spot = 'q', msg = '';
+$('#layer').innerHTML = LAY.map(([v, t]) => `<button type="button" data-value="${v}">${/^mod/.test(v) ? 'With ' + ui.keyText(v) : t}</button>`).join('');
+const cap = (c) => `<kbd class="ui-kbd">${esc(kt(c))}</kbd>`;
+function head() { const a = by(sel), w = want && who(want), h = $('#say');
+  if (a && want && w) h.innerHTML = `<h2>${esc(kt(want))} is already “${esc(w.n)}”</h2><div class="ui-row ui-row--wrap"><button type="button" class="ui-btn ui-btn--primary ui-btn--wrap" data-d="swap">${a.k ? 'Swap the two' : 'Use it for “' + esc(a.n) + '”'}</button>${a.k ? `<button type="button" class="ui-btn ui-btn--wrap" data-d="take">Take it, “${esc(w.n)}” gets none</button>` : ''}<button type="button" class="ui-btn ui-btn--ghost" data-d="no">Choose another</button></div>`;
+  else if (a) h.innerHTML = `<h2>${esc(a.n)} ${cap(a.k)}</h2><div class="ui-row ui-row--wrap"><span>${msg || 'Press the new keys, or choose one below.'}</span>${a.k !== a.std ? `<button type="button" class="ui-btn ui-btn--sm" data-d="std">Back to ${esc(kt(a.std))}</button>` : ''}${a.k ? '<button type="button" class="ui-btn ui-btn--sm" data-d="clear">Remove key</button>' : ''}<button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-d="done">Done</button></div>`;
+  else h.innerHTML = `<h2>Which action?</h2><p class="ui-muted">${msg || 'Choose it in the list, or press its key.'}</p>`; }
+function draw() { $$('#layer button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.value === layer)));
+  $('#keys').innerHTML = ROWS.map(r => `<div class="kr">${[...r].map(c => { const co = combo(layer, c), a = who(co), no = (NO[layer] || '').includes(c); return `<button type="button" class="k${/[a-z]/.test(c) ? '' : ' sym'}${no ? ' no' : a ? a.id === sel ? ' me' : ' used' : ''}${want === co ? ' want' : ''}" data-c="${esc(c)}" tabindex="${c === spot ? 0 : -1}" aria-label="${esc(kt(co))}, ${no ? 'kept by the browser' : a ? esc(a.n) : 'free'}"><b>${esc(c)}</b><small>${no ? '' : a ? a.s : ''}</small></button>`; }).join('')}</div>`).join('');
+  const q = $('#q').value, l = A.filter(a => ui.matches(a.n + ' ' + kt(a.k), q)); $('#acts').innerHTML = l.map(a => `<li><button type="button" data-a="${a.id}" aria-pressed="${a.id === sel}"><span>${ui.mark(a.n, q)}${a.k !== a.std ? ' <span class="ui-small ui-muted">changed</span>' : ''}</span>${a.k ? cap(a.k) : '<span class="ui-small ui-muted">None</span>'}</button></li>`).join(''); $('#none').hidden = !!l.length; $('#none').textContent = `No action is called “${q}”.`; $('#all').hidden = A.every(a => a.k === a.std); head(); }
+const keep = f => { const e = document.activeElement, a = e?.dataset?.a, c = e?.dataset?.c; f(); draw(); if (a) $(`[data-a="${a}"]`)?.focus({ preventScroll: true }); else if (c) $(`[data-c="${CSS.escape(c)}"]`)?.focus({ preventScroll: true }); };
+function choose(id) { keep(() => { sel = id; want = ''; msg = ''; if (id && by(id).k) layer = split(by(id).k)[0]; }); }
+function give(c, take) { const a = by(sel), o = who(c), was = A.map(x => x.k), old = a.k; if (o && o !== a) o.k = take ? '' : old; a.k = c; want = ''; msg = 'Done. It works at once.'; draw(); ($(`[data-a="${a.id}"]`) || $('#q')).focus({ preventScroll: true }); ui.toast(a.n + ': ' + kt(c) + (o && o !== a ? '. ' + o.n + ': ' + kt(o.k) : ''), { action: 'Undo', onAction() { A.forEach((x, i) => x.k = was[i]); msg = ''; draw(); } }); }
+function hit(l, c) { const co = combo(l, c), o = who(co), no = (NO[l] || '').includes(c);
+  if (!sel) { keep(() => { layer = l; if (o) { sel = o.id; msg = ''; } else msg = no ? kt(co) + ' belongs to the browser.' : kt(co) + ' is free.'; }); if (o) $(`[data-a="${o.id}"]`)?.scrollIntoView({ block: 'nearest' }); return; }
+  if (no) return keep(() => { layer = l; want = ''; msg = kt(co) + ' belongs to the browser. Choose another.'; }); if (o?.id === sel) return keep(() => { layer = l; want = ''; msg = 'It already has this key.'; });
+  layer = l; if (o) { want = co; draw(); $('[data-d=swap]').focus({ preventScroll: true }); } else give(co); }
+$('#acts').addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b) { choose(b.dataset.a === sel ? null : b.dataset.a); if (sel && innerWidth < 1001) $('.kb').scrollIntoView({ block: 'start' }); } });
+$('#keys').addEventListener('click', e => { const b = e.target.closest('.k'); if (b) { spot = b.dataset.c; hit(layer, spot); } });
+$('#say').addEventListener('click', e => { const d = e.target.closest('[data-d]')?.dataset.d, a = by(sel); if (!d) return; const back = () => ($(`[data-a="${a.id}"]`) || $('#q')).focus({ preventScroll: true }); if (d === 'swap') give(want); else if (d === 'take') give(want, true); else if (d === 'no') { want = ''; msg = ''; draw(); back(); } else if (d === 'done') { choose(null); back(); } else if (d === 'clear') give(''); else if (d === 'std') { const o = who(a.std); if (o) { want = a.std; layer = split(a.std)[0]; draw(); $('[data-d=swap]').focus(); } else give(a.std); } });
+$('#layer').addEventListener('ui:change', e => { layer = e.detail.value; want = ''; draw(); }); $('#q').addEventListener('input', draw);
+$('#all').onclick = () => { const was = A.map(x => x.k); A.forEach(a => a.k = a.std); want = msg = ''; draw(); $('#q').focus(); ui.toast('All shortcuts are back to the standard', { action: 'Undo', onAction() { A.forEach((x, i) => x.k = was[i]); draw(); } }); };
+document.addEventListener('keydown', e => { if (e.target.matches('input') || e.altKey) return; const k = e.target.closest?.('.k');
+  if (e.key === 'Escape' && sel) { e.preventDefault(); const a = sel; if (want) { want = ''; draw(); } else choose(null); $(`[data-a="${a}"]`)?.focus({ preventScroll: true }); return; }
+  if (k && e.key.startsWith('Arrow')) { e.preventDefault(); const vis = $$('.kr').map(r => [...r.children].filter(x => x.offsetParent)).filter(r => r.length); let y = vis.findIndex(r => r.includes(k)), x = vis[y].indexOf(k); if (e.key === 'ArrowRight') x++; if (e.key === 'ArrowLeft') x--; if (e.key === 'ArrowDown') y++; if (e.key === 'ArrowUp') y--; const n = vis[y]?.[Math.min(x, vis[y].length - 1)]; if (n && x >= 0) { k.tabIndex = -1; n.tabIndex = 0; spot = n.dataset.c; n.focus(); } return; }
+  const c = /^Key/.test(e.code) ? e.code[3].toLowerCase() : /^Digit/.test(e.code) ? e.code[5] : CODE[e.code]; if (!c) return; e.preventDefault(); hit([(e.metaKey || e.ctrlKey) && 'mod', e.shiftKey && 'shift'].filter(Boolean).join('+'), c); });
+if (S === 'default' || S === 'action-chosen') sel = S === 'default' ? null : 'refund'; if (S === 'key-taken') { sel = 'refund'; by('refund').k = by('refund').std = 'shift+r'; want = 'r'; } if (S === 'not-found') $('#q').value = 'invoice'; draw(); if (S === 'action-chosen') { msg = ''; }
+</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My default values</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, h4, p, ul, ol, dl, dd, fieldset { margin: 0; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page { max-width: 1000px; margin-inline: auto; }
+.work { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--sp-10); align-items: start; }
+.rows { list-style: none; padding: 0; } .rows li { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 4px var(--sp-4); align-items: center; padding: 10px 0; } .rows li + li { border-top: 1px solid var(--line); }
+.rows .ui-error, .rows .ui-help { grid-column: 2; }
+.new { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: var(--sp-5); display: grid; gap: var(--sp-4); position: sticky; top: var(--sp-5); }
+.new dl { display: grid; gap: var(--sp-3); } .new dl div { display: grid; gap: 2px; } .new dt { font-size: var(--fs-13); color: var(--text-muted); display: flex; justify-content: space-between; gap: 8px; } .new dt b { color: var(--accent); font-weight: var(--fw-medium); } .new dd { border: 1px solid var(--line-field); border-radius: var(--r-md); padding: 8px 10px; min-height: 38px; overflow-wrap: anywhere; } .new dd.flash { animation: fl .9s var(--ease-out); } @keyframes fl { from { background: var(--wash-accent); } }
+@media (max-width: 860px) { .work { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .new { position: static; } }
+@media (max-width: 640px) { .rows li { grid-template-columns: minmax(0, 1fr); } .rows .ui-error, .rows .ui-help { grid-column: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-stack ui-stack--lg">
+  <header class="ui-stack ui-stack--sm"><h1>My default values</h1><p class="ui-muted">Filled in for you on every new order. You can still change them on the order.</p></header>
+  <div class="work"><section class="ui-stack" aria-label="Defaults"><ul class="rows" id="rows"></ul><div><button type="button" class="ui-btn" id="clear">Clear my defaults</button></div></section>
+  <section class="new" aria-labelledby="nh"><h2 class="ui-heading" id="nh">Your next new order</h2><dl id="new"></dl></section></div>
+</main>
+<script>
+const $ = s => document.querySelector(s), esc = ui.escape, S = ui.state;
+const R = [['cust', 'Customer', null, 'Chosen on each order'], ['wh', 'Send from', ['Fitzroy warehouse', 'Dandenong warehouse', 'Showroom'], 'Dandenong warehouse'], ['list', 'Price list', ['Trade', 'Shop', 'Wholesale from 50 pieces'], 'Trade'], ['date', 'Delivery', ['Next working day', 'In 2 working days', 'In one week'], 'In 2 working days'], ['who', 'Assigned to', ['Me (Imogen Kerr)', 'Malik Osei', 'Priya Raghunathan', 'Nobody'], 'Nobody'], ['pay', 'Payment terms', ['On order', '14 days', '30 days'], '14 days']];
+let mine = S === 'nothing-set' ? {} : S === 'value-gone' ? { wh: 'Brunswick warehouse', who: 'Me (Imogen Kerr)' } : { wh: 'Fitzroy warehouse', who: 'Me (Imogen Kerr)' };
+const gone = r => mine[r[0]] && !r[2].includes(mine[r[0]]);
+$('#rows').innerHTML = R.filter(r => r[2]).map(r => `<li><label class="ui-label" for="d-${r[0]}">${r[1]}</label><span class="ui-select"><select id="d-${r[0]}" data-k="${r[0]}"><option value="">Same as the company: ${r[3]}</option><optgroup label="Mine">${r[2].map(o => `<option>${o}</option>`).join('')}</optgroup></select></span><p class="ui-error" id="e-${r[0]}" hidden></p></li>`).join('');
+function draw(flash) { R.forEach(r => { if (!r[2]) return; const s = $('#d-' + r[0]), g = gone(r), e = $('#e-' + r[0]); s.value = g ? '' : mine[r[0]] || ''; e.hidden = !g; if (g) { s.setAttribute('aria-invalid', 'true'); s.setAttribute('aria-describedby', e.id); e.innerHTML = `${ui.icon('alert', 'sm')}<span>${mine[r[0]]} closed on 1 December. New orders use the company’s until you choose.</span>`; } else s.removeAttribute('aria-invalid'); });
+  $('#new').innerHTML = R.map(r => { const m = r[2] && !gone(r) && mine[r[0]]; return `<div><dt>${r[1]}${m ? '<b>Yours</b>' : ''}</dt><dd class="${flash === r[0] ? 'flash' : ''}">${r[2] ? (m || r[3]) : '<span class="ui-muted">Choose a customer</span>'}</dd></div>`; }).join(''); $('#clear').hidden = !Object.keys(mine).length; }
+$('#rows').addEventListener('change', e => { const k = e.target.dataset.k, was = { ...mine }; e.target.value ? mine[k] = e.target.value : delete mine[k]; draw(k); ui.toast(e.target.value ? 'Saved for your new orders' : 'Follows the company again', { action: 'Undo', onAction() { mine = was; draw(k); } }); });
+$('#clear').onclick = () => { const was = mine; mine = {}; draw(); $('#d-wh').focus(); ui.toast('Your new orders use the company’s values', { action: 'Undo', onAction() { mine = was; draw(); } }); };
+draw();
+</script>
+</body>
+</html>

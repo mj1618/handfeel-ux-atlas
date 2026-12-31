@@ -74,3 +74,4 @@ Same. In a table that becomes cards, the marks go under and beside the name, alw
 - [Meter bar with a limit](https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges/bar-with-limit.md) in Meters and gauges: A bar fills towards a limit, words say how much is left, and it changes before it is full.
 - [Priority mark](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-cards/priority-mark.md) in Task cards, due dates and priority: Bars, a flag, a word or a code that shows the level, and stays clear without colour.
 - [Status badges and tags](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-labels.md): Show what state something is in, or which tags it has, and whether somebody must act.
+- Alternative to [Grade or score label](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-marks/grade-label.md) in Marks on text and rows: A letter or a number with its word sums up quality or risk; press it to see why.

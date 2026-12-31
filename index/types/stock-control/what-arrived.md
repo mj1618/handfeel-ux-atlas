@@ -86,7 +86,7 @@ Each line is a card: product and ordered amount, then button and field, then dam
 - [Bulk add line items](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items/paste-or-scan-many.md) in Repeating rows and line items: Paste or scan many codes at once, then fix only the rows it could not match.
 - Alternative to [Reorder suggestions](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/order-before-it-runs-out.md): See when each product runs out and send a ready-made order to each supplier.
 - Alternative to [Return inspection](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds/return-inspection.md) in Returns and refunds: Check each item as it arrives. Its condition sets the refund and the shelf.
-- Alternative to [Dock door schedule](https://mj1618.github.io/handfeel-ux-atlas/index/types/logistics-screen/dock-door-schedule.md) in Logistics and delivery pages: Doors side by side by the hour, with a list of trucks that wait, are late or come next and one button for each.
+- Alternative to [Stock transfer between locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/shipments/stock-transfer.md) in Shipments and transfers: From here to there, how many of each. The other side counts and checks it in.
 
 ## Tested by agents, not by people
 

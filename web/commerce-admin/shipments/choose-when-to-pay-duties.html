@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pay duties now or on delivery</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--bg); } .ui-page { max-width: 1080px; margin-inline: auto; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 20px; } .panel h2, .panel h3 { margin: 0 0 12px; font-size: var(--fs-16); line-height: var(--lh-16); } .panel p { margin: 0; } .panel[hidden] { display: none; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start; } .two[hidden] { display: none; } .two > * { min-width: 0; } .stack { display: grid; gap: 16px; min-width: 0; }
+.sum { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; } .big { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.pagehead { display: grid; gap: 4px; } .pagehead h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); overflow-wrap: anywhere; } .pagehead p { margin: 0; color: var(--text-muted); }
+[tabindex="-1"]:focus { outline: none; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .panel { padding: 16px; } .ui-page { padding-bottom: 40px; } }
+.shop { max-width: 960px; } .sums { margin: 0; display: grid; gap: 10px; } .sums > div { display: flex; justify-content: space-between; gap: 16px; } .sums dt, .sums dd { margin: 0; } .sums dd { font-variant-numeric: tabular-nums; white-space: nowrap; } .sums .tot { border-top: 1px solid var(--line-press); padding-top: 12px; margin-top: 4px; font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); } .sums small { font-size: var(--fs-13); color: var(--text-muted); } .good { display: flex; gap: 8px; margin-top: 12px !important; } .good .ui-icon { flex: none; color: var(--good); } .good.w .ui-icon { color: var(--warn); } .side { position: sticky; top: 16px; } .side .ui-btn--primary { margin-top: 16px; }
+.brk { margin: 0; padding: 10px 14px; background: var(--bg); border-radius: var(--r-md); font-size: var(--fs-13); display: grid !important; gap: 6px !important; } .brk[hidden] { display: none !important; } .brk div { display: flex; justify-content: space-between; gap: 12px; }
+@media (max-width: 860px) { .side { position: static; } }
+.ch { display: grid; gap: 10px; border: 0; margin: 0; padding: 0; min-width: 0; } .ch label { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 2px 12px; padding: 14px 16px; border: 1px solid var(--line-press); border-radius: var(--r-md); cursor: pointer; } .ch label:has(:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); } .ch b { font-weight: var(--fw-strong); } .ch small { grid-column: 2 / -1; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .ch .off { cursor: default; color: var(--text-muted); } .stack > * { min-width: 0; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="ui-page shop"><header class="pagehead"><h1>Checkout</h1></header><div class="two"><div class="stack"><section class="panel" id="du"><h2 id="q"></h2><div class="ch" role="radiogroup" aria-labelledby="q"><label id="l1"><input class="ui-radio" type="radio" name="d" value="now" checked><b>Now, with this order</b><b class="ui-num" id="p1"></b><small>The parcel comes straight to your door. This is the final price.</small></label><label id="l2"><input class="ui-radio" type="radio" name="d" value="door"><b>To the courier, before delivery</b><b class="ui-num" id="p2"></b><small id="s2"></small></label></div></section><section class="panel"><h2>Delivery address</h2><div class="ui-fields"><div class="ui-field"><label class="ui-label" for="land">Country</label><span class="ui-select"><select id="land"><option value="uk">United Kingdom</option><option value="us">United States</option><option value="nz">New Zealand</option><option value="no">Norway</option><option value="au">Australia</option></select></span></div><div class="ui-field"><label class="ui-label" for="nm">Full name</label><input class="ui-input" id="nm" autocomplete="name" value="Eleanor Whitcombe"></div><div class="ui-field"><label class="ui-label" for="st">Address</label><input class="ui-input" id="st" autocomplete="street-address" value="27 Alma Road, Bristol BS8 2ES"></div></div></section></div><aside class="side"><section class="panel" aria-label="Your order"><dl class="sums" aria-live="polite"><div><dt>2 items</dt><dd>$188.00</dd></div><div><dt>Delivery</dt><dd id="ship"></dd></div><div id="dl"><dt>Import duties and taxes</dt><dd id="dv"></dd></div><div class="tot"><dt>Pay now</dt><dd id="tot"></dd></div><div id="ld"><dt>Later, to the courier</dt><dd id="lt"></dd></div></dl><button type="button" class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="pay"></button></section></aside></div></main>
+<!-- handfeel:component:end -->
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const L = { lamp: { n: 'Desk lamp, brass', kg: 1.4 }, wool: { n: 'Wool throw, charcoal', kg: 0.9 }, cush: { n: 'Linen cushion cover, 50 × 50 cm', kg: 0.2 }, dish: { n: 'Dinner set, 16 pieces', kg: 8.6 } };
+const kg = (n) => (Math.round(n * 10) / 10).toFixed(1) + ' kg', many = (n, one, more) => n + ' ' + (n === 1 ? one : more || one + 's');
+const day = (d) => ui.date.DAYS[d.getDay()].slice(0, 3) + ' ' + d.getDate() + ' ' + ui.date.MONTHS[d.getMonth()].slice(0, 3);
+/* Example rates. A real shop gets them from a customs service, per product code. */
+const GOODS = 188, LAND = { uk: { n: 'the UK', ship: 32, duty: 0.04, tax: 0.2, tn: 'VAT, 20%', fee: 15 }, us: { n: 'the United States', ship: 38, duty: 0.12, tax: 0, tn: 'Sales tax', fee: 0, now: true }, nz: { n: 'New Zealand', ship: 18, none: 'No import charges for an order of this size.' }, no: { n: 'Norway', ship: 41, duty: 0.03, tax: 0.25, tn: 'VAT, 25%', fee: 22, cannot: true }, au: { n: 'Australia', ship: 9, home: true } };
+const ST = { uk: '27 Alma Road, Bristol BS8 2ES', us: '410 Alder Street, Portland, OR 97205', nz: '18 Rata Street, Nelson 7010', no: 'Bakkegata 12, 0565 Oslo', au: '14 Banksia Street, Ballarat VIC 3350' };
+const calc = (k) => { const l = LAND[k], duty = GOODS * (l.duty || 0), tax = (GOODS + l.ship + duty) * (l.tax || 0); return { l, duty, tax, all: Math.round((duty + tax) * 100) / 100 }; }, $id = (x) => document.getElementById(x), land = $id('land');
+const how = () => $('[name=d]:checked').value;
+function paint() { const c = calc(land.value), l = c.l, charges = !l.home && !l.none, only = !!l.now, r2 = $('[value=door]'); $id('du').hidden = !charges; $id('q').textContent = 'When do you want to pay import charges for ' + l.n + '?'; r2.disabled = only; $id('l2').classList.toggle('off', only); if (only && how() === 'door') $('[value=now]').checked = true; const now = how() === 'now', est = Math.ceil(c.all + l.fee);
+  $id('p1').textContent = ui.money(c.all); $id('p2').textContent = only ? '' : 'about $' + est; $id('s2').textContent = only ? 'Not possible for ' + l.n + '. Customs wants it paid before the parcel leaves.' : 'The courier adds a fee of about $' + l.fee + ' and keeps the parcel until you have paid, often 2 to 5 days.';
+  $id('ship').textContent = ui.money(l.ship); $id('dl').hidden = !charges || !now; $id('dv').textContent = ui.money(c.all); const t = GOODS + l.ship + (charges && now ? c.all : 0); $id('tot').textContent = ui.money(t); $id('ld').hidden = !charges || now; $id('lt').textContent = 'about $' + est; $id('pay').textContent = 'Pay ' + ui.money(t); }
+$$('[name=d]').forEach((r) => r.addEventListener('change', paint)); land.addEventListener('change', () => { $id('st').value = ST[land.value]; paint(); }); $id('pay').addEventListener('click', () => ui.toast('Payment opens here, for ' + $id('tot').textContent));
+document.addEventListener('ui:state', () => { const s = ui.state; land.value = s === 'only-now' ? 'us' : s === 'no-charges' ? 'nz' : 'uk'; $id('st').value = ST[land.value]; $('[value=' + (s === 'to-the-courier' ? 'door' : 'now') + ']').checked = true; paint(); });
+</script>
+</body>
+</html>

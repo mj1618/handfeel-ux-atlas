@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask another shop for stock</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--bg); } .ui-page { max-width: 1080px; margin-inline: auto; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 20px; } .panel h2, .panel h3 { margin: 0 0 12px; font-size: var(--fs-16); line-height: var(--lh-16); } .panel p { margin: 0; } .panel[hidden] { display: none; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start; } .two[hidden] { display: none; } .two > * { min-width: 0; } .stack { display: grid; gap: 16px; min-width: 0; }
+.sum { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; } .big { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.pagehead { display: grid; gap: 4px; } .pagehead h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); overflow-wrap: anywhere; } .pagehead p { margin: 0; color: var(--text-muted); }
+[tabindex="-1"]:focus { outline: none; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .panel { padding: 16px; } .ui-page { padding-bottom: 40px; } }
+.pr { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line); cursor: pointer; } .pr:first-of-type { border: 0; } .pr small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .pr b, .pr .n { font-weight: var(--fw-strong); } .pr .n { font-size: var(--fs-16); } .pr.off { cursor: default; color: var(--text-muted); }
+.none { display: flex; align-items: center; gap: 8px; margin: 0 0 16px !important; font-weight: var(--fw-medium); } .none .ui-icon { color: var(--warn); }
+.ui-page { max-width: 640px; } .row { display: flex; gap: 16px; flex-wrap: wrap; align-items: end; margin-top: 16px; } .row .ui-stepper { width: 130px; } .row > :last-child { flex: 1 1 200px; } .go { margin-top: 20px; } .say { display: flex; gap: 8px; } .say .ui-icon { flex: none; } .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.who { justify-self: start; } @media (max-width: 640px) { .btns .ui-btn, .go { width: 100%; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="ui-page"><div class="ui-segment who" role="group" aria-label="Whose screen"><button type="button" aria-pressed="true" data-value="ask">Collins Street asks</button><button type="button" aria-pressed="false" data-value="answer">Northcote answers <span class="ui-count ui-count--accent" id="new" hidden>1</span></button></div>
+<header class="pagehead"><h1 id="h1" tabindex="-1"></h1><p id="lead"></p></header><div class="stack" id="out"></div></main>
+<!-- handfeel:component:end -->
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const L = { lamp: { n: 'Desk lamp, brass', kg: 1.4 }, wool: { n: 'Wool throw, charcoal', kg: 0.9 }, cush: { n: 'Linen cushion cover, 50 × 50 cm', kg: 0.2 }, dish: { n: 'Dinner set, 16 pieces', kg: 8.6 } };
+const kg = (n) => (Math.round(n * 10) / 10).toFixed(1) + ' kg', many = (n, one, more) => n + ' ' + (n === 1 ? one : more || one + 's');
+const day = (d) => ui.date.DAYS[d.getDay()].slice(0, 3) + ' ' + d.getDate() + ' ' + ui.date.MONTHS[d.getMonth()].slice(0, 3);
+const $id = (x) => document.getElementById(x), out = $id('out'), seg = $('.who'); let side = 'ask', req = null, form = { from: 'n', q: 1, who: '' }; // req.state: waiting, yes, no
+const T = ui.date.today(), HAS = { n: ['Northcote', 5, 1, 'Van tomorrow, 10 am'], w: ['Warehouse', 24, 3, 'Van Thursday, 31 Dec'], c: ['Chapel Street', 0, 0, 'None left'] };
+const go = (s) => { side = s; $$('button', seg).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === s))); draw(); };
+seg.addEventListener('ui:change', (e) => { side = e.detail.value; draw(); });
+function draw() {
+  $id('new').hidden = !(req && req.state === 'waiting' && req.from === 'n'); const h = $id('h1'), l = $id('lead');
+  if (side === 'answer') {
+    if (!req || req.from !== 'n') { h.textContent = 'No requests'; l.textContent = 'When another shop needs something from you, it turns up here.'; out.innerHTML = ''; return; }
+    if (req.state !== 'waiting') { h.textContent = req.state === 'yes' ? 'Put aside ' + many(req.ok, 'lamp') : 'You said no'; l.textContent = req.state === 'yes' ? 'Label them for Collins Street. The van comes tomorrow at 10 am.' : 'Collins Street knows, and can ask the warehouse.'; out.innerHTML = '<div><button type="button" class="ui-btn" data-do="again">Change the answer</button></div>'; return; }
+    h.textContent = 'Collins Street needs ' + many(req.q, 'desk lamp'); l.textContent = 'Asked by Imogen just now' + (req.who ? ', for ' + req.who : '');
+    out.innerHTML = '<section class="panel"><dl class="ui-dl ui-dl--rows"><div><dt>You have</dt><dd class="ui-num">5</dd></div><div><dt>You sell</dt><dd>about 1 a week</dd></div><div><dt>Left after this</dt><dd class="ui-num" id="left"></dd></div></dl><div class="row"><div class="ui-field"><label class="ui-label" for="ok">Send</label>' + step('ok', req.q, req.q) + '</div><span></span></div><div class="btns"><button type="button" class="ui-btn ui-btn--primary ui-btn--lg" data-do="yes"></button><button type="button" class="ui-btn ui-btn--lg" data-do="no">We cannot</button></div></section>'; left(); return;
+  }
+  if (req) { const p = HAS[req.from]; h.textContent = req.state === 'waiting' ? 'Waiting for ' + p[0] : req.state === 'yes' ? many(req.ok, 'desk lamp') + (req.ok === 1 ? ' comes' : ' come') + ' tomorrow' : p[0] + ' cannot send any'; l.textContent = req.state === 'waiting' ? 'You asked for ' + many(req.q, 'desk lamp') + '. They usually answer within the hour.' : req.state === 'yes' ? 'From ' + p[0] + ', with the van at 10 am.' + (req.ok < req.q ? ' You asked for ' + req.q + '.' : '') + (req.who ? ' Put aside for ' + req.who + '.' : '') : 'They need them for their own customers.';
+    out.innerHTML = '<div class="btns" style="margin:0">' + (req.state === 'waiting' ? '<button type="button" class="ui-btn" data-do="back">Take it back</button>' : req.state === 'no' ? '<button type="button" class="ui-btn ui-btn--primary" data-do="other">Ask the warehouse</button>' : '<button type="button" class="ui-btn" data-do="new">Ask for something else</button>') + '</div>'; return; }
+  h.textContent = 'Desk lamp, brass'; l.textContent = 'Imogen, at the Collins Street till';
+  out.innerHTML = '<form class="panel" novalidate><p class="none">' + ui.icon('info') + 'None here. Who has one?</p><div role="radiogroup" aria-label="Who has one?">' + Object.entries(HAS).map(([k, p]) => '<label class="pr' + (p[1] ? '' : ' off') + '"><input class="ui-radio" type="radio" name="f" value="' + k + '"' + (p[1] ? '' : ' disabled') + (k === form.from ? ' checked' : '') + '><span><b>' + p[0] + '</b><small>' + p[3] + '</small></span><span class="n ui-num">' + (p[1] || '0') + '</span></label>').join('') + '</div><div class="row"><div class="ui-field"><label class="ui-label" for="q">How many</label>' + step('q', form.q, HAS[form.from][1]) + '</div><div class="ui-field"><label class="ui-label" for="who">For a customer <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="who" maxlength="80" placeholder="Name" value="' + ui.escape(form.who) + '"></div></div><button class="ui-btn ui-btn--primary ui-btn--lg go"></button></form>'; label();
+}
+const step = (id, v, max) => '<div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer">' + ui.icon('minus', 'sm') + '</button><input class="ui-input" id="' + id + '" type="number" min="1" max="' + max + '" value="' + v + '"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more">' + ui.icon('plus', 'sm') + '</button></div>';
+const label = () => { $('.go').textContent = 'Ask ' + (form.from === 'w' ? 'the warehouse' : HAS[form.from][0]) + ' for ' + form.q; };
+const left = () => { const n = Math.max(1, Math.min(+$id('ok').value || 1, req.q)); $id('left').textContent = 5 - n; const b = $('[data-do=yes]'), t = n < req.q ? 'Send only ' + n : 'Send ' + n; if (b.textContent !== t) b.textContent = t; /* new words during a press would swallow the press */ return n; };
+out.addEventListener('input', (e) => { const t = e.target; if (t.id === 'ok') return left(); if (t.name === 'f') { form.from = t.value; const q = $id('q'); q.max = HAS[form.from][1]; if (+q.value > +q.max) q.value = q.max; form.q = +q.value; } if (t.id === 'q') form.q = Math.max(1, Math.min(Math.floor(+t.value) || 1, HAS[form.from][1])); if (t.id === 'who') form.who = t.value.trim(); label(); });
+out.addEventListener('change', (e) => { if (e.target.id === 'q' && +e.target.value !== form.q) { if (+e.target.value > form.q) ui.toast(HAS[form.from][0] + ' has only ' + form.q, { kind: 'warn' }); e.target.value = form.q; } if (e.target.id === 'ok') e.target.value = left(); });
+out.addEventListener('submit', (e) => { e.preventDefault(); req = { ...form, state: 'waiting' }; draw(); $id('h1').focus(); ui.settle(out); });
+out.addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (!b) return; const d = b.dataset.do; if (d === 'yes') { req.ok = left(); req.state = 'yes'; ui.toast('Collins Street is told'); } if (d === 'no') { req.state = 'no'; ui.toast('Collins Street is told'); } if (d === 'again') req.state = 'waiting'; if (d === 'back' || d === 'new') req = null; if (d === 'other') { form.from = 'w'; req = null; } draw(); $id('h1').focus(); ui.settle(out); });
+document.addEventListener('ui:state', () => { const s = ui.state; form = { from: 'n', q: 2, who: 'Margaux Oyelaran' }; if (s === 'default') form = { from: 'n', q: 1, who: '' }; req = s === 'default' ? null : { ...form, ok: 1, state: { sent: 'yes', refused: 'no' }[s] || 'waiting' }; go(s === 'to-answer' ? 'answer' : 'ask'); });
+</script>
+</body>
+</html>

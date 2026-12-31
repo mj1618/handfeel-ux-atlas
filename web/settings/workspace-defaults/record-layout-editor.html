@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Record layout editor</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, h4, p, ul, ol, dl, dd, fieldset { margin: 0; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page { max-width: 1160px; margin-inline: auto; }
+.top { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-5); align-items: start; } .top .ui-segment { min-height: 36px; }
+.top .ui-field { min-width: 200px; }
+.own { min-height: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--sp-3); }
+.work { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: var(--sp-8); align-items: start; }
+.rec { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: var(--sp-5); display: grid; gap: var(--sp-6); }
+.sec__h { display: flex; align-items: center; gap: var(--sp-2); margin-bottom: var(--sp-2); }
+.sec__h input { flex: 1; min-width: 0; font: var(--fw-strong) var(--fs-16)/var(--lh-16) var(--font-ui); color: var(--text); background: transparent; border: 1px solid transparent; border-radius: var(--r-md); padding: 4px 8px; margin-left: -8px; min-height: 36px; }
+.sec__h input:hover { border-color: var(--line-press); } .sec__h input:focus-visible { border-color: var(--line-field); }
+.grid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2); min-height: 56px; }
+.grid:empty { border: 1px dashed var(--line-field); border-radius: var(--r-md); place-items: center; } .grid:empty::after { content: "Drop a field here"; color: var(--text-muted); font-size: var(--fs-13); grid-column: 1 / -1; }
+.tile { display: flex; align-items: center; gap: 4px; min-height: 56px; padding: 6px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); cursor: grab; min-width: 0; user-select: none; -webkit-user-select: none; }
+.tile:hover { border-color: var(--line-press); } .tile.wide { grid-column: 1 / -1; }
+.tile .t { flex: 1; min-width: 0; display: grid; } .tile .t small { color: var(--text-muted); font-size: var(--fs-13); } .tile .t span { overflow-wrap: anywhere; }
+.grip { touch-action: none; cursor: grab; color: var(--text-muted); }
+.tile.gap { border: 2px dashed var(--accent); background: var(--wash-accent); } .tile.gap > * { visibility: hidden; }
+.tile.held { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.fly { position: fixed; z-index: 50; pointer-events: none; box-shadow: var(--shadow); border-color: var(--accent); background: var(--surface-float); cursor: grabbing; }
+.tray { position: sticky; top: var(--sp-5); display: grid; gap: var(--sp-2); }
+.tray .grid { grid-template-columns: minmax(0, 1fr); } .tray .tile { min-height: 44px; } .tray .tile .t span { display: none; } .tray .tile .t small { color: var(--text); font-size: var(--fs-14); } .tray .wide { grid-column: auto; }
+.tray .grid:empty::after { content: "Every field is shown"; }
+.add { justify-self: start; }
+@media (max-width: 860px) { .work { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .tray { position: static; } }
+@media (max-width: 640px) { .grid { grid-template-columns: minmax(0, 1fr); } .rec { padding: var(--sp-3); } .top .ui-field { flex: 1 1 100%; } .top .ui-segment { display: flex; } .top .ui-segment button { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-stack">
+  <h1>Customer page layout</h1>
+  <div class="top">
+    <div class="ui-field"><label class="ui-label" for="role">Shown to</label><span class="ui-select"><select id="role"><option value="all">Everyone</option><option value="sales">Sales</option><option value="wh">Warehouse</option><option value="acc">Accounts</option></select></span></div>
+    <div class="ui-field"><span class="ui-label" id="kl">Kind of customer</span><span class="ui-segment" id="kind" role="group" aria-labelledby="kl"><button type="button" data-value="biz" aria-pressed="true">Business</button><button type="button" data-value="priv" aria-pressed="false">Private person</button></span></div>
+  </div>
+  <div class="own" id="own" aria-live="polite"></div>
+  <div class="work">
+    <div class="rec" id="rec"></div>
+    <section class="tray" aria-labelledby="tl"><h2 class="ui-heading" id="tl">Not shown</h2><p class="ui-small ui-muted">Drag a field onto the page, or press plus. Nothing is deleted.</p><ul class="grid" id="tray" data-sec="tray" aria-labelledby="tl"></ul></section>
+  </div>
+  <div class="ui-savebar" id="bar" hidden><p id="barp">Nobody sees your changes yet</p><button class="ui-btn" id="disc">Discard</button><button class="ui-btn ui-btn--primary" id="save">Save layout</button></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="fm" popover aria-label="Field"><div class="ui-menu__label" id="fmt"></div>
+  <button class="ui-menu__item" data-do="up"><i data-ui-icon="arrow-up"></i><span>Move up</span></button><button class="ui-menu__item" data-do="down"><i data-ui-icon="arrow-down"></i><span>Move down</span></button>
+  <button class="ui-menu__item" data-do="wide"><i data-ui-icon="maximize"></i><span id="fmw">Full width</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item" data-do="hide"><i data-ui-icon="eye-off"></i><span>Hide this field</span></button></div>
+<div class="ui-menu ui-menu--sheet" id="sm" popover aria-label="Section"><div class="ui-menu__label" id="smt"></div>
+  <button class="ui-menu__item" data-do="up"><i data-ui-icon="arrow-up"></i><span>Move section up</span></button><button class="ui-menu__item" data-do="down"><i data-ui-icon="arrow-down"></i><span>Move section down</span></button><div class="ui-menu__sep"></div>
+  <button class="ui-menu__item" data-do="remove"><i data-ui-icon="eye-off"></i><span>Remove section, hide its fields</span></button></div>
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], esc = ui.escape, copy = o => JSON.parse(JSON.stringify(o));
+const F = { name: ['Name', 'Café Lumen', 'Priya Raghunathan'], phone: ['Phone', '(03) 9555 0142', '0400 555 018'], email: ['Email', 'orders@cafelumen.example', 'priya@raghunathan.example'], person: ['Contact person', 'Margaux Oyelaran', ''],
+  addr: ['Delivery address', '18 Smith Street, Fitzroy VIC 3065', '4/27 Barkly Street, Brunswick VIC 3056'], days: ['Delivery days', 'Tuesday, Friday', 'Any'], note: ['Note for the driver', 'Side door on Webb Street. Ring twice, the kitchen is loud.', 'Leave with a neighbour'],
+  terms: ['Payment terms', '30 days', 'On order'], limit: ['Credit limit', '$5,000.00', 'None'], list: ['Price list', 'Trade', 'Shop'], abn: ['ABN', '12 345 678 901', ''],
+  rep: ['Sales person', 'Malik Osei', 'Malik Osei'], since: ['Customer since', 'March 2021', 'June 2025'], web: ['Website', 'cafelumen.example', ''], ind: ['Industry', 'Cafés and restaurants', ''], tags: ['Tags', 'Weekly order', 'Newsletter'], fax: ['Fax', '', ''], bday: ['Birthday', '', '14 May'] };
+const ROLE = { all: 'Everyone', sales: 'Sales', wh: 'Warehouse', acc: 'Accounts' };
+const sec = (n, ...f) => ({ n, f }), L = { biz: [sec('Contact', 'name', 'person', 'phone', 'email'), sec('Delivery', 'addr', 'days', 'rep', 'note'), sec('Accounts', 'terms', 'limit', 'list', 'abn')], priv: [sec('Contact', 'name', 'phone', 'email', 'bday'), sec('Delivery', 'addr', 'days', 'note')] };
+const WIDE = ['addr', 'note'];
+let saved = { 'all/biz': { s: L.biz, w: WIDE }, 'all/priv': { s: L.priv, w: WIDE }, 'wh/biz': { s: [sec('Delivery', 'name', 'days', 'addr', 'note'), sec('Contact', 'person', 'phone')], w: WIDE } };
+if (ui.state === 'new-kind') saved['all/priv'] = { s: [sec('Contact', 'name'), sec('Delivery')], w: WIDE };
+let now = copy(saved), role = 'all', kind = 'biz', target = null;
+if (ui.state === 'own-layout') role = 'wh'; if (ui.state === 'new-kind') kind = 'priv';
+const key = () => role + '/' + kind, base = () => now['all/' + kind], cur = () => now[key()] || base(), own = () => role !== 'all' && !!now[key()];
+const editable = () => { if (!now[key()]) now[key()] = copy(base()); return now[key()]; }, shown = l => l.s.flatMap(s => s.f), usable = Object.keys(F).filter(f => f);
+const tile = (f, l, tray) => { const v = F[f][kind === 'biz' ? 1 : 2]; return `<li class="tile${l.w.includes(f) ? ' wide' : ''}" data-f="${f}"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon grip" aria-label="Move ${F[f][0]}" aria-describedby="how"><i data-ui-icon="grip"></i></button><span class="t"><small>${F[f][0]}</small><span>${v ? esc(v) : '<span class="ui-muted">Empty</span>'}</span></span>${tray ? `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-add aria-label="Show ${F[f][0]}"><i data-ui-icon="plus"></i></button>` : `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="fm" data-ui-align="end" data-more aria-label="${F[f][0]}: more"><i data-ui-icon="more"></i></button>`}</li>`; };
+function draw(focus) {
+  const l = cur(), on = shown(l);
+  $('#rec').innerHTML = '<span id="how" class="ui-sr">Press Space to pick up, arrow keys to move, Space to drop, Escape to put back.</span>' + l.s.map((s, i) => `<section class="sec" data-i="${i}"><div class="sec__h"><input value="${esc(s.n)}" aria-label="Section name" maxlength="40"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="sm" data-ui-align="end" data-smore aria-label="${esc(s.n)}: more"><i data-ui-icon="more"></i></button></div><ul class="grid" data-sec="${i}" aria-label="${esc(s.n)}">${s.f.map(f => tile(f, l)).join('')}</ul></section>`).join('') + `<button type="button" class="ui-btn add" id="addsec"><i data-ui-icon="plus"></i>Add a section</button>`;
+  $('#tray').innerHTML = usable.filter(f => !on.includes(f)).map(f => tile(f, l, true)).join(''); note();
+  if (focus) (document.querySelector(focus) || $('#addsec')).focus();
+}
+function note() {
+  $('#role').value = role; $$('#kind button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.value === kind)));
+  const a = shown(cur()), b = shown(base()), hid = b.filter(f => !a.includes(f)), more = a.filter(f => !b.includes(f));
+  $('#own').innerHTML = role === 'all' ? `<span class="ui-muted">People see this unless their team has its own layout.</span>` : own() ? `<span><b>${ROLE[role]} has its own layout.</b> <span class="ui-muted">${hid.length ? 'Without ' + hid.map(f => F[f][0].toLowerCase().replace('abn', 'ABN')).join(', ') + '.' : more.length ? 'With ' + more.map(f => F[f][0].toLowerCase()).join(', ') + ' as well.' : 'Same fields, another order.'}</span></span><button type="button" class="ui-btn ui-btn--sm" id="follow">Use everyone’s layout</button>` : `<span class="ui-muted">${ROLE[role]} sees the same as everyone. Change something and ${ROLE[role]} gets its own layout.</span>`;
+  $('#bar').hidden = JSON.stringify(now) === JSON.stringify(saved);
+}
+function read(focus) { const l = editable(); $$('#rec .grid').forEach(g => l.s[+g.dataset.sec].f = [...g.children].map(t => t.dataset.f)); draw(focus); }
+const grip = f => `[data-f="${f}"] .grip`;
+function change(fn, focus, msg) { const was = copy(now); fn(editable()); draw(focus); if (msg) ui.toast(msg, { action: 'Undo', onAction() { now = was; draw(); } }); }
+const hide = f => change(l => l.s.forEach(s => s.f = s.f.filter(x => x !== f)), grip(f), F[f][0] + ' is hidden');
+const show = f => change(l => { if (!l.s.length) l.s.push(sec('Details')); l.s.at(-1).f.push(f); }, grip(f), F[f][0] + ' is on the page, at the end');
+function step(f, d) { change(l => { const i = l.s.findIndex(s => s.f.includes(f)), a = l.s[i].f, k = a.indexOf(f); if (a[k + d]) { a.splice(k, 1); a.splice(k + d, 0, f); } else if (l.s[i + d]) { a.splice(k, 1); d < 0 ? l.s[i + d].f.push(f) : l.s[i + d].f.unshift(f); } }, grip(f)); }
+document.addEventListener('click', e => { const t = e.target, m = t.closest('[data-more]'), a = t.closest('[data-add]'), s = t.closest('[data-smore]');
+  if (a) show(a.closest('.tile').dataset.f);
+  if (m) { target = m.closest('.tile').dataset.f; $('#fmt').textContent = F[target][0]; const always = target === 'name'; $('#fm [data-do=hide]').disabled = always; $('#fm [data-do=hide] span').textContent = always ? 'Always shown' : 'Hide this field'; $('#fmw').textContent = cur().w.includes(target) ? 'Half width' : 'Full width'; }
+  if (s) { target = +s.closest('.sec').dataset.i; const l = cur().s; $('#smt').textContent = l[target].n; $('#sm [data-do=up]').disabled = !target; $('#sm [data-do=down]').disabled = target === l.length - 1; $('#sm [data-do=remove]').disabled = l[target].f.includes('name'); }
+  if (t.closest('#addsec')) { change(l => l.s.push(sec('New section'))); const i = $$('.sec__h input').at(-1); i.focus(); i.select(); }
+  if (t.closest('#follow')) { const was = copy(now); delete now[key()]; draw('#role'); ui.toast(ROLE[role] + ' sees the same as everyone', { action: 'Undo', onAction() { now = was; draw(); } }); } });
+$('#fm').addEventListener('click', e => { const d = e.target.closest('[data-do]')?.dataset.do; if (!d) return; ui.hide($('#fm')); const f = target; queueMicrotask(() => d === 'hide' ? hide(f) : d === 'wide' ? change(l => l.w = l.w.includes(f) ? l.w.filter(x => x !== f) : [...l.w, f], `[data-f="${f}"] [data-more]`) : step(f, d === 'up' ? -1 : 1)); });
+$('#sm').addEventListener('click', e => { const d = e.target.closest('[data-do]')?.dataset.do; if (!d) return; ui.hide($('#sm')); const i = target, n = cur().s[i].n; queueMicrotask(() => change(l => { const [x] = l.s.splice(i, 1); if (d !== 'remove') l.s.splice(i + (d === 'up' ? -1 : 1), 0, x); }, '#addsec', d === 'remove' ? n + ' is removed, its fields are hidden' : '')); });
+$('#rec').addEventListener('input', e => { if (!e.target.closest('.sec__h')) return; editable().s[+e.target.closest('.sec').dataset.i].n = e.target.value; note(); });
+$('#rec').addEventListener('change', e => { if (e.target.closest('.sec__h') && !e.target.value.trim()) { e.target.value = 'Details'; editable().s[+e.target.closest('.sec').dataset.i].n = 'Details'; note(); } });
+$('#role').addEventListener('change', e => { role = e.target.value; draw(); });
+$('#kind').addEventListener('ui:change', e => { kind = e.detail.value; draw(); });
+$('#save').onclick = () => { saved = copy(now); draw('#role'); ui.toast('Saved. ' + (role === 'all' ? 'Everyone sees it' : ROLE[role] + ' sees it') + ' at the next opened customer.'); };
+$('#disc').onclick = () => { now = copy(saved); draw('#role'); };
+/* pointer: the whole tile with a mouse, the handle with a finger */
+let d = null;
+document.addEventListener('pointerdown', e => { const t = e.target.closest('.tile'); if (!t || e.button || (e.target.closest('button') && !e.target.closest('.grip')) || (e.pointerType !== 'mouse' && !e.target.closest('.grip'))) return; d = { t, x: e.clientX, y: e.clientY, from: t.parentNode, next: t.nextSibling }; });
+document.addEventListener('pointermove', e => { if (!d) return;
+  if (!d.fly) { if (Math.hypot(e.clientX - d.x, e.clientY - d.y) < 5) return; const r = d.t.getBoundingClientRect(); d.fly = d.t.cloneNode(true); d.fly.classList.add('fly'); d.fly.removeAttribute('data-f'); d.fly.style.width = r.width + 'px'; d.dx = e.clientX - r.left; d.dy = e.clientY - r.top; document.body.append(d.fly); d.t.classList.add('gap'); }
+  e.preventDefault(); d.fly.style.left = e.clientX - d.dx + 'px'; d.fly.style.top = e.clientY - d.dy + 'px';
+  if (e.clientY < 50) scrollBy(0, -10); if (e.clientY > innerHeight - 50) scrollBy(0, 10);
+  const o = document.elementFromPoint(e.clientX, e.clientY), over = o?.closest('.tile'), g = o?.closest('.grid') || o?.closest('.sec, .tray')?.querySelector('.grid'); if (!g || (d.t.dataset.f === 'name' && g.id === 'tray')) return;
+  if (over && over !== d.t) { const r = over.getBoundingClientRect(), row = getComputedStyle(g).gridTemplateColumns.split(' ').length > 1 && !over.classList.contains('wide'), after = row ? e.clientX > r.left + r.width / 2 : e.clientY > r.top + r.height / 2; after ? over.after(d.t) : over.before(d.t); } else if (!over && g !== d.t.parentNode) g.append(d.t); });
+const drop = keep => { if (!d) return; const x = d; d = null; if (!x.fly) return; x.fly.remove(); x.t.classList.remove('gap'); if (!keep) { x.from.insertBefore(x.t, x.next); return; } const f = x.t.dataset.f, was = copy(now); read(grip(f)); if (x.t.parentNode?.id === 'tray' || !shown(cur()).includes(f)) ui.toast(F[f][0] + ' is hidden', { action: 'Undo', onAction() { now = was; draw(); } }); };
+document.addEventListener('pointerup', () => drop(true)); document.addEventListener('pointercancel', () => drop(false));
+/* keyboard */
+let held = null;
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && d) { drop(false); return; } const g = e.target.closest?.('.grip'); if (!g) return; const t = g.closest('.tile'), f = t.dataset.f;
+  if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (held) { held = null; t.classList.remove('held'); ui.say(F[f][0] + ' dropped'); } else if (t.closest('#tray')) show(f); else { held = { f, was: copy(now) }; t.classList.add('held'); ui.say(F[f][0] + ' picked up'); } }
+  else if (held && e.key.startsWith('Arrow')) { e.preventDefault(); step(f, /Up|Left/.test(e.key) ? -1 : 1); $(`[data-f="${f}"]`).classList.add('held'); const s = cur().s.find(s => s.f.includes(f)); ui.say(s.n + ', ' + (s.f.indexOf(f) + 1) + ' of ' + s.f.length); }
+  else if (held && e.key === 'Escape') { now = held.was; held = null; draw(grip(f)); ui.say('Put back'); } });
+document.addEventListener('focusout', () => setTimeout(() => { if (held && !document.activeElement?.closest('.grip')) { $$('.held').forEach(t => t.classList.remove('held')); held = null; } }));
+draw();
+if (ui.state === 'unsaved') { change(l => { l.s[0].f.splice(1, 1); l.s[1].f.unshift('person'); }); }
+</script>
+</body>
+</html>

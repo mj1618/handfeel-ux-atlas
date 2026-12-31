@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inherited or own value</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--bg); }
+  .demo { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-6); }
+  :where(.demo) :where(p, h2, h3, h4, ul, ol, dl, dd, pre) { margin: 0; } :where(.demo) :where(ul, ol) { padding: 0; list-style: none; }
+  .cap.cap { margin: 0 0 var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .forms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6); align-items: start; } .forms > * { min-width: 0; } .wide { grid-column: 1 / -1; }
+  .pane { padding: var(--sp-5); overflow-wrap: anywhere; }
+  @media (max-width: 760px) { .demo { padding: var(--sp-4); } .forms { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .pane { padding: var(--sp-4); } }
+
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6); align-items: start; }
+  .card { padding: var(--sp-5) var(--sp-6) var(--sp-4); } .card h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; } .card > p { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; margin-bottom: var(--sp-3); }
+  .f { padding: 10px 0 8px; } .f .ui-label { margin-bottom: 6px; } .f .from { display: flex; align-items: center; gap: 6px; min-height: 36px; margin-top: 2px; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .f .from .ui-icon { flex: none; } .f .from span { min-width: 0; overflow-wrap: anywhere; } .f .from .ui-btn { margin-left: auto; flex: none; }
+  .is-from .ui-input { color: var(--text-muted); border-style: dashed; } .is-from .ui-input:focus { color: var(--text); border-style: solid; }
+  .is-own .ui-input { font-weight: var(--fw-medium); } .is-own .from { color: var(--text); } .is-own .from .d { flex: none; width: 8px; height: 8px; margin: 0 4px; border-radius: 50%; background: var(--accent); }
+  .is-new .ui-input { animation: new 1.6s var(--ease-out); } @keyframes new { 0%, 40% { background: var(--wash-accent); box-shadow: 0 0 0 2px var(--accent); } }
+  @media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); } .two > :last-child { order: -1; } .card { padding: var(--sp-4); } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <h1 class="ui-sr">Inherited or own value</h1>
+<div class="two">
+    <section class="ui-card card"><h2>All branches</h2><p>The company's settings</p><div id="top"></div></section>
+    <section class="ui-card card"><h2>Brunswick</h2><p id="sum" role="status"></p><div id="own"></div></section>
+  </div>
+</main>
+<script>
+const defs = [['terms', 'Payment terms', '30 days', '14 days'], ['fee', 'Late fee', '2%', ''], ['reply', 'Replies go to', 'accounts@harrowstreet.example', ''], ['hours', 'Open', '8 am to 5 pm', '7 am to 3 pm']].map(([id, name, top, own]) => ({ id, name, top, own, start: own }));
+const topBox = document.getElementById('top'), ownBox = document.getElementById('own');
+topBox.innerHTML = defs.map((d) => `<div class="f"><label class="ui-label" for="t-${d.id}">${d.name}</label><input class="ui-input" id="t-${d.id}" data-id="${d.id}" autocomplete="off"><p class="from"></p></div>`).join('');
+ownBox.innerHTML = defs.map((d) => `<div class="f" data-id="${d.id}"><label class="ui-label" for="o-${d.id}">${d.name}</label><input class="ui-input" id="o-${d.id}" data-id="${d.id}" autocomplete="off" aria-describedby="h-${d.id}"><p class="from" id="h-${d.id}"></p></div>`).join('');
+const get = (id) => defs.find((d) => d.id === id), T = (d) => document.getElementById('t-' + d.id), O = (d) => document.getElementById('o-' + d.id);
+/* Only the line under a field is drawn again, never the field. */
+const line = (d) => {
+  const f = O(d).closest('.f'), own = !!d.own, p = f.querySelector('.from');
+  f.classList.toggle('is-own', own); f.classList.toggle('is-from', !own);
+  p.innerHTML = own ? `<i class="d"></i><span>Own value. Company: ${ui.escape(d.top)}</span><button class="ui-btn ui-btn--sm" type="button" aria-label="Use the company's value for ${d.name}">Use company's</button>` : `${ui.icon('link', 'sm')}<span>From the company</span>`;
+  const n = defs.filter((x) => x.own).length; document.getElementById('sum').textContent = n ? `${n} of ${defs.length} differ from the company` : 'Everything follows the company';
+};
+const users = () => defs.forEach((d) => { T(d).closest('.f').querySelector('.from').textContent = d.own ? '5 of 6 branches follow' : 'All 6 branches follow'; });
+const all = () => { defs.forEach((d) => { T(d).value = d.top; O(d).value = d.own || d.top; line(d); }); users(); };
+topBox.addEventListener('input', (e) => { const d = get(e.target.dataset.id); d.top = e.target.value.trim() || 'Nothing'; if (!d.own) O(d).value = d.top; line(d); });
+topBox.addEventListener('change', (e) => { const d = get(e.target.dataset.id); if (d.own) return; const f = O(d).closest('.f'); f.classList.remove('is-new'); void f.offsetWidth; f.classList.add('is-new'); ui.say(`Brunswick follows: ${d.name}, ${d.top}`); });
+ownBox.addEventListener('input', (e) => { const d = get(e.target.dataset.id); d.own = e.target.value.trim(); line(d); users(); });
+/* An empty field means: no own value, so it follows again. */
+ownBox.addEventListener('focusout', (e) => { const d = get(e.target.dataset?.id); if (d && e.target.matches('input') && !e.target.value.trim()) { d.own = ''; ui.write(e.target, d.top); d.own = ''; line(d); users(); } });
+ownBox.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = get(b.closest('.f').dataset.id), old = d.own; d.own = ''; O(d).value = d.top; line(d); users(); O(d).focus(); ui.toast(`${d.name} follows the company: ${d.top}`, { action: 'Undo', onAction() { d.own = old; O(d).value = old; line(d); users(); O(d).focus(); } }); });
+document.addEventListener('ui:state', () => { defs.forEach((d) => { d.own = ui.state === 'all-inherited' ? '' : ui.state === 'all-own' ? (d.start || { fee: '0%', reply: 'brunswick@harrowstreet.example' }[d.id]) : d.start; }); all(); });
+all();
+</script>
+</body>
+</html>

@@ -94,3 +94,4 @@ The list fills the screen. A rule opens as its own view with All rules at the to
 - [Rule written in plain words](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-rules/rule-in-plain-words.md): Write what should happen in one sentence, then press the messages it got wrong.
 - [Rule and condition builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders.md): Let someone say which records a rule applies to, and what then happens.
 - [Vertical step builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders/steps-downwards.md) in Automation builders: Steps in one line from top to bottom; press a plus to add one, press a step to change it.
+- Alternative to [Muted words and number ranges](https://mj1618.github.io/handfeel-ux-atlas/index/types/visibility-settings/muted-words-and-numbers.md) in Who can see and reach you: Hide messages by a word, a number range or an address ending, and see what it would catch.

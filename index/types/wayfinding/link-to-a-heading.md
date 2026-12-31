@@ -80,3 +80,5 @@ The icon is always there with a 44 px target. A long press on it opens the phone
 - [Guide split into pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding/guide-in-pages.md): One part per page, with a list of parts on top and the next part named at the end.
 - [Links](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-links.md): Show what is a link, say where it leads, and take people there.
 - [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md): Let the right people see or change something, and be sure nobody else can.
+- Alternative to [Link to a heading](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-marks/heading-anchor-link.md) in Marks on text and rows: A link sign beside each heading copies the address of just that part of the page.
+- Alternative to [Link to selected text](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-marks/link-to-selected-text.md) in Marks on text and rows: Select some words and copy a link; it opens the page with those words marked.

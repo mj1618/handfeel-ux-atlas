@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fill in the blanks in the document</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the same in every option of this type */
+  body { margin: 0; background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; } ul, ol, fieldset { padding: 0; } ul, ol { list-style: none; } fieldset { border: 0; min-width: 0; }
+  p, li { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; } [hidden] { display: none !important; }
+  h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+  .ui-page { max-width: 1120px; margin-inline: auto; width: 100%; box-sizing: border-box; }
+  .top { display: grid; gap: 4px; } .top p { color: var(--text-muted); max-width: 64ch; }
+  @media (max-width: 860px) { h1 { font-size: 22px; line-height: 28px; } .ui-page { padding-top: var(--sp-5); } }
+  /* this option */
+  .bar { position: sticky; top: 0; z-index: 3; background: var(--surface); border-bottom: 1px solid var(--line); padding: var(--sp-3) 0; display: flex; align-items: end; gap: var(--sp-3) var(--sp-5); flex-wrap: wrap; }
+  .bar .ui-field { flex: 0 1 300px; min-width: 0; } .bar__end { margin-left: auto; display: flex; align-items: center; gap: var(--sp-4); } .left { font-weight: var(--fw-strong); }
+  .desk { background: var(--surface-2); border-radius: var(--r-lg); padding: var(--sp-6); }
+  .ui-paper { max-width: 720px; margin: 0 auto; padding: 48px 56px; box-sizing: border-box; display: grid; gap: 22px; font-size: 15px; line-height: 30px; }
+  .ui-paper h2 { font-size: 20px; line-height: 28px; } .ui-paper h3 { margin: 0; font-size: 15px; line-height: 26px; }
+  .blank { font: inherit; line-height: 22px; color: var(--text); border: 0; border-bottom: 2px solid color-mix(in oklab, var(--warn) 55%, var(--text)); border-radius: 4px 4px 0 0; background: color-mix(in oklab, var(--warn) 20%, var(--surface)); padding: 1px 8px; text-decoration: none; overflow-wrap: anywhere; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .blank:hover { background: color-mix(in oklab, var(--warn) 34%, var(--surface)); } .blank:focus-visible, .blank[aria-expanded=true] { outline: 2px solid var(--text); outline-offset: 2px; } .blank.is-full { background: none; border-bottom: 1px solid var(--line-field); padding: 1px 2px; font-weight: 600; } .blank.is-full:hover { background: var(--surface-2); }
+  .blank.is-same { background: color-mix(in oklab, var(--accent) 14%, var(--surface)); } #edit { width: 320px; } #edit form { display: grid; gap: var(--sp-4); }
+  @media (max-width: 860px) { .desk { padding: var(--sp-2); margin: 0 calc(-1 * var(--sp-2)); } .ui-paper { padding: 28px 20px; } }
+  @media (max-width: 640px) { .bar { gap: var(--sp-3); align-items: center; } .bar .ui-field { flex: 1 0 100%; } .bar__end { margin: 0; width: 100%; justify-content: space-between; } #edit { width: auto; } .blank { line-height: 26px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="ui-page">
+  <header class="top"><h1>Contractor agreement</h1><p>Press a yellow gap to fill it in.</p></header>
+  <div class="bar"><div class="ui-field"><label class="ui-label" for="who">Fill from a contact</label><span class="ui-select"><select id="who"><option value="">Choose a contractor</option><option value="imogen">Imogen Kessler, design</option><option value="malik">Malik Osei, electrician</option></select></span></div>
+    <div class="bar__end"><span class="left" id="left" role="status"></span><button class="ui-btn ui-btn--primary ui-btn--lg" id="next"></button></div></div>
+  <div class="desk"><article class="ui-paper" id="paper" aria-label="The agreement"></article></div>
+</main>
+<div class="ui-popover ui-popover--sheet" id="edit" popover><form id="form" novalidate><div class="ui-field"><label class="ui-label" for="val" id="val-l"></label><div id="slot"></div><p class="ui-help" id="val-h"></p></div><div class="ui-row"><button class="ui-btn ui-btn--primary ui-btn--lg" id="save">Fill in</button><button class="ui-btn ui-btn--ghost ui-btn--lg" type="button" data-ui-close>Cancel</button></div></form></div>
+<!-- handfeel:component:end -->
+<script>
+{
+  /* the same in every option of this type */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast, money } = ui, h = ui.escape, D = ui.date;
+  const long = (iso) => { const d = D.fromIso(iso); return `${d.getDate()} ${D.MONTHS[d.getMonth()]} ${d.getFullYear()}`; };
+  const see = (el) => { if (!el) return; el.focus({ preventScroll: true }); const r = el.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) scrollTo(0, 0); };
+  document.addEventListener('click', (e) => { if (e.target.closest('[data-demo]')) { e.preventDefault(); toast('That page is not part of this demo', { kind: 'info' }); } });
+  /* this option */
+  const F = {
+    you: { t: 'Client’s name', gap: 'client' }, name: { t: 'Contractor’s name', gap: 'contractor' }, abn: { t: 'Contractor’s ABN', gap: 'ABN', help: '11 digits, on their invoices', mode: 'numeric' }, address: { t: 'Contractor’s address', gap: 'address' }, mail: { t: 'Contractor’s email', gap: 'email', type: 'email' },
+    work: { t: 'What they will do', gap: 'describe the work', area: true, help: 'Name each thing you expect to receive.' }, start: { t: 'Start date', gap: 'start date', help: 'Such as 11 January 2027' }, amount: { t: 'Price without GST', gap: 'price', mode: 'decimal' }, days: { t: 'Days to pay', gap: 'days', pick: ['7 days', '14 days', '30 days'] }, notice: { t: 'Notice to end it early', gap: 'how long', pick: ['7 days', '14 days', '30 days'] } };
+  const PEOPLE = { imogen: { name: 'Imogen Kessler', abn: '51 824 753 556', address: '9 Lygon Lane, Brunswick VIC 3056', mail: 'imogen@kesslerdesign.example' }, malik: { name: 'Malik Osei', abn: '', address: '40 Station Street, Preston VIC 3072', mail: 'malik@oseielectric.example' } };
+  const KEYS = Object.keys(F); let V, who, cur = null, nextAfter = null;
+  const open = () => KEYS.filter((k) => !V[k]);
+  const b = (k) => `<a href="#edit" role="button" class="blank${V[k] ? ' is-full' : ''}" data-k="${k}" aria-label="${h(F[k].t)}: ${h(V[k] || 'empty')}">${h(V[k] || F[k].gap)}</a>`;
+  function paper() {
+    $('#paper').innerHTML = `<h2>Contractor agreement</h2>
+      <section><h3>1. Who this is between</h3><p>${b('you')} (the client) and ${b('name')}, ABN ${b('abn')}, of ${b('address')} (the contractor). Notices go to ${b('mail')}.</p></section>
+      <section><h3>2. The work</h3><p>${b('name')} will do this: ${b('work')}. Work starts on ${b('start')}.</p></section>
+      <section><h3>3. Payment</h3><p>The client pays ${b('amount')} plus GST for all of the work, within ${b('days')} of a correct invoice.</p></section>
+      <section><h3>4. Ending early</h3><p>Either side may end this agreement with notice of ${b('notice')} in writing. Work done until then is paid.</p></section>`;
+  }
+  function bar() {
+    const n = open().length; $('#left').textContent = n ? `${n} ${n === 1 ? 'gap' : 'gaps'} left` : 'Nothing left to fill in';
+    $('#next').innerHTML = n ? (n === KEYS.length - 1 ? 'Fill in the first gap' : 'Next gap') : icon('download') + 'Download';
+  }
+  const draw = () => { paper(); bar(); };
+  const blank = (k) => $(`.blank[data-k="${k}"]`);
+  function edit(k, el = blank(k)) {
+    cur = k; const f = F[k]; $('#val-l').textContent = f.t; $('#val-h').textContent = f.help || ''; $('#val-h').className = 'ui-help'; $('#val-h').hidden = !f.help;
+    $('#slot').innerHTML = f.pick ? `<span class="ui-select"><select id="val" autofocus>${f.pick.map((o) => `<option ${o === (V[k] || '14 days') ? 'selected' : ''}>${o}</option>`).join('')}</select></span>`
+      : f.area ? `<textarea class="ui-textarea" id="val" rows="3" autofocus aria-describedby="val-h"></textarea>` : `<input class="ui-input" id="val" type="${f.type || 'text'}" ${f.mode ? `inputmode="${f.mode}"` : ''} autocomplete="off" autofocus aria-describedby="val-h">`;
+    if (!f.pick) $('#val').value = V[k]; el.scrollIntoView({ block: 'center' });
+    $$('.blank').forEach((x) => x.classList.toggle('is-same', x.dataset.k === k && x !== el)); $('#save').textContent = open().filter((x) => x !== k).length ? 'Fill in, next gap' : 'Fill in';
+    ui.show($('#edit'), el, { side: 'bottom' }); el.setAttribute('aria-expanded', 'true'); $('#val').focus(); if ($('#val').select) $('#val').select();
+  }
+  function tidy(k, v) {
+    v = v.trim().replace(/\s+/g, ' ').replace(k === 'work' ? /\.$/ : /$^/, ''); if (!v) return [v];
+    if (k === 'abn') { const d = v.replace(/\D/g, ''); return d.length === 11 ? [d.replace(/^(..)(...)(...)(...)$/, '$1 $2 $3 $4')] : [v, `An ABN has 11 digits. This has ${d.length}.`]; }
+    if (k === 'mail') return /^\S+@\S+\.\S+$/.test(v) ? [v] : [v, 'Write the whole address, such as name@company.example'];
+    if (k === 'start') { const d = D.parse(v); return d ? [long(D.iso(d))] : [v, 'Write a date, such as 11 January 2027']; }
+    if (k === 'amount') { const n = Number(v.replace(/[^\d.]/g, '')); return n > 0 ? [money(n)] : [v, 'Write an amount, such as 3,200']; }
+    return [v];
+  }
+  $('#form').addEventListener('submit', (e) => {
+    e.preventDefault(); const k = cur, [v, err] = tidy(k, $('#val').value);
+    if (err) { $('#val').setAttribute('aria-invalid', 'true'); $('#val-h').hidden = false; $('#val-h').className = 'ui-error'; $('#val-h').textContent = err; $('#val').focus(); return; }
+    const many = $$(`.blank[data-k="${k}"]`).length; V[k] = v; const i = KEYS.indexOf(k), rest = open(), n = v && (rest.find((x) => KEYS.indexOf(x) > i) ?? rest[0]);
+    ui.hide($('#edit')); draw(); if (many > 1) ui.say(`Filled in ${many} places`);
+    if (n) setTimeout(() => edit(n), 60); else (rest.length ? blank(k) : $('#next')).focus();
+  });
+  $('#edit').addEventListener('toggle', (e) => { if (e.newState === 'closed') $$('.blank').forEach((x) => { x.classList.remove('is-same'); x.removeAttribute('aria-expanded'); }); });
+  $('#paper').addEventListener('keydown', (e) => { if (e.key === ' ' && e.target.dataset.k) { e.preventDefault(); edit(e.target.dataset.k, e.target); } });
+  $('#who').addEventListener('change', (e) => {
+    const p = PEOPLE[e.target.value]; if (!p) return; const before = { ...V }, was = who; who = e.target.value; Object.assign(V, p); draw();
+    const n = Object.values(p).filter(Boolean).length;
+    toast(p.abn ? `${n} gaps filled from ${p.name}` : `${n} gaps filled. ${p.name} has no ABN saved.`, { action: 'Undo', onAction() { V = before; who = was; $('#who').value = was || ''; draw(); } });
+  });
+  document.addEventListener('click', (e) => {
+    const t = e.target.closest('button, a[data-k]'); if (!t) return;
+    if (t.dataset.k) { e.preventDefault(); edit(t.dataset.k, t); }
+    if (t.id === 'next') { const o = open(); if (o.length) edit(o[0]); else { t.setAttribute('aria-busy', 'true'); setTimeout(() => { t.removeAttribute('aria-busy'); toast('Contractor agreement.docx is downloaded', { kind: 'good' }); }, 700); } }
+  });
+  document.addEventListener('ui:state', () => {
+    V = Object.fromEntries(KEYS.map((k) => [k, ''])); V.you = 'Pellrowe Coffee Pty Ltd'; who = ''; const s = ui.state;
+    if (s !== 'default') { who = s === 'contact-has-gap' ? 'malik' : 'imogen'; Object.assign(V, PEOPLE[who]); }
+    if (s === 'filled') Object.assign(V, { work: 'Design a new menu, a takeaway cup and a window sign', start: '11 January 2027', amount: '$3,200.00', days: '14 days', notice: '14 days' });
+    $('#who').value = who; draw();
+  });
+}
+</script>
+</body>
+</html>

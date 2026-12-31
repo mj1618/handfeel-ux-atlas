@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Block list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--bg); }
+  .demo { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-6); } .demo :is(h1, h2, h3, p, ul, dl, dd) { margin: 0; } .demo ul { padding: 0; list-style: none; }
+  h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; } .lead { margin-top: 4px !important; color: var(--text-muted); line-height: 22px; text-wrap: pretty; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-10); align-items: start; } .two > * { min-width: 0; }
+  .cap { min-height: 32px; display: flex; align-items: center; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .demo .ui-choices--list { background: var(--surface); overflow: clip; } .mt { margin-top: var(--sp-5) !important; } .pane { padding: var(--sp-5); overflow-wrap: anywhere; }
+  @media (max-width: 760px) { .demo { padding: var(--sp-4) var(--sp-4) var(--sp-12); } h1 { font-size: 22px; line-height: 28px; } .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .pane { padding: var(--sp-4); } }
+
+  .two { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); } .add { display: flex; gap: 8px; align-items: flex-end; margin-top: var(--sp-5); } .add .ui-field { flex: 1; min-width: 0; } .list { margin-top: var(--sp-4); } .ui-list__row { min-height: 60px; } .ui-list__row .ui-two span, .ui-list__row .ui-two small { white-space: normal; overflow-wrap: anywhere; } .free .ui-two > span { color: var(--text-muted); }
+  .msg .fr { display: flex; align-items: center; gap: var(--sp-3); } .msg .fr .ui-two { flex: 1; min-width: 0; } .msg h3 { margin: var(--sp-4) 0 6px; font-size: var(--fs-16); line-height: 24px; } .msg p { line-height: 22px; } .done { display: grid; gap: 6px; justify-items: start; } .done h3 { margin: 0; } .ui-popover { width: min(320px, calc(100vw - 32px)); } .ui-popover .ui-choices { margin: var(--sp-3) 0 var(--sp-4); }
+  .none { padding: var(--sp-8) var(--sp-4); text-align: center; color: var(--text-muted); }
+  @media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main class="demo">
+<div class="two">
+    <section><h1>Blocked</h1><p class="lead">They cannot write to you, call you or see your profile. They are not told.</p>
+      <form class="add" id="add" novalidate><div class="ui-field"><label class="ui-label" for="who">Block someone</label><input class="ui-input" id="who" placeholder="Email or phone number" autocomplete="off" aria-describedby="who-e"></div><button class="ui-btn ui-btn--lg">Block</button></form><p class="ui-error" id="who-e" hidden style="margin-top:6px"></p>
+      <div class="ui-card list"><ul class="ui-list" id="list"></ul><p class="none" id="none" hidden>Nobody is blocked.</p></div></section>
+    <section><h2 class="cap">Or block right where it happens</h2><div class="ui-card pane msg" id="msg"></div></section>
+  </div>
+  <div class="ui-popover ui-popover--sheet" id="ask" popover aria-label="Block sender"><b>Block Crest Solar Deals?</b><div class="ui-choices"><label class="ui-choice"><input class="ui-check" type="checkbox" id="del" checked><span>Delete their 6 messages</span></label><label class="ui-choice"><input class="ui-check" type="checkbox" id="spam"><span>Report as spam</span></label></div><button class="ui-btn ui-btn--danger ui-btn--block" id="yes">Block sender</button></div>
+</main>
+<script>
+const people = () => [{ n: 'Dale Whitcombe', s: 'Blocked 14 December', a: 'dale.whitcombe@fastmail.example' }, { n: '0491 570 156', s: 'Called 9 times. Blocked 2 December', phone: true }, { n: 'Premier Directory Listings and Business Awards', s: 'Reported as spam. Blocked 19 November', a: 'awards@premier-listings.example' }, { n: 'Kelvin Marsh', s: 'Blocked 3 August', a: 'kelvin@marsh.example' }];
+let list = people(), blocked = false; const $ = (id) => document.getElementById(id), who = $('who');
+const ini = (n) => n.split(' ').slice(0, 2).map((x) => x[0]).join('').toUpperCase();
+const draw = () => { $('list').innerHTML = list.map((p, i) => `<li><div class="ui-list__row ${p.free ? 'free' : ''}"><span class="ui-avatar" aria-hidden="true">${p.phone ? ui.icon('phone', 'sm') : ini(p.n)}</span><span class="ui-two"><span>${ui.escape(p.n)}</span><small>${p.free ? 'Can reach you again' : ui.escape(p.s)}</small></span><button class="ui-btn ui-btn--sm" data-i="${i}" aria-label="${p.free ? 'Block' : 'Unblock'} ${ui.escape(p.n)}">${p.free ? 'Block again' : 'Unblock'}</button></div></li>`).join(''); $('none').hidden = !!list.length; };
+/* The row stays in its place after Unblock, so a slip is put right with a second press. */
+$('list').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.i, p = list[i]; p.free = !p.free; draw(); $('list').querySelector(`[data-i="${i}"]`).focus(); ui.say(p.free ? p.n + ' can reach you again' : p.n + ' is blocked'); if (p.crest) { blocked = !p.free; msg(); } });
+const err = (t) => { $('who-e').textContent = t; $('who-e').hidden = !t; who.setAttribute('aria-invalid', !!t); };
+$('add').addEventListener('submit', (e) => { e.preventDefault(); const v = who.value.trim(), tel = /^[+\d][\d ()-]{5,}$/.test(v), key = (x) => (x || '').toLowerCase().replace(/[ ()-]/g, '');
+  if (!tel && !/^\S+@\S+\.\S+$/.test(v)) { err('Write an email address or a phone number'); who.focus(); return; }
+  const old = list.find((p) => key(p.n) === key(v) || key(p.a) === key(v)); if (old && !old.free) { err('Already blocked'); who.focus(); return; }
+  err(''); if (old) old.free = false; else list.unshift({ n: v, s: 'Blocked today', phone: tel }); ui.write(who, ''); draw(); ui.say(v + ' is blocked'); });
+who.addEventListener('input', () => err(''));
+const msg = () => { $('msg').innerHTML = blocked ? `<div class="done"><h3>Crest Solar Deals is blocked</h3><p class="ui-muted">${$('del').checked ? 'Their 6 messages are in the bin.' : 'Their old messages stay.'} New ones do not reach you.</p><button class="ui-btn" id="undo" style="margin-top:8px">Undo</button></div>` : `<div class="fr"><span class="ui-avatar ui-avatar--4" aria-hidden="true">CS</span><span class="ui-two"><span>Crest Solar Deals</span><small>offers@crest-solar.example</small></span><button class="ui-btn" data-ui-popover="ask" data-ui-align="end">${ui.icon('x-circle')}Block</button></div><h3>Last chance: 40% off panels</h3><p>Hi Nadia, we tried to reach you five times. Your roof was selected for our winter offer. Reply today to keep your place.</p>`; };
+$('yes').addEventListener('click', () => { ui.hide($('ask')); blocked = true; list = list.filter((p) => !p.crest); list.unshift({ n: 'Crest Solar Deals', a: 'offers@crest-solar.example', s: ($('spam').checked ? 'Reported as spam. ' : '') + 'Blocked today', crest: true }); draw(); msg(); setTimeout(() => $('undo')?.focus(), 30); ui.say('Crest Solar Deals is blocked'); });
+$('msg').addEventListener('click', (e) => { if (e.target.closest('#undo')) { blocked = false; list = list.filter((p) => !p.crest); draw(); msg(); $('msg').querySelector('button').focus(); } });
+document.addEventListener('ui:state', () => { list = ui.state === 'nobody-blocked' ? [] : people(); blocked = ui.state === 'blocked-from-message'; if (blocked) list.unshift({ n: 'Crest Solar Deals', a: 'offers@crest-solar.example', s: 'Blocked today', crest: true }); draw(); msg(); });
+draw(); msg();
+</script>
+</body>
+</html>

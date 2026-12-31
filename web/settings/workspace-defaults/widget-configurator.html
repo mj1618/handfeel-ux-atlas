@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Widget configurator</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, h4, p, ul, ol, dl, dd, fieldset { margin: 0; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page { max-width: 1240px; margin-inline: auto; }
+.work { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: var(--sp-8); align-items: start; }
+.set { min-width: 0; } .panel { padding-top: var(--sp-5); display: grid; gap: var(--sp-5); }
+.sw { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+.sw label { position: relative; width: 36px; height: 36px; cursor: pointer; } .sw label input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.sw label span { display: block; width: 100%; height: 100%; border-radius: 50%; background: var(--w); } .sw input:checked + span { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--text); } .sw input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 5px; }
+.sw .own span { border: 1px solid var(--line-field); display: grid; place-items: center; background: var(--w, var(--surface)); color: var(--wt, var(--text)); }
+.set .ui-segment { display: flex; } .set .ui-segment button { flex: 1; } #kind button { white-space: nowrap; }
+.pre { min-width: 0; display: grid; gap: var(--sp-3); position: sticky; top: var(--sp-5); }
+.pre__h { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); }
+.site { position: relative; height: 560px; border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; background: var(--bg); margin-inline: auto; width: 100%; transition: width var(--dur-2) var(--ease-out); }
+.site.phone { width: 340px; }
+.site__bar { height: 36px; display: flex; align-items: center; gap: var(--sp-2); padding: 0 var(--sp-4); border-bottom: 1px solid var(--line); background: var(--surface); font-size: var(--fs-13); color: var(--text-muted); }
+.site__b { padding: var(--sp-6); display: grid; gap: var(--sp-3); } .site__b b { font-size: var(--fs-20); } .bar { height: 10px; border-radius: 5px; background: var(--surface-2); } .site__cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-3); margin-top: var(--sp-3); } .site__cards i { height: 120px; border-radius: var(--r-md); background: var(--surface-2); }
+.wid { position: absolute; inset: auto 16px 16px auto; display: grid; gap: 12px; justify-items: end; max-width: calc(100% - 32px); max-height: calc(100% - 60px); } .wid.left { inset: auto auto 16px 16px; justify-items: start; }
+.wbtn { min-height: 48px; min-width: 48px; padding: 0 18px; border: 0; border-radius: 24px; background: var(--w); color: var(--wt); font: var(--fw-strong) var(--fs-14)/1.2 var(--font-ui); display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; box-shadow: var(--shadow); max-width: 100%; } .wbtn.icon { padding: 0; width: 52px; height: 52px; border-radius: 50%; } .wbtn:focus-visible, .wgo:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.win { width: 320px; max-width: 100%; border-radius: var(--r-lg); overflow: hidden; background: var(--surface-float); box-shadow: var(--shadow); display: grid; grid-template-rows: auto minmax(0, 1fr); min-height: 0; } .win__h { background: var(--w); color: var(--wt); padding: var(--sp-4); font-weight: var(--fw-strong); font-size: var(--fs-16); overflow-wrap: anywhere; } .win__b { padding: var(--sp-4); display: grid; gap: var(--sp-3); overflow: auto; } .win__b > p { overflow-wrap: anywhere; }
+.wgo { min-height: 40px; border: 0; border-radius: var(--r-md); background: var(--w); color: var(--wt); font: var(--fw-strong) var(--fs-14)/1.2 var(--font-ui); cursor: pointer; padding: 0 16px; }
+.slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .slots button[aria-pressed=true] { background: var(--w); color: var(--wt); border-color: var(--w); }
+.ui-code pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 860px) { .work { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .pre { order: -1; position: static; } .site { height: 515px; } .size { display: none; } .site.phone { width: 100%; } .site__cards { display: none; } .site__b { padding: var(--sp-4); } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-stack ui-stack--lg">
+  <div class="ui-spread"><h1>Website widget</h1><span class="ui-segment" id="kind" role="group" aria-label="Kind of widget"><button type="button" data-value="chat" aria-pressed="true">Chat</button><button type="button" data-value="book" aria-pressed="false">Booking</button><button type="button" data-value="form" aria-pressed="false">Contact form</button></span></div>
+  <div class="work">
+    <div class="set">
+      <div class="ui-tabs" role="tablist" aria-label="Settings" id="tabs"><button class="ui-tab" role="tab" aria-controls="p-look">Look</button><button class="ui-tab" role="tab" aria-controls="p-beh">Behaviour</button><button class="ui-tab" role="tab" aria-controls="p-ins">Install</button></div>
+      <div id="p-look" class="panel">
+        <fieldset class="ui-choices"><legend>Colour</legend><div class="sw" id="sw"></div><p class="ui-help" id="ch" aria-live="polite"></p></fieldset>
+        <div class="ui-field"><span class="ui-label" id="bl">Button</span><span class="ui-segment" id="btn" role="group" aria-labelledby="bl"><button type="button" data-value="text" aria-pressed="true">With words</button><button type="button" data-value="icon" aria-pressed="false">Icon only</button></span></div>
+        <div class="ui-field" id="wf"><label class="ui-label" for="words">Words on the button</label><input class="ui-input" id="words" maxlength="24"></div>
+        <div class="ui-field"><span class="ui-label" id="sl">Corner</span><span class="ui-segment" id="side" role="group" aria-labelledby="sl"><button type="button" data-value="left" aria-pressed="false">Left</button><button type="button" data-value="right" aria-pressed="true">Right</button></span></div>
+      </div>
+      <div id="p-beh" class="panel" hidden>
+        <div class="ui-field"><label class="ui-label" for="head">Heading</label><input class="ui-input" id="head" maxlength="40"></div>
+        <div class="ui-field"><label class="ui-label" for="greet">First message</label><textarea class="ui-textarea" id="greet" rows="3" maxlength="160"></textarea></div>
+        <div class="ui-field"><label class="ui-label" for="open">Opens</label><span class="ui-select"><select id="open"><option value="0">When somebody presses it</option><option value="10">By itself after 10 seconds</option><option value="30">By itself after 30 seconds</option></select></span></div>
+        <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="mail" checked><span class="ui-choice__text"><span>Ask for an email address first</span><span class="ui-small ui-muted">So you can answer when they have left</span></span></label>
+        <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="ph" checked><span>Show on phones</span></label>
+      </div>
+      <div id="p-ins" class="panel" hidden>
+        <p>Paste this once, just before <code>&lt;/body&gt;</code>. Later changes here arrive by themselves.</p>
+        <div class="ui-code"><div class="ui-code__head">On every page<button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-copy="#code">Copy</button></div><pre id="code" tabindex="0"></pre></div>
+        <div class="ui-field"><label class="ui-label" for="url">Your website</label><div class="ui-row"><input class="ui-input" id="url" type="url" value="harrowstreet.example" style="flex:1;min-width:0"><button type="button" class="ui-btn ui-btn--lg" id="chk">Check</button></div></div>
+        <div id="res" aria-live="polite"></div>
+      </div>
+    </div>
+    <section class="pre" aria-label="Preview"><div class="pre__h"><h2 class="ui-heading">Preview</h2><span class="ui-segment size" id="size" role="group" aria-label="Screen"><button type="button" data-value="desk" aria-pressed="true">Computer</button><button type="button" data-value="phone" aria-pressed="false">Phone</button></span></div>
+      <div class="site" id="site"><div class="site__bar"><i data-ui-icon="lock sm"></i>harrowstreet.example</div><div class="site__b" aria-hidden="true"><b>Kitchenware for cafés</b><div class="bar" style="width:70%"></div><div class="bar" style="width:52%"></div><div class="site__cards"><i></i><i></i><i></i></div></div><div class="wid" id="wid"></div></div>
+      <p class="ui-small ui-muted" id="pn"></p></section>
+  </div>
+  <div class="ui-savebar" id="bar" hidden><p>Visitors still see the old widget</p><button type="button" class="ui-btn" id="disc">Discard</button><button type="button" class="ui-btn ui-btn--primary" id="save">Publish</button></div>
+</main>
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], esc = ui.escape, S = ui.state, copy = o => JSON.parse(JSON.stringify(o));
+const COL = [['Green', 'oklch(0.45 0.09 165)'], ['Blue', 'oklch(0.48 0.15 255)'], ['Plum', 'oklch(0.42 0.13 330)'], ['Black', 'oklch(0.25 0 0)'], ['Yellow', 'oklch(0.85 0.16 90)']];
+const cv = document.createElement('canvas').getContext('2d', { willReadFrequently: true }), rgb = c => { cv.fillStyle = c; cv.fillRect(0, 0, 1, 1); return [...cv.getImageData(0, 0, 1, 1).data].slice(0, 3); }, hex = c => '#' + rgb(c).map(v => v.toString(16).padStart(2, '0')).join('');
+const lum = c => { const [r, g, b] = rgb(c).map(v => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; }, dark = c => 1.05 / (lum(c) + .05) < 4.5;
+const D = { c: 0, own: '', btn: 'text', side: 'right', open: '0', mail: true, ph: true };
+let saved = { chat: { ...D, words: 'Chat with us', head: 'Harrow Street', greet: 'Hello. Ask us about stock, delivery or your order.' }, book: { ...D, words: 'Book a visit', head: 'Visit the showroom', greet: 'Pick a time on Tuesday 5 January. It takes 30 minutes.' }, form: { ...D, words: 'Contact us', head: 'Write to us', greet: 'We answer within one working day.' } };
+let now = copy(saved), kind = { booking: 'book', 'contact-form': 'form' }[S] || 'chat', isOpen = true, sent = '', slot = '10:00', size = 'desk', timer;
+const w = () => now[kind], ICON = { chat: 'chat', book: 'calendar', form: 'mail' };
+$('#sw').innerHTML = COL.map((c, i) => `<label style="--w:${c[1]}"><input type="radio" name="c" value="${i}" aria-label="${c[0]}"><span></span></label>`).join('') + `<label class="own" title="Your own colour"><input type="color" id="own" aria-label="Your own colour"><span>${ui.icon('plus', 'sm')}</span></label>`;
+function side() { const s = w(), col = s.own || COL[s.c][1], dk = dark(col), st = document.documentElement.style; st.setProperty('--w', col); st.setProperty('--wt', dk ? 'oklch(0.2 0 0)' : 'oklch(1 0 0)');
+  $('#ch').textContent = dk ? 'The words turn black, because white is hard to read on this colour.' : ''; const o = $('.sw .own'); s.own ? (o.style.setProperty('--w', col)) : (o.style.setProperty('--w', 'var(--surface)'), o.style.setProperty('--wt', 'var(--text)')); if (s.own) o.style.removeProperty('--wt');
+  $$('#kind button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.value === kind)));
+  for (const k of ['btn', 'side']) $$('#' + k + ' button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.value === s[k]))); $('#wf').hidden = s.btn === 'icon'; $('#bar').hidden = JSON.stringify(now) === JSON.stringify(saved); wid(); }
+function fill() { const s = w(); for (const k of ['words', 'head', 'greet', 'open']) document.getElementById(k).value = s[k]; $('#mail').checked = s.mail; $('#ph').checked = s.ph; $$('[name=c]').forEach(r => r.checked = !s.own && +r.value === s.c); $('#own').value = hex(s.own || COL[s.c][1]); $('[for=greet]').textContent = kind === 'chat' ? 'First message' : 'Text above the form';
+  $('#code').textContent = `<script src="${"https:"}//widget.pellrowe.example/v1.js"\n  data-site="harrow-street"\n  data-widget="${{ chat: 'chat', book: 'booking', form: 'contact' }[kind]}" async><\/script>`; side(); }
+function body() { const s = w(), mail = s.mail ? `<div class="ui-field"><label class="ui-label" for="wm">Your email</label><input class="ui-input" id="wm" type="email" placeholder="name@company.example"></div>` : '';
+  if (sent === kind) return `<p><b>${{ chat: 'Message sent', book: 'Booked for ' + slot, form: 'Thank you' }[kind]}</b></p><p class="ui-small ui-muted">This is how it ends for a visitor. Nothing was sent.</p><button type="button" class="ui-btn" id="again">Start again</button>`;
+  if (kind === 'book') return `<p>${esc(s.greet)}</p><div class="slots" role="group" aria-label="Time">${['9:30', '10:00', '11:30', '1:00', '2:30', '4:00'].map(t => `<button type="button" class="ui-btn" data-slot="${t}" aria-pressed="${t === slot}">${t}</button>`).join('')}</div>${mail}<button type="button" class="wgo">Book ${slot}</button>`;
+  return `<p>${esc(s.greet)}</p>${mail}<div class="ui-field"><label class="ui-label" for="wt">${kind === 'chat' ? 'Your question' : 'Message'}</label><textarea class="ui-textarea" id="wt" rows="2"></textarea></div><button type="button" class="wgo">Send</button>`; }
+function wid() { const s = w(), off = !s.ph && (size === 'phone' || innerWidth < 861); $('#wid').className = 'wid' + (s.side === 'left' ? ' left' : '');
+  $('#wid').innerHTML = off ? '' : (isOpen ? `<div class="win"><div class="win__h">${esc(s.head) || '&nbsp;'}</div><div class="win__b">${body()}</div></div>` : '') + `<button type="button" class="wbtn${s.btn === 'icon' || isOpen ? ' icon' : ''}" id="wb" aria-expanded="${isOpen}" aria-label="${isOpen ? 'Close' : esc(s.words || 'Open')}">${ui.icon(isOpen ? 'x' : ICON[kind])}${s.btn === 'icon' || isOpen ? '' : esc(s.words)}</button>`;
+  $('#pn').textContent = off ? 'Not shown on phones.' : s.open !== '0' ? `Opens by itself after ${s.open} seconds. Once closed it stays closed for that visitor.` : 'It works: open it, close it, fill it in.'; }
+$('#site').addEventListener('click', e => { const t = e.target; if (t.closest('#wb')) { isOpen = !isOpen; wid(); $('#wb').focus(); } if (t.closest('[data-slot]')) { slot = t.closest('[data-slot]').dataset.slot; const m = $('#wm')?.value; wid(); if (m) $('#wm').value = m; $(`[data-slot="${slot}"]`).focus(); } if (t.closest('.wgo')) { sent = kind; wid(); $('#again').focus(); } if (t.closest('#again')) { sent = ''; wid(); $('#wb').focus(); } });
+$('#kind').addEventListener('ui:change', e => { kind = e.detail.value; sent = ''; fill(); });
+$('#size').addEventListener('ui:change', e => { size = e.detail.value; $('#site').classList.toggle('phone', size === 'phone'); wid(); });
+for (const k of ['btn', 'side']) $('#' + k).addEventListener('ui:change', e => { w()[k] = e.detail.value; if (k === 'btn') isOpen = false; side(); });
+$('#sw').addEventListener('input', e => { if (e.target.id === 'own') { w().own = e.target.value; $$('[name=c]').forEach(r => r.checked = false); } else { w().c = +e.target.value; w().own = ''; } side(); });
+for (const k of ['words', 'head', 'greet']) document.getElementById(k).addEventListener('input', e => { w()[k] = e.target.value; isOpen = k !== 'words'; side(); });
+$('#open').addEventListener('change', e => { w().open = e.target.value; side(); }); for (const k of ['mail', 'ph']) $('#' + k).addEventListener('change', e => { w()[k] = e.target.checked; side(); });
+$('#save').onclick = () => { saved = copy(now); side(); $('#tabs [aria-selected=true]').focus(); ui.toast('Published. Visitors see it at their next page.'); }; $('#disc').onclick = () => { now = copy(saved); fill(); $('#tabs [aria-selected=true]').focus(); };
+const res = ok => $('#res').innerHTML = ok ? `<div class="ui-alert ui-alert--good"><i data-ui-icon="check-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">Found on harrowstreet.example</p><p>Seen on the home page a moment ago.</p></div></div>` : `<div class="ui-alert ui-alert--warn"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">Not on ${esc($('#url').value || 'your site')} yet</p><p>We looked at the home page and did not find the code. If you pasted it just now, publish the site and check again.</p></div></div>`;
+let tries = 0; $('#chk').onclick = () => { $('#chk').setAttribute('aria-busy', 'true'); clearTimeout(timer); timer = setTimeout(() => { $('#chk').removeAttribute('aria-busy'); res(++tries > 1 && /harrowstreet\.example/.test($('#url').value)); }, 900); };
+const tab = id => queueMicrotask(() => $(`[aria-controls=${id}]`).click());
+if (S === 'own-colour') { now.chat.own = hex(COL[4][1]); isOpen = false; } fill(); if (S === 'install') tab('p-ins'); if (S === 'not-found') { tab('p-ins'); tries = 1; res(false); }
+addEventListener('resize', () => { if (!$('#wid').contains(document.activeElement)) wid(); });
+</script>
+</body>
+</html>

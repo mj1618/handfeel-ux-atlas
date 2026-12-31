@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Questionnaire with live document</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the same in every option of this type */
+  body { margin: 0; background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; } ul, ol, fieldset { padding: 0; } ul, ol { list-style: none; } fieldset { border: 0; min-width: 0; }
+  p, li { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; } [hidden] { display: none !important; }
+  h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+  .ui-page { max-width: 1120px; margin-inline: auto; width: 100%; box-sizing: border-box; }
+  .top { display: grid; gap: 4px; } .top p { color: var(--text-muted); max-width: 64ch; }
+  @media (max-width: 860px) { h1 { font-size: 22px; line-height: 28px; } .ui-page { padding-top: var(--sp-5); } }
+  /* this option */
+  .split { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: var(--sp-8); align-items: start; }
+  .ask { display: grid; gap: var(--sp-6); } .ask fieldset { display: grid; gap: var(--sp-5); } .ask legend { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); padding: 0; margin-bottom: var(--sp-4); }
+  .ask .ui-segment { justify-self: start; } .do { display: flex; gap: var(--sp-2); }
+  .desk { position: sticky; top: var(--sp-5); background: var(--surface-2); border-radius: var(--r-lg); padding: var(--sp-5); max-height: calc(100vh - 170px); min-height: 380px; overflow: auto; box-sizing: border-box; }
+  .ui-paper { max-width: 620px; margin: 0 auto; padding: 36px 40px; box-sizing: border-box; display: grid; gap: 18px; font-size: 14px; line-height: 23px; }
+  .ui-paper h2 { font-size: 19px; line-height: 26px; margin-bottom: 2px; } .ui-paper h3 { margin: 0 0 2px; font-size: 14px; line-height: 22px; } .clause.is-new h3::after { content: "Added by your answer"; margin-left: 8px; font-weight: 400; font-size: 12px; color: var(--text-muted); }
+  .tok { color: inherit; padding: 2px 3px; margin: 0 -1px; border-radius: 4px; background: color-mix(in oklab, var(--accent) 14%, var(--surface)); text-decoration: none; -webkit-box-decoration-break: clone; box-decoration-break: clone; overflow-wrap: anywhere; } .tok:hover { background: color-mix(in oklab, var(--accent) 26%, var(--surface)); }
+  .tok.is-gap { background: color-mix(in oklab, var(--warn) 20%, var(--surface)); } .tok.is-now, .tok.is-now:hover { background: var(--text); color: var(--surface); } .tok:focus-visible { outline: 2px solid var(--text); outline-offset: 1px; }
+  .sign { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 18px; } .sign div { border-top: 1px solid var(--text); padding-top: 6px; font-size: 13px; line-height: 18px; overflow-wrap: anywhere; }
+  .gaps { display: grid; gap: var(--sp-2); } .see { display: none; }
+  @media (max-width: 860px) {
+    .split { grid-template-columns: minmax(0, 1fr); } .see { display: inline-flex; } .desk { display: none; position: static; max-height: none; padding: var(--sp-2); } .ui-paper { padding: 24px 20px; }
+    .is-reading .ask { display: none; } .is-reading .desk { display: block; } .bar { position: sticky; bottom: 0; background: var(--surface); border-top: 1px solid var(--line); margin: 0 calc(-1 * var(--sp-4)); padding: var(--sp-3) var(--sp-4); } .bar .ui-btn--primary { flex: 1; } .is-reading .bar .do > :not(.see) { display: none; } .is-reading .see { flex: 1; }
+    html { --bar-bottom: 80px; }
+  }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="ui-page">
+  <header class="top"><h1>Contractor agreement</h1><p>Your answers write the agreement.</p></header>
+  <ol class="ui-steps" id="steps"><li><button type="button">Who</button></li><li><button type="button">The work</button></li><li><button type="button">Payment</button></li><li><button type="button">Rules</button></li><li><button type="button">Ready</button></li></ol>
+  <div class="split" id="split">
+    <form class="ask" id="ask" novalidate>
+      <fieldset data-step="0"><legend tabindex="-1">Who is it between?</legend>
+        <div class="ui-field"><label class="ui-label" for="you">Your business</label><input class="ui-input" id="you" autocomplete="organization"></div>
+        <div class="ui-field"><label class="ui-label" for="name">Contractor’s full name</label><input class="ui-input" id="name" autocomplete="off"></div>
+        <div class="ui-field"><label class="ui-label" for="mail">Contractor’s email</label><input class="ui-input" id="mail" type="email" autocomplete="off" aria-describedby="mail-h"><p class="ui-help" id="mail-h">Notices under the agreement go here.</p></div></fieldset>
+      <fieldset data-step="1" hidden><legend tabindex="-1">What will they do?</legend>
+        <div class="ui-field"><label class="ui-label" for="work">The work</label><textarea class="ui-textarea" id="work" rows="3" aria-describedby="work-h"></textarea><p class="ui-help" id="work-h">Name each thing you expect to receive.</p></div>
+        <div class="ui-field"><label class="ui-label" for="start">Starts</label><div class="ui-control" data-ui-date><input class="ui-input" id="start" data-value="2027-01-11"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+        <div class="ui-choices" role="radiogroup" aria-label="Ends" id="ends"><span class="ui-label">Ends</span><label class="ui-choice"><input class="ui-radio" type="radio" name="ends" value="done"><span>When the work is finished</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="ends" value="open"><span>When either side ends it</span></label></div></fieldset>
+      <fieldset data-step="2" hidden><legend tabindex="-1">How do you pay?</legend>
+        <span class="ui-segment" role="group" aria-label="Price" id="pay"><button type="button" data-value="fixed" aria-pressed="true">Fixed price</button><button type="button" data-value="hour" aria-pressed="false">By the hour</button></span>
+        <div class="ui-field"><label class="ui-label" for="amount" id="amount-l">Price for all the work</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="amount" inputmode="decimal"><span class="ui-control__affix">plus GST</span></div></div>
+        <div class="ui-field"><label class="ui-label" for="days">You pay within</label><span class="ui-select"><select id="days"><option value="7">7 days of the invoice</option><option value="14">14 days of the invoice</option><option value="30">30 days of the invoice</option></select></span></div></fieldset>
+      <fieldset data-step="3" hidden><legend tabindex="-1">Which rules apply?</legend>
+        <div class="ui-choices" role="radiogroup" aria-label="Who owns the finished work" id="owner"><span class="ui-label">Who owns the finished work?</span><label class="ui-choice"><input class="ui-radio" type="radio" name="owner" value="paid"><span class="ui-choice__text"><span>You, once it is paid</span><span class="ui-small ui-muted">Most people choose this</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="owner" value="them"><span class="ui-choice__text"><span>The contractor</span><span class="ui-small ui-muted">You may use it, but not sell it</span></span></label></div>
+        <label class="ui-choice"><input class="ui-check" type="checkbox" id="secret"><span class="ui-choice__text"><span>They must keep your business secret</span><span class="ui-small ui-muted">Adds a clause</span></span></label>
+        <div class="ui-field"><label class="ui-label" for="notice">Notice to end it early</label><span class="ui-select"><select id="notice"><option value="7">7 days</option><option value="14">14 days</option><option value="30">30 days</option></select></span></div></fieldset>
+      <section data-step="4" hidden id="ready" aria-live="polite"></section>
+      <div class="bar"><div class="do"><button class="ui-btn ui-btn--lg" type="button" id="back">Back</button><button class="ui-btn ui-btn--primary ui-btn--lg" id="next">Next</button><button class="ui-btn ui-btn--lg see" type="button" id="see" aria-pressed="false">See agreement</button></div></div>
+    </form>
+    <div class="desk" id="desk" tabindex="0" role="region" aria-label="The agreement"><article class="ui-paper" id="paper"></article><button class="ui-btn ui-btn--lg ui-btn--block see" type="button" id="unsee" style="margin-top:12px">Back to the questions</button></div>
+  </div>
+</main>
+<!-- handfeel:component:end -->
+<script>
+{
+  /* the same in every option of this type */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast, money } = ui, h = ui.escape, D = ui.date;
+  const long = (iso) => { const d = D.fromIso(iso); return `${d.getDate()} ${D.MONTHS[d.getMonth()]} ${d.getFullYear()}`; };
+  const see = (el) => { if (!el) return; el.focus({ preventScroll: true }); const r = el.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) scrollTo(0, 0); };
+  document.addEventListener('click', (e) => { if (e.target.closest('[data-demo]')) { e.preventDefault(); toast('That page is not part of this demo', { kind: 'info' }); } });
+  /* this option */
+  const START = { you: 'Pellrowe Coffee Pty Ltd', name: 'Imogen Kessler', mail: '', work: 'Design a new menu, a takeaway cup and a window sign', start: '2027-01-11', ends: 'done', pay: 'fixed', amount: '3,200.00', days: '14', owner: 'paid', secret: false, notice: '14' };
+  const STEP_OF = { you: 0, name: 0, mail: 0, work: 1, start: 1, ends: 1, pay: 2, amount: 2, days: 2, owner: 3, secret: 3, notice: 3 };
+  const GAP = { you: 'your business', name: 'contractor’s name', mail: 'contractor’s email', work: 'the work', start: 'start date', amount: 'price' };
+  const LABEL = { you: 'Your business', name: 'Contractor’s name', mail: 'Contractor’s email', work: 'The work', start: 'Start date', amount: 'Price' };
+  let A, step = 0, now = '', fresh = false;
+  const LAST = 4, gaps = () => Object.keys(GAP).filter((k) => !String(A[k]).trim());
+  const tok = (k, text) => { const gap = k in GAP && !String(A[k]).trim(); return `<a href="#ask" class="tok${gap ? ' is-gap' : ''}${now === k ? ' is-now' : ''}" data-q="${k}" aria-label="${h(gap ? GAP[k] + ', missing' : text ?? A[k])}. Change">${h(gap ? GAP[k] : text ?? A[k])}</a>`; };
+  const num = (s) => Number(String(s).replace(/[^\d.]/g, '')) || 0;
+  function paper() {
+    const c = [
+      ['Who this is between', `${tok('you')} (the client) and ${tok('name')} (the contractor). Notices to the contractor go to ${tok('mail')}.`],
+      ['The work', `The contractor will do this: ${tok('work')}.`],
+      ['Dates', `Work starts on ${tok('start', A.start && long(A.start))} and ends ${tok('ends', A.ends === 'done' ? 'when the client has accepted all of the work' : 'when either side ends this agreement')}.`],
+      ['Payment', `The client pays ${tok('amount', money(num(A.amount)))} ${tok('pay', A.pay === 'fixed' ? 'for all of the work' : 'for each hour worked')}, plus GST, within ${tok('days', A.days + ' days')} of a correct invoice.`],
+      ['Who owns the work', tok('owner', A.owner === 'paid' ? 'The client owns the finished work from the day it is paid in full.' : 'The contractor owns the finished work. The client may use it in its own business, but may not sell it.')],
+      A.secret && ['Confidentiality', tok('secret', 'The contractor keeps the client’s recipes, prices and customer details secret, also after this agreement ends.'), fresh],
+      ['Ending early', `Either side may end this agreement with notice of ${tok('notice', A.notice + ' days')} in writing. Work done until then is paid.`]
+    ].filter(Boolean);
+    $('#paper').innerHTML = `<h2>Contractor agreement</h2>${c.map(([t, p, isNew], i) => `<section class="clause${isNew ? ' is-new' : ''}"><h3>${i + 1}. ${t}</h3><p>${p}</p></section>`).join('')}<div class="sign"><div>${h(A.you || 'Client')}<br>Date</div><div>${h(A.name || 'Contractor')}<br>Date</div></div>`;
+  }
+  function follow() { const t = $('.tok.is-now'), d = $('#desk'); if (!t || !d.offsetParent || d.scrollHeight <= d.clientHeight) return; const a = t.getBoundingClientRect(), b = d.getBoundingClientRect(); if (a.top < b.top + 40 || a.bottom > b.bottom - 40) d.scrollTop += a.top - b.top - b.height / 3; }
+  const focusOn = (k) => { if (now === k) return; now = k; paper(); follow(); };
+  function fill() {
+    for (const k of ['you', 'name', 'mail', 'work', 'amount', 'days', 'notice']) $('#' + k).value = A[k];
+    for (const k of ['ends', 'owner']) $$(`[name=${k}]`).forEach((r) => { r.checked = r.value === A[k]; });
+    $('#secret').checked = A.secret; $$('#pay button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === A.pay)); priceLabel();
+  }
+  const priceLabel = () => { $('#amount-l').textContent = A.pay === 'fixed' ? 'Price for all the work' : 'Price for each hour'; };
+  function go(n, focus = true) {
+    step = n; $$('[data-step]').forEach((el) => { el.hidden = +el.dataset.step !== n; });
+    $$('#steps li').forEach((li, i) => { li.classList.toggle('is-done', i < n); i === n ? li.setAttribute('aria-current', 'step') : li.removeAttribute('aria-current'); });
+    $('#back').hidden = n === 0; $('#next').hidden = n === LAST; $('#next').textContent = n === LAST - 1 ? 'Check agreement' : 'Next';
+    now = ''; if (n === LAST) ready(); paper(); $('#desk').scrollTop = 0; read(false);
+    if (focus) { scrollTo(0, 0); (n === LAST ? $('#ready h2') : $(`[data-step="${n}"] legend`)).focus({ preventScroll: true }); }
+  }
+  function ready() {
+    const g = gaps();
+    $('#ready').innerHTML = g.length
+      ? `<div class="ui-stack"><h2 class="ui-title" tabindex="-1">${g.length === 1 ? '1 answer is' : g.length + ' answers are'} missing</h2><p>You can download it now, but nobody should sign it with a gap.</p><div class="gaps">${g.map((k) => `<button type="button" class="ui-btn ui-btn--lg" data-q="${k}">Add ${LABEL[k].toLowerCase()}</button>`).join('')}</div><button type="button" class="ui-btn ui-btn--link" data-get style="justify-self:start">Download with gaps</button></div>`
+      : `<div class="ui-stack"><h2 class="ui-title" tabindex="-1">Your agreement is ready</h2><p>Read it once on ${matchMedia('(max-width:860px)').matches ? 'the next screen' : 'the right'}. Press any blue words to change them.</p><button type="button" class="ui-btn ui-btn--primary ui-btn--lg" data-get>${icon('download')}Download Word file</button><button type="button" class="ui-btn ui-btn--lg" data-demo>Send to ${h(A.name.split(' ')[0])} to sign</button><p class="ui-small ui-muted">A standard agreement, not advice about your case. Kept in your documents, so you can use the answers again.</p></div>`;
+  }
+  function read(on) { $('#split').classList.toggle('is-reading', on); if (on) { scrollTo(0, 0); $('#desk').focus({ preventScroll: true }); follow(); } }
+  function toQuestion(k) { go(STEP_OF[k], false); const el = document.getElementById(k); const f = el.matches('input,select,textarea') ? el : $('input:checked, [aria-pressed=true]', el); f.focus(); focusOn(k); }
+  $('#ask').addEventListener('input', (e) => {
+    const el = e.target, k = el.name || el.id; if (!(k in A) || k === 'start') return;
+    if (k === 'secret') fresh = el.checked; A[k] = el.type === 'checkbox' ? el.checked : el.value; now = k; paper(); follow();
+  });
+  $('#ask').addEventListener('focusin', (e) => { const k = e.target.name || e.target.id || e.target.closest('#pay')?.id; if (k in A) focusOn(k === 'pay' ? 'pay' : k); });
+  $('#amount').addEventListener('change', (e) => { const n = num(e.target.value); if (e.target.value.trim()) ui.write(e.target, n ? money(n, '') : ''); A.amount = e.target.value; paper(); });
+  $('#mail').addEventListener('change', (e) => { const v = e.target.value.trim(), bad = v && !/^\S+@\S+\.\S+$/.test(v); e.target.toggleAttribute('aria-invalid', !!bad); if (bad) e.target.setAttribute('aria-invalid', 'true'); $('#mail-h').className = bad ? 'ui-error' : 'ui-help'; $('#mail-h').textContent = bad ? 'Write the whole address, such as name@company.example' : 'Notices under the agreement go here.'; });
+  $('#ask').addEventListener('ui:change', (e) => { if (e.target.id === 'pay' || e.target.closest?.('#pay')) { A.pay = e.detail.value; now = 'pay'; priceLabel(); paper(); follow(); } else if (e.target.closest?.('[data-ui-date]')) { A.start = e.detail.bad ? '' : e.detail.value; now = 'start'; paper(); follow(); } });
+  $('#ask').addEventListener('submit', (e) => { e.preventDefault(); if (step < LAST) { go(step + 1); ui.settle($('.bar')); } });
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button, a[data-q]'); if (!b) return;
+    if (b.dataset.q) { e.preventDefault(); return toQuestion(b.dataset.q); }
+    if (b.closest('#steps')) return go($$('#steps button').indexOf(b));
+    if (b.id === 'back') go(step - 1); if (b.id === 'see') read(true); if (b.id === 'unsee') { read(false); $('#see').focus(); }
+    if (b.hasAttribute('data-get')) { b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); toast('Contractor agreement.docx is downloaded', { kind: 'good' }); }, 700); }
+  });
+  document.addEventListener('ui:state', () => {
+    A = { ...START }; fresh = false; const s = ui.state;
+    if (s === 'ready') A.mail = 'imogen@kesslerdesign.example'; if (s === 'added-clause') { A.secret = true; fresh = true; }
+    if (s === 'missing-answers') Object.assign(A, { name: '', amount: '' });
+    fill(); go({ 'added-clause': 3, 'missing-answers': LAST, ready: LAST }[s] ?? 0, false); if (s === 'added-clause') { now = 'secret'; paper(); requestAnimationFrame(follow); }
+  });
+}
+</script>
+</body>
+</html>

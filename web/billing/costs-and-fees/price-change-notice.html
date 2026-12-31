@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Price change notice</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.wrap { max-width: 640px; margin: 0 auto; padding: var(--sp-10) var(--sp-6) var(--sp-12); }
+h1 { font-size: 28px; line-height: 1.2; margin: 0; text-wrap: balance; } h1:focus { outline: none; } p { margin: 0; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-6) var(--sp-4) var(--sp-10); } h1 { font-size: 24px; } }
+.top { font-size: var(--fs-13); color: var(--text-muted); margin-bottom: var(--sp-5); }
+.fig { display: grid; grid-template-columns: auto 24px auto; justify-content: start; align-items: end; gap: 0 var(--sp-5); margin: var(--sp-5) 0 var(--sp-3); }
+.fig dt { color: var(--text-muted); font-size: var(--fs-13); } .fig dd { margin: 0; font-size: var(--fs-24); line-height: 40px; } .fig .new dd { font-size: 40px; font-weight: var(--fw-strong); } .fig .new dt { color: var(--text); }
+.fig > .ui-icon { margin-bottom: 10px; color: var(--text-muted); } .fig dl { margin: 0; }
+.why { max-width: 56ch; }
+.pick { margin: var(--sp-6) 0 var(--sp-4); } .pick legend { font-size: var(--fs-16); font-weight: var(--fw-strong); margin-bottom: var(--sp-2); }
+.pick .ui-choice { align-items: flex-start; } .pick .ui-choice__text { flex: 1; min-width: 0; } .pick .line { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--sp-4); font-weight: var(--fw-medium); }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.rest { margin-top: var(--sp-10); } .rest .ui-dl--rows > div { flex-wrap: wrap; }
+@media (max-width: 640px) { .fig { gap: 0 var(--sp-3); } .fig .new dd { font-size: 32px; } .acts .ui-btn--primary { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="top" id="crumb">Billing</p>
+  <section id="notice" aria-labelledby="ttl">
+    <h1 id="ttl" tabindex="-1"></h1>
+    <div class="fig"><dl><dt id="was-l">Now</dt><dd class="ui-num"><span id="was">$816</span></dd></dl><i data-ui-icon="arrow-right"></i><dl class="new"><dt id="new-l">From 1 March</dt><dd class="ui-num">$952 <span style="font-size:var(--fs-16);font-weight:var(--fw-regular)">a month</span></dd></dl></div>
+    <p class="why" id="why"></p>
+    <form id="form"><fieldset class="ui-choices ui-choices--list pick" style="border:0" id="pick"><legend>What would you like to do?</legend><div class="ui-choices ui-choices--list" id="opts"></div></fieldset>
+      <div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="go"></button><button class="ui-btn ui-btn--ghost ui-btn--lg" type="button" data-ui-dialog="cancel" id="leave">Cancel subscription</button></div></form>
+    <p id="ask" class="ui-muted" style="margin-top:var(--sp-5)" hidden>Only the owner, Priya Raghunathan, can change the plan. <button class="ui-btn ui-btn--sm" id="tell" style="margin-left:4px">Send her a note</button></p>
+  </section>
+  <section class="rest" id="rest"><h2 class="ui-title" id="rest-t" tabindex="-1" style="margin-bottom:var(--sp-2)">Your plan</h2>
+    <dl class="ui-dl ui-dl--rows"><div id="plan"><dt>Business, 34 people</dt><dd id="plan-d">$816.00 a month</dd></div><div><dt>Next bill</dt><dd>1 January, $816.00 plus calls</dd></div><div><dt>Paid with</dt><dd>Card ending 4471</dd></div></dl></section>
+</main>
+<dialog class="ui-dialog" id="cancel" aria-labelledby="cancel-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="cancel-t">Cancel your subscription?</h2></div><div class="ui-dialog__body"><p>Your phones work until 28 February 2027, at the price you pay now. After that nobody can call these numbers.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep it</button><button class="ui-btn ui-btn--danger" data-ui-close="yes">Cancel on 28 February</button></div></dialog>
+<script>
+const $ = (id) => document.getElementById(id);
+/* 34 people: $24 now, $28 from March; Basic is $18 */
+const WAYS = [
+  ['stay', 'Stay as I am', '$952 a month', 'From 1 March. You do not have to do anything for this.', 'Keep my plan', '$816.00 a month until 28 February, then $952.00'],
+  ['year', 'Pay by the year', '$816 a month', 'Keeps today’s price until 28 February 2028. $9,792 on 1 March, $1,632 less than monthly.', 'Keep today’s price', '$816.00 a month until 28 February, then $9,792.00 for a year'],
+  ['basic', 'Move to Basic', '$612 a month', 'From 1 March. Without call recording and text messages.', 'Move to Basic on 1 March', '$816.00 a month until 28 February, then Basic for $612.00'],
+];
+let way = 'stay', done = '';
+$('opts').innerHTML = WAYS.map(([id, t, sum, d]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="way" value="${id}"><span class="ui-choice__text"><span class="line"><span>${t}</span><span class="ui-num">${sum}</span></span><span class="ui-small ui-muted">${d}</span></span></label>`).join('');
+const mark = () => { document.querySelector(`[name=way][value=${way}]`).checked = true; $('go').textContent = WAYS.find((w) => w[0] === way)[4]; };
+$('form').addEventListener('change', (e) => { way = e.target.value; mark(); });
+function draw(state) {
+  const past = state === 'in-force', viewer = state === 'not-the-owner', decided = !!done;
+  $('notice').hidden = decided; $('rest').style.marginTop = decided ? '0' : '';
+  $('ttl').textContent = past ? 'Your price went up on 1 March 2027' : 'Your price goes up on 1 March 2027';
+  $('was-l').textContent = past ? 'Before' : 'Now'; $('new-l').textContent = past ? 'Since 1 March' : 'From 1 March';
+  $('why').innerHTML = `That is <b class="ui-num">$136 more a month</b>: $28 instead of $24 for each of your 34 people. ${past ? 'Your first bill with it was on 1 March.' : 'Calls and texts cost the same as before.'}`;
+  $('form').hidden = past || viewer; $('ask').hidden = !viewer;
+  $('plan').querySelector('.ui-btn')?.remove();
+  $('plan-d').textContent = decided ? (done === 'cancel' ? 'Ends on 28 February 2027' : WAYS.find((w) => w[0] === done)[5]) : past ? '$952.00 a month' : '$816.00 a month';
+  if (decided) $('plan').insertAdjacentHTML('beforeend', `<button class="ui-btn ui-btn--sm" id="change">${done === 'cancel' ? 'Keep my subscription' : 'Change'}</button>`);
+  if (past) { const dd = $('rest').querySelectorAll('dd')[1]; dd.textContent = '1 April, $952.00 plus calls'; }
+}
+const decide = (what, words) => { done = what; draw(ui.state); ui.settle($('rest')); $('rest-t').focus({ preventScroll: true }); scrollTo(0, 0); ui.toast(words, { action: 'Undo', onAction: reopen }); };
+function reopen() { done = ''; draw(ui.state); mark(); $('ttl').focus({ preventScroll: true }); }
+$('form').onsubmit = (e) => { e.preventDefault(); decide(way, { stay: 'Your plan stays as it is', year: 'You pay by the year from 1 March', basic: 'You move to Basic on 1 March' }[way]); };
+$('cancel').addEventListener('close', () => { if ($('cancel').returnValue === 'yes') { $('cancel').returnValue = ''; decide('cancel', 'Your subscription ends on 28 February'); } });
+$('rest').addEventListener('click', (e) => { if (e.target.closest('#change')) reopen(); });
+$('tell').onclick = () => { $('tell').className = 'ui-btn ui-btn--sm ui-btn--done'; $('tell').setAttribute('aria-disabled', 'true'); $('tell').textContent = 'Note sent'; };
+document.addEventListener('ui:state', () => { done = ui.state === 'decided' ? 'year' : ''; way = done || 'stay'; mark(); draw(ui.state); });
+</script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Read it back</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.stage { max-width: 960px; margin: 0 auto; padding: 48px 32px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 44px 56px; align-items: start; } .grid > * { min-width: 0; } .grid[hidden] { display: none; }
+.cap { margin: 0 0 14px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); }
+.form { display: grid; gap: 20px; align-content: start; min-width: 0; } .form[hidden] { display: none; } .one { max-width: 460px; margin: 0 auto; }
+.form > .ui-btn { justify-self: start; }
+.say { margin: 6px 0 0; display: flex; gap: 6px; font-size: var(--fs-13); line-height: 20px; } .say[hidden] { display: none; } .say .ui-icon { flex: none; margin-top: 2px; } .say span { min-width: 0; overflow-wrap: anywhere; } .is-good .ui-icon { color: var(--good); } .is-warn .ui-icon { color: var(--warn); }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+@media (max-width: 640px) { .stage { padding: 24px 16px 48px; } .grid { gap: 36px; } .form > .ui-btn { --_h: var(--h-xl); justify-self: stretch; } }
+.back { margin-top: 10px; padding: 16px 18px 18px; border-radius: var(--r-lg); background: var(--bg); } .back[hidden] { display: none; }
+.back p { margin: 0; } .big { font-family: var(--font-mono); font-size: 32px; line-height: 40px; letter-spacing: .02em; font-weight: var(--fw-medium); display: flex; flex-wrap: wrap; gap: 0 18px; margin: 4px 0 2px !important; } .big span { white-space: nowrap; }
+.rb[data-kind=email] .big { display: block; font-size: 24px; line-height: 32px; letter-spacing: 0; overflow-wrap: anywhere; } .rb[data-kind=email] .big span { display: block; white-space: normal; }
+.back.is-ok { padding: 0; background: none; margin-top: 6px; }
+@media (max-width: 640px) { .big { font-size: 28px; line-height: 38px; gap: 0 14px; } .rb[data-kind=email] .big { font-size: 20px; line-height: 28px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="stage">
+<div class="grid" data-ui-when="default">
+  <section><h2 class="cap">Number: large, in groups of three</h2><div class="ui-field rb" data-kind="num"><label class="ui-label" for="a">Account number</label><input class="ui-input" id="a" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="64" value="441720859" aria-describedby="a-e"><p class="ui-error" id="a-e" hidden></p><div class="back" hidden></div></div></section>
+  <section><h2 class="cap">Email: the two parts on two lines</h2><div class="ui-field rb" data-kind="email"><label class="ui-label" for="b">Email</label><input class="ui-input" id="b" type="email" autocomplete="email" spellcheck="false" maxlength="64" value="priya.r@postbox.example" aria-describedby="b-e"><p class="ui-error" id="b-e" hidden></p><div class="back" hidden></div></div></section>
+  <section><h2 class="cap">Checked</h2><div class="ui-field rb" data-kind="num"><label class="ui-label" for="c">Account number</label><input class="ui-input" id="c" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="64" value="441720859" aria-describedby="c-e"><p class="ui-error" id="c-e" hidden></p><div class="back" hidden></div></div></section>
+  <section><h2 class="cap">Not long enough: nothing to read back yet</h2><div class="ui-field rb" data-kind="num"><label class="ui-label" for="d">Account number</label><input class="ui-input" id="d" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="64" value="44172" aria-describedby="d-e"><p class="ui-error" id="d-e" hidden></p><div class="back" hidden></div></div></section>
+</div>
+<form class="form one" data-ui-when="try-it to-check" hidden novalidate aria-label="Pay Bellbird Paper Co">
+  <div class="ui-field rb" data-kind="num"><label class="ui-label" for="m">Bellbird Paper Co’s account number</label><p class="ui-help" id="m-h">9 digits, at the bottom of their invoice.</p><input class="ui-input" id="m" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="64" value="" aria-describedby="m-h m-e"><p class="ui-error" id="m-e" hidden></p><div class="back" hidden></div></div>
+  <button class="ui-btn ui-btn--primary ui-btn--lg">Pay $420.00</button><p class="say" id="done" hidden></p>
+</form>
+</main>
+<!-- handfeel:component:end -->
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+/* Pressing a button leaves the field too. The press lands first, then the message is shown, so nothing moves under the pointer. */
+let down = false; addEventListener('pointerdown', () => { down = true; }, true);
+for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => { down = false; }, true);
+const landed = (then) => (down ? addEventListener('pointerup', () => setTimeout(then, 30), { once: true }) : then());
+const line = (el, kind, text) => { el.hidden = !text; el.className = 'say' + (kind ? ' is-' + kind : ''); el.innerHTML = text ? ui.icon({ good: 'check-circle', warn: 'alert', none: 'info' }[kind], 'sm') + '<span>' + text + '</span>' : ''; };
+const wrong = (el, text) => { const e = document.getElementById(el.id + '-e'); e.hidden = !text; e.innerHTML = text ? ui.icon('alert', 'sm') + '<span>' + text + '</span>' : ''; text ? el.setAttribute('aria-invalid', 'true') : el.removeAttribute('aria-invalid'); return text; };
+function readBack(box) {
+  const i = $('input', box), out = $('.back', box), mail = box.dataset.kind === 'email'; let ok = '';
+  const norm = () => (mail ? i.value.trim() : i.value.replace(/\D/g, ''));
+  const rule = (v) => (mail ? (/^[^@\s]+@[^@\s]+\.[^@\s.]{2,}$/.test(v) ? '' : 'Write it like name@company.example') : v.length === 9 ? '' : v.length < 9 ? 'Account numbers have 9 digits. This has ' + v.length + '.' : 'That is ' + (v.length - 9) + ' digit' + (v.length > 10 ? 's' : '') + ' too many. Account numbers have 9.');
+  function look() {
+    const v = norm(); if (wrong(i, v ? rule(v) : '') || !v) { out.hidden = true; return v ? 'error' : 'empty'; }
+    if (ok === v) { out.className = 'back is-ok'; out.hidden = false; out.innerHTML = '<p class="say is-good" style="margin:0">' + ui.icon('check-circle', 'sm') + '<span>You checked this</span></p>'; return ''; }
+    if (!out.hidden && out.dataset.v === v) return 'check';
+    const bits = mail ? [v.slice(0, v.indexOf('@')), v.slice(v.indexOf('@'))] : v.match(/.{1,3}/g);
+    out.className = 'back'; out.dataset.v = v; out.hidden = false;
+    out.innerHTML = '<p class="ui-small ui-muted">' + (mail ? 'We write to' : 'Compare with the paper') + '</p><p class="big">' + bits.map((b) => '<span>' + ui.escape(b) + '</span>').join('') + '</p><div class="acts"><button type="button" class="ui-btn" data-ok>' + ui.icon('check') + 'It is right</button><button type="button" class="ui-btn ui-btn--ghost" data-fix>Change it</button></div>';
+    return 'check';
+  }
+  i.addEventListener('input', () => { if (i.hasAttribute('aria-invalid')) wrong(i, rule(norm())); out.hidden = true; });
+  i.addEventListener('blur', () => landed(() => { if (document.activeElement !== i && look() === 'check') ui.say('Check: ' + $('.big', out).innerText); }));
+  i.addEventListener('keydown', (e) => { if (e.key === 'Enter' && look() === 'check') { e.preventDefault(); $('[data-ok]', out).focus(); } });
+  out.addEventListener('click', (e) => { if (e.target.closest('[data-ok]')) { ok = norm(); out.hidden = true; look(); const n = box.closest('form') && $('.ui-btn--primary', box.closest('form')); (n || i).focus({ focusVisible: !!n }); if (n) ui.settle(n); ui.say('Checked'); } else if (e.target.closest('[data-fix]')) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } });
+  box.look = look; box.start = (v, checked) => { i.value = v; ok = checked ? norm() : ''; out.hidden = true; look(); }; look();
+}
+$$('.rb').forEach(readBack); $('#c').closest('.rb').start('441720859', true);
+const form = $('form'), done = $('#done'), box = $('.rb', form);
+form.addEventListener('submit', (e) => { e.preventDefault(); const r = box.look(); if (r === 'empty') { wrong($('#m'), 'Enter the account number.'); return $('#m').focus(); } if (r === 'error') return $('#m').focus(); if (r) return $('[data-ok]', box).focus(); line(done, 'good', 'Paid $420.00 to account ' + $('#m').value.replace(/\D/g, '').match(/.{1,3}/g).join(' ') + '.'); ui.say(done.textContent); });
+form.addEventListener('input', () => line(done, '', ''));
+document.addEventListener('ui:state', () => { box.start(ui.state === 'to-check' ? '441 720 895' : ''); line(done, '', ''); });
+</script>
+</body>
+</html>

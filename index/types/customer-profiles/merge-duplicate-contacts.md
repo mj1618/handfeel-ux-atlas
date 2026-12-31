@@ -83,6 +83,8 @@ Both columns stay, half the width each, with the label above each row. The two n
 - [Duplicate review list](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/duplicate-review-list.md): All suspected duplicates in one list: merge the certain ones together, check the rest.
 - [Conflicting record comparison](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/which-one-is-right.md) in Comparisons: Two sources disagree: pick the right value for each fact that differs.
 - [Comparison table](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/all-facts-side-by-side.md) in Comparisons: Each thing is a column, each fact is a line; a switch hides what is the same.
+- Alternative to [Convert lead](https://mj1618.github.io/handfeel-ux-atlas/index/types/lead-handling/convert-lead.md) in Leads and new enquiries: One page turns a lead into a contact, a company and a deal, and links what you have already.
+- Alternative to [Merge tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/lead-handling/merge-tickets.md) in Leads and new enquiries: Tick the tickets that belong together and see the one thread they become before you merge.
 
 ## Tested by agents, not by people
 

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payment in progress screen</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.wrap { max-width: 640px; margin: 0 auto; padding: var(--sp-10) var(--sp-6) var(--sp-12); }
+h1 { font-size: 28px; line-height: 1.2; margin: 0; text-wrap: balance; } h1:focus { outline: none; } p { margin: 0; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-6) var(--sp-4) var(--sp-10); } h1 { font-size: 24px; } }
+.wait { min-height: 440px; display: grid; place-content: center; justify-items: center; text-align: center; gap: var(--sp-3); padding-block: var(--sp-10); }
+.wait p { max-width: 44ch; font-size: var(--fs-16); line-height: var(--lh-16); text-wrap: pretty; }
+.wait h1 { max-width: 20ch; } .wait h1:focus-visible { outline: none; }
+.mark { width: 56px; height: 56px; margin-bottom: var(--sp-3); display: grid; place-items: center; }
+.mark .ui-spinner { width: 56px; height: 56px; border-width: 4px; }
+.mark .ui-icon { width: 56px; height: 56px; stroke-width: 1.2; } .mark.good { color: var(--good); } .mark.bad { color: var(--bad); } .mark.hold { color: var(--text-muted); }
+.acts { margin-top: var(--sp-4); justify-content: center; } .from { margin-top: var(--sp-3); }
+.sum { font-size: 40px; line-height: 1.1; font-weight: var(--fw-strong); margin: var(--sp-2) 0; }
+.pay { max-width: 420px; margin: 0 auto; }
+</style>
+</head>
+<body>
+<main class="wrap" id="view" data-ui-foot></main>
+<script>
+/* The bill is the same in every option of this type. */
+const SUM = 1486.4, BILLS = [['December', 'Due 5 January', SUM], ['November', 'Paid 4 December', 1391.75], ['October', 'Paid 5 November', 1402.1]];
+const CARDS = [['4471', 'Card ending 4471'], ['0925', 'Card ending 0925'], ['3380', 'Card ending 3380']];
+const view = document.getElementById('view');
+let card = '4471', bill = 'due', timers = [], checks = 0;
+const stop = () => { timers.forEach(clearTimeout); timers = []; };
+const after = (ms, fn) => timers.push(setTimeout(fn, ms));
+const show = (html, focus = true) => { view.innerHTML = html; if (focus) { const h = view.querySelector('h1'); h.tabIndex = -1; h.focus({ preventScroll: true }); } };
+const icon = (name) => ui.icon(name);
+const wait = (kind, mark, title, text, acts = '', from = true) => `<div class="wait" data-stage="${kind}"><div class="mark ${kind}">${mark}</div><h1>${title}</h1><p>${text}</p>${acts ? `<div class="ui-row ui-row--wrap acts">${acts}</div>` : ''}${from ? `<p class="ui-small ui-muted from">December bill from Harbourline, card ending ${card}</p>` : ''}</div>`;
+const spin = '<span class="ui-spinner" aria-hidden="true"></span>';
+const STAGE = {
+  progress(focus) {
+    stop(); bill = 'moving'; checks = 0;
+    show(wait('go', spin, `Paying <span class="ui-num">${ui.money(SUM)}</span>`, 'Please keep this page open. This takes a few seconds.'), focus);
+    after(card === '4471' ? 7000 : card === '3380' ? 3000 : 10000, card === '4471' ? STAGE.paid : card === '3380' ? STAGE.declined : STAGE.longer);
+  },
+  longer(focus) {
+    stop(); bill = 'moving';
+    show(wait('go', spin, 'Still waiting for your bank', 'This takes longer than usual. <b>Please do not pay again.</b>'), focus);
+    after(15000, STAGE.unknown);
+  },
+  unknown(focus) {
+    stop(); bill = 'moving';
+    show(wait('hold', icon('clock'), 'You can close this page', `Your bank has not answered yet. We keep asking, and email accounts@pellrowe.example as soon as we know. <b>Please do not pay again.</b>`, '<button class="ui-btn" id="again">Check now</button><button class="ui-btn ui-btn--ghost" id="bills">Back to bills</button><span class="ui-small ui-muted" id="said" role="status" style="flex-basis:100%"></span>'), focus);
+  },
+  paid(focus) {
+    stop(); bill = 'paid';
+    show(wait('good', icon('check-circle'), `Paid <span class="ui-num">${ui.money(SUM)}</span>`, 'The receipt is on its way to accounts@pellrowe.example.', '<button class="ui-btn" id="bills">Back to bills</button>'), focus);
+  },
+  declined(focus) {
+    stop(); bill = 'due';
+    show(wait('bad', icon('x-circle'), 'Your card was declined', '<b>No money was taken.</b> Your bank did not say why. Another card often works.', '<button class="ui-btn ui-btn--primary" id="other">Choose another card</button>'), focus);
+  },
+  before(focus) {
+    stop(); bill = 'due';
+    show(`<form class="pay ui-stack ui-stack--lg" id="form"><div><h1>December bill</h1><p class="sum ui-num">${ui.money(SUM)}</p><p class="ui-muted">Due 5 January 2027</p></div>
+      <div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Pay with">${CARDS.map(([n, t]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="card" value="${n}" ${n === card ? 'checked' : ''}><span>${t}</span></label>`).join('')}</div>
+      <button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="pay">Pay ${ui.money(SUM)}</button></form>`, focus);
+  },
+  bills(focus) {
+    const now = { due: ['', '<button class="ui-btn ui-btn--primary" id="topay">Pay</button>'], moving: ['Payment under way since 2:14 pm', '<button class="ui-btn" id="look">See payment</button>'], paid: ['Paid today', ''] }[bill];
+    show(`<h1 style="margin-bottom:var(--sp-5)">Bills</h1><ul class="ui-list ui-list--flush">${BILLS.map(([m, d, n], i) => `<li><div class="ui-list__row"><span class="ui-two ui-two--wrap ui-list__main"><span>${m}</span><small>${i ? d : now[0] || d}</small></span><span class="ui-list__end"><span class="ui-num">${ui.money(n)}</span>${i ? '' : now[1]}</span></div></li>`).join('')}</ul>`, focus);
+  },
+};
+view.addEventListener('submit', (e) => { e.preventDefault(); if (bill === 'moving') return; card = view.querySelector('[name=card]:checked').value; STAGE.progress(); });
+view.addEventListener('click', (e) => {
+  const id = e.target.closest('button')?.id;
+  if (id === 'bills') { stop(); STAGE.bills(); }
+  if (id === 'topay' || id === 'other') { STAGE.before(); ui.settle(view); }
+  if (id === 'look') { STAGE.unknown(); ui.settle(view); }
+  if (id === 'again') {
+    const b = e.target.closest('button'); b.setAttribute('aria-busy', 'true');
+    after(1200, () => { if (++checks > 1) return STAGE.paid(); b.removeAttribute('aria-busy'); document.getElementById('said').textContent = 'No answer yet. Checked just now.'; });
+  }
+});
+const START = { 'taking-longer': 'longer', 'you-can-close': 'unknown', paid: 'paid', declined: 'declined', 'before-paying': 'before', 'bill-under-way': 'bills' };
+document.addEventListener('ui:state', () => { if (/longer|close|under-way/.test(ui.state)) card = '0925'; if (ui.state === 'declined') card = '3380'; if (ui.state === 'bill-under-way') bill = 'moving'; STAGE[START[ui.state] ?? 'progress'](false); });
+</script>
+</body>
+</html>

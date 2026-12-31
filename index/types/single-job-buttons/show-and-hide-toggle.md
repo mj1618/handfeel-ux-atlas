@@ -75,3 +75,4 @@ Same rows, 48 px. The eye is always visible: there is no hover. Put the result u
 - [Archive button](https://mj1618.github.io/handfeel-ux-atlas/index/types/single-job-buttons/archive-button.md): One press takes a thing out of the list; it is kept and can come back.
 - [Checkboxes and switches](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches.md): Let someone turn things on or off, or tick any number of choices.
 - [Text fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields.md): Let someone type text, with help and clear errors.
+- Alternative to [Hide amounts switch](https://mj1618.github.io/handfeel-ux-atlas/index/types/costs-and-fees/hide-amounts-switch.md) in Costs, fees and price changes: One eye button turns all amounts into dots; press a single one to see it.
