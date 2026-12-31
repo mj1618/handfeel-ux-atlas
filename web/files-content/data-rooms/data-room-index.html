@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data room index with numbered folders</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: var(--sp-3) var(--sp-8); border-bottom: 1px solid var(--line); min-height: 56px; } .top > * { min-width: 0; } .top h1 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: 600; }
+.no { flex: none; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+@media (max-width: 860px) { .top { padding-inline: var(--sp-4); } }
+body { height: 100dvh; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+.side { padding: var(--sp-4) var(--sp-3); } .side .ui-tree__row { gap: var(--sp-2); } .side .no { min-width: 2.6ch; }
+.side .nm { flex: 1; margin: 0; text-align: left; } .pp { display: none; } @media (max-width: 860px) { .pp { display: inline; } }
+.dot { flex: none; margin-left: auto; font-size: 12px; font-weight: 600; color: var(--accent); }
+.mainp { padding: var(--sp-5) var(--sp-8) var(--sp-10); } .mainp h2 { margin: 0 0 var(--sp-3); font-size: var(--fs-24); line-height: var(--lh-24); }
+.go { padding: 4px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; font-weight: 500; } .go:hover { text-decoration: underline; }
+td.n { width: 72px; } #back { display: none; } .top .ui-control { width: min(340px, 46vw); }
+.sheetp { padding: 28px; } .sheetp i { display: block; height: 7px; margin: 9px 0; border-radius: 2px; background: var(--surface-2); } .sheetp b { display: block; font-size: 20px; line-height: 26px; margin-bottom: 18px; }
+@media (max-width: 860px) { .top { flex-wrap: wrap; } .top .ui-control { width: 100%; } .mainp { padding: var(--sp-4) var(--sp-4) var(--sp-10); } .ui-panes.is-open .side, .ui-panes:not(.is-open) .mainp { display: none; } #back { display: inline-flex; margin: 0 0 var(--sp-2) calc(-1 * var(--sp-2)); } .side .ui-tree__row { min-height: 44px; } }
+</style>
+</head>
+<body>
+<header class="top"><h1>Sale of Harbour Bakery</h1><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" placeholder="Name or number, such as 3.1.2" aria-label="Find a paper by name or number" autocomplete="off" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></header>
+<main class="ui-panes" id="panes" style="--list:320px">
+  <nav class="side" aria-label="Folders"><button class="ui-btn ui-btn--block" id="new" aria-pressed="false" style="margin-bottom:var(--sp-3)"></button><ul class="ui-tree" role="tree" aria-label="Folders" id="tree"></ul></nav>
+  <section class="mainp" id="main" aria-label="Papers"></section>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="read" aria-label="Paper"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="r-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-paper sheetp" id="r-p"></div></div><div class="ui-dialog__foot" id="r-f"></div></dialog>
+<script>
+/* The room: a bakery is for sale. Every folder and paper has a number people quote. r: v = view only, d = may download. n = added since the last visit. */
+const doc = (t, p, r = 'd', when = '14 Dec', n = 0) => ({ t, p, r, when, n });
+const ROOM = [
+  { t: 'Company', d: [doc('Constitution', 24), doc('Share register', 3), doc('Board minutes 2024 to 2026', 88, 'v')] },
+  { t: 'Finance', f: [
+    { t: 'Yearly accounts', d: [doc('Accounts 2024, audited', 46), doc('Accounts 2025, audited', 48), doc('Accounts 2026, draft', 41, 'v', '22 Dec', 1)] },
+    { t: 'Forecast', d: [doc('Budget and forecast 2027', 18, 'v', '22 Dec', 1), doc('Notes to the forecast', 6, 'v')] }] },
+  { t: 'Contracts', f: [
+    { t: 'Customers', d: [doc('Supply agreement, Larkin Supermarkets', 34, 'v'), doc('Supply agreement, Bellbird Schools', 22, 'v'), doc('Letter about the Larkin price review', 2, 'v', '23 Dec', 1), doc('Standard terms of sale', 5)] },
+    { t: 'Suppliers', d: [doc('Flour supply agreement, Northmill', 19, 'v'), doc('Packaging agreement', 12)] },
+    { t: 'Leased equipment', d: [doc('Lease of ovens 1 to 4', 27), doc('Lease of delivery vans', 16)] }] },
+  { t: 'Property', d: [doc('Lease, 12 Harbour Street', 52), doc('Lease, Fitzroy shop', 38), doc('Building report 2026', 64)] },
+  { t: 'People', f: [
+    { t: 'Terms', d: [doc('Standard employment contract', 9), doc('Staff list without names', 4, 'v')] },
+    { t: 'Claims', d: [] }] },
+  { t: 'Tax and insurance', d: [doc('Company tax returns 2023 to 2025', 57), doc('Insurance summary', 7), doc('Claims history', 3)] }
+];
+const FOLD = [], DOCS = [];
+(function walk(list, pre, up) { list.forEach((f, i) => { f.no = pre + (i + 1); f.up = up; FOLD.push(f); (f.d || []).forEach((d, j) => { d.no = `${f.no}.${j + 1}`; d.in = f; DOCS.push(d); }); walk(f.f || [], f.no + '.', f); }); })(ROOM, '');
+const GROUPS = [['corv', 'Corvane Capital'], ['north', 'Northlight Partners'], ['stel', 'Stellan Group'], ['adair', 'Adair Moss Lawyers']];
+const esc = t => ui.escape(t);
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+/* A page of a paper: headings and grey lines, enough to know it by its look. */
+const page = (d, n = 1) => `<b>${n === 1 ? d.t : `${n}. ${['Parties', 'Term', 'Price and review', 'Delivery', 'Ending the agreement'][n % 5]}`}</b>${[92, 100, 96, 60, 0, 100, 88, 97, 74, 0, 95, 100, 48].map((w, i) => w ? `<i style="width:${(w * (7 + (n + i) % 4)) / 10}%"></i>` : '<br>').join('')}`;
+let at = FOLD.find(f => f.no === '3.1'), mode = 'folder', seen = new Set();
+const fresh = f => DOCS.filter(d => d.n && !seen.has(d.no) && (!f || d.no.startsWith(f.no + '.'))).length;
+const node = f => `<li role="treeitem" data-value="${f.no}" ${f.f ? `aria-expanded="${at.no.startsWith(f.no)}"` : ''} aria-selected="${f === at && mode === 'folder'}"><div class="ui-tree__row"><span class="no">${f.no}</span><span class="ui-truncate nm">${f.t}</span>${fresh(f) ? `<span class="dot">${fresh(f)} new</span>` : ''}</div>${f.f ? `<ul role="group">${f.f.map(node).join('')}</ul>` : ''}</li>`;
+const tree = () => { $('#tree').innerHTML = ROOM.map(node).join(''); badge(); };
+const badge = () => { const n = fresh(); $('#new').textContent = n ? `${n} new since 18 December` : 'Nothing new since 18 December'; $('#new').disabled = !n && mode !== 'new'; $('#new').setAttribute('aria-pressed', mode === 'new'); $('#new').classList.toggle('ui-btn--toggle', mode === 'new'); };
+const row = (d, path) => `<tr><td class="n no" data-m="status">${d.no}</td><td data-m="title"><button class="go" data-d="${d.no}">${ui.mark(d.t, mode === 'find' ? $('#q').value : '')}</button>${d.n && !seen.has(d.no) ? ' <span class="ui-badge ui-badge--accent">New</span>' : ''}${path ? `<div class="ui-small ui-muted">${d.in.up ? d.in.up.t + ', ' : ''}${d.in.t}</div>` : ''}</td><td data-m="meta">${d.r === 'v' ? '<span class="ui-muted">Read only</span>' : 'Download'}</td><td class="is-num" data-m="end">${d.p}<span class="pp"> pages</span></td><td data-m="meta-end">${d.when}</td></tr>`;
+const table = (l, path) => `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>No.</th><th>Paper</th><th>You may</th><th class="is-num">Pages</th><th>Added</th></tr></thead><tbody>${l.map(d => row(d, path)).join('')}</tbody></table></div>`;
+function main() {
+  const back = `<button class="ui-btn ui-btn--ghost" id="back">${ui.icon('arrow-left')}Index</button>`, q = $('#q').value.trim();
+  if (mode === 'closed') { $('#panes').style.display = 'block'; $('.side').hidden = true; $('.side').style.display = 'none'; $('.top .ui-control').hidden = true; return $('#main').innerHTML = '<div class="ui-empty"><i data-ui-icon="lock"></i><h3>This room closed on 21 December</h3><p>Ask Ailsa McKinnon at Tolland Advisory if you still need a paper.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="ask">Ask for more time</button></div></div>'; }
+  if (mode === 'find') { const l = DOCS.filter(d => /^[\d.]+$/.test(q) ? (d.no + '.').startsWith(q.replace(/\.?$/, '.')) || d.no.startsWith(q) : ui.matches(`${d.t} ${d.in.t} ${d.in.up?.t || ''}`, q)); return $('#main').innerHTML = `${back}<h2>${l.length ? `${l.length} ${l.length > 1 ? 'papers' : 'paper'} for “${esc(q)}”` : `No paper for “${esc(q)}”`}</h2>${l.length ? table(l, 1) : '<p class="ui-muted">You see only what is open to Corvane Capital. Something missing? Ask for it under Questions.</p>'}`; }
+  if (mode === 'new') return $('#main').innerHTML = `${back}<h2>New since 18 December</h2>${table(DOCS.filter(d => d.n), 1)}`;
+  const all = at.f ? DOCS.filter(d => d.no.startsWith(at.no + '.')) : at.d;
+  $('#main').innerHTML = `${back}<h2><span class="no">${at.no}</span> ${at.t}</h2>${all.length ? table(all, at.f) : '<div class="ui-empty"><i data-ui-icon="folder"></i><h3>Nothing in this folder yet</h3><p>The seller keeps the number for papers that come later.</p></div>'}`;
+}
+function show(m, open = true) { mode = m; tree(); main(); $('#panes').classList.toggle('is-open', open); $('#main').scrollTop = 0; }
+$('#tree').addEventListener('ui:change', e => { at = FOLD.find(f => f.no === e.detail.value) || at; mode = 'folder'; $('#q').value = ''; $('#new').setAttribute('aria-pressed', false); $('#new').classList.remove('ui-btn--toggle'); main(); const leaf = !at.f; if (leaf || !matchMedia('(max-width: 860px)').matches) $('#panes').classList.add('is-open'); });
+$('#new').onclick = () => { $('#q').value = ''; show(mode === 'new' ? 'folder' : 'new'); };
+$('#q').addEventListener('input', () => { mode = $('#q').value.trim() ? 'find' : 'folder'; main(); $('#panes').classList.toggle('is-open', mode === 'find'); });
+$('#q').addEventListener('keydown', e => { const g = $('#main .go'); if (e.key === 'Enter' && mode === 'find' && g) { e.preventDefault(); g.click(); } });
+$('#main').addEventListener('click', e => {
+  if (e.target.closest('#back')) { $('#q').value = ''; mode = 'folder'; $('#panes').classList.remove('is-open'); $('#new').focus(); }
+  if (e.target.closest('#ask')) ui.toast('Your question went to Ailsa McKinnon');
+  const g = e.target.closest('[data-d]'); if (!g) return; const d = DOCS.find(d => d.no === g.dataset.d); seen.add(d.no);
+  $('#r-t').textContent = `${d.no} ${d.t}`; $('#r-p').innerHTML = page(d); $('#r-f').innerHTML = d.r === 'v' ? '<span class="ui-small ui-muted is-start">Read only. Your name is on every page.</span><button class="ui-btn ui-btn--primary" data-ui-close>Done</button>' : `<button class="ui-btn" data-ui-close>Close</button><button class="ui-btn ui-btn--primary" id="dl">Download, ${d.p} pages</button>`;
+  ui.open('read', g);
+});
+$('#read').addEventListener('click', e => { if (e.target.closest('#dl')) { ui.close('read'); ui.toast('Downloading. The seller sees that you have a copy.'); } });
+$('#read').addEventListener('close', () => { tree(); const y = $('#main').scrollTop; main(); $('#main').scrollTop = y; });
+document.addEventListener('ui:state', () => { const s = ui.state; seen.clear(); if (s === 'find-by-number') $('#q').value = '3.1.2'; if (s === 'empty-folder') at = FOLD.find(f => f.t === 'Claims'); show({ 'find-by-number': 'find', 'new-papers': 'new', closed: 'closed' }[s] || 'folder', s !== 'default'); });
+</script>
+</body>
+</html>

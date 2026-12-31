@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hold to buy</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); font-weight: 600; }
+.sub { margin: var(--sp-1) 0 0; color: var(--text-muted); }
+.big { margin: 0; font-size: clamp(34px, 5vw, 48px); line-height: 1.1; font-weight: 600; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.lab { margin: 0 0 var(--sp-1); font-weight: 600; }
+.note { margin: 0; color: var(--text-muted); }
+.note:empty { display: none; }
+.note.is-bad { color: var(--bad); }
+.drop { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--sp-12); align-items: center; }
+.pic { display: grid; place-items: center; min-height: 480px; padding: var(--sp-6); border-radius: var(--r-lg); background: var(--surface-2); }
+.buy { display: grid; gap: var(--sp-6); min-width: 0; }
+.acts { display: grid; gap: var(--sp-3); justify-items: start; }
+.acts .ui-btn--block { min-height: 48px; }
+@media (max-width: 860px) { .drop { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .pic { min-height: 0; padding: var(--sp-3); } .pic .shoe { width: min(240px, 70%); } .buy { gap: var(--sp-5); } }
+.shoe { width: 100%; max-width: 440px; height: auto; }
+.s-body { fill: var(--surface); stroke: var(--text); stroke-width: 3; } .s-dark { fill: var(--text); } .s-sole { fill: var(--surface); stroke: var(--text); stroke-width: 3; }
+.s-line, .s-lace { fill: none; stroke: var(--text); stroke-width: 2; } .s-lace { stroke-width: 5; } .s-floor { fill: color-mix(in oklab, var(--text) 10%, transparent); }
+.sizes { border: 0; margin: 0; padding: 0; min-width: 0; }
+.sizes legend { padding: 0; margin-bottom: var(--sp-2); font-weight: 500; }
+.sizes div { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--sp-2); }
+.sz { position: relative; display: grid; place-items: center; min-height: 44px; border: 1px solid var(--line-press); border-radius: var(--r-md); cursor: pointer; font-variant-numeric: tabular-nums; }
+.sz input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: inherit; }
+.sz:hover { background: var(--wash-1); }
+.sz:has(:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); font-weight: 600; }
+.sz:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sz:has(:disabled) { cursor: default; border-style: dashed; border-color: var(--line); background: none; box-shadow: none; color: var(--text-muted); text-decoration: line-through; font-weight: 400; }
+.hold { position: relative; width: 100%; min-height: 64px; padding: 0; border: 0; border-radius: var(--r-lg); overflow: hidden; background: var(--primary); color: var(--on-primary); font: inherit; font-size: var(--fs-16); font-weight: 600; cursor: pointer; touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.hold:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.hold > span { display: grid; place-items: center; min-height: 64px; padding: var(--sp-2) var(--sp-4); }
+.hold .fill { position: absolute; inset: 0; background: var(--good); color: var(--surface); clip-path: inset(0 calc(100% - var(--p, 0%)) 0 0); }
+.paid { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-4); justify-content: space-between; margin: 0; }
+</style>
+</head>
+<body>
+<main class="ui-page"><div class="drop">
+  <div class="pic"><svg class="shoe" viewBox="0 0 400 230" role="img" aria-label="Court Low, a white low shoe with a dark heel and stripe"><g stroke-linejoin="round" stroke-linecap="round"><path class="s-body" d="M50 168C46 138 52 104 62 78c4-10 18-12 26-4 14 14 38 14 56 2l18-12c8-5 18-4 25 3l62 54c18 14 48 17 74 24 26 7 37 17 38 27Z"/><path class="s-dark" d="M50 168C46 138 52 104 62 78c4-10 18-12 26-4 5 5 11 8 18 10-8 26-10 54-6 84Z"/><path class="s-dark" d="M158 168c10-20 30-44 56-62l16 13c-20 14-36 30-46 49Z"/><path class="s-line" d="M249 121c-10 6-18 14-22 24m-83-69c10 4 18 10 22 18M284 136c-8 8-12 20-12 32"/><path class="s-lace" d="m178 84 22-10m-10 21 22-10m-10 21 22-10m-10 21 22-10"/><path class="s-sole" d="M44 168h318c8 0 10 6 9 14-2 12-10 18-24 18H62c-14 0-21-8-22-20-1-7 0-12 4-12Z"/><path class="s-line" d="M42 184h328"/></g><ellipse class="s-floor" cx="204" cy="212" rx="164" ry="5"/></svg></div>
+  <div class="buy">
+    <header><h1 id="h">Court Low, limited edition</h1><p class="sub" id="lead"></p></header>
+    <fieldset class="sizes" id="sizes"><legend>Size</legend><div></div></fieldset>
+    <div class="ui-field" id="cardf"><label class="ui-label" for="card">Paid with</label><span class="ui-select"><select id="card"><option>Visa ending 4471</option><option>Mastercard ending 0032</option></select></span><p class="ui-help">Sent to 14 Harrow Street, Fitzroy</p></div>
+    <div class="acts"><button class="hold" id="hold" aria-describedby="note"><span class="txt"></span><span class="fill" aria-hidden="true"></span></button><p class="note" id="note" role="status"></p><button class="ui-btn ui-btn--link" id="other"></button></div>
+  </div>
+</div></main>
+<script>
+const el = (id) => document.getElementById(id), $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const clock = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+const say2 = (text, bad) => { el('note').textContent = text; el('note').classList.toggle('is-bad', !!bad); };
+const SIZES = [40, 41, 42, 43, 44, 45];
+const drawSizes = () => { $('#sizes div').innerHTML = SIZES.map((n) => `<label class="sz"><input type="radio" name="size" value="${n}">${n}</label>`).join(''); };
+const setSizes = (chosen, gone = []) => $$('#sizes input').forEach((i) => { i.disabled = gone.includes(+i.value); i.checked = +i.value === chosen && !i.disabled; });
+const size = () => $('#sizes input:checked')?.value;
+drawSizes();
+const MS = 1200, b = el('hold'); let phase, twice, armed, t0, raf, byPointer, left;
+const label = (t) => { $('.txt', b).textContent = t; $('.fill', b).textContent = t; };
+const fill = (p) => b.style.setProperty('--p', `${p}%`);
+function draw() {
+  const done = phase === 'done';
+  el('h').textContent = done ? 'It’s yours' : phase === 'cancelled' ? 'Order cancelled' : 'Court Low, limited edition';
+  el('lead').textContent = done ? `Court Low, size ${size()}. Order F-20418 arrives on Thursday 31 December.` : phase === 'cancelled' ? 'The $189.00 is back on your card in one to three days.' : '$189.00. On sale now, 212 pairs left';
+  el('sizes').hidden = el('cardf').hidden = b.hidden = phase !== 'open';
+  el('other').hidden = phase === 'cancelled'; el('other').textContent = done ? 'Cancel this order' : twice ? 'Hold once instead' : 'Can’t hold? Press twice instead';
+  label(armed ? 'Press again to pay $189.00' : twice ? 'Buy for $189.00' : 'Hold to buy for $189.00');
+  if (done) say2(`You can cancel for ${clock(left)}.`);
+}
+const hint = () => twice ? 'The second press pays at once.' : 'Hold for one second. It pays at once, there is no checkout.';
+function buy() { stop(); if (ui.state === 'card-refused' && el('card').value.startsWith('Visa')) { fill(0); armed = false; draw(); say2('Visa ending 4471 was refused again. Choose the other card.', true); el('card').focus(); return; } fill(100); label('Bought'); setTimeout(() => { fill(0); armed = false; phase = 'done'; left = 300; draw(); ui.settle(el('other')); el('other').focus({ focusVisible: false }); ui.say(`Bought. Court Low, size ${size()}`); }, 450); phase = 'paying'; }
+function start() {
+  if (phase !== 'open' || twice || t0) return;
+  if (!size()) { say2('Choose a size first.', true); $('#sizes input:not(:disabled)').focus(); return; }
+  t0 = performance.now(); say2('Keep holding'); label('Keep holding');
+  (function step(now) { const p = Math.min(100, (performance.now() - t0) / MS * 100); fill(p); if (p >= 100) return buy(); raf = requestAnimationFrame(step); })();
+}
+function stop() { cancelAnimationFrame(raf); t0 = 0; }
+function letGo() { if (!t0) return; stop(); fill(0); draw(); say2('Let go too early, so nothing was bought. Hold until the button is full.'); }
+b.onpointerdown = (e) => { if (e.button) return; byPointer = true; start(); };
+for (const n of ['pointerup', 'pointerleave', 'pointercancel', 'blur']) b.addEventListener(n, letGo);
+b.oncontextmenu = (e) => e.preventDefault();
+b.onkeydown = (e) => { if ((e.key === ' ' || e.key === 'Enter') && !twice) { e.preventDefault(); byPointer = true; if (!e.repeat) start(); } if (e.key === 'Escape') letGo(); };
+b.onkeyup = (e) => { if (e.key === ' ' || e.key === 'Enter') { letGo(); setTimeout(() => { byPointer = false; }); } };
+let armT;
+b.onclick = () => {
+  if (phase !== 'open') return;
+  if (!twice) { if (!byPointer) { twice = true; draw(); say2(hint()); } byPointer = false; return; } /* a screen reader sends a click without a press */
+  if (!size()) { say2('Choose a size first.', true); return; }
+  if (armed) { clearTimeout(armT); return buy(); }
+  armed = true; draw(); ui.settle(b, 400); say2('Nothing is paid yet.'); armT = setTimeout(() => { armed = false; if (phase === 'open') { draw(); say2(hint()); } }, 5000);
+};
+el('other').onclick = () => { if (phase === 'done') { phase = 'cancelled'; draw(); say2(''); return; } twice = !twice; armed = false; draw(); say2(hint()); b.focus(); };
+el('sizes').addEventListener('change', () => say2(hint())); el('card').onchange = () => say2(hint());
+setInterval(() => { if (phase === 'done' && !hf.paused) { left--; if (left > 0) say2(`You can cancel for ${clock(left)}.`); else { el('other').hidden = true; say2('It is being packed.'); } } }, 1000);
+document.addEventListener('ui:state', () => {
+  const s = ui.state; stop(); fill(0); armed = false; twice = s === 'press-twice'; left = 300; phase = s === 'bought' ? 'done' : 'open'; setSizes(s === 'size-gone' ? 0 : 42, s === 'size-gone' ? [42] : [40]); draw();
+  if (phase !== 'done') say2({ 'let-go': 'Let go too early, so nothing was bought. Hold until the button is full.', 'size-gone': 'Size 42 sold out while you were holding. You paid nothing.', 'card-refused': 'Visa ending 4471 was refused. Choose the other card and hold again.' }[s] || hint(), s === 'size-gone' || s === 'card-refused');
+});
+</script>
+</body>
+</html>

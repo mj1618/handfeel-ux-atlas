@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Component gallery with live pictures</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.page { max-width: 1160px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-12); }
+.top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--sp-3) var(--sp-6); } h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); } .top .ui-control { flex: 0 1 380px; min-width: 0; }
+h2 { margin: var(--sp-8) 0 var(--sp-3); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } 
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: var(--sp-5); margin: 0; padding: 0; list-style: none; }
+.card { position: relative; border-radius: var(--r-lg); } .pic { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; height: 136px; padding: 16px; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--bg); } .card:hover .pic { border-color: var(--text-muted); } .pic > * { max-width: 100%; }
+.name { display: block; margin-top: 8px; padding: 0; border: 0; background: none; color: inherit; font: var(--fw-strong) var(--fs-14)/20px var(--font-ui); text-align: left; cursor: pointer; } .name::after { content: ""; position: absolute; inset: 0; border-radius: var(--r-lg); } .name:focus-visible { outline: 0; } .name:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 3px; } .card p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+.pic .ui-field, .stage .ui-field { width: 100%; max-width: 230px; } .pic .ui-alert, .stage .ui-alert { width: 100%; } .pic .ui-menu, .stage .ui-menu { display: block; position: static; width: 180px; box-shadow: 0 0 0 1px var(--line); } .fake { width: 100%; max-width: 240px; padding: 14px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); } .fake b { display: block; margin-bottom: 10px; } .fake .ui-row { justify-content: flex-end; }
+.toast { display: flex; gap: 14px; align-items: center; padding: 10px 14px; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); } .toast b { text-decoration: underline; text-underline-offset: 3px; } .bigfig { display: grid; } .bigfig b { font-size: var(--fs-24); line-height: 32px; } .bigfig span { color: var(--text-muted); font-size: var(--fs-13); }
+.mini { width: 100%; border-collapse: collapse; background: var(--surface); } .mini td { padding: 7px 10px; border-top: 1px solid var(--line); } .mini td:last-child { text-align: right; font-variant-numeric: tabular-nums; } .rowx { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); } .rowx > :last-child { margin-left: auto; } .none2 { text-align: center; } .none2 b { display: block; }
+.stage { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; min-height: 168px; padding: 20px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--bg); }
+.ui-dialog h3 { margin: var(--sp-5) 0 var(--sp-1); font-size: var(--fs-14); font-weight: var(--fw-strong); } .ui-dialog__body p { margin: 0; } .else { margin: 0; padding: 0; list-style: none; } .else li { padding: 3px 0; }
+.src { margin: 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--bg); font: 400 var(--fs-13)/20px var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; } .src code { font: inherit; background: none; padding: 0; }
+@media (max-width: 640px) { .page { padding: var(--sp-4) var(--sp-4) var(--sp-10); } h1 { font-size: 22px; } .top .ui-control { flex-basis: 100%; } .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4) var(--sp-3); } .pic { height: 112px; padding: 8px; } .pic > * { zoom: .74; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="top"><h1>Components</h1><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="find" type="search" placeholder="What do you need? Try “popup”" aria-label="Find a component" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></div>
+  <div id="list"></div>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="one" aria-labelledby="one-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="one-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="one-b"></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" id="take">Copy code</button></div></dialog>
+<script>
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape;
+/** Copies a name, a colour code or a piece of code. A page opened from disk may not reach the clipboard. */
+const copy = async (text) => { try { await navigator.clipboard.writeText(text); } catch { /* the person still sees the text */ } ui.say(`Copied ${text}`); };
+/** The button itself says that it worked, and is itself again after a moment. */
+const copied = (b) => { if (b.dataset.was) return; b.dataset.was = b.innerHTML; b.innerHTML = `${ui.icon('check', 'sm')}Copied`; setTimeout(() => { b.innerHTML = b.dataset.was; delete b.dataset.was; }, 1600); };
+let n = 0; const id = () => `g${++n}`;
+const field = (label, inner) => { const i = id(); return `<div class="ui-field"><label class="ui-label" for="${i}">${label}</label>${inner(i)}</div>`; };
+const tick = (type, cls, label, on, name = '') => `<label class="ui-choice"><input class="${cls}" type="${type}" ${name && `name="${name}"`} ${on ? 'checked' : ''}><span>${label}</span></label>`;
+/* name, one line, picture, other words people search for, when to use it, what to use instead */
+const ALL = [
+  ['Start something', [
+    ['Button', 'Does something', () => '<button class="ui-btn ui-btn--primary">Send invoice</button>', 'submit save cta action', 'Something is saved, sent or changed.', [['It turns something on or off', 'Switch'], ['There are several ways to do it', 'Split button']]],
+    ['Split button', 'One usual way, and others', () => `<span class="ui-btn-group"><button class="ui-btn">Send now</button><button class="ui-btn ui-btn--icon" aria-label="Other ways">${ui.icon('chevron-down', 'sm')}</button></span>`, 'dropdown button combo action', 'Most people want the same thing, and a few want a version of it.', [['The ways are equally common', 'Menu']]],
+    ['Menu', 'Several things to do', () => `<div class="ui-menu"><button class="ui-menu__item">${ui.icon('edit')}<span>Edit</span></button><button class="ui-menu__item">${ui.icon('copy')}<span>Copy</span></button></div>`, 'dropdown more actions context kebab', 'More than two things can be done to one record.', [['One of them is what people came for', 'Button'], ['It chooses a value', 'Select']]]]],
+  ['Ask for something', [
+    ['Text field', 'A short text', () => field('Company', (i) => `<input class="ui-input" id="${i}" value="Bellbird Primary">`), 'input textbox type form', 'The answer is a name, an address or a reference.', [['The answers are known', 'Select']]],
+    ['Select', 'One from a short list', () => field('Terms', (i) => `<span class="ui-select"><select id="${i}"><option>30 days</option><option>14 days</option></select></span>`), 'dropdown picker combobox list', 'There are 5 to 15 known answers.', [['There are two or three', 'Radio buttons'], ['Several may be chosen', 'Checkbox']]],
+    ['Checkbox', 'Any number of answers', () => `<div class="ui-choices">${tick('checkbox', 'ui-check', 'Invoices', 1)}${tick('checkbox', 'ui-check', 'Quotes', 0)}</div>`, 'tick multiple agree', 'Several answers may be right, and they count after Save.', [['It works at once', 'Switch'], ['Only one may be chosen', 'Radio buttons']]],
+    ['Radio buttons', 'One of a few, all visible', () => { const g = id(); return `<div class="ui-choices">${tick('radio', 'ui-radio', 'By email', 1, g)}${tick('radio', 'ui-radio', 'By post', 0, g)}</div>`; }, 'option single choice', 'One of two to five answers, and people should see them all.', [['There are more than five', 'Select']]],
+    ['Switch', 'On or off, at once', () => tick('checkbox', 'ui-switch', 'Reminders', 1), 'toggle on off setting', 'One setting that works from this moment.', [['It waits for Save', 'Checkbox']]],
+    ['Slider', 'About how much', () => `<input class="ui-range" type="range" value="40" aria-label="Deposit" style="width:180px">`, 'range amount percent', 'About right is good enough, and the answer shows at once.', [['The exact number matters', 'Text field']]]]],
+  ['Say something', [
+    ['Alert', 'Stays until dealt with', () => `<div class="ui-alert ui-alert--bad">${ui.icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">3 were not sent</p></div></div>`, 'banner error warning notice message', 'Something needs work, on this page.', [['It just worked', 'Toast'], ['An answer is needed first', 'Dialog']]],
+    ['Toast', 'It worked, gone in 6 seconds', () => '<div class="toast"><span>Invoice sent</span><b>Undo</b></div>', 'snackbar notification popup message undo', 'Something just worked, and Undo helps.', [['Somebody has to act', 'Alert']]],
+    ['Dialog', 'One question before going on', () => '<div class="fake"><b>Delete this draft?</b><div class="ui-row"><span class="ui-btn ui-btn--sm">Keep it</span><span class="ui-btn ui-btn--sm ui-btn--danger">Delete</span></div></div>', 'popup modal window confirm overlay lightbox', 'It cannot be undone, or one answer is needed to go on.', [['It can be undone', 'Toast'], ['Nothing is asked', 'Alert']]],
+    ['Badge', 'How it stands, in a word', () => '<span class="ui-badge">Draft</span><span class="ui-badge ui-badge--bad">Overdue</span>', 'tag label status pill chip', 'One or two words about a record.', [['It needs a sentence', 'Alert']]],
+    ['Progress bar', 'How far it is', () => '<progress class="ui-progress" max="100" value="62" aria-label="Importing" style="width:200px"></progress>', 'loading upload percent wait', 'It takes longer than 10 seconds and can be measured.', [['It takes a moment', 'Button']]],
+    ['Empty state', 'Nothing here yet', () => '<div class="none2"><b>No quotes yet</b><span class="ui-btn ui-btn--sm" style="margin-top:8px">Write a quote</span></div>', 'blank zero first run', 'A list has nothing in it, and there is one way to start.', [['It failed to load', 'Alert']]]]],
+  ['Show and move around', [
+    ['Table', 'Rows to compare', () => '<table class="mini"><tbody><tr><td>INV-2046</td><td>$4,290.00</td></tr><tr><td>INV-2045</td><td>$318.40</td></tr><tr><td>INV-2044</td><td>$1,204.00</td></tr></tbody></table>', 'grid list data columns', 'People compare the same fields of many records.', [['Only the name matters', 'List row']]],
+    ['List row', 'One record in a line', () => '<div class="rowx"><span class="ui-avatar ui-avatar--sm ui-avatar--2">AM</span><span>Ailsa McKinnon</span><span class="ui-num">$318</span></div>', 'item contact cell', 'People look for one record by its name.', [['They compare figures', 'Table']]],
+    ['Tabs', 'Parts of one page', () => '<div class="ui-tabs"><span class="ui-tab" aria-current="page">Details</span><span class="ui-tab">Payments</span></div>', 'navigation sections switch', 'One record has two to six parts, and people need one at a time.', [['The parts follow each other', 'Steps']]],
+    ['Steps', 'Where you are in a task', () => '<ol class="ui-steps"><li class="is-done">Items</li><li aria-current="step">Send</li></ol>', 'wizard stepper progress checkout', 'A task has three to five parts in a fixed order.', [['Any order is fine', 'Tabs']]],
+    ['Figure', 'One number that matters', () => '<div class="bigfig"><b>$12,480</b><span>Owed to you</span></div>', 'stat kpi metric number card', 'People open the page to see this number.', [['There are more than five', 'Table']]]]],
+];
+const flat = Object.fromEntries(ALL.flatMap(([, l]) => l.map((c) => [c[0], c]))); let at = '';
+const card = ([name, line, pic]) => `<li class="card"><div class="pic" aria-hidden="true" inert>${pic()}</div><button class="name" data-open="${name}">${name}</button><p>${line}</p></li>`;
+const draw = () => {
+  const q = $('#find').value.trim(), hit = (c) => ui.matches(`${c[0]} ${c[1]} ${c[3]}`, q), groups = ALL.map(([g, l]) => [g, l.filter(hit)]).filter(([, l]) => l.length);
+  $('#list').innerHTML = groups.map(([g, l]) => `<section><h2>${g}</h2><ul class="grid">${l.map(card).join('')}</ul></section>`).join('') || `<div class="ui-empty"><h3>Nothing called “${esc(q)}”</h3><p>Try what it does: ask, choose, warn, wait. Or ask in the design channel before you build a new one.</p><div class="ui-empty__actions"><button class="ui-btn" id="all">Show all ${Object.keys(flat).length}</button></div></div>`;
+};
+const code = (name) => `import { ${name.replace(/ (.)/g, (_, c) => c.toUpperCase())} } from '@orrin/ui'`;
+const fill = (name) => {
+  const c = flat[name]; at = name; $('#one-t').textContent = name;
+  $('#one-b').innerHTML = `<div class="stage">${c[2]()}</div><h3>Use it when</h3><p>${c[4]}</p><h3>Something else fits better?</h3><ul class="else">${c[5].map(([w, to]) => `<li>${w}: <button class="ui-link" data-to="${to}">${to}</button></li>`).join('')}</ul><h3>Code</h3><pre class="src"><code>${esc(code(name))}</code></pre>`; $('#one-b').scrollTop = 0;
+};
+document.addEventListener('click', (e) => { let b; if (b = e.target.closest('[data-open]')) { fill(b.dataset.open); ui.open('one', b); } else if (b = e.target.closest('[data-to]')) { fill(b.dataset.to); $('#one [data-ui-close]').focus(); ui.say(b.dataset.to); } else if (e.target.closest('#all')) { $('#find').value = ''; draw(); $('#find').focus(); } else if (b = e.target.closest('#take')) { copy(code(at)); copied(b); } });
+$('#find').addEventListener('input', draw);
+$('#find').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === 'ArrowDown') { const f = $('.name'); if (f) { e.preventDefault(); e.key === 'Enter' ? f.click() : f.focus(); } } });
+$('#list').addEventListener('keydown', (e) => { const all = $$('.name'), i = all.indexOf(e.target); if (i < 0) return; const cols = getComputedStyle(e.target.closest('.grid')).gridTemplateColumns.split(' ').length, d = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: cols, ArrowUp: -cols }[e.key]; if (!d) return; e.preventDefault(); (all[i + d] || (d < 0 ? $('#find') : all.at(-1))).focus(); });
+document.addEventListener('ui:state', () => { $('#find').value = { search: 'popup', 'no-match': 'carousel' }[ui.state] || ''; draw(); if (ui.state === 'open') queueMicrotask(() => { fill('Dialog'); ui.open('one'); }); });
+</script>
+</body>
+</html>

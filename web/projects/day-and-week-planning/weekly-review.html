@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekly review in steps</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.wr{max-width:760px;margin:0 auto;padding:clamp(20px,4vw,40px) 16px 32px;display:flex;flex-direction:column;gap:28px}
+.wr h1{font-size:var(--fs-24);line-height:1.25;outline:0}
+.one{border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(20px,4vw,36px);min-height:176px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.one b{font-size:var(--fs-24);line-height:1.25;overflow-wrap:anywhere}
+.ans{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+.ans .ui-kbd{margin-left:4px}
+.wk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:8px}
+.dy{border:1px solid var(--line);border-radius:var(--r-md);padding:10px;font-size:var(--fs-13)}
+.dy b{display:block;font-size:var(--fs-14)}
+.dy .m{height:6px;border-radius:3px;background:var(--surface-2);margin-top:8px;overflow:hidden}.dy .m i{display:block;height:100%;background:var(--accent)}
+.dy.is-full{border-color:var(--warn)}.dy.is-full .m i{background:var(--warn)}
+.foot{display:flex;gap:8px;justify-content:space-between}
+.foot .ui-btn--primary{margin-left:auto}
+.wr .ui-select{width:128px}
+@media(max-width:640px){.ans{grid-template-columns:1fr 1fr;position:sticky;bottom:16px}.ans .ui-kbd{display:none}.ans .ui-btn{min-height:48px;background:var(--surface)}.ans .ui-btn--primary{background:var(--primary)}.wk{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.dy{padding:8px 4px;text-align:center}.dy .free{font-size:var(--fs-12)}.one b{font-size:var(--fs-20)}}
+</style>
+</head>
+<body>
+<main class="wr">
+  <ol class="ui-steps" id="steps"></ol>
+  <div id="view"></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const L=m=>[m>=60?Math.floor(m/60)+' h':'',m%60||m<1?m%60+' min':''].filter(Boolean).join(' ');
+const LEFT=[['Write the Bellbird quote',90,'Planned for last Wednesday'],['Check freight costs',45,'Moved three times since 7 December'],['Send invoice to Lantern Café',15,'Due last Friday'],['Update the price list for trade customers and send it to the printers',60,'Planned for last Thursday'],['Look at new label printers',30,'On the list since October'],['Book the train to Geelong',20,'Trip is on Thursday 7 January'],['Tidy shared folders',120,'Not looked at since September']];
+const DAYS=[['Mon','28 Dec',160],['Tue','29 Dec',210],['Wed','30 Dec',90],['Thu','31 Dec',240],['Fri','1 Jan',0]];
+let step,ans,hist,day,top3;
+const week=()=>LEFT.filter((t,n)=>ans[n]==='week');
+function auto(){const free=DAYS.map(d=>d[2]);LEFT.forEach((t,n)=>{if(ans[n]!=='week'){delete day[n];return}if(day[n]==null){let i=free.findIndex(f=>f>=t[1]);day[n]=i<0?0:i}free[day[n]]-=t[1]})}
+function steps(){$('steps').innerHTML=['Clear up','Pick a day','Choose three'].map((s,i)=>`<li ${i<step?'class="is-done"':i===step?'aria-current="step"':''}>${s}</li>`).join('')}
+function render(focus=true){
+  steps();const v=$('view');
+  if(step===0){
+    const n=ans.length;
+    if(!LEFT_.length||n>=LEFT_.length&&!LEFT_.length){v.innerHTML=`<h1 tabindex="-1">Nothing is left over from last week</h1><p class="ui-muted" style="margin:8px 0 20px">You finished all 11 tasks.</p><div class="foot"><button class="ui-btn ui-btn--primary" data-go="3">Finish</button></div>`}
+    else{const t=LEFT_[n];v.innerHTML=`<div class="ui-spread" style="margin-bottom:16px"><h1 tabindex="-1">What about this one?</h1><span class="ui-muted ui-num">${n+1} of ${LEFT_.length}</span></div>
+     <div class="one"><b id="name">${ui.escape(t[0])}</b><span class="ui-muted">${t[2]}. Takes ${L(t[1])}.</span></div>
+     <div class="ans"><button class="ui-btn ui-btn--lg ui-btn--primary" data-a="week">This week<kbd class="ui-kbd">1</kbd></button><button class="ui-btn ui-btn--lg" data-a="later">Later<kbd class="ui-kbd">2</kbd></button><button class="ui-btn ui-btn--lg" data-a="done">Already done<kbd class="ui-kbd">3</kbd></button><button class="ui-btn ui-btn--lg" data-a="drop">Drop it<kbd class="ui-kbd">4</kbd></button></div>
+     <div class="foot" style="margin-top:20px"><button class="ui-btn ui-btn--ghost" data-back ${n?'':'hidden'}>${ui.icon('undo')}Back one</button></div>`}
+  }else if(step===1){auto();
+    v.innerHTML=`<h1 tabindex="-1">When will you do them?</h1><p class="ui-muted" style="margin:4px 0 16px">Meetings are taken off. Each task has the first day with room.</p><div class="wk" id="wk"></div><ul class="ui-list ui-list--flush">${LEFT.map((t,n)=>ans[n]!=='week'?'':`<li class="ui-list__row"><span class="ui-two ui-two--wrap ui-list__main"><span>${ui.escape(t[0])}</span><small>${L(t[1])}</small></span><span class="ui-select"><select data-d="${n}" aria-label="Day for ${ui.escape(t[0])}">${DAYS.map((d,i)=>`<option value="${i}" ${day[n]===i?'selected':''} ${d[2]?'':'disabled'}>${i?d[0]:'Today'}</option>`).join('')}</select></span></li>`).join('')||'<li class="ui-list__row ui-muted">You moved nothing to this week.</li>'}</ul>
+     <div class="foot" style="margin-top:20px"><button class="ui-btn" data-back>Back</button><button class="ui-btn ui-btn--primary" data-go="2">Next</button></div>`;meter()}
+  else if(step===2){
+    v.innerHTML=`<h1 tabindex="-1">Which three matter most?</h1><p class="ui-muted" style="margin:4px 0 16px" id="cnt"></p><div class="ui-choices ui-choices--list">${LEFT.map((t,n)=>ans[n]!=='week'?'':`<label class="ui-choice"><input class="ui-check ui-check--lg" type="checkbox" data-t="${n}" ${top3.includes(n)?'checked':''}><span class="ui-choice__text"><span>${ui.escape(t[0])}</span><span class="ui-small ui-muted">${DAYS[day[n]][0]}, ${L(t[1])}</span></span></label>`).join('')}</div>
+     <div class="foot" style="margin-top:20px"><button class="ui-btn" data-back>Back</button><button class="ui-btn ui-btn--primary" data-go="3">Finish review</button></div>`;cnt()}
+  else{const c=k=>ans.filter(a=>a===k).length,w=week(),tot=w.reduce((a,t)=>a+t[1],0);
+    $('steps').innerHTML='';const list=LEFT.map((t,n)=>[t,n]).filter(([t,n])=>ans[n]==='week').sort((a,b)=>top3.includes(b[1])-top3.includes(a[1])||day[a[1]]-day[b[1]]);
+    v.innerHTML=`<h1 tabindex="-1">Your week is planned</h1><p class="ui-muted" style="margin:4px 0 20px">${w.length} ${w.length===1?'task':'tasks'}, ${L(tot)} of the ${L(DAYS.reduce((a,d)=>a+d[2],0))} you have free.${c('later')?` ${c('later')} for later.`:''}${c('drop')?` ${c('drop')} dropped.`:''} Next review: Monday 4 January.</p>
+     <ul class="ui-list ui-list--flush">${list.map(([t,n])=>`<li class="ui-list__row"><span class="ui-muted" style="width:36px">${DAYS[day[n]][0]}</span><span class="ui-list__main">${top3.includes(n)?'<b>'+ui.escape(t[0])+'</b>':ui.escape(t[0])}</span>${top3.includes(n)?ui.icon('star','sm')+'<span class="ui-sr">Matters most</span>':''}</li>`).join('')}</ul>
+     <div class="foot" style="margin-top:20px"><button class="ui-btn" data-back>Change something</button></div>`}
+  if(focus){v.querySelector('h1').focus({preventScroll:true});if(step===0&&LEFT_.length)ui.say(LEFT_[ans.length][0])}
+}
+function meter(){$('wk').innerHTML=DAYS.map((d,i)=>{const u=LEFT.reduce((a,t,n)=>a+(ans[n]==='week'&&day[n]===i?t[1]:0),0),f=d[2]-u;return `<div class="dy ${f<0?'is-full':''}"><b>${d[0]}</b><span class="free">${!d[2]?'Day off':f<0?L(-f)+' over':L(f)+' free'}</span><div class="m"><i style="width:${d[2]?Math.min(100,u/d[2]*100):0}%"></i></div></div>`}).join('')}
+function cnt(){$('cnt').textContent=top3.length===3?'Three chosen. Untick one to choose another.':top3.length?`${top3.length} chosen. Up to three.`:'If only these get done, it was a good week.'}
+let LEFT_=LEFT;
+function answer(a){if(step||ans.length>=LEFT_.length)return;ans.push(a);if(ans.length===LEFT_.length)step=ans.includes('week')?1:3;render();ui.settle($('view').querySelector('.ans')||$('view').querySelector('.foot'),250)}
+$('view').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.a)answer(b.dataset.a);
+  else if('back' in b.dataset){if(step===0)ans.pop();else if(step===1){step=0;ans.pop()}else step=step===3&&!week().length?0:step-1;if(step===0&&ans.length===LEFT_.length&&ans.length)ans.pop();render()}
+  else if(b.dataset.go){step=+b.dataset.go;render()}});
+$('view').addEventListener('change',e=>{const s=e.target;if(s.dataset.d){day[s.dataset.d]=+s.value;meter()}
+  if(s.dataset.t){const n=+s.dataset.t;if(s.checked&&top3.length===3){s.checked=false;ui.toast('Three is the limit. Untick one first.')}else top3=s.checked?[...top3,n]:top3.filter(x=>x!==n);cnt()}});
+document.addEventListener('keydown',e=>{if(step===0&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!e.repeat){const a={1:'week',2:'later',3:'done',4:'drop'}[e.key];if(a)answer(a);else if(e.key==='Backspace'&&ans.length){ans.pop();render()}}});
+document.addEventListener('ui:state',()=>{const s=ui.state;step=0;ans=[];day={};top3=[];LEFT_=LEFT;
+  if(s==='pick-a-day'||s==='finished'){ans=['week','week','week','week','drop','week','later'];step=1;auto();if(s==='finished'){step=3;top3=[0,2,5]}}
+  if(s==='nothing-left')LEFT_=[];render(false)});
+</script>
+</body>
+</html>

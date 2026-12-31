@@ -79,3 +79,5 @@ One column. The dialog is a sheet; the seven numbers stay in one line, 48 px hig
 
 - [Streak counter](https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks/streak-counter.md): Days in a row as one big number, the last seven days as dots, and today's button.
 - [Activity rings](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/activity-rings.md) in Habit and fitness trackers: Three goals are three rings that close during the day; press one to see its hours.
+- Alternative to [Daily goal ring](https://mj1618.github.io/handfeel-ux-atlas/index/types/day-and-week-planning/daily-goal-ring.md) in Plan your own day and week: A ring fills up to today’s goal. Change the goal for today, every day or each weekday.
+- Alternative to [Counter that keeps your days after a slip](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-since-counters/keeps-your-days.md) in Days since, fasting and habit counters: 84 of 86 days: each day is a dot, and a slip empties one dot instead of the whole count.

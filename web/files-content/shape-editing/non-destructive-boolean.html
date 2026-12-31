@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Non-destructive boolean</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 24px; background: var(--bg); }
+  .ed { max-width: 1120px; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: clip; }
+  .ed__top, .ed__foot { display: flex; align-items: center; gap: 8px; padding: 10px 16px; min-width: 0; } .ed__top { border-bottom: 1px solid var(--line); } .ed__foot { border-top: 1px solid var(--line); min-height: 56px; flex-wrap: wrap; column-gap: 16px; }
+  .ed__top h1 { flex: 1; min-width: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); margin: 0; }
+  .ed__foot p { flex: 1 1 240px; margin: 0; min-width: 0; }
+  .stage { position: relative; overflow: hidden; }
+  .art { position: relative; display: block; width: 100%; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; outline-offset: -3px; }
+  .art:focus-visible { outline: 3px solid var(--accent); }
+  .dot { display: inline-block; width: 16px; height: 16px; border-radius: 50%; border: 1px solid var(--line-press); flex: none; }
+  @media (max-width: 859px) { body { padding: 0; background: var(--surface); } .ed { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; } }
+  @media (max-width: 639px) { .ed__foot p { flex-basis: 100%; min-height: 40px; } }
+  .stage { background: var(--surface); }
+  .dotgrid { fill: var(--line-press); } .shape { fill: color-mix(in oklab, var(--accent) 26%, transparent); stroke: var(--primary); stroke-linejoin: round; } .shape.is-off { fill: color-mix(in oklab, var(--text) 9%, transparent); stroke: var(--text-muted); }
+  .solid { fill: color-mix(in oklab, var(--accent) 42%, var(--surface)); stroke: var(--primary); stroke-linejoin: round; } .thin { fill: none; stroke: var(--primary); } .faint { fill: none; stroke: var(--text-muted); } .none { fill: transparent; stroke: none; }
+  .grip { fill: var(--surface); stroke: var(--primary); } .grip.is-on { fill: var(--primary); stroke: var(--surface); } .pen { fill: none; stroke: var(--text); stroke-linecap: round; stroke-linejoin: round; }
+  .tag rect { fill: var(--strong); } .tag text { fill: var(--on-strong); font: var(--fw-medium) 13px var(--font-ui); text-anchor: middle; }
+  @media (max-width: 859px) { .stage { border-bottom: 0; } }
+
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) 312px; } .side { border-left: 1px solid var(--line); padding: 20px 16px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+  .side h2 { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); margin: 0; } .parts { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+  .part { display: grid; grid-template-columns: minmax(0, 1fr) 132px; gap: 8px; align-items: center; border-radius: var(--r-md); padding: 4px; } .part.is-on { background: var(--wash-accent); } .part > button { display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 36px; padding: 0 8px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: var(--r-md); } .part svg { width: 24px; height: 24px; flex: none; }
+  .part svg path { fill: color-mix(in oklab, var(--accent) 42%, var(--surface)); stroke: var(--primary); stroke-width: 1.5; } .part svg.is-cut path { fill: none; stroke: var(--text-muted); stroke-dasharray: 3 2; }
+  @media (max-width: 859px) { .split { grid-template-columns: minmax(0, 1fr); } .side { border-left: 0; border-top: 1px solid var(--line); padding: 16px; } .part > button { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="ed">
+  <header class="ed__top"><h1>Non-destructive boolean</h1>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" type="button" data-ui-tip="Undo" data-ui-tip-key="mod+z" data-ui-key="mod+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="undo"></i></button>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="redo" type="button" data-ui-tip="Redo" data-ui-key="mod+shift+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="redo"></i></button>
+    <button class="ui-btn" id="flat" type="button">Flatten</button>
+  </header>
+  <div class="split"><div class="stage" id="stage"><svg class="art" id="art" tabindex="0" role="application" aria-label="A map pin made of three shapes" aria-describedby="hint keys"></svg></div>
+  <section class="side" aria-labelledby="ph"><div class="ui-spread"><h2 id="ph">Parts of this shape</h2><button class="ui-btn ui-btn--sm" id="more" type="button" data-ui-menu="forms" data-ui-align="end">Add part</button></div><ul class="parts" id="parts"></ul><p class="ui-small ui-muted" id="hint" style="margin:0"></p></section></div>
+  <div class="ui-menu" id="forms" popover aria-label="Add part"><button class="ui-menu__item" type="button" data-form="circle"><span>Circle</span></button><button class="ui-menu__item" type="button" data-form="square"><span>Square</span></button></div>
+  <p class="ui-sr" id="keys">Arrow keys move the chosen part, with Shift further. Plus and minus size it. Delete removes it.</p>
+</main>
+<script>
+const $ = (s) => document.querySelector(s), tone = (v, a = 1) => `rgb(${v.join(' ')} / ${a})`, n1 = (v) => Math.round(v * 10) / 10, dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), coarse = matchMedia('(pointer: coarse)').matches;
+
+const H = 560, art = $('#art'); let hist = [], ahead = [], view = { k: 1, x: -110, w: 1120 };
+const grid = () => { const k = view.k; return `<defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse" x="10" y="10"><circle class="dotgrid" cx="10" cy="10" r="${.8 / k}"/></pattern></defs><rect x="${view.x}" y="0" width="${view.w}" height="${H}" fill="url(#dots)"/>`; };
+const at = (e) => { const r = art.getBoundingClientRect(); return { x: view.x + (e.clientX - r.left) / view.k, y: (e.clientY - r.top) / view.k }; };
+const reach = (e) => (e?.pointerType === 'touch' ? 22 : 9) / view.k, ring = (x, y, r) => `M${n1(x - r)} ${n1(y)}a${r} ${r} 0 1 1 ${2 * r} 0a${r} ${r} 0 1 1 ${-2 * r} 0z`;
+const keep = () => { hist.push(snap()); ahead = []; }, go = (from, to) => { if (!from.length) return; to.push(snap()); load(from.pop()); draw(); };
+const bars = () => { $('#undo').disabled = !hist.length; $('#redo').disabled = !ahead.length; };
+$('#undo').onclick = () => go(hist, ahead); $('#redo').onclick = () => go(ahead, hist);
+function size() { const w = art.parentNode.clientWidth; if (!w) return; const k = Math.min(1, w / 640); view = { k, x: 450 - w / k / 2, w: w / k }; art.style.height = `${H * k}px`; art.setAttribute('viewBox', `${view.x} 0 ${view.w} ${H}`); draw(); }
+const ARROWS = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }, arrow = (e) => !e.metaKey && !e.ctrlKey && ARROWS[e.key];
+
+/* The outline of an area that is known only as covered pixels: smooth closed loops, simplified. */
+function contour(f, w, h, tol = .2) {
+  const s = (x, y) => x < 0 || y < 0 || x >= w || y >= h ? 0 : f[y * w + x], L = 127.5, S = w + 2, next = new Map(), pt = new Map();
+  const put = (id, x0, y0, x1, y1) => { if (!pt.has(id)) { const a = s(x0, y0), b = s(x1, y1), t = (L - a) / (b - a); pt.set(id, { x: x0 + (x1 - x0) * t + .5, y: y0 + (y1 - y0) * t + .5 }); } };
+  for (let y = -1; y < h; y++) for (let x = -1; x < w; x++) {
+    const a = s(x, y) > L, b = s(x + 1, y) > L, c = s(x + 1, y + 1) > L, d = s(x, y + 1) > L; if (a === b && b === c && c === d) continue;
+    const at = (y + 1) * S + x + 1, cr = [];
+    if (a !== b) { put(2 * at, x, y, x + 1, y); cr.push([2 * at, a]); } if (b !== c) { put(2 * at + 3, x + 1, y, x + 1, y + 1); cr.push([2 * at + 3, b]); }
+    if (c !== d) { put(2 * (at + S), x, y + 1, x + 1, y + 1); cr.push([2 * (at + S), c]); } if (d !== a) { put(2 * at + 1, x, y, x, y + 1); cr.push([2 * at + 1, d]); }
+    cr.forEach(([id, out], i) => { if (out) next.set(id, cr[(i - 1 + cr.length) % cr.length][0]); });
+  }
+  const loops = [];
+  while (next.size) { const first = next.keys().next().value, l = []; let id = first; do { l.push(pt.get(id)); const n = next.get(id); next.delete(id); id = n; } while (id !== undefined && id !== first); if (l.length > 5) loops.push(thin(l, tol)); }
+  return loops;
+}
+function thin(l, tol) {
+  const keep = new Uint8Array(l.length), todo = [[0, l.length >> 1], [l.length >> 1, l.length]]; keep[0] = keep[l.length >> 1] = 1;
+  while (todo.length) { const [a, b] = todo.pop(), p = l[a], q = l[b % l.length], dx = q.x - p.x, dy = q.y - p.y, m = Math.hypot(dx, dy) || 1; let far = 0, at = -1; for (let i = a + 1; i < b; i++) { const d = Math.abs((l[i].x - p.x) * dy - (l[i].y - p.y) * dx) / m; if (d > far) { far = d; at = i; } } if (far > tol) { keep[at] = 1; todo.push([a, at], [at, b]); } }
+  return l.filter((_, i) => keep[i]);
+}
+const loopD = (loops, k = 1, dx = 0, dy = 0) => loops.map((l) => 'M' + l.map((p) => `${Math.round((p.x / k + dx) * 100) / 100} ${Math.round((p.y / k + dy) * 100) / 100}`).join('L') + 'Z').join('');
+
+/* Shapes are combined as covered pixels at several times the size, and the result is traced back into an outline. No library needed. */
+const paper = document.createElement('canvas'), pc = paper.getContext('2d', { willReadFrequently: true });
+const frameOf = (list, S) => { const x = Math.floor(Math.min(...list.map((o) => o.b[0] + o.dx))) - 3, y = Math.floor(Math.min(...list.map((o) => o.b[1] + o.dy))) - 3; return { x, y, S, w: Math.ceil((Math.max(...list.map((o) => o.b[0] + o.dx + o.b[2])) + 3 - x) * S), h: Math.ceil((Math.max(...list.map((o) => o.b[1] + o.dy + o.b[3])) + 3 - y) * S) }; };
+function cover(o, f) { paper.width = f.w; paper.height = f.h; pc.setTransform(f.S, 0, 0, f.S, (o.dx - f.x) * f.S, (o.dy - f.y) * f.S); pc.fill(new Path2D(o.d)); const a = pc.getImageData(0, 0, f.w, f.h).data, m = new Uint8Array(f.w * f.h); for (let i = 0; i < m.length; i++) m[i] = a[4 * i + 3]; return m; }
+const back = (m, f) => { const l = contour(m, f.w, f.h, .3); if (!l.length) return null; const xs = l.flat().map((p) => p.x / f.S + f.x), ys = l.flat().map((p) => p.y / f.S + f.y), x = Math.min(...xs), y = Math.min(...ys); return { d: loopD(l, f.S, f.x, f.y), b: [x, y, Math.max(...xs) - x, Math.max(...ys) - y], dx: 0, dy: 0 }; };
+const MIX = { unite: Math.max, subtract: (a, b) => Math.min(a, 255 - b), intersect: Math.min, exclude: (a, b) => Math.abs(a - b) };
+function combine(list, ops, S = 3) { const f = frameOf(list, S), m = cover(list[0], f); list.slice(1).forEach((o, n) => { const b = cover(o, f), g = MIX[typeof ops === 'string' ? ops : ops[n]]; for (let i = 0; i < m.length; i++) m[i] = g(m[i], b[i]); }); return back(m, f); }
+/* Every separate part that overlapping shapes make: which shapes cover it, and one piece each. */
+function regions(list, S = 2) {
+  const f = frameOf(list, S), c = list.map((o) => cover(o, f)), n = f.w * f.h, bits = new Uint8Array(n), lab = new Int16Array(n), out = [], Q = new Int32Array(n); c.forEach((m, j) => { for (let i = 0; i < n; i++) if (m[i] > 127) bits[i] |= 1 << j; });
+  for (let s = 0; s < n; s++) { if (!bits[s] || lab[s]) continue; let a = 0, e = 0, id = out.length + 1; Q[e++] = s; lab[s] = id; while (a < e) { const i = Q[a++], x = i % f.w; for (const j of [x ? i - 1 : -1, x < f.w - 1 ? i + 1 : -1, i - f.w, i + f.w]) if (j >= 0 && j < n && !lab[j] && bits[j] === bits[s]) { lab[j] = id; Q[e++] = j; } } out.push({ bits: bits[s], n: e }); }
+  out.forEach((r, k) => { const m = new Uint8Array(n); for (let y = 0; y < f.h; y++) for (let x = 0; x < f.w; x++) { const i = y * f.w + x; let ok = lab[i] === k + 1; if (!ok && lab[i] !== k + 1) { ok = (x && lab[i - 1] === k + 1) || (x < f.w - 1 && lab[i + 1] === k + 1) || (y && lab[i - f.w] === k + 1) || (y < f.h - 1 && lab[i + f.w] === k + 1); } if (!ok) continue; let v = 255; c.forEach((q, j) => { v = Math.min(v, r.bits >> j & 1 ? q[i] : 255 - q[i]); }); m[i] = v; } r.m = m; });
+  return { f, lab, list: out };
+}
+
+const FORMS = { circle: (s) => [ring(0, 0, s), [-s, -s, 2 * s, 2 * s]], square: (s) => [`M${-s} ${-s}h${2 * s}v${2 * s}h${-2 * s}z`, [-s, -s, 2 * s, 2 * s]], point: (s) => [`M${-s} ${-.96 * s}L${s} ${-.96 * s}L0 ${.96 * s}z`, [-s, -.96 * s, 2 * s, 1.92 * s]] };
+const WORDS = { unite: 'Add', subtract: 'Cut out', intersect: 'Keep overlap' };
+let parts = [{ id: 1, name: 'Circle', form: 'circle', s: 120, dx: 450, dy: 210, op: 'unite' }, { id: 2, name: 'Triangle', form: 'point', s: 106.4, dx: 450, dy: 367.6, op: 'unite' }, { id: 3, name: 'Small circle', form: 'circle', s: 46, dx: 450, dy: 210, op: 'subtract' }], sel = 3, next = 4, flat = null, drag = null, made = null;
+const snap = () => ({ parts: parts.map((p) => ({ ...p })), sel, next, flat }), load = (s) => { ({ parts, sel, next, flat } = s); list(); };
+const full = (p) => { const [d, b] = FORMS[p.form](p.s); return { ...p, d, b }; }, by = (id) => parts.find((p) => p.id === id);
+/* From the bottom of the list up, each part is added, cut out or kept as overlap. */
+const build = (S) => { const l = parts.map(full); made = !l.length ? null : l.length === 1 ? l[0] : combine(l, l.slice(1).map((p) => p.op), S); };
+function draw() {
+  build(drag ? 1.5 : 3); const k = view.k; let h = grid() + (made ? `<path class="solid" d="${made.d}" transform="translate(${made.dx} ${made.dy})" stroke-width="${2 / k}"/>` : '');
+  if (!flat) { h += [...parts].map(full).map((p) => `<path class="none" data-id="${p.id}" d="${p.d}" transform="translate(${p.dx} ${p.dy})"/><path class="${p.id === sel ? 'thin' : 'faint'}" d="${p.d}" transform="translate(${p.dx} ${p.dy})" stroke-width="${(p.id === sel ? 2.5 : 1.25) / k}" stroke-dasharray="${p.id === sel ? '' : `${5 / k} ${5 / k}`}" pointer-events="none"/>`).join(''); const p = by(sel); if (p) { const q = full(p); h += `<circle class="grip" data-grip="1" cx="${p.dx + q.b[0] + q.b[2]}" cy="${p.dy + (p.form === 'circle' ? 0 : q.b[1])}" r="${7 / k}" stroke-width="${2.5 / k}"/>`; } }
+  art.innerHTML = h; bars(); $('#flat').disabled = !!flat; $('#more').disabled = !!flat;
+  $('#hint').textContent = flat ? 'Now it is one outline. Undo brings the parts back.' : !made ? 'Nothing is left. Move a part, or change what it does.' : 'Every part can still be moved, sized or switched. The shape follows.';
+}
+/* The list is built again only when parts come, go or are renamed, so an open choice is never replaced. */
+function list() {
+  const pic = (p) => { const [d, b] = FORMS[p.form](10); return `<svg viewBox="-12 -12 24 24" aria-hidden="true" class="${p.op === 'subtract' ? 'is-cut' : ''}"><path d="${d}"/></svg>`; };
+  $('#parts').innerHTML = flat ? `<li class="part is-on"><button type="button"><svg viewBox="${made ? [made.b[0] - 4, made.b[1] - 4, made.b[2] + 8, made.b[3] + 8].join(' ') : '0 0 1 1'}" aria-hidden="true"><path d="${made?.d || ''}" style="stroke-width:12"/></svg><span>Pin outline</span></button></li>` : [...parts].reverse().map((p) => `<li class="part${p.id === sel ? ' is-on' : ''}" data-id="${p.id}"><button type="button" aria-pressed="${p.id === sel}">${pic(p)}<span class="ui-truncate">${p.name}</span></button>${p === parts[0] ? '<span class="ui-small ui-muted">Base</span>' : `<span class="ui-select ui-select--sm"><select aria-label="What ${p.name.toLowerCase()} does">${Object.entries(WORDS).map(([k, w]) => `<option value="${k}"${k === p.op ? ' selected' : ''}>${w}</option>`).join('')}</select></span>`}</li>`).join('');
+}
+const choose = (id) => { sel = id; document.querySelectorAll('.part').forEach((li) => { li.classList.toggle('is-on', +li.dataset.id === id); li.querySelector('button').setAttribute('aria-pressed', +li.dataset.id === id); }); draw(); };
+$('#parts').addEventListener('click', (e) => { const li = e.target.closest('.part'); if (li?.dataset.id && e.target.closest('button')) choose(+li.dataset.id); });
+$('#parts').addEventListener('change', (e) => { const p = by(+e.target.closest('.part').dataset.id); keep(); p.op = e.target.value; e.target.closest('.part').querySelector('svg').classList.toggle('is-cut', p.op === 'subtract'); choose(p.id); });
+$('#forms').addEventListener('click', (e) => { const b = e.target.closest('[data-form]'); if (!b) return; keep(); const f = b.dataset.form; parts.push({ id: next, name: f === 'circle' ? 'Circle' : 'Square', form: f, s: 50, dx: 560, dy: 330, op: 'unite' }); sel = next++; list(); draw(); });
+$('#flat').onclick = () => { keep(); build(3); flat = true; list(); draw(); ui.toast('Flattened into one outline', { action: 'Undo', onAction: () => go(hist, ahead) }); };
+art.addEventListener('pointerdown', (e) => { if (e.button || drag || flat) return; art.setPointerCapture(e.pointerId); const p = at(e), s = by(sel), q = s && full(s), g = q && { x: s.dx + q.b[0] + q.b[2], y: s.dy + (s.form === 'circle' ? 0 : q.b[1]) }; if (g && dist(p, g) < reach(e) * 1.4) { drag = { id: e.pointerId, size: true, s0: s.s, r0: dist(p, { x: s.dx, y: s.dy }) }; return; } const id = +e.target.dataset?.id || 0; if (!id) { choose(0); return; } choose(id); const o = by(id); drag = { id: e.pointerId, p, x: o.dx, y: o.dy }; });
+art.addEventListener('pointermove', (e) => { if (!drag || drag.id !== e.pointerId) return; const p = at(e), o = by(sel); if (!drag.on) { if (!drag.size && dist(p, drag.p) < 3 / view.k) return; keep(); drag.on = true; } if (drag.size) o.s = clamp(drag.s0 * dist(p, { x: o.dx, y: o.dy }) / drag.r0, 8, 240); else { o.dx = drag.x + p.x - drag.p.x; o.dy = drag.y + p.y - drag.p.y; } draw(); });
+const end = (e) => { if (drag?.id === e.pointerId) { drag = null; draw(); } }; art.addEventListener('pointerup', end); art.addEventListener('pointercancel', end);
+function remove() { const p = by(sel); if (!p || flat || parts.length < 2) return; keep(); parts = parts.filter((q) => q !== p); sel = parts.at(-1).id; list(); draw(); ui.say(`${p.name} removed`); }
+art.addEventListener('keydown', (e) => { const s = arrow(e), p = by(sel); if (flat) return; if (s && p) { e.preventDefault(); keep(); const m = e.shiftKey ? 20 : 4; p.dx += s[0] * m; p.dy += s[1] * m; draw(); } else if (p && '+=-'.includes(e.key) && !e.metaKey && !e.ctrlKey) { e.preventDefault(); keep(); p.s = clamp(p.s + (e.key === '-' ? -4 : 4), 8, 240); draw(); } else if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); remove(); } });
+if (ui.state === 'keep-overlap') parts[2] = { ...parts[2], s: 132, dy: 250, op: 'intersect' }; if (ui.state === 'flattened') { build(3); flat = true; }
+list(); new ResizeObserver(size).observe($('#stage'));
+</script>
+</body>
+</html>

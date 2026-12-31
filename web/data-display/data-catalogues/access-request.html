@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data access request</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.ar{max-width:960px;margin:0 auto;padding:clamp(16px,3vw,36px) clamp(16px,3vw,32px) 40px}
+.ar h1{font-size:var(--fs-24);line-height:1.25;outline:0}
+.gr{display:grid;grid-template-columns:minmax(0,1fr) 288px;gap:clamp(24px,5vw,56px);margin-top:24px;align-items:start}
+.who{border:1px solid var(--line);border-radius:var(--r-lg);padding:20px;position:sticky;top:20px}
+.who h2{font-size:var(--fs-14);margin-bottom:12px}
+.f{display:grid;gap:24px}
+.f .ui-segment{display:flex}.f .ui-segment button{flex:1}
+.ui-cards{--min:200px}
+.nar{max-width:620px;margin:0 auto}
+@media(max-width:760px){.gr{grid-template-columns:1fr;gap:24px}.who{position:static;padding:16px}.f .ui-btn--primary{width:100%}}
+</style>
+</head>
+<body>
+<main class="ar" id="m"></main>
+<script>
+const $=id=>document.getElementById(id),E=ui.escape,D=ui.date,till=n=>D.text(D.addDays(D.today(),n));
+let q;const base=()=>({what:'part',why:'',days:30});
+const person=(i,n,s,c)=>`<span class="ui-person ui-list__main"><span class="ui-avatar ui-avatar--${c}">${i}</span><span class="ui-two ui-two--wrap"><span>${n}</span><small>${s}</small></span></span>`;
+const PR=()=>person('MO','Malik Osei','Looks after Customers',2),PV=()=>person('GM','Grace Moana','Privacy, because of names and emails',4);
+function who(){$('who').innerHTML=q.what==='part'?`<h2>Opens at once</h2><p>These fields hold nothing personal, so nobody has to say yes. Malik Osei sees that you have access.</p>`:`<h2>Who has to say yes</h2><div class="ui-stack">${PR()}${PV()}</div><p class="ui-small ui-muted" style="margin-top:16px">Both usually answer within a day.</p>`;$('send').textContent=q.what==='part'?'Get access':'Send request'}
+function form(focus){$('m').innerHTML=`<h1 tabindex="-1">Ask for access to Customers</h1><p class="ui-muted">People and companies that have bought or signed up.</p>
+ <div class="gr"><form class="f" id="f" novalidate>
+  <div class="ui-field"><span class="ui-label" id="wl">What do you need?</span><div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="wl">
+   <label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="part" ${q.what==='part'?'checked':''}><span class="ui-choice__text"><span>Without names</span><span class="ui-small ui-muted">Customer number, group, first order, suburb</span></span></label>
+   <label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="all" ${q.what==='all'?'checked':''}><span class="ui-choice__text"><span>With names and contact details</span><span class="ui-small ui-muted">Also name, email, phone and address</span></span></label></div></div>
+  <div class="ui-field"><label class="ui-label" for="why">What will you do with it?</label><textarea class="ui-textarea" id="why" aria-describedby="wh">${E(q.why)}</textarea><p class="ui-help" id="wh">One sentence is enough: “Send the new price list to trade customers.”</p><p class="ui-error" id="we" hidden><i data-ui-icon="alert sm"></i><span>Say in one sentence what it is for.</span></p></div>
+  <div class="ui-field"><span class="ui-label" id="ll">For how long?</span><span class="ui-segment" role="group" aria-labelledby="ll" id="len">${[[7,'7 days'],[30,'30 days'],[90,'90 days']].map(x=>`<button type="button" data-value="${x[0]}" aria-pressed="${q.days===x[0]}">${x[1]}</button>`).join('')}</span><p class="ui-help" id="until"></p></div>
+  <div><button class="ui-btn ui-btn--primary ui-btn--lg" id="send"></button></div></form>
+  <aside class="who" id="who" aria-live="polite"></aside></div>`;
+  who();const un=()=>$('until').textContent=`Ends by itself on ${till(q.days)}. You can ask for more a week before.`;un();
+  $('f').addEventListener('change',e=>{if(e.target.name==='w'){q.what=e.target.value;who()}});
+  $('len').addEventListener('ui:change',e=>{q.days=+e.detail.value;un()});
+  $('why').addEventListener('input',()=>{q.why=$('why').value;if(q.why.trim()){$('we').hidden=true;$('why').removeAttribute('aria-invalid')}});
+  $('f').onsubmit=e=>{e.preventDefault();if(q.why.trim().length<8){$('we').hidden=false;$('why').setAttribute('aria-invalid','true');$('why').focus();return}status(q.what==='part'?'open':'wait',true)};
+  if(focus)$('m').querySelector('h1').focus()}
+const sum=()=>`<dl class="ui-dl ui-dl--start" style="margin:20px 0"><dt>What</dt><dd>${q.what==='part'?'Without names':'With names and contact details'}</dd><dt>Why</dt><dd style="overflow-wrap:anywhere">${E(q.why)}</dd><dt>Until</dt><dd>${till(q.days)}</dd></dl>`;
+function status(s,focus){const h={open:'You have access to Customers',wait:'Waiting for two answers',no:'Malik said no'}[s];
+  const p={open:`Until ${till(q.days)}. Then it ends by itself.`,wait:'You get a message as soon as both have said yes.',no:'“The mailing tool already has these addresses. You do not need the table for this. Ask Ada to send it.”'}[s];
+  $('m').innerHTML=`<div class="nar"><h1 tabindex="-1">${h}</h1><p class="${s==='no'?'':'ui-muted'}" style="margin-top:4px">${p}</p>${s==='wait'?`<ul class="ui-list ui-list--flush" style="margin-top:16px"><li class="ui-list__row">${PR()}<span class="ui-list__end"><span class="ui-status ui-status--part">Not answered</span></span></li><li class="ui-list__row">${PV()}<span class="ui-list__end"><span class="ui-status">Asked after Malik</span></span></li></ul>`:''}${sum()}<div class="ui-row ui-row--wrap">${s==='open'?'<button class="ui-btn ui-btn--primary" id="a">Open Customers</button><button class="ui-btn" id="b">Give it back</button>':s==='wait'?'<button class="ui-btn" id="a">Remind Malik</button><button class="ui-btn ui-btn--danger-quiet" id="b">Withdraw</button>':'<button class="ui-btn ui-btn--primary" id="a">Ask for it without names</button><button class="ui-btn" id="b">Reply to Malik</button>'}</div></div>`;
+  ui.settle($('m'));
+  $('a').onclick=()=>{if(s==='open')ui.toast('Opens the page of “Customers”');if(s==='wait'){$('a').outerHTML='<button class="ui-btn" aria-disabled="true">Reminded just now</button>';ui.toast('Malik got a reminder')}if(s==='no'){q.what='part';form(true)}};
+  $('b').onclick=()=>{if(s==='no'){ui.toast('Message to Malik started');return}form(true);ui.toast(s==='wait'?'Request withdrawn':'Access given back',{action:'Undo',onAction(){status(s,true)}})};
+  if(focus)$('m').querySelector('h1').focus()}
+function owner(){$('m').innerHTML=`<div class="nar"><h1 tabindex="-1">Imogen Kerr asks for Customers</h1><p class="ui-muted">Account manager, asked today at 9:12 am</p>${sum()}
+ <p>She has <b>Orders</b> and <b>Customer groups</b> already. The table holds 20,711 people.</p>
+ <div class="ui-field" style="margin:20px 0"><label class="ui-label" for="an">Answer <span class="ui-label__hint">Needed for a no</span></label><textarea class="ui-textarea" id="an" rows="2"></textarea><p class="ui-error" id="ae" hidden><i data-ui-icon="alert sm"></i><span>Say why, or what she can use instead.</span></p></div>
+ <div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" id="y">Say yes for ${q.days} days</button><button class="ui-btn" id="p">Yes, without names</button><button class="ui-btn ui-btn--danger-quiet" id="n">Say no</button></div></div>`;
+  const done=t=>{const was=$('an').value;$('m').innerHTML=`<div class="nar"><h1 tabindex="-1">${t}</h1><p class="ui-muted">Imogen gets your answer now.</p><button class="ui-btn" id="u" style="margin-top:16px">Change my answer</button></div>`;ui.settle($('m'));$('m').querySelector('h1').focus();$('u').onclick=()=>{owner();$('an').value=was;$('an').focus()}};
+  $('y').onclick=()=>done('You said yes. Grace Moana is asked next.');$('p').onclick=()=>done(`Imogen has access without names until ${till(q.days)}`);
+  $('n').onclick=()=>{if(!$('an').value.trim()){$('ae').hidden=false;$('an').setAttribute('aria-invalid','true');$('an').focus();return}done('You said no')}}
+document.addEventListener('ui:state',()=>{const s=ui.state;q=base();if(s!=='default'){q.what='all';q.why='Send the new price list to our trade customers in January.'}
+  if(s==='waiting')status('wait');else if(s==='access-open')status('open');else if(s==='declined')status('no');else if(s==='owner-decides')owner();else form()});
+</script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Button remapping on a picture of the controller</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* The picture behind every screen of the game. All colours come from the tokens. */
+.gs { --w: var(--c6); --lift: 0px; --v: oklch(from var(--w) .68 .16 h); --sky: color-mix(in oklab, oklch(from var(--accent) .72 .13 h) 30%, var(--surface)); --ground: color-mix(in oklab, var(--v) 88%, var(--text)); position: relative; isolation: isolate; overflow: clip; min-height: 100dvh; background: var(--sky); color: var(--text); }
+.gs-pic { position: absolute; inset: 0; width: 100%; height: calc(100% - var(--lift)); z-index: -1; }
+.gs::before { content: ""; position: absolute; inset: auto 0 0; height: var(--lift); background: var(--ground); z-index: -1; }
+.cloud { fill: color-mix(in oklab, var(--surface) 70%, var(--sky)); } .sun { fill: oklch(from var(--c4) .84 .14 h); }
+.h1 { fill: color-mix(in oklab, var(--v) 34%, var(--sky)); } .h2 { fill: color-mix(in oklab, var(--v) 64%, var(--sky)); } .h3 { fill: var(--ground); }
+.gs h1, .gs h2, .gs h3 { margin: 0; letter-spacing: -.03em; line-height: 1.08; text-wrap: balance; }
+.gs h1 { font-size: clamp(30px, 4.4vw, 46px); font-weight: 850; }
+.gs p { margin: 0; }
+/* the figures */
+.hero { --h: var(--c2); overflow: visible; display: block; }
+.hero .b { fill: var(--h); } .hero .d { fill: color-mix(in oklab, var(--h) 68%, var(--text)); } .hero .l { fill: color-mix(in oklab, var(--h) 45%, var(--surface)); }
+.hero .e { fill: var(--on-accent); } .hero .m { fill: none; stroke: var(--on-accent); stroke-width: 3; stroke-linecap: round; } .hero .s { fill: color-mix(in oklab, var(--text) 20%, transparent); }
+[data-theme*="dark"] .hero .e, [data-theme*="dark"] .hero .dot { fill: var(--surface); } [data-theme*="dark"] .hero .m { stroke: var(--surface); }
+.hero.is-shut :is(.b, .d, .l) { fill: color-mix(in oklab, var(--text) 32%, var(--surface)); } .hero.is-shut :is(.e, .m) { opacity: 0; }
+.gs-play { position: fixed; inset: 0; z-index: 20; display: grid; justify-items: center; align-content: start; gap: 16px; padding: max(12vh, 48px) 24px 24px; text-align: center; }
+.gs-play[hidden] { display: none; }
+.gs-play p { font-size: var(--fs-16); } .gs-play h2 { font-size: clamp(30px, 5vw, 52px); font-weight: 800; } .gs-play h2:focus { outline: 0; }
+@keyframes hop { 50% { transform: translateY(-30px); } }
+.hop { animation: hop .7s var(--ease-out) infinite; }
+@media (prefers-reduced-motion: reduce) { .hop { animation: none; } }
+/* This screen */
+.padpage { display: grid; align-content: start; gap: 14px; padding-bottom: 32px; }
+.in { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+.padpage header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-top: clamp(16px, 4vh, 36px); }
+.tools { display: flex; gap: 8px; align-items: center; }
+.panel { background: var(--surface); border-radius: 18px; padding: 24px; }
+.map { position: relative; display: grid; grid-template-columns: 200px minmax(0, 1fr) 200px; gap: 0 56px; align-items: center; }
+.side { display: grid; gap: 8px; z-index: 1; }
+.lab { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 50px; padding: 6px 12px 6px 8px; border: 1px solid var(--line-press); border-radius: 12px; background: var(--surface); color: var(--text); font: 600 15px/1.25 var(--font-ui); text-align: left; cursor: pointer; } .lab:hover { background: var(--wash-1); } .lab.is-on { border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); background: color-mix(in oklab, var(--primary) 12%, var(--surface)); } .lab span:last-child { min-width: 0; overflow-wrap: anywhere; } .lab.is-free span:last-child { font-weight: 400; color: var(--text-muted); }
+.sign { flex: none; display: grid; place-content: center; min-width: 32px; height: 32px; padding: 0 6px; border-radius: 16px; background: var(--surface-2); font-size: 13px; font-weight: 700; } .is-on .sign { background: var(--primary); color: var(--on-primary); }
+.right .lab { flex-direction: row-reverse; text-align: right; padding: 6px 8px 6px 12px; } .right .lab span:last-child { flex: 1; }
+.pad { width: 100%; display: block; overflow: visible; touch-action: manipulation; } .pad .body { fill: var(--surface-2); stroke: var(--line-field); stroke-width: 2; } .pad .bt { fill: var(--surface); stroke: var(--text); stroke-width: 2; cursor: pointer; } .pad .bt:hover { fill: var(--wash-2); } .pad g.is-on .bt { fill: var(--primary); stroke: var(--primary); } .pad text { font: 700 17px var(--font-ui); text-anchor: middle; fill: var(--text); pointer-events: none; } .pad g.is-on text { fill: var(--on-primary); } .pad .cap { fill: var(--surface-2); pointer-events: none; }
+.wires { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; } .wires path { fill: none; stroke: var(--line-field); stroke-width: 1.5; } .wires path.is-on { stroke: var(--primary); stroke-width: 3; }
+.hintline { font-size: 16px; text-align: center; margin: 0 0 12px !important; }
+#menu { min-width: 240px; } #menu .ui-menu__end { margin-left: auto; }
+@media (max-width: 860px) { .in { width: calc(100% - 24px); } .panel { padding: 14px; } .map { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 8px; align-items: start; } .pad { grid-column: 1 / -1; order: -1; max-width: 420px; margin: 0 auto; } .wires { display: none; } .right .lab { flex-direction: row; text-align: left; padding: 6px 12px 6px 8px; } .lab { font-size: 14px; gap: 8px; padding-right: 6px; } .tools { width: 100%; } .tools .ui-select { flex: 1; } .padpage h1 { font-size: 27px; } }
+</style>
+</head>
+<body>
+<main class="gs padpage" id="screen">
+  <header class="in"><h1>Controller buttons</h1><div class="tools"><span class="ui-select"><select id="set" aria-label="Layout"><option>Standard</option><option>Left-handed</option><option>Shoulder buttons only</option><option value="own" hidden>My own</option></select></span></div></header>
+  <div class="in panel"><p class="hintline" id="hint" aria-live="polite"></p><div class="map" id="map"><div class="side left" id="left"></div><div id="padbox"></div><div class="side right" id="right"></div><svg class="wires" id="wires" aria-hidden="true"></svg></div></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="menu" popover aria-label="Choose what it does"></div>
+<script>
+/* ---- the invented game, the same in every option ---- */
+const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
+const eyes = (x, y, g = 18, r = 5) => `<circle class="e" cx="${x}" cy="${y}" r="${r}"/><circle class="e" cx="${x + g}" cy="${y}" r="${r}"/>`;
+const smile = (x, y) => `<path class="m" d="M${x} ${y}q6 6 12 0"/>`;
+const HEROES = [
+  { id: 'pip', name: 'Pip', role: 'attack', c: '--c2', does: 'Jumps a second time in the air', stats: [3, 3, 5], art: `<path class="b" d="M-30-8v-34a30 30 0 0 1 60 0v34a8 8 0 0 1-8 8h-44a8 8 0 0 1-8-8z"/><path class="d" d="M-2-70c0-16 12-24 28-22 0 14-12 24-28 22z"/>${eyes(2, -44)}${smile(5, -29)}` },
+  { id: 'bram', name: 'Bram', role: 'front', c: '--c3', does: 'Breaks walls with his head', stats: [2, 5, 2], art: `<path class="l" d="M-34-66c-18-2-24-16-18-30 6 10 14 14 30 14zM34-66c18-2 24-16 18-30-6 10-14 14-30 14z"/><path class="b" d="M-46-12v-38q0-28 28-28h36q28 0 28 28v38q0 12-12 12h-68q-12 0-12-12z"/><path class="d" d="M-22-56h16v5h-16zM8-56h16v5h-16z"/>${eyes(-13, -42, 28)}<path class="m" d="M-8-22h18"/>` },
+  { id: 'wren', name: 'Wren', role: 'attack', c: '--c1', does: 'Glides over wide gaps', stats: [4, 2, 4], art: `<path class="d" d="M-10-82l-12-20 16 8 4-14 10 26z"/><path class="b" d="M-28-26c0-38 14-60 30-60s28 24 28 60c0 18-10 26-28 26s-30-8-30-26z"/><path class="l" d="M-28-40c-20 0-22 20-14 32 8-2 14-8 16-14z"/><path class="l" d="M24-58l24 9-24 9z"/>${eyes(0, -58, 18)}` },
+  { id: 'moss', name: 'Moss', role: 'support', c: '--c6', does: 'Heals everybody nearby', stats: [2, 1, 3], art: `<path class="l" d="M-24-44h48v34q0 10-10 10h-28q-10 0-10-10z"/><path class="b" d="M-52-46c0-32 24-52 52-52s52 20 52 52q0 6-8 6h-88q-8 0-8-6z"/><circle class="e dot" cx="-24" cy="-66" r="8"/><circle class="e dot" cx="8" cy="-80" r="6"/><circle class="e dot" cx="28" cy="-58" r="7"/><circle class="d" cx="-8" cy="-26" r="4.5"/><circle class="d" cx="10" cy="-26" r="4.5"/>` },
+  { id: 'tilda', name: 'Tilda', role: 'attack', c: '--c4', does: 'Hits targets from far away', stats: [3, 4, 2], art: `<circle class="d" cx="0" cy="-90" r="14"/><path class="b" d="M-34-8v-36a34 34 0 0 1 68 0v36q0 8-8 8h-52q-8 0-8-8z"/><path class="d" d="M-34-54h68v12h-68z"/><circle class="e" cx="-9" cy="-48" r="12"/><circle class="e" cx="17" cy="-48" r="12"/><circle class="d" cx="-6" cy="-48" r="5"/><circle class="d" cx="20" cy="-48" r="5"/>${smile(-2, -24)}` },
+  { id: 'otto', name: 'Otto', role: 'front', c: '--c1', does: 'Holds a shield for the team', stats: [1, 4, 1], art: `<path class="b" d="M-34-8v-40a34 34 0 0 1 68 0v40q0 8-8 8h-52q-8 0-8-8z"/><path class="d" d="M-40-52a40 38 0 0 1 80 0z"/>${eyes(4, -40)}<path class="l" d="M-52-48h40v22q0 18-20 26-20-8-20-26z"/><path class="d" d="M-34-40h4v28h-4z"/>` },
+  { id: 'finn', name: 'Finn', role: 'support', c: '--c3', does: 'Puts friends in a safe bubble', stats: [4, 1, 3], art: `<path class="d" d="M-6-78c0-14 12-24 26-26-2 12 0 20 2 30z"/><path class="b" d="M-34-34c0-28 18-48 38-48s28 20 28 46-10 36-32 36-34-12-34-34z"/><path class="l" d="M-32-36l-22-14v34zM-4-4c0-18 8-26 26-28 6 14-2 28-22 32z"/>${eyes(2, -52)}` },
+  { id: 'juno', name: 'Juno', role: 'attack', c: '--c5', does: 'Dashes past everything', stats: [5, 2, 3], shut: 'Collect 24 stars. You have 17.', art: `<path class="b" d="M-22-60c-10-30-6-54 4-54s14 24 12 50zM8-62c0-28 8-50 18-48s8 28-4 54z"/><path class="b" d="M-28-8v-30a28 32 0 0 1 56 0v30q0 8-8 8h-40q-8 0-8-8z"/>${eyes(0, -42)}${smile(3, -27)}` },
+  { id: 'rook', name: 'Rook', role: 'front', c: '--c6', does: 'Turns into a tower to stand on', stats: [1, 5, 1], shut: 'Finish the Harbour.', art: `<path class="b" d="M-36-92h16v12h12v-12h16v12h12v-12h16v30h-6v54q0 8-8 8h-44q-8 0-8-8v-54h-6z"/>${eyes(-9, -46, 18)}` },
+];
+const heroOf = (id) => HEROES.find((h) => h.id === id);
+const hero = (h, cls = '') => `<svg class="hero ${cls}" style="--h:var(${h.c})" viewBox="-62 -118 124 126" aria-hidden="true"><ellipse class="s" cy="0" rx="40" ry="6"/><g>${h.art}</g></svg>`;
+const wave = (y, a, l, s) => (x) => y + a * Math.sin(x / l + s) + a * .4 * Math.sin(x / l * 2.3 + s * 2);
+const cloud = (x, y, k) => `<path class="cloud" transform="translate(${x} ${y}) scale(${k})" d="M-70 20a24 24 0 0 1 8-46 36 36 0 0 1 66-12 30 30 0 0 1 46 24 18 18 0 0 1 4 34z"/>`;
+function scene({ seed = 1, sun = 1010, extra = '' } = {}) {
+  const hill = (c, f) => { let d = 'M0 700'; for (let i = 0; i <= 1200; i += 20) d += `L${i} ${f(i).toFixed(1)}`; return `<path class="${c}" d="${d}V700z"/>`; };
+  return `<svg class="gs-pic" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle class="sun" cx="${sun}" cy="170" r="54"/>${cloud(sun - 400, 130, 1)}${cloud(sun + 110, 290, .7)}${hill('h1', wave(470, 34, 210, seed))}${hill('h2', wave(545, 26, 170, seed * 1.7))}${hill('h3', wave(628, 5, 240, seed))}${extra}</svg>`;
+}
+/* arrow keys move to the nearest one in that direction */
+function arrows(box, sel) {
+  box.addEventListener('keydown', (e) => {
+    const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key], from = e.target.closest(sel);
+    if (!d || !from || e.altKey || e.ctrlKey || e.metaKey) return;
+    e.preventDefault();
+    const mid = (el) => { const r = el.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }, [x, y] = mid(from);
+    const near = $$(sel, box).filter((el) => el !== from && el.offsetParent).map((el) => { const [a, b] = mid(el), on = (a - x) * d[0] + (b - y) * d[1], off = Math.abs((a - x) * d[1]) + Math.abs((b - y) * d[0]); return { el, on, k: on + off * 3 }; }).filter((n) => n.on > 6).sort((a, b) => a.k - b.k)[0];
+    near?.el.focus();
+  });
+}
+/* starting to play: the same small stand-in everywhere */
+function play(title, line, who = heroOf('pip'), back = 'Leave the game') {
+  const from = document.activeElement, el = $('#play');
+  el.innerHTML = `${scene({ seed: 3 })}<p>${ui.escape(line)}</p><h2 tabindex="-1">${ui.escape(title)}</h2><button class="ui-btn ui-btn--xl" id="leave">${back}</button><div class="hop" style="position:absolute;left:50%;bottom:7vh;width:150px;margin-left:-75px">${hero(who)}</div>`;
+  el.hidden = false; $('main').inert = true; $('h2', el).focus(); ui.settle(el);
+  $('#leave').onclick = () => { el.hidden = true; $('main').inert = false; document.dispatchEvent(new Event('left')); if (from?.isConnected) from.focus(); };
+}
+/* ---- this screen ---- */
+/* where each button is on the picture (viewBox 520 by 330), and its number in the browser's standard gamepad */
+const B = { LT: [112, 32, 6], LB: [120, 66, 4], LS: [126, 136, 10], UP: [190, 188, 12], LE: [160, 216, 14], RI: [220, 216, 15], DO: [190, 244, 13], RT: [408, 32, 7], RB: [400, 66, 5], Y: [394, 100, 3], B: [432, 136, 1], X: [356, 136, 2], A: [394, 172, 0], RS: [330, 216, 11] };
+const SAID = { LT: 'Left trigger', LB: 'Left shoulder', LS: 'Press left stick', UP: 'Cross up', LE: 'Cross left', RI: 'Cross right', DO: 'Cross down', RT: 'Right trigger', RB: 'Right shoulder', RS: 'Press right stick' }, said = (b) => SAID[b] || `${b} button`;
+const SIGN = { UP: '↑', LE: '←', RI: '→', DO: '↓' };
+const LEFT = ['LT', 'LB', 'LS', 'UP', 'LE', 'RI', 'DO'], RIGHT = ['RT', 'RB', 'Y', 'B', 'X', 'A', 'RS'];
+const ACTS = ['Jump', 'Dash', 'Open or pick up', 'Throw a stone', 'Duck', 'Change hero', 'Map', 'Wave', 'Look around', 'Hold the wall'];
+const SETS = {
+  Standard: { A: 'Jump', B: 'Duck', X: 'Open or pick up', Y: 'Change hero', RT: 'Throw a stone', LT: 'Hold the wall', RB: 'Dash', LB: '', UP: 'Map', DO: 'Wave', LE: '', RI: '', LS: '', RS: 'Look around' },
+  'Left-handed': { DO: 'Jump', RI: 'Duck', LE: 'Open or pick up', UP: 'Change hero', LT: 'Throw a stone', RT: 'Hold the wall', LB: 'Dash', RB: '', Y: 'Map', A: 'Wave', X: '', B: '', RS: '', LS: 'Look around' },
+  'Shoulder buttons only': { RB: 'Jump', LB: 'Duck', RT: 'Throw a stone', LT: 'Dash', RS: 'Open or pick up', LS: 'Hold the wall', A: '', B: '', X: '', Y: 'Change hero', UP: 'Map', DO: 'Wave', LE: '', RI: 'Look around' },
+};
+let map = { ...SETS.Standard }, on = null;
+$('#screen').insertAdjacentHTML('afterbegin', scene({ seed: 4 }));
+const shape = (b) => { const [x, y] = B[b]; if (b === 'LT' || b === 'RT') return `<path class="bt" d="M${x - 40} ${y + 14}q2-32 40-34 38 2 40 34z"/><text x="${x}" y="${y + 6}">${b}</text>`; if (b === 'LB' || b === 'RB') return `<rect class="bt" x="${x - 52}" y="${y - 13}" width="104" height="24" rx="12"/><text x="${x}" y="${y + 5}">${b}</text>`; if (b === 'LS' || b === 'RS') return `<circle class="bt" cx="${x}" cy="${y}" r="33"/><circle class="cap" cx="${x}" cy="${y}" r="21"/>`; if (SIGN[b]) return `<rect class="bt" x="${x - 15}" y="${y - 15}" width="30" height="30" rx="6"/><text x="${x}" y="${y + 6}">${SIGN[b]}</text>`; return `<circle class="bt" cx="${x}" cy="${y}" r="20"/><text x="${x}" y="${y + 6}">${b}</text>`; };
+$('#padbox').outerHTML = `<svg class="pad" id="pad" viewBox="30 0 460 330" role="img" aria-label="Controller. Every button is also in the lists beside it.">${['LT', 'RT'].map((b) => `<g data-b="${b}">${shape(b)}</g>`).join('')}<path class="body" d="M118 78h284c50 0 66 44 80 120 12 66 6 118-28 118-30 0-46-32-70-62H136c-24 30-40 62-70 62-34 0-40-52-28-118 14-76 30-120 80-120z"/>${Object.keys(B).filter((b) => !'LTRT'.includes(b) || b.length === 1).map((b) => `<g data-b="${b}">${shape(b)}</g>`).join('')}</svg>`;
+function draw() {
+  const lab = (b) => `<button class="lab ${on === b ? 'is-on' : ''} ${map[b] ? '' : 'is-free'}" id="lab-${b}" data-b="${b}" aria-haspopup="menu" aria-label="${said(b)}: ${map[b] || 'nothing'}"><span class="sign">${SIGN[b] || b}</span><span>${map[b] || 'Nothing'}</span></button>`;
+  $('#left').innerHTML = LEFT.map(lab).join(''); $('#right').innerHTML = RIGHT.map(lab).join(''); mark();
+  const s = Object.keys(SETS).find((k) => Object.keys(B).every((b) => SETS[k][b] === map[b])); $('#set').value = s || 'own';
+}
+function mark() {
+  $$('.lab').forEach((l) => l.classList.toggle('is-on', l.dataset.b === on)); $$('#pad g').forEach((g) => g.classList.toggle('is-on', g.dataset.b === on)); wires();
+  $('#hint').textContent = on ? `${said(on)}: ${map[on] || 'nothing'}` : 'Press a button on your controller, or on the picture.';
+}
+function wires() {
+  const box = $('#map').getBoundingClientRect(), pad = $('#pad'), m = pad.getScreenCTM(); if (!m) return;
+  $('#wires').innerHTML = Object.keys(B).map((b) => { const l = $(`#lab-${b}`).getBoundingClientRect(), left = LEFT.includes(b), p = new DOMPoint(B[b][0], B[b][1]).matrixTransform(m), x1 = (left ? l.right : l.left) - box.x, y1 = l.y + l.height / 2 - box.y, out = b.length === 2 && 'LTRT'.includes(b) ? 40 : 'LBRB'.includes(b) && b.length === 2 ? 52 : SIGN[b] ? 15 : b[1] === 'S' ? 33 : 20, x2 = p.x - box.x + (left ? -1 : 1) * out * m.a, y2 = p.y - box.y, k = x1 + (left ? 26 : -26); return { b, d: `M${x1} ${y1}H${k}L${x2} ${y2}` }; }).sort((a) => (a.b === on ? 1 : -1)).map((w) => `<path class="${w.b === on ? 'is-on' : ''}" d="${w.d}"/>`).join('');
+}
+const menu = $('#menu');
+function ask(b, by) {
+  on = b; mark();
+  menu.innerHTML = `<div class="ui-menu__label">${said(b)}</div>` + [...ACTS, ''].map((a) => { const where = Object.keys(B).find((k) => a && map[k] === a && k !== b); return `<button class="ui-menu__item" role="menuitemradio" aria-checked="${map[b] === a}" data-a="${a}">${ui.icon('check')}<span>${a || 'Nothing'}</span>${where ? `<span class="ui-menu__end">${SIGN[where] || where}</span>` : ''}</button>`; }).join('');
+  ui.show(menu, by || $(`#lab-${b}`), { side: 'bottom' }); requestAnimationFrame(() => ($('[aria-checked="true"]', menu) || $('.ui-menu__item', menu)).focus());
+}
+menu.addEventListener('click', (e) => {
+  const i = e.target.closest('[data-a]'); if (!i) return; const a = i.dataset.a, was = { ...map }, b = on, old = map[b]; ui.hide(menu); if (a === old) return;
+  const from = Object.keys(B).find((k) => a && map[k] === a); map[b] = a; if (from) map[from] = old; draw(); $(`#lab-${b}`).focus();
+  const lost = !a || (!from && old) ? old : ''; const text = from ? `${a} is on ${SIGN[b] || b}. ${old ? `${old} went to ${SIGN[from] || from}.` : `${SIGN[from] || from} is free.`}` : a ? `${a} is on ${SIGN[b] || b}.` : `${SIGN[b] || b} does nothing now.`;
+  ui.toast(lost ? `${text} ${lost} has no button.` : text, { kind: lost ? 'warn' : undefined, action: 'Undo', onAction() { map = was; draw(); } });
+});
+menu.addEventListener('toggle', (e) => { if (e.newState === 'closed') { on = null; mark(); } });
+$('#map').addEventListener('click', (e) => { const l = e.target.closest('.lab'), g = e.target.closest('#pad g'); if (l || g) ask((l || g).dataset.b, l || $('.bt', g)); });
+$('#map').addEventListener('pointerover', (e) => { const x = e.target.closest('[data-b]'); if (menu.matches(':popover-open') || e.pointerType !== 'mouse') return; const b = x?.dataset.b || null; if (b !== on) { on = b; mark(); } });
+$('#map').addEventListener('pointerleave', () => { if (!menu.matches(':popover-open')) { on = null; mark(); } });
+$('#map').addEventListener('focusin', (e) => { const l = e.target.closest('.lab'); if (l && l.matches(':focus-visible')) { on = l.dataset.b; mark(); } });
+$('#set').onchange = (e) => { const was = { ...map }; map = { ...SETS[e.target.value] }; draw(); ui.toast(`Layout: ${e.target.value}.`, { action: 'Undo', onAction() { map = was; draw(); } }); };
+/* a real controller: its button opens the same menu; while the menu is open it chooses in it */
+let down = {}; (function poll() {
+  const p = navigator.getGamepads?.().find(Boolean);
+  if (p) for (const [b, [, , n]] of Object.entries(B)) { const now = p.buttons[n]?.pressed; if (now && !down[b]) { if (!menu.matches(':popover-open')) ask(b); else { const items = $$('.ui-menu__item', menu), i = items.indexOf(document.activeElement); if (b === 'DO') items[(i + 1) % items.length].focus(); if (b === 'UP') items[(i - 1 + items.length) % items.length].focus(); if (b === 'A') document.activeElement.click(); if (b === 'B') ui.hide(menu); } } down[b] = now; }
+  setTimeout(poll, 50);
+})();
+arrows($('#map'), '.lab'); draw(); new ResizeObserver(wires).observe($('#map'));
+if (ui.state === 'changed') { map.A = 'Dash'; map.RB = 'Jump'; draw(); }
+if (ui.state === 'choosing') setTimeout(() => ask('A'), 60);
+</script>
+</body>
+</html>

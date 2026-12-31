@@ -86,3 +86,4 @@ The phone is the remote: the slide small on top, then the next title, the notes,
 
 - [Slide viewer with arrows](https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors/slide-viewer.md): One slide at a time with arrows, a counter, all slides and full screen.
 - [Scrolling slides](https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors/scrolling-deck.md): All slides below each other with the speaker’s words; on a phone they turn into text.
+- Alternative to [Slide deck from saved charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-stories/slide-deck.md) in Data stories and written reports: Each saved chart becomes a slide with a headline and one sentence.

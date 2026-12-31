@@ -73,6 +73,7 @@ The same mail in one column. Figure 34 px, bars stay seven across, the button is
 - phone: The same mail, or one notification with the figure and the first change.
 - watch: One line: Sales $18,460, down 16% after Christmas.
 - chat: A post in a channel each Monday with the same three changes.
+- Equivalent to [Written report with live figures](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-stories/report-with-live-figures.md) in Data stories and written reports: Plain sentences with figures inside that follow the month you choose.
 - Equivalent to [Full-screen cards to tap through](https://mj1618.github.io/handfeel-ux-atlas/index/types/year-in-review/story-cards.md) in Year in review: One figure fills the screen; tap for the next card, and share any of them.
 - Equivalent to [One long page](https://mj1618.github.io/handfeel-ux-atlas/index/types/year-in-review/one-long-page.md) in Year in review: The year as an article: headings that say the answer, each with its chart, down to every run.
 
@@ -82,4 +83,3 @@ The same mail in one column. Figure 34 px, bars stay seven across, the button is
 - [What changed since your last visit](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-summaries/what-changed-summary.md) in AI summaries: Shows only what is new or different since you last looked, with the old value crossed out.
 - [Notification matrix](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences/grid-of-kinds.md) in Notification preferences: A table: kinds of notifications down, channels across, a box where they meet.
 - [Written daily summary](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards/the-day-in-sentences.md) in Dashboards: A few sentences say how the day went. Press a phrase to see the numbers.
-- Alternative to [Chart picture in a message](https://mj1618.github.io/handfeel-ux-atlas/index/types/sharing-charts/chart-picture-in-a-message.md) in Sharing and discussing charts: A still picture of the chart in an email or chat, with the day it was taken.

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Virtual shelf browse</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: var(--sp-3) var(--sp-8); border-bottom: 1px solid var(--line); min-height: 52px; }
+.top > * { min-width: 0; }
+.cover { --k: var(--c1); position: relative; display: flex; flex-direction: column; justify-content: space-between; flex: none; width: var(--w, 56px); aspect-ratio: 2 / 3; overflow: hidden; border-radius: 2px var(--r-sm) var(--r-sm) 2px; background: color-mix(in oklab, var(--k) 20%, var(--surface)); color: var(--text); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--k) 40%, var(--surface)); }
+.cover svg { position: absolute; inset: auto 0 0; width: 100%; color: var(--k); }
+.cover b { position: relative; padding: 10px 10px 0 12px; font-size: 13px; line-height: 16px; font-weight: 600; overflow-wrap: anywhere; }
+.k1 { --k: var(--c1); } .k2 { --k: var(--c2); } .k3 { --k: var(--c3); } .k4 { --k: var(--c4); } .k5 { --k: var(--c5); } .k6 { --k: var(--c6); }
+.yes { color: var(--good); font-weight: var(--fw-medium); }
+@media (max-width: 860px) { .top { padding-inline: var(--sp-4); } }
+.shelfwrap { position: relative; border-bottom: 10px solid color-mix(in oklab, var(--c4) 30%, var(--surface-2)); }
+.shelf { display: flex; align-items: flex-end; gap: var(--sp-4); overflow-x: auto; padding: var(--sp-6) 2px 0; margin: 0; scroll-snap-type: x proximity; scrollbar-width: none; } .shelf::-webkit-scrollbar { display: none; }
+.vol { flex: none; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; scroll-snap-align: center; text-align: left; transition: transform var(--dur-2) var(--ease-out); outline-offset: 3px; }
+.vol[aria-selected="true"] { transform: translateY(-14px); } .vol[aria-selected="true"] .cover { box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--accent); }
+.sign { flex: none; align-self: stretch; display: flex; align-items: flex-start; writing-mode: vertical-rl; padding: 2px 0; color: var(--text-muted); font-weight: 600; font-size: 13px; }
+.labels { min-height: 20px; }
+.pick { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-4); align-items: center; min-height: 120px; }
+.pick h2 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); } .pick p { margin: 4px 0 0; }
+.jump { display: flex; gap: var(--sp-2); flex-wrap: wrap; }
+@media (max-width: 640px) { .pick { grid-template-columns: minmax(0, 1fr); } .pick .ui-btn { width: 100%; } .arrows { display: none !important; } .jump { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * var(--sp-4)); padding-inline: var(--sp-4); scrollbar-width: none; } .jump > * { flex: none; } }
+</style>
+</head>
+<body>
+<header class="top"><b>Merriford Libraries</b><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="here"><span>Only what is in at Central</span></label></header>
+<main class="ui-page ui-page--wide">
+  <div class="ui-spread"><h1 class="ui-title">Gardening shelf</h1><span class="ui-row arrows"><button class="ui-btn ui-btn--sm" id="back" hidden><i data-ui-icon="undo sm"></i>Back to where I started</button><button class="ui-btn ui-btn--icon" id="prev" aria-label="Further left on the shelf"><i data-ui-icon="chevron-left"></i></button><button class="ui-btn ui-btn--icon" id="next" aria-label="Further right on the shelf"><i data-ui-icon="chevron-right"></i></button></span></div>
+  <div class="jump" role="group" aria-label="Go to a part of the shelf" id="jump"></div>
+  <div class="shelfwrap"><div class="shelf" id="shelf" role="listbox" aria-orientation="horizontal" aria-label="Books in shelf order" tabindex="-1"></div></div>
+  <section class="pick" id="pick" aria-live="polite"></section>
+</main>
+<script>
+/* The library: three branches, one shelf of gardening books. in = copies on the shelf now, of = copies owned, q = people waiting. */
+const BR = { c: 'Central', n: 'Northgate', h: 'Harbourside' };
+const bk = (id, t, a, y, call, sub, k, f, stock, q = 0, age = 'Adults') => ({ id, t, a, y, call, sub, k, f, stock, q, age });
+const BOOKS = [
+  bk('comp', 'Composting for Beginners', 'Bea Tamsin', 2022, '631.8 TAM', 'Soil', 5, ['Book', 'E-book'], { c: [1, 2], h: [1, 1] }),
+  bk('soil', 'Soil First', 'Amara Osei-Bonsu', 2023, '631.4 OSE', 'Soil', 2, ['Book', 'Audiobook'], { c: [0, 1], n: [1, 1] }),
+  bk('seed', 'Saving Your Own Seed', 'Ida Kowalczyk', 2017, '631.5 KOW', 'Soil', 4, ['Book'], { c: [1, 1] }),
+  bk('fruit', 'Fruit Trees for Small Gardens', 'Wendell Okoro', 2025, '634 OKO', 'Fruit', 6, ['Book', 'E-book'], { c: [0, 1], n: [0, 1] }, 7),
+  bk('prune', 'Pruning Without Fear', 'Greta Solheim', 2018, '634.04 SOL', 'Fruit', 1, ['Book', 'Large print'], { n: [1, 1], h: [0, 1] }),
+  bk('berry', 'The Berry Patch', 'Callum Reyes', 2020, '634.7 REY', 'Fruit', 3, ['Book'], { h: [1, 1] }),
+  bk('week', 'The Weekend Gardener', 'Priya Venkataraman', 2021, '635 VEN', 'Vegetables', 4, ['Book', 'Audiobook'], { c: [2, 2], h: [1, 2] }),
+  bk('first', 'First Garden: Growing Things with Children', 'Hana Mori', 2023, 'J 635 MOR', 'Vegetables', 6, ['Book'], { c: [1, 2], n: [1, 1] }, 0, 'Ages 6 to 9'),
+  bk('kitchen', 'The Small Kitchen Garden', 'Nora Haddow', 2024, '635.04 HAD', 'Vegetables', 1, ['Book', 'Large print', 'E-book'], { c: [2, 3], h: [1, 1] }),
+  bk('pots', 'Growing Vegetables in Pots', 'Tomas Lindqvist', 2022, '635.04 LIN', 'Vegetables', 3, ['Book', 'Large print', 'Audiobook'], { c: [0, 2], n: [0, 1] }, 5),
+  bk('salad', 'A Year of Salads from the Garden', 'Lucien Marchetti', 2020, '635.5 MAR', 'Vegetables', 5, ['Book'], { c: [1, 1] }),
+  bk('herb', 'Herbs for Windowsills and Balconies', 'June Abernathy', 2019, '635.7 ABE', 'Herbs', 2, ['Book', 'E-book'], { c: [0, 1], h: [1, 1] }),
+  bk('rose', 'Roses, Properly', 'Edmund Fairleigh', 2016, '635.93 FAI', 'Flowers', 6, ['Book', 'Large print'], { c: [1, 1] }),
+  bk('bulb', 'Bulbs for Every Month', 'Saskia de Wit', 2021, '635.94 DEW', 'Flowers', 4, ['Book'], { n: [1, 1] }),
+  bk('house', 'Houseplants That Forgive You', 'Marcus Delacroix', 2023, '635.96 DEL', 'Houseplants', 1, ['Book', 'E-book', 'Audiobook'], { c: [0, 2], n: [0, 1] }, 1),
+  bk('shade', 'Green in the Shade', 'Oona Bright', 2018, '635.95 BRI', 'Flowers', 3, ['Book'], { c: [1, 1] })
+];
+const book = id => BOOKS.find(b => b.id === id);
+const ART = ['<path d="M0 60V38C18 26 30 44 46 32S82 22 100 34v26Z" fill="currentColor"/>', '<circle cx="50" cy="52" r="30" fill="currentColor"/>', '<path d="M14 60V34h20v26Zm26 0V20h20v40Zm26 0V40h20v20Z" fill="currentColor"/>', '<path d="M50 60C20 52 20 18 50 4c30 14 30 48 0 56Z" fill="currentColor"/>'];
+const cover = (b, w = 56) => `<span class="cover k${b.k}" style="--w:${w}px" aria-hidden="true">${w > 90 ? `<b>${b.t}</b>` : ''}<svg viewBox="0 0 100 60">${ART[(b.y + b.k) % 4]}</svg></span>`;
+const copies = b => Object.values(b.stock).reduce((n, s) => n + s[1], 0);
+const inAt = (b, br) => (b.stock[br] || [0])[0];
+const elsewhere = b => Object.keys(b.stock).find(br => inAt(b, br));
+/* Loans last 3 weeks. Your place divided by the copies is how many loans must end first. */
+const waitText = b => { const r = Math.ceil((b.q + 1) / copies(b)); return r < 2 ? 'up to 3 weeks' : `${r * 3 - 3} to ${r * 3} weeks`; };
+const nth = n => n + (['th', 'st', 'nd', 'rd'][n % 10 > 3 || ~~(n % 100 / 10) === 1 ? 0 : n % 10]);
+const day = d => `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`;
+const inDays = n => day(ui.date.addDays(ui.date.today(), n));
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const START = 'pots', key = b => b.call.replace('J ', ''), ALL = [...BOOKS].sort((a, b) => key(a) < key(b) ? -1 : 1), mine = new Set();
+let at = START, here = false;
+const list = () => ALL.filter(b => !here || inAt(b, 'c') || b.id === at);
+const SUBS = [...new Set(ALL.map(b => b.sub))];
+$('#jump').innerHTML = SUBS.map(s => `<button class="ui-btn ui-btn--sm" data-sub="${s}" aria-pressed="false">${s}</button>`).join('');
+function shelf() {
+  let last = '';
+  $('#shelf').innerHTML = list().map(b => { const s = b.sub !== last ? `<span class="sign" aria-hidden="true">${last = b.sub}</span>` : ''; return `${s}<button class="vol" role="option" data-id="${b.id}" aria-label="${b.t}, ${b.a}, ${b.call}">${cover(b, 112 + b.y % 4 * 6)}</button>`; }).join('');
+  mark(false);
+}
+function mark(smooth = true) {
+  $$('.vol').forEach(v => { const s = v.dataset.id === at; v.setAttribute('aria-selected', s); v.tabIndex = s ? 0 : -1; });
+  const v = $(`[data-id="${at}"]`), box = $('#shelf');
+  if (v) box.scrollTo({ left: v.offsetLeft - box.offsetLeft - (box.clientWidth - v.offsetWidth) / 2, behavior: smooth && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'instant' });
+  const b = book(at), i = list().findIndex(x => x.id === at), res = mine.has(at), away = elsewhere(b);
+  $$('[data-sub]').forEach(s => s.setAttribute('aria-pressed', s.dataset.sub === b.sub)); $$('[data-sub]').forEach(s => s.classList.toggle('ui-btn--toggle', true));
+  $('#prev').disabled = i === 0; $('#next').disabled = i === list().length - 1; $('#back').hidden = at === START;
+  $('#pick').innerHTML = `<div><h2>${b.t}</h2><p class="ui-muted">${b.a}, ${b.y}. Shelf <span class="ui-num">${b.call}</span></p><p>${res ? `<b>Reserved.</b> ${away ? 'Ready at Central by ' + inDays(away === 'c' ? 1 : 2) : `You are ${nth(b.q + 1)} in line`}` : inAt(b, 'c') ? '<span class="yes">On the shelf at Central</span>' : away ? `At ${BR[away]}. Here in 2 days` : `All out. Wait: ${waitText(b)}`}</p></div><button class="ui-btn ${res ? 'ui-btn--done' : 'ui-btn--primary'} ui-btn--lg" id="res">${res ? ui.icon('check') + 'Reserved' : 'Reserve'}</button>`;
+}
+const go = (id, focus) => { at = id; mark(); if (focus) $(`[data-id="${id}"]`)?.focus({ preventScroll: true }); };
+const step = (n, focus) => { const l = list(), i = l.findIndex(b => b.id === at); go(l[Math.max(0, Math.min(l.length - 1, i + n))].id, focus); };
+$('#shelf').addEventListener('click', e => { const v = e.target.closest('.vol'); if (v) go(v.dataset.id, true); });
+$('#shelf').addEventListener('keydown', e => { const n = { ArrowRight: 1, ArrowLeft: -1, Home: -99, End: 99, PageDown: 5, PageUp: -5 }[e.key]; if (n) { e.preventDefault(); step(n, true); } if (e.key === 'Enter') { e.preventDefault(); $('#res').click(); } });
+$('#prev').onclick = () => step(-1); $('#next').onclick = () => step(1); $('#back').onclick = () => { go(START, true); };
+$('#jump').onclick = e => { const s = e.target.closest('[data-sub]'); if (s) go(list().find(b => b.sub === s.dataset.sub)?.id || at); };
+$('#here').onchange = e => { here = e.target.checked; if (here && !inAt(book(at), 'c')) at = (ALL.slice(ALL.findIndex(b => b.id === at)).find(b => inAt(b, 'c')) || ALL.find(b => inAt(b, 'c'))).id; shelf(); };
+$('#pick').onclick = e => { if (!e.target.closest('#res')) return; const id = at, had = mine.has(id); had ? mine.delete(id) : mine.add(id); mark(); $('#res').focus(); ui.toast(`${had ? 'Reservation cancelled' : 'Reserved'}: ${book(id).t}`, { action: 'Undo', onAction() { had ? mine.add(id) : mine.delete(id); mark(); } }); };
+document.addEventListener('ui:state', () => { here = $('#here').checked = ui.state === 'only-in'; at = ui.state === 'end-of-shelf' ? ALL.at(-1).id : here ? 'kitchen' : START; mine.clear(); if (ui.state === 'reserved') mine.add(at); shelf(); });
+</script>
+</body>
+</html>

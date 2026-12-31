@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workout list, recent first</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+.wrap { max-width: 680px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-16); display: grid; gap: var(--sp-6); }
+.wrap h1 { font-size: 28px; line-height: 1.2; font-weight: 600; letter-spacing: -.015em; }
+.wrap h2 { font-size: var(--fs-16); font-weight: 600; margin-bottom: var(--sp-2); }
+.w { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px; border-bottom: 1px solid var(--line); }
+.w .go { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; align-items: center; gap: 16px; min-height: 84px; padding: 12px 12px 12px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: var(--r-md); }
+.w .go:hover .i { background: var(--wash-3); } .w .i { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-2); } .w .i .ui-icon { width: 28px; height: 28px; }
+.w b { display: block; font-size: 18px; font-weight: 600; line-height: 1.3; } .w small { display: block; font-size: var(--fs-14); color: var(--text-muted); margin-top: 2px; } .w .play { font-weight: 500; display: flex; align-items: center; gap: 6px; }
+.w .aim { min-width: 44px; height: 44px; padding-inline: 12px; }
+.w--first { border: 0; background: var(--primary); color: var(--on-primary); border-radius: 16px; padding: 8px 12px 8px 20px; margin-bottom: var(--sp-2); }
+.w--first .go { min-height: 104px; } .w--first .i, .w--first .go:hover .i { background: var(--surface); color: var(--text); } .w--first b { font-size: 24px; } .w--first small { color: inherit; } .w--first .aim { background: transparent; color: inherit; border-color: currentColor; } .w--first .aim:hover { background: color-mix(in oklab, var(--on-primary) 16%, transparent); } .w--first .go:focus-visible, .w--first .aim:focus-visible { outline: 2px solid var(--on-primary); outline-offset: 2px; }
+.w--sm .go { min-height: 60px; grid-template-columns: 36px minmax(0, 1fr) auto; } .w--sm .i { width: 36px; height: 36px; } .w--sm .i .ui-icon { width: 20px; height: 20px; } .w--sm b { font-size: var(--fs-16); font-weight: 500; }
+.on { min-height: 70vh; display: grid; place-content: center; justify-items: center; gap: var(--sp-5); text-align: center; } .on h1 { font-size: 24px; } .on .t { font-size: clamp(88px, 18vw, 160px); font-weight: 600; line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; } .on p { color: var(--text-muted); font-size: var(--fs-16); }
+.val { display: grid; grid-template-columns: 56px 1fr 56px; align-items: center; text-align: center; margin-top: var(--sp-5); } .val output { font-size: 44px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.2; } .val .ui-btn { width: 56px; height: 56px; padding: 0; }
+.count { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--primary); color: var(--on-primary); } .count[open] { display: grid; place-items: center; align-content: center; gap: var(--sp-6); text-align: center; } .count::backdrop { background: var(--primary); }
+.count h2 { font-size: var(--fs-20); font-weight: 600; } .count b { font-size: clamp(180px, 40vmin, 340px); font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -.04em; } .count div { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; } .count button { min-width: 140px; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-12); } .w .go { gap: 12px; } .w:not(.w--first) .play span { display: none; } .w--first { padding: 8px 12px; } .w--first .go { grid-template-columns: 48px minmax(0, 1fr); } .w--first .i { width: 48px; height: 48px; } .w--first b { font-size: 22px; } .w--first .play { display: none; } }
+</style>
+</head>
+<body>
+<main class="wrap" id="app"></main>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="goal" aria-labelledby="gt"><button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="gt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><span class="ui-segment" role="group" aria-label="Kind of goal" id="kind"></span><div id="val"></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" type="button" id="gs"></button></div></dialog>
+<dialog class="count" id="count" aria-labelledby="ct"><h2 id="ct"></h2><b id="cn" role="timer" aria-live="assertive">3</b><div><button class="ui-btn ui-btn--xl" type="button" id="cc">Cancel</button><button class="ui-btn ui-btn--xl" type="button" id="cgo" autofocus>Start now</button></div></dialog>
+<script>
+const $ = id => document.getElementById(id), app = $('app');
+const SVG = { run: '<circle cx="12.6" cy="3.4" r="1.6"/><path d="M5 8.4 8 6.2l3.5 1-2 4.4 3 2.1.3 4.1M9.4 11.7 7.9 14.8H4M11.7 7.6l1.7 2.2h2.8"/>', walk: '<circle cx="10.8" cy="3.2" r="1.6"/><path d="M10.2 6.5 9.2 11.4l2.4 2.6.9 3.8M9.2 11.4l-.7 3.3L6.3 17.8M10.2 6.5 7.3 8.2v2.7M10.5 7.2l1.6 2.3 2.2.8"/>', bike: '<circle cx="4.8" cy="13" r="3.1"/><circle cx="15.2" cy="13" r="3.1"/><path d="m4.8 13 3-5.6h4.9l2.5 5.6M7.8 7.4l3 5.6h-6M10.8 13l1.9-5.6M6.4 7.4h2.4M12.7 7.4 12 5h2.2"/>', swim: '<circle cx="14.8" cy="7.2" r="1.6"/><path d="m3 11.6 7.2-3.8L7 5.4M2.5 15c1.25 0 1.25-1 2.5-1s1.25 1 2.5 1 1.25-1 2.5-1 1.25 1 2.5 1 1.25-1 2.5-1 1.25 1 2.5 1"/>', gym: '<path d="M6.3 10h7.4M5 5.8v8.4M15 5.8v8.4M2.6 8v4M17.4 8v4"/>', yoga: '<circle cx="10" cy="3.8" r="1.7"/><path d="M10 7v5M10 8.4 5.2 12M10 8.4l4.8 3.6M3.4 16.6c2.7 0 4.2-1.7 6.6-4.6 2.4 2.9 3.9 4.6 6.6 4.6M7 16.6h6"/>', hike: '<path d="m2.4 16 5-9.2 3 5.2 2-3L17.6 16z"/>', tread: '<circle cx="9.6" cy="3.3" r="1.5"/><path d="M9.2 6.2 8.4 10l2 1.9-.3 3.2M8.4 10l-1 2.6-2.6.6M9.2 6.4 6.6 7.8M9.6 6.8l1.8 1.6h1.9M2.6 17.4h12.2L16.6 6h-2"/>', row: '<circle cx="8.6" cy="5" r="1.6"/><path d="M8.2 8 7 12.4h5.4l3 2.2M8.4 8.6l4 1.6 4.4-2.6M2.5 16.6h15"/>', other: '<circle cx="10" cy="10" r="7"/><path d="M6.6 10h.01M10 10h.01M13.4 10h.01"/>' };
+const pic = k => `<svg class="ui-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SVG[k]}</svg>`;
+let cd, cb; const stopCount = () => { clearInterval(cd); if ($('count').open) $('count').close(); };
+function count(title, then, hold) { cb = then; let n = 3; $('ct').textContent = title; $('cn').textContent = n; if (!$('count').open) $('count').showModal(); clearInterval(cd); if (hold) return; cd = setInterval(() => { if (--n) $('cn').textContent = n; else { stopCount(); cb(); } }, 1000); }
+$('cc').onclick = stopCount; $('cgo').onclick = () => { stopCount(); cb(); }; $('count').addEventListener('cancel', () => clearInterval(cd));
+const ALL = { run: ['Outdoor run', 1], tread: ['Treadmill run', 1], bike: ['Outdoor ride', 1], gym: ['Strength training', 0], walk: ['Walk', 1], hike: ['Hike', 1], swim: ['Pool swim', 1], row: ['Rowing machine', 1], yoga: ['Yoga', 0], other: ['Other workout', 0] };
+let recent, aims, cur, t0, timer, ago, more;
+function seed() { clearInterval(timer); if ($('goal').open) ui.close('goal'); if ($('count').open) $('count').close(); clearInterval(cd); more = false;
+  recent = ui.state === 'first-time' ? [] : ['run', 'gym', 'bike', 'walk']; ago = { run: 'Saturday, 6.4 km in 35:20', gym: 'Thursday, 48 minutes', bike: '20 December, 31 km', walk: '19 December, 40 minutes' };
+  aims = { run: ['km', 5], gym: ['', 0], bike: ['', 0] }; if (ui.state === 'first-time') aims = {}; list();
+  if (ui.state === 'goal') queueMicrotask(() => askGoal('run')); if (ui.state === 'countdown') queueMicrotask(() => begin('run', 1)); if (ui.state === 'more') { more = true; list(); } }
+const aimOf = k => aims[k] && aims[k][0] ? aims[k] : null, say = a => a ? `${a[1]} ${a[0]}` : 'No goal';
+const row = (k, c = '') => { const a = aimOf(k); return `<li class="w ${c}"><button class="go" type="button" data-go="${k}" aria-label="Start ${ALL[k][0]}${a ? `, ${say(a)}` : ''}"><span class="i">${pic(k)}</span><span><b>${ALL[k][0]}</b>${c === 'w--sm' ? '' : `<small>${ago[k] ? `Last: ${ago[k]}` : 'Press to start'}</small>`}</span><span class="play"><span>Start</span>${ui.icon('play', 'sm')}</span></button><button class="ui-btn ${c === 'w--first' ? '' : 'ui-btn--ghost'} aim" type="button" data-aim="${k}" aria-label="Goal for ${ALL[k][0]}: ${say(a)}">${a ? say(a) : 'Goal'}</button></li>`; };
+function list() { const rest = Object.keys(ALL).filter(k => !recent.includes(k));
+  app.innerHTML = recent.length ? `<h1>Start a workout</h1><ul>${recent.map((k, i) => row(k, i ? '' : 'w--first')).join('')}</ul><section><button class="ui-btn ui-btn--lg" type="button" id="more" aria-expanded="${more}">${more ? 'Show fewer' : `${rest.length} more workouts`}${ui.icon(more ? 'chevron-up' : 'chevron-down', 'sm')}</button>${more ? `<ul style="margin-top:var(--sp-3)">${rest.map(k => row(k, 'w--sm')).join('')}</ul>` : ''}</section>`
+    : `<div><h1>What are you doing today?</h1><p class="ui-muted" style="margin-top:6px">Press one to start. Next time it is on top.</p></div><ul>${Object.keys(ALL).map(k => row(k, 'w--sm')).join('')}</ul>`;
+  if ($('more')) $('more').onclick = () => { more = !more; list(); $('more').focus(); }; }
+app.onclick = e => { const g = e.target.closest('[data-go]'), a = e.target.closest('[data-aim]'); if (g) begin(g.dataset.go); if (a) askGoal(a.dataset.aim); };
+function begin(k, hold) { const a = aimOf(k); count(`${ALL[k][0]}${a ? `, ${say(a)}` : ''}`, () => { recent = [k, ...recent.filter(x => x !== k)].slice(0, 4); t0 = performance.now(); run(k, a); }, hold); }
+function run(k, a) { app.innerHTML = `<div class="on"><h1 tabindex="-1" id="rh">${ALL[k][0]}</h1><div class="t" id="t" role="timer">0:00</div><p>${a ? `Goal ${say(a)}` : 'Recording'}</p><button class="ui-btn ui-btn--xl" type="button" id="end">End workout</button></div>`; $('rh').focus({ preventScroll: true }); ui.settle(app); ui.say(`${ALL[k][0]} started`);
+  const secs = () => (performance.now() - t0) / 1000 | 0; clearInterval(timer); timer = setInterval(() => { const s = secs(); if ($('t')) $('t').textContent = `${s / 60 | 0}:${String(s % 60).padStart(2, '0')}`; }, 250);
+  $('end').onclick = () => { const s = secs(), was = { ...ago }; clearInterval(timer); ago[k] = `just now, ${s} seconds`; list(); app.querySelector('.go').focus(); ui.settle(app); ui.toast(`${ALL[k][0]} saved`, { action: 'Go on with it', onAction() { ago = was; run(k, a); } }); }; }
+const RANGE = { km: [1, 1, 60, 5], min: [5, 5, 240, 30] };
+function askGoal(k) { cur = k; $('gt').textContent = `Goal for ${ALL[k][0].toLowerCase()}`; const a = aimOf(k); $('kind').innerHTML = [['', 'No goal'], ...(ALL[k][1] ? [['km', 'Distance']] : []), ['min', 'Time']].map(([v, l]) => `<button type="button" data-value="${v || 'none'}" aria-pressed="${(a ? a[0] : '') === v}">${l}</button>`).join(''); paint(); if (!$('goal').open) ui.open('goal'); }
+function paint() { const a = aimOf(cur), r = a && RANGE[a[0]]; $('val').innerHTML = a ? `<div class="val"><button class="ui-btn" type="button" data-d="-1" aria-label="Less">${ui.icon('minus')}</button><output id="gv" aria-live="polite">${say(a)}</output><button class="ui-btn" type="button" data-d="1" aria-label="More">${ui.icon('plus')}</button></div>` : '<p class="ui-muted" style="margin-top:var(--sp-5)">Runs until you end it.</p>'; label(); if (a) $('val').onclick = e => { const b = e.target.closest('[data-d]'); if (!b) return; a[1] = Math.min(r[2], Math.max(r[1], a[1] + b.dataset.d * r[0])); $('gv').textContent = say(a); label(); }; }
+const label = () => { $('gs').textContent = `Start ${aimOf(cur) ? `with ${say(aimOf(cur))}` : 'without a goal'}`; };
+$('kind').addEventListener('ui:change', e => { const v = e.detail.value; aims[cur] = v === 'none' ? ['', 0] : [v, RANGE[v][3]]; paint(); });
+$('gs').onclick = () => { ui.close('goal'); begin(cur); }; $('goal').addEventListener('close', () => { if (app.querySelector('.go')) list(); });
+document.addEventListener('ui:state', seed); seed();
+</script>
+</body>
+</html>

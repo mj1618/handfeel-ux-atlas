@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design tokens page with swatches to copy</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.page { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-16); }
+.top { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-3) var(--sp-5); } h1 { margin: 0 auto 0 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); }
+.find { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); margin: var(--sp-4) 0 0; padding: 8px 0; background: var(--surface); } .find .ui-control { flex: 1 1 260px; min-width: 0; } .as { display: flex; align-items: center; gap: 10px; } 
+h2 { margin: var(--sp-6) 0 var(--sp-3); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: var(--sp-4); margin: 0; padding: 0; list-style: none; }
+.tok { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: var(--r-lg); } .tok:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.sw { display: flex; align-items: center; justify-content: center; height: 84px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--s); font-size: var(--fs-24); font-weight: var(--fw-strong); } .tok:hover .sw { border-color: var(--text-muted); }
+.tok code { display: block; padding: 0; background: none; margin-top: 8px; font: var(--fw-medium) var(--fs-13)/20px var(--font-mono); overflow-wrap: anywhere; } .tok small { display: flex; justify-content: space-between; gap: 10px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .tok small span:last-child { flex: none; font-variant-numeric: tabular-nums; }
+.done { position: absolute; top: 8px; right: 8px; display: none; align-items: center; gap: 5px; padding: 3px 9px; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); font-size: var(--fs-13); line-height: 20px; } .is-copied .done { display: inline-flex; }
+.rows { margin: 0; padding: 0; list-style: none; } .rows .tok { display: grid; grid-template-columns: 200px minmax(0, 1fr) auto; align-items: center; gap: 4px 20px; min-height: 52px; padding: 8px 8px; border-top: 1px solid var(--line); border-radius: 0; } .rows .tok:hover { background: var(--wash-1); } .rows .tok code { margin: 0; } .rows .tok small { display: block; } .rows .val { font-variant-numeric: tabular-nums; white-space: nowrap; } .rows .is-copied .val { visibility: hidden; } .rows .done { top: 50%; translate: 0 -50%; }
+.bar { height: 20px; border-radius: 2px; background: var(--accent); } .corner { width: 48px; height: 36px; border: 2px solid var(--text); border-right: 0; border-bottom: 0; }
+.note { margin: var(--sp-4) 0 0; }
+@media (max-width: 640px) { .page { padding: var(--sp-4) var(--sp-4) var(--sp-10); } h1 { font-size: 22px; } .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4) var(--sp-3); } .grid .tok small { display: block; } .grid .tok small span { display: block; } .sw { height: 64px; } .rows .tok { grid-template-columns: 96px minmax(0, 1fr) auto; gap: 4px 12px; padding-inline: 0; } .rows .eg { font-size: var(--fs-16) !important; line-height: 24px !important; } .find .ui-control { flex-basis: 100%; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="top"><h1>Design tokens</h1><span class="ui-segment" role="group" aria-label="Show colours for" id="mode"><button aria-pressed="true" data-value="0">Light</button><button aria-pressed="false" data-value="1">Dark</button></span></div>
+  <div class="find"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="find" type="search" placeholder="A name, a use, or a value such as 15px" aria-label="Find a token" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
+    <div class="as"><span class="ui-muted" id="as-l">Press to copy</span><span class="ui-segment" role="group" aria-labelledby="as-l" id="as"><button aria-pressed="true" data-value="css">CSS</button><button aria-pressed="false" data-value="name">Name</button><button aria-pressed="false" data-value="value">Value</button></span></div></div>
+  <div id="list"></div>
+</main>
+<script>
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape;
+/** Copies a name, a colour code or a piece of code. A page opened from disk may not reach the clipboard. */
+const copy = async (text) => { try { await navigator.clipboard.writeText(text); } catch { /* the person still sees the text */ } ui.say(`Copied ${text}`); };
+/** The button itself says that it worked, and is itself again after a moment. */
+const copied = (b) => { if (b.dataset.was) return; b.dataset.was = b.innerHTML; b.innerHTML = `${ui.icon('check', 'sm')}Copied`; setTimeout(() => { b.innerHTML = b.dataset.was; delete b.dataset.was; }, 1600); };
+/** The design tokens of Orrin, an invented invoicing product. Colours are content here (light, dark), written without the number sign. */
+const COLOURS = [
+  ['Text', [['color.text.default', 'Normal text', '12181b', 'e6ebed'], ['color.text.muted', 'Help, dates, second lines', '566066', '97a3a9'], ['color.text.link', 'Links in a sentence', '02587d', '7bc3e2'], ['color.text.on-action', 'Words on the main button', 'ffffff', '04191d'], ['color.text.success', 'It worked', '2c6b1c', '89d081'], ['color.text.warning', 'Soon a problem', '845001', 'e3b04e'], ['color.text.danger', 'Something is wrong', 'b32130', 'ff8a86']]],
+  ['Background', [['color.background.page', 'Behind everything', 'f5f7f8', '0c1012'], ['color.background.card', 'Cards, tables, dialogs', 'ffffff', '13181b'], ['color.background.quiet', 'Quiet areas and tracks', 'ebeeef', '20272b'], ['color.background.action', 'The main button', '02587d', '7bc3e2']]],
+  ['Line', [['color.border.default', 'Around cards, between rows', 'dfe4e6', '283136'], ['color.border.field', 'Around a box to type in', '7d868b', '7a858b'], ['color.border.focus', 'Where the keyboard is', '02587d', '7bc3e2']]],
+];
+const SPACE = [['space.050', 'Between a name and its second line', 4], ['space.100', 'Between an icon and its words', 8], ['space.150', 'Between things that belong together', 12], ['space.200', 'Inside a card on a phone', 16], ['space.300', 'Inside a card, between fields', 24], ['space.400', 'Between sections', 32]];
+const TYPE = [['font.title', 'Page title', 24, 32, 600], ['font.heading', 'Section heading', 16, 24, 600], ['font.body', 'Normal text', 14, 20, 400], ['font.small', 'Help and dates', 13, 20, 400]];
+const CORNER = [['radius.small', 'Badges', 4], ['radius.medium', 'Buttons and fields', 6], ['radius.large', 'Cards and dialogs', 10]];
+const cssName = (name) => `var(--${name.replaceAll('.', '-')})`;
+let mode = 0, as = 'css';
+const FLAT = [...COLOURS.flatMap(([g, l]) => l.map(([name, use, a, b]) => ({ name, use, group: g, kind: 'colour', v: [a, b] }))), ...SPACE.map(([name, use, px]) => ({ name, use, group: 'Space', kind: 'space', px })), ...TYPE.map(([name, use, px, lh, w]) => ({ name, use, group: 'Type', kind: 'type', px, lh, w })), ...CORNER.map(([name, use, px]) => ({ name, use, group: 'Corners', kind: 'corner', px }))];
+const value = (t) => t.v ? `#${t.v[mode]}` : t.lh ? `${t.px}/${t.lh}px` : `${t.px}px`;
+const text = (t) => as === 'css' ? cssName(t.name) : as === 'name' ? t.name : value(t);
+const done = `<span class="done" aria-hidden="true">${ui.icon('check', 'sm')}Copied</span>`;
+const page = () => COLOURS[1][1][1][2 + mode];
+const swatch = (t) => { const isText = t.group === 'Text', behind = t.name.endsWith('on-action') ? COLOURS[1][1][3][2 + mode] : page(); return `<li><button class="tok" data-t="${t.name}">${isText ? `<span class="sw" style="--s:#${behind};color:#${t.v[mode]}">Aa</span>` : `<span class="sw" style="--s:#${t.v[mode]}"></span>`}<code>${t.name}</code><small><span>${t.use}</span><span>${value(t)}</span></small>${done}</button></li>`; };
+const row = (t) => `<li><button class="tok" data-t="${t.name}">${t.kind === 'space' ? `<span class="bar" style="width:${t.px * 2.5}px"></span>` : t.kind === 'corner' ? `<span class="corner" style="border-top-left-radius:${t.px * 2}px"></span>` : `<span class="eg" style="font-size:${t.px}px;line-height:${t.lh}px;font-weight:${t.w}">Invoice sent</span>`}<span><code>${t.name}</code><small>${t.use}</small></span><span class="val">${value(t)}</span>${done}</button></li>`;
+const show = (items) => { const groups = [...new Set(items.map((t) => t.group))]; return groups.map((g) => { const l = items.filter((t) => t.group === g), c = l[0].kind === 'colour'; return `<section><h2>${g}</h2><ul class="${c ? 'grid' : 'rows'}">${l.map(c ? swatch : row).join('')}</ul></section>`; }).join(''); };
+const rgb = (h) => [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
+/** A pasted colour code or a size finds what is nearest. Colours only match the look that is shown. */
+const near = (q) => {
+  let m = q.match(/^#?([0-9a-f]{6}|[0-9a-f]{3})$/i); if (m && (q[0] === '#' || /\d/.test(q))) { const h = m[1].length === 3 ? [...m[1]].map((c) => c + c).join('') : m[1], a = rgb(h); return { said: `#${h.toLowerCase()}`, l: FLAT.filter((t) => t.v).map((t) => ({ t, d: Math.hypot(...rgb(t.v[mode]).map((x, i) => x - a[i])) })) }; }
+  m = q.match(/^(\d{1,3})(?:px)?$/); if (m) return { said: `${m[1]}px`, l: FLAT.filter((t) => t.px).map((t) => ({ t, d: Math.abs(t.px - m[1]) })) };
+};
+const draw = () => {
+  const q = $('#find').value.trim(), n = q && near(q);
+  if (n) { const least = Math.min(...n.l.map((x) => x.d)), top = least > 90 ? [] : n.l.filter((x) => x.d <= least + (n.said[0] === '#' ? 1 : 0)).map((x) => x.t);
+    $('#list').innerHTML = top.length ? `<p class="note">${least === 0 ? `<b>${n.said} is a token.</b> Choose by what it is for.` : `<b>${n.said} is not a token.</b> ${top.length > 1 ? 'These are' : 'This is'} the closest.`}</p>${show(top)}` : `<p class="note"><b>Nothing is close to ${n.said}.</b> Search for what it is for, such as “wrong” or “link”.</p>`; return; }
+  const l = FLAT.filter((t) => ui.matches(`${t.name} ${t.name.replaceAll('.', ' ')} ${t.use} ${t.group}`, q));
+  $('#list').innerHTML = show(l) || `<div class="ui-empty"><h3>No token for “${esc(q)}”</h3><p>Try what it is for: text, line, error, card.</p><div class="ui-empty__actions"><button class="ui-btn" id="all">Show all ${FLAT.length}</button></div></div>`;
+};
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-t]'); if (b) { copy(text(FLAT.find((t) => t.name === b.dataset.t))); $$('.is-copied').forEach((x) => x.classList.remove('is-copied')); b.classList.add('is-copied'); clearTimeout(b.timer); b.timer = setTimeout(() => b.classList.remove('is-copied'), 1800); } if (e.target.closest('#all')) { $('#find').value = ''; draw(); $('#find').focus(); } });
+$('#mode').addEventListener('ui:change', (e) => { mode = +e.detail.value; draw(); }); $('#as').addEventListener('ui:change', (e) => { as = e.detail.value; });
+$('#find').addEventListener('input', draw); $('#find').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === 'ArrowDown') { e.preventDefault(); $('.tok')?.[e.key === 'Enter' ? 'click' : 'focus'](); } });
+$('#list').addEventListener('keydown', (e) => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (!d) return; const all = $$('.tok'), i = all.indexOf(e.target); if (i < 0) return; e.preventDefault(); (all[i + d] || (d < 0 ? $('#find') : all[i])).focus(); });
+document.addEventListener('ui:state', () => { const s = ui.state; mode = s === 'dark' ? 1 : 0; $$('#mode button').forEach((b, i) => b.setAttribute('aria-pressed', i === mode)); $('#find').value = { 'by-value': '15px', 'by-colour': `#${'03587e'}`, 'no-match': 'gradient' }[s] || ''; draw(); });
+</script>
+</body>
+</html>

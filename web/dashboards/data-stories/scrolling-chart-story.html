@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chart story told by scrolling</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.morph{display:block;width:100%;height:100%;overflow:visible;font-family:var(--font-ui)}
+.morph text{fill:var(--text);font-size:14px}
+.morph .ax{fill:var(--text-muted);font-size:13px;font-variant-numeric:tabular-nums}
+.morph .g{stroke:var(--line)}
+.morph .line{fill:none;stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round}
+.morph .l{stroke:var(--bad)}.morph .b{stroke:var(--accent)}
+.morph .mark{fill:var(--bad)}.morph .mark.is-quiet{fill:color-mix(in oklab,var(--bad) 45%,var(--surface))}
+.morph .tag{font-weight:600;stroke:none}.morph .tag.l{fill:var(--bad)}.morph .tag.b{fill:var(--accent)}
+.morph .big{font-size:40px;font-weight:700;fill:var(--bad)}
+.morph .val{font-weight:600;font-size:18px;font-variant-numeric:tabular-nums}.morph .state{font-size:15px}
+.morph .flag{stroke:var(--text);stroke-width:1.5;stroke-dasharray:4 4}.morph .note{font-weight:600}
+body{margin:0;background:var(--surface);color:var(--text)}
+.cover{min-height:100vh;display:grid;align-content:center;box-sizing:border-box;padding-bottom:8vh}
+.cover h1{font-size:clamp(30px,3.3vw,42px);line-height:1.14;letter-spacing:-.02em;margin:0 0 14px;font-weight:var(--fw-strong);text-wrap:balance}
+.cover p{font-size:17px;line-height:1.5;color:var(--text-muted);margin:0}
+.story{max-width:1200px;margin:0 auto;padding:0 32px;display:grid;grid-template-columns:minmax(260px,380px) minmax(0,1fr);gap:64px}
+.fig{position:sticky;top:0;height:100vh;display:grid;place-items:center;margin:0;min-width:0}
+.fig>div{width:100%;height:min(66vh,540px)}
+.step{min-height:82vh;display:grid;align-content:center}
+.step:last-child{min-height:100vh}
+.step h2{font-size:26px;line-height:1.25;margin:0 0 10px;font-weight:var(--fw-strong);text-wrap:balance}
+.step p{font-size:17px;line-height:1.55;margin:0}
+.step>div{color:var(--text-muted);transition:color .25s}.step.is-now>div{color:var(--text)}
+.end{max-width:760px;margin:0 auto;padding:56px 24px 88px;border-top:1px solid var(--line)}
+.end h2{font-size:26px;margin:0 0 10px}.end p{font-size:17px;line-height:1.6;margin:0 0 24px}
+.src{font-size:var(--fs-13)!important;color:var(--text-muted)}
+@media (max-width:860px){
+.story{grid-template-columns:minmax(0,1fr);padding:0;gap:0}
+.fig{grid-row:1;height:46vh;background:var(--surface);border-bottom:1px solid var(--line);z-index:1;padding:8px 16px;box-sizing:border-box}.fig>div{height:100%}
+.steps{grid-row:2;padding:0 20px}.cover{min-height:54vh;align-content:start;padding-top:32px}.cover h1{font-size:28px}.step{min-height:62vh;align-content:start;padding-top:36px;box-sizing:border-box}.step:last-child{min-height:60vh}.step h2{font-size:22px}
+.fig,.steps{grid-column:1}}
+@media (prefers-reduced-motion:reduce){.step>div{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="story"><div class="steps" id="steps"><header class="cover"><h1>How late parcels cost us our regulars, and how we won them back</h1><p>The year 2026 in six steps. Scroll to read.</p></header></div><figure class="fig"><div id="fig"></div></figure></div>
+  <section class="end"><h2>What we do next</h2><p>We keep Perth, which costs $19,500 a month, and look for a second warehouse in Queensland by June.</p><p class="src">48,770 orders, 1 January to 27 December 2026. Late means after the day promised at checkout.</p></section>
+</main>
+<script>
+/* One year of an online shop, the same in every option of this type. */
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], M3 = MONTHS.map((m) => m.slice(0, 3));
+const ORDERS = [3620, 3480, 3710, 3690, 3840, 3910, 3870, 3760, 3980, 4310, 5120, 5480], LATE = [6, 6, 7, 8, 12, 19, 23, 21, 13, 8, 5, 4], BACK = [42, 42, 41, 41, 39, 34, 29, 27, 32, 38, 43, 45], VALUE = 84;
+const STATES_JULY = [['Western Australia', 41, 'WA'], ['Queensland', 28, 'Qld'], ['South Australia', 21, 'SA'], ['New South Wales', 16, 'NSW'], ['Victoria', 14, 'Vic']];
+const num = (n) => Math.round(n).toLocaleString('en-AU');
+/* One chart that changes shape. Every step is a list of numbers, and moving from step to step is moving those numbers. */
+const STEPS = [
+  { short: 'A normal start', title: 'Until April, 6 to 8 parcels in 100 came late.', text: 'All of them left from one warehouse in Melbourne.' },
+  { short: 'July: 23% late', title: 'In July it was 23.', text: 'Orders grew, and the one carrier to the west cut its flights.' },
+  { short: 'Mostly the west', title: 'Western Australia waited most.', text: 'There, 41 parcels in 100 came late that month. In Victoria it was 14.' },
+  { short: 'Buyers stay away', title: 'Then people stopped coming back.', text: 'Orders from returning customers fell from 42% to 27% by August.' },
+  { short: 'Perth opens', title: 'A warehouse in Perth opened on 4 August.', text: 'By December only 4 parcels in 100 were late.' },
+  { short: 'They return', title: 'And customers returned.', text: '45% of December orders come from people who bought before. That is more than in January.' }
+];
+function morphChart(host) {
+  const NS = 'http://www.w3.org/2000/svg', el = (n, a = {}, p = svg) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); p?.append(e); return e; };
+  const svg = el('svg', { class: 'morph', role: 'img' }, null); host.append(svg);
+  const grid = [0, 10, 20, 30, 40, 50].map((v) => ({ v, l: el('line', { class: 'g' }), t: el('text', { class: 'ax', 'text-anchor': 'end' }) })), mons = M3.map((m) => { const t = el('text', { class: 'ax', 'text-anchor': 'middle' }); t.textContent = m; return t; });
+  const flag = el('line', { class: 'flag' }), flagT = el('text', { class: 'note' }); flagT.textContent = 'Perth opens';
+  const lineB = el('path', { class: 'line b' }), lineL = el('path', { class: 'line l' }), marks = MONTHS.map(() => el('rect', { class: 'mark' })), names = STATES_JULY.map(() => el('text', { class: 'state' })), vals = STATES_JULY.map(([, v], i) => { const t = el('text', { class: 'val' }); t.textContent = v + '%'; return t; });
+  const tagL = el('text', { class: 'tag l' }), tagB = el('text', { class: 'tag b' }), big = el('text', { class: 'big' });
+  let step = 0, now = null, frame = 0, W = 0, H = 0; const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* the numbers of a step: how much of each line, how far the marks have become bars, the top of the scale, and what is named */
+  const shape = (s) => ({ show: [4, 7, 7, 12, 12, 12][s], back: [0, 0, 0, 8, 8, 12][s], late: [1, 1, 1, .001, 1, .001][s], bars: s === 2 ? 1 : 0, top: [30, 30, 30, 50, 50, 50][s], flag: s === 4 || s === 5 ? 1 : 0, big: s === 1 ? 1 : 0, faint: s === 3 || s === 5 ? 1 : 0, dim: s === 4 ? 1 : 0 });
+  function draw(n) {
+    const thin = W < 560, L = thin ? 40 : 52, R = thin ? 18 : 28, T = 40, B = 34, w = W - L - R, h = H - T - B, x = (i) => L + w * (i + .5) / 12, y = (v) => T + h * (1 - v / n.top), a = Math.max(0, 1 - n.bars * 2), b = Math.max(0, n.bars * 2 - 1);
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    grid.forEach((g) => { const yy = y(g.v), o = yy < T - 4 ? 0 : a; g.l.setAttribute('x1', L); g.l.setAttribute('x2', W - R); g.l.setAttribute('y1', yy); g.l.setAttribute('y2', yy); g.l.style.opacity = o; g.t.setAttribute('x', L - 10); g.t.setAttribute('y', yy + 4); g.t.style.opacity = o; g.t.textContent = g.v + '%'; });
+    mons.forEach((t, i) => { t.setAttribute('x', x(i)); t.setAttribute('y', H - 10); t.style.opacity = thin && i % 2 ? 0 : a; });
+    const path = (d, upto) => { let s = ''; for (let i = 0; i < 12 && i <= upto - 1 + .999; i++) { const k = Math.min(1, upto - 1 - (i - 1)); if (i && k <= 0) break; const px = i ? x(i - 1) + (x(i) - x(i - 1)) * k : x(0), v = i ? d[i - 1] + (d[i] - d[i - 1]) * k : d[0]; s += `${i ? 'L' : 'M'}${px.toFixed(1)} ${y(v).toFixed(1)}`; } return s; };
+    lineL.setAttribute('d', path(LATE, n.show)); lineL.style.opacity = a * (1 - n.faint * .72); lineB.setAttribute('d', n.back > .3 ? path(BACK, n.back) : ''); lineB.style.opacity = a * (1 - n.dim * .72);
+    const bh = Math.min(46, h / 7.5), gap = (h + T - bh * 5) / 5, lab = thin ? 0 : 150, bw = W - R - lab - 64;
+    marks.forEach((m, i) => { const j = i - 2, on = j >= 0 && j < 5, seen = i <= n.show - 1 + .01 ? 1 : 0, r = 5, px = x(i) - r, py = y(LATE[i]) - r, e = n.bars * n.bars * (3 - 2 * n.bars); const q = on ? [lab, 14 + (thin ? 18 : 0) + j * (bh + gap), bw * STATES_JULY[j][1] / 45, bh] : [px, py, r * 2, r * 2]; const v = [px, py, r * 2, r * 2].map((p, k) => p + (q[k] - p) * (on ? e : 0)); m.setAttribute('x', v[0]); m.setAttribute('y', v[1]); m.setAttribute('width', Math.max(0, v[2])); m.setAttribute('height', Math.max(0, thin && on ? v[3] - 18 * e * (bh > 30 ? .3 : 0) : v[3])); m.setAttribute('rx', r - (r - 3) * (on ? e : 0)); m.style.opacity = on ? Math.max(seen * (1 - n.faint * .72), n.bars > .02 ? 1 : 0) : seen * a * (1 - n.faint * .72); m.classList.toggle('is-quiet', on && j > 0 && n.bars > .5); });
+    STATES_JULY.forEach((s, j) => { const yy = 14 + (thin ? 18 : 0) + j * (bh + gap); names[j].textContent = s[0]; names[j].setAttribute('x', 0); names[j].setAttribute('y', thin ? yy - 6 : yy + bh / 2 + 5); vals[j].setAttribute('x', lab + bw * s[1] / 45 + 10); vals[j].setAttribute('y', yy + bh / 2 + 6); names[j].style.opacity = vals[j].style.opacity = b; });
+    const end = Math.min(11, Math.round(n.show) - 1), eb = Math.min(11, Math.round(n.back) - 1), put = (t, words, X, Y, o, side) => { t.textContent = words; t.setAttribute('x', X); t.setAttribute('y', Y); t.setAttribute('text-anchor', side || 'middle'); t.style.opacity = o; };
+    put(tagL, 'Late parcels', n.top > 42 ? x(0) - 4 : x(0) - 4, y(LATE[0]) + 24, a, 'start'); put(tagB, thin ? 'Returning customers' : 'Orders from returning customers', x(0) - 4, y(BACK[0]) - 14, n.back > 1 ? a : 0, 'start'); put(big, '23%', x(6), y(23) - 16, a * n.big);
+    flag.setAttribute('x1', x(7)); flag.setAttribute('x2', x(7)); flag.setAttribute('y1', T - 6); flag.setAttribute('y2', H - B); flag.style.opacity = a * n.flag; put(flagT, 'Perth opens', x(7) + 8, T + 4, a * n.flag, 'start');
+  }
+  const paint = () => { if (W && H) draw(now); };
+  function go(s, quick) { step = s; const to = shape(s), from = now || to; svg.setAttribute('aria-label', `${STEPS[s].title} ${STEPS[s].text}`); cancelAnimationFrame(frame); if (still || quick || !now) { now = to; return paint(); } const t0 = performance.now(), ms = 700; const tick = (t) => { const k = Math.min(1, Math.max(0, (t - t0) / ms)), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; now = {}; for (const q in to) now[q] = from[q] + (to[q] - from[q]) * e; paint(); if (k < 1) frame = requestAnimationFrame(tick); }; frame = requestAnimationFrame(tick); }
+  new ResizeObserver(() => { W = host.clientWidth; H = host.clientHeight; paint(); }).observe(host);
+  return { go, get step() { return step; } };
+}
+const box = document.getElementById('steps'); box.insertAdjacentHTML('beforeend', STEPS.map((s, i) => `<section class="step" data-i="${i}"><div><h2>${s.title}</h2><p>${s.text}</p></div></section>`).join(''));
+const steps = [...box.querySelectorAll('.step')], chart = morphChart(document.getElementById('fig')); let at = null;
+/* The title shows the whole year. After it, the step whose text crosses the line at 60% of the window is the one the chart shows. The page itself scrolls as always */
+function look(quick) {
+  const thin = innerWidth <= 860, line = innerHeight * (thin ? .82 : .62); let n = -1; steps.forEach((s, i) => { if (s.firstElementChild.getBoundingClientRect().top < line) n = i; });
+  if (n !== at) { at = n; steps.forEach((s, i) => s.classList.toggle('is-now', i === n)); chart.go(n < 0 ? STEPS.length - 1 : n, quick); }
+}
+addEventListener('scroll', () => look(), { passive: true }); addEventListener('resize', () => look(true));
+document.addEventListener('ui:state', () => { const s = { 'by-state': 2, 'both-lines': 5 }[ui.state]; if (s) innerWidth > 860 ? steps[s].scrollIntoView({ block: 'center' }) : scrollTo(0, steps[s].getBoundingClientRect().top + scrollY - innerHeight * .46); at = null; look(true); });
+look(true);
+</script>
+</body>
+</html>

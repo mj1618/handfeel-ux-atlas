@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clock ring</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.wrap{max-width:940px;margin:0 auto;padding:clamp(20px,4vw,40px) clamp(16px,4vw,40px);display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.dial{position:relative;width:100%;aspect-ratio:1}
+.dial svg{width:100%;height:100%;display:block}
+.face{fill:none;stroke:var(--surface-2);stroke-width:34}
+.arc{fill:none;stroke:var(--line-field);stroke-width:34;cursor:pointer}
+.arc.is-past{stroke:var(--line-press)}
+.arc.is-on{stroke:var(--accent)}
+.arc.is-in{stroke-width:16}
+.hr{font-size:13px;fill:var(--text-muted);text-anchor:middle;dominant-baseline:central}
+.hr.big{font-weight:600;fill:var(--text)}
+.hand{stroke:var(--text);stroke-width:4;stroke-linecap:round}
+.mid{position:absolute;inset:27%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;gap:2px}
+.mid b{font-size:var(--fs-20);line-height:1.2;overflow-wrap:anywhere}
+.mid .ui-num{font-size:var(--fs-14)}
+.wrap h1{font-size:var(--fs-20);margin-bottom:8px}
+.rows button{width:100%;text-align:left}
+.rows time{flex:none;width:72px;color:var(--text-muted);font-size:var(--fs-13);font-variant-numeric:tabular-nums}
+.rows .is-past{color:var(--text-muted)}
+.rows [aria-pressed=true]{background:var(--wash-accent)}
+@media(max-width:760px){.wrap{grid-template-columns:1fr}.dial{max-width:360px;margin:0 auto}.mid b{font-size:var(--fs-16)}.wrap h1{margin-top:0}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="dial"><svg viewBox="0 0 400 400" id="svg" aria-hidden="true"></svg><div class="mid" id="mid" aria-live="polite"></div></div>
+  <section><h1>Monday 28 December</h1><ul class="ui-list ui-list--flush rows" id="rows"></ul></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const T=m=>{const h=Math.floor(m/60),n=m%60;return (h%12||12)+':'+String(n).padStart(2,'0')+(h<12?' am':' pm')};
+const L=m=>[m>=60?Math.floor(m/60)+' h':'',m%60||m<1?m%60+' min':''].filter(Boolean).join(' ');
+const DAY=[[510,555,'Plan the week'],[570,600,'Team meeting'],[615,705,'Write the Bellbird quote'],[750,795,'Lunch'],[810,855,'Call with Okafor and Daughters'],[900,930,'Check website text with Malik'],[1005,1050,'School pick-up']];
+let items,now,pick;
+const pt=(m,r)=>{const a=(m%720)/720*2*Math.PI;return [200+r*Math.sin(a),200-r*Math.cos(a)].map(n=>n.toFixed(1)).join(' ')};
+const arc=(a,b,r)=>`M${pt(a,r)}A${r} ${r} 0 ${b-a>360?1:0} 1 ${pt(b,r)}`;
+function draw(){
+  const cur=items.find(i=>now>=i[0]&&now<i[1]),next=items.find(i=>i[0]>now),on=pick||cur;
+  let s=`<circle class="face" cx="200" cy="200" r="150"/>`;
+  items.forEach((i,n)=>{const cl=items.filter(o=>o!==i&&o[0]<i[1]&&i[0]<o[1]);const inn=cl.length?(n>items.indexOf(cl[0])?141:159):150;
+    s+=`<path class="arc ${cl.length?'is-in':''} ${i[1]<=now?'is-past':''} ${i===on?'is-on':''}" data-n="${n}" d="${arc(i[0]+1.5,i[1]-1.5,inn)}"/>`});
+  for(let h=1;h<=12;h++)s+=`<text class="hr ${h%3?'':'big'}" x="${pt(h*60,184).split(' ')[0]}" y="${pt(h*60,184).split(' ')[1]}">${h}</text>`;
+  s+=`<path class="hand" d="M${pt(now,122)}L${pt(now,171)}"/>`;
+  $('svg').innerHTML=s;
+  const m=on?`<span class="ui-small ui-muted">${on===cur?'Now':T(on[0])+' to '+T(on[1])}</span><b>${ui.escape(on[2])}</b><span class="ui-num">${on===cur?L(on[1]-now)+' left':on[1]<=now?'Over':'In '+L(on[0]-now)}</span>`
+    :next?`<span class="ui-small ui-muted">Now ${T(now)}</span><b>Free for ${L(next[0]-now)}</b><span>Then ${ui.escape(next[2])}</span>`
+    :`<span class="ui-small ui-muted">Now ${T(now)}</span><b>${items.length?'Nothing left today':'Nothing planned'}</b>`;
+  if($('mid').innerHTML!==m)$('mid').innerHTML=m;
+  document.querySelectorAll('#rows button').forEach((b,n)=>b.setAttribute('aria-pressed',items[n]===pick));
+}
+function start(){
+  $('rows').innerHTML=items.length?items.map((i,n)=>`<li><button class="ui-list__row ${i[1]<=now?'is-past':''}" aria-pressed="false" data-n="${n}"><time>${T(i[0])}</time><span class="ui-list__main">${ui.escape(i[2])}</span><span class="ui-list__end ui-small ui-muted ui-num">${L(i[1]-i[0])}</span></button></li>`).join(''):'<li class="ui-list__row ui-muted">Meetings and tasks you plan for today appear on the clock.</li>';draw()}
+function press(e){const b=e.target.closest('[data-n]');if(!b){if(pick&&e.currentTarget.id==='svg'){pick=null;draw()}return}const i=items[b.dataset.n];pick=pick===i?null:i;draw()}
+$('svg').onclick=press;$('rows').onclick=press;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pick){pick=null;draw()}});
+document.addEventListener('ui:state',()=>{const s=ui.state;pick=null;now=s==='evening'?1060:640;
+  items=s==='empty'?[]:s==='overlap'?[...DAY,[825,900,'Bank visit with Priya']].sort((a,b)=>a[0]-b[0]):DAY.slice();
+  if(s==='overlap')pick=items.find(i=>i[2].startsWith('Bank'));if(s==='chosen')pick=items[4];start()});
+</script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remote control request</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); font-weight: 600; } h2 { margin: 0; font-size: var(--fs-16); font-weight: 600; }
+.lead { margin: var(--sp-2) 0 0; color: var(--text-muted); }
+.col { width: 100%; max-width: 600px; margin-inline: auto; display: grid; gap: var(--sp-6); }
+.watch { position: sticky; top: 0; z-index: 5; background: var(--strong); color: var(--on-strong); }
+.watch__in { max-width: 760px; margin-inline: auto; padding: var(--sp-3) var(--sp-4); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-2) var(--sp-4); align-items: center; }
+.watch b { font-weight: 600; } .watch p { margin: 0; } .watch .say { grid-column: 1 / -1; font-size: var(--fs-16); line-height: var(--lh-16); } .watch .say:empty { display: none; }
+.watch .ui-btn { background: transparent; color: inherit; border-color: color-mix(in oklab, var(--on-strong) 45%, var(--strong)); } .watch .ui-btn:hover { background: color-mix(in oklab, var(--on-strong) 16%, var(--strong)); } .watch .ui-btn.is-end { background: var(--on-strong); color: var(--strong); } .watch :focus-visible { outline-color: var(--on-strong); }
+.work { position: relative; }
+#hand { position: absolute; left: 0; top: 0; z-index: 4; pointer-events: none; transition: transform .7s var(--ease-out); color: var(--accent); } #hand svg { display: block; width: 26px; height: 26px; stroke: var(--surface); stroke-width: 1.5; fill: currentColor; } #hand span { position: absolute; left: 25px; top: 3px; padding: 2px 8px; border-radius: var(--r-sm); background: var(--accent); color: var(--on-accent); font-size: var(--fs-12); font-weight: 600; white-space: nowrap; }
+#hand.is-low span { left: 8px; top: 26px; }
+.is-shown { outline: 3px solid var(--accent) !important; outline-offset: 4px; border-radius: var(--r-md); }
+@media (prefers-reduced-motion: reduce) { #hand { transition: none; } }
+.scr { width: 100%; max-width: 760px; margin-inline: auto; border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; background: var(--surface); } .scr.is-his { outline: 4px solid var(--accent); outline-offset: 2px; }
+.scr__top { display: flex; gap: var(--sp-2); align-items: center; padding: var(--sp-2) var(--sp-4); background: var(--surface-2); border-bottom: 1px solid var(--line); }
+.work { padding: var(--sp-6); } .set { display: grid; gap: var(--sp-5); max-width: 520px; }
+.hid { display: flex; gap: var(--sp-2); align-items: center; margin: var(--sp-1) 0 0; }
+#ask .ui-dialog__body p { margin: 0; } #ask .ui-dialog__body p + p { margin-top: var(--sp-3); }
+@media (max-width: 640px) { .work { padding: var(--sp-4); } #ask .ui-dialog__foot .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<div class="watch" id="bar" role="region" aria-label="Screen sharing"><div class="watch__in"><p id="who" role="status"></p><div class="ui-row"><button class="ui-btn ui-btn--sm is-end" id="stop"></button></div></div></div>
+<main class="ui-page"><div class="scr" id="scr"><div class="scr__top"><i data-ui-icon="monitor sm"></i><span>Tallybook, the window you share</span></div><div class="work">
+  <h1>Invoice emails</h1>
+  <form class="set" id="form" novalidate style="margin-top:20px">
+    <div class="ui-field"><label class="ui-label" for="nm">Sender name</label><input class="ui-input" id="nm" value="Harbour Bakery"></div>
+    <div class="ui-field"><label class="ui-label" for="ad">Sender address</label><input class="ui-input" id="ad" type="email" autocomplete="off" value="billing@harbourbakery.exmaple" aria-describedby="ad-e"><p class="ui-error" id="ad-e" hidden><i data-ui-icon="alert sm"></i><span>Check the ending: it should be .example</span></p></div>
+    <div class="ui-field"><label class="ui-label" for="bk">Bank account on the invoice</label><input class="ui-input" id="bk" value="062 000 1184 2207"><p class="ui-help hid"><i data-ui-icon="lock sm"></i><span>Only you can see and change this</span></p></div>
+    <div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--lg" id="save">Save</button><button class="ui-btn ui-btn--lg" type="button" id="test">Send a test email</button></div>
+  </form>
+  <div id="hand" aria-hidden="true" hidden><svg viewBox="0 0 24 24"><path d="M4 2l16 9-7 2-3 7z"/></svg><span id="tag">Tom</span></div>
+</div></div></main>
+<dialog class="ui-dialog ui-dialog--sm" id="ask" aria-labelledby="ask-t" data-ui-strict>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ask-t">Let Tom use your mouse and keyboard?</h2></div>
+  <div class="ui-dialog__body"><p>Tom Becker from Tallybook support can then click and type in this one window.</p><p id="how">Move your mouse and he waits. Press Escape and it ends.</p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn ui-btn--lg" data-ui-close="no" autofocus>Don’t allow</button><button class="ui-btn ui-btn--primary ui-btn--lg" data-ui-close="yes">Allow</button></div>
+</dialog>
+<script>
+const el = (id) => document.getElementById(id), $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+let aim = null;
+function point(target, ring) { /* Tom’s pointer goes to the lower right part of a control */
+  $$('.is-shown').forEach((x) => x.classList.remove('is-shown')); aim = target; el('hand').hidden = !target; el('hand').classList.toggle('is-low', target?.tagName === 'BUTTON'); if (!target) return;
+  const w = $('.work').getBoundingClientRect(), r = target.getBoundingClientRect();
+  el('hand').style.transform = `translate(${Math.min(r.right - w.left - Math.min(70, r.width * .3), w.width - 64)}px, ${r.top - w.top + r.height * .55}px)`; if (ring) target.classList.add('is-shown');
+}
+addEventListener('resize', () => aim && point(aim, aim.classList.contains('is-shown')));
+const OLD = 'billing@harbourbakery.exmaple', NEW = 'billing@harbourbakery.example'; if (matchMedia('(pointer: coarse)').matches) { el('ask-t').textContent = 'Let Tom use your screen?'; el('how').textContent = 'Touch the screen and he waits. Press Stop at the top and it ends.'; }
+let phase, at, yieldFor, began, went, run;
+function draw() {
+  const p = phase, his = p === 'his'; el('scr').classList.toggle('is-his', his);
+  el('who').innerHTML = { shared: '<b>Tom Becker sees this window</b>', his: yieldFor > 0 ? '<b>You are moving, so Tom waits</b>' : '<b>Tom is in control</b>', no: '<b>Tom can still see, not touch</b>', stopped: '<b>You have control again.</b> Tom can only see', done: '<b>Tom gave control back.</b> He corrected the sender address', off: '<b>You stopped sharing</b>' }[p];
+  el('stop').textContent = his ? 'Stop' : p === 'off' ? 'Close' : 'Stop sharing'; el('tag').textContent = yieldFor > 0 ? 'Tom waits' : 'Tom'; if (!his) point(null);
+}
+/* what Tom does, one entry every 100 ms */
+function plan() { const a = [], w = (n) => { while (n--) a.push(null); }; w(8); a.push(() => point(el('ad'))); w(9); let v = OLD; for (let i = 0; i < 7; i++) { v = v.slice(0, -1); const k = v; a.push(() => { el('ad').value = k; }, null); } for (const c of 'example') { v += c; const k = v; a.push(() => { el('ad').value = k; }, null); } w(5); a.push(() => point(el('save'))); w(9); a.push(() => { ui.toast('Tom pressed Save', { kind: 'good' }); }); w(8); a.push(() => point(el('test'))); w(9); a.push(() => { ui.toast('Tom sent a test email', { kind: 'good' }); }); w(8); a.push(() => { phase = 'done'; draw(); }); return a; }
+function allow() { phase = 'his'; at = 0; yieldFor = 0; went = 0; began = performance.now(); run = plan(); el('ad').value = OLD; draw(); }
+function end(p) { phase = p; yieldFor = 0; draw(); }
+el('ask').addEventListener('close', () => { if (phase !== 'shared') return; if (el('ask').returnValue === 'yes') allow(); else end('no'); });
+setInterval(() => { if (hf.paused || phase !== 'his') return; if (yieldFor > 0) { yieldFor -= 100; if (yieldFor <= 0) { went = 0; draw(); } return; } const f = run[at++]; if (f) f(); }, 100);
+function mine() { if (phase !== 'his' || performance.now() - began < 800) return; const was = yieldFor > 0; yieldFor = 2000; if (!was) draw(); }
+addEventListener('pointermove', (e) => { went += Math.abs(e.movementX) + Math.abs(e.movementY); if (went > 24) mine(); }); addEventListener('pointerdown', mine);
+addEventListener('keydown', (e) => { if (phase !== 'his') return; if (e.key === 'Escape') { end('stopped'); el('stop').focus(); } else mine(); });
+el('stop').onclick = () => { if (phase === 'his') return end('stopped'); if (phase === 'off') { el('bar').hidden = true; return; } end('off'); };
+el('form').onsubmit = (e) => { e.preventDefault(); const ok = /\.example$/.test(el('ad').value.trim()); el('ad-e').hidden = ok; if (ok) { el('ad').removeAttribute('aria-invalid'); ui.toast('Saved', { kind: 'good' }); } else { el('ad').setAttribute('aria-invalid', 'true'); el('ad').focus(); } };
+el('ad').oninput = () => { el('ad-e').hidden = true; el('ad').removeAttribute('aria-invalid'); };
+el('test').onclick = () => ui.toast('Test email sent to priya@harbourbakery.example', { kind: 'good' });
+document.addEventListener('ui:state', () => { const s = ui.state; el('bar').hidden = false; el('ad').value = s === 'finished' ? NEW : OLD; yieldFor = 0; phase = { 'you-take-over': 'his', finished: 'done', stopped: 'stopped', refused: 'no', 'tom-in-control': 'his' }[s] || 'shared'; queueMicrotask(() => { if (phase === 'shared') { draw(); ui.open('ask'); ui.settle(el('ask')); return; } ui.close('ask'); if (phase === 'his') { allow(); requestAnimationFrame(() => { point(el('ad')); if (s === 'you-take-over') { yieldFor = 6e8; draw(); } }); } else draw(); }); });
+</script>
+</body>
+</html>

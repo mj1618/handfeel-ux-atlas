@@ -79,3 +79,5 @@ The best of the three for a finger. The page does not scroll while drawing on th
 - [Curvature pen](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools/curvature-pen.md): Click along the edge and the line bends by itself. There are no handles.
 - [Drawing canvas](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors/drawing-canvas.md) in Canvas, whiteboard and drawing editors: A sheet to draw on with a finger, pen or mouse: colours, thickness, eraser, undo.
 - [Background remover](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/background-remover.md) in Image editors: One press cuts the product out. Brush what went wrong, then choose a new background.
+- Alternative to [Lasso](https://mj1618.github.io/handfeel-ux-atlas/index/types/selection-tools/lasso.md) in Selection tools for pictures and drawings: Draw a line around it by hand, or click from corner to corner. The line closes by itself.
+- Alternative to [Draw and hold](https://mj1618.github.io/handfeel-ux-atlas/index/types/shape-editing/draw-and-hold.md) in Shape editing: Draw a rough shape and keep still at the end. It becomes a clean one.

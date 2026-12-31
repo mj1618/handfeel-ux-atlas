@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lineage graph</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+:where(.n,.sd li button){border:0;background:none;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer}
+.ln{display:grid;grid-template-columns:minmax(0,1fr) 312px;min-height:100vh}
+.g{padding:20px 24px;min-width:0;overflow:auto}
+.g h1{font-size:var(--fs-20)}
+.cv{position:relative;margin-top:16px}
+.cv svg.e{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.e path{fill:none;stroke:var(--line-press);stroke-width:1.5}.e path.on{stroke:var(--accent);stroke-width:2.5}.e path.bad{stroke:var(--warn);stroke-width:2.5}
+.lv{position:absolute;top:0;font-size:var(--fs-12);color:var(--text-muted)}
+.n{position:absolute;width:var(--w);height:52px;border:1px solid var(--line-press);border-radius:var(--r-md);background:var(--surface);text-align:left;padding:6px 10px;display:flex;flex-direction:column;justify-content:center;line-height:1.25;color:var(--text-muted)}
+.n b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.n small{font-size:var(--fs-12);display:flex;gap:4px;align-items:center}
+.n.on{color:var(--text);border-color:var(--accent)}
+.n[aria-pressed=true]{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+.n.bad{border-color:var(--warn)}.n.bad small{color:var(--warn)}.n[aria-pressed=true].bad small{color:inherit}
+.n:hover:not([aria-pressed=true]){background:var(--wash-1)}
+.sd{border-left:1px solid var(--line);padding:20px 24px;min-width:0}
+.sd h2{font-size:var(--fs-20);line-height:1.25;overflow-wrap:anywhere;outline:0}
+.sd h3{font-size:var(--fs-14);margin:20px 0 4px}
+.sd ul{list-style:none;margin:0;padding:0}
+.sd li button{text-align:left;padding:6px 0;min-height:32px;width:100%;display:flex;justify-content:space-between;gap:8px}
+.sd li small{color:var(--text-muted);white-space:nowrap}.sd li button:hover span{text-decoration:underline}
+.sd .in{padding-left:16px}.sd .in2{padding-left:32px}
+@media(max-width:1200px){.ln{grid-template-columns:1fr;min-height:0;align-content:start}.sd{border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:860px){.ln{grid-template-columns:1fr;min-height:0}.g{padding:16px 16px 0;overflow:visible}.g h1:not(.late){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.cv{display:none}.sd{border:0;padding:12px 16px 32px}.sd li button{min-height:44px;align-items:center;border-bottom:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<main class="ln">
+  <section class="g"><h1 id="ti">Where Orders comes from and where it goes</h1><div class="cv" id="cv"></div></section>
+  <aside class="sd" id="sd" aria-live="polite"></aside>
+</main>
+<script>
+const $=id=>document.getElementById(id),E=ui.escape;
+// id: name, level, kind, people
+const N={web:['Online shop',0,'Source','Updated 6:00 am'],till:['Shop tills',0,'Source','Updated 6:00 am'],crm:['Customer system',0,'Source','Updated 1:00 am'],wh:['Warehouse system',0,'Source','Updated 4:40 am'],
+ rawo:['Raw orders',1,'Table','Priya Raghunathan'],rawc:['Raw customers',1,'Table','Malik Osei'],raws:['Raw stock counts',1,'Table','Hana Whitcombe'],
+ ord:['Orders',2,'Table','Priya Raghunathan'],ref:['Refunds',2,'Table','Priya Raghunathan'],cus:['Customers',2,'Table','Malik Osei'],stk:['Stock levels',2,'Table','Hana Whitcombe'],
+ net:['Net sales by day',3,'Table','Priya Raghunathan'],grp:['Customer groups',3,'Table','Malik Osei'],reo:['Reorder list',3,'Table','Hana Whitcombe'],
+ rep:['Monthly sales report',4,'Report','Read by 14 people'],dash:['Shop dashboard',4,'Report','Read by 52 people'],news:['Newsletter lists',4,'Report','Read by 3 people'],buy:['Buying plan',4,'Report','Read by 6 people'],hr:['Shift plan',4,'Report','Read by 9 people']};
+const L=[['web','rawo'],['till','rawo'],['crm','rawc'],['wh','raws'],['rawo','ord'],['rawo','ref'],['rawc','cus'],['raws','stk'],['ord','net'],['ref','net'],['ord','grp'],['cus','grp'],['ord','reo'],['stk','reo'],['net','rep'],['net','dash'],['grp','news'],['reo','buy'],['net','hr'],['reo','dash']];
+const NAMES=['Sources','Loaded','Cleaned','Worked out','Reports'];let sel,late;
+const walk=(id,d)=>{const m=new Map,go=(x,l)=>L.forEach(([a,b])=>{const [f,t]=d?[a,b]:[b,a];if(f===x&&(m.get(t)??-1)<l){m.set(t,l);go(t,l+1)}});go(id,1);return m};
+const H=72,TOP=32;let BW=168;
+function pos(){const W=$('cv').clientWidth||900;BW=Math.min(168,(W-4*34)/5);$('cv').style.setProperty('--w',BW+'px');const gap=(W-BW)/4,p={},mx=5;NAMES.forEach((_,l)=>{const k=Object.keys(N).filter(i=>N[i][1]===l);k.forEach((i,n)=>p[i]=[l*gap,TOP+((mx-k.length)/2+n)*H])});return p}
+function draw(focus){const up=walk(sel,0),dn=walk(sel,1),hit=new Set([sel,...up.keys(),...dn.keys()]),bad=late?new Set([late,...walk(late,1).keys()]):new Set,p=pos(),on=(a,b)=>(up.has(a)&&(up.has(b)||b===sel))||((dn.has(b))&&(dn.has(a)||a===sel));
+  $('cv').style.height=TOP+5*H+'px';
+  $('cv').innerHTML=NAMES.map((t,l)=>{const x=p[Object.keys(N).find(i=>N[i][1]===l)][0];return `<span class="lv" style="left:${x}px">${t}</span>`}).join('')+`<svg class="e" aria-hidden="true">${L.slice().sort((a,b)=>on(...a)-on(...b)).map(([a,b])=>{const [x,y]=p[a],[u,v]=p[b],s=x+BW,m=(s+u)/2;return `<path class="${bad.has(a)&&bad.has(b)?'bad':on(a,b)?'on':''}" d="M${s} ${y+26}C${m} ${y+26} ${m} ${v+26} ${u} ${v+26}"/>`}).join('')}</svg>`+Object.entries(N).map(([i,n])=>`<button class="n ${hit.has(i)?'on':''} ${bad.has(i)?'bad':''}" data-i="${i}" aria-pressed="${i===sel}" title="${E(n[0])}" style="left:${p[i][0]}px;top:${p[i][1]}px"><b>${E(n[0])}</b><small>${bad.has(i)?ui.icon('alert','sm')+(i===late?'Did not arrive':'Old figures'):n[2]}</small></button>`).join('');
+  $('ti').textContent=late?'Warehouse data did not arrive: what is affected':`Where ${N[sel][0]} comes from and where it goes`;
+  $('ti').classList.toggle('late',!!late);
+  const n=N[sel],row=(i,d)=>`<li><button data-i="${i}" class="${d===2?'in':d>2?'in2':''}"><span>${E(N[i][0])}</span><small>${bad.has(i)?'Old figures':N[i][2]}</small></button></li>`,tree=d=>{const seen=new Set,o=[],go=(x,l)=>L.forEach(e=>{const [a,b]=d?e:[e[1],e[0]];if(a===x&&!seen.has(b)){seen.add(b);o.push(row(b,l));go(b,l+1)}});go(sel,1);return o.join('')};
+  const rp=[...dn.keys()].filter(i=>N[i][2]==='Report'),tb=dn.size-rp.length,own=[...new Set([...dn.keys()].map(i=>N[i][3]).filter(x=>!/^Read|^Upd/.test(x)&&x!==n[3]))];
+  const c=(k,w)=>`${k} ${w}${k===1?'':'s'}`;
+  $('sd').innerHTML=`<h2 tabindex="-1">${E(n[0])}</h2><p class="ui-muted">${n[2]}. ${sel===late?'Nothing received today':/^Read|^Upd/.test(n[3])?n[3]:'Looked after by '+E(n[3])}.</p>${bad.has(sel)?`<p style="margin-top:12px">${sel===late?'Expected at 4:40 am, still missing. Everything after it shows yesterday’s figures.':'Shows yesterday’s figures until the warehouse data arrives.'}</p>`:''}
+   ${dn.size?`<h3>${bad.has(sel)?'What shows old figures':'If you change it'}</h3><p>${[tb?c(tb,'table'):'',rp.length?c(rp.length,'report'):''].filter(Boolean).join(' and ')}${bad.has(sel)?'':' change too'}.</p><ul>${tree(1)}</ul>${own.length?`<button class="ui-btn" style="margin-top:12px" id="tell">Tell ${own.length===1?E(own[0].split(' ')[0]):own.length+' people'}</button>`:''}`:'<h3>If you change it</h3><p>Nothing else changes. No table or report is built on it.</p>'}
+   <h3>Comes from</h3>${up.size?`<ul>${tree(0)}</ul>`:'<p>This is where the data starts.</p>'}`;
+  if($('tell'))$('tell').onclick=()=>ui.toast(`Message to ${own.join(' and ')} started`);
+  if(focus)focus==='side'?$('sd').querySelector('h2').focus():$('cv').querySelector(`[data-i="${sel}"]`).focus({preventScroll:true})}
+$('cv').onclick=e=>{const b=e.target.closest('[data-i]');if(b){sel=b.dataset.i;draw(true)}};
+$('sd').onclick=e=>{const b=e.target.closest('[data-i]');if(b){sel=b.dataset.i;draw('side');if(innerWidth<861)scrollTo(0,0)}};
+$('cv').onkeydown=e=>{const k=e.key;if(!k.startsWith('Arrow'))return;e.preventDefault();const lv=N[sel][1],same=Object.keys(N).filter(i=>N[i][1]===lv);let t;
+  if(k==='ArrowDown'||k==='ArrowUp')t=same[same.indexOf(sel)+(k==='ArrowDown'?1:-1)];else{const r=k==='ArrowRight';t=L.find(x=>x[r?0:1]===sel)?.[r?1:0]}if(t){sel=t;draw(true)}};
+let rw;addEventListener('resize',()=>{clearTimeout(rw);rw=setTimeout(()=>draw(),80)});
+document.addEventListener('ui:state',()=>{const s=ui.state;late=s==='source-late'?'wh':null;sel={'source-late':'wh','a-report':'rep'}[s]||'ord';draw()});
+</script>
+</body>
+</html>

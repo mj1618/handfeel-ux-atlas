@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading from a connected monitor</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.wrap { max-width: 1000px; margin: 0 auto; padding: 32px; display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 32px 64px; align-items: center; min-height: min(100vh, 640px); }
+.dev { display: grid; gap: 16px; justify-items: center; }
+.mon { width: 100%; max-width: 320px; border: 1px solid var(--line-press); border-radius: 28px; background: var(--surface-2); padding: 24px 24px 20px; display: grid; gap: 20px; justify-items: center; }
+.lcd { width: 100%; background: color-mix(in oklab, var(--good) 10%, var(--surface)); border: 1px solid var(--line); border-radius: 10px; padding: 12px 18px; display: grid; }
+.lcd div { display: flex; justify-content: space-between; align-items: baseline; font: 600 44px/56px var(--font-mono); font-variant-numeric: tabular-nums; min-height: 56px; }
+.lcd small { font: 500 12px/1 var(--font-ui); color: var(--text-muted); }
+.lcd div:last-child { font-size: 28px; line-height: 40px; min-height: 40px; }
+.go { width: 76px; height: 76px; border-radius: 50%; font-size: 14px; }
+.app { min-width: 0; } .app h1 { margin: 0 0 8px; font-size: 24px; line-height: 32px; letter-spacing: -.018em; } .app .lead { margin: 0 0 24px; color: var(--text-muted); font-size: 16px; line-height: 24px; }
+.big { font-size: 72px; line-height: 80px; font-weight: 600; letter-spacing: -.03em; font-variant-numeric: tabular-nums; margin: 0; }
+.big.is-live { color: var(--text-muted); }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.recent { margin-top: 32px; } .recent h2 { margin: 0 0 4px; font-size: 16px; line-height: 24px; }
+@media (max-width: 860px) { .wrap { grid-template-columns: minmax(0, 1fr); padding: 20px 16px; gap: 28px; align-items: start; min-height: 0; } .mon { max-width: 300px; padding: 16px 20px; gap: 12px; } .lcd div { font-size: 34px; line-height: 44px; min-height: 44px; } .lcd div:last-child { font-size: 22px; line-height: 30px; min-height: 30px; } .big { font-size: 60px; line-height: 68px; } .app { display: contents; } #now { order: 1; } .dev { order: 2; } .recent { order: 3; margin: 0; } .app > p { order: 4; margin: 0; } .go { width: 64px; height: 64px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="dev">
+    <div class="mon" role="group" aria-label="Your blood pressure monitor"><div class="lcd" aria-hidden="true"><div><small>SYS</small><span id="m-u"></span></div><div><small>DIA</small><span id="m-l"></span></div><div><small>PULSE</small><span id="m-p"></span></div></div><button class="ui-btn go" id="go">Start</button></div>
+    <span class="ui-small ui-muted" id="con"></span>
+  </div>
+  <section class="app"><div id="now" aria-live="polite"></div>
+    <div class="recent"><h2>Earlier readings</h2><ul class="ui-list ui-list--flush" id="list"></ul></div>
+    <p class="ui-small ui-muted">Invented readings, not medical advice.</p></section>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="type"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Type it instead</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <form id="tf" class="ui-dialog__body"><div class="ui-fields"><div class="ui-field is-third is-keep"><label class="ui-label" for="tu">Upper</label><input class="ui-input ui-input--num" id="tu" inputmode="numeric" maxlength="3" autofocus></div><div class="ui-field is-third is-keep"><label class="ui-label" for="tl">Lower</label><input class="ui-input ui-input--num" id="tl" inputmode="numeric" maxlength="3"></div><div class="ui-field is-third is-keep"><label class="ui-label" for="tp">Pulse</label><input class="ui-input ui-input--num" id="tp" inputmode="numeric" maxlength="3"></div></div><p class="ui-error" id="te" hidden></p><button class="ui-btn ui-btn--primary ui-btn--block" style="margin-top:20px">Save reading</button></form></dialog>
+<div class="ui-menu" id="who" popover><div class="ui-menu__label">Whose is it?</div><button class="ui-menu__item" data-who="George"><i data-ui-icon="user"></i><span>George’s</span></button><button class="ui-menu__item" data-who="guest"><i data-ui-icon="trash"></i><span>A guest’s, do not keep it</span></button></div>
+<script>
+const $ = id => document.getElementById(id);
+let list = [{ id: 1, u: 134, l: 84, p: 71, t: 'Today, 7:48 am', who: 'Helen' }, { id: 2, u: 131, l: 83, p: 70, t: 'Yesterday, 6:30 pm', who: 'Helen' }, { id: 3, u: 146, l: 79, p: 64, t: 'Yesterday, 6:22 pm', who: 'George' }];
+let mode = 'ready', cur = null, whoId = null, n = 10, timer, live = 0, shots = [[132, 83, 68], [136, 86, 70], [129, 81, 69]], k = 0;
+const word = r => r.u >= 135 || r.l >= 85 ? 'High: 135/85 or more counts as high at home.' : 'Below 135/85, so not high.';
+function lcd(a = '', b = '', c = '') { $('m-u').textContent = a; $('m-l').textContent = b; $('m-p').textContent = c; }
+function draw() {
+  const V = {
+    ready: () => `<h1>Measure now</h1><p class="lead">Press Start on the monitor. The reading comes here by itself.</p>`,
+    live: () => `<h1>Measuring</h1><p class="lead">Sit still and do not talk.</p><p class="big is-live" id="big">${live}</p>`,
+    done: () => `<h1>Saved for Helen</h1><p class="big">${cur.u}/${cur.l}</p><p class="lead" style="margin:4px 0 0">${cur.t}, pulse ${cur.p}<br>${word(cur)}</p><div class="acts"><button class="ui-btn" data-ui-menu="who" data-id="${cur.id}">Not mine</button></div>`,
+    lost: () => `<h1>The monitor is not connected</h1><p class="lead">Turn it on and keep it within a few steps of your phone. Readings you take now stay on the monitor and come in later.</p><div class="acts"><button class="ui-btn ui-btn--primary" id="again">Try again</button><button class="ui-btn" data-ui-dialog="type">Type it instead</button></div>`,
+    error: () => `<h1>That reading did not work</h1><p class="lead">The cuff was loose or your arm moved. Nothing was saved. Fit the cuff again, rest a minute and press Start.</p><div class="acts"><button class="ui-btn" data-ui-dialog="type">Type a reading instead</button></div>`
+  };
+  $('now').innerHTML = V[mode]();
+  $('con').textContent = mode === 'lost' ? 'Your monitor, not connected' : 'Your monitor, connected. Press Start to measure.';
+  $('go').textContent = mode === 'live' ? 'Stop' : 'Start';
+  $('list').innerHTML = list.filter(r => r !== cur || mode !== 'done').slice(0, 4).map(r => `<li><div class="ui-list__row"><span class="ui-two ui-list__main"><b class="ui-num">${r.u}/${r.l}</b><small>${r.t}, pulse ${r.p}</small></span><span class="ui-list__end">${r.typed ? '<span class="ui-muted">Typed</span>' : r.who === 'Helen' ? `<button class="ui-btn ui-btn--sm" data-ui-menu="who" data-ui-align="end" data-id="${r.id}" aria-label="${r.u}/${r.l} is not mine">Not mine</button>` : `<span class="ui-muted">${r.who}’s</span><button class="ui-btn ui-btn--sm" data-mine="${r.id}" aria-label="${r.u}/${r.l} is mine">Mine</button>`}</span></div></li>`).join('') || '<li class="ui-muted" style="padding:12px 0">Nothing yet.</li>';
+}
+$('go').onclick = () => {
+  if (mode === 'live') { clearInterval(timer); mode = 'ready'; lcd(); draw(); return; }
+  if (mode === 'lost') { let s = 0; lcd(0); clearInterval(timer); timer = setInterval(() => { s += 23; lcd(s); if (s > 160) { clearInterval(timer); const r = shots[k++ % 3]; lcd(...r); kept.push(r); } }, 120); return; }
+  mode = 'live'; live = 0; lcd(0); draw(); let up = true; clearInterval(timer);
+  timer = setInterval(() => {
+    live += up ? 9 : -5; if (live > 170) up = false; lcd(live); if ($('big')) $('big').textContent = live;
+    if (!up && live < 80) { clearInterval(timer); if (ui.state === 'error') { mode = 'error'; lcd('Err'); draw(); return; } const [u, l, p] = shots[k++ % 3]; lcd(u, l, p); cur = { id: n++, u, l, p, t: 'Today, 10:42 am', who: 'Helen' }; list.unshift(cur); mode = 'done'; draw(); }
+  }, 80);
+};
+const kept = [];
+document.addEventListener('click', e => {
+  const o = e.target.closest('[data-id]'); if (o) whoId = +o.dataset.id;
+  const m = e.target.closest('[data-mine]'); if (m) { const r = list.find(x => x.id === +m.dataset.mine), old = r.who; r.who = 'Helen'; draw(); ui.toast(`${r.u}/${r.l} is yours now`, { action: 'Undo', onAction() { r.who = old; draw(); } }); }
+  if (e.target.closest('#again')) { const b = e.target.closest('#again'); b.setAttribute('aria-busy', 'true'); setTimeout(() => { mode = 'ready'; if (kept.length) { kept.splice(0).forEach(([u, l, p]) => list.unshift({ id: n++, u, l, p, t: 'Today, 10:42 am', who: 'Helen' })); ui.toast('The monitor had a new reading. It is in the list.'); } draw(); }, 900); }
+});
+$('who').addEventListener('click', e => {
+  const w = e.target.closest('[data-who]')?.dataset.who; if (!w) return; ui.hide($('who'));
+  const before = list.map(r => ({ ...r })), r = list.find(x => x.id === whoId), wasCur = cur === r, m0 = mode;
+  if (w === 'guest') list = list.filter(x => x !== r); else r.who = w; if (wasCur) { mode = 'ready'; cur = null; } draw();
+  ui.toast(w === 'guest' ? `${r.u}/${r.l} not kept` : `${r.u}/${r.l} moved to ${w}`, { action: 'Undo', onAction() { list = before; if (wasCur) { cur = list.find(x => x.id === r.id); mode = m0; } draw(); } });
+});
+$('tf').addEventListener('submit', e => { e.preventDefault(); const u = +$('tu').value, l = +$('tl').value, p = +$('tp').value; const bad = !u || !l ? 'Type the upper and the lower number.' : l >= u ? 'Upper must be the higher number.' : u > 260 || l < 30 ? 'Look at the monitor again: that is outside what it can show.' : ''; $('te').hidden = !bad; $('te').textContent = bad; if (bad) return; const r = { id: n++, u, l, p: p || '–', t: 'Today, 10:42 am', who: 'Helen', typed: true }; list.unshift(r); draw(); ui.close('type'); e.target.reset(); ui.toast(`${u}/${l} saved`, { action: 'Undo', onAction() { list = list.filter(x => x !== r); draw(); } }); });
+document.addEventListener('ui:state', () => { const s = ui.state; if (s === 'default') { mode = 'done'; cur = list[0]; lcd(cur.u, cur.l, cur.p); } if (s === 'lost') mode = 'lost'; if (s === 'error') { mode = 'error'; lcd('Err'); } draw(); });
+</script>
+</body>
+</html>

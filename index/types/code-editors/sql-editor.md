@@ -76,3 +76,4 @@ The tables open as a drawer from the bar. Query on top, rows below, with sideway
 - [Write SQL from words](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors/text-to-sql.md): Ask in a sentence, check how it was read, then run the query it became.
 - [Saved query with fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors/saved-query.md): Somebody writes the query once. Everybody else fills in two fields and gets the rows.
 - [Step-by-step query builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders/step-by-step-query-builder.md) in Report builders: Stack steps such as keep, summarise and sort; each one shows how many rows are left.
+- Alternative to [Dataset preview and download](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-catalogues/dataset-preview.md) in Data catalogues and dataset pages: See the rows at once. Bars over each column filter them, then download what is left.

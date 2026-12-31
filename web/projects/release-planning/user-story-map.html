@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>User story map</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, h4, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; } h1:focus, h2:focus { outline: 0; }
+  .page { width: min(1160px, 100% - 64px); margin-inline: auto; padding-block: 32px 56px; }
+  .top { margin-bottom: 24px; } .top h1 { font: var(--fw-strong) 26px/34px var(--font-display); letter-spacing: -.018em; } .top p { margin-top: 4px; color: var(--text-muted); }
+  .fine { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .is-ghost { position: fixed; inset: 0 auto auto 0; z-index: 20; margin: 0 !important; pointer-events: none; box-shadow: var(--shadow); } .is-from { visibility: hidden; }
+  .only-phone { display: none !important; }
+  @media (max-width: 800px) { .page { width: calc(100% - 32px); padding-block: 20px 40px; } .top { margin-bottom: 16px; } .top h1 { font-size: 22px; line-height: 30px; } .only-phone { display: revert !important; } .not-phone { display: none !important; } }
+  .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 8px 24px; }
+  .line { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+  .steps { padding-bottom: 14px; } .steps li { position: relative; padding: 10px 14px; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); font-weight: var(--fw-strong); font-size: var(--fs-16); line-height: 24px; }
+  .rel { padding-bottom: 20px; border-top: 2px solid var(--text); } .rel__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; padding: 10px 0 12px; } .rel__head h2 { font-size: var(--fs-20); line-height: 28px; } .rel__load { margin-left: auto; } .is-over-full { color: var(--bad); font-weight: var(--fw-strong); } .miss { color: var(--warn); font-weight: var(--fw-medium); }
+  .cell { display: flex; flex-direction: column; gap: 8px; min-width: 0; min-height: 60px; border-radius: var(--r-md); } .cell.is-over { outline: 2px dashed var(--accent); outline-offset: 3px; } .cell.is-empty { border: 1px dashed var(--line-press); }
+  .card { display: flex; justify-content: space-between; align-items: start; gap: 8px; width: 100%; min-height: 60px; padding: 10px 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; line-height: 20px; text-align: left; cursor: grab; user-select: none; overflow-wrap: anywhere; } .card:hover { background: var(--wash-1); } .card small { flex: none; font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .cell__step { display: none; } .add { align-self: start; color: var(--text-muted); }
+  .cell .ui-input { min-height: 44px; }
+  @media (max-width: 800px) { .steps { display: none; } .rel { border: 0; } .rel[data-off] { display: none; } .line { grid-template-columns: minmax(0, 1fr); gap: 0; } .cell { padding: 14px 0; border-top: 1px solid var(--line); border-radius: 0; } .cell.is-empty { border: 0; border-top: 1px solid var(--line); min-height: 0; } .cell__step { display: block; font-size: var(--fs-16); } .card { min-height: 52px; } #which { display: flex !important; margin-bottom: 8px; } #which button { flex: 1; } .rel__load { margin-left: 0; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="top"><div><h1>Order app: what comes out when</h1><p>Read across: the steps of a customer. Read down: what waits for a later version.</p></div></header>
+  <div class="ui-segment only-phone" role="group" aria-label="Version" id="which"></div>
+  <ol class="line steps" id="steps" aria-label="Steps of a customer"></ol><div id="map"></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="mv" popover></div>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], D = ui.date, state = ui.state, esc = ui.escape;
+const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`;
+const put = (el, html) => { const k = el.contains(document.activeElement) && document.activeElement.dataset.k; el.innerHTML = html; if (k) $(`[data-k="${CSS.escape(k)}"]`, el)?.focus({ preventScroll: true }); };
+const day = (iso, long) => { const d = D.fromIso(iso); return `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${long ? D.MONTHS[d.getMonth()] : D.MONTHS[d.getMonth()].slice(0, 3)}`; };
+function dragger(sel, zoneSel, drop) { let d, late = 0; const stop = () => { d?.ghost?.remove(); d?.card.classList.remove('is-from'); $$('.is-over').forEach((n) => n.classList.remove('is-over')); d = null; };
+  addEventListener('pointerdown', (e) => { const card = e.target.closest(sel); if (card && !e.button && e.pointerType !== 'touch') d = { card, x: e.clientX, y: e.clientY }; });
+  addEventListener('pointermove', (e) => { if (!d) return; if (!d.ghost) { if (Math.hypot(e.clientX - d.x, e.clientY - d.y) < 6) return; const r = d.card.getBoundingClientRect(); d.dx = d.x - r.left; d.dy = d.y - r.top; d.ghost = d.card.cloneNode(true); d.ghost.classList.add('is-ghost'); d.ghost.style.width = r.width + 'px'; document.body.append(d.ghost); d.card.classList.add('is-from'); }
+    d.ghost.style.transform = `translate(${e.clientX - d.dx}px, ${e.clientY - d.dy}px)`; const zone = document.elementFromPoint(e.clientX, e.clientY)?.closest(zoneSel); $$('.is-over').forEach((n) => n !== zone && n.classList.remove('is-over')); zone?.classList.add('is-over'); d.zone = zone;
+    d.before = zone && $$(sel, zone).find((n) => { const r = n.getBoundingClientRect(); return n !== d.card && e.clientY < r.top + r.height / 2; }); });
+  addEventListener('pointerup', () => { if (d?.ghost) { late = Date.now(); const { card, zone, before } = d; stop(); if (zone) drop(card.dataset.id, zone, before?.dataset.id); } else d = null; });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && d?.ghost) { late = Date.now(); stop(); } }); addEventListener('click', (e) => { if (Date.now() - late < 60) { e.preventDefault(); e.stopPropagation(); } }, true); }
+const STEPS = ['Find', 'Choose', 'Pay', 'Receive', 'Return'], REL = [['5.0', '2027-01-27', 30], ['5.1', '2027-03-24', 30], ['Later', '', 0]];
+let S = [['5.0', 0, 'Search by product name', 5], ['5.0', 1, 'Pick size and colour', 3], ['5.0', 1, 'See stock for each size', 5], ['5.0', 2, 'Pay with a saved card', 8], ['5.0', 3, 'Track a parcel', 5], ['5.0', 4, 'Ask for a return', 3], ['5.1', 0, 'Filter by price', 3], ['5.1', 1, 'Size guide', 2], ['5.1', 2, 'Gift cards', 5], ['5.1', 3, 'Choose a delivery day', 8], ['5.1', 4, 'Print a return label', 3], ['Later', 0, 'Search by photo', 13], ['Later', 1, 'Reviews with photos', 5], ['Later', 2, 'Pay in 4 parts', 8], ['Later', 3, 'Pick up in a store', 8], ['Later', 4, 'Swap for another size', 8]].map(([rel, step, t, p], i) => ({ id: 's' + i, rel, step, t, p }));
+if (state === 'step-missing') S.find((s) => s.t === 'Ask for a return').rel = 'Later';
+if (state === 'too-much') S.filter((s) => ['Gift cards', 'Choose a delivery day'].includes(s.t)).forEach((s) => s.rel = '5.0');
+if (state === 'empty') S = [];
+let see = '5.0', cur, adding, next = 100;
+$('#steps').innerHTML = STEPS.map((s) => `<li>${s}</li>`).join('');
+function draw() {
+  put($('#which'), REL.map(([r]) => `<button type="button" data-value="${r}" data-k="w${r}" aria-pressed="${r === see}">${r}</button>`).join(''));
+  put($('#map'), REL.map(([r, date, cap]) => { const mine = S.filter((s) => s.rel === r), sum = mine.reduce((a, s) => a + s.p, 0), gaps = mine.length && cap ? STEPS.filter((_, i) => !mine.some((s) => s.step === i)) : [];
+    return `<section class="rel" ${r === see ? '' : 'data-off'} aria-label="${r}"><div class="rel__head"><h2>${r}</h2>${date ? `<span class="ui-muted">out ${day(date)}</span>` : '<span class="ui-muted">no date yet</span>'}${gaps.length ? `<span class="miss">Nothing for “${gaps.slice(0, -1).join('”, “')}${gaps.length > 1 ? '” and “' : ''}${gaps.at(-1)}” yet: customers get stuck there</span>` : ''}<span class="rel__load ui-num ${cap && sum > cap ? 'is-over-full' : 'ui-muted'}">${cap ? `${sum} of ${cap} points${sum > cap ? `, ${sum - cap} too many` : ''}` : many(mine.length, 'story', 'stories')}</span></div>
+    <div class="line">${STEPS.map((step, i) => { const c = mine.filter((s) => s.step === i), key = r + i; return `<div class="cell${c.length || r === 'Later' ? '' : ' is-empty'}" data-rel="${r}" data-step="${i}"><b class="cell__step">${step}</b>${c.map((s) => `<button class="card" type="button" data-id="${s.id}" data-k="${s.id}" data-ui-menu="mv" aria-label="${esc(s.t)}, ${s.p} points, ${r}, step ${step}. Move">${esc(s.t)}<small aria-hidden="true">${s.p}</small></button>`).join('')}${adding === key ? `<input class="ui-input" id="new" data-k="new" aria-label="New story for ${step} in ${r}" placeholder="What can people do?" maxlength="80">` : `<button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon add" type="button" data-k="a${key}" data-add="${key}" aria-label="Add a story to ${step} in ${r}">${ui.icon('plus', 'sm')}</button>`}</div>`; }).join('')}</div></section>`; }).join(''));
+}
+function move(id, rel, step, before) { const old = S.map((s) => ({ ...s })), s = S.find((x) => x.id === id), was = s.rel; if (s.rel === rel && s.step === step && !before) return; S = S.filter((x) => x !== s); s.rel = rel; s.step = step; const at = before ? S.findIndex((x) => x.id === before) : S.length; S.splice(at, 0, s); draw();
+  if (was !== rel) ui.toast(`“${s.t}” is now in ${rel}`, { action: 'Undo', onAction() { S = old; draw(); } }); }
+document.addEventListener('click', (e) => { const c = e.target.closest('.card'); if (!c) return; cur = c.dataset.id; const s = S.find((x) => x.id === cur); $('#mv').innerHTML = `<div class="ui-menu__label">Move to</div>${REL.map(([r, d]) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${r === s.rel}" data-to="${r}">${ui.icon('check')}<span>${r}</span><span class="ui-menu__end">${d ? day(d) : ''}</span></button>`).join('')}<div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-del>${ui.icon('trash')}<span>Delete story</span></button>`; }, true);
+$('#mv').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const s = S.find((x) => x.id === cur); ui.hide($('#mv')); if (b.dataset.to) move(cur, b.dataset.to, s.step); else { const old = S; S = S.filter((x) => x !== s); draw(); ui.toast(`“${s.t}” deleted`, { action: 'Undo', onAction() { S = old; draw(); } }); } });
+$('#which').onclick = (e) => { const b = e.target.closest('button'); if (b) { see = b.dataset.value; draw(); } };
+$('#map').addEventListener('click', (e) => { const b = e.target.closest('[data-add]'); if (b) { adding = b.dataset.add; draw(); $('#new').focus(); } });
+addEventListener('keydown', (e) => {
+  if (e.target.id === 'new') { if (e.key === 'Enter' && e.target.value.trim()) { const c = e.target.closest('.cell'); S.push({ id: 's' + next++, rel: c.dataset.rel, step: +c.dataset.step, t: e.target.value.trim(), p: 3 }); draw(); $('#new').value = ''; $('#new').focus(); } if (e.key === 'Escape') { const k = adding; adding = null; draw(); $(`[data-add="${k}"]`).focus(); } return; }
+  const c = e.target.closest('.card'); if (!c || !e.altKey || !e.key.startsWith('Arrow')) return; e.preventDefault(); e.stopPropagation(); const s = S.find((x) => x.id === c.dataset.id), r = REL.findIndex((x) => x[0] === s.rel), dy = { ArrowUp: -1, ArrowDown: 1 }[e.key] || 0, dx = { ArrowLeft: -1, ArrowRight: 1 }[e.key] || 0; if (!REL[r + dy] || !STEPS[s.step + dx]) return; see = REL[r + dy][0]; move(s.id, REL[r + dy][0], s.step + dx); $(`[data-id="${s.id}"]`).focus(); }, true);
+$('#map').addEventListener('focusout', (e) => { if (e.target.id === 'new' && !e.target.value.trim()) setTimeout(() => { if (adding && document.activeElement.id !== 'new') { adding = null; draw(); } }); });
+dragger('.card', '.cell', (id, zone, before) => move(id, zone.dataset.rel, +zone.dataset.step, before));
+draw();
+</script>
+</body>
+</html>

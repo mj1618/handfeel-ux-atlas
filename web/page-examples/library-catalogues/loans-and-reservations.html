@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My loans and reservations</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: var(--sp-3) var(--sp-8); border-bottom: 1px solid var(--line); min-height: 52px; }
+.top > * { min-width: 0; }
+.cover { --k: var(--c1); position: relative; display: flex; flex-direction: column; justify-content: space-between; flex: none; width: var(--w, 56px); aspect-ratio: 2 / 3; overflow: hidden; border-radius: 2px var(--r-sm) var(--r-sm) 2px; background: color-mix(in oklab, var(--k) 20%, var(--surface)); color: var(--text); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--k) 40%, var(--surface)); }
+.cover svg { position: absolute; inset: auto 0 0; width: 100%; color: var(--k); }
+.cover b { position: relative; padding: 10px 10px 0 12px; font-size: 13px; line-height: 16px; font-weight: 600; overflow-wrap: anywhere; }
+.k1 { --k: var(--c1); } .k2 { --k: var(--c2); } .k3 { --k: var(--c3); } .k4 { --k: var(--c4); } .k5 { --k: var(--c5); } .k6 { --k: var(--c6); }
+.yes { color: var(--good); font-weight: var(--fw-medium); }
+@media (max-width: 860px) { .top { padding-inline: var(--sp-4); } }
+.line { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 0 var(--sp-4); align-items: center; padding: var(--sp-3) 0; border-top: 1px solid var(--line); }
+.line h3 { margin: 0; font-size: var(--fs-14); line-height: var(--lh-14); font-weight: 600; } .line p { margin: 2px 0 0; }
+.late { color: var(--bad); font-weight: 600; } .soon { font-weight: 600; }
+.part > .ui-heading { margin-bottom: var(--sp-2); }
+@media (max-width: 480px) { .line { align-items: start; } .line > .ui-row, .line > .ui-btn { grid-column: 2; justify-self: start; margin-top: var(--sp-2); } }
+</style>
+</head>
+<body>
+<header class="top"><b>Merriford Libraries</b><span class="ui-small ui-muted ui-truncate">Imogen Kerr</span></header>
+<main class="ui-page ui-page--narrow">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="head"></h1></div><div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary" id="all"></button></div></header>
+  <section class="part" id="p-ready" aria-labelledby="h1"><div class="ui-heading"><h2 id="h1">Ready to collect</h2></div><div id="ready"></div></section>
+  <section class="part" id="p-loans" aria-labelledby="h2"><div class="ui-heading"><h2 id="h2">With you</h2></div><div id="loans"></div></section>
+  <section class="part" id="p-wait" aria-labelledby="h3"><div class="ui-heading"><h2 id="h3">Reserved</h2></div><div id="wait"></div></section>
+  <div class="ui-empty" id="empty" hidden><i data-ui-art="search"></i><h3>No books with you</h3><p>What you borrow or reserve shows here, with the day it is due.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="find">Find a book</button></div></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="later" popover><div class="ui-menu__label">Deliver it after</div><div id="weeks"></div></div>
+<script>
+/* The library: three branches, one shelf of gardening books. in = copies on the shelf now, of = copies owned, q = people waiting. */
+const BR = { c: 'Central', n: 'Northgate', h: 'Harbourside' };
+const bk = (id, t, a, y, call, sub, k, f, stock, q = 0, age = 'Adults') => ({ id, t, a, y, call, sub, k, f, stock, q, age });
+const BOOKS = [
+  bk('comp', 'Composting for Beginners', 'Bea Tamsin', 2022, '631.8 TAM', 'Soil', 5, ['Book', 'E-book'], { c: [1, 2], h: [1, 1] }),
+  bk('soil', 'Soil First', 'Amara Osei-Bonsu', 2023, '631.4 OSE', 'Soil', 2, ['Book', 'Audiobook'], { c: [0, 1], n: [1, 1] }),
+  bk('seed', 'Saving Your Own Seed', 'Ida Kowalczyk', 2017, '631.5 KOW', 'Soil', 4, ['Book'], { c: [1, 1] }),
+  bk('fruit', 'Fruit Trees for Small Gardens', 'Wendell Okoro', 2025, '634 OKO', 'Fruit', 6, ['Book', 'E-book'], { c: [0, 1], n: [0, 1] }, 7),
+  bk('prune', 'Pruning Without Fear', 'Greta Solheim', 2018, '634.04 SOL', 'Fruit', 1, ['Book', 'Large print'], { n: [1, 1], h: [0, 1] }),
+  bk('berry', 'The Berry Patch', 'Callum Reyes', 2020, '634.7 REY', 'Fruit', 3, ['Book'], { h: [1, 1] }),
+  bk('week', 'The Weekend Gardener', 'Priya Venkataraman', 2021, '635 VEN', 'Vegetables', 4, ['Book', 'Audiobook'], { c: [2, 2], h: [1, 2] }),
+  bk('first', 'First Garden: Growing Things with Children', 'Hana Mori', 2023, 'J 635 MOR', 'Vegetables', 6, ['Book'], { c: [1, 2], n: [1, 1] }, 0, 'Ages 6 to 9'),
+  bk('kitchen', 'The Small Kitchen Garden', 'Nora Haddow', 2024, '635.04 HAD', 'Vegetables', 1, ['Book', 'Large print', 'E-book'], { c: [2, 3], h: [1, 1] }),
+  bk('pots', 'Growing Vegetables in Pots', 'Tomas Lindqvist', 2022, '635.04 LIN', 'Vegetables', 3, ['Book', 'Large print', 'Audiobook'], { c: [0, 2], n: [0, 1] }, 5),
+  bk('salad', 'A Year of Salads from the Garden', 'Lucien Marchetti', 2020, '635.5 MAR', 'Vegetables', 5, ['Book'], { c: [1, 1] }),
+  bk('herb', 'Herbs for Windowsills and Balconies', 'June Abernathy', 2019, '635.7 ABE', 'Herbs', 2, ['Book', 'E-book'], { c: [0, 1], h: [1, 1] }),
+  bk('rose', 'Roses, Properly', 'Edmund Fairleigh', 2016, '635.93 FAI', 'Flowers', 6, ['Book', 'Large print'], { c: [1, 1] }),
+  bk('bulb', 'Bulbs for Every Month', 'Saskia de Wit', 2021, '635.94 DEW', 'Flowers', 4, ['Book'], { n: [1, 1] }),
+  bk('house', 'Houseplants That Forgive You', 'Marcus Delacroix', 2023, '635.96 DEL', 'Houseplants', 1, ['Book', 'E-book', 'Audiobook'], { c: [0, 2], n: [0, 1] }, 1),
+  bk('shade', 'Green in the Shade', 'Oona Bright', 2018, '635.95 BRI', 'Flowers', 3, ['Book'], { c: [1, 1] })
+];
+const book = id => BOOKS.find(b => b.id === id);
+const ART = ['<path d="M0 60V38C18 26 30 44 46 32S82 22 100 34v26Z" fill="currentColor"/>', '<circle cx="50" cy="52" r="30" fill="currentColor"/>', '<path d="M14 60V34h20v26Zm26 0V20h20v40Zm26 0V40h20v20Z" fill="currentColor"/>', '<path d="M50 60C20 52 20 18 50 4c30 14 30 48 0 56Z" fill="currentColor"/>'];
+const cover = (b, w = 56) => `<span class="cover k${b.k}" style="--w:${w}px" aria-hidden="true">${w > 90 ? `<b>${b.t}</b>` : ''}<svg viewBox="0 0 100 60">${ART[(b.y + b.k) % 4]}</svg></span>`;
+const copies = b => Object.values(b.stock).reduce((n, s) => n + s[1], 0);
+const inAt = (b, br) => (b.stock[br] || [0])[0];
+const elsewhere = b => Object.keys(b.stock).find(br => inAt(b, br));
+/* Loans last 3 weeks. Your place divided by the copies is how many loans must end first. */
+const waitText = b => { const r = Math.ceil((b.q + 1) / copies(b)); return r < 2 ? 'up to 3 weeks' : `${r * 3 - 3} to ${r * 3} weeks`; };
+const nth = n => n + (['th', 'st', 'nd', 'rd'][n % 10 > 3 || ~~(n % 100 / 10) === 1 ? 0 : n % 10]);
+const day = d => `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`;
+const inDays = n => day(ui.date.addDays(ui.date.today(), n));
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const D = ui.date, T = D.today(), plus = n => D.addDays(T, n), left = d => Math.round((d - T) / 864e5);
+let L, H, by;
+const seed = s => {
+  L = [{ b: 'week', due: plus(s === 'overdue' ? -4 : 2) }, { b: 'rose', due: plus(2) }, { b: 'house', due: plus(9), wait: 1 }, { b: 'berry', due: plus(16) }];
+  H = [{ b: 'herb', ready: plus(5) }, { b: 'pots', place: 6 }, { b: 'fruit', place: 3, copies: 2 }];
+  if (s === 'deliver-later') H[0] = { b: 'herb', place: 1, after: plus(28) };
+  if (s === 'renewed') L.forEach(l => { if (!l.wait) l.due = plus(21), l.done = 1; });
+  if (s === 'empty') L = [], H = [];
+};
+const can = () => L.filter(l => !l.wait && !l.done && left(l.due) < 7);
+const dueText = l => { const n = left(l.due); return l.done ? `<span class="yes">Renewed.</span> Due ${day(l.due)}` : n < 0 ? `<span class="late">${-n} days late</span>, was due ${day(l.due)}` : `<span class="${n < 7 ? 'soon' : ''}">Due ${day(l.due)}</span>`; };
+const est = h => { const r = Math.ceil(h.place / (h.copies || copies(book(h.b)))); return `${nth(h.place)} in line, ${r < 2 ? 'up to 3 weeks' : `${r * 3 - 3} to ${r * 3} weeks`}`; };
+const line = (b, text, act) => `<article class="line">${cover(b, 44)}<div><h3>${b.t}</h3><p class="ui-muted">${text}</p></div>${act}</article>`;
+function draw() {
+  const late = L.filter(l => left(l.due) < 0).length, soon = L.filter(l => !l.done && left(l.due) >= 0 && left(l.due) < 7).length, r = H.filter(h => h.ready), w = H.filter(h => !h.ready), c = can();
+  $('#head').textContent = !L.length && !H.length ? 'My books' : late ? `${late} ${late > 1 ? 'books are' : 'book is'} late` : soon ? `${soon} ${soon > 1 ? 'books' : 'book'} due this week` : 'Nothing due this week';
+  $('#all').hidden = !c.length; $('#all').textContent = `Renew ${c.length === 2 ? 'both' : c.length === 1 ? 'it' : 'all ' + c.length} for 3 weeks`;
+  $('#ready').innerHTML = r.map(h => line(book(h.b), `At Central, shelf K, <b>until ${day(h.ready)}</b>`, `<button class="ui-btn" data-ui-menu="later" data-ui-align="end" data-l="${h.b}" id="l-${h.b}">Deliver later</button>`)).join('');
+  $('#loans').innerHTML = [...L].sort((x, y) => x.due - y.due).map(l => line(book(l.b), dueText(l) + (l.wait ? '. Someone is waiting, so it cannot be renewed' : ''), l.wait || l.done ? '' : `<button class="ui-btn" data-renew="${l.b}" aria-label="Renew ${book(l.b).t}">Renew</button>`)).join('');
+  $('#wait').innerHTML = w.map(h => line(book(h.b), h.after ? `<b>After ${day(h.after)}.</b> You keep your place` : est(h), `<span class="ui-row">${h.after ? `<button class="ui-btn" data-now="${h.b}">Deliver now</button>` : `<button class="ui-btn" data-ui-menu="later" data-ui-align="end" data-l="${h.b}" id="l-${h.b}">Deliver later</button>`}<button class="ui-btn ui-btn--ghost ui-btn--icon" data-x="${h.b}" aria-label="Cancel ${book(h.b).t}"><i data-ui-icon="x"></i></button></span>`)).join('');
+  $('#p-ready').hidden = !r.length; $('#p-loans').hidden = !L.length; $('#p-wait').hidden = !w.length; $('#empty').hidden = !!(L.length || H.length);
+}
+const keep = () => { const l = L.map(x => ({ ...x })), h = H.map(x => ({ ...x })); return { action: 'Undo', onAction() { L = l; H = h; draw(); } }; };
+$('#weeks').innerHTML = [[7, '1 week'], [14, '2 weeks'], [28, '4 weeks'], [84, '12 weeks']].map(([n, t]) => `<button class="ui-menu__item" data-n="${n}"><span>${t}</span><span class="ui-menu__end">${inDays(n)}</span></button>`).join('');
+document.addEventListener('click', e => {
+  const t = s => e.target.closest(s); let x;
+  if (x = t('[data-l]')) by = x.dataset.l;
+  if (x = t('[data-renew]')) { const u = keep(), l = L.find(l => l.b === x.dataset.renew); l.due = plus(21); l.done = 1; draw(); ui.toast(`Renewed until ${day(l.due)}`, u); $('#head').tabIndex = -1; ($('[data-renew]') || $('#head')).focus(); }
+  if (t('#all')) { const u = keep(), c = can(); c.forEach(l => { l.due = plus(21); l.done = 1; }); draw(); $('#head').tabIndex = -1; $('#head').focus(); ui.toast(`${c.length > 1 ? c.length + ' books' : 'Book'} renewed until ${inDays(21)}`, u); }
+  if (x = t('[data-n]')) { const u = keep(), h = H.find(h => h.b === by); h.after = plus(+x.dataset.n); if (h.ready) h.place = 1, delete h.ready; ui.hide($('#later')); draw(); $(`[data-now="${by}"]`)?.focus(); ui.toast(`Comes after ${day(h.after)}. The next reader gets this copy.`, u); }
+  if (x = t('[data-now]')) { const u = keep(), h = H.find(h => h.b === x.dataset.now); delete h.after; draw(); $(`#l-${h.b}`)?.focus(); ui.toast('You get the next free copy', u); }
+  if (x = t('[data-x]')) { const u = keep(), id = x.dataset.x; H = H.filter(h => h.b !== id); draw(); ui.toast(`Reservation cancelled: ${book(id).t}`, u); }
+  if (t('#find')) ui.toast('Opens the catalogue');
+});
+document.addEventListener('ui:state', () => { seed(ui.state); draw(); });
+</script>
+</body>
+</html>

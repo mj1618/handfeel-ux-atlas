@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stacking plan: the building by floor</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-12); display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: var(--sp-6) var(--sp-10); align-items: start; } .top { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; } h1 { font-size: 24px; font-weight: 600; letter-spacing: -.015em; line-height: 1.25; } h1 span { color: var(--accent); } .tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.house { --g: 6px; border: 2px solid var(--line-field); border-bottom-width: 8px; border-radius: 6px 6px 0 0; padding: var(--g); display: grid; gap: var(--g); margin-left: 32px; } .roof { height: 18px; margin: 0 24px -2px 56px; border: 2px solid var(--line-field); border-bottom: 0; border-radius: 6px 6px 0 0; }
+.fl { display: flex; gap: var(--g); position: relative; } .fl > em { position: absolute; left: -40px; top: 50%; transform: translateY(-50%); width: 22px; text-align: right; font-style: normal; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.u { flex: var(--w) 1 0; min-width: 0; height: 104px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; padding: 10px 12px; border-radius: 4px; border: 1px solid transparent; background: var(--surface-2); color: var(--text-muted); font: inherit; text-align: left; cursor: pointer; line-height: 1.25; } .u b { font-size: 18px; font-weight: 500; font-variant-numeric: tabular-nums; } .u span { font-size: var(--fs-13); overflow-wrap: anywhere; }
+.u--later { background: var(--surface); border: 2px dashed var(--accent); color: var(--text); } .u--free { background: var(--primary); color: var(--on-primary); } .u--free b, .u--later b { font-weight: 600; font-size: 20px; } .u--off { background: none; border: 1px solid var(--line); color: var(--text-muted); } .u:hover { border-color: var(--text); } .u[aria-current=true] { outline: 3px solid var(--text); outline-offset: 1px; } .u--in { cursor: default; background: none; border: 1px solid var(--line); } .u--in:hover { border-color: var(--line); }
+.key { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 14px 0 0 32px; color: var(--text-muted); } .key span { display: flex; align-items: center; gap: 8px; } .key i { width: 18px; height: 14px; border-radius: 3px; background: var(--surface-2); border: 1px solid var(--line); } .key .a { background: var(--primary); border-color: transparent; } .key .b { background: none; border: 2px dashed var(--accent); }
+.side { display: grid; gap: var(--sp-4); position: sticky; top: 24px; } .side h2 { font-size: 20px; font-weight: 600; } .side .m { font-size: 28px; font-weight: 600; letter-spacing: -.02em; } .side .m small { font-size: var(--fs-16); font-weight: 400; color: var(--text-muted); letter-spacing: 0; }
+@media (max-width: 1000px) { .wrap { grid-template-columns: minmax(0, 1fr); padding: var(--sp-5) var(--sp-4) var(--sp-12); } .side { position: static; border-top: 1px solid var(--line-press); padding-top: var(--sp-4); } }
+@media (max-width: 640px) { .house { margin-left: 18px; --g: 4px; } .fl > em { left: -30px; } .key { margin-left: 0; } .roof { margin-left: 40px; } .u { height: 78px; padding: 6px 7px; } .u span { font-size: var(--fs-12); } .u b, .u--free b, .u--later b { font-size: 16px; } .tools { width: 100%; } .tools .ui-segment { flex: 1 1 280px; white-space: nowrap; } }
+</style>
+</head>
+<body>
+<main class="wrap"><header class="top"><h1 id="h"></h1><div class="tools"><span class="ui-segment" role="group" aria-label="Show the building on" id="on"><button type="button" data-value="2026-12-28">Today</button><button type="button" data-value="2027-01-15">15 Jan</button><button type="button" data-value="2027-02-05">5 Feb</button><button type="button" data-value="2027-03-15">15 Mar</button></span><button class="ui-btn" type="button" data-ui-menu="bd"><span id="bl">Any size</span><i data-ui-icon="chevron-down sm"></i></button></div></header>
+  <section aria-label="Kestrel Court, floor by floor"><div class="roof"></div><div class="house" id="house"></div><p class="key" id="key"><span><i class="a"></i>Free</span><span><i class="b"></i>Free later</span><span><i></i>Let</span></p></section>
+  <aside class="side" id="side" aria-live="polite"></aside></main>
+<div class="ui-menu" id="bd" popover aria-label="Size"></div>
+<script>
+const $ = id => document.getElementById(id), D = ui.date, today = D.today(), day = s => D.fromIso(s), days = (a, b) => Math.round((b - a) / 864e5), short = d => `${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`;
+const KC = 'Kestrel Court', OR = 'Orchard Row';
+// kind: ready, turn (being made ready), notice (somebody still lives there), let
+const HOMES = () => [
+  { id: 'k203', no: '203', at: KC, beds: 2, m2: 72, rent: 620, kind: 'ready', since: '2026-12-04', free: '2026-12-28', note: '3 viewings on Wednesday' },
+  { id: 'k401', no: '401', at: KC, beds: 1, m2: 52, rent: 540, kind: 'ready', since: '2026-12-19', free: '2026-12-28', note: '1 application to read' },
+  { id: 'o7', no: '7', at: OR, beds: 3, m2: 118, rent: 820, kind: 'ready', since: '2026-12-26', free: '2026-12-28', note: 'Advertised, nobody has asked yet' },
+  { id: 'k104', no: '104', at: KC, beds: 1, m2: 50, rent: 510, kind: 'turn', since: '2026-12-18', free: '2027-01-05', jobs: [['Paint the living room', 'Tran Painting, until 30 Dec', 0], ['Clean', 'Brightside, 4 Jan', 0], ['Change the lock', 'Done on 21 Dec', 1]] },
+  { id: 'k302', no: '302', at: KC, beds: 2, m2: 74, rent: 635, kind: 'turn', since: '2026-12-21', free: '2027-01-08', jobs: [['Repair the bathroom fan', 'Done on 23 Dec', 1], ['Clean', '', 0], ['Change the lock', 'You, 7 Jan', 0]] },
+  { id: 'o3', no: '3', at: OR, beds: 4, m2: 136, rent: 880, kind: 'turn', since: '2026-12-23', free: '2027-01-11', jobs: [['New carpet upstairs', 'Loomis Floors, 6 Jan', 0], ['Clean', 'Brightside, 8 Jan', 0]] },
+  { id: 'k502', no: '502', at: KC, beds: 3, m2: 98, rent: 790, kind: 'notice', leaves: '2027-01-15', free: '2027-01-22', ad: 1 },
+  { id: 'o11', no: '11', at: OR, beds: 3, m2: 118, rent: 820, kind: 'notice', leaves: '2027-01-29', free: '2027-02-03' },
+  { id: 'k303', no: '303', at: KC, beds: 2, m2: 72, rent: 640, kind: 'notice', leaves: '2027-01-31', free: '2027-02-05' }];
+const beds = n => `${n} bedroom${n > 1 ? 's' : ''}`, name = h => `${h.no} ${h.at}`;
+const FL = [[['501', 3, 96, 780], ['502', 3, 98, 790], ['503', 2, 76, 660]], [['401', 1, 52, 540], ['402', 2, 74, 640], ['403', 2, 72, 640], ['404', 1, 50, 530]], [['301', 1, 52, 530], ['302', 2, 74, 635], ['303', 2, 72, 640], ['304', 1, 50, 525]], [['201', 1, 52, 535], ['202', 2, 74, 630], ['203', 2, 72, 620], ['204', 1, 50, 535]], [['101', 2, 74, 600], ['102', 1, 50, 505], ['', 0, 46], ['104', 1, 50, 510]]];
+const ENDS = { 201: ['2027-02-28', '2027-03-08'] }; let on, size, cur, info;
+function seed() { const s = ui.state; info = {}; HOMES().filter(h => h.at === KC).forEach(h => info[h.no] = h); if (s === 'fully-let') info = {}; on = s === 'later-date' ? '2027-02-05' : '2026-12-28'; size = 0; cur = s === 'fully-let' ? '201' : s === 'later-date' ? '303' : '203'; draw(); }
+const stat = no => { const h = info[no], e = ui.state !== 'fully-let' && ENDS[no], f = h ? h.free : e ? e[1] : null; return !f ? ['let', ''] : f <= on ? ['free', 'Free'] : day(f) - day(on) > 6e9 ? ['let', ''] : ['later', `From ${short(day(f))}`]; };
+const flat = () => FL.flat().filter(u => u[0]), n = k => flat().filter(u => (!size || u[1] === size) && stat(u[0])[0] === k).length;
+function draw() { $('on').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === on)); const f = n('free'), l = n('later'); $('h').innerHTML = `Kestrel Court: ${f ? `<span>${f} free</span>` : l ? 'none free' : 'every home is let'}${l ? `, ${l} later` : ''}`;
+  $('bl').textContent = size ? beds(size) : 'Any size'; $('bd').innerHTML = [0, 1, 2, 3].map(x => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${x === size}" data-b="${x}">${ui.icon('check')}<span>${x ? beds(x) : 'Any size'}</span></button>`).join('');
+  $('house').innerHTML = FL.map((r, i) => `<div class="fl" role="group" aria-label="Floor ${5 - i}"><em aria-hidden="true">${5 - i}</em>${r.map(u => { if (!u[0]) return `<div class="u u--in" style="--w:${u[2]}"><span>Way in</span></div>`; const s = stat(u[0]), off = size && u[1] !== size; return `<button class="u u--${off ? 'off' : s[0]}" style="--w:${u[2]}" type="button" data-u="${u[0]}" tabindex="${u[0] === cur ? 0 : -1}" aria-current="${u[0] === cur}" aria-label="${u[0]}, ${beds(u[1])}, ${s[1] || 'let'}"><b>${u[0]}</b><span>${off || s[0] === 'let' ? `${u[1]} bed` : s[1]}</span></button>`; }).join('')}</div>`).join(''); side(); }
+function side() { const u = flat().find(x => x[0] === cur), h = info[cur], s = stat(cur), e = h && h.since ? days(day(h.since), today) : 0; $('side').innerHTML = `<div><h2>${cur} Kestrel Court</h2><p class="ui-muted">${beds(u[1])}, ${u[2]} m², floor ${cur[0]}</p></div><p class="m">$${u[3]} <small>a week</small></p><dl class="ui-dl ui-dl--rows"><div><dt>${s[0] === 'let' ? 'Let' : 'Free'}</dt><dd>${h ? h.free <= '2026-12-28' ? 'Now' : `From ${D.text(day(h.free))}` : ENDS[cur] && s[0] !== 'let' ? 'From 8 Mar 2027' : `Until ${cur === '204' ? '3 Jan 2028' : ENDS[cur] ? '28 Feb 2027' : `${cur % 27 + 1} Aug 2027`}`}</dd></div>${e && s[0] !== 'let' ? `<div><dt>Empty for</dt><dd>${e} days</dd></div>` : ''}${h && h.leaves ? `<div><dt>Tenant leaves</dt><dd>${short(day(h.leaves))}</dd></div>` : ''}${ENDS[cur] ? '<div><dt>New lease</dt><dd>Offered, no answer yet</dd></div>' : ''}</dl>${s[0] === 'let' ? '' : h && h.held ? `<p>${ui.icon('check', 'sm')} Held until 30 December for the next applicant.</p><button class="ui-btn ui-btn--lg" type="button" id="rel">Let it go</button>` : h ? '<button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="hold">Hold for an applicant</button>' : ''}`;
+  if ($('hold')) $('hold').onclick = () => { h.held = 1; side(); $('rel').focus({ focusVisible: false }); ui.settle($('side')); }; if ($('rel')) $('rel').onclick = () => { h.held = 0; side(); $('hold').focus({ focusVisible: false }); ui.settle($('side')); }; }
+const go = (no, f) => { cur = no; document.querySelectorAll('.u[data-u]').forEach(b => { b.setAttribute('aria-current', b.dataset.u === no); b.tabIndex = b.dataset.u === no ? 0 : -1; if (f && b.dataset.u === no) b.focus(); }); side(); };
+$('house').onclick = e => { const b = e.target.closest('[data-u]'); if (!b) return; go(b.dataset.u); if (innerWidth <= 1000) $('side').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
+$('house').onkeydown = e => { const b = e.target.closest('[data-u]'); if (!b) return; const r = FL.findIndex(x => x.some(u => u[0] === cur)), c = FL[r].findIndex(u => u[0] === cur); let t; if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { let i = c + (e.key === 'ArrowLeft' ? -1 : 1); if (FL[r][i] && !FL[r][i][0]) i += e.key === 'ArrowLeft' ? -1 : 1; t = FL[r][i]; } else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { const R = FL[r + (e.key === 'ArrowUp' ? -1 : 1)]; t = R && (R[Math.min(c, R.length - 1)][0] ? R[Math.min(c, R.length - 1)] : R[c + 1]); } else return; e.preventDefault(); if (t) go(t[0], true); };
+$('on').addEventListener('ui:change', e => { on = e.detail.value; draw(); }); $('bd').onclick = e => { const b = e.target.closest('[data-b]'); if (b) { ui.hide($('bd')); size = +b.dataset.b; draw(); } };
+document.addEventListener('ui:state', seed); seed();
+</script>
+</body>
+</html>

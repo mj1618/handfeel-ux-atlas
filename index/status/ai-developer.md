@@ -260,20 +260,20 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Merge conflict resolver `merge-conflict-resolver` | screen | 27 | mapped |  | 0 of 3 | Choose between two versions of the same lines |
 | Reference picture for a prompt `reference-picture-input` | component | 27 | mapped |  | 0 of 2 | Show a picture and say what to copy from it |
 | Service map `service-map` | screen | 27 | built | `software-catalogues` | 3 of 6 | How services depend on each other and which one hurts |
-| AI video maker `video-generator` | screen | 27 | mapped |  | 0 of 3 | Make a short clip from words or a picture |
+| AI video maker `video-generator` | screen | 27 | built | `ai-video-and-music` | 4 of 4 | Make a short clip from words or a picture |
 | Agent status sign `agent-status-glyph` | element | 26 | built | `avatars` | 1 of 4 | Tiny sign for working, needs you, done or failed |
 | Live sound visualizer `audio-visualizer` | component | 26 | reviewed | `device-permission-prompts` | 1 of 4 | Prove that the microphone hears something |
 | Time saved by an automation `automation-time-saved` | component | 26 | mapped |  | 0 of 2 | Enter what one run saves in time; every run adds up to a chart of what the automations are worth |
 | Browser console `browser-console` | screen | 26 | mapped |  | 0 of 2 | Messages and a line to try code |
 | Code outline `code-outline` | component | 26 | mapped |  | 0 of 2 | Parts of a file as a list, and where you are in it |
 | Saved sign-ins for a step `credentials-picker` | component | 26 | mapped |  | 0 of 2 | Choose or add the account a step uses |
-| Data access request `data-access-request` | flow | 26 | mapped |  | 0 of 0 | Reason, time and who approves |
-| Data catalogue `data-catalogue` | screen | 26 | mapped |  | 0 of 3 | Find data, know what it means and who owns it |
+| Data access request `data-access-request` | flow | 26 | built | `data-catalogues` | 1 of 1 | Reason, time and who approves |
+| Data catalogue `data-catalogue` | screen | 26 | built | `data-catalogues` | 3 of 3 | Find data, know what it means and who owns it |
 | Data pipeline graph `data-pipeline-graph` | screen | 26 | built | `error-tracking` | 1 of 1 | Tasks and order with state by run |
 | Database tree `database-tree` | section | 26 | mapped |  | 0 of 0 | Servers, databases, tables and columns in a tree |
-| Dataset page `dataset-page` | page | 26 | mapped |  | 0 of 5 | What the data holds, how fresh it is and how to get it |
+| Dataset page `dataset-page` | page | 26 | built | `data-catalogues` | 2 of 5 | What the data holds, how fresh it is and how to get it |
 | Dependency risks `dependency-risks` | screen | 26 | mapped |  | 0 of 0 | Package, hole, licence and upgrade |
-| Design tokens page `design-tokens-page` | page | 26 | mapped |  | 0 of 2 | Colours, sizes and spaces with their names |
+| Design tokens page `design-tokens-page` | page | 26 | built | `design-system-sites` | 3 of 3 | Colours, sizes and spaces with their names |
 | Developer toolbar `dev-toolbar` | component | 26 | mapped |  | 0 of 3 | Tools at the page edge that only the team sees |
 | Show the AI your camera or screen `live-camera-ai` | screen | 26 | mapped |  | 0 of 3 | Talk about what the camera or screen shows, live |
 | Demo page of a model `model-demo-page` | page | 26 | mapped |  | 0 of 2 | Give input, press run, see output |
@@ -287,14 +287,14 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Output fields for an AI `structured-output-builder` | component | 26 | mapped |  | 0 of 3 | Say which fields to pull out and of what kind |
 | Command output view `terminal-output` | component | 26 | built | `browser-ide` | 1 of 3 | Read coloured machine output in a page |
 | Virtual machines `virtual-machines` | screen | 26 | mapped |  | 0 of 0 | Start, stop, copy and size machines |
-| Visual change review `visual-diff-review` | screen | 26 | mapped |  | 0 of 4 | Compare before and after pictures and accept or refuse |
+| Visual change review `visual-diff-review` | screen | 26 | built | `software-testing` | 5 of 5 | Compare before and after pictures and accept or refuse |
 | Page speed figures `web-vitals` | component | 26 | mapped |  | 0 of 5 | How fast a page feels, against the goal |
-| Data quality checks list `data-quality-checks-list` | screen | 25 | mapped |  | 0 of 0 | Rules with pass or fail over time |
-| Design system site `design-system-site` | page | 25 | mapped |  | 0 of 0 | Tokens, parts and rules of a design system |
-| Lineage graph `lineage-graph` | screen | 25 | mapped |  | 0 of 0 | Where a table comes from and feeds |
+| Data quality checks list `data-quality-checks-list` | screen | 25 | built | `data-catalogues` | 1 of 1 | Rules with pass or fail over time |
+| Design system site `design-system-site` | page | 25 | built | `design-system-sites` | 3 of 3 | Tokens, parts and rules of a design system |
+| Lineage graph `lineage-graph` | screen | 25 | built | `data-catalogues` | 1 of 1 | Where a table comes from and feeds |
 | Running processes list `process-list` | screen | 25 | reviewed | `process-tree-signal-menu` | 0 of 5 | What uses this machine, and end it |
 | Storage path picker `storage-path-picker` | component | 25 | reviewed | `file-managers` | 1 of 1 | Walks storage and picks a place or file |
-| Test case runner `test-case-runner` | screen | 25 | mapped |  | 0 of 0 | Steps, pass or fail, bug |
+| Test case runner `test-case-runner` | screen | 25 | built | `software-testing` | 2 of 2 | Steps, pass or fail, bug |
 | Website change alert `website-change-alert` | screen | 25 | mapped |  | 0 of 0 | What changed on a page |
 | Activity bar `activity-bar` | component | 24 | reviewed | `sidebars` | 1 of 3 | Thin strip of icons that switches the side panel |
 | Where an agent should work `agent-workplace-picker` | component | 24 | mapped |  | 0 of 2 | Before an AI job starts: new or running session, and which branch, folder or fresh copy it may change |
@@ -322,7 +322,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | What failures have in common `failure-correlation` | component | 24 | reviewed | `log-explorers` `heatmap-outlier-explainer` | 1 of 2 | Find the field that differs in the bad cases |
 | Highlighted parts of a text `highlighted-entities` | component | 24 | mapped |  | 0 of 2 | Words coloured by kind: names, places, mood |
 | Hover documentation `hover-documentation` | component | 24 | mapped |  | 0 of 2 | Meaning and type of the word under the pointer |
-| AI music maker `music-generator` | screen | 24 | mapped |  | 0 of 3 | Describe a song and hear versions of it |
+| AI music maker `music-generator` | screen | 24 | built | `ai-video-and-music` | 3 of 3 | Describe a song and hear versions of it |
 | Network requests list `network-requests` | screen | 24 | mapped |  | 0 of 2 | What a page loads, how big and how slow |
 | Add a node `node-library` | component | 24 | mapped |  | 0 of 4 | Find the right block and put it in the right place |
 | Pipeline runs grid `pipeline-runs-grid` | component | 24 | built | `relationship-charts` | 1 of 1 | Tasks down, runs across, colour for state |

@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Street view beside a map</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+html{--toast-bottom:76px}
+html,body{height:100%;margin:0;overflow:hidden}
+.view{position:relative;height:100dvh;min-height:0;overflow:hidden;background:var(--surface-2);display:grid}
+.stage{position:absolute;inset:0;touch-action:none;cursor:grab;outline:none;user-select:none;-webkit-user-select:none}
+.stage.is-held{cursor:grabbing}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage:focus-visible::after{content:"";position:absolute;inset:3px;border:3px solid var(--accent);border-radius:var(--r-md);pointer-events:none}
+.over{position:absolute;z-index:3;display:flex;gap:var(--sp-2);align-items:center}
+.over .ui-btn:not(.ui-btn--primary){background:var(--surface-float);border-color:transparent;box-shadow:var(--shadow);color:var(--text)}
+.over .ui-btn[aria-pressed=true]:not(.ui-btn--primary){background:var(--primary);color:var(--on-primary)}
+.plate{background:var(--surface-float);color:var(--text);box-shadow:var(--shadow);border-radius:var(--r-lg);padding:var(--sp-3) var(--sp-4)}
+.plate h1{font-size:var(--fs-16);line-height:var(--lh-16);font-weight:var(--fw-strong);margin:0}
+.plate p{margin:0;font-size:var(--fs-13);color:var(--text-muted)}
+.tl{top:16px;left:16px}.tr{top:16px;right:16px}.bl{bottom:16px;left:16px}.br{bottom:16px;right:16px}
+.tl{max-width:calc(100% - 32px)}
+.stack{flex-direction:column}
+.hint{left:50%;top:50%;transform:translate(-50%,-50%);background:var(--strong);color:var(--on-strong);padding:10px 18px;border-radius:99px;font-weight:var(--fw-medium);pointer-events:none;transition:opacity .4s;white-space:nowrap}
+.hint.is-gone{opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
+.dial{width:44px;height:44px;padding:0;border-radius:50%!important;display:grid;place-items:center}
+.dial svg{width:34px;height:34px;display:block}
+.dial text{font:700 9px var(--font-ui);fill:currentColor}
+.cover{position:absolute;inset:0;z-index:6;display:grid;place-items:center;background:var(--surface);color:var(--text)}
+@media (prefers-reduced-motion:reduce){.hint{transition:none}}
+.ring{position:absolute;left:50%;bottom:112px;width:0;height:0;z-index:2;transform-style:preserve-3d}
+.step{position:absolute;left:-38px;top:-34px;width:76px;height:68px;border:0;background:none;padding:6px;cursor:pointer;display:grid;place-items:center}
+.step svg{width:62px;height:46px;overflow:visible;transition:transform var(--dur-1)}
+.step path{fill:var(--surface-float);stroke:var(--strong);stroke-width:2.5;stroke-linejoin:round}
+.step:hover path{fill:var(--accent)}.step:hover svg{transform:translateY(-6px)}
+.step:focus-visible{outline:3px solid var(--accent);border-radius:var(--r-md)}
+@media (prefers-reduced-motion:reduce){.step svg{transition:none}}
+.split{display:grid;grid-template-columns:minmax(300px,34%) 1fr;height:100dvh}
+.split .view{height:auto}
+.map{position:relative;overflow:hidden;background:var(--surface-2);touch-action:none;cursor:pointer;border-right:1px solid var(--line)}
+.map svg{display:block;width:100%;height:100%}
+.m-block{fill:var(--surface);stroke:var(--border);stroke-width:.25}
+.m-own{fill:color-mix(in oklab,var(--accent) 20%,var(--surface));stroke:var(--accent);stroke-width:.4}
+.m-park{fill:color-mix(in oklab,var(--good) 16%,var(--surface-2))}
+.m-road{fill:none;stroke:var(--bg);stroke-width:9}
+.m-line{fill:none;stroke:var(--accent);stroke-width:1.3;stroke-linecap:round}
+.m-dot{fill:var(--surface);stroke:var(--accent);stroke-width:.6}
+.m-name{font:500 3.1px var(--font-ui);fill:var(--text);text-anchor:middle}.m-name.is-own{font-weight:700}
+.m-street{font:500 2.9px var(--font-ui);fill:var(--text-muted);text-anchor:middle}
+.me{position:absolute;left:0;top:0;width:52px;height:52px;margin:-26px;border:0;background:none;padding:0;cursor:grab;touch-action:none;border-radius:50%}
+.me svg{width:100%;height:100%;overflow:visible}.me:active{cursor:grabbing}
+.me:focus-visible{outline:3px solid var(--accent)}
+.me .c{fill:var(--accent);fill-opacity:.32}.me .b{fill:var(--accent);stroke:var(--surface);stroke-width:3}
+.me.is-up .b{r:11}
+.ring{bottom:100px}
+@media (max-width:760px){.split{grid-template-columns:1fr;grid-template-rows:58fr 42fr}.split .view{order:0}.map{order:1;border-right:0;border-top:1px solid var(--line)}.ring{bottom:84px}}
+</style>
+</head>
+<body>
+<main class="split" id="split">
+  <section class="map" id="map" aria-label="Map"><svg id="svg" aria-hidden="true"></svg>
+    <button class="me" id="me" aria-label="Your place on the map. Drag it, or use up and down."><svg viewBox="-26 -26 52 52" aria-hidden="true"><path class="c" id="cone"/><circle class="b" r="9"/></svg></button>
+  </section>
+  <section class="view" id="view" aria-label="Street view">
+    <div class="stage" id="stage" tabindex="0" role="application" aria-roledescription="street view" aria-label="Street view. Left and right look around, up and down walk along the street."><canvas id="photo" aria-hidden="true"></canvas></div>
+    <div class="over tl plate"><div><h1 id="where">18 Quay Street</h1><p>Photo from March 2026</p></div></div>
+    <div class="ring" id="ring" role="group" aria-label="Walk"></div>
+    <div class="over br"><button class="ui-btn ui-btn--icon" id="out" aria-label="Zoom out"><i data-ui-icon="minus"></i></button><button class="ui-btn ui-btn--icon" id="in" aria-label="Zoom in"><i data-ui-icon="plus"></i></button></div>
+    <div class="cover" data-ui-when="no-photos" hidden><div class="ui-empty"><i data-ui-icon="map-pin"></i><h2 class="ui-title">No street photos here</h2><p>Photos exist along the blue lines on the map.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="closest">Go to the closest photo</button></div></div></div>
+  </section>
+</main>
+<script>
+/* A small 3D renderer. It stands in for the photos (or the map tiles) that a real product loads: one light, one shadow, no files. */
+/* Without a graphics card every pixel is worked out by the processor: then draw fewer of them. */
+const LIGHT = (() => { const g = document.createElement('canvas').getContext('webgl2'); if (!g) return false; const x = g.getExtension('WEBGL_debug_renderer_info'), n = String(g.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : g.RENDERER)); g.getExtension('WEBGL_lose_context')?.loseContext(); return /swiftshader|llvmpipe|software|basic render/i.test(n) && !hf.preview; })();
+function World(canvas, o = {}) {
+  const gl = canvas.getContext('webgl2', { antialias: !LIGHT, alpha: false });
+  if (!gl) return null;
+  const tris = [], soft = [], movers = [], stride = 12;
+  const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const norm = (a) => { const l = Math.hypot(...a) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
+  const mul = (a, b) => { const r = new Float32Array(16); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) r[j * 4 + i] = a[i] * b[j * 4] + a[4 + i] * b[j * 4 + 1] + a[8 + i] * b[j * 4 + 2] + a[12 + i] * b[j * 4 + 3]; return r; };
+  const look = (eye, dir, up) => { const z = norm([-dir[0], -dir[1], -dir[2]]), x = norm(cross(up, z)), y = cross(z, x); return new Float32Array([x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -dot(x, eye), -dot(y, eye), -dot(z, eye), 1]); };
+
+  /* ---- shapes. Metres, y is up. ---- */
+  let into = tris;
+  const vert = (p, n, c, t, m) => into.push(p[0], p[1], p[2], n[0], n[1], n[2], c[0], c[1], c[2], t[0], t[1], m);
+  const shape = {
+    quad(a, b, c, d, col, m = 0, uv = [0, 0, 1, 1], n) {
+      n ||= norm(cross(sub(b, a), sub(c, a)));
+      const [u0, v0, u1, v1] = uv, A = [u0, v1], B = [u1, v1], C = [u1, v0], D = [u0, v0];
+      vert(a, n, col, A, m); vert(b, n, col, B, m); vert(c, n, col, C, m); vert(a, n, col, A, m); vert(c, n, col, C, m); vert(d, n, col, D, m);
+    },
+    /* x, z: middle; y: underside; turn: degrees around y */
+    box(x, y, z, w, h, d, col, m = 0, turn = 0, faces = 'fblrtu') {
+      const s = Math.sin(turn * Math.PI / 180), k = Math.cos(turn * Math.PI / 180), W = w / 2, D = d / 2;
+      const p = (a, b, c) => [x + a * k + c * s, y + b, z - a * s + c * k];
+      const q = (...v) => shape.quad(...v, col, m);
+      if (faces.includes('f')) q(p(-W, 0, D), p(W, 0, D), p(W, h, D), p(-W, h, D));
+      if (faces.includes('b')) q(p(W, 0, -D), p(-W, 0, -D), p(-W, h, -D), p(W, h, -D));
+      if (faces.includes('r')) q(p(W, 0, D), p(W, 0, -D), p(W, h, -D), p(W, h, D));
+      if (faces.includes('l')) q(p(-W, 0, -D), p(-W, 0, D), p(-W, h, D), p(-W, h, -D));
+      if (faces.includes('t')) q(p(-W, h, D), p(W, h, D), p(W, h, -D), p(-W, h, -D));
+      if (faces.includes('u')) q(p(-W, 0, -D), p(W, 0, -D), p(W, 0, D), p(-W, 0, D));
+    },
+    tube(x, y, z, r0, r1, h, col, m = 0, n = 12, cap = true) {
+      for (let i = 0; i < n; i++) {
+        const a = i / n * 6.2832, b = (i + 1) / n * 6.2832, A = [Math.sin(a), 0, Math.cos(a)], B = [Math.sin(b), 0, Math.cos(b)];
+        const p = (v, r, t) => [x + v[0] * r, y + t, z + v[2] * r];
+        vert(p(A, r0, 0), A, col, [0, 0], m); vert(p(B, r0, 0), B, col, [0, 0], m); vert(p(B, r1, h), B, col, [0, 0], m);
+        vert(p(A, r0, 0), A, col, [0, 0], m); vert(p(B, r1, h), B, col, [0, 0], m); vert(p(A, r1, h), A, col, [0, 0], m);
+        if (cap && r1) { const u = [0, 1, 0]; vert(p(A, r1, h), u, col, [0, 0], m); vert(p(B, r1, h), u, col, [0, 0], m); vert([x, y + h, z], u, col, [0, 0], m); }
+      }
+    },
+    ball(x, y, z, rx, ry, rz, col, m = 0, n = 10, rough = 0) {
+      const at = (i, j) => { const a = i / n * 6.2832, b = j / (n / 2) * Math.PI, v = [Math.sin(b) * Math.sin(a), Math.cos(b), Math.sin(b) * Math.cos(a)], k = 1 + rough * Math.sin(v[0] * 7 + x) * Math.cos(v[1] * 6 + z) * Math.sin(v[2] * 8 + y); return [[x + v[0] * rx * k, y + v[1] * ry * k, z + v[2] * rz * k], v]; };
+      for (let j = 0; j < n / 2; j++) for (let i = 0; i < n; i++) { const a = at(i, j), b = at(i, j + 1), c = at(i + 1, j + 1), d = at(i + 1, j); for (const v of [a, b, c, a, c, d]) vert(v[0], v[1], col, [0, 0], m); }
+    },
+    /* a soft dark patch where something stands on the ground */
+    patch(x, y, z, w, d, dark = .5) { const was = into; into = into === tris ? soft : into; shape.quad([x - w / 2, y, z + d / 2], [x + w / 2, y, z + d / 2], [x + w / 2, y, z - d / 2], [x - w / 2, y, z - d / 2], [dark, 0, 0], 12); into = was; },
+    tri(a, b, c, na, nb, nc, ca, cb, cc, ta, tb, tc, m) { vert(a, na, ca, ta, m); vert(b, nb, cb, tb, m); vert(c, nc, cc, tc, m); },
+    /* build something that can move later */
+    mover(build) { const was = into, own = []; into = own; build(); into = was; const mv = { data: own, x: 0, y: 0, z: 0, turn: 0, on: true }; movers.push(mv); return mv; }
+  };
+
+  /* ---- shaders ---- */
+  const SKY = `
+  float hs(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+  float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}
+  vec3 sky(vec3 d,vec3 L){float y=max(d.y,0.);vec3 c=mix(vec3(.80,.87,.93),vec3(.27,.49,.78),pow(y,.55));
+   vec2 q=d.xz/(y+.12)*1.1;float k=ns(q)*.55+ns(q*2.3)*.28+ns(q*5.1)*.17;c=mix(c,vec3(.98,.98,.97),smoothstep(.52,.86,k)*smoothstep(.02,.28,y)*.85);
+   c+=vec3(1.,.85,.6)*pow(max(dot(d,L),0.),90.)*.5;return mix(vec3(.62,.66,.66),c,smoothstep(-.06,.02,d.y));}`;
+  const VS = `#version 300 es
+  layout(location=0)in vec3 p;layout(location=1)in vec3 n;layout(location=2)in vec3 c;layout(location=3)in vec2 t;layout(location=4)in float m;
+  uniform mat4 V,S,M;out vec3 w,N,C;out vec2 T;flat out int K;out vec4 s;
+  void main(){vec4 q=M*vec4(p,1.);w=q.xyz;N=mat3(M)*n;C=c;T=t;K=int(m+.5);s=S*q;gl_Position=V*q;}`;
+  const FS = `#version 300 es
+  precision highp float;precision highp sampler2DShadow;
+  in vec3 w,N,C;in vec2 T;flat in int K;in vec4 s;uniform vec3 E,L;uniform vec4 F;uniform vec3 A,A2;uniform sampler2DShadow Z;uniform sampler2D X;out vec4 o;${SKY}
+  void main(){
+   if(K==12){float r=length(T-.5)*2.;vec2 e=abs(T-.5)*2.;float k=(1.-smoothstep(.45,1.,e.x))*(1.-smoothstep(.45,1.,e.y));o=vec4(.03,.03,.05,k*C.r);return;}
+   vec3 n=normalize(N),b=C,D=normalize(w-E);float far=length(w-E),fine=1.-smoothstep(10.,45.,far),shine=0.;
+   vec2 q=abs(n.y)>.7?w.xz:abs(n.x)>.7?w.zy:w.xy;
+   if(K==1){b*=.86+.16*ns(q*1.3)+.16*(ns(q*60.)-.5)*fine;}
+   else if(K==2){vec2 g=q/vec2(.23,.076);g.x+=.5*mod(floor(g.y),2.);vec2 f=fract(g);float mt=max(step(f.x,.05),step(f.y,.14));float cl=1.-smoothstep(5.,16.,far);b*=mix(1.,.84+.32*hs(floor(g)),cl);b=mix(b,vec3(.42,.36,.31),mt*cl*.6);b*=.9+.2*ns(q*.7);}
+   else if(K==5){float r=floor(q.x/.14);b*=.86+.2*hs(vec2(r,floor((q.y+hs(vec2(r))*2.)/1.4)))+.1*(ns(vec2(q.x*60.,q.y*3.))-.5);b*=1.-.35*step(fract(q.x/.14),.03)*fine;shine=.10;}
+   else if(K==6){b*=.62+.75*ns(w.xz*3.+w.y*2.7)*(.6+.8*ns(vec2(w.x+w.z,w.y)*9.));}
+   else if(K==8){vec4 x=texture(X,T);b=x.rgb*x.rgb;}
+   else if(K==9){vec2 f=fract(q/vec2(.9,.6));b*=.92+.12*hs(floor(q/vec2(.9,.6)))+.1*(ns(q*20.)-.5);b*=1.-.25*max(step(f.x,.015),step(f.y,.02))*fine;}
+   else if(K==10){b*=.97+.03*ns(q*5.);b*=.80+.20*smoothstep(0.,.55,w.y)*(1.-.16*smoothstep(2.3,2.9,w.y));}
+   else if(K==11){b*=.84+.3*ns(q*70.)*fine+.08*ns(q*2.);}
+   float sh=0.;vec3 z=s.xyz*.5+.5;float nl=dot(n,L);
+   if(nl>0.){if(all(lessThan(abs(z-.5),vec3(.5)))){for(int i=0;i<4;i++){vec2 k=vec2(float(i&1)-.5,float(i>>1)-.5)*F.y;sh+=texture(Z,vec3(z.xy+k,z.z-F.z))*.25;}}else sh=1.;}
+   vec3 amb=mix(A2,A,n.y*.5+.5);vec3 c;
+   if(K==3){vec3 r=reflect(D,n);float f=.25+.75*pow(1.-abs(dot(D,n)),3.);c=mix(b*(amb+.25*sh),sky(normalize(vec3(r.x,abs(r.y)+.02,r.z)),L),f*.8);}
+   else if(K==4){c=b;}
+   else if(K==7){vec3 r=reflect(D,normalize(vec3((ns(w.xz*.09)-.5)*.10,1.,(ns(w.zx*.09+7.)-.5)*.10)));c=mix(b,sky(vec3(r.x,abs(r.y),r.z),L),.18+.6*pow(1.-max(-D.y,0.),3.));c*=.72+.28*max(sh,0.35);}
+   else{c=b*(amb+vec3(1.12,1.02,.86)*max(nl,0.)*sh*F.w);c+=shine*sky(reflect(D,n),L)*pow(1.-abs(dot(D,n)),2.)*2.;}
+   c=mix(c,vec3(.74,.81,.87),clamp(1.-exp(-far*F.x),0.,.9));
+   c=c/(c*.22+.88);o=vec4(pow(c,vec3(1./2.2)),1.);}`;
+  const SV = `#version 300 es
+  out vec2 u;void main(){u=vec2((gl_VertexID<<1)&2,gl_VertexID&2)*2.-1.;gl_Position=vec4(u,.99999,1.);}`;
+  const SF = `#version 300 es
+  precision highp float;in vec2 u;out vec4 o;uniform vec3 R,U,D,L;${SKY}void main(){vec3 c=sky(normalize(D+u.x*R+u.y*U),L);c=c/(c*.22+.88);o=vec4(pow(c,vec3(1./2.2)),1.);}`;
+  const DF = `#version 300 es
+  precision mediump float;void main(){}`;
+  const make = (v, f) => { const p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); if (!gl.getShaderParameter(h, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(h)); gl.attachShader(p, h); } gl.linkProgram(p); const u = {}; for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i++) { const n = gl.getActiveUniform(p, i).name; u[n] = gl.getUniformLocation(p, n); } return { p, u }; };
+  const main = make(VS, FS), back = make(SV, SF), depth = make(VS, DF), empty = gl.createVertexArray();
+  const load = (data) => { const vao = gl.createVertexArray(), b = gl.createBuffer(); gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(data), gl.STATIC_DRAW); [[0, 3, 0], [1, 3, 3], [2, 3, 6], [3, 2, 9], [4, 1, 11]].forEach(([i, n, at]) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, stride * 4, at * 4); }); return { vao, n: data.length / stride }; };
+  const ID = new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]);
+  const place = (m) => { const s = Math.sin(m.turn * Math.PI / 180), k = Math.cos(m.turn * Math.PI / 180); return new Float32Array([k, 0, -s, 0, 0, 1, 0, 0, s, 0, k, 0, m.x, m.y, m.z, 1]); };
+
+  const SIZE = (o.shadowSize || 2048) / (LIGHT ? 2 : 1), shadowMap = gl.createTexture(), fb = gl.createFramebuffer(), picture = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, shadowMap); gl.texImage2D(gl.TEXTURE_2D, 0, gl.DEPTH_COMPONENT24, SIZE, SIZE, 0, gl.DEPTH_COMPONENT, gl.UNSIGNED_INT, null);
+  for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, shadowMap, 0); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  gl.bindTexture(gl.TEXTURE_2D, picture); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([200, 200, 200, 255]));
+
+  let solid, patches, light, sunAt = norm(o.sun || [.5, .8, .35]);
+  const w = {
+    ...shape, gl, movers,
+    paint(source) { gl.bindTexture(gl.TEXTURE_2D, picture); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); const x = gl.getExtension('EXT_texture_filter_anisotropic'); if (x) gl.texParameterf(gl.TEXTURE_2D, x.TEXTURE_MAX_ANISOTROPY_EXT, 8); },
+    ready() { solid = load(tris); patches = load(soft); movers.forEach((m) => { m.part = load(m.data); }); w.sun(sunAt); },
+    /* turn the light: the shadow is drawn once per position, not per frame */
+    sun(dir) {
+      sunAt = norm(dir); const c = o.middle || [0, 0, 0], r = o.reach || 60, eye = [c[0] + sunAt[0] * r * 2, c[1] + sunAt[1] * r * 2, c[2] + sunAt[2] * r * 2];
+      const box = new Float32Array([1 / r, 0, 0, 0, 0, 1 / r, 0, 0, 0, 0, -1 / (r * 2), 0, 0, 0, -1, 1]);
+      light = mul(box, look(eye, sunAt.map((v) => -v), Math.abs(sunAt[1]) > .98 ? [0, 0, 1] : [0, 1, 0]));
+      gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.viewport(0, 0, SIZE, SIZE); gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.clear(gl.DEPTH_BUFFER_BIT);
+      gl.useProgram(depth.p); gl.uniformMatrix4fv(depth.u.V, false, light); gl.uniformMatrix4fv(depth.u.M, false, ID); gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1.5, 2);
+      gl.bindVertexArray(solid.vao); gl.drawArrays(gl.TRIANGLES, 0, solid.n); gl.disable(gl.POLYGON_OFFSET_FILL); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    },
+    /* cam: { eye, yaw, pitch, fov } in degrees; yaw 0 looks along -z (north), 90 along +x (east) */
+    dir(yaw, pitch) { const a = yaw * Math.PI / 180, b = pitch * Math.PI / 180; return [Math.sin(a) * Math.cos(b), Math.sin(b), -Math.cos(a) * Math.cos(b)]; },
+    draw(cam, part) {
+      const dpr = LIGHT ? .6 : Math.min(devicePixelRatio || 1, 2), W = canvas.clientWidth, H = canvas.clientHeight; if (!W || !H) return;
+      if (canvas.width !== Math.round(W * dpr) || canvas.height !== Math.round(H * dpr)) { canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); }
+      const box = part || [0, 0, 1, 1], pw = canvas.width * box[2], ph = canvas.height * box[3], a = pw / ph;
+      const f = w.dir(cam.yaw, cam.pitch), near = o.near || .08, farr = o.far || 600, up = Math.abs(cam.pitch) > 89 ? w.dir(cam.yaw, 0).map((v) => v * -Math.sign(cam.pitch)) : [0, 1, 0];
+      const t = Math.tan(cam.fov * Math.PI / 360), roll = (cam.roll || 0) * Math.PI / 180, x = norm(cross(f, up)), y = cross(x, f);
+      const upr = [0, 1, 2].map((i) => y[i] * Math.cos(roll) + x[i] * Math.sin(roll)), R = norm(cross(f, upr));
+      const P = new Float32Array([1 / (t * a), 0, 0, 0, 0, 1 / t, 0, 0, 0, 0, (near + farr) / (near - farr), -1, 0, 0, 2 * near * farr / (near - farr), 0]), V = mul(P, look(cam.eye, f, upr));
+      w.last = { V, W: W * box[2], H: H * box[3], x: W * box[0] };
+      gl.viewport(Math.round(canvas.width * box[0]), Math.round(canvas.height * box[1]), Math.round(pw), Math.round(ph));
+      if (!part || box[0] === 0) { gl.clearColor(.8, .86, .9, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); }
+      gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.useProgram(back.p); gl.bindVertexArray(empty);
+      gl.uniform3fv(back.u.R, R.map((v) => v * t * a)); gl.uniform3fv(back.u.U, upr.map((v) => v * t)); gl.uniform3fv(back.u.D, f); gl.uniform3fv(back.u.L, sunAt); gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.enable(gl.DEPTH_TEST); gl.useProgram(main.p); const u = main.u;
+      gl.uniformMatrix4fv(u.V, false, V); gl.uniformMatrix4fv(u.S, false, light); gl.uniformMatrix4fv(u.M, false, ID); gl.uniform3fv(u.E, cam.eye); gl.uniform3fv(u.L, sunAt);
+      gl.uniform4f(u.F, o.haze ?? .004, 1.6 / SIZE, o.bias || .0012, o.power ?? 1.5); gl.uniform3fv(u.A, o.above || [.46, .53, .62]); gl.uniform3fv(u.A2, o.below || [.30, .29, .28]);
+      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, picture); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, shadowMap); gl.uniform1i(u.Z, 0); gl.uniform1i(u.X, 1);
+      gl.bindVertexArray(solid.vao); gl.drawArrays(gl.TRIANGLES, 0, solid.n);
+      gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); gl.bindVertexArray(patches.vao); if (patches.n) gl.drawArrays(gl.TRIANGLES, 0, patches.n); gl.depthMask(true);
+      if (o.through) gl.disable(gl.DEPTH_TEST); for (const m of movers) if (m.on) { gl.uniformMatrix4fv(u.M, false, place(m)); gl.bindVertexArray(m.part.vao); gl.drawArrays(gl.TRIANGLES, 0, m.part.n); }
+      gl.activeTexture(gl.TEXTURE0);
+    },
+    /* where a point of the scene is on the screen; null when it is behind you */
+    spot(p) { const { V, W, H, x } = w.last, c = [0, 1, 3].map((i) => V[i] * p[0] + V[4 + i] * p[1] + V[8 + i] * p[2] + V[12 + i]); return c[2] <= .01 ? null : { x: x + (c[0] / c[2] * .5 + .5) * W, y: (.5 - c[1] / c[2] * .5) * H, far: c[2] }; }
+  };
+  return w;
+}
+/* Words and pictures on walls: one sheet of 1024 by 1024, drawn here. Returns where each one is. */
+function signSheet(list) {
+  const c = document.createElement('canvas'); c.width = c.height = 1024; const g = c.getContext('2d'), at = {}, ink = (r, g2, b) => `rgb(${r} ${g2} ${b})`;
+  let x = 0, y = 0, row = 0;
+  for (const [id, w, h, draw] of list) { if (x + w > 1024) { x = 0; y += row + 4; row = 0; } g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.translate(x, y); draw(g, w, h, ink); g.restore(); at[id] = [(x + 1) / 1024, (y + 1) / 1024, (x + w - 1) / 1024, (y + h - 1) / 1024]; x += w + 4; row = Math.max(row, h); }
+  return { c, at };
+}
+const sign = (text, back, front, size = 44, weight = 600) => (g, w, h, ink) => { g.fillStyle = ink(...back); g.fillRect(0, 0, w, h); g.fillStyle = ink(...front); g.font = `${weight} ${size}px system-ui, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; const l = text.split('\n'); l.forEach((s, i) => g.fillText(s, w / 2, h / 2 + (i - (l.length - 1) / 2) * size * 1.15, w - 16)); };
+const C = (r, g, b) => [r, g, b].map((v) => Math.pow(v / 255, 2.2));
+let seed = 7; const rnd = (a = 1, b) => { seed = (seed * 16807) % 2147483647; const v = seed / 2147483647; return b === undefined ? v * a : a + v * (b - a); };
+const pick = (l) => l[Math.floor(rnd(l.length))];
+/* a corner to build from: positions inside are relative to it and turn with it */
+const corner = (w, X, Z, turn = 0, Y = 0) => { const s = Math.sin(turn * Math.PI / 180), k = Math.cos(turn * Math.PI / 180), at = (x, z) => [X + x * k + z * s, Z - x * s + z * k];
+  return { at, box: (x, y, z, a, h, d, col, m) => { const p = at(x, z); w.box(p[0], Y + y, p[1], a, h, d, col, m, turn); }, tube: (x, y, z, r, r2, h, col, m, n) => { const p = at(x, z); w.tube(p[0], Y + y, p[1], r, r2, h, col, m, n); }, ball: (x, y, z, ...r) => { const p = at(x, z); w.ball(p[0], Y + y, p[1], ...r); } }; };
+/* Quay Street, 200 metres of it. North is -z. The office is Harbour House, number 18, on the east side. */
+const STREET_SIGNS = [
+  ['house', 500, 64, sign('HARBOUR HOUSE', [38, 52, 60], [246, 244, 238], 40)], ['n18', 90, 90, sign('18', [38, 52, 60], [246, 244, 238], 54)],
+  ['bakery', 400, 56, sign('Marlow Bakery', [122, 52, 44], [250, 240, 224], 36)], ['cafe', 400, 56, sign('Corner Lane Coffee', [44, 74, 62], [244, 240, 226], 34)],
+  ['books', 400, 56, sign('Okafor Books', [36, 50, 82], [240, 236, 224], 36)], ['bikes', 400, 56, sign('Bell Cycles', [196, 150, 60], [40, 34, 28], 36)], ['flowers', 400, 56, sign('Fern and Stem', [226, 222, 208], [52, 72, 56], 36)],
+  ['pharm', 400, 56, sign('Quay Pharmacy', [240, 242, 240], [34, 108, 84], 36)], ['station', 400, 70, sign('Quay Street Station', [30, 60, 110], [255, 255, 255], 36)], ['lane', 240, 50, sign('Lime Lane', [30, 84, 66], [255, 255, 255], 30)], ['quay', 240, 50, sign('Quay Street', [30, 84, 66], [255, 255, 255], 30)],
+  ['p', 90, 90, sign('P', [34, 84, 170], [255, 255, 255], 62)], ['ramp', 200, 90, sign('Ramp  →', [250, 250, 248], [30, 40, 50], 40)], ['let', 220, 130, sign('To let\nLevel 2', [250, 250, 248], [160, 40, 36], 42)]
+];
+function buildStreet(w, at, now = {}) {
+  const road = C(98, 98, 100), slab = C(178, 173, 164), kerb = C(150, 148, 142), white = C(236, 234, 226), glass = C(48, 60, 68), dark = C(44, 46, 50), stone = C(206, 198, 182);
+  const G = (x0, z0, x1, z1, y, c, m) => w.quad([x0, y, z1], [x1, y, z1], [x1, y, z0], [x0, y, z0], c, m);
+  G(-300, -400, 300, 400, -.02, C(120, 128, 104), 6);
+  G(-4.5, -130, 4.5, 130, 0, road, 1); G(-90, -56, 90, -48, .004, road, 1);
+  for (const s of [-1, 1]) for (const [a, b] of [[-130, -56], [-48, 130]]) { w.box(s * 6.75, 0, (a + b) / 2, 4.5, .14, b - a, slab, 9); w.box(s * 4.56, 0, (a + b) / 2, .14, .15, b - a, kerb, 10); }
+  for (let z = -128; z < 128; z += 6) if (z < -58 || z > -46) G(-.07, z, .07, z + 3, .012, white, 0);
+  for (let x = -3.6; x < 4; x += 1.2) { G(x - .3, -46, x + .3, -43, .013, white, 0); G(x - .3, 66, x + .3, 69, .013, white, 0); }
+  const S = (s) => ({ box: (z, y, out, len, h, deep, c, m) => w.box(s * (9 - out), y, z, deep, h, len, c, m), text: (id, z, y, out, len, h) => { const X = s * (9 - out), [u0, v0, u1, v1] = at[id], a = s > 0 ? z - len / 2 : z + len / 2, b = s > 0 ? z + len / 2 : z - len / 2; w.quad([X, y, a], [X, y, b], [X, y + h, b], [X, y + h, a], [1, 1, 1], 8, [u0, v0, u1, v1]); } });
+  const windowAt = (f, z, y, len, h, frame, sill) => { f.box(z, y, .02, len + .16, h + .16, .08, frame); f.box(z, y + .08, .05, len, h, .06, glass, 3); f.box(z, y + .08, .09, .05, h, .04, frame); f.box(z, y + .08 + h * .52, .09, len, .05, .04, frame); f.box(z, y - .08, .1, len + .3, .09, .26, sill); if (rnd() < .4) f.box(z - len * .32, y + .1, .083, len * .3, h - .04, .004, C(222, 216, 204)); };
+  function building(s, z0, z1, floors, wall, m, o = {}) {
+    const f = S(s), len = z1 - z0, mid = (z0 + z1) / 2, H = 4 + floors * 3.3, frame = o.frame || white, sill = o.sill || stone;
+    w.box(s * 15, 0, mid, 12, H, len - .02, wall, m); f.box(mid, H, .25, len - .02, .35, .9, sill, 10); f.box(mid, H + .35, 0, len - .02, .5, .3, wall, m); f.box(mid, 3.75, .12, len - .02, .22, .3, sill, 10);
+    const n = Math.max(2, Math.round(len / (o.gap || 2.7)));
+    for (let k = 1; k <= floors; k++) for (let i = 0; i < n; i++) windowAt(f, z0 + (i + .5) * len / n, .9 + k * 3.3 + .2, o.wide || 1.15, 1.75, frame, sill);
+    if (o.shop) {
+      const c = o.colour; f.box(mid, .14, .06, len - .8, 3.1, .12, c); f.box(mid, .7, .1, len - 1.4, 2.2, .1, glass, 3); for (let i = 0; i <= 3; i++) f.box(z0 + .7 + i * (len - 1.4) / 3, .14, .14, .1, 2.9, .12, c);
+      const d = z0 + .7 + (len - 1.4) / 2; f.box(d, .16, .16, 1.1, 2.3, .05, C(70, 78, 82), 3); f.box(d + .42, 1.1, .24, .05, .4, .08, C(210, 180, 110));
+      f.box(mid, 3.05, .14, len - .7, .62, .14, c); f.text(o.shop, mid, 3.1, .235, Math.min(len - 1.2, 3.8), .52);
+      if (o.awning) { const X = (v) => s * (9 - v), a = z0 + .5, b = z1 - .5, k = 12; for (let i = 0; i < k; i++) { const p = a + i * (b - a) / k, q = p + (b - a) / k, col = i % 2 ? white : o.awning, y0 = 2.95, y1 = 2.35; s > 0 ? w.quad([X(1.5), y1, p], [X(1.5), y1, q], [X(.2), y0, q], [X(.2), y0, p], col, 0, undefined, [-.4, .9, 0]) : w.quad([X(1.5), y1, q], [X(1.5), y1, p], [X(.2), y0, p], [X(.2), y0, q], col, 0, undefined, [.4, .9, 0]); w.box(X(1.5), y1 - .2, (p + q) / 2, .02, .2, q - p, col); } }
+    } else if (o.door !== false) { const d = z0 + len * .28; f.box(d, .14, .05, 1.5, 2.9, .14, frame); f.box(d, .16, .1, 1.1, 2.2, .1, o.doorColour || C(60, 84, 92), 5); f.box(d, 2.45, .1, 1.1, .45, .1, glass, 3); f.box(d, .14, .55, 1.7, .16, 1, stone, 10); for (let z = z0 + len * .28 + 2.6; z < z1 - 1; z += 2.7) windowAt(f, z, 1.1, 1.3, 1.9, frame, sill); }
+  }
+  const brick = C(164, 92, 72), brown = C(142, 104, 82), pale = C(214, 204, 184), cream = C(232, 222, 200), grey = C(150, 154, 156), blue = C(150, 172, 184), sand = C(206, 180, 142);
+  /* east side */
+  building(1, 100, 128, 3, grey, 10); building(1, 78, 100, 2, brown, 2); building(1, 60, 78, 3, cream, 10, { shop: 'pharm', colour: C(60, 122, 100) });
+  building(1, 47, 60, 2, brown, 2, { shop: 'books', colour: C(36, 50, 82), awning: C(52, 70, 108) }); building(1, 34, 47, 3, blue, 10, { shop: 'flowers', colour: C(76, 100, 82) }); building(1, 22, 34, 2, sand, 10, { doorColour: C(130, 60, 48) });
+  /* Harbour House, z -6 to 22 */
+  { const f = S(1), wall = brick, fr = C(52, 58, 62); building(1, -6, 22, 4, wall, 2, { frame: fr, door: false, gap: 3.1, wide: 1.9 });
+    for (const z of [-3, 1.2, 15, 19]) windowAt(f, z, .9, 2.6, 2.2, fr, stone);
+    f.box(8, .14, .04, 7, 3.5, .2, stone, 10); f.box(8, .2, .16, 5.4, 3, .1, fr); f.box(8, .22, .2, 5, 2.85, .1, glass, 3); for (const z of [6.1, 7.4, 8.6, 9.9]) f.box(z, .22, .26, .07, 2.85, .06, fr); f.box(7.85, 1, .3, .04, .9, .06, C(210, 210, 206)); f.box(8.15, 1, .3, .04, .9, .06, C(210, 210, 206));
+    f.box(8, 3.5, 1, 7.4, .24, 2, fr); f.text('house', 8, 4.02, .3, 6, .72); f.text('n18', 5.1, 2, .16, .6, .6);
+    f.box(9.2, .14, 1, 4.6, .16, 2, stone, 10); f.box(9.2, .3, .7, 4.6, .14, 1.4, stone, 10);
+    /* the ramp, south of the steps */ const X = (v) => 9 - v; w.quad([X(1.7), .15, 16.6], [X(.4), .15, 16.6], [X(.4), .44, 11.5], [X(1.7), .44, 11.5], C(188, 182, 172), 9); w.quad([X(1.7), .14, 11.5], [X(1.7), .14, 16.6], [X(1.7), .16, 16.6], [X(1.7), .44, 11.5], stone, 10);
+    for (const z of [11.6, 13.3, 15, 16.6]) w.tube(X(1.66), .14, z, .025, .025, 1.1 + (16.6 - z) * .05, fr, 0, 8); w.quad([X(1.68), 1.22, 16.6], [X(1.68), 1.5, 11.6], [X(1.68), 1.55, 11.6], [X(1.68), 1.27, 16.6], fr); f.text('ramp', 14.2, 1.7, .14, .9, .42); if (!now.old) f.text('let', 1.2, 6.2, .16, 1.9, 1.1); }
+  building(1, -20, -6, 3, cream, 10, { shop: 'bakery', colour: C(122, 52, 44), awning: C(156, 66, 54) }); building(1, -33, -20, 2, brown, 2, { doorColour: C(44, 74, 62) }); building(1, -47, -33, 3, pale, 10, { shop: 'cafe', colour: C(44, 74, 62), awning: C(60, 98, 80) });
+  building(1, -76, -57, 4, grey, 10); building(1, -100, -76, 3, brick, 2); building(1, -128, -100, 5, pale, 10);
+  /* west side, with a small park opposite the office */
+  building(-1, 98, 128, 4, brick, 2); building(-1, 74, 98, 1, cream, 10, { shop: 'station', colour: C(30, 60, 110) }); building(-1, 58, 74, 3, pale, 10); building(-1, 42, 58, 2, brick, 2, { shop: 'bikes', colour: C(196, 150, 60) }); building(-1, 26, 42, 3, grey, 10, { doorColour: C(52, 70, 108) });
+  building(-1, -24, -8, 2, sand, 10, { doorColour: C(60, 84, 92) }); building(-1, -47, -24, 3, brown, 2); building(-1, -80, -57, 3, cream, 10); building(-1, -128, -80, 4, brown, 2);
+  G(-30, -8, -9, 26, .1, C(112, 142, 76), 6); w.box(-9.1, .1, 9, .3, .5, 33, stone, 10); w.box(-30, 0, 9, .6, 9, 34, brown, 2); G(-30, 7.6, -9, 10, .115, slab, 9);
+  if (now.old) { for (const z of [2, 14]) { w.box(9 - 1.4, .14, z, 1.3, 9, .08, C(120, 124, 128)); } for (const y of [3.4, 6.2, 9.1]) { w.box(9 - 1.4, y, 8, 1.4, .08, 27, C(180, 150, 104), 5); w.box(9 - 2, y + 1, 8, .05, .05, 27, C(120, 124, 128)); } for (let z = -5; z < 22; z += 2.6) w.tube(9 - 2.05, .14, z, .03, .03, 11, C(120, 124, 128), 0, 6); w.box(9 - 2.08, .14, 8, .03, 2.4, 27, C(210, 206, 196), 10); }
+  /* trees, lamps, benches */
+  const tree = (x, z, h = 5) => { const y = .1, leaf = now.old ? pick([C(180, 122, 50), C(170, 98, 44), C(190, 146, 62)]) : pick([C(92, 128, 58), C(80, 118, 56), C(104, 136, 66)]); w.tube(x, y, z, .15, .09, h * .5, C(98, 82, 66), 10, 8); for (let i = 0; i < 9; i++) { const r = rnd(.8, 1.35) * h / 5, a = i / 9 * 6.28; w.ball(x + Math.cos(a) * rnd(.4, 1.1), y + h * rnd(.6, .98), z + Math.sin(a) * rnd(.4, 1.1), r, r * .85, r, leaf, 6, 12, .16); } w.box(x, .14, z, 1.1, .02, 1.1, C(96, 84, 70), 1); w.patch(x, .17, z, 1.4, 1.4, .5); };
+  for (const z of [-36, -14, 30, 52, 72, 96]) tree(5.6, z, rnd(4.6, 5.8)); for (const z of [-40, -20, 36, 50, 90, 112]) tree(-5.6, z, rnd(4.6, 5.6)); for (const [x, z] of [[-13, -2], [-19, 3], [-25, 14], [-14, 18], [-21, 22], [-27, -3]]) tree(x, z, rnd(5.5, 7.5));
+  const lamp = (x, z) => { const s = Math.sign(x); w.tube(x, .14, z, .07, .05, 5.2, dark, 0, 8); w.box(x - s * .5, 5.3, z, 1.1, .07, .1, dark); w.box(x - s * .95, 5.22, z, .5, .09, .22, white, 4); w.patch(x, .155, z, .6, .6, .5); };
+  for (const z of [-28, 4, 40, 78, 108]) lamp(5, z); for (const z of [-32, -10, 24, 64, 100]) lamp(-5, z);
+  const bench = (x, z, t) => { const b = corner(w, x, z, t, .14); for (let i = 0; i < 4; i++) b.box(0, .42, -.2 + i * .13, 1.7, .04, .1, C(156, 112, 74), 5); for (let i = 0; i < 3; i++) b.box(0, .58 + i * .14, .28, 1.7, .1, .04, C(156, 112, 74), 5); for (const s of [-.7, .7]) b.box(s, 0, 0, .06, .44, .5, dark); w.patch(x, .16, z, 1.1, 2.1, .6); };
+  bench(-8.2, 3, 90); bench(-8.2, 14, 90); bench(-14, 11.4, 180);
+  const post = (x, z, id, side) => { w.tube(x, .14, z, .035, .035, 2.7, C(150, 152, 154), 0, 8); const [a, b, c, d] = at[id], L = id === 'p' ? .5 : 1.1, h = id === 'p' ? .5 : .24, y = 2.35; w.box(x, y - .01, z, .02 + (side ? L : 0), h + .02, side ? .02 : L, C(200, 200, 200)); if (side) { w.quad([x - L / 2, y, z + .02], [x + L / 2, y, z + .02], [x + L / 2, y + h, z + .02], [x - L / 2, y + h, z + .02], [1, 1, 1], 8, [a, b, c, d]); w.quad([x + L / 2, y, z - .02], [x - L / 2, y, z - .02], [x - L / 2, y + h, z - .02], [x + L / 2, y + h, z - .02], [1, 1, 1], 8, [a, b, c, d]); } };
+  post(5, 25, 'p', 1); post(5.3, -42.4, 'lane', 1); post(-5.3, 71, 'quay', 1);
+  /* cafe tables, planters at the door */
+  for (const z of [-44, -41, -38]) { w.tube(7.2, .14, z, .22, .22, .03, dark); w.tube(7.2, .14, z, .03, .03, .72, dark, 0, 6); w.tube(7.2, .86, z, .36, .36, .03, white, 0, 16); for (const d of [-.62, .62]) { w.box(7.2, .56, z + d, .38, .04, .38, C(156, 112, 74), 5); w.box(7.2, .6, z + d * 1.28, .38, .42, .03, C(156, 112, 74), 5); w.box(7.2, .14, z + d, .3, .42, .3, dark); } w.patch(7.2, .16, z, 1.3, 1.9, .5); }
+  for (const z of [4, 12]) { w.box(7.7 + (z > 5 ? .2 : 0) - (z > 5 ? 2.1 : 0), .14, z + (z > 5 ? 6 : 0), .7, .6, .7, C(86, 92, 96), 10); w.ball(7.7 + (z > 5 ? -1.9 : 0), 1, z + (z > 5 ? 6 : 0), .45, .5, .45, C(74, 104, 56), 6, 12, .2); }
+  /* parked cars */
+  const paint = [C(196, 200, 204), C(52, 62, 78), C(150, 44, 40), C(232, 232, 228), C(70, 100, 128), C(62, 64, 66), C(104, 118, 98)];
+  for (const [x, zs] of [[3.4, [-34, -28, -12, 28, 34, 41, 56, 62, 84, 90]], [-3.4, [-38, -22, -16, 6, 12, 31, 38, 46, 80, 86, 104]]]) for (const z of zs) { car(w, x, z, x > 0 ? 180 : 0, pick(paint)); }
+  if (!now.empty) { for (const [x, z, t] of [[6.6, -2, 0], [6.9, 27, 180], [6.2, 28.3, 180], [-7, 20, 0], [-6.6, -30, 90], [7, -26, 0], [6.6, 57, 0], [-7.2, 66, 180]]) person(w, x, z, t); }
+}
+function car(w, X, Z, turn, col) {
+  const k = turn === 180 ? -1 : 1, W = .86, glass = C(34, 42, 48), dark = C(30, 31, 33), P = (x, y, z) => [X + x * k, y, Z + z * k];
+  /* side view, front at -z */
+  const low = [[-2.15, .32], [-2.2, .62], [-1.95, .8], [-1.05, .92], [1.75, .95], [2.12, .85], [2.15, .34]], top = [[-1.05, .92], [-.35, 1.42], [.95, 1.44], [1.75, .95]];
+  const strip = (l, wd, wd2, mats) => { for (let i = 0; i < l.length - 1; i++) { const [z0, y0] = l[i], [z1, y1] = l[i + 1], a = wd2 && y0 > 1 ? wd2 : wd, b = wd2 && y1 > 1 ? wd2 : wd; w.quad(P(a, y0, z0), P(-a, y0, z0), P(-b, y1, z1), P(b, y1, z1), mats?.[i] ? glass : col, mats?.[i] ? 3 : 0); } };
+  const shiny = 0; strip(low, W); strip(top, W - .04, .66, [1, 0, 1]);
+  for (const s of [-1, 1]) {
+    const side = (l, a, b, c, m) => { for (let i = 1; i < l.length - 1; i++) { const q = [l[0], l[i], l[i + 1]].map(([z, y]) => P(s * (y > 1 ? b : a), y, z)); s < 0 ? w.tri(...q.reverse(), ...Array(3).fill([s * k, .1, 0]), c, c, c, [0, 0], [0, 0], [0, 0], m) : w.tri(...q, ...Array(3).fill([s * k, .1, 0]), c, c, c, [0, 0], [0, 0], [0, 0], m); } };
+    side(low, W, W, col, shiny); side(top, W - .04, .66, col, 0); side([[-.86, .97], [-.3, 1.36], [.3, 1.37], [.3, .97]], W - .035, .675, glass, 3); side([[.38, .97], [.38, 1.37], [.88, 1.37], [1.45, .97]], W - .035, .675, glass, 3);
+    for (const z of [-1.35, 1.32]) { const n = 16; for (const [r, x, c] of [[.33, .02, dark], [.2, .035, C(176, 178, 180)]]) for (let i = 0; i < n; i++) { const a = i / n * 6.283, b = (i + 1) / n * 6.283, q = [P(s * (W + x), .33, z), P(s * (W + x), .33 + Math.sin(a) * r, z + Math.cos(a) * r), P(s * (W + x), .33 + Math.sin(b) * r, z + Math.cos(b) * r)]; w.tri(...q, ...Array(3).fill([s * k, 0, 0]), c, c, c, [0, 0], [0, 0], [0, 0], 0); } w.box(X + s * W * k * .9, .02, Z + z * k, .2, .6, .5, dark); }
+    w.box(X + s * .6 * k, .62, Z - 2.17 * k, .34, .13, .06, C(240, 240, 230), 4); w.box(X + s * .62 * k, .68, Z + 2.14 * k, .3, .13, .06, C(150, 24, 22)); w.box(X + s * (W + .08) * k, .95, Z - .78 * k, .16, .12, .1, col);
+  }
+  w.box(X, .42, Z - 2.18 * k, 1, .14, .05, dark); w.box(X, .45, Z + 2.16 * k, .5, .12, .03, C(230, 230, 220)); w.patch(X, .02, Z, 2.4, 5, .85);
+}
+function person(w, X, Z, turn, Y = .14) {
+  const p = corner(w, X, Z, turn, Y), skin = pick([C(222, 178, 148), C(150, 104, 78), C(196, 148, 116)]), coat = pick([C(48, 62, 84), C(150, 72, 58), C(96, 108, 92), C(196, 176, 146), C(60, 60, 64)]), leg = pick([C(48, 52, 62), C(70, 66, 62)]);
+  p.tube(-.09, .05, .12, .065, .085, .82, leg, 0, 8); p.tube(.09, .05, -.1, .065, .085, .82, leg, 0, 8); p.box(-.09, 0, .06, .1, .08, .26, C(40, 38, 38)); p.box(.09, 0, -.16, .1, .08, .26, C(40, 38, 38));
+  p.tube(0, .8, 0, .19, .21, .52, coat, 0, 12); p.ball(0, 1.32, 0, .22, .13, .16, coat, 0, 12); p.tube(-.25, .82, .05, .05, .06, .52, coat, 0, 8); p.tube(.25, .82, -.05, .05, .06, .52, coat, 0, 8); p.tube(0, 1.4, 0, .05, .05, .1, skin, 0, 8); p.ball(0, 1.6, 0, .1, .13, .115, skin, 0, 12); p.ball(0, 1.645, .02, .11, .11, .12, C(58, 44, 36), 0, 12);
+  w.patch(X, Y + .015, Z, .8, .8, .6);
+}
+/* Looking around: drag, flick, wheel, pinch, arrow keys, and turning to a point. */
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const turnTo = (from, to) => from + ((to - from + 540) % 360 - 180);
+function lookAround(stage, cam, draw, o = {}) {
+  const wide = o.wide || 85, near = o.near || 30; let vx = 0, vy = 0, frame = 0, tween = null, held = null, last = 0; const fingers = new Map();
+  const fit = () => { cam.yaw = (cam.yaw % 360 + 360) % 360; cam.pitch = Math.max(-75, Math.min(75, cam.pitch)); cam.fov = Math.max(near, Math.min(wide, cam.fov)); };
+  const paint = () => { fit(); draw(); };
+  const tick = (t) => { frame = 0; const dt = Math.min(50, t - (last || t)); last = t; let more = false;
+    if (tween) { const k = Math.min(1, (t - tween.t0) / tween.ms), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; tween.step(e); more = k < 1; if (!more) { const d = tween.done; tween = null; d?.(); } }
+    else if (!held && Math.hypot(vx, vy) > .004) { cam.yaw += vx * dt; cam.pitch += vy * dt; const f = Math.pow(.994, dt); vx *= f; vy *= f; more = true; }
+    paint(); if (more || tween) ask(); else last = 0; };
+  const ask = () => { frame ||= requestAnimationFrame(tick); };
+  const per = () => cam.fov / stage.clientHeight;
+  const api = { ask, get busy() { return !!tween; }, stop() { vx = vy = 0; tween = null; },
+    run(ms, step, done) { vx = vy = 0; if (still || !ms) { step(1); paint(); done?.(); return; } tween = { t0: performance.now(), ms, step, done }; ask(); },
+    to(yaw, pitch = cam.pitch, fov = cam.fov, ms = 700, done) { const a = { ...cam }, y = turnTo(a.yaw, yaw); api.run(ms, (e) => { cam.yaw = a.yaw + (y - a.yaw) * e; cam.pitch = a.pitch + (pitch - a.pitch) * e; cam.fov = a.fov + (fov - a.fov) * e; }, done); },
+    zoom(k) { api.to(cam.yaw, cam.pitch, Math.max(near, Math.min(wide, cam.fov * k)), 220); } };
+  stage.addEventListener('pointerdown', (e) => { if (e.button) return; fingers.set(e.pointerId, [e.clientX, e.clientY]); stage.setPointerCapture(e.pointerId); tween = null; vx = vy = 0; held = { x: e.clientX, y: e.clientY, t: performance.now(), far: 0, x0: e.clientX, y0: e.clientY, two: fingers.size > 1 }; stage.classList.add('is-held'); o.touched?.(); });
+  stage.addEventListener('pointermove', (e) => { if (!held || !fingers.has(e.pointerId)) return; const old = [...fingers.values()]; fingers.set(e.pointerId, [e.clientX, e.clientY]);
+    if (fingers.size === 2) { const n = [...fingers.values()], d = (p) => Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]); cam.fov *= d(old) / Math.max(20, d(n)); held.two = true; held.x = e.clientX; held.y = e.clientY; ask(); return; }
+    const dx = e.clientX - held.x, dy = e.clientY - held.y, now = performance.now(), dt = Math.max(1, now - held.t); held.far = Math.max(held.far, Math.hypot(e.clientX - held.x0, e.clientY - held.y0)); cam.yaw -= dx * per(); cam.pitch += dy * per(); vx = vx * .6 - dx * per() / dt * .4; vy = vy * .6 + dy * per() / dt * .4; held.x = e.clientX; held.y = e.clientY; held.t = now; ask(); });
+  const up = (e) => { if (!fingers.delete(e.pointerId)) return; if (fingers.size) { const [p] = fingers.values(); held.x = p[0]; held.y = p[1]; return; } const h = held; held = null; stage.classList.remove('is-held'); if (still || performance.now() - h.t > 80 || h.two) vx = vy = 0; if (h.far < 6 && e.type === 'pointerup' && !h.two) { vx = vy = 0; const r = stage.getBoundingClientRect(); o.pressed?.(e.clientX - r.left, e.clientY - r.top); } ask(); o.rested?.(); };
+  stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
+  stage.addEventListener('wheel', (e) => { e.preventDefault(); o.touched?.(); tween = null; cam.fov *= Math.exp(Math.max(-60, Math.min(60, e.deltaY)) * .0022); ask(); }, { passive: false });
+  stage.addEventListener('keydown', (e) => { const s = e.shiftKey ? 45 : 15, k = { ArrowLeft: [-s, 0], ArrowRight: [s, 0], ArrowUp: [0, 10], ArrowDown: [0, -10] }[e.key]; if (e.altKey || e.ctrlKey || e.metaKey) return; if (k && !(o.keys?.(e))) { e.preventDefault(); o.touched?.(); api.to(cam.yaw + k[0], Math.max(-75, Math.min(75, cam.pitch + k[1])), cam.fov, 200); } else if (e.key === '+' || e.key === '=') { e.preventDefault(); api.zoom(.8); } else if (e.key === '-') { e.preventDefault(); api.zoom(1.25); } });
+  new ResizeObserver(ask).observe(stage); return api;
+}
+const WINDS = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'], wind = (y) => WINDS[Math.round(y / 45) % 8];
+/* which way something lies when it is out of the picture: -1 left, 0 in view, 1 right */
+const aside = (cam, yaw, half) => { const d = turnTo(cam.yaw, yaw) - cam.yaw; return Math.abs(d) < half ? 0 : Math.sign(d); };
+function fullScreen(button, el) { const on = () => document.fullscreenElement || el.classList.contains('is-full'); button.addEventListener('click', () => { if (document.fullscreenElement) document.exitFullscreen(); else el.requestFullscreen?.().catch(() => ui.toast('This page may not use the full screen')); }); document.addEventListener('fullscreenchange', () => { button.setAttribute('aria-label', on() ? 'Leave full screen' : 'Full screen'); }); }
+const noPicture = (host, words) => { host.innerHTML = `<div class="ui-empty" style="grid-area:1/1;place-self:center;color:var(--text)"><h2>This browser cannot draw the picture</h2><p>${ui.escape(words)}</p></div>`; };
+/* The places where a photo was taken, which ones are joined, and moving between them. */
+const SPOTS = [[1.2, 66, '26 Quay Street'], [1.2, 54, '24 Quay Street'], [1.2, 42, '22 Quay Street'], [1.2, 30, '20 Quay Street'], [1.2, 19, '18 Quay Street'], [1.2, 8, '18 Quay Street'], [1.2, -4, '18 Quay Street'], [1.2, -14, '16 Quay Street'], [1.2, -27, '14 Quay Street'], [1.2, -40, '12 Quay Street'], [0, -52, 'Quay Street at Lime Lane'], [14, -52, 'Lime Lane'], [28, -52, 'Lime Lane'], [-14, -52, 'Lime Lane'], [-28, -52, 'Lime Lane'], [1.2, 78, 'Quay Street Station'], [1.2, 90, 'Quay Street Station']];
+const JOINS = [[16, 15], [15, 0], [0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 8], [8, 9], [9, 10], [10, 11], [11, 12], [10, 13], [13, 14]], HOME = 5;
+const heading = (a, b) => (Math.atan2(b[0] - a[0], a[1] - b[1]) * 57.2958 + 360) % 360;
+const near = (i) => JOINS.flatMap(([a, b]) => a === i ? [b] : b === i ? [a] : []);
+function streetView({ stage, canvas, ring, changed, moved }) {
+  const cam = { eye: [1.2, 2.3, 8], yaw: 84, pitch: 5, fov: 75 }, worlds = {}; let world, at = HOME, going = false;
+  const use = (old) => { if (!worlds[old]) { const w = World(canvas, { sun: old ? [-.7, .5, -.2] : [-.55, .75, -.3], middle: [0, 0, 15], reach: 95, shadowSize: 4096 }); if (!w) return null; const s = signSheet(STREET_SIGNS); w.paint(s.c); seed = 7; buildStreet(w, s.at, { old }); w.ready(); w.sheet = s; worlds[old] = w; } world = worlds[old]; world.paint(world.sheet.c); return world; };
+  if (!use(false)) return null;
+  const draw = () => { world.draw(cam); if (ring) ring.style.transform = `perspective(420px) rotateX(58deg) rotateZ(${-cam.yaw}deg)`; moved?.(cam); };
+  const look = lookAround(stage, cam, draw, { near: 25, pressed: (x, y) => { const p = ground(x, y); if (!p) return; let best = -1, d = 9; SPOTS.forEach((s, i) => { const k = Math.hypot(s[0] - p[0], s[1] - p[1]); if (i !== at && k < d) { d = k; best = i; } }); if (best >= 0) go(best); }, keys: (e) => (e.key === 'ArrowUp' || e.key === 'ArrowDown') && !e.shiftKey && (step(e.key === 'ArrowUp' ? 0 : 180), e.preventDefault(), true) });
+  function ground(x, y) { const W = stage.clientWidth, H = stage.clientHeight, t = Math.tan(cam.fov * Math.PI / 360), f = world.dir(cam.yaw, cam.pitch), r = world.dir(cam.yaw + 90, 0), u = world.dir(cam.yaw, cam.pitch + 90), a = (x / W * 2 - 1) * t * W / H, b = (1 - y / H * 2) * t, d = [0, 1, 2].map((i) => f[i] + r[i] * a + u[i] * b); if (d[1] > -.03) return null; const k = -cam.eye[1] / d[1]; return k > 60 ? null : [cam.eye[0] + d[0] * k, cam.eye[2] + d[2] * k]; }
+  function step(off) { const want = cam.yaw + off, best = near(at).map((i) => [i, Math.abs(turnTo(want, heading(SPOTS[at], SPOTS[i])) - want)]).sort((a, b) => a[1] - b[1])[0]; if (best && best[1] < 70) go(best[0]); else ui.say('No photo that way'); }
+  function arrows() { if (!ring) return; const was = ring.contains(document.activeElement); ring.replaceChildren(...near(at).map((i) => { const b = document.createElement('button'), h = heading(SPOTS[at], SPOTS[i]); b.className = 'step'; b.style.transform = `rotate(${h}deg) translateY(-92px)`; b.setAttribute('aria-label', `Go ${wind(h)}, to ${SPOTS[i][2]}`); b.innerHTML = '<svg viewBox="0 0 60 44" aria-hidden="true"><path d="M30 5 55 30 47 38 30 21 13 38 5 30Z"/></svg>'; b.onclick = () => go(i); return b; })); if (was) stage.focus({ preventScroll: true }); }
+  function go(i, face, quick) { if (i === at && face === undefined) return; const a = [...cam.eye], s = SPOTS[i], y0 = cam.yaw, p0 = cam.pitch, y1 = face === undefined ? y0 : turnTo(y0, face), far = Math.hypot(s[0] - a[0], s[1] - a[2]), jump = quick || far > 30; at = i; going = true; arrows(); changed?.(i); look.run(jump ? 0 : 420 + far * 26, (e) => { cam.eye[0] = a[0] + (s[0] - a[0]) * e; cam.eye[2] = a[2] + (s[1] - a[2]) * e; cam.yaw = y0 + (y1 - y0) * e; if (face !== undefined) cam.pitch = p0 + (5 - p0) * e; }, () => { going = false; ui.say(`${s[2]}, looking ${wind(cam.yaw)}`); }); }
+  arrows(); return { cam, look, go, step, use(old) { use(old); look.ask(); }, get at() { return at; }, get going() { return going; } };
+}
+const $ = (id) => document.getElementById(id), stage = $('stage'), me = $('me'), map = $('map'), svg = $('svg');
+/* the same street from above: [side, from, to, name] */
+const BLOCKS = [[1, 100, 128], [1, 78, 100], [1, 60, 78, 'Quay Pharmacy'], [1, 47, 60, 'Okafor Books'], [1, 34, 47, 'Fern and Stem'], [1, 22, 34], [1, -6, 22, 'Harbour House'], [1, -20, -6, 'Marlow Bakery'], [1, -33, -20], [1, -47, -33, 'Corner Lane Coffee'], [1, -76, -57], [1, -100, -76], [-1, 98, 128], [-1, 74, 98, 'Station'], [-1, 58, 74], [-1, 42, 58, 'Bell Cycles'], [-1, 26, 42], [-1, -24, -8], [-1, -47, -24], [-1, -80, -57]];
+svg.innerHTML = `<path class="m-road" d="M0 -130V130M-90 -52H90"/><rect class="m-park" x="-31" y="-8" width="22" height="34" rx="2"/>${BLOCKS.map(([s, a, b, n]) => `<rect class="m-block${n === 'Harbour House' ? ' m-own' : ''}" x="${s > 0 ? 9 : -31}" y="${a}" width="22" height="${b - a}"/>${n ? `<text class="m-name${n === 'Harbour House' ? ' is-own' : ''}" x="${s * 20}" y="${(a + b) / 2 + (n.length > 11 ? -1 : 1)}">${n.length > 11 ? n.replace(/ (\S+)$/, `</text><text class="m-name${n === 'Harbour House' ? ' is-own' : ''}" x="20" y="${(a + b) / 2 + 3}">$1`) : n}</text>` : ''}`).join('')}<text class="m-name" x="-20" y="10">Park</text><path class="m-line" d="M1.2 90V-46L0 -52M-28 -52H28"/>${SPOTS.map(([x, z]) => `<circle class="m-dot" cx="${x}" cy="${z}" r="1.1"/>`).join('')}<text class="m-street" transform="translate(-4.8 34) rotate(-90)">Quay Street</text><text class="m-street" x="-20" y="-54.6">Lime Lane</text>`;
+let mid = [0, 8], size = 5.6, drag = null, v;
+const frameMap = () => { const w = map.clientWidth, h = map.clientHeight; size = Math.max(w / 66, 5); svg.setAttribute('viewBox', `${mid[0] - w / 2 / size} ${mid[1] - h / 2 / size} ${w / size} ${h / size}`); if (v) pinMe(v.cam); };
+const toScreen = (x, z) => [(x - mid[0]) * size + map.clientWidth / 2, (z - mid[1]) * size + map.clientHeight / 2], toMap = (e) => { const r = map.getBoundingClientRect(); return [(e.clientX - r.left - r.width / 2) / size + mid[0], (e.clientY - r.top - r.height / 2) / size + mid[1]]; };
+const closest = (p) => SPOTS.map((s, i) => [i, Math.hypot(s[0] - p[0], s[1] - p[1])]).sort((a, b) => a[1] - b[1])[0];
+function pinMe(cam) {
+  if (!drag) { const [, y] = toScreen(cam.eye[0], cam.eye[2]), h = map.clientHeight, m = Math.min(110, h * .3); if (y < m || y > h - m) { mid[1] += (y < m ? y - m : y - h + m) / size; return frameMap(); } const [x, z] = toScreen(cam.eye[0], cam.eye[2]); me.style.transform = `translate(${x}px,${z}px)`; }
+  const half = Math.min(75, Math.atan(Math.tan(cam.fov * Math.PI / 360) * stage.clientWidth / Math.max(1, stage.clientHeight)) * 57.3), p = (a) => { const r = (cam.yaw + a) * Math.PI / 180; return `${Math.sin(r) * 44} ${-Math.cos(r) * 44}`; }; $('cone').setAttribute('d', `M0 0L${p(-half)}A44 44 0 0 1 ${p(half)}Z`);
+}
+v = streetView({ stage, canvas: $('photo'), ring: $('ring'), changed(i) { $('where').textContent = SPOTS[i][2]; }, moved: pinMe });
+if (!v) noPicture($('view'), 'The map on the left shows the way. Harbour House is number 18.');
+else {
+  new ResizeObserver(frameMap).observe(map); frameMap(); v.look.ask();
+  /* drag the marker: it lets go on the closest photo */
+  me.addEventListener('pointerdown', (e) => { e.stopPropagation(); me.setPointerCapture(e.pointerId); drag = { x: e.clientX, y: e.clientY }; me.classList.add('is-up'); });
+  me.addEventListener('pointermove', (e) => { if (!drag) return; const p = toMap(e), [x, y] = toScreen(...p); me.style.transform = `translate(${x}px,${y}px)`; const [i, d] = closest(p); if (d < 9 && i !== v.at && !v.look.busy) v.go(i, undefined, true); });
+  const drop = (e) => { if (!drag) return; const p = toMap(e), moved = Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 5; drag = null; me.classList.remove('is-up'); if (moved) land(p); v.look.ask(); }; me.addEventListener('pointerup', drop); me.addEventListener('pointercancel', drop);
+  me.addEventListener('keydown', (e) => { if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); v.step(e.key === 'ArrowUp' ? 0 : 180); } else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); v.look.to(v.cam.yaw + (e.key === 'ArrowLeft' ? -30 : 30)); } });
+  /* a press on a building goes to the closest photo and turns to face that building */
+  function land(p) { const [i, d] = closest(p); if (d > 34) { ui.toast('No street photos there. They exist along the blue lines.'); return; } v.go(i, d > 6 ? heading(SPOTS[i], p) : v.cam.yaw); }
+  map.addEventListener('click', (e) => { if (!e.target.closest('.me')) land(toMap(e)); });
+  $('in').onclick = () => v.look.zoom(.75); $('out').onclick = () => v.look.zoom(1.33); $('closest').onclick = () => { ui.setState('default'); stage.focus(); };
+  document.addEventListener('ui:state', () => { if (ui.state === 'corner') v.go(10, 90, true); else if (ui.state === 'default') v.go(HOME, 84, true); me.hidden = ui.state === 'no-photos'; });
+  window.view = v;
+}
+</script>
+</body>
+</html>

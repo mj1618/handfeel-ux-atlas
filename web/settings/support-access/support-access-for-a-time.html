@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support access for a set time</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); font-weight: 600; } h2 { margin: 0; font-size: var(--fs-16); font-weight: 600; }
+.lead { margin: var(--sp-2) 0 0; color: var(--text-muted); }
+.col { width: 100%; max-width: 600px; margin-inline: auto; display: grid; gap: var(--sp-6); }
+.log { list-style: none; margin: var(--sp-2) 0 0; padding: 0; } .log li { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; min-height: 48px; padding: var(--sp-2) 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; } .log time { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+@media (max-width: 480px) { .log li { grid-template-columns: minmax(0, 1fr) auto; } .log time { grid-column: 1 / -1; margin-bottom: calc(-1 * var(--sp-2)); } }
+.big { margin: 0; font-size: clamp(30px, 5vw, 40px); line-height: 1.15; font-weight: 600; letter-spacing: -.02em; }
+.never { margin: 0; display: flex; gap: var(--sp-2); } .never svg { flex: none; }
+#dur { max-width: 100%; }
+</style>
+</head>
+<body>
+<main class="ui-page"><div class="col">
+  <header><h1 id="h" tabindex="-1">Let support into your account</h1><p class="lead" id="lead"></p></header>
+  <form id="off" class="ui-stack ui-stack--lg">
+    <div><p class="ui-label" id="dl" style="margin:0 0 8px">For how long</p><span class="ui-segment" role="group" aria-labelledby="dl" id="dur"><button type="button" data-value="1" aria-pressed="false">1 hour</button><button type="button" data-value="24" aria-pressed="true">1 day</button><button type="button" data-value="168" aria-pressed="false">1 week</button></span></div>
+    <div><p class="ui-label" id="rl" style="margin:0 0 8px">What they may do</p><div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="rl">
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="r" value="look" checked><span class="ui-choice__text"><span>Look only</span><span class="ui-small ui-muted">Enough to find most problems</span></span></label>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="r" value="change"><span class="ui-choice__text"><span>Look and change settings</span><span class="ui-small ui-muted">You can put back every change</span></span></label></div></div>
+    <p class="never"><i data-ui-icon="lock"></i><span>They never see passwords, bank details or pay.</span></p>
+    <div><button class="ui-btn ui-btn--primary ui-btn--lg" id="on">Let support in for 1 day</button></div>
+  </form>
+  <section id="live" hidden class="ui-stack"><p class="big ui-num" id="left"></p><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary ui-btn--lg" id="stop">Stop access now</button><button class="ui-btn ui-btn--lg" id="more">Add a day</button></div></section>
+  <section id="hist" hidden><h2 id="hh">What support did</h2><ul class="log" id="log"></ul></section>
+</div></main>
+<script>
+const el = (id) => document.getElementById(id), $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+let phase, mins, right, did, tick = 0;
+const span = () => { const d = Math.floor(mins / 1440), h = Math.floor(mins % 1440 / 60), m = mins % 60; return d ? `${d} ${d === 1 ? 'day' : 'days'}${h ? ` ${h} h` : ''}` : h ? `${h} h ${m} min` : `${m} min`; };
+const ends = () => { const t = 14 * 60 + 41 + mins, day = ui.date.addDays(ui.date.today(), Math.floor(t / 1440)), h = Math.floor(t % 1440 / 60); return `${day.toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'long' })}, ${h % 12 || 12}:${String(t % 60).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+const word = { 1: '1 hour', 24: '1 day', 168: '1 week' };
+const LOOK = [['2:43 pm', 'Tom Becker opened your account'], ['2:44 pm', 'Looked at Settings, Invoice emails']], CH = ['2:46 pm', 'Changed the sender address to billing@harbourbakery.example', 'undo'];
+function log() { el('hist').hidden = phase === 'off' || phase === 'locked'; el('log').innerHTML = did.length ? did.map(([t, w, u], i) => `<li><time>${t}</time><span>${w}</span>${u === 'undo' ? `<button class="ui-btn ui-btn--sm" data-i="${i}">Put back</button>` : ''}</li>`).join('') : '<li style="display:block;padding-top:14px">Nobody has opened your account yet.</li>'; }
+function draw() {
+  const p = phase; el('off').hidden = p !== 'off'; el('live').hidden = p !== 'on' && p !== 'ended';
+  el('h').textContent = p === 'on' ? (right === 'look' ? 'Support can look at your account' : 'Support can look and change settings') : p === 'ended' ? 'Support is out of your account' : p === 'locked' ? 'Only an owner can let support in' : 'Let support into your account';
+  el('lead').textContent = p === 'on' ? `Ends by itself on ${ends()}` : p === 'ended' ? 'Access ended at 2:52 pm. They can see nothing now.' : p === 'locked' ? 'Ask Priya Nair. She owns this account and can do it here in half a minute.' : 'Right now nobody from Tallybook can open it.';
+  el('left').hidden = el('more').hidden = p !== 'on'; el('left').textContent = `${span()} left`;
+  el('stop').textContent = p === 'ended' ? 'Let support in again' : 'Stop access now'; el('stop').classList.toggle('ui-btn--primary', p === 'on'); el('more').disabled = mins > 6 * 1440 + 1; log();
+}
+const name = () => { el('on').textContent = `Let support in for ${word[$('#dur [aria-pressed=true]').dataset.value]}`; };
+el('dur').addEventListener('ui:change', name);
+el('off').onsubmit = (e) => { e.preventDefault(); right = $('[name=r]:checked').value; mins = $('#dur [aria-pressed=true]').dataset.value * 60; did = []; tick = 0; phase = 'on'; draw(); ui.settle(el('live')); el('h').focus(); };
+el('stop').onclick = () => { if (phase === 'ended') { phase = 'off'; draw(); el('on').focus(); return; } phase = 'ended'; draw(); el('h').focus(); ui.say('Access ended'); };
+el('more').onclick = () => { mins += 1440; draw(); ui.toast(`Now until ${ends()}`, { action: 'Undo', onAction() { mins -= 1440; draw(); } }); };
+el('log').onclick = (e) => { const b = e.target.closest('[data-i]'); if (!b) return; const i = +b.dataset.i; did[i] = [did[i][0], 'Changed the sender address. You put the old one back', '']; log(); ui.toast('The old sender address is back', { action: 'Undo', onAction() { did[i] = CH; log(); } }); el('h').focus(); };
+setInterval(() => { if (hf.paused || phase !== 'on') return; tick++; const all = right === 'change' ? [...LOOK, CH] : LOOK; if (tick % 4 === 0 && did.length < all.length) { did.push(all[did.length]); log(); } if (tick % 60 === 0) { mins--; draw(); } }, 1000);
+document.addEventListener('ui:state', () => { const s = ui.state; phase = { on: 'on', 'just-opened': 'on', ended: 'ended', 'not-an-owner': 'locked' }[s] || 'off'; right = 'change'; tick = 0; mins = 1428; did = s === 'just-opened' ? [] : [...LOOK, CH]; if (s === 'just-opened') { mins = 60; right = 'look'; } draw(); });
+</script>
+</body>
+</html>

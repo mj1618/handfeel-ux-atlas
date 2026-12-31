@@ -96,3 +96,4 @@ The sidebar is the first screen, “My lists”, with lines of 48 px and the dot
 - [Expandable tree sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars/folding-tree.md) in Sidebars: Sections open in place to show the pages inside them, up to three levels deep.
 - [Grouped sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars/grouped-list.md) in Sidebars: Every page in a few named groups, always open.
 - [Board column with menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban/column-with-its-own-menu.md) in Kanban boards: The head of a column: name, count, total, a plus, and a menu to rename, colour, sort, move or fold it.
+- Alternative to [Lists by last looked at](https://mj1618.github.io/handfeel-ux-atlas/index/types/day-and-week-planning/review-list.md) in Plan your own day and week: The project you ignored longest is on top. Look, press Reviewed, and it comes back later.

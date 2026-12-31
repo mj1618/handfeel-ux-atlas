@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>List of missed targets</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page { max-width: 1120px; margin-inline: auto; }
+.ui-page > *, .ui-stack > * { min-width: 0; }
+h1 { font-size: var(--fs-16); line-height: 32px; font-weight: var(--fw-strong); }
+.top { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-6); align-items: center; justify-content: space-between; }
+.fig { font-size: 40px; line-height: 48px; font-weight: var(--fw-strong); letter-spacing: -.028em; font-variant-numeric: tabular-nums; text-wrap: balance; overflow-wrap: anywhere; }
+.why { font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); text-wrap: pretty; margin-top: var(--sp-1); } .why b { color: var(--text); font-weight: var(--fw-strong); }
+.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bad { color: var(--bad); font-weight: var(--fw-strong); }
+.rows { list-style: none; padding: 0; border-top: 1px solid var(--line); } .rows > li { border-bottom: 1px solid var(--line); padding: var(--sp-3) 0; display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); align-items: center; justify-content: space-between; } .rows > li > :first-child { flex: 1 1 160px; min-width: 0; }
+.per { display: flex; align-items: center; gap: var(--sp-1); } .per b { min-width: 172px; text-align: center; font-weight: var(--fw-medium); }
+.track { display: block; height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; } .track i { display: block; height: 100%; width: calc(var(--v) * 1%); background: var(--c1); }
+.pv { display: none; }
+@container ui-table (max-width: 640px) { .pv { display: inline; } .ui-table--reflow tbody tr.ui-table__expand:not([hidden]) { display: block; padding: 0; } .ui-table--reflow tbody tr.ui-table__expand > td { display: block; padding: 4px 0 12px; } .ui-table--reflow tfoot, .ui-table--reflow tfoot tr { display: block; } .ui-table--reflow tfoot td { display: none; border: 0 !important; } .ui-table--reflow tfoot tr { display: flex; justify-content: space-between; padding: 12px 16px 12px 2px; } .ui-table--reflow tfoot [data-m="title"], .ui-table--reflow tfoot [data-m="end"] { display: block; padding: 0; height: auto; } }
+@media (max-width: 640px) { .ui-page { padding-bottom: 96px; } .fig { font-size: 30px; line-height: 38px; } .per { width: 100%; justify-content: space-between; } .per b { min-width: 0; } }
+.why-bars { display: grid; gap: 2px; } .rs { font: inherit; color: var(--text); background: none; border: 0; border-radius: var(--r-md); padding: 6px 8px; margin-inline: -8px; display: grid; grid-template-columns: 220px minmax(0, 1fr) 40px; gap: var(--sp-4); align-items: center; text-align: left; cursor: pointer; min-height: 36px; } .rs:hover { background: var(--wash-1); } .rs[aria-pressed="true"] { background: var(--wash-accent); font-weight: var(--fw-strong); } .rs .n { text-align: right; } .rs .track { height: 12px; background: none; } .rs .track i { border-radius: 0 3px 3px 0; min-width: 2px; } .rs.none .track i { background: var(--text-muted); }
+.lt { font-weight: var(--fw-strong); }
+@media (max-width: 640px) { .rs { grid-template-columns: minmax(0, 1fr) 32px; gap: 4px var(--sp-3); min-height: 48px; } .rs .track { grid-column: 1 / -1; grid-row: 2; height: 8px; } #t [data-m="status"] { grid-column: 2 / -1; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="top"><h1 tabindex="-1">Missed targets</h1><div class="per" role="group" aria-label="Week"><button class="ui-btn ui-btn--icon" id="prev" aria-label="Week before"><i data-ui-icon="chevron-left"></i></button><b id="wl" aria-live="polite"></b><button class="ui-btn ui-btn--icon" id="next" aria-label="Next week"><i data-ui-icon="chevron-right"></i></button></div></header>
+  <div class="ui-stack ui-stack--lg" data-ui-when="default one-reason none-missed">
+    <div aria-live="polite"><p class="fig" id="ans"></p><p class="why" id="sub"></p></div>
+    <section id="rbox" aria-label="Reasons"><div class="why-bars" id="r"></div></section>
+    <section id="box"><div class="ui-heading"><h2 id="lh"></h2><button class="ui-btn ui-btn--sm" id="clear">Show all</button></div>
+      <div class="ui-bulk" id="bulk" hidden><input class="ui-check" type="checkbox" data-ui-all aria-label="Select all"><b data-ui-count></b><span class="ui-bulk__sep"></span><button class="ui-btn ui-btn--sm" data-ui-menu="rm">Set reason<i data-ui-icon="chevron-down sm"></i></button></div>
+      <div class="ui-tablewrap"><table class="ui-table ui-table--reflow" id="t" data-ui-select="bulk"><thead><tr><th class="is-check"><input class="ui-check" type="checkbox" data-ui-all aria-label="Select all"></th><th>Case</th><th>Promised</th><th>Who had it</th><th class="is-num">Late by</th><th style="width:220px">Reason</th></tr></thead><tbody id="tb"></tbody></table></div></section>
+    <div id="nil" hidden><div class="ui-empty"><i data-ui-art="done"></i><h3>Everything was in time</h3><p id="nilp"></p></div></div>
+  </div>
+  <div data-ui-when="loading" hidden aria-busy="true" class="ui-stack ui-stack--lg"><span class="ui-sr">Loading</span><span class="ui-skel" style="width:min(420px,80%);height:40px"></span><span class="ui-skel" style="width:min(560px,95%)"></span><span class="ui-skel" style="height:200px"></span><span class="ui-skel"></span><span class="ui-skel"></span><span class="ui-skel" style="width:70%"></span></div>
+  <div data-ui-when="not-loaded" hidden><div class="ui-alert ui-alert--bad" role="alert"><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">The figures could not be loaded</p><p>Your inbox and orders still work. Nothing is lost.</p></div><button class="ui-btn ui-btn--sm" data-again>Try again</button></div></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="rm" popover><div class="ui-menu__label">Reason</div></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date;
+const sum = (a, f = x => x) => a.reduce((t, x, i) => t + f(x, i), 0), many = (n, w, p) => n.toLocaleString('en-AU') + ' ' + (n === 1 ? w : p || w + 's');
+const cash = n => (n < 0 ? '\u2212' : '') + '$' + Math.round(Math.abs(n)).toLocaleString('en-AU'), rnd = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const day = d => d.getDate() + ' ' + MON[d.getMonth()];
+document.addEventListener('click', e => { if (e.target.closest('[data-again]')) { ui.setState('default'); $('h1').focus(); ui.say('Loaded'); } });
+const PROMISE = [{ n: 'First reply', done: 'of customers got a first reply', rule: 'an answer within 4 working hours', goal: 95, w: 1, u: 'h', per: [231, 244, 239, 252, 247, 261, 258, 266, 312, 288, 274, 196] }, { n: 'Solved', done: 'of cases were solved', rule: 'solved within 2 working days', goal: 90, w: 8, u: 'd', per: [204, 212, 209, 226, 221, 230, 228, 235, 268, 259, 247, 171] }, { n: 'Delivered', done: 'of orders arrived', rule: 'at the door by the date in the order', goal: 95, w: 8, u: 'd', per: [318, 326, 331, 340, 352, 349, 361, 377, 468, 495, 512, 288] }];
+const REASON = ['Waited for stock', 'Nobody picked it up', 'Waited for the customer', 'Courier was late', 'Passed between teams'];
+const CASES = (() => { const r = rnd(5311), out = [], rate = [[.04, .05, .05, .04, .06, .05, .04, .06, .15, .11, .08, .07], [.09, .08, .1, .09, .08, .1, .09, .11, .19, .17, .12, .1], [.03, .03, .02, .04, .03, .03, .04, .03, .07, .08, .07, .045]];
+  const T = [['Question about an invoice', 'Which desk fits under a window?', 'Change the delivery address', 'Cannot sign in to the account', 'Price for 40 chairs'], ['Return of a standing desk', 'Wrong colour delivered', 'Refund has not arrived', 'Armrest broke after a week', 'Missing screws for the shelf'], ['12 office chairs', 'Standing desk, oak', 'Whiteboard, 180 cm', 'Filing cabinet, 4 drawers', '6 desk lamps']];
+  const C = ['Bellbird Primary School', 'Okafor and Daughters', 'Harrow Street Studio', 'Marlowe Dental', 'Thornbury Library', 'Calloway & Partners Chartered Accountants', 'Redfern Bakery', 'Ashgrove Clinic'], WHO = [['Malik Osei', 'Priya Raghunathan', 'Noah Krause', 'Kira Tanaka'], ['Malik Osei', 'Imogen Kaur', 'Oluwaseun Adebayo-Fitzgerald', 'Rosa Lindqvist'], ['Leo Ashgrove', 'Olga Thornbury', 'Ines Moreau']], R = [[1, 1, 4, 1, 4], [0, 4, 2, 1, 0], [0, 0, 3, 3, 0]]; let id = 4100;
+  for (let p = 0; p < 3; p++) for (let w = 0; w < 12; w++) for (let k = Math.round(PROMISE[p].per[w] * rate[p][w]); k > 0; k--) { id += 1 + Math.floor(r() * 9); out.push({ p, w, id: '#' + id, t: T[p][Math.floor(r() * 5)], c: C[Math.floor(r() * 8)], who: WHO[p][Math.floor(r() * WHO[p].length)], late: p ? 1 + Math.floor(r() ** 2 * 8) : Math.round((.5 + r() ** 2 * 11) * 2) / 2, r: r() < .16 ? '' : REASON[R[p][Math.floor(r() * 5)]] }); }
+  return out; })();
+const late = c => c.p ? many(c.late, 'day') : c.late < 1 ? '30 min' : c.late + ' h';
+let wk, only, set = {};
+const week = () => D.addDays(D.fromIso('2026-10-05'), wk * 7), rs = c => c.id in set ? set[c.id] : c.r, L = () => ui.state === 'none-missed' && wk === 11 ? [] : CASES.filter(c => c.w === wk).sort((a, b) => b.late * PROMISE[b.p].w - a.late * PROMISE[a.p].w), opt = v => ['', ...REASON].map(r => '<option' + (r === v ? ' selected' : '') + ' value="' + r + '">' + (r || 'No reason yet') + '</option>').join('');
+function draw() {
+  const l = L(), n = l.length, t = sum(PROMISE, p => p.per[wk]), by = [...REASON, ''].map(r => ({ r, n: l.filter(c => rs(c) === r).length })).filter(x => x.n).sort((a, b) => !a.r - !b.r || b.n - a.n), top = by[0], none = by.find(x => !x.r);
+  if (only != null && !by.some(x => x.r === only)) only = null;
+  $('#wl').textContent = wk === 11 ? 'Last week' : 'Week of ' + day(week()); $('#prev').disabled = !wk; $('#next').disabled = wk === 11;
+  $('#ans').textContent = n ? many(n, 'case', 'cases') + ' came too late' : 'Nothing came too late'; $('#sub').innerHTML = n ? (top.r ? '<b>Most often: ' + top.r.toLowerCase() + ', ' + top.n + ' times.</b> ' : '') + Math.round(n / t * 100) + '% of ' + t + (none ? '. ' + many(none.n, 'case still needs', 'cases still need') + ' a reason.' : '.') : '';
+  $('#rbox').hidden = $('#box').hidden = !n; $('#nil').hidden = !!n; $('#nilp').textContent = t + ' cases, all answered, solved or delivered as promised.';
+  $('#r').innerHTML = by.map(x => '<button class="rs' + (x.r ? '' : ' none') + '" data-r="' + x.r + '" aria-pressed="' + (only === x.r) + '"><span>' + (x.r || 'No reason yet') + '</span><span class="track" style="--v:' + x.n / Math.max(...by.map(x => x.n)) * 100 + '"><i></i></span><span class="n">' + x.n + '</span></button>').join('');
+  rows(l);
+}
+function rows(l = L()) { const s = only == null ? l : l.filter(c => rs(c) === only); $('#lh').textContent = only == null ? 'Longest delay first' : (only || 'No reason yet') + ', ' + s.length; $('#clear').hidden = only == null;
+  $('#tb').innerHTML = s.map(c => '<tr data-id="' + c.id + '"><td class="is-check" data-m="check"><input class="ui-check" type="checkbox" aria-label="Select ' + c.id + '"></td><td data-m="title"><span class="ui-two ui-two--wrap"><span>' + c.t + '</span><small>' + c.id + ', ' + c.c + '</small></span></td><td>' + PROMISE[c.p].n + '</td><td data-m="meta">' + c.who + '</td><td class="is-num lt" data-m="end">' + late(c) + '</td><td data-m="status"><span class="ui-select ui-select--sm"><select data-c="' + c.id + '" aria-label="Reason for ' + c.id + '">' + opt(rs(c)) + '</select></span></td></tr>').join(''); }
+function put(ids, r) { const was = { ...set }; ids.forEach(i => set[i] = r); draw(); $$('#bulk input, #t thead input').forEach(x => { x.checked = x.indeterminate = false; }); $('#bulk').hidden = true; ui.toast((ids.length > 1 ? many(ids.length, 'case') : ids[0]) + ': ' + (r || 'no reason yet'), { action: 'Undo', onAction() { set = was; draw(); } }); }
+$('#rm').insertAdjacentHTML('beforeend', REASON.map(r => '<button class="ui-menu__item" data-set="' + r + '"><span>' + r + '</span></button>').join(''));
+document.addEventListener('click', e => { const r = e.target.closest('[data-r]'), s = e.target.closest('[data-set]'); if (r) { only = only === r.dataset.r ? null : r.dataset.r; draw(); $('[data-r="' + r.dataset.r + '"]').focus(); } if (s) { ui.hide($('#rm')); put($$('#tb input:checked').map(i => i.closest('tr').dataset.id), s.dataset.set); $('#lh').tabIndex = -1; $('#lh').focus(); } });
+$('#tb').addEventListener('change', e => { const c = e.target.dataset.c; if (c) { const i = $$('#tb select').indexOf(e.target); put([c], e.target.value); ($('[data-c="' + c + '"]') || $$('#tb select')[i] || $('#clear')).focus(); } });
+$('#clear').addEventListener('click', () => { only = null; draw(); $('[data-r]').focus(); }); $('#prev').addEventListener('click', () => { wk--; only = null; draw(); }); $('#next').addEventListener('click', () => { wk++; only = null; draw(); });
+document.addEventListener('ui:state', () => { wk = 11; set = {}; only = ui.state === 'one-reason' ? REASON[0] : null; draw(); });
+</script>
+</body>
+</html>

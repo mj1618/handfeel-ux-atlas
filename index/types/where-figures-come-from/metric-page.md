@@ -81,3 +81,4 @@ One column: sum, what counts, changes, then the facts. The dialog is a sheet fro
 - [A page per term](https://mj1618.github.io/handfeel-ux-atlas/index/types/glossary-pages/glossary-term-page.md) in Glossary pages: One term fills a page: its meaning, an example with figures and what it is not.
 - [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md): Find out who changed what and when, see the old value, and go back if needed.
 - Alternative to [Metric definition popover](https://mj1618.github.io/handfeel-ux-atlas/index/types/where-figures-come-from/definition-popover.md): Press the name of a figure and a small note says what it means and shows the sum.
+- Alternative to [Dataset page with fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-catalogues/dataset-page.md) in Data catalogues and dataset pages: What a row is, if it can be trusted, and every field with its meaning and an example.

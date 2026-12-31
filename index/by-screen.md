@@ -40,6 +40,9 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - health-record-pages (test results; medical history): timelines, trend-charts, description-lists, small-screen-tables, share-dialogs
 - windows-and-panels (split view; side by side): side-panels, list-and-detail, launchers, tabs, saved-views, menus
 - game-screens (hud; heads-up display): keyboard-focus, quizzes, badges-and-streaks
+- home-health-readings (blood pressure log; HBPM): trend-charts, reminders, number-fields, stat-tiles
+- standalone-web-apps (Web apps without the browser around them; PWA window): back-and-history, share-dialogs
+- workout-tracking (Start, follow and finish a workout; run tracker): habit-and-fitness-trackers, workout-plans, maps, year-in-review, social-posts
 
 ## Settings
 
@@ -51,6 +54,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - about-and-version (system information; about this device): help-blocks, multi-step-forms, storage-and-backups, menus, dialogs, long-jobs
 - client-accounts (agency account; reseller console): switchers, team-members, permissions, bulk-actions, calendars, confirmations
 - visibility-settings (Who can see and reach you; private account): connected-app-access, device-permission-prompts, feed-controls, content-moderation, share-dialogs
+- support-access (Let a helper into your account or; grant login access): permissions, security-settings, connected-app-access
 
 ## Dashboards
 
@@ -66,6 +70,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - social-dashboards (creator analytics; influencer dashboard): post-composers, social-posts, campaigns, stat-tiles, trend-charts, funnel-retention-charts
 - subscription-metrics (Subscription and sales figures; MRR): stat-tiles, chart-cards, funnel-retention-charts, subscription-changes
 - booking-reports (utilisation report; fill rate): team-schedulers, event-editors, queues-check-in, date-ranges
+- daily-operations-dashboards (Clinic and restaurant dashboards; health care dashboard): rosters, till-and-table, queues-check-in, date-ranges
 - school-reports (school admin dashboard; student performance report): student-records, stat-tiles, trend-charts
 
 ## Marketing pages
@@ -152,7 +157,8 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - screenshot-tools (Screenshots and drawing on the; snipping tool): toolbars, image-editors
 - code-package-pages (npm page; library page): code-blocks, security-vulnerabilities, tabs
 - journals (diary; journal): photo-libraries, text-editors, calendars
-- encyclopedia-pages (reference entry; species page): pan-and-zoom, sync-presence
+- design-system-sites (component docs; component library site): component-previews, design-tokens-and-styles, colour-pickers
+- encyclopedia-pages (reference entry; species page): pan-and-zoom, library-catalogues, sync-presence
 
 ## Forms
 

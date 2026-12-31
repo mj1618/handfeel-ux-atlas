@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Online waiting line</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); font-weight: 600; }
+.sub { margin: var(--sp-1) 0 0; color: var(--text-muted); }
+.big { margin: 0; font-size: clamp(34px, 5vw, 48px); line-height: 1.1; font-weight: 600; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.lab { margin: 0 0 var(--sp-1); font-weight: 600; }
+.note { margin: 0; color: var(--text-muted); }
+.note:empty { display: none; }
+.note.is-bad { color: var(--bad); }
+.shoe { width: 100%; max-width: 440px; height: auto; }
+.s-body { fill: var(--surface); stroke: var(--text); stroke-width: 3; } .s-dark { fill: var(--text); } .s-sole { fill: var(--surface); stroke: var(--text); stroke-width: 3; }
+.s-line, .s-lace { fill: none; stroke: var(--text); stroke-width: 2; } .s-lace { stroke-width: 5; } .s-floor { fill: color-mix(in oklab, var(--text) 10%, transparent); }
+.sizes { border: 0; margin: 0; padding: 0; min-width: 0; }
+.sizes legend { padding: 0; margin-bottom: var(--sp-2); font-weight: 500; }
+.sizes div { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--sp-2); }
+.sz { position: relative; display: grid; place-items: center; min-height: 44px; border: 1px solid var(--line-press); border-radius: var(--r-md); cursor: pointer; font-variant-numeric: tabular-nums; }
+.sz input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: inherit; }
+.sz:hover { background: var(--wash-1); }
+.sz:has(:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); font-weight: 600; }
+.sz:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sz:has(:disabled) { cursor: default; border-style: dashed; border-color: var(--line); background: none; box-shadow: none; color: var(--text-muted); text-decoration: line-through; font-weight: 400; }
+.line { width: 100%; max-width: 520px; margin-inline: auto; display: grid; gap: var(--sp-6); }
+.thing { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: var(--sp-4); align-items: center; } .thing > span { padding: var(--sp-3); border-radius: var(--r-md); background: var(--surface-2); display: grid; } .thing h1 { font-size: var(--fs-16); line-height: var(--lh-16); }
+.big { font-size: clamp(48px, 9vw, 72px); } .big.is-words { font-size: clamp(32px, 6vw, 44px); }
+.where { display: grid; gap: var(--sp-3); }
+</style>
+</head>
+<body>
+<main class="ui-page"><div class="line">
+  <header class="thing"><span><svg class="shoe" viewBox="0 0 400 230" role="img" aria-label="Court Low, a white low shoe with a dark heel and stripe"><g stroke-linejoin="round" stroke-linecap="round"><path class="s-body" d="M50 168C46 138 52 104 62 78c4-10 18-12 26-4 14 14 38 14 56 2l18-12c8-5 18-4 25 3l62 54c18 14 48 17 74 24 26 7 37 17 38 27Z"/><path class="s-dark" d="M50 168C46 138 52 104 62 78c4-10 18-12 26-4 5 5 11 8 18 10-8 26-10 54-6 84Z"/><path class="s-dark" d="M158 168c10-20 30-44 56-62l16 13c-20 14-36 30-46 49Z"/><path class="s-line" d="M249 121c-10 6-18 14-22 24m-83-69c10 4 18 10 22 18M284 136c-8 8-12 20-12 32"/><path class="s-lace" d="m178 84 22-10m-10 21 22-10m-10 21 22-10m-10 21 22-10"/><path class="s-sole" d="M44 168h318c8 0 10 6 9 14-2 12-10 18-24 18H62c-14 0-21-8-22-20-1-7 0-12 4-12Z"/><path class="s-line" d="M42 184h328"/></g><ellipse class="s-floor" cx="204" cy="212" rx="164" ry="5"/></svg></span><div><h1>Court Low, limited edition</h1><p class="sub">$189.00. One pair per person</p></div></header>
+  <div class="where"><div><p class="big ui-num" id="big"></p><p class="lab" id="lab"></p></div><progress class="ui-progress ui-progress--thick" id="bar" max="1500" aria-label="Your way through the line"></progress><p class="note" id="wait"></p></div>
+  <fieldset class="sizes" id="sizes"><legend>Size</legend><div></div></fieldset>
+  <label class="ui-choice" id="text"><input class="ui-switch" type="checkbox" role="switch" checked><span class="ui-choice__text"><span>Text me when I’m nearly there</span><span class="ui-small ui-muted">0400 555 014. You can close this page and keep your place</span></span></label>
+  <div class="acts"><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="go"></button><p class="note" id="note" role="status"></p><button class="ui-btn ui-btn--link" id="leave">Leave the line</button></div>
+</div></main>
+<script>
+const el = (id) => document.getElementById(id), $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const clock = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+const say2 = (text, bad) => { el('note').textContent = text; el('note').classList.toggle('is-bad', !!bad); };
+const SIZES = [40, 41, 42, 43, 44, 45];
+const drawSizes = () => { $('#sizes div').innerHTML = SIZES.map((n) => `<label class="sz"><input type="radio" name="size" value="${n}">${n}</label>`).join(''); };
+const setSizes = (chosen, gone = []) => $$('#sizes input').forEach((i) => { i.disabled = gone.includes(+i.value); i.checked = +i.value === chosen && !i.disabled; });
+const size = () => $('#sizes input:checked')?.value;
+drawSizes();
+let phase, ahead, left;
+function draw() {
+  const p = phase, m = Math.ceil(ahead / 240);
+  el('big').textContent = { before: clock(left), line: ahead.toLocaleString('en-AU'), turn: clock(left), missed: 'Your turn has passed', out: 'You left the line', sold: 'Sold out', done: 'It’s yours' }[p];
+  el('big').classList.toggle('is-words', !['before', 'line', 'turn'].includes(p));
+  el('lab').textContent = { before: 'until the line opens at 6:00 pm', line: ahead === 1 ? 'person ahead of you' : 'people ahead of you', turn: 'It’s your turn. Buy before the time runs out', missed: '', out: '', sold: '', done: `Size ${size()}, order F-20418` }[p];
+  el('wait').textContent = { before: 'Everybody here at 6:00 pm gets a random place. Coming earlier gives no better one.', line: ahead < 60 ? 'Less than a minute. Stay here now.' : `About ${m} ${m === 1 ? 'minute' : 'minutes'}`, turn: '', missed: 'It ended at 6:21 pm, after 10 minutes.', out: 'Your place went to the next person.', sold: 'All 600 pairs went at 6:26 pm, before your turn came. You paid nothing.', done: 'It arrives on Thursday 31 December.' }[p];
+  el('bar').hidden = p !== 'line'; el('bar').value = 1500 - ahead;
+  el('sizes').hidden = p !== 'turn'; el('text').hidden = !(p === 'line' || p === 'before'); el('leave').hidden = p !== 'line' && p !== 'turn';
+  const go = el('go'); go.hidden = p === 'line' || p === 'before' || p === 'done'; go.textContent = p === 'turn' ? `Buy size ${size() || ''}` : p === 'sold' ? 'Tell me if a pair comes back' : 'Join at the end of the line';
+}
+function to(p) { phase = p; draw(); }
+el('go').onclick = () => {
+  if (el('go').getAttribute('aria-busy')) return;
+  if (phase === 'sold') { el('go').hidden = true; return say2('We text 0400 555 014 if one does.'); }
+  if (phase !== 'turn') { ahead = 860; say2(''); return to('line'); }
+  if (!size()) { say2('Choose a size first.', true); $('#sizes input:not(:disabled)').focus(); return; }
+  el('go').setAttribute('aria-busy', 'true'); setTimeout(() => { el('go').removeAttribute('aria-busy'); to('done'); say2('Paid with Visa ending 4471.'); }, 600);
+};
+el('leave').onclick = () => { const was = phase; to('out'); el('go').focus(); ui.toast('You left the line', { action: 'Undo', onAction() { to(was); } }); };
+el('sizes').addEventListener('change', () => { say2(''); draw(); });
+$('#text input').onchange = (e) => { const s = $('#text small, #text .ui-small'); s.textContent = e.target.checked ? '0400 555 014. You can close this page and keep your place' : 'Keep this page open, or you may miss your turn'; };
+setInterval(() => {
+  if (hf.paused || el('go').getAttribute('aria-busy')) return;
+  if (phase === 'before') { if (--left <= 0) { ahead = 1214; ui.say('The line is open'); return to('line'); } draw(); }
+  else if (phase === 'line') { ahead = Math.max(0, ahead - 2 - ahead % 5); if (!ahead) { left = 600; to('turn'); ui.settle(el('go')); ui.say('It is your turn. You have ten minutes'); } else { draw(); if (ahead % 200 < 4) ui.say(`${ahead} people ahead of you`); } }
+  else if (phase === 'turn') { if (--left <= 0) to('missed'); else draw(); }
+}, 1000);
+document.addEventListener('ui:state', () => { const s = ui.state; ahead = s === 'nearly-there' ? 24 : 1214; left = s === 'before-start' ? 872 : 600; setSizes(42, s === 'your-turn' ? [40] : []); say2(''); to({ 'before-start': 'before', 'your-turn': 'turn', 'missed-turn': 'missed', 'sold-out': 'sold' }[s] || 'line'); });
+</script>
+</body>
+</html>

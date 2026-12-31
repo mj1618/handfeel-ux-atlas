@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hospital dashboard by ward</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page { max-width: 1120px; margin-inline: auto; }
+.ui-page > *, .ui-stack > * { min-width: 0; }
+h1 { font-size: var(--fs-16); line-height: 32px; font-weight: var(--fw-strong); }
+.top { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-6); align-items: center; justify-content: space-between; }
+.fig { font-size: 40px; line-height: 48px; font-weight: var(--fw-strong); letter-spacing: -.028em; font-variant-numeric: tabular-nums; text-wrap: balance; overflow-wrap: anywhere; }
+.why { font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); text-wrap: pretty; margin-top: var(--sp-1); } .why b { color: var(--text); font-weight: var(--fw-strong); }
+.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bad { color: var(--bad); font-weight: var(--fw-strong); }
+.rows { list-style: none; padding: 0; border-top: 1px solid var(--line); } .rows > li { border-bottom: 1px solid var(--line); padding: var(--sp-3) 0; display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); align-items: center; justify-content: space-between; } .rows > li > :first-child { flex: 1 1 160px; min-width: 0; }
+.per { display: flex; align-items: center; gap: var(--sp-1); } .per b { min-width: 172px; text-align: center; font-weight: var(--fw-medium); }
+.track { display: block; height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; } .track i { display: block; height: 100%; width: calc(var(--v) * 1%); background: var(--c1); }
+.pv { display: none; }
+@container ui-table (max-width: 640px) { .pv { display: inline; } .ui-table--reflow tbody tr.ui-table__expand:not([hidden]) { display: block; padding: 0; } .ui-table--reflow tbody tr.ui-table__expand > td { display: block; padding: 4px 0 12px; } .ui-table--reflow tfoot, .ui-table--reflow tfoot tr { display: block; } .ui-table--reflow tfoot td { display: none; border: 0 !important; } .ui-table--reflow tfoot tr { display: flex; justify-content: space-between; padding: 12px 16px 12px 2px; } .ui-table--reflow tfoot [data-m="title"], .ui-table--reflow tfoot [data-m="end"] { display: block; padding: 0; height: auto; } }
+@media (max-width: 640px) { .ui-page { padding-bottom: 96px; } .fig { font-size: 30px; line-height: 38px; } .per { width: 100%; justify-content: space-between; } .per b { min-width: 0; } }
+#t td, #t th { vertical-align: middle; white-space: normal; } #t .open { display: flex; gap: var(--sp-2); align-items: center; font-weight: var(--fw-strong); text-align: left; min-height: 32px; }
+#t .open .ui-icon { transition: transform var(--dur-1); } #t .open[aria-expanded="true"] .ui-icon { transform: rotate(90deg); }
+.beds { display: grid; grid-template-columns: minmax(60px, 1fr) 72px; gap: var(--sp-3); align-items: center; }
+.night { font-weight: var(--fw-strong); }
+.in-out { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: var(--sp-6) var(--sp-8); padding: var(--sp-3) 0 var(--sp-5); white-space: normal; }
+.in-out h3 { font-size: var(--fs-14); padding-bottom: var(--sp-2); } .in-out .rows > li { padding: var(--sp-2) 0; }
+@media (max-width: 640px) { #t .beds { grid-template-columns: 1fr; gap: 0; } #t .beds .track { display: none; } #t .open { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="top"><h1 tabindex="-1">Beds</h1><span class="ui-small ui-muted" id="at">Monday 28 December, 2:20 pm</span></header>
+  <div class="ui-stack ui-stack--lg" data-ui-when="default ward-open all-fine out-of-date">
+    <div class="ui-alert ui-alert--warn" id="old" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">Surgical and Children have sent nothing since 1:05 pm</p><p>Call those wards before you place somebody there.</p></div></div>
+    <div aria-live="polite"><p class="fig" id="ans"></p><p class="why" id="sub"></p></div>
+    <div class="ui-tablewrap"><table class="ui-table ui-table--reflow" id="t"><caption class="ui-sr">Beds by ward, now and at 8 pm</caption>
+      <thead><tr><th>Ward</th><th style="width:24%">Beds in use</th><th class="is-num">Go home today</th><th class="is-num">Come in today</th><th class="is-num">Tonight at 8 pm</th><th class="is-num">Nurses here</th></tr></thead><tbody id="tb"></tbody></table></div>
+  </div>
+  <div data-ui-when="loading" hidden aria-busy="true" class="ui-stack ui-stack--lg"><span class="ui-sr">Loading</span><span class="ui-skel" style="width:min(420px,80%);height:40px"></span><span class="ui-skel" style="width:min(560px,95%)"></span><span class="ui-skel" style="height:200px"></span><span class="ui-skel"></span><span class="ui-skel"></span><span class="ui-skel" style="width:70%"></span></div>
+  <div data-ui-when="not-loaded" hidden><div class="ui-alert ui-alert--bad" role="alert"><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">The figures could not be loaded</p><p>The bed board and the patient records still work.</p></div><button class="ui-btn ui-btn--sm" data-again>Try again</button></div></div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date;
+const sum = (a, f = x => x) => a.reduce((t, x, i) => t + f(x, i), 0), many = (n, w, p) => n.toLocaleString('en-AU') + ' ' + (n === 1 ? w : p || w + 's');
+const cash = n => (n < 0 ? '\u2212' : '') + '$' + Math.round(Math.abs(n)).toLocaleString('en-AU'), rnd = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const day = d => d.getDate() + ' ' + MON[d.getMonth()];
+document.addEventListener('click', e => { if (e.target.closest('[data-again]')) { ui.setState('default'); $('h1').focus(); ui.say('Loaded'); } });
+// A bed is free tonight = beds − in use + go home − come in.
+const A = 'Harold Ailsa Ben Carmen Dev Elena Farid Grace Hugo Ines Jonas Kira Leo Mina Noah Olga Pavel Ruth Sami Tess'.split(' '), B = 'Whitcombe McKinnon Okafor Tanaka Moreau Krause Menon Ashgrove Calloway Marlowe Redfern Thornbury Oyelaran'.split(' ');
+const WAIT = ['Ready to go', 'Waits for medicine', 'Ready to go', 'Waits for a lift home', 'Waits for the letter to the doctor'], TIMES = ['3 pm', '3:30 pm', '4 pm', '4:30 pm', '5 pm', '5:30 pm', '6 pm', '6:30 pm', '7 pm'];
+let q = 0, W, open; const person = () => A[q * 7 % 20] + ' ' + B[q++ * 5 % 13];
+const ward = (id, n, beds, used, out, inn, here, plan, fits) => ({ id, n, beds, used, here, plan, out: Array.from({ length: out }, (_, i) => ({ n: person(), at: TIMES[i], w: WAIT[i % 5] })), in: Array.from({ length: inn }, (_, i) => ({ n: person(), at: TIMES[i], from: i % 3 ? 'From emergency' : 'Planned', fits: i % 3 === 1 ? [] : fits })) });
+const make = fine => { q = 0; return [ward('med', 'Medical', 30, 28, 5, fine ? 5 : 9, 6, 6, ['short', 'surg']), ward('icu', 'Intensive care', 10, 9, 1, 2, 7, 7, []), ward('surg', 'Surgical', 26, 21, 4, 5, 5, 5, ['short']), ward('mat', 'Maternity', 16, 13, 3, 2, 3, 3, []), ward('kids', 'Children', 14, 9, 2, 1, 2, 3, []), ward('short', 'Short stay', 18, 14, 6, 4, 3, 3, ['surg'])]; };
+const night = w => w.beds - w.used + w.out.length - w.in.length, get = id => W.find(w => w.id === id);
+function draw() {
+  const short = W.filter(w => night(w) < 0), free = sum(W, w => w.beds - w.used), beds = sum(W, w => w.beds), later = sum(W, night);
+  $('#ans').textContent = short.length ? short.map(w => w.n).join(' and ') + ' will be ' + many(-night(short[0]), 'bed') + ' short tonight' : 'Enough beds tonight in every ward';
+  $('#sub').innerHTML = '<b>' + free + ' of ' + beds + ' beds are free now.</b> By 8 pm ' + sum(W, w => w.out.length) + ' people go home and ' + sum(W, w => w.in.length) + ' come in, which leaves ' + later + '.';
+  $('#tb').innerHTML = [...W].sort((a, b) => night(a) - night(b)).map(w => { const v = night(w), o = open === w.id;
+    return '<tr><td data-m="title"><button class="ui-link ui-link--quiet open" id="b-' + w.id + '" data-w="' + w.id + '" aria-expanded="' + o + '" aria-controls="x-' + w.id + '">' + ui.icon('chevron-right', 'sm') + w.n + '</button></td>' +
+      '<td data-m="meta"><span class="beds"><span class="track" style="--v:' + w.used / w.beds * 100 + '"><i></i></span><span class="n">' + w.used + ' of ' + w.beds + '<span class="pv"> beds in use</span></span></span></td><td class="is-num">' + w.out.length + '</td><td class="is-num">' + w.in.length + '</td>' +
+      '<td class="is-num night" data-m="end">' + (v < 0 ? '<span class="ui-badge ui-badge--bad">' + -v + ' short</span>' : v ? v + ' free' : 'Full') + '</td><td class="is-num" data-m="meta-end">' + (w.here < w.plan ? '<span class="ui-badge ui-badge--warn">' + w.here + ' of ' + w.plan + '<span class="pv"> nurses</span></span>' : w.here + ' of ' + w.plan + '<span class="pv"> nurses</span>') + '</td></tr>' +
+      '<tr class="ui-table__expand" id="x-' + w.id + '"' + (o ? '' : ' hidden') + '><td colspan="6">' + (o ? inside(w) : '') + '</td></tr>'; }).join('');
+}
+function inside(w) {
+  const room = p => p.fits.map(get).filter(x => night(x) > 0).sort((a, b) => night(b) - night(a))[0];
+  return '<div class="in-out"><section><h3>' + many(w.in.length, 'person comes', 'people come') + ' in</h3><ul class="rows">' + w.in.map((p, i) => { const r = night(w) < 0 && room(p);
+    return '<li><span class="ui-two ui-two--wrap"><span>' + p.n + '</span><small>' + p.at + ', ' + p.from.toLowerCase() + '</small></span>' + (r ? '<button class="ui-btn ui-btn--sm" data-move="' + i + '" data-to="' + r.id + '" aria-label="Place ' + p.n + ' in ' + r.n + '">Place in ' + r.n + '</button>' : night(w) < 0 ? '<span class="ui-small ui-muted">Has to stay here</span>' : '') + '</li>'; }).join('') +
+    '</ul></section><section><h3>' + many(w.out.length, 'person goes', 'people go') + ' home</h3><ul class="rows">' + w.out.map(p => '<li><span class="ui-two ui-two--wrap"><span>' + p.n + '</span><small>' + p.at + '</small></span><span class="ui-small' + (p.w[0] === 'R' ? ' ui-muted' : '') + '">' + p.w + '</span></li>').join('') + '</ul></section></div>';
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-w]'), m = e.target.closest('[data-move]');
+  if (b) { open = open === b.dataset.w ? '' : b.dataset.w; draw(); $('#b-' + b.dataset.w).focus(); }
+  if (m) { const w = get(open), i = +m.dataset.move, to = get(m.dataset.to), [p] = w.in.splice(i, 1); to.in.push(p); draw(); ui.settle($('#x-' + w.id)); ($('#x-' + w.id + ' [data-move]') || $('#b-' + w.id)).focus();
+    ui.toast(p.n + ' goes to ' + to.n + ' at ' + p.at, { action: 'Undo', onAction() { to.in.splice(to.in.indexOf(p), 1); w.in.splice(i, 0, p); draw(); } }); }
+});
+document.addEventListener('ui:state', () => { W = make(ui.state === 'all-fine'); open = ui.state === 'ward-open' ? 'med' : ''; $('#old').hidden = ui.state !== 'out-of-date'; draw(); });
+</script>
+</body>
+</html>

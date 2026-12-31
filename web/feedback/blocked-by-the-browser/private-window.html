@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Private window: nothing is kept</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+main { max-width: var(--w, 960px); margin-inline: auto; padding: 48px 24px 64px; display: grid; gap: 24px; } main * { min-width: 0; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } h1:focus, h2:focus { outline: 0; }
+h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.012em; text-wrap: balance; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.g { display: grid; gap: var(--gap, 12px); align-content: start; } .q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.box { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 24px; background: var(--surface); }
+.steps { padding-left: 20px; display: grid; gap: 6px; line-height: 22px; } .steps b { font-weight: var(--fw-strong); }
+/* A picture of the browser's own setting. Its switch works, so that the fix can be tried. */
+.shot { border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface-2); padding: 12px 14px; display: grid; gap: 8px; } .shot > p { font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); }
+.shot .ui-choice { display: flex; align-items: center; flex-direction: row-reverse; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: 10px 12px; } .shot .ui-choice > span { flex: 1; overflow-wrap: anywhere; }
+.more { border: 0; background: none; padding: 0; cursor: pointer; font: inherit; min-height: 24px; text-align: start; justify-self: start; }
+@media (max-width: 640px) { main { padding: 24px 16px 40px; } h1 { font-size: 22px; line-height: 28px; } .box { padding: 16px; } .acts > .ui-btn:not(.ui-btn--link) { flex: 1 1 100%; } .more { min-height: 44px; } }
+/* This option */
+main { --w: 640px; gap: 20px; }
+.note { min-height: 84px; } .ui-alert .acts { margin-top: 12px; }
+.ui-fields { margin: 0; }
+@media (max-width: 640px) { .note .acts > .ui-btn { flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<main>
+<h1>New invoice</h1>
+<div class="note" id="note" role="status"></div>
+<form class="g" style="--gap:20px" id="f"><div class="ui-fields">
+  <div class="ui-field"><label class="ui-label" for="who">Customer</label><input class="ui-input" id="who" autocomplete="off"></div>
+  <div class="ui-field"><label class="ui-label" for="what">For</label><textarea class="ui-textarea" id="what" rows="3"></textarea></div>
+  <div class="ui-field is-half is-keep"><label class="ui-label" for="sum">Amount</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="sum" inputmode="decimal"></div></div>
+  <div class="ui-field is-half is-keep"><label class="ui-label" for="due">Due</label><div class="ui-control" data-ui-date><input class="ui-input" id="due" data-value="2027-01-11"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div></div>
+  <div class="acts"><button class="ui-btn ui-btn--primary">Send invoice</button></div></form>
+</main>
+<dialog class="ui-dialog ui-dialog--sm" id="mailit"><form id="mf" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title">Email yourself this draft</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="to">Your email</label><input class="ui-input" id="to" type="email" autocomplete="email" autofocus aria-describedby="to-h"><p class="ui-help" id="to-h">You get a link that opens the draft again, for 30 days.</p></div></div><div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Send link</button></div></form></dialog>
+<script>
+const $ = id => document.getElementById(id), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+// One view at a time. After a press the heading of the new view gets the focus, and a double press does nothing.
+const view = (name, pressed) => { $$('[data-view]').forEach(v => { v.hidden = !v.dataset.view.split(' ').includes(name); }); if (pressed) { const v = $$('[data-view]').find(v => !v.hidden && v.querySelector('[tabindex="-1"]')); if (v) { v.querySelector('[tabindex="-1"]').focus(); ui.settle(v); } } };
+const wait = (button, ms, then) => { if (button.getAttribute('aria-busy') === 'true') return; button.setAttribute('aria-busy', 'true'); setTimeout(() => { button.removeAttribute('aria-busy'); then(); }, ms); };
+const fold = (button, part, open = part.hidden) => { part.hidden = !open; button.setAttribute('aria-expanded', open); };
+const F = ['who', 'what', 'sum'], DRAFT = ['Harbour Bakery', 'Oven service, 3 visits in December, and a new door seal', '1,284.00'];
+let copy = '', kept = false, how = '';
+const now = () => F.map(id => $(id).value.trim()).join('\n'), typed = () => !!now().replace(/\n/g, '');
+const ACTS = '<div class="acts"><button class="ui-btn ui-btn--sm" type="button" id="dl"><i data-ui-icon="download sm"></i>Download draft</button><button class="ui-btn ui-btn--sm" type="button" data-ui-dialog="mailit"><i data-ui-icon="mail sm"></i>Email it to me</button></div>';
+let last;
+// Redrawn only when the message changes, never at every key.
+const note = () => { const s = kept ? 'kept' : !typed() ? 'empty' : !copy ? 'warn' : copy === now() ? 'safe' : 'changed'; if (s + how === last) return; last = s + how;
+  $('note').innerHTML = { kept: '<p class="q">Draft saved at 2:41 pm. It is here when you come back.</p>', empty: '<p class="q">You are in a private window. You can write and send as usual, but drafts are not kept here.</p>',
+    warn: `<div class="ui-alert ui-alert--warn"><i data-ui-icon="eye-off"></i><div class="ui-alert__body"><p class="ui-alert__title">This draft is lost when you close the window</p><p>Your browser keeps nothing from a private window.</p>${ACTS}</div></div>`,
+    safe: `<div class="ui-alert"><i data-ui-icon="check"></i><div class="ui-alert__body"><p class="ui-alert__title">${how === 'mail' ? 'A link to the draft is on its way to ' + ui.escape($('to').value) : 'Draft downloaded at 2:41 pm'}</p><p>What you change from now on is not in it.</p></div></div>`,
+    changed: `<div class="ui-alert ui-alert--warn"><i data-ui-icon="eye-off"></i><div class="ui-alert__body"><p class="ui-alert__title">Changed since your copy from 2:41 pm</p><p>Your browser keeps nothing from a private window.</p>${ACTS}</div></div>` }[s]; };
+$('f').addEventListener('input', note);
+$('note').addEventListener('click', e => { if (!e.target.closest('#dl')) return; const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([now()], { type: 'text/plain' })); a.download = 'invoice-draft.txt'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); how = 'file'; copy = now(); note(); $('who').focus(); });
+$('mf').onsubmit = e => { e.preventDefault(); if (!/.+@.+\..+/.test($('to').value)) { $('to').setAttribute('aria-invalid', 'true'); $('to-h').textContent = 'Type a whole address, such as name@company.example'; return $('to').focus(); } $('to').removeAttribute('aria-invalid'); how = 'mail'; copy = now(); ui.close('mailit'); note(); $('who').focus(); };
+$('f').onsubmit = e => { e.preventDefault(); if (!$('who').value.trim()) { $('who').focus(); return ui.toast('Add a customer first', { kind: 'warn' }); } wait(e.submitter, 700, () => { const w = $('who').value; F.forEach(id => { $(id).value = ''; }); copy = ''; note(); ui.toast(`Invoice sent to ${w}. Sent invoices are kept`, { kind: 'good' }); }); };
+document.addEventListener('ui:state', () => { const s = ui.state; kept = s === 'normal-window'; how = 'file'; F.forEach((id, i) => { $(id).value = s === 'nothing-typed' ? '' : DRAFT[i]; }); copy = s === 'copy-saved' ? now() : s === 'changed-since' ? 'older' : ''; last = null; note(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day bar</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.day{max-width:1080px;margin:0 auto;padding:clamp(20px,5vw,48px) clamp(16px,4vw,40px)}
+.now{display:flex;gap:20px;align-items:center;min-height:112px}
+.now svg.clock{width:84px;height:84px;flex:none}
+.clock circle{fill:var(--surface);stroke:var(--line-press);stroke-width:2}
+.clock line{stroke:var(--text);stroke-width:4;stroke-linecap:round}
+.clock .tick{stroke:var(--line-press);stroke-width:2}
+.now__t{flex:1;min-width:0}
+.now h1{font-size:var(--fs-24);line-height:1.25;font-weight:var(--fw-strong);margin:2px 0;overflow-wrap:anywhere}
+.bar{position:relative;height:88px;margin-top:20px;border-radius:var(--r-lg);background:var(--surface-2);touch-action:pan-y;cursor:pointer;user-select:none;-webkit-user-select:none}
+.bar:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.bl{position:absolute;top:0;bottom:0;padding:0 1px;container-type:inline-size}
+.bl>span{display:flex;align-items:center;justify-content:center;height:100%;border-radius:var(--r-md);background:var(--surface);border:1px solid var(--line-press);font-size:var(--fs-13);line-height:1.25;font-weight:var(--fw-medium);text-align:center;padding:4px;overflow:hidden}
+.bl.is-past>span{background:none;border-style:dashed;color:var(--text-muted);font-weight:var(--fw-regular)}
+.bl.is-now>span{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+@container (max-width:43px){.bl>span>b{display:none}}
+.bl b{font-weight:inherit;overflow:hidden}
+.bl.is-now b{display:none}
+.gap{position:absolute;top:0;bottom:0;border-radius:var(--r-md);background:var(--wash-accent);box-shadow:inset 0 0 0 2px var(--accent)}
+.hand{position:absolute;top:-8px;bottom:-8px;width:3px;margin-left:-1.5px;border-radius:2px;background:var(--text);box-shadow:0 0 0 2px var(--surface);pointer-events:none}
+.hand::before{content:"";position:absolute;left:50%;top:-7px;width:15px;height:15px;margin-left:-7.5px;border-radius:50%;background:var(--text);box-shadow:0 0 0 2px var(--surface)}
+.hours{position:relative;height:24px;margin-top:12px;font-size:var(--fs-12);color:var(--text-muted)}
+.hours span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.hours span:first-child{transform:none}.hours span:last-child{transform:translateX(-100%)}
+.todo{margin-top:28px;max-width:640px}
+.todo .ui-list__row{flex-wrap:nowrap}
+@media(max-width:640px){.bl>span>b{display:none}#back[hidden]{display:inline-flex;visibility:hidden}.now__t{min-height:104px}.now{gap:14px;align-items:flex-start;min-height:148px}.now svg.clock{width:60px;height:60px}.now h1{font-size:var(--fs-20)}.now{flex-wrap:wrap}.now__t{flex-basis:200px}.bar{height:72px}.hours .odd{display:none}}
+</style>
+</head>
+<body>
+<main class="day">
+  <div class="now" id="now">
+    <svg class="clock" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46"/><path d="" /><g id="ticks"></g><line id="hh" x1="50" y1="50" x2="50" y2="27"/><line id="mm" x1="50" y1="50" x2="50" y2="15" style="stroke-width:3"/></svg>
+    <div class="now__t"><p class="ui-muted" id="when"></p><h1 id="what"></h1><p id="how"></p></div>
+    <button class="ui-btn" id="back" hidden>Back to now</button>
+  </div>
+  <div class="bar" id="bar" role="slider" tabindex="0" aria-label="Look at a time of Monday" aria-valuemin="480" aria-valuemax="1080"></div>
+  <div class="hours" id="hours" aria-hidden="true"></div>
+  <section class="todo" id="todo"><div class="ui-heading"><h2>Not planned yet</h2></div><ul class="ui-list ui-list--flush" id="tasks"></ul></section>
+</main>
+<script>
+const $=id=>document.getElementById(id),A=480,B=1080,NOW=640;
+const T=m=>{const h=Math.floor(m/60),n=m%60;return (h%12||12)+':'+String(n).padStart(2,'0')+(h<12?' am':' pm')};
+const L=m=>[m>=60?Math.floor(m/60)+' h':'',m%60||m<1?m%60+' min':''].filter(Boolean).join(' ');
+const DAYS={
+ default:[[510,555,'Plan the week','Plan'],[570,600,'Team meeting','Team','Meeting room'],[615,705,'Write the Bellbird quote','Bellbird quote'],[750,795,'Lunch','Lunch'],[810,855,'Call with Okafor and Daughters','Call Okafor','By phone'],[900,930,'Check website text with Malik','Text','Malik’s desk'],[1005,1050,'School pick-up','Pick-up']],
+ empty:[]};
+DAYS.full=[...DAYS.default,[705,750,'Answer support emails','Emails'],[795,810,'Walk back','Walk'],[855,900,'Prepare the stocktake','Stocktake'],[930,1005,'Quarterly plan with Priya Raghunathan','Quarterly plan','Meeting room'],[1050,1080,'Tidy up','Tidy']];
+DAYS.gap=DAYS.default;
+const TASKS=[['Check freight costs',45],['Send invoice to Lantern Café',15],['Book the train to Geelong',20]];
+let items,tasks,at=NOW,live=true;
+const cur=m=>items.find(i=>m>=i[0]&&m<i[1]);
+function gap(m){let s=A,e=B;for(const i of items){if(i[1]<=m)s=Math.max(s,i[1]);if(i[0]>m)e=Math.min(e,i[0])}return [Math.max(s,Math.min(NOW,e)),e]}
+function gaps(){const g=[];let s=NOW;for(const i of [...items].sort((a,b)=>a[0]-b[0])){if(i[0]>s)g.push([s,i[0]]);s=Math.max(s,i[1])}if(s<B)g.push([s,B]);return g}
+const pc=m=>(m-A)/(B-A)*100;
+function draw(){
+  items.sort((a,b)=>a[0]-b[0]);const bar=$('bar');
+  let h='';const c=cur(at);
+  if(!c&&!live&&at>=NOW){const g=gap(at);h+=`<div class="gap" style="left:${pc(g[0])}%;width:${pc(g[1])-pc(g[0])}%"></div>`}
+  for(const i of items)h+=`<div class="bl ${i[1]<=NOW?'is-past':i===c?'is-now':''}" style="left:${pc(i[0])}%;width:${pc(i[1])-pc(i[0])}%"><span><b>${ui.escape(i[3])}</b></span></div>`;
+  bar.innerHTML=h+`<div class="hand" style="left:${pc(at)}%"></div>`;
+  $('hh').setAttribute('transform',`rotate(${at/2%360} 50 50)`);$('mm').setAttribute('transform',`rotate(${at%60*6} 50 50)`);
+  let what,how;
+  if(c){what=c[2];how=(at<NOW&&c[1]<=NOW?`${T(c[0])} to ${T(c[1])}, over`:live?`Until ${T(c[1])}, ${L(c[1]-at)} left`:`${T(c[0])} to ${T(c[1])}, ${L(c[1]-c[0])}`)+(c[4]?'. '+c[4]:'')}
+  else if(at<NOW){what='Nothing planned';how='This time is over'}
+  else{const g=gap(at),n=items.find(i=>i[0]===g[1]);what=`Free for ${L(g[1]-Math.max(g[0],live?at:0))}`;how=n?`Until ${T(g[1])}, then ${n[2]}`:`Until the day ends at ${T(B)}`;if(!items.length)how='Nothing is planned today'}
+  $('when').textContent=(live?'Monday 28 December, now ':'Monday, ')+T(at);$('what').textContent=what;$('how').textContent=how;
+  $('back').hidden=live;
+  bar.setAttribute('aria-valuenow',at);bar.setAttribute('aria-valuetext',`${T(at)}. ${what}. ${how}`);
+  drawTasks();
+}
+let last='';
+function place(min){const g=gap(at);if(!live&&!cur(at)&&at>=NOW&&g[1]-g[0]>=min)return g[0];const f=gaps().find(x=>x[1]-x[0]>=min);return f?Math.ceil(f[0]/5)*5:null}
+function drawTasks(){
+  const rows=tasks.map((t,n)=>{const p=place(t[1]);return `<li class="ui-list__row"><span class="ui-two ui-two--wrap ui-list__main"><span>${ui.escape(t[0])}</span><small>${L(t[1])}</small></span><button class="ui-btn" data-n="${n}">${p==null?'Move to tomorrow':'Put at '+T(p)}</button></li>`}).join('');
+  if(rows!==last){$('tasks').innerHTML=rows||'<li class="ui-list__row ui-muted">Everything has its place in the day.</li>';last=rows}
+}
+function go(m,l=false){at=Math.max(A,Math.min(B-5,Math.round(m/5)*5));live=l;draw()}
+$('tasks').onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;const t=tasks[b.dataset.n],p=place(t[1]),was=[items.slice(),tasks.slice(),at,live];
+  tasks=tasks.filter(x=>x!==t);
+  if(p!=null){items.push([p,p+t[1],t[0],t[0].split(' ').slice(0,2).join(' ')]);go(p)}else draw();
+  $('bar').focus({preventScroll:true});
+  ui.toast(p==null?`${t[0]} moved to tomorrow`:`${t[0]} at ${T(p)}`,{action:'Undo',onAction(){[items,tasks,at,live]=was;draw()}})};
+const bar=$('bar');let down=false;
+const from=e=>{const r=bar.getBoundingClientRect();return A+(e.clientX-r.left)/r.width*(B-A)};
+bar.addEventListener('pointerdown',e=>{if(e.button)return;down=true;bar.setPointerCapture(e.pointerId);go(from(e))});
+bar.addEventListener('pointermove',e=>{if(down)go(from(e))});
+for(const t of ['pointerup','pointercancel'])bar.addEventListener(t,()=>down=false);
+bar.addEventListener('keydown',e=>{const d={ArrowRight:15,ArrowUp:15,ArrowLeft:-15,ArrowDown:-15,PageUp:60,PageDown:-60}[e.key];
+  if(d){e.preventDefault();go(at+d)}else if(e.key==='Home'){e.preventDefault();go(A)}else if(e.key==='End'){e.preventDefault();go(B)}else if(e.key==='Escape')go(NOW,true)});
+$('back').onclick=()=>{go(NOW,true);bar.focus({preventScroll:true})};
+$('ticks').innerHTML=[...Array(12)].map((_,i)=>`<line class="tick" x1="50" y1="8" x2="50" y2="${i%3?11:15}" transform="rotate(${i*30} 50 50)"/>`).join('');
+$('hours').innerHTML=[...Array(11)].map((_,i)=>`<span class="${i%2?'odd':''}" style="left:${i*10}%">${(i+8)%12||12}${i===0?' am':i===4||i===10?' pm':''}</span>`).join('');
+document.addEventListener('ui:state',()=>{const s=ui.state;items=(DAYS[s]||DAYS.default).slice();tasks=TASKS.slice();last='';if(s==='gap')go(870);else go(NOW,true)});
+</script>
+</body>
+</html>

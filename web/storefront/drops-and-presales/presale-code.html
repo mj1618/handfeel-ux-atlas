@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presale code</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); font-weight: 600; }
+.sub { margin: var(--sp-1) 0 0; color: var(--text-muted); }
+.big { margin: 0; font-size: clamp(34px, 5vw, 48px); line-height: 1.1; font-weight: 600; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.lab { margin: 0 0 var(--sp-1); font-weight: 600; }
+.note { margin: 0; color: var(--text-muted); }
+.note:empty { display: none; }
+.note.is-bad { color: var(--bad); }
+.poster { display: block; width: 100%; height: 100%; }
+.p-bg { fill: var(--strong); } .p-ring { fill: none; stroke: color-mix(in oklab, var(--on-strong) 38%, var(--strong)); stroke-width: 10; } .p-sun { fill: var(--on-strong); }
+.show { width: 100%; display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: var(--sp-10); align-items: start; max-width: 960px; margin-inline: auto; }
+.show > .art { aspect-ratio: 1; border-radius: var(--r-lg); overflow: hidden; }
+.show > .side { display: grid; gap: var(--sp-6); min-width: 0; }
+@media (max-width: 860px) { .show { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .show > .art { aspect-ratio: auto; height: 120px; } }
+.code { display: flex; gap: var(--sp-2); } .code .ui-input { flex: 1; min-width: 0; text-transform: uppercase; letter-spacing: .04em; } .code .ui-input::placeholder { text-transform: none; letter-spacing: 0; }
+.tix { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .tix li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-4); align-items: center; padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); } .tix b { font-weight: 500; } .tix small { display: block; color: var(--text-muted); font-size: var(--fs-13); } .tix .ui-stepper { width: 124px; }
+.later { border-top: 1px solid var(--line); padding-top: var(--sp-5); }
+.later p, .top p { margin: 0; } .later b { font-weight: 500; }
+.top { display: flex; justify-content: space-between; gap: var(--sp-3); align-items: center; flex-wrap: wrap; } .top h2 { margin: 0; font-size: var(--fs-16); }
+</style>
+</head>
+<body>
+<main class="ui-page"><div class="show">
+  <div class="art"><svg class="poster" viewBox="0 0 320 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect class="p-bg" width="320" height="320"/><g class="p-ring"><circle cx="160" cy="250" r="40"/><circle cx="160" cy="250" r="78"/><circle cx="160" cy="250" r="116"/><circle cx="160" cy="250" r="154"/><circle cx="160" cy="250" r="192"/><circle cx="160" cy="250" r="230"/></g><circle class="p-sun" cx="160" cy="250" r="22"/></svg></div>
+  <div class="side">
+    <header><h1>Marlow Vane</h1><p class="sub">Saturday 13 March 2027, 7:30 pm. Riverside Hall, Melbourne</p></header>
+    <form id="form" novalidate><div class="ui-field"><label class="ui-label" for="c">Presale code</label><div class="code"><input class="ui-input ui-input--xl" id="c" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="For example VANE27" aria-describedby="err hlp"><button class="ui-btn ui-btn--primary ui-btn--xl" id="ok">Unlock tickets</button></div><p class="ui-error" id="err" hidden><i data-ui-icon="alert sm"></i><span></span></p><p class="ui-help" id="hlp">It is in the email from Marlow Vane, or from your bank or phone company.</p></div></form>
+    <section class="ui-stack" id="saved" hidden><div class="ui-alert ui-alert--good"><i data-ui-icon="check-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">CARD27 is right, and kept for you</p><p>Cardholders buy from tomorrow, 10:00 am. You need not type it again.</p></div></div><div class="ui-row ui-row--wrap"><button class="ui-btn" id="rem">Remind me at 9:55 am</button><button class="ui-btn ui-btn--link" id="other">Use another code</button></div></section>
+    <section class="ui-stack" id="open" hidden><div class="top"><div><h2 id="oh" tabindex="-1">Fan presale is open for you</h2><p class="ui-muted">With code VANE27, until Thursday 10:00 pm</p></div><button class="ui-btn ui-btn--link" id="drop">Remove code</button></div>
+      <ul class="tix" id="tix"></ul><div class="top"><p id="sum" role="status"></p><button class="ui-btn ui-btn--primary ui-btn--lg" id="buy">Continue</button></div></section>
+    <div class="later" id="later"><p><b>No code?</b> Everybody can buy from Friday 15 January, 10:00 am.</p></div>
+  </div>
+</div></main>
+<script>
+const el = (id) => document.getElementById(id), $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const T = [['Standing', 'Floor', 79], ['Seat, stalls', 'Rows A to M', 109], ['Seat, balcony', 'Clear view', 89]], MAX = 4; let sold;
+el('tix').innerHTML = T.map(([n, d, p], i) => `<li><div><b>${n}</b><small>${d}, $${p}.00</small></div><div class="ui-stepper" data-i="${i}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer, ${n}"><i data-ui-icon="minus sm"></i></button><input class="ui-input" type="number" min="0" max="4" value="0" aria-label="${n}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more, ${n}"><i data-ui-icon="plus sm"></i></button></div><span class="ui-muted" hidden>Sold out</span></li>`).join('');
+const ins = $$('#tix input');
+function sum() {
+  let n = 0, m = 0; ins.forEach((x, i) => { x.value = Math.max(0, Math.min(+x.value || 0, MAX - n)); n += +x.value; m += x.value * T[i][2]; });
+  ins.forEach((x) => { x.max = +x.value + MAX - n; const [a, b] = $$('button', x.parentElement); a.disabled = +x.value === 0; b.disabled = n === MAX; });
+  el('sum').textContent = n ? `${n} of 4 tickets, ${ui.money(m)}` : 'Up to 4 tickets per person';
+}
+el('tix').addEventListener('input', sum); el('tix').addEventListener('change', sum); el('tix').addEventListener('ui:change', sum); el('tix').addEventListener('click', () => queueMicrotask(sum));
+const err = (t) => { el('err').hidden = !t; $('#err span').textContent = t || ''; el('hlp').hidden = !!t; if (t) { el('c').setAttribute('aria-invalid', 'true'); el('c').focus(); } else el('c').removeAttribute('aria-invalid'); };
+function show(v) { el('form').hidden = v !== 'form'; el('saved').hidden = v !== 'saved'; el('open').hidden = v !== 'open'; el('later').hidden = v === 'open'; }
+function unlock(empty) { ins.forEach((x, i) => { x.value = 0; const li = x.closest('li'), out = empty && i < 2; $('.ui-stepper', li).hidden = out; $('li > .ui-muted', li.parentElement); li.lastElementChild.hidden = !out; }); show('open'); sum(); }
+el('c').oninput = () => { if (el('c').getAttribute('aria-invalid')) err(''); };
+el('form').onsubmit = (e) => {
+  e.preventDefault(); if (el('ok').getAttribute('aria-busy')) return; const v = el('c').value.toUpperCase().replace(/[^A-Z0-9]/g, ''); if (!v) return err('Type the code from your email.');
+  el('ok').setAttribute('aria-busy', 'true');
+  setTimeout(() => { el('ok').removeAttribute('aria-busy');
+    if (v === 'VANE27') { err(''); unlock(); ui.settle(el('open')); el('oh').focus(); }
+    else if (v === 'CARD27') { err(''); show('saved'); el('rem').focus(); }
+    else if (v === 'VANE26') err('That code was for the 2026 tour. Look for the newest email.');
+    else err(`“${el('c').value.trim()}” is not a code for this show. Is it an O or a 0?`); }, 450);
+};
+el('drop').onclick = () => { const keep = ins.map((x) => x.value); show('form'); el('c').value = ''; el('c').focus(); ui.toast('Code and tickets removed', { action: 'Undo', onAction() { show('open'); ins.forEach((x, i) => { x.max = 4; x.value = keep[i]; }); sum(); } }); };
+el('other').onclick = () => { show('form'); el('c').value = ''; el('c').focus(); };
+el('rem').onclick = () => { const on = el('rem').textContent.startsWith('Remind'); el('rem').textContent = on ? 'Reminder set for 9:55 am' : 'Remind me at 9:55 am'; };
+el('buy').onclick = () => { const n = ins.reduce((a, x) => a + +x.value, 0); if (!n) { el('sum').textContent = 'Add at least one ticket.'; ins.find((x) => x.offsetParent)?.focus(); return; } ui.toast(`${n} ${n === 1 ? 'ticket is' : 'tickets are'} held for you for 8 minutes`, { kind: 'good' }); };
+document.addEventListener('ui:state', () => { const s = ui.state; err(''); el('c').value = ''; show('form'); if (s === 'unlocked') unlock(); if (s === 'nearly-sold-out') unlock(true); if (s === 'code-too-early') show('saved'); if (s === 'wrong-code') { el('c').value = 'VANE2O'; queueMicrotask(() => err('“VANE2O” is not a code for this show. Is it an O or a 0?')); } });
+</script>
+</body>
+</html>

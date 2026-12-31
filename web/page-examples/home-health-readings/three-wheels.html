@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blood pressure picker with three wheels</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.wrap { max-width: 680px; margin: 0 auto; padding: 32px; display: grid; gap: 20px; }
+.wrap h1 { margin: 0; font-size: 24px; line-height: 32px; letter-spacing: -.018em; text-align: center; }
+.say { text-align: center; margin: 0; font-size: 16px; line-height: 24px; min-height: 24px; }
+.heads, .wheels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.heads { text-align: center; } .heads b { display: block; font-weight: 500; } .heads small { font-size: 13px; color: var(--text-muted); }
+.wheels { position: relative; --row: 64px; }
+.wheels::before { content: ""; position: absolute; inset: calc(var(--row) * 2) 0 auto; height: var(--row); border-radius: var(--r-lg); background: var(--surface-2); }
+.wheel { position: relative; height: calc(var(--row) * 5); overflow-y: scroll; scroll-snap-type: y mandatory; scrollbar-width: none; overscroll-behavior: contain; border-radius: var(--r-lg); cursor: ns-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.wheel::-webkit-scrollbar { display: none; }
+.wheel:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wheel.is-drag { scroll-snap-type: none; }
+.wheel ol { list-style: none; margin: 0; padding: calc(var(--row) * 2) 0; }
+.wheel li { height: var(--row); display: grid; place-items: center; scroll-snap-align: center; font-size: 24px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.wheel li.is-on { font-size: 48px; font-weight: 600; letter-spacing: -.02em; color: var(--text); }
+.under { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; }
+.last { border-top: 1px solid var(--line); padding-top: 12px; }
+.note { margin: 0; text-align: center; }
+@media (max-width: 640px) { .wrap { padding: 20px 16px; gap: 16px; } .wheels { --row: 56px; } .wheel li.is-on { font-size: 40px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Turn the wheels to your reading</h1>
+  <p class="say" id="say"></p>
+  <div>
+    <div class="heads" aria-hidden="true"><span><b>Upper</b><small>SYS</small></span><span><b>Lower</b><small>DIA</small></span><span><b>Pulse</b><small>Beats a minute</small></span></div>
+    <div class="wheels">
+      <div class="wheel" id="w-u" role="spinbutton" tabindex="0" aria-label="Upper number" data-min="60" data-max="250"></div>
+      <div class="wheel" id="w-l" role="spinbutton" tabindex="0" aria-label="Lower number" data-min="30" data-max="160"></div>
+      <div class="wheel" id="w-p" role="spinbutton" tabindex="0" aria-label="Pulse" data-min="30" data-max="220"></div>
+    </div>
+  </div>
+  <div class="under">
+    <span class="ui-segment" role="group" aria-label="Arm" id="arm"><button type="button" aria-pressed="true" data-value="left">Left arm</button><button type="button" aria-pressed="false" data-value="right">Right arm</button></span>
+    <span class="ui-segment" role="group" aria-label="When" id="when"><button type="button" aria-pressed="true" data-value="Today, 10:42 am">Now</button><button type="button" aria-pressed="false" data-value="Today, 7:45 am">This morning</button><button type="button" aria-pressed="false" data-value="Yesterday, 6:30 pm">Last night</button></span>
+  </div>
+  <button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="save"></button>
+  <div class="last" id="last"></div>
+  <p class="ui-small ui-muted note">Invented readings, not medical advice. High means 135/85 or more at home, as the NHS uses it.</p>
+</main>
+<script>
+const $ = id => document.getElementById(id), W = ['u', 'l', 'p'].map(k => $('w-' + k));
+let log = [{ u: 131, l: 83, p: 70, t: 'Yesterday, 6:30 pm' }, { u: 136, l: 86, p: 72, t: 'Yesterday, 8:05 am' }, { u: 132, l: 84, p: 69, t: 'Sat 26 Dec, 6:40 pm' }];
+const val = w => +w.getAttribute('aria-valuenow'), row = w => w.querySelector('li').offsetHeight;
+const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+function set(w, v, smooth) { v = Math.max(+w.dataset.min, Math.min(+w.dataset.max, v)); w.scrollTo({ top: (v - w.dataset.min) * row(w), behavior: smooth && !calm() ? 'smooth' : 'instant' }); mark(w, v); }
+function mark(w, v) { if (val(w) === v && w.querySelector('.is-on')) return; w.setAttribute('aria-valuenow', v); w.querySelector('.is-on')?.classList.remove('is-on'); w.querySelector('ol').children[v - w.dataset.min].classList.add('is-on'); tell(); }
+function tell() {
+  const [u, l, p] = W.map(val); if (!u || !l || !p) return; const bad = l >= u, hi = u >= 135 || l >= 85;
+  const h = bad ? 'Upper must be the higher number' : u > 180 || l > 120 ? '<b>Very high.</b> Wait a minute, then measure again' : hi ? '<b>High.</b> <span class="ui-muted">135/85 or more counts as high at home</span>' : '<span class="ui-muted">Below 135/85, so not high</span>';
+  if ($('say').dataset.h !== h) { $('say').innerHTML = h; $('say').dataset.h = h; }
+  $('save').textContent = bad ? 'Save reading' : `Save ${u}/${l}, pulse ${p}`; $('save').disabled = bad;
+}
+W.forEach((w, i) => {
+  w.setAttribute('aria-valuemin', w.dataset.min); w.setAttribute('aria-valuemax', w.dataset.max);
+  w.innerHTML = '<ol aria-hidden="true">' + Array.from({ length: w.dataset.max - w.dataset.min + 1 }, (_, k) => `<li>${+w.dataset.min + k}</li>`).join('') + '</ol>';
+  let aim = null, typed = '', tt;
+  w.addEventListener('scroll', () => { if (aim != null) { if (Math.abs(w.scrollTop - (aim - w.dataset.min) * row(w)) < 2) aim = null; return; } mark(w, Math.max(+w.dataset.min, Math.min(+w.dataset.max, Math.round(w.scrollTop / row(w)) + +w.dataset.min))); }, { passive: true });
+  w.addEventListener('scrollend', () => { aim = null; });
+  const go = v => { v = Math.max(+w.dataset.min, Math.min(+w.dataset.max, v)); if (v === val(w)) return; aim = calm() ? null : v; set(w, v, true); };
+  w.addEventListener('wheel', () => { aim = null; }, { passive: true }); w.addEventListener('touchstart', () => { aim = null; }, { passive: true });
+  w.addEventListener('keydown', e => {
+    const step = { ArrowUp: 1, ArrowDown: -1, PageUp: 10, PageDown: -10 }[e.key];
+    if (step) { e.preventDefault(); set(w, val(w) + step); }
+    else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); set(w, +(e.key === 'Home' ? w.dataset.min : w.dataset.max)); }
+    else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); W[i + (e.key === 'ArrowRight' ? 1 : -1)]?.focus(); }
+    else if (e.key === 'Enter') { e.preventDefault(); $('save').click(); }
+    else if (/^\d$/.test(e.key) && !e.metaKey && !e.ctrlKey) { clearTimeout(tt); typed += e.key; tt = setTimeout(() => typed = '', 1200); const need = typed[0] > (i === 1 ? 1 : 2) ? 2 : 3; if (typed.length === need) { set(w, +typed); typed = ''; W[i + 1]?.focus(); } }
+  });
+  // a mouse has no fling: dragging moves the wheel, a press on a number goes there
+  let y0 = null, s0, moved;
+  w.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button) return; y0 = e.clientY; s0 = w.scrollTop; moved = false; aim = null; w.setPointerCapture(e.pointerId); });
+  w.addEventListener('pointermove', e => { if (y0 == null) return; if (Math.abs(e.clientY - y0) > 4) { moved = true; w.classList.add('is-drag'); } if (moved) w.scrollTop = s0 - (e.clientY - y0); });
+  const end = () => { if (y0 == null) return; y0 = null; if (moved) { const v = val(w); w.classList.remove('is-drag'); w.setAttribute('aria-valuenow', 0); set(w, v); } };
+  w.addEventListener('pointerup', e => { const was = y0 != null && !moved; end(); if (was) go(val(w) + Math.round((e.clientY - w.getBoundingClientRect().top - w.clientHeight / 2) / row(w))); });
+  w.addEventListener('pointercancel', end);
+  w.addEventListener('click', e => { if (matchMedia('(pointer: coarse)').matches) go(val(w) + Math.round((e.clientY - w.getBoundingClientRect().top - w.clientHeight / 2) / row(w))); });
+});
+function last() { const r = log[0]; $('last').innerHTML = r ? `<div class="ui-spread"><span class="ui-two"><span><b class="ui-num">${r.u}/${r.l}</b>, pulse ${r.p}</span><small>${r.t}${r.arm === 'right' ? ', right arm' : ''}</small></span><span class="ui-muted ui-small">Last reading</span></div>` : '<span class="ui-muted">This is your first reading. The wheels start at 120/80; next time at your last one.</span>'; }
+function start() { const r = log[0] || { u: 120, l: 80, p: 70 }; [r.u, r.l, r.p].forEach((v, i) => set(W[i], v)); }
+$('save').onclick = () => {
+  const [u, l, p] = W.map(val), before = log.slice(), pick = id => $(id).querySelector('[aria-pressed=true]').dataset.value;
+  log.unshift({ u, l, p, t: pick('when'), arm: pick('arm') }); last(); ui.settle($('save'));
+  ui.toast(`${u}/${l} saved`, { action: 'Undo', onAction() { log = before; last(); } });
+};
+document.addEventListener('ui:state', () => { if (ui.state === 'first') log = []; last(); start(); if (ui.state === 'high') set(W[0], 142), set(W[1], 88); });
+let wide = innerWidth; addEventListener('resize', () => { if (innerWidth !== wide) { wide = innerWidth; W.forEach(w => set(w, val(w))); } });
+</script>
+</body>
+</html>

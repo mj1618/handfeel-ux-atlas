@@ -200,22 +200,22 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Butterfly chart `butterfly-chart` | component | 27 | built | `relationship-charts` | 1 of 3 | Two groups back to back on a shared middle |
 | Channel path `channel-path` | component | 27 | built | `customer-paths` | 1 of 1 | Order of touches before buying |
 | Compliance dashboard `compliance-dashboard` | page | 27 | mapped |  | 0 of 2 | Which rules are met, what is due and the proof |
-| Event explorer `event-explorer` | screen | 27 | mapped |  | 0 of 2 | Every tracked event as it comes in, with its properties |
+| Event explorer `event-explorer` | screen | 27 | built | `event-tracking` | 4 of 4 | Every tracked event as it comes in, with its properties |
 | Fundraising thermometer `fundraising-thermometer` | component | 27 | built | `fundraising-pages` | 1 of 6 | Money raised towards a goal |
 | Glanceable home board `glanceable-home-board` | page | 27 | reviewed | `dashboards-on-home` | 0 of 2 | A page of small live cards you arrange, for home or phone |
-| Health care dashboard `health-care-dashboard` | page | 27 | mapped |  | 0 of 3 | Patients, visits, beds and income |
+| Health care dashboard `health-care-dashboard` | page | 27 | built | `daily-operations-dashboards` | 3 of 3 | Patients, visits, beds and income |
 | Indexed chart `indexed-chart` | component | 27 | reviewed | `trend-charts` | 1 of 2 | Series set to one start date to compare growth |
 | IT and devices dashboard `it-and-devices-dashboard` | page | 27 | built | `device-access-rules` | 1 of 4 | Devices, licences, requests and what is out of date |
 | Labelled picture `labelled-picture` | component | 27 | mapped |  | 0 of 3 | A picture with its parts named |
 | Patient dashboard `patient-dashboard` | page | 27 | reviewed | `health-record-pages` | 2 of 4 | A patient's vitals, visits and results at a glance |
 | Purchasing dashboard `purchasing-dashboard` | page | 27 | mapped |  | 0 of 3 | What is bought, from whom and what is owed |
 | School dashboard `school-dashboard` | page | 27 | built | `school-reports` | 3 of 3 | Pupils, staff, fees and notices |
-| Scrolling data story `scrolling-data-story` | layout | 27 | mapped |  | 0 of 3 | A chart changes step by step as you read |
-| SLA report `sla-report` | page | 27 | mapped |  | 0 of 3 | How often you answered or delivered in the time promised |
+| Scrolling data story `scrolling-data-story` | layout | 27 | built | `data-stories` | 3 of 3 | A chart changes step by step as you read |
+| SLA report `sla-report` | page | 27 | built | `turnaround-reports` | 3 of 3 | How often you answered or delivered in the time promised |
 | Student results report `student-results-report` | page | 27 | built | `school-reports` | 2 of 2 | Marks by pupil, subject and over time |
 | Swimlane diagram `swimlane-diagram` | component | 27 | built | `diagram-editors` | 1 of 3 | Steps in lanes by who does them |
 | Uptime monitor details `uptime-monitor-details` | screen | 27 | mapped |  | 0 of 2 | One checked address: up or down, speed, past outages |
-| Written report with live numbers `written-report-with-live-numbers` | screen | 27 | mapped |  | 0 of 3 | Text whose figures update from the data |
+| Written report with live numbers `written-report-with-live-numbers` | screen | 27 | built | `data-stories` | 3 of 3 | Text whose figures update from the data |
 | Candlestick chart `candlestick-chart` | component | 26 | mapped |  | 0 of 4 | Open, high, low and close of a price per period |
 | Case dashboard `case-dashboard` | page | 25 | mapped |  | 0 of 2 | Counts, late cases and next work for staff |
 | Choose a chart by question `choose-a-chart-by-question` | component | 25 | mapped |  | 0 of 3 | Finds the right chart from what you want to show |
@@ -235,14 +235,14 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Capacity load chart `capacity-load-chart` | component | 24 | built | `gantt` | 1 of 3 | Hours booked against hours there |
 | Confidence band `confidence-band` | element | 24 | mapped |  | 0 of 2 | A line with its likely range shaded |
 | Dashboard snapshot `dashboard-snapshot` | component | 24 | mapped |  | 0 of 3 | A frozen copy of a board as it was |
-| Data story deck `data-story-deck` | page | 24 | mapped |  | 0 of 2 | Findings as slides with a chart and a sentence each |
+| Data story deck `data-story-deck` | page | 24 | built | `data-stories` | 1 of 2 | Findings as slides with a chart and a sentence each |
 | Days of stock left `days-of-stock-left` | component | 24 | reviewed | `stock-control` | 1 of 3 | How long each product lasts at this pace |
-| Deal ageing report `deal-ageing-report` | page | 24 | mapped |  | 0 of 2 | How long deals stand still, and where |
-| Goals and conversions list `goals-and-conversions-list` | screen | 24 | mapped |  | 0 of 2 | What counts as a success on the site, and how often it happens |
+| Deal ageing report `deal-ageing-report` | page | 24 | built | `turnaround-reports` | 3 of 3 | How long deals stand still, and where |
+| Goals and conversions list `goals-and-conversions-list` | screen | 24 | built | `event-tracking` | 2 of 2 | What counts as a success on the site, and how often it happens |
 | Half donut `half-donut` | component | 24 | built | `bar-share-charts` | 1 of 2 | Shares in a half ring |
 | Pictogram chart `pictogram-chart` | component | 24 | mapped |  | 0 of 3 | Amounts as repeated small pictures |
 | Postmortem `postmortem` | page | 24 | mapped |  | 0 of 3 | What happened, why, and what will change |
-| Restaurant dashboard `restaurant-dashboard` | page | 24 | mapped |  | 0 of 3 | Covers, sales and labour, now and by day |
+| Restaurant dashboard `restaurant-dashboard` | page | 24 | built | `daily-operations-dashboards` | 3 of 3 | Covers, sales and labour, now and by day |
 | Ribbon chart `ribbon-chart` | component | 24 | mapped |  | 0 of 1 | Stacked bands that swap order as ranks change |
 | Sunburst chart `sunburst-chart` | component | 24 | mapped |  | 0 of 3 | Rings of parts and their parts |
 | Time playback control `time-playback-control` | element | 24 | mapped |  | 0 of 3 | Play or step through the years of a chart or map |

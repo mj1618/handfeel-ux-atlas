@@ -86,3 +86,4 @@ The list stands above the rights. Each right has its name and result in one line
 - [Permission matrix](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/grid-of-rights.md): Permissions down, roles across. Press a cell to change it.
 - [Access by source](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/where-access-comes-from.md) in Sharing and access: Shows how each person gets in: added, through the project, or by working here.
 - [Access level per area](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/access-levels-by-area.md): Set None, View, Edit or Full for each area of the product.
+- Alternative to [Folder permissions by group](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-rooms/permissions-by-group.md) in Data rooms and document bundles: Folders down, groups across; each cell is Hidden, Read only, Print or Download.

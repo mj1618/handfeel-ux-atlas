@@ -80,3 +80,4 @@ The same order. The sentence breaks into two lines, month names shrink to letter
 
 - [Full-screen cards to tap through](https://mj1618.github.io/handfeel-ux-atlas/index/types/year-in-review/story-cards.md): One figure fills the screen; tap for the next card, and share any of them.
 - [Chart in an article](https://mj1618.github.io/handfeel-ux-atlas/index/types/digests/chart-in-article.md) in Digests and briefings: A chart inside the text with title, key, note and source. Point at it for the figures.
+- Alternative to [One big figure per screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-stories/one-figure-per-screen.md) in Data stories and written reports: Each screen shows one huge number, one sentence and one simple picture.

@@ -80,3 +80,4 @@ Starts zoomed in four times. The panel with the words stands under the time line
 
 - [Caption list beside the video](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors/caption-list.md): All captions as a list of lines with times. Correct the words while the video shows them.
 - [Cut on the sound wave](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors/sound-wave-cutter.md): Drag across the wave to remove any piece. Long silences go with one press.
+- Alternative to [Storyboard to video](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-video-and-music/storyboard.md) in AI video and music makers: Plan a film as a row of scenes. Change one, and only that scene is made again.

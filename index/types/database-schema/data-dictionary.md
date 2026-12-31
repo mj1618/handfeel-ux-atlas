@@ -68,8 +68,10 @@ Each field is a block: name and type on one line, the meaning and required below
 
 - phone: Search first, then blocks.
 - voice: “What is address_id?” reads the description.
+- Equivalent to [Dataset page with fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-catalogues/dataset-page.md) in Data catalogues and dataset pages: What a row is, if it can be trusted, and every field with its meaning and an example.
 
 ## Also consider
 
 - [Nested fields beside an example](https://mj1618.github.io/handfeel-ux-atlas/index/types/database-schema/nested-fields.md): Fields that open to show the fields inside, with a real example lit up beside them.
 - [Details and inline editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists.md): Show the details of one record, and let people correct them.
+- Alternative to [Data catalogue with search](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-catalogues/catalogue-search.md) in Data catalogues and dataset pages: Search all tables, reports and files. Filter by topic, kind and owner at the side.

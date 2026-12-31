@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Events by person</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.work { display: grid; grid-template-columns: 340px minmax(0, 1fr); height: 100vh; } .left { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--line); } .left header { padding: var(--sp-5) var(--sp-4) var(--sp-3); } h1 { margin: 0 0 var(--sp-3); font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); } .left > div { flex: 1; overflow-y: auto; }
+.who { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; width: 100%; padding: 11px 16px; border: 0; border-top: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .who:hover { background: var(--wash-1); } .who[aria-current="true"] { background: var(--wash-accent); } .who:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .who b { font-weight: var(--fw-medium); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .who small, .who time { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .who small { grid-column: 1 / -1; }
+.right { overflow-y: auto; padding: var(--sp-6) var(--sp-8) var(--sp-12); } .in { max-width: 720px; } .back { display: none; } .hd { display: flex; align-items: start; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; } h2 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } h2:focus { outline: 0; } .sub { margin: 2px 0 0; color: var(--text-muted); overflow-wrap: anywhere; }
+.goals { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: var(--sp-4) 0 0; padding: 0; list-style: none; } .goals li { display: flex; align-items: center; gap: 6px; } .goals .ui-icon { color: var(--good); }
+.visit { margin-top: var(--sp-8); } .visit h3 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .visit > p { margin: 0 0 var(--sp-2); color: var(--text-muted); }
+.line { margin: 0; padding: 0; list-style: none; } .line li { position: relative; padding-left: 28px; } .line li::before { content: ""; position: absolute; left: 7px; top: 0; bottom: 0; width: 1px; background: var(--line-press); } .line li:first-child::before { top: 18px; } .line li:last-child::before { bottom: calc(100% - 18px); } .line li::after { content: ""; position: absolute; left: 3px; top: 13px; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--text-muted); background: var(--surface); } .line .is-goal::after { border-color: var(--good); background: var(--good); } .line .is-bad::after { border-color: var(--bad); background: var(--bad); }
+.one { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 16px; width: 100%; min-height: 36px; padding: 8px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .one:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--r-sm); } .one b { font-weight: var(--fw-regular); } .is-goal .one b, .is-bad .one b { font-weight: var(--fw-strong); } .one span { color: var(--text-muted); } .one time { color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pr { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 4px 12px; margin: 0 0 12px; padding: 10px 14px; border-radius: var(--r-md); background: var(--bg); } .pr dt { color: var(--text-muted); } .pr dd { margin: 0; overflow-wrap: anywhere; } .pr dd p { margin: 0; }
+@media (max-width: 860px) { .work { display: block; height: auto; } .left { border: 0; } .right { display: none; padding: var(--sp-3) var(--sp-4) var(--sp-10); } .is-one .left { display: none; } .is-one .right { display: block; } .back { display: inline-flex; margin: 0 0 var(--sp-2) -10px; } h2 { font-size: 22px; line-height: 28px; } .one { min-height: 44px; } .one > span { grid-column: 1; } }
+</style>
+</head>
+<body>
+<div class="work" id="work">
+  <aside class="left"><header><h1>People</h1><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="find" type="search" placeholder="Name, email or visitor number" aria-label="Find a person" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></header><div id="people"></div></aside>
+  <main class="right" id="right"></main>
+</div>
+<script>
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape;
+/* Pellrowe is an invented invoicing app with a website. It is 2:41 pm on Monday 28 December 2026. */
+const NOW = 14 * 3600 + 41 * 60 + 8;
+const clock = (s, sec = true) => { const h = Math.floor(s / 3600) % 24, m = Math.floor(s / 60) % 60, p = (n) => String(n).padStart(2, '0'); return `${h % 12 || 12}:${p(m)}${sec ? `:${p(Math.floor(s) % 60)}` : ''} ${h < 12 ? 'am' : 'pm'}`; };
+const PEOPLE = [['Priya Raghunathan', 'priya@lowerfield.example', 'Melbourne', 'Chrome on a Mac'], ['Tom Abernethy', 'tom@abernethyjoinery.example', 'Hobart', 'Safari on an iPhone'], ['Visitor 7F3A', '', 'Perth', 'Chrome on Android'], ['Margaux Oyelaran-Whitcombe', 'margaux.oyelaran-whitcombe@bellbirdprimary.example', 'Geelong', 'Edge on Windows'], ['Visitor C210', '', 'Auckland', 'Safari on an iPad'], ['Daniel Osei', 'daniel@oseiandco.example', 'Brisbane', 'Chrome on Windows'], ['Visitor 09BE', '', 'Sydney', 'Safari on an iPhone'], ['Ailsa McKinnon', 'ailsa@mckinnonfloral.example', 'Adelaide', 'Firefox on a Mac']];
+/* visits of each person: when, how long, how they came, then events [minutes after the start, name, detail, properties, goal|bad] */
+const pv = (m, ...p) => [m, 'Page viewed', p[0], { page: p[0], 'time on page': `${20 + m * 11 % 60} s` }], pages = (m, ...l) => [m, `${l.length} pages viewed`, l.join(', '), { pages: l }];
+const VISITS = [
+  [['Today, 2:12 pm', '29 minutes', 'Google', 732, [pages(0, '/', '/features/reminders', '/pricing', '/pricing/studio'), [9, 'Trial started', 'Studio', { plan: 'Studio', 'signed up with': 'Google' }, 'goal'], [12, 'Invoice created', '$4,290.00', { amount: '$4,290.00', currency: 'AUD', lines: 3 }], [17, 'Invoice sent', 'the first one', { amount: '$4,290.00', currency: 'AUD', 'sent by': 'email' }, 'goal'], pv(28, '/help/bank-feeds')]], ['Saturday 26 December, 10:05 am', '4 minutes', 'an advert on Google', 485, [pages(0, '/', '/pricing'), [3, 'Price list downloaded', 'price-list-2027.pdf', { file: 'price-list-2027.pdf' }]]]],
+  [['Today, 2:31 pm', '6 minutes', 'a link in an email', 751, [pv(0, '/account/plan'), [2, 'Payment failed', 'the card has expired', { amount: '$49.00', reason: 'card has expired', plan: 'Studio' }, 'bad'], [5, 'Payment failed', 'the card has expired', { amount: '$49.00', reason: 'card has expired', plan: 'Studio' }, 'bad']]]],
+  [['Today, 2:38 pm', '1 minute', 'the address bar', 758, [pv(0, '/pricing')]]],
+  [['Today, 1:50 pm', '22 minutes', 'the address bar', 710, [[1, 'Invoice created', '$1,204.00', { amount: '$1,204.00', currency: 'AUD', lines: 2 }], [4, 'Invoice sent', '$1,204.00', { amount: '$1,204.00', currency: 'AUD', 'sent by': 'link' }], [19, 'Demo booked', '6 January 2027', { day: '6 January 2027', people: 4 }, 'goal']]]],
+  [['Today, 1:22 pm', '3 minutes', 'Google', 682, [pages(0, '/', '/features/reminders', '/pricing')]]],
+  [['Today, 11:04 am', '12 minutes', 'a link in an email', 544, [pages(0, '/welcome', '/help/first-invoice'), [8, 'Paid plan started', 'Solo, $19.00 a month', { plan: 'Solo', amount: '$19.00', paid: 'by card' }, 'goal']]]],
+  [['Today, 9:47 am', '2 minutes', 'an advert on Google', 467, [pv(0, '/pricing'), [1, 'Price list downloaded', 'price-list-2027.pdf', { file: 'price-list-2027.pdf' }]]]],
+  [['Yesterday, 4:15 pm', '8 minutes', 'the address bar', 855, [[1, 'Invoice sent', '$86.50', { amount: '$86.50', currency: 'AUD', 'sent by': 'email' }]]]],
+];
+let who = 0, open = '';
+const at = (v, m) => { const [, h, mi, ap] = v[0].match(/(\d+):(\d+) (am|pm)/); return clock(((h % 12 + (ap === 'pm' ? 12 : 0)) * 60 + +mi + m) * 60, false); };
+const people = () => { const l = PEOPLE.map((p, i) => [p, i]).filter(([p]) => ui.matches(p.join(' '), $('#find').value)); $('#people').innerHTML = l.map(([p, i]) => { const v = VISITS[i][0], e = v[4].at(-1); return `<button class="who" data-who="${i}" ${i === who ? 'aria-current="true"' : ''}><b>${p[0]}</b><time>${v[0].startsWith('Today') ? at(v, e[0]) : 'Yesterday'}</time><small>${e[1]}</small></button>`; }).join('') || `<div class="ui-empty"><h3>Nobody found</h3><p>Somebody who has not signed in has a visitor number, not a name.</p><div class="ui-empty__actions"><button class="ui-btn" id="all">Show everybody</button></div></div>`; };
+const person = () => { const p = PEOPLE[who], vs = VISITS[who], goals = vs.flatMap((v) => v[4].filter((e) => e[4] === 'goal'));
+  $('#right').innerHTML = `<div class="in"><button class="ui-btn ui-btn--ghost back" id="back">${ui.icon('arrow-left')}People</button><div class="hd"><div><h2 tabindex="-1">${p[0]}</h2><p class="sub">${[p[1] || 'Has not signed in', p[2], p[3]].join(', ')}</p></div></div>
+    ${goals.length ? `<ul class="goals" aria-label="Goals reached">${goals.map((g) => `<li>${ui.icon('check-circle')}${g[1] === 'Invoice sent' ? 'First invoice sent' : g[1]}</li>`).join('')}</ul>` : '<p class="sub">No goal reached yet</p>'}
+    ${vs.map((v, i) => `<section class="visit"><h3>${v[0]}</h3><p>${v[1]}, came from ${v[2]}</p><ol class="line">${v[4].map((e, j) => { const k = `${i}-${j}`, on = open === k; return `<li class="${e[4] ? `is-${e[4]}` : ''}"><button class="one" data-e="${k}" aria-expanded="${on}"><span style="color:inherit"><b>${e[1]}</b>${e[4] === 'goal' ? '<span class="ui-sr">, a goal</span>' : ''} <span>${esc(e[2])}</span></span><time>${at(v, e[0])}</time></button>${on ? `<dl class="pr">${Object.entries(e[3]).map(([a, b]) => `<dt>${a}</dt><dd>${Array.isArray(b) ? b.map((x) => `<p>${x}</p>`).join('') : b}</dd>`).join('')}</dl>` : ''}</li>`; }).join('')}</ol></section>`).join('')}</div>`; };
+const pick = (i, go) => { who = i; open = ''; $$('.who').forEach((b) => b.toggleAttribute('aria-current', false)); people(); person(); $('#right').scrollTop = 0; if (go) { $('#work').classList.add('is-one'); if (matchMedia('(max-width: 860px)').matches) { scrollTo(0, 0); $('h2').focus(); } else $(`[data-who="${i}"]`)?.focus(); } };
+document.addEventListener('click', (e) => { let b; if (b = e.target.closest('[data-who]')) pick(+b.dataset.who, true); else if (b = e.target.closest('[data-e]')) { const k = b.dataset.e; open = open === k ? '' : k; person(); $(`[data-e="${k}"]`).focus({ preventScroll: true }); } else if (e.target.closest('#back')) { $('#work').classList.remove('is-one'); $(`[data-who="${who}"]`)?.focus(); } else if (e.target.closest('#all')) { $('#find').value = ''; people(); $('#find').focus(); } });
+$('#people').addEventListener('keydown', (e) => { const d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!d) return; e.preventDefault(); const l = $$('.who'), n = l[l.indexOf(e.target) + d]; if (!n) return d < 0 ? $('#find').focus() : 0; if (matchMedia('(max-width: 860px)').matches) n.focus(); else pick(+n.dataset.who, true); });
+$('#find').addEventListener('input', people); $('#find').addEventListener('keydown', (e) => { if (e.key === 'ArrowDown') { e.preventDefault(); $('.who')?.focus(); } if (e.key === 'Enter' && $('.who')) pick(+$('.who').dataset.who, true); });
+document.addEventListener('ui:state', () => { const s = ui.state; who = { 'not-signed-in': 2, 'payment-problem': 1 }[s] ?? 0; open = s === 'event-open' ? '0-1' : ''; $('#find').value = s === 'no-match' ? 'henrietta' : ''; $('#work').classList.toggle('is-one', !['default', 'no-match'].includes(s)); people(); person(); });
+</script>
+</body>
+</html>

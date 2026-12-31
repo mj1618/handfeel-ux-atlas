@@ -73,3 +73,4 @@ The design stays on top, the list is a panel over the lower half that scrolls. E
 - [Brand kit panel in an editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/brand-kits/brand-panel.md) in Brand kits: Approved logos, colours and fonts beside the design; press one to use it.
 - [Swatch palette](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers/preset-swatches.md) in Colour pickers: A small grid of ready colours. Press one and it is chosen.
 - [Variables table with modes](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-tokens-and-styles/variables-table-with-modes.md): A table of named values with one column for each look, such as light and dark.
+- Alternative to [Token picker with questions](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-system-sites/token-picker.md) in Design system sites: Answer two or three questions about the purpose and get the one right token.

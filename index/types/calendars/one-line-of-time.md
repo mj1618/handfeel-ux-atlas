@@ -80,3 +80,4 @@ The line is turned and runs down the page, so the thumb scrolls as always. Names
 - [Week time grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/week-with-hours.md): Days side by side, hours down the side; draw a box to add an event.
 - [Agenda list](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/plain-agenda.md): Only days with something on them, one under the other, starting today.
 - [Gantt charts, roadmaps and goals](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt.md): Plan work over weeks and months, see what a change does, and tell people honestly where it stands.
+- Alternative to [Clock ring](https://mj1618.github.io/handfeel-ux-atlas/index/types/day-and-week-planning/clock-ring.md) in Plan your own day and week: The day drawn on a clock face: blocks where they fall, the hand at now.

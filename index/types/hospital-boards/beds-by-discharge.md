@@ -68,9 +68,12 @@ Time and button on one line, name and what is missing below. The checklist opens
 
 - phone: For the pharmacy: only its own list, oldest first.
 - TV: Morning meeting: heading and today’s rows, larger.
+- Equivalent to [Discharge countdown](https://mj1618.github.io/handfeel-ux-atlas/index/types/admission-and-discharge/discharge-countdown.md) in Admission, transfer and discharge: Set when the patient leaves. Every task gets a latest time, and the next one stands on top.
 
 ## Also consider
 
 - [Bed board](https://mj1618.github.io/handfeel-ux-atlas/index/types/hospital-boards/bed-board.md): All beds as tiles. Pick a waiting patient and only the beds that fit stay lit.
 - [Task lists and task pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md): Write down what has to be done, know what is next, and get it done.
 - [Ward view with a card per bed](https://mj1618.github.io/handfeel-ux-atlas/index/types/hospital-boards/ward-view.md): One card for each bed with the next thing to do. Press Done and the next one appears.
+- Alternative to [Hospital dashboard by ward](https://mj1618.github.io/handfeel-ux-atlas/index/types/daily-operations-dashboards/hospital-dashboard-by-ward.md) in Clinic and restaurant dashboards: A row for each ward: beds in use, who leaves, who comes, and what is free tonight.
+- Alternative to [Discharge planning checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/admission-and-discharge/discharge-checklist.md) in Admission, transfer and discharge: Tasks before a patient can leave, open ones first, each with its owner. The heading counts them.

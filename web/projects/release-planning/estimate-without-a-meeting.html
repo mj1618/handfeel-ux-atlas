@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Async planning poker</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, h4, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; } h1:focus, h2:focus { outline: 0; }
+  .page { width: min(1160px, 100% - 64px); margin-inline: auto; padding-block: 32px 56px; }
+  .top { margin-bottom: 24px; } .top h1 { font: var(--fw-strong) 26px/34px var(--font-display); letter-spacing: -.018em; } .top p { margin-top: 4px; color: var(--text-muted); }
+  .fine { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .is-ghost { position: fixed; inset: 0 auto auto 0; z-index: 20; margin: 0 !important; pointer-events: none; box-shadow: var(--shadow); } .is-from { visibility: hidden; }
+  .only-phone { display: none !important; }
+  @media (max-width: 800px) { .page { width: calc(100% - 32px); padding-block: 20px 40px; } .top { margin-bottom: 16px; } .top h1 { font-size: 22px; line-height: 30px; } .only-phone { display: revert !important; } .not-phone { display: none !important; } }
+  .page { max-width: 800px; } .part { margin-top: 32px; } .part > h2 { display: flex; gap: 8px; align-items: center; padding-bottom: 8px; font-size: var(--fs-16); line-height: 24px; } .rows { border-top: 1px solid var(--line); } .rows > li { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .one { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 36px; } .one b { font-weight: var(--fw-medium); } .one > :last-child { flex: none; text-align: right; } .is-open { padding: 20px 0 !important; } .is-open h3 { font: var(--fw-strong) var(--fs-20)/28px var(--font-display); } .is-open p { color: var(--text-muted); }
+  .pick { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; margin-top: 16px; } .pick button { min-height: 56px; padding: 0; font-size: 20px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .is-open details { margin-top: 12px; } .is-open summary { width: fit-content; cursor: pointer; padding: 6px 0; } .size { font-weight: var(--fw-strong); font-size: var(--fs-16); }
+  .scale { position: relative; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); margin: 14px 0 10px; } .scale > div { display: flex; flex-direction: column; align-items: center; justify-content: end; gap: 3px; padding-bottom: 6px; border-bottom: 2px solid var(--line-press); } .scale > span { padding-top: 6px; text-align: center; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .says { display: grid; gap: 6px; } .settle { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
+  @media (max-width: 560px) { .pick { grid-template-columns: repeat(4, minmax(0, 1fr)); } .one { align-items: start; } }
+</style>
+</head>
+<body>
+<main class="page"><header class="top"><h1 id="h" tabindex="-1"></h1><p>Nobody sees a guess until all five are in. No meeting needed.</p></header><div id="all"></div></main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], D = ui.date, state = ui.state, esc = ui.escape;
+const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`;
+const put = (el, html) => { const k = el.contains(document.activeElement) && document.activeElement.dataset.k; el.innerHTML = html; if (k) $(`[data-k="${CSS.escape(k)}"]`, el)?.focus({ preventScroll: true }); };
+const NUM = [1, 2, 3, 5, 8, 13, 20, 40], WHO = ['Imogen Kerr', 'Malik Osei', 'Ines Duarte', 'Tom Whitlock'];
+const L = [{ t: 'Track a parcel', d: 'A customer sees where the parcel is, without writing to us.', o: [5, 5, 8, 5] }, { t: 'Gift cards', d: 'Buy one, send it by email, pay with it.', o: [8, null, 13, null] }, { t: 'Print a return label', d: 'From the order page, for parcels up to 20 kg.', o: [3, 3, null, 3] }, { t: 'Choose a delivery day', d: 'Pick one of the next 10 working days when paying.', o: [3, 5, 20, 5], me: 5, why: [['Imogen Kerr', 3, 'The courier already sends us the free days.'], ['Ines Duarte', 20, 'Changing the day after paying means a new label.']] }, { t: 'Filter by price', d: '', o: [3, 3, 3, 2], me: 3, size: 3 }, { t: 'Size guide', d: '', o: [2, 2, 2, 2], me: 2, size: 2 }];
+if (state === 'you-are-done') { L[0].me = 5; L[1].me = 8; L[2].me = 3; } if (state === 'time-is-up') { L[0].me = 5; L[0].size = 5; L[1].late = L[2].late = 1; L[1].me = L[2].me = 0; }
+if (state === 'all-agreed') { L.forEach((s, i) => { s.o = s.o.map((x) => x || 5); s.me ||= 5; s.size = [5, 8, 3, 5, 3, 2][i]; }); }
+let open = L.findIndex((s) => s.me === undefined); const inAll = (s) => s.me && s.o.every(Boolean), ix = (n) => NUM.indexOf(n), span = (s) => { const v = [...s.o, s.me].map(ix); return Math.max(...v) - Math.min(...v); }, mid = (s) => [...s.o, s.me].sort((a, b) => a - b)[2];
+const first = (n) => n.split(' ')[0], and = (a) => a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a.at(-1) : a[0];
+function row(s, i) {
+  if (i === open) return `<li class="is-open"><h3 id="t${i}">${s.t}</h3><p>${s.d}</p><div class="pick" role="group" aria-labelledby="t${i}">${NUM.map((n) => `<button class="ui-btn" type="button" data-n="${n}" data-k="n${n}" aria-pressed="${s.me === n}" aria-label="${many(n, 'point')}">${n}</button>`).join('')}</div><details><summary class="ui-link">Say why (optional)</summary><textarea class="ui-textarea" rows="2" aria-label="Why this size" placeholder="What makes it small or big?" data-note></textarea></details></li>`;
+  const wait = WHO.filter((_, j) => !s.o[j]).map(first);
+  return `<li class="one"><span class="ui-two ui-two--wrap"><b>${s.t}</b><small>${s.late ? `No guess from ${and([...wait, 'you'])}` : s.me === undefined ? 'Your guess is missing' : `You said ${s.me}. Waiting for ${and(wait)}`}</small></span>${s.late ? `<button class="ui-btn" type="button" data-more="${i}">Give 1 more day</button>` : `<button class="ui-btn" type="button" data-open="${i}" data-k="o${i}">${s.me === undefined ? 'Guess' : 'Change'}</button>`}</li>`; }
+function talk(s, i) { const v = [...s.o, s.me], n = [...WHO, 'You']; return `<li><b>${s.t}</b><div class="scale" role="img" aria-label="${n.map((w, j) => `${w} ${v[j]}`).join(', ')}">${NUM.map((x) => `<div>${n.map((w, j) => v[j] === x ? `<span class="ui-avatar ui-avatar--sm ui-avatar--${j + 1}">${w === 'You' ? 'Me' : w.split(' ').map((q) => q[0]).join('')}</span>` : '').join('')}</div>`).join('')}${NUM.map((x) => `<span>${x}</span>`).join('')}</div>${s.why ? `<div class="says">${s.why.map(([w, x, t]) => `<p><b>${first(w)} said ${x}:</b> ${t}</p>`).join('')}</div>` : ''}<div class="settle"><span class="ui-select"><select aria-label="Points for ${s.t}" id="z${i}">${NUM.map((x) => `<option value="${x}" ${x === mid(s) ? 'selected' : ''}>${many(x, 'point')}</option>`).join('')}</select></span><button class="ui-btn" type="button" data-settle="${i}">Settle on this</button><button class="ui-btn ui-btn--ghost" type="button" data-again="${i}">Everybody guesses again</button></div></li>`; }
+function draw() {
+  const w = L.map((s, i) => [s, i]), mine = w.filter(([s]) => !inAll(s) && !s.size), tk = w.filter(([s]) => inAll(s) && !s.size && span(s) > 1), ok = w.filter(([s]) => s.size || inAll(s) && span(s) <= 1), left = L.filter((s) => s.me === undefined).length;
+  ok.forEach(([s]) => s.size ||= mid(s));
+  $('#h').textContent = state === 'time-is-up' ? 'Time is up: 2 stories have guesses missing' : left ? `Guess ${many(left, 'story', 'stories')} by Wednesday, 12 pm` : mine.length ? 'You are done. Waiting for the others' : tk.length ? `${many(tk.length, 'story', 'stories')} to talk about` : 'All six stories have a size';
+  put($('#all'), (mine.length ? `<section><ul class="rows">${mine.map(([s, i]) => row(s, i)).join('')}</ul></section>` : '') + (tk.length ? `<section class="part"><h2>Far apart, talk about it</h2><ul class="rows">${tk.map(([s, i]) => talk(s, i)).join('')}</ul></section>` : '') + (ok.length ? `<section class="part"><h2>Agreed</h2><ul class="rows">${ok.map(([s]) => `<li class="one"><b>${s.t}</b><span class="size ui-num">${many(s.size, 'point')}</span></li>`).join('')}</ul></section>` : ''));
+}
+$('#all').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.n) { const s = L[open], old = s.me; s.me = +d.n; const was = open, full = inAll(s); if (full && span(s) > 1) s.why ||= null; open = L.findIndex((x) => x.me === undefined); draw(); ui.settle($('#all')); ($('.is-open button') || $('#h')).focus({ preventScroll: true }); ui.toast(full ? `All in: ${[...s.o, s.me].sort((a, c) => a - c).join(', ')}. ${s.size ? `“${s.t}” gets ${s.size}` : 'Far apart'}` : `You said ${s.me} for “${s.t}”`, { action: 'Undo', onAction() { s.me = old; delete s.size; open = was; draw(); } }); }
+  if (d.open) { open = +d.open; draw(); $('.is-open button').focus(); } if (d.settle) { L[d.settle].size = +$('#z' + d.settle).value; draw(); $('#h').focus(); ui.toast('Saved'); }
+  if (d.again) { const s = L[d.again]; delete s.me; s.o = [null, null, null, null]; s.why = null; open = +d.again; draw(); $('.is-open button').focus(); ui.toast('Everybody gets a message to guess again'); }
+  if (d.more) { b.textContent = 'Until Thursday, 12 pm'; b.disabled = true; ui.toast('Everybody who is missing gets a message'); } };
+draw();
+</script>
+</body>
+</html>

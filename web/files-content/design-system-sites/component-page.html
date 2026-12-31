@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design system site with a page per component</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.site { display: grid; grid-template-columns: 224px minmax(0, 1fr); min-height: 100vh; }
+.side { position: sticky; top: 0; height: 100vh; overflow-y: auto; padding: var(--sp-5) var(--sp-3) var(--sp-8); border-right: 1px solid var(--line); background: var(--bg); }
+.brand { display: block; margin: 0 0 var(--sp-4) 12px; font-size: var(--fs-16); font-weight: var(--fw-strong); }
+.side .ui-control { margin-bottom: var(--sp-3); } .none { margin: var(--sp-3) 12px; }
+main { min-width: 0; width: 100%; max-width: 920px; padding: var(--sp-8) var(--sp-10) var(--sp-12); }
+h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); } h1:focus { outline: 0; } .lead { margin: 4px 0 var(--sp-5); color: var(--text-muted); font-size: var(--fs-16); line-height: 24px; }
+h2 { margin: var(--sp-8) 0 var(--sp-3); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.frame { margin-top: var(--sp-5); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
+.kinds { display: flex; flex-wrap: wrap; gap: 4px; padding: 8px; border-bottom: 1px solid var(--line); } .kinds .ui-btn[aria-pressed="true"] { background: var(--wash-accent); color: var(--accent); }
+.stage { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: var(--sp-3); min-height: 184px; padding: var(--sp-6) var(--sp-4); } .stage > * { max-width: 100%; } .stage .ui-field, .stage .ui-alert { width: 340px; }
+.when { margin: 0; padding: 12px 16px; border-top: 1px solid var(--line); background: var(--bg); }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6) var(--sp-8); } .two h2 { margin-bottom: var(--sp-2); } .two ul { margin: 0; padding: 0; list-style: none; } .two li { display: flex; gap: 10px; padding: 5px 0; } .two li > .ui-icon { flex: none; margin-top: 2px; color: var(--text-muted); }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-5); } .pair .stage { min-height: 132px; border: 1px solid var(--line); border-radius: var(--r-lg); } .pair p { display: flex; gap: 8px; margin: 10px 0 0; } .pair .ui-icon { flex: none; } .ok { color: var(--good); } .no { color: var(--bad); }
+.src { margin: 0; padding: 16px; font: 400 var(--fs-13)/22px var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; background: var(--bg); } .src code { font: inherit; background: none; padding: 0; } .bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 8px 6px 16px; border-bottom: 1px solid var(--line); }
+main code { padding: 0; background: none; } code { font-family: var(--font-mono); font-size: var(--fs-13); overflow-wrap: anywhere; }
+.sw { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 2px 14px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); } .sw i { width: 44px; height: 36px; border-radius: var(--r-md); border: 1px solid var(--line); background: var(--s); } .sw .bar2 { width: var(--w); height: 24px; border: 0; border-radius: 2px; background: var(--accent); }
+.say { width: 100%; border-collapse: collapse; } .say td { padding: 11px 16px 11px 0; border-top: 1px solid var(--line); vertical-align: top; } .say td:first-child { color: var(--text-muted); width: 46%; }
+@media (max-width: 860px) { .site { display: block; } .site > .side { display: none; } main { padding: var(--sp-5) var(--sp-4) var(--sp-10); } dialog .side { position: static; height: auto; border: 0; padding: 0; background: none; } }
+@media (max-width: 600px) { h1 { font-size: 22px; } .two, .pair { grid-template-columns: minmax(0, 1fr); } .two { gap: 0; } }
+</style>
+</head>
+<body>
+<div class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-dialog="menu" aria-label="All pages"><i data-ui-icon="menu"></i></button><span class="ui-truncate">Orrin design system</span></div>
+<div class="site">
+  <div class="side" id="side"></div>
+  <main id="main"></main>
+</div>
+<dialog class="ui-dialog ui-dialog--drawer ui-dialog--left" id="menu" aria-label="All pages"><div class="ui-dialog__head"><h2 class="ui-dialog__title">All pages</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="side" id="side2"></div></div></dialog>
+<dialog class="ui-dialog ui-dialog--sm" id="demo-dialog" aria-labelledby="dd-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dd-t">Delete this draft?</h2></div><div class="ui-dialog__body"><p>INV-2046 has not been sent. You cannot get it back.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep it</button><button class="ui-btn ui-btn--danger" data-ui-close="delete">Delete draft</button></div></dialog>
+<script>
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape;
+/** Copies a name, a colour code or a piece of code. A page opened from disk may not reach the clipboard. */
+const copy = async (text) => { try { await navigator.clipboard.writeText(text); } catch { /* the person still sees the text */ } ui.say(`Copied ${text}`); };
+/** The button itself says that it worked, and is itself again after a moment. */
+const copied = (b) => { if (b.dataset.was) return; b.dataset.was = b.innerHTML; b.innerHTML = `${ui.icon('check', 'sm')}Copied`; setTimeout(() => { b.innerHTML = b.dataset.was; delete b.dataset.was; }, 1600); };
+/** The design tokens of Orrin, an invented invoicing product. Colours are content here (light, dark), written without the number sign. */
+const COLOURS = [
+  ['Text', [['color.text.default', 'Normal text', '12181b', 'e6ebed'], ['color.text.muted', 'Help, dates, second lines', '566066', '97a3a9'], ['color.text.link', 'Links in a sentence', '02587d', '7bc3e2'], ['color.text.on-action', 'Words on the main button', 'ffffff', '04191d'], ['color.text.success', 'It worked', '2c6b1c', '89d081'], ['color.text.warning', 'Soon a problem', '845001', 'e3b04e'], ['color.text.danger', 'Something is wrong', 'b32130', 'ff8a86']]],
+  ['Background', [['color.background.page', 'Behind everything', 'f5f7f8', '0c1012'], ['color.background.card', 'Cards, tables, dialogs', 'ffffff', '13181b'], ['color.background.quiet', 'Quiet areas and tracks', 'ebeeef', '20272b'], ['color.background.action', 'The main button', '02587d', '7bc3e2']]],
+  ['Line', [['color.border.default', 'Around cards, between rows', 'dfe4e6', '283136'], ['color.border.field', 'Around a box to type in', '7d868b', '7a858b'], ['color.border.focus', 'Where the keyboard is', '02587d', '7bc3e2']]],
+];
+const SPACE = [['space.050', 'Between a name and its second line', 4], ['space.100', 'Between an icon and its words', 8], ['space.150', 'Between things that belong together', 12], ['space.200', 'Inside a card on a phone', 16], ['space.300', 'Inside a card, between fields', 24], ['space.400', 'Between sections', 32]];
+const TYPE = [['font.title', 'Page title', 24, 32, 600], ['font.heading', 'Section heading', 16, 24, 600], ['font.body', 'Normal text', 14, 20, 400], ['font.small', 'Help and dates', 13, 20, 400]];
+const CORNER = [['radius.small', 'Badges', 4], ['radius.medium', 'Buttons and fields', 6], ['radius.large', 'Cards and dialogs', 10]];
+const cssName = (name) => `var(--${name.replaceAll('.', '-')})`;
+const field = (label, inner, after = '', id = `f${Math.random().toString(36).slice(2, 8)}`) => `<div class="ui-field"><label class="ui-label" for="${id}">${label}</label>${inner.replace('§', `id="${id}"`)}${after}</div>`;
+const input = (value, more = '') => `<input class="ui-input" § value="${value}" ${more}>`, select = (...o) => `<span class="ui-select"><select §>${o.map((x) => `<option>${x}</option>`).join('')}</select></span>`;
+const tick = (text, on, cls = 'ui-check', role = '') => `<label class="ui-choice"><input class="${cls}" type="checkbox" ${role} ${on ? 'checked' : ''}><span>${text}</span></label>`;
+const error = (text) => `<p class="ui-error">${ui.icon('alert', 'sm')}<span>${text}</span></p>`;
+const alert = (kind, icon, title, text) => `<div class="ui-alert ui-alert--${kind}">${ui.icon(icon)}<div class="ui-alert__body"><p class="ui-alert__title">${title}</p><p>${text}</p></div></div>`;
+/* One entry per component: what it is, examples [name, picture, when, code], when to use it, what to use instead, right and wrong, settings, keys, what is read out. */
+const PARTS = {
+  Button: { line: 'Starts something: save, send, delete.',
+    ex: [['Main', '<button class="ui-btn ui-btn--primary">Send invoice</button>', 'The one thing people came to do. Once on a screen.', '<Button kind="main">Send invoice</Button>'], ['Normal', '<button class="ui-btn">Save draft</button>', 'Everything else that can be done here.', '<Button>Save draft</Button>'], ['Delete', '<button class="ui-btn ui-btn--danger">Delete draft</button>', 'Only inside the question that comes before deleting.', '<Button kind="danger">Delete draft</Button>'], ['Working', '<button class="ui-btn ui-btn--primary ui-btn--spin" aria-busy="true">Sending</button>', 'While the answer takes longer than a second. A second press does nothing.', '<Button kind="main" working>Sending</Button>']],
+    yes: ['Something happens or changes', 'A form is sent'], no: [['It only opens another page', 'use a link'], ['It turns something on or off', 'Switch']],
+    good: ['<button class="ui-btn">Save draft</button><button class="ui-btn ui-btn--primary">Send invoice</button>', 'One main button. The words say what happens.'], bad: ['<button class="ui-btn ui-btn--primary">OK</button><button class="ui-btn ui-btn--primary">Submit</button>', 'Two main buttons, and nobody knows what they do.'],
+    set: [['kind', 'main, normal, danger', 'normal', 'How strong it looks'], ['size', 'small, medium, large', 'medium', 'Large beside a field'], ['working', 'yes, no', 'no', 'Shows a spinner, takes no press'], ['icon', 'any icon name', 'none', 'Before the words']], use: ['color.background.action', 'color.text.on-action', 'radius.medium', 'space.100'], keys: [['Tab', 'Go to the button'], ['Enter or Space', 'Press it']], read: '“Send invoice, button”' },
+  'Text field': { line: 'Lets someone type a short text.',
+    ex: [['Normal', field('Email', input('accounts@bellbird.example', 'type="email"')), 'One line of text. The label stays above it.', '<TextField label="Email" type="email" />'], ['With help', field('Reference', input(''), '<p class="ui-help">Printed at the top of the invoice.</p>'), 'When people ask what belongs here.', '<TextField label="Reference"\n  help="Printed at the top of the invoice." />'], ['Error', field('Email', input('accounts@bellbird', 'aria-invalid="true"'), error('Add the ending, such as .com')), 'After leaving the field. Say how to put it right.', '<TextField label="Email" error="Add the ending, such as .com" />'], ['Not now', field('Tax number', input('Set by your accountant', 'disabled')), 'Somebody else decides this. Say who.', '<TextField label="Tax number" disabled />']],
+    yes: ['A name, an address, a reference', 'Any answer in one line'], no: [['There are up to 15 known answers', 'Select'], ['The answer is yes or no', 'Checkbox']],
+    good: [field('Company', input('Bellbird Primary School')), 'The label is above and stays there.'], bad: ['<div class="ui-field"><input class="ui-input" placeholder="Company" aria-label="Company"></div>', 'The label is inside. It is gone as soon as somebody types.'],
+    set: [['label', 'text', 'needed', 'Above the field'], ['help', 'text', 'none', 'One line below'], ['error', 'text', 'none', 'Takes the place of the help'], ['type', 'text, email, tel, url', 'text', 'Chooses the phone keyboard']], use: ['color.border.field', 'color.border.focus', 'radius.medium', 'font.body'], keys: [['Tab', 'Go into the field'], ['Escape', 'Nothing: typed text stays']], read: '“Email, edit text, accounts@bellbird.example”' },
+  Select: { line: 'One answer from a short list.',
+    ex: [['Normal', field('Payment terms', select('30 days', '14 days', 'On receipt')), 'Five to fifteen plain answers.', '<Select label="Payment terms" options={terms} />'], ['Nothing chosen', field('Bank account', select('Choose an account', 'Everyday', 'Savings')), 'When no answer is right for most people.', '<Select label="Bank account" empty="Choose an account" />']],
+    yes: ['The answers are known and short', 'There are 5 to 15 of them'], no: [['There are only two or three', 'show them all'], ['People know the name already', 'Text field']],
+    good: [field('Remind after', select('7 days', '14 days', '30 days')), 'The usual answer is already chosen.'], bad: [field('Overdue emails', select('Yes', 'No')), 'Two answers do not need a list. Use a switch.'],
+    set: [['label', 'text', 'needed', 'Above the list'], ['options', 'a list', 'needed', 'In the order people expect'], ['empty', 'text', 'none', 'Shown while nothing is chosen']], use: ['color.border.field', 'color.border.focus', 'radius.medium'], keys: [['Space', 'Open the list'], ['Up, Down', 'Another answer'], ['A letter', 'Jump to an answer']], read: '“Payment terms, 30 days, pop-up button”' },
+  Checkbox: { line: 'Yes or no to one thing. Counts when the form is saved.',
+    ex: [['Not ticked', tick('Send me a copy', 0), 'The usual start: nobody agreed yet.', '<Checkbox label="Send me a copy" />'], ['Ticked', tick('Send me a copy', 1), 'Chosen by the person, or harmless for most.', '<Checkbox label="Send me a copy" checked />'], ['Several', `<div class="ui-choices">${tick('Invoices', 1)}${tick('Quotes', 1)}${tick('Receipts', 0)}</div>`, 'Any number of answers from a list.', '<CheckboxList label="Send me" options={kinds} />']],
+    yes: ['Several answers may be right', 'It counts after Save'], no: [['It works at once', 'Switch'], ['Only one may be chosen', 'Select']],
+    good: [tick('Email me when an invoice is paid', 1), 'Says what happens when it is ticked.'], bad: [tick('Do not email me when an invoice is paid', 0), 'Not ticking a “do not” makes people stop and think.'],
+    set: [['label', 'text', 'needed', 'Also part of what can be pressed'], ['checked', 'yes, no, some', 'no', 'Some: for a parent of a list']], use: ['color.background.action', 'color.border.field', 'space.100'], keys: [['Space', 'Tick it or take the tick away']], read: '“Send me a copy, tick box, not ticked”' },
+  Switch: { line: 'Turns something on or off, at once.',
+    ex: [['On', tick('Remind customers who pay late', 1, 'ui-switch', 'role="switch"'), 'It works from this moment. No Save button.', '<Switch label="Remind customers who pay late" on />'], ['Off', tick('Remind customers who pay late', 0, 'ui-switch', 'role="switch"'), 'The words stay the same, on or off.', '<Switch label="Remind customers who pay late" />']],
+    yes: ['One setting that works at once'], no: [['It waits for Save', 'Checkbox'], ['It is done once', 'Button']],
+    good: [tick('Bank transfer', 1, 'ui-switch', 'role="switch"'), 'Names the thing that is on.'], bad: [tick('Turn bank transfer off', 1, 'ui-switch', 'role="switch"'), 'Is it on or off now?'],
+    set: [['label', 'text', 'needed', 'The thing that is on'], ['on', 'yes, no', 'no', '']], use: ['color.background.action', 'color.background.quiet'], keys: [['Space', 'On or off']], read: '“Remind customers who pay late, switch, on”' },
+  Badge: { line: 'A word that says how something stands.',
+    ex: [['Normal', '<span class="ui-badge">Draft</span>', 'Nothing to do. Most badges look like this.', '<Badge>Draft</Badge>'], ['Problem', '<span class="ui-badge ui-badge--bad">Overdue</span>', 'Somebody has to act.', '<Badge kind="problem">Overdue</Badge>'], ['Careful', '<span class="ui-badge ui-badge--warn">Due today</span>', 'It will soon be a problem.', '<Badge kind="careful">Due today</Badge>'], ['Good', '<span class="ui-badge ui-badge--good">Paid just now</span>', 'It has just come right. Goes back to normal later.', '<Badge kind="good">Paid just now</Badge>']],
+    yes: ['One or two words about a record'], no: [['It can be pressed', 'Button'], ['It needs a sentence', 'Alert']],
+    good: ['<span class="ui-badge">Paid</span><span class="ui-badge">Paid</span><span class="ui-badge ui-badge--bad">Overdue</span>', 'Colour only where somebody has to act.'], bad: ['<span class="ui-badge ui-badge--good">Paid</span><span class="ui-badge ui-badge--info">Sent</span><span class="ui-badge ui-badge--warn">Draft</span><span class="ui-badge ui-badge--bad">Overdue</span>', 'When all have a colour, none stands out.'],
+    set: [['kind', 'normal, good, careful, problem', 'normal', 'Never for categories']], use: ['radius.small', 'font.small', 'color.background.quiet'], keys: [['None', 'It cannot be pressed']], read: '“Overdue”, as part of the row' },
+  Alert: { line: 'A message that stays until it is dealt with.',
+    ex: [['Problem', alert('bad', 'x-circle', '3 invoices were not sent', 'The email addresses do not exist.'), 'Something went wrong and needs work.', '<Alert kind="problem" title="3 invoices were not sent">\n  The email addresses do not exist.\n</Alert>'], ['Careful', alert('warn', 'alert', 'Your card ends this month', 'Add a new one before 31 December.'), 'Nothing is broken yet. Say by when.', '<Alert kind="careful" title="Your card ends this month">\n  Add a new one before 31 December.\n</Alert>']],
+    yes: ['It matters until somebody acts', 'It is about this page'], no: [['It just worked', 'use a toast'], ['It belongs to one field', 'Text field']],
+    good: [alert('bad', 'x-circle', '3 invoices were not sent', 'The email addresses do not exist.'), 'What happened, then why.'], bad: [alert('bad', 'x-circle', 'Error', 'Something went wrong.'), 'Nobody knows what to do now.'],
+    set: [['kind', 'problem, careful, info', 'info', ''], ['title', 'text', 'needed', 'What happened'], ['action', 'a Button', 'none', 'The way to put it right']], use: ['color.text.danger', 'radius.large', 'space.150'], keys: [['Tab', 'Go to its button, if it has one']], read: 'At once when it appears: “3 invoices were not sent”' },
+  Dialog: { line: 'Asks one question before going on.',
+    ex: [['Question', '<button class="ui-btn" data-ui-dialog="demo-dialog">Delete draft…</button>', 'Press it. Only for things that cannot be undone.', '<Dialog title="Delete this draft?"\n  yes="Delete draft" no="Keep it">\n  INV-2046 has not been sent. You cannot get it back.\n</Dialog>']],
+    yes: ['It cannot be undone', 'One answer is needed to go on'], no: [['It can be undone', 'do it, and offer Undo'], ['It has many fields', 'use a page']],
+    good: ['<button class="ui-btn">Keep it</button><button class="ui-btn ui-btn--danger">Delete draft</button>', 'The buttons say what they do.'], bad: ['<button class="ui-btn">No</button><button class="ui-btn ui-btn--danger">Yes</button>', 'People have to read the question again.'],
+    set: [['title', 'text', 'needed', 'The question'], ['yes, no', 'text', 'needed', 'What each answer does'], ['size', 'small, medium', 'small', '']], use: ['color.background.card', 'radius.large', 'space.300'], keys: [['Tab', 'Stays inside the dialog'], ['Escape', 'Closes it, nothing is done']], read: '“Delete this draft? Dialog”, then the safe button' },
+};
+const RULES = {
+  Colour: { line: 'Colour is for what needs attention. The rest is black on white.', body: () => COLOURS.map(([g, l]) => `<h2>${g}</h2>${l.map(([n, w, c]) => `<div class="sw" style="--s:#${c}"><i></i><span class="ui-two ui-two--wrap"><span><code>${n}</code></span><small>${w}</small></span><button class="ui-btn ui-btn--sm" data-copy="${n}" aria-label="Copy ${n}">Copy</button></div>`).join('')}`).join('') },
+  Space: { line: 'Six steps. Things that belong together stand closer.', body: () => `<div style="margin-top:20px">${SPACE.map(([n, w, px]) => `<div class="sw" style="--w:${px}px"><i class="bar2"></i><span class="ui-two ui-two--wrap"><span><code>${n}</code> ${px} px</span><small>${w}</small></span><button class="ui-btn ui-btn--sm" data-copy="${n}" aria-label="Copy ${n}">Copy</button></div>`).join('')}</div>` },
+  Words: { line: 'Short, plain, and in the words our customers use.', body: () => `<h2>Say it like this</h2><table class="say"><tbody>${[['Submit', 'Send invoice'], ['An error has occurred', 'The invoice was not sent. Check the email address.'], ['Are you sure?', 'Delete this draft?'], ['Your payment has been received successfully', 'Paid. Thank you.'], ['Client, account, contact', 'Customer']].map(([a, b]) => `<tr><td><s>${a}</s></td><td><b>${b}</b></td></tr>`).join('')}</tbody></table>` },
+};
+let now = 'Button', tab = 'Use it', kind = 0, find = '';
+const menu = (id) => `<b class="brand">Orrin</b><div class="ui-control ui-control--sm">${ui.icon('search', 'sm')}<input class="ui-input" type="search" data-find placeholder="Find a page" aria-label="Find a page" value="${esc(find)}"></div><nav aria-label="Pages" data-list></nav>`;
+const list = () => {
+  const block = (title, names) => { const l = names.filter((n) => ui.matches(n + ' ' + ({ ...PARTS, ...RULES })[n].line, find)); return l.length ? `<p class="ui-nav__label">${title}</p><ul class="ui-nav">${l.map((n) => `<li><a class="ui-nav__item" href="#${n}" data-page="${n}" ${n === now ? 'aria-current="page"' : ''}><span>${n}</span></a></li>`).join('')}</ul>` : ''; };
+  $$('[data-list]').forEach((el) => { el.innerHTML = block('Rules', Object.keys(RULES)) + block('Components', Object.keys(PARTS)) || `<p class="none ui-muted">No page about “${esc(find)}”. <button class="ui-link" data-clear>Show all</button></p>`; });
+};
+const link = (to) => PARTS[to] ? `use <a class="ui-link" href="#${to}" data-page="${to}">${to}</a>` : to;
+const views = {
+  'Use it': (p) => { const e = p.ex[kind]; return `<div class="frame">${p.ex.length > 1 ? `<div class="kinds" role="group" aria-label="Kinds">${p.ex.map((x, i) => `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-kind="${i}" aria-pressed="${i === kind}">${x[0]}</button>`).join('')}</div>` : ''}<div class="stage">${e[1]}</div><p class="when">${e[2]}</p></div>
+    <div class="two"><section><h2>Use it when</h2><ul>${p.yes.map((t) => `<li>${ui.icon('check', 'sm')}<span>${t}</span></li>`).join('')}</ul></section><section><h2>Use something else when</h2><ul>${p.no.map(([t, to]) => `<li>${ui.icon('arrow-right', 'sm')}<span>${t}: ${link(to)}</span></li>`).join('')}</ul></section></div>
+    <h2>Do and don’t</h2><div class="pair"><div><div class="stage">${p.good[0]}</div><p><span class="ok">${ui.icon('check-circle')}</span><span><b>Do.</b> ${p.good[1]}</span></p></div><div><div class="stage">${p.bad[0]}</div><p><span class="no">${ui.icon('x-circle')}</span><span><b>Don’t.</b> ${p.bad[1]}</span></p></div></div>`; },
+  Code: (p) => `<div class="frame"><div class="bar"><span class="ui-select ui-select--sm"><select id="kind" aria-label="Kind">${p.ex.map((x, i) => `<option value="${i}" ${i === kind ? 'selected' : ''}>${x[0]}</option>`).join('')}</select></span><button class="ui-btn ui-btn--primary ui-btn--sm" data-copy="${esc(p.ex[kind][3])}">Copy code</button></div><pre class="src"><code>${esc(p.ex[kind][3])}</code></pre></div>
+    <h2>Settings</h2><div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Name</th><th>Can be</th><th>If left out</th><th>What it does</th></tr></thead><tbody>${p.set.map(([n, v, d, w]) => `<tr><td data-m="title"><code>${n}</code></td><td data-m="meta">${v}</td><td data-m="end">${d}</td><td>${w}</td></tr>`).join('')}</tbody></table></div>
+    <h2>Tokens in it</h2><div class="ui-row ui-row--wrap">${p.use.map((n) => `<button class="ui-btn ui-btn--sm" data-copy="${n}" aria-label="Copy ${n}"><code>${n}</code></button>`).join('')}</div>`,
+  Accessibility: (p) => `<h2>Keyboard</h2><dl class="ui-dl ui-dl--rows">${p.keys.map(([k, w]) => `<div><dt>${k}</dt><dd>${w}</dd></div>`).join('')}</dl><h2>What a screen reader says</h2><p style="margin:0">${p.read}</p><h2>Already taken care of</h2><p style="margin:0">Contrast of at least 4.5 to 1, a visible focus, and 44 pixels to press on a phone.</p><h2>Up to you</h2><p style="margin:0">Words that make sense without the picture around them.</p>`,
+};
+const draw = (focus) => {
+  list(); const p = PARTS[now], r = RULES[now];
+  $('#main').innerHTML = `<h1 tabindex="-1">${now}</h1><p class="lead">${(p || r).line}</p>` + (p ? `<div class="ui-tabs" role="tablist" aria-label="${now}">${Object.keys(views).map((t, i) => `<button class="ui-tab" role="tab" id="tab${i}" aria-controls="view" aria-selected="${t === tab}" tabindex="${t === tab ? 0 : -1}" data-tab="${t}">${t}</button>`).join('')}</div><div id="view" role="tabpanel" aria-label="${tab}">${views[tab](p)}</div>` : r.body());
+  if (focus) { $('h1').focus(); scrollTo(0, 0); }
+};
+const view = () => { $('#view').innerHTML = views[tab](PARTS[now]); };
+const openTab = (t) => { tab = t.dataset.tab; $$('[data-tab]').forEach((b) => { b.setAttribute('aria-selected', b === t); b.tabIndex = b === t ? 0 : -1; }); $('#view').setAttribute('aria-label', tab); view(); };
+document.addEventListener('click', (e) => {
+  const at = (s) => e.target.closest(s); let b;
+  if (b = at('[data-page]')) { e.preventDefault(); now = b.dataset.page; kind = 0; if ($('#menu').open) ui.close('menu'); draw(); setTimeout(() => { $('h1').focus(); scrollTo(0, 0); }, 30); }
+  else if (b = at('[data-tab]')) openTab(b);
+  else if (b = at('[data-kind]')) { kind = +b.dataset.kind; view(); $(`[data-kind="${kind}"]`).focus(); }
+  else if (b = at('[data-copy]')) { copy(b.dataset.copy); copied(b); }
+  else if (at('[data-clear]')) { find = ''; $$('[data-find]').forEach((i) => { i.value = ''; }); list(); }
+});
+document.addEventListener('keydown', (e) => { const t = e.target.closest?.('[data-tab]'); const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!t || !d) return; e.preventDefault(); const all = $$('[data-tab]'), n = all[(all.indexOf(t) + d + all.length) % all.length]; n.focus(); openTab(n); });
+document.addEventListener('input', (e) => { if (e.target.matches('[data-find]')) { find = e.target.value; list(); } });
+document.addEventListener('change', (e) => { if (e.target.id === 'kind') { kind = +e.target.value; view(); $('#kind').focus(); } });
+document.addEventListener('ui:state', () => {
+  const s = ui.state; now = s === 'rules' ? 'Colour' : 'Button'; tab = { code: 'Code', accessibility: 'Accessibility' }[s] || 'Use it'; find = s === 'no-match' ? 'carousel' : ''; kind = 0;
+  $('#side').innerHTML = menu(); $('#side2').innerHTML = menu(); draw();
+});
+</script>
+</body>
+</html>

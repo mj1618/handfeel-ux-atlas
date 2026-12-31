@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waiting now dashboard</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page { max-width: 1120px; margin-inline: auto; }
+.ui-page > *, .ui-stack > * { min-width: 0; }
+h1 { font-size: var(--fs-16); line-height: 32px; font-weight: var(--fw-strong); }
+.top { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-6); align-items: center; justify-content: space-between; }
+.fig { font-size: 40px; line-height: 48px; font-weight: var(--fw-strong); letter-spacing: -.028em; font-variant-numeric: tabular-nums; text-wrap: balance; overflow-wrap: anywhere; }
+.why { font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); text-wrap: pretty; margin-top: var(--sp-1); } .why b { color: var(--text); font-weight: var(--fw-strong); }
+.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bad { color: var(--bad); font-weight: var(--fw-strong); }
+.rows { list-style: none; padding: 0; border-top: 1px solid var(--line); } .rows > li { border-bottom: 1px solid var(--line); padding: var(--sp-3) 0; display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); align-items: center; justify-content: space-between; } .rows > li > :first-child { flex: 1 1 160px; min-width: 0; }
+.per { display: flex; align-items: center; gap: var(--sp-1); } .per b { min-width: 172px; text-align: center; font-weight: var(--fw-medium); }
+.track { display: block; height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; } .track i { display: block; height: 100%; width: calc(var(--v) * 1%); background: var(--c1); }
+.pv { display: none; }
+@container ui-table (max-width: 640px) { .pv { display: inline; } .ui-table--reflow tbody tr.ui-table__expand:not([hidden]) { display: block; padding: 0; } .ui-table--reflow tbody tr.ui-table__expand > td { display: block; padding: 4px 0 12px; } .ui-table--reflow tfoot, .ui-table--reflow tfoot tr { display: block; } .ui-table--reflow tfoot td { display: none; border: 0 !important; } .ui-table--reflow tfoot tr { display: flex; justify-content: space-between; padding: 12px 16px 12px 2px; } .ui-table--reflow tfoot [data-m="title"], .ui-table--reflow tfoot [data-m="end"] { display: block; padding: 0; height: auto; } }
+@media (max-width: 640px) { .ui-page { padding-bottom: 96px; } .fig { font-size: 30px; line-height: 38px; } .per { width: 100%; justify-content: space-between; } .per b { min-width: 0; } }
+.lanes { list-style: none; padding: 0; border-top: 1px solid var(--line); }
+.lane { display: grid; grid-template-columns: 220px minmax(0, 1fr) 96px; gap: var(--sp-3) var(--sp-5); align-items: center; padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); min-height: 76px; }
+.q { display: flex; flex-wrap: wrap; gap: var(--sp-2); list-style: none; padding: 0; }
+.pt { font: inherit; text-align: left; display: grid; min-width: 104px; min-height: 48px; padding: 4px 10px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); cursor: pointer; } .pt:hover { background: var(--wash-1); }
+.pt b { font-variant-numeric: tabular-nums; } .pt span { font-size: var(--fs-13); color: var(--text-muted); } .pt.late { background: color-mix(in oklab, var(--bad) 10%, var(--surface)); border-color: color-mix(in oklab, var(--bad) 45%, var(--surface)); } .pt.late b { color: var(--bad); } .pt.late span { color: var(--text); }
+.head { font-size: var(--fs-13); color: var(--text-muted); min-height: 0; border: 0; padding: 0 0 var(--sp-2); } .r { text-align: right; }
+#pop { width: 300px; }
+.come { display: none; }
+@media (max-width: 760px) { .come { display: inline; } .head { display: none; } .lane { grid-template-columns: minmax(0, 1fr) auto; } .lane .q, .lane .none { grid-column: 1 / -1; grid-row: 2; } .pt { flex: 1 1 96px; max-width: 160px; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="top"><h1 tabindex="-1">Waiting room</h1><span class="ui-small ui-muted n" id="at"></span></header>
+  <div class="ui-stack ui-stack--lg" data-ui-when="default nobody-waiting out-of-date">
+    <div class="ui-alert ui-alert--warn" id="old" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">No news from the front desk since 10:12 am</p><p>The minutes go on, but new arrivals are missing here.</p></div><button class="ui-btn ui-btn--sm" data-again>Try again</button></div>
+    <div><p class="fig" id="ans"></p><p class="why" id="sub"></p><p id="tip" style="margin-top:var(--sp-4)"></p></div>
+    <div><div class="lane head" aria-hidden="true"><span>Doctor</span><span>Waiting, longest first</span><span class="r">Still to come</span></div><ul class="lanes" id="l"></ul></div>
+  </div>
+  <div data-ui-when="loading" hidden aria-busy="true" class="ui-stack ui-stack--lg"><span class="ui-sr">Loading</span><span class="ui-skel" style="width:min(420px,80%);height:40px"></span><span class="ui-skel" style="width:min(560px,95%)"></span><span class="ui-skel" style="height:200px"></span><span class="ui-skel"></span><span class="ui-skel"></span><span class="ui-skel" style="width:70%"></span></div>
+  <div data-ui-when="not-loaded" hidden><div class="ui-alert ui-alert--bad" role="alert"><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">The figures could not be loaded</p><p>The diary still shows who is booked and when.</p></div><button class="ui-btn ui-btn--sm" data-again>Try again</button></div></div>
+</main>
+<div class="ui-popover ui-popover--sheet" id="pop" popover aria-labelledby="pt"><div class="ui-stack ui-stack--sm"><h2 class="ui-strong" id="pt" style="font-size:var(--fs-16)"></h2><p class="ui-small ui-muted" id="ps"></p>
+  <button class="ui-btn ui-btn--block" id="call"></button><p class="ui-label" id="ml" style="margin-top:var(--sp-2)">Or move to</p><div class="ui-stack ui-stack--sm" id="mv" role="group" aria-labelledby="ml"></div></div></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date;
+const sum = (a, f = x => x) => a.reduce((t, x, i) => t + f(x, i), 0), many = (n, w, p) => n.toLocaleString('en-AU') + ' ' + (n === 1 ? w : p || w + 's');
+const cash = n => (n < 0 ? '\u2212' : '') + '$' + Math.round(Math.abs(n)).toLocaleString('en-AU'), rnd = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const day = d => d.getDate() + ' ' + MON[d.getMonth()];
+document.addEventListener('click', e => { if (e.target.closest('[data-again]')) { ui.setState('default'); $('h1').focus(); ui.say('Loaded'); } });
+// Waiting starts at the booked time, or on arrival when somebody comes later or without a booking.
+const LIMIT = 30, START = 10 * 60 + 40; let now, Q, pick, text = '';
+const p = (n, w, why, booked) => ({ n, since: START - w, why, booked });
+const make = none => [
+  { id: 'osei', n: 'Dr Malik Osei', busy: 26, come: 8, q: [p('Helen Marlowe', 48, 'Back pain', '9:52 am'), p('Farid Menon', 37, 'Blood pressure check', '10:03 am'), p('Carmen Thornbury', 31, 'Cough', ''), p('Leo Ashgrove', 22, 'Test results', '10:18 am'), p('Ruth Calloway', 9, 'Vaccination', '10:31 am')] },
+  { id: 'priya', n: 'Dr Priya Raghunathan', busy: 11, come: 6, q: [p('Jonas Krause', 19, 'Knee, follow-up', '10:21 am'), p('Mina Tanaka', 12, 'Rash', ''), p('Dev Redfern', 4, 'Repeat prescription', '10:36 am')] },
+  { id: 'rosa', n: 'Dr Rosa Lindqvist', busy: 7, come: 4, q: [p('Elena Moreau', 16, 'Pregnancy check', '10:24 am'), p('Tess Whitcombe', 8, 'Ear ache', '')] },
+  { id: 'imogen', n: 'Dr Imogen Kaur', busy: 14, come: 5, q: [p('Pavel Okafor', 6, 'Stitches out', '10:34 am')] },
+  { id: 'seun', n: 'Dr Oluwaseun Adebayo-Fitzgerald', busy: 0, come: 2, q: [] }].map(d => ({ ...d, q: none ? [] : d.q }));
+const mins = x => now - x.since, clock = m => (Math.floor(m / 60) % 12 || 12) + ':' + String(m % 60).padStart(2, '0') + (m < 720 ? ' am' : ' pm'), short = n => n.split(' ').length > 2 ? 'Dr ' + n.split(' ').at(-1) : n;
+function draw() {
+  const all = Q.flatMap(d => d.q.map(x => ({ x, d }))).sort((a, b) => mins(b.x) - mins(a.x)), late = all.filter(a => mins(a.x) > LIMIT), top = all[0], free = Q.find(d => !d.busy && !d.q.length);
+  $('#at').textContent = 'Monday 28 December, ' + clock(now);
+  $('#ans').textContent = all.length ? many(all.length, 'person', 'people') + ' waiting, the longest ' + mins(top.x) + ' minutes' : 'Nobody is waiting';
+  $('#sub').innerHTML = all.length ? '<b>' + (late.length ? many(late.length, 'person has', 'people have') + ' waited over ' + LIMIT + ' minutes.' : 'Nobody has waited over ' + LIMIT + ' minutes.') + '</b> ' + sum(Q, d => d.come) + ' more are booked today.' : '<b>' + sum(Q, d => d.come) + ' people are still booked today.</b>';
+  $('#tip').innerHTML = free && late.length && top.d !== free ? '<button class="ui-btn ui-btn--primary ui-btn--wrap" data-quick="' + free.id + '">Move ' + top.x.n + ' to ' + short(free.n) + ', who is free</button>' : '';
+  $('#l').innerHTML = [...Q].sort((a, b) => (b.q[0] ? mins(b.q[0]) : -1) - (a.q[0] ? mins(a.q[0]) : -1)).map(d => '<li class="lane"><span class="ui-two ui-two--wrap"><span>' + d.n + '</span><small>' + (d.busy ? 'With a patient, ' + (d.busy + now - START) + ' min' : 'Free now') + '</small></span>' +
+    (d.q.length ? '<ul class="q">' + d.q.map(x => '<li><button class="pt' + (mins(x) > LIMIT ? ' late' : '') + '" data-ui-popover="pop" data-d="' + d.id + '" data-n="' + x.n + '" aria-label="' + x.n + ', waiting ' + mins(x) + ' minutes"><b>' + mins(x) + ' min</b><span>' + x.n + '</span></button></li>').join('') + '</ul>' : '<span class="none ui-muted">Nobody waiting</span>') +
+    '<span class="n r">' + d.come + '<span class="ui-muted come"> to come</span></span></li>').join('');
+}
+const add = (d, x) => { d.q.push(x); d.q.sort((a, b) => a.since - b.since); };
+function move(x, from, to) { const i = from.q.indexOf(x); from.q.splice(i, 1); add(to, x); draw(); ui.toast(x.n + ' now waits for ' + to.n, { action: 'Undo', onAction() { to.q.splice(to.q.indexOf(x), 1); add(from, x); draw(); } }); }
+document.addEventListener('click', e => {
+  const b = e.target.closest('.pt'), m = e.target.closest('[data-to]'), k = e.target.closest('[data-quick]');
+  if (b) { const d = Q.find(d => d.id === b.dataset.d), x = d.q.find(x => x.n === b.dataset.n); pick = { d, x };
+    $('#pt').textContent = x.n + ', ' + mins(x) + ' minutes'; $('#ps').textContent = x.why + '. ' + (x.booked ? 'Booked for ' + x.booked : 'Came without a booking') + '.'; $('#call').textContent = 'Call in to ' + short(d.n);
+    $('#mv').innerHTML = Q.filter(o => o !== d).sort((a, b) => a.q.length - b.q.length || !!a.busy - !!b.busy).slice(0, 3).map(o => '<button class="ui-btn ui-btn--block" style="justify-content:space-between" data-to="' + o.id + '"><span>' + short(o.n) + '</span><span class="ui-small ui-muted">' + (o.q.length ? o.q.length + ' waiting' : o.busy ? 'nobody waiting' : 'free now') + '</span></button>').join(''); }
+  if (m) { ui.hide($('#pop')); move(pick.x, pick.d, Q.find(d => d.id === m.dataset.to)); $('#l .pt').focus(); }
+  if (k) { const from = Q.find(d => d.q[0] && mins(d.q[0]) === Math.max(...Q.map(d => d.q[0] ? mins(d.q[0]) : 0))); move(from.q[0], from, Q.find(d => d.id === k.dataset.quick)); $('#l .pt').focus(); }
+});
+$('#call').addEventListener('click', () => { const { d, x } = pick, i = d.q.indexOf(x), was = d.busy; ui.hide($('#pop')); d.q.splice(i, 1); d.busy = 1 - (now - START); draw(); ($('#l .pt') || $('h1')).focus(); ui.toast(x.n + ' was called in', { action: 'Undo', onAction() { d.busy = was; add(d, x); draw(); } }); });
+document.addEventListener('ui:state', () => { now = START; Q = make(ui.state === 'nobody-waiting'); $('#old').hidden = ui.state !== 'out-of-date'; draw(); });
+setInterval(() => { if (document.hidden || window.hf?.paused || $('#pop').matches(':popover-open') || document.activeElement?.closest('#l, #tip')) return; now++; draw(); }, 60000);
+</script>
+</body>
+</html>

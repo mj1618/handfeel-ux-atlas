@@ -83,6 +83,7 @@ The card fills the screen to the edges. Arrows go away; tapping and swiping stay
 - tv: Cards across the whole screen, right and left on the remote, sharing by a code.
 - watch: Three cards: total, best month, longest. See [Figures on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stat-tiles-on-watch/component.json): Read one figure per screen with a word for better or worse, and turn the crown to the next. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stat-tiles-on-watch/)
 - email: The first card as a picture and a button to the rest. See [Weekly or monthly email digest](https://mj1618.github.io/handfeel-ux-atlas/index/types/digests/weekly-email-digest.md) in Digests and briefings: One figure, a few changes and one button, sent to your inbox on a fixed day.
+- Equivalent to [One big figure per screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-stories/one-figure-per-screen.md) in Data stories and written reports: Each screen shows one huge number, one sentence and one simple picture.
 
 ## Also consider
 

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Node editing</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 24px; background: var(--bg); }
+  .ed { max-width: 1120px; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: clip; }
+  .ed__top, .ed__foot { display: flex; align-items: center; gap: 8px; padding: 10px 16px; min-width: 0; } .ed__top { border-bottom: 1px solid var(--line); } .ed__foot { border-top: 1px solid var(--line); min-height: 56px; flex-wrap: wrap; column-gap: 16px; }
+  .ed__top h1 { flex: 1; min-width: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); margin: 0; }
+  .ed__foot p { flex: 1 1 240px; margin: 0; min-width: 0; }
+  .stage { position: relative; overflow: hidden; }
+  .art { position: relative; display: block; width: 100%; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; outline-offset: -3px; }
+  .art:focus-visible { outline: 3px solid var(--accent); }
+  .dot { display: inline-block; width: 16px; height: 16px; border-radius: 50%; border: 1px solid var(--line-press); flex: none; }
+  @media (max-width: 859px) { body { padding: 0; background: var(--surface); } .ed { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; } }
+  @media (max-width: 639px) { .ed__foot p { flex-basis: 100%; min-height: 40px; } }
+  .stage { background: var(--surface); }
+  .dotgrid { fill: var(--line-press); } .shape { fill: color-mix(in oklab, var(--accent) 26%, transparent); stroke: var(--primary); stroke-linejoin: round; } .shape.is-off { fill: color-mix(in oklab, var(--text) 9%, transparent); stroke: var(--text-muted); }
+  .solid { fill: color-mix(in oklab, var(--accent) 42%, var(--surface)); stroke: var(--primary); stroke-linejoin: round; } .thin { fill: none; stroke: var(--primary); } .faint { fill: none; stroke: var(--text-muted); } .none { fill: transparent; stroke: none; }
+  .grip { fill: var(--surface); stroke: var(--primary); } .grip.is-on { fill: var(--primary); stroke: var(--surface); } .pen { fill: none; stroke: var(--text); stroke-linecap: round; stroke-linejoin: round; }
+  .tag rect { fill: var(--strong); } .tag text { fill: var(--on-strong); font: var(--fw-medium) 13px var(--font-ui); text-anchor: middle; }
+  @media (max-width: 859px) { .stage { border-bottom: 0; } }
+
+  .arm { stroke: var(--primary); fill: none; } .knob { fill: var(--primary); stroke: var(--surface); } .hint-dot { fill: var(--surface); stroke: var(--primary); }
+</style>
+</head>
+<body>
+<main class="ed">
+  <header class="ed__top"><h1>Node editing</h1>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" type="button" data-ui-tip="Undo" data-ui-tip-key="mod+z" data-ui-key="mod+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="undo"></i></button>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="redo" type="button" data-ui-tip="Redo" data-ui-key="mod+shift+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="redo"></i></button>
+    
+  </header>
+  <div class="stage" id="stage"><svg class="art" id="art" tabindex="0" role="application" aria-label="Outline of a map pin with its points" aria-describedby="hint keys"></svg></div>
+  <footer class="ed__foot" data-ui-foot><p class="ui-small" id="hint"></p>
+    <span class="ui-segment" role="group" aria-label="Kind of point" id="kinds"><button type="button" data-value="corner" aria-pressed="false">Corner</button><button type="button" data-value="smooth" aria-pressed="false">Smooth</button><button type="button" data-value="even" aria-pressed="false">Even</button></span>
+    <span class="ui-row"><button class="ui-btn" id="add" type="button"><i data-ui-icon="plus"></i>Add point</button><button class="ui-btn ui-btn--icon" id="del" type="button" data-ui-tip="Delete point" data-ui-tip-key="delete"><i data-ui-icon="trash"></i></button></span></footer>
+  <p class="ui-sr" id="keys">N and P go to the next and previous point. Arrow keys move the chosen points, with Shift further. Alt with the arrow keys bends the line. C, S and E make a corner, smooth or even point. A adds a point, Delete removes one.</p>
+</main>
+<script>
+const $ = (s) => document.querySelector(s), tone = (v, a = 1) => `rgb(${v.join(' ')} / ${a})`, n1 = (v) => Math.round(v * 10) / 10, dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), coarse = matchMedia('(pointer: coarse)').matches;
+
+const H = 560, art = $('#art'); let hist = [], ahead = [], view = { k: 1, x: -110, w: 1120 };
+const grid = () => { const k = view.k; return `<defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse" x="10" y="10"><circle class="dotgrid" cx="10" cy="10" r="${.8 / k}"/></pattern></defs><rect x="${view.x}" y="0" width="${view.w}" height="${H}" fill="url(#dots)"/>`; };
+const at = (e) => { const r = art.getBoundingClientRect(); return { x: view.x + (e.clientX - r.left) / view.k, y: (e.clientY - r.top) / view.k }; };
+const reach = (e) => (e?.pointerType === 'touch' ? 22 : 9) / view.k, ring = (x, y, r) => `M${n1(x - r)} ${n1(y)}a${r} ${r} 0 1 1 ${2 * r} 0a${r} ${r} 0 1 1 ${-2 * r} 0z`;
+const keep = () => { hist.push(snap()); ahead = []; }, go = (from, to) => { if (!from.length) return; to.push(snap()); load(from.pop()); draw(); };
+const bars = () => { $('#undo').disabled = !hist.length; $('#redo').disabled = !ahead.length; };
+$('#undo').onclick = () => go(hist, ahead); $('#redo').onclick = () => go(ahead, hist);
+function size() { const w = art.parentNode.clientWidth; if (!w) return; const k = Math.min(1, w / 640); view = { k, x: 450 - w / k / 2, w: w / k }; art.style.height = `${H * k}px`; art.setAttribute('viewBox', `${view.x} 0 ${view.w} ${H}`); draw(); }
+const ARROWS = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }, arrow = (e) => !e.metaKey && !e.ctrlKey && ARROWS[e.key];
+
+/* A point: where it is, and where its two handles stand, counted from the point. null: that side is straight. */
+const v = (x, y) => ({ x, y }), K = 46 * .5523, node = (x, y, a, b, kind) => ({ x, y, in: a, out: b, kind });
+let paths = [[node(450, 90, v(-66, 0), v(66, 0), 'even'), node(570, 210, v(0, -66), v(0, 66), 'even'), node(450, 470, v(22, -58), v(-22, -58), 'corner'), node(330, 210, v(0, 66), v(0, -66), 'even')], [node(450, 164, v(-K, 0), v(K, 0), 'even'), node(496, 210, v(0, -K), v(0, K), 'even'), node(450, 256, v(K, 0), v(-K, 0), 'even'), node(404, 210, v(0, K), v(0, -K), 'even')]];
+let sel = ['0.1'], drag = null, ghost = null, last = null; const copy = (o) => JSON.parse(JSON.stringify(o)), snap = () => copy({ paths, sel }), load = (s) => { ({ paths, sel } = s); ghost = null; };
+const key = (p, i) => `${p}.${i}`, get = (k) => { const [p, i] = k.split('.').map(Number); return paths[p][i]; }, plus = (p, h) => h ? v(p.x + h.x, p.y + h.y) : v(p.x, p.y), size2 = (h) => Math.hypot(h.x, h.y);
+const seg = (p, i) => { const l = paths[p], a = l[i], b = l[(i + 1) % l.length]; return [v(a.x, a.y), plus(a, a.out), plus(b, b.in), v(b.x, b.y)]; };
+const dOf = (l, p) => `M${n1(l[0].x)} ${n1(l[0].y)}` + l.map((_, i) => { const [, a, b, c] = seg(p, i); return `C${n1(a.x)} ${n1(a.y)} ${n1(b.x)} ${n1(b.y)} ${n1(c.x)} ${n1(c.y)}`; }).join('') + 'Z';
+const on = ([a, b, c, d], t) => { const u = 1 - t, f = (k) => u ** 3 * a[k] + 3 * u * u * t * b[k] + 3 * u * t * t * c[k] + t ** 3 * d[k]; return v(f('x'), f('y')); };
+const nearest = (q) => { let best = { d: 1e9 }; paths.forEach((l, p) => l.forEach((_, i) => { const s = seg(p, i); for (let j = 1; j < 40; j++) { const at = on(s, j / 40), d = dist(at, q); if (d < best.d) best = { d, p, i, t: j / 40, at }; } })); return best; };
+/* Handles show for the chosen points and for the ends that face them. */
+const arms = () => { const o = new Map(); sel.forEach((k) => { const [p, i] = k.split('.').map(Number), n = paths[p].length; [[i, 'in'], [i, 'out'], [(i - 1 + n) % n, 'out'], [(i + 1) % n, 'in']].forEach(([j, side]) => { const a = paths[p][j]; if (a[side]) o.set(key(p, j) + side, { k: key(p, j), side, a, at: plus(a, a[side]) }); }); }); return [...o.values()]; };
+/* The other handle follows: same line for smooth, same line and length for even. */
+const follow = (a, side) => { const o = side === 'in' ? 'out' : 'in', h = a[side]; if (a.kind === 'corner' || !h) return; const m = size2(h) || 1, l = a.kind === 'even' ? m : a[o] ? size2(a[o]) : m; a[o] = v(-h.x / m * l, -h.y / m * l); };
+function setKind(kind) { if (!sel.length) return; keep(); sel.forEach((k) => { const a = get(k); if (kind === 'corner') { a.kind = 'corner'; return; } const [p, i] = k.split('.').map(Number), l = paths[p], b = l[(i - 1 + l.length) % l.length], c = l[(i + 1) % l.length], m = dist(b, c) || 1, dir = v((c.x - b.x) / m, (c.y - b.y) / m), li = a.in ? size2(a.in) : dist(a, b) / 3, lo = a.out ? size2(a.out) : dist(a, c) / 3; let t = dir; if (a.in && a.out && size2(v(a.out.x / lo - a.in.x / li, a.out.y / lo - a.in.y / li)) > .3) { const w = v(a.out.x / lo - a.in.x / li, a.out.y / lo - a.in.y / li), s = size2(w); t = v(w.x / s, w.y / s); } const e = (li + lo) / 2; a.kind = kind; a.out = v(t.x * (kind === 'even' ? e : lo), t.y * (kind === 'even' ? e : lo)); a.in = v(-t.x * (kind === 'even' ? e : li), -t.y * (kind === 'even' ? e : li)); }); draw(); }
+/* A new point leaves the outline exactly as it was. */
+function insert({ p, i, t }) { keep(); const [a, b, c, d] = seg(p, i), mix = (q, r) => v(q.x + (r.x - q.x) * t, q.y + (r.y - q.y) * t), ab = mix(a, b), bc = mix(b, c), cd = mix(c, d), l = mix(ab, bc), r = mix(bc, cd), m = mix(l, r), L = paths[p], A = L[i], B = L[(i + 1) % L.length], flat = !A.out && !B.in; if (!flat) { if (A.out) A.out = v(ab.x - a.x, ab.y - a.y); if (B.in) B.in = v(cd.x - d.x, cd.y - d.y); [A, B].forEach((q) => { if (q.kind === 'even') q.kind = 'smooth'; }); } L.splice(i + 1, 0, node(m.x, m.y, flat ? null : v(l.x - m.x, l.y - m.y), flat ? null : v(r.x - m.x, r.y - m.y), flat ? 'corner' : 'smooth')); sel = [key(p, i + 1)]; ghost = null; ui.say('Point added'); draw(); }
+function remove() { if (!sel.length) return; keep(); const gone = new Set(sel); paths = paths.map((l, p) => l.filter((_, i) => !gone.has(key(p, i)))).filter((l) => l.length > 1); sel = []; if (!paths.length) { go(hist, []); ui.toast('An outline needs at least two points', { kind: 'warn' }); return; } ui.say(gone.size === 1 ? 'Point deleted' : `${gone.size} points deleted`); draw(); }
+function draw() {
+  const k = view.k; let h = grid() + `<path class="solid" fill-rule="evenodd" d="${paths.map(dOf).join('')}" stroke-width="${2.5 / k}"/>`;
+  h += arms().map(({ a, at }) => `<path class="arm" d="M${a.x} ${a.y}L${at.x} ${at.y}" stroke-width="${1.5 / k}"/><circle class="knob" cx="${at.x}" cy="${at.y}" r="${6 / k}" stroke-width="${1.5 / k}"/>`).join('');
+  if (ghost && !drag) h += `<circle class="hint-dot" cx="${ghost.at.x}" cy="${ghost.at.y}" r="${4 / k}" stroke-width="${1.5 / k}"/>`;
+  paths.forEach((l, p) => l.forEach((a, i) => { const on = sel.includes(key(p, i)), r = (on ? 7.5 : 6) / k, c = `class="grip${on ? ' is-on' : ''}" stroke-width="${2 / k}"`; h += a.kind === 'corner' ? `<rect ${c} x="${a.x - r}" y="${a.y - r}" width="${2 * r}" height="${2 * r}" transform="rotate(45 ${a.x} ${a.y})"/>` : a.kind === 'smooth' ? `<rect ${c} x="${a.x - r}" y="${a.y - r}" width="${2 * r}" height="${2 * r}"/>` : `<circle ${c} cx="${a.x}" cy="${a.y}" r="${r}"/>`; }));
+  if (drag?.box) h += `<rect class="thin" x="${drag.box.x}" y="${drag.box.y}" width="${drag.box.w}" height="${drag.box.h}" stroke-width="${1.5 / k}" stroke-dasharray="${5 / k} ${4 / k}"/>`; art.innerHTML = h; bars();
+  const kinds = [...new Set(sel.map((s) => get(s).kind))]; document.querySelectorAll('#kinds button').forEach((b) => { b.disabled = !sel.length; b.setAttribute('aria-pressed', kinds.length === 1 && kinds[0] === b.dataset.value); }); $('#add').disabled = $('#del').disabled = !sel.length;
+  $('#hint').textContent = !sel.length ? coarse ? 'Tap a point to change it. Double-tap the line to add one.' : 'Click a point to change it. Double-click the line to add one.' : sel.length > 1 ? `${sel.length} points selected. They move together.` : { corner: 'Corner: each handle moves on its own.', smooth: 'Smooth: both handles stay in one line.', even: 'Even: both handles stay in line and equally long.' }[kinds[0]];
+}
+art.addEventListener('pointerdown', (e) => {
+  if (e.button || drag) return; art.setPointerCapture(e.pointerId); const q = at(e), r = reach(e), again = last && e.timeStamp - last.t < 380 && dist(last.q, q) < 8 / view.k; last = { t: e.timeStamp, q }; ghost = null;
+  const arm = arms().filter((s) => dist(s.at, q) < r).sort((a, b) => dist(a.at, q) - dist(b.at, q))[0]; let hit = null, bd = r * 1.1; paths.forEach((l, p) => l.forEach((a, i) => { const d = dist(a, q); if (d < bd) { bd = d; hit = key(p, i); } })); const n = nearest(q);
+  if (hit && !(arm && dist(arm.at, q) < bd)) { const had = sel.includes(hit); if (e.shiftKey) sel = had ? sel.filter((s) => s !== hit) : [...sel, hit]; else if (!had) sel = [hit]; drag = { id: e.pointerId, q, pts: sel.map((s) => [s, get(s).x, get(s).y]), one: had && !e.shiftKey ? hit : null }; }
+  else if (arm) drag = { id: e.pointerId, q, arm: [arm.k, arm.side] }; else if (n.d < r) { if (again) { drag = null; insert(n); last = null; return; } drag = { id: e.pointerId, q, seg: n, was: copy(paths) }; }
+  else { if (!e.shiftKey) sel = []; drag = { id: e.pointerId, q, from: [...sel], rub: true }; } draw();
+});
+art.addEventListener('pointermove', (e) => {
+  const q = at(e); if (!drag) { if (e.pointerType === 'touch') return; const n = nearest(q), g = n.d < reach(e) && !paths.flat().some((a) => dist(a, q) < reach(e) * 1.4) ? n : null; if (g || ghost) { ghost = g; draw(); } return; } if (drag.id !== e.pointerId) return;
+  const dx = q.x - drag.q.x, dy = q.y - drag.q.y; if (!drag.on) { if (Math.hypot(dx, dy) < 3 / view.k) return; drag.on = true; if (!drag.rub) keep(); }
+  if (drag.pts) drag.pts.forEach(([k, x, y]) => { const a = get(k); a.x = x + dx; a.y = y + dy; }); else if (drag.arm) { const [k, side] = drag.arm, a = get(k); if (e.altKey) a.kind = 'corner'; a[side] = v(q.x - a.x, q.y - a.y); follow(a, side); }
+  else if (drag.seg) { /* The line is pulled: both handles give way, the nearer one more. */ paths = copy(drag.was); const { p, i, t } = drag.seg, L = paths[p], A = L[i], B = L[(i + 1) % L.length], [a, b, c, d] = seg(p, i), w = t <= 1 / 6 ? 0 : t <= .5 ? ((6 * t - 1) / 2) ** 3 / 2 : t <= 5 / 6 ? (1 - ((6 * (1 - t) - 1) / 2) ** 3) / 2 + .5 : 1, f0 = (1 - w) / (3 * t * (1 - t) ** 2), f1 = w / (3 * t * t * (1 - t)); A.out = v(b.x + f0 * dx - a.x, b.y + f0 * dy - a.y); B.in = v(c.x + f1 * dx - d.x, c.y + f1 * dy - d.y); follow(A, 'out'); follow(B, 'in'); }
+  else { const b = drag.box = { x: Math.min(q.x, drag.q.x), y: Math.min(q.y, drag.q.y), w: Math.abs(dx), h: Math.abs(dy) }; sel = [...new Set([...drag.from, ...paths.flatMap((l, p) => l.map((a, i) => a.x > b.x && a.x < b.x + b.w && a.y > b.y && a.y < b.y + b.h ? key(p, i) : null).filter(Boolean))])]; } draw();
+});
+const end = (e) => { const d = drag; if (d?.id !== e.pointerId) return; drag = null; if (d.one && !d.on) sel = [d.one]; draw(); }; art.addEventListener('pointerup', end); art.addEventListener('pointercancel', end);
+const addAfter = () => { if (!sel.length) return; const [p, i] = sel.at(-1).split('.').map(Number); insert({ p, i, t: .5 }); };
+$('#kinds').addEventListener('ui:change', (e) => setKind(e.detail.value)); $('#add').onclick = addAfter; $('#del').onclick = remove;
+art.addEventListener('keydown', (e) => {
+  const s = arrow(e), all = paths.flatMap((l, p) => l.map((_, i) => key(p, i))), one = e.key.toLowerCase(); if (s) { if (!sel.length) return; e.preventDefault(); keep(); const m = e.shiftKey ? 20 : 2; sel.forEach((k) => { const a = get(k); if (e.altKey) { const h = a.out || v(0, 0); a.out = v(h.x + s[0] * m, h.y + s[1] * m); follow(a, 'out'); } else { a.x += s[0] * m; a.y += s[1] * m; } }); draw(); return; }
+  if (e.metaKey || e.ctrlKey) { if (one === 'a') { e.preventDefault(); sel = all; draw(); } return; } if (one === 'n' || one === 'p') { const i = all.indexOf(sel.at(-1)); sel = [all[(i + (one === 'n' ? 1 : -1) + all.length + (i < 0 && one === 'p' ? 1 : 0)) % all.length]]; ui.say(`${get(sel[0]).kind} point, ${all.indexOf(sel[0]) + 1} of ${all.length}`); draw(); }
+  else if ({ c: 1, s: 1, e: 1 }[one]) setKind({ c: 'corner', s: 'smooth', e: 'even' }[one]); else if (one === 'a' || e.key === '+') addAfter(); else if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); remove(); } else if (e.key === 'Escape') { sel = []; draw(); }
+});
+if (ui.state === 'corner') sel = ['0.2']; if (ui.state === 'several') sel = ['1.0', '1.1', '1.2', '1.3']; if (ui.state === 'nothing-chosen') sel = [];
+new ResizeObserver(size).observe($('#stage'));
+</script>
+</body>
+</html>

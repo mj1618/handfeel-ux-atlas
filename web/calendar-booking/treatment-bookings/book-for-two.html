@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book for two</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, h4, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; } h1:focus, h2:focus { outline: 0; }
+  .page { width: min(1160px, 100% - 64px); margin-inline: auto; padding-block: 32px 56px; }
+  .top { margin-bottom: 24px; } .top h1 { font: var(--fw-strong) 26px/34px var(--font-display); letter-spacing: -.018em; } .top p { margin-top: 4px; color: var(--text-muted); }
+  .fine { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .sides { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; align-items: start; } h2 { font: var(--fw-strong) var(--fs-16)/24px var(--font-display); }
+  .side { position: sticky; top: 24px; padding: 20px; border: 1px solid var(--line); border-radius: var(--r-lg); } .side .ui-btn--xl { margin-top: 16px; } .pairs li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px solid var(--line); } .pairs li > :last-child { flex: none; } .pairs .is-sum { border-top: 2px solid var(--text); font-weight: var(--fw-strong); }
+  .times { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 8px; } .times .ui-btn { min-height: 44px; padding-inline: 4px; } .times [aria-pressed="true"], .days [aria-pressed="true"] { border-color: var(--primary); background: var(--primary); color: var(--on-primary); }
+  .done { max-width: 600px; margin: 24px auto; } .done h1 { font: var(--fw-strong) 26px/34px var(--font-display); } .done > p { margin-top: 4px; color: var(--text-muted); } .done .pairs { margin: 20px 0; } .done__do { display: flex; flex-wrap: wrap; gap: 8px; }
+  @media (max-width: 800px) { .sides { grid-template-columns: minmax(0, 1fr); gap: 24px; } .side { position: static; } .done { margin-top: 0; } }
+  .page { max-width: 940px; } .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 1px solid var(--line-press); border-radius: var(--r-lg); } .two > section { min-width: 0; padding: 20px 24px 24px; } .two > section + section { border-left: 1px solid var(--line); } .two h2 { font-size: var(--fs-20); line-height: 28px; margin-bottom: 14px; } .two .ui-field + .ui-field { margin-top: 16px; }
+  .how { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; margin: 20px 0 28px; } .when h2 { font-size: var(--fs-20); line-height: 28px; } .when > p { margin: 2px 0 12px; color: var(--text-muted); } .foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); } .foot b { display: block; font-size: var(--fs-16); } .none { padding: 20px; border-radius: var(--r-lg); background: var(--surface-2); } .none p { margin: 4px 0 12px; } .none h2 { font-size: var(--fs-16); line-height: 24px; }
+  @media (max-width: 800px) { .two { grid-template-columns: minmax(0, 1fr); } .two > section { padding: 16px; } .two > section + section { border: 0; border-top: 1px solid var(--line); } .foot .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="page"><div id="book"><header class="top"><h1>Book for two</h1><p>Tuesday 5 January. Each of you chooses; we find times when both are free.</p></header><div class="two" id="two"></div>
+  <div class="how"><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="room" checked><span>In the same room</span></label><span class="ui-segment" role="group" aria-label="Together" id="tog"><button type="button" data-value="start" aria-pressed="true">Start together</button><button type="button" data-value="end" aria-pressed="false">Finish together</button></span></div>
+  <section class="when" id="when" aria-live="polite"></section><footer class="foot" id="foot"></footer></div><section class="done" id="end" hidden></section></main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], D = ui.date, state = ui.state, esc = ui.escape;
+const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`;
+const put = (el, html) => { const k = el.contains(document.activeElement) && document.activeElement.dataset.k; el.innerHTML = html; if (k) $(`[data-k="${CSS.escape(k)}"]`, el)?.focus({ preventScroll: true }); };
+const tm = (m) => `${(Math.floor(m / 60) + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`;
+const dur = (m) => m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`;
+const finish = (hide, h, p, rows, back) => { $(hide).hidden = true; const e = $('#end'); e.hidden = false; e.innerHTML = `<h1 tabindex="-1">${h}</h1><p>${p}</p><ul class="pairs">${rows.map(([a, b]) => `<li><span>${a}</span><b class="ui-num">${b}</b></li>`).join('')}</ul><div class="done__do"><button class="ui-btn ui-btn--lg" type="button" id="back">${back}</button></div>`; ui.settle(e); $('h1', e).focus(); scrollTo(0, 0); $('#back').onclick = () => { e.hidden = true; $(hide).hidden = false; $('button:not(:disabled)', $(hide))?.focus(); }; };
+const TR = [['Back massage', 45, 90], ['Full massage', 75, 130], ['Facial', 60, 120]], ST = ['Leila Haddad', 'Sofia Lindqvist', 'Tom Whitlock'], BUSY = { 'Leila Haddad': [[720, 780], [960, 1020]], 'Sofia Lindqvist': [[540, 600], [840, 900]], 'Tom Whitlock': [[540, 720], [900, 1080]] }, ROOM = [[540, 630], [720, 810]];
+const one = state === 'only-one-free'; if (one) { BUSY['Sofia Lindqvist'] = [[540, 1080]]; BUSY['Tom Whitlock'] = [[540, 1080]]; }
+const P = [{ n: 'You', t: 0, w: '' }, { n: 'Sam', t: state === 'different-length' ? 1 : 0, w: '' }]; let tog = 'start', at = null, pick = null;
+const clear = (b, a, e) => b.every(([x, y]) => a >= y || e <= x);
+$('#two').innerHTML = P.map((p, i) => `<section aria-label="${i ? 'Second person' : 'You'}"><h2>${i ? 'Second person' : 'You'}</h2>${i ? `<div class="ui-field"><label class="ui-label" for="nm">First name</label><input class="ui-input" id="nm" value="Sam" autocomplete="off"></div>` : ''}<div class="ui-field"><label class="ui-label" for="t${i}">Treatment</label><span class="ui-select"><select id="t${i}" data-p="${i}" data-f="t">${TR.map(([t, m, c], j) => `<option value="${j}" ${j === p.t ? 'selected' : ''}>${t}, ${dur(m)}, ${ui.money(c)}</option>`).join('')}</select></span></div><div class="ui-field"><label class="ui-label" for="w${i}">With</label><span class="ui-select"><select id="w${i}" data-p="${i}" data-f="w"><option value="">Anybody</option>${ST.map((s) => `<option>${s}</option>`).join('')}</select></span></div></section>`).join('');
+function fit(t) { const m = P.map((p) => TR[p.t][1]), long = Math.max(...m), a = m.map((x) => tog === 'end' ? t + long - x : t), e = a.map((x, i) => x + m[i]); if ($('#room').checked && !clear(ROOM, t, t + long)) return null; for (const x of P[0].w ? [P[0].w] : ST) for (const y of P[1].w ? [P[1].w] : ST) if (x !== y && clear(BUSY[x], a[0], e[0]) && clear(BUSY[y], a[1], e[1])) return [[x, a[0], e[0]], [y, a[1], e[1]]]; return null; }
+const name = () => $('#nm').value.trim() || 'Second person', sum = () => P.reduce((s, p) => s + TR[p.t][2], 0);
+function draw() {
+  const s = []; for (let t = 540; t <= 960; t += 30) if (fit(t)) s.push(t); if (at !== null && !s.includes(at)) at = null; pick = at === null ? null : fit(at); const same = P[0].w && P[0].w === P[1].w;
+  put($('#when'), s.length ? `<h2>When?</h2><p>${tog === 'end' ? 'The time shown is when the first of you begins' : `${many(s.length, 'time')} when both of you can begin`}</p><div class="times" role="group" aria-label="Time">${s.map((t) => `<button class="ui-btn" type="button" data-t="${t}" data-k="t${t}" aria-pressed="${t === at}">${tm(t)}</button>`).join('')}</div>` : `<div class="none"><h2>${same ? `${P[0].w} cannot treat both of you at once` : 'Only one of you can be treated at a time that day'}</h2><p class="ui-muted">${same ? 'Choose somebody else for one of you.' : 'Go one after the other, or take the next day when both are free.'}</p>${same ? '<button class="ui-btn" type="button" data-k="any">Anybody for the second person</button>' : '<div class="ui-row ui-row--wrap"><button class="ui-btn" type="button" data-k="day">Thursday 7 January, both free</button><button class="ui-btn" type="button" data-k="row">One after the other, from 9:00 am</button></div>'}</div>`);
+  put($('#foot'), pick ? `<div><b>You ${tm(pick[0][1])} to ${tm(pick[0][2])}, with ${pick[0][0]}</b><b>${esc(name())} ${tm(pick[1][1])} to ${tm(pick[1][2])}, with ${pick[1][0]}</b></div><button class="ui-btn ui-btn--primary ui-btn--xl" type="button" data-k="go">Book for two, ${ui.money(sum())}</button>` : s.length ? `<p class="ui-muted">Choose a time. Together ${ui.money(sum())}, to pay at the salon.</p>` : '');
+}
+$('#two').onchange = (e) => { const { p, f } = e.target.dataset; if (!f) return; P[p][f] = f === 't' ? +e.target.value : e.target.value; draw(); }; $('#nm').oninput = () => { if (pick) draw(); }; $('#room').onchange = draw; $('#tog').addEventListener('ui:change', (e) => { tog = e.detail.value; draw(); });
+$('#book').addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (!b) return; const k = b.dataset.k; if (b.dataset.t) { at = +b.dataset.t; draw(); } if (k === 'any') { P[1].w = ''; $('#w1').value = ''; draw(); $('.times button').focus(); } if (k === 'day') { BUSY['Sofia Lindqvist'] = [[540, 660]]; $('.top p').textContent = 'Thursday 7 January. Each of you chooses; we find times when both are free.'; date = 'Thursday 7 January'; draw(); $('.times button').focus(); } if (k === 'row') { const m = TR[P[0].t][1]; pick = [['Leila Haddad', 540, 540 + m], ['Leila Haddad', 540 + m, 540 + m + TR[P[1].t][1]]]; book(); } if (k === 'go') book(); });
+let date = 'Tuesday 5 January'; function book() { finish('#book', `Booked for two on ${date}`, `${esc(name())} gets a message when you add a phone number. Either of you can change your own part.`, [[`You: ${TR[P[0].t][0]} with ${pick[0][0]}`, tm(pick[0][1])], [`${esc(name())}: ${TR[P[1].t][0]} with ${pick[1][0]}`, tm(pick[1][1])], ['To pay at the salon, together or apart', ui.money(sum())]], 'Change the booking'); }
+draw(); if (state === 'booked') { at = 630; draw(); book(); }
+</script>
+</body>
+</html>

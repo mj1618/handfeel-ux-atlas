@@ -72,6 +72,7 @@ Name of the story on top, the buttons below it. The player stays at the top whil
 - car: Next story on the wheel. No text on the screen while driving.
 - voice: "What is new today?" starts it, "next" skips.
 - watch: Play and next, sound in the earphones.
+- Equivalent to [Written report with live figures](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-stories/report-with-live-figures.md) in Data stories and written reports: Plain sentences with figures inside that follow the month you choose.
 
 ## Also consider
 

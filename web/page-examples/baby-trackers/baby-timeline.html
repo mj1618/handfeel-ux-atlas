@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baby timeline of the day and the week</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* the same in every option */
+.bb { --feed: var(--c2); --sleep: var(--c3); --nappy: var(--c6); width: min(var(--w, 1040px), calc(100% - 64px)); margin: 0 auto; padding: 32px 0 48px; display: grid; gap: 24px; align-content: start; }
+.bb h1, .bb h2, .bb p { margin: 0; } .bb h1 { font-size: 28px; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; }
+.bb .top { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; } .bb .top > div { flex: 1; min-width: 0; }
+.kind { display: inline-grid; place-content: center; width: 40px; height: 40px; border-radius: 50%; flex: none; color: var(--k); background: color-mix(in oklab, var(--k) 16%, var(--surface)); } .kind svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.k-feed { --k: var(--feed); } .k-sleep { --k: var(--sleep); } .k-nappy { --k: var(--nappy); }
+.note { font-size: 13px; color: var(--text-muted); }
+@media (max-width: 640px) { .bb { width: calc(100% - 32px); padding: 16px 0 32px; gap: 16px; } .bb h1 { font-size: 24px; } }
+/* this screen */
+.bb { --w: 1120px; --hh: 25px; gap: 16px; }
+.figs { display: flex; gap: 10px; flex-wrap: wrap; } .fig { display: flex; align-items: center; gap: 10px; padding: 8px 16px 8px 8px; min-height: 56px; border: 1px solid var(--line-press); border-radius: 28px; background: var(--surface); color: var(--text); font: 14px/1.25 var(--font-ui); text-align: left; cursor: pointer; } .fig b { display: block; font-size: 17px; font-variant-numeric: tabular-nums; } .fig:hover { background: var(--wash-1); } .fig[aria-pressed="true"] { border-color: var(--k); box-shadow: inset 0 0 0 1px var(--k); background: color-mix(in oklab, var(--k) 10%, var(--surface)); }
+.both { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: 40px; }
+.grid { position: relative; display: grid; grid-template-columns: 44px repeat(var(--n), minmax(0, 1fr)); }
+.hours { position: relative; height: calc(var(--hh) * 24); } .hours span { position: absolute; right: 8px; font-size: 12px; color: var(--text-muted); translate: 0 -50%; white-space: nowrap; }
+.col { position: relative; height: calc(var(--hh) * 24); background: repeating-linear-gradient(to bottom, var(--line) 0 1px, transparent 1px calc(var(--hh) * 3)); border-left: 1px solid var(--line); } .day .col { cursor: copy; border-left: 0; }
+.hd { height: 44px; padding: 0 2px; border: 0; border-radius: 8px; background: none; color: var(--text); font: 13px/1.2 var(--font-ui); cursor: pointer; } .hd b { display: block; font-size: 15px; } .hd:hover { background: var(--wash-1); } .hd[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); }
+.sl { position: absolute; left: 3px; right: 3px; border-radius: 6px; background: color-mix(in oklab, var(--sleep) 72%, var(--surface)); } .fd { position: absolute; left: 3px; right: 45%; height: 5px; margin-top: -2px; border-radius: 3px; background: var(--feed); } .np { position: absolute; right: 12%; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%; background: var(--nappy); box-shadow: 0 0 0 2px var(--surface); }
+.week .off { visibility: hidden; }
+.ev { position: absolute; border: 0; font: 500 14px/1.2 var(--font-ui); cursor: pointer; text-align: left; } .ev::before { content: ""; position: absolute; inset: -1px 0; } .ev:hover { filter: brightness(1.06); }
+.ev.sl { left: 0; right: 60%; padding: 5px 10px; color: var(--on-accent); background: color-mix(in oklab, var(--sleep) 80%, var(--text)); min-height: 24px; overflow: hidden; } .ev.sl::before { content: none; } .ev.sl.is-open { border-radius: 6px 6px 0 0; } [data-theme*="dark"] .ev.sl { color: var(--surface); }
+.ev.pt { left: 42%; right: 0; height: 24px; margin-top: -12px; padding: 0 8px 0 18px; background: none; color: var(--text); white-space: nowrap; overflow: visible; } .ev.pt::after { content: ""; position: absolute; left: 0; top: 9px; width: 12px; height: 6px; border-radius: 3px; background: var(--k); } .ev.pt.k-nappy::after { width: 10px; height: 10px; top: 7px; border-radius: 50%; } .ev.pt i { font-style: normal; color: var(--text-muted); margin-left: 6px; font-variant-numeric: tabular-nums; }
+.now { position: absolute; left: 0; right: 0; height: 2px; background: var(--bad); pointer-events: none; } .now::before { content: ""; position: absolute; left: -4px; top: -4px; width: 10px; height: 10px; border-radius: 50%; background: var(--bad); }
+.grip { position: absolute; left: 0; right: 0; height: 12px; cursor: ns-resize; touch-action: none; } .grip.t { top: 0; } .grip.b { bottom: 0; }
+.day { padding-top: 44px; } .nav { display: flex; gap: 4px; } #sw { display: none; }
+.addm { display: grid; gap: 8px; min-width: 200px; } .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 860px) { .day { padding-top: 0; } .both { grid-template-columns: minmax(0, 1fr); } #sw { display: flex; } #sw > button { flex: 1; height: 40px; } .bb[data-view="day"] .week, .bb[data-view="week"] .day { display: none; } .grid { grid-template-columns: 40px repeat(var(--n), minmax(0, 1fr)); } .bb[data-view="day"] { --hh: 34px; } .figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; } .fig { padding: 6px; gap: 6px; border-radius: 14px; font-size: 13px; } .fig .kind { width: 30px; height: 30px; } .fig .kind svg { width: 18px; height: 18px; } .fig b { font-size: 15px; } .ev.sl { right: 65%; } .ev.pt { left: 37%; padding-right: 0; font-size: 13px; } .ev.pt i { margin-left: 4px; } .np { right: 6%; width: 8px; height: 8px; } }
+</style>
+</head>
+<body>
+<main class="bb" id="bb" data-view="day">
+  <div class="top"><div><h1 id="title" aria-live="polite"></h1></div><div class="nav" style="flex:none"><button class="ui-btn ui-btn--icon ui-btn--lg" id="prev" aria-label="Day before"><i data-ui-icon="chevron-left"></i></button><button class="ui-btn ui-btn--icon ui-btn--lg" id="next" aria-label="Day after"><i data-ui-icon="chevron-right"></i></button></div></div>
+  <div class="ui-segment" id="sw" role="group" aria-label="Show"><button data-value="day" aria-pressed="true">Day</button><button data-value="week" aria-pressed="false">Week</button></div>
+  <div class="figs" id="figs" role="group" aria-label="Show only one kind"></div>
+  <div class="both"><section class="day" aria-label="The day"><div class="grid" style="--n:1"><div class="hours"></div><div class="col" id="day"></div></div></section>
+    <section class="week" aria-label="Seven days"><div class="grid" style="--n:7" id="week"></div></section></div>
+</main>
+<div class="ui-popover ui-popover--sheet" id="pop" popover></div>
+<script>
+/* ---- Theo, born 20 July 2026. Times are minutes from midnight today; yesterday is negative ---- */
+const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
+const T0 = Date.now(), now = () => 14 * 60 + 40 + Math.floor((Date.now() - T0) / 60000), DAY = 1440;
+const ICONS = { feed: '<path d="M9 2.500h6M10 2.500v3M14 2.500v3M8 9c0-2 1-3.500 2-3.500h4c1 0 2 1.500 2 3.500v10a2.500 2.500 0 0 1-2.500 2.500h-3A2.500 2.500 0 0 1 8 19zM8 13h3M8 17h3"/>', sleep: '<path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500zM15 4h4l-4 5h4"/>', nappy: '<path d="M3 6h18v3c0 6-4 10-9 10S3 15 3 9zM3 9.500c4 0 6 3.500 6 9M21 9.500c-4 0-6 3.500-6 9"/>' };
+const mark = (k) => `<span class="kind k-${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]}</svg></span>`;
+const clock = (m) => { const t = ((m % DAY) + DAY) % DAY, h = Math.floor(t / 60); return `${h % 12 || 12}:${String(t % 60).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+const span = (m) => { m = Math.max(0, Math.round(m)); return m < 60 ? `${m} min` : m % 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m / 60} h`; };
+const ago = (m) => m < 1 ? 'Just now' : `${span(m)} ago`;
+/* seven days, made the same way every time; the last one is today and ends now */
+const EMPTY = ui.state === 'first-day';
+const NAPS = [[[0, 385], [530, 585], [735, 835], [1015, 1050], [1165, 1440]], [[0, 170], [200, 400], [545, 600], [720, 825], [1010, 1055], [1180, 1440]], [[0, 375], [520, 570], [740, 830], [1020, 1050], [1160, 1440]], [[0, 95], [130, 390], [540, 580], [730, 800], [975, 1035], [1175, 1440]], [[0, 395], [535, 590], [725, 830], [1025, 1060], [1170, 1440]], [[0, 230], [255, 405], [550, 600], [735, 840], [1030, 1060], [1180, 1440]], [[0, 390], [535, 580], [710, 800]]];
+const FEEDS = [[400, 610, 850, 1070, 1140], [185, 415, 625, 845, 1075, 1150], [390, 600, 850, 1070, 1135], [110, 405, 620, 820, 1050, 1150], [410, 615, 850, 1080, 1145], [240, 420, 625, 860, 1080, 1155], [430, 630, 810]];
+const days = NAPS.map((n, d) => ({ sleep: n.map(([s, e]) => ({ k: 'sleep', s, e })), feed: FEEDS[d].map((t, i) => ({ k: 'feed', t, w: (d === 6 ? i === 2 : i % 2) ? 'Bottle, 150 ml' : 'Breast' })), nappy: FEEDS[d].map((t, i) => ({ k: 'nappy', t: t + (d === 6 ? [-5, 25, 30][i] : i % 2 ? 25 : -10), w: i % 3 === 1 ? 'Wet and dirty' : 'Wet' })) }));
+if (EMPTY) days.forEach((x, i) => { if (i < 6) x.none = true; Object.assign(x, { sleep: [], feed: [], nappy: [] }); });
+let sel = 6, only = null, pops = 0;
+const TODAY = ui.date.today(), dateOf = (i) => ui.date.addDays(TODAY, i - 6), max = (i) => i === 6 ? now() : DAY;
+const y = (m) => `calc(var(--hh) * ${(m / 60).toFixed(3)})`, HOURS = [0, 3, 6, 9, 12, 15, 18, 21, 24].map((h) => `<span style="top:${y(h * 60)}">${h % 24 ? `${h % 12 || 12} ${h < 12 ? 'am' : 'pm'}` : '12 am'}</span>`).join('');
+$('.day .hours').innerHTML = HOURS;
+function draw(focus) {
+  const d = days[sel], dt = dateOf(sel);
+  $('#title').textContent = sel === 6 ? 'Today' : `${ui.date.DAYS[dt.getDay()]} ${dt.getDate()} ${ui.date.MONTHS[dt.getMonth()]}`; $('#prev').disabled = !sel; $('#next').disabled = sel === 6;
+  const sum = d.sleep.reduce((a, s) => a + s.e - s.s, 0);
+  $('#figs').innerHTML = [['sleep', span(sum), 'Sleep'], ['feed', d.feed.length, 'Feeds'], ['nappy', d.nappy.length, 'Nappies']].map(([k, v, w]) => `<button class="fig k-${k}" data-k="${k}" aria-pressed="${only === k}">${mark(k)}<span><b>${v}</b>${w}</span></button>`).join('');
+  $('#day').innerHTML = d.sleep.map((s, i) => `<button class="ev sl" data-k="sleep" data-i="${i}" style="top:${y(s.s)};height:${y(s.e - s.s)}" aria-label="Slept ${clock(s.s)} to ${clock(s.e)}, ${span(s.e - s.s)}">${s.e - s.s >= 40 ? span(s.e - s.s) : ''}<span class="grip t"></span><span class="grip b"></span></button>`).join('')
+    + ['feed', 'nappy'].flatMap((k) => d[k].map((f, i) => ({ f, i, k }))).sort((a, b) => a.f.t - b.f.t).map(({ f, i, k }) => `<button class="ev pt k-${k}" data-k="${k}" data-i="${i}" style="top:${y(f.t)}">${f.w}${k === 'nappy' && f.w.length < 6 ? ' nappy' : ''}<i>${clock(f.t)}</i></button>`).join('')
+    + (sel === 6 ? `<div class="now" style="top:${y(now())}"></div>` : '') + (d.sleep.length + d.feed.length ? '' : `<p class="ui-muted" style="position:absolute;top:${y(300)};left:16px;right:16px;pointer-events:none">Nothing here yet. Press the hour when something happened.</p>`);
+  $('#week').innerHTML = `<span></span>${days.map((_, i) => { const t = dateOf(i); return `<button class="hd" data-d="${i}" aria-pressed="${i === sel}" aria-label="${ui.date.DAYS[t.getDay()]} ${t.getDate()} ${ui.date.MONTHS[t.getMonth()]}">${ui.date.DAYS[t.getDay()].slice(0, 3)}<b>${t.getDate()}</b></button>`; }).join('')}<div class="hours">${HOURS}</div>${days.map((x, i) => `<div class="col" data-d="${i}">${x.sleep.map((s) => `<span class="sl ${only && only !== 'sleep' ? 'off' : ''}" style="top:${y(s.s)};height:${y(s.e - s.s)}"></span>`).join('')}${x.feed.map((f) => `<span class="fd ${only && only !== 'feed' ? 'off' : ''}" style="top:${y(f.t)}"></span>`).join('')}${x.nappy.map((f) => `<span class="np ${only && only !== 'nappy' ? 'off' : ''}" style="top:${y(f.t)}"></span>`).join('')}</div>`).join('')}`;
+  apart(); if (focus) $(focus)?.focus();
+}
+/* labels that would lie on each other move down a little */
+function apart() { let low = -99; $$('.ev.pt').forEach((e) => { e.style.translate = ''; const t = e.offsetTop; const d = Math.max(0, low + 21 - t); if (d) e.style.translate = `0 ${d}px`; low = t + d; }); }
+const go = (i) => { sel = Math.min(6, Math.max(0, i)); draw(); };
+$('#prev').onclick = () => go(sel - 1); $('#next').onclick = () => go(sel + 1);
+$('#week').onclick = (e) => { const c = e.target.closest('[data-d]'); if (!c) return; const head = c.matches('.hd'); go(+c.dataset.d); if (head) $(`.hd[data-d="${sel}"]`).focus(); if ($('#sw').offsetParent) view('day'); };
+function view(v) { $('#bb').dataset.view = v; $$('#sw button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v)); apart(); }
+$('#sw').addEventListener('ui:change', (e) => view(e.detail.value));
+$('#figs').onclick = (e) => { const b = e.target.closest('.fig'); if (!b) return; only = only === b.dataset.k ? null : b.dataset.k; draw(`.fig[data-k="${b.dataset.k}"]`); };
+function keep(was, text) { ui.toast(text, { action: 'Undo', ms: 10000, onAction() { Object.assign(days[was.i], was.d); draw(); } }); }
+const copy = () => ({ i: sel, d: structuredClone({ sleep: days[sel].sleep, feed: days[sel].feed, nappy: days[sel].nappy }) });
+/* press an empty spot: add there. Press an entry: change it */
+let moved = false;
+$('#day').onclick = (e) => {
+  if (moved) { moved = false; return; }
+  const ev = e.target.closest('.ev'), r = $('#day').getBoundingClientRect();
+  if (ev) return change(ev.dataset.k, +ev.dataset.i, ev);
+  addAt(Math.min(max(sel) - 5, Math.max(0, Math.round((e.clientY - r.y) / r.height * DAY / 5) * 5)), { x: e.clientX, y: e.clientY });
+};
+function addAt(t, at) {
+  const free = !days[sel].sleep.some((s) => t >= s.s && t < s.e);
+  $('#pop').innerHTML = `<div class="addm"><b>Add at ${clock(t)}</b>${free ? '<button class="ui-btn ui-btn--lg" data-a="sleep">Sleep</button>' : ''}<button class="ui-btn ui-btn--lg" data-a="feed">Feed</button><button class="ui-btn ui-btn--lg" data-a="nappy">Nappy</button></div>`;
+  ui.show($('#pop'), $('#day'), { at }); $('#pop [data-a]').focus();
+  $('#pop').onclick = (e) => { const k = e.target.closest('[data-a]')?.dataset.a; if (!k) return; const was = copy(), next = Math.min(max(sel), ...days[sel].sleep.filter((s) => s.s > t).map((s) => s.s)); const x = k === 'sleep' ? { k, s: t, e: Math.min(t + 45, next) } : { k, t, w: k === 'feed' ? 'Bottle, 150 ml' : 'Wet' }; days[sel][k].push(x); days[sel][k].sort((a, b) => (a.s ?? a.t) - (b.s ?? b.t)); ui.hide($('#pop')); draw(`.ev[data-k="${k}"][data-i="${days[sel][k].indexOf(x)}"]`); keep(was, `${{ sleep: 'Sleep', feed: 'Feed', nappy: 'Nappy' }[k]} added at ${clock(t)}. Press it to change it.`); };
+}
+const hm = (m) => `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`, mm = (v) => { const [h, m] = v.split(':'); return h * 60 + +m; };
+function change(k, i, by) {
+  const x = days[sel][k][i], what = { feed: ['Bottle, 120 ml', 'Bottle, 150 ml', 'Bottle, 180 ml', 'Breast', 'Food'], nappy: ['Wet', 'Dirty', 'Wet and dirty'] }[k];
+  $('#pop').innerHTML = `<form class="addm"><b>${{ sleep: 'Sleep', feed: 'Feed', nappy: 'Nappy' }[k]}</b>${k === 'sleep' ? `<div class="two"><div class="ui-field"><label class="ui-label" for="a">Fell asleep</label><input class="ui-input" type="time" id="a" value="${hm(x.s)}"></div><div class="ui-field"><label class="ui-label" for="b">Woke up</label><input class="ui-input" type="time" id="b" value="${hm(x.e)}"></div></div>` : `<div class="ui-field"><label class="ui-label" for="w">What</label><span class="ui-select"><select id="w">${[...new Set([x.w, ...what])].map((w) => `<option>${w}</option>`).join('')}</select></span></div><div class="ui-field"><label class="ui-label" for="a">Time</label><input class="ui-input" type="time" id="a" value="${hm(x.t)}"></div>`}<p class="ui-error" id="err" hidden></p><div class="two"><button class="ui-btn ui-btn--danger-quiet" type="button" id="del">Delete</button><button class="ui-btn ui-btn--primary">Save</button></div></form>`;
+  ui.show($('#pop'), by, { side: 'bottom' }); $('#pop').onclick = null; ($('#w') || $('#a')).focus();
+  $('#del').onclick = () => { const was = copy(); days[sel][k].splice(i, 1); ui.hide($('#pop')); draw('#prev:enabled, #next:enabled'); keep(was, 'Deleted'); };
+  $('#pop form').onsubmit = (e) => {
+    e.preventDefault(); const a = mm($('#a').value), b = k === 'sleep' ? mm($('#b').value) || DAY : 0; let err = '';
+    if (Number.isNaN(a) || Number.isNaN(b)) err = 'Fill in the time.'; else if (Math.max(a, b === DAY && sel < 6 ? 0 : b) > max(sel)) err = `It is only ${clock(now())} now.`; else if (k === 'sleep' && b <= a) err = 'Waking up comes after falling asleep.'; else if (k === 'sleep' && days[sel].sleep.some((s) => s !== x && a < s.e && b > s.s)) err = 'There is another sleep at that time.';
+    if (err) { $('#err').textContent = err; $('#err').hidden = false; $('#a').focus(); return; }
+    const was = copy(); if (k === 'sleep') { x.s = a; x.e = b; } else { x.t = a; x.w = $('#w').value; } days[sel][k].sort((p, q) => (p.s ?? p.t) - (q.s ?? q.t)); ui.hide($('#pop')); draw(`.ev[data-k="${k}"][data-i="${days[sel][k].indexOf(x)}"]`); keep(was, 'Changed');
+  };
+}
+/* drag the top or the bottom of a sleep; arrow keys move its end, with Shift its start */
+const edge = (x, end, m) => { const o = days[sel].sleep.filter((s) => s !== x); if (end) x.e = Math.min(max(sel), Math.max(x.s + 5, m), ...o.filter((s) => s.s >= x.e).map((s) => s.s)); else x.s = Math.max(0, Math.min(x.e - 5, m), ...o.filter((s) => s.e <= x.s).map((s) => s.e)); };
+$('#day').addEventListener('pointerdown', (e) => {
+  const g = e.target.closest('.grip'); if (!g) return; const ev = g.closest('.ev'), x = days[sel].sleep[+ev.dataset.i], end = g.matches('.b'), was = copy(), y0 = e.clientY, m0 = end ? x.e : x.s, h = $('#day').clientHeight; let on = false; g.setPointerCapture(e.pointerId);
+  g.onpointermove = (p) => { if (!on && Math.abs(p.clientY - y0) < 4) return; on = true; edge(x, end, Math.round((m0 + (p.clientY - y0) / h * DAY) / 5) * 5); ev.style.top = y(x.s); ev.style.height = y(x.e - x.s); ev.firstChild.nodeType === 3 && (ev.firstChild.data = `${clock(x.s)} to ${clock(x.e)}`); };
+  g.onpointerup = g.onpointercancel = () => { g.onpointermove = g.onpointerup = null; if (!on) return; moved = true; setTimeout(() => { moved = false; }, 60); draw(`.ev[data-k="sleep"][data-i="${ev.dataset.i}"]`); keep(was, `Slept ${clock(x.s)} to ${clock(x.e)}`); };
+});
+$('#day').addEventListener('keydown', (e) => { const ev = e.target.closest('.ev.sl'), d = { ArrowDown: 5, ArrowUp: -5 }[e.key]; if (!ev || !d) return; e.preventDefault(); const x = days[sel].sleep[+ev.dataset.i], was = copy(); edge(x, !e.shiftKey, (e.shiftKey ? x.s : x.e) + d); draw(`.ev[data-k="sleep"][data-i="${ev.dataset.i}"]`); keep(was, `Slept ${clock(x.s)} to ${clock(x.e)}`); });
+if (ui.state === 'week') { view('week'); only = 'sleep'; }
+draw(); addEventListener('resize', apart);
+</script>
+</body>
+</html>

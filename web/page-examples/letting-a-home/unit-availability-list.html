@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit availability list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-16); display: grid; gap: var(--sp-6); } h1 { font-size: 26px; font-weight: 600; letter-spacing: -.015em; line-height: 1.2; }
+.grp h2 { font-size: var(--fs-16); font-weight: 600; padding-bottom: 8px; border-bottom: 1px solid var(--line-press); } .grp h2 span { font-weight: 400; color: var(--text-muted); margin-left: 8px; font-size: var(--fs-14); }
+.h { border-bottom: 1px solid var(--line); } .h .row { display: grid; grid-template-columns: minmax(0, 1.4fr) 110px minmax(0, 1.2fr) minmax(0, 1.4fr) 132px; gap: 20px; align-items: center; min-height: 68px; } .h .row > :last-child { justify-self: end; }
+.h .nm { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 8px; align-items: center; min-height: 56px; border: 0; background: none; color: inherit; font: inherit; text-align: left; padding: 0; cursor: pointer; border-radius: var(--r-sm); } .h .nm .ui-icon { color: var(--text-muted); transition: transform var(--dur-1); } .h .nm[aria-expanded=true] .ui-icon { transform: rotate(90deg); } .h b { font-weight: 600; font-size: var(--fs-16); display: block; } .h small { font-size: var(--fs-13); color: var(--text-muted); display: block; } .nm:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.long { color: var(--bad); font-weight: 600; } .stop { color: var(--bad); } .rent { text-align: right; }
+.in { padding: 4px 0 20px 28px; display: grid; gap: var(--sp-4); max-width: 640px; } .in .ui-choice { min-height: 44px; }
+@media (max-width: 860px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-12); } .h .row { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 10px 0; } .h .nm { grid-row: 1; } .rent { grid-row: 1; grid-column: 2; } .h .when { grid-column: 1; padding-left: 28px; } .h .nx { grid-column: 1; padding-left: 28px; } .h .row > :last-child { grid-column: 2; grid-row: 2 / span 2; } .in { padding-left: 28px; } }
+</style>
+</head>
+<body>
+<main class="wrap"><h1>Homes to let</h1>
+  <div class="ui-figs" role="tablist" aria-label="Homes by state" id="figs"></div><div id="list" class="ui-stack ui-stack--lg"></div></main>
+<script>
+const $ = id => document.getElementById(id), D = ui.date, today = D.today(), day = s => D.fromIso(s), days = (a, b) => Math.round((b - a) / 864e5), short = d => `${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`;
+const KC = 'Kestrel Court', OR = 'Orchard Row';
+// kind: ready, turn (being made ready), notice (somebody still lives there), let
+const HOMES = () => [
+  { id: 'k203', no: '203', at: KC, beds: 2, m2: 72, rent: 620, kind: 'ready', since: '2026-12-04', free: '2026-12-28', note: '3 viewings on Wednesday' },
+  { id: 'k401', no: '401', at: KC, beds: 1, m2: 52, rent: 540, kind: 'ready', since: '2026-12-19', free: '2026-12-28', note: '1 application to read' },
+  { id: 'o7', no: '7', at: OR, beds: 3, m2: 118, rent: 820, kind: 'ready', since: '2026-12-26', free: '2026-12-28', note: 'Advertised, nobody has asked yet' },
+  { id: 'k104', no: '104', at: KC, beds: 1, m2: 50, rent: 510, kind: 'turn', since: '2026-12-18', free: '2027-01-05', jobs: [['Paint the living room', 'Tran Painting, until 30 Dec', 0], ['Clean', 'Brightside, 4 Jan', 0], ['Change the lock', 'Done on 21 Dec', 1]] },
+  { id: 'k302', no: '302', at: KC, beds: 2, m2: 74, rent: 635, kind: 'turn', since: '2026-12-21', free: '2027-01-08', jobs: [['Repair the bathroom fan', 'Done on 23 Dec', 1], ['Clean', '', 0], ['Change the lock', 'You, 7 Jan', 0]] },
+  { id: 'o3', no: '3', at: OR, beds: 4, m2: 136, rent: 880, kind: 'turn', since: '2026-12-23', free: '2027-01-11', jobs: [['New carpet upstairs', 'Loomis Floors, 6 Jan', 0], ['Clean', 'Brightside, 8 Jan', 0]] },
+  { id: 'k502', no: '502', at: KC, beds: 3, m2: 98, rent: 790, kind: 'notice', leaves: '2027-01-15', free: '2027-01-22', ad: 1 },
+  { id: 'o11', no: '11', at: OR, beds: 3, m2: 118, rent: 820, kind: 'notice', leaves: '2027-01-29', free: '2027-02-03' },
+  { id: 'k303', no: '303', at: KC, beds: 2, m2: 72, rent: 640, kind: 'notice', leaves: '2027-01-31', free: '2027-02-05' }];
+const beds = n => `${n} bedroom${n > 1 ? 's' : ''}`, name = h => `${h.no} ${h.at}`;
+const KIND = { ready: ['Ready to let', 'Longest empty first'], turn: ['Being made ready', 'Next free first'], notice: ['Tenant is leaving', 'Next free first'], let: ['Let', 'Lease ends first'] };
+const LET = [['201', KC, 1, 535, '2027-02-28'], ['102', KC, 1, 505, '2027-03-14'], ['5', OR, 3, 810, '2027-03-31'], ['403', KC, 2, 640, '2027-04-30'], ['9', OR, 4, 890, '2027-05-15'], ['301', KC, 1, 530, '2027-06-30']];
+let H, show, open, more;
+const lost = h => Math.round(days(day(h.since), today) * h.rent / 7), left = h => h.jobs.filter(j => !j[2]).length;
+function seed() { const s = ui.state; H = HOMES(); show = 'all'; open = s === 'jobs-open' ? 'k302' : null; more = false; if (s === 'nothing-free') H.forEach(h => { h.kind = 'let'; h.until = '2027-12-31'; }); figs(); draw(); if (open) requestAnimationFrame(() => $(open) && $(open).scrollIntoView({ block: 'center' })); }
+const of = k => H.filter(h => h.kind === k).sort((a, b) => k === 'ready' ? day(a.since) - day(b.since) : day(a.free) - day(b.free)), letN = () => 25 + H.filter(h => h.kind === 'let').length;
+function figs() { const f = $('figs'), n = { all: H.filter(h => h.kind !== 'let').length, ready: of('ready').length, turn: of('turn').length, notice: of('notice').length, let: letN() }; const L = { all: 'To let', ready: 'Ready now', turn: 'Being made ready', notice: 'Leaving', let: 'Let' };
+  if (!f.children.length) f.innerHTML = Object.keys(L).map(k => `<button class="ui-fig" role="tab" data-value="${k}" aria-selected="${k === show}"><b></b><span>${L[k]}</span></button>`).join(''); [...f.children].forEach(b => { b.firstChild.textContent = n[b.dataset.value]; b.setAttribute('aria-selected', b.dataset.value === show); b.tabIndex = b.dataset.value === show ? 0 : -1; }); }
+function row(h) { const k = h.kind, e = k === 'ready' ? days(day(h.since), today) : 0, on = open === h.id;
+  const when = k === 'ready' ? `<span class="${e > 20 ? 'long' : ''}">${e ? `Empty for ${e} days` : 'Ready today'}</span>${e ? `<small>${ui.money(lost(h)).replace('.00', '')} rent missed</small>` : ''}` : k === 'let' ? `<span>Let</span><small>${h.until ? `until ${D.text(day(h.until))}` : 'from today'}</small>` : `<span>Free from ${short(day(h.free))}</span><small>${k === 'turn' ? `Empty since ${short(day(h.since))}` : `Tenant leaves ${short(day(h.leaves))}`}</small>`;
+  const stop = k === 'turn' && h.jobs.find(j => !j[2] && !j[1]), nx = k === 'ready' ? h.note || 'Not advertised yet' : k === 'turn' ? stop ? `<span class="stop">Nobody booked to ${stop[0].toLowerCase()}</span>` : left(h) ? `${left(h)} job${left(h) > 1 ? 's' : ''} left` : 'All jobs done' : k === 'notice' ? h.ad ? 'Advertised' : 'Not advertised yet' : '';
+  const act = k === 'ready' ? ['let', 'Mark as let'] : k === 'turn' ? stop ? ['book', 'Book somebody'] : ['ready', open === h.id ? 'Hide jobs' : 'See jobs'] : k === 'notice' && !h.ad ? ['ad', 'Advertise'] : null;
+  return `<li class="h" id="${h.id}"><div class="row"><button class="nm" type="button" data-open="${h.id}" aria-expanded="${on}">${ui.icon('chevron-right', 'sm')}<span><b>${name(h)}</b><small>${beds(h.beds)}, ${h.m2} m²</small></span></button><span class="rent ui-num">$${h.rent}<small>a week</small></span><div class="when">${when}</div><div class="nx">${nx}</div><span>${act ? `<button class="ui-btn" type="button" data-do="${act[0]}" data-h="${h.id}" aria-label="${act[1]}: ${name(h)}">${act[1]}</button>` : ''}</span></div>${on ? `<div class="in">${inside(h)}</div>` : ''}</li>`; }
+const inside = h => h.kind === 'turn' ? `<div class="ui-choices">${h.jobs.map((j, i) => `<label class="ui-choice"><input class="ui-check" type="checkbox" data-job="${i}" data-h="${h.id}"${j[2] ? ' checked' : ''}><span class="ui-choice__text"><span>${j[0]}</span><span class="ui-small ${j[1] ? 'ui-muted' : 'stop'}">${j[1] || 'Nobody booked'}</span></span></label>`).join('')}</div>` : `<dl class="ui-dl ui-dl--rows"><div><dt>${h.kind === 'notice' ? 'Tenant leaves' : h.kind === 'let' ? 'Let' : 'Empty since'}</dt><dd>${D.text(day(h.leaves || h.since))}</dd></div><div><dt>Rent before</dt><dd>$${h.rent - 20} a week</dd></div><div><dt>Keys</dt><dd>${h.kind === 'notice' ? 'With the tenant' : 'Office, hook 14'}</dd></div></dl>`;
+function draw() { const ks = show === 'all' ? ['ready', 'turn', 'notice'] : [show]; const html = ks.map(k => { const r = of(k); if (k === 'let') { const l = LET.slice(0, more ? 6 : 6); return `<section class="grp"><h2>Let <span>Lease ends first</span></h2><ul>${r.map(row).join('')}${l.map(x => `<li class="h"><div class="row"><span class="nm" style="cursor:default"><i></i><span><b style="text-decoration:none">${x[0]} ${x[1]}</b><small>${beds(x[2])}</small></span></span><span class="rent ui-num">$${x[3]}<small>a week</small></span><div class="when"><span>Until ${D.text(day(x[4]))}</span></div><div class="nx"></div><span></span></div></li>`).join('')}</ul><p class="ui-muted" style="margin-top:12px">${letN() - 6 - r.length} more end after June 2027.</p></section>`; } return r.length ? `<section class="grp"><h2>${KIND[k][0]} <span>${KIND[k][1]}</span></h2><ul>${r.map(row).join('')}</ul></section>` : ''; }).join('');
+  $('list').innerHTML = html || `<div class="ui-empty"><h3>${show === 'all' ? 'Every home is let' : 'No home here right now'}</h3><p>${show === 'all' ? 'The next lease ends on 28 February 2027: 201 Kestrel Court.' : ''}</p></div>`; }
+$('figs').addEventListener('ui:change', e => { show = e.detail.value; open = null; draw(); });
+const redo = (h, was, msg, id) => { figs(); draw(); const n = document.querySelector(`#${h.id} .nm`) || $('figs').querySelector('[aria-selected=true]'); n.focus({ preventScroll: true }); ui.settle($('list')); ui.toast(msg, { action: 'Undo', onAction() { Object.assign(h, was); if (!was.ad) h.ad = was.ad; figs(); draw(); } }); };
+$('list').addEventListener('click', e => { const o = e.target.closest('[data-open]'), b = e.target.closest('[data-do]'); if (o) { open = open === o.dataset.open ? null : o.dataset.open; draw(); document.querySelector(`#${o.dataset.open} .nm`).focus({ preventScroll: true }); return; } if (!b) return;
+  const h = H.find(x => x.id === b.dataset.h), was = { ...h, jobs: h.jobs && h.jobs.map(j => [...j]) }, a = b.dataset.do;
+  if (a === 'let') { h.kind = 'let'; redo(h, was, `${name(h)} is let`); } if (a === 'ad') { h.ad = 1; redo(h, was, `${name(h)} is advertised from ${short(day(h.free))}`); } if (a === 'ready') { open = open === h.id ? null : h.id; draw(); document.querySelector(`#${h.id} [data-do]`).focus({ preventScroll: true }); return; }
+  if (a === 'book') { const j = h.jobs.find(x => !x[2] && !x[1]); j[1] = 'Brightside, 5 Jan'; redo(h, was, `Brightside cleans ${name(h)} on 5 January`); } });
+$('list').addEventListener('change', e => { const c = e.target.closest('[data-job]'); if (!c) return; const h = H.find(x => x.id === c.dataset.h), i = +c.dataset.job, was = { ...h, jobs: h.jobs.map(j => [...j]) }; h.jobs[i][2] = +c.checked; if (c.checked) h.jobs[i][1] = 'Done today'; if (!left(h)) { h.kind = 'ready'; h.note = ''; h.free = D.iso(today); open = null; redo(h, was, `All jobs done. ${name(h)} is ready to let`); } else { draw(); document.querySelector(`#${h.id} [data-job="${i}"]`).focus(); } });
+document.addEventListener('ui:state', seed); seed();
+</script>
+</body>
+</html>

@@ -78,3 +78,4 @@ Each row shows name and meaning. The formula and the owner are in the part that 
 - [Business glossary with owners](https://mj1618.github.io/handfeel-ux-atlas/index/types/glossary-pages/business-glossary.md) in Glossary pages: What your company means by a word, who decides it, and how to ask for a change.
 - [Metric definition page](https://mj1618.github.io/handfeel-ux-atlas/index/types/where-figures-come-from/metric-page.md): One page per figure: its sum, what counts, who decides, and every change of the rule.
 - [Glossary pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/glossary-pages.md): Look up a word and understand it.
+- Alternative to [Browse data by topic](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-catalogues/browse-by-topic.md) in Data catalogues and dataset pages: Choose a topic. It names the one dataset to start with and says what the words mean.

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wall screen view</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+* { min-width: 0; } h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; } [tabindex="-1"]:focus { outline: 0; }
+h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.012em; text-wrap: balance; }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; } .g { display: grid; gap: var(--gap, 12px); align-content: start; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.rows { border-top: 1px solid var(--line); }
+.row { width: 100%; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: start; padding: 10px 8px; min-height: 48px; display: grid; grid-template-columns: 64px minmax(0, 1fr) 90px 100px 110px; gap: 4px 16px; align-items: center; } button.row { cursor: pointer; } button.row:hover { background: var(--wash-1); }
+.row .n, .row .i, .row .d { font-variant-numeric: tabular-nums; } .row .i, .row .n { color: var(--text-muted); } .row .w { overflow-wrap: anywhere; font-weight: var(--fw-medium); }
+@media (max-width: 640px) { h1 { font-size: 22px; line-height: 28px; } .row { grid-template-columns: minmax(0, 1fr) auto; padding: 10px 0; } .row .w { grid-area: 1 / 1; } .row .s { grid-area: 1 / 2; justify-self: end; } .row .n { grid-area: 2 / 1; } .row .i { display: none; } .row .d { grid-area: 2 / 2; justify-self: end; } }
+/* This option */
+body { background: var(--surface); }
+.wall { height: 100vh; height: 100dvh; padding: 3.4vh 3.4vw 2.6vh; display: grid; grid-template-rows: 1fr auto; gap: 2vh; overflow: hidden; } .pane { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); gap: 5vw; min-height: 0; }
+.fig { display: grid; align-content: start; gap: 3.5vh; } .fig b { display: block; font-size: min(17vw, 32vh); line-height: .95; letter-spacing: -.05em; font-weight: 600; font-variant-numeric: tabular-nums; } .fig .t { font-size: max(22px, 2.4vw); line-height: 1.25; } .fig .late { color: var(--bad); font-weight: 600; }
+.list { display: grid; align-content: start; overflow: hidden; } .list > li { display: grid; grid-template-columns: 1fr 1fr 1fr 1.15fr; align-items: center; border-bottom: 1px solid var(--line-press); min-height: 11.6vh; font-size: max(20px, 2.2vw); font-variant-numeric: tabular-nums; transition: background .6s; } .list > li.head { min-height: 0; padding-bottom: 1vh; font-size: max(15px, 1.25vw); color: var(--text-muted); } .list b { font-weight: 600; } .list .late { color: var(--bad); font-weight: 600; } .list > li.just { background: color-mix(in oklab, var(--good) 14%, var(--surface)); }
+.vans > li { grid-template-columns: 1.4fr 1fr 1fr; min-height: 17vh; font-size: max(24px, 3vw); }
+.foot { display: flex; align-items: center; gap: 24px; min-height: 48px; font-size: max(15px, 1.35vw); color: var(--text-muted); } .foot .time { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; } .foot .sp { flex: 1; } .stale { background: var(--bad); color: var(--surface); padding: 6px 14px; border-radius: var(--r-md); font-weight: 600; }
+.dots { display: flex; gap: 8px; } .dots i { width: 28px; height: 5px; border-radius: 9px; background: var(--line-press); } .dots i.is-on { background: var(--text); }
+.ctrl { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--surface-float); border: 1px solid var(--line-press); border-radius: var(--r-lg); box-shadow: var(--shadow); padding: 10px; display: flex; gap: 8px; transition: opacity .2s; } .ctrl.is-away { opacity: 0; pointer-events: none; }
+.wall.is-still { cursor: none; } .norm { max-width: 960px; margin-inline: auto; padding: 32px 24px; display: grid; gap: 20px; }
+.all { grid-column: 1 / -1; align-self: center; text-align: center; font-size: max(34px, 6vw); line-height: 1.15; font-weight: 600; } .all span { display: block; font-size: max(20px, 2.2vw); font-weight: 400; margin-top: 2vh; }
+@media (max-width: 760px) { .wall { height: auto; min-height: 100vh; padding: 20px 16px 100px; } .pane { grid-template-columns: 1fr; gap: 20px; align-content: start; } .fig b { font-size: 120px; } .fig { gap: 10px; } .list > li { min-height: 52px; } .list > li.head { min-height: 0; } .list > li { grid-template-columns: .8fr .5fr 1fr 1fr; font-size: 18px; } .vans > li { min-height: 64px; grid-template-columns: 1.3fr 1fr 1fr; font-size: 20px; } .foot { flex-wrap: wrap; gap: 8px 16px; } .ctrl { left: 12px; right: 12px; transform: none; bottom: 12px; } .ctrl .ui-btn { flex: 1; padding-inline: 6px; } }
+@media (max-width: 760px) { .ctrl.is-away { opacity: 1; pointer-events: auto; } }
+</style>
+</head>
+<body>
+<main class="wall" id="wall" tabindex="-1" aria-label="Orders to pack, wall screen"><div class="pane" id="pane"></div><div class="foot"><span class="time">2:41 pm</span><span id="up"></span><span class="sp"></span><span class="dots" id="dots" aria-hidden="true"><i></i><i></i></span></div></main>
+<div class="ctrl is-away" id="ctrl" role="toolbar" aria-label="Wall screen"><button class="ui-btn" id="pause"></button><button class="ui-btn" id="next"><i data-ui-icon="arrow-right"></i>Next page</button><button class="ui-btn" id="leave"><i data-ui-icon="x"></i>Leave</button></div>
+<main class="norm" id="norm" hidden><div class="ui-spread"><h1 tabindex="-1" id="nh"></h1><button class="ui-btn ui-btn--primary" id="enter"><i data-ui-icon="monitor"></i>Show on a wall screen</button></div><div class="rows" id="nr"></div></main>
+<script>
+const $ = id => document.getElementById(id), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape;
+// The same page in every option of this type: today's orders to pack.
+const O = [[4171, 'Bellbird Primary School', 14, '11:00 am', 'late', 'SwiftPost'], [4174, 'Okafor and Daughters', 2, '11:00 am', 'late', 'SwiftPost'], [4182, 'Margaux Oyelaran', 3, '3:00 pm', 'part', 'SwiftPost'], [4183, 'Harbour Bakery', 6, '3:00 pm', '', 'SwiftPost'], [4185, 'Tomasz Wisniewski', 1, '4:30 pm', '', 'Cityvan'], [4186, 'Northside Physiotherapy and Sports Medicine', 4, '4:30 pm', '', 'Cityvan'], [4188, 'Ailsa McKinnon', 2, '4:30 pm', '', 'Cityvan'], [4190, 'Imogen Kerr', 5, '5:15 pm', '', 'Northline'], [4191, 'Rosa Delgado', 1, '5:15 pm', '', 'Northline'], [4168, 'Pellrowe Studio', 3, '11:00 am', 'done', 'SwiftPost'], [4169, 'Malik Osei', 2, '11:00 am', 'done', 'SwiftPost']].map(([no, who, n, by, st, via]) => ({ no, who, n, by, st, via }));
+const THINGS = ['Stoneware bowl, blue', 'Dinner plate, white', 'Linen napkins, set of 4', 'Serving spoon', 'Water jug, 1.2 litres'];
+const lines = o => { const k = Math.min(o.n, 3 + (o.no % 2)), out = Array.from({ length: k }, (_, i) => ({ what: THINGS[(o.no + i) % 5], n: 1 })); out[0].n += o.n - k; return out; };
+const status = o => o.st === 'done' ? '<span class="ui-status ui-status--done">Packed</span>' : o.st === 'late' ? '<span class="ui-status ui-status--bad">Late</span>' : o.st === 'part' ? '<span class="ui-status ui-status--part">Started</span>' : '<span class="ui-status">To pack</span>';
+const cells = o => `<span class="n">#${o.no}</span><span class="w">${esc(o.who)}</span><span class="i">${o.n} item${o.n > 1 ? 's' : ''}</span><span class="d">${o.by}</span><span class="s">${status(o)}</span>`;
+const open = () => O.filter(o => o.st !== 'done'), late = () => O.filter(o => o.st === 'late'), get = no => O.find(o => o.no === +no);
+const sum = () => `${open().length} to pack${late().length ? `, ${late().length} late` : ''}`;
+const VANS = [['SwiftPost', '3:00 pm'], ['Cityvan', '4:30 pm'], ['Northline', '5:15 pm']];
+let page = 0, still = false, stale = false, away = 0, just = 0, beat = 0;
+const draw = () => { const left = open(); $('dots').hidden = !left.length; $$('i', $('dots')).forEach((d, i) => d.classList.toggle('is-on', i === page));
+  $('up').innerHTML = stale ? '<span class="stale">No connection. These figures are from 1:58 pm</span>' : 'Up to date'; $('pause').innerHTML = `${ui.icon(still ? 'play' : 'pause')}${still ? 'Go on' : 'Pause'}`;
+  // Anybody who walks past can read this: order numbers only, no names and no amounts.
+  $('pane').innerHTML = !left.length ? '<p class="all">Everything is packed<span>Next pick-up tomorrow at 11:00 am</span></p>' : page === 0 ? `<div class="fig"><p class="t"><b>${left.length}</b>orders to pack</p>${late().length ? `<p class="t late">${late().length} late</p>` : ''}<p class="t">Next pick-up 3:00 pm</p></div><ul class="list"><li class="head"><span>Order</span><span>Items</span><span>Pick-up</span><span></span></li>${(just ? [get(just)] : []).concat(left).slice(0, 6).map(o => `<li class="${o.no === just ? 'just' : ''}"><b>${o.no}</b><span>${o.n}</span><span>${o.st === 'late' ? '3:00 pm' : o.by}</span><span class="${o.st === 'late' ? 'late' : ''}">${{ late: 'Late', part: 'Started', done: 'Packed', '': 'To pack' }[o.st]}</span></li>`).join('')}</ul>` : `<div class="fig"><p class="t"><b>3</b>pick-ups left today</p></div><ul class="list vans"><li class="head"><span>Courier</span><span>Comes at</span><span>Still to pack</span></li>${VANS.map(([v, t]) => `<li><b>${v}</b><span>${t}</span><span>${left.filter(o => o.via === v).length}</span></li>`).join('')}</ul>`; };
+const turn = () => { page = 1 - page; draw(); };
+const wake = () => { $('ctrl').classList.remove('is-away'); $('wall').classList.remove('is-still'); clearTimeout(away); away = setTimeout(() => { if ($('ctrl').matches(':focus-within, :hover')) return wake(); $('ctrl').classList.add('is-away'); $('wall').classList.add('is-still'); }, 3000); };
+const mode = on => { $('wall').hidden = $('ctrl').hidden = !on; $('norm').hidden = on; $('wall').style.display = $('ctrl').style.display = on ? '' : 'none'; if (!on) { $('nh').textContent = sum(); $('nr').innerHTML = O.map(o => `<div class="row">${cells(o)}</div>`).join(''); } };
+const leave = () => { mode(false); if (document.fullscreenElement) document.exitFullscreen(); $('enter').focus(); };
+['pointermove', 'pointerdown', 'keydown'].forEach(t => document.addEventListener(t, e => { if ($('wall').hidden) return; wake(); if (e.key === 'Escape') leave(); if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') turn(); if (e.key === ' ' && !e.target.closest?.('button')) { e.preventDefault(); $('pause').click(); } }));
+$('pause').onclick = () => { still = !still; draw(); }; $('next').onclick = turn; $('leave').onclick = leave;
+$('enter').onclick = () => { mode(true); draw(); $('wall').focus(); wake(); document.documentElement.requestFullscreen?.().catch(() => {}); };
+// A beat each second. Pages turn every 15 seconds; in this demo an order is packed every 9.
+setInterval(() => { if (still || stale || window.hf?.paused || $('wall').hidden) return; beat++; if (beat % 9 === 0 && open().length > 3) { const o = open().find(o => o.st === 'part') ?? open()[0]; o.st = 'done'; just = o.no; draw(); } else if (just && beat % 9 === 3) { just = 0; draw(); } if (beat % 15 === 0) turn(); }, 1000);
+const START = O.map(o => o.st);
+document.addEventListener('ui:state', () => { const s = ui.state; O.forEach((o, i) => { o.st = s === 'all-packed' ? 'done' : START[i]; }); page = s === 'second-page' ? 1 : 0; just = beat = 0; stale = s === 'no-connection'; still = s === 'controls'; mode(s !== 'normal-view'); draw(); if (s === 'controls') { $('ctrl').classList.remove('is-away'); } });
+</script>
+</body>
+</html>

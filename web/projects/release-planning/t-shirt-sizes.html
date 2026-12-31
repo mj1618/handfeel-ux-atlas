@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T-shirt sizing</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, h4, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; } h1:focus, h2:focus { outline: 0; }
+  .page { width: min(1160px, 100% - 64px); margin-inline: auto; padding-block: 32px 56px; }
+  .top { margin-bottom: 24px; } .top h1 { font: var(--fw-strong) 26px/34px var(--font-display); letter-spacing: -.018em; } .top p { margin-top: 4px; color: var(--text-muted); }
+  .fine { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .is-ghost { position: fixed; inset: 0 auto auto 0; z-index: 20; margin: 0 !important; pointer-events: none; box-shadow: var(--shadow); } .is-from { visibility: hidden; }
+  .only-phone { display: none !important; }
+  @media (max-width: 800px) { .page { width: calc(100% - 32px); padding-block: 20px 40px; } .top { margin-bottom: 16px; } .top h1 { font-size: 22px; line-height: 30px; } .only-phone { display: revert !important; } .not-phone { display: none !important; } }
+  .page { max-width: 1080px; } .ask { margin-bottom: 20px; text-align: center; } .ask p { color: var(--text-muted); } .now { display: inline-block; margin-top: 6px; padding: 14px 28px; border: 2px solid var(--text); border-radius: var(--r-lg); background: var(--surface); font: var(--fw-strong) 24px/32px var(--font-display); cursor: grab; user-select: none; } .now.is-ghost { font-size: 18px; width: auto !important; }
+  .cols { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; } .col { display: flex; flex-direction: column; gap: 8px; min-width: 0; min-height: 280px; padding: 8px; border-radius: var(--r-lg); background: var(--surface-2); } .col.is-over { outline: 2px dashed var(--accent); }
+  .put { display: block; width: 100%; padding: 12px 8px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; cursor: pointer; } .put:hover:not(:disabled) { border-color: var(--primary); background: var(--primary); color: var(--on-primary); } .put:hover:not(:disabled) small { color: inherit; } .put:disabled { border-color: transparent; background: none; cursor: default; color: var(--text); } .put b { display: block; font: var(--fw-strong) 32px/36px var(--font-display); } .put small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .card { padding: 9px 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; line-height: 20px; text-align: left; cursor: grab; user-select: none; overflow-wrap: anywhere; } .big { padding: 0 4px; font-size: var(--fs-13); line-height: 18px; color: var(--warn); }
+  .sum { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; margin-top: 20px; } .sum b { font-size: var(--fs-16); }
+  @media (max-width: 800px) { .cols { grid-template-columns: minmax(0, 1fr); gap: 8px; } .col { min-height: 0; } .put { display: grid; grid-template-columns: 56px 1fr; align-items: center; text-align: left; padding: 8px 14px; min-height: 52px; } .put b { font-size: 24px; grid-row: 1 / 3; } .ask { position: sticky; top: 0; z-index: 3; margin: 0 -16px 12px; padding: 10px 16px; background: var(--surface); border-bottom: 1px solid var(--line); } .now { padding: 8px 18px; font-size: 18px; line-height: 26px; } }
+</style>
+</head>
+<body>
+<main class="page"><header class="ask" id="ask"></header><div class="cols" id="cols"></div><p class="sum" id="sum"></p></main>
+<div class="ui-menu ui-menu--sheet" id="mv" popover></div>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], D = ui.date, state = ui.state, esc = ui.escape;
+const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`;
+const put = (el, html) => { const k = el.contains(document.activeElement) && document.activeElement.dataset.k; el.innerHTML = html; if (k) $(`[data-k="${CSS.escape(k)}"]`, el)?.focus({ preventScroll: true }); };
+function dragger(sel, zoneSel, drop) { let d, late = 0; const stop = () => { d?.ghost?.remove(); d?.card.classList.remove('is-from'); $$('.is-over').forEach((n) => n.classList.remove('is-over')); d = null; };
+  addEventListener('pointerdown', (e) => { const card = e.target.closest(sel); if (card && !e.button && e.pointerType !== 'touch') d = { card, x: e.clientX, y: e.clientY }; });
+  addEventListener('pointermove', (e) => { if (!d) return; if (!d.ghost) { if (Math.hypot(e.clientX - d.x, e.clientY - d.y) < 6) return; const r = d.card.getBoundingClientRect(); d.dx = d.x - r.left; d.dy = d.y - r.top; d.ghost = d.card.cloneNode(true); d.ghost.classList.add('is-ghost'); d.ghost.style.width = r.width + 'px'; document.body.append(d.ghost); d.card.classList.add('is-from'); }
+    d.ghost.style.transform = `translate(${e.clientX - d.dx}px, ${e.clientY - d.dy}px)`; const zone = document.elementFromPoint(e.clientX, e.clientY)?.closest(zoneSel); $$('.is-over').forEach((n) => n !== zone && n.classList.remove('is-over')); zone?.classList.add('is-over'); d.zone = zone;
+    d.before = zone && $$(sel, zone).find((n) => { const r = n.getBoundingClientRect(); return n !== d.card && e.clientY < r.top + r.height / 2; }); });
+  addEventListener('pointerup', () => { if (d?.ghost) { late = Date.now(); const { card, zone, before } = d; stop(); if (zone) drop(card.dataset.id, zone, before?.dataset.id); } else d = null; });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && d?.ghost) { late = Date.now(); stop(); } }); addEventListener('click', (e) => { if (Date.now() - late < 60) { e.preventDefault(); e.stopPropagation(); } }, true); }
+const SZ = [['XS', 'about a day', .2, .2, 'New button text'], ['S', '2 or 3 days', .4, .6, 'Size guide'], ['M', 'about a week', .8, 1.4, 'Filter by price'], ['L', '2 or 3 weeks', 2, 3, 'Guest checkout'], ['XL', 'a month or more', 4, 7, 'New warehouse link']];
+const ALL = ['Track a parcel', 'Pay with a saved card', 'Print a return label', 'Gift cards', 'Search by photo', 'Swap for another size', 'Reviews with photos', 'Pick up in a store'];
+let P = ALL.map((t, i) => ({ id: 'c' + i, t, z: state === 'all-sized' ? [2, 2, 1, 3, 4, 2, 1, 3][i] : state === 'nothing-sized' ? null : [2, 2, null, null, null, null, null, null][i] })), cur;
+const next = () => P.find((p) => p.z === null);
+function draw() {
+  const n = next(), left = P.filter((p) => p.z === null).length, got = P.filter((p) => p.z !== null), a = got.reduce((s, p) => s + SZ[p.z][2], 0), b = got.reduce((s, p) => s + SZ[p.z][3], 0);
+  $('#ask').innerHTML = n ? `<p>How big is this one? ${left} left</p><h1 class="now" data-id="${n.id}" id="now" tabindex="-1">${n.t}</h1>` : `<h1 class="ui-title" id="now" tabindex="-1">Every story has a size</h1><p>Drag a card, or press it, to change its size.</p>`;
+  put($('#cols'), SZ.map(([z, time, , , known], i) => `<section class="col" data-z="${i}" aria-label="${z}"><button class="put" type="button" data-put="${i}" data-k="p${i}" ${n ? '' : 'disabled'} data-ui-key="${i + 1}"><b>${z}</b><small>${time}</small><small>like “${known}”</small></button>${P.filter((p) => p.z === i).map((p) => `<button class="card" type="button" data-id="${p.id}" data-k="${p.id}" data-ui-menu="mv" aria-label="${p.t}, ${z}. Change size">${p.t}</button>`).join('')}${i === 4 && P.some((p) => p.z === 4) ? '<p class="big">Too big for one version. Cut it into parts.</p>' : ''}</section>`).join(''));
+  $('#sum').innerHTML = got.length ? `<span><b>${Math.round(a)} to ${Math.round(b)} weeks of work</b> <span class="ui-muted">for ${many(got.length, 'story', 'stories')}, one person</span></span>${n ? '' : '<button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="use">Use these sizes</button>'}` : '';
+}
+function set(id, z) { const p = P.find((x) => x.id === id), was = p.z; if (was === z) return; p.z = z; draw(); ui.say(`${p.t}: ${z === null ? 'no size' : SZ[z][0]}. ${next() ? 'Next: ' + next().t : 'All done'}`); if (!next()) $('#now').focus({ preventScroll: true }); ui.toast(z === null ? `“${p.t}” has no size again` : `“${p.t}” is ${SZ[z][0]}`, { action: 'Undo', onAction() { p.z = was; draw(); } }); }
+$('#cols').addEventListener('click', (e) => { const b = e.target.closest('[data-put]'); if (b && next()) set(next().id, +b.dataset.put); });
+document.addEventListener('click', (e) => { const c = e.target.closest('button.card'); if (!c) return; cur = c.dataset.id; $('#mv').innerHTML = SZ.map(([z, t], i) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${P.find((p) => p.id === cur).z === i}" data-to="${i}">${ui.icon('check')}<span>${z}</span><span class="ui-menu__end">${t}</span></button>`).join('') + `<div class="ui-menu__sep"></div><button class="ui-menu__item" data-to="none">${ui.icon('undo')}<span>Take the size away</span></button>`; }, true);
+$('#mv').addEventListener('click', (e) => { const b = e.target.closest('[data-to]'); if (b) { ui.hide($('#mv')); set(cur, b.dataset.to === 'none' ? null : +b.dataset.to); } });
+$('#sum').onclick = (e) => { if (e.target.id === 'use') { e.target.outerHTML = `<span class="ui-row">${ui.icon('check-circle')} Saved on all 8 stories</span>`; } };
+dragger('.now, button.card', '.col', (id, zone) => id && set(id, +zone.dataset.z));
+draw();
+</script>
+</body>
+</html>

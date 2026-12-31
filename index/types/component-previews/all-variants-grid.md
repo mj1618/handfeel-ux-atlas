@@ -69,3 +69,4 @@ Each kind becomes a block with its states in rows of three, each with its name b
 
 - [Component playground with controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/component-previews/component-playground.md): Pick a component, change its settings below it, and take the code that follows.
 - [Preview and code tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/component-previews/preview-code-tabs.md): One frame with two tabs: the live component, or its code.
+- Alternative to [Component gallery](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-system-sites/component-gallery.md) in Design system sites: A picture of every component, in groups by what it does. Press one to see when to use it.

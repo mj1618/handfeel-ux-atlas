@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shape suggestions</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 24px; background: var(--bg); }
+  .ed { max-width: 1120px; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: clip; }
+  .ed__top, .ed__foot { display: flex; align-items: center; gap: 8px; padding: 10px 16px; min-width: 0; } .ed__top { border-bottom: 1px solid var(--line); } .ed__foot { border-top: 1px solid var(--line); min-height: 56px; flex-wrap: wrap; column-gap: 16px; }
+  .ed__top h1 { flex: 1; min-width: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); margin: 0; }
+  .ed__foot p { flex: 1 1 240px; margin: 0; min-width: 0; }
+  .stage { position: relative; overflow: hidden; }
+  .art { position: relative; display: block; width: 100%; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; outline-offset: -3px; }
+  .art:focus-visible { outline: 3px solid var(--accent); }
+  .dot { display: inline-block; width: 16px; height: 16px; border-radius: 50%; border: 1px solid var(--line-press); flex: none; }
+  @media (max-width: 859px) { body { padding: 0; background: var(--surface); } .ed { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; } }
+  @media (max-width: 639px) { .ed__foot p { flex-basis: 100%; min-height: 40px; } }
+  .stage { background: var(--surface); }
+  .dotgrid { fill: var(--line-press); } .shape { fill: color-mix(in oklab, var(--accent) 26%, transparent); stroke: var(--primary); stroke-linejoin: round; } .shape.is-off { fill: color-mix(in oklab, var(--text) 9%, transparent); stroke: var(--text-muted); }
+  .solid { fill: color-mix(in oklab, var(--accent) 42%, var(--surface)); stroke: var(--primary); stroke-linejoin: round; } .thin { fill: none; stroke: var(--primary); } .faint { fill: none; stroke: var(--text-muted); } .none { fill: transparent; stroke: none; }
+  .grip { fill: var(--surface); stroke: var(--primary); } .grip.is-on { fill: var(--primary); stroke: var(--surface); } .pen { fill: none; stroke: var(--text); stroke-linecap: round; stroke-linejoin: round; }
+  .tag rect { fill: var(--strong); } .tag text { fill: var(--on-strong); font: var(--fw-medium) 13px var(--font-ui); text-anchor: middle; }
+  @media (max-width: 859px) { .stage { border-bottom: 0; } }
+
+  .art { cursor: crosshair; } .pen--rough { stroke: var(--text-muted); } .pen--clean { stroke: var(--primary); }
+  .sug { position: absolute; display: flex; gap: 2px; padding: 6px; background: var(--surface-float); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow); } .sug button { display: grid; justify-items: center; gap: 4px; width: 84px; padding: 8px 2px; border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: var(--fw-medium) var(--fs-13)/var(--lh-13) var(--font-ui); cursor: pointer; }
+  .sug button:hover, .sug button:focus-visible { background: var(--wash-1); } .sug button:first-child { background: var(--wash-accent); } .sug svg { width: 44px; height: 44px; } .sug path { fill: none; stroke: currentColor; stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; } @media (max-width: 639px) { .sug button { width: 76px; } }
+</style>
+</head>
+<body>
+<main class="ed">
+  <header class="ed__top"><h1>Shape suggestions</h1>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" type="button" data-ui-tip="Undo" data-ui-tip-key="mod+z" data-ui-key="mod+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="undo"></i></button>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="redo" type="button" data-ui-tip="Redo" data-ui-key="mod+shift+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="redo"></i></button>
+    <button class="ui-btn ui-btn--primary" id="tidy" type="button">Tidy all</button>
+  </header>
+  <div class="stage" id="stage"><svg class="art" id="art" tabindex="0" role="application" aria-label="Drawing sheet" aria-describedby="hint keys"></svg><div class="sug" id="sug" role="group" aria-label="Did you mean" hidden></div></div>
+  <footer class="ed__foot" data-ui-foot><p class="ui-small" id="hint"></p><button class="ui-btn ui-btn--ghost" id="clear" type="button">Clear</button></footer>
+  <p class="ui-sr" id="keys">Arrow keys move a cross. Space puts the pen down and lifts it. After a line, 1 to 3 takes a suggestion, Escape keeps the line as drawn.</p>
+</main>
+<script>
+const $ = (s) => document.querySelector(s), tone = (v, a = 1) => `rgb(${v.join(' ')} / ${a})`, n1 = (v) => Math.round(v * 10) / 10, dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), coarse = matchMedia('(pointer: coarse)').matches;
+
+const H = 560, art = $('#art'); let hist = [], ahead = [], view = { k: 1, x: -110, w: 1120 };
+const grid = () => { const k = view.k; return `<defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse" x="10" y="10"><circle class="dotgrid" cx="10" cy="10" r="${.8 / k}"/></pattern></defs><rect x="${view.x}" y="0" width="${view.w}" height="${H}" fill="url(#dots)"/>`; };
+const at = (e) => { const r = art.getBoundingClientRect(); return { x: view.x + (e.clientX - r.left) / view.k, y: (e.clientY - r.top) / view.k }; };
+const reach = (e) => (e?.pointerType === 'touch' ? 22 : 9) / view.k, ring = (x, y, r) => `M${n1(x - r)} ${n1(y)}a${r} ${r} 0 1 1 ${2 * r} 0a${r} ${r} 0 1 1 ${-2 * r} 0z`;
+const keep = () => { hist.push(snap()); ahead = []; }, go = (from, to) => { if (!from.length) return; to.push(snap()); load(from.pop()); draw(); };
+const bars = () => { $('#undo').disabled = !hist.length; $('#redo').disabled = !ahead.length; };
+$('#undo').onclick = () => go(hist, ahead); $('#redo').onclick = () => go(ahead, hist);
+function size() { const w = art.parentNode.clientWidth; if (!w) return; const k = Math.min(1, w / 640); view = { k, x: 450 - w / k / 2, w: w / k }; art.style.height = `${H * k}px`; art.setAttribute('viewBox', `${view.x} 0 ${view.w} ${H}`); draw(); }
+const ARROWS = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }, arrow = (e) => !e.metaKey && !e.ctrlKey && ARROWS[e.key];
+
+const mid = (l) => ({ x: l.reduce((a, p) => a + p.x, 0) / l.length, y: l.reduce((a, p) => a + p.y, 0) / l.length });
+const long = (l) => l.reduce((a, p, i) => i ? a + dist(p, l[i - 1]) : 0, 0);
+const spread = (l, n = 72) => { const T = long(l), o = []; let i = 1, done = 0; for (let j = 0; j < n; j++) { const want = T * j / (n - 1); while (i < l.length - 1 && done + dist(l[i], l[i - 1]) < want) { done += dist(l[i], l[i - 1]); i++; } const d = dist(l[i], l[i - 1]) || 1, t = clamp((want - done) / d, 0, 1); o.push({ x: l[i - 1].x + (l[i].x - l[i - 1].x) * t, y: l[i - 1].y + (l[i].y - l[i - 1].y) * t }); } return o; };
+const boxOf = (l) => { const xs = l.map((p) => p.x), ys = l.map((p) => p.y), x = Math.min(...xs), y = Math.min(...ys); return { x, y, w: Math.max(...xs) - x, h: Math.max(...ys) - y }; };
+const dOf = (l, shut) => 'M' + l.map((p) => `${n1(p.x)} ${n1(p.y)}`).join('L') + (shut ? 'Z' : ''), soft = (l) => l.length < 3 ? dOf(l) : `M${n1(l[0].x)} ${n1(l[0].y)}` + l.slice(1, -1).map((p, i) => { const q = l[i + 2]; return `Q${n1(p.x)} ${n1(p.y)} ${n1((p.x + q.x) / 2)} ${n1((p.y + q.y) / 2)}`; }).join('') + `L${n1(l.at(-1).x)} ${n1(l.at(-1).y)}`;
+const isShut = (l) => dist(l[0], l.at(-1)) < Math.max(26, long(l) * .14);
+const poly = (c) => { const o = []; c.forEach((p, i) => { const q = c[(i + 1) % c.length]; for (let j = 0; j < 24; j++) o.push({ x: p.x + (q.x - p.x) * j / 24, y: p.y + (q.y - p.y) * j / 24 }); }); return o; };
+/* Drawing with keys: a cross, Space puts the pen down and lifts it. */
+let cross = null; const crossArt = () => cross && document.activeElement === art ? `<path class="thin" d="M${cross.x - 12} ${cross.y}h24M${cross.x} ${cross.y - 12}v24" stroke-width="${2 / view.k}"/>` : ''; art.addEventListener('blur', () => { cross = null; draw(); });
+const stay = (p) => ({ x: clamp(p.x, view.x + 4, view.x + view.w - 4), y: clamp(p.y, 4, H - 4) });
+/* A few strokes as a hand draws them. */
+const wobble = (l, m = 1, s = 1) => l.map((p, i) => ({ x: p.x + m * (3.4 * Math.sin(i / l.length * 9 * s + 1) + 1.1 * Math.sin(i / l.length * 21 + s)), y: p.y + m * (3.2 * Math.cos(i / l.length * 8 * s) + 1.1 * Math.sin(i / l.length * 17 + 2 * s)) }));
+const circ = (x, y, r, from = -100, n = 80, over = 352, sq = 1) => Array.from({ length: n }, (_, i) => { const a = (from + over * i / (n - 1)) * Math.PI / 180; return { x: x + r * Math.cos(a), y: y + r * sq * Math.sin(a) }; });
+
+const SW = 5, bez = (d) => { const e = document.createElementNS('http://www.w3.org/2000/svg', 'path'); e.setAttribute('d', d); const n = e.getTotalLength(); return Array.from({ length: 160 }, (_, i) => { const p = e.getPointAtLength(n * i / 160); return { x: p.x, y: p.y }; }); };
+/* The shapes it knows, each in a box of 100. A product adds its own: icons, symbols of a plan, parts of a diagram. */
+const star = Array.from({ length: 10 }, (_, i) => { const a = (-90 + i * 36) * Math.PI / 180, r = i % 2 ? 20 : 50; return `${50 + r * Math.cos(a)} ${50 + r * Math.sin(a)}`; }).join('L');
+const KNOWN = [['Circle', 'M0 50a50 50 0 1 1 100 0a50 50 0 1 1 -100 0z', 1], ['Rectangle', 'M0 0H100V100H0z', 0], ['Triangle', 'M50 0L100 100H0z', 0], ['Triangle', 'M0 0H100L50 100z', 0], ['Diamond', 'M50 0L100 50L50 100L0 50z', 0], ['Map pin', 'M50 100C44 78 0 62 0 34C0 14 20 0 50 0C80 0 100 14 100 34C100 62 56 78 50 100z', .69], ['Heart', 'M50 100C20 74 0 56 0 28C0 8 14 0 26 0C38 0 47 8 50 20C53 8 62 0 74 0C86 0 100 8 100 28C100 56 80 74 50 100z', 1], ['Star', `M${star}z`, 1], ['Speech bubble', 'M12 0H88Q100 0 100 14V60Q100 74 88 74H46L24 100V74H12Q0 74 0 60V14Q0 0 12 0z', 0]].map(([name, d, even]) => { const pts = bez(d), b = boxOf(pts); return { name, d, even, pts: pts.map((p) => ({ x: (p.x - b.x) / b.w, y: (p.y - b.y) / b.h })) }; });
+const far = (a, b) => a.reduce((s, p) => s + Math.min(...b.map((q) => dist(p, q))), 0) / a.length;
+/* How well each known shape fits the line, both stretched to the same box. Best first, three at most. */
+function guess(raw) {
+  const l = spread(raw, 80), b = boxOf(l), shut = isShut(raw), a = l[0], z = l.at(-1);
+  if (!shut) { const m = l[40], ctl = { x: 2 * m.x - (a.x + z.x) / 2, y: 2 * m.y - (a.y + z.y) / 2 }, L = dist(a, z) || 1, g = Math.atan2(z.y - a.y, z.x - a.x), t = clamp(L * .16, 12, 30), tipd = [-1, 1].map((s) => `${n1(z.x - t * Math.cos(g + s * .55))} ${n1(z.y - t * Math.sin(g + s * .55))}`), o = [{ name: 'Line', d: `M${n1(a.x)} ${n1(a.y)}L${n1(z.x)} ${n1(z.y)}` }, { name: 'Arrow', d: `M${n1(a.x)} ${n1(a.y)}L${n1(z.x)} ${n1(z.y)}M${tipd[0]}L${n1(z.x)} ${n1(z.y)}L${tipd[1]}` }, { name: 'Curve', d: `M${n1(a.x)} ${n1(a.y)}Q${n1(ctl.x)} ${n1(ctl.y)} ${n1(z.x)} ${n1(z.y)}` }]; return L / long(l) > .9 ? o : [o[2], o[0], o[1]]; }
+  const u = l.map((p) => ({ x: (p.x - b.x) / (b.w || 1), y: (p.y - b.y) / (b.h || 1) })), seen = new Set();
+  return KNOWN.map((s) => ({ s, f: far(u, s.pts) + far(s.pts, u) })).sort((p, q) => p.f - q.f).filter(({ s }) => !seen.has(s.name) && seen.add(s.name)).slice(0, 3).map(({ s }) => { let { x, y, w, h } = b; const r = w / h; if (s.even && Math.abs(r / s.even - 1) < .22) { const m = Math.sqrt(w * h / s.even), W = m * s.even; x += (w - W) / 2; y += (h - m) / 2; w = W; h = m; } if (!s.even && s.name === 'Rectangle' && Math.abs(r - 1) < .1) { const m = (w + h) / 2; x += (w - m) / 2; y += (h - m) / 2; w = h = m; } return { name: s.name === 'Circle' && Math.abs(r - 1) >= .22 ? 'Ellipse' : s.name === 'Rectangle' && w === h ? 'Square' : s.name, d: place(s.d, x, y, w / 100, h / 100) }; });
+}
+/* Stretch a path of absolute and relative commands into a box. */
+const place = (d, x, y, kx, ky) => d.replace(/([A-Za-z])([^A-Za-z]*)/g, (_, c, n) => { const v = (n.match(/-?[\d.]+/g) || []).map(Number), rel = c === c.toLowerCase(), C = c.toUpperCase(), X = (a) => n1(a * kx + (rel ? 0 : x)), Y = (a) => n1(a * ky + (rel ? 0 : y)); if (C === 'Z') return c; if (C === 'H') return c + v.map(X).join(' '); if (C === 'V') return c + v.map(Y).join(' '); if (C === 'A') { let o = c; for (let i = 0; i < v.length; i += 7) o += [n1(v[i] * kx), n1(v[i + 1] * ky), v[i + 2], v[i + 3], v[i + 4], X(v[i + 5]), Y(v[i + 6])].join(' ') + ' '; return o; } return c + v.map((a, i) => i % 2 ? Y(a) : X(a)).join(' '); });
+let lines = [], ask = -1, peek = null, pen = null, keyPen = false; const snap = () => ({ lines: [...lines], ask }), load = (s) => { ({ lines, ask } = s); peek = null; menu(); };
+const make = (raw) => ({ raw, g: guess(raw) }), pic = (d) => { const e = bez(d), b = boxOf(e), m = Math.max(b.w, b.h, 1); return `<svg viewBox="${n1(b.x + b.w / 2 - m * .58)} ${n1(b.y + b.h / 2 - m * .58)} ${n1(m * 1.16)} ${n1(m * 1.16)}" aria-hidden="true"><path d="${d}" style="stroke-width:${m * .06}"/></svg>`; };
+function menu() {
+  const s = $('#sug'), o = lines[ask]; s.hidden = !o; if (!o) return; s.innerHTML = o.g.map((q, i) => `<button type="button" data-i="${i}" aria-pressed="${o.name === q.name}">${pic(q.d)}<span>${q.name}</span></button>`).join('') + `<button type="button" data-i="-1">${pic(soft(o.raw))}<span>As drawn</span></button>`;
+  const b = boxOf(o.raw), k = view.k, W = s.offsetWidth, Hh = s.offsetHeight, below = (b.y + b.h) * k + 14, x = clamp((b.x + b.w / 2 - view.x) * k - W / 2, 6, view.w * k - W - 6), side = (b.x + b.w - view.x) * k + 20; let y = below; let px = x; if (below + Hh > H * k - 6) { if (side + W < view.w * k - 6) { px = side; y = clamp((b.y + b.h / 2) * k - Hh / 2, 6, H * k - Hh - 6); } else y = H * k - Hh - 6; } s.style.left = `${px}px`; s.style.top = `${y}px`;
+}
+function take(i) { const o = lines[ask]; if (!o) return; const q = o.g[i]; keep(); lines = lines.map((l) => l === o ? { ...o, d: q?.d || null, name: q?.name || null } : l); ask = -1; peek = null; menu(); ui.say(q ? q.name : 'Kept as drawn'); draw(); }
+function draw() {
+  let h = grid(); lines.forEach((o, i) => { const p = i === ask && peek !== null ? o.g[peek] : null; if (p) h += `<path class="pen pen--rough" d="${soft(o.raw)}" stroke-width="1.5"/><path class="pen pen--clean" d="${p.d}" stroke-width="${SW}"/>`; else h += `<path class="pen" d="${o.d || soft(o.raw)}" stroke-width="${SW}"/>`; });
+  if (pen) h += `<path class="pen" d="${soft(pen)}" stroke-width="${SW}"/>`; art.innerHTML = h + crossArt(); bars(); const rough = lines.filter((o) => !o.d).length; $('#tidy').disabled = !rough; $('#clear').disabled = !lines.length;
+  $('#hint').textContent = pen ? 'Lift the pen when it looks about right.' : ask >= 0 ? 'Did you mean one of these? Draw on to keep your line.' : !lines.length ? 'Draw a pin, a star, a box or a line. Suggestions appear when you lift the pen.' : rough ? 'Tap a line to see its suggestions again.' : 'All tidy. Tap a shape to choose another one.';
+}
+const down = (p) => { pen = [p]; $('#sug').hidden = true; draw(); }, move = (p) => { if (!pen) return; if (dist(p, pen.at(-1)) > 1.5) pen.push(p); draw(); };
+function up(off) { const l = pen; pen = null; if (!l) return; if (off) { menu(); return draw(); } if (long(l) < 12) { const p = l[0]; let best = -1, bd = 24 / view.k; lines.forEach((o, i) => { const pts = o.d ? bez(o.d) : o.raw, d = Math.min(...pts.map((q) => dist(p, q))); if (d < bd) { bd = d; best = i; } }); ask = best; } else { keep(); lines = [...lines, make(l)]; ask = lines.length - 1; ui.say(`Did you mean ${lines[ask].g.map((q) => q.name).join(', ')}?`); } peek = null; menu(); draw(); }
+let held = null; art.addEventListener('pointerdown', (e) => { if (e.button || held !== null) return; held = e.pointerId; art.setPointerCapture(held); cross = null; keyPen = false; down(at(e)); }); art.addEventListener('pointermove', (e) => { if (e.pointerId !== held) return; const l = e.getCoalescedEvents?.() || []; (l.length ? l : [e]).forEach((x) => move(at(x))); }); art.addEventListener('pointerup', (e) => { if (e.pointerId === held) { held = null; up(); } }); art.addEventListener('pointercancel', (e) => { if (e.pointerId === held) { held = null; up(true); } });
+$('#sug').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) { take(+b.dataset.i); art.focus({ preventScroll: true }); } });
+const look = (e) => { const b = e.target.closest?.('[data-i]'), i = b ? +b.dataset.i : null; if (i !== peek) { peek = i; draw(); } }; $('#sug').addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse') look(e); }); $('#sug').addEventListener('pointerleave', () => { peek = null; draw(); }); $('#sug').addEventListener('focusin', look); $('#sug').addEventListener('focusout', (e) => { if (!$('#sug').contains(e.relatedTarget)) { peek = null; draw(); } });
+document.addEventListener('keydown', (e) => { if (e.metaKey || e.ctrlKey || e.altKey || ask < 0 || pen) return; if (/^[1-3]$/.test(e.key) && lines[ask].g[e.key - 1]) { e.preventDefault(); take(e.key - 1); } else if (e.key === 'Escape') { e.preventDefault(); ask = -1; peek = null; menu(); draw(); art.focus({ preventScroll: true }); } });
+art.addEventListener('keydown', (e) => { const s = arrow(e); if (s) { e.preventDefault(); const n = e.shiftKey ? 25 : 8; cross = cross ? stay({ x: cross.x + s[0] * n, y: cross.y + s[1] * n }) : { x: 450, y: 280 }; if (keyPen) move(cross); draw(); } else if (e.key === ' ') { e.preventDefault(); cross ||= { x: 450, y: 280 }; if (keyPen) { keyPen = false; up(); } else { keyPen = true; down({ ...cross }); } } });
+$('#tidy').onclick = () => { const n = lines.filter((o) => !o.d).length; if (!n) return; keep(); lines = lines.map((o) => o.d ? o : { ...o, d: o.g[0].d, name: o.g[0].name }); ask = -1; peek = null; menu(); draw(); ui.toast(n === 1 ? 'Line tidied' : `${n} lines tidied`, { action: 'Undo', onAction: () => go(hist, ahead) }); };
+$('#clear').onclick = () => { keep(); lines = []; ask = -1; menu(); draw(); ui.toast('Sheet cleared', { action: 'Undo', onAction: () => go(hist, ahead) }); };
+const pinLine = (x, y, w, h) => wobble(bez(place('M50 100C44 78 0 62 0 34C0 14 20 0 50 0C80 0 100 14 100 34C100 62 56 78 50 100', x, y, w / 100, h / 100)).filter((_, i) => i % 2 === 0), 2, 1.4), side = (l) => wobble(l, 1.6, 1.7);
+if (ui.state === 'whole-sketch') lines = [make(pinLine(380, 60, 140, 190)), make(side(circ(450, 120, 24))), make(side(poly([{ x: 250, y: 300 }, { x: 650, y: 300 }, { x: 650, y: 400 }, { x: 250, y: 400 }]))), make(side(spread([{ x: 290, y: 338 }, { x: 560, y: 340 }], 40))), make(side(spread([{ x: 290, y: 370 }, { x: 480, y: 368 }], 40)))];
+else if (ui.state === 'tidied') { const o = make(pinLine(355, 50, 190, 270)); lines = [{ ...o, d: o.g[0].d, name: o.g[0].name }]; } else if (ui.state !== 'blank') { lines = [make(pinLine(355, 50, 190, 270))]; ask = 0; }
+new ResizeObserver(() => { size(); menu(); }).observe($('#stage'));
+</script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chart story with a Next button</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.morph{display:block;width:100%;height:100%;overflow:visible;font-family:var(--font-ui)}
+.morph text{fill:var(--text);font-size:14px}
+.morph .ax{fill:var(--text-muted);font-size:13px;font-variant-numeric:tabular-nums}
+.morph .g{stroke:var(--line)}
+.morph .line{fill:none;stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round}
+.morph .l{stroke:var(--bad)}.morph .b{stroke:var(--accent)}
+.morph .mark{fill:var(--bad)}.morph .mark.is-quiet{fill:color-mix(in oklab,var(--bad) 45%,var(--surface))}
+.morph .tag{font-weight:600;stroke:none}.morph .tag.l{fill:var(--bad)}.morph .tag.b{fill:var(--accent)}
+.morph .big{font-size:40px;font-weight:700;fill:var(--bad)}
+.morph .val{font-weight:600;font-size:18px;font-variant-numeric:tabular-nums}.morph .state{font-size:15px}
+.morph .flag{stroke:var(--text);stroke-width:1.5;stroke-dasharray:4 4}.morph .note{font-weight:600}
+body{margin:0;background:var(--surface);color:var(--text)}
+main{max-width:1000px;margin:0 auto;padding:40px 32px;box-sizing:border-box;min-height:100vh;display:grid;grid-template-rows:auto 1fr auto;gap:20px}
+.say{min-height:104px}
+.say h1{font-size:32px;line-height:1.2;letter-spacing:-.015em;margin:0 0 8px;font-weight:var(--fw-strong);text-wrap:balance}.say p{font-size:17px;line-height:1.5;margin:0;color:var(--text-muted)}
+#fig{min-height:300px;height:100%;max-height:520px}
+.nav{display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center}
+.pts{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;list-style:none;margin:0;padding:0}
+.pts button{width:100%;border:0;background:none;padding:10px 0 4px;text-align:left;font:var(--fw-medium) var(--fs-13)/1.3 var(--font-ui);color:var(--text-muted);cursor:pointer;border-top:3px solid var(--line-field);min-height:44px}
+.pts .is-read button{border-color:color-mix(in oklab,var(--accent) 45%,var(--surface))}.pts button[aria-current]{color:var(--text);border-color:var(--accent);font-weight:var(--fw-strong)}
+.pts button:hover{color:var(--text)}.pts button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+@media (max-width:760px){main{padding:24px 16px 88px;gap:12px}.say{min-height:142px}.say h1{font-size:24px}.say p{font-size:16px}#fig{min-height:260px;max-height:380px}.nav{position:fixed;left:0;right:0;bottom:0;padding:12px 16px;background:var(--surface);border-top:1px solid var(--line);gap:12px}.pts{gap:4px}.pts button{font-size:0;padding:0;min-height:44px;border-top:0;display:grid;align-content:center}.pts button::before{content:"";height:5px;border-radius:3px;background:var(--line-field)}.pts .is-read button::before{background:color-mix(in oklab,var(--accent) 45%,var(--surface))}.pts button[aria-current]::before{background:var(--accent)}}
+</style>
+</head>
+<body>
+<main id="story" aria-roledescription="chart story" aria-label="Late parcels in 2026">
+  <div class="say" aria-live="polite"><h1 id="t"></h1><p id="p"></p></div>
+  <div id="fig"></div>
+  <nav class="nav" aria-label="Steps"><button class="ui-btn ui-btn--lg" id="back">Back</button><ol class="pts" id="pts"></ol><button class="ui-btn ui-btn--lg ui-btn--primary" id="next">Next</button></nav>
+</main>
+<script>
+/* One year of an online shop, the same in every option of this type. */
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], M3 = MONTHS.map((m) => m.slice(0, 3));
+const ORDERS = [3620, 3480, 3710, 3690, 3840, 3910, 3870, 3760, 3980, 4310, 5120, 5480], LATE = [6, 6, 7, 8, 12, 19, 23, 21, 13, 8, 5, 4], BACK = [42, 42, 41, 41, 39, 34, 29, 27, 32, 38, 43, 45], VALUE = 84;
+const STATES_JULY = [['Western Australia', 41, 'WA'], ['Queensland', 28, 'Qld'], ['South Australia', 21, 'SA'], ['New South Wales', 16, 'NSW'], ['Victoria', 14, 'Vic']];
+const num = (n) => Math.round(n).toLocaleString('en-AU');
+/* One chart that changes shape. Every step is a list of numbers, and moving from step to step is moving those numbers. */
+const STEPS = [
+  { short: 'A normal start', title: 'Until April, 6 to 8 parcels in 100 came late.', text: 'All of them left from one warehouse in Melbourne.' },
+  { short: 'July: 23% late', title: 'In July it was 23.', text: 'Orders grew, and the one carrier to the west cut its flights.' },
+  { short: 'Mostly the west', title: 'Western Australia waited most.', text: 'There, 41 parcels in 100 came late that month. In Victoria it was 14.' },
+  { short: 'Buyers stay away', title: 'Then people stopped coming back.', text: 'Orders from returning customers fell from 42% to 27% by August.' },
+  { short: 'Perth opens', title: 'A warehouse in Perth opened on 4 August.', text: 'By December only 4 parcels in 100 were late.' },
+  { short: 'They return', title: 'And customers returned.', text: '45% of December orders come from people who bought before. That is more than in January.' }
+];
+function morphChart(host) {
+  const NS = 'http://www.w3.org/2000/svg', el = (n, a = {}, p = svg) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); p?.append(e); return e; };
+  const svg = el('svg', { class: 'morph', role: 'img' }, null); host.append(svg);
+  const grid = [0, 10, 20, 30, 40, 50].map((v) => ({ v, l: el('line', { class: 'g' }), t: el('text', { class: 'ax', 'text-anchor': 'end' }) })), mons = M3.map((m) => { const t = el('text', { class: 'ax', 'text-anchor': 'middle' }); t.textContent = m; return t; });
+  const flag = el('line', { class: 'flag' }), flagT = el('text', { class: 'note' }); flagT.textContent = 'Perth opens';
+  const lineB = el('path', { class: 'line b' }), lineL = el('path', { class: 'line l' }), marks = MONTHS.map(() => el('rect', { class: 'mark' })), names = STATES_JULY.map(() => el('text', { class: 'state' })), vals = STATES_JULY.map(([, v], i) => { const t = el('text', { class: 'val' }); t.textContent = v + '%'; return t; });
+  const tagL = el('text', { class: 'tag l' }), tagB = el('text', { class: 'tag b' }), big = el('text', { class: 'big' });
+  let step = 0, now = null, frame = 0, W = 0, H = 0; const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* the numbers of a step: how much of each line, how far the marks have become bars, the top of the scale, and what is named */
+  const shape = (s) => ({ show: [4, 7, 7, 12, 12, 12][s], back: [0, 0, 0, 8, 8, 12][s], late: [1, 1, 1, .001, 1, .001][s], bars: s === 2 ? 1 : 0, top: [30, 30, 30, 50, 50, 50][s], flag: s === 4 || s === 5 ? 1 : 0, big: s === 1 ? 1 : 0, faint: s === 3 || s === 5 ? 1 : 0, dim: s === 4 ? 1 : 0 });
+  function draw(n) {
+    const thin = W < 560, L = thin ? 40 : 52, R = thin ? 18 : 28, T = 40, B = 34, w = W - L - R, h = H - T - B, x = (i) => L + w * (i + .5) / 12, y = (v) => T + h * (1 - v / n.top), a = Math.max(0, 1 - n.bars * 2), b = Math.max(0, n.bars * 2 - 1);
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    grid.forEach((g) => { const yy = y(g.v), o = yy < T - 4 ? 0 : a; g.l.setAttribute('x1', L); g.l.setAttribute('x2', W - R); g.l.setAttribute('y1', yy); g.l.setAttribute('y2', yy); g.l.style.opacity = o; g.t.setAttribute('x', L - 10); g.t.setAttribute('y', yy + 4); g.t.style.opacity = o; g.t.textContent = g.v + '%'; });
+    mons.forEach((t, i) => { t.setAttribute('x', x(i)); t.setAttribute('y', H - 10); t.style.opacity = thin && i % 2 ? 0 : a; });
+    const path = (d, upto) => { let s = ''; for (let i = 0; i < 12 && i <= upto - 1 + .999; i++) { const k = Math.min(1, upto - 1 - (i - 1)); if (i && k <= 0) break; const px = i ? x(i - 1) + (x(i) - x(i - 1)) * k : x(0), v = i ? d[i - 1] + (d[i] - d[i - 1]) * k : d[0]; s += `${i ? 'L' : 'M'}${px.toFixed(1)} ${y(v).toFixed(1)}`; } return s; };
+    lineL.setAttribute('d', path(LATE, n.show)); lineL.style.opacity = a * (1 - n.faint * .72); lineB.setAttribute('d', n.back > .3 ? path(BACK, n.back) : ''); lineB.style.opacity = a * (1 - n.dim * .72);
+    const bh = Math.min(46, h / 7.5), gap = (h + T - bh * 5) / 5, lab = thin ? 0 : 150, bw = W - R - lab - 64;
+    marks.forEach((m, i) => { const j = i - 2, on = j >= 0 && j < 5, seen = i <= n.show - 1 + .01 ? 1 : 0, r = 5, px = x(i) - r, py = y(LATE[i]) - r, e = n.bars * n.bars * (3 - 2 * n.bars); const q = on ? [lab, 14 + (thin ? 18 : 0) + j * (bh + gap), bw * STATES_JULY[j][1] / 45, bh] : [px, py, r * 2, r * 2]; const v = [px, py, r * 2, r * 2].map((p, k) => p + (q[k] - p) * (on ? e : 0)); m.setAttribute('x', v[0]); m.setAttribute('y', v[1]); m.setAttribute('width', Math.max(0, v[2])); m.setAttribute('height', Math.max(0, thin && on ? v[3] - 18 * e * (bh > 30 ? .3 : 0) : v[3])); m.setAttribute('rx', r - (r - 3) * (on ? e : 0)); m.style.opacity = on ? Math.max(seen * (1 - n.faint * .72), n.bars > .02 ? 1 : 0) : seen * a * (1 - n.faint * .72); m.classList.toggle('is-quiet', on && j > 0 && n.bars > .5); });
+    STATES_JULY.forEach((s, j) => { const yy = 14 + (thin ? 18 : 0) + j * (bh + gap); names[j].textContent = s[0]; names[j].setAttribute('x', 0); names[j].setAttribute('y', thin ? yy - 6 : yy + bh / 2 + 5); vals[j].setAttribute('x', lab + bw * s[1] / 45 + 10); vals[j].setAttribute('y', yy + bh / 2 + 6); names[j].style.opacity = vals[j].style.opacity = b; });
+    const end = Math.min(11, Math.round(n.show) - 1), eb = Math.min(11, Math.round(n.back) - 1), put = (t, words, X, Y, o, side) => { t.textContent = words; t.setAttribute('x', X); t.setAttribute('y', Y); t.setAttribute('text-anchor', side || 'middle'); t.style.opacity = o; };
+    put(tagL, 'Late parcels', n.top > 42 ? x(0) - 4 : x(0) - 4, y(LATE[0]) + 24, a, 'start'); put(tagB, thin ? 'Returning customers' : 'Orders from returning customers', x(0) - 4, y(BACK[0]) - 14, n.back > 1 ? a : 0, 'start'); put(big, '23%', x(6), y(23) - 16, a * n.big);
+    flag.setAttribute('x1', x(7)); flag.setAttribute('x2', x(7)); flag.setAttribute('y1', T - 6); flag.setAttribute('y2', H - B); flag.style.opacity = a * n.flag; put(flagT, 'Perth opens', x(7) + 8, T + 4, a * n.flag, 'start');
+  }
+  const paint = () => { if (W && H) draw(now); };
+  function go(s, quick) { step = s; const to = shape(s), from = now || to; svg.setAttribute('aria-label', `${STEPS[s].title} ${STEPS[s].text}`); cancelAnimationFrame(frame); if (still || quick || !now) { now = to; return paint(); } const t0 = performance.now(), ms = 700; const tick = (t) => { const k = Math.min(1, Math.max(0, (t - t0) / ms)), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; now = {}; for (const q in to) now[q] = from[q] + (to[q] - from[q]) * e; paint(); if (k < 1) frame = requestAnimationFrame(tick); }; frame = requestAnimationFrame(tick); }
+  new ResizeObserver(() => { W = host.clientWidth; H = host.clientHeight; paint(); }).observe(host);
+  return { go, get step() { return step; } };
+}
+const $ = (id) => document.getElementById(id), chart = morphChart($('fig')); let at = 0;
+$('pts').innerHTML = STEPS.map((s, i) => `<li><button data-i="${i}" aria-label="Step ${i + 1}: ${s.short}">${s.short}</button></li>`).join('');
+function go(n, quick) {
+  at = Math.max(0, Math.min(STEPS.length - 1, n)); const s = STEPS[at]; $('t').textContent = s.title; $('p').textContent = s.text; chart.go(at, quick);
+  [...$('pts').children].forEach((li, i) => { li.classList.toggle('is-read', i < at); i === at ? li.firstChild.setAttribute('aria-current', 'step') : li.firstChild.removeAttribute('aria-current'); });
+  $('back').setAttribute('aria-disabled', at === 0); $('next').textContent = at === STEPS.length - 1 ? 'Start again' : 'Next';
+}
+$('next').onclick = () => go(at === STEPS.length - 1 ? 0 : at + 1); $('back').onclick = () => { if (at) go(at - 1); };
+$('pts').onclick = (e) => { const b = e.target.closest('button'); if (b) go(+b.dataset.i); };
+addEventListener('keydown', (e) => { if (e.altKey || e.ctrlKey || e.metaKey) return; if (e.key === 'ArrowRight') go(at + 1); else if (e.key === 'ArrowLeft') go(at - 1); else return; e.preventDefault(); });
+let sx = null; $('fig').style.touchAction = 'pan-y'; $('fig').addEventListener('pointerdown', (e) => { sx = e.pointerType === 'mouse' ? null : e.clientX; }); $('fig').addEventListener('pointerup', (e) => { if (sx === null) return; const d = e.clientX - sx; sx = null; if (Math.abs(d) > 50) go(at + (d < 0 ? 1 : -1)); });
+document.addEventListener('ui:state', () => go({ 'by-state': 2, 'last-step': 5 }[ui.state] ?? (hf.preview ? 1 : 0), true)); go(hf.preview ? 1 : 0, true);
+</script>
+</body>
+</html>

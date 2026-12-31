@@ -94,6 +94,7 @@ The page fits the width. Below it two buttons, Sections and Settings, each open 
 - [Layout with right side panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells/with-a-side-helper.md): Notes, customer and history beside the page, in a panel you open and close.
 - Alternative to [Collapsible icon sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars/folds-to-icons.md) in Sidebars: One click shrinks the menu to icons. Hover an icon to see its name.
 - Alternative to [Full-width page](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layouts/full-width-work-area.md) in Page layouts, grids and sections: A table or board takes all the room, with title and tools in one slim line.
+- Alternative to [Full screen app](https://mj1618.github.io/handfeel-ux-atlas/index/types/standalone-web-apps/full-screen-app.md) in Web apps without the browser around them: One order fills the whole screen, with big things to tick and Exit in the corner.
 
 ## Tested by agents, not by people
 

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Written report with live figures in the text</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body{margin:0;background:var(--surface);color:var(--text)}
+.bar{position:sticky;top:0;z-index:5;display:flex;gap:8px;align-items:center;padding:10px max(16px,calc(50vw - 370px));background:var(--surface);border-bottom:1px solid var(--line)}
+.bar .sp{flex:1}
+.doc{max-width:680px;margin:0 auto;padding:48px 24px 120px;font-size:18px;line-height:1.65}
+.doc h1{font-size:40px;line-height:1.15;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}.doc h2{font-size:22px;margin:36px 0 6px;line-height:1.3}
+.doc p{margin:0 0 16px;outline:none;border-radius:4px}
+.when{color:var(--text-muted);font-size:15px;margin-bottom:28px!important}
+.is-edit .doc [contenteditable=true]{background:var(--wash-1);box-shadow:0 0 0 8px var(--wash-1)}.is-edit .doc [contenteditable=true]:focus{background:var(--surface);box-shadow:0 0 0 8px var(--surface),0 0 0 10px var(--accent)}
+.f{font:inherit;font-weight:600;color:inherit;border:0;padding:0 1px;margin:0;background:none;border-bottom:2px dotted var(--accent);cursor:pointer;font-variant-numeric:tabular-nums;border-radius:3px 3px 0 0;line-height:1.25}
+.f:hover,.f[aria-expanded=true]{background:var(--wash-accent)}.f:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.f.is-none{color:var(--bad);border-color:var(--bad)}
+.f.is-new{animation:lit 1.6s}@keyframes lit{0%,55%{background:var(--wash-accent)}100%{background:transparent}}
+.src{width:min(320px,calc(100vw - 32px));box-sizing:border-box}
+.src h3{margin:0;font-size:var(--fs-13);font-weight:400;color:var(--text-muted)}.src b{font-size:28px;line-height:1.3;display:block}.src p{margin:0;font-size:var(--fs-14);line-height:1.45}
+.src svg{display:block;width:100%;height:56px;margin:12px 0;overflow:visible}.src .c{fill:color-mix(in oklab,var(--text) 18%,var(--surface))}.src .c.on{fill:var(--accent)}
+.tools{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);display:flex;gap:8px;background:var(--surface-float);box-shadow:var(--shadow);border-radius:var(--r-lg);padding:8px;z-index:6;align-items:center}
+.tools[hidden]{display:none}
+@media (max-width:640px){.doc{padding:28px 20px 120px;font-size:17px}.doc h1{font-size:30px}.bar .ui-btn .word{display:none}}
+@media (prefers-reduced-motion:reduce){.f.is-new{animation:none;background:var(--wash-accent)}}
+</style>
+</head>
+<body>
+<header class="bar"><button class="ui-btn ui-btn--icon" id="prev" aria-label="Month before"><i data-ui-icon="chevron-left"></i></button><button class="ui-btn" data-ui-menu="months"><span id="mName">December 2026</span><i data-ui-icon="chevron-down sm"></i></button><button class="ui-btn ui-btn--icon" id="nextM" aria-label="Month after"><i data-ui-icon="chevron-right"></i></button><span class="sp"></span><button class="ui-btn" id="edit"><i data-ui-icon="edit"></i><span>Edit</span></button></header>
+<div class="ui-menu ui-menu--sheet" id="months" popover aria-label="Month"></div>
+<main class="doc" id="doc"></main>
+<div class="tools" id="tools" hidden data-ui-foot><button class="ui-btn" id="insert" data-ui-menu="figs"><i data-ui-icon="hash"></i>Insert figure</button><button class="ui-btn ui-btn--primary" id="done">Done</button></div>
+<div class="ui-popover src" id="src" popover aria-label="Where this figure comes from"></div>
+<div class="ui-menu" id="figs" popover aria-label="Insert a figure"><label class="ui-menu__search"><i data-ui-icon="search sm"></i><input type="search" placeholder="Find a figure" aria-label="Find a figure"></label><div role="menu" aria-label="Figures" id="figList"></div><p class="ui-menu__none" hidden>No figure by that name</p></div>
+<script>
+/* One year of an online shop, the same in every option of this type. */
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], M3 = MONTHS.map((m) => m.slice(0, 3));
+const ORDERS = [3620, 3480, 3710, 3690, 3840, 3910, 3870, 3760, 3980, 4310, 5120, 5480], LATE = [6, 6, 7, 8, 12, 19, 23, 21, 13, 8, 5, 4], BACK = [42, 42, 41, 41, 39, 34, 29, 27, 32, 38, 43, 45], VALUE = 84;
+const STATES_JULY = [['Western Australia', 41, 'WA'], ['Queensland', 28, 'Qld'], ['South Australia', 21, 'SA'], ['New South Wales', 16, 'NSW'], ['Victoria', 14, 'Vic']];
+const num = (n) => Math.round(n).toLocaleString('en-AU');
+const $ = (id) => document.getElementById(id), doc = $('doc'); let m = 11, open = null, edit = false, gap = false;
+const pt = (a, b) => { const d = a - b; return d === 0 ? 'stayed the same' : `${d > 0 ? 'rose' : 'fell'} by ${Math.abs(d)} point${Math.abs(d) === 1 ? '' : 's'}`; };
+/* a figure: its name, how it is written for a month, and what it is counted from. Words can be figures too */
+const FIG = {
+  month: { name: 'Month', of: () => MONTHS[m], from: 'The month chosen at the top' },
+  late: { name: 'Late parcels', of: () => gap ? null : LATE[m] + '%', set: LATE, u: '%', from: 'Parcels that came after the day promised at checkout, from the carriers’ scans' },
+  lateMove: { name: 'Late parcels, change on the month before', of: () => m ? pt(LATE[m], LATE[m - 1]) : 'has no month before it', from: 'Late parcels, this month and the month before' },
+  lateN: { name: 'Late parcels, number', of: () => gap ? null : num(LATE[m] * ORDERS[m] / 100), set: ORDERS.map((o, i) => Math.round(o * LATE[i] / 100)), u: '', from: 'Late parcels, counted' },
+  orders: { name: 'Orders', of: () => num(ORDERS[m]), set: ORDERS, u: '', from: 'All paid orders in the online shop' },
+  sales: { name: 'Sales', of: () => '$' + num(ORDERS[m] * VALUE), set: ORDERS.map((o) => o * VALUE), u: '$', from: 'Paid orders, before refunds' },
+  back: { name: 'Orders from returning customers', of: () => BACK[m] + '%', set: BACK, u: '%', from: 'Orders by people who had bought before' },
+  backMove: { name: 'Returning customers, change on the month before', of: () => m ? pt(BACK[m], BACK[m - 1]) : 'has no month before it', from: 'Returning customers, this month and the month before' },
+  verdict: { name: 'Late or on time, in words', of: () => gap ? null : LATE[m] <= 8 ? 'nearly all on time' : LATE[m] <= 13 ? 'often late' : 'too often late', from: 'Up to 8% late: nearly all on time. Up to 13%: often late. Above: too often late' }
+};
+const chip = (k) => `<button class="f" type="button" contenteditable="false" data-f="${k}" aria-haspopup="dialog" aria-expanded="false"></button>`, fillIn = (s) => s.replace(/\{(\w+)\}/g, (_, k) => chip(k));
+const TEXT = [['h1', '{month}: parcels {verdict}'], ['p', '{late} of parcels came late. That is {lateN} of {orders} orders. The share {lateMove}.'], ['h2', 'Regular customers'], ['p', '{back} of orders came from people who had bought before. The share {backMove}. We watch it closely, because regulars stop ordering a few weeks after parcels start to be late.'], ['h2', 'Sales'], ['p', 'We sold {sales} in {month}. Costs of the two warehouses are in the finance report.']];
+doc.innerHTML = TEXT.map(([t, s], i) => `<${t}${t === 'p' ? ' data-p' : ''}>${fillIn(s)}</${t}>${i === 0 ? '<p class="when" id="when"></p>' : ''}`).join('');
+function paint(lit) { doc.querySelectorAll('.f').forEach((b) => { const v = FIG[b.dataset.f].of(), t = v ?? 'no figure yet'; if (b.textContent !== t) { b.textContent = t; if (lit) { b.classList.remove('is-new'); void b.offsetWidth; b.classList.add('is-new'); } } b.classList.toggle('is-none', v === null); }); const h = doc.querySelector('h1 .f'); if (h) h.textContent = FIG.month.of(); $('mName').textContent = `${MONTHS[m]} 2026`; $('when').textContent = gap ? 'The carriers’ scans have not arrived. Everything else runs to 27 December.' : m === 11 ? 'Figures to 27 December. The month is not over.' : `Figures for the whole of ${MONTHS[m]}.`; $('prev').setAttribute('aria-disabled', m === 0); $('nextM').setAttribute('aria-disabled', m === 11); document.querySelectorAll('#months [data-m]').forEach((b) => b.setAttribute('aria-checked', String(+b.dataset.m === m))); }
+const go = (n) => { if (n < 0 || n > 11) return; m = n; paint(true); ui.say(`${MONTHS[m]} 2026. ${doc.querySelector('h1').textContent}`); };
+$('months').innerHTML = MONTHS.map((n, i) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-m="${i}"><i data-ui-icon="check"></i><span>${n} 2026</span></button>`).reverse().join('');
+$('months').addEventListener('click', (e) => { const b = e.target.closest('[data-m]'); if (b) { ui.hide($('months')); go(+b.dataset.m); } }); $('prev').onclick = () => go(m - 1); $('nextM').onclick = () => go(m + 1);
+/* pressing a figure says where it comes from */
+function where(b) {
+  const f = FIG[b.dataset.f], v = f.of(); open = b; let bars = ''; if (f.set) { const top = Math.max(...f.set), i0 = Math.max(0, m - 11); bars = `<svg viewBox="0 0 240 56" preserveAspectRatio="none" role="img" aria-label="${f.name} by month">${f.set.map((x, i) => i > m ? '' : `<rect class="c${i === m ? ' on' : ''}" x="${(i - i0) * 20 + 2}" y="${56 - 54 * x / top}" width="16" height="${54 * x / top}" rx="2"/>`).join('')}</svg>`; }
+  const w = (x) => f.u === '$' ? '$' + num(x) : num(x) + f.u;
+  $('src').innerHTML = `<h3>${f.name}, ${MONTHS[m]}</h3><b>${v ?? 'No figure yet'}</b>${f.set && m && v ? `<p>${w(f.set[m - 1])} in ${MONTHS[m - 1]}</p>` : ''}${bars}<p class="ui-muted">${f.from}.</p>${edit ? '<div class="ui-row" style="margin-top:12px"><button class="ui-btn ui-btn--sm" data-off>Remove from the text</button></div>' : ''}`;
+  b.setAttribute('aria-expanded', 'true'); ui.show($('src'), b, { align: 'start' });
+}
+doc.addEventListener('click', (e) => { const b = e.target.closest('.f'); if (b) where(b); }); $('src').addEventListener('toggle', (e) => { if (e.newState === 'closed') document.querySelectorAll('.f[aria-expanded=true]').forEach((b) => b.setAttribute('aria-expanded', 'false')); });
+$('src').addEventListener('click', (e) => { if (e.target.closest('[data-off]')) { const b = open, p = b.closest('[data-p],h1'); ui.hide($('src')); if (p.isContentEditable) { p.focus(); const r = document.createRange(); r.selectNode(b); const s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand('delete'); } } });
+/* editing: the words are free, a figure moves or goes as one piece */
+let caret = null; const setEdit = (on) => { edit = on; document.body.classList.toggle('is-edit', on); doc.querySelectorAll('[data-p]').forEach((p, i) => { p.contentEditable = on; if (on) { p.setAttribute('role', 'textbox'); p.setAttribute('aria-multiline', 'true'); p.setAttribute('aria-label', `Paragraph ${i + 1}`); } else for (const a of ['contenteditable', 'role', 'aria-multiline', 'aria-label']) p.removeAttribute(a); }); $('tools').hidden = !on; $('edit').hidden = on; document.documentElement.style.setProperty('--bar-bottom', on ? '84px' : '0px'); };
+$('edit').onclick = () => { setEdit(true); const p = doc.querySelector('[data-p]'); p.focus(); const r = document.createRange(); r.selectNodeContents(p); r.collapse(false); const s = getSelection(); s.removeAllRanges(); s.addRange(r); keep(); }; $('done').onclick = () => { setEdit(false); $('edit').focus(); ui.toast('Report saved'); };
+const keep = () => { const s = getSelection(); if (edit && s.rangeCount && s.anchorNode && doc.contains(s.anchorNode)) caret = s.getRangeAt(0).cloneRange(); }; document.addEventListener('selectionchange', keep);
+doc.addEventListener('keydown', (e) => { if (!edit || !e.target.matches('[data-p]')) return; if (e.key === '/') { const s = getSelection(), t = s.anchorNode?.nodeType === 3 ? s.anchorNode.data[s.anchorOffset - 1] : ' '; if (!t || /\s/.test(t)) { e.preventDefault(); keep(); $('insert').click(); } } if (e.key === 'Enter') e.preventDefault(); });
+$('figList').innerHTML = Object.entries(FIG).map(([k, f]) => `<button class="ui-menu__item" data-k="${k}"><span>${f.name}</span><span class="ui-menu__end ui-num"></span></button>`).join(''); $('figs').addEventListener('toggle', (e) => { if (e.newState === 'open') document.querySelectorAll('#figList [data-k]').forEach((b) => { const v = FIG[b.dataset.k].of() || 'none yet'; b.lastElementChild.textContent = v.length > 12 ? '' : v; }); });
+$('figList').addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (!b) return; const at = caret; ui.hide($('figs')); setTimeout(() => { const p = at ? (at.startContainer.nodeType === 3 ? at.startContainer.parentElement : at.startContainer).closest('[data-p]') : doc.querySelector('[data-p]'); p.focus(); if (at) { const s = getSelection(); s.removeAllRanges(); s.addRange(at); } document.execCommand('insertHTML', false, chip(b.dataset.k) + '&nbsp;'); paint(false); }, 30); });
+document.addEventListener('ui:state', () => { gap = ui.state === 'no-figure-yet'; m = ui.state === 'july' ? 6 : 11; paint(false); setEdit(ui.state === 'editing'); if (ui.state === 'figure-open') setTimeout(() => where(doc.querySelector('[data-f=late]')), 60); }); paint(false);
+</script>
+</body>
+</html>

@@ -76,3 +76,4 @@ The room takes the upper 62 % of the screen, the plan stands under it in full wi
 
 - [Floor plan with rooms](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-and-plan-viewers/floor-plan-with-rooms.md): Press a room on the plan to see its photo and size, and where the photo was taken.
 - [Video galleries and playlists](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-galleries.md): Choose from many clips, and play them in an order.
+- Alternative to [Virtual tour with points to go on](https://mj1618.github.io/handfeel-ux-atlas/index/types/panoramas-and-street-view/virtual-tour.md) in Panoramas and street view: Press a point on the floor to walk into the next room. A plan shows where you are.

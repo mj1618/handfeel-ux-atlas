@@ -95,6 +95,7 @@ A tap selects a sentence, because dragging handles is slow and opens the system 
 - [Floating toolbar on selection](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/selection-toolbar.md) in Text and block editors: A clean page with no toolbar. Select words and a small one appears above them.
 - [Comments beside the text](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments/margin-comments.md) in Comments and mentions: Select words and comment. The comment stands beside them in the margin.
 - [Suggested corrections list](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions/suggested-corrections-list.md): A list beside the text gives each mistake, the reason and better wordings to choose from.
+- Alternative to [Suggest an edit](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-corrections/suggest-an-edit.md) in Map corrections: The details of a place become a form. Change what is wrong, and the old value stays beside it.
 
 ## Tested by agents, not by people
 

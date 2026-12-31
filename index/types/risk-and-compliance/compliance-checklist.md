@@ -80,3 +80,4 @@ Result, rule and proof stand under each other in one row. The four figures share
 - [Evidence renewals](https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance/proof-by-expiry.md): All proof in the order it runs out; add the new file and it moves to its next date.
 - [Pass or fail checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections/pass-fail-checklist.md) in Inspections and safety checklists: All checks on one page with Pass, Fail and N/A; a fail opens a note and a photo right there.
 - [Setup checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
+- Alternative to [Go or no-go checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/release-planning/go-no-go-checklist.md) in Release planning: Every check has an owner and a yes or no. The release button works when all say yes.

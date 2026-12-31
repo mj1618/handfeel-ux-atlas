@@ -83,3 +83,4 @@ Picture on top, kinds in two columns below it. One finger draws; there are no li
 - [Check suggested boxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-labelling/check-suggested-boxes.md): A model has drawn the boxes; answer yes or no, starting with the ones it doubts.
 - [One at a time with hotkeys](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-labelling/classify-with-hotkeys.md): One picture or text, a few answers on number keys, and the next one comes by itself.
 - [Image annotation](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/annotate.md) in Image editors: Draw arrows, boxes and text on the photo, and cover what is private.
+- Alternative to [Marquee selection](https://mj1618.github.io/handfeel-ux-atlas/index/types/selection-tools/marquee-selection.md) in Selection tools for pictures and drawings: Drag a rectangle or an ellipse over the picture. Everything inside is selected.

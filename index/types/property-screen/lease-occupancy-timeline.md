@@ -96,6 +96,7 @@ The names move above the bars, with the end written on the right (“Ends 31 Jan
 - [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
 - Alternative to [Room by room, compared with last time](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections/room-by-room.md) in Inspections and safety checklists: Pick a room on the plan; each check shows last time's answer and photo beside today's.
 - Alternative to [Lease record page](https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen/one-lease-on-a-page.md): One tenancy on a page: how long it runs, what to decide next, rent, deposit, papers, people.
+- Alternative to [Unit availability list](https://mj1618.github.io/handfeel-ux-atlas/index/types/letting-a-home/unit-availability-list.md) in Letting a home: free units, viewings and lease: Homes to let in three groups: ready, being made ready, leaving. Each row says what is missing.
 
 ## Tested by agents, not by people
 

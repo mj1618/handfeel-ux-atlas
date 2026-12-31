@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Select similar with a tolerance</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 24px; background: var(--bg); }
+  .ed { max-width: 1120px; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: clip; }
+  .ed__top, .ed__foot { display: flex; align-items: center; gap: 8px; padding: 10px 16px; min-width: 0; } .ed__top { border-bottom: 1px solid var(--line); } .ed__foot { border-top: 1px solid var(--line); min-height: 56px; flex-wrap: wrap; column-gap: 16px; }
+  .ed__top h1 { flex: 1; min-width: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); margin: 0; }
+  .ed__foot p { flex: 1 1 240px; margin: 0; min-width: 0; }
+  .stage { position: relative; overflow: hidden; }
+  .art { position: relative; display: block; width: 100%; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; outline-offset: -3px; }
+  .art:focus-visible { outline: 3px solid var(--accent); }
+  .dot { display: inline-block; width: 16px; height: 16px; border-radius: 50%; border: 1px solid var(--line-press); flex: none; }
+  @media (max-width: 859px) { body { padding: 0; background: var(--surface); } .ed { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; } }
+  @media (max-width: 639px) { .ed__foot p { flex-basis: 100%; min-height: 40px; } }
+  .hit { fill: none; stroke: transparent; } .art [data-id] { cursor: pointer; }
+  .under { fill: none; stroke: var(--on-strong); stroke-linejoin: round; stroke-linecap: round; pointer-events: none; } .line { fill: none; stroke: var(--primary); stroke-linejoin: round; stroke-linecap: round; pointer-events: none; } .grip { fill: var(--surface); stroke: var(--primary); pointer-events: none; }
+  .what { display: inline-flex; align-items: center; gap: 8px; min-width: 0; } .what b { font-weight: var(--fw-strong); }
+
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) 312px; } .side { border-left: 1px solid var(--line); padding: 20px; display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+  .side h2 { font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); margin: 0; } .rule { display: grid; gap: 4px; } .rule .ui-spread { min-height: 28px; }
+  .track { position: relative; padding-top: 14px; } .track input { width: 100%; accent-color: var(--primary); display: block; margin: 0; min-height: 24px; } .track i { position: absolute; top: 2px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; border: 1px solid var(--line-press); } .track i.is-in { outline: 2px solid var(--primary); outline-offset: 1px; }
+  @media (max-width: 859px) { .split { grid-template-columns: minmax(0, 1fr); } .side { border-left: 0; border-top: 1px solid var(--line); padding: 16px; gap: 12px; } .track input { min-height: 40px; } }
+</style>
+</head>
+<body>
+<main class="ed">
+  <header class="ed__top"><h1>Select similar</h1>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" type="button" data-ui-tip="Undo" data-ui-tip-key="mod+z" data-ui-key="mod+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="undo"></i></button>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="redo" type="button" data-ui-tip="Redo" data-ui-key="mod+shift+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="redo"></i></button>
+    <button class="ui-btn ui-btn--primary" id="paint" type="button" data-ui-menu="colours" data-ui-align="end" disabled>Change colour</button>
+  </header>
+  <div class="ui-menu" id="colours" popover aria-label="New colour"></div>
+  <div class="split"><div class="stage" id="stage"><svg class="art" id="art" tabindex="0" role="application" aria-label="Drawing of a plant, a mug, a picture and a clock" aria-describedby="hint keys"></svg></div>
+  <aside class="side" aria-label="What must be alike"><div><h2 id="count" aria-live="polite"></h2><p class="ui-small ui-muted" id="hint" style="margin:4px 0 0"></p></div><div id="rules" style="display:grid;gap:16px"></div></aside></div>
+  <p class="ui-sr" id="keys">Arrow keys go from object to object. Everything like the chosen one is selected. Escape deselects.</p>
+</main>
+<script>
+const $ = (s) => document.querySelector(s), tone = (v, a = 1) => `rgb(${v.join(' ')} / ${a})`, n1 = (v) => Math.round(v * 10) / 10, dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), coarse = matchMedia('(pointer: coarse)').matches;
+
+/* The sample picture, drawn here. Its colours belong to the picture and stay the same in every theme. */
+const COL = { green: [70, 122, 86], green2: [86, 138, 96], green3: [58, 104, 78], clay: [196, 104, 72], cream: [244, 232, 212], ink: [48, 52, 62], yellow: [238, 186, 62], wood: [122, 84, 58], sky: [186, 214, 224], hill: [122, 164, 116], hill2: [112, 156, 92], pot: [226, 206, 180], navy: [52, 84, 128], red: [178, 62, 58], glass: [46, 92, 84] };
+const box = (x, y, w, h, r = 0) => ({ d: `M${x + r} ${y}h${w - 2 * r}a${r} ${r} 0 0 1 ${r} ${r}v${h - 2 * r}a${r} ${r} 0 0 1 ${-r} ${r}h${2 * r - w}a${r} ${r} 0 0 1 ${-r} ${-r}v${2 * r - h}a${r} ${r} 0 0 1 ${r} ${-r}z`, b: [x, y, w, h] });
+const ell = (x, y, rx, ry = rx) => ({ d: `M${x - rx} ${y}a${rx} ${ry} 0 1 1 ${2 * rx} 0a${rx} ${ry} 0 1 1 ${-2 * rx} 0z`, b: [x - rx, y - ry, 2 * rx, 2 * ry] });
+const seg = (x, y, a, b) => ({ d: `M${x} ${y}L${a} ${b}`, b: [Math.min(x, a), Math.min(y, b), Math.abs(a - x), Math.abs(b - y)] });
+const LEAVES = [[-162, 118, 24, 'green'], [-18, 118, 24, 'green'], [-140, 168, 28, 'green2'], [-40, 160, 28, 'green'], [-116, 196, 31, 'green'], [-64, 192, 31, 'green3'], [-90, 214, 34, 'green'], [-103, 124, 26, 'green3'], [-77, 124, 26, 'green2']];
+function leaf(ang, len, wid) {
+  const r = ang * Math.PI / 180, c = Math.cos(r), s = Math.sin(r), q = (x, y) => [265 + x * c - y * s, 388 + x * s + y * c], P = [[0, 0], [len * .3, -wid], [len * .75, -wid * .9], [len, 0], [len * .75, wid * .9], [len * .3, wid], [0, 0]].map((p) => q(...p)), f = (p) => p.map((v) => v.toFixed(1)).join(' ');
+  const mid = [P[0], P[3], q(len * .5, wid * .72), q(len * .5, -wid * .72)], xs = mid.map((p) => p[0]), ys = mid.map((p) => p[1]), x = Math.min(...xs), y = Math.min(...ys);
+  return { leaf: { d: `M${f(P[0])}C${f(P[1])} ${f(P[2])} ${f(P[3])}C${f(P[4])} ${f(P[5])} ${f(P[6])}z`, b: [x, y, Math.max(...xs) - x, Math.max(...ys) - y] }, vein: seg(...q(len * .2, 0).map((v) => +v.toFixed(1)), ...q(len * .84, 0).map((v) => +v.toFixed(1))) };
+}
+const ITEMS = [];
+const add = (id, name, kind, group, shape, fill, line, lw = 0) => ITEMS.push({ id, name, kind, group, ...shape, fill: fill && COL[fill], line: line && COL[line], lw });
+add('sky', 'Sky', 'Rectangle', 'picture', box(425, 70, 150, 200), 'sky'); add('sun', 'Sun', 'Circle', 'picture', ell(530, 125, 22), 'yellow');
+add('hill', 'Hill', 'Free shape', 'picture', { d: 'M425 206C462 168 500 172 575 214V270H425z', b: [425, 178, 150, 92] }, 'hill'); add('hill2', 'Front hill', 'Free shape', 'picture', { d: 'M425 246C480 236 520 206 575 196V270H425z', b: [425, 196, 150, 74] }, 'hill2');
+add('frame', 'Frame', 'Rectangle', 'picture', box(425, 70, 150, 200, 2), null, 'wood', 12);
+add('face', 'Clock face', 'Circle', 'clock', ell(690, 165, 54), 'cream', 'ink', 8);
+[[690, 121, 690, 131], [734, 165, 724, 165], [690, 209, 690, 199], [646, 165, 656, 165]].forEach((t, i) => add('tick' + i, 'Hour mark', 'Line', 'clock', seg(...t), null, 'ink', 4));
+add('hour', 'Hour hand', 'Line', 'clock', seg(690, 165, 668, 150), null, 'ink', 6); add('minute', 'Minute hand', 'Line', 'clock', seg(690, 165, 713, 137), null, 'ink', 4);
+LEAVES.forEach(([a, l, w, c], i) => { const o = leaf(a, l, w); add('leaf' + i, 'Leaf', 'Leaf', 'leaves', o.leaf, c); add('vein' + i, 'Leaf vein', 'Line', 'leaves', o.vein, null, 'hill', 2); });
+add('pot', 'Pot', 'Free shape', 'potgroup', { d: 'M205 400H325L311 492Q310 500 302 500H228Q220 500 219 492z', b: [205, 400, 120, 100] }, 'pot'); add('rim', 'Pot rim', 'Rectangle', 'potgroup', box(198, 380, 134, 28, 4), 'pot');
+add('handle', 'Mug handle', 'Free shape', 'mug', { d: 'M566 384C632 372 632 470 562 462', b: [558, 376, 64, 92] }, null, 'clay', 16);
+add('body', 'Mug', 'Free shape', 'mug', { d: 'M440 350H574V464Q574 500 538 500H476Q440 500 440 464z', b: [440, 350, 134, 150] }, 'clay'); add('stripe1', 'Stripe', 'Rectangle', 'mug', box(440, 392, 134, 12), 'cream'); add('stripe2', 'Stripe', 'Rectangle', 'mug', box(440, 412, 134, 12), 'cream');
+add('lemon1', 'Lemon', 'Ellipse', 'lemons', ell(664, 478, 31, 23), 'yellow'); add('lemon2', 'Lemon', 'Ellipse', 'lemons', ell(716, 488, 31, 23), 'yellow');
+add('book1', 'Book', 'Rectangle', 'books', box(10, 468, 138, 32, 3), 'navy'); add('book2', 'Book', 'Rectangle', 'books', box(22, 438, 118, 30, 3), 'red'); add('book3', 'Book', 'Rectangle', 'books', box(14, 412, 106, 26, 3), 'cream');
+add('glass', 'Bottle', 'Free shape', 'bottle', { d: 'M842 262H872V318C872 340 894 344 894 372V488Q894 500 882 500H832Q820 500 820 488V372C820 344 842 340 842 318z', b: [820, 262, 74, 238] }, 'glass'); add('label', 'Bottle label', 'Rectangle', 'bottle', box(820, 392, 74, 62), 'cream'); add('cap', 'Bottle cap', 'Rectangle', 'bottle', box(840, 250, 34, 20, 3), 'wood');
+
+const H = 560, art = $('#art'), COLOURS = [['Blue', [52, 104, 176]], ['Red', [190, 58, 62]], ['Green', [64, 136, 84]], ['Yellow', [232, 178, 48]], ['Grey', [128, 130, 136]]];
+let objs = ITEMS.map((o) => ({ ...o, dx: 0, dy: 0 })), hist = [], ahead = [], view = { k: 1, x: -110, w: 1120 };
+const boxOf = (o) => { const m = o.fill ? 0 : o.lw / 2; return { x: o.b[0] + o.dx - m, y: o.b[1] + o.dy - m, w: o.b[2] + 2 * m, h: o.b[3] + 2 * m }; };
+const inView = (o) => { const b = boxOf(o); return b.x + b.w > view.x + 12 && b.x < view.x + view.w - 12; }, there = () => objs.filter(inView), by = (id) => objs.find((o) => o.id === id);
+const shape = (o) => { const c = `d="${o.d}" transform="translate(${o.dx} ${o.dy})" data-id="${o.id}"`; return `<path ${c} fill="${o.fill ? tone(o.fill) : 'none'}"${o.line ? ` stroke="${tone(o.line)}" stroke-width="${o.lw}" stroke-linecap="${o.lw < 10 ? 'round' : 'butt'}"` : ''}/>` + (o.fill ? '' : `<path ${c} class="hit" stroke-width="${Math.max(o.lw, Math.min(8, 8 / view.k))}"/>`); };
+const back = () => `<rect data-id="" x="-400" y="0" width="2000" height="450" fill="${tone([238, 231, 220])}"/><rect data-id="" x="-400" y="450" width="2000" height="110" fill="${tone([214, 196, 172])}"/>`;
+const ring = (o, dash) => { const k = view.k, w = o.fill ? 0 : o.lw, c = `d="${o.d}" transform="translate(${o.dx} ${o.dy})"`, thin = !o.fill && o.lw < 10; return thin ? `<path class="under" ${c} stroke-width="${w + 6 / k}"/><path class="line" ${c} stroke-width="${w + 1 / k}"/>` : `<path class="under" ${c} stroke-width="${5 / k}"/><path class="line" ${c} stroke-width="${2.5 / k}"${dash ? ` stroke-dasharray="${5 / k} ${5 / k}"` : ''}/>`; };
+const at = (e) => { const r = art.getBoundingClientRect(); return { x: view.x + (e.clientX - r.left) / view.k, y: (e.clientY - r.top) / view.k }; };
+const keep = () => { hist.push(snap()); ahead = []; }, go = (from, to) => { if (!from.length) return; to.push(snap()); load(from.pop()); draw(); };
+$('#undo').onclick = () => go(hist, ahead); $('#redo').onclick = () => go(ahead, hist);
+function size() { const w = art.parentNode.clientWidth; if (!w) return; const k = Math.min(1, w / 640); view = { k, x: 450 - w / k / 2, w: w / k }; art.style.height = `${H * k}px`; art.setAttribute('viewBox', `${view.x} 0 ${view.w} ${H}`); draw(); }
+
+/* How different two objects are, 0 to 100. Colours are compared as the eye sees them (Oklab). */
+const lab = (c) => { const [r, g, b] = c.map((v) => { v /= 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }), l = Math.cbrt(.4122 * r + .5363 * g + .0515 * b), m = Math.cbrt(.2119 * r + .6807 * g + .1074 * b), s = Math.cbrt(.0883 * r + .2817 * g + .63 * b); return [.2105 * l + .7936 * m - .0041 * s, 1.978 * l - 2.4286 * m + .4506 * s, .026 * l + .7828 * m - .8087 * s]; };
+const gap = (a, b) => Math.min(100, (1 - Math.min(a, b) / Math.max(a, b, 1)) * 100), RULES = { colour: ['Colour', (o, r) => { const a = lab(main(o)), b = lab(main(r)); return Math.min(100, Math.hypot(a[0] - b[0], 2 * (a[1] - b[1]), 2 * (a[2] - b[2])) * 130); }], size: ['Size', (o, r) => gap((o.b[2] + 6) * (o.b[3] + 6), (r.b[2] + 6) * (r.b[3] + 6))], lw: ['Line width', (o, r) => gap(o.lw, r.lw)] };
+let on = { colour: true, size: false, lw: false, kind: false }, tol = { colour: 10, size: 30, lw: 10 };
+const more = { save: () => ({ on: { ...on }, tol: { ...tol } }), load: (s) => { on = { ...s.on }; tol = { ...s.tol }; build(); } };
+
+let sel = [], ref = null; const snap = () => ({ objs: objs.map((o) => ({ ...o })), sel, ref, ...(more.save?.() || {}) }), load = (s) => { ({ objs, sel, ref } = s); more.load?.(s); };
+const main = (o) => o.fill || o.line, dot = (c) => `<i class="dot" style="background:${c ? tone(c) : 'none'}"></i>`, many = (n) => n === 1 ? '1 object' : `${n} objects`;
+$('#colours').innerHTML = COLOURS.map(([n, c], i) => `<button class="ui-menu__item" type="button" data-i="${i}">${dot(c)}<span>${n}</span></button>`).join('');
+$('#colours').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (!b || !sel.length) return; const [n, c] = COLOURS[b.dataset.i]; keep(); sel.forEach((id) => { const o = by(id); if (o.fill) o.fill = c; else o.line = c; }); draw(); ui.toast(`${many(sel.length)} changed to ${n.toLowerCase()}`, { action: 'Undo', onAction: () => go(hist, ahead) }); });
+art.addEventListener('click', (e) => { choose(e.target.dataset.id || null, e.shiftKey || (e.pointerType === 'touch' && sel.length > 1 && sel.includes(e.target.dataset.id))); });
+art.addEventListener('keydown', (e) => { const s = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[e.key]; if (s && !e.metaKey && !e.ctrlKey) { e.preventDefault(); const l = there(), i = l.findIndex((o) => o.id === (ref || sel[0])); const o = l[(i + s + l.length) % l.length]; choose(o.id); ui.say(o.name); } else if (e.key === 'Escape') { e.preventDefault(); choose(null); } else more.key?.(e); });
+
+const like = (o, r) => Object.keys(RULES).every((k) => !on[k] || RULES[k][1](o, r) <= tol[k]) && (!on.kind || o.kind === r.kind);
+function find() { const r = by(ref); sel = r && Object.values(on).some(Boolean) ? there().filter((o) => like(o, r)).map((o) => o.id) : r ? [ref] : []; }
+function choose(id) { ref = id; find(); build(); draw(); }
+/* The panel is built once per chosen object; moving a slider only updates numbers, dots and the picture. */
+function build() {
+  const r = by(ref), l = r ? there().filter((o) => o.id !== ref) : [];
+  $('#rules').innerHTML = Object.entries(RULES).map(([k, [n, f]]) => `<div class="rule"><div class="ui-spread"><label class="ui-choice"><input class="ui-check" type="checkbox" data-on="${k}"${on[k] ? ' checked' : ''}><span>${n}</span></label><output class="ui-small ui-num ui-muted" id="v-${k}"${on[k] ? '' : ' hidden'}></output></div><div class="track"${on[k] ? '' : ' hidden'}>${l.map((o) => { const d = f(o, r) / 100; return `<i data-d="${d * 100}" style="left:calc(8px + (100% - 16px) * ${d.toFixed(4)});background:${tone(main(o))}"></i>`; }).join('')}<input type="range" min="0" max="100" value="${tol[k]}" data-tol="${k}" aria-label="${n}, how different it may be"></div></div>`).join('') + `<label class="ui-choice"><input class="ui-check" type="checkbox" data-on="kind"${on.kind ? ' checked' : ''}><span>Kind${r ? `: ${r.kind.toLowerCase()}` : ''}</span></label>`;
+}
+function draw() {
+  art.innerHTML = back() + objs.map(shape).join('') + sel.map((id) => ring(by(id))).join('') + (ref ? (() => { const b = boxOf(by(ref)), k = view.k, x = b.x + b.w / 2, y = b.y + b.h / 2; return `<circle class="grip" cx="${x}" cy="${y}" r="${6 / k}" stroke-width="${2.5 / k}"/>`; })() : '');
+  const r = by(ref); $('#count').textContent = r ? `${many(sel.length)} selected` : 'Nothing selected'; $('#hint').textContent = r ? `Like the ${r.name.toLowerCase()} you clicked.` : 'Click an object. Everything like it is selected.';
+  document.querySelectorAll('.track').forEach((t) => { const k = t.querySelector('input').dataset.tol; $(`#v-${k}`).textContent = `up to ${tol[k]}% different`; t.querySelectorAll('i').forEach((i) => i.classList.toggle('is-in', +i.dataset.d <= tol[k])); });
+  $('#paint').disabled = !sel.length; $('#undo').disabled = !hist.length; $('#redo').disabled = !ahead.length;
+}
+let busy = false; $('#rules').addEventListener('input', (e) => { const k = e.target.dataset.tol; if (!k) return; if (!busy) { keep(); busy = true; } tol[k] = +e.target.value; find(); draw(); });
+$('#rules').addEventListener('change', (e) => { busy = false; const k = e.target.dataset.on; if (!k) return; keep(); on[k] = e.target.checked; find(); const t = e.target.closest('.rule')?.querySelector('.track'); if (t) { t.hidden = !on[k]; $(`#v-${k}`).hidden = !on[k]; } draw(); });
+if (ui.state === 'too-much') tol.colour = 34; if (ui.state === 'colour-and-kind') { tol.colour = 34; on.kind = true; } if (ui.state !== 'nothing') ref = 'leaf6';
+new ResizeObserver(() => { size(); find(); build(); draw(); }).observe($('#stage'));
+</script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accessibility settings of a game</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* The picture behind every screen of the game. All colours come from the tokens. */
+.gs { --w: var(--c6); --lift: 0px; --v: oklch(from var(--w) .68 .16 h); --sky: color-mix(in oklab, oklch(from var(--accent) .72 .13 h) 30%, var(--surface)); --ground: color-mix(in oklab, var(--v) 88%, var(--text)); position: relative; isolation: isolate; overflow: clip; min-height: 100dvh; background: var(--sky); color: var(--text); }
+.gs-pic { position: absolute; inset: 0; width: 100%; height: calc(100% - var(--lift)); z-index: -1; }
+.gs::before { content: ""; position: absolute; inset: auto 0 0; height: var(--lift); background: var(--ground); z-index: -1; }
+.cloud { fill: color-mix(in oklab, var(--surface) 70%, var(--sky)); } .sun { fill: oklch(from var(--c4) .84 .14 h); }
+.h1 { fill: color-mix(in oklab, var(--v) 34%, var(--sky)); } .h2 { fill: color-mix(in oklab, var(--v) 64%, var(--sky)); } .h3 { fill: var(--ground); }
+.gs h1, .gs h2, .gs h3 { margin: 0; letter-spacing: -.03em; line-height: 1.08; text-wrap: balance; }
+.gs h1 { font-size: clamp(30px, 4.4vw, 46px); font-weight: 850; }
+.gs p { margin: 0; }
+/* the figures */
+.hero { --h: var(--c2); overflow: visible; display: block; }
+.hero .b { fill: var(--h); } .hero .d { fill: color-mix(in oklab, var(--h) 68%, var(--text)); } .hero .l { fill: color-mix(in oklab, var(--h) 45%, var(--surface)); }
+.hero .e { fill: var(--on-accent); } .hero .m { fill: none; stroke: var(--on-accent); stroke-width: 3; stroke-linecap: round; } .hero .s { fill: color-mix(in oklab, var(--text) 20%, transparent); }
+[data-theme*="dark"] .hero .e, [data-theme*="dark"] .hero .dot { fill: var(--surface); } [data-theme*="dark"] .hero .m { stroke: var(--surface); }
+.hero.is-shut :is(.b, .d, .l) { fill: color-mix(in oklab, var(--text) 32%, var(--surface)); } .hero.is-shut :is(.e, .m) { opacity: 0; }
+.gs-play { position: fixed; inset: 0; z-index: 20; display: grid; justify-items: center; align-content: start; gap: 16px; padding: max(12vh, 48px) 24px 24px; text-align: center; }
+.gs-play[hidden] { display: none; }
+.gs-play p { font-size: var(--fs-16); } .gs-play h2 { font-size: clamp(30px, 5vw, 52px); font-weight: 800; } .gs-play h2:focus { outline: 0; }
+@keyframes hop { 50% { transform: translateY(-30px); } }
+.hop { animation: hop .7s var(--ease-out) infinite; }
+@media (prefers-reduced-motion: reduce) { .hop { animation: none; } }
+/* This screen */
+.acc { display: grid; grid-template-rows: auto auto 1fr; gap: 16px; padding-bottom: 32px; }
+.in { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+.acc header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: clamp(16px, 4vh, 36px); }
+.topics { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.topic { display: grid; justify-items: center; gap: 6px; padding: 12px 4px 10px; border: 3px solid transparent; border-radius: 14px; background: color-mix(in oklab, var(--surface) 65%, var(--sky)); color: var(--text); font: 600 16px/1.2 var(--font-ui); cursor: pointer; } .topic svg { width: 28px; height: 28px; } .topic:hover { border-color: var(--line-press); }
+.topic[aria-selected="true"] { background: var(--primary); color: var(--on-primary); }
+.two { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 20px; align-items: start; align-content: start; }
+.panel { background: var(--surface); border-radius: 18px; padding: 8px 24px; font-size: calc(16px * var(--k, 1)); line-height: 1.35; }
+.set { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 16px; align-items: center; min-height: 72px; padding: 12px 0; } .set + .set { border-top: 1px solid var(--line); } .set b { font-weight: 600; } .set small { display: block; font-size: .875em; color: var(--text-muted); } .set .ui-segment { grid-column: 1 / -1; display: flex; } .set .ui-segment > button { flex: 1; padding: 4px; height: auto; min-height: 40px; font-size: .9375em; white-space: normal; line-height: 1.2; }
+.set label { display: contents; cursor: pointer; }
+.look { position: sticky; top: 16px; height: 420px; border-radius: 18px; overflow: hidden; background: var(--sky); box-shadow: 0 0 0 3px var(--surface); } .look .far { position: absolute; inset: 0; } .look .far > svg { position: absolute; inset: auto 0 60px; width: 100%; height: 170px; } .look .ground { position: absolute; inset: auto 0 0; height: 76px; background: var(--ground); }
+.look .fig { position: absolute; bottom: 62px; width: 108px; } .fig.pip { left: 9%; } .fig.pal { left: 32%; } .fig.foe { right: 8%; }
+.foe { animation: come calc(3.4s / var(--sp, 1)) ease-in-out infinite alternate; } @keyframes come { from { transform: translateX(0); } to { transform: translateX(-46px); } }
+.fig .hero .b { fill: var(--fc, var(--h)); } .mark { position: absolute; left: 50%; top: -26px; translate: -50% 0; font-weight: 700; font-size: calc(14px * var(--k, 1)); white-space: nowrap; display: none; padding: 0 8px; border-radius: 6px; background: var(--text); color: var(--surface); }
+.spider .leg { stroke: var(--text); stroke-width: 5; fill: none; stroke-linecap: round; } .spider .bd { fill: var(--text); }
+.is-strong .far { opacity: 0; } .is-strong .ground { background: var(--text); } .is-strong { background: var(--surface); } .is-strong .hero .b, .is-strong .bd { stroke: var(--text); stroke-width: 5; paint-order: stroke; } .is-strong .foe .bd { fill: var(--bad); } .is-strong .foe .leg { stroke: var(--bad); }
+.is-code .mark { display: block; } .is-code .foe .bd, .is-code .foe .b { fill: var(--foe); } .is-code .foe .leg { stroke: var(--foe); } .is-code .pal { --fc: var(--pal); }
+.sub { position: absolute; left: 50%; bottom: 14px; translate: -50% 0; max-width: 92%; width: max-content; padding: 5px 14px; border-radius: 8px; background: var(--text); color: var(--surface); font-size: calc(16px * var(--k, 1)); line-height: 1.3; text-align: center; }
+.sign { position: absolute; right: 12px; top: 12px; display: flex; gap: 8px; align-items: center; padding: 6px 12px; border-radius: 20px; background: var(--surface); font-weight: 600; font-size: calc(14px * var(--k, 1)); }
+.aim { position: absolute; left: 50%; top: 50%; translate: -50% -50%; border: 4px solid var(--accent-2); border-radius: 50%; }
+.look .now { position: absolute; left: 12px; top: 12px; max-width: 62%; font-weight: 600; font-size: calc(15px * var(--k, 1)); } .sign:not([hidden]) ~ .now { top: 54px; }
+.look.shake { animation: shake .4s linear; } @keyframes shake { 20%, 60% { transform: translate(calc(var(--sh) * 1px), calc(var(--sh) * -1px)); } 40%, 80% { transform: translate(calc(var(--sh) * -1px), calc(var(--sh) * 1px)); } }
+.is-still .foe, .hf-paused .foe { animation: none; } @media (prefers-reduced-motion: reduce) { .foe, .look.shake { animation: none; } }
+@media (max-width: 760px) { .in { width: calc(100% - 32px); } .topics { gap: 6px; } .topic { font-size: 13px; padding: 8px 2px; border-radius: 12px; } .topic svg { width: 22px; height: 22px; } .two { grid-template-columns: minmax(0, 1fr); gap: 12px; } .look { order: -1; height: 200px; top: 8px; z-index: 2; } .look .fig { width: 74px; bottom: 44px; } .look .ground { height: 54px; } .look .far > svg { height: 90px; inset: auto 0 44px; } .sub { bottom: 8px; } .panel { padding: 4px 16px; } .acc { gap: 12px; } .acc h1 { font-size: 27px; } }
+</style>
+</head>
+<body>
+<main class="gs acc" id="screen">
+  <header class="in"><h1>Accessibility</h1><button class="ui-btn ui-btn--lg" id="done">Back to the game</button></header>
+  <div class="in topics" id="topics" role="tablist" aria-label="What should be easier?"></div>
+  <div class="in two"><div class="panel" id="panel" role="tabpanel"></div><div class="look" id="look" role="group" aria-label="How it looks in the game"></div></div>
+</main>
+<section class="gs gs-play" id="play" aria-label="The game" hidden></section>
+<script>
+/* ---- the invented game, the same in every option ---- */
+const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
+const eyes = (x, y, g = 18, r = 5) => `<circle class="e" cx="${x}" cy="${y}" r="${r}"/><circle class="e" cx="${x + g}" cy="${y}" r="${r}"/>`;
+const smile = (x, y) => `<path class="m" d="M${x} ${y}q6 6 12 0"/>`;
+const HEROES = [
+  { id: 'pip', name: 'Pip', role: 'attack', c: '--c2', does: 'Jumps a second time in the air', stats: [3, 3, 5], art: `<path class="b" d="M-30-8v-34a30 30 0 0 1 60 0v34a8 8 0 0 1-8 8h-44a8 8 0 0 1-8-8z"/><path class="d" d="M-2-70c0-16 12-24 28-22 0 14-12 24-28 22z"/>${eyes(2, -44)}${smile(5, -29)}` },
+  { id: 'bram', name: 'Bram', role: 'front', c: '--c3', does: 'Breaks walls with his head', stats: [2, 5, 2], art: `<path class="l" d="M-34-66c-18-2-24-16-18-30 6 10 14 14 30 14zM34-66c18-2 24-16 18-30-6 10-14 14-30 14z"/><path class="b" d="M-46-12v-38q0-28 28-28h36q28 0 28 28v38q0 12-12 12h-68q-12 0-12-12z"/><path class="d" d="M-22-56h16v5h-16zM8-56h16v5h-16z"/>${eyes(-13, -42, 28)}<path class="m" d="M-8-22h18"/>` },
+  { id: 'wren', name: 'Wren', role: 'attack', c: '--c1', does: 'Glides over wide gaps', stats: [4, 2, 4], art: `<path class="d" d="M-10-82l-12-20 16 8 4-14 10 26z"/><path class="b" d="M-28-26c0-38 14-60 30-60s28 24 28 60c0 18-10 26-28 26s-30-8-30-26z"/><path class="l" d="M-28-40c-20 0-22 20-14 32 8-2 14-8 16-14z"/><path class="l" d="M24-58l24 9-24 9z"/>${eyes(0, -58, 18)}` },
+  { id: 'moss', name: 'Moss', role: 'support', c: '--c6', does: 'Heals everybody nearby', stats: [2, 1, 3], art: `<path class="l" d="M-24-44h48v34q0 10-10 10h-28q-10 0-10-10z"/><path class="b" d="M-52-46c0-32 24-52 52-52s52 20 52 52q0 6-8 6h-88q-8 0-8-6z"/><circle class="e dot" cx="-24" cy="-66" r="8"/><circle class="e dot" cx="8" cy="-80" r="6"/><circle class="e dot" cx="28" cy="-58" r="7"/><circle class="d" cx="-8" cy="-26" r="4.5"/><circle class="d" cx="10" cy="-26" r="4.5"/>` },
+  { id: 'tilda', name: 'Tilda', role: 'attack', c: '--c4', does: 'Hits targets from far away', stats: [3, 4, 2], art: `<circle class="d" cx="0" cy="-90" r="14"/><path class="b" d="M-34-8v-36a34 34 0 0 1 68 0v36q0 8-8 8h-52q-8 0-8-8z"/><path class="d" d="M-34-54h68v12h-68z"/><circle class="e" cx="-9" cy="-48" r="12"/><circle class="e" cx="17" cy="-48" r="12"/><circle class="d" cx="-6" cy="-48" r="5"/><circle class="d" cx="20" cy="-48" r="5"/>${smile(-2, -24)}` },
+  { id: 'otto', name: 'Otto', role: 'front', c: '--c1', does: 'Holds a shield for the team', stats: [1, 4, 1], art: `<path class="b" d="M-34-8v-40a34 34 0 0 1 68 0v40q0 8-8 8h-52q-8 0-8-8z"/><path class="d" d="M-40-52a40 38 0 0 1 80 0z"/>${eyes(4, -40)}<path class="l" d="M-52-48h40v22q0 18-20 26-20-8-20-26z"/><path class="d" d="M-34-40h4v28h-4z"/>` },
+  { id: 'finn', name: 'Finn', role: 'support', c: '--c3', does: 'Puts friends in a safe bubble', stats: [4, 1, 3], art: `<path class="d" d="M-6-78c0-14 12-24 26-26-2 12 0 20 2 30z"/><path class="b" d="M-34-34c0-28 18-48 38-48s28 20 28 46-10 36-32 36-34-12-34-34z"/><path class="l" d="M-32-36l-22-14v34zM-4-4c0-18 8-26 26-28 6 14-2 28-22 32z"/>${eyes(2, -52)}` },
+  { id: 'juno', name: 'Juno', role: 'attack', c: '--c5', does: 'Dashes past everything', stats: [5, 2, 3], shut: 'Collect 24 stars. You have 17.', art: `<path class="b" d="M-22-60c-10-30-6-54 4-54s14 24 12 50zM8-62c0-28 8-50 18-48s8 28-4 54z"/><path class="b" d="M-28-8v-30a28 32 0 0 1 56 0v30q0 8-8 8h-40q-8 0-8-8z"/>${eyes(0, -42)}${smile(3, -27)}` },
+  { id: 'rook', name: 'Rook', role: 'front', c: '--c6', does: 'Turns into a tower to stand on', stats: [1, 5, 1], shut: 'Finish the Harbour.', art: `<path class="b" d="M-36-92h16v12h12v-12h16v12h12v-12h16v30h-6v54q0 8-8 8h-44q-8 0-8-8v-54h-6z"/>${eyes(-9, -46, 18)}` },
+];
+const heroOf = (id) => HEROES.find((h) => h.id === id);
+const hero = (h, cls = '') => `<svg class="hero ${cls}" style="--h:var(${h.c})" viewBox="-62 -118 124 126" aria-hidden="true"><ellipse class="s" cy="0" rx="40" ry="6"/><g>${h.art}</g></svg>`;
+const wave = (y, a, l, s) => (x) => y + a * Math.sin(x / l + s) + a * .4 * Math.sin(x / l * 2.3 + s * 2);
+const cloud = (x, y, k) => `<path class="cloud" transform="translate(${x} ${y}) scale(${k})" d="M-70 20a24 24 0 0 1 8-46 36 36 0 0 1 66-12 30 30 0 0 1 46 24 18 18 0 0 1 4 34z"/>`;
+function scene({ seed = 1, sun = 1010, extra = '' } = {}) {
+  const hill = (c, f) => { let d = 'M0 700'; for (let i = 0; i <= 1200; i += 20) d += `L${i} ${f(i).toFixed(1)}`; return `<path class="${c}" d="${d}V700z"/>`; };
+  return `<svg class="gs-pic" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle class="sun" cx="${sun}" cy="170" r="54"/>${cloud(sun - 400, 130, 1)}${cloud(sun + 110, 290, .7)}${hill('h1', wave(470, 34, 210, seed))}${hill('h2', wave(545, 26, 170, seed * 1.7))}${hill('h3', wave(628, 5, 240, seed))}${extra}</svg>`;
+}
+/* arrow keys move to the nearest one in that direction */
+function arrows(box, sel) {
+  box.addEventListener('keydown', (e) => {
+    const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key], from = e.target.closest(sel);
+    if (!d || !from || e.altKey || e.ctrlKey || e.metaKey) return;
+    e.preventDefault();
+    const mid = (el) => { const r = el.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }, [x, y] = mid(from);
+    const near = $$(sel, box).filter((el) => el !== from && el.offsetParent).map((el) => { const [a, b] = mid(el), on = (a - x) * d[0] + (b - y) * d[1], off = Math.abs((a - x) * d[1]) + Math.abs((b - y) * d[0]); return { el, on, k: on + off * 3 }; }).filter((n) => n.on > 6).sort((a, b) => a.k - b.k)[0];
+    near?.el.focus();
+  });
+}
+/* starting to play: the same small stand-in everywhere */
+function play(title, line, who = heroOf('pip'), back = 'Leave the game') {
+  const from = document.activeElement, el = $('#play');
+  el.innerHTML = `${scene({ seed: 3 })}<p>${ui.escape(line)}</p><h2 tabindex="-1">${ui.escape(title)}</h2><button class="ui-btn ui-btn--xl" id="leave">${back}</button><div class="hop" style="position:absolute;left:50%;bottom:7vh;width:150px;margin-left:-75px">${hero(who)}</div>`;
+  el.hidden = false; $('main').inert = true; $('h2', el).focus(); ui.settle(el);
+  $('#leave').onclick = () => { el.hidden = true; $('main').inert = false; document.dispatchEvent(new Event('left')); if (from?.isConnected) from.focus(); };
+}
+/* ---- this screen ---- */
+const ic = (d) => `<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="${d}"/></svg>`;
+const sw = (id, name, note) => ({ id, name, note }), pick = (id, name, words) => ({ id, name, words });
+const TOPICS = [
+  { id: 'see', name: 'Seeing', icon: ui.icon('eye'), sets: [pick('size', 'Text size', ['Normal', 'Large', 'Largest']), sw('strong', 'High contrast', 'Plain background, thick outlines'), pick('code', 'Colours of friends and foes', ['As drawn', 'Blue and orange', 'Purple and yellow']), sw('aloud', 'Read the menus aloud', 'Says what is chosen')] },
+  { id: 'hear', name: 'Hearing', icon: ic('M6 8a4 4 0 0 1 8 0c0 3-3 3.500-3 6a2.500 2.500 0 0 1-4.500 1.500M8.500 8.500a1.500 1.500 0 0 1 3 0'), sets: [sw('subs', 'Subtitles', 'For everything that is said'), sw('who', 'Name of the speaker', 'In front of each line'), sw('signs', 'Show sounds as signs', 'With an arrow to where they come from'), sw('mono', 'Same sound in both ears', 'For hearing on one side')] },
+  { id: 'move', name: 'Moving', icon: ic('M7 10V4.500a1.300 1.300 0 0 1 2.600 0V9m0-1a1.300 1.300 0 0 1 2.600 0v1.500a1.300 1.300 0 0 1 2.500.200V13a4.500 4.500 0 0 1-4.500 4.500c-2.200 0-3.200-.900-4.200-2.600l-1.800-3a1.200 1.200 0 0 1 2-1.300l.800 1'), sets: [pick('run', 'Running', ['Hold the button', 'Press once']), pick('aim', 'Aim help', ['Off', 'Some', 'Strong']), sw('one', 'Play with one hand', 'Everything on the left half of the keyboard'), sw('mash', 'Hold instead of pressing fast', 'For doors and ropes')] },
+  { id: 'react', name: 'Reacting', icon: ui.icon('clock'), sets: [pick('speed', 'Speed of the game', ['Full', 'Three quarters', 'Half']), sw('safe', 'Cannot be hurt', 'Stars still count'), sw('wait', 'No time limits', 'Clocks stand still')] },
+  { id: 'feel', name: 'Comfort', icon: ui.icon('heart'), sets: [pick('shake', 'Camera shake', ['Full', 'Little', 'None']), sw('still', 'Less movement', 'No sliding background'), sw('flash', 'No flashing lights', 'Slow fades instead'), sw('spider', 'Hide spiders', 'They become grey stones')] },
+];
+const START = { size: 0, strong: false, code: 0, aloud: false, subs: true, who: true, signs: false, mono: false, run: 0, aim: 0, one: false, mash: false, speed: 0, safe: false, wait: false, shake: 0, still: false, flash: false, spider: false };
+const S = { ...START, ...(ui.state === 'changed' ? { size: 2, strong: true, code: 1, signs: true } : {}) };
+let topic = ui.state === 'comfort' ? 'feel' : 'see';
+const SPIDER = `<svg class="hero spider" viewBox="-62 -118 124 126" aria-hidden="true"><path class="leg" d="M-22-34l-26-18-8 30M-24-24l-30-2-2 24M22-34l26-18 8 30M24-24l30-2 2 24M-16-14l-20 14M16-14l20 14"/><circle class="bd" cy="-32" r="28"/>${eyes(-9, -38, 18, 6)}</svg>`;
+const STONE = `<svg class="hero" style="--h:var(--text-muted)" viewBox="-62 -118 124 126" aria-hidden="true"><path class="b" d="M-40-6c-12-24 4-54 32-58s52 16 50 42q-2 22-24 22h-40q-12 0-18-6z"/></svg>`;
+$('#screen').insertAdjacentHTML('afterbegin', scene({ seed: 4 }));
+$('#topics').innerHTML = TOPICS.map((x) => `<button class="topic" role="tab" id="t-${x.id}" data-id="${x.id}" aria-controls="panel">${x.icon}<span>${x.name}</span></button>`).join('');
+$('#look').innerHTML = `<div class="far"><svg viewBox="0 0 400 160" preserveAspectRatio="none" aria-hidden="true"><path class="h1" d="M0 70C80 0 130 20 210 65S340 10 400 50V160H0z"/><path class="h2" d="M0 120C70 70 160 80 230 115S350 80 400 105V160H0z"/></svg></div><div class="ground"></div><div class="fig pip">${hero(heroOf('pip'))}</div><div class="fig pal"><span class="mark">Friend</span>${hero(heroOf('moss'))}</div><div class="fig foe"><span class="mark">Foe</span><span id="foe"></span><span class="aim" id="aim"></span></div><div class="sign" id="sign">${ui.icon('arrow-right', 'sm')}<span id="signw"></span></div><p class="now" id="now"></p><p class="sub" id="sub"></p>`;
+function panel() {
+  const x = TOPICS.find((q) => q.id === topic);
+  $$('.topic').forEach((b) => { const on = b.dataset.id === topic; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; }); $('#panel').setAttribute('aria-labelledby', `t-${topic}`);
+  $('#panel').innerHTML = x.sets.map((s) => s.words ? `<div class="set"><b id="l-${s.id}">${s.name}</b><div class="ui-segment" role="group" aria-labelledby="l-${s.id}" data-id="${s.id}">${s.words.map((w, i) => `<button data-value="${i}" aria-pressed="${S[s.id] === i}">${w}</button>`).join('')}</div></div>` : `<div class="set"><label for="s-${s.id}"><span><b>${s.name}</b><small id="n-${s.id}">${s.note}</small></span><input class="ui-switch ui-switch--lg" type="checkbox" role="switch" id="s-${s.id}" aria-label="${s.name}" aria-describedby="n-${s.id}" ${S[s.id] ? 'checked' : ''}></label></div>`).join('')
+    + `<div class="set"><span></span><button class="ui-btn ui-btn--link" id="reset" hidden>Put ${x.name.toLowerCase()} back</button></div>`;
+  changed();
+}
+const ids = () => TOPICS.find((q) => q.id === topic).sets.map((s) => s.id);
+const changed = () => { const c = ids().some((i) => S[i] !== START[i]); $('#reset').hidden = !c; $('#reset').parentNode.hidden = !c; };
+const NOW = { run: () => ['Hold Shift to run', 'Press Shift once: Pip runs until you press again'][S.run], aim: () => ['You aim alone', 'Aim jumps to a foe that is close', 'Aim finds the nearest foe'][S.aim], one: () => S.one ? 'Walk with A and D, jump with W, throw with E' : 'Two hands: walk left, jump right', mash: () => S.mash ? 'Hold E to open the door' : 'Press E quickly to open the door', speed: () => ['Full speed', 'Three quarters of the speed', 'Half the speed'][S.speed], safe: () => S.safe ? 'Pip cannot be hurt' : 'Three hearts', wait: () => S.wait ? 'The clock stands still' : 'Clocks run', shake: () => ['The picture shakes on a hard landing', 'It shakes a little', 'It stands still'][S.shake], still: () => S.still ? 'Nothing moves by itself' : '', flash: () => S.flash ? 'Lightning fades in slowly' : '', mono: () => S.mono ? 'Both ears hear everything' : 'Left and right differ', aloud: () => S.aloud ? 'Menus are read aloud' : '', spider: () => S.spider ? 'Spiders are stones now' : '' };
+function paint(last) {
+  const l = $('#look'), code = [['', ''], ['var(--c1)', 'var(--c2)'], ['var(--c4)', 'var(--c3)']][S.code];
+  $('#screen').style.setProperty('--k', [1, 1.2, 1.45][S.size]);
+  l.classList.toggle('is-strong', S.strong); l.classList.toggle('is-code', !!S.code); l.classList.toggle('is-still', S.still); l.style.setProperty('--pal', code[0]); l.style.setProperty('--foe', code[1]); l.style.setProperty('--sp', [1, .75, .5][S.speed]); l.style.setProperty('--sh', [9, 3, 0][S.shake]);
+  $('#foe').innerHTML = S.spider ? STONE : SPIDER; $('#sub').hidden = !S.subs; $('#sub').textContent = `${S.who ? 'Moss: ' : ''}Careful, over there.`;
+  $('#sign').hidden = !S.signs; $('#signw').textContent = S.spider ? 'Stone' : 'Spider'; const a = [0, 74, 128][S.aim]; $('#aim').hidden = !a; $('#aim').style.width = $('#aim').style.height = `${a}px`;
+  $('#now').textContent = last && NOW[last] ? NOW[last]() : ''; if (last === 'shake') { l.classList.remove('shake'); void l.offsetWidth; l.classList.add('shake'); }
+}
+function say(text) { if (S.aloud && 'speechSynthesis' in window) { speechSynthesis.cancel(); speechSynthesis.speak(new SpeechSynthesisUtterance(text)); } }
+function set(id, v, name) { S[id] = v; paint(id); changed(); say(name); }
+$('#panel').addEventListener('ui:change', (e) => { const g = e.target.closest('[data-id]'); if (g) set(g.dataset.id, +e.detail.value, e.target.textContent); });
+$('#panel').addEventListener('change', (e) => { if (e.target.id.startsWith('s-')) set(e.target.id.slice(2), e.target.checked, `${e.target.getAttribute('aria-label')} ${e.target.checked ? 'on' : 'off'}`); });
+$('#panel').addEventListener('click', (e) => { if (e.target.id !== 'reset') return; const was = { ...S }; ids().forEach((i) => { S[i] = START[i]; }); panel(); paint(); $(`#t-${topic}`).focus(); ui.toast('Put back', { action: 'Undo', onAction() { Object.assign(S, was); panel(); paint(); } }); });
+const go = (id) => { topic = id; panel(); paint(); say(TOPICS.find((x) => x.id === id).name); };
+$('#topics').onclick = (e) => { const b = e.target.closest('.topic'); if (b) go(b.dataset.id); };
+$('#topics').onkeydown = (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); const i = (TOPICS.findIndex((x) => x.id === topic) + d + 5) % 5; go(TOPICS[i].id); $(`#t-${topic}`).focus(); };
+$('#done').onclick = () => play('Meadow 8, Windy Ridge', 'You go on in', heroOf('pip'), 'Back to the settings');
+panel(); paint();
+</script>
+</body>
+</html>

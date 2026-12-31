@@ -83,7 +83,8 @@ One column, no contents list. Edit stands beside the way back. While editing, th
 - [Metric explorer](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages/metric-explorer.md): Pick a measure, a split and limits at the side. One large chart answers.
 - [Article and blog post pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md): Let someone read an article, or find one part of it, without distraction.
 - Alternative to [Single report explorer](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-screen/single-report-explorer.md) in Analytics screens: Fill in a sentence to ask a question, then save the chart with what you found.
-- Alternative to [Step-by-step query builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders/step-by-step-query-builder.md) in Report builders: Stack steps such as keep, summarise and sort; each one shows how many rows are left.
+- Alternative to [Written report with live figures](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-stories/report-with-live-figures.md) in Data stories and written reports: Plain sentences with figures inside that follow the month you choose.
+- Alternative to [Block report editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-stories/block-report-editor.md) in Data stories and written reports: Build a report from blocks of text, figures, charts and tables, and move them around.
 
 ## Tested by agents, not by people
 

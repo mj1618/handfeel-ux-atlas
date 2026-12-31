@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live run screen with a map</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+.map { position: absolute; inset: 0; width: 100%; height: 100%; display: block; background: color-mix(in oklab, var(--text) 7%, var(--surface)); }
+.map .st { stroke: var(--surface); stroke-width: 9; } .map .st--l { stroke-width: 20; }
+.map .park { fill: color-mix(in oklab, var(--good) 16%, var(--surface)); } .map .water { fill: none; stroke: color-mix(in oklab, var(--c1) 30%, var(--surface)); stroke-width: 44; stroke-linecap: round; }
+.map .path { fill: none; stroke: var(--surface); stroke-width: 4; stroke-dasharray: 9 7; }
+.map text { font: 500 17px var(--font-ui); fill: var(--text); }
+.map .r { fill: none; stroke-linecap: round; stroke-linejoin: round; } .map .r--case { stroke: var(--surface); stroke-width: 15; } .map .r--plan { stroke: var(--text-muted); stroke-width: 6; stroke-dasharray: .001 .11; } .map .r--done { stroke: var(--accent); stroke-width: 9; } .map .r--hi { stroke: var(--text); stroke-width: 13; }
+.map .me { fill: var(--accent); stroke: var(--surface); stroke-width: 5; } .map .halo { fill: var(--accent); fill-opacity: .16; } .map .end { fill: var(--surface); stroke: var(--text); stroke-width: 5; }
+.hold { position: relative; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; } .hold::before { content: ""; position: absolute; inset: 0; background: color-mix(in oklab, var(--text) 22%, transparent); transform: scaleX(0); transform-origin: left; transition: transform .15s; } .hold.is-held::before { transform: none; transition: transform .9s linear; } .hold > * { position: relative; }
+.stage { position: relative; height: 100vh; height: 100dvh; min-height: 560px; overflow: hidden; } .map { cursor: grab; touch-action: none; } .map:active { cursor: grabbing; }
+.turn { position: absolute; top: 16px; left: 16px; right: 16px; max-width: 440px; display: grid; grid-template-columns: 48px minmax(0, 1fr); align-items: center; gap: 14px; padding: 14px 18px; border-radius: 16px; background: var(--strong); color: var(--on-strong); box-shadow: var(--shadow); } .turn .ui-icon { width: 40px; height: 40px; } .turn b { display: block; font-size: 24px; line-height: 1.2; font-weight: 600; } .turn span { font-size: var(--fs-16); }
+.off { background: var(--warn); color: var(--surface); }
+.zoom { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); display: grid; gap: 8px; } .zoom .ui-btn { width: 48px; height: 48px; padding: 0; box-shadow: var(--shadow); } 
+.back { position: absolute; left: 50%; transform: translateX(-50%); box-shadow: var(--shadow); }
+.bar { position: absolute; left: 0; right: 0; bottom: 0; background: var(--surface); border-top: 1px solid var(--line); border-radius: 20px 20px 0 0; padding: 0 var(--sp-6) var(--sp-6); display: grid; gap: var(--sp-4); } .grip { justify-self: center; width: 100%; max-width: 240px; height: 28px; border: 0; background: none; cursor: pointer; display: grid; place-items: center; margin-bottom: -8px; touch-action: none; border-radius: 14px; } .grip::before { content: ""; width: 40px; height: 5px; border-radius: 3px; background: var(--line-field); }
+.fs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); text-align: center; } .fs b { display: block; font-size: 40px; line-height: 1.1; font-weight: 600; letter-spacing: -.03em; font-variant-numeric: tabular-nums; } .fs span { color: var(--text-muted); font-size: var(--fs-16); }
+.is-up .fs { grid-template-columns: 1fr; gap: var(--sp-4); } .is-up .fs b { font-size: clamp(64px, 13vh, 104px); line-height: 1; }
+.acts { display: flex; gap: 12px; } .acts .ui-btn { flex: 1; height: 60px; font-size: 18px; border-radius: 14px; } .is-paused .fs b { color: var(--text-muted); }
+@media (min-width: 861px) { .bar { left: 24px; right: auto; bottom: 24px; width: 440px; border: 0; border-radius: 20px; box-shadow: var(--shadow); } .turn { top: 24px; left: 24px; } }
+@media (max-width: 640px) { .bar { padding: 0 var(--sp-4) var(--sp-4); } .fs b { font-size: 34px; } }
+</style>
+</head>
+<body>
+<main class="stage" id="stage"><h1 class="ui-sr">Outdoor run on the Alder Creek loop</h1>
+  <svg class="map" id="map" tabindex="0" role="application" aria-label="Map with your route. Arrow keys move it, plus and minus zoom"></svg>
+  <div class="turn" id="turn"></div>
+  <div class="zoom"><button class="ui-btn" type="button" id="zin" aria-label="Zoom in"><i data-ui-icon="plus"></i></button><button class="ui-btn" type="button" id="zout" aria-label="Zoom out"><i data-ui-icon="minus"></i></button></div>
+  <button class="ui-btn ui-btn--lg back" type="button" id="back" hidden><i data-ui-icon="pin sm"></i>Back to me</button>
+  <section class="bar" id="bar" aria-label="Your run"><button class="grip" type="button" id="grip" aria-expanded="false" aria-label="Large figures"></button><div class="fs"><div><b id="p"></b><span>min/km</span></div><div><b id="d"></b><span>km</span></div><div><b id="t"></b><span>time</span></div></div><div class="acts" id="acts"></div></section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const SPLITS = [341, 333, 328, 326, 324, 331, 319, 312], mmss = s => { s = Math.round(s); const h = s / 3600 | 0, m = (s % 3600) / 60 | 0, x = String(s % 60).padStart(2, '0'); return h ? `${h}:${String(m).padStart(2, '0')}:${x}` : `${m}:${x}`; };
+// The map is drawn: streets, a creek, a park and one loop of 8.2 km. Real products put their map here.
+const PTS = [[300, 690], [330, 610], [410, 590], [440, 500], [520, 470], [545, 380], [500, 300], [560, 210], [670, 170], [780, 195], [850, 280], [835, 390], [760, 440], [700, 520], [720, 610], [660, 700], [560, 730], [450, 720], [370, 745], [300, 690]];
+const ROUTE = PTS.reduce((d, p, i, a) => { if (!i) return `M${p}`; const q = a[i - 1], b = a[i - 2] || q, n = a[i + 1] || p, k = 7; return `${d}C${q[0] + (p[0] - b[0]) / k},${q[1] + (p[1] - b[1]) / k} ${p[0] - (n[0] - q[0]) / k},${p[1] - (n[1] - q[1]) / k} ${p}`; }, '');
+const KM = 8.2, line = (c, a = 0, b = KM) => `<path class="r ${c}" d="${ROUTE}" pathLength="${KM}" stroke-dasharray="0 ${a} ${Math.max(0, b - a)} 99"/>`;
+const land = () => { let s = ''; for (let i = -22; i < 36; i++) s += `<path class="st${i % 4 ? '' : ' st--l'}" d="M${i * 95} -1600V2600"/><path class="st${i % 4 ? '' : ' st--l'}" d="M-2200 ${i * 80}H3400"/>`;
+  return `<g transform="rotate(-11 560 450)">${s}</g><path class="park" d="M590 95C720 60 900 110 950 230c40 100 5 220-90 280-80 50-140 20-190-40-60-70-160-110-150-210 5-80 10-145 70-165z"/><path class="path" d="M610 330c60-60 150-40 260-130M680 130c10 120 60 180 150 260"/><path class="water" d="M-1500 1500C-600 1250-100 1010 180 890 420 790 380 650 500 560 600 480 420 400 440 260 460 90 700 20 760-160 860-450 1400-900 2300-1500"/><text x="690" y="285">Linden Park</text>`; };
+function fit(svg, pad = {}, box = [280, 150, 590, 620]) { const r = svg.getBoundingClientRect(), p = { t: 30, r: 30, b: 30, l: 30, ...pad }, w = Math.max(60, r.width - p.l - p.r), h = Math.max(60, r.height - p.t - p.b), k = Math.max(box[2] / w, box[3] / h) || 1;
+  svg.setAttribute('viewBox', [box[0] + box[2] / 2 - (p.l + w / 2) * k, box[1] + box[3] / 2 - (p.t + h / 2) * k, r.width * k || 1, r.height * k || 1].map(n => n.toFixed(1)).join(' ')); }
+const at = (svg, km) => { const p = svg.querySelector('.r'), q = p.getPointAtLength(p.getTotalLength() * Math.min(1, km / KM)); return [q.x.toFixed(1), q.y.toFixed(1)]; };
+// Hold to finish: 0.9 s with finger, mouse, Space or Enter. A short press only says what to do.
+function holdButton(b, done, hint) { let t, on = 0; const start = () => { if (on) return; on = 1; b.classList.add('is-held'); t = setTimeout(() => { on = 2; b.classList.remove('is-held'); done(); }, 900); }, stop = () => { if (on === 1) { clearTimeout(t); hint(); } b.classList.remove('is-held'); setTimeout(() => { on = 0; }); };
+  b.onpointerdown = e => { if (!e.button) { b.setPointerCapture(e.pointerId); start(); } }; b.onpointerup = b.onpointercancel = stop; b.oncontextmenu = e => e.preventDefault();
+  b.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!e.repeat) start(); } }; b.onkeyup = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); stop(); } }; b.onblur = () => { if (on === 1) { clearTimeout(t); on = 0; b.classList.remove('is-held'); } };
+  b.onclick = e => { if (!on && !e.detail) done(); }; }
+const map = $('map'); let t, km, pace, mode, up, zoom, off, free;
+const ARROW = { left: '<path d="M34 40V24a8 8 0 0 0-8-8H8M16 7 7 16l9 9"/>', back: '<path d="M10 40V18a10 10 0 0 1 20 0v10M22 21l8 8 8-8"/>', flag: '<path d="M12 42V8h20l-5 7 5 7H12"/>' }, arrow = k => `<svg class="ui-icon" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ARROW[k]}</svg>`;
+function seed() { const s = ui.state; t = 1751; km = 5.3; pace = 331; mode = s === 'paused' ? 'paused' : 'run'; up = s === 'large-figures'; zoom = 1; off = [0, 0]; free = s === 'no-route'; base(); draw(); }
+function base() { map.innerHTML = `${land()}${free ? '' : `${line('r--case')}${line('r--plan', km)}`}${line('r--case', 0, km)}${line('r--done', 0, km)}<circle class="halo" r="34"/><circle class="me" r="13"/>`; const me = at(map, km); if (ui.state === 'off-route') { me[0] = +me[0] - 74; me[1] = +me[1] - 22; map.insertAdjacentHTML('beforeend', `<path class="r r--done" d="M${at(map, km)}L${me}"/>`); map.append(map.querySelector('.halo'), map.querySelector('.me')); } map.querySelectorAll('.halo,.me').forEach(c => { c.setAttribute('cx', me[0]); c.setAttribute('cy', me[1]); }); map.me = me.map(Number); }
+function view() { const w = 520 / zoom, wide = innerWidth > 860, b = $('bar').offsetHeight; fit(map, wide ? { l: 480, t: 40, r: 80, b: 40 } : { b: Math.min(b, innerHeight - 220) + 10, t: 100 }, [map.me[0] - w / 2 + off[0], map.me[1] - w / 2 + off[1], w, w]); $('back').hidden = !off[0] && !off[1]; $('back').style.bottom = wide ? '32px' : `${b + 12}px`; }
+function figs() { $('p').textContent = mmss(pace); $('d').textContent = km.toFixed(2); $('t').textContent = mmss(t); }
+function draw() { const T = $('turn'), s = ui.state; $('stage').classList.toggle('is-paused', mode === 'paused'); $('bar').classList.toggle('is-up', up); $('grip').setAttribute('aria-expanded', up); T.hidden = free || mode === 'end'; T.classList.toggle('off', s === 'off-route'); T.innerHTML = s === 'off-route' ? `${arrow('back')}<div><b>Turn around</b><span>The route is 80 m behind you</span></div>` : `${arrow('left')}<div><b>Left in <span id="m" style="font-size:inherit">120</span> m</b><span>Onto the creek path</span></div>`; figs(); acts(); view(); if (s === 'off-route' && mode === 'run') ui.say('Turn around. The route is 80 metres behind you'); }
+function acts() { const a = $('acts'); if (mode === 'run') { a.innerHTML = `<button class="ui-btn ui-btn--primary" type="button" id="pause">${ui.icon('pause')}Pause</button>`; $('pause').onclick = () => { mode = 'paused'; draw(); $('res').focus({ focusVisible: false }); ui.settle(a); ui.say('Paused'); }; }
+  else if (mode === 'paused') { a.innerHTML = '<button class="ui-btn hold" type="button" id="fin"><span id="fl">Hold to finish</span></button><button class="ui-btn ui-btn--primary" type="button" id="res">Resume</button>'; $('res').onclick = () => { mode = 'run'; draw(); $('pause').focus({ focusVisible: false }); ui.settle(a); }; holdButton($('fin'), () => { mode = 'end'; draw(); $('again').focus({ focusVisible: false }); ui.settle(a); ui.say('Run saved'); }, () => { $('fl').textContent = 'Keep holding'; }); }
+  else { a.innerHTML = '<button class="ui-btn" type="button" id="again">Saved. Go on with this run</button>'; $('again').onclick = () => { mode = 'run'; draw(); $('pause').focus({ focusVisible: false }); ui.settle(a); }; } }
+let down = null; map.onpointerdown = e => { down = [e.clientX, e.clientY, ...off]; map.setPointerCapture(e.pointerId); }; map.onpointermove = e => { if (!down) return; const k = map.viewBox.baseVal.width / map.clientWidth; off = [down[2] - (e.clientX - down[0]) * k, down[3] - (e.clientY - down[1]) * k]; view(); }; map.onpointerup = map.onpointercancel = () => { down = null; };
+const z = f => { zoom = Math.min(3, Math.max(.5, zoom * f)); view(); }; $('zin').onclick = () => z(1.4); $('zout').onclick = () => z(1 / 1.4); map.addEventListener('wheel', e => { e.preventDefault(); z(e.deltaY < 0 ? 1.12 : 1 / 1.12); }, { passive: false });
+map.onkeydown = e => { const m = { ArrowLeft: [-40, 0], ArrowRight: [40, 0], ArrowUp: [0, -40], ArrowDown: [0, 40] }[e.key]; if (m) { e.preventDefault(); off = [off[0] + m[0] / zoom, off[1] + m[1] / zoom]; view(); } else if (e.key === '+' || e.key === '=') z(1.4); else if (e.key === '-') z(1 / 1.4); };
+$('back').onclick = () => { off = [0, 0]; zoom = 1; view(); map.focus({ focusVisible: false }); };
+let gy = null, moved; $('grip').onpointerdown = e => { gy = e.clientY; moved = false; $('grip').setPointerCapture(e.pointerId); }; $('grip').onpointerup = e => { const d = e.clientY - gy; gy = null; if (Math.abs(d) > 24) { moved = true; up = d < 0; draw(); } }; $('grip').onclick = () => { if (moved) { moved = false; return; } up = !up; draw(); };
+let n = 0; setInterval(() => { if (mode !== 'run' || window.hf && hf.paused) return; n++; t++; km += 1 / pace; if (n % 4 === 0) pace = 331 + [0, 3, 5, 2, -2, -4, -1][n / 4 % 7]; figs(); if ($('m')) $('m').textContent = Math.max(10, 120 - Math.round(n * .3) * 10); if (n % 3 === 0 && ui.state !== 'off-route') { base(); view(); } }, 1000);
+addEventListener('resize', view); document.addEventListener('ui:state', () => { n = 0; seed(); }); seed();
+</script>
+</body>
+</html>

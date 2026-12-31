@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magnetic lasso</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 24px; background: var(--bg); }
+  .ed { max-width: 1120px; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: clip; }
+  .ed__top, .ed__foot { display: flex; align-items: center; gap: 8px; padding: 10px 16px; min-width: 0; } .ed__top { border-bottom: 1px solid var(--line); } .ed__foot { border-top: 1px solid var(--line); min-height: 56px; flex-wrap: wrap; column-gap: 16px; }
+  .ed__top h1 { flex: 1; min-width: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); margin: 0; }
+  .ed__foot p { flex: 1 1 240px; margin: 0; min-width: 0; }
+  .stage { position: relative; overflow: hidden; }
+  .art { position: relative; display: block; width: 100%; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; outline-offset: -3px; }
+  .art:focus-visible { outline: 3px solid var(--accent); }
+  .dot { display: inline-block; width: 16px; height: 16px; border-radius: 50%; border: 1px solid var(--line-press); flex: none; }
+  @media (max-width: 859px) { body { padding: 0; background: var(--surface); } .ed { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; } }
+  @media (max-width: 639px) { .ed__foot p { flex-basis: 100%; min-height: 40px; } }
+  .photo { position: absolute; top: 0; } .art { cursor: crosshair; }
+  .under { fill: none; stroke: var(--on-strong); stroke-linejoin: round; } .ants { fill: none; stroke: var(--strong); animation: ants 1s linear infinite; } @keyframes ants { to { stroke-dashoffset: -12; } }
+  @media (prefers-reduced-motion: reduce) { .ants { animation: none; } }
+  .veil { fill: var(--scrim); fill-opacity: .7; fill-rule: evenodd; pointer-events: none; }
+  .line { fill: none; stroke: var(--primary); stroke-linejoin: round; stroke-linecap: round; } .grip { fill: var(--surface); stroke: var(--primary); } .grip.is-live { fill: var(--primary); }
+  .tag rect { fill: var(--strong); } .tag text { fill: var(--on-strong); font: var(--fw-medium) 13px var(--font-ui); text-anchor: middle; font-variant-numeric: tabular-nums; }
+  .slide { display: flex; align-items: center; gap: 10px; min-width: 0; } .slide input { width: 170px; min-width: 0; min-height: 24px; accent-color: var(--primary); } .slide output { min-width: 28px; text-align: right; }
+  @media (max-width: 639px) { .slide { flex: 1 1 100%; } .slide input { flex: 1; min-height: 44px; } .tools { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="ed">
+  <header class="ed__top"><h1>Magnetic lasso</h1>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" type="button" data-ui-tip="Undo" data-ui-tip-key="mod+z" data-ui-key="mod+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="undo"></i></button>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="redo" type="button" data-ui-tip="Redo" data-ui-key="mod+shift+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="redo"></i></button>
+    <button class="ui-btn ui-btn--primary" id="paint" type="button" data-ui-menu="colours" data-ui-align="end" disabled>Change colour</button>
+  </header>
+  <div class="ui-menu" id="colours" popover aria-label="New colour"></div>
+  <div class="stage" id="stage"><canvas class="photo" id="photo" width="2240" height="1120" aria-hidden="true"></canvas><svg class="art" id="art" tabindex="0" role="application" aria-label="Photo of a plant, a mug, a picture and a clock" aria-describedby="hint keys"></svg></div>
+  <footer class="ed__foot" data-ui-foot><p class="ui-small" id="hint"></p><label class="slide ui-small"><span>Reach</span><input type="range" id="reach" min="4" max="40" value="14"><output id="reach-v" class="ui-num">14</output></label>
+    <span class="ui-segment" role="group" aria-label="The next selection" id="modes"><button type="button" data-value="new" aria-pressed="true">New</button><button type="button" data-value="add" aria-pressed="false">Add</button><button type="button" data-value="sub" aria-pressed="false">Take away</button></span>
+    <button class="ui-btn" id="shut" type="button" hidden>Close outline</button><button class="ui-btn ui-btn--ghost" id="none" type="button" data-ui-tip="Deselect" data-ui-tip-key="mod+d" disabled>Deselect</button></footer>
+  <p class="ui-sr" id="keys">Arrow keys move a cross, with Shift faster. The line follows the nearest edge. Space sets a point, Enter closes the outline, Backspace takes the last point back.</p>
+</main>
+<script>
+/* Edges cost little and flat areas a lot, so the cheapest way from the last point to the pointer runs along the edge. Worked out at half size. */
+const C = 2, CW = 560, CH = 280, SPAN = 95; let edge = null, pts = [], parts = [], live = null, tree = null, reach = 14, op = 'new', drag = null, last = null, aim = null;
+function findEdges() {
+  const g = new Float32Array(CW * CH), v = new Float32Array(CW * CH * 3); for (let y = 0; y < CH; y++) for (let x = 0; x < CW; x++) for (let c = 0; c < 3; c++) { let s = 0; for (let j = 0; j < 2; j++) for (let i = 0; i < 2; i++) s += look[4 * ((y * 2 + j) * W + x * 2 + i) + c]; v[3 * (y * CW + x) + c] = s / 4; }
+  let top = 1; for (let y = 1; y < CH - 1; y++) for (let x = 1; x < CW - 1; x++) { let m = 0; for (let c = 0; c < 3; c++) { const f = (a, b) => v[3 * ((y + b) * CW + x + a) + c], dx = f(1, -1) + 2 * f(1, 0) + f(1, 1) - f(-1, -1) - 2 * f(-1, 0) - f(-1, 1), dy = f(-1, 1) + 2 * f(0, 1) + f(1, 1) - f(-1, -1) - 2 * f(0, -1) - f(1, -1); m = Math.max(m, Math.hypot(dx, dy)); } g[y * CW + x] = m; }
+  for (let i = 0; i < g.length; i++) g[i] = Math.min(1, g[i] / 260); edge = g;
+}
+const cell = (p) => ({ x: clamp(Math.floor((p.x - X0) / C), 1, CW - 2), y: clamp(Math.floor(p.y / C), 1, CH - 2) }), real = (i) => ({ x: X0 + (i % CW + .5) * C, y: (Math.floor(i / CW) + .5) * C });
+/* The strongest edge within reach of the pointer. */
+function stick(p) { if (!edge) findEdges(); const c = cell(p), r = Math.max(1, Math.round(reach / C)); let best = c.y * CW + c.x, top = .12; for (let y = Math.max(1, c.y - r); y <= Math.min(CH - 2, c.y + r); y++) for (let x = Math.max(1, c.x - r); x <= Math.min(CW - 2, c.x + r); x++) { const d = Math.hypot(x - c.x, y - c.y); if (d > r) continue; const s = edge[y * CW + x] * (1 - .5 * d / (r + 1)); if (s > top) { top = s; best = y * CW + x; } } return best; }
+function grow(from) {
+  const cx = from % CW, cy = Math.floor(from / CW), x0 = Math.max(1, cx - SPAN), x1 = Math.min(CW - 2, cx + SPAN), y0 = Math.max(1, cy - SPAN), y1 = Math.min(CH - 2, cy + SPAN), cost = new Float32Array(CW * CH).fill(1e9), prev = new Int32Array(CW * CH).fill(-1), Q = [], B = 24; cost[from] = 0; (Q[0] = []).push(from);
+  for (let q = 0; q < Q.length; q++) for (let n = 0; Q[q] && n < Q[q].length; n++) { const i = Q[q][n]; if (Math.floor(cost[i] * B) !== q) continue; const x = i % CW, y = (i - x) / CW; for (let b = -1; b < 2; b++) for (let a = -1; a < 2; a++) { if (!a && !b) continue; const X = x + a, Y = y + b; if (X < x0 || X > x1 || Y < y0 || Y > y1) continue; const j = Y * CW + X, c = cost[i] + (.04 + (1 - edge[j]) ** 2) * (a && b ? 1.414 : 1); if (c < cost[j] - 1e-6) { cost[j] = c; prev[j] = i; const t = Math.floor(c * B); (Q[t] ||= []).push(j); } } }
+  return { from, prev, cost };
+}
+const way = (i) => { const o = []; while (i >= 0) { o.push(real(i)); if (i === tree.from) break; i = tree.prev[i]; } return o.reverse(); };
+const reachable = (p) => { const f = real(tree.from), m = (SPAN - 3) * C; return { x: clamp(p.x, f.x - m, f.x + m), y: clamp(p.y, f.y - m, f.y + m) }; };
+const smooth = (l) => l.length < 5 ? l : l.map((p, i) => { if (i < 2 || i > l.length - 3) return p; const s = [-2, -1, 0, 1, 2].map((d) => l[i + d]); return { x: s.reduce((a, q) => a + q.x, 0) / 5, y: s.reduce((a, q) => a + q.y, 0) / 5 }; });
+const whole = () => parts.flat(), dOf = (l, shut) => l.length ? 'M' + smooth(l).map((p) => `${n1(p.x)} ${n1(p.y)}`).join('L') + (shut ? 'Z' : '') : '';
+const pin = (i) => { if (tree) parts.push(way(i)); pts.push(i); tree = grow(i); live = null; };
+const home = (p, r) => pts.length > 2 && dist(p, real(pts[0])) < r;
+/* A long line sets a point by itself, a little behind the pointer where it has stopped changing. */
+const follow = (p) => { aim = p; if (!tree) return; live = way(stick(reachable(p))); while (live.length > 58) { const q = live[34], c = cell(q); pin(c.y * CW + c.x); live = way(stick(reachable(p))); } };
+const tool = {
+  busy: () => pts.length > 0, reset: () => { pts = []; parts = []; live = tree = null; }, load: () => tool.reset(), cancel: () => { if (!pts.length) return false; tool.reset(); return true; },
+  undo: () => { if (!pts.length) return false; pts.pop(); parts.pop(); live = null; if (!pts.length) { tool.reset(); return true; } tree = grow(pts.at(-1)); if (aim && cross) follow(aim); return true; },
+  close: () => { if (pts.length < 3) return; const f = real(pts[0]), l = real(pts.at(-1)); const end = Math.max(Math.abs(f.x - l.x), Math.abs(f.y - l.y)) < (SPAN - 3) * C ? way(pts[0]) : [f]; const d = dOf([...whole(), ...end], true); keep(); tool.reset(); commit(area(d), op); },
+  down(p, e) { if (home(p, near(e) * 1.2)) { drag = { shut: true }; return; } if (!pts.length) { op = opOf(e); if (paints.length) edge = null; pin(stick(p)); drag = { first: true, p }; return; } drag = { p }; follow(p); },
+  move(p, e, held) { if (drag?.shut) return; if (drag && held && dist(p, drag.p) > 6) drag.free = true; follow(p); if (held && drag?.free && home(p, near(e))) drag.end = true; else if (drag) drag.end = false; },
+  up(p, e, off) { const d = drag; drag = null; if (!d || off) return; if (d.shut || d.end) { tool.close(); return; } if (!d.free && last && e.timeStamp - last.t < 350 && dist(last.p, p) < 6) { last = null; tool.close(); return; } last = { t: e.timeStamp, p }; if (!d.first || d.free) { const i = stick(reachable(p)); if (i !== pts.at(-1)) pin(i); } },
+  tap(p, e) { if (home(p, 14)) { tool.close(); return; } if (!pts.length) { op = opOf(e); pin(stick(p)); } else { const i = stick(reachable(p)); if (i !== pts.at(-1)) pin(i); } say('Point set'); },
+  draw() { const k = view.k; let h = ''; if (pts.length) { const l = [...whole(), ...(live || [])]; h += lineOf(dOf(l)); h += pts.map((i, n) => { const p = real(i), on = !n && aim && home(aim, 14 / k), r = (n ? 4.5 : on ? 9 : 6.5) / k; return `<${n ? 'rect' : 'circle'} class="grip${on ? ' is-live' : ''}" ${n ? `x="${p.x - r}" y="${p.y - r}" width="${2 * r}" height="${2 * r}"` : `cx="${p.x}" cy="${p.y}" r="${r}"`} stroke-width="${2 / k}"/>`; }).join(''); } if (aim && (pts.length || cross)) h += `<circle class="under" cx="${aim.x}" cy="${aim.y}" r="${reach}" stroke-width="${3.5 / k}"/><circle class="line" cx="${aim.x}" cy="${aim.y}" r="${reach}" stroke-width="${1.5 / k}"/>`; return h; },
+  hint: () => pts.length ? 'Follow the edge roughly. Set a point where it goes wrong, and press the first point to close.' : mode === 'add' ? 'Click on the edge of what should be selected too.' : mode === 'sub' ? 'Click on the edge of what should not be selected.' : coarse ? 'Put your finger on an edge and drag along it. The line clings to it.' : 'Click on an edge and move along it. The line clings to it.',
+  after: () => { $('#shut').hidden = !(pts.length > 2 && !drag); },
+};
+
+const $ = (s) => document.querySelector(s), tone = (v, a = 1) => `rgb(${v.join(' ')} / ${a})`, n1 = (v) => Math.round(v * 10) / 10, dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), coarse = matchMedia('(pointer: coarse)').matches;
+
+/* The sample picture, drawn here. Its colours belong to the picture and stay the same in every theme. */
+const COL = { green: [70, 122, 86], green2: [86, 138, 96], green3: [58, 104, 78], clay: [196, 104, 72], cream: [244, 232, 212], ink: [48, 52, 62], yellow: [238, 186, 62], wood: [122, 84, 58], sky: [186, 214, 224], hill: [122, 164, 116], hill2: [112, 156, 92], pot: [226, 206, 180], navy: [52, 84, 128], red: [178, 62, 58], glass: [46, 92, 84] };
+const box = (x, y, w, h, r = 0) => ({ d: `M${x + r} ${y}h${w - 2 * r}a${r} ${r} 0 0 1 ${r} ${r}v${h - 2 * r}a${r} ${r} 0 0 1 ${-r} ${r}h${2 * r - w}a${r} ${r} 0 0 1 ${-r} ${-r}v${2 * r - h}a${r} ${r} 0 0 1 ${r} ${-r}z`, b: [x, y, w, h] });
+const ell = (x, y, rx, ry = rx) => ({ d: `M${x - rx} ${y}a${rx} ${ry} 0 1 1 ${2 * rx} 0a${rx} ${ry} 0 1 1 ${-2 * rx} 0z`, b: [x - rx, y - ry, 2 * rx, 2 * ry] });
+const seg = (x, y, a, b) => ({ d: `M${x} ${y}L${a} ${b}`, b: [Math.min(x, a), Math.min(y, b), Math.abs(a - x), Math.abs(b - y)] });
+const LEAVES = [[-162, 118, 24, 'green'], [-18, 118, 24, 'green'], [-140, 168, 28, 'green2'], [-40, 160, 28, 'green'], [-116, 196, 31, 'green'], [-64, 192, 31, 'green3'], [-90, 214, 34, 'green'], [-103, 124, 26, 'green3'], [-77, 124, 26, 'green2']];
+function leaf(ang, len, wid) {
+  const r = ang * Math.PI / 180, c = Math.cos(r), s = Math.sin(r), q = (x, y) => [265 + x * c - y * s, 388 + x * s + y * c], P = [[0, 0], [len * .3, -wid], [len * .75, -wid * .9], [len, 0], [len * .75, wid * .9], [len * .3, wid], [0, 0]].map((p) => q(...p)), f = (p) => p.map((v) => v.toFixed(1)).join(' ');
+  const mid = [P[0], P[3], q(len * .5, wid * .72), q(len * .5, -wid * .72)], xs = mid.map((p) => p[0]), ys = mid.map((p) => p[1]), x = Math.min(...xs), y = Math.min(...ys);
+  return { leaf: { d: `M${f(P[0])}C${f(P[1])} ${f(P[2])} ${f(P[3])}C${f(P[4])} ${f(P[5])} ${f(P[6])}z`, b: [x, y, Math.max(...xs) - x, Math.max(...ys) - y] }, vein: seg(...q(len * .2, 0).map((v) => +v.toFixed(1)), ...q(len * .84, 0).map((v) => +v.toFixed(1))) };
+}
+const ITEMS = [];
+const add = (id, name, kind, group, shape, fill, line, lw = 0) => ITEMS.push({ id, name, kind, group, ...shape, fill: fill && COL[fill], line: line && COL[line], lw });
+add('sky', 'Sky', 'Rectangle', 'picture', box(425, 70, 150, 200), 'sky'); add('sun', 'Sun', 'Circle', 'picture', ell(530, 125, 22), 'yellow');
+add('hill', 'Hill', 'Free shape', 'picture', { d: 'M425 206C462 168 500 172 575 214V270H425z', b: [425, 178, 150, 92] }, 'hill'); add('hill2', 'Front hill', 'Free shape', 'picture', { d: 'M425 246C480 236 520 206 575 196V270H425z', b: [425, 196, 150, 74] }, 'hill2');
+add('frame', 'Frame', 'Rectangle', 'picture', box(425, 70, 150, 200, 2), null, 'wood', 12);
+add('face', 'Clock face', 'Circle', 'clock', ell(690, 165, 54), 'cream', 'ink', 8);
+[[690, 121, 690, 131], [734, 165, 724, 165], [690, 209, 690, 199], [646, 165, 656, 165]].forEach((t, i) => add('tick' + i, 'Hour mark', 'Line', 'clock', seg(...t), null, 'ink', 4));
+add('hour', 'Hour hand', 'Line', 'clock', seg(690, 165, 668, 150), null, 'ink', 6); add('minute', 'Minute hand', 'Line', 'clock', seg(690, 165, 713, 137), null, 'ink', 4);
+LEAVES.forEach(([a, l, w, c], i) => { const o = leaf(a, l, w); add('leaf' + i, 'Leaf', 'Leaf', 'leaves', o.leaf, c); add('vein' + i, 'Leaf vein', 'Line', 'leaves', o.vein, null, 'hill', 2); });
+add('pot', 'Pot', 'Free shape', 'potgroup', { d: 'M205 400H325L311 492Q310 500 302 500H228Q220 500 219 492z', b: [205, 400, 120, 100] }, 'pot'); add('rim', 'Pot rim', 'Rectangle', 'potgroup', box(198, 380, 134, 28, 4), 'pot');
+add('handle', 'Mug handle', 'Free shape', 'mug', { d: 'M566 384C632 372 632 470 562 462', b: [558, 376, 64, 92] }, null, 'clay', 16);
+add('body', 'Mug', 'Free shape', 'mug', { d: 'M440 350H574V464Q574 500 538 500H476Q440 500 440 464z', b: [440, 350, 134, 150] }, 'clay'); add('stripe1', 'Stripe', 'Rectangle', 'mug', box(440, 392, 134, 12), 'cream'); add('stripe2', 'Stripe', 'Rectangle', 'mug', box(440, 412, 134, 12), 'cream');
+add('lemon1', 'Lemon', 'Ellipse', 'lemons', ell(664, 478, 31, 23), 'yellow'); add('lemon2', 'Lemon', 'Ellipse', 'lemons', ell(716, 488, 31, 23), 'yellow');
+add('book1', 'Book', 'Rectangle', 'books', box(10, 468, 138, 32, 3), 'navy'); add('book2', 'Book', 'Rectangle', 'books', box(22, 438, 118, 30, 3), 'red'); add('book3', 'Book', 'Rectangle', 'books', box(14, 412, 106, 26, 3), 'cream');
+add('glass', 'Bottle', 'Free shape', 'bottle', { d: 'M842 262H872V318C872 340 894 344 894 372V488Q894 500 882 500H832Q820 500 820 488V372C820 344 842 340 842 318z', b: [820, 262, 74, 238] }, 'glass'); add('label', 'Bottle label', 'Rectangle', 'bottle', box(820, 392, 74, 62), 'cream'); add('cap', 'Bottle cap', 'Rectangle', 'bottle', box(840, 250, 34, 20, 3), 'wood');
+
+/* The outline of an area that is known only as covered pixels: smooth closed loops, simplified. */
+function contour(f, w, h, tol = .2) {
+  const s = (x, y) => x < 0 || y < 0 || x >= w || y >= h ? 0 : f[y * w + x], L = 127.5, S = w + 2, next = new Map(), pt = new Map();
+  const put = (id, x0, y0, x1, y1) => { if (!pt.has(id)) { const a = s(x0, y0), b = s(x1, y1), t = (L - a) / (b - a); pt.set(id, { x: x0 + (x1 - x0) * t + .5, y: y0 + (y1 - y0) * t + .5 }); } };
+  for (let y = -1; y < h; y++) for (let x = -1; x < w; x++) {
+    const a = s(x, y) > L, b = s(x + 1, y) > L, c = s(x + 1, y + 1) > L, d = s(x, y + 1) > L; if (a === b && b === c && c === d) continue;
+    const at = (y + 1) * S + x + 1, cr = [];
+    if (a !== b) { put(2 * at, x, y, x + 1, y); cr.push([2 * at, a]); } if (b !== c) { put(2 * at + 3, x + 1, y, x + 1, y + 1); cr.push([2 * at + 3, b]); }
+    if (c !== d) { put(2 * (at + S), x, y + 1, x + 1, y + 1); cr.push([2 * (at + S), c]); } if (d !== a) { put(2 * at + 1, x, y, x, y + 1); cr.push([2 * at + 1, d]); }
+    cr.forEach(([id, out], i) => { if (out) next.set(id, cr[(i - 1 + cr.length) % cr.length][0]); });
+  }
+  const loops = [];
+  while (next.size) { const first = next.keys().next().value, l = []; let id = first; do { l.push(pt.get(id)); const n = next.get(id); next.delete(id); id = n; } while (id !== undefined && id !== first); if (l.length > 5) loops.push(thin(l, tol)); }
+  return loops;
+}
+function thin(l, tol) {
+  const keep = new Uint8Array(l.length), todo = [[0, l.length >> 1], [l.length >> 1, l.length]]; keep[0] = keep[l.length >> 1] = 1;
+  while (todo.length) { const [a, b] = todo.pop(), p = l[a], q = l[b % l.length], dx = q.x - p.x, dy = q.y - p.y, m = Math.hypot(dx, dy) || 1; let far = 0, at = -1; for (let i = a + 1; i < b; i++) { const d = Math.abs((l[i].x - p.x) * dy - (l[i].y - p.y) * dx) / m; if (d > far) { far = d; at = i; } } if (far > tol) { keep[at] = 1; todo.push([a, at], [at, b]); } }
+  return l.filter((_, i) => keep[i]);
+}
+const loopD = (loops, k = 1, dx = 0, dy = 0) => loops.map((l) => 'M' + l.map((p) => `${Math.round((p.x / k + dx) * 100) / 100} ${Math.round((p.y / k + dy) * 100) / 100}`).join('L') + 'Z').join('');
+
+const X0 = -110, W = 1120, H = 560, SS = 2, art = $('#art'), photo = $('#photo'), ctx = photo.getContext('2d'), COLOURS = [['Blue', [52, 104, 176]], ['Red', [190, 58, 62]], ['Green', [64, 136, 84]], ['Yellow', [232, 178, 48]], ['Grey', [128, 130, 136]]];
+/* Paint the still life like a photo: light from the left, soft shadows and a little grain. */
+const base = document.createElement('canvas'); base.width = W * SS; base.height = H * SS;
+(() => {
+  const c = base.getContext('2d'); c.scale(SS, SS); c.translate(-X0, 0);
+  const lin = (x, y, a, b, ...st) => { const g = c.createLinearGradient(x, y, a, b); st.forEach(([t, col, o]) => g.addColorStop(t, tone(col, o))); return g; }, K = [40, 28, 20], Wh = [255, 255, 255];
+  c.fillStyle = lin(X0, 0, X0 + W, H, [0, [240, 234, 224], 1], [1, [214, 204, 190], 1]); c.fillRect(X0, 0, W, 450);
+  c.fillStyle = lin(0, 450, 0, H, [0, [222, 206, 184], 1], [1, [198, 178, 152], 1]); c.fillRect(X0, 450, W, H); c.fillStyle = tone([176, 156, 130]); c.fillRect(X0, 450, W, 2);
+  const soft = (x, y, rx, ry, o) => { c.save(); c.translate(x, y); c.scale(1, ry / rx); const g = c.createRadialGradient(0, 0, 0, 0, 0, rx); g.addColorStop(0, tone(K, o)); g.addColorStop(.5, tone(K, o * .7)); g.addColorStop(1, tone(K, 0)); c.fillStyle = g; c.fillRect(-rx, -rx, 2 * rx, 2 * rx); c.restore(); };
+  soft(290, 502, 120, 14, .5); soft(530, 502, 130, 14, .5); soft(672, 502, 50, 9, .4); soft(724, 512, 50, 9, .4); soft(86, 502, 100, 12, .45); soft(870, 502, 80, 12, .5);
+  c.save(); c.shadowColor = tone(K, .35); c.shadowBlur = 24; c.shadowOffsetX = 10; c.shadowOffsetY = 12; c.fillStyle = tone(COL.wood); c.fill(new Path2D(box(419, 64, 162, 212).d)); c.fillStyle = tone(COL.ink); c.fill(new Path2D(ell(690, 165, 57).d)); c.restore();
+  for (const o of ITEMS) {
+    const p = new Path2D(o.d), [x, y, w, h] = o.b;
+    if (o.fill) { c.fillStyle = tone(o.fill); c.fill(p); const flat = o.group === 'picture' || o.group === 'clock'; c.fillStyle = lin(x, y, x + w, y + (flat ? h : h * .15), [0, Wh, flat ? .06 : .16], [.35, Wh, 0], [1, K, flat ? .06 : .17]); c.fill(p); }
+    if (o.line) { c.strokeStyle = tone(o.line); c.lineWidth = o.lw; c.lineCap = o.lw < 10 ? 'round' : 'butt'; c.stroke(p); if (o.id === 'handle') { c.strokeStyle = lin(x, y, x + w, y + h, [0, K, .04], [1, K, .17]); c.stroke(p); } }
+  }
+  let r = 7; const im = c.getImageData(0, 0, W * SS, H * SS), d = im.data; for (let i = 0; i < d.length; i += 4) { r = (r * 16807) % 2147483647; const g = (r / 2147483647 - .5) * 9; d[i] += g; d[i + 1] += g; d[i + 2] += g; } c.putImageData(im, 0, 0);
+})();
+/* What the tools look at: the same photo at one pixel per unit. */
+const small = document.createElement('canvas'); small.width = W; small.height = H; const sc = small.getContext('2d', { willReadFrequently: true }); let look; const see = () => { sc.drawImage(photo, 0, 0, W, H); look = sc.getImageData(0, 0, W, H).data; };
+const work = document.createElement('canvas'); work.width = W; work.height = H; const wc = work.getContext('2d', { willReadFrequently: true });
+const area = (d) => { wc.setTransform(1, 0, 0, 1, 0, 0); wc.clearRect(0, 0, W, H); wc.translate(-X0, 0); wc.fill(new Path2D(d)); const a = wc.getImageData(0, 0, W, H).data, m = new Uint8Array(W * H); for (let i = 0; i < m.length; i++) m[i] = a[4 * i + 3]; return m; };
+const join = (a, b, op) => { if (op === 'new' || !a) return op === 'sub' || op === 'and' ? null : b; const m = new Uint8Array(a.length); let any = false; for (let i = 0; i < m.length; i++) { const v = op === 'add' ? Math.max(a[i], b[i]) : op === 'sub' ? Math.min(a[i], 255 - b[i]) : Math.min(a[i], b[i]); m[i] = v; if (v > 127) any = true; } return any ? m : null; };
+let mask = null, outline = '', paints = [], mode = 'new', hist = [], ahead = [], cross = null, view = { k: 1, x: X0, w: W };
+const setMask = (m) => { mask = m; outline = m ? loopD(contour(m, W, H), 1, X0) : ''; };
+function repaint() {
+  ctx.globalCompositeOperation = 'source-over'; ctx.drawImage(base, 0, 0);
+  for (const { m, col } of paints) {
+    const im = wc.createImageData(W, H); for (let i = 0; i < m.length; i++) im.data[4 * i + 3] = m[i]; wc.setTransform(1, 0, 0, 1, 0, 0); wc.putImageData(im, 0, 0);
+    const t = document.createElement('canvas'); t.width = W * SS; t.height = H * SS; const c = t.getContext('2d'); c.drawImage(photo, 0, 0); c.globalCompositeOperation = 'color'; c.fillStyle = tone(col); c.fillRect(0, 0, t.width, t.height); c.globalCompositeOperation = 'destination-in'; c.imageSmoothingQuality = 'high'; c.drawImage(work, 0, 0, t.width, t.height); ctx.drawImage(t, 0, 0);
+  }
+  see();
+}
+const snap = () => ({ mask, outline, paints, own: tool.save?.() }), keep = () => { hist.push(snap()); if (hist.length > 60) hist.shift(); ahead = []; };
+function go(from, to) { if (tool.undo && from === hist && tool.undo()) return draw(); if (!from.length) return; to.push(snap()); const s = from.pop(), again = s.paints !== paints; ({ mask, outline, paints } = s); tool.load?.(s.own); if (again) repaint(); draw(); }
+const opOf = (e) => e?.shiftKey && e?.altKey ? 'and' : e?.shiftKey ? 'add' : e?.altKey ? 'sub' : mode;
+const at = (e) => { const r = art.getBoundingClientRect(); return { x: view.x + (e.clientX - r.left) / view.k, y: (e.clientY - r.top) / view.k }; };
+const near = (e) => (e?.pointerType === 'touch' ? 22 : 10) / view.k;
+const inPic = (p) => ({ x: clamp(p.x, view.x + .5, view.x + view.w - .5), y: clamp(p.y, .5, H - .5) });
+const lineOf = (d, w = 2.5) => `<path class="under" d="${d}" stroke-width="${(w + 2.5) / view.k}"/><path class="line" d="${d}" stroke-width="${w / view.k}"/>`;
+const antsOf = (d) => `<path class="under" d="${d}" stroke-width="${3 / view.k}"/><path class="ants" d="${d}" stroke-width="${1.75 / view.k}" stroke-dasharray="${6 / view.k}"/>`;
+const say = (t) => { ui.say(t); };
+function draw() {
+  let h = ''; const busy = tool.busy?.();
+  if (outline) h += `${busy ? '' : `<path class="veil" d="M${X0} 0H${X0 + W}V${H}H${X0}Z${outline}"/>`}${antsOf(outline)}`;
+  h += tool.draw?.() || '';
+  if (cross && document.activeElement === art) h += `<path class="under" d="M${cross.x - 14} ${cross.y}h28M${cross.x} ${cross.y - 14}v28" stroke-width="4.5"/><path class="line" d="M${cross.x - 14} ${cross.y}h28M${cross.x} ${cross.y - 14}v28" stroke-width="2"/>`;
+  art.innerHTML = h; $('#hint').textContent = tool.hint();
+  $('#undo').disabled = !hist.length && !busy; $('#redo').disabled = !ahead.length; $('#none').disabled = !mask && !busy; $('#paint').disabled = !mask || !!busy; tool.after?.();
+}
+function size() { const w = art.parentNode.clientWidth; if (!w) return; const k = Math.min(1, w / 640); view = { k, x: 450 - w / k / 2, w: w / k }; art.style.height = `${H * k}px`; art.setAttribute('viewBox', `${view.x} 0 ${view.w} ${H}`); Object.assign(photo.style, { width: `${W * k}px`, height: `${H * k}px`, left: `${(X0 - view.x) * k}px` }); draw(); }
+function commit(m, op) { setMask(join(mask, m, op)); say(mask ? 'Selected' : 'Nothing selected'); }
+let held = null;
+art.addEventListener('pointerdown', (e) => { if (e.button || held !== null) return; held = e.pointerId; art.setPointerCapture(held); cross = null; art.focus({ preventScroll: true }); cross = null; tool.down(inPic(at(e)), e); draw(); });
+art.addEventListener('pointermove', (e) => { if (held !== null && e.pointerId !== held) return; const many = held !== null && e.getCoalescedEvents ? e.getCoalescedEvents() : [e]; (many.length ? many : [e]).forEach((x) => tool.move(inPic(at(x)), e, held !== null)); draw(); });
+const release = (e, off) => { if (e.pointerId !== held) return; held = null; tool.up(inPic(at(e)), e, off); draw(); }; art.addEventListener('pointerup', (e) => release(e)); art.addEventListener('pointercancel', (e) => release(e, true));
+art.addEventListener('blur', () => { cross = null; draw(); });
+function deselect() { if (tool.cancel?.()) return draw(); if (!mask) return; keep(); setMask(null); tool.reset?.(); say('Nothing selected'); draw(); }
+art.addEventListener('keydown', (e) => {
+  const step = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+  if (step && !e.metaKey && !e.ctrlKey) { e.preventDefault(); const n = e.shiftKey ? 25 : 5; if (e.altKey && tool.nudge) { tool.nudge(step[0] * (e.shiftKey ? 10 : 1), step[1] * (e.shiftKey ? 10 : 1)); return draw(); } cross = cross ? inPic({ x: cross.x + step[0] * n, y: cross.y + step[1] * n }) : { x: 500, y: 300 }; tool.move(cross, null, false); return draw(); }
+  if (e.key === ' ') { e.preventDefault(); if (e.repeat) return; cross ||= { x: 500, y: 300 }; tool.tap(cross, e); draw(); }
+  else if (e.key === 'Enter') { e.preventDefault(); tool.close?.(cross); draw(); }
+  else if (e.key === 'Backspace' || e.key === 'Delete') { e.preventDefault(); if (tool.undo?.()) draw(); }
+  else if (e.key === 'Escape') { e.preventDefault(); deselect(); }
+});
+document.addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+d')) { e.preventDefault(); deselect(); } if (ui.isKey(e, 'mod+shift+i')) { e.preventDefault(); invert(); } });
+function invert() { if (!mask) return; keep(); const m = new Uint8Array(mask.length); for (let i = 0; i < m.length; i++) m[i] = 255 - mask[i]; tool.reset?.(); setMask(m); say('Everything else is selected'); draw(); }
+$('#undo').onclick = () => go(hist, ahead); $('#redo').onclick = () => go(ahead, hist); $('#none').onclick = deselect;
+$('#modes').addEventListener('ui:change', (e) => { mode = e.detail.value; draw(); });
+$('#colours').innerHTML = COLOURS.map(([n, c], i) => `<button class="ui-menu__item" type="button" data-i="${i}"><i class="dot" style="background:${tone(c)}"></i><span>${n}</span></button>`).join('');
+$('#colours').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (!b || !mask) return; keep(); paints = [...paints, { m: mask, col: COLOURS[b.dataset.i][1] }]; repaint(); draw(); ui.toast(`Selected part is now ${COLOURS[b.dataset.i][0].toLowerCase()}`, { action: 'Undo', onAction: () => go(hist, ahead) }); });
+new ResizeObserver(size).observe($('#stage')); repaint();
+
+$('#shut').onclick = () => { tool.close(); draw(); art.focus({ preventScroll: true }); };
+$('#reach').oninput = (e) => { reach = +e.target.value; $('#reach-v').textContent = reach; if (pts.length && aim) follow(aim); draw(); };
+const state = ui.state || "default";
+const EDGE = [[442, 352], [441, 430], [452, 490], [510, 500], [560, 489], [606, 455]];
+if (state !== 'empty') { EDGE.forEach(([x, y]) => pin(stick({ x, y }))); follow({ x: 627, y: 410 }); if (state === 'closed') { [[622, 410], [575, 376], [574, 352], [508, 350]].forEach(([x, y]) => pin(stick({ x, y }))); tool.close(); hist = []; } }
+draw();
+</script>
+</body>
+</html>

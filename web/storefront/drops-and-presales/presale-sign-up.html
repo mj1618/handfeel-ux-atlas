@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presale sign-up</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); font-weight: 600; }
+.sub { margin: var(--sp-1) 0 0; color: var(--text-muted); }
+.big { margin: 0; font-size: clamp(34px, 5vw, 48px); line-height: 1.1; font-weight: 600; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.lab { margin: 0 0 var(--sp-1); font-weight: 600; }
+.note { margin: 0; color: var(--text-muted); }
+.note:empty { display: none; }
+.note.is-bad { color: var(--bad); }
+.poster { display: block; width: 100%; height: 100%; }
+.p-bg { fill: var(--strong); } .p-ring { fill: none; stroke: color-mix(in oklab, var(--on-strong) 38%, var(--strong)); stroke-width: 10; } .p-sun { fill: var(--on-strong); }
+.show { width: 100%; display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: var(--sp-10); align-items: start; max-width: 960px; margin-inline: auto; }
+.show > .art { aspect-ratio: 1; border-radius: var(--r-lg); overflow: hidden; }
+.show > .side { display: grid; gap: var(--sp-6); min-width: 0; }
+@media (max-width: 860px) { .show { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .show > .art { aspect-ratio: auto; height: 120px; } }
+.shows { border: 0; margin: 0; padding: 0; min-width: 0; } .shows legend { padding: 0; font-weight: 500; margin-bottom: var(--sp-2); }
+.shows label { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; min-height: 48px; padding: var(--sp-2) var(--sp-1); border-top: 1px solid var(--line); cursor: pointer; } .shows label:last-child { border-bottom: 1px solid var(--line); } .shows label:hover { background: var(--wash-1); } .shows label span:last-child { color: var(--text-muted); } .shows label:has(:disabled) { color: var(--text-muted); cursor: default; }
+.ans { display: grid; gap: var(--sp-6); } .ans h2 { margin: 0; font-size: clamp(28px, 4vw, 36px); line-height: 1.15; letter-spacing: -.01em; } .ans h2 + p { margin: var(--sp-2) 0 0; } .ans ul { margin: 0; padding: 0; list-style: none; } .ans li { padding: var(--sp-1) 0; }
+</style>
+</head>
+<body>
+<main class="ui-page"><div class="show">
+  <div class="art"><svg class="poster" viewBox="0 0 320 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect class="p-bg" width="320" height="320"/><g class="p-ring"><circle cx="160" cy="250" r="40"/><circle cx="160" cy="250" r="78"/><circle cx="160" cy="250" r="116"/><circle cx="160" cy="250" r="154"/><circle cx="160" cy="250" r="192"/><circle cx="160" cy="250" r="230"/></g><circle class="p-sun" cx="160" cy="250" r="22"/></svg></div>
+  <div class="side">
+    <header><h1>Marlow Vane presale</h1><p class="sub" id="lead"></p></header>
+    <form id="form" class="ui-stack ui-stack--lg" novalidate>
+      <fieldset class="shows" id="shows"><legend>Choose up to 3 shows</legend></fieldset>
+      <div class="ui-field"><label class="ui-label" for="mail">Send my answer to</label><input class="ui-input ui-input--xl" id="mail" type="email" autocomplete="email" value="priya@harbourbakery.example" aria-describedby="err"><p class="ui-error" id="err" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+      <div class="acts" style="display:grid;gap:12px"><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="go">Sign up</button><p class="note" id="note" role="status"></p></div>
+    </form>
+    <section class="ans" id="ans" hidden><div><h2 id="ah" tabindex="-1"></h2><p id="ap"></p></div><ul id="mine"></ul><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--lg" id="a1"></button><button class="ui-btn ui-btn--link" id="a2">Take me off</button></div></section>
+  </div>
+</div></main>
+<script>
+const el = (id) => document.getElementById(id), $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const say2 = (text, bad) => { el('note').textContent = text; el('note').classList.toggle('is-bad', !!bad); };
+const S = [['Fri 12 March', 'Sydney, Pier Theatre'], ['Sat 13 March', 'Melbourne, Riverside Hall'], ['Sun 14 March', 'Melbourne, Riverside Hall'], ['Wed 17 March', 'Adelaide, Old Tram Depot'], ['Sat 20 March', 'Brisbane, Storey Street Arena']];
+el('shows').insertAdjacentHTML('beforeend', S.map(([d, c], i) => `<label><input class="ui-check" type="checkbox" value="${i}"><span>${c}</span><span class="ui-num">${d}</span></label>`).join(''));
+const boxes = $$('#shows input'), picked = () => boxes.filter((b) => b.checked); let phase, wait;
+function limit() { const n = picked().length; boxes.forEach((b) => { b.disabled = n === 3 && !b.checked; }); say2(n === 3 ? 'That is 3. Untick one to take another.' : ''); }
+el('shows').addEventListener('change', limit);
+const err = (t) => { el('err').hidden = !t; $('#err span').textContent = t || ''; if (t) { el('mail').setAttribute('aria-invalid', 'true'); el('mail').focus(); } else el('mail').removeAttribute('aria-invalid'); };
+el('mail').oninput = () => { if (el('mail').getAttribute('aria-invalid')) err(''); };
+const A = { signed: ['You’re signed up', () => `The answer comes by Tuesday 12 January to ${el('mail').value}.`], chosen: ['You can buy early', () => 'Wednesday 13 January, 10:00 am, up to 4 tickets. The link is yours alone, there is no code to type.'], waitlist: ['You’re on the waiting list', () => 'More people signed up than there are tickets. If places are left you hear on Wednesday by noon. Everybody can buy on Friday 15 January.'], closed: ['Sign-up has closed', () => 'It ended on Sunday 10 January. Everybody can buy from Friday 15 January, 10:00 am.'] };
+function draw(p) {
+  phase = p; const on = p === 'form'; el('form').hidden = !on; el('ans').hidden = on; el('lead').hidden = !on; el('lead').textContent = 'Sign up by Sunday 10 January to buy before everybody else. Not everybody gets a place.';
+  if (on) return; const [h, t] = A[p]; el('ah').textContent = h; el('ap').textContent = t();
+  el('mine').innerHTML = p === 'closed' ? '' : picked().map((b) => `<li><b>${S[b.value][0]}</b>, ${S[b.value][1]}</li>`).join('');
+  el('a1').textContent = p === 'signed' ? 'Change shows or email' : p === 'chosen' ? 'Add to my calendar' : wait ? 'Reminder set for Friday 9:55 am' : 'Remind me on Friday'; el('a1').classList.toggle('ui-btn--primary', p === 'chosen'); el('a2').hidden = p !== 'signed';
+}
+el('form').onsubmit = (e) => {
+  e.preventDefault(); if (el('go').getAttribute('aria-busy')) return;
+  if (!picked().length) { say2('Tick at least one show.', true); boxes[0].focus(); return; }
+  if (!/^\S+@\S+\.\S{2,}$/.test(el('mail').value.trim())) return err('Write the whole address, such as priya@harbourbakery.example.');
+  el('go').setAttribute('aria-busy', 'true'); setTimeout(() => { el('go').removeAttribute('aria-busy'); draw('signed'); ui.settle(el('ans')); el('ah').focus(); }, 500);
+};
+el('a1').onclick = () => { if (phase === 'signed') { draw('form'); el('go').textContent = 'Save changes'; limit(); boxes.find((b) => b.checked).focus(); } else if (phase === 'chosen') ui.toast('Added: Wednesday 13 January, 10:00 am', { kind: 'good' }); else { wait = !wait; draw(phase); } };
+el('a2').onclick = () => { draw('form'); el('go').textContent = 'Sign up'; boxes[0].focus(); ui.toast('You are off the list', { action: 'Undo', onAction() { draw('signed'); } }); };
+document.addEventListener('ui:state', () => { const s = ui.state; wait = false; err(''); el('go').textContent = 'Sign up'; boxes.forEach((b, i) => { b.checked = s === 'default' ? false : i === 1 || i === 2; b.disabled = false; }); if (s === 'three-chosen') boxes[0].checked = true; limit(); draw({ 'signed-up': 'signed', chosen: 'chosen', 'waiting-list': 'waitlist', closed: 'closed' }[s] || 'form'); });
+</script>
+</body>
+</html>

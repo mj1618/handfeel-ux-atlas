@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home monitoring dashboard, sorted by risk</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.wrap { max-width: 1280px; margin: 0 auto; padding: 28px 32px; display: grid; gap: 20px; }
+.head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; } .head h1 { margin: 0; font-size: 24px; line-height: 32px; letter-spacing: -.018em; } .head .ui-control { width: 260px; }
+.sp { display: block; width: 120px; height: 36px; overflow: visible; } .sp path { fill: none; stroke: var(--text-muted); stroke-width: 1.5; stroke-linejoin: round; } .sp line { stroke: var(--line-press); stroke-dasharray: 3 3; } .sp circle { fill: var(--text); } .sp .hi { fill: var(--bad); }
+.p { border: 0; background: none; padding: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; min-width: 0; max-width: 100%; } .p:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; } .p b { font-weight: 600; } .p:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.why { display: block; } .why b { font-weight: 600; font-variant-numeric: tabular-nums; } .why.is-now b { font-size: 20px; line-height: 26px; letter-spacing: -.01em; } .why small { display: block; font-size: 13px; line-height: 18px; color: var(--text-muted); }
+.ui-table td { vertical-align: middle; } tr[data-id] { cursor: pointer; }
+.big { font-size: 32px; line-height: 40px; font-weight: 600; letter-spacing: -.02em; margin: 0; font-variant-numeric: tabular-nums; }
+.plot { width: 100%; height: 190px; display: block; overflow: visible; } .plot text { font: 12px var(--font-ui); fill: var(--text-muted); } .plot .l1 { fill: none; stroke: var(--c1); stroke-width: 2; stroke-linejoin: round; } .plot .l2 { fill: none; stroke: var(--text-muted); stroke-width: 2; stroke-linejoin: round; } .plot .lim { stroke: var(--line-press); stroke-dasharray: 4 4; }
+@media (max-width: 860px) { .wrap { padding: 16px; gap: 16px; } .head .ui-control { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="head"><h1>Readings from home</h1><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" placeholder="Find a patient" aria-label="Find a patient" data-ui-key="/"></div></div>
+  <div class="ui-figs" role="tablist" aria-label="Patients" id="figs"><button class="ui-fig ui-fig--bad" role="tab" aria-controls="panel" data-value="now"><b id="n-now"></b><span>Need you today</span></button><button class="ui-fig" role="tab" aria-controls="panel" data-value="miss"><b id="n-miss"></b><span>Stopped sending</span></button><button class="ui-fig" role="tab" aria-controls="panel" data-value="ok"><b id="n-ok"></b><span>Within their limits</span></button></div>
+  <div id="panel"><div id="fresh" hidden style="margin-bottom:12px"><button class="ui-btn ui-btn--sm" id="fresh-b"><i data-ui-icon="refresh"></i>1 new reading. Sort again</button></div><div id="out"></div></div>
+  <p class="ui-small ui-muted" style="margin:0">Invented patients, readings and limits, not medical advice.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="pt"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="pt-n"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack ui-stack--lg" id="pt-b"></div>
+  <div class="ui-dialog__foot"><button class="ui-btn is-start" id="lim-b" data-ui-popover="lim">Change limits</button><button class="ui-btn ui-btn--primary" id="act">Note what I did</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="did"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="did-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><form id="did-f"><div class="ui-dialog__body ui-stack"><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="What did you do?"></div><div class="ui-field"><label class="ui-label" for="note">Note <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="note" rows="2"></textarea></div><p class="ui-error" id="did-e" hidden>Choose what you did.</p></div><div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Take off today’s list</button></div></form></dialog>
+<div class="ui-popover" id="lim" popover aria-label="Change limits"><form id="lim-f" class="ui-stack"><div class="ui-fields"><div class="ui-field is-half is-keep"><label class="ui-label" for="lu" id="lu-l">Upper</label><input class="ui-input ui-input--num" id="lu" inputmode="numeric"></div><div class="ui-field is-half is-keep" id="ll-w"><label class="ui-label" for="ll">Lower</label><input class="ui-input ui-input--num" id="ll" inputmode="numeric"></div></div><button class="ui-btn">Save limits</button></form></div>
+<script>
+const $ = id => document.getElementById(id), E = ui.escape;
+document.querySelector('#did .ui-choices').innerHTML = ['Called the patient', 'Changed the treatment', 'Booked a visit', 'Seen, nothing to do'].map(t => `<label class="ui-choice"><input class="ui-radio" type="radio" name="d" value="${t}"><span>${t}</span></label>`).join('');
+const bp = (name, age, u, l, when, lim, note, phone) => ({ name, age, kind: 'bp', u, l, when, lim, note, phone });
+let P = [
+  bp('Walter Brandt', 74, [148,150,149,154,158,163,171,184], [88,90,89,93,96,99,104,112], '7:10 am', [150, 90], 'New tablet since 21 Dec', '0491 570 156'),
+  { name: 'Rosa Delgado-Whitmore', age: 68, kind: 'kg', u: [71.2,71.1,71.3,71.4,71.9,72.6,73.2,73.8], when: '8:02 am', lim: [73, 0], note: 'Heart failure', phone: '0491 570 157' },
+  { name: 'Tom Okafor', age: 57, kind: 'sugar', u: [7.1,6.8,7.4,8.8,10.2,11.6,12.9,14.1], when: '6:55 am', lim: [10, 0], note: 'Type 2 diabetes', phone: '0491 570 158' },
+  bp('Helen Marsh', 66, [139,138,137,139,138,136,137,138], [88,87,86,88,87,86,86,87], '7:52 am', [135, 85], 'Third week above', '0491 570 159'),
+  { ...bp('Aroha Tane', 71, [141,139,142,140,143], [84,83,85,84,86], 'Tue 22 Dec', [150, 90], '', '0491 570 110'), miss: 6 },
+  { name: 'Pieter van der Westhuizen-Nakamura', age: 80, kind: 'kg', u: [82.1,82.3,82.2,82.4], when: 'Wed 23 Dec', lim: [84, 0], note: 'Heart failure', phone: '0491 570 111', miss: 5 },
+  { name: 'Grace Lim', age: 49, kind: 'sugar', u: [6.9,7.3,7.0,7.2], when: 'Thu 24 Dec', lim: [10, 0], note: '', phone: '0491 570 112', miss: 4 }];
+const FN = 'Alice Bruno Carmen Dev Edith Farid Gwen Hugo Ines Jack Katya Leo Mina Noel Olga Paul Quinn Rita Sam Tess Umar Vera Will Xenia Yusuf Zoe'.split(' '), LN = 'Abbott Bose Costa Duffy Evans Farrell Gupta Holt Ivers Jensen Kaur Lowe Moss Nolan Orr'.split(' ');
+for (let i = 0; i < 35; i++) { const b = 122 + (i * 7) % 11; P.push(bp(`${FN[i % 26]} ${LN[(i * 4) % 15]}`, 48 + (i * 13) % 35, [2,-1,1,0,-2,1,2,0].map(d => b + d), [1,0,-1,1,0,1,0,-1].map(d => 76 + i % 5 + d), i % 6 ? `${6 + i % 4}:${String((i * 17) % 60).padStart(2, '0')} am` : 'Yesterday, 6:40 pm', [140, 90], '', '0491 570 113')); }
+P.forEach((p, i) => p.id = i); let tab = 'now', done = new Map(), cur = null, q = '';
+const last = a => a[a.length - 1], unit = { bp: '', kg: ' kg', sugar: ' mmol/L' };
+const val = p => p.kind === 'bp' ? `${last(p.u)}/${last(p.l)}` : p.kind === 'kg' ? last(p.u).toFixed(1) + ' kg' : last(p.u).toFixed(1) + ' mmol/L';
+const limT = p => p.kind === 'bp' ? p.lim.join('/') : p.lim[0] + unit[p.kind];
+const over = p => p.kind === 'bp' ? Math.max(last(p.u) / p.lim[0], last(p.l) / p.lim[1]) - 1 : p.kind === 'kg' ? (last(p.u) / p.lim[0] - 1) * 8 : (last(p.u) / p.lim[0] - 1) * .4;
+const isOver = p => p.kind === 'bp' ? last(p.u) >= p.lim[0] || last(p.l) >= p.lim[1] : last(p.u) >= p.lim[0];
+const grp = p => done.has(p.id) ? 'ok' : p.miss ? 'miss' : isOver(p) ? 'now' : 'ok';
+const rise = p => { const a = p.u[0], b = last(p.u), d = b - a, n = p.kind === 'bp' ? Math.round(Math.abs(d)) : Math.abs(d).toFixed(1); return Math.abs(d) < (p.kind === 'bp' ? 5 : .6) ? `Over ${limT(p)} for weeks` : `${d > 0 ? 'Up' : 'Down'} ${n}${unit[p.kind]} in a week, limit ${limT(p)}`; };
+function spark(p) { const a = p.u, min = Math.min(...a, p.lim[0]), max = Math.max(...a, p.lim[0]), y = v => 32 - (v - min) / (max - min || 1) * 28, x = i => 4 + i * 108 / (a.length - 1); return `<svg class="sp" viewBox="0 0 120 36" aria-hidden="true"><line x1="0" x2="116" y1="${y(p.lim[0])}" y2="${y(p.lim[0])}"/><path d="M${a.map((v, i) => x(i) + ' ' + y(v)).join('L')}"/><circle class="${isOver(p) ? 'hi' : ''}" cx="${x(a.length - 1)}" cy="${y(last(a))}" r="4"/></svg>`; }
+const kindN = { bp: 'Blood pressure', kg: 'Weight', sugar: 'Blood sugar' };
+function draw() {
+  const g = { now: [], miss: [], ok: [] }; P.forEach(p => g[grp(p)].push(p)); g.now.sort((a, b) => over(b) - over(a)); g.miss.sort((a, b) => b.miss - a.miss); g.ok.sort((a, b) => (done.has(b.id) - done.has(a.id)) || over(b) - over(a));
+  for (const k in g) $('n-' + k).textContent = g[k].length;
+  const rows = q ? [...g.now, ...g.miss, ...g.ok].filter(p => ui.matches(p.name, q)) : g[tab];
+  if (!rows.length) { $('out').innerHTML = q ? `<div class="ui-empty"><h3>No patient called “${E(q)}”</h3><p>Look at the spelling, or try the first letters.</p><div class="ui-empty__actions"><button class="ui-btn" id="clr">Clear the search</button></div></div>` : `<div class="ui-empty"><i data-ui-art="done"></i><h3>${tab === 'now' ? 'Nobody needs you right now' : tab === 'miss' ? 'Everybody is sending readings' : 'Nobody here yet'}</h3><p>${tab === 'now' ? 'New readings above a limit turn up here at once.' : 'Someone turns up here after 3 days without a reading.'}</p></div>`; return; }
+  const miss = !q && tab === 'miss';
+  $('out').innerHTML = `<div class="ui-tablewrap"><table class="ui-table ui-table--roomy ui-table--reflow"><thead><tr><th>${miss ? 'Last sent' : 'Reading'}</th><th>Patient</th><th>Last 8 readings</th><th>Arrived</th><th></th></tr></thead><tbody>${rows.map(p => { const k = grp(p); return `<tr data-id="${p.id}"><td data-m="title"><span class="why${k === 'now' ? ' is-now' : ''}"><b>${p.miss && !done.has(p.id) ? `Nothing for ${p.miss} days` : val(p)}</b><small>${done.has(p.id) ? E(done.get(p.id)) : p.miss ? `Last ${val(p)}, limit ${limT(p)}` : k === 'now' ? rise(p) : kindN[p.kind] + ', limit ' + limT(p)}</small></span></td><td data-m="meta"><button class="p" data-open="${p.id}"><b>${ui.mark(p.name, q)}</b>, ${p.age}${p.note ? `<br><span class="ui-small ui-muted">${E(p.note)}</span>` : ''}</button></td><td>${spark(p)}</td><td data-m="end" class="ui-muted">${p.when}</td><td class="is-num" data-m="status-end">${k === 'now' || k === 'miss' ? `<button class="ui-btn ui-btn--sm" data-call="${p.id}"><i data-ui-icon="phone sm"></i>Call</button>` : ''}</td></tr>`; }).join('')}</tbody></table></div>`;
+}
+function plot(p) { const w = 330, h = 190, all = [...p.u, ...(p.l || []), ...p.lim.filter(Boolean)], min = Math.min(...all), max = Math.max(...all), pad = (max - min) * .1 || 1, y = v => 12 + (max + pad - v) / (max - min + 2 * pad) * (h - 40), x = i => 6 + i * (w - 50) / (p.u.length - 1), line = (a, c) => `<path class="${c}" d="M${a.map((v, i) => x(i) + ' ' + y(v)).join('L')}"/>`, lab = a => `<text x="${w - 36}" y="${y(last(a)) + 4}" style="font-weight:600;fill:var(--text)">${last(a)}</text>`;
+  return `<svg class="plot" viewBox="0 0 ${w} ${h}" role="img" aria-label="${kindN[p.kind]}: ${p.u.join(', ')}. Limit ${limT(p)}.">${p.lim.filter(Boolean).map(v => `<line class="lim" x1="0" x2="${w - 44}" y1="${y(v)}" y2="${y(v)}"/><text x="0" y="${y(v) - 5}">Limit ${v}</text>`).join('')}${line(p.u, 'l1')}${p.l ? line(p.l, 'l2') + lab(p.l) : ''}${lab(p.u)}<text x="0" y="${h - 4}">${p.miss ? '' : '21 Dec'}</text><text x="${w - 44}" y="${h - 4}" text-anchor="end">${p.miss ? 'Last sent ' + p.when : 'Today'}</text></svg>`; }
+function open(id) { cur = P[id]; const p = cur; $('pt-n').textContent = `${p.name}, ${p.age}`; $('pt-b').innerHTML = `<div><p class="big">${val(p)}</p><p class="ui-muted" style="margin:0">${p.miss && !done.has(p.id) ? `Nothing sent for ${p.miss} days` : `${kindN[p.kind]}, ${p.when}. ${isOver(p) ? rise(p) : 'Within the limit of ' + limT(p)}`}</p></div>${plot(p)}<dl class="ui-dl ui-dl--rows"><div><dt>Phone</dt><dd><a class="ui-link" href="tel:${p.phone.replace(/ /g, '')}">${p.phone}</a></dd></div>${p.note ? `<div><dt>Known</dt><dd>${E(p.note)}</dd></div>` : ''}${done.has(p.id) ? `<div><dt>Done</dt><dd>${E(done.get(p.id))}</dd></div>` : ''}</dl>`; $('act').hidden = grp(p) === 'ok'; ui.open('pt'); }
+function did(id) { cur = P[id]; $('did-t').textContent = `What did you do for ${cur.name}?`; $('did-e').hidden = true; $('did-f').reset(); ui.open('did'); }
+$('out').addEventListener('click', e => { const c = e.target.closest('[data-call]'); if (c) { const p = P[c.dataset.call]; did(p.id); $('did-t').textContent = `Calling ${p.name} on ${p.phone}`; $('did-f').querySelector('input').checked = true; return; } if (e.target.id === 'clr') { $('q').value = q = ''; draw(); $('q').focus(); return; } const r = e.target.closest('tr[data-id]'); if (r && !getSelection().toString()) open(+r.dataset.id); });
+$('act').onclick = () => { ui.close('pt'); did(cur.id); };
+$('did-f').addEventListener('submit', e => { e.preventDefault(); const v = e.target.querySelector('input:checked')?.value; if (!v) { $('did-e').hidden = false; return; } const p = cur, n = $('note').value.trim(); done.set(p.id, `${v}, today 10:42 am${n ? '. ' + n : ''}`); ui.close('did'); draw(); ui.settle($('out')); ui.toast(`${p.name} is off today’s list`, { action: 'Undo', ms: 10000, onAction() { done.delete(p.id); draw(); } }); });
+$('lim').addEventListener('ui:open', fillLim); $('lim-b').addEventListener('click', fillLim);
+function fillLim() { $('lu').value = cur.lim[0]; $('ll').value = cur.lim[1] || ''; $('ll-w').hidden = cur.kind !== 'bp'; $('lu-l').textContent = cur.kind === 'bp' ? 'Upper' : 'Limit'; }
+$('lim-f').addEventListener('submit', e => { e.preventDefault(); const a = +$('lu').value, b = +$('ll').value; if (!a || (cur.kind === 'bp' && (!b || b >= a))) { $('lu').setAttribute('aria-invalid', 'true'); return; } $('lu').removeAttribute('aria-invalid'); const p = cur, old = p.lim; p.lim = [a, cur.kind === 'bp' ? b : 0]; ui.hide($('lim')); draw(); open(p.id); ui.toast(`Limit for ${p.name} is now ${limT(p)}`, { action: 'Undo', onAction() { p.lim = old; draw(); } }); });
+$('figs').addEventListener('ui:change', e => { tab = e.detail.value; q = $('q').value = ''; draw(); });
+$('q').addEventListener('input', () => { q = $('q').value.trim(); draw(); });
+$('fresh-b').onclick = () => { $('fresh').hidden = true; const p = P[8]; p.u = [...p.u.slice(1), 158]; p.l = [...p.l.slice(1), 97]; p.when = 'Just now'; draw(); ui.say('One patient added'); };
+document.addEventListener('ui:state', () => { if (ui.state === 'all-done') P.slice(0, 4).forEach(p => done.set(p.id, 'Called the patient, today 9:30 am')); if (ui.state === 'new-reading') $('fresh').hidden = false; else if (ui.state === 'default') setTimeout(() => $('fresh').hidden = false, 20000); draw(); });
+</script>
+</body>
+</html>

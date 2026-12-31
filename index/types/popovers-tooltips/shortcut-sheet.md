@@ -90,6 +90,7 @@ Leave the button out when there is no keyboard. With a keyboard attached the lis
 - [Key tips on the controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips/keys-shown-in-place.md): Hold Alt and every button shows its letter. Press the letter to use the button.
 - [Command palette](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/command-palette.md) in Launchers and command menus: Press Cmd+K, type a few letters, and open a page or start an action.
 - [Tooltip](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips/name-of-the-icon.md): Point at an icon or focus it, and a small label says its name and shortcut.
+- Alternative to [Key bindings list](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens/key-bindings-list.md) in Game setup and controls: A list of actions with their keys; press one, then press the key you want instead.
 - Alternative to [Tip of the day](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-tours/tip-now-and-then.md) in Product tours, hints and what’s new: A small card teaches one trick at the start of the day, while loading, or in an empty corner.
 
 ## Tested by agents, not by people

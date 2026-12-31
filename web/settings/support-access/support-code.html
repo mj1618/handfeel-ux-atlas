@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support code to read out</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); font-weight: 600; } h2 { margin: 0; font-size: var(--fs-16); font-weight: 600; }
+.lead { margin: var(--sp-2) 0 0; color: var(--text-muted); }
+.col { width: 100%; max-width: 600px; margin-inline: auto; display: grid; gap: var(--sp-6); }
+.col { max-width: 460px; text-align: center; justify-items: center; padding-top: var(--sp-6); }
+.num { margin: 0; font-size: clamp(52px, 15vw, 84px); line-height: 1; font-weight: 600; letter-spacing: .02em; font-variant-numeric: tabular-nums; white-space: nowrap; } .num.is-old { color: var(--text-muted); text-decoration: line-through; text-decoration-thickness: 3px; }
+.box { width: 100%; display: grid; gap: var(--sp-4); justify-items: center; } .box p { margin: 0; }
+.warn { margin: 0; border-top: 1px solid var(--line); padding-top: var(--sp-5); width: 100%; }
+</style>
+</head>
+<body>
+<main class="ui-page"><div class="col">
+  <header><h1 id="h" tabindex="-1"></h1><p class="lead" id="lead"></p></header>
+  <div class="box"><p class="num" id="num"></p><p class="ui-muted ui-num" id="t"></p><button class="ui-btn ui-btn--lg" id="go"></button></div>
+  <p class="warn" id="warn"><b>Did they call you?</b> Then hang up. Read this code only to somebody you called yourself, on 1800 555 014.</p>
+</div></main>
+<script>
+const el = (id) => document.getElementById(id), $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const clock = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+let phase, left, code, wait, on;
+const fresh = () => { const a = new Uint32Array(1); crypto.getRandomValues(a); return String(100000 + a[0] % 900000); };
+function draw() {
+  const p = phase, n = el('num'), T = { start: ['Are you on the phone with support?', 'Get a code and read it out. Then they can look at your account while you talk.'], code: ['Read this code to support', 'It lets one person look at your account, while you talk.'], on: ['Tom Becker is looking at your account', 'He can change nothing, and sees no bank details.'], old: ['This code has run out', 'Nobody used it.'], end: ['Tom Becker is out', 'He looked for 3 minutes at Settings, Invoice emails. The code is used up.'] }[p];
+  el('h').textContent = T[0]; el('lead').textContent = T[1]; n.hidden = p !== 'code' && p !== 'old'; const show = `${code.slice(0, 3)} ${code.slice(3)}`; if (n.textContent !== show) { n.textContent = show; } n.classList.toggle('is-old', p === 'old');
+  el('t').hidden = p !== 'code' && p !== 'on'; el('t').textContent = p === 'on' ? `Since ${clock(on)}` : `Works once, for ${clock(left)}`;
+  const g = el('go'); g.textContent = { start: 'Get a code', code: 'Cancel this code', on: 'End now', old: 'Get a new code', end: 'Get a new code' }[p]; g.classList.toggle('ui-btn--primary', p !== 'code' && p !== 'end'); el('warn').hidden = p === 'on' || p === 'end';
+}
+function give() { code = fresh(); left = 600; wait = 0; phase = 'code'; draw(); ui.say(`Your code is ${code.split('').join(' ')}`); }
+el('go').onclick = () => { if (phase === 'code') { phase = 'start'; draw(); ui.toast('The code is cancelled'); } else if (phase === 'on') { phase = 'end'; draw(); el('h').focus(); } else give(); ui.settle(el('go')); };
+setInterval(() => { if (hf.paused) return; if (phase === 'code') { left--; wait++; if (wait === 15) { phase = 'on'; on = 0; draw(); ui.settle(el('go')); ui.say('Tom Becker is looking at your account'); } else if (left <= 0) { phase = 'old'; draw(); } else draw(); } else if (phase === 'on') { on++; draw(); } }, 1000);
+document.addEventListener('ui:state', () => { code = '482916'; left = 600; wait = 0; on = 48; phase = { 'before-the-code': 'start', connected: 'on', 'ran-out': 'old', ended: 'end' }[ui.state] || 'code'; draw(); });
+</script>
+</body>
+</html>

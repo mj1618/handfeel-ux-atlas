@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Select same</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 24px; background: var(--bg); }
+  .ed { max-width: 1120px; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: clip; }
+  .ed__top, .ed__foot { display: flex; align-items: center; gap: 8px; padding: 10px 16px; min-width: 0; } .ed__top { border-bottom: 1px solid var(--line); } .ed__foot { border-top: 1px solid var(--line); min-height: 56px; flex-wrap: wrap; column-gap: 16px; }
+  .ed__top h1 { flex: 1; min-width: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); margin: 0; }
+  .ed__foot p { flex: 1 1 240px; margin: 0; min-width: 0; }
+  .stage { position: relative; overflow: hidden; }
+  .art { position: relative; display: block; width: 100%; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; outline-offset: -3px; }
+  .art:focus-visible { outline: 3px solid var(--accent); }
+  .dot { display: inline-block; width: 16px; height: 16px; border-radius: 50%; border: 1px solid var(--line-press); flex: none; }
+  @media (max-width: 859px) { body { padding: 0; background: var(--surface); } .ed { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; } }
+  @media (max-width: 639px) { .ed__foot p { flex-basis: 100%; min-height: 40px; } }
+  .hit { fill: none; stroke: transparent; } .art [data-id] { cursor: pointer; }
+  .under { fill: none; stroke: var(--on-strong); stroke-linejoin: round; stroke-linecap: round; pointer-events: none; } .line { fill: none; stroke: var(--primary); stroke-linejoin: round; stroke-linecap: round; pointer-events: none; } .grip { fill: var(--surface); stroke: var(--primary); pointer-events: none; }
+  .what { display: inline-flex; align-items: center; gap: 8px; min-width: 0; } .what b { font-weight: var(--fw-strong); }
+</style>
+</head>
+<body>
+<main class="ed">
+  <header class="ed__top"><h1>Select same</h1>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" type="button" data-ui-tip="Undo" data-ui-tip-key="mod+z" data-ui-key="mod+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="undo"></i></button>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="redo" type="button" data-ui-tip="Redo" data-ui-key="mod+shift+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="redo"></i></button>
+    <button class="ui-btn ui-btn--primary" id="paint" type="button" data-ui-menu="colours" data-ui-align="end" disabled>Change colour</button>
+  </header>
+  <div class="ui-menu" id="colours" popover aria-label="New colour"></div>
+  <div class="stage" id="stage"><svg class="art" id="art" tabindex="0" role="application" aria-label="Drawing of a plant, a mug, a picture and a clock" aria-describedby="hint keys"></svg></div>
+  <footer class="ed__foot" data-ui-foot><p class="ui-small" id="hint"></p><span class="what" id="what"></span><button class="ui-btn" id="same" type="button" data-ui-menu="kinds" data-ui-align="end" disabled>Select same<i data-ui-icon="chevron-down sm"></i></button></footer>
+  <div class="ui-menu ui-menu--sheet" id="kinds" popover aria-label="Select everything with the same"></div>
+  <p class="ui-sr" id="keys">Arrow keys go from object to object. Enter opens the list of what must match. Escape deselects.</p>
+</main>
+<script>
+const $ = (s) => document.querySelector(s), tone = (v, a = 1) => `rgb(${v.join(' ')} / ${a})`, n1 = (v) => Math.round(v * 10) / 10, dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), coarse = matchMedia('(pointer: coarse)').matches;
+
+/* The sample picture, drawn here. Its colours belong to the picture and stay the same in every theme. */
+const COL = { green: [70, 122, 86], green2: [86, 138, 96], green3: [58, 104, 78], clay: [196, 104, 72], cream: [244, 232, 212], ink: [48, 52, 62], yellow: [238, 186, 62], wood: [122, 84, 58], sky: [186, 214, 224], hill: [122, 164, 116], hill2: [112, 156, 92], pot: [226, 206, 180], navy: [52, 84, 128], red: [178, 62, 58], glass: [46, 92, 84] };
+const box = (x, y, w, h, r = 0) => ({ d: `M${x + r} ${y}h${w - 2 * r}a${r} ${r} 0 0 1 ${r} ${r}v${h - 2 * r}a${r} ${r} 0 0 1 ${-r} ${r}h${2 * r - w}a${r} ${r} 0 0 1 ${-r} ${-r}v${2 * r - h}a${r} ${r} 0 0 1 ${r} ${-r}z`, b: [x, y, w, h] });
+const ell = (x, y, rx, ry = rx) => ({ d: `M${x - rx} ${y}a${rx} ${ry} 0 1 1 ${2 * rx} 0a${rx} ${ry} 0 1 1 ${-2 * rx} 0z`, b: [x - rx, y - ry, 2 * rx, 2 * ry] });
+const seg = (x, y, a, b) => ({ d: `M${x} ${y}L${a} ${b}`, b: [Math.min(x, a), Math.min(y, b), Math.abs(a - x), Math.abs(b - y)] });
+const LEAVES = [[-162, 118, 24, 'green'], [-18, 118, 24, 'green'], [-140, 168, 28, 'green2'], [-40, 160, 28, 'green'], [-116, 196, 31, 'green'], [-64, 192, 31, 'green3'], [-90, 214, 34, 'green'], [-103, 124, 26, 'green3'], [-77, 124, 26, 'green2']];
+function leaf(ang, len, wid) {
+  const r = ang * Math.PI / 180, c = Math.cos(r), s = Math.sin(r), q = (x, y) => [265 + x * c - y * s, 388 + x * s + y * c], P = [[0, 0], [len * .3, -wid], [len * .75, -wid * .9], [len, 0], [len * .75, wid * .9], [len * .3, wid], [0, 0]].map((p) => q(...p)), f = (p) => p.map((v) => v.toFixed(1)).join(' ');
+  const mid = [P[0], P[3], q(len * .5, wid * .72), q(len * .5, -wid * .72)], xs = mid.map((p) => p[0]), ys = mid.map((p) => p[1]), x = Math.min(...xs), y = Math.min(...ys);
+  return { leaf: { d: `M${f(P[0])}C${f(P[1])} ${f(P[2])} ${f(P[3])}C${f(P[4])} ${f(P[5])} ${f(P[6])}z`, b: [x, y, Math.max(...xs) - x, Math.max(...ys) - y] }, vein: seg(...q(len * .2, 0).map((v) => +v.toFixed(1)), ...q(len * .84, 0).map((v) => +v.toFixed(1))) };
+}
+const ITEMS = [];
+const add = (id, name, kind, group, shape, fill, line, lw = 0) => ITEMS.push({ id, name, kind, group, ...shape, fill: fill && COL[fill], line: line && COL[line], lw });
+add('sky', 'Sky', 'Rectangle', 'picture', box(425, 70, 150, 200), 'sky'); add('sun', 'Sun', 'Circle', 'picture', ell(530, 125, 22), 'yellow');
+add('hill', 'Hill', 'Free shape', 'picture', { d: 'M425 206C462 168 500 172 575 214V270H425z', b: [425, 178, 150, 92] }, 'hill'); add('hill2', 'Front hill', 'Free shape', 'picture', { d: 'M425 246C480 236 520 206 575 196V270H425z', b: [425, 196, 150, 74] }, 'hill2');
+add('frame', 'Frame', 'Rectangle', 'picture', box(425, 70, 150, 200, 2), null, 'wood', 12);
+add('face', 'Clock face', 'Circle', 'clock', ell(690, 165, 54), 'cream', 'ink', 8);
+[[690, 121, 690, 131], [734, 165, 724, 165], [690, 209, 690, 199], [646, 165, 656, 165]].forEach((t, i) => add('tick' + i, 'Hour mark', 'Line', 'clock', seg(...t), null, 'ink', 4));
+add('hour', 'Hour hand', 'Line', 'clock', seg(690, 165, 668, 150), null, 'ink', 6); add('minute', 'Minute hand', 'Line', 'clock', seg(690, 165, 713, 137), null, 'ink', 4);
+LEAVES.forEach(([a, l, w, c], i) => { const o = leaf(a, l, w); add('leaf' + i, 'Leaf', 'Leaf', 'leaves', o.leaf, c); add('vein' + i, 'Leaf vein', 'Line', 'leaves', o.vein, null, 'hill', 2); });
+add('pot', 'Pot', 'Free shape', 'potgroup', { d: 'M205 400H325L311 492Q310 500 302 500H228Q220 500 219 492z', b: [205, 400, 120, 100] }, 'pot'); add('rim', 'Pot rim', 'Rectangle', 'potgroup', box(198, 380, 134, 28, 4), 'pot');
+add('handle', 'Mug handle', 'Free shape', 'mug', { d: 'M566 384C632 372 632 470 562 462', b: [558, 376, 64, 92] }, null, 'clay', 16);
+add('body', 'Mug', 'Free shape', 'mug', { d: 'M440 350H574V464Q574 500 538 500H476Q440 500 440 464z', b: [440, 350, 134, 150] }, 'clay'); add('stripe1', 'Stripe', 'Rectangle', 'mug', box(440, 392, 134, 12), 'cream'); add('stripe2', 'Stripe', 'Rectangle', 'mug', box(440, 412, 134, 12), 'cream');
+add('lemon1', 'Lemon', 'Ellipse', 'lemons', ell(664, 478, 31, 23), 'yellow'); add('lemon2', 'Lemon', 'Ellipse', 'lemons', ell(716, 488, 31, 23), 'yellow');
+add('book1', 'Book', 'Rectangle', 'books', box(10, 468, 138, 32, 3), 'navy'); add('book2', 'Book', 'Rectangle', 'books', box(22, 438, 118, 30, 3), 'red'); add('book3', 'Book', 'Rectangle', 'books', box(14, 412, 106, 26, 3), 'cream');
+add('glass', 'Bottle', 'Free shape', 'bottle', { d: 'M842 262H872V318C872 340 894 344 894 372V488Q894 500 882 500H832Q820 500 820 488V372C820 344 842 340 842 318z', b: [820, 262, 74, 238] }, 'glass'); add('label', 'Bottle label', 'Rectangle', 'bottle', box(820, 392, 74, 62), 'cream'); add('cap', 'Bottle cap', 'Rectangle', 'bottle', box(840, 250, 34, 20, 3), 'wood');
+
+const H = 560, art = $('#art'), COLOURS = [['Blue', [52, 104, 176]], ['Red', [190, 58, 62]], ['Green', [64, 136, 84]], ['Yellow', [232, 178, 48]], ['Grey', [128, 130, 136]]];
+let objs = ITEMS.map((o) => ({ ...o, dx: 0, dy: 0 })), hist = [], ahead = [], view = { k: 1, x: -110, w: 1120 };
+const boxOf = (o) => { const m = o.fill ? 0 : o.lw / 2; return { x: o.b[0] + o.dx - m, y: o.b[1] + o.dy - m, w: o.b[2] + 2 * m, h: o.b[3] + 2 * m }; };
+const inView = (o) => { const b = boxOf(o); return b.x + b.w > view.x + 12 && b.x < view.x + view.w - 12; }, there = () => objs.filter(inView), by = (id) => objs.find((o) => o.id === id);
+const shape = (o) => { const c = `d="${o.d}" transform="translate(${o.dx} ${o.dy})" data-id="${o.id}"`; return `<path ${c} fill="${o.fill ? tone(o.fill) : 'none'}"${o.line ? ` stroke="${tone(o.line)}" stroke-width="${o.lw}" stroke-linecap="${o.lw < 10 ? 'round' : 'butt'}"` : ''}/>` + (o.fill ? '' : `<path ${c} class="hit" stroke-width="${Math.max(o.lw, Math.min(8, 8 / view.k))}"/>`); };
+const back = () => `<rect data-id="" x="-400" y="0" width="2000" height="450" fill="${tone([238, 231, 220])}"/><rect data-id="" x="-400" y="450" width="2000" height="110" fill="${tone([214, 196, 172])}"/>`;
+const ring = (o, dash) => { const k = view.k, w = o.fill ? 0 : o.lw, c = `d="${o.d}" transform="translate(${o.dx} ${o.dy})"`, thin = !o.fill && o.lw < 10; return thin ? `<path class="under" ${c} stroke-width="${w + 6 / k}"/><path class="line" ${c} stroke-width="${w + 1 / k}"/>` : `<path class="under" ${c} stroke-width="${5 / k}"/><path class="line" ${c} stroke-width="${2.5 / k}"${dash ? ` stroke-dasharray="${5 / k} ${5 / k}"` : ''}/>`; };
+const at = (e) => { const r = art.getBoundingClientRect(); return { x: view.x + (e.clientX - r.left) / view.k, y: (e.clientY - r.top) / view.k }; };
+const keep = () => { hist.push(snap()); ahead = []; }, go = (from, to) => { if (!from.length) return; to.push(snap()); load(from.pop()); draw(); };
+$('#undo').onclick = () => go(hist, ahead); $('#redo').onclick = () => go(ahead, hist);
+function size() { const w = art.parentNode.clientWidth; if (!w) return; const k = Math.min(1, w / 640); view = { k, x: 450 - w / k / 2, w: w / k }; art.style.height = `${H * k}px`; art.setAttribute('viewBox', `${view.x} 0 ${view.w} ${H}`); draw(); }
+
+const near = (a, b) => Math.abs(a - b) <= 1, same = (a, b) => !!a && !!b && a.join() === b.join();
+const RULES = [['fill', 'Fill colour', (o, r) => same(o.fill, r.fill), (r) => r.fill], ['line', 'Line colour', (o, r) => same(o.line, r.line), (r) => r.line], ['lw', 'Line width', (o, r) => !!o.line && o.lw === r.lw, (r) => r.line], ['size', 'Size', (o, r) => near(o.b[2], r.b[2]) && near(o.b[3], r.b[3]), () => true], ['kind', 'Kind', (o, r) => o.kind === r.kind, () => true]];
+const test = { ...Object.fromEntries(RULES.map(([k, , f]) => [k, f])), all: (o, r) => ['kind', 'lw'].every((k) => k === 'lw' ? o.lw === r.lw : test[k](o, r)) && String(o.fill) === String(r.fill) && String(o.line) === String(r.line) };
+let show = null, how = ''; const more = { save: () => ({ how }), load: (s) => { how = s.how; }, key: (e) => { if (e.key === 'Enter' && ref) { e.preventDefault(); $('#same').click(); } } };
+
+let sel = [], ref = null; const snap = () => ({ objs: objs.map((o) => ({ ...o })), sel, ref, ...(more.save?.() || {}) }), load = (s) => { ({ objs, sel, ref } = s); more.load?.(s); };
+const main = (o) => o.fill || o.line, dot = (c) => `<i class="dot" style="background:${c ? tone(c) : 'none'}"></i>`, many = (n) => n === 1 ? '1 object' : `${n} objects`;
+$('#colours').innerHTML = COLOURS.map(([n, c], i) => `<button class="ui-menu__item" type="button" data-i="${i}">${dot(c)}<span>${n}</span></button>`).join('');
+$('#colours').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (!b || !sel.length) return; const [n, c] = COLOURS[b.dataset.i]; keep(); sel.forEach((id) => { const o = by(id); if (o.fill) o.fill = c; else o.line = c; }); draw(); ui.toast(`${many(sel.length)} changed to ${n.toLowerCase()}`, { action: 'Undo', onAction: () => go(hist, ahead) }); });
+art.addEventListener('click', (e) => { choose(e.target.dataset.id || null, e.shiftKey || (e.pointerType === 'touch' && sel.length > 1 && sel.includes(e.target.dataset.id))); });
+art.addEventListener('keydown', (e) => { const s = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[e.key]; if (s && !e.metaKey && !e.ctrlKey) { e.preventDefault(); const l = there(), i = l.findIndex((o) => o.id === (ref || sel[0])); const o = l[(i + s + l.length) % l.length]; choose(o.id); ui.say(o.name); } else if (e.key === 'Escape') { e.preventDefault(); choose(null); } else more.key?.(e); });
+
+const hits = (k) => there().filter((o) => test[k](o, by(ref))).map((o) => o.id);
+function choose(id, plus) { how = ''; if (!id) { if (!plus) { sel = []; ref = null; } } else if (plus) { sel = sel.includes(id) ? sel.filter((s) => s !== id) : [...sel, id]; ref = sel.at(-1) || null; } else { sel = [id]; ref = id; } draw(); }
+function menu() {
+  const r = by(ref); if (!r) return; const row = ([k, n, , has]) => { const on = has(r), c = k === 'fill' ? r.fill : k === 'line' ? r.line : null, note = k === 'lw' ? ` ${r.lw} px` : k === 'kind' ? `: ${r.kind.toLowerCase()}` : ''; return `<button class="ui-menu__item" type="button" data-k="${k}"${on ? '' : ' aria-disabled="true"'}>${c ? dot(c) : ''}<span>${n}${on ? note : ''}</span><span class="ui-menu__end ui-num">${on ? hits(k).length : 'none'}</span></button>`; };
+  $('#kinds').innerHTML = `<div class="ui-menu__label">Same as this ${r.name.toLowerCase()}</div>${RULES.map(row).join('')}<div class="ui-menu__sep"></div><button class="ui-menu__item" type="button" data-k="all"><span>Colours, line and kind</span><span class="ui-menu__end ui-num">${hits('all').length}</span></button>`;
+}
+function draw() {
+  art.innerHTML = back() + objs.map(shape).join('') + (show ? hits(show) : sel).map((id) => ring(by(id), !!show && !sel.includes(id))).join('');
+  const r = by(ref); $('#what').innerHTML = !sel.length ? '' : sel.length === 1 && r ? `${dot(main(r))}<b>${r.name}</b>` : `<b>${many(sel.length)}</b>`; $('#same').disabled = !ref; $('#paint').disabled = !sel.length; $('#undo').disabled = !hist.length; $('#redo').disabled = !ahead.length;
+  $('#hint').textContent = !sel.length ? 'Choose one object first.' : how ? `All with the same ${how}. ${coarse ? 'Tap one to take it out.' : 'Shift-click takes one out.'}` : sel.length > 1 ? 'The list goes by the object you clicked last.' : 'Now choose what the others must share with it.';
+}
+$('#kinds').addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (!b || b.getAttribute('aria-disabled')) return; const k = b.dataset.k, l = hits(k); keep(); show = null; how = k === 'all' ? 'colours, line and kind' : RULES.find((r) => r[0] === k)[1].toLowerCase(); sel = l; ui.say(`${many(l.length)} selected`); draw(); });
+const peek = (e) => { const b = e.target.closest('[data-k]'), k = b && !b.getAttribute('aria-disabled') ? b.dataset.k : null; if (k !== show) { show = k; draw(); } };
+$('#kinds').addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse') peek(e); }); $('#kinds').addEventListener('focusin', peek); $('#kinds').addEventListener('toggle', (e) => { if (e.newState === 'closed') { show = null; draw(); } }); $('#same').addEventListener('click', menu, true); $('#same').addEventListener('pointerdown', menu, true);
+art.addEventListener('contextmenu', (e) => { e.preventDefault(); const id = e.target.dataset.id; if (!id) return; if (!sel.includes(id)) choose(id); ref = id; menu(); ui.show($('#kinds'), $('#same'), { at: { x: e.clientX, y: e.clientY } }); });
+if (ui.state !== 'nothing') { ref = 'leaf6'; sel = [ref]; } new ResizeObserver(size).observe($('#stage'));
+document.addEventListener('ui:state', () => setTimeout(() => { if (ui.state === 'matched') { size(); show = null; sel = hits('fill'); how = 'fill colour'; draw(); } else if (ui.state !== 'nothing' && innerWidth > 859) { size(); menu(); ui.show($('#kinds'), $('#same'), { align: 'end' }); show = 'fill'; draw(); } }, 60), { once: true });
+</script>
+</body>
+</html>

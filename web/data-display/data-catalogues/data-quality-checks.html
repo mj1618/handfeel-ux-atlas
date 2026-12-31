@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data quality checks</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+:where(.hd){border:0;background:none;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer}
+.qc{max-width:1040px;margin:0 auto;padding:clamp(16px,3vw,32px) clamp(16px,3vw,32px) 48px}
+.qc h1{font-size:var(--fs-24);line-height:1.25}
+.ck{list-style:none;margin:8px 0 0;padding:0}
+.ck>li{border-bottom:1px solid var(--line)}
+.hd{display:grid;grid-template-columns:24px minmax(0,1fr) 176px 20px;gap:4px 16px;align-items:center;width:100%;text-align:left;padding:12px 4px;min-height:60px}
+.hd:hover{background:var(--wash-1)}
+.hd>.ui-icon:first-child{color:var(--text-muted)}.hd.f>.ui-icon:first-child{color:var(--bad)}.hd.w>.ui-icon:first-child{color:var(--warn)}
+.hd .r{color:var(--text-muted);font-size:var(--fs-13)}.hd.f .r{color:var(--bad)}.hd.w .r{color:var(--warn)}
+.st{display:flex;gap:3px;align-items:flex-end;height:24px}
+.st i{flex:1;height:10px;border-radius:2px;background:var(--line-press)}.st i.f{height:24px;background:var(--bad)}.st i.w{height:17px;background:var(--warn)}.st i.n{height:3px}.hd.p .st i.f,.hd.p .st i.w{background:var(--line-field)}
+.hd .ch{transition:transform var(--dur-1)}.hd[aria-expanded=true] .ch{transform:rotate(90deg)}
+.bd{padding:4px 4px 20px 44px}
+.bd .ui-row{margin-top:16px}.bd table{margin-top:12px}
+.lg{color:var(--text-muted);font-size:var(--fs-12);text-align:right;padding-right:40px}
+@media(max-width:640px){.hd{grid-template-columns:20px minmax(0,1fr) 16px;gap:8px 12px;padding:14px 0}.st{grid-column:2;grid-row:2}.bd{padding-left:0}.lg{text-align:left;padding:0}}
+</style>
+</head>
+<body>
+<main class="qc">
+  <h1 id="h1"></h1><p class="ui-muted" id="sub"></p>
+  <div class="ui-figs" role="tablist" aria-label="Checks" id="figs" style="margin:20px 0 12px"></div>
+  <p class="lg">Last 14 days, today at the right</p>
+  <ul class="ck" id="ls"></ul>
+</main>
+<script>
+const $=id=>document.getElementById(id),E=ui.escape;
+// name, data, result, history (p f w n), unit, detail, rows
+const mk=()=>[
+['Every order has a customer or a shop','Orders','38 orders have neither','pppppppppppfff','f','Since Saturday. All 38 came from the till in Geelong, which was replaced on Friday.',[['HS-10441','26 Dec','142.00'],['HS-10447','26 Dec','38.50'],['HS-10463','27 Dec','19.00']]],
+['Stock levels arrive before 6 am','Stock levels','28 hours old','pppwpppppppwpf','f','Expected every night at 4:40 am. The warehouse system did not send a file today.'],
+['No more than 2% of refunds without a reason','Refunds','1.8%, close to the limit','ppppppppppwpww','w','The share has doubled since the first week of December. The limit is 2%.'],
+['Order numbers are never used twice','Orders','48,210 checked','pppppppppppppp','p','Runs after every update, at 6:12 am.'],
+['Order totals match the payments','Orders','Differs by $0.00','ppppfppppppppp','p','Failed once, on 19 December: one payment came in twice.'],
+['Between 60 and 900 orders a day','Orders','214 yesterday','pppppppppppwpp','p','Warned on 26 December: 58 orders on a public holiday.'],
+['Every product has a price','Products','3,482 checked','pppppppppppppp','p','Runs every night at 2 am.'],
+['Every email address has an @','Customers','20,711 checked','pppppppppppppp','p','Runs every night at 1:10 am.'],
+['Customer groups add up to all customers','Customer groups','20,711 of 20,711','pppppppppppppp','p','Runs every night at 1:20 am.'],
+['Deliveries arrive every hour','Deliveries','40 minutes old','pppppppppppppp','p','Runs every hour.'],
+['Net sales are never below zero for a whole day','Net sales by day','Lowest $1,204','pppppppppppppp','p','Runs after every update, at 6:15 am.']].map((c,i)=>({id:i,n:c[0],d:c[1],r:c[2],h:c[3],s:c[4],x:c[5],rows:c[6],who:'',mute:false}));
+let C,tab,open;const W={f:'Failed',w:'Warning',p:'Passed',n:'Did not run'},I={f:'x-circle',w:'alert',p:'check-circle',n:'clock'},O='fwnp';
+function figs(){const n=k=>C.filter(c=>c.s===k).length,l=[['all','All checks',''],['f','Failed','ui-fig--bad'],['w','Close to the limit',''],...(n('n')?[['n','Did not run','']]:[]),['p','Passed','']].filter(x=>x[0]==='all'||x[0]==='p'||n(x[0]));
+  $('figs').innerHTML=l.map(x=>`<button class="ui-fig ${x[2]}" role="tab" data-value="${x[0]}" aria-selected="${x[0]===tab}" tabindex="${x[0]===tab?0:-1}"><b>${x[0]==='all'?C.length:n(x[0])}</b><span>${x[1]}</span></button>`).join('');
+  const f=n('f');$('h1').textContent=n('n')===C.length?'Today’s checks have not run':f?`${f} of ${C.length} checks failed today`:`All ${C.length} checks are fine today`;
+  $('sub').textContent=n('n')===C.length?'They wait for the shop data, due at 6:10 am. The strips show the days before.':f?`${[...new Set(C.filter(c=>c.s==='f').map(c=>c.d))].join(' and ')} may show wrong figures.`:'Last run today at 6:15 am.'}
+function list(){const l=C.filter(c=>tab==='all'||c.s===tab).sort((a,b)=>O.indexOf(a.s)-O.indexOf(b.s)||a.id-b.id);
+  $('ls').innerHTML=l.map(c=>{const o=open===c.id;return `<li><button class="hd ${c.s}" aria-expanded="${o}" data-i="${c.id}">${ui.icon(I[c.s])}<span class="ui-two ui-two--wrap"><span>${E(c.n)}</span><span class="r">${W[c.s]}: ${E(c.r)}${c.who?`. ${c.who}`:''}</span></span><span class="st" role="img" aria-label="${[...c.h].filter(x=>x==='f').length} failed days in the last 14">${[...c.h].map((x,i)=>`<i class="${x}" title="${ui.date.text(ui.date.addDays(ui.date.today(),i-13)).replace(' 2026','')}: ${W[x]}"></i>`).join('')}</span><span class="ch">${ui.icon('chevron-right','sm')}</span></button>${o?`<div class="bd"><p>${E(c.x)}</p>${c.rows?`<div class="ui-tablewrap" style="max-width:440px"><table class="ui-table ui-table--compact"><thead><tr><th>Order</th><th>Day</th><th class="is-num">Total</th></tr></thead><tbody>${c.rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="is-num">${r[2]}</td></tr>`).join('')}</tbody></table></div><p class="ui-small ui-muted" style="margin-top:6px">3 of ${c.r.split(' ')[0]}</p>`:''}<div class="ui-row ui-row--wrap">${c.s!=='p'&&c.s!=='n'&&!c.who?`<button class="ui-btn ui-btn--primary" data-a="mine">I’ll fix it</button>`:''}<button class="ui-btn" data-a="run">Run again</button>${c.s==='f'||c.s==='w'?`<button class="ui-btn ui-btn--ghost" data-a="fine">This is fine</button>`:''}</div></div>`:''}</li>`}).join('')||'<li style="padding:20px 4px" class="ui-muted">None.</li>'}
+function all(){figs();list()}
+$('figs').addEventListener('ui:change',e=>{tab=e.detail.value;open=null;list()});
+$('ls').onclick=e=>{const h=e.target.closest('[data-i]'),a=e.target.closest('[data-a]');
+  if(h){const i=+h.dataset.i;open=open===i?null:i;list();document.querySelector(`[data-i="${i}"]`).focus({preventScroll:true})}
+  if(a){const c=C.find(x=>x.id===open),was={...c};const undo={action:'Undo',onAction(){Object.assign(c,was);all()}};
+    if(a.dataset.a==='mine'){c.who='You are on it';list();ui.toast('The others can see that you are on it',undo);document.querySelector(`[data-i="${c.id}"]`).focus({preventScroll:true})}
+    if(a.dataset.a==='run'){a.setAttribute('aria-busy','true');setTimeout(()=>{if(!a.isConnected)return;if(c.s==='n'){c.s='p';c.r='passed just now';c.h=c.h.slice(0,-1)+'p'}all();document.querySelector(`[data-i="${c.id}"]`)?.focus({preventScroll:true});ui.toast(c.s==='p'?'Passed':`Still ${c.s==='f'?'fails':'close to the limit'}: ${c.r}`,{kind:c.s==='p'?'good':'warn'})},900)}
+    if(a.dataset.a==='fine'){c.s='p';c.r='you said this is fine until tomorrow’s run';open=null;if(tab!=='all'&&!C.some(x=>x.s===tab))tab='all';all();($('ls').querySelector('.hd')||$('figs').firstChild).focus({preventScroll:true});ui.toast('Counts as passed until tomorrow’s run',undo)}}};
+document.addEventListener('ui:state',()=>{const s=ui.state;C=mk();tab='all';open=null;
+  if(s==='all-passed')C.forEach(c=>{if(c.s!=='p'){c.s='p';c.h=c.h.slice(0,-1)+'p';c.r=['48,210 checked','2 hours old','0.9% without one'][c.id]}});
+  if(s==='not-run')C.forEach(c=>{c.s='n';c.h=c.h.slice(1).replace(/f$|w$/,'p')+'n';c.h=c.h.slice(0,14);c.r='due at 6:15 am'});if(s==='failure-open')open=0;all()});
+</script>
+</body>
+</html>

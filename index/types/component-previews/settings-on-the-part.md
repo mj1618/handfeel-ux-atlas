@@ -75,3 +75,4 @@ The settings come up from the bottom, and the example stays visible above them. 
 
 - [Component playground with controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/component-previews/component-playground.md): Pick a component, change its settings below it, and take the code that follows.
 - [Preview beside the code](https://mj1618.github.io/handfeel-ux-atlas/index/types/component-previews/preview-beside-code.md): Component on the left, code on the right; press a part to find its line.
+- Alternative to [Design token inspector](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-system-sites/design-token-inspector.md) in Design system sites: Point at any part of a real page and see which tokens it uses.

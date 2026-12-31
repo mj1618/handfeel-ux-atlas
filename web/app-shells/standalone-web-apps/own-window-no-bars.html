@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App window without browser bars</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+* { min-width: 0; } h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; } [tabindex="-1"]:focus { outline: 0; }
+h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.012em; text-wrap: balance; }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; } .g { display: grid; gap: var(--gap, 12px); align-content: start; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.rows { border-top: 1px solid var(--line); }
+.row { width: 100%; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: start; padding: 10px 8px; min-height: 48px; display: grid; grid-template-columns: 64px minmax(0, 1fr) 90px 100px 110px; gap: 4px 16px; align-items: center; } button.row { cursor: pointer; } button.row:hover { background: var(--wash-1); }
+.row .n, .row .i, .row .d { font-variant-numeric: tabular-nums; } .row .i, .row .n { color: var(--text-muted); } .row .w { overflow-wrap: anywhere; font-weight: var(--fw-medium); }
+@media (max-width: 640px) { h1 { font-size: 22px; line-height: 28px; } .row { grid-template-columns: minmax(0, 1fr) auto; padding: 10px 0; } .row .w { grid-area: 1 / 1; } .row .s { grid-area: 1 / 2; justify-self: end; } .row .n { grid-area: 2 / 1; } .row .i { display: none; } .row .d { grid-area: 2 / 2; justify-self: end; } }
+/* This option */
+body { background: color-mix(in oklab, var(--accent) 16%, var(--surface-2)); }
+.desk { height: 100vh; height: 100dvh; padding: 36px; display: grid; place-items: center; }
+.win { width: min(1040px, 100%); height: min(660px, 100%); background: var(--surface); border: 1px solid var(--line-press); border-radius: 12px; box-shadow: var(--shadow); display: flex; flex-direction: column; overflow: hidden; position: relative; }
+.tbar { display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 4px 6px 4px 12px; background: var(--surface-2); border-bottom: 1px solid var(--line); flex: none; } .tbar .name { flex: 1; font-size: var(--fs-13); font-weight: var(--fw-medium); display: flex; align-items: center; gap: 8px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.mark { width: 20px; height: 20px; border-radius: 6px; background: var(--primary); color: var(--on-primary); display: inline-grid; place-items: center; font-size: 12px; font-weight: 600; flex: none; }
+.app { flex: 1; overflow: auto; padding: 0 32px 40px; } .ahead { display: flex; align-items: center; gap: 8px; min-height: 60px; } .ahead .ui-tabs { flex: 1; border: 0; } .ahead > .grow { flex: 1; }
+.phone { display: none; } .view { display: grid; gap: 18px; padding-top: 8px; }
+.items { border-top: 1px solid var(--line); } .items li { border-bottom: 1px solid var(--line); } .items .ui-choice { display: flex; gap: 12px; padding: 12px 0; min-height: 48px; align-items: center; } .items .ui-choice > span { flex: 1; } .items .ui-choice > .ui-num { flex: none; } .items .ui-num { color: var(--text-muted); }
+.icon-app { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; display: grid; justify-items: center; gap: 8px; padding: 16px; border-radius: 16px; } .icon-app:hover { background: var(--wash-2); } .icon-app .mark { width: 72px; height: 72px; border-radius: 18px; font-size: 32px; }
+.site { padding: 32px; display: grid; gap: 16px; align-content: start; }
+@media (max-width: 640px) { .desk { padding: 0; } .win { height: 100%; border: 0; border-radius: 0; box-shadow: none; } .phone { display: flex; justify-content: space-between; padding: 8px 20px 6px; font-size: var(--fs-13); font-weight: 600; flex: none; } .phone .ui-icon { width: 16px; height: 16px; } .ctl { display: none !important; } .app { padding: 0 16px 32px; } .site { padding: 20px 16px; } }
+.browser { background: var(--surface-2); border-bottom: 1px solid var(--line); padding: 8px 10px 8px; display: grid; gap: 8px; flex: none; } .browser .tabs { display: flex; align-items: center; gap: 4px; font-size: var(--fs-13); } .browser .tabs > span { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; } .browser .tabs > .off { background: none; border-color: transparent; color: var(--text-muted); }
+.addr { display: flex; gap: 6px; align-items: center; } .addr > span { flex: 1; background: var(--surface); border: 1px solid var(--line); border-radius: 99px; padding: 5px 14px; font-size: var(--fs-13); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.out { position: absolute; inset: 44px 0 0; background: var(--surface); display: flex; flex-direction: column; z-index: 3; } .outbar { display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: var(--surface-2); border-bottom: 1px solid var(--line); } .outbar > span { flex: 1; text-align: center; font-size: var(--fs-13); overflow-wrap: anywhere; }
+.off-line { background: var(--surface-2); padding: 8px 32px; font-size: var(--fs-13); flex: none; border-bottom: 1px solid var(--line); }
+@media (max-width: 640px) { .tbar { display: none; } .out { inset: 32px 0 0; } .off-line { padding-inline: 16px; } .browser .tabs { display: none; } }
+@media (min-width: 641px) { .only-phone { display: none !important; } }
+</style>
+</head>
+<body>
+<div class="desk"><button class="icon-app" id="icon" hidden><span class="mark">H</span>Orders</button>
+<section class="win" id="win" aria-label="Orders, app window"><div class="phone" aria-hidden="true"><span>2:41</span><svg width="26" height="14" viewBox="0 0 26 14" fill="none" stroke="currentColor"><rect x=".5" y="1.5" width="21" height="11" rx="3"/><rect x="2.5" y="3.5" width="14" height="7" rx="1.5" fill="currentColor" stroke="none"/><path d="M24 5.5v3" stroke-width="2" stroke-linecap="round"/></svg></div>
+  <div class="tbar" id="tbar"><span class="name"><span class="mark">H</span>Orders</span><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-ui-menu="menu" data-ui-align="end" aria-label="App menu"><i data-ui-icon="more sm"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm ctl" id="close" aria-label="Close window"><i data-ui-icon="x sm"></i></button></div>
+  <div class="browser" id="browser" hidden><div class="tabs" aria-hidden="true"><span class="off">Mail</span><span>Orders</span><span class="off">Bank</span></div><div class="addr"><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" id="b-back" aria-label="Browser back"><i data-ui-icon="arrow-left sm"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-do="reload" aria-label="Browser reload"><i data-ui-icon="refresh sm"></i></button><span id="addr"></span></div></div>
+  <p class="off-line" id="offline" hidden>You are offline. These orders are from 2:41 pm.</p>
+  <div class="app" id="app"><div class="ahead" id="ahead"></div><div id="view"></div></div>
+  <div class="out" id="out" role="dialog" aria-label="Courier site" hidden><div class="outbar"><button class="ui-btn ui-btn--sm" id="out-x">Done</button><span id="out-a"></span><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" id="out-b" aria-label="Open in browser" data-ui-tip="Open in browser"><i data-ui-icon="external sm"></i></button></div><div id="out-v"></div></div>
+</section></div>
+<div class="ui-menu ui-menu--sheet" id="menu" popover><button class="ui-menu__item" data-do="reload"><i data-ui-icon="refresh"></i><span>Reload</span></button><button class="ui-menu__item" data-do="copy"><i data-ui-icon="link"></i><span>Copy link</span></button><button class="ui-menu__item" data-do="browser"><i data-ui-icon="external"></i><span>Open in browser</span></button></div>
+<script>
+const $ = id => document.getElementById(id), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape;
+// The same page in every option of this type: today's orders to pack.
+const O = [[4171, 'Bellbird Primary School', 14, '11:00 am', 'late', 'SwiftPost'], [4174, 'Okafor and Daughters', 2, '11:00 am', 'late', 'SwiftPost'], [4182, 'Margaux Oyelaran', 3, '3:00 pm', 'part', 'SwiftPost'], [4183, 'Harbour Bakery', 6, '3:00 pm', '', 'SwiftPost'], [4185, 'Tomasz Wisniewski', 1, '4:30 pm', '', 'Cityvan'], [4186, 'Northside Physiotherapy and Sports Medicine', 4, '4:30 pm', '', 'Cityvan'], [4188, 'Ailsa McKinnon', 2, '4:30 pm', '', 'Cityvan'], [4190, 'Imogen Kerr', 5, '5:15 pm', '', 'Northline'], [4191, 'Rosa Delgado', 1, '5:15 pm', '', 'Northline'], [4168, 'Pellrowe Studio', 3, '11:00 am', 'done', 'SwiftPost'], [4169, 'Malik Osei', 2, '11:00 am', 'done', 'SwiftPost']].map(([no, who, n, by, st, via]) => ({ no, who, n, by, st, via }));
+const THINGS = ['Stoneware bowl, blue', 'Dinner plate, white', 'Linen napkins, set of 4', 'Serving spoon', 'Water jug, 1.2 litres'];
+const lines = o => { const k = Math.min(o.n, 3 + (o.no % 2)), out = Array.from({ length: k }, (_, i) => ({ what: THINGS[(o.no + i) % 5], n: 1 })); out[0].n += o.n - k; return out; };
+const status = o => o.st === 'done' ? '<span class="ui-status ui-status--done">Packed</span>' : o.st === 'late' ? '<span class="ui-status ui-status--bad">Late</span>' : o.st === 'part' ? '<span class="ui-status ui-status--part">Started</span>' : '<span class="ui-status">To pack</span>';
+const cells = o => `<span class="n">#${o.no}</span><span class="w">${esc(o.who)}</span><span class="i">${o.n} item${o.n > 1 ? 's' : ''}</span><span class="d">${o.by}</span><span class="s">${status(o)}</span>`;
+const open = () => O.filter(o => o.st !== 'done'), late = () => O.filter(o => o.st === 'late'), get = no => O.find(o => o.no === +no);
+const sum = () => `${open().length} to pack${late().length ? `, ${late().length} late` : ''}`;
+const VANS = [['SwiftPost', '3:00 pm'], ['Cityvan', '4:30 pm'], ['Northline', '5:15 pm']];
+const listView = () => `<div class="view"><h1 tabindex="-1">${sum()}</h1><div class="rows">${O.map(o => `<button class="row" data-no="${o.no}">${cells(o)}</button>`).join('')}</div></div>`;
+const vanView = () => `<div class="view"><h1 tabindex="-1">Next pick-up at 3:00 pm</h1><div class="rows">${VANS.map(([v, t]) => `<div class="row"><span class="n">${t.replace(':00', '')}</span><span class="w">${v}</span><span class="i"></span><span class="d">${O.filter(o => o.via === v && o.st !== 'done').length} parcels</span></div>`).join('')}</div></div>`;
+const orderView = (o, extra = '') => `<div class="view"><div><h1 tabindex="-1">${esc(o.who)}</h1><p class="q">Order #${o.no}, ${o.st === 'late' ? `missed the ${o.by} pick-up, next at 3:00 pm` : `${o.via} at ${o.by}`}</p></div><ul class="items">${lines(o).map((l, i) => `<li><label class="ui-choice"><input class="ui-check ui-check--lg" type="checkbox" data-i="${i}" ${o.st === 'done' || (o.ticks ?? (o.st === 'part' ? [0] : [])).includes(i) ? 'checked' : ''} ${o.st === 'done' ? 'disabled' : ''}><span>${l.what}</span><span class="ui-num">${l.n}</span></label></li>`).join('')}</ul><div class="acts">${o.st === 'done' ? '<span class="ui-status ui-status--done">Packed</span>' : '<button class="ui-btn ui-btn--primary" data-do="pack">Mark as packed</button>'}<button class="ui-btn" data-do="track">${o.via} parcel page<i data-ui-icon="external sm"></i></button>${extra}</div></div>`;
+const tick = (o, el) => { const all = $$('[data-i]', el).filter(c => c.checked).map(c => +c.dataset.i); o.ticks = all; if (o.st !== 'late') o.st = all.length ? 'part' : ''; };
+const pack = (o, after) => { const was = o.st; o.st = 'done'; after(); ui.toast(`#${o.no} packed`, { action: 'Undo', onAction() { o.st = was; after(); } }); };
+const SITE = o => `<div class="site"><h1 tabindex="-1">Parcel for order #${o.no}</h1><p>${o.st === 'done' ? 'Picked up. On the way to the customer.' : `Not picked up yet. The driver comes today at ${o.st === 'late' ? '3:00 pm' : o.by}.`}</p><p class="q">This is the courier’s own site, ${o.via.toLowerCase()}.example</p></div>`;
+let page = 'orders', past = [], browser = false, from = 0;
+const url = () => 'orders.harrow.example' + (page === 'orders' ? '' : '/' + page);
+const btn = (icon, name, more = '') => `<button class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="${name}" data-ui-tip="${name}" ${more}>${ui.icon(icon)}</button>`;
+const head = () => { const isOrder = !isNaN(page), menu = btn('more', 'App menu', 'data-ui-menu="menu" data-ui-align="end"').replace('ui-btn ', 'ui-btn only-phone ');
+  // Without the browser's bars the page itself brings back, reload and the link.
+  $('ahead').innerHTML = (isOrder && !browser ? `<button class="ui-btn ui-btn--ghost" id="back">${ui.icon('arrow-left')}Orders</button><span class="grow"></span>${btn('link', 'Copy link', 'data-do="copy"')}` : isOrder ? '<span class="grow"></span>' : `<nav class="ui-tabs" aria-label="Main"><button class="ui-tab" data-page="orders" ${page === 'orders' ? 'aria-current="page"' : ''}>Orders</button><button class="ui-tab" data-page="couriers" ${page === 'couriers' ? 'aria-current="page"' : ''}>Couriers</button></nav>${browser ? '' : btn('refresh', 'Reload', 'data-do="reload"')}`) + (browser ? '<button class="ui-btn ui-btn--sm" data-do="app">Open as app</button>' : menu); };
+const draw = pressed => { head(); $('view').innerHTML = page === 'orders' ? listView() : page === 'couriers' ? vanView() : orderView(get(page)); $('addr').textContent = url(); $('b-back').disabled = !past.length; if (pressed) { $('app').scrollTop = 0; $$('h1', $('view'))[0].focus(); ui.settle($('view')); } };
+const go = to => { if (to === page) return; past.push(page); page = to; draw(true); };
+const back = () => { if (!$('out').hidden) return shut(); if (!past.length) { if (page === 'orders') return; page = 'orders'; } else page = past.pop(); const was = from; draw(true); $$(`[data-no="${was}"]`)[0]?.focus(); };
+const shut = () => { $('out').hidden = true; $$('[data-do="track"]')[0]?.focus(); };
+const out = o => { $('out-a').textContent = o.via.toLowerCase() + '.example'; $('out-v').innerHTML = SITE(o); $('out').hidden = false; $('out-x').focus(); };
+const look = b => { browser = b; $('browser').hidden = !b; $('tbar').hidden = b; $('win').setAttribute('aria-label', b ? 'Orders in a browser tab' : 'Orders, app window'); draw(); };
+const DO = { reload() { $('view').innerHTML = '<div class="view" role="status"><span class="ui-skel" style="width:40%;height:28px"></span><span class="ui-skel"></span><span class="ui-skel"></span><span class="ui-skel"></span></div>'; setTimeout(() => { draw(); ui.say('Up to date'); }, 600); }, copy() { navigator.clipboard?.writeText('https://' + url()).catch(() => {}); ui.toast('Link copied', { kind: 'good' }); }, browser() { look(true); ui.toast('Same page, now in a browser tab'); }, app() { look(false); $$('h1', $('view'))[0].focus(); }, pack() { const o = get(page); pack(o, () => draw()); }, track() { const o = get(page); browser ? ui.toast(`${o.via} opens in a new browser tab`) : out(o); } };
+document.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.do) { if (b.closest('.ui-menu')) ui.hide($('menu')); DO[b.dataset.do](); } else if (b.dataset.no) { from = b.dataset.no; go(b.dataset.no); } else if (b.dataset.page) go(b.dataset.page); else if (b.id === 'back' || b.id === 'b-back') back(); });
+$('view').addEventListener('change', e => { if (e.target.dataset.i) tick(get(page), $('view')); });
+$('out-x').onclick = shut; $('out-b').onclick = () => { shut(); ui.toast('Opened in your browser'); };
+const closed = c => { $('win').hidden = c; $('icon').hidden = !c; };
+$('close').onclick = () => { closed(true); $('icon').focus(); }; $('icon').onclick = () => { closed(false); $$('h1', $('view'))[0].focus(); };
+document.addEventListener('keydown', e => { if (e.altKey && e.key === 'ArrowLeft') { e.preventDefault(); back(); } else if (e.key === 'Escape' && !$('out').hidden) shut(); });
+document.addEventListener('ui:state', () => { const s = ui.state, on = s === 'order' || s === 'outside-site'; page = on ? '4182' : 'orders'; past = on ? ['orders'] : []; from = 4182; closed(s === 'closed'); look(s === 'in-browser'); $('offline').hidden = s !== 'offline'; $('out').hidden = true; if (s === 'outside-site') out(get(4182)); });
+</script>
+</body>
+</html>

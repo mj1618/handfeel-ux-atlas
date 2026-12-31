@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lists by last looked at</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.rl{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);max-width:1120px;margin:0 auto;min-height:100vh}
+.rl__l{border-right:1px solid var(--line);padding:28px 0}
+.rl__l h1{font-size:var(--fs-20);padding:0 24px 12px}
+.rl__l .ui-list__group{padding-left:24px}
+.rl__l .ui-list__row{width:100%;text-align:left;padding-left:24px;padding-right:20px}
+.rl__d{padding:28px clamp(16px,4vw,40px)}
+.rl__d h2{font-size:var(--fs-24);line-height:1.25;outline:0;overflow-wrap:anywhere}
+.act{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.act label{display:flex;gap:8px;align-items:center}
+.bk{display:none;margin-bottom:12px}
+@media(max-width:860px){.rl__l .ui-list__row{background:none;box-shadow:none}.rl__l .ui-list__row::before{display:none}.rl{grid-template-columns:1fr}.rl__l{border:0;padding:20px 0}.rl__l h1,.rl__l .ui-list__group{padding-left:16px}.rl__l .ui-list__row{padding-left:16px}.rl.is-open .rl__l{display:none}.rl:not(.is-open) .rl__d{display:none}.bk{display:inline-flex;margin-left:-8px}.act{position:sticky;bottom:0;background:var(--bg);padding:12px 0}.act .ui-btn{flex:1 1 100%}}
+</style>
+</head>
+<body>
+<main class="rl" id="rl">
+  <section class="rl__l"><h1>Review your projects</h1><div id="list"></div></section>
+  <section class="rl__d" id="det"></section>
+</main>
+<script>
+const $=id=>document.getElementById(id),D=ui.date,today=D.today();
+const ago=d=>D.addDays(today,-d);
+const EV={7:'every week',14:'every 2 weeks',30:'every month',90:'every 3 months'};
+let P,sel;
+const base=()=>[
+ {n:'New shop in Geelong',seen:41,ev:14,t:[['Sign the lease','No date'],['Order shelves','Was due 11 Dec'],['Ask council about the sign','No date']]},
+ {n:'Website text',seen:16,ev:7,t:[['Rewrite the delivery page','Due 30 Dec'],['Photos of the new range','No date']]},
+ {n:'Spring stocktake: count, compare and correct both store rooms',seen:15,ev:14,t:[['Print count sheets','Due 8 Jan']]},
+ {n:'Bellbird Primary School order',seen:7,ev:7,t:[['Write the quote','Today'],['Agree a delivery day','No date']]},
+ {n:'Trade price list',seen:4,ev:14,t:[['Update prices','31 Dec']]},
+ {n:'Staff handbook',seen:20,ev:90,t:[['Add the leave rules','No date'],['Ask Malik to read it','No date']]},
+ {n:'Label printers',seen:3,ev:30,t:[]}].map((p,i)=>({...p,id:i,t:p.t.map(x=>[...x,false])}));
+const due=p=>p.ev-p.seen; // days until review
+const seenT=p=>p.seen===0?'Looked at today':p.seen===1?'Looked at yesterday':`Not looked at for ${p.seen} days`;
+const nextT=n=>n<=0?'today':n===1?'tomorrow':D.text(D.addDays(today,n));
+function list(){const s=P.slice().sort((a,b)=>due(a)-due(b)),d=s.filter(p=>due(p)<=0),l=s.filter(p=>due(p)>0);
+  const row=p=>`<li><button class="ui-list__row" data-p="${p.id}" ${p.id===sel?'aria-current="true"':''}><span class="ui-two ui-two--wrap ui-list__main"><span>${ui.escape(p.n)}</span><small>${due(p)<=0?seenT(p):'Next look '+nextT(due(p))}</small></span><span class="ui-list__end">${ui.icon('chevron-right','sm')}</span></button></li>`;
+  $('list').innerHTML=(d.length?`<h2 class="ui-list__group"><b>Due for a look</b> ${d.length}</h2><ul class="ui-list">${d.map(row).join('')}</ul>`:`<p class="ui-list__group" style="padding-bottom:16px">Everything has been looked at.</p>`)+(l.length?`<h2 class="ui-list__group"><b>Not yet</b> ${l.length}</h2><ul class="ui-list">${l.map(row).join('')}</ul>`:'')}
+function det(focus){const p=P.find(x=>x.id===sel);
+  if(!p){$('det').innerHTML=`<div class="ui-empty"><i data-ui-art="done"></i><h3>All reviewed</h3><p>The next one is due ${nextT(Math.min(...P.map(due)))}.</p></div>`;return}
+  $('det').innerHTML=`<button class="ui-btn ui-btn--ghost bk" data-bk>${ui.icon('chevron-left')}All projects</button><h2 tabindex="-1">${ui.escape(p.n)}</h2><p class="ui-muted" style="margin:4px 0 20px">${seenT(p)}. ${p.t.length?`${p.t.filter(t=>!t[2]).length} open ${p.t.filter(t=>!t[2]).length===1?'task':'tasks'}.`:''}</p>
+   ${p.t.length?`<div class="ui-choices ui-choices--list" id="tk">${p.t.map((t,i)=>tk(t,i)).join('')}</div>`:`<p>No next step. Add one, or this project stands still.</p>`}
+   <form id="add" class="ui-row" style="margin-top:12px"><input class="ui-input" aria-label="New task" placeholder="Add a next step" id="new" style="min-width:0"><button class="ui-btn ui-btn--lg">Add</button></form>
+   <div class="act"><button class="ui-btn ui-btn--primary ui-btn--lg" id="ok">${due(p)<=0?'Reviewed':'Reviewed early'}</button><label class="ui-muted">Look again <span class="ui-select"><select id="ev" aria-label="Look again">${Object.entries(EV).map(([k,v])=>`<option value="${k}" ${+k===p.ev?'selected':''}>${v}</option>`).join('')}</select></span></label></div>`;
+  if(focus)$('det').querySelector('h2').focus({preventScroll:true})}
+const tk=(t,i)=>`<label class="ui-choice"><input class="ui-check" type="checkbox" data-t="${i}" ${t[2]?'checked':''}><span class="ui-choice__text"><span>${ui.escape(t[0])}</span><span class="ui-small ui-muted">${t[1]}</span></span></label>`;
+function open(id,f=true){sel=id;$('rl').classList.add('is-open');list();det(f)}
+$('list').onclick=e=>{const b=e.target.closest('[data-p]');if(b)open(+b.dataset.p)};
+$('det').addEventListener('click',e=>{if(e.target.closest('[data-bk]')){$('rl').classList.remove('is-open');$('list').querySelector('[aria-current]')?.focus()}
+  if(e.target.closest('#ok')){const p=P.find(x=>x.id===sel),was=p.seen;p.seen=0;const nx=P.slice().sort((a,b)=>due(a)-due(b)).find(x=>due(x)<=0);
+    sel=nx?nx.id:null;list();det(true);if(!nx)$('rl').classList.remove('is-open');if(nx)ui.settle($('det').querySelector('.act'));
+    ui.toast(`Next look at “${p.n.split(':')[0]}”: ${nextT(p.ev)}`,{action:'Undo',onAction(){p.seen=was;open(p.id)}})}});
+$('det').addEventListener('change',e=>{const p=P.find(x=>x.id===sel);if(e.target.dataset.t)p.t[e.target.dataset.t][2]=e.target.checked;if(e.target.id==='ev'){p.ev=+e.target.value;list()}});
+$('det').addEventListener('submit',e=>{e.preventDefault();const i=$('new'),v=i.value.trim(),p=P.find(x=>x.id===sel);if(!v)return;p.t.push([v,'No date',false]);det();$('new').focus()});
+document.addEventListener('ui:state',()=>{const s=ui.state;P=base();$('rl').classList.remove('is-open');
+  if(s==='all-reviewed'){P.forEach(p=>{if(due(p)<=0)p.seen=0});sel=null;list();det()}
+  else{const id=s==='no-next-step'?6:0;sel=id;if(s==='no-next-step')P[6].seen=34;list();det();if(s!=='default')$('rl').classList.add('is-open')}});
+</script>
+</body>
+</html>

@@ -77,3 +77,4 @@ One card under the other, Done at the thumb side. The round is a sheet with Next
 - [Bed board](https://mj1618.github.io/handfeel-ux-atlas/index/types/hospital-boards/bed-board.md): All beds as tiles. Pick a waiting patient and only the beds that fit stay lit.
 - [Vital signs and shift handover](https://mj1618.github.io/handfeel-ux-atlas/index/types/vital-signs.md): Write down a patient’s readings, see what is getting worse, and tell the next shift.
 - Alternative to [Beds by discharge](https://mj1618.github.io/handfeel-ux-atlas/index/types/hospital-boards/beds-by-discharge.md): Who leaves when, and what they still wait for. The heading says when there are enough beds.
+- Alternative to [Stay timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/admission-and-discharge/stay-timeline.md) in Admission, transfer and discharge: The stay as one line: each ward and bed with its time. Move, discharge or correct it there.

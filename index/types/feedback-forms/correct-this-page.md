@@ -83,3 +83,4 @@ The panel is a sheet at the bottom, the sentence stays in sight above it. The li
 
 - [Feedback with a marked screenshot](https://mj1618.github.io/handfeel-ux-atlas/index/types/feedback-forms/marked-screenshot.md): Press or draw on a picture of the page to show what is wrong, and cover what is private.
 - [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md): Say something about one thing, get an answer, and close the matter.
+- Alternative to [Suggest an edit](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-corrections/suggest-an-edit.md) in Map corrections: The details of a place become a form. Change what is wrong, and the old value stays beside it.

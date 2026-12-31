@@ -79,3 +79,5 @@ Time stands above the name. The sum and the button stay at the bottom, with the 
 
 - [Class timetable with Book buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings/class-timetable.md): A week of days on top, the classes of one day below, each with places left and one button.
 - [Week availability grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/week-in-columns.md) in Booking pages and time slots: Seven days side by side with all free times, so the whole week is seen at once.
+- Alternative to [Visit pack balance](https://mj1618.github.io/handfeel-ux-atlas/index/types/treatment-bookings/visit-pack-balance.md) in Salon, spa and treatment bookings: How many visits are left and until when, with a mark for each visit used, booked and left.
+- Alternative to [Monthly membership with credits](https://mj1618.github.io/handfeel-ux-atlas/index/types/treatment-bookings/monthly-membership-credits.md) in Salon, spa and treatment bookings: A box for each month: used, still yours until a date, or coming. Skip a month with one press.

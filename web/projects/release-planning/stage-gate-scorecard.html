@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stage gate scorecard</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, h4, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; } h1:focus, h2:focus { outline: 0; }
+  .page { width: min(1160px, 100% - 64px); margin-inline: auto; padding-block: 32px 56px; }
+  .top { margin-bottom: 24px; } .top h1 { font: var(--fw-strong) 26px/34px var(--font-display); letter-spacing: -.018em; } .top p { margin-top: 4px; color: var(--text-muted); }
+  .fine { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .is-ghost { position: fixed; inset: 0 auto auto 0; z-index: 20; margin: 0 !important; pointer-events: none; box-shadow: var(--shadow); } .is-from { visibility: hidden; }
+  .only-phone { display: none !important; }
+  @media (max-width: 800px) { .page { width: calc(100% - 32px); padding-block: 20px 40px; } .top { margin-bottom: 16px; } .top h1 { font-size: 22px; line-height: 30px; } .only-phone { display: revert !important; } .not-phone { display: none !important; } }
+  .page { max-width: 980px; } .sides { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; align-items: start; } h2 { margin-bottom: 4px; font-size: var(--fs-16); line-height: 24px; } .part { margin-bottom: 28px; }
+  .part li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 16px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); min-height: 60px; } .part b { display: block; font-weight: var(--fw-medium); } .part small { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .pts { display: grid; grid-template-columns: repeat(5, 40px); gap: 4px; border: 0; padding: 0; margin: 0; } .pts label { position: relative; } .pts input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .pts span { display: grid; place-items: center; height: 40px; border: 1px solid var(--line-press); border-radius: var(--r-md); font-variant-numeric: tabular-nums; } .pts input:hover + span { background: var(--wash-1); } .pts input:checked + span { border-color: var(--primary); background: var(--primary); color: var(--on-primary); font-weight: var(--fw-strong); } .pts input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .sum { position: sticky; top: 24px; } .sum__n { font: var(--fw-strong) 64px/68px var(--font-display); letter-spacing: -.03em; font-variant-numeric: tabular-nums; } .sum__n small { font: 400 var(--fs-16)/24px var(--font-ui); letter-spacing: 0; color: var(--text-muted); } .meter { position: relative; height: 12px; margin: 12px 0 30px; border-radius: 6px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); } .meter i { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: var(--primary); transition: width var(--dur-2); } .is-stopped .meter i { background: var(--line-press); } .meter span { position: absolute; top: -4px; height: 20px; border-left: 2px solid var(--text); } .meter em { position: absolute; top: 20px; left: -2px; transform: translateX(-50%); font-style: normal; font-size: var(--fs-13); line-height: 18px; white-space: nowrap; color: var(--text-muted); }
+  .sum h2 { font: var(--fw-strong) var(--fs-20)/28px var(--font-display); } .sum p { margin-bottom: 16px; } .do { display: grid; gap: 8px; }
+  @media (max-width: 800px) { .sides { grid-template-columns: minmax(0, 1fr); gap: 0; } .sum { position: static; border-top: 2px solid var(--text); padding-top: 16px; } .part li.is-score { grid-template-columns: minmax(0, 1fr); } .pts { grid-template-columns: repeat(5, minmax(0, 1fr)); } .pts span { height: 44px; } }
+</style>
+</head>
+<body>
+<main class="page"><div id="game"><header class="top"><h1>Should “Pay in 4 parts” go on to be built?</h1><p>Gate 2 of 4: from the first draft to building. Everybody gives points alone first.</p></header>
+  <div class="sides"><div><section class="part"><h2>Must be yes</h2><ul id="must"></ul></section><section class="part" style="margin:0"><h2>Give 1 to 5 points</h2><ul id="score"></ul></section></div><aside class="sum" id="sum" aria-live="polite"></aside></div></div><section id="end" hidden></section></main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], D = ui.date, state = ui.state, esc = ui.escape;
+const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`;
+const put = (el, html) => { const k = el.contains(document.activeElement) && document.activeElement.dataset.k; el.innerHTML = html; if (k) $(`[data-k="${CSS.escape(k)}"]`, el)?.focus({ preventScroll: true }); };
+const LINE = 65, M = [['Allowed by law', 'Checked by Leila Haddad'], ['No card data is kept by us', 'Seen in the draft'], ['Somebody owns it after release', 'Tom Whitlock']], S = [['Customers want it', '38 of 60 asked would use it', 3], ['Brings in money', 'Baskets about 12% larger in the trial', 3], ['We can build it', 'Two new parts, one supplier', 2], ['Fits what comes next', 'Helps gift cards in 5.1', 1], ['Little can go wrong', 'Late payments are the supplier’s risk', 1]];
+const m = M.map(() => 1), p = state === 'nothing-scored' ? S.map(() => 0) : state === 'below-the-line' ? [3, 2, 3, 4, 2] : [4, 4, 3, 5, 3]; if (state === 'must-have-missing') m[1] = 0;
+$('#must').innerHTML = M.map(([t, d], i) => `<li><div><b>${t}</b><small>${d}</small></div><span class="ui-segment" role="group" aria-label="${t}"><button type="button" data-m="${i}" data-value="1" aria-pressed="${!!m[i]}">Yes</button><button type="button" data-m="${i}" data-value="0" aria-pressed="${!m[i]}">No</button></span></li>`).join('');
+$('#score').innerHTML = S.map(([t, d, w], i) => `<li class="is-score"><div><b>${t}${w > 1 ? ` <small>counts ${w} times</small>` : ''}</b><small>${d}</small></div><fieldset class="pts" aria-label="${t}">${[1, 2, 3, 4, 5].map((n) => `<label><input type="radio" name="s${i}" value="${n}" aria-label="${many(n, 'point')} of 5" ${p[i] === n ? 'checked' : ''}><span aria-hidden="true">${n}</span></label>`).join('')}</fieldset></li>`).join('');
+function draw() {
+  const wait = p.filter((x) => !x).length, no = m.indexOf(0), all = S.reduce((s, x) => s + x[2] * 5, 0), n = Math.round(S.reduce((s, x, i) => s + x[2] * p[i], 0) / all * 100), go = !wait && no < 0 && n >= LINE;
+  const [h, d] = no >= 0 ? ['Stop: a must-have is no', `“${M[no][0]}” comes first. Points do not make up for it.`] : wait ? [`${many(wait, 'answer')} missing`, 'The sum counts when all five have points.'] : go ? ['Enough to go on', `${n - LINE} above the line.`] : ['Not enough yet', `${LINE - n} below the line. ${S[S.map((x, i) => [x[2] * (5 - p[i]), i]).sort((a, b) => b[0] - a[0])[0][1]][0]} would help the most.`];
+  $('#sum').className = 'sum' + (no >= 0 ? ' is-stopped' : ''); const b = (k, t) => `<button class="ui-btn ui-btn--lg ui-btn--block${(k === 'go' && go || k === 'back' && !go && !wait && no < 0 || k === 'stop' && no >= 0) ? ' ui-btn--primary' : ''}" type="button" data-k="${k}" ${wait && no < 0 || k === 'go' && no >= 0 ? 'disabled' : ''}>${t}</button>`;
+  put($('#sum'), `<p class="sum__n" style="margin:0">${wait ? '–' : n}<small> of 100</small></p><div class="meter"><i style="width:${wait ? 0 : n}%"></i><span style="left:${LINE}%"><em>${LINE} to go on</em></span></div><h2>${h}</h2><p class="ui-muted">${d}</p><div class="do">${b('go', 'Go on and build it')}${b('back', 'Send back with questions')}${b('stop', 'Stop it here')}</div>`); draw.n = n;
+}
+$('#must').addEventListener('ui:change', (e) => { const b = e.target.closest('[data-m]'); if (b) { m[b.dataset.m] = +b.dataset.value; draw(); } }); $('#score').onchange = (e) => { p[e.target.name.slice(1)] = +e.target.value; draw(); };
+const others = [['Imogen Kerr', 74], ['Tom Whitlock', 69], ['Leila Haddad', 58]];
+$('#sum').onclick = (e) => { const k = e.target.closest('button')?.dataset.k; if (k) end(k); };
+function end(k) { $('#game').hidden = true; $('#end').hidden = false; $('#end').innerHTML = `<header class="top"><h1 tabindex="-1">${{ go: 'You say: go on and build it', back: 'You say: send it back', stop: 'You say: stop it here' }[k]}</h1><p>Imogen Kerr decides when all four have answered. These are the others:</p></header><ul class="ui-list" style="max-width:480px">${[['You', m.includes(0) ? 'A must-have is no' : draw.n], ...others].map(([w, n]) => `<li class="ui-list__row"><span class="ui-list__main">${w}</span><b class="ui-num">${n}</b></li>`).join('')}</ul><button class="ui-btn ui-btn--lg" type="button" style="margin-top:20px" id="back">Change my answers</button>`; $('#end h1').focus(); $('#back').onclick = () => { $('#end').hidden = true; $('#game').hidden = false; $('#sum button:not(:disabled)').focus(); }; scrollTo(0, 0); }
+draw();
+</script>
+</body>
+</html>

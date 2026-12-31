@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dataset preview and download</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+:where(.h button,.c button){border:0;background:none;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer}
+.pv{max-width:1200px;margin:0 auto;padding:clamp(16px,3vw,32px) clamp(16px,3vw,32px) 32px}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;min-height:40px;margin:16px 0 8px}
+.bar p{margin-right:auto}
+.pv table{min-width:880px}
+.pv thead th{vertical-align:bottom;height:auto;padding-top:10px;white-space:normal}
+.h{display:flex;align-items:flex-end;gap:2px;height:44px;margin-top:6px}
+.h button{flex:1;height:100%;display:flex;align-items:flex-end;min-width:0;border-radius:2px}
+.h button i{display:block;width:100%;background:var(--line-field);border-radius:2px 2px 0 0;min-height:2px}
+.h button:hover i{background:var(--text)}.h button[aria-pressed=true] i{background:var(--accent)}
+.c{display:grid;gap:2px;margin-top:6px;font-weight:var(--fw-regular)}
+.c button{position:relative;text-align:left;font-size:var(--fs-12);padding:1px 6px;border-radius:3px;display:flex;justify-content:space-between;gap:8px;min-height:24px;align-items:center;overflow:hidden}
+.c button i{position:absolute;inset:0 auto 0 0;background:var(--surface-2);z-index:0}.c button span{position:relative}
+.c button:hover i{background:var(--wash-3)}.c button[aria-pressed=true]{color:var(--accent);font-weight:600}.c button[aria-pressed=true] i{background:var(--wash-accent)}
+.rg{font-size:var(--fs-12);color:var(--text-muted);font-weight:400;display:flex;justify-content:space-between;margin-top:2px}
+.facts{display:flex;flex-wrap:wrap;gap:6px 24px;color:var(--text-muted);margin-top:16px;font-size:var(--fs-13)}
+@media(max-width:640px){.c button{min-height:32px;align-items:center}.h{height:64px}}
+</style>
+</head>
+<body>
+<main class="pv">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Orders 2026</h1></div>
+   <div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary" data-ui-menu="dl" data-ui-align="end"><i data-ui-icon="download"></i><span id="dlt">Download</span><i data-ui-icon="chevron-down sm"></i></button></div>
+   <p class="ui-pagehead__lead">One row for each order, without names. Press a bar to filter.</p></header>
+  <div class="bar"><p id="cnt" class="ui-strong" aria-live="polite"></p><span id="chips" class="ui-row ui-row--wrap"></span></div>
+  <div class="ui-tablewrap ui-tablewrap--scroll" style="--max:440px" tabindex="0" role="region" aria-label="Preview of orders"><table class="ui-table ui-table--compact ui-table--sticky"><thead><tr id="hd"></tr></thead><tbody id="tb"></tbody></table></div>
+  <p class="ui-muted ui-small" id="more" style="margin-top:8px"></p>
+  <p class="facts"><span>Updated today, 6:10 am</span><span>Updates every morning</span><span>Free to use inside the company</span><span>Questions: Priya Raghunathan</span></p>
+</main>
+<div class="ui-menu ui-menu--sheet" id="dl" popover><button class="ui-menu__item" data-f="csv"><span>CSV, for spreadsheets</span><span class="ui-menu__end" id="s1"></span></button><button class="ui-menu__item" data-f="json"><span>JSON, for programs</span><span class="ui-menu__end" id="s2"></span></button><div class="ui-menu__sep"></div><button class="ui-menu__item" data-f="query"><i data-ui-icon="copy"></i><span>Copy as a query</span></button></div>
+<script>
+const $=id=>document.getElementById(id);
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;const pick=(a)=>{let r=rnd();for(const [v,p] of a){if((r-=p)<0)return v}return a[0][0]};
+const ALL=[...Array(1200)].map((_,i)=>{const d=Math.min(361,Math.floor(Math.pow(rnd(),.8)*362)),t=4+Math.pow(rnd(),2.6)*600;return {order_no:'HS-'+(9282+i),d,channel:pick([['online',.61],['shop',.34],['phone',.05]]),state:pick([['VIC',.52],['NSW',.24],['QLD',.13],['TAS',.11]]),items:1+Math.floor(Math.pow(rnd(),2.2)*8),total:Math.round(t*100)/100,refunded:rnd()<.07?Math.round(t*30)/100:null}}).sort((a,b)=>a.d-b.d).map((r,i)=>({...r,order_no:'HS-'+(9282+i),placed_on:ui.date.addDays(ui.date.fromIso('2026-01-01'),r.d)}));
+const C=[['order_no','Order'],['placed_on','Placed on','num',r=>r.d,[0,59,120,181,243,304,365],['Jan','Dec']],['channel','Channel','cat'],['state','State','cat'],['items','Items','num',r=>r.items,[1,2,3,4,5,99],['1','5+']],['total','Total','num',r=>r.total,[0,100,200,300,400,500,605],['$0','$600']],['refunded','Refunded','cat',r=>r.refunded==null?'empty':'refunded']];
+let f,data;const val=(c,r)=>c[3]?c[3](r):r[c[0]];
+const ok=(r,skip)=>C.every(c=>{const v=f[c[0]];if(v==null||c[0]===skip)return true;return c[2]==='num'?val(c,r)>=c[4][v]&&val(c,r)<c[4][v+1]:val(c,r)===v});
+const M=i=>ui.date.MONTHS[i].slice(0,3);const lab=(c,v)=>c[2]==='cat'?v:c[0]==='placed_on'?`${M(v*2)} to ${M(v*2+1)}`:c[0]==='total'?`$${c[4][v]} to $${c[4][v+1]===605?600:c[4][v+1]}`:v===4?'5 or more':String(c[4][v]);
+function head(){$('hd').innerHTML=C.map(c=>{const p=data.filter(r=>ok(r,c[0]));let h='';
+  if(c[2]==='num'){const n=c[4].slice(0,-1).map((a,i)=>p.filter(r=>val(c,r)>=a&&val(c,r)<c[4][i+1]).length),m=Math.max(1,...n);h=`<div class="h" style="min-width:${n.length*27}px">${n.map((x,i)=>`<button data-c="${c[0]}" data-v="${i}" aria-pressed="${f[c[0]]===i}" aria-label="${lab(c,i)}: ${x} rows" title="${lab(c,i)}: ${x}"><i style="height:${x/m*100}%"></i></button>`).join('')}</div><div class="rg"><span>${c[5][0]}</span><span>${c[5][1]}</span></div>`}
+  if(c[2]==='cat'){const vs=c[0]==='refunded'?['empty','refunded']:c[0]==='channel'?['online','shop','phone']:['VIC','NSW','QLD','TAS'];h=`<div class="c">${vs.map(v=>{const x=p.filter(r=>val(c,r)===v).length;const q=p.length?Math.round(x/p.length*100):0;return `<button data-c="${c[0]}" data-v="${v}" aria-pressed="${f[c[0]]===v}"><i style="width:${q}%"></i><span>${v}</span><span class="ui-num">${q}%</span></button>`}).join('')}</div>`}
+  return `<th scope="col" ${c[2]==='num'&&c[0]!=='placed_on'?'':''}>${c[1]}${h}</th>`}).join('')}
+let L;
+function draw(){L=data.filter(r=>ok(r));head();
+  $('tb').innerHTML=L.slice(0,100).map(r=>`<tr><td class="ui-num">${r.order_no}</td><td class="ui-num">${ui.date.text(r.placed_on).replace(' 2026','')}</td><td>${r.channel}</td><td>${r.state}</td><td class="is-num">${r.items}</td><td class="is-num">${r.total.toFixed(2)}</td><td class="is-num">${r.refunded==null?'<span class="ui-muted">empty</span>':r.refunded.toFixed(2)}</td></tr>`).join('')||`<tr><td colspan="7" class="ui-muted">${data.length?'No order fits all of this. Take one choice away above.':'No orders yet. The first ones arrive tomorrow at 6 am.'}</td></tr>`;
+  const n=L.length.toLocaleString('en-AU'),fl=C.filter(c=>f[c[0]]!=null);
+  $('cnt').textContent=fl.length?`${n} of ${data.length.toLocaleString('en-AU')} rows`:`${n} rows, 7 fields`;
+  $('chips').innerHTML=fl.map(c=>`<span class="ui-chip"><span style="padding-left:10px">${c[1]} <b>${lab(c,f[c[0]])}</b></span><button type="button" data-x="${c[0]}" aria-label="Remove ${c[1]}">${ui.icon('x','sm')}</button></span>`).join('');
+  $('more').textContent=L.length>100?`The first 100 rows are shown. The download has all ${n}.`:'';
+  document.querySelector('[data-ui-menu=dl]').disabled=!L.length;$('dlt').textContent=fl.length&&!L.length?'Nothing to download':fl.length?`Download ${n} rows`:'Download';$('s1').textContent=Math.max(1,Math.round(L.length*.048))+' KB';$('s2').textContent=Math.max(1,Math.round(L.length*.13))+' KB'}
+document.querySelector('.pv').addEventListener('click',e=>{const b=e.target.closest('[data-c]'),x=e.target.closest('[data-x]');
+  if(b){const c=C.find(z=>z[0]===b.dataset.c),v=c[2]==='num'?+b.dataset.v:b.dataset.v;f[c[0]]=f[c[0]]===v?null:v;const box=document.querySelector('.ui-tablewrap--scroll'),sl=box.scrollLeft;draw();box.scrollLeft=sl;box.scrollTop=0;document.querySelector(`[data-c="${b.dataset.c}"][data-v="${b.dataset.v}"]`).focus({preventScroll:true})}
+  if(x){f[x.dataset.x]=null;draw();($('chips').querySelector('button')||document.querySelector('.ui-tablewrap--scroll')).focus()}});
+$('dl').onclick=async e=>{const t=e.target.closest('[data-f]')?.dataset.f;if(!t)return;const rows=L.map(r=>({order_no:r.order_no,placed_on:ui.date.iso(r.placed_on),channel:r.channel,state:r.state,items:r.items,total:r.total,refunded:r.refunded}));
+  if(t==='query'){const w=C.filter(c=>f[c[0]]!=null).map(c=>{const v=f[c[0]];return c[0]==='placed_on'?`month(placed_on) in (${v*2+1}, ${v*2+2})`:c[2]==='num'?`${c[0]} >= ${c[4][v]} and ${c[0]} < ${c[4][v+1]}`:c[0]==='refunded'?`refunded is ${v==='empty'?'':'not '}null`:`${c[0]} = '${v}'`});const q='select * from shop.orders_2026'+(w.length?'\nwhere '+w.join('\n  and '):'');try{await navigator.clipboard.writeText(q);ui.toast('Query copied')}catch{ui.toast(q,{ms:10000})}return}
+  const text=t==='csv'?[Object.keys(rows[0]||{}).join(','),...rows.map(r=>Object.values(r).map(v=>v??'').join(','))].join('\n'):JSON.stringify(rows,null,1);const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text]));a.download='orders-2026.'+t;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2e3);ui.toast(`orders-2026.${t} with ${rows.length.toLocaleString('en-AU')} rows is downloading`)};
+document.addEventListener('ui:state',()=>{const s=ui.state;f={};data=s==='empty'?[]:ALL;if(s==='filtered'){f.channel='shop';f.total=1}if(s==='no-match'){f.channel='phone';f.items=4;f.refunded='refunded';f.state='TAS'}draw()});
+</script>
+</body>
+</html>

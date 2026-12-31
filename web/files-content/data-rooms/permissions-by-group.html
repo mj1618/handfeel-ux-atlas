@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Folder permissions by group</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: var(--sp-3) var(--sp-8); border-bottom: 1px solid var(--line); min-height: 56px; } .top > * { min-width: 0; } .top h1 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: 600; }
+.no { flex: none; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+@media (max-width: 860px) { .top { padding-inline: var(--sp-4); } }
+.wrap { padding: var(--sp-5) var(--sp-8) 120px; }
+.m { width: 100%; border-collapse: collapse; } .m th, .m td { text-align: left; padding: 0; border-bottom: 1px solid var(--line); vertical-align: middle; } .m thead th { padding: var(--sp-2) var(--sp-3) var(--sp-3); font-weight: 600; font-size: 13px; vertical-align: bottom; } .m thead .ui-btn { display: flex; margin: 4px 0 0 -10px; }
+.m thead th:first-child { padding-left: 0; } #bar { padding: var(--sp-3) var(--sp-8); } .m tbody th { font-weight: 600; padding: var(--sp-2) var(--sp-3) var(--sp-2) 0; width: 32%; } .m tbody tr.sub th { font-weight: 400; padding-left: var(--sp-6); } .m .no { margin-right: 6px; font-weight: 400; }
+.cell { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 0 var(--sp-3); border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .cell:hover { background: var(--wash-1); } .cell.l0 { color: var(--text-muted); } .cell.l3 { font-weight: 600; } .cell.is-new { background: var(--wash-accent); }
+.pip { flex: none; display: inline-grid; grid-template-columns: repeat(3, 5px); gap: 2px; } .pip i { height: 12px; border-radius: 1px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line-press); } .pip i.on { background: var(--primary); box-shadow: none; }
+#pick { display: none; } .see-l { list-style: none; margin: 0; padding: 0; } .see-l li { display: flex; gap: var(--sp-3); padding: var(--sp-2) 0; border-bottom: 1px solid var(--line); } .see-l li span:last-child { margin-left: auto; text-align: right; } .see-l li > span:nth-child(2) { min-width: 0; }
+@media (max-width: 860px) { .wrap { padding: var(--sp-4) var(--sp-4) 140px; } #pick { display: grid; margin-bottom: var(--sp-4); } .m thead { display: none; } .m td:not(.on) { display: none; } .m tbody th { width: 55%; } }
+</style>
+</head>
+<body>
+<header class="top"><h1>Who may see what</h1><span class="ui-small ui-muted ui-truncate">Sale of Harbour Bakery</span></header>
+<form class="wrap" id="f">
+  <div class="ui-field" id="pick"><label class="ui-label" for="g">Group</label><span class="ui-select"><select id="g"></select></span><button class="ui-btn" type="button" data-see="">See as this group</button></div>
+  <table class="m" aria-label="Rights by folder and group"><thead id="h"></thead><tbody id="b"></tbody></table>
+</form>
+<div class="ui-savebar" id="bar" hidden style="position:fixed;inset:auto 0 0"><p id="sum" role="status"></p><button class="ui-btn" id="drop">Discard</button><button class="ui-btn ui-btn--primary" id="save">Save rights</button></div>
+<div class="ui-menu ui-menu--sheet" id="lv" popover><div class="ui-menu__label" id="lv-t"></div><div id="lv-i"></div></div>
+<dialog class="ui-dialog ui-dialog--drawer" id="see"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="see-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="see-b"></div></dialog>
+<script>
+/* The room: a bakery is for sale. Every folder and paper has a number people quote. r: v = view only, d = may download. n = added since the last visit. */
+const doc = (t, p, r = 'd', when = '14 Dec', n = 0) => ({ t, p, r, when, n });
+const ROOM = [
+  { t: 'Company', d: [doc('Constitution', 24), doc('Share register', 3), doc('Board minutes 2024 to 2026', 88, 'v')] },
+  { t: 'Finance', f: [
+    { t: 'Yearly accounts', d: [doc('Accounts 2024, audited', 46), doc('Accounts 2025, audited', 48), doc('Accounts 2026, draft', 41, 'v', '22 Dec', 1)] },
+    { t: 'Forecast', d: [doc('Budget and forecast 2027', 18, 'v', '22 Dec', 1), doc('Notes to the forecast', 6, 'v')] }] },
+  { t: 'Contracts', f: [
+    { t: 'Customers', d: [doc('Supply agreement, Larkin Supermarkets', 34, 'v'), doc('Supply agreement, Bellbird Schools', 22, 'v'), doc('Letter about the Larkin price review', 2, 'v', '23 Dec', 1), doc('Standard terms of sale', 5)] },
+    { t: 'Suppliers', d: [doc('Flour supply agreement, Northmill', 19, 'v'), doc('Packaging agreement', 12)] },
+    { t: 'Leased equipment', d: [doc('Lease of ovens 1 to 4', 27), doc('Lease of delivery vans', 16)] }] },
+  { t: 'Property', d: [doc('Lease, 12 Harbour Street', 52), doc('Lease, Fitzroy shop', 38), doc('Building report 2026', 64)] },
+  { t: 'People', f: [
+    { t: 'Terms', d: [doc('Standard employment contract', 9), doc('Staff list without names', 4, 'v')] },
+    { t: 'Claims', d: [] }] },
+  { t: 'Tax and insurance', d: [doc('Company tax returns 2023 to 2025', 57), doc('Insurance summary', 7), doc('Claims history', 3)] }
+];
+const FOLD = [], DOCS = [];
+(function walk(list, pre, up) { list.forEach((f, i) => { f.no = pre + (i + 1); f.up = up; FOLD.push(f); (f.d || []).forEach((d, j) => { d.no = `${f.no}.${j + 1}`; d.in = f; DOCS.push(d); }); walk(f.f || [], f.no + '.', f); }); })(ROOM, '');
+const GROUPS = [['corv', 'Corvane Capital'], ['north', 'Northlight Partners'], ['stel', 'Stellan Group'], ['adair', 'Adair Moss Lawyers']];
+const esc = t => ui.escape(t);
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+/* A page of a paper: headings and grey lines, enough to know it by its look. */
+const page = (d, n = 1) => `<b>${n === 1 ? d.t : `${n}. ${['Parties', 'Term', 'Price and review', 'Delivery', 'Ending the agreement'][n % 5]}`}</b>${[92, 100, 96, 60, 0, 100, 88, 97, 74, 0, 95, 100, 48].map((w, i) => w ? `<i style="width:${(w * (7 + (n + i) % 4)) / 10}%"></i>` : '<br>').join('')}`;
+const LV = [['Hidden', 'The folder is not in their index'], ['Read only', 'On screen, with their name across it'], ['Print', 'Read and print, with their name on it'], ['Download', 'Keep the original file']];
+const base = { corv: { 1: 3, 2: 1, 3: 1, '3.3': 3, 4: 3, 5: 1, 6: 2 }, north: { 1: 3, 2: 1, 3: 0, '3.3': 1, 4: 2, 5: 0, 6: 1 }, stel: { 1: 1, 2: 1, '2.2': 0, 3: 0, 4: 1, 5: 0, 6: 0 }, adair: { 1: 3, 2: 3, 3: 3, 4: 3, 5: 3, 6: 3 } };
+let saved = structuredClone(base), now, cur = null;
+const lev = (m, g, no) => m[g][no] ?? (no.includes('.') ? lev(m, g, no.slice(0, no.lastIndexOf('.'))) : 0);
+const name = g => GROUPS.find(x => x[0] === g)[1], pip = n => `<span class="pip" aria-hidden="true">${[1, 2, 3].map(i => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>`;
+const sig = (m, g, f) => (f.f || [f]).map(x => lev(m, g, x.no)).join(), mixed = (g, f) => f.f && new Set(f.f.map(x => lev(now, g, x.no))).size > 1;
+const count = (m, g, min = 1) => DOCS.filter(d => lev(m, g, d.in.no) >= min).length;
+$('#g').innerHTML = GROUPS.map(([v, t]) => `<option value="${v}">${t}</option>`).join('');
+function draw() {
+  const g0 = $('#g').value;
+  $('#h').innerHTML = `<tr><th>Folder</th>${GROUPS.map(([g, t]) => `<th>${t}<button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-see="${g}">See as them</button></th>`).join('')}</tr>`;
+  $('#b').innerHTML = FOLD.map(f => `<tr class="${f.up ? 'sub' : ''}"><th scope="row"><span class="no">${f.no}</span>${f.t}</th>${GROUPS.map(([g, t]) => { const n = lev(now, g, f.no), ch = sig(now, g, f) !== sig(saved, g, f), mix = mixed(g, f), w = mix ? 'Mixed' : LV[n][0]; return `<td class="${g === g0 ? 'on' : ''}"><button type="button" class="cell l${mix ? 1 : n} ${ch ? 'is-new' : ''}" id="c-${g}-${f.no.replace('.', '-')}" data-c="${g}|${f.no}" data-ui-menu="lv" aria-label="${f.t}, ${t}: ${w}${ch ? ', not saved' : ''}">${mix ? '<span class="pip"></span>' : pip(n)}${w}</button></td>`; }).join('')}</tr>`).join('');
+  const diff = GROUPS.map(([g, t]) => { const a = count(saved, g), z = count(now, g), a3 = count(saved, g, 2), z3 = count(now, g, 2); return z > a ? `${t} sees ${z - a} more ${z - a > 1 ? 'papers' : 'paper'}` : z < a ? `${t} loses ${a - z} ${a - z > 1 ? 'papers' : 'paper'}` : z3 !== a3 || FOLD.some(f => lev(now, g, f.no) !== lev(saved, g, f.no)) ? `${t} gets other rights` : ''; }).filter(Boolean);
+  $('#bar').hidden = !diff.length; $('#sum').textContent = diff.length > 2 ? `${diff[0]}. ${diff.length - 1} more groups change` : diff.join('. ');
+}
+document.addEventListener('click', e => { const t = s => e.target.closest(s); let x;
+  if (x = t('[data-c]')) { cur = x.dataset.c.split('|'); const f = FOLD.find(f => f.no === cur[1]), n = lev(now, ...cur); $('#lv-t').textContent = `${f.t} for ${name(cur[0])}`; $('#lv-i').innerHTML = LV.map(([a, b], i) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${i === n && !mixed(cur[0], f)}" data-l="${i}">${pip(i)}<span class="ui-two"><span>${a}</span><small>${b}</small></span></button>`).join(''); }
+  if (x = t('[data-l]')) { const [g, no] = cur; now[g][no] = +x.dataset.l; for (const k of Object.keys(now[g])) if (k.startsWith(no + '.')) delete now[g][k]; ui.hide($('#lv')); draw(); $(`#c-${g}-${no.replace('.', '-')}`).focus(); }
+  if (x = t('[data-see]')) see(x.dataset.see || $('#g').value, x);
+  if (t('#drop')) { now = structuredClone(saved); draw(); }
+  if (t('#save')) { const old = saved; saved = structuredClone(now); draw(); ui.toast('Saved. The rights changed at once.', { action: 'Undo', onAction() { saved = old; now = structuredClone(old); draw(); } }); }
+});
+function see(g, by) { const l = FOLD.filter(f => lev(now, g, f.no) || f.f?.some(x => lev(now, g, x.no))), n = count(now, g); $('#see-t').textContent = `What ${name(g)} sees`; $('#see-b').innerHTML = `<p><b>${n} of ${DOCS.length} papers</b>${$('#bar').hidden ? '' : ', with your changes'}</p><ul class="see-l">${l.map(f => `<li><span class="no">${f.no}</span><span>${f.t}</span><span class="ui-muted">${f.f ? '' : LV[lev(now, g, f.no)][0]}</span></li>`).join('')}</ul>${FOLD.length > l.length ? '<p class="ui-small ui-muted">The gaps in the numbers tell them that something is hidden.</p>' : ''}`; ui.open('see', by); }
+$('#g').onchange = draw; $('#f').onsubmit = e => e.preventDefault();
+document.addEventListener('ui:state', () => { saved = structuredClone(base); now = structuredClone(base); const s = ui.state; $('#g').value = s === 'not-saved' ? 'north' : 'corv'; if (s === 'not-saved') { now.north['3'] = 1; delete now.north['3.3']; } if (s === 'one-group') { for (const g of ['corv', 'north', 'stel']) { saved[g] = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 }; } now = structuredClone(saved); } draw(); if (s === 'see-as') queueMicrotask(() => see('stel', null)); });
+</script>
+</body>
+</html>

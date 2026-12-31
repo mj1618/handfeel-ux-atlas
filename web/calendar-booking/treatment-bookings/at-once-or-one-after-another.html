@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Treatments at once or one after another</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, h4, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; } h1:focus, h2:focus { outline: 0; }
+  .page { width: min(1160px, 100% - 64px); margin-inline: auto; padding-block: 32px 56px; }
+  .top { margin-bottom: 24px; } .top h1 { font: var(--fw-strong) 26px/34px var(--font-display); letter-spacing: -.018em; } .top p { margin-top: 4px; color: var(--text-muted); }
+  .fine { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .sides { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; align-items: start; } h2 { font: var(--fw-strong) var(--fs-16)/24px var(--font-display); }
+  .side { position: sticky; top: 24px; padding: 20px; border: 1px solid var(--line); border-radius: var(--r-lg); } .side .ui-btn--xl { margin-top: 16px; } .pairs li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px solid var(--line); } .pairs li > :last-child { flex: none; } .pairs .is-sum { border-top: 2px solid var(--text); font-weight: var(--fw-strong); }
+  .times { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 8px; } .times .ui-btn { min-height: 44px; padding-inline: 4px; } .times [aria-pressed="true"], .days [aria-pressed="true"] { border-color: var(--primary); background: var(--primary); color: var(--on-primary); }
+  .done { max-width: 600px; margin: 24px auto; } .done h1 { font: var(--fw-strong) 26px/34px var(--font-display); } .done > p { margin-top: 4px; color: var(--text-muted); } .done .pairs { margin: 20px 0; } .done__do { display: flex; flex-wrap: wrap; gap: 8px; }
+  @media (max-width: 800px) { .sides { grid-template-columns: minmax(0, 1fr); gap: 24px; } .side { position: static; } .done { margin-top: 0; } }
+  .page { max-width: 940px; } .plans { display: grid; gap: 12px; } .plan { position: relative; display: grid; grid-template-columns: 24px 210px minmax(0, 1fr); gap: 4px 20px; align-items: center; padding: 18px 20px; border: 1px solid var(--line-press); border-radius: var(--r-lg); cursor: pointer; } .plan:hover { background: var(--wash-1); } .plan:has(input:checked) { border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); background: var(--wash-accent); } .plan.is-off { cursor: default; background: none; } .plan .len { display: block; font: var(--fw-strong) 24px/32px var(--font-display); font-variant-numeric: tabular-nums; } .plan b { font-weight: var(--fw-strong); font-size: var(--fs-16); } .plan small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .lanes { min-width: 0; } .lane { display: grid; grid-template-columns: 48px minmax(0, 1fr); align-items: center; gap: 8px; } .lane > span { font-size: var(--fs-13); color: var(--text-muted); } .track { position: relative; height: 34px; } .blk { position: absolute; inset: 3px auto 3px 0; display: grid; align-items: center; padding: 0 6px; border-radius: var(--r-sm); background: var(--primary); color: var(--on-primary); font-size: 12px; line-height: 14px; overflow: hidden; } .blk.is-wait { background: repeating-linear-gradient(45deg, var(--line) 0 2px, transparent 2px 7px); color: var(--text); box-shadow: inset 0 0 0 1px var(--line); } .blk.is-wait span { justify-self: center; padding: 0 4px; background: var(--surface); } .axis { position: relative; height: 18px; margin-left: 56px; font-size: 12px; line-height: 18px; color: var(--text-muted); } .axis span { position: absolute; transform: translateX(-50%); white-space: nowrap; } .axis span:first-child { transform: none; }
+  .when { margin-top: 28px; } .when h2 { margin-bottom: 10px; } .go { margin-top: 24px; }
+  @media (max-width: 800px) { .plan { grid-template-columns: 24px minmax(0, 1fr); gap: 4px 12px; padding: 14px; } .lanes { grid-column: 1 / -1; margin-top: 8px; } .lane { grid-template-columns: minmax(0, 1fr); } .lane > span:first-child { display: none; } .axis { margin-left: 0; } .blk { padding: 0 3px; } .go { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="page"><div id="book"><header class="top"><h1>How should your three treatments fit together?</h1><p>Full colour, pedicure and brows on Tuesday 5 January. The price is the same: $290.00.</p></header><div class="plans" role="radiogroup" aria-label="Ways to fit them together" id="plans"></div><section class="when" id="when"></section></div><section class="done" id="end" hidden></section></main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], D = ui.date, state = ui.state, esc = ui.escape;
+const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`;
+const put = (el, html) => { const k = el.contains(document.activeElement) && document.activeElement.dataset.k; el.innerHTML = html; if (k) $(`[data-k="${CSS.escape(k)}"]`, el)?.focus({ preventScroll: true }); };
+const tm = (m) => `${(Math.floor(m / 60) + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`;
+const dur = (m) => m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`;
+const finish = (hide, h, p, rows, back) => { $(hide).hidden = true; const e = $('#end'); e.hidden = false; e.innerHTML = `<h1 tabindex="-1">${h}</h1><p>${p}</p><ul class="pairs">${rows.map(([a, b]) => `<li><span>${a}</span><b class="ui-num">${b}</b></li>`).join('')}</ul><div class="done__do"><button class="ui-btn ui-btn--lg" type="button" id="back">${back}</button></div>`; ui.settle(e); $('h1', e).focus(); scrollTo(0, 0); $('#back').onclick = () => { e.hidden = true; $(hide).hidden = false; $('button:not(:disabled)', $(hide))?.focus(); }; };
+const PL = [{ n: 'At the same time', d: 'Two people work on you at once', s: [600, 660, 855], l: [['Priya', [['Colour', 0, 45], ['Sets', 45, 35, 1], ['Wash', 80, 25]]], ['Ines', [['Pedicure', 0, 50], ['Brows', 50, 35]]]] }, { n: 'Use the waiting time', d: 'Brows while the colour sets', s: [570, 600, 660, 840], l: [['Priya', [['Colour', 0, 45], ['Sets', 45, 35, 1], ['Wash', 80, 25]]], ['Ines', [['Brows', 45, 35], ['Pedicure', 105, 50]]]] }, { n: 'One after another', d: 'Sit back while the colour sets', s: [540, 600, 645, 780, 825], l: [['Priya', [['Colour', 0, 45], ['Sets', 45, 35, 1], ['Wash', 80, 25]]], ['Ines', [['Brows', 105, 35], ['Pedicure', 140, 50]]]] }];
+const off = state === 'one-person-that-day'; if (off) { PL[0].off = PL[1].off = 'Ines comes in at 12:30 pm that day'; PL[2].s = [645, 660, 675]; } const len = (p) => Math.max(...p.l.flatMap((l) => l[1].map((b) => b[1] + b[2]))), MAX = 190;
+let on = off ? 2 : state === 'one-after-another' ? 2 : 0, at = PL[on].s[0];
+$('#plans').innerHTML = PL.map((p, i) => `<label class="plan${p.off ? ' is-off' : ''}"><input class="ui-radio ui-radio--lg" type="radio" name="p" value="${i}" ${i === on ? 'checked' : ''} ${p.off ? 'disabled' : ''}><span><span class="len">${dur(len(p))}</span><b>${p.n}</b><small>${p.off || p.d}</small></span><span class="lanes" aria-hidden="true">${p.l.map(([w, b]) => `<span class="lane"><span>${w}</span><span class="track">${b.map(([t, a, m, wait]) => `<span class="blk${wait ? ' is-wait' : ''}" style="left:${a / MAX * 100}%;width:calc(${m / MAX * 100}% - 2px)"><span>${t}</span></span>`).join('')}</span></span>`).join('')}<span class="axis" data-axis="${i}" style="display:block"></span></span></label>`).join('');
+function draw() { const p = PL[on]; PL.forEach((q, i) => { const s = i === on ? at : q.s[0]; $(`[data-axis="${i}"]`).innerHTML = `<span style="left:0">${tm(s)}</span><span style="left:${len(q) / MAX * 100}%;transform:translateX(-100%)">${tm(s + len(q))}</span>`; });
+  put($('#when'), `<h2>Start at</h2><div class="times" role="group" aria-label="Start">${p.s.map((t) => `<button class="ui-btn" type="button" data-t="${t}" data-k="t${t}" aria-pressed="${t === at}">${tm(t)}</button>`).join('')}</div><button class="ui-btn ui-btn--primary ui-btn--xl go" type="button" data-k="go">Book ${tm(at)} to ${tm(at + len(p))}</button>`); }
+$('#plans').onchange = (e) => { on = +e.target.value; if (!PL[on].s.includes(at)) at = PL[on].s[0]; draw(); };
+$('#when').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.t) { at = +b.dataset.t; draw(); } else book(); };
+function book() { const p = PL[on], full = { Priya: 'Priya Raman', Ines: 'Ines Duarte' }; finish('#book', 'Booked for Tuesday 5 January', `Come at ${tm(at)}. You are done at ${tm(at + len(p))}.`, p.l.flatMap(([w, b]) => b.filter((x) => !['Sets', 'Wash'].includes(x[0])).map((x) => [x[1], { Colour: 'Full colour', Brows: 'Brow shape and tint' }[x[0]] || x[0], full[w]])).sort((a, b) => a[0] - b[0]).map(([m, t, w]) => [`${t} with ${w}`, tm(at + m)]).concat([['To pay at the salon', '$290.00']]), 'Change the visit'); }
+draw(); if (state === 'booked') book();
+</script>
+</body>
+</html>

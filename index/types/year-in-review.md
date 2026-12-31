@@ -67,6 +67,6 @@ Drag cut-out figures over your own photo, then save the photo or only the sticke
 
 ## Often used with it
 
-[Habit and fitness trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Digests and briefings](https://mj1618.github.io/handfeel-ux-atlas/index/types/digests.md), [Stories](https://mj1618.github.io/handfeel-ux-atlas/index/types/stories.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md), [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md)
+[Habit and fitness trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Digests and briefings](https://mj1618.github.io/handfeel-ux-atlas/index/types/digests.md), [Stories](https://mj1618.github.io/handfeel-ux-atlas/index/types/stories.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md), [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md), [Start, follow and finish a workout](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-tracking.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=year-in-review. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/year-in-review.json

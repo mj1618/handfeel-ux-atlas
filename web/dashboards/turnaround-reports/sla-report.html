@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SLA report, share met</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page { max-width: 1120px; margin-inline: auto; }
+.ui-page > *, .ui-stack > * { min-width: 0; }
+h1 { font-size: var(--fs-16); line-height: 32px; font-weight: var(--fw-strong); }
+.top { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-6); align-items: center; justify-content: space-between; }
+.fig { font-size: 40px; line-height: 48px; font-weight: var(--fw-strong); letter-spacing: -.028em; font-variant-numeric: tabular-nums; text-wrap: balance; overflow-wrap: anywhere; }
+.why { font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); text-wrap: pretty; margin-top: var(--sp-1); } .why b { color: var(--text); font-weight: var(--fw-strong); }
+.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bad { color: var(--bad); font-weight: var(--fw-strong); }
+.rows { list-style: none; padding: 0; border-top: 1px solid var(--line); } .rows > li { border-bottom: 1px solid var(--line); padding: var(--sp-3) 0; display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); align-items: center; justify-content: space-between; } .rows > li > :first-child { flex: 1 1 160px; min-width: 0; }
+.per { display: flex; align-items: center; gap: var(--sp-1); } .per b { min-width: 172px; text-align: center; font-weight: var(--fw-medium); }
+.track { display: block; height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; } .track i { display: block; height: 100%; width: calc(var(--v) * 1%); background: var(--c1); }
+.pv { display: none; }
+@container ui-table (max-width: 640px) { .pv { display: inline; } .ui-table--reflow tbody tr.ui-table__expand:not([hidden]) { display: block; padding: 0; } .ui-table--reflow tbody tr.ui-table__expand > td { display: block; padding: 4px 0 12px; } .ui-table--reflow tfoot, .ui-table--reflow tfoot tr { display: block; } .ui-table--reflow tfoot td { display: none; border: 0 !important; } .ui-table--reflow tfoot tr { display: flex; justify-content: space-between; padding: 12px 16px 12px 2px; } .ui-table--reflow tfoot [data-m="title"], .ui-table--reflow tfoot [data-m="end"] { display: block; padding: 0; height: auto; } }
+@media (max-width: 640px) { .ui-page { padding-bottom: 96px; } .fig { font-size: 30px; line-height: 38px; } .per { width: 100%; justify-content: space-between; } .per b { min-width: 0; } }
+.big { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-8); align-items: end; }
+.plot { position: relative; height: 232px; margin-left: 44px; } .plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; } .plot svg * { vector-effect: non-scaling-stroke; }
+.ax { position: absolute; left: -44px; width: 38px; text-align: right; font-size: var(--fs-13); color: var(--text-muted); transform: translateY(-50%); font-variant-numeric: tabular-nums; } .ln { position: absolute; left: 0; right: 0; border-top: 1px solid var(--line); } .goal { position: absolute; left: 0; right: 0; border-top: 1px dashed var(--text-muted); } .goal span { position: absolute; left: 0; top: 3px; font-size: var(--fs-13); color: var(--text-muted); background: var(--surface); padding-right: 6px; }
+.wk { position: absolute; top: 0; bottom: -28px; font: inherit; border: 0; background: none; padding: 0; cursor: pointer; border-radius: var(--r-md); color: var(--text-muted); } .wk:hover { background: var(--wash-1); } .wk[aria-pressed="true"] { background: var(--wash-accent); color: var(--text); }
+.wk i { position: absolute; left: 50%; width: 10px; height: 10px; margin: -5px; border-radius: 50%; background: var(--c1); box-shadow: 0 0 0 2px var(--surface); } .wk.low i { background: var(--bad); } .wk b { position: absolute; left: 0; right: 0; margin-top: -28px; font-size: var(--fs-13); color: var(--text); font-variant-numeric: tabular-nums; } .wk b.dn { margin-top: 8px; } .wk.low b { color: var(--bad); } .wk small { position: absolute; left: 0; right: 0; bottom: 5px; font-size: var(--fs-13); white-space: nowrap; }
+.miss { padding-top: var(--sp-6); } .miss h2 { font-size: var(--fs-16); padding-bottom: var(--sp-2); }
+@media (max-width: 640px) { .wk:nth-of-type(even):not([aria-pressed="true"]) small, .wk:nth-of-type(even):not([aria-pressed="true"]) b { display: none; } .wk b { left: -10px; right: -10px; } .wk small { left: -14px; right: -14px; font-size: var(--fs-12); } .ui-figs { overflow-x: auto; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="top"><h1 tabindex="-1">SLA report</h1><span class="ui-small ui-muted">Last 12 weeks</span></header>
+  <div class="ui-stack ui-stack--lg" data-ui-when="default week-chosen all-kept">
+    <div class="ui-figs" role="tablist" aria-label="Promise" id="figs"></div>
+    <div id="panel" class="ui-stack ui-stack--lg"><div aria-live="polite"><p class="fig" id="ans"></p><p class="why" id="sub"></p></div>
+    <div class="plot" id="p" role="group" aria-label="Share kept, week by week"></div>
+    <section class="miss" aria-live="polite"><h2 id="mh" tabindex="-1"></h2><ul class="rows" id="ml"></ul><button class="ui-btn ui-btn--ghost" id="more" style="margin-top:var(--sp-2)"></button></section></div>
+  </div>
+  <div data-ui-when="empty" hidden><div class="ui-empty"><i data-ui-art="calendar"></i><h3>No promises to measure yet</h3><p>Say how fast you want to answer. From then on every case counts.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" data-again>Set a promise</button></div></div></div>
+  <div data-ui-when="loading" hidden aria-busy="true" class="ui-stack ui-stack--lg"><span class="ui-sr">Loading</span><span class="ui-skel" style="width:min(420px,80%);height:40px"></span><span class="ui-skel" style="width:min(560px,95%)"></span><span class="ui-skel" style="height:200px"></span><span class="ui-skel"></span><span class="ui-skel"></span><span class="ui-skel" style="width:70%"></span></div>
+  <div data-ui-when="not-loaded" hidden><div class="ui-alert ui-alert--bad" role="alert"><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">The figures could not be loaded</p><p>Your inbox and orders still work. Nothing is lost.</p></div><button class="ui-btn ui-btn--sm" data-again>Try again</button></div></div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date;
+const sum = (a, f = x => x) => a.reduce((t, x, i) => t + f(x, i), 0), many = (n, w, p) => n.toLocaleString('en-AU') + ' ' + (n === 1 ? w : p || w + 's');
+const cash = n => (n < 0 ? '\u2212' : '') + '$' + Math.round(Math.abs(n)).toLocaleString('en-AU'), rnd = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const day = d => d.getDate() + ' ' + MON[d.getMonth()];
+document.addEventListener('click', e => { if (e.target.closest('[data-again]')) { ui.setState('default'); $('h1').focus(); ui.say('Loaded'); } });
+// Kept ÷ (kept + missed). A case that is still open counts as missed as soon as its time is up. Hours are working hours.
+const PROMISE = [{ n: 'First reply', done: 'of customers got a first reply', rule: 'an answer within 4 working hours', goal: 95, w: 1, u: 'h', per: [231, 244, 239, 252, 247, 261, 258, 266, 312, 288, 274, 196] }, { n: 'Solved', done: 'of cases were solved', rule: 'solved within 2 working days', goal: 90, w: 8, u: 'd', per: [204, 212, 209, 226, 221, 230, 228, 235, 268, 259, 247, 171] }, { n: 'Delivered', done: 'of orders arrived', rule: 'at the door by the date in the order', goal: 95, w: 8, u: 'd', per: [318, 326, 331, 340, 352, 349, 361, 377, 468, 495, 512, 288] }];
+const REASON = ['Waited for stock', 'Nobody picked it up', 'Waited for the customer', 'Courier was late', 'Passed between teams'];
+const CASES = (() => { const r = rnd(5311), out = [], rate = [[.04, .05, .05, .04, .06, .05, .04, .06, .15, .11, .08, .07], [.09, .08, .1, .09, .08, .1, .09, .11, .19, .17, .12, .1], [.03, .03, .02, .04, .03, .03, .04, .03, .07, .08, .07, .045]];
+  const T = [['Question about an invoice', 'Which desk fits under a window?', 'Change the delivery address', 'Cannot sign in to the account', 'Price for 40 chairs'], ['Return of a standing desk', 'Wrong colour delivered', 'Refund has not arrived', 'Armrest broke after a week', 'Missing screws for the shelf'], ['12 office chairs', 'Standing desk, oak', 'Whiteboard, 180 cm', 'Filing cabinet, 4 drawers', '6 desk lamps']];
+  const C = ['Bellbird Primary School', 'Okafor and Daughters', 'Harrow Street Studio', 'Marlowe Dental', 'Thornbury Library', 'Calloway & Partners Chartered Accountants', 'Redfern Bakery', 'Ashgrove Clinic'], WHO = [['Malik Osei', 'Priya Raghunathan', 'Noah Krause', 'Kira Tanaka'], ['Malik Osei', 'Imogen Kaur', 'Oluwaseun Adebayo-Fitzgerald', 'Rosa Lindqvist'], ['Leo Ashgrove', 'Olga Thornbury', 'Ines Moreau']], R = [[1, 1, 4, 1, 4], [0, 4, 2, 1, 0], [0, 0, 3, 3, 0]]; let id = 4100;
+  for (let p = 0; p < 3; p++) for (let w = 0; w < 12; w++) for (let k = Math.round(PROMISE[p].per[w] * rate[p][w]); k > 0; k--) { id += 1 + Math.floor(r() * 9); out.push({ p, w, id: '#' + id, t: T[p][Math.floor(r() * 5)], c: C[Math.floor(r() * 8)], who: WHO[p][Math.floor(r() * WHO[p].length)], late: p ? 1 + Math.floor(r() ** 2 * 8) : Math.round((.5 + r() ** 2 * 11) * 2) / 2, r: r() < .16 ? '' : REASON[R[p][Math.floor(r() * 5)]] }); }
+  return out; })();
+const late = c => c.p ? many(c.late, 'day') : c.late < 1 ? '30 min' : c.late + ' h';
+let pr, wk, all;
+const W = Array.from({ length: 12 }, (_, i) => D.addDays(D.fromIso('2026-10-05'), i * 7)), perfect = () => ui.state === 'all-kept';
+const missed = (p, w) => CASES.filter(c => c.p === p && c.w === w && !perfect()), tot = (p, w) => PROMISE[p].per[w], share = (p, w) => (1 - missed(p, w).length / tot(p, w)) * 100;
+const all12 = p => { const t = sum(PROMISE[p].per), m = sum(W, (_, i) => missed(p, i).length); return { t, m, pct: (1 - m / t) * 100 }; }, r1 = v => v >= 99.95 ? '100%' : v.toFixed(0) + '%';
+function figs() { $('#figs').innerHTML = PROMISE.map((p, i) => { const a = all12(i); return '<button class="ui-fig' + (Math.round(a.pct) < p.goal ? ' ui-fig--bad' : '') + '" role="tab" aria-controls="panel" data-value="' + i + '" aria-selected="' + (i === pr) + '"><b>' + r1(a.pct) + '</b><span>' + p.n + '</span></button>'; }).join(''); }
+function draw() {
+  const P = PROMISE[pr], a = all12(pr), low = W.filter((_, i) => Math.round(share(pr, i)) < P.goal).length, lo = 60, y = v => (100 - v) / (100 - lo) * 100, x = i => (i + .5) / 12 * 100, last = share(pr, 11), before = sum([7, 8, 9, 10], i => share(pr, i)) / 4;
+  $('#ans').textContent = r1(a.pct) + ' ' + P.done + ' in time'; $('#sub').innerHTML = '<b>Promised: ' + P.rule + '. Goal: ' + P.goal + '%.</b> ' + (a.m ? many(low, 'week') + ' of 12 fell short.' : 'Every week reached the goal.');
+  $('#p').innerHTML = [100, 90, 80, 70, 60].map(v => '<div class="ln" style="top:' + y(v) + '%"></div><span class="ax" style="top:' + y(v) + '%">' + v + '%</span>').join('') +
+    '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke="var(--c1)" stroke-width="2" points="' + W.map((_, i) => x(i) + ',' + y(share(pr, i))).join(' ') + '"/></svg><div class="goal" style="top:' + y(P.goal) + '%"><span>Goal ' + P.goal + '%</span></div>' +
+    W.map((d, i) => { const s = share(pr, i); return '<button class="wk' + (Math.round(s) < P.goal ? ' low' : '') + '" data-w="' + i + '" style="left:' + i / 12 * 100 + '%;width:' + 100 / 12 + '%" tabindex="' + (i === (wk < 0 ? 11 : wk) ? 0 : -1) + '" aria-pressed="' + (wk === i) + '" aria-label="Week of ' + day(d) + ', ' + r1(s) + ' in time, ' + missed(pr, i).length + ' missed"><i style="top:calc(' + y(s) + '% * 232 / 260)"></i><b' + (Math.round(s) < P.goal && s < (i ? share(pr, i - 1) : 101) && s < (i < 11 ? share(pr, i + 1) : 101) ? ' class="dn"' : '') + ' style="top:calc(' + y(s) + '% * 232 / 260)">' + r1(s) + '</b><small>' + d.getDate() + ' ' + MON[d.getMonth()].slice(0, 3) + '</small></button>'; }).join('');
+  const L = (wk < 0 ? CASES.filter(c => c.p === pr && !perfect()) : missed(pr, wk)).sort((a, b) => b.late - a.late), show = all ? L : L.slice(0, 5);
+  $('#mh').textContent = many(L.length, 'missed', 'missed') + (wk < 0 ? ' in 12 weeks, longest delay first' : ' in the week of ' + day(W[wk]) + ', of ' + tot(pr, wk));
+  $('#ml').innerHTML = show.map(c => '<li><span class="ui-two ui-two--wrap"><span>' + c.t + '</span><small>' + c.id + ', ' + c.c + ', ' + c.who + '</small></span><b class="n">' + late(c) + ' late</b></li>').join('') || '<li><span class="ui-muted">Nothing was late.</span></li>';
+  $('#more').hidden = L.length <= 5; $('#more').textContent = all ? 'Show 5' : 'Show all ' + L.length;
+}
+$('#figs').addEventListener('ui:change', e => { if (e.detail.value == null) return; pr = +e.detail.value; wk = -1; all = false; draw(); });
+const pickW = i => { wk = wk === i ? -1 : i; all = false; draw(); $('[data-w="' + i + '"]').focus(); };
+document.addEventListener('click', e => { const b = e.target.closest('[data-w]'); if (b) pickW(+b.dataset.w); });
+document.addEventListener('keydown', e => { const b = e.target.closest?.('[data-w]'); if (!b) return; const i = +b.dataset.w, t = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: 11 }[e.key]; if (t != null) { e.preventDefault(); $('[data-w="' + t + '"]')?.focus(); } });
+$('#more').addEventListener('click', () => { all = !all; draw(); });
+document.addEventListener('ui:state', () => { pr = 0; all = false; wk = ui.state === 'week-chosen' ? 10 : -1; figs(); draw(); });
+</script>
+</body>
+</html>

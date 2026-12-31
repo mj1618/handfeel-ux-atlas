@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data room questions and answers</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: var(--sp-3) var(--sp-8); border-bottom: 1px solid var(--line); min-height: 56px; } .top > * { min-width: 0; } .top h1 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: 600; }
+.no { flex: none; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+@media (max-width: 860px) { .top { padding-inline: var(--sp-4); } }
+body { height: 100dvh; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); } body.is-buyer { display: block; height: auto; }
+.bar { padding: var(--sp-3) var(--sp-8) 0; } #work { min-height: 0; display: grid; overflow: hidden; }
+.is-buyer #work { overflow: visible; } .panes .ui-list__row { width: 100%; } .panes .ui-two > span { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.det { padding: var(--sp-6) var(--sp-8) var(--sp-10); } .det h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; max-width: 60ch; } .det > p { margin: 6px 0 0; } .det > .ui-stack { margin-top: var(--sp-6); max-width: 620px; } .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.like { padding: var(--sp-4); border: 1px solid var(--line); border-radius: var(--r-lg); } .like p { margin: 0 0 var(--sp-2); }
+#work > .ui-empty { align-self: start; } #bk { display: none; } .buy { width: min(640px, 100%); margin-inline: auto; padding: var(--sp-6) var(--sp-4) var(--sp-12); display: grid; gap: var(--sp-5); } .buy h2 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); }
+.qa { border-top: 1px solid var(--line); padding: var(--sp-4) 0; } .qa p { margin: 4px 0 0; }
+@media (max-width: 860px) { .bar { padding-inline: var(--sp-4); } .det { padding: var(--sp-4); } .panes:not(.is-open) .det, .panes.is-open .lst { display: none; } #bk { display: inline-flex; margin: 0 0 var(--sp-3) calc(-1 * var(--sp-2)); } }
+</style>
+</head>
+<body>
+<header class="top"><h1 id="ttl">Questions from bidders</h1><span class="ui-small ui-muted ui-truncate" id="me">Ailsa McKinnon, seller’s adviser</span></header>
+<div class="bar" id="bar"><div class="ui-tabs" role="tablist" aria-label="Questions by step" id="tabs"><button class="ui-tab" role="tab" aria-controls="work" data-value="new">New <span class="ui-tab__n" data-n="new"></span></button><button class="ui-tab" role="tab" aria-controls="work" data-value="exp">With an expert <span class="ui-tab__n" data-n="exp"></span></button><button class="ui-tab" role="tab" aria-controls="work" data-value="chk">To check <span class="ui-tab__n" data-n="chk"></span></button><button class="ui-tab" role="tab" aria-controls="work" data-value="pub">Published <span class="ui-tab__n" data-n="pub"></span></button></div></div>
+<main id="work"></main>
+<div class="ui-menu ui-menu--sheet" id="ex" popover><div class="ui-menu__label">Who should answer?</div><div id="ex-i"></div></div>
+<script>
+/* The room: a bakery is for sale. Every folder and paper has a number people quote. r: v = view only, d = may download. n = added since the last visit. */
+const doc = (t, p, r = 'd', when = '14 Dec', n = 0) => ({ t, p, r, when, n });
+const ROOM = [
+  { t: 'Company', d: [doc('Constitution', 24), doc('Share register', 3), doc('Board minutes 2024 to 2026', 88, 'v')] },
+  { t: 'Finance', f: [
+    { t: 'Yearly accounts', d: [doc('Accounts 2024, audited', 46), doc('Accounts 2025, audited', 48), doc('Accounts 2026, draft', 41, 'v', '22 Dec', 1)] },
+    { t: 'Forecast', d: [doc('Budget and forecast 2027', 18, 'v', '22 Dec', 1), doc('Notes to the forecast', 6, 'v')] }] },
+  { t: 'Contracts', f: [
+    { t: 'Customers', d: [doc('Supply agreement, Larkin Supermarkets', 34, 'v'), doc('Supply agreement, Bellbird Schools', 22, 'v'), doc('Letter about the Larkin price review', 2, 'v', '23 Dec', 1), doc('Standard terms of sale', 5)] },
+    { t: 'Suppliers', d: [doc('Flour supply agreement, Northmill', 19, 'v'), doc('Packaging agreement', 12)] },
+    { t: 'Leased equipment', d: [doc('Lease of ovens 1 to 4', 27), doc('Lease of delivery vans', 16)] }] },
+  { t: 'Property', d: [doc('Lease, 12 Harbour Street', 52), doc('Lease, Fitzroy shop', 38), doc('Building report 2026', 64)] },
+  { t: 'People', f: [
+    { t: 'Terms', d: [doc('Standard employment contract', 9), doc('Staff list without names', 4, 'v')] },
+    { t: 'Claims', d: [] }] },
+  { t: 'Tax and insurance', d: [doc('Company tax returns 2023 to 2025', 57), doc('Insurance summary', 7), doc('Claims history', 3)] }
+];
+const FOLD = [], DOCS = [];
+(function walk(list, pre, up) { list.forEach((f, i) => { f.no = pre + (i + 1); f.up = up; FOLD.push(f); (f.d || []).forEach((d, j) => { d.no = `${f.no}.${j + 1}`; d.in = f; DOCS.push(d); }); walk(f.f || [], f.no + '.', f); }); })(ROOM, '');
+const GROUPS = [['corv', 'Corvane Capital'], ['north', 'Northlight Partners'], ['stel', 'Stellan Group'], ['adair', 'Adair Moss Lawyers']];
+const esc = t => ui.escape(t);
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+/* A page of a paper: headings and grey lines, enough to know it by its look. */
+const page = (d, n = 1) => `<b>${n === 1 ? d.t : `${n}. ${['Parties', 'Term', 'Price and review', 'Delivery', 'Ending the agreement'][n % 5]}`}</b>${[92, 100, 96, 60, 0, 100, 88, 97, 74, 0, 95, 100, 48].map((w, i) => w ? `<i style="width:${(w * (7 + (n + i) % 4)) / 10}%"></i>` : '<br>').join('')}`;
+const EX = [['Tomas Reyes', 'Lawyer', 'Contracts, Property'], ['Olu Adeyemi', 'Finance', 'Finance, Tax and insurance'], ['Grace Tan', 'People', 'People, Company']];
+const q = (id, t, g, who, no, pg, when, st, o = {}) => ({ id, t, g, who, no, pg, when, st, ...o });
+const seed = () => [
+  q(21, 'Does the price review in the Larkin agreement apply to 2026 as well, or only from 2027?', 'Corvane Capital', 'Dana Whitlock', '3.1.1', 14, 'Today, 9:31 am', 'new', { key: 1 }),
+  q(20, 'Who pays for repairs to the ovens?', 'Northlight Partners', 'Mei-Lin Castellanos', '3.3.1', 6, 'Yesterday', 'new', { like: 12 }),
+  q(19, 'How many of the staff in 5.1.2 work part time?', 'Corvane Capital', 'Rafael Quintero', '5.1.2', 2, 'Yesterday', 'new'),
+  q(18, 'Is the Fitzroy lease transferable to a new owner?', 'Northlight Partners', 'Mei-Lin Castellanos', '4.2', 11, 'Tue 22 Dec', 'exp', { ex: 'Tomas Reyes', days: 6 }),
+  q(17, 'What explains the drop in margin in October 2026?', 'Corvane Capital', 'Rafael Quintero', '2.1.3', 9, 'Thu 24 Dec', 'exp', { ex: 'Olu Adeyemi', days: 4 }),
+  q(16, 'Are there open claims against the insurer?', 'Stellan Group', 'Oskar Brandvold', '6.3', 1, 'Mon 21 Dec', 'chk', { ex: 'Olu Adeyemi', a: 'No. The last claim, for water damage in the Fitzroy shop, was settled in March 2025 for $18,400.' }),
+  q(12, 'Who services the ovens, and who pays?', 'Corvane Capital', 'Dana Whitlock', '3.3.1', 6, '16 Dec', 'pub', { a: 'The owner of the ovens services them twice a year. Harbour Bakery pays for damage it causes, up to $2,000 a year.', all: 1 }),
+  q(9, 'Can we see the forecast month by month?', 'Stellan Group', 'Oskar Brandvold', '2.2.1', 3, '15 Dec', 'pub', { a: 'Yes. The table on page 12 now shows every month.', all: 1 }),
+  q(7, 'Will the founder stay after the sale?', 'Corvane Capital', 'Dana Whitlock', '1.3', 40, '14 Dec', 'pub', { a: 'He is ready to stay for 12 months.', all: 0 })];
+let Q, tab = 'new', at, mine = false;
+const of = s => Q.filter(x => x.st === s), D = no => DOCS.find(d => d.no === no), get = id => Q.find(x => x.id === id);
+const fit = x => { const top = ROOM[+x.no.split('.')[0] - 1].t; return [...EX].sort((a, b) => b[2].includes(top) - a[2].includes(top)); };
+const src = x => `<button class="ui-link" style="padding:4px 0" data-paper="${x.no}">${x.no} ${D(x.no).t}, page ${x.pg}</button>`;
+function draw(open) {
+  $$('[data-n]').forEach(n => n.textContent = of(n.dataset.n).length); const l = of(tab), w = $('#work');
+  if (!l.length) return w.innerHTML = `<div class="ui-empty"><i data-ui-icon="check-circle"></i><h3>${{ new: 'No new questions', exp: 'No expert has a question', chk: 'No answers to check', pub: 'Nothing published yet' }[tab]}</h3><p>${tab === 'new' ? `${of('exp').length} are with an expert.` : 'They show here as soon as there are any.'}</p></div>`;
+  if (!l.some(x => x.id === at)) at = l[0].id; const x = get(at), like = x.like && get(x.like);
+  w.innerHTML = `<div class="ui-panes panes ${open ? 'is-open' : ''}" id="panes" style="--list:360px"><ul class="ui-list lst" aria-label="Questions">${l.map(x => `<li><button class="ui-list__row" data-at="${x.id}" ${x.id === at ? 'aria-current="true"' : ''}><span class="ui-two"><span>${esc(x.t)}</span><small>${x.g}, ${x.st === 'exp' ? `with ${x.ex} for ${x.days ? x.days + ' days' : 'a moment'}` : x.when}</small></span></button></li>`).join('')}</ul>
+  <section class="det" id="det" tabindex="-1" aria-label="Question"><button class="ui-btn ui-btn--ghost" id="bk">${ui.icon('arrow-left')}All questions</button><h2>${esc(x.t)}</h2><p class="ui-muted">${x.who}, ${x.g}. ${x.when}</p><p>${src(x)}</p><div class="ui-stack">${
+    x.st === 'new' && !x.self ? `${like ? `<div class="like"><p><b>Already answered:</b> ${like.t}</p><p>${like.a}</p><button class="ui-btn ui-btn--primary" id="reuse">Send this answer</button></div>` : ''}<div class="acts"><button class="ui-btn ${like ? '' : 'ui-btn--primary'}" data-give="${fit(x)[0][0]}">Send to ${fit(x)[0][0]}, ${fit(x)[0][1].toLowerCase()}</button><button class="ui-btn" data-ui-menu="ex" id="other">Someone else</button><button class="ui-btn" id="self">Answer it myself</button></div>`
+    : x.st === 'exp' ? `<p style="margin:0">${x.ex} has it ${x.days ? `since ${x.days} days` : 'now'}.</p><div class="acts"><button class="ui-btn ui-btn--primary" id="rem">Remind ${x.ex.split(' ')[0]}</button><button class="ui-btn" data-ui-menu="ex">Give it to someone else</button></div>`
+    : x.st === 'pub' ? `<p style="margin:0;font-size:var(--fs-16);line-height:var(--lh-16)">${esc(x.a)}</p><p class="ui-muted" style="margin:0">${x.all ? 'All 3 bidders can read this, without the name of who asked.' : `Only ${x.g} can read this.`}</p>`
+    : `<div class="ui-field"><label class="ui-label" for="ans">Answer${x.ex ? ` from ${x.ex}` : ''}</label><textarea class="ui-textarea" id="ans" rows="5">${esc(x.a || '')}</textarea><p class="ui-error" id="ans-e" hidden>${ui.icon('alert', 'sm')}<span>Write the answer first</span></p></div>
+    <fieldset class="ui-choices" id="to"><legend>Who may read it</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="to" value="1" checked><span class="ui-choice__text"><span>All 3 bidders</span><span class="ui-small ui-muted">Without the name of who asked</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="to" value="0"><span class="ui-choice__text"><span>Only ${x.g}</span><span class="ui-small ui-muted">When the question gives away their plans</span></span></label></fieldset>
+    <div class="acts"><button class="ui-btn ui-btn--primary" id="pub">Publish to all 3 bidders</button>${x.ex ? '<button class="ui-btn" id="bounce">Send back to ' + x.ex.split(' ')[0] + '</button>' : ''}</div>`}</div></section></div>`;
+  $('#ex-i').innerHTML = fit(x).filter(e => e[0] !== x.ex).map(([n, r, a]) => `<button class="ui-menu__item" data-give="${n}"><span class="ui-two"><span>${n}</span><small>${r}: ${a}</small></span></button>`).join('');
+}
+const snap = () => { const s = JSON.stringify(Q), a = at, b = tab; return { action: 'Undo', onAction() { Q = JSON.parse(s); at = a; go(b); } }; };
+function go(t, open) { tab = t; const b = $(`[data-value="${t}"]`); if (b.getAttribute('aria-selected') !== 'true') b.click(); draw(open); }
+function move(st, o, text) { const u = snap(), l = of(tab), i = l.findIndex(x => x.id === at), was = $('#panes').classList.contains('is-open'); Object.assign(get(at), { st }, o); at = (l[i + 1] || l[i - 1] || {}).id; draw(was); if ($('#det')) { ui.settle($('#det')); $('#det').focus({ preventScroll: true }); } ui.toast(text, u); }
+function buyer(typed = '') {
+  document.body.classList.add('is-buyer'); $('#bar').hidden = true; $('#ttl').textContent = 'Sale of Harbour Bakery'; $('#me').textContent = 'Dana Whitlock, Corvane Capital';
+  $('#work').innerHTML = `<div class="buy"><h2>Ask about 3.3.1 Lease of ovens 1 to 4</h2><form class="ui-stack" id="ask"><div class="ui-field"><label class="ui-label" for="t">Your question</label><textarea class="ui-textarea" id="t" rows="4" aria-describedby="t-h">${typed}</textarea><p class="ui-help" id="t-h">Other bidders never see who asked. 18 of 30 questions left.</p><p class="ui-error" id="t-e" hidden>${ui.icon('alert', 'sm')}<span>Write your question first</span></p></div><div id="same" aria-live="polite"></div><div class="acts"><button class="ui-btn ui-btn--primary">Send question</button></div></form><section><div class="ui-heading"><h2 style="font-size:var(--fs-16)">Answers you can read</h2></div><div id="ans-l"></div></section></div>`;
+  const same = () => { const v = $('#t').value.toLowerCase(), hit = /oven|repair|service/.test(v) && get(12); $('#t-e').hidden = true; const h = hit ? `<div class="like"><p><b>Already answered:</b> ${hit.t}</p><p style="margin:0">${hit.a}</p></div>` : ''; if ($('#same').innerHTML !== h) $('#same').innerHTML = h; };
+  const list = () => { $('#ans-l').innerHTML = Q.filter(x => x.st === 'pub' || (x.g === 'Corvane Capital' && x.own)).map(x => `<article class="qa"><b>${esc(x.t)}</b><p class="${x.a ? '' : 'ui-muted'}">${x.a || 'Sent today. The seller answers within 3 working days.'}</p></article>`).join(''); };
+  $('#t').addEventListener('input', same); same(); list();
+  $('#ask').onsubmit = e => { e.preventDefault(); const v = $('#t').value.trim(); if (!v) { $('#t-e').hidden = false; return $('#t').focus(); } Q.unshift(q(22, v, 'Corvane Capital', 'Dana Whitlock', '3.3.1', 1, 'Today', 'new', { own: 1 })); $('#t').value = ''; $('#t-h').textContent = 'Other bidders never see who asked. 17 of 30 questions left.'; same(); list(); ui.toast('Question sent'); };
+}
+$('#tabs').addEventListener('ui:change', e => { tab = e.detail.value; draw(); });
+document.addEventListener('click', e => { const t = s => e.target.closest(s); let x;
+  if (x = t('[data-at]')) { at = +x.dataset.at; draw(true); if (matchMedia('(max-width: 860px)').matches) { ui.settle($('#det')); $('#det').focus(); } else $(`[data-at="${at}"]`).focus(); }
+  if (t('#bk')) { $('#panes').classList.remove('is-open'); $(`[data-at="${at}"]`).focus(); }
+  if (x = t('[data-give]')) { ui.hide($('#ex')); const to = x.dataset.give; if (tab === 'exp') { const u = snap(); Object.assign(get(at), { ex: to, days: 0 }); draw(true); ui.toast(`${to} has it now`, u); } else move('exp', { ex: to, days: 0 }, `Sent to ${to}. The bidder’s name is left out.`); }
+  if (t('#self')) { get(at).self = 1; draw(true); $('#ans').focus(); }
+  if (t('#reuse')) move('pub', { a: get(get(at).like).a, all: 0 }, 'Answer sent');
+  if (x = t('#rem')) { x.className = 'ui-btn ui-btn--done'; x.textContent = 'Reminder sent'; x.setAttribute('aria-disabled', 'true'); }
+  if (t('#bounce')) move('exp', { days: 0, a: $('#ans').value }, `Back with ${get(at).ex}`);
+  if (t('#pub')) { const a = $('#ans').value.trim(); if (!a) { $('#ans-e').hidden = false; return $('#ans').focus(); } const all = $('[name=to]:checked').value === '1'; move('pub', { a, all, self: 0 }, all ? 'Published to all 3 bidders' : `Sent to ${get(at).g} only`); }
+  if (x = t('[data-paper]')) ui.toast(`Opens ${x.dataset.paper} at the page`); });
+document.addEventListener('change', e => { if (e.target.name === 'to') $('#pub').textContent = e.target.value === '1' ? 'Publish to all 3 bidders' : `Send to ${get(at).g} only`; });
+$('#work').addEventListener('keydown', e => { const r = e.target.closest('[data-at]'), n = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (r && n) { e.preventDefault(); const l = $$('[data-at]'); l[l.indexOf(r) + n]?.click(); } });
+document.addEventListener('ui:state', () => { Q = seed(); const s = ui.state; document.body.classList.remove('is-buyer'); $('#bar').hidden = false; if (s === 'bidder-asks') return buyer('Who repairs the ovens?'); if (s === 'already-answered') at = 20; if (s === 'none-new') Q = Q.filter(x => x.st !== 'new'); queueMicrotask(() => go({ 'check-the-answer': 'chk', published: 'pub' }[s] || 'new', s === 'already-answered' || s === 'check-the-answer')); });
+</script>
+</body>
+</html>

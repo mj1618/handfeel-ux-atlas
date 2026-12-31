@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blocked part with another way</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+main { max-width: var(--w, 960px); margin-inline: auto; padding: 48px 24px 64px; display: grid; gap: 24px; } main * { min-width: 0; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } h1:focus, h2:focus { outline: 0; }
+h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.012em; text-wrap: balance; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.g { display: grid; gap: var(--gap, 12px); align-content: start; } .q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.box { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 24px; background: var(--surface); }
+.steps { padding-left: 20px; display: grid; gap: 6px; line-height: 22px; } .steps b { font-weight: var(--fw-strong); }
+/* A picture of the browser's own setting. Its switch works, so that the fix can be tried. */
+.shot { border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface-2); padding: 12px 14px; display: grid; gap: 8px; } .shot > p { font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); }
+.shot .ui-choice { display: flex; align-items: center; flex-direction: row-reverse; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: 10px 12px; } .shot .ui-choice > span { flex: 1; overflow-wrap: anywhere; }
+.more { border: 0; background: none; padding: 0; cursor: pointer; font: inherit; min-height: 24px; text-align: start; justify-self: start; }
+@media (max-width: 640px) { main { padding: 24px 16px 40px; } h1 { font-size: 22px; line-height: 28px; } .box { padding: 16px; } .acts > .ui-btn:not(.ui-btn--link) { flex: 1 1 100%; } .more { min-height: 44px; } }
+/* This option */
+main { --w: 560px; }
+.sum { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; } .sum b { font-size: 28px; line-height: 36px; letter-spacing: -.02em; }
+.hole { border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface-2); padding: 24px; min-height: 236px; display: grid; gap: 14px; align-content: center; } .hole.is-open { align-content: start; }
+.hole h2 { font-size: 20px; line-height: 28px; }
+.other { display: grid; gap: 8px; } .ui-choices { margin: 0; }
+@media (max-width: 640px) { .hole { padding: 20px 16px; } }
+</style>
+</head>
+<body>
+<main>
+<div class="sum"><div><h1>Pay invoice INV-2046</h1><p class="q">From Harrow Street, due Friday 8 January</p></div><b class="ui-num">$1,284.00</b></div>
+<div id="slot"></div>
+<section class="other" id="other" aria-labelledby="o"><h2 id="o">Or pay without the card form</h2>
+  <div class="ui-accordion"><details id="transfer"><summary>Bank transfer</summary><dl class="ui-dl ui-dl--rows"><div><dt>BSB</dt><dd class="ui-num">000 208</dd><button class="ui-btn ui-btn--sm" data-ui-copy="000208" aria-label="Copy BSB">Copy</button></div><div><dt>Account</dt><dd class="ui-num">0412 7730</dd><button class="ui-btn ui-btn--sm" data-ui-copy="04127730" aria-label="Copy account">Copy</button></div><div><dt>Reference</dt><dd>INV-2046</dd><button class="ui-btn ui-btn--sm" data-ui-copy="INV-2046" aria-label="Copy reference">Copy</button></div></dl></details>
+  <details><summary>Open this page in another browser</summary><p>The link opens this invoice. <button class="ui-btn ui-btn--sm" data-ui-copy="https://tallyroad.example/pay/INV-2046">Copy link</button></p></details></div></section>
+</main>
+<script>
+const $ = id => document.getElementById(id), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+// One view at a time. After a press the heading of the new view gets the focus, and a double press does nothing.
+const view = (name, pressed) => { $$('[data-view]').forEach(v => { v.hidden = !v.dataset.view.split(' ').includes(name); }); if (pressed) { const v = $$('[data-view]').find(v => !v.hidden && v.querySelector('[tabindex="-1"]')); if (v) { v.querySelector('[tabindex="-1"]').focus(); ui.settle(v); } } };
+const wait = (button, ms, then) => { if (button.getAttribute('aria-busy') === 'true') return; button.setAttribute('aria-busy', 'true'); setTimeout(() => { button.removeAttribute('aria-busy'); then(); }, ms); };
+const fold = (button, part, open = part.hidden) => { part.hidden = !open; button.setAttribute('aria-expanded', open); };
+let off = false, tries = 0;
+const HOLE = () => `<section class="hole ${help ? 'is-open' : ''}" aria-labelledby="h"><div class="g" style="--gap:6px"><h2 id="h" tabindex="-1">${tries ? 'The card form is still blocked' : 'The card form did not load'}</h2><p>An ad blocker or privacy setting in your browser is probably stopping it.</p><p><b>Nothing has been charged.</b></p></div>
+  <div class="acts"><button class="ui-btn ui-btn--primary" id="retry">Try again</button><button class="ui-btn" id="help-b" aria-expanded="${help}" aria-controls="help">What to change</button></div>
+  <div class="g" id="help" ${help ? '' : 'hidden'}><p>Open your blocker from the browser’s toolbar and switch it off for this site. Then press <b>Try again</b>.</p><div class="shot"><p>Your blocker (try it)</p><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="sw" ${off ? '' : 'checked'}><span>Block on tallyroad.example</span></label></div></div></section>`;
+const FORM = `<form class="g" style="--gap:16px" id="card" novalidate><h2 tabindex="-1">Card details</h2><div class="ui-fields"><div class="ui-field"><label class="ui-label" for="num">Card number</label><input class="ui-input" id="num" inputmode="numeric" autocomplete="cc-number" aria-describedby="num-e"><p class="ui-error" id="num-e" hidden><i data-ui-icon="alert sm"></i><span>Type the long number on the front of the card</span></p></div><div class="ui-field is-half is-keep"><label class="ui-label" for="exp">Expires</label><input class="ui-input" id="exp" placeholder="MM/YY" autocomplete="cc-exp"></div><div class="ui-field is-half is-keep"><label class="ui-label" for="cvc">Security code</label><input class="ui-input" id="cvc" inputmode="numeric" autocomplete="cc-csc"></div></div><div><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block">Pay $1,284.00</button></div></form>`;
+const LOAD = `<div class="hole" role="status"><p class="ui-row"><span class="ui-spinner" aria-hidden="true"></span>Loading the card form</p></div>`;
+const PAID = `<div class="ui-alert ui-alert--good"><i data-ui-icon="check-circle"></i><div class="ui-alert__body"><p class="ui-alert__title" tabindex="-1">Paid $1,284.00</p><p>The receipt goes to accounts@harbour.example.</p></div></div>`;
+let help = false;
+const draw = (html, pressed) => { $('slot').innerHTML = html; $('other').hidden = html === FORM || html === PAID; if (pressed) { $$('[tabindex="-1"]', $('slot'))[0]?.focus(); ui.settle($('slot')); } };
+const load = () => { draw(LOAD); setTimeout(() => { if (!off) tries++; else help = false; if (!off && tries) help = true; draw(off ? FORM : HOLE(), true); }, 1100); };
+$('slot').addEventListener('click', e => { if (e.target.closest('#retry')) load(); if (e.target.closest('#help-b')) { help = $('help').hidden; fold($('help-b'), $('help')); e.target.closest('.hole').classList.toggle('is-open', help); } });
+$('slot').addEventListener('change', e => { if (e.target.id === 'sw') off = !e.target.checked; });
+$('slot').addEventListener('submit', e => { e.preventDefault(); const bad = $('num').value.replace(/\D/g, '').length < 12; $('num-e').hidden = !bad; bad ? $('num').setAttribute('aria-invalid', 'true') : $('num').removeAttribute('aria-invalid'); if (bad) return $('num').focus(); wait(e.submitter ?? $$('button', e.target)[0], 900, () => draw(PAID, true)); });
+document.addEventListener('ui:state', () => { const s = ui.state; off = s === 'loaded' || s === 'paid'; tries = s === 'still-blocked' ? 1 : 0; help = s === 'still-blocked'; $('transfer').open = s === 'bank-transfer'; draw(s === 'loading' ? LOAD : s === 'loaded' ? FORM : s === 'paid' ? PAID : HOLE()); });
+</script>
+</body>
+</html>

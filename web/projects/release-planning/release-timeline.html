@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Release timeline</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, h4, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; } h1:focus, h2:focus { outline: 0; }
+  .page { width: min(1160px, 100% - 64px); margin-inline: auto; padding-block: 32px 56px; }
+  .top { margin-bottom: 24px; } .top h1 { font: var(--fw-strong) 26px/34px var(--font-display); letter-spacing: -.018em; } .top p { margin-top: 4px; color: var(--text-muted); }
+  .fine { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .is-ghost { position: fixed; inset: 0 auto auto 0; z-index: 20; margin: 0 !important; pointer-events: none; box-shadow: var(--shadow); } .is-from { visibility: hidden; }
+  .only-phone { display: none !important; }
+  @media (max-width: 800px) { .page { width: calc(100% - 32px); padding-block: 20px 40px; } .top { margin-bottom: 16px; } .top h1 { font-size: 22px; line-height: 30px; } .only-phone { display: revert !important; } .not-phone { display: none !important; } }
+  .cal { --name: 190px; position: relative; } .months { display: grid; margin-left: var(--name); border-bottom: 1px solid var(--line); } .months span { padding: 0 0 6px 6px; font-size: var(--fs-13); color: var(--text-muted); border-left: 1px solid var(--line); }
+  .cal { padding-top: 26px; }
+  .ver { display: grid; grid-template-columns: var(--name) minmax(0, 1fr); align-items: center; min-height: 76px; border-bottom: 1px solid var(--line); } .ver.is-on { background: var(--wash-accent); } .ver__name { display: block; padding: 8px 12px; border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; min-height: 60px; } .ver__name b { display: block; font-size: var(--fs-16); } .ver__name small { font-size: var(--fs-13); color: var(--text-muted); }
+  .lane { position: relative; height: 76px; } .bar { position: absolute; top: 16px; height: 28px; border-radius: var(--r-sm); background: color-mix(in oklab, var(--accent) 22%, var(--surface)); cursor: pointer; } .bar i { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: var(--primary); } .is-out .bar, .is-out .bar i { background: var(--line-press); }
+  .late { position: absolute; top: 16px; height: 28px; border: 1px dashed var(--bad); border-left: 0; border-radius: 0 var(--r-sm) var(--r-sm) 0; } .grip { position: absolute; top: 8px; z-index: 2; width: 24px; height: 44px; margin-left: -12px; border: 0; background: none; cursor: ew-resize; touch-action: none; } .grip::after { content: ''; position: absolute; inset: 4px 9px; border-radius: 3px; background: var(--text); }
+  .out { position: absolute; top: 49px; font-size: var(--fs-13); line-height: 18px; white-space: nowrap; } .out.is-right { transform: translateX(-100%); } .out.is-late { color: var(--bad); font-weight: var(--fw-strong); } .now { position: absolute; top: 0; height: 100%; width: 2px; margin-left: -1px; background: var(--text); pointer-events: none; } .bar, .late, .grip, .out { z-index: 1; } .out { background: var(--surface); padding: 0 4px; } .is-on .out { background: linear-gradient(var(--wash-accent), var(--wash-accent)), var(--surface); } .now span { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); padding: 0 6px; border-radius: var(--r-sm); background: var(--strong); color: var(--on-strong); font-size: 12px; line-height: 20px; }
+  .in { max-width: 760px; margin-top: 28px; } .in__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 8px 16px; margin-bottom: 8px; } .in h2 { font: var(--fw-strong) var(--fs-20)/28px var(--font-display); } .warnline { color: var(--bad); font-weight: var(--fw-medium); } .in li { display: grid; grid-template-columns: minmax(0, 1fr) 90px 76px 110px; align-items: center; gap: 12px; min-height: 52px; padding: 6px 0; border-top: 1px solid var(--line); } .in li .ui-btn { justify-self: end; }
+  @media (max-width: 800px) { .cal { --name: 0px; } .ver { grid-template-columns: minmax(0, 1fr); padding: 6px 0; } .ver__name { min-height: 44px; padding: 6px 0 0; display: flex; gap: 8px; align-items: baseline; } .months span { padding-left: 3px; } .in li { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 10px 0; } .in li > :nth-child(3) { display: none; } .in li > :nth-child(2) { grid-area: 2 / 1; } .in li .ui-btn { grid-area: 1 / 2 / 3; } .in li.is-done > :nth-child(4) { display: none; } }
+</style>
+</head>
+<body>
+<main class="page"><header class="top"><h1 id="h"></h1><p id="sub"></p></header><section class="cal" id="cal" aria-label="Versions on a calendar"></section><section class="in" id="in" aria-live="polite"></section></main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], D = ui.date, state = ui.state, esc = ui.escape;
+const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`;
+const put = (el, html) => { const k = el.contains(document.activeElement) && document.activeElement.dataset.k; el.innerHTML = html; if (k) $(`[data-k="${CSS.escape(k)}"]`, el)?.focus({ preventScroll: true }); };
+const day = (iso, long) => { const d = D.fromIso(iso); return `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${long ? D.MONTHS[d.getMonth()] : D.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const V = [{ v: '4.9', n: 'Guest checkout', a: '2026-12-01', b: '2026-12-30', items: [['Buy without an account', 5, 2], ['Shorter address form', 3, 2], ['Check the postcode', 3, 2]] }, { v: '5.0', n: 'Faster ordering', a: '2026-12-14', b: '2027-01-27', items: [['Search by product name', 5, 2], ['Pick size and colour', 3, 2], ['See stock for each size', 5, 1], ['Pay with a saved card', 8, 1], ['Track a parcel', 5, 0], ['Ask for a return', 3, 0]] }, { v: '5.1', n: 'Gifts and delivery days', a: '2027-01-28', b: '2027-03-24', items: [['Filter by price', 3, 0], ['Size guide', 2, 0], ['Gift cards', 5, 0], ['Choose a delivery day', 8, 0], ['Print a return label', 3, 0]] }, { v: '5.2', n: 'Stores and swaps', a: '2027-03-25', b: '2027-05-12', items: [['Pay in 4 parts', 8, 0], ['Pick up in a store', 8, 0], ['Swap for another size', 8, 0]] }];
+const PACE = 4, FROM = D.fromIso('2026-12-01'), TO = D.fromIso('2027-05-31'), DAY = 864e5, days = (a, b) => Math.round((b - a) / DAY), all = days(FROM, TO), x = (d) => days(FROM, d) / all * 100, today = D.today();
+if (state === 'on-time') { V[1].b = '2027-02-10'; } if (state === 'one-version') V.splice(0, 1), V.splice(1);
+let on = V.findIndex((v) => v.v === '5.0');
+const left = (v) => v.items.reduce((s, i) => s + (i[2] === 2 ? 0 : i[1]), 0), sum = (v) => v.items.reduce((s, i) => s + i[1], 0);
+function sums() { let from = today; V.forEach((v) => { v.end = D.fromIso(v.b); if (!left(v)) { v.need = v.end; v.late = 0; return; } const start = new Date(Math.max(from, D.fromIso(v.a))); v.need = D.addDays(start, Math.ceil(left(v) / PACE * 7)); v.late = Math.max(0, days(v.end, v.need)); from = v.need; }); }
+const dd = (d) => day(D.iso(d));
+function draw() {
+  sums(); const late = V.filter((v) => v.late), m = [0, 1, 2, 3, 4, 5].map((i) => D.addMonths(FROM, i));
+  $('#h').textContent = late.length ? `${late[0].v} will be about ${many(late[0].late, 'day')} late` : `All ${V.length > 1 ? 'versions are' : 'work is'} on time`;
+  $('#sub').textContent = late.length ? `Move something out of ${late[0].v}, or move its date.` : `At the pace of the last 6 weeks, ${PACE} points a week.`;
+  put($('#cal'), `<div class="months" aria-hidden="true" style="grid-template-columns:${m.map((d) => days(d, D.addMonths(d, 1)) + 'fr').join(' ')}">${m.map((d) => `<span>${D.MONTHS[d.getMonth()].slice(0, 3)}</span>`).join('')}</div><div style="position:absolute;top:0;left:var(--name);right:0;height:22px"><div class="now" style="left:${x(today)}%"><span>Today</span></div></div>` + V.map((v, i) => { const a = x(D.fromIso(v.a)), b = x(v.end), p = (1 - left(v) / sum(v)) * 100; return `<div class="ver${i === on ? ' is-on' : ''}${left(v) ? '' : ' is-out'}"><button class="ver__name" type="button" data-i="${i}" data-k="v${i}" aria-expanded="${i === on}" aria-controls="in"><b>${v.v}</b><small>${v.n}</small></button><div class="lane"><div class="now" style="left:${x(today)}%"></div><div class="bar" data-i="${i}" style="left:${a}%;width:${b - a}%"><i style="width:${p}%"></i></div>${v.late ? `<div class="late" style="left:${b}%;width:${x(v.need) - b}%"></div>` : ''}<button class="grip" type="button" role="slider" data-g="${i}" data-k="g${i}" style="left:${b}%" aria-label="Date of ${v.v}" aria-valuemin="0" aria-valuemax="${all}" aria-valuenow="${days(FROM, v.end)}" aria-valuetext="${dd(v.end)}"></button><span class="out${v.late ? ' is-late' : ''}${b > 45 ? ' is-right' : ''}" style="left:${b > 45 ? b : a}%">${dd(v.end)}${v.late ? `, needs until ${dd(v.need)}` : ''}</span></div></div>`; }).join(''));
+  const v = V[on], n = V[on + 1]; put($('#in'), `<div class="in__head"><h2>In ${v.v}: ${v.n}</h2><span class="ui-muted ui-num">${left(v) ? `${left(v)} of ${sum(v)} points to go` : 'Everything is done'}</span></div><ul>${v.items.map(([t, p, s], j) => `<li class="${s === 2 ? 'is-done' : ''}"><span>${t}</span><span class="ui-status ${['', 'ui-status--part', 'ui-status--done'][s]}">${['To do', 'Doing', 'Done'][s]}</span><span class="ui-num ui-muted">${many(p, 'point')}</span>${s === 2 || !n ? '<span></span>' : `<button class="ui-btn ui-btn--sm" type="button" data-mv="${j}" aria-label="Move ${t} to ${n.v}">Move to ${n.v}</button>`}</li>`).join('')}</ul>`);
+}
+$('#cal').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) { on = +b.dataset.i; draw(); } });
+$('#in').onclick = (e) => { const b = e.target.closest('[data-mv]'); if (!b) return; const a = V[on], c = V[on + 1], it = a.items[b.dataset.mv], at = +b.dataset.mv; a.items.splice(at, 1); c.items.push(it); draw(); ($('#in [data-mv]') || $(`[data-k="v${on}"]`)).focus({ preventScroll: true }); ui.toast(`“${it[0]}” is now in ${c.v}`, { action: 'Undo', onAction() { c.items.splice(c.items.indexOf(it), 1); a.items.splice(at, 0, it); draw(); } }); };
+let g; const shift = (i, d) => { const v = V[i]; if (d <= D.addDays(D.fromIso(v.a), 6) || d >= TO || d < today) return; v.b = D.iso(d); on = i; draw(); };
+$('#cal').addEventListener('pointerdown', (e) => { const b = e.target.closest('.grip'); if (b) { e.preventDefault(); b.focus(); g = { i: +b.dataset.g, old: V[b.dataset.g].b, box: b.parentNode.getBoundingClientRect() }; } });
+addEventListener('pointermove', (e) => { if (g) shift(g.i, D.addDays(FROM, Math.round((e.clientX - g.box.left) / g.box.width * all))); });
+const told = (v, old) => { if (v.b !== old) ui.toast(`${v.v} now comes out ${day(v.b)}`, { action: 'Undo', onAction() { v.b = old; draw(); } }); };
+addEventListener('pointerup', () => { if (g) { const k = g; g = null; told(V[k.i], k.old); } }); addEventListener('pointercancel', () => { if (g) { V[g.i].b = g.old; g = null; draw(); } });
+$('#cal').addEventListener('keydown', (e) => { const b = e.target.closest('.grip'), s = { ArrowLeft: -1, ArrowRight: 1, PageDown: -7, PageUp: 7 }[e.key]; if (b && s) { e.preventDefault(); shift(+b.dataset.g, D.addDays(D.fromIso(V[b.dataset.g].b), s)); } });
+draw();
+</script>
+</body>
+</html>

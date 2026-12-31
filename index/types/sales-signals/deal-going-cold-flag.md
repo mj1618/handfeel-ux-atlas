@@ -74,3 +74,4 @@ Columns stand below each other, red cards first in each. The deal comes up from 
 - [Daily call list with reasons](https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-signals/daily-call-list.md): One customer at a time, with the reason to call in large words and the number beside it.
 - [Deal list by next activity](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines/list-by-next-step.md) in Sales pipelines: Deals listed by what to do next and when: overdue, today, nothing planned, later.
 - [Pipeline board](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines/board-by-stage.md) in Sales pipelines: One column per stage with its total. Drag a deal to the next column.
+- Alternative to [Deal ageing by stage](https://mj1618.github.io/handfeel-ux-atlas/index/types/turnaround-reports/deal-ageing-by-stage.md) in Response time and ageing reports: Every open deal is a dot in its stage. The higher it stands, the longer it has not moved.

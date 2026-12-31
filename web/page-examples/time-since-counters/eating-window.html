@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fasting countdown with an eating window</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.wrap { max-width: 900px; margin: 0 auto; padding: 40px 32px; display: grid; gap: 32px; } .top { text-align: center; } .top h1 { margin: 0; font-size: 20px; line-height: 28px; } .cnt { margin: 0; font-size: 120px; line-height: 128px; font-weight: 600; letter-spacing: -.045em; font-variant-numeric: tabular-nums; } .cnt small { font-size: .4em; letter-spacing: -.01em; font-weight: 600; margin: 0 .25em 0 .08em; } .cnt small:last-child { margin-right: 0; } .at { margin: 4px 0 0; font-size: 16px; line-height: 24px; color: var(--text-muted); }
+.bar { position: relative; height: 72px; border-radius: 14px; background: var(--surface-2); touch-action: none; margin-top: 34px; } .win { position: absolute; top: 0; bottom: 0; background: var(--primary); color: var(--on-primary); border-radius: 14px; display: grid; place-items: center; font-weight: 600; cursor: grab; user-select: none; -webkit-user-select: none; min-width: 0; overflow: hidden; } .win:active { cursor: grabbing; } .win:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.nowm { position: absolute; top: -8px; bottom: -8px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: var(--text); pointer-events: none; } .nowm span { position: absolute; bottom: calc(100% + 2px); left: 50%; translate: -50% 0; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.ends { position: relative; height: 24px; margin-top: 12px; font-size: 14px; font-variant-numeric: tabular-nums; } .ends span { position: absolute; translate: -50% 0; white-space: nowrap; font-weight: 600; } .ends .m { color: var(--text-muted); font-weight: 400; translate: 0 0; left: 0; } .ends .m + .m { left: auto; right: 0; }
+.acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 16px; align-items: center; }
+.wk { display: grid; gap: 8px; margin: 0; } .wk h2 { margin: 0 0 4px; font-size: 16px; line-height: 24px; } .wr { display: grid; grid-template-columns: 44px minmax(0, 1fr) 92px; gap: 12px; align-items: center; font-variant-numeric: tabular-nums; } .wr i { position: relative; display: block; height: 14px; border-radius: 7px; background: var(--surface-2); } .wr i b { position: absolute; inset: 0 auto 0 0; border-radius: 7px; background: color-mix(in oklab, var(--primary) 55%, var(--surface)); } .wr span:last-child { text-align: right; color: var(--text-muted); }
+@media (max-width: 640px) { .wrap { padding: 24px 16px; gap: 28px; } .cnt { font-size: 76px; line-height: 84px; } .bar { height: 60px; } .ends { font-size: 13px; } .wr { grid-template-columns: 36px minmax(0, 1fr) 78px; gap: 8px; } .acts .ui-btn, .acts .ui-select { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section class="top"><h1 id="h"></h1><p class="cnt" id="cnt" role="timer"></p><p class="at" id="at"></p></section>
+  <section><div class="bar" id="bar"><div class="win" id="win" role="slider" tabindex="0" aria-label="Start of the eating window" aria-valuemin="0" aria-valuemax="1440"></div><div class="nowm" id="now"><span>Now</span></div></div><div class="ends" id="ends"></div></section>
+  <div class="acts"><button class="ui-btn ui-btn--lg" id="eat"></button><span class="ui-select"><select id="plan" class="ui-select--lg" aria-label="Plan"><option value="10">Eat within 10 hours</option><option value="8" selected>Eat within 8 hours</option><option value="6">Eat within 6 hours</option></select></span></div>
+  <section class="wk"><h2>Last days</h2><div id="wk" class="wk"></div></section>
+  <p class="ui-small ui-muted" style="margin:0">Example data, not medical advice. Ask a doctor before you fast if you are pregnant, take medicine for diabetes, or have had an eating disorder.</p>
+</main>
+<script>
+const $ = id => document.getElementById(id), T0 = Date.now(); let base = 642, start = 720, len = 480, ate = null;
+const mins = () => base + (Date.now() - T0) / 6e4, t = m => { m = ((Math.round(m) % 1440) + 1440) % 1440; const h = Math.floor(m / 60); return `${h % 12 || 12}:${String(m % 60).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; }, pc = m => m / 1440 * 100 + '%';
+const hist = [['Sun', 725, 1200], ['Sat', 690, 1230], ['Fri', 780, 1185], ['Thu', 720, 1195]];
+function draw() {
+  const m = mins(), end = Math.min(1440, start + len), st = m < start ? 'fast' : m < end ? 'eat' : 'after', left = Math.max(0, Math.ceil((st === 'fast' ? start : st === 'eat' ? end : start + 1440) - m)), h = Math.floor(left / 60);
+  $('h').textContent = st === 'eat' ? 'Time left to eat' : 'You can eat in'; const c = `${h ? `${h}<small>h</small>` : ''}${left % 60}<small>min</small>`; if ($('cnt').dataset.c !== c) { $('cnt').innerHTML = c; $('cnt').dataset.c = c; } $('at').textContent = st === 'fast' ? `At ${t(start)}, after ${Math.floor((start + 240) / 60)} h ${(start + 240) % 60 ? (start + 240) % 60 + ' min ' : ''}without food` : st === 'eat' ? `Until ${t(end)}` : `Tomorrow at ${t(start)}`;
+  $('win').style.left = pc(start); $('win').style.width = pc(end - start); $('win').textContent = innerWidth < 420 && len < 480 ? 'Eat' : 'Eating'; $('win').setAttribute('aria-valuenow', start); $('win').setAttribute('aria-valuetext', `Eat from ${t(start)} to ${t(end)}`); $('now').style.left = pc(m); const f = (m - start) / (end - start), w = $('bar').clientWidth * (end - start) / 1440; $('win').style.padding = st !== 'eat' ? '' : f < .5 ? `0 0 0 ${f * w}px` : `0 ${(1 - f) * w}px 0 0`;
+  $('ends').innerHTML = `<span style="left:clamp(28px,${pc(start)},calc(100% - 100px))">${t(start)}</span><span style="left:clamp(100px,${pc(end)},calc(100% - 30px))">${t(end)}</span>`;
+  $('eat').textContent = st === 'fast' ? 'I am eating now' : st === 'eat' ? 'I have finished for today' : 'I ate something after all';
+}
+$('wk').innerHTML = hist.map(([d, a, b]) => `<div class="wr"><span>${d}</span><i role="img" aria-label="Ate from ${t(a)} to ${t(b)}"><b style="left:${pc(a)};width:${pc(b - a)}"></b></i><span>${Math.floor((b - a) / 60)} h ${(b - a) % 60 ? (b - a) % 60 + ' min' : ''}</span></div>`).join('');
+const move = (v, say) => { const x = Math.max(0, Math.min(1440 - len, Math.round(v / 15) * 15)); if (x !== start) { start = x; draw(); } };
+let g = null; $('win').addEventListener('pointerdown', e => { if (e.button) return; g = { x: e.clientX, s: start, l: len }; $('win').setPointerCapture(e.pointerId); }); $('win').addEventListener('pointermove', e => { if (g && Math.abs(e.clientX - g.x) > 3) { g.m = 1; move(g.s + (e.clientX - g.x) / $('bar').clientWidth * 1440); } });
+const drop = () => { if (!g) return; const o = g; g = null; if (o.m && o.s !== start) told(o.s, o.l); }; $('win').addEventListener('pointerup', drop); $('win').addEventListener('pointercancel', drop);
+function told(s, l) { ui.toast(`Eating from ${t(start)} to ${t(start + len)}`, { action: 'Undo', onAction() { start = s; len = l; $('plan').value = l / 60; draw(); } }); }
+$('win').addEventListener('keydown', e => { const s = { ArrowLeft: -15, ArrowDown: -15, ArrowRight: 15, ArrowUp: 15, PageDown: -60, PageUp: 60 }[e.key]; if (s) { e.preventDefault(); move(start + s); } });
+$('plan').addEventListener('change', () => { const o = [start, len]; len = +$('plan').value * 60; start = Math.min(start, 1440 - len); draw(); told(...o); });
+$('eat').onclick = () => { const o = [start, len], m = Math.floor(mins()); if (m < start) { start = Math.min(m, 1440 - len); draw(); told(...o); } else if (m < start + len) { len = Math.max(15, m - start); draw(); ui.toast(`Finished at ${t(m)}`, { action: 'Undo', onAction() { [start, len] = o; draw(); } }); } else { len = m - start; draw(); ui.toast(`Eating now ends at ${t(m)}. Tomorrow is a new day.`, { action: 'Undo', onAction() { [start, len] = o; draw(); } }); } ui.settle($('eat')); };
+document.addEventListener('ui:state', () => { if (ui.state === 'eating') base = 905; if (ui.state === 'finished') base = 1275; draw(); }); setInterval(() => { if (!window.hf?.paused && !g) draw(); }, 1000); addEventListener('resize', draw);
+</script>
+</body>
+</html>

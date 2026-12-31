@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Difficulty with a slider for each part</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* The picture behind every screen of the game. All colours come from the tokens. */
+.gs { --w: var(--c6); --lift: 0px; --v: oklch(from var(--w) .68 .16 h); --sky: color-mix(in oklab, oklch(from var(--accent) .72 .13 h) 30%, var(--surface)); --ground: color-mix(in oklab, var(--v) 88%, var(--text)); position: relative; isolation: isolate; overflow: clip; min-height: 100dvh; background: var(--sky); color: var(--text); }
+.gs-pic { position: absolute; inset: 0; width: 100%; height: calc(100% - var(--lift)); z-index: -1; }
+.gs::before { content: ""; position: absolute; inset: auto 0 0; height: var(--lift); background: var(--ground); z-index: -1; }
+.cloud { fill: color-mix(in oklab, var(--surface) 70%, var(--sky)); } .sun { fill: oklch(from var(--c4) .84 .14 h); }
+.h1 { fill: color-mix(in oklab, var(--v) 34%, var(--sky)); } .h2 { fill: color-mix(in oklab, var(--v) 64%, var(--sky)); } .h3 { fill: var(--ground); }
+.gs h1, .gs h2, .gs h3 { margin: 0; letter-spacing: -.03em; line-height: 1.08; text-wrap: balance; }
+.gs h1 { font-size: clamp(30px, 4.4vw, 46px); font-weight: 850; }
+.gs p { margin: 0; }
+/* the figures */
+.hero { --h: var(--c2); overflow: visible; display: block; }
+.hero .b { fill: var(--h); } .hero .d { fill: color-mix(in oklab, var(--h) 68%, var(--text)); } .hero .l { fill: color-mix(in oklab, var(--h) 45%, var(--surface)); }
+.hero .e { fill: var(--on-accent); } .hero .m { fill: none; stroke: var(--on-accent); stroke-width: 3; stroke-linecap: round; } .hero .s { fill: color-mix(in oklab, var(--text) 20%, transparent); }
+[data-theme*="dark"] .hero .e, [data-theme*="dark"] .hero .dot { fill: var(--surface); } [data-theme*="dark"] .hero .m { stroke: var(--surface); }
+.hero.is-shut :is(.b, .d, .l) { fill: color-mix(in oklab, var(--text) 32%, var(--surface)); } .hero.is-shut :is(.e, .m) { opacity: 0; }
+.gs-play { position: fixed; inset: 0; z-index: 20; display: grid; justify-items: center; align-content: start; gap: 16px; padding: max(12vh, 48px) 24px 24px; text-align: center; }
+.gs-play[hidden] { display: none; }
+.gs-play p { font-size: var(--fs-16); } .gs-play h2 { font-size: clamp(30px, 5vw, 52px); font-weight: 800; } .gs-play h2:focus { outline: 0; }
+@keyframes hop { 50% { transform: translateY(-30px); } }
+.hop { animation: hop .7s var(--ease-out) infinite; }
+@media (prefers-reduced-motion: reduce) { .hop { animation: none; } }
+/* This screen */
+.tune { --lift: 92px; display: grid; grid-template-rows: auto 1fr auto; gap: 18px; }
+.in { width: min(1080px, calc(100% - 40px)); margin: 0 auto; }
+.tune header { padding-top: clamp(16px, 4vh, 36px); }
+.two { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 20px; align-items: stretch; align-content: start; }
+.panel { background: var(--surface); border-radius: 18px; padding: 20px 24px; display: grid; gap: 18px; align-content: start; } .panel .ui-segment { display: flex; } .panel .ui-segment > button { flex: 1; padding: 0 4px; height: 40px; font-size: 15px; }
+.part { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; align-items: baseline; } .part label { font-weight: 600; font-size: 16px; } .part .val { font-size: 15px; } .part .ui-range { grid-column: 1 / -1; }
+.try { position: relative; border-radius: 18px; overflow: hidden; background: var(--sky); height: 100%; min-height: 380px; box-shadow: 0 0 0 3px var(--surface); touch-action: manipulation; user-select: none; }
+.try .ground { position: absolute; inset: auto 0 0; height: 90px; background: var(--ground); } .try .hills { position: absolute; inset: auto 0 80px; height: 110px; width: 100%; }
+.try .me { position: absolute; left: 14%; bottom: 82px; width: 92px; } .try .rock { position: absolute; left: 0; bottom: 84px; width: 52px; height: 52px; border-radius: 48% 52% 46% 54%; background: color-mix(in oklab, var(--text) 62%, var(--sky)); } .try .rock::after { content: ""; position: absolute; left: 12px; top: 10px; width: 12px; height: 8px; border-radius: 50%; background: color-mix(in oklab, var(--text) 34%, var(--sky)); }
+.hearts { position: absolute; top: 14px; left: 16px; display: flex; gap: 3px; } .hearts .ui-icon { width: 28px; height: 28px; color: var(--bad); } .hearts .on { fill: var(--bad); }
+.tip { position: absolute; top: 58px; left: 16px; right: 16px; font-size: 16px; font-weight: 600; } .try .ui-btn { position: absolute; bottom: 20px; left: 50%; translate: -50% 0; min-width: 200px; }
+.bar { position: sticky; bottom: 0; background: var(--surface); } .bar .in { display: flex; align-items: center; gap: 16px; min-height: 92px; } .bar p { flex: 1; min-width: 0; font-size: 16px; } .bar .ui-btn { min-width: 170px; }
+@media (max-width: 760px) { .in { width: calc(100% - 32px); } .two { grid-template-columns: minmax(0, 1fr); gap: 12px; } .try { height: 236px; min-height: 0; order: -1; } .try .ground { height: 74px; } .try .hills { bottom: 66px; height: 70px; } .try .me { bottom: 66px; width: 70px; } .try .rock { bottom: 68px; width: 40px; height: 40px; } .try .ui-btn { bottom: 14px; } .tip { top: 48px; font-size: 15px; } .panel { padding: 16px; gap: 14px; } .bar .in { min-height: 80px; } .bar p { display: none; } .bar .ui-btn { flex: 1; } .tune { gap: 12px; } }
+</style>
+</head>
+<body>
+<main class="gs tune" id="screen">
+  <header class="in"><h1>Set your own difficulty</h1></header>
+  <div class="in two">
+    <div class="panel"><div class="ui-segment" id="set" role="group" aria-label="Start from"></div><div class="ui-stack" id="parts"></div></div>
+    <div class="try" id="try" role="group" aria-label="Try it"><svg class="hills" viewBox="0 0 400 110" preserveAspectRatio="none" aria-hidden="true"><path class="h1" d="M0 60C80 0 130 20 210 55S340 10 400 40V110H0z"/><path class="h2" d="M0 90C70 50 160 60 230 85S350 60 400 80V110H0z"/></svg><div class="ground"></div><div class="hearts" id="hearts"></div><p class="tip" id="tip" aria-live="polite"></p><div class="me" id="me"></div><div class="rock" id="rock"></div><button class="ui-btn ui-btn--lg" id="jump">Try it: jump</button></div>
+  </div>
+  <footer class="bar"><div class="in"><p>You can change each part while you play.</p><button class="ui-btn ui-btn--primary ui-btn--xl" id="go">Start the game</button></div></footer>
+</main>
+<section class="gs gs-play" id="play" aria-label="The game" hidden></section>
+<script>
+/* ---- the invented game, the same in every option ---- */
+const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
+const eyes = (x, y, g = 18, r = 5) => `<circle class="e" cx="${x}" cy="${y}" r="${r}"/><circle class="e" cx="${x + g}" cy="${y}" r="${r}"/>`;
+const smile = (x, y) => `<path class="m" d="M${x} ${y}q6 6 12 0"/>`;
+const HEROES = [
+  { id: 'pip', name: 'Pip', role: 'attack', c: '--c2', does: 'Jumps a second time in the air', stats: [3, 3, 5], art: `<path class="b" d="M-30-8v-34a30 30 0 0 1 60 0v34a8 8 0 0 1-8 8h-44a8 8 0 0 1-8-8z"/><path class="d" d="M-2-70c0-16 12-24 28-22 0 14-12 24-28 22z"/>${eyes(2, -44)}${smile(5, -29)}` },
+  { id: 'bram', name: 'Bram', role: 'front', c: '--c3', does: 'Breaks walls with his head', stats: [2, 5, 2], art: `<path class="l" d="M-34-66c-18-2-24-16-18-30 6 10 14 14 30 14zM34-66c18-2 24-16 18-30-6 10-14 14-30 14z"/><path class="b" d="M-46-12v-38q0-28 28-28h36q28 0 28 28v38q0 12-12 12h-68q-12 0-12-12z"/><path class="d" d="M-22-56h16v5h-16zM8-56h16v5h-16z"/>${eyes(-13, -42, 28)}<path class="m" d="M-8-22h18"/>` },
+  { id: 'wren', name: 'Wren', role: 'attack', c: '--c1', does: 'Glides over wide gaps', stats: [4, 2, 4], art: `<path class="d" d="M-10-82l-12-20 16 8 4-14 10 26z"/><path class="b" d="M-28-26c0-38 14-60 30-60s28 24 28 60c0 18-10 26-28 26s-30-8-30-26z"/><path class="l" d="M-28-40c-20 0-22 20-14 32 8-2 14-8 16-14z"/><path class="l" d="M24-58l24 9-24 9z"/>${eyes(0, -58, 18)}` },
+  { id: 'moss', name: 'Moss', role: 'support', c: '--c6', does: 'Heals everybody nearby', stats: [2, 1, 3], art: `<path class="l" d="M-24-44h48v34q0 10-10 10h-28q-10 0-10-10z"/><path class="b" d="M-52-46c0-32 24-52 52-52s52 20 52 52q0 6-8 6h-88q-8 0-8-6z"/><circle class="e dot" cx="-24" cy="-66" r="8"/><circle class="e dot" cx="8" cy="-80" r="6"/><circle class="e dot" cx="28" cy="-58" r="7"/><circle class="d" cx="-8" cy="-26" r="4.5"/><circle class="d" cx="10" cy="-26" r="4.5"/>` },
+  { id: 'tilda', name: 'Tilda', role: 'attack', c: '--c4', does: 'Hits targets from far away', stats: [3, 4, 2], art: `<circle class="d" cx="0" cy="-90" r="14"/><path class="b" d="M-34-8v-36a34 34 0 0 1 68 0v36q0 8-8 8h-52q-8 0-8-8z"/><path class="d" d="M-34-54h68v12h-68z"/><circle class="e" cx="-9" cy="-48" r="12"/><circle class="e" cx="17" cy="-48" r="12"/><circle class="d" cx="-6" cy="-48" r="5"/><circle class="d" cx="20" cy="-48" r="5"/>${smile(-2, -24)}` },
+  { id: 'otto', name: 'Otto', role: 'front', c: '--c1', does: 'Holds a shield for the team', stats: [1, 4, 1], art: `<path class="b" d="M-34-8v-40a34 34 0 0 1 68 0v40q0 8-8 8h-52q-8 0-8-8z"/><path class="d" d="M-40-52a40 38 0 0 1 80 0z"/>${eyes(4, -40)}<path class="l" d="M-52-48h40v22q0 18-20 26-20-8-20-26z"/><path class="d" d="M-34-40h4v28h-4z"/>` },
+  { id: 'finn', name: 'Finn', role: 'support', c: '--c3', does: 'Puts friends in a safe bubble', stats: [4, 1, 3], art: `<path class="d" d="M-6-78c0-14 12-24 26-26-2 12 0 20 2 30z"/><path class="b" d="M-34-34c0-28 18-48 38-48s28 20 28 46-10 36-32 36-34-12-34-34z"/><path class="l" d="M-32-36l-22-14v34zM-4-4c0-18 8-26 26-28 6 14-2 28-22 32z"/>${eyes(2, -52)}` },
+  { id: 'juno', name: 'Juno', role: 'attack', c: '--c5', does: 'Dashes past everything', stats: [5, 2, 3], shut: 'Collect 24 stars. You have 17.', art: `<path class="b" d="M-22-60c-10-30-6-54 4-54s14 24 12 50zM8-62c0-28 8-50 18-48s8 28-4 54z"/><path class="b" d="M-28-8v-30a28 32 0 0 1 56 0v30q0 8-8 8h-40q-8 0-8-8z"/>${eyes(0, -42)}${smile(3, -27)}` },
+  { id: 'rook', name: 'Rook', role: 'front', c: '--c6', does: 'Turns into a tower to stand on', stats: [1, 5, 1], shut: 'Finish the Harbour.', art: `<path class="b" d="M-36-92h16v12h12v-12h16v12h12v-12h16v30h-6v54q0 8-8 8h-44q-8 0-8-8v-54h-6z"/>${eyes(-9, -46, 18)}` },
+];
+const heroOf = (id) => HEROES.find((h) => h.id === id);
+const hero = (h, cls = '') => `<svg class="hero ${cls}" style="--h:var(${h.c})" viewBox="-62 -118 124 126" aria-hidden="true"><ellipse class="s" cy="0" rx="40" ry="6"/><g>${h.art}</g></svg>`;
+const wave = (y, a, l, s) => (x) => y + a * Math.sin(x / l + s) + a * .4 * Math.sin(x / l * 2.3 + s * 2);
+const cloud = (x, y, k) => `<path class="cloud" transform="translate(${x} ${y}) scale(${k})" d="M-70 20a24 24 0 0 1 8-46 36 36 0 0 1 66-12 30 30 0 0 1 46 24 18 18 0 0 1 4 34z"/>`;
+function scene({ seed = 1, sun = 1010, extra = '' } = {}) {
+  const hill = (c, f) => { let d = 'M0 700'; for (let i = 0; i <= 1200; i += 20) d += `L${i} ${f(i).toFixed(1)}`; return `<path class="${c}" d="${d}V700z"/>`; };
+  return `<svg class="gs-pic" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle class="sun" cx="${sun}" cy="170" r="54"/>${cloud(sun - 400, 130, 1)}${cloud(sun + 110, 290, .7)}${hill('h1', wave(470, 34, 210, seed))}${hill('h2', wave(545, 26, 170, seed * 1.7))}${hill('h3', wave(628, 5, 240, seed))}${extra}</svg>`;
+}
+/* arrow keys move to the nearest one in that direction */
+function arrows(box, sel) {
+  box.addEventListener('keydown', (e) => {
+    const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key], from = e.target.closest(sel);
+    if (!d || !from || e.altKey || e.ctrlKey || e.metaKey) return;
+    e.preventDefault();
+    const mid = (el) => { const r = el.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }, [x, y] = mid(from);
+    const near = $$(sel, box).filter((el) => el !== from && el.offsetParent).map((el) => { const [a, b] = mid(el), on = (a - x) * d[0] + (b - y) * d[1], off = Math.abs((a - x) * d[1]) + Math.abs((b - y) * d[0]); return { el, on, k: on + off * 3 }; }).filter((n) => n.on > 6).sort((a, b) => a.k - b.k)[0];
+    near?.el.focus();
+  });
+}
+/* starting to play: the same small stand-in everywhere */
+function play(title, line, who = heroOf('pip'), back = 'Leave the game') {
+  const from = document.activeElement, el = $('#play');
+  el.innerHTML = `${scene({ seed: 3 })}<p>${ui.escape(line)}</p><h2 tabindex="-1">${ui.escape(title)}</h2><button class="ui-btn ui-btn--xl" id="leave">${back}</button><div class="hop" style="position:absolute;left:50%;bottom:7vh;width:150px;margin-left:-75px">${hero(who)}</div>`;
+  el.hidden = false; $('main').inert = true; $('h2', el).focus(); ui.settle(el);
+  $('#leave').onclick = () => { el.hidden = true; $('main').inert = false; document.dispatchEvent(new Event('left')); if (from?.isConnected) from.focus(); };
+}
+/* ---- this screen ---- */
+const PARTS = [
+  { id: 'speed', name: 'Speed of stones and foes', words: ['Very slow', 'Slow', 'Normal', 'Fast', 'Very fast'] },
+  { id: 'hearts', name: 'Hearts', words: ['1', '2', '3', '5', 'Cannot lose'] },
+  { id: 'late', name: 'Late jumps still count', words: ['No', 'A little', 'More', 'A lot'] },
+  { id: 'flags', name: 'Places to go on from', words: ['Start only', 'Few', 'Many', 'Everywhere'] },
+  { id: 'hints', name: 'Hints at puzzles', words: ['Never', 'When you ask', 'After a while', 'At once'] },
+];
+const SETS = { Story: [1, 4, 3, 3, 3], Normal: [2, 2, 1, 2, 1], Hard: [3, 1, 0, 1, 0], Own: null };
+const HEARTS = [1, 2, 3, 5, 0], TIME = [4400, 3500, 2700, 2050, 1550], LATE = [0, 110, 200, 320];
+let v = [...SETS.Normal], own = null, life = 3, set = 'Normal';
+$('#screen').insertAdjacentHTML('afterbegin', scene({ seed: 2 })); $('#me').innerHTML = hero(heroOf('pip'));
+$('#set').innerHTML = Object.keys(SETS).map((n) => `<button data-value="${n}" aria-pressed="${n === set}">${n}</button>`).join('');
+$('#parts').innerHTML = PARTS.map((p, i) => `<div class="part"><label for="p-${p.id}">${p.name}</label><span id="o-${p.id}" class="val"></span><input class="ui-range" type="range" id="p-${p.id}" min="0" max="${p.words.length - 1}" step="1" data-i="${i}"></div>`).join('');
+const inputs = $$('#parts input');
+function hearts() { const n = HEARTS[v[1]]; $('#hearts').innerHTML = n ? Array.from({ length: n }, (_, i) => ui.icon('heart').replace('ui-icon', `ui-icon ${i < life ? 'on' : ''}`)).join('') + `<span class="ui-sr">${life} of ${n} hearts</span>` : `<b>Cannot lose</b>`; }
+function draw() {
+  PARTS.forEach((p, i) => { inputs[i].value = v[i]; inputs[i].setAttribute('aria-valuetext', p.words[v[i]]); $(`#o-${p.id}`).textContent = p.words[v[i]]; });
+  $$('#set button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === set)); hearts();
+}
+$('#parts').addEventListener('input', (e) => { const i = +e.target.dataset.i; v[i] = +e.target.value; own = [...v]; set = Object.keys(SETS).find((k) => SETS[k] && SETS[k].every((x, n) => x === v[n])) || 'Own'; if (i === 1) life = HEARTS[v[1]]; draw(); });
+$('#set').addEventListener('ui:change', (e) => { set = e.detail.value; v = [...(SETS[set] || own || v)]; life = HEARTS[v[1]]; draw(); });
+/* the stone to try it with: it rolls only after the first jump, and stops after three stones without a jump */
+let on = false, x = 1, t0 = 0, jumpAt = -9e9, crossed = 0, judged = true, idle = 0;
+$('#tip').textContent = 'Press Jump, or Space, and see how it feels.';
+function jump() { const n = performance.now(); idle = 0; if (!on) { on = true; x = 1; t0 = n; judged = true; $('#jump').textContent = 'Jump'; $('#tip').textContent = 'Jump over the stone.'; requestAnimationFrame(step); } if (n - jumpAt > 620) jumpAt = n; }
+function step(n) {
+  if (!on) return; const dt = Math.min(n - t0, 50); t0 = n; if (hf.paused) return requestAnimationFrame(step);
+  const w = $('#try').clientWidth, was = x; x -= dt / TIME[v[0]]; const j = (n - jumpAt) / 620, up = j < 1 ? 4 * j * (1 - j) : 0, meX = .14 + 46 / w;
+  $('#me').style.transform = `translateY(${-up * (w < 420 ? 74 : 110)}px)`; $('#rock').style.transform = `translateX(${x * w}px) rotate(${x * 900}deg)`;
+  if (was > meX && x <= meX) { crossed = n; judged = false; }
+  if (!judged && n - crossed >= LATE[v[2]]) { judged = true; const from = n - jumpAt, good = from < 560 + LATE[v[2]];
+    if (good) $('#tip').textContent = 'Over it.'; else if (!HEARTS[v[1]]) $('#tip').textContent = 'Hit, but you cannot lose.'; else { life -= 1; $('#tip').textContent = life ? 'Hit. One heart less.' : `No hearts left. Back to ${['the start', 'the last flag', 'the last flag', 'right here'][v[3]]}.`; if (!life) life = HEARTS[v[1]]; hearts(); }
+    idle += 1; }
+  if (x < -.2) { if (idle >= 3) { on = false; $('#rock').style.transform = `translateX(${.8 * w}px)`; $('#jump').textContent = 'Try it: jump'; $('#tip').textContent = 'Press Jump, or Space, and see how it feels.'; return; } x = 1.05; }
+  requestAnimationFrame(step);
+}
+$('#jump').onpointerdown = (e) => { e.preventDefault(); $('#jump').focus(); jump(); };
+$('#jump').onclick = (e) => { if (!e.detail) jump(); };
+document.addEventListener('keydown', (e) => { if (e.code === 'Space' && $('#play').hidden && !e.repeat && !e.target.closest('button, input')) { e.preventDefault(); jump(); } });
+$('#rock').style.transform = `translateX(${.8 * $('#try').clientWidth}px)`;
+$('#go').onclick = () => { on = false; play(set === 'Own' ? 'Your own difficulty' : set, 'You are playing on', heroOf('pip'), 'Back to the settings'); };
+if (ui.state === 'own') { v = [1, 3, 3, 1, 1]; own = [...v]; set = 'Own'; life = 5; }
+draw();
+</script>
+</body>
+</html>

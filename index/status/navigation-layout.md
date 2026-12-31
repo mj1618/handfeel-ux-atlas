@@ -220,8 +220,8 @@ Generated from `map/navigation-layout.json` and the files. Mapped: we know it ex
 | Start menu `start-menu` | screen | 26 | mapped |  | 0 of 3 | Opens apps, search and power on a computer |
 | Symbol search `symbol-search` | component | 26 | mapped |  | 0 of 2 | Finds a share or coin by name or code, with its market |
 | System navigation bar `system-nav-bar` | element | 26 | mapped |  | 0 of 2 | Back, home and recent apps on a phone |
-| Website in its own window `web-app-window` | screen | 26 | mapped |  | 0 of 6 | A site opened as an app, without the browser's bars |
-| App without its frame `frameless-page` | layout | 25 | mapped |  | 0 of 3 | The same page shown without menu for embedding, sharing or a wall screen |
+| Website in its own window `web-app-window` | screen | 26 | built | `standalone-web-apps` | 4 of 6 | A site opened as an app, without the browser's bars |
+| App without its frame `frameless-page` | layout | 25 | built | `standalone-web-apps` | 3 of 3 | The same page shown without menu for embedding, sharing or a wall screen |
 | Key tips `key-tips` | component | 25 | reviewed | `popovers-tooltips` | 1 of 3 | Shows a letter on every control so it can be pressed by key |
 | Preview of what was just copied `clipboard-chip` | component | 24 | mapped |  | 0 of 0 | Shows the copied text or picture to edit or send |
 | Customise the toolbar `customise-toolbar` | component | 24 | mapped |  | 0 of 4 | Choose and order the buttons you want in view |

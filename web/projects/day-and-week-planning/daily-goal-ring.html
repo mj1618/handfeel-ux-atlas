@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily goal ring</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.goal{max-width:560px;margin:0 auto;padding:clamp(20px,4vw,36px) 16px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:20px}
+.ring{position:relative;width:min(280px,72vw);aspect-ratio:1}
+.ring svg,.d svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle,.d circle{fill:none;stroke:var(--surface-2);stroke-width:12}
+.ring .v,.d .v{stroke:var(--accent);stroke-linecap:round;transition:stroke-dashoffset var(--dur-3) var(--ease-out)}
+.ring .t{position:absolute;inset:18%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .t b{font-size:var(--fs-32);line-height:1.15;font-variant-numeric:tabular-nums}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(6px,2vw,16px);width:100%;max-width:440px;list-style:none;padding:0;margin:0}
+.d{font-size:var(--fs-12);color:var(--text-muted);display:flex;flex-direction:column;align-items:center;gap:4px}
+.d svg{width:36px;height:36px}.d circle{stroke-width:14}
+.d.is-today{color:var(--text);font-weight:600}
+.d .off{width:36px;height:36px;display:grid;place-items:center}
+.offer{border:1px solid var(--line);border-radius:var(--r-lg);padding:16px;width:100%;max-width:440px}
+.offer .ui-row{justify-content:center;margin-top:12px;flex-wrap:wrap}
+.days{display:grid;gap:4px}
+.days>div{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px}
+.step{display:flex;align-items:center;gap:4px}
+.step output{min-width:88px;text-align:center;font-variant-numeric:tabular-nums}
+.one{display:flex;justify-content:center;padding:20px 0}.one output{font-size:var(--fs-24);font-weight:600;min-width:140px}
+.ui-dialog__body .ui-segment{display:flex}.ui-dialog__body .ui-segment button{flex:1}
+</style>
+</head>
+<body>
+<main class="goal">
+  <h1 class="ui-title">Focus time today</h1>
+  <div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle class="v" id="v" cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="100 200"/></svg><div class="t" id="t" aria-live="polite"></div></div>
+  <div class="ui-row ui-row--wrap" style="justify-content:center"><button class="ui-btn ui-btn--primary ui-btn--lg" id="add"><i data-ui-icon="plus"></i>Add 15 min</button><button class="ui-btn ui-btn--lg" id="chg">Change goal</button></div>
+  <div class="offer" id="offer" hidden><p><b>1 h 30 min fits your days better.</b><br>You got there on 5 of the last 6 days.</p><div class="ui-row"><button class="ui-btn" id="use">Make it 1 h 30 min</button><button class="ui-btn ui-btn--ghost" id="keep">Keep 2 h</button></div></div>
+  <ol class="week" id="week" aria-label="Last seven days"></ol>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="edit"><button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title">Focus time goal</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><span class="ui-segment" role="group" aria-label="Goal for" id="scope"><button data-value="today" aria-pressed="true">Only today</button><button data-value="all" aria-pressed="false">Every day</button><button data-value="week" aria-pressed="false">By weekday</button></span><div id="fields"></div><p class="ui-small ui-muted" id="note"></p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="save">Set goal</button></div></dialog>
+<script>
+const $=id=>document.getElementById(id);
+const L=m=>[m>=60?Math.floor(m/60)+' h':'',m%60||m<1?m%60+' min':''].filter(Boolean).join(' ');
+const N=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+// last seven days, Tue to Mon: done, goal of that day
+let hist,done,goal,plan,scope,draft;
+function draw(){
+  const p=goal?Math.min(100,done/goal*100):0;$('v').setAttribute('stroke-dashoffset',100-p);$('v').style.visibility=p?'':'hidden';
+  $('t').innerHTML=!goal?`<b>Day off</b><span class="ui-muted">${done?L(done)+' anyway':'No goal today'}</span>`:done>=goal?`${ui.icon('check')}<b>${L(done)}</b><span class="ui-muted">Goal of ${L(goal)} reached</span>`:`<b>${L(done)}</b><span class="ui-muted">of ${L(goal)}</span>`;
+  $('week').innerHTML=[...hist,[done,goal,'Mon']].map((d,i)=>{const q=d[1]?Math.min(100,d[0]/d[1]*100):0;return `<li class="d ${i===6?'is-today':''}">${d[1]?`<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50"/>${q?`<circle class="v" cx="60" cy="60" r="50" pathLength="100" stroke-dasharray="100 200" stroke-dashoffset="${100-q}"/>`:''}</svg>`:'<span class="off">Off</span>'}<span>${i===6?'Today':d[2]}</span><span class="ui-sr">${d[1]?L(d[0])+' of '+L(d[1]):'day off'}</span></li>`}).join('')}
+function fields(){
+  const s=(v,k,n)=>`<div class="step"><button class="ui-btn ui-btn--icon" type="button" data-k="${k}" data-d="-15" aria-label="${n}: 15 minutes less" ${v<=0?'aria-disabled="true"':''}>${ui.icon('minus','sm')}</button><output>${v?L(v):'Day off'}</output><button class="ui-btn ui-btn--icon" type="button" data-k="${k}" data-d="15" aria-label="${n}: 15 minutes more">${ui.icon('plus','sm')}</button></div>`;
+  if(scope==='week')$('fields').innerHTML=`<div class="days" style="margin-top:16px">${N.map((n,i)=>`<div><span>${n}</span>${s(draft[i],i,n)}</div>`).join('')}</div>`;
+  else $('fields').innerHTML=`<div class="one">${s(draft[0],0,'Goal')}</div>`;
+  $('note').textContent=scope==='today'?'Tomorrow the goal is '+L(plan[1])+' again.':scope==='all'?'Starts today. Days that are over keep the goal they had.':L(draft.reduce((a,b)=>a+b))+' a week. Days that are over keep the goal they had.'}
+$('fields').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=+b.dataset.k;draft[k]=Math.max(0,Math.min(480,draft[k]+ +b.dataset.d));const o=b.parentNode.querySelector('output');o.textContent=draft[k]?L(draft[k]):'Day off';b.parentNode.firstElementChild.toggleAttribute('aria-disabled',!draft[k]);if(!draft[k])b.parentNode.firstElementChild.setAttribute('aria-disabled','true');ui.say(o.textContent);
+  if(scope==='week')$('note').textContent=L(draft.reduce((a,c)=>a+c))+' a week. Days that are over keep the goal they had.'};
+$('scope').addEventListener('ui:change',e=>{scope=e.detail.value;fields()});
+function openEdit(s='today'){scope=s;draft=plan.slice();draft[0]=goal;document.querySelectorAll('#scope button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.value===s));fields();ui.open('edit',$('chg'))}
+$('chg').onclick=()=>openEdit();
+function setGoal(g,p,text){const was=[goal,plan,$('offer').hidden];goal=g;plan=p;$('offer').hidden=true;draw();ui.toast(text,{action:'Undo',onAction(){goal=was[0];plan=was[1];$('offer').hidden=was[2];draw()}})}
+$('save').onclick=()=>{ui.close('edit');const g=draft[0];setGoal(g,scope==='today'?plan:scope==='all'?plan.map(()=>g):draft.slice(),scope==='today'?(g?L(g)+' for today':'Today is a day off'):scope==='all'?(g?L(g)+' every day':'No goal for now'):'Goal set for each weekday')};
+$('use').onclick=()=>setGoal(90,plan.map(x=>x?90:0),'Goal is now 1 h 30 min');
+$('keep').onclick=()=>{$('offer').hidden=true;$('chg').focus();ui.toast('Goal stays at 2 h')};
+$('add').onclick=()=>{const b=done;done+=15;draw();ui.toast(b<goal&&done>=goal?'Goal reached':'15 min added',{kind:b<goal&&done>=goal?'good':undefined,action:'Undo',onAction(){done-=15;draw()}})};
+document.addEventListener('ui:state',()=>{const s=ui.state;goal=s==='day-off'?0:120;plan=[120,120,120,120,120,0,0];done=s==='reached'?135:s==='day-off'?0:80;
+  hist=[[120,120,'Tue'],[90,120,'Wed'],[125,120,'Thu'],[45,120,'Fri'],[0,0,'Sat'],[0,0,'Sun']];
+  if(s==='lower-it'){hist=[[95,120,'Tue'],[90,120,'Wed'],[105,120,'Thu'],[90,120,'Fri'],[30,120,'Sat'],[100,120,'Sun']];plan=plan.map(()=>120);done=40}
+  $('offer').hidden=s!=='lower-it';draw();if(s==='by-weekday')queueMicrotask(()=>setTimeout(()=>openEdit('week'),60))});
+</script>
+</body>
+</html>

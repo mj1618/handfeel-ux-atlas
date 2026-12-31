@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital library card</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: var(--sp-3) var(--sp-8); border-bottom: 1px solid var(--line); min-height: 52px; }
+.top > * { min-width: 0; }
+.cover { --k: var(--c1); position: relative; display: flex; flex-direction: column; justify-content: space-between; flex: none; width: var(--w, 56px); aspect-ratio: 2 / 3; overflow: hidden; border-radius: 2px var(--r-sm) var(--r-sm) 2px; background: color-mix(in oklab, var(--k) 20%, var(--surface)); color: var(--text); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--k) 40%, var(--surface)); }
+.cover svg { position: absolute; inset: auto 0 0; width: 100%; color: var(--k); }
+.cover b { position: relative; padding: 10px 10px 0 12px; font-size: 13px; line-height: 16px; font-weight: 600; overflow-wrap: anywhere; }
+.k1 { --k: var(--c1); } .k2 { --k: var(--c2); } .k3 { --k: var(--c3); } .k4 { --k: var(--c4); } .k5 { --k: var(--c5); } .k6 { --k: var(--c6); }
+.yes { color: var(--good); font-weight: var(--fw-medium); }
+@media (max-width: 860px) { .top { padding-inline: var(--sp-4); } }
+.wrap { width: min(420px, 100%); margin-inline: auto; display: grid; gap: var(--sp-5); }
+.people { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+.card { display: grid; gap: var(--sp-5); width: 100%; padding: var(--sp-5); border: 0; border-radius: 16px; background: color-mix(in oklab, var(--k) 24%, var(--surface)); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--k) 45%, var(--surface)); color: var(--text); text-align: left; font: inherit; }
+button.card { cursor: pointer; }
+.card .who { display: flex; justify-content: space-between; gap: var(--sp-3); } .card .who b { font-size: var(--fs-20); line-height: var(--lh-20); overflow-wrap: anywhere; }
+.code { display: block; padding: 18px 14px 12px; border-radius: var(--r-md); text-align: center; max-width: none; } .code svg { display: block; width: 100%; height: 96px; } .code span { display: block; margin-top: 8px; font-size: var(--fs-16); font-variant-numeric: tabular-nums; }
+#big { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; border: 0; padding: 0; } #big .code { display: grid; align-content: center; justify-items: center; gap: var(--sp-4); height: 100%; border-radius: 0; box-shadow: none; padding: 24px; } #big .code svg { width: min(720px, 100%); height: min(38vh, 300px); } #big .code b { font-size: var(--fs-24); } #big .code span { font-size: var(--fs-24); }
+</style>
+</head>
+<body>
+<header class="top"><b>Merriford Libraries</b></header>
+<main class="ui-page">
+  <div class="wrap" data-ui-when="default blocked full-screen"><h1 class="ui-sr">Library card</h1>
+    <div class="people" role="group" aria-label="Whose card" id="people"></div>
+    <div id="card"></div>
+    <div id="facts"></div>
+  </div>
+  <div class="wrap" data-ui-when="sign-in wrong-pin" hidden>
+    <h1 class="ui-title">Add your library card</h1>
+    <form class="ui-form" id="f1"></form>
+  </div>
+</main>
+<dialog class="ui-dialog" id="add"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Add another card</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><form class="ui-form" id="f2"></form></div></dialog>
+<dialog id="big" class="ui-paper" aria-label="Barcode for the scanner"></dialog>
+<script>
+/* The library: three branches, one shelf of gardening books. in = copies on the shelf now, of = copies owned, q = people waiting. */
+const BR = { c: 'Central', n: 'Northgate', h: 'Harbourside' };
+const bk = (id, t, a, y, call, sub, k, f, stock, q = 0, age = 'Adults') => ({ id, t, a, y, call, sub, k, f, stock, q, age });
+const BOOKS = [
+  bk('comp', 'Composting for Beginners', 'Bea Tamsin', 2022, '631.8 TAM', 'Soil', 5, ['Book', 'E-book'], { c: [1, 2], h: [1, 1] }),
+  bk('soil', 'Soil First', 'Amara Osei-Bonsu', 2023, '631.4 OSE', 'Soil', 2, ['Book', 'Audiobook'], { c: [0, 1], n: [1, 1] }),
+  bk('seed', 'Saving Your Own Seed', 'Ida Kowalczyk', 2017, '631.5 KOW', 'Soil', 4, ['Book'], { c: [1, 1] }),
+  bk('fruit', 'Fruit Trees for Small Gardens', 'Wendell Okoro', 2025, '634 OKO', 'Fruit', 6, ['Book', 'E-book'], { c: [0, 1], n: [0, 1] }, 7),
+  bk('prune', 'Pruning Without Fear', 'Greta Solheim', 2018, '634.04 SOL', 'Fruit', 1, ['Book', 'Large print'], { n: [1, 1], h: [0, 1] }),
+  bk('berry', 'The Berry Patch', 'Callum Reyes', 2020, '634.7 REY', 'Fruit', 3, ['Book'], { h: [1, 1] }),
+  bk('week', 'The Weekend Gardener', 'Priya Venkataraman', 2021, '635 VEN', 'Vegetables', 4, ['Book', 'Audiobook'], { c: [2, 2], h: [1, 2] }),
+  bk('first', 'First Garden: Growing Things with Children', 'Hana Mori', 2023, 'J 635 MOR', 'Vegetables', 6, ['Book'], { c: [1, 2], n: [1, 1] }, 0, 'Ages 6 to 9'),
+  bk('kitchen', 'The Small Kitchen Garden', 'Nora Haddow', 2024, '635.04 HAD', 'Vegetables', 1, ['Book', 'Large print', 'E-book'], { c: [2, 3], h: [1, 1] }),
+  bk('pots', 'Growing Vegetables in Pots', 'Tomas Lindqvist', 2022, '635.04 LIN', 'Vegetables', 3, ['Book', 'Large print', 'Audiobook'], { c: [0, 2], n: [0, 1] }, 5),
+  bk('salad', 'A Year of Salads from the Garden', 'Lucien Marchetti', 2020, '635.5 MAR', 'Vegetables', 5, ['Book'], { c: [1, 1] }),
+  bk('herb', 'Herbs for Windowsills and Balconies', 'June Abernathy', 2019, '635.7 ABE', 'Herbs', 2, ['Book', 'E-book'], { c: [0, 1], h: [1, 1] }),
+  bk('rose', 'Roses, Properly', 'Edmund Fairleigh', 2016, '635.93 FAI', 'Flowers', 6, ['Book', 'Large print'], { c: [1, 1] }),
+  bk('bulb', 'Bulbs for Every Month', 'Saskia de Wit', 2021, '635.94 DEW', 'Flowers', 4, ['Book'], { n: [1, 1] }),
+  bk('house', 'Houseplants That Forgive You', 'Marcus Delacroix', 2023, '635.96 DEL', 'Houseplants', 1, ['Book', 'E-book', 'Audiobook'], { c: [0, 2], n: [0, 1] }, 1),
+  bk('shade', 'Green in the Shade', 'Oona Bright', 2018, '635.95 BRI', 'Flowers', 3, ['Book'], { c: [1, 1] })
+];
+const book = id => BOOKS.find(b => b.id === id);
+const ART = ['<path d="M0 60V38C18 26 30 44 46 32S82 22 100 34v26Z" fill="currentColor"/>', '<circle cx="50" cy="52" r="30" fill="currentColor"/>', '<path d="M14 60V34h20v26Zm26 0V20h20v40Zm26 0V40h20v20Z" fill="currentColor"/>', '<path d="M50 60C20 52 20 18 50 4c30 14 30 48 0 56Z" fill="currentColor"/>'];
+const cover = (b, w = 56) => `<span class="cover k${b.k}" style="--w:${w}px" aria-hidden="true">${w > 90 ? `<b>${b.t}</b>` : ''}<svg viewBox="0 0 100 60">${ART[(b.y + b.k) % 4]}</svg></span>`;
+const copies = b => Object.values(b.stock).reduce((n, s) => n + s[1], 0);
+const inAt = (b, br) => (b.stock[br] || [0])[0];
+const elsewhere = b => Object.keys(b.stock).find(br => inAt(b, br));
+/* Loans last 3 weeks. Your place divided by the copies is how many loans must end first. */
+const waitText = b => { const r = Math.ceil((b.q + 1) / copies(b)); return r < 2 ? 'up to 3 weeks' : `${r * 3 - 3} to ${r * 3} weeks`; };
+const nth = n => n + (['th', 'st', 'nd', 'rd'][n % 10 > 3 || ~~(n % 100 / 10) === 1 ? 0 : n % 10]);
+const day = d => `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`;
+const inDays = n => day(ui.date.addDays(ui.date.today(), n));
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const seed = () => [{ n: 'Imogen', full: 'Imogen Kerr', no: '21907004482153', k: 1, out: 4, ready: 1, due: 'Wed 30 Dec' }, { n: 'Theo', full: 'Theo Kerr', no: '21907004491766', k: 6, out: 7, ready: 0, due: 'Mon 11 Jan', kid: 'Child card, up to 10 books' }, { n: 'Hazel', full: 'Hazel Adeyemi-Kerr', no: '21907004491824', k: 3, out: 0, ready: 0, kid: 'Child card, up to 10 books' }];
+let C = seed(), i = 0;
+const spaced = n => n.replace(/^(.)(.{4})(.{4})(.*)$/, '$1 $2 $3 $4');
+/* Code 39: nine bars and gaps per sign, three of them wide. */
+const P = { 0: 'nnnwwnwnn', 1: 'wnnwnnnnw', 2: 'nnwwnnnnw', 3: 'wnwwnnnnn', 4: 'nnnwwnnnw', 5: 'wnnwwnnnn', 6: 'nnwwwnnnn', 7: 'nnnwnnwnw', 8: 'wnnwnnwnn', 9: 'nnwwnnwnn', '*': 'nwnnwnwnn' };
+const bars = no => { let x = 0, r = ''; for (const c of `*${no}*`) { [...P[c]].forEach((w, j) => { const s = w === 'w' ? 2.5 : 1; if (j % 2 === 0) r += `<rect x="${x}" width="${s}" height="40"/>`; x += s; }); x += 1; } return `<svg viewBox="0 0 ${x - 1} 40" preserveAspectRatio="none" fill="currentColor" shape-rendering="crispEdges" role="img" aria-label="Barcode ${spaced(no)}">${r}</svg>`; };
+function draw() {
+  const c = C[i];
+  $('#people').innerHTML = C.map((p, j) => `<button class="ui-btn ui-btn--toggle" data-p="${j}" aria-pressed="${j === i}">${ui.escape(p.n)}</button>`).join('') + `<button class="ui-btn ui-btn--ghost" data-ui-dialog="add">${ui.icon('plus')}Add a card</button>`;
+  const head = `<span class="who"><b>${ui.escape(c.full)}</b><span class="ui-small ui-muted">${c.kid || ''}</span></span>`;
+  $('#card').innerHTML = c.ended ? `<div class="card k${c.k}">${head}<div><p style="margin:0"><b>This card ended on ${c.ended}</b></p><p class="ui-small" style="margin:4px 0 var(--sp-4)">Confirm your address and it works again at once.</p><button class="ui-btn ui-btn--primary" id="renew">Renew the card</button></div></div>`
+    : `<button class="card k${c.k}" id="show" aria-label="${ui.escape(c.full)}. Show the barcode full screen">${head}<span class="code ui-paper">${bars(c.no)}<span>${spaced(c.no)}</span></span></button>`;
+  $('#facts').innerHTML = c.ended ? '' : `<dl class="ui-dl ui-dl--rows"><div><dt>With ${ui.escape(c.n)}</dt><dd>${c.out ? `${c.out} books, next due ${c.due}` : 'No books'}</dd></div>${c.ready ? `<div><dt>Ready to collect</dt><dd><b>${c.ready} book</b>, Central, shelf K</dd></div>` : ''}<div><dt>Card number</dt><dd><button class="ui-btn ui-btn--sm" data-ui-copy="${c.no}">Copy</button></dd></div></dl>`;
+}
+function big(by) { const c = C[i]; $('#big').innerHTML = `<div class="code"><b>${ui.escape(c.full)}</b>${bars(c.no)}<span>${spaced(c.no)}</span><button class="ui-btn ui-btn--xl" data-ui-close autofocus>Done</button></div>`; ui.open('big', by); }
+const form = id => `<div class="ui-field"><label class="ui-label" for="${id}n">Card number</label><input class="ui-input ui-input--xl ui-num" id="${id}n" inputmode="numeric" autocomplete="username" placeholder="14 digits" aria-describedby="${id}h"><p class="ui-help" id="${id}h">Under the barcode on the back.</p></div>
+<div class="ui-field"><label class="ui-label" for="${id}p">PIN</label><div class="ui-control ui-control--xl"><input class="ui-input" id="${id}p" type="password" inputmode="numeric" maxlength="4" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-reveal="${id}p" aria-label="Show PIN"><i data-ui-icon="eye"></i></button></div></div>
+<p class="ui-error" id="${id}e" role="alert" hidden><i data-ui-icon="alert sm"></i><span></span></p>
+<button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block">Add card</button><button class="ui-btn ui-btn--link" type="button" data-forgot>I forgot my PIN</button>`;
+for (const id of ['f1', 'f2']) {
+  const f = $('#' + id); f.innerHTML = form(id);
+  f.addEventListener('submit', e => {
+    e.preventDefault(); const no = $(`#${id}n`), pin = $(`#${id}p`), err = $(`#${id}e`), n = no.value.replace(/\D/g, '');
+    const say = (t, el) => { err.hidden = false; err.lastElementChild.textContent = t; [no, pin].forEach(x => x.toggleAttribute('aria-invalid', false)); el.setAttribute('aria-invalid', 'true'); el.focus(); };
+    if (n.length !== 14) return say(`A card number has 14 digits. This has ${n.length}.`, no);
+    if (pin.value.length !== 4) return say('The PIN has 4 digits.', pin);
+    if (pin.value === '0000') return say('That number and PIN do not go together. 4 tries left.', pin);
+    const had = C.findIndex(c => c.no === n); err.hidden = true; [no, pin].forEach(x => x.removeAttribute('aria-invalid'));
+    if (had >= 0) i = had; else { C.push({ n: `Card ${n.slice(-4)}`, full: `Card ending ${n.slice(-4)}`, no: n, k: 4, out: 0, ready: 0 }); i = C.length - 1; }
+    f.reset(); if (id === 'f2') ui.close('add'); else ui.setState('default'); draw(); $('#people [aria-pressed=true]').focus(); ui.toast(had >= 0 ? 'You already have this card' : 'Card added');
+  });
+}
+document.addEventListener('click', e => {
+  const p = e.target.closest('[data-p]'); if (p) { i = +p.dataset.p; draw(); $(`[data-p="${i}"]`).focus(); }
+  if (e.target.closest('#show')) big($('#show'));
+  if (e.target.closest('#renew')) { delete C[i].ended; draw(); $('#show').focus(); ui.toast('Renewed until 28 Dec 2027'); }
+  if (e.target.closest('[data-forgot]')) ui.toast('We sent a link to set a new PIN to the email on your card.');
+});
+$('#people').addEventListener('keydown', e => { const n = { ArrowRight: 1, ArrowLeft: -1 }[e.key], p = e.target.closest('[data-p]'); if (n && p) { i = (i + n + C.length) % C.length; draw(); $(`[data-p="${i}"]`).focus(); } });
+document.addEventListener('ui:state', () => {
+  const s = ui.state; if (s !== 'default') { C = seed(); i = 0; } if (s === 'blocked') C[0].ended = '30 Nov 2026'; draw();
+  if (s === 'full-screen') queueMicrotask(() => big($('#show')));
+  if (s === 'wrong-pin') { $('#f1n').value = '21907004482153'; $('#f1p').value = '0000'; queueMicrotask(() => $('#f1').requestSubmit()); }
+});
+</script>
+</body>
+</html>

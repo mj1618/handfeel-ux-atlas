@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dataset page with fields</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+:where(.fbtn){border:0;background:none;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer}
+.dp{max-width:1120px;margin:0 auto;padding:clamp(16px,3vw,32px) clamp(16px,3vw,32px) 48px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 28px;padding:14px 0;border-block:1px solid var(--line);margin:20px 0}
+.trust span{display:inline-flex;gap:6px;align-items:center}
+.trust .ui-icon{color:var(--text-muted)}.trust .is-bad,.trust .is-bad .ui-icon{color:var(--warn)}
+.dp td .ui-mono{overflow-wrap:anywhere}
+.x{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px;padding:8px 0 12px}
+.vals{display:grid;grid-template-columns:auto 1fr auto;gap:6px 12px;align-items:center;font-size:var(--fs-13)}
+.vals i{height:8px;border-radius:4px;background:var(--accent);display:block;min-width:2px}
+.fbtn{display:inline-flex;gap:6px;align-items:center;text-align:left;min-height:28px}
+.fbtn .ui-icon{transition:transform var(--dur-1)}.fbtn[aria-expanded=true] .ui-icon{transform:rotate(90deg)}
+#fs{max-width:320px}
+@media(max-width:640px){#fs{max-width:none}.fbtn{min-height:44px}}
+</style>
+</head>
+<body>
+<main class="dp">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">Data</a></li><li><a href="#x">Sales</a></li></ol></nav>
+    <div class="ui-pagehead__title"><h1>Orders</h1><button class="ui-btn ui-btn--ghost ui-btn--sm ui-mono" data-ui-copy="shop.orders">shop.orders<i data-ui-icon="copy sm"></i></button></div>
+    <div class="ui-pagehead__actions" id="act"></div>
+    <p class="ui-pagehead__lead">One row for every paid order, online or in a shop. Baskets left behind are not here.</p></header>
+  <div class="trust" id="trust"></div>
+  <div class="ui-tabs" role="tablist" aria-label="Orders"><button class="ui-tab" role="tab" aria-controls="tf">Fields <span class="ui-tab__n">10</span></button><button class="ui-tab" role="tab" aria-controls="tu">Used in <span class="ui-tab__n">4</span></button><button class="ui-tab" role="tab" aria-controls="ta">Good to know</button></div>
+  <div id="tf"><div class="ui-toolbar" style="margin:16px 0 8px"><div class="ui-control" id="fs"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" aria-label="Find a field" placeholder="Find a field"></div></div>
+    <div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th style="width:200px">Field</th><th>What it means</th><th style="width:110px">Type</th><th style="width:170px">Example</th></tr></thead><tbody id="tb"></tbody></table></div><p id="nf" class="ui-muted" hidden style="padding:16px 0"></p></div>
+  <div id="tu"><ul class="ui-list ui-list--flush" style="max-width:680px;margin-top:12px"><li class="ui-list__row"><span class="ui-two ui-list__main"><span>Monthly sales report</span><small>Report, opened 77 times last month</small></span></li><li class="ui-list__row"><span class="ui-two ui-list__main"><span>Customer groups</span><small>Table, looked after by Malik Osei</small></span></li><li class="ui-list__row"><span class="ui-two ui-list__main"><span>Shop dashboard</span><small>Report, opened 410 times last month</small></span></li><li class="ui-list__row"><span class="ui-two ui-list__main"><span>Reorder list</span><small>Report, opened 32 times last month</small></span></li></ul></div>
+  <div id="ta"><div style="max-width:640px;margin-top:16px" class="ui-stack"><p><b>Test orders are in here.</b> Leave out rows where <span class="ui-mono">channel</span> is <span class="ui-mono">test</span>.</p><p><b>Times are Melbourne time.</b> Orders from before July 2023 have a day but no time.</p><p><b>Refunds change nothing here.</b> The total stays what was paid. Take away <span class="ui-mono">shop.refunds</span> for net sales.</p></div></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="use" popover><button class="ui-menu__item" data-u="Query copied"><i data-ui-icon="copy"></i><span>Copy a query to start from</span></button><button class="ui-menu__item" data-u="Opens a new report with Orders in it"><i data-ui-icon="chart"></i><span>Build a report</span></button><button class="ui-menu__item" data-u="Preparing orders.csv, 48,210 rows"><i data-ui-icon="download"></i><span>Download as CSV</span></button></div>
+<script>
+const $=id=>document.getElementById(id),E=ui.escape;
+const F=()=>[['order_no','The number the customer sees. Never used twice.','Text','HS-10482','key',null,'48,210 different values, none missing'],
+['customer_id','Who bought it. Leads to Customers. Empty for people who paid cash in a shop.','Number','20711','link',null,'31% are empty'],
+['placed_at','When it was paid, not when the basket was started.','Date and time','28 Dec 2026, 9:14 am','',null,'From 3 July 2023 to today'],
+['channel','Where it was sold.','Choice','online','',[['online',61],['shop',34],['phone',4],['test',1]],'4 values'],
+['status','How far it has come.','Choice','packed','',[['delivered',88],['packed',6],['paid',5],['cancelled',1]],'4 values'],
+['total','What the customer paid, with tax and delivery, in dollars.','Money','186.40','',[['under $50',24],['$50 to $150',41],['$150 to $500',29],['over $500',6]],'Lowest 4.00, highest 12,870.00'],
+['tax','The tax inside the total.','Money','16.95','',null,'0.00 for orders sent abroad'],
+['discount_code','The code that was typed in, if there was one.','Text','SPRING10','',null,'82% are empty'],
+['shop_id','Which shop, or 0 for online.','Number','3','link',null,'7 different values'],
+['src_flag','','Number','2','',null,'3 different values: 0, 1 and 2']];
+let D,open=new Set,lock=false;
+function rows(){const q=$('q').value.trim();const l=D.map((f,i)=>[f,i]).filter(([f])=>!q||ui.matches(f[0].replace(/_/g,' ')+' '+f[0]+' '+f[1],q));
+  $('nf').hidden=!!l.length;$('nf').textContent=`No field called “${q}”.`;
+  $('tb').innerHTML=l.map(([f,i])=>`<tr><td data-m="title"><button class="fbtn ui-mono" aria-expanded="${open.has(i)}" data-i="${i}">${ui.icon('chevron-right','sm')}<span>${ui.mark(f[0],q)}</span></button></td><td data-m="meta">${f[1]?ui.mark(f[1],q):`<span class="ui-muted">Nobody has described this field yet.</span> <button class="ui-link" style="min-height:24px" data-d="${i}">Describe it</button>`}</td><td data-m="status">${f[2]}${f[4]==='key'?' <span class="ui-badge ui-badge--outline">Key</span>':''}</td><td data-m="meta-end" class="ui-mono">${lock?'<span class="ui-muted">Hidden</span>':E(f[3])}</td></tr>`+(open.has(i)?`<tr class="ui-table__expand"><td colspan="4" data-m="title"><div class="x"><div>${f[5]&&!lock?`<div class="vals">${f[5].map(v=>`<span>${v[0]}</span><i style="width:${v[1]}%"></i><span class="ui-num">${v[1]}%</span>`).join('')}</div>`:`<p>${lock?'Values are hidden until you have access.':f[6]}</p>`}</div><div class="ui-small ui-muted">${f[5]&&!lock?f[6]+'<br>':''}${f[4]==='link'?'Leads to '+(f[0]==='shop_id'?'Shops':'Customers')+'<br>':''}Used in ${2+i%3} reports</div></div></td></tr>`:'')).join('')}
+$('q').oninput=rows;
+$('tb').onclick=e=>{const b=e.target.closest('[data-i]'),d=e.target.closest('[data-d]');
+  if(b){const i=+b.dataset.i;open.has(i)?open.delete(i):open.add(i);rows();document.querySelector(`[data-i="${i}"]`).focus({preventScroll:true})}
+  if(d){const td=d.parentNode,i=+d.dataset.d;td.innerHTML=`<form class="ui-row"><input class="ui-input" aria-label="What does ${D[i][0]} mean?" placeholder="Where the order came from" style="min-width:0"><button class="ui-btn">Save</button></form>`;const inp=td.querySelector('input');inp.focus();
+    inp.onkeydown=k=>{if(k.key==='Escape'){rows();document.querySelector(`[data-d="${i}"]`).focus()}};
+    td.firstChild.onsubmit=k=>{k.preventDefault();const v=inp.value.trim();if(!v){inp.focus();return}D[i][1]=v;rows();document.querySelector(`[data-i="${i}"]`).focus();ui.toast('Description saved',{action:'Undo',onAction(){D[i][1]='';rows()}})}}};
+$('use').onclick=e=>{const b=e.target.closest('[data-u]');if(b)ui.toast(b.dataset.u)};
+document.addEventListener('ui:state',()=>{const s=ui.state;D=F();open=new Set;lock=s==='no-access';if(s==='field-open')open.add(3);$('q').value='';
+  const late=s==='late',none=s==='no-owner';
+  $('trust').innerHTML=`<span class="${late?'is-bad':''}">${ui.icon(late?'alert':'clock')}${late?'Last updated Friday, 6:10 am. Should be every morning.':'Updated today, 6:10 am'}</span><span>${ui.icon('check-circle')}${late?'7 of 8 checks pass':'All 8 checks pass'}</span><span>${ui.icon('user')}${none?'Nobody looks after this. <button class="ui-link" id="own">Take it on</button>':'Priya Raghunathan looks after it'}</span>`;
+  if($('own'))$('own').onclick=()=>{$('own').parentNode.innerHTML=ui.icon('user')+'You look after it';ui.toast('You now look after Orders')};
+  $('act').innerHTML=lock?'<button class="ui-btn ui-btn--primary" id="acc">Ask for access</button>':'<button class="ui-btn ui-btn--primary" data-ui-menu="use" data-ui-align="end">Use this data'+ui.icon('chevron-down','sm')+'</button>';
+  if($('acc'))$('acc').onclick=()=>{$('act').innerHTML='<span class="ui-muted">Asked Priya, usually answers within 4 hours</span>';ui.say('Asked')};rows()});
+</script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token picker that asks two or three questions</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.page { max-width: 640px; margin: 0 auto; padding: var(--sp-12) var(--sp-6); }
+.trail { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-height: 32px; margin-bottom: var(--sp-3); }
+h1 { margin: 0 0 var(--sp-5); font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); } h1:focus { outline: 0; }
+.opts { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.opt { display: grid; grid-template-columns: 92px minmax(0, 1fr) 20px; align-items: center; gap: 18px; width: 100%; min-height: 72px; padding: 10px 16px 10px 10px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: inherit; font: inherit; text-align: left; cursor: pointer; } .opt:hover { background: var(--wash-1); } .opt:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .opt b { display: block; font-weight: var(--fw-strong); } .opt small { color: var(--text-muted); font-size: var(--fs-13); } .opt > .ui-icon { color: var(--text-muted); }
+.pic { display: grid; place-items: center; height: 52px; border-radius: var(--r-md); background: var(--bg); overflow: hidden; }
+.pic .l { display: block; height: 6px; border-radius: 3px; background: var(--border); } .pic .l + .l { margin-top: 6px; }
+.help { margin: var(--sp-4) 0 0; }
+.big { display: grid; place-items: center; min-height: 168px; padding: var(--sp-6); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--bg); } .answer { margin: var(--sp-5) 0 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 20px; } .answer code, .alt code { padding: 0; background: none; } .answer code { display: block; font: var(--fw-strong) var(--fs-20)/28px var(--font-mono); overflow-wrap: anywhere; } .answer span { color: var(--text-muted); } .answer > div { min-width: 0; }
+h2 { margin: var(--sp-8) 0 var(--sp-1); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .alt { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); } .alt code { font: var(--fw-medium) var(--fs-13)/20px var(--font-mono); overflow-wrap: anywhere; } .alt small { display: block; color: var(--text-muted); font-size: var(--fs-13); }
+.help .ui-link { min-height: 24px; } .card { padding: 16px 20px; border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--surface); }
+@media (max-width: 640px) { .page { padding: var(--sp-4) var(--sp-4) var(--sp-10); } h1 { font-size: 22px; line-height: 28px; } .opt { grid-template-columns: 72px minmax(0, 1fr) 20px; gap: 12px; } .answer .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="page" id="main"></main>
+<script>
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape;
+/** Copies a name, a colour code or a piece of code. A page opened from disk may not reach the clipboard. */
+const copy = async (text) => { try { await navigator.clipboard.writeText(text); } catch { /* the person still sees the text */ } ui.say(`Copied ${text}`); };
+/** The button itself says that it worked, and is itself again after a moment. */
+const copied = (b) => { if (b.dataset.was) return; b.dataset.was = b.innerHTML; b.innerHTML = `${ui.icon('check', 'sm')}Copied`; setTimeout(() => { b.innerHTML = b.dataset.was; delete b.dataset.was; }, 1600); };
+/** The design tokens of Orrin, an invented invoicing product. Colours are content here (light, dark), written without the number sign. */
+const COLOURS = [
+  ['Text', [['color.text.default', 'Normal text', '12181b', 'e6ebed'], ['color.text.muted', 'Help, dates, second lines', '566066', '97a3a9'], ['color.text.link', 'Links in a sentence', '02587d', '7bc3e2'], ['color.text.on-action', 'Words on the main button', 'ffffff', '04191d'], ['color.text.success', 'It worked', '2c6b1c', '89d081'], ['color.text.warning', 'Soon a problem', '845001', 'e3b04e'], ['color.text.danger', 'Something is wrong', 'b32130', 'ff8a86']]],
+  ['Background', [['color.background.page', 'Behind everything', 'f5f7f8', '0c1012'], ['color.background.card', 'Cards, tables, dialogs', 'ffffff', '13181b'], ['color.background.quiet', 'Quiet areas and tracks', 'ebeeef', '20272b'], ['color.background.action', 'The main button', '02587d', '7bc3e2']]],
+  ['Line', [['color.border.default', 'Around cards, between rows', 'dfe4e6', '283136'], ['color.border.field', 'Around a box to type in', '7d868b', '7a858b'], ['color.border.focus', 'Where the keyboard is', '02587d', '7bc3e2']]],
+];
+const SPACE = [['space.050', 'Between a name and its second line', 4], ['space.100', 'Between an icon and its words', 8], ['space.150', 'Between things that belong together', 12], ['space.200', 'Inside a card on a phone', 16], ['space.300', 'Inside a card, between fields', 24], ['space.400', 'Between sections', 32]];
+const TYPE = [['font.title', 'Page title', 24, 32, 600], ['font.heading', 'Section heading', 16, 24, 600], ['font.body', 'Normal text', 14, 20, 400], ['font.small', 'Help and dates', 13, 20, 400]];
+const CORNER = [['radius.small', 'Badges', 4], ['radius.medium', 'Buttons and fields', 6], ['radius.large', 'Cards and dialogs', 10]];
+const cssName = (name) => `var(--${name.replaceAll('.', '-')})`;
+const INFO = Object.fromEntries([...COLOURS.flatMap(([, l]) => l), ...SPACE, ...TYPE, ...CORNER].map((t) => [t[0], t]));
+const word = (c, bg = 'var(--surface)') => `<b style="color:${c};background:${bg};padding:4px 10px;border-radius:6px">Text</b>`, fill = (c) => `<span style="width:52px;height:30px;border-radius:6px;border:1px solid var(--line-press);background:${c}"></span>`, edge = (c, w = 1) => `<span style="width:52px;height:30px;border-radius:6px;border:${w}px solid ${c};background:var(--surface)"></span>`;
+const gap = (px) => `<span style="display:flex;gap:${px}px"><span style="width:12px;height:26px;border-radius:2px;background:var(--accent)"></span><span style="width:12px;height:26px;border-radius:2px;background:var(--accent)"></span></span>`, aa = (px, w) => `<span style="font-size:${px}px;font-weight:${w}">Aa</span>`;
+/* The questions. An answer leads to another question (q) or to a token (t). */
+const TREE = { q: 'What do you want to style?', a: [
+  ['Text or an icon', 'Its colour', word('var(--text)'), { q: 'What does the text do?', a: [
+    ['Tells people something', 'Names, amounts, sentences', word('var(--text)'), { t: 'color.text.default' }], ['Adds a detail', 'Help, dates, second lines', word('var(--text-muted)'), { t: 'color.text.muted' }], ['Opens something', 'A link in a sentence', word('var(--accent)'), { t: 'color.text.link' }], ['Stands on the main button', '', word('var(--on-accent)', 'var(--accent)'), { t: 'color.text.on-action' }],
+    ['Says how it went', 'Worked, careful, wrong', word('var(--bad)'), { q: 'How did it go?', a: [['Something is wrong', 'Somebody has to act', word('var(--bad)'), { t: 'color.text.danger' }], ['Soon a problem', 'There is still time', word('var(--warn)'), { t: 'color.text.warning' }], ['It worked', 'Just now', word('var(--good)'), { t: 'color.text.success' }]] }]] }],
+  ['A background', 'The colour behind something', fill('var(--surface-2)'), { q: 'What stands on it?', a: [['The whole page', '', fill('var(--bg)'), { t: 'color.background.page' }], ['A card, a table or a dialog', '', fill('var(--surface)'), { t: 'color.background.card' }], ['Something quiet', 'A total, a track, a badge', fill('var(--surface-2)'), { t: 'color.background.quiet' }], ['The words of the main button', '', fill('var(--accent)'), { t: 'color.background.action' }]] }],
+  ['A line', 'Around or between things', edge('var(--text-muted)', 2), { q: 'What is the line for?', a: [['Holds things apart', 'Around a card, between rows', edge('var(--border)', 2), { t: 'color.border.default' }], ['Shows where to type', 'Around a field', edge('var(--line-field)', 2), { t: 'color.border.field' }], ['Shows where the keyboard is', '', edge('var(--accent)', 3), { t: 'color.border.focus' }]] }],
+  ['Space', 'How far apart things stand', gap(16), { q: 'How close do the two belong?', a: [['An icon and its words', '', gap(8), { t: 'space.100' }], ['Things in one group', 'Two buttons, a list', gap(12), { t: 'space.150' }], ['Two fields, or the inside of a card', '', gap(24), { t: 'space.300' }], ['Two sections of a page', '', gap(32), { t: 'space.400' }]] }],
+  ['The size of text', '', aa(24, 600), { q: 'What is the text?', a: [['The title of the page', '', aa(24, 600), { t: 'font.title' }], ['A heading', '', aa(16, 600), { t: 'font.heading' }], ['Normal text', '', aa(14, 400), { t: 'font.body' }], ['Help or a date', '', aa(13, 400), { t: 'font.small' }]] }],
+] };
+const NOT = { 'color.text.danger': [['color.text.warning', 'It is not wrong yet'], ['color.text.default', 'Nobody has to act']], 'color.text.muted': [['color.text.default', 'People must not miss it']], 'color.text.default': [['color.text.muted', 'It only adds a detail']], 'color.text.link': [['color.background.action', 'It is a button, not a link']], 'color.border.default': [['color.border.field', 'Somebody can type in it']], 'color.border.field': [['color.border.default', 'Nobody can type in it']], 'space.300': [['space.200', 'Inside a card on a phone']] };
+const css = (t) => cssName(t); const VARS = { 'color.text.default': '--text', 'color.text.muted': '--text-muted', 'color.text.link': '--accent', 'color.text.on-action': '--on-accent', 'color.text.success': '--good', 'color.text.warning': '--warn', 'color.text.danger': '--bad', 'color.background.page': '--bg', 'color.background.card': '--surface', 'color.background.quiet': '--surface-2', 'color.background.action': '--accent', 'color.border.default': '--border', 'color.border.field': '--line-field', 'color.border.focus': '--accent' };
+/** The token on something real, so a wrong turn is seen at once. */
+const sample = (t) => { const v = `var(${VARS[t]})`, i = INFO[t], say = { 'color.text.muted': 'Sent 27 November', 'color.text.link': 'See the payment terms', 'color.text.danger': 'The invoice was not sent', 'color.text.warning': 'Your card ends this month', 'color.text.success': 'Invoice sent' };
+  if (t === 'color.text.on-action' || t === 'color.background.action') return '<span class="ui-btn ui-btn--primary ui-btn--lg">Send invoice</span>';
+  if (t.startsWith('color.text')) return `<div class="card" style="color:${v};font-size:20px;line-height:28px">${say[t] || 'Bellbird Primary School'}</div>`;
+  if (t.startsWith('color.background')) return `<div class="card" style="background:${v};min-width:220px">Owed to you <b style="display:block;font-size:24px;line-height:32px">$12,480</b></div>`;
+  if (t.startsWith('color.border')) return `<div class="card" style="border:${t.endsWith('focus') ? 2 : 1}px solid ${v};min-width:220px">${t.endsWith('default') ? 'A card' : 'accounts@bellbird.example'}</div>`;
+  if (t.startsWith('font')) return `<div style="font-size:${i[2]}px;line-height:${i[3]}px;font-weight:${i[4]}">Invoice INV-2046 was sent</div>`;
+  return `<div style="display:flex;align-items:center;gap:${i[2]}px"><span class="card">One</span><span class="card">Two</span></div>`; };
+const value = (t) => { const i = INFO[t]; return t.startsWith('color') ? `#${i[2]} in light, #${i[3]} in dark` : i[3] ? `${i[2]} px on ${i[3]} px` : `${i[2]} px`; };
+let path = [], direct = '';
+const node = (n = path.length) => path.slice(0, n).reduce((at, i) => at.a[i][3], TREE);
+const draw = (focus) => {
+  const at = path.at(-1) === -1 ? null : node(), t = direct || at?.t;
+  const trail = path.length ? `<nav class="trail" aria-label="Your answers">${path.map((i, d) => `${d ? ui.icon('chevron-right', 'sm') : ''}<button class="ui-btn ui-btn--sm" data-back="${d}" aria-label="Change: ${i < 0 ? 'Nothing fits' : node(d).a[i][0]}">${i < 0 ? 'Nothing fits' : node(d).a[i][0]}</button>`).join('')}</nav>` : '';
+  $('#main').innerHTML = trail + (t ? `<h1 tabindex="-1">Use this token</h1><div class="big">${sample(t)}</div><div class="answer"><div><code>${t}</code><span>${value(t)}</span></div><button class="ui-btn ui-btn--primary ui-btn--lg" data-copy="${css(t)}">Copy for CSS</button></div>${NOT[t] ? `<h2>Not quite?</h2>${NOT[t].map(([o, w]) => `<div class="alt"><span>${w}<small><code>${o}</code></small></span><button class="ui-btn ui-btn--sm" data-go="${o}" aria-label="Use ${o}">Use this</button></div>`).join('')}` : ''}<p class="help"><button class="ui-btn" data-back="0">${ui.icon('refresh', 'sm')}Find another</button></p>`
+    : at ? `<h1 tabindex="-1">${at.q}</h1><ul class="opts">${at.a.map(([b, s, p], i) => `<li><button class="opt" data-i="${i}"><span class="pic" aria-hidden="true">${p}</span><span><b>${b}</b>${s ? `<small>${s}</small>` : ''}</span>${ui.icon('chevron-right')}</button></li>`).join('')}</ul><p class="help"><button class="ui-link" data-i="-1">Nothing here fits</button></p>`
+    : `<h1 tabindex="-1">There may be no token for this</h1><p style="margin:0">Do not make up a value. Ask in the design channel, with a picture of the place. This text is a start:</p><div class="ui-code" style="margin-top:16px"><div class="ui-code__head">Message<button class="ui-btn ui-btn--ghost ui-btn--sm" data-copy="${esc(ask())}">Copy</button></div><pre style="white-space:pre-wrap"><code>${esc(ask())}</code></pre></div><p class="help"><button class="ui-btn" data-back="${path.length - 1}">Back to the question</button></p>`);
+  if (focus) { $('h1').focus(); scrollTo(0, 0); }
+};
+const ask = () => { const d = path.slice(0, -1); return `I need a token for: ${d.length ? d.map((i, n) => node(n).a[i][0].toLowerCase()).join(', ') : 'something new'}.\nWhere it is:\nWhat it should tell people:`; };
+document.addEventListener('click', (e) => { let b; if (b = e.target.closest('[data-i]')) { path.push(+b.dataset.i); direct = ''; draw(true); ui.settle($('#main')); } else if (b = e.target.closest('[data-back]')) { path = path.slice(0, +b.dataset.back); direct = ''; draw(true); } else if (b = e.target.closest('[data-go]')) { direct = b.dataset.go; draw(true); } else if (b = e.target.closest('[data-copy]')) { copy(b.dataset.copy); copied(b); } });
+document.addEventListener('keydown', (e) => { if (e.metaKey || e.ctrlKey || e.altKey) return; if (/^[1-9]$/.test(e.key)) $(`.opt[data-i="${e.key - 1}"]`)?.click(); else if (e.key === 'Backspace' && path.length) { e.preventDefault(); path.pop(); direct = ''; draw(true); } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { const all = $$('.opt'), i = all.indexOf(document.activeElement); if (!all.length) return; e.preventDefault(); all[Math.max(0, Math.min(all.length - 1, i + (e.key === 'ArrowDown' ? 1 : -1)))].focus(); } });
+document.addEventListener('ui:state', () => { direct = ''; path = { default: [], second: [0], answer: [0, 4, 0], 'nothing-fits': [2, -1] }[ui.state] || []; draw(); });
+</script>
+</body>
+</html>

@@ -82,3 +82,4 @@ Everything in one column, wave 140 px high. Dragging sideways chooses, dragging 
 - [Edit the video by its text](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors/edit-by-transcript.md): Delete words in the transcript and they are cut from the video.
 - [Trim handles on a film strip](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors/film-strip-trimmer.md): Pull the two ends of a strip of small pictures to cut the start and the end.
 - Alternative to [Timeline with video and caption tracks](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors/timeline-with-tracks.md): Clips and captions are blocks on a time line. Drag, split or delete them.
+- Alternative to [Replace a section of a song](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-video-and-music/replace-song-section.md) in AI video and music makers: Press the part that is wrong, change its words or sound, and choose between old and new.

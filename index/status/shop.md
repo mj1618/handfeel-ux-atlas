@@ -348,7 +348,7 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Claim missing points `claim-missing-points` | flow | 27 | mapped |  | 0 of 3 | Ask for points that a past trip or purchase should have earned |
 | Condition grade picker `condition-grades` | component | 27 | mapped |  | 0 of 3 | Say or see how worn a used item is, with pictures |
 | Screen facing the customer `customer-display` | screen | 27 | mapped |  | 0 of 5 | The buyer sees lines, total, tip and code |
-| Product drop and raffle `drop-page` | page | 27 | mapped |  | 1 of 4 | Limited product with a start time, line or draw |
+| Product drop and raffle `drop-page` | page | 27 | built | `drops-and-presales` | 5 of 5 | Limited product with a start time, line or draw |
 | Where can I go map `explore-map` | screen | 27 | mapped |  | 0 of 3 | Prices to many places from here |
 | Holiday package builder `package-builder` | flow | 27 | mapped |  | 0 of 3 | Flight, stay and car put together for one price |
 | Saved package sizes `package-presets` | component | 27 | built | `shipments` | 1 of 4 | Keeps the boxes a shop uses, with size and empty weight, to pick when shipping |
@@ -405,7 +405,7 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Member perks delivery tracker `member-perks-tracker` | screen | 24 | mapped |  | 0 of 3 | Shows which paying members are owed which perk, to tick off when sent |
 | Mobile key `mobile-key` | screen | 24 | mapped |  | 0 of 4 | Open a room or car with the phone |
 | What is at home `pantry-list` | screen | 24 | mapped |  | 0 of 6 | Food in the house, with dates |
-| Presale code and fan sign-up `presale-access` | flow | 24 | mapped |  | 0 of 3 | Early tickets for those with a code or who signed up |
+| Presale code and fan sign-up `presale-access` | flow | 24 | built | `drops-and-presales` | 3 of 3 | Early tickets for those with a code or who signed up |
 | Print artwork upload and check `print-artwork-upload` | flow | 24 | mapped |  | 0 of 3 | Send print files and hear if size, bleed or resolution is wrong |
 | Find it for the customer `seller-assist` | screen | 24 | mapped |  | 0 of 2 | Staff look up stock, other shops and past buys on the floor |
 | Send a replacement order `send-replacement` | component | 24 | mapped |  | 0 of 3 | Lost or broken: send it again free, tied to the first order |

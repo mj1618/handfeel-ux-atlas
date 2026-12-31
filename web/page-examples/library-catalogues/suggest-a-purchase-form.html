@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suggest a purchase form</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: var(--sp-3) var(--sp-8); border-bottom: 1px solid var(--line); min-height: 52px; }
+.top > * { min-width: 0; }
+.cover { --k: var(--c1); position: relative; display: flex; flex-direction: column; justify-content: space-between; flex: none; width: var(--w, 56px); aspect-ratio: 2 / 3; overflow: hidden; border-radius: 2px var(--r-sm) var(--r-sm) 2px; background: color-mix(in oklab, var(--k) 20%, var(--surface)); color: var(--text); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--k) 40%, var(--surface)); }
+.cover svg { position: absolute; inset: auto 0 0; width: 100%; color: var(--k); }
+.cover b { position: relative; padding: 10px 10px 0 12px; font-size: 13px; line-height: 16px; font-weight: 600; overflow-wrap: anywhere; }
+.k1 { --k: var(--c1); } .k2 { --k: var(--c2); } .k3 { --k: var(--c3); } .k4 { --k: var(--c4); } .k5 { --k: var(--c5); } .k6 { --k: var(--c6); }
+.yes { color: var(--good); font-weight: var(--fw-medium); }
+@media (max-width: 860px) { .top { padding-inline: var(--sp-4); } }
+.hit { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: var(--sp-4); align-items: center; padding: var(--sp-3) 0; border-top: 1px solid var(--line); }
+.hit p { margin: 2px 0 0; } .hit h3 { margin: 0; font-size: var(--fs-14); line-height: var(--lh-14); font-weight: 600; }
+.grp { margin: var(--sp-5) 0 var(--sp-2); font-size: var(--fs-16); font-weight: 600; }
+#picked { padding: 0 0 var(--sp-2); border: 0; }
+.mine { margin-top: var(--sp-6); } .mine .ui-list__row { align-items: flex-start; }
+@media (max-width: 480px) { .hit { grid-template-columns: 44px minmax(0, 1fr); } .hit > .ui-btn { grid-column: 2; justify-self: start; } }
+</style>
+</head>
+<body>
+<header class="top"><b>Merriford Libraries</b><span class="ui-small ui-muted ui-truncate">Imogen Kerr</span></header>
+<main class="ui-page ui-page--narrow">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Suggest a book we should buy</h1></div><p class="ui-pagehead__lead" id="left"></p></header>
+  <section id="s1">
+    <div class="ui-field"><label class="ui-label" for="q">Which book?</label><div class="ui-control ui-control--xl"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" placeholder="Title, author or ISBN" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></div>
+    <div id="hits" aria-live="polite"></div>
+  </section>
+  <form class="ui-form" id="s2" hidden>
+    <div class="hit" id="picked"></div>
+    <div class="ui-fields" id="own" hidden><div class="ui-field"><label class="ui-label" for="ot">Title</label><input class="ui-input" id="ot"><p class="ui-error" id="ot-e" hidden><i data-ui-icon="alert sm"></i><span>Write the title, so the buyer can find it</span></p></div><div class="ui-field"><label class="ui-label" for="oa">Author <span class="ui-label__hint">If you know</span></label><input class="ui-input" id="oa"></div></div>
+    <fieldset class="ui-choices"><legend>Format</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="fo" value="Book" checked><span>Book</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="fo" value="Large print"><span>Large print</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="fo" value="Audiobook"><span>Audiobook</span></label></fieldset>
+    <div class="ui-field"><label class="ui-label" for="why">Why should we have it? <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="why" rows="3"></textarea></div>
+    <label class="ui-choice"><input class="ui-check" type="checkbox" id="hold" checked><span>If you buy it, reserve it for me first</span></label>
+    <div class="ui-form__actions"><button class="ui-btn ui-btn--primary">Send suggestion</button><button class="ui-btn" type="button" id="back">Choose another book</button></div>
+  </form>
+  <section class="mine"><div class="ui-heading"><h2>My suggestions</h2></div><div id="mine"></div></section>
+</main>
+<script>
+/* The library: three branches, one shelf of gardening books. in = copies on the shelf now, of = copies owned, q = people waiting. */
+const BR = { c: 'Central', n: 'Northgate', h: 'Harbourside' };
+const bk = (id, t, a, y, call, sub, k, f, stock, q = 0, age = 'Adults') => ({ id, t, a, y, call, sub, k, f, stock, q, age });
+const BOOKS = [
+  bk('comp', 'Composting for Beginners', 'Bea Tamsin', 2022, '631.8 TAM', 'Soil', 5, ['Book', 'E-book'], { c: [1, 2], h: [1, 1] }),
+  bk('soil', 'Soil First', 'Amara Osei-Bonsu', 2023, '631.4 OSE', 'Soil', 2, ['Book', 'Audiobook'], { c: [0, 1], n: [1, 1] }),
+  bk('seed', 'Saving Your Own Seed', 'Ida Kowalczyk', 2017, '631.5 KOW', 'Soil', 4, ['Book'], { c: [1, 1] }),
+  bk('fruit', 'Fruit Trees for Small Gardens', 'Wendell Okoro', 2025, '634 OKO', 'Fruit', 6, ['Book', 'E-book'], { c: [0, 1], n: [0, 1] }, 7),
+  bk('prune', 'Pruning Without Fear', 'Greta Solheim', 2018, '634.04 SOL', 'Fruit', 1, ['Book', 'Large print'], { n: [1, 1], h: [0, 1] }),
+  bk('berry', 'The Berry Patch', 'Callum Reyes', 2020, '634.7 REY', 'Fruit', 3, ['Book'], { h: [1, 1] }),
+  bk('week', 'The Weekend Gardener', 'Priya Venkataraman', 2021, '635 VEN', 'Vegetables', 4, ['Book', 'Audiobook'], { c: [2, 2], h: [1, 2] }),
+  bk('first', 'First Garden: Growing Things with Children', 'Hana Mori', 2023, 'J 635 MOR', 'Vegetables', 6, ['Book'], { c: [1, 2], n: [1, 1] }, 0, 'Ages 6 to 9'),
+  bk('kitchen', 'The Small Kitchen Garden', 'Nora Haddow', 2024, '635.04 HAD', 'Vegetables', 1, ['Book', 'Large print', 'E-book'], { c: [2, 3], h: [1, 1] }),
+  bk('pots', 'Growing Vegetables in Pots', 'Tomas Lindqvist', 2022, '635.04 LIN', 'Vegetables', 3, ['Book', 'Large print', 'Audiobook'], { c: [0, 2], n: [0, 1] }, 5),
+  bk('salad', 'A Year of Salads from the Garden', 'Lucien Marchetti', 2020, '635.5 MAR', 'Vegetables', 5, ['Book'], { c: [1, 1] }),
+  bk('herb', 'Herbs for Windowsills and Balconies', 'June Abernathy', 2019, '635.7 ABE', 'Herbs', 2, ['Book', 'E-book'], { c: [0, 1], h: [1, 1] }),
+  bk('rose', 'Roses, Properly', 'Edmund Fairleigh', 2016, '635.93 FAI', 'Flowers', 6, ['Book', 'Large print'], { c: [1, 1] }),
+  bk('bulb', 'Bulbs for Every Month', 'Saskia de Wit', 2021, '635.94 DEW', 'Flowers', 4, ['Book'], { n: [1, 1] }),
+  bk('house', 'Houseplants That Forgive You', 'Marcus Delacroix', 2023, '635.96 DEL', 'Houseplants', 1, ['Book', 'E-book', 'Audiobook'], { c: [0, 2], n: [0, 1] }, 1),
+  bk('shade', 'Green in the Shade', 'Oona Bright', 2018, '635.95 BRI', 'Flowers', 3, ['Book'], { c: [1, 1] })
+];
+const book = id => BOOKS.find(b => b.id === id);
+const ART = ['<path d="M0 60V38C18 26 30 44 46 32S82 22 100 34v26Z" fill="currentColor"/>', '<circle cx="50" cy="52" r="30" fill="currentColor"/>', '<path d="M14 60V34h20v26Zm26 0V20h20v40Zm26 0V40h20v20Z" fill="currentColor"/>', '<path d="M50 60C20 52 20 18 50 4c30 14 30 48 0 56Z" fill="currentColor"/>'];
+const cover = (b, w = 56) => `<span class="cover k${b.k}" style="--w:${w}px" aria-hidden="true">${w > 90 ? `<b>${b.t}</b>` : ''}<svg viewBox="0 0 100 60">${ART[(b.y + b.k) % 4]}</svg></span>`;
+const copies = b => Object.values(b.stock).reduce((n, s) => n + s[1], 0);
+const inAt = (b, br) => (b.stock[br] || [0])[0];
+const elsewhere = b => Object.keys(b.stock).find(br => inAt(b, br));
+/* Loans last 3 weeks. Your place divided by the copies is how many loans must end first. */
+const waitText = b => { const r = Math.ceil((b.q + 1) / copies(b)); return r < 2 ? 'up to 3 weeks' : `${r * 3 - 3} to ${r * 3} weeks`; };
+const nth = n => n + (['th', 'st', 'nd', 'rd'][n % 10 > 3 || ~~(n % 100 / 10) === 1 ? 0 : n % 10]);
+const day = d => `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`;
+const inDays = n => day(ui.date.addDays(ui.date.today(), n));
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const NEW = [bk('clay', 'Gardening on Clay', 'Rosalind Achterberg', 2026, '', '', 2, ['Book'], {}), bk('green', 'The Unheated Greenhouse', 'Dmitri Halloran', 2026, '', '', 4, ['Book'], {}), bk('wild', 'Wild Edges: Gardens for Bees', 'Noor Siddiqui', 2025, '', '', 6, ['Book'], {}), bk('dry', 'A Garden Without Watering', 'Rosalind Achterberg', 2024, '', '', 3, ['Book'], {})];
+const MAX = 2; let mine, used, pick;
+const seed = s => { used = s === 'limit' ? 2 : 0; mine = [{ t: 'Paths and Paving by Hand', w: '14 Dec', st: 'Ordered', x: 'Reserved for you. We expect it in January.', p: 1 }, { t: 'Tropical Ponds, 9th edition', w: '2 Dec', st: 'Not bought', x: 'It costs $310. We can borrow it for you from another library.', no: 1 }]; if (s === 'limit') mine.unshift({ t: 'Gardening on Clay', w: 'Today', st: 'Waiting for an answer', x: 'You hear from us by 11 January.' }, { t: 'The Unheated Greenhouse', w: 'Today', st: 'Waiting for an answer', x: 'You hear from us by 11 January.' }); if (s === 'sent') { used = 1; mine.unshift({ t: 'Gardening on Clay', w: 'Today', st: 'Waiting for an answer', x: 'You hear from us by 11 January.' }); } if (s === 'first-time') mine = []; };
+function list() {
+  const l = MAX - used; $('#left').textContent = l ? `You can suggest ${l === 1 ? 'one more' : l + ' books'} this week. We answer within 2 weeks.` : 'You have suggested 2 books this week. You can suggest again on Monday 4 January.';
+  $('#mine').innerHTML = mine.length ? `<ul class="ui-list ui-list--flush">${mine.map(m => `<li class="ui-list__row"><span class="ui-two ui-two--wrap ui-list__main"><span><b>${ui.escape(m.t)}</b></span><small>${m.x}</small></span><span class="ui-list__end"><span class="ui-status ${m.p ? 'ui-status--part' : m.no ? 'ui-status--stopped' : ''}">${m.st}</span></span></li>`).join('')}</ul>` : '<p class="ui-muted">Nothing yet. Each suggestion shows here with our answer.</p>';
+}
+const row = (b, btn, line) => `<article class="hit">${cover(b, 44)}<div><h3>${ui.mark(b.t, $('#q').value)}</h3><p class="ui-small ui-muted">${ui.mark(b.a, $('#q').value)}, ${b.y}</p>${line ? `<p>${line}</p>` : ''}</div>${btn}</article>`;
+function hits() {
+  const q = $('#q').value.trim(); if (q.length < 3) return $('#hits').innerHTML = '';
+  const f = l => l.filter(b => ui.matches(b.t + ' ' + b.a, q)), have = f(BOOKS).slice(0, 2), out = f(NEW).slice(0, 3), full = used >= MAX;
+  $('#hits').innerHTML = (have.length ? `<h2 class="grp">We already have ${have.length > 1 ? 'these' : 'this'}</h2>` + have.map(b => row(b, `<button class="ui-btn" data-res="${b.id}" aria-label="Reserve ${b.t}">Reserve</button>`, elsewhere(b) ? '<span class="yes">In now</span>' : `Wait: ${waitText(b)}`)).join('') : '')
+    + (out.length ? `<h2 class="grp">Not in our library</h2>` + out.map(b => row(b, full ? '' : `<button class="ui-btn" data-new="${b.id}" aria-label="Suggest ${b.t}">Suggest this</button>`, full ? 'You can suggest it on Monday 4 January' : '')).join('') : '')
+    + (full ? '' : `<p style="margin:var(--sp-5) 0 0">${have.length || out.length ? 'Not the one you mean?' : `Nothing found for “${ui.escape(q)}”.`} <button class="ui-btn ui-btn--link" data-own>Type the title yourself</button></p>`);
+}
+function choose(b) { pick = b; $('#s1').hidden = true; $('#s2').hidden = false; $('#own').hidden = !!b; $('#picked').hidden = !b; if (b) $('#picked').innerHTML = `${cover(b, 44)}<div><h3>${b.t}</h3><p class="ui-small ui-muted">${b.a}, ${b.y}</p></div>`; else { $('#ot').value = $('#q').value.trim(); } ui.settle($('#s2')); (b ? $('#why') : $('#ot')).focus(); }
+const start = () => { $('#s1').hidden = false; $('#s2').hidden = true; $('#q').focus(); };
+$('#q').addEventListener('input', hits); $('#back').onclick = start; $('#ot').oninput = () => { $('#ot-e').hidden = true; $('#ot').removeAttribute('aria-invalid'); };
+$('#hits').onclick = e => { const n = e.target.closest('[data-new]'), r = e.target.closest('[data-res]'); if (n) choose(NEW.find(b => b.id === n.dataset.new)); if (e.target.closest('[data-own]')) choose(null); if (r) { const b = book(r.dataset.res); r.className = 'ui-btn ui-btn--done'; r.setAttribute('aria-disabled', 'true'); r.innerHTML = ui.icon('check') + 'Reserved'; delete r.dataset.res; ui.toast(`Reserved: ${b.t}`); } };
+$('#s2').onsubmit = e => { e.preventDefault(); const t = pick ? pick.t : $('#ot').value.trim(); if (!t) { $('#ot-e').hidden = false; $('#ot').setAttribute('aria-invalid', 'true'); return $('#ot').focus(); }
+  const m = { t, w: 'Today', st: 'Waiting for an answer', x: `You hear from us by 11 January.${$('#hold').checked ? ' If we buy it, it is yours first.' : ''}` }; mine.unshift(m); used++; e.target.reset(); $('#q').value = ''; hits(); list(); start();
+  ui.toast(`Sent: ${t}`, { action: 'Undo', onAction() { mine = mine.filter(x => x !== m); used--; list(); hits(); } }); };
+document.addEventListener('ui:state', () => { const s = ui.state; seed(s); list(); start(); $('#q').value = s === 'already-here' ? 'vegetables' : s === 'default' || s === 'limit' ? 'garden' : s === 'not-listed' ? 'roof terrace' : ''; hits(); if (s === 'details') choose(NEW[0]); });
+</script>
+</body>
+</html>

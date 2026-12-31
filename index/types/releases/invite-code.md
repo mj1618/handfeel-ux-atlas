@@ -80,3 +80,4 @@ The same, field with capitals switched on. The code from a message can be pasted
 - [Ask for early access with a few questions](https://mj1618.github.io/handfeel-ux-atlas/index/types/releases/request-access.md): Three short questions instead of a code, and a date by which everybody gets an answer.
 - [Sign-up and joining](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up.md): Let someone create an account and start using the product quickly.
 - [Invite testers by email or link](https://mj1618.github.io/handfeel-ux-atlas/index/types/releases/tester-invite.md): Paste addresses or share a link with a limit, then see who really uses the test version.
+- Alternative to [Presale code](https://mj1618.github.io/handfeel-ux-atlas/index/types/drops-and-presales/presale-code.md) in Product drops, draws and presales: Type the code from your email, bank or fan club, and the early tickets open on the page.

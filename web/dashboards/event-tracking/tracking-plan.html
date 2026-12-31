@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tracking plan with a check of every event</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.top { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; } h1 { margin: 0 auto 0 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); } .top .ui-control { flex: 0 1 260px; min-width: 0; }
+.name { min-height: 24px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-medium); text-align: left; cursor: pointer; } .name:hover { text-decoration: underline; text-underline-offset: 3px; }
+.why { white-space: normal; } td .ui-status { white-space: normal; } .ui-table th:nth-child(2) { width: 42%; }
+.ui-table__group td b { font-size: var(--fs-16); }
+.ui-dialog h3 { margin: var(--sp-6) 0 var(--sp-1); font-size: var(--fs-14); font-weight: var(--fw-strong); } .ui-dialog__body p { margin: 0; } .p { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.2fr); gap: 4px 12px; padding: 9px 0; border-top: 1px solid var(--line); } .p > * { overflow-wrap: anywhere; } .p.is-h { color: var(--text-muted); font-size: var(--fs-13); border: 0; padding: 4px 0; } .p.is-bad span:last-child { color: var(--bad); font-weight: var(--fw-medium); }
+.fine { display: flex; align-items: center; gap: 8px; margin: 0; } .fine .ui-icon { color: var(--good); }
+@media (max-width: 640px) { h1 { font-size: 22px; } .top .ui-control { flex-basis: 100%; } .ui-table--reflow tbody tr { padding-inline: 0 !important; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <div class="top"><h1>Tracking plan</h1><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="find" type="search" placeholder="Find an event" aria-label="Find an event" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></div>
+  <div id="list" class="ui-stack"></div>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="one" aria-labelledby="one-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="one-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="one-b"></div><div class="ui-dialog__foot" id="one-f"></div></dialog>
+<script>
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape;
+/* name, what it means, times in 7 days, last seen, properties [name, should be, arrives as, wrong], problem: kind, words, reason, what to write to the developer */
+const START = () => [
+  ['Price list downloaded', 'Somebody opens the price list as a PDF', 0, '19 December', [['file', 'text', 'nothing arrived', 1], ['page', 'text', 'nothing arrived', 1]], ['gone', 'Stopped on 19 December', 'It came about 14 times a day until then. The price page was changed on that day.', 'The event “Price list downloaded” has not arrived since 19 December. Please check the new button on /pricing.']],
+  ['Paid plan started', 'The first payment for a plan went through', 33, '11:12 am', [['plan', 'text', 'Studio'], ['amount', 'number', '“$49.00”, a text', 1], ['paid', 'text', 'by card']], ['wrong', 'Amount is a text, not a number', 'In 33 of 33 events. Sales cannot be added up until it is a number.', 'In “Paid plan started”, amount is sent as the text "$49.00". Please send the number 49.']],
+  ['trial_start', '', 12, '2:20 pm', [['plan', 'not in the plan', 'Studio']], ['extra', 'Not in the plan', 'It looks like “Trial started”, spelled in another way. It comes from the iPhone app, version 3.2.', 'The iPhone app 3.2 sends “trial_start”. The name in our plan is “Trial started”.']],
+  ['Demo booked', 'Somebody picked a time for a demo', 13, '2:09 pm', [['day', 'date', '6 January 2027'], ['people', 'number', 'missing in 5 of 13', 1]], ['wrong', 'People is missing in 5 of 13', 'It is missing when the demo is booked on a phone.', 'In “Demo booked”, people is missing when somebody books on a phone. Please send it there too.']],
+  ['Trial started', 'A new account was made', 143, '2:21 pm', [['plan', 'text', 'Studio'], ['signed up with', 'text', 'Google']]], ['Invoice created', 'A draft was saved for the first time', 616, '2:40 pm', [['amount', 'number', '4290'], ['currency', 'text', 'AUD'], ['lines', 'number', '3']]], ['Invoice sent', 'An invoice left by email or as a link', 497, '2:41 pm', [['amount', 'number', '4290'], ['sent by', 'text', 'email']]], ['Reminder sent', 'We reminded a customer who pays late', 168, '1:02 pm', [['days late', 'number', '7']]], ['Bank connected', 'A bank account was linked', 53, '12:48 pm', [['bank', 'text', 'Everyday account']]], ['Payment failed', 'A card was refused', 15, '2:36 pm', [['reason', 'text', 'card has expired'], ['amount', 'number', '49']]], ['Newsletter sign-up', 'An email address was left on the website', 211, '2:33 pm', [['page', 'text', '/']]], ['Page viewed', 'Any page of the website or the app', 18240, '2:41 pm', [['page', 'text', '/pricing'], ['time on page', 'number', '42']]],
+];
+let all = [], at = null;
+const num = (n) => n.toLocaleString('en-AU'), KIND = { gone: 'ui-status--stopped ui-status--bad', wrong: 'ui-status--part ui-status--bad', extra: 'ui-status--warn' };
+const row = (e) => `<tr><td data-m="title"><button class="name" data-e="${all.indexOf(e)}">${ui.mark(e[0], $('#find').value)}</button></td><td data-m="meta" class="why">${e[5] ? `<span class="ui-status ${KIND[e[5][0]]}">${e[5][1]}</span>` : `<span class="ui-muted">${ui.mark(e[1], $('#find').value)}</span>`}</td><td class="is-num" data-m="end">${num(e[2])}</td><td class="is-num ui-muted">${e[3]}</td></tr>`;
+const table = (l, t) => `<section><h2 style="margin:0 0 8px;font-size:16px;line-height:24px">${t}</h2><div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Event</th><th>${l[0][5] ? 'What is wrong' : 'Sent when'}</th><th class="is-num">Last 7 days</th><th class="is-num">Last seen</th></tr></thead><tbody>${l.map(row).join('')}</tbody></table></div></section>`;
+const draw = () => { const l = all.filter((e) => ui.matches(`${e[0]} ${e[1]} ${e[5]?.[1] || ''}`, $('#find').value)), bad = l.filter((e) => e[5]), ok = l.filter((e) => !e[5]);
+  $('#list').innerHTML = !l.length ? `<div class="ui-empty"><h3>No event called “${esc($('#find').value)}”</h3><p>It is not in the plan, and nothing by that name has arrived.</p><div class="ui-empty__actions"><button class="ui-btn" id="all">Show all ${all.length}</button></div></div>` : (bad.length ? table(bad, `${bad.length} need${bad.length > 1 ? '' : 's'} a look`) : $('#find').value ? '' : `<p class="fine">${ui.icon('check-circle')}<b>Every event arrives as planned</b></p>`) + (ok.length ? `<div style="margin-top:${bad.length ? 16 : 0}px">${table(ok, `${ok.length} arrive as planned`)}</div>` : ''); };
+const show = (e, by) => { at = e; const p = e[5]; $('#one-t').textContent = e[0];
+  $('#one-b').innerHTML = `${p ? `<div class="ui-alert ui-alert--${p[0] === 'extra' ? 'warn' : 'bad'}">${ui.icon(p[0] === 'extra' ? 'alert' : 'x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">${p[1]}</p><p>${p[2]}</p></div></div>` : ''}${e[1] ? `<h3 ${p ? '' : 'style="margin-top:0"'}>Sent when</h3><p>${esc(e[1])}</p>` : ''}<h3>What comes with it</h3><div class="p is-h"><span>Name</span><span>Should be</span><span>Arrives as</span></div>${e[4].map(([a, b, c, w]) => `<div class="p ${w ? 'is-bad' : ''}"><b style="font-weight:500">${a}</b><span>${b}</span><span>${c}</span></div>`).join('')}${p ? `<h3>For the developer</h3><div class="ui-code"><pre style="white-space:pre-wrap"><code id="msg">${p[3]}</code></pre></div>` : `<h3>Last 7 days</h3><p>${num(e[2])} times, last at ${e[3]}</p>`}`;
+  $('#one-f').innerHTML = p?.[0] === 'extra' ? '<button class="ui-btn is-start" data-ui-copy="#msg">Copy message</button><button class="ui-btn" data-do="block">Ignore it</button><button class="ui-btn ui-btn--primary" data-do="merge">Count as Trial started</button>' : p ? '<button class="ui-btn is-start" data-do="retire">Not needed any more</button><button class="ui-btn ui-btn--primary" data-ui-copy="#msg">Copy message</button>' : '<button class="ui-btn" data-ui-close>Done</button>'; ui.open('one', by); };
+document.addEventListener('click', (e) => { let b; if (b = e.target.closest('[data-e]')) show(all[b.dataset.e], b); else if (e.target.closest('#all')) { $('#find').value = ''; draw(); $('#find').focus(); } else if (b = e.target.closest('[data-do]')) { const was = [...all], ev = at, trial = all.find((x) => x[0] === 'Trial started'); all = all.filter((x) => x !== ev); if (b.dataset.do === 'merge') trial[2] += ev[2]; ui.close('one'); draw();
+  ui.toast({ merge: `${ev[2]} events now count as Trial started`, block: `${ev[0]} is ignored from now on`, retire: `${ev[0]} was taken out of the plan` }[b.dataset.do], { action: 'Undo', ms: 10000, onAction() { if (b.dataset.do === 'merge') trial[2] -= ev[2]; all = was; draw(); } }); } });
+$('#find').addEventListener('input', draw);
+document.addEventListener('ui:state', () => { const s = ui.state; all = START().filter((e) => s !== 'all-fine' || !e[5]); $('#find').value = s === 'no-match' ? 'refund' : ''; draw(); const o = { 'wrong-value': 1, 'not-in-the-plan': 2, stopped: 0 }[s]; if (o !== undefined) queueMicrotask(() => show(all[o])); });
+</script>
+</body>
+</html>

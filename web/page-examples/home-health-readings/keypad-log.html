@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blood pressure log with a keypad</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.wrap { max-width: 1080px; margin: 0 auto; padding: 32px; display: grid; grid-template-columns: minmax(0, 460px) minmax(0, 1fr); gap: 32px 72px; align-items: start; }
+.wrap h1 { margin: 0; font-size: 24px; line-height: 32px; letter-spacing: -.018em; }
+.new { display: grid; gap: 20px; }
+.boxes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.box { display: grid; gap: 6px; }
+.box label { font-weight: 500; } .box label small { display: block; font-size: 13px; font-weight: 400; color: var(--text-muted); }
+.box input { width: 100%; min-width: 0; height: 88px; border: 1px solid var(--line-field); border-radius: var(--r-lg); background: var(--surface); color: var(--text); font: 600 44px/1 var(--font-ui); letter-spacing: -.02em; font-variant-numeric: tabular-nums; text-align: center; padding: 0; }
+.box input:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: var(--accent); }
+.box input[aria-invalid=true] { border-color: var(--bad); }
+.say { min-height: 24px; margin: -8px 0 0; }
+.pad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.pad .ui-btn { height: 56px; font-size: 24px; font-variant-numeric: tabular-nums; font-weight: 500; }
+.pad .ui-btn.word { font-size: 14px; }
+.about { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; }
+.avg { font-size: 32px; line-height: 40px; font-weight: 600; letter-spacing: -.02em; margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
+.past .ui-list__row { min-height: 52px; } .past .bp { font-weight: 600; font-variant-numeric: tabular-nums; }
+.past h2 { margin: 0; font-size: 16px; line-height: 24px; }
+.past > p { margin: 0 0 16px; }
+@media (max-width: 860px) { .wrap { grid-template-columns: minmax(0, 1fr); padding: 16px; gap: 32px; } .new { gap: 16px; } .box input { height: 72px; font-size: 36px; } .pad .ui-btn { height: 52px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <form class="new" id="form" novalidate>
+    <h1 id="title">New blood pressure reading</h1>
+    <div class="ui-alert ui-alert--bad" id="danger" role="alert" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title" id="danger-t">184/122 is very high</p><p>Sit still for a minute, then measure again. If it stays this high, call your clinic today. With chest pain, short breath, weakness or trouble speaking, call an ambulance now.</p></div></div>
+    <div class="boxes">
+      <div class="box"><label for="up">Upper <small>SYS</small></label><input id="up" inputmode="none" maxlength="3" autocomplete="off" aria-describedby="say"></div>
+      <div class="box"><label for="lo">Lower <small>DIA</small></label><input id="lo" inputmode="none" maxlength="3" autocomplete="off" aria-describedby="say"></div>
+      <div class="box"><label for="pu">Pulse <small>Beats a minute</small></label><input id="pu" inputmode="none" maxlength="3" autocomplete="off" aria-describedby="say"></div>
+    </div>
+    <div class="say" id="say" aria-live="polite"></div>
+    <div class="pad" id="pad" role="group" aria-label="Number pad"></div>
+    <div class="about">
+      <span class="ui-segment" role="group" aria-label="Arm" id="arm"><button type="button" aria-pressed="true" data-value="left">Left arm</button><button type="button" aria-pressed="false" data-value="right">Right arm</button></span>
+      <button class="ui-btn" type="button" data-ui-popover="when"><i data-ui-icon="clock"></i><span id="when-t">Now, 10:42 am</span></button>
+    </div>
+    <div class="ui-stack ui-stack--sm"><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="save">Save reading</button><button class="ui-btn ui-btn--ghost ui-btn--block" type="button" id="cancel" hidden>Leave it as it was</button></div>
+  </form>
+  <section class="past" aria-label="Past readings">
+    <div id="has"><h2>Average of the last 7 days</h2><div class="avg" id="avg"></div><p class="ui-muted" id="avg-t"></p>
+      <ul class="ui-list ui-list--flush" id="list"></ul><button class="ui-btn ui-btn--ghost" id="more" type="button"></button></div>
+    <div class="ui-empty" id="none" hidden><i data-ui-art="done"></i><h3>No readings yet</h3><p>Copy the three numbers from your monitor. After a few days your average stands here.</p></div>
+    <p class="ui-small ui-muted" style="margin-top:20px">Invented readings, not medical advice. High means 135/85 or more at home, as the NHS uses it.</p>
+  </section>
+</main>
+<div class="ui-popover ui-popover--sheet" id="when" popover aria-label="When did you measure?">
+  <div class="ui-field"><label class="ui-label" for="d">Day</label><div class="ui-control" data-ui-date id="dbox"><input class="ui-input" id="d" data-value="2026-12-28" data-max="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+  <div class="ui-field"><label class="ui-label" for="t">Time</label><div class="ui-combo" data-ui-time="15" id="tbox"><div class="ui-control"><i data-ui-icon="clock"></i><input class="ui-input" id="t" data-value="10:42 am"></div><div class="ui-listbox" role="listbox" aria-label="Times"></div></div></div>
+  <button class="ui-btn ui-btn--block" type="button" id="when-ok">Done</button>
+</div>
+<div class="ui-menu" id="row" popover><button class="ui-menu__item" id="r-edit"><i data-ui-icon="edit"></i><span>Change</span></button><button class="ui-menu__item ui-menu__item--danger" id="r-del"><i data-ui-icon="trash"></i><span>Delete</span></button></div>
+<script>
+const $ = id => document.getElementById(id), D = ui.date;
+const [up, lo, pu] = [$('up'), $('lo'), $('pu')], boxes = [up, lo, pu];
+const seed = [[-1,'6:30 pm',131,83,70],[-1,'8:05 am',136,86,72],[-2,'6:40 pm',132,84,69],[-2,'7:50 am',138,87,74],[-3,'7:10 pm',134,84,76],[-3,'8:40 am',134,83,71],[-4,'6:20 pm',130,81,68],[-4,'8:00 am',139,88,73],[-5,'6:35 pm',133,84,70],[-5,'7:55 am',137,86,72],[-6,'6:45 pm',129,80,69],[-6,'8:10 am',134,84,71]];
+let log = seed.map(([o, t, u, l, p], i) => ({ id: 's' + i, day: D.iso(D.addDays(D.today(), o)), t, u, l, p, arm: 'left' }));
+let all = false, editing = null, rowId = null, n = 0;
+const high = r => r.u >= 135 || r.l >= 85, danger = r => r.u > 180 || r.l > 120;
+const mins = t => { const m = t.match(/(\d+):(\d+) (am|pm)/); return (m[1] % 12 + (m[3] === 'pm' ? 12 : 0)) * 60 + +m[2]; };
+const dayName = iso => { const diff = Math.round((D.fromIso(iso) - D.today()) / 864e5); return diff === 0 ? 'Today' : diff === -1 ? 'Yesterday' : D.fromIso(iso).toLocaleDateString('en-AU', { weekday: 'short', day: 'numeric', month: 'short' }).replace(',', ''); };
+
+$('pad').innerHTML = [1,2,3,4,5,6,7,8,9,'Clear',0,'back'].map(k => k === 'back' ? `<button type="button" tabindex="-1" class="ui-btn ui-btn--soft" data-k="back" aria-label="Delete last digit"><i data-ui-icon="arrow-left"></i></button>` : `<button type="button" tabindex="-1" class="ui-btn ui-btn--soft ${k === 'Clear' ? 'word' : ''}" data-k="${k}">${k}</button>`).join('');
+
+let active = up;
+const full = b => { const v = b.value; return v.length === 3 || (v.length === 2 && v[0] > (b === lo ? 1 : 2)); };
+boxes.forEach((b, i) => {
+  b.addEventListener('focus', () => { active = b; b.select(); });
+  b.addEventListener('pointerup', e => { e.preventDefault(); b.select(); });
+  b.addEventListener('input', e => {
+    const clean = b.value.replace(/\D/g, ''); if (clean !== b.value) b.value = clean;
+    b.removeAttribute('aria-invalid'); tell();
+    if (e.inputType !== 'historyUndo' && !/^delete/.test(e.inputType || '') && !b.dataset.quiet && full(b) && boxes[i + 1]) boxes[i + 1].focus();
+  });
+  b.addEventListener('keydown', e => { if (e.key === 'Backspace' && !b.value && i) { e.preventDefault(); boxes[i - 1].focus(); } });
+});
+$('pad').addEventListener('pointerdown', e => e.preventDefault());
+$('pad').addEventListener('click', e => {
+  const k = e.target.closest('[data-k]')?.dataset.k; if (k == null) return;
+  if (k === 'Clear') { boxes.forEach(b => b.value = ''); up.focus(); tell(); return; }
+  if (document.activeElement !== active) { const keep = active.value; active.focus(); active.setSelectionRange(keep.length, keep.length); }
+  const b = active, a = b.selectionStart, z = b.selectionEnd, v = b.value;
+  if (k === 'back') {
+    if (!v) { const i = boxes.indexOf(b); if (i) { boxes[i - 1].focus(); boxes[i - 1].setSelectionRange(3, 3); } return; }
+    b.dataset.quiet = 1; const from = a === z ? Math.max(0, a - 1) : a; b.value = v.slice(0, from) + v.slice(z); b.setSelectionRange(from, from); b.dispatchEvent(new Event('input')); delete b.dataset.quiet; return;
+  }
+  const next = v.slice(0, a) + k + v.slice(z); if (next.length > 3) return;
+  b.value = next; b.setSelectionRange(a + 1, a + 1); b.dispatchEvent(new Event('input'));
+});
+
+const read = () => ({ u: +up.value, l: +lo.value, p: +pu.value });
+function tell() {
+  const r = read(), s = $('say'); let h = '';
+  if (full(up) && full(lo)) {
+    if (r.l >= r.u) h = `<span class="ui-error"><i data-ui-icon="alert sm"></i><span>Upper must be the higher number. <button type="button" class="ui-link" id="swap">Swap them</button></span></span>`;
+    else h = high(r) ? `<b>High.</b> <span class="ui-muted">135/85 or more counts as high at home.</span>` : `<span class="ui-muted">Below 135/85, so not high.</span>`;
+  }
+  if (s.dataset.h !== h) { s.innerHTML = h; s.dataset.h = h; }
+}
+$('say').addEventListener('click', e => { if (e.target.id !== 'swap') return; const u = up.value; up.value = lo.value; lo.value = u; tell(); pu.focus(); });
+
+function problem(r) {
+  if (!up.value) return [up, 'Type the upper number first.'];
+  if (r.u < 60 || r.u > 260) return [up, 'The upper number is usually between 60 and 260. Look at the monitor again.'];
+  if (!lo.value) return [lo, 'The lower number is missing.'];
+  if (r.l >= r.u) return [up, 'Upper must be the higher number.', true];
+  if (r.l < 30 || r.l > 160) return [lo, 'The lower number is usually between 30 and 160. Look at the monitor again.'];
+  if (pu.value && (r.p < 30 || r.p > 220)) return [pu, 'The pulse is usually between 30 and 220. Look at the monitor again.'];
+}
+let day = '2026-12-28', time = '10:42 am';
+const setWhen = (d, t, now) => { day = d; time = t; $('when-t').textContent = (now ? 'Now' : dayName(d)) + ', ' + t; };
+const applyWhen = () => { const d = $('dbox').uiValue, t = $('t').value.trim(); if (!d || !/^\d+:\d+ (am|pm)$/.test(t) || $('t').getAttribute('aria-invalid') === 'true') return false; setWhen(d, t, d === '2026-12-28' && t === '10:42 am'); return true; };
+$('when').addEventListener('ui:change', () => queueMicrotask(applyWhen));
+$('when-ok').onclick = () => { if (applyWhen()) ui.hide($('when')); };
+
+$('form').addEventListener('submit', e => {
+  e.preventDefault(); const r = read(), bad = problem(r);
+  if (bad) { bad[0].setAttribute('aria-invalid', 'true'); if (bad[2]) tell(); else { $('say').innerHTML = `<span class="ui-error"><i data-ui-icon="alert sm"></i><span>${bad[1]}</span></span>`; $('say').dataset.h = '!'; } bad[0].focus(); return; }
+  const before = log, arm = $('arm').querySelector('[aria-pressed=true]').dataset.value, row = { id: editing || 'n' + n++, day, t: time, arm, ...r };
+  log = editing ? log.map(x => x.id === editing ? row : x) : [row, ...log];
+  $('danger').hidden = !danger(r); $('danger-t').textContent = `${r.u}/${r.l} is very high`;
+  ui.toast(editing ? 'Reading changed' : `${r.u}/${r.l} saved`, { action: 'Undo', onAction() { log = before; $('danger').hidden = true; draw(); } });
+  fresh(); draw(row.id); if (danger(r)) $('danger').scrollIntoView({ block: 'nearest' });
+});
+function fresh() { editing = null; $('title').textContent = 'New blood pressure reading'; $('save').textContent = 'Save reading'; $('cancel').hidden = true; boxes.forEach(b => { b.value = ''; b.removeAttribute('aria-invalid'); }); setWhen('2026-12-28', '10:42 am', true); tell(); active = up; }
+$('cancel').onclick = () => { fresh(); up.focus(); };
+
+function draw(mark) {
+  log.sort((a, b) => a.day === b.day ? mins(b.t) - mins(a.t) : a.day < b.day ? 1 : -1);
+  $('has').hidden = !log.length; $('none').hidden = !!log.length; if (!log.length) return;
+  const from = D.iso(D.addDays(D.today(), -6)), wk = log.filter(r => r.day >= from), av = k => Math.round(wk.reduce((s, r) => s + r[k], 0) / wk.length);
+  if (wk.length) { const a = { u: av('u'), l: av('l') }; $('avg').textContent = `${a.u}/${a.l}`; $('avg-t').textContent = `${high(a) ? 'High: 135/85 or more' : 'Below 135/85, so not high'}. From ${wk.length} reading${wk.length > 1 ? 's' : ''}.`; } else { $('avg').textContent = 'None'; $('avg-t').textContent = 'Nothing measured in the last 7 days.'; }
+  $('list').innerHTML = (all ? log : log.slice(0, 6)).map(r => `<li><div class="ui-list__row"><span class="ui-two ui-list__main"><span class="bp">${r.u}/${r.l}</span><small>${dayName(r.day)}, ${r.t}${r.arm === 'right' ? ', right arm' : ''}</small></span><span class="ui-list__end">${high(r) ? '<span class="ui-badge ui-badge--warn">High</span>' : ''}<span class="ui-num ui-muted">${r.p ? 'Pulse ' + r.p : ''}</span><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-menu="row" data-ui-align="end" data-row="${r.id}" aria-label="More for ${r.u}/${r.l}, ${dayName(r.day)} ${r.t}"><i data-ui-icon="more"></i></button></span></div></li>`).join('');
+  $('more').hidden = log.length <= 6; $('more').textContent = all ? 'Show fewer' : `Show all ${log.length}`;
+}
+$('more').onclick = () => { all = !all; draw(); };
+$('list').addEventListener('click', e => { const b = e.target.closest('[data-row]'); if (b) rowId = b.dataset.row; });
+$('r-del').onclick = () => { const before = log, r = log.find(x => x.id === rowId); log = log.filter(x => x.id !== rowId); draw(); ui.toast(`${r.u}/${r.l} deleted`, { action: 'Undo', onAction() { log = before; draw(); } }); };
+$('r-edit').onclick = () => { ui.hide($('row')); const r = log.find(x => x.id === rowId); fresh(); editing = r.id; up.value = r.u; lo.value = r.l; pu.value = r.p || ''; setWhen(r.day, r.t, false); $('title').textContent = 'Change this reading'; $('save').textContent = 'Save change'; $('cancel').hidden = false; $('arm').querySelector(`[data-value=${r.arm}]`).click(); tell(); queueMicrotask(() => { up.focus(); $('title').scrollIntoView({ block: 'nearest' }); }); };
+document.addEventListener('ui:state', () => {
+  const s = ui.state; if (s === 'empty') log = [];
+  if (s === 'swapped') { up.value = 84; lo.value = 136; tell(); }
+  if (s === 'very-high') { log.unshift({ id: 'x', day: '2026-12-28', t: '10:41 am', u: 184, l: 122, p: 88, arm: 'left' }); $('danger').hidden = false; }
+  if (s === 'filled') { up.value = 138; lo.value = 86; pu.value = 71; tell(); }
+  draw();
+});
+</script>
+</body>
+</html>

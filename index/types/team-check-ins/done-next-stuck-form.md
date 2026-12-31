@@ -82,3 +82,4 @@ The same column. Share is as wide as the screen, and the rhythm opens as a sheet
 - [Stand-up that walks the board](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-check-ins/walk-the-board-standup.md): The board shows one person’s cards at a time, with a two-minute clock and a Next button.
 - [Team check-in summary](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-check-ins/team-check-in-summary.md): Who is stuck stands on top with “I can help”; everybody’s done and next follow in one table.
 - [Reminders and appointment reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders.md): Tell someone about a thing again when they can act on it.
+- Alternative to [Evening review](https://mj1618.github.io/handfeel-ux-atlas/index/types/day-and-week-planning/evening-review.md) in Plan your own day and week: Tick what got done, move the rest, and share the summary it writes for you.

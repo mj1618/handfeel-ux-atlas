@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steps to a goal</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.sg{max-width:720px;margin:0 auto;padding:clamp(20px,4vw,40px) 16px 32px}
+.sg h1{font-size:var(--fs-24);line-height:1.25;overflow-wrap:anywhere}
+.next{border:1px solid var(--line-press);border-radius:var(--r-lg);padding:20px;margin:24px 0;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.next>div{flex:1 1 240px;min-width:0}.next b{display:block;font-size:var(--fs-20);line-height:1.25;overflow-wrap:anywhere;outline:0}
+.path{list-style:none;margin:0;padding:0}
+.path li{display:flex;gap:14px;position:relative;padding:0 0 4px;min-height:44px;align-items:flex-start}
+.path li::before{content:"";position:absolute;left:11px;top:24px;bottom:0;width:2px;background:var(--line-press)}
+.path li.is-done::before{background:var(--accent)}
+.path li:last-child::before{display:none}
+.dot{width:24px;height:24px;flex:none;border-radius:50%;border:2px solid var(--line-field);display:grid;place-items:center;background:var(--surface)}
+.is-done .dot{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.is-now .dot{border-color:var(--accent);border-width:7px}
+.path span.n{flex:1;min-width:0;padding-top:1px;overflow-wrap:anywhere}.is-done .n{color:var(--text-muted)}.is-now .n{font-weight:600}
+.path time{color:var(--text-muted);font-size:var(--fs-13);padding-top:2px;white-space:nowrap}
+.path .ui-btn{margin-top:-6px}
+@media(max-width:640px){.next .ui-btn{flex:1 1 100%}}
+</style>
+</head>
+<body>
+<main class="sg" id="sg"></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="ease"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Make it easier</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+<div class="ui-dialog__body"><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="How" id="ways"></div></div>
+<div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Keep it as it is</button><button class="ui-btn ui-btn--primary" id="doit">Change the goal</button></div></dialog>
+<script>
+const $=id=>document.getElementById(id),D=ui.date,today=D.today();
+const d=s=>D.fromIso(s),tx=x=>D.text(x).replace(/ 2026| 2027/,'');
+let G;
+const base=()=>({name:'Pass the bookkeeping certificate',by:d('2027-04-30'),paused:false,s:[['Choose a course',1,d('2026-11-20')],['Pay the course fee',1,d('2026-12-01')],['Finish units 1 and 2',1,d('2026-12-20')],['Finish units 3 and 4',0,d('2027-01-24')],['Finish units 5 and 6',0,d('2027-02-28')],['Do two practice exams',0,d('2027-03-28')],['Book the exam',0,d('2027-04-05')],['Sit the exam',0,d('2027-04-30')]]});
+const cur=()=>G.s.findIndex(s=>!s[1]);
+function draw(focus){const n=cur(),done=G.s.filter(s=>s[1]).length,c=G.s[n],late=c&&c[2]<today&&!G.paused,all=G.s.length&&n<0;
+  let top;
+  if(!G.s.length){$('sg').innerHTML=`<h1>What do you want to reach?</h1><form id="new" class="ui-form" style="margin-top:20px"><div class="ui-fields"><div class="ui-field"><label class="ui-label" for="g">Goal</label><input class="ui-input" id="g" value="${ui.escape(G.name)}" placeholder="Pass the bookkeeping certificate"></div><div class="ui-field"><label class="ui-label" for="f">First step</label><input class="ui-input" id="f" placeholder="Choose a course"><p class="ui-help">Something you can finish this week. You can add the others later.</p></div></div><p class="ui-error" id="ne" hidden></p><div class="ui-form__actions"><button class="ui-btn ui-btn--primary">Start</button></div></form>`;
+    $('new').onsubmit=e=>{e.preventDefault();const g=$('g').value.trim(),f=$('f').value.trim();if(!g||!f){$('ne').hidden=false;$('ne').textContent=g?'Write down one first step.':'Say what you want to reach.';(g?$('f'):$('g')).focus();return}G.name=g;G.s=[[f,0,D.addDays(today,7)]];G.by=null;draw(true)};return}
+  if(all)top=`<div class="next"><div><b tabindex="-1" id="nx">${ui.icon('check')} You did it</b><p class="ui-muted">${G.s.length} steps since ${tx(G.s[0][2])}.</p></div></div>`;
+  else if(G.paused)top=`<div class="next"><div><b tabindex="-1" id="nx">Paused</b><p class="ui-muted">Nothing is late while it is paused. Your ${done} finished steps stay.</p></div><button class="ui-btn ui-btn--primary ui-btn--lg" data-a="go">Go on</button></div>`;
+  else top=`<div class="next"><div><span class="ui-small ui-muted">Next step</span><b tabindex="-1" id="nx">${ui.escape(c[0])}</b><p class="ui-muted">${late?`Was planned for ${tx(c[2])}. That is fine: move it or make it smaller.`:`By ${tx(c[2])}`}</p></div><button class="ui-btn ${late?'':'ui-btn--primary'} ui-btn--lg" data-a="done">Done</button><button class="ui-btn ${late?'ui-btn--primary':''} ui-btn--lg" data-a="ease">Make it easier</button></div>`;
+  $('sg').innerHTML=`<h1>${ui.escape(G.name)}</h1><p class="ui-muted">${done} of ${G.s.length} ${G.s.length===1?'step':'steps'} done${G.by&&!all?`, exam ${tx(G.by)}`:''}</p>${top}
+   <ol class="path">${G.s.map((s,i)=>`<li class="${s[1]?'is-done':i===n?'is-now':''}"><span class="dot">${s[1]?ui.icon('check','sm'):''}</span><span class="n">${ui.escape(s[0])}<span class="ui-sr">${s[1]?', done':i===n?', next':''}</span></span>${G.paused&&!s[1]?'':`<time>${tx(s[2])}</time>`}</li>`).join('')}</ol>
+   ${all?'':'<form id="add" class="ui-row" style="margin-top:12px"><input class="ui-input" id="ns" aria-label="Another step" placeholder="Add a step" style="min-width:0"><button class="ui-btn ui-btn--lg">Add</button></form>'}`;
+  if($('add'))$('add').onsubmit=e=>{e.preventDefault();const v=$('ns').value.trim();if(!v)return;const l=G.s[G.s.length-1][2];G.s.push([v,0,D.addDays(l>today?l:today,7)]);draw();$('ns').focus()};
+  if(focus)$('nx').focus({preventScroll:true})}
+const snap=()=>({...G,s:G.s.map(x=>[...x])});
+function change(fn,text){const was=snap();fn();draw(true);ui.toast(text,{action:'Undo',onAction(){G=was;draw(true)}})}
+$('sg').addEventListener('click',e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(!a)return;const n=cur();
+  if(a==='done'){change(()=>{G.s[n][1]=1},'Done: '+G.s[n][0]);ui.settle($('sg').querySelector('.next'))}
+  if(a==='go')change(()=>{G.paused=false;const off=Math.max(0,Math.round((today-G.s[cur()][2])/864e5)+14);G.s.forEach(s=>{if(!s[1])s[2]=D.addDays(s[2],off)})},'Going on, with new dates');
+  if(a==='ease'){const c=G.s[n],half=/(\d) and (\d)/.exec(c[0]);const w=[['move','Two more weeks',`${c[0]} by ${tx(D.addDays(c[2]<today?today:c[2],14))}. The steps after it move too.`],['split','Make this step smaller',half?`Only ${c[0].replace(/ and \d/,'').replace('units','unit')} for now. The rest becomes its own step.`:'Do the first half now. The rest becomes its own step.'],...(G.s.length-n>1?[['skip','Leave this step out','The next one becomes: '+G.s[n+1][0]]]:[]),['pause','Pause the goal','No dates until you go on.']];
+    $('ways').innerHTML=w.map((x,i)=>`<label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="${x[0]}" ${i?'':'checked'}><span class="ui-choice__text"><span>${x[1]}</span><span class="ui-small ui-muted">${ui.escape(x[2])}</span></span></label>`).join('');ui.open('ease',e.target.closest('button'))}});
+$('doit').onclick=()=>{const w=document.querySelector('[name=w]:checked').value,n=cur();ui.close('ease');
+  if(w==='move')change(()=>{const c=G.s[n],off=14+Math.max(0,Math.round((today-c[2])/864e5));G.s.forEach((s,i)=>{if(i>=n)s[2]=D.addDays(s[2],off)});if(G.by)G.by=D.addDays(G.by,off)},'Dates moved');
+  if(w==='split')change(()=>{const c=G.s[n],m=/(\w+) (\d+) and (\d+)/.exec(c[0]),base=c[2]<today?D.addDays(today,7):c[2];const a=m?c[0].replace(m[0],'unit '+m[2]):c[0]+', first half',b=m?c[0].replace(m[0],'unit '+m[3]):c[0]+', second half';G.s.splice(n,1,[a,0,c[2]<today?base:D.addDays(base,-14)<today?base:D.addDays(base,-14)],[b,0,c[2]<today?D.addDays(base,14):base])},'Split into two steps');
+  if(w==='skip')change(()=>G.s.splice(n,1),'Step left out');
+  if(w==='pause')change(()=>{G.paused=true},'Paused')};
+document.addEventListener('ui:state',()=>{const s=ui.state;G=base();if(s==='late')G.s[3][2]=d('2026-12-23');if(s==='paused')G.paused=true;if(s==='reached')G.s.forEach(x=>x[1]=1);if(s==='new')G={name:'',s:[],by:null};draw()});
+</script>
+</body>
+</html>

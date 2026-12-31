@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Go or no-go checklist</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, h4, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; } h1:focus, h2:focus { outline: 0; }
+  .page { width: min(1160px, 100% - 64px); margin-inline: auto; padding-block: 32px 56px; }
+  .top { margin-bottom: 24px; } .top h1 { font: var(--fw-strong) 26px/34px var(--font-display); letter-spacing: -.018em; } .top p { margin-top: 4px; color: var(--text-muted); }
+  .fine { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .is-ghost { position: fixed; inset: 0 auto auto 0; z-index: 20; margin: 0 !important; pointer-events: none; box-shadow: var(--shadow); } .is-from { visibility: hidden; }
+  .only-phone { display: none !important; }
+  @media (max-width: 800px) { .page { width: calc(100% - 32px); padding-block: 20px 40px; } .top { margin-bottom: 16px; } .top h1 { font-size: 22px; line-height: 30px; } .only-phone { display: revert !important; } .not-phone { display: none !important; } }
+  .page { max-width: 860px; } .verdict { margin-bottom: 24px; } .verdict p:first-child { color: var(--text-muted); } .verdict h1 { margin: 2px 0 16px; font: var(--fw-strong) 32px/40px var(--font-display); letter-spacing: -.02em; } .verdict__do { display: flex; flex-wrap: wrap; gap: 8px; }
+  .rows { border-top: 1px solid var(--line); } .rows > li { display: grid; grid-template-columns: 24px minmax(0, 1fr) 130px 150px; gap: 4px 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); min-height: 64px; } .rows b { font-weight: var(--fw-medium); } .rows small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .rows > li > :last-child { justify-self: end; } .st { display: contents; } .is-yes > .ui-icon { color: var(--good); } .is-no > .ui-icon { color: var(--bad); } .is-open > .ui-icon { color: var(--text-muted); } .is-no small { color: var(--bad); } .who { color: var(--text-muted); }
+  h2 { margin: 28px 0 8px; font-size: var(--fs-16); line-height: 24px; } .cond { display: grid; grid-template-columns: minmax(0, 1fr) 170px; gap: 8px 12px; padding: 12px 0; border-top: 1px solid var(--line); } .cond b { grid-column: 1 / -1; }
+  .signed { margin-top: 20px; padding: 16px 0; border-block: 1px solid var(--line); } .signed li { margin-top: 6px; }
+  @media (max-width: 800px) { .verdict h1 { font-size: 26px; line-height: 34px; } .verdict__do .ui-btn { flex: 1 1 100%; } .rows > li { grid-template-columns: 24px minmax(0, 1fr); } .who { grid-column: 2; font-size: var(--fs-13); } .rows > li > :last-child { grid-column: 2; justify-self: start; } .rows > li > :last-child:empty { display: none; } .cond { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main class="page"><header class="verdict" id="top" aria-live="polite"></header><div id="list"></div></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="dlg" data-ui-strict aria-labelledby="dt"><form id="f" novalidate></form></dialog>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], D = ui.date, state = ui.state, esc = ui.escape;
+const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`;
+const put = (el, html) => { const k = el.contains(document.activeElement) && document.activeElement.dataset.k; el.innerHTML = html; if (k) $(`[data-k="${CSS.escape(k)}"]`, el)?.focus({ preventScroll: true }); };
+const day = (iso, long) => { const d = D.fromIso(iso); return `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${long ? D.MONTHS[d.getMonth()] : D.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const C = [['Nothing serious open', 'Malik Osei', 1, '0 serious faults, 4 small ones'], ['Tested on phones and computers', 'Ines Duarte', 1, '212 of 212 tests passed today, 9:40 am'], ['Payments checked by hand', 'Tom Whitlock', 2, 'One card type is refused on old phones'], ['Way back tried out', 'Malik Osei', 1, 'Back to 4.8 in 6 minutes'], ['Help pages are ready', 'Priya Raman', 0, 'Asked yesterday'], ['Support team knows', 'You', 0, 'Show them the new checkout first'], ['Privacy text agreed', 'Leila Haddad', 1, 'Signed on Tuesday 22 December']].map(([t, who, s, note]) => ({ t, who, s, note }));
+if (state === 'all-yes') C.forEach((c) => { if (c.s !== 1) { c.s = 1; c.note = 'Done today'; } });
+let done = null; const ic = ['circle', 'check-circle', 'x-circle'], cl = ['is-open', 'is-yes', 'is-no'], word = ['No answer yet', 'Yes', 'No'], bad = () => C.filter((c) => c.s !== 1), me = 'Imogen Kerr';
+const li = (c) => `<li class="${cl[c.s]}">${ui.icon(ic[c.s])}<div><b>${c.t}</b><small>${c.s === 2 ? 'No: ' : c.s ? '' : 'No answer yet. '}${esc(c.note)}</small></div><span class="who">${c.who}</span>${done ? '<span></span>' : c.who === 'You' ? `<span class="ui-segment" role="group" aria-label="${c.t}"><button type="button" data-me="1" data-k="y" aria-pressed="${c.s === 1}">Yes</button><button type="button" data-me="2" data-k="n" aria-pressed="${c.s === 2}">No</button></span>` : c.s === 1 ? '<span></span>' : `<button class="ui-btn ui-btn--sm" type="button" data-ask="${C.indexOf(c)}" ${c.asked ? 'disabled' : ''}>${c.asked ? 'Asked just now' : `Ask ${c.who.split(' ')[0]}`}</button>`}</li>`;
+function draw() {
+  const b = bad(), y = C.filter((c) => c.s === 1), no = b.filter((c) => c.s === 2).length;
+  put($('#top'), done ? `<p>4.9 Guest checkout</p><h1 tabindex="-1">${done.h}</h1><p>${done.p}</p>${done.l?.length ? `<ul class="signed"><li><b>On these conditions</b></li>${done.l.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>` : ''}<div class="verdict__do" style="margin-top:16px"><button class="ui-btn" type="button" data-k="undo">Take the decision back</button></div>` : `<p>4.9 Guest checkout, out on ${day('2026-12-30', 1)}</p><h1>${b.length ? `Not yet: ${b.length} of ${C.length} are missing` : 'Ready: all 7 say yes'}</h1><div class="verdict__do">${b.length ? '<button class="ui-btn ui-btn--lg" type="button" data-k="cond">Go with conditions</button>' : '<button class="ui-btn ui-btn--primary ui-btn--lg" type="button" data-k="go">Go: release on Wednesday</button>'}<button class="ui-btn ui-btn--lg" type="button" data-k="nogo">No-go, choose a new date</button></div>`);
+  put($('#list'), (b.length ? `<h2>Missing</h2><ul class="rows">${b.sort((p, q) => q.s - p.s).map(li).join('')}</ul>` : '') + `<h2>Yes</h2><ul class="rows">${y.map(li).join('')}</ul>`);
+}
+const decide = (h, p, l) => { done = { h, p, l }; draw(); $('#top h1').focus(); };
+$('#list').onclick = (e) => { const a = e.target.closest('[data-ask]'), m = e.target.closest('[data-me]'); if (a) { C[a.dataset.ask].asked = 1; draw(); ui.toast(`${C[a.dataset.ask].who} gets a message`); } if (m) { const c = C.find((x) => x.who === 'You'), old = { ...c }; c.s = +m.dataset.me; c.note = c.s === 1 ? 'Said yes just now' : 'Said no just now'; draw(); $(`[data-k="${c.s === 1 ? 'y' : 'n'}"]`)?.focus({ preventScroll: true }); ui.toast(`“${c.t}”: ${word[c.s].toLowerCase()}`, { action: 'Undo', onAction() { Object.assign(c, old); draw(); } }); } };
+$('#top').onclick = (e) => { const k = e.target.closest('button')?.dataset.k; if (k === 'go') decide('Go: 4.9 comes out on Wednesday', `Decided by ${me} today. All 7 checks were yes.`); if (k === 'undo') { done = null; draw(); $('#top button').focus(); } if (k === 'cond' || k === 'nogo') { form(k); ui.open('dlg', e.target.closest('button')); } };
+const head = (t) => `<div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dt" style="margin:0">${t}</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close">${ui.icon('x')}</button></div>`;
+let kind; function form(k) { kind = k; $('#f').innerHTML = k === 'cond' ? `${head('Go, if these are done')}<div class="ui-dialog__body"><p class="ui-muted" style="margin-bottom:12px">Say what must happen, and until when. The owner gets it as a task.</p>${bad().map((c, i) => `<div class="cond"><b>${c.t} <span class="ui-muted">${c.who}</span></b><div class="ui-field"><label class="ui-label" for="c${i}">Condition</label><input class="ui-input" id="c${i}" data-c="${i}" value="${c.s === 2 ? 'Hide this card type until it is mended' : ''}"></div><div class="ui-field"><label class="ui-label" for="u${i}">Done by</label><span class="ui-select"><select id="u${i}"><option>Tue 29 Dec, 5 pm</option><option>Before release</option><option>Fri 1 Jan, 12 pm</option></select></span></div></div>`).join('')}</div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Go with ${many(bad().length, 'condition')}</button></div>` : `${head('No-go for 4.9')}<div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="why">What has to change first?</label><textarea class="ui-textarea" id="why" rows="3" autofocus></textarea></div><div class="ui-field"><label class="ui-label" for="nd">New date</label><span class="ui-select"><select id="nd"><option>Wed 6 January</option><option>Wed 13 January</option><option>No date yet</option></select></span></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Save no-go</button></div>`; }
+$('#f').onsubmit = (e) => { e.preventDefault(); const need = kind === 'cond' ? $$('[data-c]') : [$('#why')]; let first; need.forEach((i) => { const f = i.closest('.ui-field'), no = !i.value.trim(); $('.ui-error', f)?.remove(); i.setAttribute('aria-invalid', no); if (no) { first ||= i; f.insertAdjacentHTML('beforeend', `<p class="ui-error" id="${i.id}e">${ui.icon('alert', 'sm')}<span>${kind === 'cond' ? 'Say what has to be done' : 'Give the reason in a few words'}</span></p>`); i.setAttribute('aria-describedby', i.id + 'e'); } }); if (first) return first.focus();
+  const b = bad(), l = kind === 'cond' ? need.map((i, n) => `${i.value.trim()}. ${b[n].who}, ${$('#u' + n).value}`) : null, why = $('#why')?.value.trim(), nd = $('#nd')?.value; ui.close('dlg'); setTimeout(() => kind === 'cond' ? decide('Go, with conditions', `Decided by ${me} today. It stops again if one of them is not done in time.`, l) : decide(nd === 'No date yet' ? 'No-go. No new date yet' : `No-go. New date: ${nd}`, `Decided by ${me} today: ${esc(why)}`), 60); };
+if (state === 'go-with-conditions') done = { h: 'Go, with conditions', p: `Decided by ${me} today. It stops again if one of them is not done in time.`, l: ['Hide this card type until it is mended. Tom Whitlock, Tue 29 Dec, 5 pm', 'Publish the two help pages. Priya Raman, before release', 'Show the support team the new checkout. You, Tue 29 Dec, 5 pm'] };
+if (state === 'no-go') done = { h: 'No-go. New date: Wed 6 January', p: `Decided by ${me} today: One card type is refused on old phones.` };
+draw();
+</script>
+</body>
+</html>

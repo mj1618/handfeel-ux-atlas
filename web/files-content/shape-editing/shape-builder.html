@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shape builder</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 24px; background: var(--bg); }
+  .ed { max-width: 1120px; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: clip; }
+  .ed__top, .ed__foot { display: flex; align-items: center; gap: 8px; padding: 10px 16px; min-width: 0; } .ed__top { border-bottom: 1px solid var(--line); } .ed__foot { border-top: 1px solid var(--line); min-height: 56px; flex-wrap: wrap; column-gap: 16px; }
+  .ed__top h1 { flex: 1; min-width: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); margin: 0; }
+  .ed__foot p { flex: 1 1 240px; margin: 0; min-width: 0; }
+  .stage { position: relative; overflow: hidden; }
+  .art { position: relative; display: block; width: 100%; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; outline-offset: -3px; }
+  .art:focus-visible { outline: 3px solid var(--accent); }
+  .dot { display: inline-block; width: 16px; height: 16px; border-radius: 50%; border: 1px solid var(--line-press); flex: none; }
+  @media (max-width: 859px) { body { padding: 0; background: var(--surface); } .ed { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; } }
+  @media (max-width: 639px) { .ed__foot p { flex-basis: 100%; min-height: 40px; } }
+  .stage { background: var(--surface); }
+  .dotgrid { fill: var(--line-press); } .shape { fill: color-mix(in oklab, var(--accent) 26%, transparent); stroke: var(--primary); stroke-linejoin: round; } .shape.is-off { fill: color-mix(in oklab, var(--text) 9%, transparent); stroke: var(--text-muted); }
+  .solid { fill: color-mix(in oklab, var(--accent) 42%, var(--surface)); stroke: var(--primary); stroke-linejoin: round; } .thin { fill: none; stroke: var(--primary); } .faint { fill: none; stroke: var(--text-muted); } .none { fill: transparent; stroke: none; }
+  .grip { fill: var(--surface); stroke: var(--primary); } .grip.is-on { fill: var(--primary); stroke: var(--surface); } .pen { fill: none; stroke: var(--text); stroke-linecap: round; stroke-linejoin: round; }
+  .tag rect { fill: var(--strong); } .tag text { fill: var(--on-strong); font: var(--fw-medium) 13px var(--font-ui); text-anchor: middle; }
+  @media (max-width: 859px) { .stage { border-bottom: 0; } }
+
+  .area { fill: color-mix(in oklab, var(--text) 6%, transparent); stroke: var(--text-muted); stroke-linejoin: round; cursor: pointer; } .area.is-kept { fill: color-mix(in oklab, var(--accent) 42%, var(--surface)); stroke: var(--primary); } .area.is-hot { fill: url(#hatch); stroke: var(--primary); } .area.is-cut { fill: url(#hatch-cut); stroke: var(--bad); }
+  .hatch { stroke: var(--primary); } .hatch--cut { stroke: var(--bad); } .hatch-bg { fill: color-mix(in oklab, var(--accent) 16%, var(--surface)); } .hatch-bg--cut { fill: color-mix(in oklab, var(--bad) 10%, var(--surface)); }
+  .trail { fill: none; stroke: var(--text); stroke-linecap: round; stroke-linejoin: round; pointer-events: none; } .knob { fill: var(--text); pointer-events: none; } .knob-sign { stroke: var(--surface); fill: none; pointer-events: none; }
+</style>
+</head>
+<body>
+<main class="ed">
+  <header class="ed__top"><h1>Shape builder</h1>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" type="button" data-ui-tip="Undo" data-ui-tip-key="mod+z" data-ui-key="mod+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="undo"></i></button>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="redo" type="button" data-ui-tip="Redo" data-ui-key="mod+shift+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="redo"></i></button>
+    <button class="ui-btn ui-btn--primary" id="done" type="button" disabled>Done</button>
+  </header>
+  <div class="stage" id="stage"><svg class="art" id="art" tabindex="0" role="application" aria-label="Overlapping shapes, split into parts" aria-describedby="hint keys"></svg></div>
+  <footer class="ed__foot" data-ui-foot><p class="ui-small" id="hint"></p><span class="ui-segment" role="group" aria-label="What dragging does" id="modes"><button type="button" data-value="join" aria-pressed="true">Join</button><button type="button" data-value="cut" aria-pressed="false">Take away</button></span></footer>
+  <p class="ui-sr" id="keys">Arrow keys go from part to part. Space marks a part, Enter joins the marked parts, Delete takes them away.</p>
+</main>
+<script>
+const $ = (s) => document.querySelector(s), tone = (v, a = 1) => `rgb(${v.join(' ')} / ${a})`, n1 = (v) => Math.round(v * 10) / 10, dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), coarse = matchMedia('(pointer: coarse)').matches;
+
+const H = 560, art = $('#art'); let hist = [], ahead = [], view = { k: 1, x: -110, w: 1120 };
+const grid = () => { const k = view.k; return `<defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse" x="10" y="10"><circle class="dotgrid" cx="10" cy="10" r="${.8 / k}"/></pattern></defs><rect x="${view.x}" y="0" width="${view.w}" height="${H}" fill="url(#dots)"/>`; };
+const at = (e) => { const r = art.getBoundingClientRect(); return { x: view.x + (e.clientX - r.left) / view.k, y: (e.clientY - r.top) / view.k }; };
+const reach = (e) => (e?.pointerType === 'touch' ? 22 : 9) / view.k, ring = (x, y, r) => `M${n1(x - r)} ${n1(y)}a${r} ${r} 0 1 1 ${2 * r} 0a${r} ${r} 0 1 1 ${-2 * r} 0z`;
+const keep = () => { hist.push(snap()); ahead = []; }, go = (from, to) => { if (!from.length) return; to.push(snap()); load(from.pop()); draw(); };
+const bars = () => { $('#undo').disabled = !hist.length; $('#redo').disabled = !ahead.length; };
+$('#undo').onclick = () => go(hist, ahead); $('#redo').onclick = () => go(ahead, hist);
+function size() { const w = art.parentNode.clientWidth; if (!w) return; const k = Math.min(1, w / 640); view = { k, x: 450 - w / k / 2, w: w / k }; art.style.height = `${H * k}px`; art.setAttribute('viewBox', `${view.x} 0 ${view.w} ${H}`); draw(); }
+const ARROWS = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }, arrow = (e) => !e.metaKey && !e.ctrlKey && ARROWS[e.key];
+
+/* The outline of an area that is known only as covered pixels: smooth closed loops, simplified. */
+function contour(f, w, h, tol = .2) {
+  const s = (x, y) => x < 0 || y < 0 || x >= w || y >= h ? 0 : f[y * w + x], L = 127.5, S = w + 2, next = new Map(), pt = new Map();
+  const put = (id, x0, y0, x1, y1) => { if (!pt.has(id)) { const a = s(x0, y0), b = s(x1, y1), t = (L - a) / (b - a); pt.set(id, { x: x0 + (x1 - x0) * t + .5, y: y0 + (y1 - y0) * t + .5 }); } };
+  for (let y = -1; y < h; y++) for (let x = -1; x < w; x++) {
+    const a = s(x, y) > L, b = s(x + 1, y) > L, c = s(x + 1, y + 1) > L, d = s(x, y + 1) > L; if (a === b && b === c && c === d) continue;
+    const at = (y + 1) * S + x + 1, cr = [];
+    if (a !== b) { put(2 * at, x, y, x + 1, y); cr.push([2 * at, a]); } if (b !== c) { put(2 * at + 3, x + 1, y, x + 1, y + 1); cr.push([2 * at + 3, b]); }
+    if (c !== d) { put(2 * (at + S), x, y + 1, x + 1, y + 1); cr.push([2 * (at + S), c]); } if (d !== a) { put(2 * at + 1, x, y, x, y + 1); cr.push([2 * at + 1, d]); }
+    cr.forEach(([id, out], i) => { if (out) next.set(id, cr[(i - 1 + cr.length) % cr.length][0]); });
+  }
+  const loops = [];
+  while (next.size) { const first = next.keys().next().value, l = []; let id = first; do { l.push(pt.get(id)); const n = next.get(id); next.delete(id); id = n; } while (id !== undefined && id !== first); if (l.length > 5) loops.push(thin(l, tol)); }
+  return loops;
+}
+function thin(l, tol) {
+  const keep = new Uint8Array(l.length), todo = [[0, l.length >> 1], [l.length >> 1, l.length]]; keep[0] = keep[l.length >> 1] = 1;
+  while (todo.length) { const [a, b] = todo.pop(), p = l[a], q = l[b % l.length], dx = q.x - p.x, dy = q.y - p.y, m = Math.hypot(dx, dy) || 1; let far = 0, at = -1; for (let i = a + 1; i < b; i++) { const d = Math.abs((l[i].x - p.x) * dy - (l[i].y - p.y) * dx) / m; if (d > far) { far = d; at = i; } } if (far > tol) { keep[at] = 1; todo.push([a, at], [at, b]); } }
+  return l.filter((_, i) => keep[i]);
+}
+const loopD = (loops, k = 1, dx = 0, dy = 0) => loops.map((l) => 'M' + l.map((p) => `${Math.round((p.x / k + dx) * 100) / 100} ${Math.round((p.y / k + dy) * 100) / 100}`).join('L') + 'Z').join('');
+
+/* Shapes are combined as covered pixels at several times the size, and the result is traced back into an outline. No library needed. */
+const paper = document.createElement('canvas'), pc = paper.getContext('2d', { willReadFrequently: true });
+const frameOf = (list, S) => { const x = Math.floor(Math.min(...list.map((o) => o.b[0] + o.dx))) - 3, y = Math.floor(Math.min(...list.map((o) => o.b[1] + o.dy))) - 3; return { x, y, S, w: Math.ceil((Math.max(...list.map((o) => o.b[0] + o.dx + o.b[2])) + 3 - x) * S), h: Math.ceil((Math.max(...list.map((o) => o.b[1] + o.dy + o.b[3])) + 3 - y) * S) }; };
+function cover(o, f) { paper.width = f.w; paper.height = f.h; pc.setTransform(f.S, 0, 0, f.S, (o.dx - f.x) * f.S, (o.dy - f.y) * f.S); pc.fill(new Path2D(o.d)); const a = pc.getImageData(0, 0, f.w, f.h).data, m = new Uint8Array(f.w * f.h); for (let i = 0; i < m.length; i++) m[i] = a[4 * i + 3]; return m; }
+const back = (m, f) => { const l = contour(m, f.w, f.h, .3); if (!l.length) return null; const xs = l.flat().map((p) => p.x / f.S + f.x), ys = l.flat().map((p) => p.y / f.S + f.y), x = Math.min(...xs), y = Math.min(...ys); return { d: loopD(l, f.S, f.x, f.y), b: [x, y, Math.max(...xs) - x, Math.max(...ys) - y], dx: 0, dy: 0 }; };
+const MIX = { unite: Math.max, subtract: (a, b) => Math.min(a, 255 - b), intersect: Math.min, exclude: (a, b) => Math.abs(a - b) };
+function combine(list, ops, S = 3) { const f = frameOf(list, S), m = cover(list[0], f); list.slice(1).forEach((o, n) => { const b = cover(o, f), g = MIX[typeof ops === 'string' ? ops : ops[n]]; for (let i = 0; i < m.length; i++) m[i] = g(m[i], b[i]); }); return back(m, f); }
+/* Every separate part that overlapping shapes make: which shapes cover it, and one piece each. */
+function regions(list, S = 2) {
+  const f = frameOf(list, S), c = list.map((o) => cover(o, f)), n = f.w * f.h, bits = new Uint8Array(n), lab = new Int16Array(n), out = [], Q = new Int32Array(n); c.forEach((m, j) => { for (let i = 0; i < n; i++) if (m[i] > 127) bits[i] |= 1 << j; });
+  for (let s = 0; s < n; s++) { if (!bits[s] || lab[s]) continue; let a = 0, e = 0, id = out.length + 1; Q[e++] = s; lab[s] = id; while (a < e) { const i = Q[a++], x = i % f.w; for (const j of [x ? i - 1 : -1, x < f.w - 1 ? i + 1 : -1, i - f.w, i + f.w]) if (j >= 0 && j < n && !lab[j] && bits[j] === bits[s]) { lab[j] = id; Q[e++] = j; } } out.push({ bits: bits[s], n: e }); }
+  out.forEach((r, k) => { const m = new Uint8Array(n); for (let y = 0; y < f.h; y++) for (let x = 0; x < f.w; x++) { const i = y * f.w + x; let ok = lab[i] === k + 1; if (!ok && lab[i] !== k + 1) { ok = (x && lab[i - 1] === k + 1) || (x < f.w - 1 && lab[i + 1] === k + 1) || (y && lab[i - f.w] === k + 1) || (y < f.h - 1 && lab[i + f.w] === k + 1); } if (!ok) continue; let v = 255; c.forEach((q, j) => { v = Math.min(v, r.bits >> j & 1 ? q[i] : 255 - q[i]); }); m[i] = v; } r.m = m; });
+  return { f, lab, list: out };
+}
+
+const TRI = 'M343.6 265.4L556.4 265.4L450 470z'; const oval = (x, y, a, b) => `M${x - a} ${y}a${a} ${b} 0 1 1 ${2 * a} 0a${a} ${b} 0 1 1 ${-2 * a} 0z`;
+const START = [{ d: ring(450, 210, 120), b: [330, 90, 240, 240], dx: 0, dy: 0 }, { d: TRI, b: [343, 265, 214, 205], dx: 0, dy: 0 }, { d: ring(450, 210, 46), b: [404, 164, 92, 92], dx: 0, dy: 0 }, { d: oval(450, 462, 130, 34), b: [320, 428, 260, 68], dx: 0, dy: 0 }];
+const R = regions(START, 2), F = R.f; let parts = R.list.map((r, i) => ({ ids: [i + 1], m: r.m, kept: false })).filter((p, i) => R.list[i].n > 60), mode = 'join', hot = [], trail = null, cur = -1, marked = [], done = false, touched = false;
+const trace = (p) => { p.d ||= loopD(contour(p.m, F.w, F.h, .3), F.S, F.x, F.y); return p.d; };
+const snap = () => ({ parts: [...parts], done }), load = (s) => { ({ parts, done } = s); hot = []; marked = []; cur = -1; };
+const under = (p) => { const x = Math.floor((p.x - F.x) * F.S), y = Math.floor((p.y - F.y) * F.S); if (x < 0 || y < 0 || x >= F.w || y >= F.h) return null; const l = R.lab[y * F.w + x]; return parts.find((q) => q.ids.includes(l)) || null; };
+const cutting = (e) => mode === 'cut' || !!e?.altKey; let cut = false; const HINT = [{ x: 372, y: 150 }, { x: 390, y: 290 }, { x: 440, y: 390 }];
+/* The middle of a part, for the signs that keys and the first hint put on it: the covered spot farthest from any edge, roughly. */
+const middle = (p) => { if (p.c) return p.c; let best = 0; for (let y = 4; y < F.h; y += 6) for (let x = 4; x < F.w; x += 6) { if (p.m[y * F.w + x] < 200) continue; let r = 0; while (r < 60 && [[r, 0], [-r, 0], [0, r], [0, -r]].every(([a, b]) => p.m[(y + b) * F.w + x + a] > 127)) r += 3; if (r > best) { best = r; p.c = { x: x / F.S + F.x, y: y / F.S + F.y }; } } return p.c; };
+function draw() {
+  const k = view.k, hatch = (id, c) => `<pattern id="${id}" width="${8 / k}" height="${8 / k}" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect class="hatch-bg${c}" width="${8 / k}" height="${8 / k}"/><path class="hatch${c}" d="M0 0V${8 / k}" stroke-width="${2.5 / k}"/></pattern>`;
+  let h = grid() + `<defs>${hatch('hatch', '')}${hatch('hatch-cut', '--cut')}</defs>`; const first = !touched && !done ? HINT.map(under) : [], lit = (p) => hot.includes(p) || marked.includes(p) || parts[cur] === p || (!hot.length && first.includes(p));
+  h += [...parts].sort((a, b) => lit(a) - lit(b)).map((p) => `<path class="area${p.kept ? ' is-kept' : ''}${lit(p) ? (cut ? ' is-cut' : ' is-hot') : ''}" d="${trace(p)}" stroke-width="${(lit(p) ? 2.5 : 1.75) / k}"/>`).join('');
+  if (!touched && !done) { const g = HINT; h += `<path class="trail" d="M${g[0].x} ${g[0].y}Q${g[1].x} ${g[1].y} ${g[2].x} ${g[2].y}" stroke-width="${3 / k}" stroke-dasharray="${1 / k} ${8 / k}"/>` + sign(g[2]); }
+  if (trail?.length > 1) h += `<path class="trail" d="M${trail.map((p) => `${n1(p.x)} ${n1(p.y)}`).join('L')}" stroke-width="${3 / k}"/>` + sign(trail.at(-1));
+  art.innerHTML = h; bars(); $('#done').disabled = done || !parts.some((p) => p.kept); $('#modes').hidden = done;
+  $('#hint').textContent = done ? 'One clean shape. Undo brings the parts back.' : hot.length && trail ? `${hot.length === 1 ? '1 part' : `${hot.length} parts`}. Let go to ${cut ? 'take away' : 'join'}.` : mode === 'cut' ? 'Click a part, or drag across several, to take them away.' : `Drag across the parts that belong together.${coarse ? '' : ' Hold Alt to take away.'}`;
+}
+function sign(p) { const k = view.k, a = 5 / k; return `<circle class="knob" cx="${p.x}" cy="${p.y}" r="${11 / k}"/><path class="knob-sign" d="M${p.x - a} ${p.y}h${2 * a}${cut ? '' : `M${p.x} ${p.y - a}v${2 * a}`}" stroke-width="${2 / k}"/>`; }
+/* Neighbours share an edge where one covers what the other leaves, so their covers simply add up. */
+function act(list, away) { if (!list.length) return; keep(); if (away) { parts = parts.filter((p) => !list.includes(p)); ui.say(list.length === 1 ? 'Part taken away' : `${list.length} parts taken away`); return; } const m = new Uint8Array(F.w * F.h); for (const p of list) for (let i = 0; i < m.length; i++) m[i] = Math.min(255, m[i] + p.m[i]); parts = [...parts.filter((p) => !list.includes(p)), { ids: list.flatMap((p) => p.ids), m, kept: true }]; ui.say(list.length === 1 ? 'Part kept' : `${list.length} parts joined`); }
+let held = null;
+art.addEventListener('pointerdown', (e) => { if (e.button || held !== null || done) return; held = e.pointerId; art.setPointerCapture(held); touched = true; cur = -1; marked = []; const p = at(e), u = under(p); cut = cutting(e); trail = [p]; hot = u ? [u] : []; draw(); });
+art.addEventListener('pointermove', (e) => { if (done || (held !== null && e.pointerId !== held)) return; const p = at(e); if (held === null) { if (e.pointerType === 'touch') return; cut = cutting(e); const u = under(p); if (u !== hot[0] || hot.length > 1) { hot = u ? [u] : []; draw(); } return; } const a = trail.at(-1), n = Math.ceil(dist(a, p) / 3) || 1; for (let i = 1; i <= n; i++) { const u = under({ x: a.x + (p.x - a.x) * i / n, y: a.y + (p.y - a.y) * i / n }); if (u && !hot.includes(u)) hot.push(u); } trail.push(p); draw(); });
+const end = (e, off) => { if (e.pointerId !== held) return; held = null; const l = hot; hot = []; trail = null; if (!off) act(l, cut); cut = mode === 'cut'; draw(); }; art.addEventListener('pointerup', (e) => end(e)); art.addEventListener('pointercancel', (e) => end(e, true)); art.addEventListener('pointerleave', () => { if (held === null && hot.length) { hot = []; draw(); } });
+art.addEventListener('blur', () => { cur = -1; draw(); });
+art.addEventListener('keydown', (e) => { const s = arrow(e); if (done) return; if (s) { e.preventDefault(); touched = true; const l = parts.map((p, i) => ({ i, ...middle(p) })).sort((a, b) => a.y - b.y || a.x - b.x), at0 = l.findIndex((q) => q.i === cur); cur = l[(at0 + s[0] + s[1] + l.length + (at0 < 0 && s[0] + s[1] < 0 ? 1 : 0)) % l.length].i; ui.say(`Part ${cur + 1} of ${parts.length}${parts[cur].kept ? ', joined' : ''}`); draw(); } else if (e.key === ' ' && cur >= 0) { e.preventDefault(); const p = parts[cur]; marked = marked.includes(p) ? marked.filter((q) => q !== p) : [...marked, p]; ui.say(`${marked.length} marked`); draw(); } else if (['Enter', 'Delete', 'Backspace'].includes(e.key)) { const l = marked.length ? marked : cur >= 0 ? [parts[cur]] : []; if (!l.length) return; e.preventDefault(); act(l, e.key !== 'Enter'); marked = []; cur = -1; draw(); } else if (e.key === 'Escape') { marked = []; cur = -1; draw(); } });
+$('#modes').addEventListener('ui:change', (e) => { mode = e.detail.value; cut = mode === 'cut'; draw(); });
+$('#done').onclick = () => { keep(); parts = parts.filter((p) => p.kept); done = true; hot = []; draw(); ui.say('Done'); };
+if (ui.state === 'joined' || ui.state === 'finished') { touched = true; act(parts.filter((p) => !(R.list[p.ids[0] - 1].bits & 12)), false); hist = []; if (ui.state === 'finished') { parts = parts.filter((p) => p.kept); done = true; } }
+new ResizeObserver(size).observe($('#stage'));
+</script>
+</body>
+</html>

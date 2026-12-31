@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sales and labour by quarter hour</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page { max-width: 1120px; margin-inline: auto; }
+.ui-page > *, .ui-stack > * { min-width: 0; }
+h1 { font-size: var(--fs-16); line-height: 32px; font-weight: var(--fw-strong); }
+.top { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-6); align-items: center; justify-content: space-between; }
+.fig { font-size: 40px; line-height: 48px; font-weight: var(--fw-strong); letter-spacing: -.028em; font-variant-numeric: tabular-nums; text-wrap: balance; overflow-wrap: anywhere; }
+.why { font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); text-wrap: pretty; margin-top: var(--sp-1); } .why b { color: var(--text); font-weight: var(--fw-strong); }
+.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bad { color: var(--bad); font-weight: var(--fw-strong); }
+.rows { list-style: none; padding: 0; border-top: 1px solid var(--line); } .rows > li { border-bottom: 1px solid var(--line); padding: var(--sp-3) 0; display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); align-items: center; justify-content: space-between; } .rows > li > :first-child { flex: 1 1 160px; min-width: 0; }
+.per { display: flex; align-items: center; gap: var(--sp-1); } .per b { min-width: 172px; text-align: center; font-weight: var(--fw-medium); }
+.track { display: block; height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; } .track i { display: block; height: 100%; width: calc(var(--v) * 1%); background: var(--c1); }
+.pv { display: none; }
+@container ui-table (max-width: 640px) { .pv { display: inline; } .ui-table--reflow tbody tr.ui-table__expand:not([hidden]) { display: block; padding: 0; } .ui-table--reflow tbody tr.ui-table__expand > td { display: block; padding: 4px 0 12px; } .ui-table--reflow tfoot, .ui-table--reflow tfoot tr { display: block; } .ui-table--reflow tfoot td { display: none; border: 0 !important; } .ui-table--reflow tfoot tr { display: flex; justify-content: space-between; padding: 12px 16px 12px 2px; } .ui-table--reflow tfoot [data-m="title"], .ui-table--reflow tfoot [data-m="end"] { display: block; padding: 0; height: auto; } }
+@media (max-width: 640px) { .ui-page { padding-bottom: 96px; } .fig { font-size: 30px; line-height: 38px; } .per { width: 100%; justify-content: space-between; } .per b { min-width: 0; } }
+.grid { display: grid; grid-template-columns: 76px minmax(0, 1fr); } .lab { display: grid; grid-template-rows: 24px 150px 32px 32px 32px; font-size: var(--fs-13); color: var(--text-muted); align-items: center; } .lab span:nth-child(2) { align-self: end; padding-bottom: 4px; }
+.qs { display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); }
+.qt { min-width: 0; grid-template-columns: minmax(0, 1fr); font: inherit; font-size: var(--fs-13); color: var(--text); background: none; border: 0; padding: 0; cursor: pointer; display: grid; grid-template-rows: 24px 150px 32px 32px 32px; align-items: center; text-align: center; font-variant-numeric: tabular-nums; }
+.qt .t { color: var(--text-muted); text-align: left; white-space: nowrap; } .qt .bar { align-self: end; height: calc(var(--v) * 1px); background: var(--c1); margin-inline: 2px; border-radius: 3px 3px 0 0; } .qt .p { border-top: 1px solid var(--line); height: 100%; display: grid; place-items: center; } .qt .pc { margin: 1px; height: 28px; border-radius: 4px; display: grid; place-items: center; }
+.qt .pc.hi { background: color-mix(in oklab, var(--bad) 13%, var(--surface)); color: var(--bad); font-weight: var(--fw-strong); }
+.qt:hover { background: var(--wash-1); } .qt[aria-pressed="true"] { background: var(--wash-accent); } .qt[aria-pressed="true"] .t { color: var(--text); } .lab span:nth-child(n + 3) { border-top: 1px solid var(--line); height: 100%; display: flex; align-items: center; }
+.det { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: var(--sp-6) var(--sp-10); } .det h2 { font-size: var(--fs-16); padding-bottom: var(--sp-2); } .rows .ui-choice { min-height: 32px; }
+#sb .det > :last-child { order: -1; position: sticky; top: 0; z-index: 1; width: 100%; background: var(--surface-float); padding-bottom: var(--sp-3); }
+.phone { display: none; }
+@media (max-width: 860px) { .det { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 900px) { .phone { display: flex; } main .det { display: none; } .grid, .qs { display: block; } .lab { display: grid; grid-template-rows: none; grid-template-columns: 60px minmax(0, 1fr) 44px 44px 52px; column-gap: 8px; text-align: right; padding-bottom: 6px; } .lab span { border: 0 !important; display: block !important; padding: 0 !important; height: auto !important; } .lab span:nth-child(2) { text-align: left; }
+  .qt { width: 100%; min-height: 44px; grid-template-rows: none; grid-template-columns: 60px minmax(0, 1fr) 44px 44px 52px; column-gap: 8px; border-top: 1px solid var(--line); text-align: right; } .qt .t { color: var(--text); } .qt .bar { align-self: center; height: 12px; width: calc(var(--v) / 1.5 * 1%); margin: 0; border-radius: 0 3px 3px 0; } .qt .p { border: 0; display: block; height: auto; } .rows .ui-choice { min-height: 44px; } }
+@media (min-width: 901px) { .qt .t.no { visibility: hidden; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="top"><h1 tabindex="-1">Sales and labour</h1><div class="per" role="group" aria-label="Day"><button class="ui-btn ui-btn--icon" id="prev" aria-label="Day before"><i data-ui-icon="chevron-left"></i></button><b id="dy" aria-live="polite"></b><button class="ui-btn ui-btn--icon" id="next" aria-label="Next day"><i data-ui-icon="chevron-right"></i></button></div></header>
+  <div class="ui-stack ui-stack--lg" data-ui-when="default well-staffed trying">
+    <div aria-live="polite"><p class="fig" id="ans"></p><p class="why" id="sub"></p></div>
+    <button class="ui-btn ui-btn--block phone" id="who" data-ui-dialog="sheet"></button>
+    <div class="grid"><div class="lab" aria-hidden="true"><span></span><span>Sales</span><span>Guests</span><span>People on</span><span>Labour</span></div><div class="qs" id="q" role="group" aria-label="Quarter hours"></div></div>
+    <section class="det"><div><h2 id="dh"></h2><ul class="rows" id="pl"></ul></div><div class="ui-stack ui-stack--sm" style="align-self:start" aria-live="polite"><h2 id="rh" style="padding:0"></h2><p class="fig" id="rv" style="font-size:32px;line-height:40px"></p><p class="ui-muted" id="rs"></p><button class="ui-btn" id="keep"></button></div></section>
+  </div>
+  <div data-ui-when="loading" hidden aria-busy="true" class="ui-stack ui-stack--lg"><span class="ui-sr">Loading</span><span class="ui-skel" style="width:min(420px,80%);height:40px"></span><span class="ui-skel" style="width:min(560px,95%)"></span><span class="ui-skel" style="height:200px"></span><span class="ui-skel"></span><span class="ui-skel"></span><span class="ui-skel" style="width:70%"></span></div>
+  <div data-ui-when="not-loaded" hidden><div class="ui-alert ui-alert--bad" role="alert"><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">The figures could not be loaded</p><p>Shifts and sales are safe. Only this report is missing.</p></div><button class="ui-btn ui-btn--sm" data-again>Try again</button></div></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="sheet"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Labour</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="sb"></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date;
+const sum = (a, f = x => x) => a.reduce((t, x, i) => t + f(x, i), 0), many = (n, w, p) => n.toLocaleString('en-AU') + ' ' + (n === 1 ? w : p || w + 's');
+const cash = n => (n < 0 ? '\u2212' : '') + '$' + Math.round(Math.abs(n)).toLocaleString('en-AU'), rnd = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const day = d => d.getDate() + ' ' + MON[d.getMonth()];
+document.addEventListener('click', e => { if (e.target.closest('[data-again]')) { ui.setState('default'); $('h1').focus(); ui.say('Loaded'); } });
+// Labour = what the people on shift cost in that quarter ÷ what was sold in it.
+const GOAL = 28, N = 24, S0 = 16, clock = i => { const h = S0 + i / 4, m = h % 1 * 60; return (Math.floor(h) - 12) + (m ? ':' + m : '') + ' pm'; }, span = (a, b) => clock(a).slice(0, -3) + ' to ' + clock(b);
+const CREW = [['Tom Delgado', 'Kitchen', 0, 24, 38], ['Ines Moreau', 'Kitchen', 0, 24, 33], ['Grace Menon', 'Floor', 0, 24, 34], ['Noah Krause', 'Floor', 0, 20, 30], ['Kira Tanaka', 'Floor', 0, 18, 30], ['Pavel Okafor', 'Dishes', 0, 24, 28], ['Sami Redfern', 'Kitchen', 4, 22, 33], ['Leo Ashgrove', 'Floor', 6, 24, 30], ['Olga Thornbury', 'Floor', 8, 22, 30], ['Oluwaseun Adebayo-Fitzgerald', 'Bar', 5, 24, 32]].map(([n, r, a, b, w]) => ({ n, r, a, b, w }));
+const BASE = [62, 48, 74, 90, 128, 176, 214, 262, 318, 344, 372, 396, 418, 432, 405, 388, 372, 341, 296, 262, 224, 171, 132, 96], TODAY = D.today();
+let at, crew, S, G, sel, out, kept;
+const cost = (i, no) => sum(crew.filter(c => c.a <= i && c.b > i && !(no && out.has(c.n) && i >= sel[0] && i < sel[1])), c => c.w / 4), pct = (a, b, no) => { let c = 0, s = 0; for (let i = a; i < b; i++) { c += cost(i, no); s += S[i]; } return c / s * 100; };
+const isHi = i => pct(i, i + 1) > GOAL * 1.25;
+function runs() { const r = []; for (let i = 0; i < N; i++) if (isHi(i)) { const s = i; while (i < N && isHi(i)) i++; let x = 0; for (let k = s; k < i; k++) x += cost(k) - S[k] * GOAL / 100; r.push([s, i, x]); } return r.sort((a, b) => b[2] - a[2]); }
+function load(keepSel) {
+  const d = D.addDays(TODAY, -at), w = d.getDay(), f = [.94, .72, .78, .84, .96, 1.24, 1.32][w], r = rnd(d.getDate() * 97 + 5), good = ui.state === 'well-staffed';
+  S = BASE.map((v, i) => Math.round((v * f + (good && i < 5 ? 120 : 0) + (good && i > 21 ? 60 : 0)) * (.92 + r() * .16))); G = S.map(s => Math.max(1, Math.round(s / 36)));
+  crew = CREW.map(c => good ? { ...c, a: ['Kira Tanaka', 'Noah Krause'].includes(c.n) ? 6 : c.a, b: Math.min(c.b, ['Grace Menon', 'Ines Moreau'].includes(c.n) ? 22 : c.b) } : { ...c });
+  const top = runs()[0]; sel = top && top[1] - top[0] > 1 ? top.slice(0, 2) : [12, 13]; out = new Set(); kept = false; draw();
+}
+function draw() {
+  const d = D.addDays(TODAY, -at), top = runs()[0], wrong = top && top[1] - top[0] > 1, max = Math.max(...S), next = DAYS[d.getDay()];
+  $('#dy').textContent = (at === 1 ? 'Yesterday, ' : next + ', ') + day(d); $('#prev').disabled = at >= 14; $('#next').disabled = at <= 1;
+  $('#ans').textContent = wrong ? 'Too many people from ' + span(top[0], top[1]) : 'The right number of people all evening';
+  $('#sub').innerHTML = (wrong ? '<b>Labour took ' + Math.round(pct(top[0], top[1])) + '% of sales then, ' + cash(top[2]) + ' more than the goal of ' + GOAL + '%.</b> ' : '<b>Labour stayed near the goal of ' + GOAL + '%.</b> ') + 'The whole evening: ' + pct(0, N).toFixed(1) + '% of ' + cash(sum(S)) + '.';
+  const btn = (i) => { const on = i >= sel[0] && i < sel[1], c = crew.filter(c => c.a <= i && c.b > i).length, p = Math.round(pct(i, i + 1)); return '<button class="qt" data-q="' + i + '" tabindex="' + (i === sel[0] ? 0 : -1) + '" aria-pressed="' + on + '" aria-label="' + clock(i) + ', sales ' + cash(S[i]) + ', ' + G[i] + ' guests, ' + c + ' people on, labour ' + p + '%"><span class="t' + (i % 4 ? ' no' : '') + '">' + clock(i) + '</span><span class="bar" style="--v:' + S[i] / max * 140 + '"></span><span class="p">' + G[i] + '</span><span class="p">' + c + '</span><span class="p"><span class="pc' + (isHi(i) ? ' hi' : '') + '" style="width:calc(100% - 2px)">' + p + '%</span></span></button>'; };
+  $('#q').innerHTML = Array.from({ length: N }, (_, i) => btn(i)).join(''); detail();
+}
+function detail() {
+  const [a, b] = sel, on = crew.filter(c => c.a < b && c.b > a), sales = sum(S.slice(a, b)), next = DAYS[D.addDays(TODAY, -at).getDay()];
+  $('#who').textContent = 'Who was on ' + span(a, b); $('#dh').textContent = 'On shift ' + span(a, b);
+  $('#pl').innerHTML = on.map(c => { const q = Math.min(b, c.b) - Math.max(a, c.a); return '<li><label class="ui-choice"><input class="ui-check" type="checkbox" data-c="' + c.n + '"' + (out.has(c.n) ? '' : ' checked') + '><span class="ui-choice__text"><span>' + c.n + '</span><span class="ui-small ui-muted">' + c.r + ', ' + span(c.a, c.b) + '</span></span></label><span class="n">' + cash(c.w / 4 * q) + '</span></li>'; }).join(''); result(on, a, b, next, sales);
+}
+function result(on = crew.filter(c => c.a < sel[1] && c.b > sel[0]), a = sel[0], b = sel[1], next = DAYS[D.addDays(TODAY, -at).getDay()]) {
+  const none = ['Kitchen', 'Floor'].filter(r => { for (let i = a; i < b; i++) { const x = on.filter(c => c.r === r && c.a <= i && c.b > i); if (x.length && x.every(c => out.has(c.n))) return true; } });
+  $('#rh').textContent = out.size ? 'Without ' + [...out].map(n => n.split(' ')[0]).join(' and ') : 'Labour ' + span(a, b); $('#rv').textContent = Math.round(pct(a, b, true)) + '% of sales';
+  $('#rs').innerHTML = none.length ? '<span class="bad">For a time nobody would be left in the ' + (none[0] === 'Kitchen' ? 'kitchen' : 'dining room') + '.</span>' : out.size ? 'Instead of ' + Math.round(pct(a, b)) + '%. The whole evening goes from ' + pct(0, N).toFixed(1) + '% to ' + pct(0, N, true).toFixed(1) + '%.' : 'Untick somebody to see the evening without them.';
+  const k = $('#keep'); k.hidden = !out.size || none.length > 0; k.disabled = kept; k.textContent = kept ? 'In the plan for next ' + next : 'Plan it for next ' + next;
+}
+$('#pl').addEventListener('change', e => { const n = e.target.dataset.c; e.target.checked ? out.delete(n) : out.add(n); kept = false; result(); });
+$('#keep').addEventListener('click', () => { kept = true; result(); $('#pl input').focus(); ui.toast('Added to the draft roster. Nobody has been told yet.', { action: 'Undo', onAction() { kept = false; result(); } }); });
+const pickQ = (i, more) => { const r = !more && isHi(i) && runs().find(r => i >= r[0] && i < r[1]); sel = more ? [Math.min(sel[0], i), Math.max(sel[1], i + 1)] : r ? r.slice(0, 2) : [i, i + 1]; out = new Set(); kept = false; draw(); $('[data-q="' + i + '"]').focus(); };
+document.addEventListener('click', e => { const b = e.target.closest('[data-q]'); if (b) { pickQ(+b.dataset.q, e.shiftKey); if (narrow.matches) ui.open('sheet', $('[data-q="' + b.dataset.q + '"]')); } });
+// On a phone the people stand in a sheet, because 24 rows lie between them and the headline.
+const narrow = matchMedia('(max-width: 900px)'), det = $('.det'), home = det.parentNode;
+$('#sheet').addEventListener('ui:open', () => $('#sb').append(det)); narrow.addEventListener('change', () => { if (!narrow.matches) { ui.close('sheet'); home.append(det); } });
+document.addEventListener('keydown', e => { const b = e.target.closest?.('[data-q]'); if (!b) return; const i = +b.dataset.q, to = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: N - 1 }[e.key]; if (to == null) return; e.preventDefault(); if (e.shiftKey) { if (to >= 0 && to < N) pickQ(to, true); } else $('[data-q="' + to + '"]')?.focus(); });
+$('#prev').addEventListener('click', () => { at++; load(); }); $('#next').addEventListener('click', () => { at--; load(); });
+document.addEventListener('ui:state', () => { at = 1; load(); if (ui.state === 'trying') { out = new Set(['Kira Tanaka', 'Noah Krause']); detail(); if (narrow.matches) setTimeout(() => ui.open('sheet'), 0); } });
+</script>
+</body>
+</html>

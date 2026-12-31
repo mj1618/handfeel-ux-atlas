@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sales and labour against goal</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page { max-width: 1120px; margin-inline: auto; }
+.ui-page > *, .ui-stack > * { min-width: 0; }
+h1 { font-size: var(--fs-16); line-height: 32px; font-weight: var(--fw-strong); }
+.top { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-6); align-items: center; justify-content: space-between; }
+.fig { font-size: 40px; line-height: 48px; font-weight: var(--fw-strong); letter-spacing: -.028em; font-variant-numeric: tabular-nums; text-wrap: balance; overflow-wrap: anywhere; }
+.why { font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); text-wrap: pretty; margin-top: var(--sp-1); } .why b { color: var(--text); font-weight: var(--fw-strong); }
+.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bad { color: var(--bad); font-weight: var(--fw-strong); }
+.rows { list-style: none; padding: 0; border-top: 1px solid var(--line); } .rows > li { border-bottom: 1px solid var(--line); padding: var(--sp-3) 0; display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); align-items: center; justify-content: space-between; } .rows > li > :first-child { flex: 1 1 160px; min-width: 0; }
+.per { display: flex; align-items: center; gap: var(--sp-1); } .per b { min-width: 172px; text-align: center; font-weight: var(--fw-medium); }
+.track { display: block; height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; } .track i { display: block; height: 100%; width: calc(var(--v) * 1%); background: var(--c1); }
+.pv { display: none; }
+@container ui-table (max-width: 640px) { .pv { display: inline; } .ui-table--reflow tbody tr.ui-table__expand:not([hidden]) { display: block; padding: 0; } .ui-table--reflow tbody tr.ui-table__expand > td { display: block; padding: 4px 0 12px; } .ui-table--reflow tfoot, .ui-table--reflow tfoot tr { display: block; } .ui-table--reflow tfoot td { display: none; border: 0 !important; } .ui-table--reflow tfoot tr { display: flex; justify-content: space-between; padding: 12px 16px 12px 2px; } .ui-table--reflow tfoot [data-m="title"], .ui-table--reflow tfoot [data-m="end"] { display: block; padding: 0; height: auto; } }
+@media (max-width: 640px) { .ui-page { padding-bottom: 96px; } .fig { font-size: 30px; line-height: 38px; } .per { width: 100%; justify-content: space-between; } .per b { min-width: 0; } }
+.cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)) 124px; gap: 4px; } .cal > .h { font-size: var(--fs-13); color: var(--text-muted); padding: 0 8px 2px; }
+.d { font: inherit; text-align: left; color: var(--text); background: var(--surface); border: 1px solid var(--line-press); border-radius: var(--r-md); min-height: 82px; padding: 6px 8px; display: grid; align-content: space-between; gap: 2px; cursor: pointer; font-variant-numeric: tabular-nums; min-width: 0; } .d:hover { background: var(--wash-1); }
+.d .dt { font-size: var(--fs-13); color: var(--text-muted); display: flex; justify-content: space-between; } .d b { font-size: var(--fs-16); font-weight: var(--fw-strong); } .d .df { font-size: var(--fs-13); color: var(--text-muted); }
+.d.low { background: color-mix(in oklab, var(--bad) 9%, var(--surface)); border-color: color-mix(in oklab, var(--bad) 40%, var(--surface)); } .d.low .df { color: var(--bad); font-weight: var(--fw-strong); }
+.d.plan { border-color: var(--line); border-style: dashed; cursor: default; background: none; } .d.plan b { font-weight: var(--fw-regular); color: var(--text-muted); } .d.shut { border-color: transparent; background: var(--surface-2); cursor: default; }
+.wk { display: grid; align-content: center; padding-left: var(--sp-4); font-variant-numeric: tabular-nums; } .wk span { font-size: var(--fs-13); color: var(--text-muted); } .short { display: none; }
+#pop { width: 320px; } #pop dl { font-variant-numeric: tabular-nums; }
+@media (max-width: 760px) { .cal { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; } .cal > .h { padding: 0; text-align: center; } .cal > .h:nth-child(8) { display: none; } .wk { grid-column: 1 / -1; grid-row: auto; padding: 2px 0 10px; display: flex; justify-content: space-between; } .d { min-height: 58px; padding: 4px; text-align: center; } .d .dt { justify-content: center; gap: 3px; font-size: var(--fs-12); } .d b { font-size: var(--fs-13); } .d .df, .full { display: none; } .d.low b { color: var(--bad); } .short { display: inline; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="top"><h1 tabindex="-1">December against goal</h1><span class="ui-segment" role="group" aria-label="Show"><button aria-pressed="true" data-value="sales">Sales</button><button aria-pressed="false" data-value="labour">Labour</button><button aria-pressed="false" data-value="guests">Guests</button></span></header>
+  <div class="ui-stack ui-stack--lg" data-ui-when="default ahead-of-goal no-goal">
+    <div aria-live="polite"><p class="fig" id="ans"></p><p class="why" id="sub"></p></div>
+    <div id="gf" hidden><form class="ui-row ui-row--wrap" id="gform" style="align-items:end"><div class="ui-field"><label class="ui-label" for="goal">Sales goal for December</label><div class="ui-control ui-control--lg"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="goal" inputmode="numeric" value="240,000" aria-describedby="ge"></div></div><button class="ui-btn ui-btn--primary ui-btn--lg">Set goal</button></form><p class="ui-help" id="ge" style="margin-top:var(--sp-2)">It is shared out over the days, most to Friday and Saturday.</p></div>
+    <div><div class="cal" id="c" role="group" aria-label="Days of December"></div></div>
+  </div>
+  <div data-ui-when="loading" hidden aria-busy="true" class="ui-stack ui-stack--lg"><span class="ui-sr">Loading</span><span class="ui-skel" style="width:min(420px,80%);height:40px"></span><span class="ui-skel" style="width:min(560px,95%)"></span><span class="ui-skel" style="height:200px"></span><span class="ui-skel"></span><span class="ui-skel"></span><span class="ui-skel" style="width:70%"></span></div>
+  <div data-ui-when="not-loaded" hidden><div class="ui-alert ui-alert--bad" role="alert"><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">The figures could not be loaded</p><p>Sales on the till are safe. Only this report is missing.</p></div><button class="ui-btn ui-btn--sm" data-again>Try again</button></div></div>
+</main>
+<div class="ui-popover ui-popover--sheet" id="pop" popover aria-labelledby="pt"><div class="ui-stack ui-stack--sm"><h2 class="ui-strong" id="pt" style="font-size:var(--fs-16)"></h2><dl class="ui-dl" id="pd"></dl><div class="ui-field"><label class="ui-label" for="note">Why was it like this? <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="note" placeholder="Large party, rain, somebody sick"></div><button class="ui-btn" id="save">Save note</button></div></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date;
+const sum = (a, f = x => x) => a.reduce((t, x, i) => t + f(x, i), 0), many = (n, w, p) => n.toLocaleString('en-AU') + ' ' + (n === 1 ? w : p || w + 's');
+const cash = n => (n < 0 ? '\u2212' : '') + '$' + Math.round(Math.abs(n)).toLocaleString('en-AU'), rnd = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const day = d => d.getDate() + ' ' + MON[d.getMonth()];
+document.addEventListener('click', e => { if (e.target.closest('[data-again]')) { ui.setState('default'); $('h1').focus(); ui.say('Loaded'); } });
+// The month's goal is shared out by weekday. Today counts from tomorrow on, when the till is closed.
+const SHARE = [8.2, 5.2, 5.6, 6.2, 7.4, 10.8, 12], SHUT = { 25: 'Closed' }, LG = 28, DONE = 27; let V, goal, view = 'sales', cur, unit;
+const NOTE = { 19: 'Party of 40 cancelled', 11: 'Two people sick' };
+function make() { const r = rnd(811), good = ui.state === 'ahead-of-goal'; unit = 0; V = Array.from({ length: 31 }, (_, i) => { const n = i + 1, d = new Date(2026, 11, n), w = d.getDay(); if (!SHUT[n]) unit += SHARE[w]; return { n, d, w, k: SHARE[w], shut: SHUT[n], f: (good ? 1.03 : .97) + (r() - .5) * .16 + (n === 19 && !good ? -.24 : 0) + (n === 11 && !good ? -.1 : 0), l: LG + (r() - .42) * 5 + (n === 19 && !good ? 6 : 0), avg: 34 + r() * 5, note: NOTE[n] && !good ? NOTE[n] : '' }; }); }
+const G = d => d.k / unit * (goal || 240000), sales = d => Math.round(d.k / unit * 240000 * d.f), guests = d => Math.round(sales(d) / d.avg), gg = d => Math.round(G(d) / 36.5), plus = (n, f) => (n < 0 ? '\u2212' : '+') + f(Math.abs(n));
+const got = { sales, labour: d => d.l, guests }, aim = { sales: G, labour: () => LG, guests: gg }, fmt = { sales: cash, labour: v => v.toFixed(1) + '%', guests: v => Math.round(v).toLocaleString('en-AU') };
+const isLow = d => goal && (view === 'labour' ? d.l > LG + 3 : got[view](d) < aim[view](d) * .9);
+const dif = d => { const x = got[view](d) - aim[view](d); return view === 'labour' ? (Math.abs(x) < .05 ? 'on goal' : Math.abs(x).toFixed(1) + (x > 0 ? ' over' : ' under')) : plus(x, fmt[view]); };
+const k = v => view === 'sales' ? (v / 1000).toFixed(1) + 'k' : view === 'labour' ? Math.round(v) + '%' : Math.round(v);
+function draw() {
+  const past = V.filter(d => !d.shut && d.n <= DONE), left = V.filter(d => !d.shut && d.n > DONE), s = sum(past, sales), a = sum(past, G), x = s - a, L = sum(past, d => sales(d) * d.l) / s;
+  $('#gf').hidden = !!goal;
+  if (!goal) { $('#ans').textContent = cash(s) + ' so far'; $('#sub').textContent = 'Set a goal to see which days fall short.'; }
+  else if (view === 'labour') { $('#ans').textContent = 'Labour is ' + L.toFixed(1) + '% of sales'; const o = past.filter(isLow).length; $('#sub').innerHTML = '<b>The goal is ' + LG + '%.</b> ' + many(o, 'day was', 'days were') + ' more than 3 points over. One point is worth ' + cash(s / 100) + '.'; }
+  else if (view === 'guests') { const g = sum(past, guests), y = g - sum(past, gg); $('#ans').textContent = many(Math.abs(y), 'guest') + (y < 0 ? ' behind goal' : ' ahead of goal'); $('#sub').innerHTML = '<b>' + g.toLocaleString('en-AU') + ' guests so far.</b> They spend ' + ui.money(s / g) + ' each.'; }
+  else { const need = goal - s, per = need / left.length, usual = sum(left, d => sales(d)) / left.length; $('#ans').textContent = cash(Math.abs(x)) + (x < 0 ? ' behind goal' : ' ahead of goal'); $('#sub').innerHTML = '<b>' + cash(per) + ' a day needed on the last ' + left.length + ' days.</b> ' + (x < 0 ? 'Such days usually bring ' + cash(usual) + '. ' : '') + 'So far ' + cash(s) + ' of ' + cash(goal) + '.'; }
+  let h = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun', 'Week'].map(x => '<span class="h">' + x + '</span>').join('');
+  for (let i = 0; i < 35; i += 7) { const wk = []; for (let j = 0; j < 7; j++) { const d = V[i + j - 1]; if (d) { wk.push(d); h += cell(d); } else h += '<span></span>'; }
+    const p = wk.filter(d => !d.shut && d.n <= DONE), sm = f => view === 'labour' ? sum(p, d => sales(d) * f(d)) / sum(p, sales) : sum(p, f), v = p.length ? sm(got[view]) : 0, g = p.length ? sm(aim[view]) : 0;
+    h += '<div class="wk"><b>' + (p.length ? fmt[view](v) : '') + '</b><span>' + (p.length ? goal ? view === 'labour' ? Math.abs(v - g).toFixed(1) + (v > g ? ' over' : ' under') : plus(v - g, fmt[view]) + ' to goal' : 'this week' : 'Still to come') + '</span></div>'; }
+  $('#c').innerHTML = h;
+}
+function cell(d) { const dt = '<span class="dt"><span>' + d.n + '</span>' + (d.note && d.n <= DONE ? '<span title="Has a note">' + ui.icon('chat', 'sm') + '</span>' : '') + '</span>';
+  if (d.shut) return '<div class="d shut">' + dt + '<span class="df" style="display:block">' + d.shut + '</span></div>';
+  if (d.n > DONE) return '<div class="d plan">' + dt + '<b><span class="full">' + fmt[view](aim[view](d)) + '</span><span class="short">' + k(aim[view](d)) + '</span></b><span class="df">' + (d.n === 28 ? 'goal, today' : 'goal') + '</span></div>';
+  const v = got[view](d); return '<button class="d' + (isLow(d) ? ' low' : '') + '" data-n="' + d.n + '" data-ui-popover="pop" aria-label="' + DAYS[d.w] + ' ' + d.n + ' December, ' + fmt[view](v) + (goal ? ', ' + dif(d).replace('\u2212', 'minus ') + ' to goal' : '') + (d.note ? ', has a note' : '') + '">' + dt + '<b><span class="full">' + fmt[view](v) + '</span><span class="short">' + k(v) + '</span></b><span class="df">' + (goal ? dif(d) : '') + '</span></button>'; }
+document.addEventListener('click', e => { const b = e.target.closest('[data-n]'); if (!b) return; cur = V[b.dataset.n - 1]; const d = cur; $('#pt').textContent = DAYS[d.w] + ' ' + d.n + ' December';
+  $('#pd').innerHTML = [['Sales', cash(sales(d)) + (goal ? ' of ' + cash(G(d)) : '')], ['Guests', guests(d) + (goal ? ' of ' + gg(d) : '')], ['Each guest spent', ui.money(sales(d) / guests(d))], ['Labour', d.l.toFixed(1) + '%, goal ' + LG + '%'], ['Labour cost', cash(sales(d) * d.l / 100)]].map(r => '<dt>' + r[0] + '</dt><dd class="n">' + r[1] + '</dd>').join(''); $('#note').value = d.note; });
+$('#save').addEventListener('click', () => { const n = cur.n, was = cur.note, d = cur; d.note = $('#note').value.trim(); ui.hide($('#pop')); draw(); $('[data-n="' + n + '"]').focus(); if (d.note !== was) ui.toast(d.note ? 'Note saved' : 'Note removed', { action: 'Undo', onAction() { d.note = was; draw(); } }); });
+$('#note').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('#save').click(); } });
+document.addEventListener('keydown', e => { const b = e.target.closest?.('[data-n]'), s = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 7, ArrowUp: -7 }[e.key]; if (!b || !s) return; let n = +b.dataset.n + s; if (Math.abs(s) === 1) while (n > 0 && n <= DONE && V[n - 1].shut) n += s; const t = $('[data-n="' + n + '"]'); if (t) { e.preventDefault(); t.focus(); } });
+$('.ui-segment').addEventListener('ui:change', e => { view = e.detail.value; draw(); });
+$('#gform').addEventListener('submit', e => { e.preventDefault(); const v = +$('#goal').value.replace(/[^\d.]/g, ''), bad = !(v > 0); $('#goal').setAttribute('aria-invalid', bad); $('#ge').className = bad ? 'ui-error' : 'ui-help'; $('#ge').textContent = bad ? 'Write an amount, such as 240,000' : 'It is shared out over the days, most to Friday and Saturday.'; if (bad) return $('#goal').focus(); goal = v; draw(); $('h1').focus(); });
+document.addEventListener('ui:state', () => { goal = ui.state === 'no-goal' ? 0 : 240000; make(); draw(); });
+</script>
+</body>
+</html>

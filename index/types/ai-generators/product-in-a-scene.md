@@ -84,3 +84,4 @@ One column: photo, scenes in three columns, text box, then the picture. After a 
 - [Background remover](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/background-remover.md) in Image editors: One press cuts the product out. Brush what went wrong, then choose a new background.
 - [Image generator with style pictures](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators/image-style-picker.md): Nine pictures of the same scene show the styles. Press one, choose the shape, and make.
 - [Edit with a prompt](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/ai-edit-prompt.md) in Image editors: Write what should change. Three new versions appear beside the original.
+- Alternative to [First and last frame](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-video-and-music/first-and-last-frame.md) in AI video and music makers: Choose the first and the last picture. The clip in between is made for you.

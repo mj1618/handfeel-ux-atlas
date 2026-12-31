@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blood pressure from a photo of the monitor</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.wrap { max-width: 1040px; margin: 0 auto; padding: 32px; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px 48px; align-items: start; }
+.wrap h1 { margin: 0; grid-column: 1 / -1; font-size: 24px; line-height: 32px; letter-spacing: -.018em; }
+.cam { position: relative; border-radius: 16px; overflow: hidden; background: var(--strong); aspect-ratio: 5 / 4; }
+.cam svg.scene { display: block; width: 100%; height: 100%; }
+.cam.is-blur .shot { filter: blur(7px); }
+.hint { position: absolute; left: 0; right: 0; top: 14px; text-align: center; margin: 0; pointer-events: none; } .hint span { display: inline-block; background: var(--strong); color: var(--on-strong); border-radius: 99px; padding: 4px 14px; font-size: 14px; line-height: 22px; }
+.shutter { position: absolute; bottom: 16px; left: 50%; translate: -50% 0; }
+.shutter .ui-btn { height: 52px; padding: 0 24px; border-radius: 99px; font-size: 16px; }
+.nums { display: grid; gap: 16px; }
+.num { display: grid; grid-template-columns: minmax(0, 1fr) 132px; gap: 4px 16px; align-items: center; }
+.num label { font-size: 16px; font-weight: 500; } .num label small { display: block; font-size: 13px; font-weight: 400; color: var(--text-muted); }
+.num input { height: 64px; width: 100%; border: 1px solid var(--line-field); border-radius: var(--r-lg); background: var(--surface); color: var(--text); font: 600 34px/1 var(--font-ui); font-variant-numeric: tabular-nums; text-align: center; }
+.num input:focus { outline: 2px solid var(--accent); outline-offset: 0; } .num.is-doubt input { border: 2px solid var(--warn); }
+.ask { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.mini { display: block; width: 72px; height: 44px; border-radius: 6px; }
+.saved { border-top: 1px solid var(--line); padding-top: 12px; }
+.cam .ui-empty { position: absolute; inset: 0; background: var(--surface-2); align-content: center; padding: 16px; }
+@media (max-width: 860px) { .wrap { grid-template-columns: minmax(0, 1fr); padding: 16px; gap: 16px; } .hint { top: 5px; } .hint span { font-size: 13px; padding: 2px 12px; } .shutter { bottom: 8px; } .shutter .ui-btn { height: 48px; } .num input { height: 56px; font-size: 28px; } .nums { gap: 12px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1 id="title">Photograph the monitor</h1>
+  <div class="cam" id="cam">
+    <svg class="scene" viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice" role="img" id="scene"></svg>
+    <p class="hint"><span id="hint">Fit the three numbers into the frame</span></p>
+    <div class="shutter"><button class="ui-btn ui-btn--primary" id="shoot"><i data-ui-icon="image"></i><span>Take photo</span></button></div>
+    <div class="ui-empty" id="denied" hidden><h3>The camera is switched off for this page</h3><p>Allow it in the browser’s address bar, choose a photo you already have, or type the numbers.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="choose">Choose a photo</button></div></div>
+  </div>
+  <form class="nums" id="form" novalidate>
+    <div class="num"><label for="u">Upper <small>SYS</small></label><input id="u" inputmode="numeric" maxlength="3" autocomplete="off"></div>
+    <div class="num"><label for="l">Lower <small>DIA</small></label><input id="l" inputmode="numeric" maxlength="3" autocomplete="off"></div>
+    <div class="num"><label for="p">Pulse <small>Beats a minute</small></label><input id="p" inputmode="numeric" maxlength="3" autocomplete="off"></div>
+    <p class="ui-error" id="err" hidden></p>
+    <button class="ui-btn ui-btn--xl ui-btn--block" id="save">Save reading</button>
+    <p class="ui-small ui-muted" id="under" style="margin:0">Or type them yourself.</p>
+    <div class="saved" id="saved"></div>
+    <p class="ui-small ui-muted" style="margin:0">Invented readings, not medical advice.</p>
+  </form>
+</main>
+<script>
+const $ = id => document.getElementById(id), F = { u: $('u'), l: $('l'), p: $('p') };
+// seven bars per digit, as on the monitor
+const ON = ['abcdef','bc','abged','abgcd','fgbc','afgcd','afgedc','abc','abcdefg','abcdfg'];
+function digit(d, x, y, s) { const w = 26 * s, h = 48 * s, t = 6 * s, m = h / 2, P = { a: [x, y, w, 0], b: [x + w, y, 0, m], c: [x + w, y + m, 0, m], d: [x, y + h, w, 0], e: [x, y + m, 0, m], f: [x, y, 0, m], g: [x, y + m, w, 0] };
+  return [...ON[d]].map(k => { const [a, b, c, e] = P[k], g = t * .65; return c ? `M${a + g} ${b}h${c - 2 * g}` : `M${a} ${b + g}v${e - 2 * g}`; }).join('') ; }
+const num = (n, xr, y, s) => `<path d="${[...String(n)].map((d, i, a) => digit(+d, xr - (a.length - i) * 40 * s, y, s)).join('')}" fill="none" stroke="var(--text)" stroke-width="${6 * s}" stroke-linecap="round"/>`;
+const real = { u: 138, l: 86, p: 71 };
+function scene(mode) {
+  const box = (x, y, w, h, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="none" stroke="var(--${c})" stroke-width="3"/>`;
+  $('scene').innerHTML = `<defs><radialGradient id="gl"><stop offset="0" stop-color="var(--surface)" stop-opacity=".95"/><stop offset="1" stop-color="var(--surface)" stop-opacity="0"/></radialGradient></defs>
+  <g class="shot"><rect width="500" height="400" fill="color-mix(in oklab, var(--warn) 22%, var(--strong))"/><g transform="rotate(-2 250 200)"><rect x="96" y="34" width="308" height="350" rx="34" fill="var(--surface)"/><rect x="126" y="62" width="248" height="236" rx="12" fill="color-mix(in oklab, var(--good) 14%, var(--surface-2))"/>
+  <g fill="var(--text)" font-family="var(--font-ui)" font-size="13" font-weight="600"><text x="140" y="92">SYS</text><text x="140" y="172">DIA</text><text x="140" y="250">PULSE</text></g>
+  ${num(real.u, 360, 78, 1.3)}${num(real.l, 360, 158, 1.3)}${num(real.p, 360, 240, .85)}
+  <circle cx="250" cy="340" r="24" fill="var(--surface-2)" stroke="var(--line-press)"/><ellipse cx="338" cy="104" rx="36" ry="30" fill="url(#gl)"/></g></g>
+  ${mode === 'aim' ? `<path d="M112 80V50h30M358 50h30v30M388 282v30h-30M142 312h-30v-30" fill="none" stroke="var(--accent)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>` : ''}
+  ${mode === 'read' ? `<g transform="rotate(-2 250 200)">${box(194, 66, 172, 82, 'warn')}${box(240, 148, 126, 80, 'accent')}${box(280, 231, 84, 56, 'accent')}</g>` : ''}`;
+  $('scene').setAttribute('aria-label', !mode ? 'Your photo of the monitor' : mode === 'aim' ? 'Camera picture of a blood pressure monitor' : 'Your photo: upper 138, lower 86, pulse 71, with light on the last upper digit');
+}
+let step = 'aim', saved = [{ t: 'Yesterday, 6:30 pm', r: '131/83', p: 70 }];
+const doubt = on => { const n = F.u.closest('.num'); n.classList.toggle('is-doubt', on); n.querySelector('.ask')?.remove(); if (on) { n.insertAdjacentHTML('beforeend', `<div class="ask" role="group" aria-label="Which is on the monitor?"><span>Light on the last digit. Is it</span><button type="button" class="ui-btn" data-v="138">138</button><button type="button" class="ui-btn" data-v="136">136</button></div>`); } };
+function go(s) {
+  step = s; $('err').hidden = true; $('denied').hidden = s !== 'denied'; $('cam').classList.toggle('is-blur', s === 'blur');
+  scene(s === 'read' || s === 'clear' ? 'read' : s === 'aim' ? 'aim' : ''); const b = $('shoot'); b.hidden = s === 'denied'; b.removeAttribute('aria-busy');
+  b.querySelector('span').textContent = s === 'aim' ? 'Take photo' : 'Take it again'; b.classList.toggle('ui-btn--primary', s === 'aim' || s === 'blur');
+  $('hint').textContent = { aim: 'Fit the three numbers into the frame', reading: 'Reading the numbers', read: 'Your photo', blur: 'Too blurred to read', denied: '' }[s]; $('hint').parentElement.hidden = s === 'denied';
+  $('title').textContent = { read: 'Check the numbers', blur: 'That photo is too blurred' }[s] || 'Photograph the monitor';
+  $('save').classList.toggle('ui-btn--primary', s === 'read'); $('under').textContent = s === 'read' ? 'The photo is deleted once you save.' : s === 'blur' ? 'Hold still a hand’s width away and take it again, or type the numbers.' : 'Or type them yourself.';
+  if (s === 'read') { F.u.value = 138; F.l.value = real.l; F.p.value = real.p; doubt(true); ui.say('Upper 138 or 136, lower 86, pulse 71. Please check.'); }
+}
+$('shoot').onclick = () => { if (step !== 'aim') { Object.values(F).forEach(i => i.value = ''); doubt(false); go('aim'); return; } go('reading'); $('shoot').setAttribute('aria-busy', 'true'); setTimeout(() => { if (ui.state === 'blurred' && !go.once) { go.once = 1; go('blur'); } else { go('read'); if (innerWidth < 860) $('form').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } }, 900); };
+$('choose').onclick = () => { go('reading'); $('shoot').setAttribute('aria-busy', 'true'); setTimeout(() => go('read'), 900); };
+$('form').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) { F.u.value = b.dataset.v; doubt(false); $('err').hidden = true; $('save').focus(); } });
+F.u.addEventListener('input', () => { if (F.u.closest('.num').classList.contains('is-doubt')) doubt(false); });
+$('form').addEventListener('submit', e => {
+  e.preventDefault(); const u = +F.u.value, l = +F.l.value, p = +F.p.value, say = (t, f) => { $('err').hidden = false; $('err').textContent = t; f.focus(); };
+  if (!u) return say('Take a photo, or type the upper number.', F.u); if (!l) return say('The lower number is missing.', F.l);
+  if (F.u.closest('.num').classList.contains('is-doubt')) return say('Say first which upper number is right.', $('form').querySelector('[data-v]'));
+  if (l >= u) return say('Upper must be the higher number.', F.u);
+  const before = saved; saved = [{ t: 'Today, 10:42 am', r: `${u}/${l}`, p }, ...saved]; Object.values(F).forEach(i => i.value = ''); list(); go('aim'); ui.settle($('shoot'));
+  ui.toast(`${u}/${l} saved`, { action: 'Undo', onAction() { saved = before; list(); } });
+});
+function list() { $('saved').innerHTML = saved.slice(0, 2).map(s => `<div class="ui-spread" style="padding:4px 0"><span class="ui-num"><b>${s.r}</b>${s.p ? `, pulse ${s.p}` : ''}</span><span class="ui-small ui-muted">${s.t}</span></div>`).join(''); }
+document.addEventListener('ui:state', () => { list(); go({ check: 'read', blurred: 'blur', 'no-camera': 'denied' }[ui.state] || 'aim'); if (ui.state === 'blurred') go.once = 1; });
+</script>
+</body>
+</html>

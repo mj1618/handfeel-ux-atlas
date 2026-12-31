@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Public link view</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+* { min-width: 0; } h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; } [tabindex="-1"]:focus { outline: 0; }
+h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.012em; text-wrap: balance; }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; } .g { display: grid; gap: var(--gap, 12px); align-content: start; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.rows { border-top: 1px solid var(--line); }
+.row { width: 100%; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: start; padding: 10px 8px; min-height: 48px; display: grid; grid-template-columns: 64px minmax(0, 1fr) 90px 100px 110px; gap: 4px 16px; align-items: center; } button.row { cursor: pointer; } button.row:hover { background: var(--wash-1); }
+.row .n, .row .i, .row .d { font-variant-numeric: tabular-nums; } .row .i, .row .n { color: var(--text-muted); } .row .w { overflow-wrap: anywhere; font-weight: var(--fw-medium); }
+@media (max-width: 640px) { h1 { font-size: 22px; line-height: 28px; } .row { grid-template-columns: minmax(0, 1fr) auto; padding: 10px 0; } .row .w { grid-area: 1 / 1; } .row .s { grid-area: 1 / 2; justify-self: end; } .row .n { grid-area: 2 / 1; } .row .i { display: none; } .row .d { grid-area: 2 / 2; justify-self: end; } }
+/* This option */
+body { background: var(--surface); }
+.from { background: var(--surface-2); border-bottom: 1px solid var(--line); padding: 10px 24px; } .from > div { max-width: 820px; margin-inline: auto; display: flex; flex-wrap: wrap; gap: 4px 16px; justify-content: space-between; align-items: center; font-size: var(--fs-13); }
+.from a { display: inline-flex; align-items: center; min-height: 28px; } main { max-width: 868px; margin-inline: auto; padding: 36px 24px 56px; display: grid; gap: 22px; } .top { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; align-items: end; } .big { font-size: 30px; line-height: 38px; }
+.row { grid-template-columns: 80px 1fr 1fr 110px; min-height: 52px; font-size: 15px; } .row .n { color: var(--text); font-weight: var(--fw-medium); } .row .v { color: var(--text-muted); }
+.ui-segment { justify-self: start; } .end { width: 100%; max-width: 440px; margin: 9vh auto 0; display: grid; gap: 12px; } .end .acts { margin-top: 8px; }
+@media (max-width: 640px) { .from { padding: 10px 16px; } main { padding: 24px 16px 40px; } .big { font-size: 26px; line-height: 32px; } .row { grid-template-columns: 1fr auto; } .row .n { grid-area: 1 / 1; } .row .v { grid-area: 2 / 1; } .top .acts { width: 100%; } .ui-segment { max-width: 100%; overflow-x: auto; } .ui-segment > button { white-space: nowrap; } }
+@media print { .from a, .top .acts, .ui-segment { display: none !important; } }
+</style>
+</head>
+<body>
+<div class="from"><div><span><b>Harrow Street</b> shared this page. You can read it, not change it.</span><a class="ui-link" href="#signin" id="team">Work here? Sign in</a></div></div>
+<main id="page"></main>
+<script>
+const $ = id => document.getElementById(id), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape;
+// The same page in every option of this type: today's orders to pack.
+const O = [[4171, 'Bellbird Primary School', 14, '11:00 am', 'late', 'SwiftPost'], [4174, 'Okafor and Daughters', 2, '11:00 am', 'late', 'SwiftPost'], [4182, 'Margaux Oyelaran', 3, '3:00 pm', 'part', 'SwiftPost'], [4183, 'Harbour Bakery', 6, '3:00 pm', '', 'SwiftPost'], [4185, 'Tomasz Wisniewski', 1, '4:30 pm', '', 'Cityvan'], [4186, 'Northside Physiotherapy and Sports Medicine', 4, '4:30 pm', '', 'Cityvan'], [4188, 'Ailsa McKinnon', 2, '4:30 pm', '', 'Cityvan'], [4190, 'Imogen Kerr', 5, '5:15 pm', '', 'Northline'], [4191, 'Rosa Delgado', 1, '5:15 pm', '', 'Northline'], [4168, 'Pellrowe Studio', 3, '11:00 am', 'done', 'SwiftPost'], [4169, 'Malik Osei', 2, '11:00 am', 'done', 'SwiftPost']].map(([no, who, n, by, st, via]) => ({ no, who, n, by, st, via }));
+const THINGS = ['Stoneware bowl, blue', 'Dinner plate, white', 'Linen napkins, set of 4', 'Serving spoon', 'Water jug, 1.2 litres'];
+const lines = o => { const k = Math.min(o.n, 3 + (o.no % 2)), out = Array.from({ length: k }, (_, i) => ({ what: THINGS[(o.no + i) % 5], n: 1 })); out[0].n += o.n - k; return out; };
+const status = o => o.st === 'done' ? '<span class="ui-status ui-status--done">Packed</span>' : o.st === 'late' ? '<span class="ui-status ui-status--bad">Late</span>' : o.st === 'part' ? '<span class="ui-status ui-status--part">Started</span>' : '<span class="ui-status">To pack</span>';
+const cells = o => `<span class="n">#${o.no}</span><span class="w">${esc(o.who)}</span><span class="i">${o.n} item${o.n > 1 ? 's' : ''}</span><span class="d">${o.by}</span><span class="s">${status(o)}</span>`;
+const open = () => O.filter(o => o.st !== 'done'), late = () => O.filter(o => o.st === 'late'), get = no => O.find(o => o.no === +no);
+const sum = () => `${open().length} to pack${late().length ? `, ${late().length} late` : ''}`;
+let via = 'all';
+const VIA = ['SwiftPost', 'Cityvan', 'Northline'];
+const END = { 'link-ended': ['This link has ended', 'It showed the orders of Harrow Street until Sunday 27 December.', '<button class="ui-btn ui-btn--primary" id="ask">Ask for a new link</button>'], 'asked': ['We asked Harrow Street', 'A new link comes to the email that the old one was sent to.', ''] };
+const rows = () => { const list = open().filter(o => via === 'all' || o.via === via); return `<h1 class="big" tabindex="-1">${list.length} parcel${list.length === 1 ? '' : 's'} to pick up today</h1>`; };
+const draw = () => { const s = ui.state, p = $('page');
+  if (s === 'password') { p.innerHTML = `<form class="end" id="pwf" novalidate><h1>Type the password</h1><p>It was sent to you with the link.</p><div class="ui-field"><label class="ui-label" for="pw">Password</label><div class="ui-control"><input class="ui-input" id="pw" type="password" aria-describedby="pw-e"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-reveal="pw" aria-label="Show password">${ui.icon('eye')}</button></div><p class="ui-error" id="pw-e" hidden>${ui.icon('alert', 'sm')}<span>Type the password from the message</span></p></div><div class="acts"><button class="ui-btn ui-btn--primary">Open the page</button></div></form>`; return; }
+  if (END[s]) { const [h, t, b] = END[s]; p.innerHTML = `<section class="end"><h1 tabindex="-1">${h}</h1><p>${t}</p><div class="acts">${b}</div></section>`; return; }
+  if (s === 'nothing-today') { p.innerHTML = '<section class="end"><h1 tabindex="-1">Nothing to pick up right now</h1><p>All parcels of today are gone. New ones show up here by themselves.</p></section>'; return; }
+  const list = open().filter(o => via === 'all' || o.via === via);
+  p.innerHTML = `<div class="top"><div>${rows()}<p class="q">Monday 28 December. Updates by itself, last at 2:41 pm.</p></div><div class="acts"><button class="ui-btn" id="print">${ui.icon('printer')}Print</button></div></div><span class="ui-segment" role="group" aria-label="Courier"><button aria-pressed="${via === 'all'}" data-value="all">All</button>${VIA.map(v => `<button aria-pressed="${via === v}" data-value="${v}">${v}</button>`).join('')}</span><div class="rows">${list.map(o => `<div class="row"><span class="n">#${o.no}</span><span class="v">${o.via}</span><span class="d">${o.st === 'late' ? '3:00 pm' : o.by}</span><span class="s">${o.st === 'part' || !o.st ? '<span class="ui-status">Not ready yet</span>' : status(o)}</span></div>`).join('')}</div><p class="q">Customer names and prices are left out. The link works until Thursday 31 December.</p>`; };
+$('page').addEventListener('ui:change', e => { via = e.detail.value; draw(); $$(`[data-value="${via}"]`)[0].focus(); });
+$('page').addEventListener('click', e => { if (e.target.closest('#print')) window.print(); if (e.target.closest('#ask')) { ui.setState('asked'); $$('h1')[0].focus(); } });
+$('page').addEventListener('submit', e => { e.preventDefault(); if (!$('pw').value) { $('pw-e').hidden = false; $('pw').setAttribute('aria-invalid', 'true'); return $('pw').focus(); } ui.setState('default'); $$('h1')[0].focus(); });
+$('team').onclick = e => { e.preventDefault(); ui.toast('Sign-in opens. After it, you land on this page in Orders'); };
+document.addEventListener('ui:state', () => { via = ui.state === 'one-courier' ? 'Cityvan' : 'all'; draw(); });
+</script>
+</body>
+</html>

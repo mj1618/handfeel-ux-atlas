@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rate plan editor: price, meals and cancellation beside what the guest reads</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } p, h1, h2, h3 { margin: 0; } [hidden] { display: none !important; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 24px 32px 40px; } h1 { font-size: var(--fs-24); line-height: var(--lh-24); margin-bottom: 24px; overflow-wrap: anywhere; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) 372px; gap: 56px; align-items: start; } #f { display: grid; gap: 30px; min-width: 0; }
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; gap: 12px; } legend { padding: 0 0 10px; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+.say { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .say .ui-input { width: 72px; } .say .ui-select { width: auto; } .in { padding-left: 28px; }
+.own { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; } .meals { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.meals label { position: relative; display: grid; gap: 4px; justify-items: start; align-content: center; min-height: 64px; padding: 10px 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); cursor: pointer; font-weight: var(--fw-medium); } .meals input { position: absolute; inset: 0; opacity: 0; cursor: pointer; margin: 0; } .meals label:hover { background: var(--wash-1); } .meals label:has(:checked) { background: var(--wash-accent); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); } .meals label:has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+.rooms { display: flex; flex-wrap: wrap; gap: 10px 24px; }
+.see { position: sticky; top: 24px; display: grid; gap: 12px; } .see > h2 { font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); }
+.guest { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 20px; display: grid; gap: 14px; box-shadow: 0 1px 2px color-mix(in oklab, var(--text) 8%, transparent); } .guest h3 { font-size: var(--fs-20); line-height: var(--lh-20); overflow-wrap: anywhere; } .guest .pr { font-size: var(--fs-32); line-height: 1.1; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .guest .pr small { font-size: var(--fs-14); font-weight: var(--fw-regular); color: var(--text-muted); } .guest ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; } .guest li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; } .guest .good { color: var(--good); }
+.each { display: grid; gap: 6px; margin: 0; } .each div { display: flex; justify-content: space-between; gap: 12px; } .each dt { color: var(--text-muted); } .each dd { margin: 0; font-variant-numeric: tabular-nums; } .each .low dd { color: var(--bad); font-weight: var(--fw-strong); }
+@media (max-width: 960px) { .wrap { padding: 16px 16px 40px; } .split { grid-template-columns: minmax(0, 1fr); gap: 24px; } .see { position: static; } .see { order: -1; } .see > h2, .each { display: none; } .guest { padding: 16px; gap: 10px; } .guest h3 { display: none; } .guest .pr { font-size: var(--fs-24); } }
+@media (max-width: 640px) { .meals, .own { grid-template-columns: 1fr 1fr; } .in { padding-left: 0; } h1 { margin-bottom: 16px; } }
+</style>
+</head>
+<body>
+<main class="wrap"><h1 id="h"></h1>
+<div class="split">
+  <form id="f" novalidate>
+    <div class="ui-field"><label class="ui-label" for="nm">Name guests see</label><input class="ui-input" id="nm" maxlength="60" autocomplete="off"><p class="ui-error" id="nm-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+    <fieldset><legend>Price for a night</legend>
+      <div><span class="ui-segment" role="group" aria-label="How the price is set" id="how"><button type="button" data-value="follow">Follows Flexible</button><button type="button" data-value="own">Its own price</button></span></div>
+      <div class="say" id="fo"><input class="ui-input ui-input--num" id="amt" inputmode="decimal" aria-label="Amount"><span class="ui-select"><select id="unit" aria-label="Percent or dollars"><option value="%">%</option><option value="$">dollars</option></select></span><span class="ui-select"><select id="dir" aria-label="Less or more"><option value="-1">less than</option><option value="1">more than</option></select></span><span>Flexible</span></div>
+      <div class="own" id="ow"></div><p class="ui-error" id="pr-e" hidden role="alert"><i data-ui-icon="alert sm"></i><span></span></p></fieldset>
+    <fieldset><legend>Meals</legend><div class="meals" id="meals" role="radiogroup" aria-label="Meals"></div>
+      <label class="say" id="mc"><span>Adds</span><span class="ui-control" style="width:96px"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="mp" inputmode="decimal" style="width:100%"></span><span>for each adult and night</span></label></fieldset>
+    <fieldset><legend>If the guest cancels</legend>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="c" value="free"><span>Free until some days before</span></label>
+      <div class="say in" id="fr"><input class="ui-input ui-input--num" id="days" inputmode="numeric" aria-label="Days before"><span id="dw">days before, at</span><span class="ui-select"><select id="time" aria-label="Time of day"><option>12:00 pm</option><option>6:00 pm</option><option>11:59 pm</option></select></span><span>After that they pay</span><span class="ui-select"><select id="fee" aria-label="What a late cancellation costs"><option value="one">the first night</option><option value="half">half the stay</option><option value="all">the whole stay</option></select></span></div>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="c" value="none"><span>No money back</span></label></fieldset>
+    <fieldset><legend>Sold for</legend><div class="rooms" id="rooms"></div><p class="ui-error" id="ro-e" hidden role="alert"><i data-ui-icon="alert sm"></i><span>Choose at least one room type</span></p>
+      <div class="ui-field"><label class="ui-label" for="min">Shortest stay, nights</label><div class="ui-stepper" style="justify-self:start"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One night fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="min" type="number" min="1" max="28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One night more"><i data-ui-icon="plus sm"></i></button></div></div></fieldset>
+    <div class="ui-savebar" id="bar" hidden><p id="bt">Changes are not saved</p><button class="ui-btn" type="button" id="undo">Discard</button><button class="ui-btn ui-btn--primary" id="save">Save</button></div>
+  </form>
+  <aside class="see" aria-label="What the guest sees"><h2>What the guest sees</h2><div class="guest"><h3 id="g-n"></h3><p class="pr" id="g-p"></p><p class="ui-small ui-muted" id="g-d"></p><ul id="g-l"></ul></div><dl class="each" id="each"></dl></aside>
+</div></main>
+<script>
+const $ = id => document.getElementById(id), D = ui.date, usd = n => '$' + (Math.round(n * 100) % 100 ? n.toFixed(2) : Math.round(n).toLocaleString('en')), esc = ui.escape;
+const ROOMS = [['q', 'Queen room', 189], ['t', 'Twin room', 179], ['f', 'Family room', 259], ['s', 'Harbour suite', 349]], LOW = 120;
+const MEAL = { no: ['Room only', 0, 'No meals'], bb: ['Breakfast', 25, 'Breakfast every morning'], hb: ['Breakfast, dinner', 65, 'Breakfast and dinner every day'], fb: ['All meals', 95, 'Breakfast, lunch and dinner every day'] };
+const PLANS = { default: { name: 'Winter stay with breakfast', how: 'follow', amt: 10, unit: '%', dir: -1, own: {}, meal: 'bb', mp: 25, c: 'free', days: 2, time: '6:00 pm', fee: 'one', rooms: ['q', 't', 'f', 's'], min: 1 }, 'non-refundable': { name: 'Non-refundable', how: 'follow', amt: 10, unit: '%', dir: -1, own: {}, meal: 'no', mp: 0, c: 'none', days: 2, time: '6:00 pm', fee: 'one', rooms: ['q', 't', 'f', 's'], min: 1 } };
+PLANS['too-cheap'] = { ...PLANS['non-refundable'], name: 'Winter weekdays', c: 'free' }; PLANS['new-plan'] = { ...PLANS['non-refundable'], name: '', amt: 5, c: 'free' };
+let P, S, isNew = false;
+$('ow').innerHTML = ROOMS.map(([k, n]) => `<div class="ui-field"><label class="ui-label" for="o-${k}">${n}</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="o-${k}" data-o="${k}" inputmode="decimal"></div></div>`).join('');
+$('meals').innerHTML = Object.entries(MEAL).map(([k, [n]]) => `<label><input type="radio" name="m" value="${k}"><span>${n}</span></label>`).join('');
+$('rooms').innerHTML = ROOMS.map(([k, n]) => `<label class="ui-choice"><input class="ui-check" type="checkbox" value="${k}"><span>${n}</span></label>`).join('');
+const num = v => { const n = parseFloat(String(v).replace(/[$,\s]/g, '')); return Number.isFinite(n) && n >= 0 ? n : NaN; };
+const roomPrice = (k, p = P) => { const b = ROOMS.find(r => r[0] === k)[2]; if (p.how === 'own') return p.own[k] ?? b; return Math.round(p.unit === '%' ? b * (1 + p.dir * p.amt / 100) : b + p.dir * p.amt); };
+const price = k => roomPrice(k) + (P.meal === 'no' ? 0 : P.mp * 2);
+function fill() { $('nm').value = P.name; $('amt').value = P.amt; $('unit').value = P.unit; $('dir').value = P.dir; ROOMS.forEach(([k]) => { $('o-' + k).value = roomPrice(k); }); $('mp').value = P.mp; $('days').value = P.days; $('time').value = P.time; $('fee').value = P.fee; $('min').value = P.min; document.querySelector(`[name=m][value=${P.meal}]`).checked = true; document.querySelector(`[name=c][value=${P.c}]`).checked = true; $('rooms').querySelectorAll('input').forEach(i => { i.checked = P.rooms.includes(i.value); }); draw(); }
+function draw() {
+  $('how').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === P.how)); $('fo').hidden = P.how !== 'follow'; $('ow').hidden = P.how !== 'own'; $('mc').hidden = P.meal === 'no'; $('fr').hidden = P.c !== 'free'; $('dw').textContent = P.days === 1 ? 'day before, at' : 'days before, at';
+  $('h').textContent = isNew ? 'New rate plan' : S.name; $('g-n').textContent = P.name || 'Name of the plan';
+  const n = Math.max(2, P.min), a = D.fromIso('2027-01-08'), z = D.addDays(a, n), k = P.rooms[0] || 'q', per = price(k), rn = ROOMS.find(r => r[0] === k)[1], sum = per * n, f = d => `${['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}`;
+  $('g-p').innerHTML = `${usd(sum)} <small>for ${n} nights, ${usd(per)} a night</small>`; $('g-d').textContent = `${rn}, ${f(a)} to ${f(z)}, 2 adults`;
+  const li = (i, t, c = '') => `<li>${ui.icon(i)}<span class="${c}">${t}</span></li>`, by = f(D.addDays(a, -P.days)), fee = P.fee === 'one' ? `the first night, ${usd(per)}` : P.fee === 'half' ? `half the stay, ${usd(sum / 2)}` : `the whole stay, ${usd(sum)}`;
+  $('g-l').innerHTML = (P.c === 'free' ? li('check', `Cancel free until ${by}, ${P.time}<br><span class="ui-small ui-muted">After that you pay ${fee}</span>`) : li('lock', `No money back if you cancel<br><span class="ui-small ui-muted">You pay ${usd(sum)} when you book</span>`)) + li(P.meal === 'no' ? 'info' : 'check', P.meal === 'no' ? 'No meals included' : `${MEAL[P.meal][2]} included`) + (P.min > 1 ? li('calendar', `Only for ${P.min} nights or more`) : '');
+  const low = ROOMS.filter(([x]) => P.rooms.includes(x) && roomPrice(x) < LOW); $('each').innerHTML = ROOMS.filter(([x]) => P.rooms.includes(x)).map(([x, m]) => `<div class="${roomPrice(x) < LOW ? 'low' : ''}"><dt>${m}</dt><dd>${usd(price(x))} a night</dd></div>`).join('');
+  const e = Number.isNaN(P.amt) || (P.how === 'own' && Object.values(P.own).some(Number.isNaN)) ? 'Write the amount as a number, such as 10' : low.length ? `${low[0][1]} would cost ${usd(roomPrice(low[0][0]))}${low.length > 1 ? `, and ${low.length - 1} more ${low.length === 2 ? 'is' : 'are'} too low` : ''}. Your lowest price is ${usd(LOW)}.` : ''; $('pr-e').hidden = !e; $('pr-e').lastElementChild.textContent = e; $('amt').setAttribute('aria-invalid', !!e && P.how === 'follow'); $('ro-e').hidden = !!P.rooms.length;
+  $('bar').hidden = !isNew && JSON.stringify(P) === JSON.stringify(S); $('bt').textContent = isNew ? 'New rate plan, not on sale yet' : 'Changes are not saved'; $('save').textContent = isNew ? 'Put on sale' : 'Save'; return !e && P.rooms.length;
+}
+const nerr = m => { $('nm-e').hidden = !m; $('nm-e').lastElementChild.textContent = m; m ? $('nm').setAttribute('aria-invalid', 'true') : $('nm').removeAttribute('aria-invalid'); };
+$('f').addEventListener('input', e => { const t = e.target; if (t.id === 'nm') { P.name = t.value; nerr(''); } if (t.id === 'amt') P.amt = num(t.value || 0); if (t.id === 'unit') P.unit = t.value; if (t.id === 'dir') P.dir = +t.value; if (t.dataset.o) P.own = { ...P.own, [t.dataset.o]: num(t.value) }; if (t.id === 'mp') P.mp = num(t.value) || 0; if (t.id === 'days') P.days = Math.min(60, Math.round(num(t.value) || 0)); if (t.id === 'time' || t.id === 'fee') P[t.id] = t.value; if (t.id === 'min') P.min = Math.max(1, +t.value || 1); if (t.name === 'c') P.c = t.value; if (t.name === 'm') { P.meal = t.value; P.mp = MEAL[t.value][1]; $('mp').value = P.mp; } if (t.closest('#rooms')) P.rooms = [...$('rooms').querySelectorAll(':checked')].map(i => i.value); draw(); });
+$('how').addEventListener('ui:change', e => { const v = e.detail.value; if (v === P.how) return; if (v === 'own') { P.own = Object.fromEntries(ROOMS.map(([k]) => [k, roomPrice(k)])); ROOMS.forEach(([k]) => { $('o-' + k).value = P.own[k]; }); } P.how = v; if (v === 'follow') P.own = {}; draw(); });
+$('undo').onclick = () => { P = structuredClone(S); nerr(''); fill(); if (isNew) $('nm').focus(); };
+$('f').addEventListener('submit', e => { e.preventDefault(); P.name = P.name.trim(); if (!P.name) { nerr('Give it a name guests understand, such as Weekend with breakfast'); $('nm').focus(); return; } if (P.name.toLowerCase() === 'flexible') { nerr('There is already a plan called Flexible'); $('nm').focus(); return; } if (!draw()) { (P.rooms.length ? (P.how === 'follow' ? $('amt') : $('o-q')) : $('rooms').querySelector('input')).focus(); return; } const was = S, nw = isNew; S = structuredClone(P); isNew = false; draw(); ui.toast(nw ? `${P.name} is on sale` : `${P.name} saved`, { kind: 'good', action: nw ? undefined : 'Undo', onAction() { S = was; P = structuredClone(was); fill(); } }); });
+document.addEventListener('ui:state', () => { S = structuredClone(PLANS[ui.state] || PLANS.default); P = structuredClone(S); isNew = ui.state === 'new-plan'; if (ui.state === 'too-cheap') P.amt = 35; fill(); });
+</script>
+</body>
+</html>

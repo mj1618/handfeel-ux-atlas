@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clinic income by doctor</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page { max-width: 1120px; margin-inline: auto; }
+.ui-page > *, .ui-stack > * { min-width: 0; }
+h1 { font-size: var(--fs-16); line-height: 32px; font-weight: var(--fw-strong); }
+.top { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-6); align-items: center; justify-content: space-between; }
+.fig { font-size: 40px; line-height: 48px; font-weight: var(--fw-strong); letter-spacing: -.028em; font-variant-numeric: tabular-nums; text-wrap: balance; overflow-wrap: anywhere; }
+.why { font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); text-wrap: pretty; margin-top: var(--sp-1); } .why b { color: var(--text); font-weight: var(--fw-strong); }
+.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bad { color: var(--bad); font-weight: var(--fw-strong); }
+.rows { list-style: none; padding: 0; border-top: 1px solid var(--line); } .rows > li { border-bottom: 1px solid var(--line); padding: var(--sp-3) 0; display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); align-items: center; justify-content: space-between; } .rows > li > :first-child { flex: 1 1 160px; min-width: 0; }
+.per { display: flex; align-items: center; gap: var(--sp-1); } .per b { min-width: 172px; text-align: center; font-weight: var(--fw-medium); }
+.track { display: block; height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; } .track i { display: block; height: 100%; width: calc(var(--v) * 1%); background: var(--c1); }
+.pv { display: none; }
+@container ui-table (max-width: 640px) { .pv { display: inline; } .ui-table--reflow tbody tr.ui-table__expand:not([hidden]) { display: block; padding: 0; } .ui-table--reflow tbody tr.ui-table__expand > td { display: block; padding: 4px 0 12px; } .ui-table--reflow tfoot, .ui-table--reflow tfoot tr { display: block; } .ui-table--reflow tfoot td { display: none; border: 0 !important; } .ui-table--reflow tfoot tr { display: flex; justify-content: space-between; padding: 12px 16px 12px 2px; } .ui-table--reflow tfoot [data-m="title"], .ui-table--reflow tfoot [data-m="end"] { display: block; padding: 0; height: auto; } }
+@media (max-width: 640px) { .ui-page { padding-bottom: 96px; } .fig { font-size: 30px; line-height: 38px; } .per { width: 100%; justify-content: space-between; } .per b { min-width: 0; } }
+#t .open { display: flex; gap: var(--sp-2); align-items: center; font-weight: var(--fw-medium); text-align: left; min-height: 32px; } #t .open .ui-icon { flex: none; transition: transform var(--dur-1); } #t .open[aria-expanded="true"] .ui-icon { transform: rotate(90deg); }
+.inc { display: grid; grid-template-columns: minmax(60px, 1fr) 80px; gap: var(--sp-3); align-items: center; } .inc .n { text-align: right; font-weight: var(--fw-strong); }
+.in { display: grid; gap: var(--sp-4); padding: var(--sp-2) 0 var(--sp-5) var(--sp-6); max-width: 640px; white-space: normal; } .in dl div { display: flex; justify-content: space-between; gap: var(--sp-4); padding: 6px 0; border-bottom: 1px solid var(--line); }
+#t tfoot td { font-weight: var(--fw-strong); border-top: 1px solid var(--line-press); }
+@media (max-width: 640px) { .inc { grid-template-columns: 1fr; } .inc .track { display: none; } .in { padding-left: 0; } #t .open { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="top"><h1 tabindex="-1">Income by doctor</h1><div class="per" role="group" aria-label="Month"><button class="ui-btn ui-btn--icon" id="prev" aria-label="Month before"><i data-ui-icon="chevron-left"></i></button><b id="mo" aria-live="polite"></b><button class="ui-btn ui-btn--icon" id="next" aria-label="Next month"><i data-ui-icon="chevron-right"></i></button></div></header>
+  <div class="ui-stack ui-stack--lg" data-ui-when="default doctor-open all-assigned">
+    <div aria-live="polite"><p class="fig" id="ans"></p><p class="why" id="sub"></p></div>
+    <div class="ui-alert ui-alert--warn" id="un"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title" id="ut"></p><p>Nobody gets the credit until you say who did the work.</p></div><button class="ui-btn ui-btn--sm" data-ui-dialog="who">Say who</button></div>
+    <div><div class="ui-spread" style="margin-bottom:var(--sp-3)"><h2 class="ui-strong" style="font-size:var(--fs-16)">Doctors</h2><label class="ui-row ui-small"><span>Order</span><span class="ui-select ui-select--sm"><select id="ord"><option value="inc">Most income</option><option value="hour">Most per hour</option><option value="vis">Most visits</option></select></span></label></div>
+    <div class="ui-tablewrap"><table class="ui-table ui-table--reflow" id="t"><caption class="ui-sr">Visits, hours and income of each doctor</caption><thead><tr><th style="width:32%">Doctor</th><th class="is-num">Visits</th><th class="is-num">Hours</th><th class="is-num">Per hour</th><th class="is-num" style="width:32%">Income</th></tr></thead><tbody id="tb"></tbody><tfoot id="tf"></tfoot></table></div></div>
+  </div>
+  <div data-ui-when="loading" hidden aria-busy="true" class="ui-stack ui-stack--lg"><span class="ui-sr">Loading</span><span class="ui-skel" style="width:min(420px,80%);height:40px"></span><span class="ui-skel" style="width:min(560px,95%)"></span><span class="ui-skel" style="height:200px"></span><span class="ui-skel"></span><span class="ui-skel"></span><span class="ui-skel" style="width:70%"></span></div>
+  <div data-ui-when="not-loaded" hidden><div class="ui-alert ui-alert--bad" role="alert"><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">The figures could not be loaded</p><p>Invoices and visits are safe. Only this report is missing.</p></div><button class="ui-btn ui-btn--sm" data-again>Try again</button></div></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--lg" id="who"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Who did the work?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><ul class="rows" id="wl"></ul></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="save">Save</button></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date;
+const sum = (a, f = x => x) => a.reduce((t, x, i) => t + f(x, i), 0), many = (n, w, p) => n.toLocaleString('en-AU') + ' ' + (n === 1 ? w : p || w + 's');
+const cash = n => (n < 0 ? '\u2212' : '') + '$' + Math.round(Math.abs(n)).toLocaleString('en-AU'), rnd = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const day = d => d.getDate() + ' ' + MON[d.getMonth()];
+document.addEventListener('click', e => { if (e.target.closest('[data-again]')) { ui.setState('default'); $('h1').focus(); ui.say('Loaded'); } });
+// Income counts for the doctor who did the work, not for the one who opened the visit.
+const KIND = ['Consultations', 'Small operations', 'Tests', 'Vaccinations'], SPLIT = { osei: [.62, .2, .14, .04], priya: [.55, .28, .13, .04], rosa: [.7, .04, .2, .06], imogen: [.48, .36, .12, .04], seun: [.74, .03, .12, .11] };
+const DOC = [['priya', 'Dr Priya Raghunathan', 214, 118, 41860], ['imogen', 'Dr Imogen Kaur', 142, 84, 38220], ['osei', 'Dr Malik Osei', 268, 126, 36940], ['rosa', 'Dr Rosa Lindqvist', 156, 92, 27310], ['seun', 'Dr Oluwaseun Adebayo-Fitzgerald', 97, 64, 14780]];
+const LOOSE = [['INV-3318', 'Hugo Ashgrove', '23 December', 'Small operation', 420, 'imogen'], ['INV-3291', 'Kira Tanaka', '21 December', 'Consultation', 95, 'osei'], ['INV-3274', 'Sami Redfern', '18 December', 'Blood test', 140, 'priya']];
+const SHOW = 3, M = [[9, .94, 1], [10, 1.02, 1], [11, 1, 28 / 31]]; let at, open, loose, extra;
+const docs = i => DOC.map(([id, n, v, h, inc], k) => { const f = i === 2 ? 1 : M[i][1] * (1 + ((k * 7 + i * 3) % 5 - 2) / 40) * 1.1; return { id, n, vis: Math.round(v * f) + (i === 2 ? extra[id]?.n || 0 : 0), h: Math.round(h * (i === 2 ? 1 : 1.09)), inc: Math.round(inc * f) + (i === 2 ? extra[id]?.sum || 0 : 0) }; }).map(d => ({ ...d, hour: d.inc / d.h }));
+function draw() {
+  const L = docs(at), k = $('#ord').value, now = at === 2, un = now ? sum(loose, l => l[4]) : 0, total = sum(L, d => d.inc) + un, max = Math.max(...L.map(d => d.inc)); L.sort((a, b) => b[k] - a[k]);
+  const best = [...L].sort((a, b) => b.hour - a.hour)[0];
+  $('#mo').textContent = MON[M[at][0]] + (now ? ', so far' : ''); $('#prev').disabled = !at; $('#next').disabled = now;
+  $('#ans').textContent = cash(total) + (now ? ' this month' : ' in ' + MON[M[at][0]]);
+  const was = at ? sum(docs(at - 1), d => d.inc) * (now ? 28 / 30 * .94 : 1) : 0, diff = Math.round((total / was - 1) * 100);
+  $('#sub').innerHTML = (at ? '<b>' + Math.abs(diff) + '% ' + (diff < 0 ? 'less' : 'more') + ' than ' + (now ? 'by 28 November' : 'in ' + MON[M[at - 1][0]]) + '.</b> ' : '') + best.n + ' brings in the most per hour: ' + cash(best.hour) + '.';
+  $('#un').hidden = !un; $('#ut').textContent = many(loose.length, 'invoice') + ' for ' + cash(un) + ' ' + (loose.length === 1 ? 'has' : 'have') + ' no doctor';
+  $('#tb').innerHTML = L.map(d => { const o = open === d.id, s = SPLIT[d.id]; return '<tr><td data-m="title"><button class="ui-link ui-link--quiet open" id="b-' + d.id + '" data-d="' + d.id + '" aria-expanded="' + o + '" aria-controls="x-' + d.id + '">' + ui.icon('chevron-right', 'sm') + '<span>' + d.n + '</span></button></td><td class="is-num" data-m="meta">' + d.vis + '<span class="pv"> visits</span></td><td class="is-num">' + d.h + '</td><td class="is-num" data-m="meta-end">' + cash(d.hour) + '<span class="pv"> an hour</span></td><td class="is-num" data-m="end"><span class="inc"><span class="track" style="--v:' + d.inc / max * 100 + '"><i></i></span><span class="n">' + cash(d.inc) + '</span></span></td></tr>' +
+    '<tr class="ui-table__expand" id="x-' + d.id + '"' + (o ? '' : ' hidden') + '><td colspan="5">' + (o ? '<div class="in"><dl>' + s.map((v, i) => '<div><dt>' + KIND[i] + '</dt><dd class="n">' + cash(d.inc * v) + '</dd></div>').join('') + '</dl><p class="ui-small ui-muted">' + cash(d.inc / d.vis) + ' for each visit, ' + (d.vis / d.h).toFixed(1) + ' visits an hour</p></div>' : '') + '</td></tr>'; }).join('');
+  const v = sum(L, d => d.vis), h = sum(L, d => d.h), t = sum(L, d => d.inc);
+  $('#tf').innerHTML = '<tr><td data-m="title">All doctors</td><td class="is-num" data-m="meta">' + v + '<span class="pv"> visits</span></td><td class="is-num">' + h + '</td><td class="is-num" data-m="meta-end">' + cash(t / h) + '<span class="pv"> an hour</span></td><td class="is-num" data-m="end">' + cash(t) + '</td></tr>';
+}
+$('#who').addEventListener('ui:open', () => { $('#wl').innerHTML = loose.map(l => '<li><span class="ui-two ui-two--wrap"><span>' + l[3] + ', ' + cash(l[4]) + '</span><small>' + l[1] + ', ' + l[2] + ', ' + l[0] + '</small></span><span class="ui-select"><select data-i="' + l[0] + '" aria-label="Doctor for ' + l[0] + '"><option value="">Choose a doctor</option>' + DOC.map(d => '<option value="' + d[0] + '">' + d[1] + '</option>').join('') + '</select></span></li>').join(''); });
+$('#save').addEventListener('click', () => { const keep = [loose, extra], done = $$('#wl select').filter(s => s.value); if (!done.length) { ui.close('who'); return; }
+  extra = JSON.parse(JSON.stringify(extra)); for (const s of done) { const l = loose.find(l => l[0] === s.dataset.i), x = extra[s.value] ||= { n: 0, sum: 0 }; x.sum += l[4]; x.n++; } loose = loose.filter(l => !done.some(s => s.dataset.i === l[0]));
+  ui.close('who'); draw(); if (!loose.length) $('h1').focus(); ui.toast(many(done.length, 'invoice') + ' credited', { action: 'Undo', onAction() { [loose, extra] = keep; draw(); } }); });
+document.addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (b) { open = open === b.dataset.d ? '' : b.dataset.d; draw(); $('#b-' + b.dataset.d).focus(); } });
+$('#ord').addEventListener('change', draw); $('#prev').addEventListener('click', () => { at--; draw(); }); $('#next').addEventListener('click', () => { at++; draw(); });
+document.addEventListener('ui:state', () => { at = 2; extra = {}; loose = ui.state === 'all-assigned' ? [] : LOOSE.slice(0, SHOW); open = ui.state === 'doctor-open' ? 'imogen' : ''; draw(); });
+</script>
+</body>
+</html>

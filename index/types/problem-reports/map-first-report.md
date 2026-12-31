@@ -82,3 +82,4 @@ The map takes the upper 46% of the screen, the panel stands under it. Pins are 4
 - [Photo first](https://mj1618.github.io/handfeel-ux-atlas/index/types/problem-reports/photo-first-report.md): Take a photo. What it shows and where it is are filled in for you to check.
 - [Map pin](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-parts/map-pins.md) in Markers, pop-ups and map controls: A pin marks each place, with a dot, number, icon, picture or name.
 - [Duplicate check while creating](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation/duplicate-check.md) in Validation and errors: Existing records that match appear beside the form as you type. Pick one instead.
+- Alternative to [Note on the map](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-corrections/note-on-the-map.md) in Map corrections: Leave a sentence on the exact spot. Others can reply and mark it as solved.

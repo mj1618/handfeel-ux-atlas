@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rooms by floor: every room number, coloured in by type</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } p, h1, h2 { margin: 0; } [hidden] { display: none !important; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 24px 32px 120px; }
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 16px; } .top h1 { font-size: var(--fs-24); line-height: var(--lh-24); margin-right: auto; }
+.keys { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; } .keys button { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px 0 8px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: inherit; font: inherit; cursor: pointer; } .keys button:hover { background: var(--wash-1); } .keys [aria-pressed=true] { background: var(--wash-accent); border-color: var(--accent); } .keys b { font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .keys .no b { color: var(--warn); }
+.sq { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: var(--r-sm); background: var(--surface-2); font-size: var(--fs-12); font-weight: var(--fw-strong); } .q .sq, .q.d { --k: var(--c1); } .t .sq, .t.d { --k: var(--c2); } .f .sq, .f.d { --k: var(--c3); } .s .sq, .s.d { --k: var(--c4); } .q .sq, .t .sq, .f .sq, .s .sq { background: color-mix(in oklab, var(--k) 26%, var(--surface)); }
+.floor { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); align-items: start; } .floor > button { justify-self: start; margin: 8px 0 0 -8px; } 
+.doors { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px; }
+.d { position: relative; display: grid; align-content: center; justify-items: center; gap: 2px; min-height: 60px; min-width: 0; padding: 4px 2px; border: 1px solid transparent; border-radius: var(--r-md); background: color-mix(in oklab, var(--k, var(--surface-2)) 20%, var(--surface)); color: var(--text); font: inherit; cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+.d b { font-size: var(--fs-16); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .d small { font-size: var(--fs-12); line-height: 14px; } .d.none { background: var(--surface); border: 1px dashed var(--warn); } .d.none small { color: var(--warn); }
+.d:hover { border-color: var(--line-field); } .d.quiet { background: var(--surface); border-color: var(--line); color: var(--text-muted); } .d[aria-pressed=true] { border-color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); background: var(--wash-accent); color: var(--text); }
+.act { position: fixed; z-index: 8; left: 50%; bottom: 20px; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 32px); display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 12px 12px 20px; background: var(--surface-float); border-radius: var(--r-lg); box-shadow: var(--shadow); } .act p { margin-right: 8px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 860px) { .wrap { padding: 16px 16px 200px; } .top h1 { flex: 1 1 0; } .floor { display: block; } .floor > button { margin: 0 0 6px -8px; } .doors { grid-template-columns: repeat(4, minmax(0, 1fr)); } .act { left: 0; right: 0; bottom: 0; transform: none; width: auto; max-width: none; border-radius: var(--r-lg) var(--r-lg) 0 0; padding: 12px 16px 16px; display: grid; grid-template-columns: 1fr 1fr; } .act p { grid-column: 1; align-self: center; } .act .cl { grid-column: 2; grid-row: 1; justify-self: end; } }
+@media (min-width: 861px) and (max-width: 1080px) { .doors { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top"><h1 id="h" aria-live="polite"></h1><button class="ui-btn" data-ui-dialog="add"><i data-ui-icon="plus sm"></i>Add rooms</button></div>
+  <div class="keys" id="keys" role="group" aria-label="Show only one type"></div>
+  <div id="floors" role="group" aria-label="Rooms by floor"></div>
+</main>
+<div class="act" id="act" role="group" aria-label="Give the chosen rooms a type" hidden><p id="what" aria-live="polite"></p><button class="ui-btn ui-btn--ghost cl" id="clear">Clear</button></div>
+<dialog class="ui-dialog" id="add" aria-labelledby="add-t"><form id="af" novalidate style="display:contents"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="add-t">Add rooms</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><div class="two"><div class="ui-field"><label class="ui-label" for="a1">First number</label><input class="ui-input" id="a1" inputmode="numeric" value="501" autofocus></div><div class="ui-field"><label class="ui-label" for="a2">Last number</label><input class="ui-input" id="a2" inputmode="numeric" value="508"></div></div><div class="ui-field"><label class="ui-label" for="a3">Type</label><span class="ui-select"><select id="a3"><option value="">Decide later</option></select></span></div><p id="am" class="ui-small ui-muted" role="status"></p></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="ago">Add 8 rooms</button></div></form></dialog>
+<script>
+const $ = id => document.getElementById(id), many = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`, run = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+const TY = { q: ['Queen', 'Q'], t: ['Twin', 'T'], f: ['Family', 'F'], s: ['Suite', 'S'] }, BOOKED = { 203: 3, 310: 1, 405: 2 };
+let R, sel = new Set(), only = null, last = null;
+const seed = () => { R = {}; const put = (k, a, b) => run(a, b).forEach(n => { R[n] = k; }); put('t', 101, 104); put('q', 105, 110); put('q', 201, 206); put('t', 207, 209); put('f', 210, 212); put('q', 301, 306); put('t', 307, 309); put('f', 310, 312); put('f', 401, 402); put('s', 403, 408); put('', 409, 411); };
+const nums = () => Object.keys(R).map(Number).sort((a, b) => a - b), floorOf = n => Math.floor(n / 100), floors = () => [...new Set(nums().map(floorOf))];
+const text = a => { a = [...a].sort((x, y) => x - y); const o = []; for (let i = 0; i < a.length; i++) { let j = i; while (a[j + 1] === a[j] + 1) j++; o.push(j > i + 1 ? `${a[i]} to ${a[j]}` : run(i, j).map(x => a[x]).join(', ')); i = j; } return o.length > 4 ? `${o.slice(0, 3).join(', ')} and more` : o.join(', '); };
+function build() { $('floors').innerHTML = floors().map(f => { const r = nums().filter(n => floorOf(n) === f); return `<section class="floor" aria-label="Floor ${f}"><button class="ui-btn ui-btn--ghost" data-f="${f}" data-ui-tip="Choose all ${r.length}">Floor ${f}</button><div class="doors">${r.map(n => `<button class="d" data-n="${n}" aria-pressed="false" tabindex="-1"><b>${n}</b><small></small></button>`).join('')}</div></section>`; }).join(''); paint(); }
+function paint() {
+  const all = nums(), no = all.filter(n => !R[n]).length; $('h').textContent = no ? `${many(no, 'room')} without a type` : `${all.length} rooms, all have a type`;
+  const c = k => all.filter(n => R[n] === k).length; const f = document.activeElement?.dataset?.k;
+  $('keys').innerHTML = Object.entries(TY).map(([k, [n, l]]) => `<button class="${k}" data-k="${k}" aria-pressed="${only === k}"><span class="sq">${l}</span>${n} <b>${c(k)}</b></button>`).join('') + (no ? `<button class="no" data-k="" aria-pressed="${only === ''}"><span class="sq">?</span>No type <b>${no}</b></button>` : ''); if (f != null) $('keys').querySelector(`[data-k="${f}"]`)?.focus();
+  document.querySelectorAll('.d').forEach(b => { const n = +b.dataset.n, k = R[n], on = sel.has(n); b.className = `d ${k || 'none'}${only !== null && only !== k ? ' quiet' : ''}`; b.setAttribute('aria-pressed', on); b.querySelector('small').textContent = k ? TY[k][0] : 'No type'; });
+  if (!document.querySelector('.d[tabindex="0"]')) document.querySelector('.d')?.setAttribute('tabindex', '0');
+  $('act').hidden = !sel.size; document.documentElement.style.setProperty('--bar-bottom', sel.size ? '90px' : '0px'); if (sel.size) $('what').innerHTML = `<b>${many(sel.size, 'room')}</b> <span class="ui-muted">${text(sel)}</span>`;
+}
+$('act').insertAdjacentHTML('beforeend', Object.entries(TY).map(([k, [n, l]]) => `<button class="ui-btn ui-btn--lg ${k}" data-set="${k}"><span class="sq">${l}</span>${n}</button>`).join(''));
+$('a3').insertAdjacentHTML('beforeend', Object.entries(TY).map(([k, [n]]) => `<option value="${k}">${n}</option>`).join(''));
+function set(k) { const was = { ...R }, ch = [...sel].filter(n => R[n] !== k), bk = ch.filter(n => BOOKED[n] && R[n]); ch.forEach(n => { R[n] = k; }); const ft = [...sel][0]; sel.clear(); paint(); document.querySelector(`.d[data-n="${ft}"]`)?.focus(); if (!ch.length) return ui.toast(`They are ${TY[k][0]} rooms already`);
+  ui.toast(bk.length ? `${text(ch)} ${ch.length === 1 ? 'is' : 'are'} now ${TY[k][0]}. ${many(bk.reduce((a, n) => a + BOOKED[n], 0), 'booking')} for room ${bk.join(', ')} ${bk.length === 1 && BOOKED[bk[0]] === 1 ? 'needs' : 'need'} a new room.` : `${text(ch)} ${ch.length === 1 ? 'is' : 'are'} now ${TY[k][0]}`, { kind: bk.length ? 'warn' : 'good', ms: 10000, action: 'Undo', onAction() { R = was; paint(); } }); }
+$('act').addEventListener('click', e => { const b = e.target.closest('[data-set]'); if (b) set(b.dataset.set); }); $('clear').onclick = () => { const f = [...sel][0]; sel.clear(); paint(); document.querySelector(`.d[data-n="${f}"]`)?.focus(); };
+$('keys').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (!b) return; only = only === b.dataset.k ? null : b.dataset.k; paint(); });
+const range = (a, b) => { const v = nums(), [i, j] = [v.indexOf(a), v.indexOf(b)].sort((x, y) => x - y); return v.slice(i, j + 1); };
+const flip = (n, shift) => { if (shift && last) range(last, n).forEach(x => sel.add(x)); else sel.has(n) ? sel.delete(n) : sel.add(n); last = n; paint(); };
+/* a drag with the mouse chooses every door it passes; a finger taps */
+let drag = null; $('floors').addEventListener('pointerdown', e => { const b = e.target.closest('.d'); if (!b || e.pointerType !== 'mouse' || e.button || e.shiftKey) return; drag = { a: +b.dataset.n, base: new Set(sel), moved: false }; });
+$('floors').addEventListener('pointerover', e => { const b = e.target.closest('.d'); if (!drag || !b || !(e.buttons & 1)) return; const n = +b.dataset.n; if (n === drag.a && !drag.moved) return; drag.moved = true; sel = new Set([...drag.base, ...range(drag.a, n)]); paint(); });
+let skip = false; addEventListener('pointerup', () => { if (drag?.moved) { skip = true; last = drag.a; setTimeout(() => { skip = false; }); } drag = null; });
+$('floors').addEventListener('click', e => { if (skip) return; const f = e.target.closest('[data-f]'), b = e.target.closest('.d'); if (f) { const r = nums().filter(n => floorOf(n) === +f.dataset.f), all = r.every(n => sel.has(n)); r.forEach(n => all ? sel.delete(n) : sel.add(n)); paint(); } if (b) { rove(b); flip(+b.dataset.n, e.shiftKey); } });
+const rove = b => { document.querySelectorAll('.d[tabindex="0"]').forEach(x => x.setAttribute('tabindex', '-1')); b.setAttribute('tabindex', '0'); };
+$('floors').addEventListener('keydown', e => { const b = e.target.closest('.d'); if (!b) return; const v = [...document.querySelectorAll('.d')], i = v.indexOf(b), r = b.getBoundingClientRect(); let t; if (e.key === 'ArrowRight') t = v[i + 1]; if (e.key === 'ArrowLeft') t = v[i - 1]; if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { const s = e.key === 'ArrowDown' ? 1 : -1, c = v.map(x => [x, x.getBoundingClientRect()]).filter(([, q]) => (q.top - r.top) * s > 8).sort((x, y) => Math.abs(x[1].top - r.top) - Math.abs(y[1].top - r.top) || Math.abs(x[1].left - r.left) - Math.abs(y[1].left - r.left)); t = c[0]?.[0]; } if (e.key.startsWith('Arrow')) { e.preventDefault(); if (t) { rove(t); t.focus(); if (e.shiftKey) { sel.add(+b.dataset.n); sel.add(+t.dataset.n); last = +t.dataset.n; paint(); } } } });
+addEventListener('keydown', e => { if (e.key === 'Escape' && sel.size && !document.querySelector('dialog[open]')) $('clear').click(); });
+const plan = () => { const a = +$('a1').value, b = +$('a2').value, ok = /^\d{3,4}$/.test($('a1').value.trim()) && /^\d{3,4}$/.test($('a2').value.trim()) && b >= a && b - a < 60; if (!ok) return { m: 'Write room numbers such as 501 and 508' }; const v = run(a, b), old = v.filter(n => n in R); return { v: v.filter(n => !(n in R)), m: old.length ? `${text(old)} ${old.length === 1 ? 'exists' : 'exist'} already and ${old.length === 1 ? 'stays' : 'stay'} as ${old.length === 1 ? 'it is' : 'they are'}.` : `On floor ${floorOf(a)}${floorOf(b) !== floorOf(a) ? ` to ${floorOf(b)}` : ''}.` }; };
+const show = () => { const p = plan(); $('am').textContent = p.m; $('ago').textContent = p.v?.length ? `Add ${many(p.v.length, 'room')}` : 'Add rooms'; $('ago').setAttribute('aria-disabled', !p.v?.length); }; $('af').addEventListener('input', show); $('add').addEventListener('ui:open', show);
+$('af').addEventListener('submit', e => { e.preventDefault(); const p = plan(); if (!p.v?.length) return; const was = { ...R }; p.v.forEach(n => { R[n] = $('a3').value; }); ui.close('add'); build(); ui.toast(`${text(p.v)} added`, { kind: 'good', action: 'Undo', onAction() { R = was; build(); } }); });
+document.addEventListener('ui:state', () => { seed(); const s = ui.state; if (s === 'all-typed') run(409, 411).forEach(n => { R[n] = 'q'; }); if (s === 'rooms-chosen') run(409, 411).forEach(n => sel.add(n)); if (s === 'one-type') only = 'f'; build(); });
+</script>
+</body>
+</html>

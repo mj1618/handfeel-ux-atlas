@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First run setup of a game</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* The picture behind every screen of the game. All colours come from the tokens. */
+.gs { --w: var(--c6); --lift: 0px; --v: oklch(from var(--w) .68 .16 h); --sky: color-mix(in oklab, oklch(from var(--accent) .72 .13 h) 30%, var(--surface)); --ground: color-mix(in oklab, var(--v) 88%, var(--text)); position: relative; isolation: isolate; overflow: clip; min-height: 100dvh; background: var(--sky); color: var(--text); }
+.gs-pic { position: absolute; inset: 0; width: 100%; height: calc(100% - var(--lift)); z-index: -1; }
+.gs::before { content: ""; position: absolute; inset: auto 0 0; height: var(--lift); background: var(--ground); z-index: -1; }
+.cloud { fill: color-mix(in oklab, var(--surface) 70%, var(--sky)); } .sun { fill: oklch(from var(--c4) .84 .14 h); }
+.h1 { fill: color-mix(in oklab, var(--v) 34%, var(--sky)); } .h2 { fill: color-mix(in oklab, var(--v) 64%, var(--sky)); } .h3 { fill: var(--ground); }
+.gs h1, .gs h2, .gs h3 { margin: 0; letter-spacing: -.03em; line-height: 1.08; text-wrap: balance; }
+.gs h1 { font-size: clamp(30px, 4.4vw, 46px); font-weight: 850; }
+.gs p { margin: 0; }
+/* the figures */
+.hero { --h: var(--c2); overflow: visible; display: block; }
+.hero .b { fill: var(--h); } .hero .d { fill: color-mix(in oklab, var(--h) 68%, var(--text)); } .hero .l { fill: color-mix(in oklab, var(--h) 45%, var(--surface)); }
+.hero .e { fill: var(--on-accent); } .hero .m { fill: none; stroke: var(--on-accent); stroke-width: 3; stroke-linecap: round; } .hero .s { fill: color-mix(in oklab, var(--text) 20%, transparent); }
+[data-theme*="dark"] .hero .e, [data-theme*="dark"] .hero .dot { fill: var(--surface); } [data-theme*="dark"] .hero .m { stroke: var(--surface); }
+.hero.is-shut :is(.b, .d, .l) { fill: color-mix(in oklab, var(--text) 32%, var(--surface)); } .hero.is-shut :is(.e, .m) { opacity: 0; }
+.gs-play { position: fixed; inset: 0; z-index: 20; display: grid; justify-items: center; align-content: start; gap: 16px; padding: max(12vh, 48px) 24px 24px; text-align: center; }
+.gs-play[hidden] { display: none; }
+.gs-play p { font-size: var(--fs-16); } .gs-play h2 { font-size: clamp(30px, 5vw, 52px); font-weight: 800; } .gs-play h2:focus { outline: 0; }
+@keyframes hop { 50% { transform: translateY(-30px); } }
+.hop { animation: hop .7s var(--ease-out) infinite; }
+@media (prefers-reduced-motion: reduce) { .hop { animation: none; } }
+/* This screen */
+.first { display: grid; place-items: center; padding: 24px 20px; }
+.box { width: min(640px, 100%); background: var(--surface); border-radius: 22px; padding: 28px 32px 24px; display: grid; grid-template-rows: auto auto 1fr auto; gap: 18px; min-height: 560px; }
+.dots { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; } .dots li { flex: 1; height: 6px; border-radius: 3px; background: var(--border); } .dots li.on { background: var(--primary); }
+.box h1 { font-size: 32px; } .box h1:focus { outline: 0; } .box .lead { margin-top: 6px; font-size: 16px; }
+.big { display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); gap: 10px; border: 0; padding: 0; margin: 0; min-width: 0; } .big legend { font-weight: 600; margin-bottom: 8px; padding: 0; }
+.big label { position: relative; display: grid; place-content: center; justify-items: center; gap: 4px; min-height: 68px; padding: 10px; border: 2px solid var(--line-press); border-radius: 14px; font-size: 17px; font-weight: 600; text-align: center; cursor: pointer; } .big label:hover { border-color: var(--line-field); }
+.big input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; } .big label:has(:checked) { border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); background: color-mix(in oklab, var(--primary) 12%, var(--surface)); } .big label:has(:focus-visible) { outline: 3px solid var(--primary); outline-offset: 2px; }
+.body { display: grid; gap: 18px; align-content: start; }
+.foot { display: flex; align-items: center; gap: 10px; } .foot .skip { margin-right: auto; }
+.a1 { font-size: 16px; } .a2 { font-size: 22px; } .a3 { font-size: 30px; }
+.view { position: relative; overflow: hidden; border-radius: 14px; height: 150px; background: var(--sky); } .view .hero { position: absolute; width: 92px; bottom: 12px; left: 12%; } .view .ground { position: absolute; inset: auto 0 0; height: 34px; background: var(--ground); }
+.view .foe { left: auto; right: 14%; } .view .say { position: absolute; left: 50%; bottom: 10px; translate: -50% 0; width: max-content; max-width: 86%; padding: 4px 12px; border-radius: 8px; background: var(--text); color: var(--surface); font-size: calc(15px * var(--k, 1)); line-height: 1.35; text-align: center; }
+.first[data-look="strong"] .view { background: var(--surface); outline: 3px solid var(--text); outline-offset: -3px; } .first[data-look="strong"] .view .hero .b { stroke: var(--text); stroke-width: 6; paint-order: stroke; }
+.dark { display: grid; grid-template-columns: repeat(3, 1fr); height: 170px; border-radius: 14px; background: oklch(0 0 0); align-items: center; justify-items: center; } .dark svg { width: 90px; height: 90px; }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; } .row .ui-range { grid-column: 1 / -1; } .row label { font-weight: 600; }
+.test { height: 170px; } .test.jump .hero { animation: once .55s var(--ease-out); } @keyframes once { 45% { transform: translateY(-54px); } }
+@media (prefers-reduced-motion: reduce) { .test.jump .hero { animation: none; transform: translateY(-20px); } }
+@media (max-width: 640px) { .a2 { font-size: 19px; } .a3 { font-size: 22px; } .big label { padding: 8px 4px; } .first { padding: 0; place-items: end stretch; } .first > .gs-pic { height: 60%; } .box { border-radius: 22px 22px 0 0; padding: 20px 16px 16px; min-height: 88dvh; gap: 14px; } .box h1 { font-size: 26px; } .foot { position: sticky; bottom: 0; background: var(--surface); padding: 8px 0; } .foot .ui-btn { padding-inline: 14px; } }
+</style>
+</head>
+<body>
+<main class="gs first" id="screen"><div class="box" id="box">
+  <ol class="dots" id="dots" role="img"></ol>
+  <div><h1 tabindex="-1" id="h"></h1><p class="lead" id="lead"></p></div>
+  <div class="body" id="body"></div>
+  <div class="foot"><button class="ui-btn ui-btn--link skip" id="skip"></button><button class="ui-btn ui-btn--xl" id="back"></button><button class="ui-btn ui-btn--primary ui-btn--xl" id="next"></button></div>
+</div></main>
+<section class="gs gs-play" id="play" aria-label="The game" hidden></section>
+<script>
+/* ---- the invented game, the same in every option ---- */
+const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
+const eyes = (x, y, g = 18, r = 5) => `<circle class="e" cx="${x}" cy="${y}" r="${r}"/><circle class="e" cx="${x + g}" cy="${y}" r="${r}"/>`;
+const smile = (x, y) => `<path class="m" d="M${x} ${y}q6 6 12 0"/>`;
+const HEROES = [
+  { id: 'pip', name: 'Pip', role: 'attack', c: '--c2', does: 'Jumps a second time in the air', stats: [3, 3, 5], art: `<path class="b" d="M-30-8v-34a30 30 0 0 1 60 0v34a8 8 0 0 1-8 8h-44a8 8 0 0 1-8-8z"/><path class="d" d="M-2-70c0-16 12-24 28-22 0 14-12 24-28 22z"/>${eyes(2, -44)}${smile(5, -29)}` },
+  { id: 'bram', name: 'Bram', role: 'front', c: '--c3', does: 'Breaks walls with his head', stats: [2, 5, 2], art: `<path class="l" d="M-34-66c-18-2-24-16-18-30 6 10 14 14 30 14zM34-66c18-2 24-16 18-30-6 10-14 14-30 14z"/><path class="b" d="M-46-12v-38q0-28 28-28h36q28 0 28 28v38q0 12-12 12h-68q-12 0-12-12z"/><path class="d" d="M-22-56h16v5h-16zM8-56h16v5h-16z"/>${eyes(-13, -42, 28)}<path class="m" d="M-8-22h18"/>` },
+  { id: 'wren', name: 'Wren', role: 'attack', c: '--c1', does: 'Glides over wide gaps', stats: [4, 2, 4], art: `<path class="d" d="M-10-82l-12-20 16 8 4-14 10 26z"/><path class="b" d="M-28-26c0-38 14-60 30-60s28 24 28 60c0 18-10 26-28 26s-30-8-30-26z"/><path class="l" d="M-28-40c-20 0-22 20-14 32 8-2 14-8 16-14z"/><path class="l" d="M24-58l24 9-24 9z"/>${eyes(0, -58, 18)}` },
+  { id: 'moss', name: 'Moss', role: 'support', c: '--c6', does: 'Heals everybody nearby', stats: [2, 1, 3], art: `<path class="l" d="M-24-44h48v34q0 10-10 10h-28q-10 0-10-10z"/><path class="b" d="M-52-46c0-32 24-52 52-52s52 20 52 52q0 6-8 6h-88q-8 0-8-6z"/><circle class="e dot" cx="-24" cy="-66" r="8"/><circle class="e dot" cx="8" cy="-80" r="6"/><circle class="e dot" cx="28" cy="-58" r="7"/><circle class="d" cx="-8" cy="-26" r="4.5"/><circle class="d" cx="10" cy="-26" r="4.5"/>` },
+  { id: 'tilda', name: 'Tilda', role: 'attack', c: '--c4', does: 'Hits targets from far away', stats: [3, 4, 2], art: `<circle class="d" cx="0" cy="-90" r="14"/><path class="b" d="M-34-8v-36a34 34 0 0 1 68 0v36q0 8-8 8h-52q-8 0-8-8z"/><path class="d" d="M-34-54h68v12h-68z"/><circle class="e" cx="-9" cy="-48" r="12"/><circle class="e" cx="17" cy="-48" r="12"/><circle class="d" cx="-6" cy="-48" r="5"/><circle class="d" cx="20" cy="-48" r="5"/>${smile(-2, -24)}` },
+  { id: 'otto', name: 'Otto', role: 'front', c: '--c1', does: 'Holds a shield for the team', stats: [1, 4, 1], art: `<path class="b" d="M-34-8v-40a34 34 0 0 1 68 0v40q0 8-8 8h-52q-8 0-8-8z"/><path class="d" d="M-40-52a40 38 0 0 1 80 0z"/>${eyes(4, -40)}<path class="l" d="M-52-48h40v22q0 18-20 26-20-8-20-26z"/><path class="d" d="M-34-40h4v28h-4z"/>` },
+  { id: 'finn', name: 'Finn', role: 'support', c: '--c3', does: 'Puts friends in a safe bubble', stats: [4, 1, 3], art: `<path class="d" d="M-6-78c0-14 12-24 26-26-2 12 0 20 2 30z"/><path class="b" d="M-34-34c0-28 18-48 38-48s28 20 28 46-10 36-32 36-34-12-34-34z"/><path class="l" d="M-32-36l-22-14v34zM-4-4c0-18 8-26 26-28 6 14-2 28-22 32z"/>${eyes(2, -52)}` },
+  { id: 'juno', name: 'Juno', role: 'attack', c: '--c5', does: 'Dashes past everything', stats: [5, 2, 3], shut: 'Collect 24 stars. You have 17.', art: `<path class="b" d="M-22-60c-10-30-6-54 4-54s14 24 12 50zM8-62c0-28 8-50 18-48s8 28-4 54z"/><path class="b" d="M-28-8v-30a28 32 0 0 1 56 0v30q0 8-8 8h-40q-8 0-8-8z"/>${eyes(0, -42)}${smile(3, -27)}` },
+  { id: 'rook', name: 'Rook', role: 'front', c: '--c6', does: 'Turns into a tower to stand on', stats: [1, 5, 1], shut: 'Finish the Harbour.', art: `<path class="b" d="M-36-92h16v12h12v-12h16v12h12v-12h16v30h-6v54q0 8-8 8h-44q-8 0-8-8v-54h-6z"/>${eyes(-9, -46, 18)}` },
+];
+const heroOf = (id) => HEROES.find((h) => h.id === id);
+const hero = (h, cls = '') => `<svg class="hero ${cls}" style="--h:var(${h.c})" viewBox="-62 -118 124 126" aria-hidden="true"><ellipse class="s" cy="0" rx="40" ry="6"/><g>${h.art}</g></svg>`;
+const wave = (y, a, l, s) => (x) => y + a * Math.sin(x / l + s) + a * .4 * Math.sin(x / l * 2.3 + s * 2);
+const cloud = (x, y, k) => `<path class="cloud" transform="translate(${x} ${y}) scale(${k})" d="M-70 20a24 24 0 0 1 8-46 36 36 0 0 1 66-12 30 30 0 0 1 46 24 18 18 0 0 1 4 34z"/>`;
+function scene({ seed = 1, sun = 1010, extra = '' } = {}) {
+  const hill = (c, f) => { let d = 'M0 700'; for (let i = 0; i <= 1200; i += 20) d += `L${i} ${f(i).toFixed(1)}`; return `<path class="${c}" d="${d}V700z"/>`; };
+  return `<svg class="gs-pic" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle class="sun" cx="${sun}" cy="170" r="54"/>${cloud(sun - 400, 130, 1)}${cloud(sun + 110, 290, .7)}${hill('h1', wave(470, 34, 210, seed))}${hill('h2', wave(545, 26, 170, seed * 1.7))}${hill('h3', wave(628, 5, 240, seed))}${extra}</svg>`;
+}
+/* arrow keys move to the nearest one in that direction */
+function arrows(box, sel) {
+  box.addEventListener('keydown', (e) => {
+    const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key], from = e.target.closest(sel);
+    if (!d || !from || e.altKey || e.ctrlKey || e.metaKey) return;
+    e.preventDefault();
+    const mid = (el) => { const r = el.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }, [x, y] = mid(from);
+    const near = $$(sel, box).filter((el) => el !== from && el.offsetParent).map((el) => { const [a, b] = mid(el), on = (a - x) * d[0] + (b - y) * d[1], off = Math.abs((a - x) * d[1]) + Math.abs((b - y) * d[0]); return { el, on, k: on + off * 3 }; }).filter((n) => n.on > 6).sort((a, b) => a.k - b.k)[0];
+    near?.el.focus();
+  });
+}
+/* starting to play: the same small stand-in everywhere */
+function play(title, line, who = heroOf('pip'), back = 'Leave the game') {
+  const from = document.activeElement, el = $('#play');
+  el.innerHTML = `${scene({ seed: 3 })}<p>${ui.escape(line)}</p><h2 tabindex="-1">${ui.escape(title)}</h2><button class="ui-btn ui-btn--xl" id="leave">${back}</button><div class="hop" style="position:absolute;left:50%;bottom:7vh;width:150px;margin-left:-75px">${hero(who)}</div>`;
+  el.hidden = false; $('main').inert = true; $('h2', el).focus(); ui.settle(el);
+  $('#leave').onclick = () => { el.hidden = true; $('main').inert = false; document.dispatchEvent(new Event('left')); if (from?.isConnected) from.focus(); };
+}
+/* ---- this screen ---- */
+const T = {
+  en: { h: ['Choose your language', 'Can you read this well?', 'Set the brightness', 'Set the sound', 'How do you play?'], lead: ['You can change all of this later in Settings.', 'The picture changes as you choose.', 'Move the slider until you can only just see the left leaf.', 'Subtitles are on until you turn them off.', 'Press jump to try it.'], next: 'Next', back: 'Back', play: 'Play', skip: 'Skip and play', of: (a, b) => `Step ${a} of ${b}`, size: 'Text', sizes: ['Normal', 'Large', 'Largest'], look: 'Colours', looks: ['Normal', 'Strong contrast'], aloud: 'Read the menus aloud', say: 'Watch out, a stone!', bright: 'Brightness', music: 'Music', voice: 'Voices', test: 'Play a sound', subs: 'Subtitles', devs: ['Keyboard', 'Controller', 'Touch'], how: ['Press Space', 'Press A', 'Tap the picture'], yes: 'That works', run: 'To run', runs: ['Hold the button', 'Press once'], start: 'You are playing', leave: 'Back to the setup' },
+  de: { h: ['Sprache wählen', 'Kannst du das gut lesen?', 'Helligkeit einstellen', 'Ton einstellen', 'Womit spielst du?'], lead: ['Du kannst alles später in den Einstellungen ändern.', 'Das Bild ändert sich mit deiner Wahl.', 'Schieb den Regler, bis du das linke Blatt gerade noch siehst.', 'Untertitel sind an, bis du sie ausschaltest.', 'Drück Springen und probier es aus.'], next: 'Weiter', back: 'Zurück', play: 'Spielen', skip: 'Überspringen', of: (a, b) => `Schritt ${a} von ${b}`, size: 'Schrift', sizes: ['Normal', 'Groß', 'Sehr groß'], look: 'Farben', looks: ['Normal', 'Starker Kontrast'], aloud: 'Menüs vorlesen', say: 'Vorsicht, ein Stein!', bright: 'Helligkeit', music: 'Musik', voice: 'Stimmen', test: 'Ton abspielen', subs: 'Untertitel', devs: ['Tastatur', 'Controller', 'Touch'], how: ['Drück die Leertaste', 'Drück A', 'Tipp auf das Bild'], yes: 'Das klappt', run: 'Rennen', runs: ['Taste halten', 'Einmal drücken'], start: 'Du spielst', leave: 'Zurück zur Einrichtung' },
+  es: { h: ['Elige tu idioma', '¿Lo lees bien?', 'Ajusta el brillo', 'Ajusta el sonido', '¿Con qué juegas?'], lead: ['Puedes cambiar todo esto más tarde en Ajustes.', 'La imagen cambia con lo que eliges.', 'Mueve el control hasta que apenas veas la hoja izquierda.', 'Los subtítulos están activados hasta que los quites.', 'Pulsa saltar para probarlo.'], next: 'Siguiente', back: 'Atrás', play: 'Jugar', skip: 'Saltar', of: (a, b) => `Paso ${a} de ${b}`, size: 'Texto', sizes: ['Normal', 'Grande', 'Muy grande'], look: 'Colores', looks: ['Normal', 'Contraste alto'], aloud: 'Leer los menús en voz alta', say: '¡Cuidado, una piedra!', bright: 'Brillo', music: 'Música', voice: 'Voces', test: 'Probar el sonido', subs: 'Subtítulos', devs: ['Teclado', 'Mando', 'Táctil'], how: ['Pulsa Espacio', 'Pulsa A', 'Toca la imagen'], yes: 'Funciona', run: 'Para correr', runs: ['Mantener pulsado', 'Pulsar una vez'], start: 'Estás jugando', leave: 'Volver a la configuración' },
+  fr: { h: ['Choisissez votre langue', 'Est-ce bien lisible ?', 'Réglez la luminosité', 'Réglez le son', 'Avec quoi jouez-vous ?'], lead: ['Tout se change plus tard dans les réglages.', 'L’image change selon votre choix.', 'Déplacez le curseur jusqu’à voir à peine la feuille de gauche.', 'Les sous-titres sont activés jusqu’à ce que vous les coupiez.', 'Appuyez sur sauter pour essayer.'], next: 'Suivant', back: 'Retour', play: 'Jouer', skip: 'Passer', of: (a, b) => `Étape ${a} sur ${b}`, size: 'Texte', sizes: ['Normal', 'Grand', 'Très grand'], look: 'Couleurs', looks: ['Normales', 'Fort contraste'], aloud: 'Lire les menus à voix haute', say: 'Attention, une pierre !', bright: 'Luminosité', music: 'Musique', voice: 'Voix', test: 'Écouter un son', subs: 'Sous-titres', devs: ['Clavier', 'Manette', 'Tactile'], how: ['Appuyez sur Espace', 'Appuyez sur A', 'Touchez l’image'], yes: 'Ça marche', run: 'Pour courir', runs: ['Maintenir', 'Appuyer une fois'], start: 'Vous jouez', leave: 'Retour aux réglages' },
+};
+const LANG = { en: 'English', de: 'Deutsch', es: 'Español', fr: 'Français' };
+const S = { lang: 'en', aloud: false, size: 0, look: 0, bright: 45, music: 60, voice: 80, subs: true, dev: matchMedia('(pointer: coarse), (max-width: 640px)').matches ? 2 : 0, run: 0 };
+let step = Math.max(0, ['default', 'seeing', 'brightness', 'sound', 'controls'].indexOf(ui.state));
+$('#screen').insertAdjacentHTML('afterbegin', scene());
+const t = () => T[S.lang];
+const pick = (name, legend, words, on, n = words.length, cls = () => '') => `<fieldset class="big" style="--n:${n}">${legend ? `<legend>${legend}</legend>` : ''}${words.map((w, i) => `<label><span class="${cls(i)}">${w}</span><input type="radio" name="${name}" value="${i}" ${i === on ? 'checked' : ''}></label>`).join('')}</fieldset>`;
+const sw = (id, w, on) => `<label class="ui-choice"><input class="ui-switch ui-switch--lg" type="checkbox" role="switch" id="${id}" ${on ? 'checked' : ''}><span><b>${w}</b></span></label>`;
+const view = () => `<div class="view"><div class="ground"></div>${hero(heroOf('pip'))}${hero(heroOf('bram'), 'foe')}<span class="say">${t().say}</span></div>`;
+const range = (id, w, v, min = 0) => `<div class="row"><label for="${id}">${w}</label><output for="${id}" data-text="{}%"></output><input class="ui-range" type="range" id="${id}" min="${min}" max="100" step="5" value="${v}"></div>`;
+const LEAF = '<path d="M20 78C8 40 34 12 80 12 82 58 54 84 20 78zM20 78L58 36" stroke-width="3"/>';
+function body() {
+  const x = t();
+  if (step === 0) return pick('lang', '', Object.values(LANG), Object.keys(LANG).indexOf(S.lang), 2) + sw('aloud', x.aloud, S.aloud);
+  if (step === 1) return view() + pick('size', x.size, x.sizes, S.size, 3, (i) => `a${i + 1}`) + pick('look', x.look, x.looks, S.look);
+  if (step === 2) return `<div class="dark" id="dark" aria-hidden="true">${[1, 2, 3].map(() => `<svg viewBox="0 0 100 90">${LEAF}</svg>`).join('')}</div>` + range('bright', x.bright, S.bright);
+  if (step === 3) return range('music', x.music, S.music) + range('voice', x.voice, S.voice) + `<div><button class="ui-btn ui-btn--lg" id="sound">${ui.icon('play')}${x.test}</button></div>` + sw('subs', x.subs, S.subs) + `<div class="view" style="height:110px"><div class="ground"></div><span class="say" id="line" ${S.subs ? '' : 'hidden'}>Pip: ${x.say}</span></div>`;
+  return pick('dev', '', x.devs, S.dev, 3) + `<div class="view test" id="test"><div class="ground"></div>${hero(heroOf('pip'))}<span class="say" id="how" aria-live="polite">${x.how[S.dev]}</span></div>` + pick('run', x.run, x.runs, S.run);
+}
+function paint() {
+  const g = $('#screen'); g.dataset.look = S.look ? 'strong' : ''; g.style.setProperty('--k', [1, 1.35, 1.75][S.size]);
+  $$('#dark svg').forEach((s, i) => { const l = [.02, .13, .3][i] + S.bright / 100 * [.24, .32, .42][i]; s.style.fill = `oklch(${l} 0 0)`; s.style.stroke = `oklch(${l * .7} 0 0)`; });
+  if ($('#line')) $('#line').hidden = !S.subs;
+}
+function aloud(text) { if (!S.aloud || !('speechSynthesis' in window)) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = S.lang; speechSynthesis.speak(u); }
+function draw(focus) {
+  const x = t(); document.documentElement.lang = S.lang === 'en' ? 'en-AU' : S.lang;
+  $('#dots').innerHTML = x.h.map((_, i) => `<li class="${i <= step ? 'on' : ''}"></li>`).join(''); $('#dots').setAttribute('aria-label', x.of(step + 1, 5));
+  $('#h').textContent = x.h[step]; $('#lead').textContent = x.lead[step]; $('#body').innerHTML = body();
+  $('#skip').textContent = x.skip; $('#skip').hidden = step === 4; $('#back').textContent = x.back; $('#back').hidden = !step; $('#back').style.marginLeft = step === 4 ? 'auto' : ''; $('#next').textContent = step === 4 ? x.play : x.next; paint();
+  if (focus) { $('#h').focus(); ui.settle($('#body')); aloud(`${x.h[step]}. ${x.lead[step]}`); }
+}
+$('#body').addEventListener('input', (e) => {
+  const el = e.target, id = el.name || el.id;
+  if (id === 'lang') { S.lang = Object.keys(LANG)[+el.value]; draw(); $(`[name=lang][value="${el.value}"]`).focus(); aloud(t().h[0]); return; }
+  if (id === 'aloud') { S.aloud = el.checked; if (S.aloud) aloud(`${t().aloud}. ${t().h[0]}`); else window.speechSynthesis?.cancel(); return; }
+  S[id] = el.type === 'checkbox' ? el.checked : +el.value; paint();
+  if (id === 'dev') $('#how').textContent = t().how[S.dev]; if (el.type === 'radio') aloud(el.parentNode.textContent);
+});
+let ac;
+function beep() { try { ac ||= new AudioContext(); [440, 587, 740].forEach((f, i) => { const o = ac.createOscillator(), g = ac.createGain(), at = ac.currentTime + i * .13; o.frequency.value = f; g.gain.setValueAtTime(.0001 + S.music / 100 * .15, at); g.gain.exponentialRampToValueAtTime(.0001, at + .25); o.connect(g).connect(ac.destination); o.start(at); o.stop(at + .26); }); } catch { /* no sound here */ } }
+function jump() { const v = $('#test'); if (!v) return; v.classList.remove('jump'); void v.offsetWidth; v.classList.add('jump'); $('#how').textContent = t().yes; }
+$('#body').onclick = (e) => { if (e.target.closest('#sound')) beep(); if (e.target.closest('#test')) jump(); };
+document.addEventListener('keydown', (e) => { if (step === 4 && e.code === 'Space' && !e.target.closest('button') && $('#play').hidden) { e.preventDefault(); if (!e.repeat) jump(); } });
+let held = false; (function pad() { const p = navigator.getGamepads?.().find(Boolean)?.buttons[0]?.pressed; if (p && !held && step === 4) { S.dev = 1; $('[name=dev][value="1"]').checked = true; jump(); } held = p; setTimeout(pad, 60); })();
+const start = () => { window.speechSynthesis?.cancel(); play('Meadow 1, First Steps', t().start, heroOf('pip'), t().leave); };
+$('#next').onclick = () => { if (step === 4) return start(); step += 1; draw(true); }; $('#back').onclick = () => { step -= 1; draw(true); }; $('#skip').onclick = start;
+draw();
+</script>
+</body>
+</html>

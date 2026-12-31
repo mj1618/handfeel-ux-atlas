@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hero select by role</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* The picture behind every screen of the game. All colours come from the tokens. */
+.gs { --w: var(--c6); --lift: 0px; --v: oklch(from var(--w) .68 .16 h); --sky: color-mix(in oklab, oklch(from var(--accent) .72 .13 h) 30%, var(--surface)); --ground: color-mix(in oklab, var(--v) 88%, var(--text)); position: relative; isolation: isolate; overflow: clip; min-height: 100dvh; background: var(--sky); color: var(--text); }
+.gs-pic { position: absolute; inset: 0; width: 100%; height: calc(100% - var(--lift)); z-index: -1; }
+.gs::before { content: ""; position: absolute; inset: auto 0 0; height: var(--lift); background: var(--ground); z-index: -1; }
+.cloud { fill: color-mix(in oklab, var(--surface) 70%, var(--sky)); } .sun { fill: oklch(from var(--c4) .84 .14 h); }
+.h1 { fill: color-mix(in oklab, var(--v) 34%, var(--sky)); } .h2 { fill: color-mix(in oklab, var(--v) 64%, var(--sky)); } .h3 { fill: var(--ground); }
+.gs h1, .gs h2, .gs h3 { margin: 0; letter-spacing: -.03em; line-height: 1.08; text-wrap: balance; }
+.gs h1 { font-size: clamp(30px, 4.4vw, 46px); font-weight: 850; }
+.gs p { margin: 0; }
+/* the figures */
+.hero { --h: var(--c2); overflow: visible; display: block; }
+.hero .b { fill: var(--h); } .hero .d { fill: color-mix(in oklab, var(--h) 68%, var(--text)); } .hero .l { fill: color-mix(in oklab, var(--h) 45%, var(--surface)); }
+.hero .e { fill: var(--on-accent); } .hero .m { fill: none; stroke: var(--on-accent); stroke-width: 3; stroke-linecap: round; } .hero .s { fill: color-mix(in oklab, var(--text) 20%, transparent); }
+[data-theme*="dark"] .hero .e, [data-theme*="dark"] .hero .dot { fill: var(--surface); } [data-theme*="dark"] .hero .m { stroke: var(--surface); }
+.hero.is-shut :is(.b, .d, .l) { fill: color-mix(in oklab, var(--text) 32%, var(--surface)); } .hero.is-shut :is(.e, .m) { opacity: 0; }
+.gs-play { position: fixed; inset: 0; z-index: 20; display: grid; justify-items: center; align-content: start; gap: 16px; padding: max(12vh, 48px) 24px 24px; text-align: center; }
+.gs-play[hidden] { display: none; }
+.gs-play p { font-size: var(--fs-16); } .gs-play h2 { font-size: clamp(30px, 5vw, 52px); font-weight: 800; } .gs-play h2:focus { outline: 0; }
+@keyframes hop { 50% { transform: translateY(-30px); } }
+.hop { animation: hop .7s var(--ease-out) infinite; }
+@media (prefers-reduced-motion: reduce) { .hop { animation: none; } }
+/* This screen */
+.role { --lift: 92px; display: grid; grid-template-rows: auto auto 1fr auto; gap: 20px; }
+.in { width: min(1080px, calc(100% - 40px)); margin: 0 auto; }
+.role header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: clamp(16px, 4vh, 36px); }
+.clock { display: grid; place-content: center; flex: none; width: 60px; height: 60px; border-radius: 50%; background: var(--surface); font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; } .clock.is-late { background: var(--bad); color: var(--on-accent); }
+[data-theme*="dark"] .clock.is-late { color: var(--surface); }
+.team { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0 auto; padding: 0; list-style: none; }
+.team li { display: flex; align-items: center; gap: 10px; min-height: 68px; padding: 6px 12px 6px 8px; border-radius: 14px; background: color-mix(in oklab, var(--surface) 72%, var(--sky)); } .team li.is-me { background: var(--surface); box-shadow: inset 0 0 0 3px var(--primary); }
+.team .hero { width: 52px; flex: none; } .team .who { min-width: 0; display: grid; font-size: 14px; } .team b { font-size: 16px; } .nobody { width: 52px; height: 52px; flex: none; border: 2px dashed var(--line-field); border-radius: 50%; }
+.cols { display: grid; grid-template-columns: 3fr 4fr 2fr; gap: 16px; align-content: start; }
+.cols section { padding: 14px; border-radius: 18px; background: color-mix(in oklab, var(--surface) 55%, transparent); } .cols section.is-need { background: var(--surface); box-shadow: 0 0 0 3px var(--primary); }
+.cols h2 { font-size: 20px; font-weight: 800; display: flex; justify-content: space-between; gap: 8px; align-items: center; } .cols section > p { margin: 4px 0 12px; }
+.need { padding: 2px 10px; border-radius: 12px; background: var(--primary); color: var(--on-primary); font-size: 13px; line-height: 20px; letter-spacing: 0; font-weight: 600; }
+.tiles { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 8px; }
+.tile { display: grid; justify-items: center; align-content: end; gap: 2px; min-height: 200px; padding: 8px 2px; border: 3px solid transparent; border-radius: 14px; background: var(--surface); color: var(--text); font: 600 15px/1.3 var(--font-ui); cursor: pointer; }
+.is-need .tile { background: var(--surface-2); } .tile .hero { width: min(116px, 100%); margin-bottom: 4px; } .tile small { font-size: 13px; font-weight: 400; min-height: 17px; } .tile:hover { border-color: var(--line-press); }
+.tile[aria-pressed="true"] { border-color: var(--primary); background: color-mix(in oklab, var(--primary) 14%, var(--surface)); }
+.tile[aria-disabled="true"] { background: none; color: var(--text); border-color: transparent; cursor: default; }
+.bar { position: sticky; bottom: 0; background: var(--surface); } .bar .in { display: flex; align-items: center; gap: 16px; min-height: 92px; } .bar .in > div { flex: 1; min-width: 0; } .bar h2 { font-size: 20px; } .bar p { margin-top: 4px; } .bar .ui-btn { min-width: 150px; }
+@media (max-width: 760px) {
+  .role { gap: 14px; } .in { width: calc(100% - 32px); } .role header { padding-top: 14px; } .clock { width: 50px; height: 50px; font-size: 20px; }
+  .team { gap: 6px; } .team li { flex-direction: column; gap: 0; padding: 6px 2px; text-align: center; } .team .hero, .nobody { width: 44px; } .nobody { height: 44px; margin-bottom: 4px; } .team b { font-size: 14px; } .team .who { font-size: 13px; width: 100%; }
+  .cols { grid-template-columns: minmax(0, 1fr); gap: 10px; } .cols section { padding: 10px 12px; } .cols section > p { display: none; } .cols h2 { margin-bottom: 8px; font-size: 17px; } .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); } .tile { min-height: 96px; font-size: 14px; } .tile .hero { width: 54px; } .is-need { order: -1; }
+  .bar .in { min-height: 80px; } .bar .ui-btn { min-width: 116px; }
+}
+</style>
+</head>
+<body>
+<main class="gs role" id="screen">
+  <header class="in"><h1 id="need" aria-live="polite"></h1><div class="clock" id="clock" role="timer" aria-label="Seconds left"></div></header>
+  <ul class="in team" id="team" aria-label="Your team"></ul>
+  <div class="in cols" id="cols"></div>
+  <footer class="bar"><div class="in"><div aria-live="polite"><h2 id="name"></h2><p id="line"></p></div><button class="ui-btn ui-btn--primary ui-btn--xl" id="go"></button></div></footer>
+</main>
+<section class="gs gs-play" id="play" aria-label="The match" hidden></section>
+<script>
+/* ---- the invented game, the same in every option ---- */
+const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
+const eyes = (x, y, g = 18, r = 5) => `<circle class="e" cx="${x}" cy="${y}" r="${r}"/><circle class="e" cx="${x + g}" cy="${y}" r="${r}"/>`;
+const smile = (x, y) => `<path class="m" d="M${x} ${y}q6 6 12 0"/>`;
+const HEROES = [
+  { id: 'pip', name: 'Pip', role: 'attack', c: '--c2', does: 'Jumps a second time in the air', stats: [3, 3, 5], art: `<path class="b" d="M-30-8v-34a30 30 0 0 1 60 0v34a8 8 0 0 1-8 8h-44a8 8 0 0 1-8-8z"/><path class="d" d="M-2-70c0-16 12-24 28-22 0 14-12 24-28 22z"/>${eyes(2, -44)}${smile(5, -29)}` },
+  { id: 'bram', name: 'Bram', role: 'front', c: '--c3', does: 'Breaks walls with his head', stats: [2, 5, 2], art: `<path class="l" d="M-34-66c-18-2-24-16-18-30 6 10 14 14 30 14zM34-66c18-2 24-16 18-30-6 10-14 14-30 14z"/><path class="b" d="M-46-12v-38q0-28 28-28h36q28 0 28 28v38q0 12-12 12h-68q-12 0-12-12z"/><path class="d" d="M-22-56h16v5h-16zM8-56h16v5h-16z"/>${eyes(-13, -42, 28)}<path class="m" d="M-8-22h18"/>` },
+  { id: 'wren', name: 'Wren', role: 'attack', c: '--c1', does: 'Glides over wide gaps', stats: [4, 2, 4], art: `<path class="d" d="M-10-82l-12-20 16 8 4-14 10 26z"/><path class="b" d="M-28-26c0-38 14-60 30-60s28 24 28 60c0 18-10 26-28 26s-30-8-30-26z"/><path class="l" d="M-28-40c-20 0-22 20-14 32 8-2 14-8 16-14z"/><path class="l" d="M24-58l24 9-24 9z"/>${eyes(0, -58, 18)}` },
+  { id: 'moss', name: 'Moss', role: 'support', c: '--c6', does: 'Heals everybody nearby', stats: [2, 1, 3], art: `<path class="l" d="M-24-44h48v34q0 10-10 10h-28q-10 0-10-10z"/><path class="b" d="M-52-46c0-32 24-52 52-52s52 20 52 52q0 6-8 6h-88q-8 0-8-6z"/><circle class="e dot" cx="-24" cy="-66" r="8"/><circle class="e dot" cx="8" cy="-80" r="6"/><circle class="e dot" cx="28" cy="-58" r="7"/><circle class="d" cx="-8" cy="-26" r="4.5"/><circle class="d" cx="10" cy="-26" r="4.5"/>` },
+  { id: 'tilda', name: 'Tilda', role: 'attack', c: '--c4', does: 'Hits targets from far away', stats: [3, 4, 2], art: `<circle class="d" cx="0" cy="-90" r="14"/><path class="b" d="M-34-8v-36a34 34 0 0 1 68 0v36q0 8-8 8h-52q-8 0-8-8z"/><path class="d" d="M-34-54h68v12h-68z"/><circle class="e" cx="-9" cy="-48" r="12"/><circle class="e" cx="17" cy="-48" r="12"/><circle class="d" cx="-6" cy="-48" r="5"/><circle class="d" cx="20" cy="-48" r="5"/>${smile(-2, -24)}` },
+  { id: 'otto', name: 'Otto', role: 'front', c: '--c1', does: 'Holds a shield for the team', stats: [1, 4, 1], art: `<path class="b" d="M-34-8v-40a34 34 0 0 1 68 0v40q0 8-8 8h-52q-8 0-8-8z"/><path class="d" d="M-40-52a40 38 0 0 1 80 0z"/>${eyes(4, -40)}<path class="l" d="M-52-48h40v22q0 18-20 26-20-8-20-26z"/><path class="d" d="M-34-40h4v28h-4z"/>` },
+  { id: 'finn', name: 'Finn', role: 'support', c: '--c3', does: 'Puts friends in a safe bubble', stats: [4, 1, 3], art: `<path class="d" d="M-6-78c0-14 12-24 26-26-2 12 0 20 2 30z"/><path class="b" d="M-34-34c0-28 18-48 38-48s28 20 28 46-10 36-32 36-34-12-34-34z"/><path class="l" d="M-32-36l-22-14v34zM-4-4c0-18 8-26 26-28 6 14-2 28-22 32z"/>${eyes(2, -52)}` },
+  { id: 'juno', name: 'Juno', role: 'attack', c: '--c5', does: 'Dashes past everything', stats: [5, 2, 3], shut: 'Collect 24 stars. You have 17.', art: `<path class="b" d="M-22-60c-10-30-6-54 4-54s14 24 12 50zM8-62c0-28 8-50 18-48s8 28-4 54z"/><path class="b" d="M-28-8v-30a28 32 0 0 1 56 0v30q0 8-8 8h-40q-8 0-8-8z"/>${eyes(0, -42)}${smile(3, -27)}` },
+  { id: 'rook', name: 'Rook', role: 'front', c: '--c6', does: 'Turns into a tower to stand on', stats: [1, 5, 1], shut: 'Finish the Harbour.', art: `<path class="b" d="M-36-92h16v12h12v-12h16v12h12v-12h16v30h-6v54q0 8-8 8h-44q-8 0-8-8v-54h-6z"/>${eyes(-9, -46, 18)}` },
+];
+const heroOf = (id) => HEROES.find((h) => h.id === id);
+const hero = (h, cls = '') => `<svg class="hero ${cls}" style="--h:var(${h.c})" viewBox="-62 -118 124 126" aria-hidden="true"><ellipse class="s" cy="0" rx="40" ry="6"/><g>${h.art}</g></svg>`;
+const wave = (y, a, l, s) => (x) => y + a * Math.sin(x / l + s) + a * .4 * Math.sin(x / l * 2.3 + s * 2);
+const cloud = (x, y, k) => `<path class="cloud" transform="translate(${x} ${y}) scale(${k})" d="M-70 20a24 24 0 0 1 8-46 36 36 0 0 1 66-12 30 30 0 0 1 46 24 18 18 0 0 1 4 34z"/>`;
+function scene({ seed = 1, sun = 1010, extra = '' } = {}) {
+  const hill = (c, f) => { let d = 'M0 700'; for (let i = 0; i <= 1200; i += 20) d += `L${i} ${f(i).toFixed(1)}`; return `<path class="${c}" d="${d}V700z"/>`; };
+  return `<svg class="gs-pic" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle class="sun" cx="${sun}" cy="170" r="54"/>${cloud(sun - 400, 130, 1)}${cloud(sun + 110, 290, .7)}${hill('h1', wave(470, 34, 210, seed))}${hill('h2', wave(545, 26, 170, seed * 1.7))}${hill('h3', wave(628, 5, 240, seed))}${extra}</svg>`;
+}
+/* arrow keys move to the nearest one in that direction */
+function arrows(box, sel) {
+  box.addEventListener('keydown', (e) => {
+    const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key], from = e.target.closest(sel);
+    if (!d || !from || e.altKey || e.ctrlKey || e.metaKey) return;
+    e.preventDefault();
+    const mid = (el) => { const r = el.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }, [x, y] = mid(from);
+    const near = $$(sel, box).filter((el) => el !== from && el.offsetParent).map((el) => { const [a, b] = mid(el), on = (a - x) * d[0] + (b - y) * d[1], off = Math.abs((a - x) * d[1]) + Math.abs((b - y) * d[0]); return { el, on, k: on + off * 3 }; }).filter((n) => n.on > 6).sort((a, b) => a.k - b.k)[0];
+    near?.el.focus();
+  });
+}
+/* starting to play: the same small stand-in everywhere */
+function play(title, line, who = heroOf('pip'), back = 'Leave the game') {
+  const from = document.activeElement, el = $('#play');
+  el.innerHTML = `${scene({ seed: 3 })}<p>${ui.escape(line)}</p><h2 tabindex="-1">${ui.escape(title)}</h2><button class="ui-btn ui-btn--xl" id="leave">${back}</button><div class="hop" style="position:absolute;left:50%;bottom:7vh;width:150px;margin-left:-75px">${hero(who)}</div>`;
+  el.hidden = false; $('main').inert = true; $('h2', el).focus(); ui.settle(el);
+  $('#leave').onclick = () => { el.hidden = true; $('main').inert = false; document.dispatchEvent(new Event('left')); if (from?.isConnected) from.focus(); };
+}
+/* ---- this screen ---- */
+const ROLES = [{ id: 'front', name: 'Front', does: 'Takes the hits' }, { id: 'attack', name: 'Attack', does: 'Beats the other team' }, { id: 'support', name: 'Support', does: 'Heals and protects' }];
+const LACKS = { front: 'Your team needs somebody in front', attack: 'Your team needs an attacker', support: 'Your team needs a healer' };
+const fixed = ui.state === 'fixed-role' ? 'support' : null;
+let me = null, locked = false, left = ui.state === 'last-seconds' ? 9 : 40;
+const team = [{ who: 'You' }, { who: 'Sam', id: 'otto' }, { who: 'Priya', id: 'wren' }, { who: 'Leo', id: null }];
+$('#screen').insertAdjacentHTML('afterbegin', scene({ seed: 2 }));
+const roleName = (id) => ROLES.find((r) => r.id === id).name;
+const missing = (withMe = true) => ROLES.map((r) => r.id).filter((r) => !team.some((t, i) => (withMe || i) && t.id && heroOf(t.id).role === r));
+const taken = (id) => team.slice(1).find((t) => t.id === id);
+$('#cols').innerHTML = ROLES.map((r) => { const hs = HEROES.filter((h) => h.role === r.id && !(h.shut && r.id === 'attack')).concat(HEROES.filter((h) => h.shut && h.role === r.id && r.id === 'attack')); return `<section data-role="${r.id}" aria-label="${r.name}"><h2><span>${r.name}</span></h2><p>${r.does}</p><div class="tiles" style="--n:${hs.length}">${hs.map((h) => `<button class="tile" data-id="${h.id}">${hero(h)}<span>${h.name}</span><small></small></button>`).join('')}</div></section>`; }).join('');
+function draw() {
+  team[0].id = me;
+  const lacks = missing(false)[0];
+  $('#team').innerHTML = team.map((t, i) => { const h = t.id && heroOf(t.id); return `<li class="${i ? '' : 'is-me'}">${h ? hero(h) : '<span class="nobody"></span>'}<span class="who"><b>${t.who}</b><span>${h ? h.name : i ? 'Choosing' : 'Your pick'}</span></span></li>`; }).join('');
+  $('#need').textContent = locked ? 'You are locked in' : fixed ? 'You play support. Choose your hero' : missing().length ? LACKS[missing()[0]] : 'Your team is complete';
+  $$('#cols section').forEach((s) => {
+    const need = !locked && (fixed ? s.dataset.role === fixed : s.dataset.role === lacks); s.classList.toggle('is-need', need);
+    $('.need', s)?.remove(); if (need) $('h2', s).insertAdjacentHTML('beforeend', `<span class="need">${fixed ? 'Your role' : 'Needed'}</span>`);
+  });
+  $$('.tile').forEach((b) => {
+    const h = heroOf(b.dataset.id), by = taken(h.id), other = fixed && h.role !== fixed, off = !!(by || h.shut || other || (locked && h.id !== me));
+    b.setAttribute('aria-pressed', h.id === me); b.setAttribute('aria-disabled', off);
+    $('small', b).textContent = by ? by.who : h.shut ? 'Locked' : ''; $('.hero', b).classList.toggle('is-shut', !by && off);
+  });
+  const h = me && heroOf(me), gap = missing()[0];
+  $('#name').textContent = h ? h.name : 'Nobody chosen yet';
+  $('#line').textContent = h ? h.does + (gap && !locked ? `. Still no ${roleName(gap).toLowerCase()}` : '') : `At 0 you get a ${fixed || lacks ? roleName(fixed || lacks).toLowerCase() : 'free'} hero`;
+  $('#go').textContent = locked ? 'Change' : 'Lock in'; $('#go').disabled = !h; $('#go').classList.toggle('ui-btn--primary', !locked);
+}
+$('#cols').onclick = (e) => {
+  const b = e.target.closest('.tile'); if (!b) return; const h = heroOf(b.dataset.id), by = taken(h.id);
+  if (locked) return ui.toast('Press Change first.');
+  if (by) return ui.toast(`${by.who} plays ${h.name}. Each hero can be on the team once.`);
+  if (h.shut) return ui.toast(`${h.name} is locked. ${h.shut}`);
+  if (fixed && h.role !== fixed) return ui.toast(`You joined as support, so ${h.name} is not open.`);
+  me = h.id; draw();
+};
+$('#go').onclick = () => { locked = !locked; draw(); if (locked && !team[3].id) ui.say('Locked in. Waiting for Leo.'); if (locked && team[3].id && left > 6) { left = 5; tick(true); } };
+/* Leo decides after a few seconds, and never takes what you have chosen */
+setTimeout(() => { const id = ['tilda', 'pip'].find((x) => x !== me); team[3].id = id; draw(); if (locked && left > 6) left = 6; }, 4500);
+let over = false;
+function tick(only) {
+  if (!only && !hf.paused && !over) left -= 1;
+  $('#clock').textContent = Math.max(left, 0); $('#clock').classList.toggle('is-late', left <= 10);
+  if (left === 10 && !only) ui.say('10 seconds left');
+  if (left <= 0 && !over) {
+    over = true;
+    if (!me) { const want = fixed || missing(false)[0]; me = HEROES.find((h) => !h.shut && !taken(h.id) && (!want || h.role === want)).id; }
+    locked = true; if (!team[3].id) team[3].id = me === 'tilda' ? 'pip' : 'tilda'; draw(); play(`${heroOf(me).name}, with Otto, Wren and ${heroOf(team[3].id).name}`, 'The match begins', heroOf(me), 'Leave the match');
+  }
+}
+document.addEventListener('left', () => { over = false; locked = false; left = 40; tick(true); draw(); });
+arrows($('#cols'), '.tile'); draw(); tick(true); setInterval(tick, 1000);
+</script>
+</body>
+</html>

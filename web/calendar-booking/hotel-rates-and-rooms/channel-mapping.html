@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Channel mapping: their rooms on the left, ours on the right</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } p, h1, h2 { margin: 0; } [hidden] { display: none !important; }
+.wrap { max-width: 960px; margin: 0 auto; padding: 16px 32px 40px; } .ui-tabs { margin-bottom: 24px; } h1 { font-size: var(--fs-24); line-height: var(--lh-24); } .hd { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-bottom: 24px; } .hd > div { margin-right: auto; display: grid; gap: 4px; min-width: 0; }
+.cols, .row { display: grid; grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1fr); align-items: start; } .cols { padding-bottom: 8px; font-size: var(--fs-13); color: var(--text-muted); } .cols span:last-child { grid-column: 3; }
+.list { list-style: none; margin: 0 0 32px; padding: 0; } .row { padding: 14px 0; border-top: 1px solid var(--line); }
+.their { display: grid; gap: 2px; min-height: 40px; align-content: center; } .their b { font-weight: var(--fw-strong); overflow-wrap: anywhere; } .their small { font-size: var(--fs-13); color: var(--text-muted); }
+.link { display: grid; place-items: center; height: 40px; color: var(--line-field); } .link svg { width: 56px; height: 20px; overflow: visible; } .link path { fill: none; stroke: currentColor; stroke-width: 2; } .open .link { color: var(--warn); } .open .link path:first-child { stroke-dasharray: 4 5; } .sure .link { color: var(--good); }
+.our { display: grid; gap: 6px; min-width: 0; } .pickr { display: flex; gap: 8px; } .pickr .ui-select { flex: 1; min-width: 0; } .none select { border-color: var(--warn); } .our p { font-size: var(--fs-13); color: var(--text-muted); } .our .w { color: var(--warn); }
+.un { padding-top: 4px; } h2 { font-size: var(--fs-16); line-height: var(--lh-16); margin-bottom: 12px; }
+@media (max-width: 640px) { .wrap { padding: 8px 16px 40px; } .cols { display: none; } .row { grid-template-columns: minmax(0, 1fr); gap: 8px; } .link { height: 18px; justify-items: start; } .link svg { transform: rotate(90deg); width: 20px; height: 16px; margin-left: 2px; } h1 { font-size: var(--fs-20); } .hd .ui-btn { width: 100%; } .pickr .ui-btn { flex: none; } }
+</style>
+</head>
+<body>
+<main class="wrap"><div class="ui-tabs" role="tablist" aria-label="Booking sites" id="tabs"></div>
+  <div id="p" role="tabpanel" aria-label="Rooms on this site"><div id="load" hidden><h1>Reading the rooms from Tripnest</h1><div class="ui-stack" style="margin-top:24px"><span class="ui-skel" style="height:44px"></span><span class="ui-skel" style="height:44px"></span><span class="ui-skel" style="height:44px"></span></div></div>
+  <div class="ui-alert ui-alert--bad" id="fail" hidden><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">Tripnest did not answer</p><p>Your matches are safe and rooms stay on sale. New rooms there cannot be seen right now.</p></div><button class="ui-btn ui-btn--sm" id="again">Try again</button></div>
+  <div id="main"><div class="hd"><div><h1 id="h" aria-live="polite"></h1><p class="ui-muted" id="hs"></p></div><button class="ui-btn ui-btn--primary" id="go"></button></div>
+    <div class="cols"><span id="ct"></span><span>In your hotel</span></div><ul class="list" id="rooms"></ul><h2>Rates</h2><ul class="list" id="rates"></ul><p class="un ui-muted" id="un"></p></div></div>
+</main>
+<script>
+const $ = id => document.getElementById(id), esc = ui.escape, many = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const OURS = { q: ['Queen room', 18, 2], t: ['Twin room', 10, 2], f: ['Family room', 8, 4], s: ['Harbour suite', 6, 5] }, RATES = { flex: ['Flexible'], nr: ['Non-refundable'], bb: ['Breakfast included'], wk: ['Week or longer'] };
+/* m: matched with, g: our guess and why, sure: a person confirmed it */
+const START = { stay: { name: 'Stayfinder', live: false, rooms: [{ n: 'Deluxe Double, Harbour View', d: 'Double bed, sleeps 2', s: 2 }, { n: 'Family Quadruple', d: 'Double and bunk bed, sleeps 4', s: 4, g: ['f', 'Similar name, and both sleep 4'] }, { n: 'Standard Queen Room', d: 'Queen bed, sleeps 2', s: 2, m: 'q' }, { n: 'Twin Room with Shower', d: '2 single beds, sleeps 2', s: 2, m: 't' }], rates: [{ n: 'Fully flexible', d: 'Free cancellation for 2 days before', m: 'flex' }, { n: 'Saver, no refund', d: 'No money back', m: 'nr' }, { n: 'Bed and breakfast', d: 'Breakfast for 2', m: 'bb' }] },
+  link: { name: 'Roomlink', live: true, rooms: [{ n: 'Queen', d: 'Sleeps 2', s: 2, m: 'q' }, { n: 'Twin', d: 'Sleeps 2', s: 2, m: 't' }, { n: 'Family', d: 'Sleeps 4', s: 4, m: 'f' }, { n: 'Suite', d: 'Sleeps 5', s: 5, m: 's' }], rates: [{ n: 'Standard rate', d: 'Free cancellation', m: 'flex' }, { n: 'Non-refundable', d: 'No money back', m: 'nr' }] },
+  trip: { name: 'Tripnest', live: true, rooms: [{ n: 'Classic Queen', d: 'Queen bed, sleeps 2', s: 2, g: ['q', 'Was called “Double Room” until yesterday, then matched with this one'] }, { n: 'Twin Beds', d: 'Sleeps 2', s: 2, m: 't' }, { n: 'Suite for Six', d: 'Sleeps 6', s: 6, m: 's' }], rates: [{ n: 'Best flexible', d: 'Free cancellation', m: 'flex' }] } };
+let S, site;
+const todo = c => [...c.rooms, ...c.rates].filter(r => !r.m).length;
+const tabs = () => { $('tabs').innerHTML = Object.entries(S).map(([k, c]) => `<button class="ui-tab" role="tab" id="tb-${k}" aria-controls="p" data-value="${k}" aria-selected="${k === site}" tabindex="${k === site ? 0 : -1}">${c.name}${todo(c) ? ` <span class="ui-tab__n">${todo(c)}</span>` : ''}</button>`).join(''); };
+const arrow = '<svg viewBox="0 0 56 20" aria-hidden="true"><path d="M0 10h50"/><path d="M44 4l7 6-7 6"/></svg>';
+function row(r, i, kind) { const O = kind === 'rooms' ? OURS : RATES, c = S[site], v = r.m || r.g?.[0] || '', same = kind === 'rooms' && r.m && r.m !== 'no' ? c.rooms.filter(x => x !== r && x.m === r.m) : [];
+  const note = !r.m && r.g ? r.g[1] : !r.m ? (kind === 'rooms' ? 'Guests cannot book it there until it is matched' : 'No price is sent until it is matched') : r.m === 'no' ? 'Closed on this site' : kind === 'rooms' && r.s > O[r.m][2] ? `<span class="w">They let ${r.s} guests in, yours sleeps ${O[r.m][2]}. Correct it on ${c.name}.</span>` : same.length ? `Shares the same ${O[r.m][1]} rooms with ${esc(same.map(x => x.n).join(' and '))}` : '';
+  return `<li class="row ${r.m ? (r.fresh ? 'sure' : '') : 'open'} ${v ? '' : 'none'}" data-k="${kind}" data-i="${i}"><div class="their"><b>${esc(r.n)}</b><small>${esc(r.d)}</small></div><div class="link">${arrow}</div><div class="our"><div class="pickr"><span class="ui-select"><select aria-label="${esc(r.n)} is, in your hotel">${v ? '' : `<option value="" selected>Choose a ${kind === 'rooms' ? 'room type' : 'rate'}</option>`}${Object.entries(O).map(([k, [n, q]]) => `<option value="${k}" ${k === v ? 'selected' : ''}>${n}${q ? `, ${q} rooms` : ''}</option>`).join('')}<option value="no" ${v === 'no' ? 'selected' : ''}>Do not sell it here</option></select></span>${!r.m && r.g ? '<button class="ui-btn ui-btn--lg" data-ok>Yes, same</button>' : ''}</div>${note ? `<p>${note}</p>` : ''}</div></li>`; }
+function head() { const c = S[site], r = c.rooms.filter(x => !x.m).length, a = c.rates.filter(x => !x.m).length, n = r + a; $('ct').textContent = `On ${c.name}`; $('h').textContent = n ? `${[r && many(r, 'room'), a && many(a, 'rate')].filter(Boolean).join(' and ')} to match` : c.live ? `On sale on ${c.name}` : 'Everything is matched';
+  $('hs').textContent = n ? (c.live ? `Nobody can book ${n === 1 ? 'it' : 'them'} on ${c.name} until then. The others stay on sale.` : `Then you can start selling on ${c.name}.`) : c.live ? 'A booking on any site takes the room off all others.' : 'Prices and free rooms are sent when you start.'; $('go').hidden = c.live; $('go').textContent = 'Start selling'; $('go').setAttribute('aria-disabled', !!n);
+  const un = Object.keys(OURS).filter(k => !c.rooms.some(x => x.m === k || (!x.m && x.g?.[0] === k))); $('un').textContent = un.length ? `Not sold on ${c.name}: ${un.map(k => OURS[k][0]).join(', ')}. To sell ${un.length === 1 ? 'it' : 'them'}, add ${un.length === 1 ? 'the room' : 'the rooms'} on ${c.name} first.` : ''; const t = document.querySelector(`#tb-${site}`); if (t) t.innerHTML = c.name + (n ? ` <span class="ui-tab__n">${n}</span>` : ''); }
+function draw() { const c = S[site]; $('rooms').innerHTML = c.rooms.map((r, i) => row(r, i, 'rooms')).join(''); $('rates').innerHTML = c.rates.map((r, i) => row(r, i, 'rates')).join(''); head(); }
+/* rows stay where they are after an answer */
+function answer(li, v) { const k = li.dataset.k, i = +li.dataset.i, r = S[site][k][i]; r.m = v; r.fresh = true; const re = k === 'rooms' ? S[site].rooms.map((x, j) => j) : [i]; re.forEach(j => { const old = $(k).children[j], had = old.contains(document.activeElement); const t = document.createElement('template'); t.innerHTML = row(S[site][k][j], j, k); if (old.outerHTML === t.innerHTML) return; old.replaceWith(t.content.firstElementChild); if (had) $(k).children[j].querySelector('select').focus(); }); head(); ui.say(v === 'no' ? `${r.n} is not sold here` : `${r.n} is ${(k === 'rooms' ? OURS : RATES)[v][0]}`); }
+$('main').addEventListener('change', e => { const li = e.target.closest('.row'); if (li && e.target.value) answer(li, e.target.value); });
+$('main').addEventListener('click', e => { if (e.target.closest('[data-ok]')) { const li = e.target.closest('.row'); answer(li, li.querySelector('select').value); } });
+$('go').onclick = () => { if ($('go').getAttribute('aria-disabled') === 'true') return; const c = S[site]; $('go').setAttribute('aria-busy', 'true'); setTimeout(() => { $('go').removeAttribute('aria-busy'); c.live = true; head(); ui.toast(`Now on sale on ${c.name}`, { kind: 'good', action: 'Undo', onAction() { c.live = false; if (S[site] === c) head(); } }); }, 700); };
+$('tabs').addEventListener('ui:change', e => { site = e.detail.value; show('main'); draw(); });
+const show = w => { $('load').hidden = w !== 'load'; $('fail').hidden = w !== 'fail'; $('main').hidden = w !== 'main'; }; $('again').onclick = () => { show('load'); setTimeout(() => { show('main'); draw(); $('h').tabIndex = -1; $('h').focus(); }, 900); };
+document.addEventListener('ui:state', () => { S = structuredClone(START); const s = ui.state; site = s === 'on-sale' ? 'link' : ['renamed-by-the-site', 'loading', 'no-answer'].includes(s) ? 'trip' : 'stay'; if (s === 'all-matched') { S.stay.rooms[0].m = 'q'; S.stay.rooms[1].m = 'f'; } tabs(); draw(); show(s === 'loading' ? 'load' : s === 'no-answer' ? 'fail' : 'main'); });
+</script>
+</body>
+</html>

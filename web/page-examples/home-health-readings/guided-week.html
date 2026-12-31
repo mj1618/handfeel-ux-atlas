@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guided blood pressure week</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.wrap { max-width: 1040px; margin: 0 auto; padding: 32px; display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 32px 64px; align-items: start; }
+h1 { margin: 0 0 4px; font-size: 28px; line-height: 36px; letter-spacing: -.02em; } .lead { margin: 0; color: var(--text-muted); font-size: 16px; line-height: 24px; }
+.step { display: grid; gap: 24px; min-width: 0; }
+.ready { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; font-size: 16px; line-height: 24px; } .ready li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 12px; align-items: start; } .ready svg { margin-top: 2px; color: var(--text-muted); }
+.clock { font-size: 96px; line-height: 104px; font-weight: 600; letter-spacing: -.04em; font-variant-numeric: tabular-nums; margin: 0; }
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } .three label { display: grid; gap: 6px; font-weight: 500; }
+.three input { height: 76px; width: 100%; min-width: 0; border: 1px solid var(--line-field); border-radius: var(--r-lg); background: var(--surface); color: var(--text); font: 600 36px/1 var(--font-ui); font-variant-numeric: tabular-nums; text-align: center; } .three input:focus { outline: 2px solid var(--accent); outline-offset: 0; }
+.week { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } .week th { font-weight: 400; font-size: 13px; color: var(--text-muted); text-align: left; padding: 0 8px 8px; } .week th[scope=row] { color: var(--text); font-size: 14px; padding: 0 8px 0 0; white-space: nowrap; }
+.week td { height: 44px; border-top: 1px solid var(--line); padding: 0 8px; } .week tr > th[scope=row] { border-top: 1px solid var(--line); }
+.week td.is-now { background: var(--wash-accent); font-weight: 600; } .week .off { color: var(--text-muted); }
+.side h2 { margin: 0 0 12px; font-size: 16px; line-height: 24px; }
+.big { font-size: 72px; line-height: 80px; font-weight: 600; letter-spacing: -.03em; font-variant-numeric: tabular-nums; margin: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+@media (max-width: 860px) { .wrap { grid-template-columns: minmax(0, 1fr); padding: 20px 16px; gap: 36px; } h1 { font-size: 24px; line-height: 32px; } .clock { font-size: 80px; line-height: 88px; } .acts .ui-btn--primary { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section class="step" id="step"></section>
+  <aside class="side"><h2 id="wk-t"></h2><table class="week"><thead><tr><th><span class="ui-sr">Day</span></th><th>Morning</th><th>Evening</th></tr></thead><tbody id="wk"></tbody></table>
+  <p class="ui-small ui-muted" style="margin:12px 0 0">Each figure is the middle of two measurements. The first day does not count.</p>
+  <p class="ui-small ui-muted" style="margin:8px 0 0">Invented readings, not medical advice. Your clinic says how often to measure.</p></aside>
+</main>
+<script>
+const $ = id => document.getElementById(id), D = ui.date;
+const full = [[[139,88],[134,85]],[[137,86],[131,82]],[[136,85],[132,83]],[[135,86],[130,82]],[[134,84],[131,83]],[[133,84],[129,81]],[[135,83],[130,80]]];
+let days, step = 'ready', a = null, left = 0, tick = null, missed = false, sent = false;
+const start = D.addDays(D.today(), -4), dn = i => D.addDays(start, i).toLocaleDateString('en-AU', { weekday: 'short', day: 'numeric' }).replace(',', '');
+const slot = () => { for (let d = 0; d < 7; d++) for (let s = 0; s < 2; s++) if (!days[d][s]) return [d, s]; return null; };
+const inputs = `<div class="three"><label>Upper<input id="u" inputmode="numeric" maxlength="3" autocomplete="off"></label><label>Lower<input id="l" inputmode="numeric" maxlength="3" autocomplete="off"></label><label>Pulse<input id="p" inputmode="numeric" maxlength="3" autocomplete="off"></label></div><p class="ui-error" id="err" role="alert" hidden></p>`;
+const mmss = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+function count(sec, then) { clearInterval(tick); const end = Date.now() + sec * 1000; left = sec; tick = setInterval(() => { left = Math.max(0, Math.round((end - Date.now()) / 1000)); if ($('clock')) $('clock').textContent = mmss(left); if (!left) { clearInterval(tick); then(); } }, 250); }
+function go(s) { step = s; clearInterval(tick); draw(); if (s === 'rest') count(300, () => { ui.say('Five minutes are over. Measure now.'); go('first'); }); if (s === 'wait') count(60, () => { ui.say('Measure again now.'); go('second'); }); const f = $('u') || $('step').querySelector('.ui-btn--primary'); if (go.ran) f?.focus({ preventScroll: true }); if (go.ran && innerWidth < 860) scrollTo(0, 0); go.ran = 1; }
+function draw() {
+  const n = days.flat().filter(x => x && x !== 'no').length, now = slot(), when = now && now[1] ? 'evening' : 'morning';
+  const V = {
+    ready: () => `<div><h1>Measure this ${when}</h1><p class="lead">Two measurements, about 7 minutes with the rest before.</p></div>${missed ? '<p style="margin:0">Yesterday evening is missing. That is fine: carry on, there is no need to catch up.</p>' : ''}
+      <ul class="ready"><li>${ui.icon('clock')}<span>No coffee, smoking or exercise for 30 minutes</span></li><li>${ui.icon('user')}<span>Sit down, with your arm on the table at heart height</span></li><li>${ui.icon('heart')}<span>Cuff on bare skin, just above the elbow</span></li></ul>
+      <div class="acts"><button class="ui-btn ui-btn--primary ui-btn--xl" data-go="rest">Start the 5 minute rest</button><button class="ui-btn ui-btn--ghost ui-btn--xl" data-go="first">I have rested already</button></div>`,
+    rest: () => `<div><h1>Rest quietly</h1><p class="lead">Do not talk. You will hear when it is time.</p></div><p class="clock" id="clock" role="timer">${mmss(300)}</p><div class="acts"><button class="ui-btn" data-go="first">I have rested already</button><button class="ui-btn ui-btn--ghost" data-go="ready">Stop</button></div>`,
+    first: () => `<div><h1>Measure, then type it here</h1><p class="lead">First of two</p></div><form>${inputs}<button class="ui-btn ui-btn--primary ui-btn--xl" style="margin-top:20px">Save the first</button></form>`,
+    wait: () => `<div><h1>Wait one minute</h1><p class="lead">Leave the cuff on. The first was ${a[0]}/${a[1]}.</p></div><p class="clock" id="clock" role="timer">${mmss(60)}</p><div class="acts"><button class="ui-btn" data-go="second">A minute has passed</button></div>`,
+    second: () => `<div><h1>Measure once more</h1><p class="lead">Second of two. The first was ${a[0]}/${a[1]}.</p></div><form>${inputs}<button class="ui-btn ui-btn--primary ui-btn--xl" style="margin-top:20px">Save the second</button></form>`,
+    done: () => { const [d, s, r] = go.last; return `<div><h1>Done for this ${s ? 'evening' : 'morning'}</h1><p class="lead">The middle of ${go.pair}</p></div><p class="big">${r[0]}/${r[1]}</p><p class="lead">${s ? 'Next: tomorrow morning' : 'Next: this evening, from 6 pm'}.</p><div class="acts"><button class="ui-btn" id="undo">Take this back</button></div>`; },
+    week: () => { const use = days.slice(1).flat().filter(x => x && x !== 'no'), m = k => Math.round(use.reduce((t, r) => t + r[k], 0) / use.length), r = [m(0), m(1)], hi = r[0] >= 135 || r[1] >= 85; return `<div><h1>Your week is done</h1><p class="lead">Average of ${use.length} readings, without the first day</p></div><p class="big">${r[0]}/${r[1]}</p><p class="lead">${hi ? 'High at home is 135/85 or more. Your clinic will talk to you about it.' : 'Below 135/85, so not high at home.'}</p><div class="acts">${sent ? `<span class="ui-status ui-status--done ui-status--good">Sent to Harbour Clinic today, 10:42 am</span>` : '<button class="ui-btn ui-btn--primary ui-btn--xl" id="send">Send to Harbour Clinic</button>'}</div>`; }
+  };
+  $('step').innerHTML = V[step]();
+  $('wk-t').textContent = step === 'week' ? 'All 7 days' : `Day ${now ? now[0] + 1 : 7} of 7`;
+  $('wk').innerHTML = days.map((d, i) => `<tr><th scope="row">${dn(i)}</th>${d.map((r, s) => { const is = now && now[0] === i && now[1] === s && step !== 'done'; return `<td class="${is ? 'is-now' : i === 0 ? 'off' : ''}">${r === 'no' ? '<span class="off">Missed</span>' : r ? `${r[0]}/${r[1]}` : is ? 'Now' : ''}</td>`; }).join('')}</tr>`).join('');
+}
+$('step').addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) { go(g.dataset.go); ui.settle($('step')); }
+  if (e.target.id === 'undo') { const [d, s] = go.last; days[d][s] = null; go('ready'); }
+  if (e.target.id === 'send') { e.target.setAttribute('aria-busy', 'true'); setTimeout(() => { sent = true; draw(); ui.say('Sent to Harbour Clinic'); }, 700); } });
+$('step').addEventListener('submit', e => {
+  e.preventDefault(); const u = +$('u').value, l = +$('l').value, t = !u ? ['u', 'Type the upper number.'] : !l ? ['l', 'Type the lower number.'] : l >= u ? ['u', 'Upper must be the higher number.'] : u > 260 || u < 60 || l < 30 ? ['u', 'Look at the monitor again: that is outside what it can show.'] : null;
+  if (t) { $('err').hidden = false; $('err').textContent = t[1]; $(t[0]).focus(); return; }
+  if (step === 'first') { a = [u, l]; go('wait'); } else { const r = [Math.round((a[0] + u) / 2), Math.round((a[1] + l) / 2)], [d, s] = slot(); days[d][s] = r; go.last = [d, s, r]; go.pair = `${a[0]}/${a[1]} and ${u}/${l}`; go(slot() ? 'done' : 'week'); }
+  ui.settle($('step'));
+});
+$('step').addEventListener('input', e => { if (!$('err').hidden) $('err').hidden = true; if (/^delete|history/.test(e.inputType || '')) return; const v = e.target.value, id = e.target.id, ok = v.length === 3 || (v.length === 2 && v[0] > (id === 'l' ? 1 : 2)); if (ok) $({ u: 'l', l: 'p' }[id])?.focus(); });
+document.addEventListener('ui:state', () => { const s = ui.state; days = full.map((d, i) => d.map(r => i < 4 || s === 'week-done' ? r.slice() : null)); if (s === 'missed') { days[3][1] = 'no'; missed = true; } if (s === 'waiting') a = [136, 84]; go({ 'week-done': 'week', resting: 'rest', waiting: 'wait', typing: 'first' }[s] || 'ready'); });
+</script>
+</body>
+</html>

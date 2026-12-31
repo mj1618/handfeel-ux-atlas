@@ -81,4 +81,5 @@ Picture on top, text below, Back and Next at the bottom where the thumb is.
 - [Artwork page with zoom](https://mj1618.github.io/handfeel-ux-atlas/index/types/encyclopedia-pages/artwork-page-with-zoom.md): The picture fills the page; go closer with a press, and see the real scale. The label is beside it.
 - [Product tours, hints and what’s new](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-tours.md): Show someone how to do something in the product, at the moment it helps them.
 - [Stories](https://mj1618.github.io/handfeel-ux-atlas/index/types/stories.md): Look through short full-screen posts, and make one.
+- [Data stories and written reports](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-stories.md): Lead readers through the numbers in a set order, with words that say what each one means.
 - Alternative to [Exhibition room by room](https://mj1618.github.io/handfeel-ux-atlas/index/types/encyclopedia-pages/exhibition-room-by-room.md): A plan of the show; press a room to read its text and see its works, then go on.

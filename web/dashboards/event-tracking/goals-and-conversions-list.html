@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goals and conversions list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.top { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; } h1 { margin: 0 auto 0 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); }
+.name { min-height: 24px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-strong); text-align: left; cursor: pointer; } .name:hover { text-decoration: underline; text-underline-offset: 3px; }
+.how { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; overflow-wrap: anywhere; } .is-dead .how { color: var(--bad); }
+.big { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); } td.is-num { vertical-align: middle; } .sp { width: 120px; height: 32px; display: block; } .sp path { fill: none; stroke: var(--text-muted); stroke-width: 1.5; stroke-linejoin: round; vector-effect: non-scaling-stroke; } .is-dead .sp path { stroke: var(--bad); }
+.foot { margin: 0; color: var(--text-muted); } .rate { display: none; }
+.test { padding: 12px 14px; border-radius: var(--r-md); background: var(--bg); } .test b { font-size: var(--fs-20); line-height: 28px; display: block; }
+.from { margin: 0; padding: 0; list-style: none; } .from li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); } .ui-dialog h3 { margin: var(--sp-6) 0 var(--sp-2); font-size: var(--fs-14); font-weight: var(--fw-strong); } .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 0; } .two dt { color: var(--text-muted); } .two dd { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); }
+@media (max-width: 640px) { h1 { font-size: 22px; flex-basis: 100%; } .top .ui-segment { flex: 1; display: flex; } .top .ui-segment button { flex: 1; } .rate { display: block; } .ui-table--reflow tbody tr { padding-inline: 0 !important; align-items: start; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <div class="top"><h1>Goals</h1><span class="ui-segment" role="group" aria-label="Period" id="period"><button aria-pressed="false" data-value="7">7 days</button><button aria-pressed="true" data-value="30">30 days</button><button aria-pressed="false" data-value="90">90 days</button></span><button class="ui-btn ui-btn--primary" id="add"><i data-ui-icon="plus"></i>New goal</button></div>
+  <div id="list"></div>
+</main>
+<dialog class="ui-dialog" id="new" aria-labelledby="new-t" data-ui-strict><form class="ui-dialog__form" id="form" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="new-t">New goal</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack ui-stack--lg"><div class="ui-choices" role="radiogroup" aria-label="Count when"><b>Count when</b><label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="page" checked><span>a page is opened</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="event"><span>something is done in the app</span></label></div>
+    <div class="ui-field" id="f-page"><label class="ui-label" for="page">Page</label><input class="ui-input" id="page" autofocus placeholder="/welcome" autocomplete="off" aria-describedby="page-h page-e"><p class="ui-help" id="page-h">A star stands for anything: /help/*</p><p class="ui-error" id="page-e" hidden></p></div>
+    <div class="ui-field" id="f-event" hidden><label class="ui-label" for="event">What is done</label><span class="ui-select"><select id="event"></select></span></div>
+    <div class="test" aria-live="polite" id="test"></div>
+    <div class="ui-field"><label class="ui-label" for="title">Name</label><input class="ui-input" id="title" autocomplete="off"></div>
+    <div class="ui-field"><label class="ui-label" for="worth">Worth each time <span class="ui-label__hint">Optional</span></label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="worth" inputmode="decimal"></div></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Add goal</button></div></form></dialog>
+<dialog class="ui-dialog ui-dialog--drawer" id="one" aria-labelledby="one-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="one-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="one-b"></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--danger-quiet is-start" id="drop">Remove goal</button><button class="ui-btn" data-ui-close>Done</button></div></dialog>
+<script>
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape;
+/* name, how it is counted, per day now, per day before, worth each time, the day of this month since when nothing came */
+const START = [['Newsletter sign-up', 'Page /newsletter/thanks', 30.2, 28.6, 0], ['Trial started', 'Event “Trial started”', 20.4, 18.3, 0], ['Price list downloaded', 'Event “Price list downloaded”', 14, 13.7, 0, 9], ['First invoice sent', 'Event “Invoice sent”, first time', 12.4, 12.6, 0], ['Paid plan started', 'Event “Paid plan started”', 4.73, 3.9, 49], ['Demo booked', 'Page /demo/booked', 1.93, 2.6, 0]];
+const VISITORS = 614, PAGES = { '/welcome': 20.1, '/pricing': 96, '/newsletter/thanks': 30.2, '/demo/booked': 1.93, '/help/*': 58, '/contact/sent': 6.4, '/': 402 }, EVENTS = { 'Invoice created': 88, 'Invoice sent': 71, 'Reminder sent': 24, 'Bank connected': 7.6, 'Payment failed': 2.1 };
+let goals = [], days = 30, at = null;
+const num = (n) => Math.round(n).toLocaleString('en-AU'), pct = (n) => `${n >= 1 ? n.toFixed(1) : n.toFixed(2)}%`, wave = (i, d) => 1 + .26 * Math.sin(d * .9 + i) + .16 * Math.sin(d * 2.3 + i * 2) - (d % 7 > 4 ? .3 : 0);
+const series = (g) => Array.from({ length: days }, (_, d) => g[5] && d >= days - g[5] ? 0 : g[2] * wave(g[0].length, d));
+const count = (g) => g[2] * Math.max(0, days - (g[5] || 0)), before = (g) => g[3] * days;
+const spark = (g) => { const s = series(g), top = Math.max(...s, .1); return `<svg class="sp" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true"><path d="M${s.map((v, i) => `${(i / (s.length - 1) * 100).toFixed(1)},${(30 - v / top * 27).toFixed(1)}`).join('L')}"/></svg>`; };
+const change = (g) => { if (g[3] === null) return 'new'; const c = Math.round((count(g) / before(g) - 1) * 100); return c === 0 ? 'the same' : `${Math.abs(c)}% ${c > 0 ? 'more' : 'fewer'}`; };
+const draw = () => { const l = [...goals].sort((a, b) => !!b[5] - !!a[5] || count(b) - count(a));
+  $('#list').innerHTML = l.length ? `<div class="ui-tablewrap"><table class="ui-table ui-table--roomy ui-table--reflow"><thead><tr><th>Goal</th><th class="is-num">Reached</th><th class="is-num">Of all visitors</th><th>Day by day</th><th class="is-num">Against the ${days} days before</th><th class="is-num">Worth</th></tr></thead><tbody>${l.map((g) => `<tr class="${g[5] ? 'is-dead' : ''}"><td data-m="title"><button class="name" data-goal="${goals.indexOf(g)}">${esc(g[0])}</button><span class="how">${g[5] ? `Nothing since ${28 - g[5]} December. Usually ${num(g[2])} a day.` : esc(g[1])}</span></td><td class="is-num" data-m="end"><span class="big">${num(count(g))}</span><span class="rate ui-small ui-muted">${pct(count(g) / (VISITORS * days) * 100)}</span></td><td class="is-num">${pct(count(g) / (VISITORS * days) * 100)}</td><td>${spark(g)}</td><td class="is-num ui-muted">${change(g)}</td><td class="is-num">${g[4] ? ui.money(count(g) * g[4]).replace(/\.\d+$/, '') : ''}</td></tr>`).join('')}</tbody></table></div><p class="foot">${num(VISITORS * days)} visitors in ${days} days. Each visitor counts once per goal.</p>`
+    : `<div class="ui-empty"><i data-ui-art="done"></i><h3>What counts as a success?</h3><p>A sign-up, a sale, a booking. Name one, and see how many visitors get there.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" data-add>New goal</button></div></div>`; ui.enhance($('#list')); $('#add').hidden = !l.length; $('#period').hidden = !l.length; };
+const show = (g, by) => { at = g; $('#one-t').textContent = g[0]; const c = count(g), chart = series(g);
+  $('#one-b').innerHTML = `${g[5] ? `<div class="ui-alert ui-alert--bad">${ui.icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">Nothing since ${28 - g[5]} December</p><p>Your price page was changed that day. The new button may not send the event.</p></div></div>` : ''}<dl class="two" ${g[5] ? 'style="margin-top:20px"' : ''}><div><dt>Reached in ${days} days</dt><dd>${num(c)}</dd></div><div><dt>Of all visitors</dt><dd>${pct(c / (VISITORS * days) * 100)}</dd></div></dl><figure class="ui-chart" id="ch" style="margin:20px 0 0"><figcaption>Per day</figcaption></figure><h3>Where they came from</h3><ul class="from">${[['Google', .44], ['The address bar', .27], ['Links in emails', .18], ['Adverts', .11]].map(([n, s]) => `<li><span>${n}</span><span class="ui-num">${num(c * s)}</span></li>`).join('')}</ul><h3>Counted when</h3><p style="margin:0">${esc(g[1])}</p>`;
+  ui.open('one', by); const step = Math.ceil(days / 30), pts = chart.filter((_, i) => i % step === 0); ui.chart($('#ch'), { type: 'line', height: 160, format: 'number', labels: pts.map((_, i) => { const d = ui.date.addDays(ui.date.today(), -(days - i * step)); return `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`; }), series: [{ name: 'Reached', values: pts.map(Math.round) }] }); };
+const how = () => $('[name=how]:checked').value;
+const perDay = () => how() === 'event' ? EVENTS[$('#event').value] : PAGES[$('#page').value.trim()];
+const sug = () => how() === 'event' ? $('#event').value : ({ '/welcome': 'Signed up', '/contact/sent': 'Message sent', '/demo/booked': 'Demo booked', '/pricing': 'Looked at prices' }[$('#page').value.trim()] || '');
+const test = () => { const p = perDay(), v = $('#page').value.trim(), e = how() === 'event'; $('#f-page').hidden = e; $('#f-event').hidden = !e; $('#page-e').hidden = true; $('#page').removeAttribute('aria-invalid');
+  $('#test').innerHTML = !e && !v ? '<span class="ui-muted">Type a page to see how often it was opened. Try /welcome.</span>' : p ? `<b>${num(p * 30)} times</b>in the last 30 days. They are counted from now on, and back to 1 October.` : `<b>0 times</b>in the last 30 days. ${v[0] === '/' ? 'Is it spelled like in the address bar?' : 'A page starts with /'}`; if (!$('#title').dataset.own) $('#title').value = sug(); };
+const start = (by) => { $('#form').reset(); delete $('#title').dataset.own; $('#event').innerHTML = Object.keys(EVENTS).map((x) => `<option>${x}</option>`).join(''); test(); ui.open('new', by); };
+document.addEventListener('click', (e) => { let b; if (b = e.target.closest('[data-goal]')) show(goals[b.dataset.goal], b); else if (b = e.target.closest('#add, [data-add]')) start(b); });
+$('#drop').addEventListener('click', () => { const i = goals.indexOf(at), g = at; goals.splice(i, 1); ui.close('one'); draw(); ui.toast(`${g[0]} is no longer a goal. Its events are kept.`, { action: 'Undo', ms: 10000, onAction() { goals.splice(i, 0, g); draw(); } }); });
+$('#period').addEventListener('ui:change', (e) => { days = +e.detail.value; draw(); });
+$('#form').addEventListener('input', (e) => { if (e.target.id === 'title') e.target.dataset.own = 1; else if (e.target.id !== 'worth') test(); }); $('#form').addEventListener('change', (e) => { if (e.target.name === 'how') test(); });
+$('#form').addEventListener('submit', (e) => { e.preventDefault(); const page = $('#page').value.trim(); if (how() === 'page' && page[0] !== '/') { $('#page').setAttribute('aria-invalid', 'true'); $('#page-e').hidden = false; $('#page-e').innerHTML = `${ui.icon('alert', 'sm')}<span>Start with /, such as /welcome</span>`; $('#page').focus(); return; }
+  const n = $('#title').value.trim() || sug() || page, p = perDay() || 0; goals.push([n, how() === 'event' ? `Event “${$('#event').value}”` : `Page ${page}`, p, p ? p * .94 : null, parseFloat($('#worth').value.replace(/[$,]/g, '')) || 0]); ui.close('new'); draw(); ui.toast(`${n} is a goal now`); });
+document.addEventListener('ui:state', () => { const s = ui.state; goals = s === 'empty' ? [] : START.map((g) => [...g]); draw(); queueMicrotask(() => { if (s === 'new-goal') { start(); $('#page').value = '/welcome'; test(); } if (s === 'stopped') show(goals[2]); if (s === 'one-goal') show(goals[1]); }); });
+</script>
+</body>
+</html>

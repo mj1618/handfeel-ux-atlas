@@ -470,7 +470,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Credits and thanks `contributor-credits` | section | 27 | mapped |  | 0 of 2 | Name everyone who had a part |
 | Cooking mode `cooking-mode` | screen | 27 | built | `recipe-pages` | 1 of 4 | One step at a time with timers, for messy hands |
 | Course finished screen `course-complete-screen` | screen | 27 | mapped |  | 0 of 2 | Close the course: result, certificate, what next |
-| Bundle of documents `document-pack` | flow | 27 | mapped |  | 0 of 1 | Put several papers in one numbered file |
+| Bundle of documents `document-pack` | flow | 27 | built | `data-rooms` | 1 of 1 | Put several papers in one numbered file |
 | Hint, then solution `hint-and-solution` | component | 27 | mapped |  | 0 of 2 | Help in small steps before giving it away |
 | Teacher page `instructor-page` | page | 27 | mapped |  | 0 of 0 | Who teaches, what and how well |
 | Email you can act in `interactive-email` | component | 27 | reviewed | `transactional-emails` `ratings` | 2 of 3 | Answer, rate or pick without leaving the mail |
@@ -502,7 +502,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Community page and sidebar editor `community-page-editor` | screen | 26 | mapped |  | 0 of 2 | Lets the people who run a community choose its picture, colours, rules box and side blocks |
 | Contact key check `contact-key-check` | flow | 26 | mapped |  | 0 of 2 | Compare codes to be sure who you talk to |
 | Convert text to table `convert-text-to-table` | component | 26 | built | `copy-and-paste` | 1 of 1 | Turn separated lines into a table, or a table back into text |
-| Data room `data-room` | screen | 26 | mapped |  | 0 of 5 | Many confidential papers for a deal, with rights and log |
+| Data room `data-room` | screen | 26 | built | `data-rooms` | 5 of 6 | Many confidential papers for a deal, with rights and log |
 | Date mention in text `date-mention` | component | 26 | mapped |  | 0 of 2 | Type a date in a note and it becomes a chip that reads as today or tomorrow when the day is near |
 | Digital magazine or newspaper `digital-magazine` | screen | 26 | mapped |  | 0 of 2 | An issue with pages, as printed |
 | Make a card deck `flashcard-maker` | flow | 26 | mapped |  | 0 of 3 | Turn notes into cards |
@@ -553,13 +553,13 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Opinion list `opinion-column` | section | 24 | mapped |  | 0 of 0 | Tell opinion apart from news |
 | Parental rating and content warnings `parental-rating-and-content-warnings` | component | 24 | mapped |  | 0 of 2 | What a title contains |
 | Personal spelling dictionary `personal-spelling-dictionary` | component | 24 | mapped |  | 0 of 6 | Look after your own list of words that spelling should accept or always flag |
-| Remote control request `remote-control-request` | component | 24 | mapped |  | 0 of 0 | Let another person use your mouse and keys |
+| Remote control request `remote-control-request` | component | 24 | built | `support-access` | 1 of 1 | Let another person use your mouse and keys |
 | Text messages: stop and start by reply `sms-opt-back-in` | flow | 24 | mapped |  | 0 of 1 | Someone who stopped texts gets them again by replying with a set word such as START |
 | Sort into groups `sort-into-groups` | component | 24 | mapped |  | 0 of 2 | Put each item in the right box |
 | SOS button `sos-button` | screen | 24 | built | `buttons` | 1 of 7 | Call for help and tell trusted people where you are |
 | Speech bubble `speech-bubble` | component | 24 | mapped |  | 0 of 0 | Text in a balloon with a face beside it |
 | Translation memory matches `translation-memory-matches` | component | 24 | mapped |  | 0 of 2 | Shows earlier translations of similar text with how close they are |
-| Protected document viewer `view-only-document` | screen | 24 | mapped |  | 0 of 0 | Read without copy or print, with your name across it |
+| Protected document viewer `view-only-document` | screen | 24 | built | `data-rooms` | 1 of 1 | Read without copy or print, with your name across it |
 | Correct or void a document out for signature `void-signature-request` | flow | 24 | mapped |  | 0 of 3 | Fix a name, field or person in a sent document, or stop it with a reason |
 | Seen and to-watch log `watchlist-log` | screen | 24 | mapped |  | 0 of 3 | Remember films, books or games |
 | Where to watch or listen `where-to-watch` | component | 24 | mapped |  | 0 of 2 | Say which services have it, by price |

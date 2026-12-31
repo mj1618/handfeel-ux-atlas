@@ -84,4 +84,5 @@ The strip stands on top of the form, and its button takes the full width under t
 - [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md): Let someone book an appointment, a visit or a place that suits them.
 - [Shopping carts](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md): See what you are buying and what it costs, change it, and go on to pay.
 - Alternative to [Ticket checkout with a hold timer](https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details/ticket-checkout-with-timer.md) in Traveller details and places: Date, seats, names, pay. The summary shows how long your seats are kept.
+- Alternative to [Online waiting line](https://mj1618.github.io/handfeel-ux-atlas/index/types/drops-and-presales/online-waiting-line.md) in Product drops, draws and presales: You see how many are ahead of you and how long it takes, then get ten minutes to buy.
 - Alternative to [Floating licences](https://mj1618.github.io/handfeel-ux-atlas/index/types/seats-licences/floating-licences.md) in Seats and licences: A few licences shared by many: see who has one, take a free one or wait in line.

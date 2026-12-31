@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design token inspector on a real page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--bg); }
+.work { display: grid; grid-template-columns: minmax(0, 1fr) 340px; min-height: 100vh; }
+.doc { min-width: 0; padding: var(--sp-8); } .doc:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; } .is-picking, .is-picking * { cursor: crosshair !important; }
+.panel { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; border-left: 1px solid var(--line-press); background: var(--surface); } .phead { display: flex; align-items: center; gap: 8px; min-height: 56px; padding: 8px 12px 8px 20px; border-bottom: 1px solid var(--line); } .phead h2 { margin: 0 auto 0 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .pbody { flex: 1; min-height: 0; overflow-y: auto; padding: var(--sp-4) 20px var(--sp-6); }
+.pbody h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .pbody h3 + p { margin: 2px 0 8px; } .pbody section + section { margin-top: var(--sp-6); }
+.t { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; align-items: center; gap: 2px 12px; padding: 10px 0; border-top: 1px solid var(--line); } .t i { width: 32px; height: 32px; border-radius: var(--r-md); border: 1px solid var(--line-press); background: var(--s, var(--surface)); display: grid; place-items: center; font: 500 12px/1 var(--font-ui); } .t code { padding: 0; background: none; font: var(--fw-medium) var(--fs-13)/20px var(--font-mono); overflow-wrap: anywhere; } .t small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .t.is-off code { color: var(--bad); }
+button.t { width: 100%; border: 0; border-top: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } button.t:hover { background: var(--wash-1); } button.t:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.box, .lab { position: absolute; z-index: 5; pointer-events: none; } .box { border: 2px solid var(--accent-2); border-radius: 3px; } .box.is-pin { border-color: var(--accent); } .lab { padding: 2px 8px; border-radius: var(--r-sm); background: var(--strong); color: var(--on-strong); font: 500 var(--fs-13)/20px var(--font-ui); white-space: nowrap; }
+.sheet { max-width: 720px; margin: 0 auto; padding: var(--sp-8); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+.sheet h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); } .sub { margin: 2px 0 0; color: var(--text-muted); } .ihead { display: flex; justify-content: space-between; align-items: start; flex-wrap: wrap; gap: 12px; } .sum { margin: var(--sp-8) 0 0; padding: 15px; border-radius: var(--r-lg); background: var(--surface-2); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px 16px; } .sum b { font-size: var(--fs-24); line-height: 32px; } .late { color: var(--bad); font-weight: var(--fw-medium); }
+.lines { width: 100%; margin-top: var(--sp-6); border-collapse: collapse; } .lines td { padding: 12px 0; border-top: 1px solid var(--line); } .lines td:last-child { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; padding-left: 12px; } .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: var(--sp-6); } .old { color: color-mix(in oklab, var(--accent) 72%, var(--text)); text-decoration: underline; text-underline-offset: 3px; background: none; border: 0; padding: 0; font: inherit; cursor: pointer; min-height: 24px; }
+@media (max-width: 860px) { .work { display: block; } .doc { padding: var(--sp-4) var(--sp-4) 48vh; } .sheet { padding: var(--sp-5) var(--sp-4); } .panel { position: fixed; inset: auto 0 0; z-index: 9; height: 44vh; border-left: 0; border-top: 1px solid var(--line-press); box-shadow: var(--shadow); } .phead { padding-left: 16px; } .pbody { padding-inline: 16px; } }
+</style>
+</head>
+<body>
+<div class="work">
+  <main class="doc" id="doc" tabindex="0" aria-label="Page being inspected. Arrow keys go from part to part, Enter picks one.">
+    <article class="sheet" data-n="Card" data-t="Background=color.background.card;Line=color.border.default;Corner=radius.large;Inside=space.400">
+      <div class="ihead"><div><h1 data-n="Page title" data-t="Text=color.text.default;Type=font.title">Invoice INV-2046</h1><p class="sub" data-n="Second line" data-t="Text=color.text.muted;Type=font.body">Bellbird Primary School, sent 27 November</p></div><span class="ui-badge" data-n="Badge" data-t="Background=color.background.quiet;Text=color.text.default;Type=font.small;Corner=radius.small">Sent</span></div>
+      <div class="sum" data-n="Amount box" data-t="Background=color.background.quiet;Corner=radius.large;Inside=!15px"><span><b data-n="Amount" data-t="Text=color.text.default;Type=font.title">$4,290.00</b></span><span class="late" data-n="Late notice" data-t="Text=color.text.danger;Type=font.body">Due yesterday</span></div>
+      <table class="lines"><tbody data-n="Lines" data-t="Text=color.text.default;Type=font.body;Line=color.border.default;Row gap=space.150"><tr><td>Reading corner, shelves and seating</td><td>$3,150.00</td></tr><tr><td>Delivery and assembly</td><td>$750.00</td></tr><tr><td>GST</td><td>$390.00</td></tr></tbody></table>
+      <div class="acts" ><button class="ui-btn ui-btn--primary" data-say="Reminder sent" data-n="Main button" data-t="Background=color.background.action;Text=color.text.on-action;Type=font.body;Corner=radius.medium">Send a reminder</button><button class="ui-btn" data-say="Payment recorded" data-n="Button" data-t="Background=color.background.card;Text=color.text.default;Type=font.body;Corner=radius.medium">Record payment</button></div>
+      <p style="margin:24px 0 0"><button class="old" data-say="Terms opened" data-n="Link" data-t="Text=!own colour;Type=font.body">Payment terms</button></p>
+    </article>
+  </main>
+  <aside class="panel" aria-label="Design tokens"><div class="phead"><h2 id="pt">Tokens</h2><button class="ui-btn ui-btn--toggle" id="pick" aria-pressed="true" data-ui-key="p" data-ui-tip="Pick a part of the page"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="10" cy="10" r="5"/><path d="M10 2v4M10 14v4M2 10h4M14 10h4"/></svg>Pick</button></div><div class="pbody" id="pb"></div></aside>
+</div>
+<div id="marks" aria-hidden="true"></div>
+<script>
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape;
+/** Copies a name, a colour code or a piece of code. A page opened from disk may not reach the clipboard. */
+const copy = async (text) => { try { await navigator.clipboard.writeText(text); } catch { /* the person still sees the text */ } ui.say(`Copied ${text}`); };
+/** The button itself says that it worked, and is itself again after a moment. */
+const copied = (b) => { if (b.dataset.was) return; b.dataset.was = b.innerHTML; b.innerHTML = `${ui.icon('check', 'sm')}Copied`; setTimeout(() => { b.innerHTML = b.dataset.was; delete b.dataset.was; }, 1600); };
+/** The design tokens of Orrin, an invented invoicing product. Colours are content here (light, dark), written without the number sign. */
+const COLOURS = [
+  ['Text', [['color.text.default', 'Normal text', '12181b', 'e6ebed'], ['color.text.muted', 'Help, dates, second lines', '566066', '97a3a9'], ['color.text.link', 'Links in a sentence', '02587d', '7bc3e2'], ['color.text.on-action', 'Words on the main button', 'ffffff', '04191d'], ['color.text.success', 'It worked', '2c6b1c', '89d081'], ['color.text.warning', 'Soon a problem', '845001', 'e3b04e'], ['color.text.danger', 'Something is wrong', 'b32130', 'ff8a86']]],
+  ['Background', [['color.background.page', 'Behind everything', 'f5f7f8', '0c1012'], ['color.background.card', 'Cards, tables, dialogs', 'ffffff', '13181b'], ['color.background.quiet', 'Quiet areas and tracks', 'ebeeef', '20272b'], ['color.background.action', 'The main button', '02587d', '7bc3e2']]],
+  ['Line', [['color.border.default', 'Around cards, between rows', 'dfe4e6', '283136'], ['color.border.field', 'Around a box to type in', '7d868b', '7a858b'], ['color.border.focus', 'Where the keyboard is', '02587d', '7bc3e2']]],
+];
+const SPACE = [['space.050', 'Between a name and its second line', 4], ['space.100', 'Between an icon and its words', 8], ['space.150', 'Between things that belong together', 12], ['space.200', 'Inside a card on a phone', 16], ['space.300', 'Inside a card, between fields', 24], ['space.400', 'Between sections', 32]];
+const TYPE = [['font.title', 'Page title', 24, 32, 600], ['font.heading', 'Section heading', 16, 24, 600], ['font.body', 'Normal text', 14, 20, 400], ['font.small', 'Help and dates', 13, 20, 400]];
+const CORNER = [['radius.small', 'Badges', 4], ['radius.medium', 'Buttons and fields', 6], ['radius.large', 'Cards and dialogs', 10]];
+const cssName = (name) => `var(--${name.replaceAll('.', '-')})`;
+const VARS = { 'color.text.default': 'text', 'color.text.muted': 'text-muted', 'color.text.link': 'accent', 'color.text.on-action': 'on-accent', 'color.text.danger': 'bad', 'color.background.card': 'surface', 'color.background.quiet': 'surface-2', 'color.background.action': 'accent', 'color.border.default': 'border' };
+const INFO = Object.fromEntries([...COLOURS.flatMap(([, l]) => l), ...SPACE, ...TYPE, ...CORNER].map((t) => [t[0], t]));
+/* what a value that is not from the system should have been */
+const NEAR = { '15px': ['space.200', '16px, 1px more'], 'own colour': ['color.text.link', 'the colour of all other links'] };
+const parts = $$('[data-t]').map((el) => ({ el, name: el.dataset.n, uses: el.dataset.t.split(';').map((x) => { const [what, t] = x.split('='); return { what, t: t.replace('!', ''), off: t[0] === '!' }; }) }));
+let picking = true, hover = null, pinned = null;
+const hex = (v) => { const c = document.createElement('canvas').getContext('2d'); c.fillStyle = v; c.fillRect(0, 0, 1, 1); return `#${[...c.getImageData(0, 0, 1, 1).data].slice(0, 3).map((x) => x.toString(16).padStart(2, '0')).join('')}`; };
+const value = (t) => { const i = INFO[t]; return VARS[t] ? hex(getComputedStyle(document.documentElement).getPropertyValue(`--${VARS[t]}`)) : i[3] ? `${i[2]}/${i[3]}px` : `${i[2]}px`; };
+const pic = (t) => VARS[t] ? `<i style="--s:var(--${VARS[t]})"></i>` : `<i>${t.startsWith('font') ? 'Aa' : INFO[t]?.[2] ?? ''}</i>`;
+const mark = (list, cls = '', label = '') => list.map((el) => { const r = el.getBoundingClientRect(), x = r.left + scrollX, y = r.top + scrollY; return `<div class="box ${cls}" style="left:${x - 3}px;top:${y - 3}px;width:${r.width + 6}px;height:${r.height + 6}px"></div>${label ? `<div class="lab" style="left:${Math.max(4, x - 3)}px;top:${Math.max(2, y - 31)}px">${label}</div>` : ''}`; }).join('');
+const marks = (many) => { $('#marks').innerHTML = many ? mark(many) : (pinned ? mark([pinned.el], 'is-pin', hover ? '' : pinned.name) : '') + (hover && hover !== pinned ? mark([hover.el], '', hover.name) : ''); };
+const line = (u) => u.off ? `<div class="t is-off"><i>${ui.icon('alert', 'sm')}</i><span><small>${u.what}</small><code>${u.t}</code><small>Not a token. Use <b>${NEAR[u.t][0]}</b>: ${NEAR[u.t][1]}</small></span><button class="ui-btn ui-btn--sm" data-copy="${cssName(NEAR[u.t][0])}" aria-label="Copy ${NEAR[u.t][0]}">Copy</button></div>` : `<div class="t">${pic(u.t)}<span><small>${u.what}</small><code>${u.t}</code><small>${value(u.t)}</small></span><button class="ui-btn ui-btn--sm" data-copy="${cssName(u.t)}" aria-label="Copy ${u.t}">Copy</button></div>`;
+const panel = () => {
+  $('#pt').textContent = pinned ? pinned.name : 'Tokens';
+  if (pinned) { $('#pb').innerHTML = `<section>${pinned.uses.map(line).join('')}</section><section><button class="ui-btn ui-btn--sm" id="all">${ui.icon('arrow-left', 'sm')}Whole page</button></section>`; return; }
+  const by = new Map(), off = []; parts.forEach((p) => p.uses.forEach((u) => { if (u.off) off.push([p, u]); else by.set(u.t, [...(by.get(u.t) || []), p]); }));
+  $('#pb').innerHTML = `<section><h3>${picking ? 'Press any part of the page' : 'Picking is off'}</h3><p class="ui-muted">${picking ? 'You see which tokens it uses.' : 'The page works as usual. Turn Pick on to look at a part.'}</p></section>
+    <section><h3>${off.length} values are not tokens</h3><p></p>${off.map(([p, u]) => `<button class="t is-off" data-part="${parts.indexOf(p)}"><i>${ui.icon('alert', 'sm')}</i><span><code>${u.t}</code><small>${u.what} of ${p.name.toLowerCase()}</small></span>${ui.icon('chevron-right', 'sm')}</button>`).join('')}</section>
+    <section><h3>${by.size} tokens on this page</h3><p></p>${[...by].sort((a, b) => b[1].length - a[1].length).map(([t, l]) => `<button class="t" data-token="${t}">${pic(t)}<span><code>${t}</code></span><small>${l.length}×</small></button>`).join('')}</section>`;
+};
+const pin = (p) => { pinned = p; hover = null; panel(); marks(); $('#pb').scrollTop = 0; ui.say(p ? `${p.name}: ${p.uses.map((u) => u.t).join(', ')}` : 'Whole page'); };
+const partAt = (t) => parts.find((p) => p.el === t.closest?.('[data-t]'));
+const setPick = (on) => { picking = on; $('#pick').setAttribute('aria-pressed', on); $('#doc').classList.toggle('is-picking', on); hover = null; if (!on) pinned = null; panel(); marks(); };
+$('#doc').addEventListener('pointermove', (e) => { if (!picking || e.pointerType === 'touch') return; const p = partAt(e.target); if (p !== hover) { hover = p; marks(); } }); $('#doc').addEventListener('pointerleave', () => { hover = null; marks(); });
+$('#doc').addEventListener('click', (e) => { if (picking) { e.preventDefault(); e.stopPropagation(); const p = partAt(e.target); if (p) pin(p); return; } const b = e.target.closest('[data-say]'); if (b) ui.toast(b.dataset.say); }, true);
+$('#doc').addEventListener('keydown', (e) => { if (!picking) return; const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); const i = parts.indexOf(hover || pinned); hover = parts[(i + d + parts.length) % parts.length]; hover.el.scrollIntoView({ block: 'nearest' }); marks(); ui.say(hover.name); } else if (e.key === 'Enter' && hover) { e.preventDefault(); e.stopPropagation(); pin(hover); } });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (pinned) pin(null); else if (picking) setPick(false); } });
+$('#pick').addEventListener('click', () => setPick(!picking));
+$('#pb').addEventListener('click', (e) => { let b; if (b = e.target.closest('[data-copy]')) { copy(b.dataset.copy); copied(b); } else if (e.target.closest('#all')) { pin(null); $('#pick').focus(); } else if (b = e.target.closest('[data-part]')) { if (!picking) setPick(true); pin(parts[b.dataset.part]); pinned.el.scrollIntoView({ block: 'center' }); marks(); $('#all').focus(); } else if (b = e.target.closest('[data-token]')) { copy(cssName(b.dataset.token)); const s = $('small', b); s.dataset.w ??= s.textContent; s.textContent = 'Copied'; setTimeout(() => { s.textContent = s.dataset.w; }, 1500); } });
+const show = (e) => { const b = e.target.closest?.('[data-token]'); marks(b ? parts.filter((p) => p.uses.some((u) => u.t === b.dataset.token)).map((p) => p.el) : null); };
+$('#pb').addEventListener('pointerover', show); $('#pb').addEventListener('focusin', show); $('#pb').addEventListener('pointerleave', () => marks()); addEventListener('resize', () => marks());
+hf.on?.('theme', () => setTimeout(() => { panel(); marks(); }, 50));
+document.addEventListener('ui:state', () => { const s = ui.state; setPick(s !== 'off'); const p = { default: 6, 'not-a-token': 4 }[s]; if (p) { const i = s === 'default' ? parts.findIndex((x) => x.name === 'Main button') : p; pinned = parts[i]; } panel(); requestAnimationFrame(() => marks()); });
+</script>
+</body>
+</html>

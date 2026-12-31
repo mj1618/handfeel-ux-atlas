@@ -73,6 +73,7 @@ Patients first, then beds in two columns. After choosing a patient the page goes
 - phone: A push message to the ward: "Harold Whitcombe comes to bed 8 at 11:10", with Accept.
 - tablet: The same board on the ward round; the ward sees only its own beds.
 - TV: Wall screen: free beds and next times, no patient names.
+- Equivalent to [Ward list with admit, transfer, discharge](https://mj1618.github.io/handfeel-ux-atlas/index/types/admission-and-discharge/ward-admissions-list.md) in Admission, transfer and discharge: Patients coming in on the left, beds on the right. Each has Admit, Transfer or Discharge.
 
 ## Also consider
 
@@ -80,4 +81,5 @@ Patients first, then beds in two columns. After choosing a patient the page goes
 - [Ward view with a card per bed](https://mj1618.github.io/handfeel-ux-atlas/index/types/hospital-boards/ward-view.md): One card for each bed with the next thing to do. Press Done and the next one appears.
 - [Ward list by early warning score](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-lists/ward-list.md) in Patient lists: Everybody on the ward with one score. The sickest is on top, late checks are red.
 - [Seat, desk and room finders](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps.md): Choose a seat, desk or room and hold it.
+- Alternative to [Hospital dashboard by ward](https://mj1618.github.io/handfeel-ux-atlas/index/types/daily-operations-dashboards/hospital-dashboard-by-ward.md) in Clinic and restaurant dashboards: A row for each ward: beds in use, who leaves, who comes, and what is free tonight.
 - Alternative to [Floor map of the emergency department](https://mj1618.github.io/handfeel-ux-atlas/index/types/hospital-boards/emergency-floor-map.md): Rooms where they really are. Red ones need somebody, green ones are free.

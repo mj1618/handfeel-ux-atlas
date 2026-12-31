@@ -79,3 +79,4 @@ Tap along the edge. The switch and the point tools stand in two rows below the p
 
 - [Pen tool](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools/pen-tool.md): Click for a corner, drag for a curve, and press the first point to close the outline.
 - [Freehand pencil](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools/freehand-pencil.md): Draw the outline in one movement, smooth it afterwards, and draw over any part again.
+- Alternative to [Node editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/shape-editing/node-editing.md) in Shape editing: Drag the points and handles of an outline. Each point is a corner, smooth or even.

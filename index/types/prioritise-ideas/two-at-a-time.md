@@ -77,3 +77,4 @@ The cards stand below each other and fill the width, the two buttons below them 
 - [Ranked list with a cut-off line](https://mj1618.github.io/handfeel-ux-atlas/index/types/prioritise-ideas/ranked-list-cut-line.md): Drag ideas into order. A line shows how far your weeks reach; what is below it waits.
 - [Ranked choice poll](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls/put-in-order.md) in Polls and date polls: Press the choices in your order. If your first cannot win, your vote goes to your second.
 - [Team votes decide the place](https://mj1618.github.io/handfeel-ux-atlas/index/types/prioritise-ideas/team-votes-grid.md): Everybody votes alone. The average places each idea, and you only talk about the gaps.
+- Alternative to [T-shirt sizing](https://mj1618.github.io/handfeel-ux-atlas/index/types/release-planning/t-shirt-sizes.md) in Release planning: One story at a time: is it an XS, S, M, L or XL? Each size shows something you built before.

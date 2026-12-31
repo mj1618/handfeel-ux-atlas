@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Component status table</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.top { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-3) var(--sp-4); } .top h1 { margin: 0 auto 0 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); } .top .ui-control { flex: 0 1 260px; min-width: 0; }
+.for { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; } .st { white-space: nowrap; }
+td .open { min-height: 24px; display: inline-flex; align-items: center; gap: 4px; padding: 0; border: 0; background: none; color: inherit; font: var(--fw-medium) var(--fs-14)/20px var(--font-ui); text-align: left; cursor: pointer; } td .open:hover { text-decoration: underline; text-underline-offset: 3px; }
+.ph { display: none; } .more { padding: 4px 0 12px; max-width: 640px; white-space: normal; } .more p { margin: 0 0 8px; }
+.mine { display: grid; gap: var(--sp-8); } .mine h2 { margin: 0 0 var(--sp-2); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .mine ul { margin: 0; padding: 0; list-style: none; } .mine li { display: grid; grid-template-columns: 200px minmax(0, 1fr) auto; gap: 4px 20px; align-items: center; min-height: 48px; padding: 8px 0; border-top: 1px solid var(--line); } .names { display: flex; flex-wrap: wrap; gap: 8px; } .mine li span:nth-child(2) { color: var(--text-muted); }
+@media (max-width: 900px) { .ui-table th, .ui-table td { padding-inline: 5px; } }
+@media (max-width: 640px) { .top h1 { font-size: 22px; } .top .ui-control { flex-basis: 100%; } .for .ui-segment { display: flex; width: 100%; } .for .ui-segment button { flex: 1; padding-inline: 4px; } .mine li { grid-template-columns: minmax(0, 1fr) auto; } .mine li span:nth-child(2) { grid-column: 1 / -1; grid-row: 2; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <div class="top"><h1>Component status</h1><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="find" type="search" placeholder="Find a component" aria-label="Find a component" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></div>
+  <div class="for"><span id="for-l">I build for</span><span class="ui-segment" role="group" aria-labelledby="for-l" id="for"><button aria-pressed="true" data-value="all">All</button><button aria-pressed="false" data-value="1">Web</button><button aria-pressed="false" data-value="2">iPhone</button><button aria-pressed="false" data-value="3">Android</button></span></div>
+  <div id="list" aria-live="off"></div>
+</main>
+<script>
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape;
+/** Copies a name, a colour code or a piece of code. A page opened from disk may not reach the clipboard. */
+const copy = async (text) => { try { await navigator.clipboard.writeText(text); } catch { /* the person still sees the text */ } ui.say(`Copied ${text}`); };
+/** The button itself says that it worked, and is itself again after a moment. */
+const copied = (b) => { if (b.dataset.was) return; b.dataset.was = b.innerHTML; b.innerHTML = `${ui.icon('check', 'sm')}Copied`; setTimeout(() => { b.innerHTML = b.dataset.was; delete b.dataset.was; }, 1600); };
+/* name, then design file, web, iPhone, Android, accessibility: r ready, w in work, p planned, n not planned, x being removed. Then a note, and what to use meanwhile. */
+const ALL = [
+  ['Alert', 'rrrrr'], ['Avatar', 'rrrrr'], ['Badge', 'rrrrr'], ['Button', 'rrrrr'], ['Checkbox', 'rrrrr'],
+  ['Date field', 'rrwpw', 'Typing works everywhere. The calendar on the iPhone comes in January, on Android in March.', 'Text field', { 2: 'January', 3: 'March', 4: 'January' }],
+  ['Dialog', 'rrrrr'], ['Dropdown list', 'xxxnr', 'Removed on 31 March 2027. It cannot be used with a screen reader on a phone.', 'Select'], ['Empty state', 'rrrpr', 'The drawing for Android is missing.', 'Alert', { 3: 'February' }],
+  ['File drop', 'rrnnr', 'Phones have no files to drop. They use the system’s own file button.', 'Button'], ['Menu', 'rrrrr'], ['Money field', 'wwppp', 'We test how pasted amounts are read. The design may still change.', 'Text field', { 0: 'January', 1: 'February', 2: 'April', 3: 'April', 4: 'April' }],
+  ['Progress bar', 'rrrrr'], ['Radio buttons', 'rrrrr'], ['Select', 'rrrrr'], ['Switch', 'rrrrr'], ['Table', 'rrwpr', 'On the iPhone rows become cards. Sorting is still missing.', 'List row', { 2: 'February', 3: 'May' }], ['Tabs', 'rrrrw', 'Two faults with the keyboard are being fixed.', '', { 4: 'January' }], ['Text field', 'rrrrr'], ['Toast', 'rrrrr'],
+];
+const WHERE = ['Design file', 'Web', 'iPhone', 'Android', 'Accessibility'], WORD = { r: ['Ready', 'ui-status--done'], w: ['In work', 'ui-status--part'], p: ['Planned', ''], n: ['Not planned', 'ui-status--stopped'], x: ['Being removed', 'ui-status--stopped ui-status--bad'] };
+let who = 'all'; const open = new Set();
+const st = (k, i) => `<span class="ui-status st ${WORD[k][1]}">${i === 4 && k === 'r' ? 'Checked' : i === 4 && k === 'w' ? 'Being fixed' : WORD[k][0]}</span>`, instead = (to) => to ? ` Until then use <button class="ui-link" data-find="${to}">${to}</button>.` : '';
+/* on a phone one mark stands for the row: the worst of the four, then accessibility */
+const sum = (s) => { const k = [...'xnpw'].find((c) => s.slice(0, 4).includes(c)); return k ? st(k) : st(s[4], s[4] === 'r' ? 0 : 4); };
+const table = (l) => `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Component</th>${WHERE.map((w) => `<th>${w}</th>`).join('')}</tr></thead><tbody>${l.map(([n, s, note, to, when]) => { const on = open.has(n); return `<tr><td data-m="title">${note ? `<button class="open" data-more="${n}" aria-expanded="${on}">${ui.mark(n, $('#find').value)} ${ui.icon(on ? 'chevron-up' : 'chevron-down', 'sm')}</button>` : `<b style="font-weight:500">${ui.mark(n, $('#find').value)}</b>`}</td>${[...s].map((c, j) => `<td>${st(c, j)}</td>`).join('')}<td data-m="end" class="ph">${sum(s)}</td></tr>${on ? `<tr class="ui-table__expand"><td colspan="7" data-m="title"><div class="more"><p>${note}${instead(to)}</p>${when ? `<p class="ui-muted">Expected: ${Object.entries(when).map(([j, m]) => `${WHERE[j]} ${m}`).join(', ')}.</p>` : ''}</div></td></tr>` : ''}`; }).join('')}</tbody></table></div>`;
+const mine = (l) => { const j = +who, has = (k) => l.filter((c) => k.includes(c[1][j])), row = (c) => `<li><b>${c[0]}</b><span>${c[2]}</span><span class="ui-num">${c[4]?.[j] || ''}</span></li>`, sec = (t, x) => x ? `<section><h2>${t}</h2>${x}</section>` : '';
+  return `<div class="mine">${sec(`${has('r').length} ready to use`, has('r').length && `<div class="names">${has('r').map((c) => `<button class="ui-btn ui-btn--sm" data-take="${c[0]}">${c[0]}</button>`).join('')}</div>`)}${sec('Coming', has('wp').length && `<ul>${has('wp').map(row).join('')}</ul>`)}${sec('Do not use', has('xn').length && `<ul>${has('xn').map((c) => `<li><b>${c[0]}</b><span>${c[2]} Use ${c[3]}.</span>${c[1][j] === 'x' ? st('x') : st('n')}</li>`).join('')}</ul>`)}</div>`; };
+const draw = () => { const q = $('#find').value.trim(), l = ALL.filter((c) => ui.matches(c[0], q)); $('#list').innerHTML = !l.length ? `<div class="ui-empty"><h3>No component called “${esc(q)}”</h3><p>It is not built and not planned. Ask for it, and say what people need it for.</p><div class="ui-empty__actions"><button class="ui-btn" id="all">Show all ${ALL.length}</button></div></div>` : who === 'all' ? table(l) : mine(l); };
+document.addEventListener('click', (e) => { let b; if (b = e.target.closest('[data-more]')) { const n = b.dataset.more; open.has(n) ? open.delete(n) : open.add(n); draw(); $(`[data-more="${n}"]`).focus(); } else if (b = e.target.closest('[data-find]')) { $('#find').value = b.dataset.find; draw(); $('#find').focus(); } else if (e.target.closest('#all')) { $('#find').value = ''; draw(); $('#find').focus(); } else if (b = e.target.closest('[data-take]')) { copy(`import { ${b.dataset.take.replace(/ (.)/g, (_, c) => c.toUpperCase())} } from '@orrin/ui'`); copied(b); } });
+$('#for').addEventListener('ui:change', (e) => { who = e.detail.value; draw(); }); $('#find').addEventListener('input', draw);
+document.addEventListener('ui:state', () => { const s = ui.state; who = s === 'one-platform' ? '2' : 'all'; $$('#for button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === who)); open.clear(); if (s === 'open') open.add('Date field'); $('#find').value = s === 'no-match' ? 'carousel' : ''; draw(); });
+</script>
+</body>
+</html>

@@ -80,5 +80,6 @@ Made for it: the list first, the entry over the full width with a way back.
 ## Also consider
 
 - [Offline banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence/offline-banner.md) in Offline, sync and live presence: A line at the top says you are offline, what still works, and when it tries again.
+- [Web apps without the browser around them](https://mj1618.github.io/handfeel-ux-atlas/index/types/standalone-web-apps.md): Show the same web app in its own window, inside another site or on a wall screen, without losing the way back.
 - [Field guide page](https://mj1618.github.io/handfeel-ux-atlas/index/types/encyclopedia-pages/field-guide-species-page.md): A drawing with numbered marks, then a side-by-side comparison with look-alikes.
 - [Medicines and interaction warnings](https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions.md): Read how to take a medicine, add it to a list, and find out if it clashes with another one.

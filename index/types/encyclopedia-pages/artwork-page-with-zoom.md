@@ -81,3 +81,4 @@ The picture over the full width on top. One finger scrolls the page at full size
 - [Guided look at details](https://mj1618.github.io/handfeel-ux-atlas/index/types/encyclopedia-pages/guided-look-at-details.md): Press Next and the picture moves to one detail after another, with two sentences each.
 - [Full-screen zoom](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-zoom/full-screen-zoom.md) in Product image zoom and size views: Press the picture and it fills the screen; pinch, scroll or press to go closer.
 - [Pan and zoom](https://mj1618.github.io/handfeel-ux-atlas/index/types/pan-and-zoom.md): Move around something larger than the screen, and look at it closely.
+- [Library catalogue, card and wishes](https://mj1618.github.io/handfeel-ux-atlas/index/types/library-catalogues.md): Find a book in the library, borrow or reserve it, and ask for one that is missing.

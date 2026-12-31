@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pop-up blocked message</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+main { max-width: var(--w, 960px); margin-inline: auto; padding: 48px 24px 64px; display: grid; gap: 24px; } main * { min-width: 0; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } h1:focus, h2:focus { outline: 0; }
+h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.012em; text-wrap: balance; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.g { display: grid; gap: var(--gap, 12px); align-content: start; } .q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.box { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 24px; background: var(--surface); }
+.steps { padding-left: 20px; display: grid; gap: 6px; line-height: 22px; } .steps b { font-weight: var(--fw-strong); }
+/* A picture of the browser's own setting. Its switch works, so that the fix can be tried. */
+.shot { border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface-2); padding: 12px 14px; display: grid; gap: 8px; } .shot > p { font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); }
+.shot .ui-choice { display: flex; align-items: center; flex-direction: row-reverse; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: 10px 12px; } .shot .ui-choice > span { flex: 1; overflow-wrap: anywhere; }
+.more { border: 0; background: none; padding: 0; cursor: pointer; font: inherit; min-height: 24px; text-align: start; justify-self: start; }
+@media (max-width: 640px) { main { padding: 24px 16px 40px; } h1 { font-size: 22px; line-height: 28px; } .box { padding: 16px; } .acts > .ui-btn:not(.ui-btn--link) { flex: 1 1 100%; } .more { min-height: 44px; } }
+/* This option */
+main { --w: 1000px; }
+.two { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 32px; align-items: start; } .two > section { display: grid; gap: 10px; }
+.cap { font-size: var(--fs-13); color: var(--text-muted); font-weight: var(--fw-regular); line-height: 20px; }
+.big { font-size: 20px; line-height: 28px; font-weight: var(--fw-strong); }
+.ui-alert .acts { margin-top: 12px; }
+.bar { display: flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 99px; background: var(--surface); padding: 4px 6px 4px 14px; font-size: var(--fs-13); } .bar > span { flex: 1; overflow-wrap: anywhere; }
+.tab { padding: 0; } .tab .strip { display: flex; align-items: center; gap: 8px; background: var(--surface-2); border-bottom: 1px solid var(--line); padding: 8px 8px 8px 16px; font-size: var(--fs-13); } .strip > span { flex: 1; overflow-wrap: anywhere; }
+.sheet { padding: 28px; display: grid; gap: 16px; }
+.wait { display: flex; gap: 10px; align-items: center; }
+@media (max-width: 760px) { .two { grid-template-columns: 1fr; } .sheet { padding: 20px 16px; } }
+</style>
+</head>
+<body>
+<main>
+<div class="two">
+<section aria-labelledby="c1"><h2 class="cap" id="c1">Under the button that was pressed</h2>
+  <div class="box g" style="--gap:18px">
+    <div class="ui-spread"><div><p class="big">Invoice INV-2046</p><p class="q">Harbour Bakery, $1,284.00</p></div><button class="ui-btn" id="print"><i data-ui-icon="printer"></i>Print invoice</button></div>
+    <div id="msg" role="status">
+      <div class="ui-alert ui-alert--warn" id="blocked" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">Your browser blocked the new window</p><p>The invoice is ready. Open it yourself:</p><div class="acts"><button class="ui-btn ui-btn--primary" id="open">Open the invoice<i data-ui-icon="external sm"></i></button></div></div></div>
+      <p class="ui-row ui-row--wrap" id="done" hidden><i data-ui-icon="check"></i><span>Opened in a new tab.</span><button class="ui-link more" id="again">Open it again</button></p>
+    </div>
+    <div class="g" id="help" hidden><button class="ui-link more" id="how-b" aria-expanded="false" aria-controls="how">Always allow new windows from this site</button>
+      <div class="g" id="how" hidden><p>In the address bar, press <b>Pop-up blocked</b>, then <b>Always allow</b>.</p><div class="shot"><p>Your browser (try it)</p><div class="bar"><span>tallyroad.example/invoices</span><button class="ui-btn ui-btn--sm" data-ui-menu="allow" id="mark"><i data-ui-icon="alert sm"></i>Pop-up blocked</button></div></div></div></div>
+  </div></section>
+<section aria-labelledby="c2"><h2 class="cap" id="c2">While the page waits for another window</h2>
+  <div class="box g" style="--gap:14px" id="bank" role="status"></div></section>
+</div>
+</main>
+<div class="ui-menu" id="allow" popover><button class="ui-menu__item" id="always"><span>Always allow from tallyroad.example</span></button><button class="ui-menu__item"><span>Keep blocking</span></button></div>
+<dialog class="ui-dialog tab" id="tab" aria-label="New tab with the invoice"><div class="strip"><i data-ui-icon="file sm"></i><span>INV-2046.pdf, new tab</span><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-ui-close aria-label="Close tab"><i data-ui-icon="x sm"></i></button></div>
+  <div class="sheet"><div><p class="big">Tax invoice INV-2046</p><p class="q">28 December 2026, to Harbour Bakery</p></div><dl class="ui-totals"><dt>Oven service, 3 visits</dt><dd>1,020.00</dd><dt>Door seal</dt><dd>147.27</dd><dt>GST</dt><dd>116.73</dd><div class="ui-totals__sum"><dt>Total AUD</dt><dd>1,284.00</dd></div></dl></div></dialog>
+<dialog class="ui-dialog tab" id="bankwin" aria-label="Your bank, new window"><div class="strip"><i data-ui-icon="lock sm"></i><span>northside-bank.example, new window</span><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-ui-close aria-label="Close window"><i data-ui-icon="x sm"></i></button></div>
+  <div class="sheet"><div><p class="big">Pay $1,284.00 to Tally Road?</p><p class="q">From Everyday account ending 208</p></div><div class="acts"><button class="ui-btn ui-btn--primary" data-ui-close="paid">Approve</button><button class="ui-btn" data-ui-close>Cancel</button></div></div></dialog>
+<script>
+const $ = id => document.getElementById(id), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+// One view at a time. After a press the heading of the new view gets the focus, and a double press does nothing.
+const view = (name, pressed) => { $$('[data-view]').forEach(v => { v.hidden = !v.dataset.view.split(' ').includes(name); }); if (pressed) { const v = $$('[data-view]').find(v => !v.hidden && v.querySelector('[tabindex="-1"]')); if (v) { v.querySelector('[tabindex="-1"]').focus(); ui.settle(v); } } };
+const wait = (button, ms, then) => { if (button.getAttribute('aria-busy') === 'true') return; button.setAttribute('aria-busy', 'true'); setTimeout(() => { button.removeAttribute('aria-busy'); then(); }, ms); };
+const fold = (button, part, open = part.hidden) => { part.hidden = !open; button.setAttribute('aria-expanded', open); };
+let allowed = false;
+const show = what => { $('blocked').hidden = what !== 'blocked'; $('done').hidden = what !== 'done'; $('help').hidden = what !== 'blocked'; };
+const openTab = by => ui.open('tab', by);
+// The real test: window.open() gives null when the browser stopped it. A press on the button in the message is a new press, so that one is let through.
+$('print').onclick = e => allowed ? openTab(e.currentTarget) : wait(e.currentTarget, 400, () => { show('blocked'); ui.settle($('blocked')); });
+$('open').onclick = e => openTab(e.currentTarget); $('again').onclick = e => openTab(e.currentTarget);
+$('tab').addEventListener('close', () => { const inMsg = $('msg').contains(document.activeElement); show('done'); if (inMsg || document.activeElement === document.body) $('again').focus(); });
+$('how-b').onclick = () => fold($('how-b'), $('how'));
+$('always').onclick = () => { ui.hide($('allow')); allowed = true; show(''); $('print').focus(); ui.toast('Allowed. Print invoice now opens straight away', { kind: 'good' }); };
+const bank = what => { $('bank').innerHTML = { wait: `<p class="wait"><span class="ui-spinner" aria-hidden="true"></span><b>Approve $1,284.00 at your bank</b></p><p class="q">Your bank opens in another window. Nothing is paid until you approve there.</p><p>No window? <button class="ui-btn ui-btn--sm" id="bank-b">Open it here</button></p>`,
+  closed: `<p><b>Not paid</b></p><p class="q">The bank’s window was closed before you approved.</p><div class="acts"><button class="ui-btn" id="bank-b">Open the bank again</button></div>`,
+  paid: `<p class="ui-row"><i data-ui-icon="check-circle"></i><b tabindex="-1">Paid $1,284.00</b></p><p class="q">From Everyday account ending 208, today at 2:41 pm.</p>` }[what]; };
+$('bank').addEventListener('click', e => { if (e.target.closest('#bank-b')) ui.open('bankwin', e.target.closest('#bank-b')); });
+$('bankwin').addEventListener('close', () => { bank($('bankwin').returnValue === 'paid' ? 'paid' : 'closed'); ($('bank-b') ?? $$('[tabindex="-1"]', $('bank'))[0]).focus(); });
+document.addEventListener('ui:state', () => { const s = ui.state; allowed = s === 'always-allowed'; bank(s === 'window-closed' ? 'closed' : 'wait'); show({ 'before-the-press': '', 'always-allowed': '', opened: 'done' }[s] ?? 'blocked'); fold($('how-b'), $('how'), s === 'how-to-allow'); if (allowed) ui.toast('Allowed. Print invoice now opens straight away', { kind: 'good', ms: 0 }); });
+</script>
+</body>
+</html>

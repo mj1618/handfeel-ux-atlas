@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test events: do it yourself and see it arrive</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.page { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: var(--sp-10); max-width: 1120px; margin: 0 auto; padding: var(--sp-8); align-items: start; }
+h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); } .lead { margin: 4px 0 var(--sp-6); color: var(--text-muted); }
+.checks { margin: 0; padding: 0; list-style: none; } .checks > li { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 0 14px; padding: 16px 0; border-top: 1px solid var(--line); } .mark { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 1.5px dashed var(--line-field); color: var(--text-muted); font-weight: var(--fw-strong); font-size: var(--fs-13); } .is-ok .mark { border: 0; background: var(--good); color: var(--surface); } .is-bad .mark { border: 0; background: var(--bad); color: var(--surface); } .is-now .mark { border: 0; }
+.checks b { display: block; font-size: var(--fs-16); line-height: 28px; font-weight: var(--fw-strong); } .checks p { margin: 0; color: var(--text-muted); } .checks .bad { color: var(--bad); } .checks time { color: var(--text-muted); line-height: 28px; white-space: nowrap; } .got { grid-column: 2 / -1; display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 4px 12px; margin: 8px 0 0; } .got dt { color: var(--text-muted); } .got dd { margin: 0; overflow-wrap: anywhere; } .got .is-w { color: var(--bad); font-weight: var(--fw-medium); } .tips { grid-column: 2 / -1; margin: 6px 0 0; padding-left: 18px; } .tips li { padding: 2px 0; } .act { grid-column: 2 / -1; margin-top: 10px; }
+.site { border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; position: sticky; top: var(--sp-8); } .addr { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--line); background: var(--bg); color: var(--text-muted); font-size: var(--fs-13); } .addr .ui-badge { margin-left: auto; } .in { padding: var(--sp-6) var(--sp-5); display: grid; gap: var(--sp-5); } .in h2 { margin: 0; font-size: var(--fs-20); line-height: 26px; font-weight: 700; } .in section + section { padding-top: var(--sp-5); border-top: 1px solid var(--line); } .in p { margin: 2px 0 12px; color: var(--text-muted); } .in h3 { margin: 0; font-size: var(--fs-14); }
+.sum { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: var(--sp-2); padding-top: 16px; border-top: 1px solid var(--line); } .sum p { margin: 0 auto 0 0; }
+@media (max-width: 860px) { .page { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); padding: var(--sp-5) var(--sp-4) var(--sp-10); } h1 { font-size: 22px; } .lead { margin-bottom: var(--sp-4); } .site { position: static; } .checks > li { padding: 11px 0; } .in { padding: 16px; gap: 16px; } .in section + section { padding-top: 16px; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <section><h1>Test your goals</h1><p class="lead">Do each thing on your site. It is ticked off as soon as it arrives.</p><ol class="checks" id="checks"></ol><div class="sum"><p id="sum" role="status"></p><button class="ui-btn" id="again" hidden><i data-ui-icon="refresh"></i>Start again</button></div></section>
+  <section class="site" aria-label="Your site in test mode"><div class="addr"><i data-ui-icon="globe sm"></i>pellrowe.example<span class="ui-badge ui-badge--info">Test mode</span></div><div class="in">
+    <section><h2>Get paid two weeks sooner</h2><p>14 days free, no card needed.</p><button class="ui-btn" data-do="0">Start free trial</button></section>
+    <section><h3>Invoice INV-2046</h3><p>Bellbird Primary School, $4,290.00</p><button class="ui-btn" data-do="1">Send invoice</button></section>
+    <section><h3>Studio plan, $49 a month</h3><p>For teams of up to five.</p><button class="ui-btn" data-do="2">Choose Studio</button></section></div></section>
+</main>
+<script>
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape;
+/* name, what to do, what arrives [name, value, fault], how it ends before the fault is put right, and after */
+const GOALS = [['Trial started', 'Press “Start free trial”', [['plan', 'Studio'], ['signed up with', 'email']], 'ok'], ['First invoice sent', 'Send an invoice', [['amount', '4290'], ['currency', 'missing', 1]], 'bad', 'The currency is missing', 'It is counted, but without a currency its worth cannot be added up.'], ['Paid plan started', 'Choose a plan', [['plan', 'Studio'], ['amount', '49']], 'none']];
+let st = [], timers = [], fixed = false; const wait = (f, ms) => timers.push(setTimeout(f, ms));
+const how = (i) => fixed ? 'ok' : GOALS[i][3];
+const draw = () => {
+  $('#checks').innerHTML = GOALS.map(([n, todo, got, , bad, why], i) => { const s = st[i], ok = s === 'ok';
+    return `<li class="${ok ? 'is-ok' : s === 'bad' || s === 'none' ? 'is-bad' : s === 'now' ? 'is-now' : ''}"><span class="mark">${ok ? ui.icon('check', 'sm') : s === 'bad' || s === 'none' ? ui.icon('x', 'sm') : s === 'now' ? '<span class="ui-spinner" role="img" aria-label="Listening"></span>' : i + 1}</span><div><b>${n}</b>${!s ? `<p>${todo}</p>` : s === 'now' ? '<p>Listening for it</p>' : s === 'none' ? '<p class="bad">Pressed, but nothing arrived in 5 seconds</p>' : s === 'bad' ? `<p class="bad">${bad}</p>` : ''}</div>${ok || s === 'bad' ? `<time>after 0.${6 + i} s</time>` : ''}
+      ${ok || s === 'bad' ? `<dl class="got">${got.map(([a, b, w]) => w && ok ? [a, 'AUD'] : [a, b, w]).map(([a, b, w]) => `<dt>${a}</dt><dd class="${w ? 'is-w' : ''}">${b}</dd>`).join('')}</dl>` : ''}${s === 'bad' ? `<p class="act">${why}</p>` : ''}${s === 'none' ? '<ul class="tips"><li>Is an ad blocker on in this browser?</li><li>Does the page after the payment have the counting line?</li><li>Is the event called “Paid plan started”, letter for letter?</li></ul>' : ''}${s === 'none' || s === 'bad' ? `<div class="act"><button class="ui-btn ui-btn--sm" data-fix="${i}">I have fixed it, listen again</button></div>` : ''}</li>`; }).join('');
+  const ok = st.filter((s) => s === 'ok').length, bad = st.filter((s) => s === 'bad' || s === 'none').length; $('#sum').innerHTML = ok === 3 ? '<b>All 3 arrive.</b> Test events are not in your reports.' : `<b>${ok} of 3 arrive</b>${bad ? `, ${bad} to fix` : ''}`; $('#again').hidden = !st.some(Boolean); };
+const press = (i) => { if (st[i] === 'now') return; st[i] = 'now'; draw(); const end = how(i); wait(() => { st[i] = end; draw(); ui.say(`${GOALS[i][0]}: ${{ ok: 'arrived', bad: GOALS[i][4], none: 'nothing arrived' }[end]}`); }, end === 'none' ? 5000 : 700); };
+document.addEventListener('click', (e) => { let b; if (b = e.target.closest('[data-do]')) { press(+b.dataset.do); if (matchMedia('(max-width: 860px)').matches) $('#checks').children[b.dataset.do].scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+  else if (b = e.target.closest('[data-fix]')) { fixed = true; st[+b.dataset.fix] = ''; draw(); const t = $(`[data-do="${b.dataset.fix}"]`); t.focus(); t.scrollIntoView({ block: 'nearest' }); } else if (e.target.closest('#again')) { timers.forEach(clearTimeout); fixed = false; st = ['', '', '']; draw(); $('[data-do]').focus(); } });
+document.addEventListener('ui:state', () => { timers.forEach(clearTimeout); const s = ui.state; fixed = s === 'all-arrive'; st = { 'something-missing': ['ok', 'bad', ''], 'nothing-arrived': ['ok', '', 'none'], 'all-arrive': ['ok', 'ok', 'ok'] }[s] || ['ok', '', '']; if (s === 'not-started') st = ['', '', '']; draw(); });
+</script>
+</body>
+</html>

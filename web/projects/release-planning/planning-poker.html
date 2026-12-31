@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planning poker</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, h4, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; } h1:focus, h2:focus { outline: 0; }
+  .page { width: min(1160px, 100% - 64px); margin-inline: auto; padding-block: 32px 56px; }
+  .top { margin-bottom: 24px; } .top h1 { font: var(--fw-strong) 26px/34px var(--font-display); letter-spacing: -.018em; } .top p { margin-top: 4px; color: var(--text-muted); }
+  .fine { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .is-ghost { position: fixed; inset: 0 auto auto 0; z-index: 20; margin: 0 !important; pointer-events: none; box-shadow: var(--shadow); } .is-from { visibility: hidden; }
+  .only-phone { display: none !important; }
+  @media (max-width: 800px) { .page { width: calc(100% - 32px); padding-block: 20px 40px; } .top { margin-bottom: 16px; } .top h1 { font-size: 22px; line-height: 30px; } .only-phone { display: revert !important; } .not-phone { display: none !important; } }
+  .page { max-width: 860px; text-align: center; } .story { margin: 4px 0 0; font: var(--fw-strong) 28px/36px var(--font-display); letter-spacing: -.02em; } .why { max-width: 52ch; margin: 8px auto 0; color: var(--text-muted); }
+  .table { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; margin: 32px 0 20px; } .seat { min-width: 0; } .seat > b { display: block; margin-top: 8px; font-weight: var(--fw-medium); overflow-wrap: anywhere; } .seat small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); min-height: 18px; }
+  .pc { display: grid; place-items: center; width: min(100%, 92px); aspect-ratio: 5 / 7; margin-inline: auto; border: 1px dashed var(--line-press); border-radius: var(--r-lg); color: var(--text-muted); font: var(--fw-strong) 34px/1 var(--font-display); } .pc.is-in { border: 1px solid var(--primary); background: repeating-linear-gradient(45deg, color-mix(in oklab, var(--on-primary) 16%, var(--primary)) 0 3px, var(--primary) 3px 9px); } .pc.is-up { border: 1px solid var(--line-press); background: var(--surface); color: var(--text); animation: turn var(--dur-3) var(--ease-out); } .seat.is-far .pc { border: 2px solid var(--text); } .seat.is-far small { color: var(--text); font-weight: var(--fw-strong); }
+  @keyframes turn { from { transform: rotateY(90deg); } } @media (prefers-reduced-motion: reduce) { .pc.is-up { animation: none; } }
+  .say { min-height: 28px; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); } .act { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 12px; margin-top: 12px; min-height: 44px; }
+  .hand { margin: 28px 0 0; padding: 20px 0 0; border: 0; border-top: 1px solid var(--line); } .hand legend { float: left; width: 100%; margin-bottom: 12px; font-weight: var(--fw-strong); } .hand__row { clear: both; display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; } .hand label { position: relative; } .hand input { position: absolute; inset: 0; opacity: 0; cursor: pointer; margin: 0; width: 100%; height: 100%; } .hand span { display: grid; place-items: center; width: 60px; height: 84px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); font: var(--fw-strong) 24px/1 var(--font-display); transition: transform var(--dur-1); } .hand small { font: var(--fw-medium) var(--fs-13)/18px var(--font-ui); } .hand input:hover + span { background: var(--wash-1); } .hand input:checked + span { transform: translateY(-8px); border-color: var(--primary); background: var(--primary); color: var(--on-primary); } .hand input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .list { max-width: 520px; margin: 24px auto; text-align: left; } .list li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); } .list li:last-child { border-top: 2px solid var(--text); font-weight: var(--fw-strong); }
+  @media (max-width: 800px) { .story { font-size: 22px; line-height: 30px; } .table { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 8px; margin: 20px 0 14px; } .pc { width: 58px; font-size: 24px; border-radius: var(--r-md); } .seat > b { margin-top: 4px; } .hand { margin-top: 16px; padding-top: 14px; } .hand__row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); } .hand span { width: 100%; height: 56px; } .hand input:checked + span { transform: none; } }
+</style>
+</head>
+<body>
+<main class="page"><div id="game"><p class="ui-muted" id="nr"></p><h1 class="story" id="title" tabindex="-1"></h1><p class="why" id="why"></p>
+  <div class="table" id="table"></div><p class="say" id="say" aria-live="polite"></p><div class="act" id="act"></div>
+  <fieldset class="hand" id="hand"><legend>Your guess, in points</legend><div class="hand__row" id="cards"></div></fieldset></div>
+  <section id="end" hidden></section></main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], D = ui.date, state = ui.state, esc = ui.escape;
+const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`;
+const put = (el, html) => { const k = el.contains(document.activeElement) && document.activeElement.dataset.k; el.innerHTML = html; if (k) $(`[data-k="${CSS.escape(k)}"]`, el)?.focus({ preventScroll: true }); };
+const DECK = ['1', '2', '3', '5', '8', '13', '20', '40', '?', 'Break'], NUM = DECK.slice(0, 8), WHO = ['Imogen', 'Malik', 'Ines', 'Tom', 'Priya'];
+const ST = [['Track a parcel', 'A customer sees where the parcel is, without writing to us.', [['5', '3', '13', '5', '8'], ['8', '5', '8', '8', '8']]], ['Pay with a saved card', 'A customer who bought before pays without typing the card again.', [['8', '8', '8', '5', '8']]], ['Ask for a return', 'A customer sends something back from the order page.', [['3', '3', '3', '3', '3']]]];
+let at = 0, round = 0, mine = null, up = false, inn = new Set(), timers = []; const done = [];
+$('#cards').innerHTML = DECK.map((c) => `<label><input type="radio" name="c" value="${c}" aria-label="${c === '?' ? 'I cannot say' : c === 'Break' ? 'I need a break' : c + (c === '1' ? ' point' : ' points')}"><span aria-hidden="true">${c === 'Break' ? '<small>Break</small>' : c}</span></label>`).join('');
+const votes = () => { const v = ST[at][2]; return v[Math.min(round, v.length - 1)]; }, all = () => inn.size === WHO.length && mine !== null;
+function draw() {
+  const v = [...votes(), mine], n = v.map((x) => NUM.indexOf(x)).filter((x) => x >= 0), lo = Math.min(...n), hi = Math.max(...n), far = up && hi - lo > 1;
+  $('#nr').textContent = `Story ${at + 1} of ${ST.length}${round ? `, round ${round + 1}` : ''}`; $('#title').textContent = ST[at][0]; $('#why').textContent = ST[at][1];
+  $('#table').innerHTML = [...WHO, 'You'].map((w, i) => { const isIn = i < 5 ? inn.has(i) : mine !== null, x = NUM.indexOf(v[i]), edge = far && x >= 0 && (x === lo || x === hi); return `<div class="seat${edge ? ' is-far' : ''}"><div class="pc${up ? isIn ? ' is-up' : '' : isIn ? ' is-in' : ''}">${up ? isIn ? v[i] === 'Break' ? ui.icon('pause') : v[i] : '' : ''}</div><b>${w}</b><small>${up ? edge ? x === lo ? 'Lowest: why?' : 'Highest: why?' : isIn ? '' : 'Did not guess' : isIn ? 'Ready' : i === 5 ? 'Your turn' : 'Thinking'}</small></div>`; }).join('');
+  $('#hand').disabled = up; $('#hand').hidden = up; $$('#cards input').forEach((r) => r.checked = r.value === mine);
+  if (!up) { const c = inn.size + (mine !== null); $('#say').textContent = c === 6 ? 'Everybody is ready' : `${c} of 6 ready`; put($('#act'), `<button class="ui-btn ${c === 6 ? 'ui-btn--primary' : ''} ui-btn--lg" type="button" data-k="turn" ${mine === null ? 'disabled' : ''}>Turn all cards</button>`); return; }
+  const mode = [...n].sort((a, b) => a - b), best = NUM[mode[Math.floor(mode.length / 2)]] || '3';
+  $('#say').textContent = far ? `From ${NUM[lo]} to ${NUM[hi]}: talk first, then guess again` : lo === hi ? `Everybody says ${NUM[lo]}` : `Close: ${NUM[lo]} or ${NUM[hi]}`;
+  put($('#act'), `${far ? '<button class="ui-btn ui-btn--primary ui-btn--lg" type="button" data-k="again">Guess again</button>' : ''}<span class="ui-select"><select id="size" aria-label="Points to save">${NUM.map((x) => `<option ${x === best ? 'selected' : ''} value="${x}">${x} ${+x === 1 ? 'point' : 'points'}</option>`).join('')}</select></span><button class="ui-btn ${far ? '' : 'ui-btn--primary'} ui-btn--lg" type="button" data-k="save">Save and go on</button>${far ? '' : '<button class="ui-btn ui-btn--lg" type="button" data-k="again">Guess again</button>'}`);
+}
+function start(quick) { timers.forEach(clearTimeout); up = false; mine = null; inn = new Set(quick ? [0, 1, 2, 3, 4] : [0, 3]); if (!quick) timers = [[1, 1500], [4, 2800], [2, 4200]].map(([i, ms]) => setTimeout(() => { inn.add(i); if (!up) draw(); }, ms)); draw(); }
+function turn() { timers.forEach(clearTimeout); up = true; draw(); ui.settle($('#act')); $('#act button').focus(); }
+$('#cards').onchange = (e) => { mine = e.target.value; draw(); };
+$('#act').onclick = (e) => { const k = e.target.closest('button')?.dataset.k; if (k === 'turn') turn(); if (k === 'again') { round++; start(); $('#cards input').focus(); } if (k === 'save') { done.push([ST[at][0], +$('#size').value]); if (++at < ST.length) { round = 0; start(); $('#title').focus(); } else finish(); } };
+function finish() { $('#game').hidden = true; $('#end').hidden = false; $('#end').innerHTML = `<h1 class="story" tabindex="-1">All ${ST.length} stories have a size</h1><ul class="list">${done.map(([t, p]) => `<li><span>${t}</span><span class="ui-num">${many(p, 'point')}</span></li>`).join('')}<li><span>Together</span><span class="ui-num">${done.reduce((a, d) => a + d[1], 0)} points</span></li></ul><button class="ui-btn ui-btn--lg" type="button" onclick="location.reload()">Play again</button>`; $('#end h1').focus(); }
+if (state === 'cards-turned') { start(true); mine = '5'; up = true; draw(); } else if (state === 'everybody-agrees') { at = 2; start(true); mine = '3'; up = true; draw(); } else if (state === 'finished') { done.push(['Track a parcel', 8], ['Pay with a saved card', 8], ['Ask for a return', 3]); finish(); } else start();
+</script>
+</body>
+</html>

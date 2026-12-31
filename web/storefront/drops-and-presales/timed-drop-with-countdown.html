@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timed drop with countdown</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); font-weight: 600; }
+.sub { margin: var(--sp-1) 0 0; color: var(--text-muted); }
+.big { margin: 0; font-size: clamp(34px, 5vw, 48px); line-height: 1.1; font-weight: 600; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.lab { margin: 0 0 var(--sp-1); font-weight: 600; }
+.note { margin: 0; color: var(--text-muted); }
+.note:empty { display: none; }
+.note.is-bad { color: var(--bad); }
+.drop { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--sp-12); align-items: center; }
+.pic { display: grid; place-items: center; min-height: 480px; padding: var(--sp-6); border-radius: var(--r-lg); background: var(--surface-2); }
+.buy { display: grid; gap: var(--sp-6); min-width: 0; }
+.acts { display: grid; gap: var(--sp-3); justify-items: start; }
+.acts .ui-btn--block { min-height: 48px; }
+@media (max-width: 860px) { .drop { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .pic { min-height: 0; padding: var(--sp-3); } .pic .shoe { width: min(240px, 70%); } .buy { gap: var(--sp-5); } }
+.shoe { width: 100%; max-width: 440px; height: auto; }
+.s-body { fill: var(--surface); stroke: var(--text); stroke-width: 3; } .s-dark { fill: var(--text); } .s-sole { fill: var(--surface); stroke: var(--text); stroke-width: 3; }
+.s-line, .s-lace { fill: none; stroke: var(--text); stroke-width: 2; } .s-lace { stroke-width: 5; } .s-floor { fill: color-mix(in oklab, var(--text) 10%, transparent); }
+.sizes { border: 0; margin: 0; padding: 0; min-width: 0; }
+.sizes legend { padding: 0; margin-bottom: var(--sp-2); font-weight: 500; }
+.sizes div { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--sp-2); }
+.sz { position: relative; display: grid; place-items: center; min-height: 44px; border: 1px solid var(--line-press); border-radius: var(--r-md); cursor: pointer; font-variant-numeric: tabular-nums; }
+.sz input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: inherit; }
+.sz:hover { background: var(--wash-1); }
+.sz:has(:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); font-weight: 600; }
+.sz:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sz:has(:disabled) { cursor: default; border-style: dashed; border-color: var(--line); background: none; box-shadow: none; color: var(--text-muted); text-decoration: line-through; font-weight: 400; }
+
+</style>
+</head>
+<body>
+<main class="ui-page"><div class="drop">
+  <div class="pic"><svg class="shoe" viewBox="0 0 400 230" role="img" aria-label="Court Low, a white low shoe with a dark heel and stripe"><g stroke-linejoin="round" stroke-linecap="round"><path class="s-body" d="M50 168C46 138 52 104 62 78c4-10 18-12 26-4 14 14 38 14 56 2l18-12c8-5 18-4 25 3l62 54c18 14 48 17 74 24 26 7 37 17 38 27Z"/><path class="s-dark" d="M50 168C46 138 52 104 62 78c4-10 18-12 26-4 5 5 11 8 18 10-8 26-10 54-6 84Z"/><path class="s-dark" d="M158 168c10-20 30-44 56-62l16 13c-20 14-36 30-46 49Z"/><path class="s-line" d="M249 121c-10 6-18 14-22 24m-83-69c10 4 18 10 22 18M284 136c-8 8-12 20-12 32"/><path class="s-lace" d="m178 84 22-10m-10 21 22-10m-10 21 22-10m-10 21 22-10"/><path class="s-sole" d="M44 168h318c8 0 10 6 9 14-2 12-10 18-24 18H62c-14 0-21-8-22-20-1-7 0-12 4-12Z"/><path class="s-line" d="M42 184h328"/></g><ellipse class="s-floor" cx="204" cy="212" rx="164" ry="5"/></svg></div>
+  <div class="buy">
+    <header><h1>Court Low, limited edition</h1><p class="sub">$189.00. 600 pairs, one per person</p></header>
+    <div><p class="lab" id="lab"></p><p class="big ui-num" id="big" role="timer" aria-live="off"></p><p class="sub" id="when"></p></div>
+    <fieldset class="sizes" id="sizes"><legend>Size</legend><div></div></fieldset>
+    <div class="acts"><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="go"></button><p class="note" id="note" role="status"></p><button class="ui-btn ui-btn--link" id="back" hidden>Let this pair go</button></div>
+  </div>
+</div></main>
+<script>
+const el = (id) => document.getElementById(id), $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const clock = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+const say2 = (text, bad) => { el('note').textContent = text; el('note').classList.toggle('is-bad', !!bad); };
+const SIZES = [40, 41, 42, 43, 44, 45];
+const drawSizes = () => { $('#sizes div').innerHTML = SIZES.map((n) => `<label class="sz"><input type="radio" name="size" value="${n}">${n}</label>`).join(''); };
+const setSizes = (chosen, gone = []) => $$('#sizes input').forEach((i) => { i.disabled = gone.includes(+i.value); i.checked = +i.value === chosen && !i.disabled; });
+const size = () => $('#sizes input:checked')?.value;
+drawSizes();
+let phase, left, pairs, hold, remind, tick;
+function draw() {
+  const p = phase, go = el('go'), last = p === 'before' && left <= 300;
+  el('lab').textContent = { before: 'On sale in', open: 'On sale now', held: `Your size ${size()} is held for`, done: 'It’s yours', sold: 'Sold out in 4 minutes' }[p];
+  el('big').textContent = { before: clock(left), open: `${pairs} pairs left`, held: clock(hold), done: `Size ${size()}`, sold: 'All 600 are gone' }[p];
+  el('when').textContent = { before: 'Today at 6:00 pm, Melbourne time', open: 'Since 6:00 pm', held: 'Pay before the time runs out', done: 'Order F-20418. It arrives on Thursday 31 December.', sold: 'Unpaid pairs sometimes come back within the hour.' }[p];
+  el('sizes').hidden = p !== 'before' && p !== 'open'; el('back').hidden = p !== 'held';
+  go.hidden = p === 'done';
+  go.classList.toggle('ui-btn--primary', !(remind && (p === 'before' && !last || p === 'sold')));
+  if (last) go.setAttribute('aria-disabled', 'true'); else go.removeAttribute('aria-disabled');
+  go.textContent = p === 'before' ? (last ? `Buy opens in ${clock(left)}` : remind ? 'Reminder set for 5:55 pm' : 'Remind me at 5:55 pm') : p === 'open' ? (size() ? `Buy size ${size()}` : 'Choose a size') : p === 'held' ? 'Pay $189.00 with Visa 4471' : remind ? 'We will tell you' : 'Tell me if a pair comes back';
+}
+function to(p) { phase = p; draw(); }
+function open() { pairs = 600; setSizes(+size() || 0); say2(''); to('open'); ui.say('On sale now'); }
+el('go').onclick = () => {
+  if (el('go').getAttribute('aria-disabled') || el('go').getAttribute('aria-busy')) return;
+  if (phase === 'before') { remind = !remind; say2(remind ? 'We text 0400 555 014. Press again to stop it.' : ''); return draw(); }
+  if (phase === 'sold') { remind = !remind; say2(remind ? `A text goes to 0400 555 014 when size ${size() || 42} is back.` : ''); return draw(); }
+  if (phase === 'open') { if (!size()) { say2('Choose a size first.', true); $('#sizes input:not(:disabled)').focus(); return; } busy(() => { hold = 300; say2(''); to('held'); ui.settle(el('go')); ui.say('Your pair is held for five minutes'); }); return; }
+  if (phase === 'held') busy(() => { to('done'); say2('A receipt is on its way to priya@harbourbakery.example.'); });
+};
+function busy(then) { const b = el('go'); b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); then(); }, 500); }
+el('back').onclick = () => { to('open'); say2('The pair is back on sale.'); el('go').focus(); };
+el('sizes').addEventListener('change', () => { say2(''); draw(); });
+setInterval(() => {
+  if (hf.paused || el('go').getAttribute('aria-busy')) return;
+  if (phase === 'before') { left--; if (left === 60) ui.say('One minute left'); if (left <= 0) return open(); draw(); }
+  else if (phase === 'held') { hold--; if (hold <= 0) { to('open'); say2('The five minutes are over. The pair is back on sale.', true); } else draw(); }
+  else if (phase === 'open') { pairs = Math.max(0, pairs - 3 - (pairs % 4)); if (!pairs) { to('sold'); say2(''); return; }
+    const gone = pairs < 60 ? [40, 42, 43, 44] : pairs < 140 ? [42, 43] : pairs < 220 ? [43] : [], had = size(); $$('#sizes input').forEach((i) => { if (gone.includes(+i.value)) { i.disabled = true; i.checked = false; } });
+    if (had && !size()) say2(`Size ${had} has just sold out. Others are still there.`, true); draw(); }
+}, 1000);
+document.addEventListener('ui:state', () => {
+  const s = ui.state; left = s === 'last-seconds' ? 10 : 872; pairs = 431; hold = 300; remind = false; say2('');
+  setSizes(s === 'size-gone' ? 0 : 42, s === 'size-gone' ? [42, 43] : []); if (s === 'size-gone') { pairs = 138; say2('Size 42 has just sold out. Others are still there.', true); }
+  to({ open: 'open', 'size-gone': 'open', held: 'held', bought: 'done', 'sold-out': 'sold' }[s] || 'before');
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Release train calendar</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, h4, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; } h1:focus, h2:focus { outline: 0; }
+  .page { width: min(1160px, 100% - 64px); margin-inline: auto; padding-block: 32px 56px; }
+  .top { margin-bottom: 24px; } .top h1 { font: var(--fw-strong) 26px/34px var(--font-display); letter-spacing: -.018em; } .top p { margin-top: 4px; color: var(--text-muted); }
+  .fine { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .is-ghost { position: fixed; inset: 0 auto auto 0; z-index: 20; margin: 0 !important; pointer-events: none; box-shadow: var(--shadow); } .is-from { visibility: hidden; }
+  .only-phone { display: none !important; }
+  @media (max-width: 800px) { .page { width: calc(100% - 32px); padding-block: 20px 40px; } .top { margin-bottom: 16px; } .top h1 { font-size: 22px; line-height: 30px; } .only-phone { display: revert !important; } .not-phone { display: none !important; } }
+  .next { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 32px; }
+  .trains { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; } .train { min-width: 0; padding: 16px 24px 20px; border-left: 1px solid var(--line); } .train:first-child { padding-left: 0; border: 0; } .train.is-over { background: var(--wash-accent); } .train h2 { font: var(--fw-strong) var(--fs-20)/28px var(--font-display); } .train h2 small { font: inherit; color: var(--text-muted); font-weight: var(--fw-regular); font-size: var(--fs-16); }
+  .dates { display: grid; grid-template-columns: auto 1fr; gap: 0 12px; margin: 6px 0 14px; } .dates dt { color: var(--text-muted); } .dates dd { font-weight: var(--fw-medium); }
+  .rail { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 4px; } .rail::before { content: ''; position: absolute; inset: 11px 0 auto; height: 2px; background: var(--line-press); } .rail b { position: relative; width: fit-content; margin-left: 24px; padding: 0 12px; border-radius: 12px; background: var(--strong); color: var(--on-strong); line-height: 24px; font-size: var(--fs-13); } .rail b:first-child { margin-left: 0; } .rail b:not(:first-child) { background: var(--surface); color: var(--text); box-shadow: inset 0 0 0 1px var(--line-press); }
+  .grp { margin: 14px 0 6px; font-size: var(--fs-13); font-weight: var(--fw-strong); } .train li { margin-bottom: 8px; } .card { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 8px 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; line-height: 20px; text-align: left; cursor: grab; user-select: none; } .card:hover { background: var(--wash-1); } .card .ui-icon { flex: none; color: var(--good); } .card small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .is-not .card .ui-icon { color: var(--warn); }
+  @media (max-width: 800px) { .trains { grid-template-columns: minmax(0, 1fr); } .rail { display: none; } .train { padding: 16px 0 !important; border: 0; border-top: 2px solid var(--text); } .next .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="page"><header class="top next"><div><h1 id="h" tabindex="-1"></h1><p id="sub"></p></div><div id="do"></div></header><div class="rail" aria-hidden="true" id="rail"></div><div class="trains" id="trains"></div></main>
+<div class="ui-menu ui-menu--sheet" id="mv" popover></div>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], D = ui.date, state = ui.state, esc = ui.escape;
+const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`;
+const put = (el, html) => { const k = el.contains(document.activeElement) && document.activeElement.dataset.k; el.innerHTML = html; if (k) $(`[data-k="${CSS.escape(k)}"]`, el)?.focus({ preventScroll: true }); };
+const day = (iso, long) => { const d = D.fromIso(iso); return `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${long ? D.MONTHS[d.getMonth()] : D.MONTHS[d.getMonth()].slice(0, 3)}`; };
+function dragger(sel, zoneSel, drop) { let d, late = 0; const stop = () => { d?.ghost?.remove(); d?.card.classList.remove('is-from'); $$('.is-over').forEach((n) => n.classList.remove('is-over')); d = null; };
+  addEventListener('pointerdown', (e) => { const card = e.target.closest(sel); if (card && !e.button && e.pointerType !== 'touch') d = { card, x: e.clientX, y: e.clientY }; });
+  addEventListener('pointermove', (e) => { if (!d) return; if (!d.ghost) { if (Math.hypot(e.clientX - d.x, e.clientY - d.y) < 6) return; const r = d.card.getBoundingClientRect(); d.dx = d.x - r.left; d.dy = d.y - r.top; d.ghost = d.card.cloneNode(true); d.ghost.classList.add('is-ghost'); d.ghost.style.width = r.width + 'px'; document.body.append(d.ghost); d.card.classList.add('is-from'); }
+    d.ghost.style.transform = `translate(${e.clientX - d.dx}px, ${e.clientY - d.dy}px)`; const zone = document.elementFromPoint(e.clientX, e.clientY)?.closest(zoneSel); $$('.is-over').forEach((n) => n !== zone && n.classList.remove('is-over')); zone?.classList.add('is-over'); d.zone = zone;
+    d.before = zone && $$(sel, zone).find((n) => { const r = n.getBoundingClientRect(); return n !== d.card && e.clientY < r.top + r.height / 2; }); });
+  addEventListener('pointerup', () => { if (d?.ghost) { late = Date.now(); const { card, zone, before } = d; stop(); if (zone) drop(card.dataset.id, zone, before?.dataset.id); } else d = null; });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && d?.ghost) { late = Date.now(); stop(); } }); addEventListener('click', (e) => { if (Date.now() - late < 60) { e.preventDefault(); e.stopPropagation(); } }, true); }
+const T = [['5.0', '2027-01-08', '2027-01-13'], ['5.1', '2027-01-22', '2027-01-27'], ['5.2', '2027-02-05', '2027-02-10']], gone = state === 'boarding-closed';
+let F = [['Search by product name', 0, 1], ['Pick size and colour', 0, 1], ['See stock for each size', 0, 1], ['Pay with a saved card', 0, 0, 'Two tests fail'], ['Track a parcel', 0, 0, 'Waits for a review'], ['Filter by price', 1, 1], ['Size guide', 1, 0, 'Being built'], ['Gift cards', 1, 0, 'Being built'], ['Print a return label', 2, 0, 'Not started'], ['Pay in 4 parts', 2, 0, 'Not started']].map(([t, at, ok, why], i) => ({ id: 'f' + i, t, at, ok, why })), cur;
+if (state === 'all-on-board') F.forEach((f) => { if (!f.at) f.ok = 1; }); if (gone) F.forEach((f) => { if (!f.at && !f.ok) { f.at = 1; f.moved = 1; } });
+const li = (f) => `<li><button class="card" type="button" data-id="${f.id}" data-k="${f.id}" data-ui-menu="mv" aria-label="${f.t}, ${f.ok ? 'ready' : f.why}. Change train">${ui.icon(f.ok ? 'check-circle' : 'clock')}<span>${f.t}${f.ok ? '' : `<small>${f.why}</small>`}${f.moved ? '<small>Missed 5.0, moved here by itself</small>' : ''}</span></button></li>`;
+function draw() {
+  const not = F.filter((f) => !f.at && !f.ok);
+  $('#h').textContent = gone ? '5.0 is closed and leaves on Wednesday' : not.length ? `${many(not.length, 'story is', 'stories are')} not ready for 5.0` : 'Everything on 5.0 is ready';
+  $('#sub').textContent = gone ? `${F.filter((f) => f.moved).length} stories were not ready and wait for 5.1, two weeks later.` : `Boarding closes ${day(T[0][1], 1)} at 5 pm. The date does not move: what is not ready goes on the next train.`;
+  put($('#do'), !gone && not.length ? `<button class="ui-btn ui-btn--primary ui-btn--lg" type="button" data-k="all">Move ${not.length === 1 ? 'it' : `these ${not.length}`} to 5.1</button>` : gone ? '<button class="ui-btn ui-btn--lg" type="button" data-k="late">Ask to board late</button>' : '');
+  $('#rail').innerHTML = T.map(([v], i) => `<b>${i ? i === 1 ? '2 weeks later' : '4 weeks later' : 'Next train'}</b>`).join('');
+  put($('#trains'), T.map(([v, close, go], i) => { const m = F.filter((f) => f.at === i), a = m.filter((f) => f.ok), b = m.filter((f) => !f.ok); return `<section class="train" data-z="${i}" aria-label="Train ${v}"><h2>${v} <small>leaves ${day(go)}</small></h2><dl class="dates"><dt>Boarding closes</dt><dd>${!i && gone ? 'Closed' : `${day(close)}, 5 pm`}</dd></dl>${b.length ? `<h3 class="grp">Not ready yet</h3><ul class="is-not">${b.map(li).join('')}</ul>` : ''}${a.length ? `<h3 class="grp">Ready, on board</h3><ul>${a.map(li).join('')}</ul>` : ''}${m.length ? '' : '<p class="ui-muted">Nothing on this train. It leaves anyway.</p>'}</section>`; }).join(''));
+}
+function go(ids, to) { const old = F.map((f) => ({ ...f })), one = F.find((f) => f.id === ids[0]); if (gone && !to) { ui.toast('5.0 is closed. Ask to board late', { kind: 'warn' }); return; } if (gone && !one.at) { } if (ids.length === 1 && one.at === to) return; F.forEach((f) => { if (ids.includes(f.id)) { f.at = to; f.moved = 0; } }); draw(); ui.toast(ids.length > 1 ? `${ids.length} stories go with ${T[to][0]}` : `“${one.t}” goes with ${T[to][0]}`, { action: 'Undo', onAction() { F = old; draw(); } }); }
+$('#do').onclick = (e) => { const k = e.target.closest('button')?.dataset.k; if (k === 'all') { go(F.filter((f) => !f.at && !f.ok).map((f) => f.id), 1); $('#h').focus(); } if (k === 'late') { e.target.textContent = 'Asked Imogen, who runs 5.0'; e.target.setAttribute('aria-disabled', 'true'); } };
+document.addEventListener('click', (e) => { const c = e.target.closest('.card'); if (!c) return; cur = c.dataset.id; const f = F.find((x) => x.id === cur); $('#mv').innerHTML = `<div class="ui-menu__label">Goes with</div>${T.map(([v, , g], i) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${f.at === i}" ${gone && !i ? 'disabled' : ''} data-to="${i}">${ui.icon('check')}<span>${v}</span><span class="ui-menu__end">${gone && !i ? 'Closed' : day(g)}</span></button>`).join('')}`; }, true);
+$('#mv').addEventListener('click', (e) => { const b = e.target.closest('[data-to]'); if (b) { ui.hide($('#mv')); go([cur], +b.dataset.to); } });
+dragger('.card', '.train', (id, z) => go([id], +z.dataset.z)); draw();
+</script>
+</body>
+</html>

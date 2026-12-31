@@ -82,3 +82,4 @@ One column. Today and the button stay at the bottom of the screen; the lines of 
 - [One-page checkout](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts/one-page-checkout.md) in Checkouts: Contact, address, delivery and payment on one page, with one Pay button.
 - [Purchase order checkout](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts/on-account.md) in Checkouts: Companies give an order number instead of a card, and a manager approves.
 - [Payment fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md): Let someone pay by card or another way, without typing errors or doubt.
+- Alternative to [Pay with a prepaid visit](https://mj1618.github.io/handfeel-ux-atlas/index/types/treatment-bookings/use-a-prepaid-visit.md) in Salon, spa and treatment bookings: The last step of booking offers the visits you have paid for first, and says what is left after.

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live run screen with large figures</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+.hold { position: relative; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; } .hold::before { content: ""; position: absolute; inset: 0; background: color-mix(in oklab, var(--text) 22%, transparent); transform: scaleX(0); transform-origin: left; transition: transform .15s; } .hold.is-held::before { transform: none; transition: transform .9s linear; } .hold > * { position: relative; }
+.live { min-height: 100vh; min-height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+.top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; padding: var(--sp-4) var(--sp-6); } .top > :last-child { justify-self: end; } .sig { display: flex; align-items: center; gap: 6px; color: var(--text-muted); }
+.now { display: grid; align-content: center; gap: clamp(20px, 5vh, 56px); padding: 0 var(--sp-6); text-align: center; container-type: inline-size; touch-action: pan-y; }
+.f { border: 0; background: none; color: inherit; font: inherit; padding: 4px 0; border-radius: var(--r-lg); min-width: 0; } button.f { cursor: pointer; } button.f:hover { background: var(--wash-1); }
+.f b { display: block; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -.045em; line-height: .95; } .f span { display: block; margin-top: 10px; font-size: clamp(18px, 2.2cqw, 24px); color: var(--text-muted); }
+.hero b { font-size: clamp(120px, min(40cqw, 38vh), 340px); } .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 900px; width: 100%; margin: 0 auto; gap: 8px; } .two b { font-size: clamp(56px, min(17cqw, 17vh), 140px); }
+.is-paused .f b { color: var(--text-muted); }
+.foot { display: grid; justify-items: center; gap: var(--sp-4); padding: var(--sp-4) var(--sp-6) var(--sp-8); } .goal { width: 100%; max-width: 560px; display: grid; gap: 8px; text-align: center; font-weight: 500; font-size: var(--fs-16); font-variant-numeric: tabular-nums; }
+.acts { display: flex; justify-content: center; gap: 12px; width: 100%; max-width: 560px; } .acts .ui-btn { flex: 1; height: 72px; font-size: 20px; border-radius: 16px; }
+.kms { max-width: 680px; width: 100%; margin: 0 auto; padding: var(--sp-4) var(--sp-6); align-self: start; } .kms li { display: grid; grid-template-columns: 56px minmax(0, 1fr) 76px; align-items: center; gap: 12px; height: 56px; font-size: 20px; font-variant-numeric: tabular-nums; } .kms li b { text-align: right; font-size: 24px; font-weight: 600; } .kms i { display: block; height: 28px; border-radius: 4px; background: var(--c1); } .kms .cur i { background: none; border: 2px solid var(--c1); }
+.flash { font-size: 24px; font-weight: 600; }
+@media (max-width: 640px) { .top { padding: var(--sp-3) var(--sp-4); } .now { padding: 0 var(--sp-3); } .foot { padding: var(--sp-3) var(--sp-4) var(--sp-5); } .kms { padding: var(--sp-2) var(--sp-4); } .kms li { height: 50px; } .sig.ok { display: none; } .top > .ui-segment { grid-column: 2; } }
+</style>
+</head>
+<body>
+<main class="live" id="app"><h1 class="ui-sr">Outdoor run</h1>
+  <header class="top"><span class="sig" id="sig"></span><span class="ui-segment" role="group" aria-label="Page" id="page"><button type="button" aria-pressed="true" data-value="now">Now</button><button type="button" aria-pressed="false" data-value="kms">Kilometres</button></span><button class="ui-btn ui-btn--ghost" type="button" id="lock"></button></header>
+  <section id="mid" class="now"></section><footer class="foot" id="foot"></footer></main>
+<script>
+const $ = id => document.getElementById(id);
+const SPLITS = [341, 333, 328, 326, 324, 331, 319, 312], mmss = s => { s = Math.round(s); const h = s / 3600 | 0, m = (s % 3600) / 60 | 0, x = String(s % 60).padStart(2, '0'); return h ? `${h}:${String(m).padStart(2, '0')}:${x}` : `${m}:${x}`; };
+// Hold to finish: 0.9 s with finger, mouse, Space or Enter. A short press only says what to do.
+function holdButton(b, done, hint) { let t, on = 0; const start = () => { if (on) return; on = 1; b.classList.add('is-held'); t = setTimeout(() => { on = 2; b.classList.remove('is-held'); done(); }, 900); }, stop = () => { if (on === 1) { clearTimeout(t); hint(); } b.classList.remove('is-held'); setTimeout(() => { on = 0; }); };
+  b.onpointerdown = e => { if (!e.button) { b.setPointerCapture(e.pointerId); start(); } }; b.onpointerup = b.onpointercancel = stop; b.oncontextmenu = e => e.preventDefault();
+  b.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!e.repeat) start(); } }; b.onkeyup = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); stop(); } }; b.onblur = () => { if (on === 1) { clearTimeout(t); on = 0; b.classList.remove('is-held'); } };
+  b.onclick = e => { if (!on && !e.detail) done(); }; }
+const app = $('app'), NAMES = { pace: 'min/km now', dist: 'km', time: 'time' }; let t, km, pace, hero, page, mode, locked, beat = 0, flash;
+const val = k => k === 'pace' ? (ui.state === 'no-gps' ? '–' : mmss(pace)) : k === 'dist' ? km.toFixed(2) : mmss(t);
+function seed() { const s = ui.state; t = s === 'kilometre-done' ? 1652 : 1751; km = s === 'kilometre-done' ? 5 : 5.3; pace = 331; hero = s === 'no-gps' ? 'dist' : 'pace'; page = s === 'kilometres' ? 'kms' : 'now'; mode = s === 'paused' ? 'paused' : 'run'; locked = s === 'locked'; flash = s === 'kilometre-done' ? 1e9 : 0; draw(); }
+function draw() { app.classList.toggle('is-paused', mode === 'paused'); $('sig').innerHTML = ui.state === 'no-gps' ? `${ui.icon('alert', 'sm')}<span>No GPS</span>` : `${ui.icon('pin', 'sm')}<span>GPS good</span>`; $('sig').classList.toggle('ok', ui.state !== 'no-gps'); $('lock').innerHTML = locked ? '' : `${ui.icon('lock', 'sm')}Lock`; $('lock').hidden = locked || mode !== 'run'; $('page').querySelectorAll('button').forEach(b => { b.setAttribute('aria-pressed', b.dataset.value === page); b.disabled = locked; }); mid(); foot(); }
+function mid() { const m = $('mid');
+  if (mode === 'end') { m.className = 'now'; m.innerHTML = `<div class="f hero"><b>${km.toFixed(2)}</b><span>km in ${mmss(t)}, saved</span></div>`; return; }
+  if (page === 'kms') { m.className = 'kms'; const cur = km % 1 * pace, all = SPLITS.slice(0, km | 0), w = s => 100 - (s - 310) * 1.5; m.innerHTML = `<ol reversed aria-label="Time for each kilometre, newest first"><li class="cur"><span>${(km | 0) + 1}</span><i id="ci" style="width:${Math.max(3, km % 1 * 70)}%"></i><b id="cb">${mmss(cur)}</b></li>${all.map((s, i) => `<li><span>${i + 1}</span><i style="width:${w(s)}%"></i><b>${mmss(s)}</b></li>`).reverse().join('')}</ol>`; return; }
+  m.className = 'now'; const small = ['pace', 'dist', 'time'].filter(k => k !== hero), tag = locked ? 'div' : 'button';
+  m.innerHTML = `<div class="f hero"><b data-f="${hero}">${val(hero)}</b><span>${NAMES[hero]}</span></div><div class="two">${small.map(k => `<${tag} class="f" ${locked ? '' : `type="button" data-big="${k}" title="Show this one large"`}><b data-f="${k}">${val(k)}</b><span>${NAMES[k]}</span></${tag}>`).join('')}</div>`; }
+function foot() { const f = $('foot'), left = Math.max(0, 8 - km);
+  if (mode === 'end') { f.innerHTML = '<div class="acts"><button class="ui-btn" type="button" id="again">Go on with this run</button></div>'; $('again').onclick = () => { mode = 'run'; draw(); $('pause').focus(); ui.settle(f); }; return; }
+  const goal = `<div class="goal"><span id="left">${flash ? '<span class="flash">Kilometre 5 in 5:24</span>' : ui.state === 'no-gps' ? 'Distance is counted from your steps' : `${left.toFixed(2)} km to go`}</span><progress class="ui-progress ui-progress--thick" id="pg" max="8" value="${km}" aria-label="Of 8 km"></progress></div>`;
+  if (locked) { f.innerHTML = `${goal}<div class="acts"><button class="ui-btn hold" type="button" id="un">${ui.icon('lock')}<span id="unl">Hold to unlock</span></button></div>`; holdButton($('un'), () => { locked = false; draw(); $('pause').focus({ focusVisible: false }); ui.settle(f); ui.say('Unlocked'); }, () => { $('unl').textContent = 'Keep holding'; }); return; }
+  if (mode === 'paused') { f.innerHTML = '<p class="flash" role="status">Paused</p><div class="acts"><button class="ui-btn hold" type="button" id="fin"><span id="fl">Hold to finish</span></button><button class="ui-btn ui-btn--primary" type="button" id="res">Resume</button></div>'; $('res').onclick = () => { mode = 'run'; draw(); $('pause').focus({ focusVisible: false }); ui.settle(f); }; holdButton($('fin'), () => { mode = 'end'; page = 'now'; draw(); $('again').focus({ focusVisible: false }); ui.settle(f); ui.say(`Run saved, ${km.toFixed(2)} kilometres`); }, () => { $('fl').textContent = 'Keep holding'; ui.say('Hold to finish'); }); return; }
+  f.innerHTML = `${goal}<div class="acts"><button class="ui-btn ui-btn--primary" type="button" id="pause">${ui.icon('pause')}Pause</button></div>`; $('pause').onclick = () => { mode = 'paused'; draw(); $('res').focus({ focusVisible: false }); ui.settle(f); }; }
+$('mid').onclick = e => { const b = e.target.closest('[data-big]'); if (!b) return; const was = hero; hero = b.dataset.big; mid(); $('mid').querySelector(`[data-big=${was}]`).focus({ focusVisible: false }); ui.say(`${NAMES[hero]} is large`); };
+$('page').addEventListener('ui:change', e => { page = e.detail.value; mid(); }); $('lock').onclick = () => { locked = true; draw(); $('un').focus({ focusVisible: false }); ui.settle($('foot')); ui.say('Locked'); };
+let sx = null; $('mid').addEventListener('pointerdown', e => { sx = e.clientX; }); addEventListener('pointerup', e => { const d = sx === null ? 0 : e.clientX - sx; sx = null; if (locked || mode === 'end' || Math.abs(d) < 60) return; page = d < 0 ? 'kms' : 'now'; draw(); });
+setInterval(() => { if (mode !== 'run' || window.hf && hf.paused) return; beat++; t++; const old = km | 0; km += 1 / pace; if (beat % 4 === 0) pace = 331 + [0, 3, 5, 2, -2, -4, -1][beat / 4 % 7]; if ((km | 0) > old && old < 8) flash = 0;
+  document.querySelectorAll('[data-f]').forEach(b => { b.textContent = val(b.dataset.f); }); if ($('cb')) { $('cb').textContent = mmss(km % 1 * pace); $('ci').style.width = `${Math.max(3, km % 1 * 70)}%`; } if ($('pg')) $('pg').value = km; if ($('left') && !flash && ui.state !== 'no-gps') $('left').textContent = km < 8 ? `${(8 - km).toFixed(2)} km to go` : 'Goal reached'; if (flash && beat > 8) { flash = 0; if (!locked && mode === 'run') $('left').textContent = `${(8 - km).toFixed(2)} km to go`; } }, 1000);
+document.addEventListener('ui:state', () => { beat = 0; seed(); }); seed();
+</script>
+</body>
+</html>

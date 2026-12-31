@@ -98,6 +98,7 @@ The card runs from edge to edge. Each condition wraps: sentence, field, and belo
 - [Condition rows with live count](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders/condition-rows.md) in Rule and condition builders: Field, comparison and value in rows, with the number and names that match beside them.
 - [Auto-approval rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses/auto-approval-rules.md) in Bills, receipts and expense claims: Set a limit for a supplier and see which past bills it would have approved.
 - Alternative to [Discount approval with margin](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes/discount-needs-a-yes.md) in Quotes and approvals by customers: A big discount goes to the manager, who sees the margin before and after and agrees or sends it back.
+- Alternative to [Go or no-go checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/release-planning/go-no-go-checklist.md) in Release planning: Every check has an owner and a yes or no. The release button works when all say yes.
 - Alternative to [Write hours down or up before billing](https://mj1618.github.io/handfeel-ux-atlas/index/types/hours-reports/adjust-before-billing.md) in Hours reports and unbilled work: Change the hours a customer pays for, line by line, with a reason; the log stays as it was.
 
 ## Tested by agents, not by people

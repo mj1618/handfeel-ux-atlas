@@ -79,3 +79,4 @@ Rows as wide as the screen, titles wrap. The look and the button stand under the
 - [Prompt to presentation](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators/slides-at-once.md): One sentence makes the whole deck at once. Then change each slide in plain words.
 - [Document to slides](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators/document-to-slides.md): Drop a file and get slides, each beside the passage it came from, with what was left out.
 - [Outline to slides (write first)](https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors/outline-editor.md) in Presentation editors: Write titles and points on the left; finished slides appear on the right.
+- Alternative to [Storyboard to video](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-video-and-music/storyboard.md) in AI video and music makers: Plan a film as a row of scenes. Change one, and only that scene is made again.

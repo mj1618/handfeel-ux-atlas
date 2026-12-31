@@ -84,6 +84,7 @@ The window fills the screen, with no edges and no Minimise. The bar at the botto
 - tv: One app at a time, with a row of open apps on a long press of Home.
 - foldable: Snaps to the halves on each side of the fold.
 - console: A side menu over the game with the open apps.
+- Equivalent to [App window without browser bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/standalone-web-apps/own-window-no-bars.md) in Web apps without the browser around them: The site opens like a program: only a title bar, with Back, Reload and Copy link in the page.
 
 ## Also consider
 

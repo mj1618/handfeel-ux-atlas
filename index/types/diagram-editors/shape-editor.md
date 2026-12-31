@@ -84,3 +84,4 @@ The shapes become a row at the bottom that scrolls sideways. A press adds one. T
 - [Flowchart maker with plus buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors/flowchart-maker.md): Press a plus to add the next step; the chart arranges itself, down or across.
 - Alternative to [Mind map](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors/mind-map.md): One idea in the middle. Tab adds a branch, Enter one beside it, and the map arranges itself.
 - Alternative to [Draw rooms to scale (floor plan)](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors/draw-rooms-to-scale.md): Draw walls with typed lengths, drop in doors and furniture, and see the floor area as you go.
+- Alternative to [Shape suggestions](https://mj1618.github.io/handfeel-ux-atlas/index/types/shape-editing/shape-suggestions.md) in Shape editing: Draw it, lift the pen and choose from three clean versions, or keep your own.

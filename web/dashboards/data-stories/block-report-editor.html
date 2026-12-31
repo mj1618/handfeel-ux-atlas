@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report built from blocks</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body{margin:0;background:var(--surface);color:var(--text)}
+.bar{position:sticky;top:0;z-index:5;display:flex;gap:8px;align-items:center;padding:10px 16px;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar .sp{flex:1}
+.doc{max-width:720px;margin:0 auto;padding:36px 24px 200px;box-sizing:content-box}
+.block{position:relative;border-radius:var(--r-md);padding:8px 12px;margin:0 -12px 6px;outline:none}
+.block:hover{background:var(--wash-1)}.block:focus-visible{box-shadow:0 0 0 2px var(--accent)}.block.is-on{box-shadow:0 0 0 2px var(--accent);background:var(--surface)}
+.block.is-lift{opacity:.45}.block.is-over::before{content:"";position:absolute;left:0;right:0;top:-5px;height:3px;border-radius:2px;background:var(--accent)}.block.is-over.is-after::before{top:auto;bottom:-5px}
+.side{position:absolute;right:100%;top:6px;display:flex;padding-right:6px;opacity:0}
+.block:hover .side,.block:focus-within .side,.block.is-on .side{opacity:1}
+.side .grip{cursor:grab}
+.block h1,.block h2,.block .tx{margin:0;outline:none}.block h1{font-size:36px;line-height:1.2;letter-spacing:-.02em}.block h2{font-size:22px;line-height:1.3;padding-top:12px}.block .tx{font-size:17px;line-height:1.6}
+.block [contenteditable]:empty::before{content:attr(data-ph);color:var(--text-muted)}
+.block .ui-stats{margin:0}.block figure{margin:0}.block .cap{font-weight:var(--fw-strong);margin:0 0 8px;font-size:15px}
+.block table{width:100%}
+.plus{margin-top:8px}
+.phone{display:none}
+.none{color:var(--text-muted);font-size:15px;padding:14px 0;margin:0}
+@media (max-width:480px){.bar{flex-wrap:wrap;padding:8px 12px}.bar .sp{display:none}.bar [data-ui-menu]{margin-right:auto}}
+@media (max-width:920px){.side{display:none}.phone:not([hidden]){display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:6;background:var(--surface-float);box-shadow:var(--shadow);border-radius:var(--r-lg);padding:6px;justify-content:space-between}.doc{padding:20px 20px 160px;box-sizing:border-box}.block{padding:8px;margin:0 -8px 6px}.block h1{font-size:28px}}
+@media (min-width:921px){.phone{display:none!important}}
+body.is-read .side,body.is-read .plus,body.is-read .phone{display:none!important}body.is-read .block{background:none;box-shadow:none}
+</style>
+</head>
+<body>
+<header class="bar"><button class="ui-btn" data-ui-menu="months"><i data-ui-icon="calendar"></i><span id="mName">December 2026</span><i data-ui-icon="chevron-down sm"></i></button><span class="sp"></span><button class="ui-btn" id="read" aria-pressed="false">Preview</button><button class="ui-btn ui-btn--primary" id="share">Share</button></header>
+<div class="ui-menu ui-menu--sheet" id="months" popover aria-label="Month"></div>
+<div class="ui-menu ui-menu--sheet" id="kinds" popover aria-label="Add a block"></div>
+<div class="ui-menu ui-menu--sheet" id="acts" popover aria-label="This block"></div>
+<main class="doc"><div id="doc"></div><button class="ui-btn plus" id="plus"><i data-ui-icon="plus"></i>Add block</button></main>
+<div class="phone" id="phone" role="toolbar" aria-label="This block" hidden data-ui-foot><button class="ui-btn ui-btn--ghost ui-btn--icon" data-do="up" aria-label="Move up"><i data-ui-icon="arrow-up"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-do="down" aria-label="Move down"><i data-ui-icon="arrow-down"></i></button><button class="ui-btn ui-btn--ghost" data-do="add"><i data-ui-icon="plus"></i>Add below</button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-do="more" id="pmore" aria-label="More"><i data-ui-icon="more"></i></button></div>
+<script>
+/* One year of an online shop, the same in every option of this type. */
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], M3 = MONTHS.map((m) => m.slice(0, 3));
+const ORDERS = [3620, 3480, 3710, 3690, 3840, 3910, 3870, 3760, 3980, 4310, 5120, 5480], LATE = [6, 6, 7, 8, 12, 19, 23, 21, 13, 8, 5, 4], BACK = [42, 42, 41, 41, 39, 34, 29, 27, 32, 38, 43, 45], VALUE = 84;
+const STATES_JULY = [['Western Australia', 41, 'WA'], ['Queensland', 28, 'Qld'], ['South Australia', 21, 'SA'], ['New South Wales', 16, 'NSW'], ['Victoria', 14, 'Vic']];
+const num = (n) => Math.round(n).toLocaleString('en-AU');
+const $ = (id) => document.getElementById(id), esc = ui.escape, doc = $('doc'); let m = 11, id = 0, on = null, gap = false;
+const mk = (k, o = {}) => ({ id: ++id, k, ...o });
+const KINDS = { text: ['Text', 'edit'], heading: ['Heading', 'heading'], figures: ['Key figures', 'hash'], chart: ['Chart', 'chart'], table: ['Table', 'table'] };
+const DATA = { late: { name: 'Late parcels', d: LATE, f: 'percent', w: (v) => v + '%' }, back: { name: 'Orders from returning customers', d: BACK, f: 'percent', w: (v) => v + '%' }, orders: { name: 'Orders', d: ORDERS, f: 'number', w: num }, sales: { name: 'Sales', d: ORDERS.map((o) => o * VALUE), f: 'money', w: (v) => '$' + num(v) } };
+const start = () => [mk('title', { t: 'Monthly report' }), mk('figures'), mk('text', { t: 'Parcels are on time again. The Perth warehouse now sends everything that goes to Western Australia.' }), mk('chart', { src: 'late', as: 'line' }), mk('heading', { t: 'Regular customers' }), mk('text', { t: 'More of our orders come from people who bought before than at the start of the year.' }), mk('table')];
+let blocks = start();
+const ph = { title: 'Name of the report', heading: 'Heading', text: 'Write something' };
+function inside(b) {
+  if (ph[b.k]) return `<${b.k === 'title' ? 'h1' : b.k === 'heading' ? 'h2' : 'p class="tx"'} ${document.body.classList.contains('is-read') ? '' : `contenteditable="plaintext-only" role="textbox" aria-label="${b.k === 'text' ? 'Text' : 'Heading'}"`} data-ph="${ph[b.k]}">${esc(b.t || '')}</${b.k === 'title' ? 'h1' : b.k === 'heading' ? 'h2' : 'p'}>`;
+  if (gap && (b.k === 'chart' || b.k === 'figures')) return `<p class="cap">${b.k === 'chart' ? DATA[b.src].name : 'Key figures'}</p><p class="none">No figures for ${MONTHS[m]} yet. They arrive on 1 January.</p>`;
+  if (b.k === 'figures') return `<dl class="ui-stats">${['orders', 'late', 'back'].map((k) => `<div class="ui-stat"><dt>${DATA[k].name === 'Orders from returning customers' ? 'From returning customers' : DATA[k].name}</dt><dd>${DATA[k].w(DATA[k].d[m])} ${m ? `<span class="ui-delta">${DATA[k].w(DATA[k].d[m - 1])} in ${M3[m - 1]}</span>` : ''}</dd></div>`).join('')}</dl>`;
+  if (b.k === 'chart') return `<p class="cap">${DATA[b.src].name}</p><figure class="ui-chart"></figure>`;
+  if (b.k === 'table') { const from = Math.max(0, m - 3); return `<p class="cap">The last ${m - from + 1} months</p><div class="ui-tablewrap ui-tablewrap--scroll" tabindex="0" role="region" aria-label="Table"><table class="ui-table ui-table--compact"><thead><tr><th>Month</th><th class="is-num">Orders</th><th class="is-num">Late</th><th class="is-num">Returning</th></tr></thead><tbody>${Array.from({ length: m - from + 1 }, (_, i) => m - i).map((i) => `<tr><td>${MONTHS[i]}</td><td class="is-num">${num(ORDERS[i])}</td><td class="is-num">${LATE[i]}%</td><td class="is-num">${BACK[i]}%</td></tr>`).join('')}</tbody></table></div>`; }
+}
+const label = (b) => b.k === 'title' ? 'Title' : KINDS[b.k][0];
+function part(b) {
+  const el = document.createElement('section'); el.className = 'block'; el.dataset.id = b.id; el.setAttribute('aria-label', label(b)); if (!ph[b.k]) el.tabIndex = 0;
+  el.innerHTML = `<div class="side"><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-add aria-label="Add a block below"><i data-ui-icon="plus sm"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm grip" data-grip aria-label="${label(b)}: move or change"><i data-ui-icon="grip sm"></i></button></div>${inside(b)}`; draw(el, b); return el;
+}
+function draw(el, b) { const f = el.querySelector('.ui-chart'); if (f) ui.chart(f, { type: b.as, format: DATA[b.src].f, height: 220, labels: M3.slice(0, m + 1), series: [{ name: DATA[b.src].name, values: DATA[b.src].d.slice(0, m + 1) }] }); }
+const all = () => { doc.replaceChildren(...blocks.map(part)); mark(on); }, find = (i) => doc.querySelector(`[data-id="${i}"]`), swap = (b) => { const n = part(b); find(b.id).replaceWith(n); mark(on); return n; };
+/* a new month redraws only what comes from the data; the words stay where they are */
+const data = () => blocks.forEach((b) => { if (!ph[b.k]) swap(b); });
+const mark = (i) => { on = blocks.some((b) => b.id === i) ? i : null; doc.querySelectorAll('.block').forEach((e) => e.classList.toggle('is-on', +e.dataset.id === on)); $('phone').hidden = on === null; };
+function move(b, d) { const i = blocks.indexOf(b), j = i + d; if (j < 1 || j >= blocks.length || i < 1) return ui.say('It cannot go further'); const was = [...blocks]; blocks.splice(i, 1); blocks.splice(j, 0, b); const e = find(b.id), o = find(was[j].id); d > 0 ? o.after(e) : o.before(e); ui.say(`Moved to place ${j + 1} of ${blocks.length}`); e.scrollIntoView({ block: 'nearest' }); }
+function add(k, after) { const b = mk(k, k === 'chart' ? { src: 'back', as: 'line' } : {}), i = after ? blocks.indexOf(after) + 1 : blocks.length; blocks.splice(i, 0, b); const e = part(b); after ? find(after.id).after(e) : doc.append(e); mark(b.id); setTimeout(() => { (e.querySelector('[contenteditable]') || e).focus({ preventScroll: true }); e.scrollIntoView({ block: 'nearest' }); }, 40); return b; }
+function del(b) { const i = blocks.indexOf(b); blocks.splice(i, 1); find(b.id).remove(); mark(null); (doc.children[Math.min(i, doc.children.length - 1)]?.querySelector('[data-grip]'))?.focus(); ui.toast(`${label(b)} deleted`, { action: 'Undo', onAction() { blocks.splice(i, 0, b); const e = part(b); i ? doc.children[i - 1].after(e) : doc.prepend(e); mark(b.id); } }); }
+/* menus */
+let target = null; $('kinds').innerHTML = Object.entries(KINDS).map(([k, [n, i]]) => `<button class="ui-menu__item" data-k="${k}">${ui.icon(i)}<span>${n}</span></button>`).join('');
+const askKind = (by, after) => { target = after; ui.show($('kinds'), by, { align: 'start' }); $('kinds').querySelector('button').focus(); };
+$('kinds').addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (b) { ui.hide($('kinds')); add(b.dataset.k, target); } }); $('plus').onclick = () => askKind($('plus'), null);
+function askActs(by, b) { target = b; $('acts').innerHTML = `${b.k === 'chart' ? `<div class="ui-menu__label">Shows</div>${Object.entries(DATA).map(([k, d]) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${b.src === k}" data-src="${k}">${ui.icon('check')}<span>${d.name}</span></button>`).join('')}<div class="ui-menu__label">Drawn as</div>${[['line', 'Line'], ['bar', 'Bars']].map(([k, n]) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${b.as === k}" data-as="${k}">${ui.icon('check')}<span>${n}</span></button>`).join('')}<div class="ui-menu__sep"></div>` : ''}${b.k === 'title' ? '' : `<button class="ui-menu__item" data-m="-1">${ui.icon('arrow-up')}<span>Move up</span></button><button class="ui-menu__item" data-m="1">${ui.icon('arrow-down')}<span>Move down</span></button>`}<button class="ui-menu__item ui-menu__item--danger" data-del>${ui.icon('trash')}<span>Delete</span></button>`; mark(b.id); ui.show($('acts'), by, { align: 'start' }); $('acts').querySelector('button').focus(); }
+$('acts').addEventListener('click', (e) => { const b = e.target.closest('button'), t = target; if (!b) return; ui.hide($('acts')); if (b.dataset.src || b.dataset.as) { if (b.dataset.src) t.src = b.dataset.src; if (b.dataset.as) t.as = b.dataset.as; swap(t).querySelector('[data-grip]').focus(); } else if (b.dataset.m) { move(t, +b.dataset.m); find(t.id).querySelector('[data-grip]').focus(); } else del(t); });
+const of = (e) => { const s = e.target.closest('.block'); return s && blocks.find((b) => b.id === +s.dataset.id); };
+doc.addEventListener('click', (e) => { const b = of(e); if (!b || dragged) return; if (e.target.closest('[data-add]')) return askKind(e.target.closest('button'), b); if (e.target.closest('[data-grip]')) return askActs(e.target.closest('button'), b); });
+doc.addEventListener('focusin', (e) => { const b = of(e); if (b && !document.body.classList.contains('is-read')) mark(b.id); });
+document.addEventListener('pointerdown', (e) => { if (!e.target.closest('.block,.phone,.ui-menu,.bar,#plus')) mark(null); });
+doc.addEventListener('input', (e) => { const b = of(e); if (b) b.t = e.target.textContent; });
+doc.addEventListener('keydown', (e) => { const b = of(e); if (!b) return; const t = e.target; if (e.altKey && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) { e.preventDefault(); move(b, e.key === 'ArrowUp' ? -1 : 1); t.focus(); return; } if (t.isContentEditable) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); add('text', b); } else if (e.key === 'Backspace' && !t.textContent && b.k !== 'title') { e.preventDefault(); const i = blocks.indexOf(b); blocks.splice(i, 1); find(b.id).remove(); const p = doc.children[i - 1]; (p?.querySelector('[contenteditable]') || p)?.focus(); } else if (e.key === '/' && !t.textContent) { e.preventDefault(); askKind(t, b); } } else if (t.classList.contains('block') && (e.key === 'Delete' || e.key === 'Backspace')) { e.preventDefault(); del(b); } });
+/* dragging by the handle */
+let drag = null, dragged = false; doc.addEventListener('pointerdown', (e) => { dragged = false; const g = e.target.closest('[data-grip]'); if (!g || e.button) return; const b = of(e); if (b.k === 'title') return; drag = { b, y: e.clientY, to: null }; g.setPointerCapture(e.pointerId); });
+doc.addEventListener('pointermove', (e) => { if (!drag) return; if (!dragged && Math.abs(e.clientY - drag.y) < 6) return; dragged = true; find(drag.b.id).classList.add('is-lift'); let hit = null; for (const el of [...doc.children].slice(1)) { const r = el.getBoundingClientRect(); if (e.clientY < r.top + r.height / 2) { hit = [el, false]; break; } hit = [el, true]; } doc.querySelectorAll('.is-over').forEach((x) => x.classList.remove('is-over', 'is-after')); hit[0].classList.add('is-over'); hit[0].classList.toggle('is-after', hit[1]); drag.to = hit; if (e.clientY > innerHeight - 60) scrollBy(0, 12); if (e.clientY < 110) scrollBy(0, -12); });
+const drop = (e) => { if (!drag) return; const d = drag; drag = null; doc.querySelectorAll('.is-over,.is-lift').forEach((x) => x.classList.remove('is-over', 'is-after', 'is-lift')); if (!dragged || !d.to || e.type === 'pointercancel') return; const el = find(d.b.id), o = +d.to[0].dataset.id; setTimeout(() => { dragged = false; }, 50); if (o === d.b.id) return; const was = [...blocks]; blocks.splice(blocks.indexOf(d.b), 1); blocks.splice(blocks.findIndex((b) => b.id === o) + (d.to[1] ? 1 : 0), 0, d.b); d.to[1] ? d.to[0].after(el) : d.to[0].before(el); mark(d.b.id); ui.toast(`${label(d.b)} moved`, { action: 'Undo', onAction() { blocks = was; all(); } }); }; doc.addEventListener('pointerup', drop); doc.addEventListener('pointercancel', drop);
+$('phone').addEventListener('click', (e) => { const k = e.target.closest('[data-do]')?.dataset.do, b = blocks.find((x) => x.id === on); if (!k || !b) return; if (k === 'up' || k === 'down') move(b, k === 'up' ? -1 : 1); else if (k === 'add') askKind(e.target.closest('button'), b); else askActs($('pmore'), b); });
+$('phone').addEventListener('pointerdown', (e) => e.preventDefault());
+$('months').innerHTML = MONTHS.map((n, i) => `<button class="ui-menu__item" role="menuitemradio" data-m="${i}">${ui.icon('check')}<span>${n} 2026</span></button>`).reverse().join('');
+const setMonth = (n) => { m = n; $('mName').textContent = `${MONTHS[m]} 2026`; document.querySelectorAll('#months [data-m]').forEach((b) => b.setAttribute('aria-checked', String(+b.dataset.m === m))); }; $('months').addEventListener('click', (e) => { const b = e.target.closest('[data-m]'); if (b) { ui.hide($('months')); setMonth(+b.dataset.m); data(); ui.say(`All blocks show ${MONTHS[m]}`); } });
+const read = (v) => { document.body.classList.toggle('is-read', v); $('read').setAttribute('aria-pressed', v); $('read').textContent = v ? 'Back to editing' : 'Preview'; on = null; all(); }; $('read').onclick = () => read(!document.body.classList.contains('is-read'));
+$('share').onclick = () => { navigator.clipboard?.writeText('https://reports.harrow.example/monthly').catch(() => {}); ui.toast('Link copied. The report opens at the newest month.'); };
+document.addEventListener('ui:state', () => { gap = ui.state === 'no-figures-yet'; blocks = ui.state === 'new-report' ? [mk('title')] : start(); setMonth(11); read(ui.state === 'preview'); if (ui.state === 'chart-menu') setTimeout(() => { const b = blocks.find((x) => x.k === 'chart'); askActs(innerWidth > 920 ? find(b.id).querySelector('[data-grip]') : $('pmore'), b); }, 80); }); setMonth(11); all();
+</script>
+</body>
+</html>

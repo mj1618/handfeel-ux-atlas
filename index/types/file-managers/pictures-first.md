@@ -93,6 +93,7 @@ One to three pictures in a row, 4 px apart, and no slider. A Select button turns
 - [Folder tree with file table](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers/folders-and-table.md): Folders on the left, the files of the open folder in a table on the right.
 - Alternative to [File cards with a preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-lists/file-cards-with-preview.md) in File and document lists: A small picture of the first page or photo, with the name below.
 - Alternative to [Folder and file grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers/folders-as-icons.md): Folders and files as large icons in a grid. Two presses open, dragging moves.
+- Alternative to [Document grid data room](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-rooms/document-grid.md) in Data rooms and document bundles: First pages as pictures under a few headings; each says if you have read it.
 
 ## Tested by agents, not by people
 

@@ -72,3 +72,4 @@ Score, place and the buttons stay at the bottom while the questions scroll. The 
 - [RICE score table](https://mj1618.github.io/handfeel-ux-atlas/index/types/prioritise-ideas/rice-score-table.md): Reach, effect, certainty and weeks per idea. The table works out a score and sorts itself.
 - [Team votes decide the place](https://mj1618.github.io/handfeel-ux-atlas/index/types/prioritise-ideas/team-votes-grid.md): Everybody votes alone. The average places each idea, and you only talk about the gaps.
 - [Ratings and reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings.md): Let someone say how good something was, or see what others thought and why.
+- Alternative to [Stage gate scorecard](https://mj1618.github.io/handfeel-ux-atlas/index/types/release-planning/stage-gate-scorecard.md) in Release planning: Must-haves are yes or no. The rest gets points, and a line shows if it is enough to go on.

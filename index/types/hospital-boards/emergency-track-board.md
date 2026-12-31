@@ -79,3 +79,4 @@ Each row becomes a card: triage square, name, time, place, open test, next step 
 - [Floor map of the emergency department](https://mj1618.github.io/handfeel-ux-atlas/index/types/hospital-boards/emergency-floor-map.md): Rooms where they really are. Red ones need somebody, green ones are free.
 - [Ward list by early warning score](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-lists/ward-list.md) in Patient lists: Everybody on the ward with one score. The sickest is on top, late checks are red.
 - [Check-in and waiting](https://mj1618.github.io/handfeel-ux-atlas/index/types/queues-check-in.md): Say you are here or coming, and know how long it takes and what has changed.
+- Alternative to [Waiting now dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/daily-operations-dashboards/waiting-now-dashboard.md) in Clinic and restaurant dashboards: Each doctor’s queue as a row of minutes, the longest wait first, and who is free to help.

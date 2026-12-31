@@ -70,6 +70,7 @@ Boxes show only names and run from top to bottom, two side by side. Links and fi
 
 - phone: Names only, with the panel below.
 - tablet: The same, moved with one finger.
+- Equivalent to [Lineage graph](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-catalogues/lineage-graph.md) in Data catalogues and dataset pages: Boxes from source to report, joined by lines. Press one to light up all it touches.
 
 ## Also consider
 

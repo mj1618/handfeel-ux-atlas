@@ -79,3 +79,4 @@ The figures stand below each other, each with its value at the right. The bars g
 - [Bank reconciliation](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation.md): Say what each bank line was, and prove that the books and the bank agree.
 - [Conflicting record comparison](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/which-one-is-right.md) in Comparisons: Two sources disagree: pick the right value for each fact that differs.
 - [Stat with breakdown](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles/opens-into-its-parts.md) in Figures and stat tiles: Press a number to see the sum behind it, down to single orders.
+- Alternative to [Lineage graph](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-catalogues/lineage-graph.md) in Data catalogues and dataset pages: Boxes from source to report, joined by lines. Press one to light up all it touches.

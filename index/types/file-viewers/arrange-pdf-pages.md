@@ -87,3 +87,4 @@ Three pages in a row. A tap chooses, holding for a moment lifts the page. The to
 - [PDF viewer with thumbnails](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/paper-with-pages.md): Pages scroll one under another; small pages, contents and search results sit at the side.
 - [Mark up and fill in a PDF](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/mark-up-a-pdf.md): Highlight, draw, type, stamp and measure on the page, and fill in its form fields.
 - [Trees and reordering](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering.md): Let someone find things inside one another, and put things in order.
+- Alternative to [Document bundle builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-rooms/document-bundle-builder.md) in Data rooms and document bundles: Drag papers into order; numbers, page numbers and the contents page are made for you.

@@ -73,3 +73,4 @@ List first, the plan on its own screen with All plans as the way back. Days are 
 - [Template gallery pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/template-gallery-pages.md): Pick a good starting point instead of an empty page.
 - [AI draft of a workout plan](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans/ai-draft-plan.md): Describe the person in a sentence. Check the draft, swap exercises, then send it.
 - [Course catalogues](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-catalogues.md): Find a course by subject, level and time.
+- Alternative to [Workout list, recent first](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-tracking/workout-picker.md) in Start, follow and finish a workout: What you did last stands on top. Press it to start, or press the small goal button first.

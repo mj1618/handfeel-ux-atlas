@@ -88,3 +88,4 @@ Each line is a block: item on top, then quantity, unit, unit cost and markup sid
 - [Editable tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
 - [Monthly budget grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts/monthly-budget-grid.md) in Budgets and cash forecasts: Type the budget month by month like a spreadsheet; totals and profit follow at once.
 - Alternative to [Good, better, best estimate](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-costing/good-better-best.md): Three versions of one job side by side; only the parts that differ are shown.
+- Alternative to [Quantity takeoff](https://mj1618.github.io/handfeel-ux-atlas/index/types/measure-on-maps-and-plans/quantity-takeoff.md) in Measure on maps and plans: Choose an item, mark it on the plan, and its quantity and price add up beside it.

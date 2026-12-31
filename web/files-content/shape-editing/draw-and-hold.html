@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Draw and hold</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 24px; background: var(--bg); }
+  .ed { max-width: 1120px; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: clip; }
+  .ed__top, .ed__foot { display: flex; align-items: center; gap: 8px; padding: 10px 16px; min-width: 0; } .ed__top { border-bottom: 1px solid var(--line); } .ed__foot { border-top: 1px solid var(--line); min-height: 56px; flex-wrap: wrap; column-gap: 16px; }
+  .ed__top h1 { flex: 1; min-width: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); margin: 0; }
+  .ed__foot p { flex: 1 1 240px; margin: 0; min-width: 0; }
+  .stage { position: relative; overflow: hidden; }
+  .art { position: relative; display: block; width: 100%; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; outline-offset: -3px; }
+  .art:focus-visible { outline: 3px solid var(--accent); }
+  .dot { display: inline-block; width: 16px; height: 16px; border-radius: 50%; border: 1px solid var(--line-press); flex: none; }
+  @media (max-width: 859px) { body { padding: 0; background: var(--surface); } .ed { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; } }
+  @media (max-width: 639px) { .ed__foot p { flex-basis: 100%; min-height: 40px; } }
+  .stage { background: var(--surface); }
+  .dotgrid { fill: var(--line-press); } .shape { fill: color-mix(in oklab, var(--accent) 26%, transparent); stroke: var(--primary); stroke-linejoin: round; } .shape.is-off { fill: color-mix(in oklab, var(--text) 9%, transparent); stroke: var(--text-muted); }
+  .solid { fill: color-mix(in oklab, var(--accent) 42%, var(--surface)); stroke: var(--primary); stroke-linejoin: round; } .thin { fill: none; stroke: var(--primary); } .faint { fill: none; stroke: var(--text-muted); } .none { fill: transparent; stroke: none; }
+  .grip { fill: var(--surface); stroke: var(--primary); } .grip.is-on { fill: var(--primary); stroke: var(--surface); } .pen { fill: none; stroke: var(--text); stroke-linecap: round; stroke-linejoin: round; }
+  .tag rect { fill: var(--strong); } .tag text { fill: var(--on-strong); font: var(--fw-medium) 13px var(--font-ui); text-anchor: middle; }
+  @media (max-width: 859px) { .stage { border-bottom: 0; } }
+
+  .art { cursor: crosshair; } .pen--rough { stroke: var(--text-muted); } .pen--clean { stroke: var(--primary); } .wait { fill: none; stroke: var(--primary); stroke-linecap: round; } .wait--bg { fill: none; stroke: var(--line-press); }
+</style>
+</head>
+<body>
+<main class="ed">
+  <header class="ed__top"><h1>Draw and hold</h1>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" type="button" data-ui-tip="Undo" data-ui-tip-key="mod+z" data-ui-key="mod+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="undo"></i></button>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="redo" type="button" data-ui-tip="Redo" data-ui-key="mod+shift+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="redo"></i></button>
+    <button class="ui-btn" id="show" type="button"><i data-ui-icon="play"></i>Show me</button>
+  </header>
+  <div class="stage" id="stage"><svg class="art" id="art" tabindex="0" role="application" aria-label="Drawing sheet" aria-describedby="hint keys"></svg></div>
+  <footer class="ed__foot" data-ui-foot><p class="ui-small" id="hint"></p><button class="ui-btn" id="mine" type="button" disabled>Use my line</button><button class="ui-btn ui-btn--ghost" id="clear" type="button" disabled>Clear</button></footer>
+  <p class="ui-sr" id="keys">Arrow keys move a cross. Space puts the pen down and lifts it. Enter, while the pen is down, turns the line into a clean shape.</p>
+</main>
+<script>
+const $ = (s) => document.querySelector(s), tone = (v, a = 1) => `rgb(${v.join(' ')} / ${a})`, n1 = (v) => Math.round(v * 10) / 10, dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), coarse = matchMedia('(pointer: coarse)').matches;
+
+const H = 560, art = $('#art'); let hist = [], ahead = [], view = { k: 1, x: -110, w: 1120 };
+const grid = () => { const k = view.k; return `<defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse" x="10" y="10"><circle class="dotgrid" cx="10" cy="10" r="${.8 / k}"/></pattern></defs><rect x="${view.x}" y="0" width="${view.w}" height="${H}" fill="url(#dots)"/>`; };
+const at = (e) => { const r = art.getBoundingClientRect(); return { x: view.x + (e.clientX - r.left) / view.k, y: (e.clientY - r.top) / view.k }; };
+const reach = (e) => (e?.pointerType === 'touch' ? 22 : 9) / view.k, ring = (x, y, r) => `M${n1(x - r)} ${n1(y)}a${r} ${r} 0 1 1 ${2 * r} 0a${r} ${r} 0 1 1 ${-2 * r} 0z`;
+const keep = () => { hist.push(snap()); ahead = []; }, go = (from, to) => { if (!from.length) return; to.push(snap()); load(from.pop()); draw(); };
+const bars = () => { $('#undo').disabled = !hist.length; $('#redo').disabled = !ahead.length; };
+$('#undo').onclick = () => go(hist, ahead); $('#redo').onclick = () => go(ahead, hist);
+function size() { const w = art.parentNode.clientWidth; if (!w) return; const k = Math.min(1, w / 640); view = { k, x: 450 - w / k / 2, w: w / k }; art.style.height = `${H * k}px`; art.setAttribute('viewBox', `${view.x} 0 ${view.w} ${H}`); draw(); }
+const ARROWS = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }, arrow = (e) => !e.metaKey && !e.ctrlKey && ARROWS[e.key];
+
+const mid = (l) => ({ x: l.reduce((a, p) => a + p.x, 0) / l.length, y: l.reduce((a, p) => a + p.y, 0) / l.length });
+const long = (l) => l.reduce((a, p, i) => i ? a + dist(p, l[i - 1]) : 0, 0);
+const spread = (l, n = 72) => { const T = long(l), o = []; let i = 1, done = 0; for (let j = 0; j < n; j++) { const want = T * j / (n - 1); while (i < l.length - 1 && done + dist(l[i], l[i - 1]) < want) { done += dist(l[i], l[i - 1]); i++; } const d = dist(l[i], l[i - 1]) || 1, t = clamp((want - done) / d, 0, 1); o.push({ x: l[i - 1].x + (l[i].x - l[i - 1].x) * t, y: l[i - 1].y + (l[i].y - l[i - 1].y) * t }); } return o; };
+const boxOf = (l) => { const xs = l.map((p) => p.x), ys = l.map((p) => p.y), x = Math.min(...xs), y = Math.min(...ys); return { x, y, w: Math.max(...xs) - x, h: Math.max(...ys) - y }; };
+const dOf = (l, shut) => 'M' + l.map((p) => `${n1(p.x)} ${n1(p.y)}`).join('L') + (shut ? 'Z' : ''), soft = (l) => l.length < 3 ? dOf(l) : `M${n1(l[0].x)} ${n1(l[0].y)}` + l.slice(1, -1).map((p, i) => { const q = l[i + 2]; return `Q${n1(p.x)} ${n1(p.y)} ${n1((p.x + q.x) / 2)} ${n1((p.y + q.y) / 2)}`; }).join('') + `L${n1(l.at(-1).x)} ${n1(l.at(-1).y)}`;
+const isShut = (l) => dist(l[0], l.at(-1)) < Math.max(26, long(l) * .14);
+const poly = (c) => { const o = []; c.forEach((p, i) => { const q = c[(i + 1) % c.length]; for (let j = 0; j < 24; j++) o.push({ x: p.x + (q.x - p.x) * j / 24, y: p.y + (q.y - p.y) * j / 24 }); }); return o; };
+/* Drawing with keys: a cross, Space puts the pen down and lifts it. */
+let cross = null; const crossArt = () => cross && document.activeElement === art ? `<path class="thin" d="M${cross.x - 12} ${cross.y}h24M${cross.x} ${cross.y - 12}v24" stroke-width="${2 / view.k}"/>` : ''; art.addEventListener('blur', () => { cross = null; draw(); });
+const stay = (p) => ({ x: clamp(p.x, view.x + 4, view.x + view.w - 4), y: clamp(p.y, 4, H - 4) });
+/* A few strokes as a hand draws them. */
+const wobble = (l, m = 1, s = 1) => l.map((p, i) => ({ x: p.x + m * (3.4 * Math.sin(i / l.length * 9 * s + 1) + 1.1 * Math.sin(i / l.length * 21 + s)), y: p.y + m * (3.2 * Math.cos(i / l.length * 8 * s) + 1.1 * Math.sin(i / l.length * 17 + 2 * s)) }));
+const circ = (x, y, r, from = -100, n = 80, over = 352, sq = 1) => Array.from({ length: n }, (_, i) => { const a = (from + over * i / (n - 1)) * Math.PI / 180; return { x: x + r * Math.cos(a), y: y + r * sq * Math.sin(a) }; });
+
+const HOLD = 600, STILL = 120, SW = 5; let lines = [], pen = null, first = true, film = 0, raf = 0, keyPen = false;
+const snap = () => ({ lines: [...lines] }), load = (s) => { ({ lines } = s); };
+/* What the hand meant. Closed lines: how much of the tightest box around them they fill. Open lines: straight, or one bend. */
+function hull(l) { const s = [...l].sort((a, b) => a.x - b.x || a.y - b.y), half = (q) => { const o = []; for (const p of q) { while (o.length > 1 && (o.at(-1).x - o.at(-2).x) * (p.y - o.at(-2).y) - (o.at(-1).y - o.at(-2).y) * (p.x - o.at(-2).x) <= 0) o.pop(); o.push(p); } o.pop(); return o; }; return [...half(s), ...half(s.reverse())]; }
+const areaOf = (l) => Math.abs(l.reduce((a, p, i) => { const q = l[(i + 1) % l.length]; return a + p.x * q.y - q.x * p.y; }, 0)) / 2;
+function tight(h) { let best = null; h.forEach((p, i) => { const q = h[(i + 1) % h.length], a = Math.atan2(q.y - p.y, q.x - p.x), c = Math.cos(a), s = Math.sin(a), u = h.map((o) => o.x * c + o.y * s), v = h.map((o) => o.y * c - o.x * s), u0 = Math.min(...u), v0 = Math.min(...v), w = Math.max(...u) - u0, t = Math.max(...v) - v0; if (!best || w * t < best.w * best.h) best = { a, w, h: t, x: (u0 + w / 2) * c - (v0 + t / 2) * s, y: (u0 + w / 2) * s + (v0 + t / 2) * c }; }); return best; }
+function read(raw) {
+  const l = spread(raw), a = l[0], z = l.at(-1);
+  if (!isShut(raw)) { const T = long(l); if (dist(a, z) / T > .93) { let b = z; const g = Math.atan2(z.y - a.y, z.x - a.x), r = Math.round(g / (Math.PI / 2)) * Math.PI / 2; if (Math.abs(g - r) < .1) b = { x: a.x + Math.cos(r) * dist(a, z), y: a.y + Math.sin(r) * dist(a, z) }; return { name: 'Line', form: 'line', a, b }; } const m = l[36]; return { name: 'Arc', form: 'arc', a, b: z, m: { x: 2 * m.x - (a.x + z.x) / 2, y: 2 * m.y - (a.y + z.y) / 2 } }; }
+  const h = hull(l), A = areaOf(h), b = boxOf(l), t = tight(h), f = A / (t.w * t.h); const flat = (o) => { let g = o.a % (Math.PI / 2); if (g > Math.PI / 4) g -= Math.PI / 2; if (g < -Math.PI / 4) g += Math.PI / 2; const turn = Math.abs(Math.round((o.a - g) / (Math.PI / 2))) % 2; return Math.abs(g) < .16 ? { ...o, a: 0, w: turn ? o.h : o.w, h: turn ? o.w : o.h } : o; };
+  if (f < .66) { let best = null; for (let i = 0; i < h.length; i++) for (let j = i + 1; j < h.length; j++) for (let k = j + 1; k < h.length; k++) { const s = Math.abs((h[j].x - h[i].x) * (h[k].y - h[i].y) - (h[j].y - h[i].y) * (h[k].x - h[i].x)); if (!best || s > best.s) best = { s, p: [h[i], h[j], h[k]] }; } const p = best.p.map((q) => ({ ...q })); for (const [i, j] of [[0, 1], [1, 2], [2, 0]]) if (Math.abs(p[i].y - p[j].y) < .13 * Math.abs(p[i].x - p[j].x)) p[i].y = p[j].y = (p[i].y + p[j].y) / 2; return { name: 'Triangle', form: 'poly', p }; }
+  const o = flat(t); if (f > .87) { const even = Math.abs(o.w - o.h) < .12 * Math.max(o.w, o.h); if (even) o.w = o.h = (o.w + o.h) / 2; return { name: even ? 'Square' : 'Rectangle', form: 'rect', ...o }; }
+  const e = b.w > b.h ? b.h / b.w : b.w / b.h; if (e > .84) return { name: 'Circle', form: 'oval', x: b.x + b.w / 2, y: b.y + b.h / 2, w: (b.w + b.h) / 2, h: (b.w + b.h) / 2, a: 0 }; return { name: 'Ellipse', form: 'oval', ...o };
+}
+const spin = (p, c, a, s = 1) => { const x = (p.x - c.x) * s, y = (p.y - c.y) * s; return { x: c.x + x * Math.cos(a) - y * Math.sin(a), y: c.y + x * Math.sin(a) + y * Math.cos(a) }; };
+const middle = (s) => s.form === 'poly' ? mid(s.p) : s.form === 'line' || s.form === 'arc' ? s.a : { x: s.x, y: s.y };
+/* The outline as points; corners stay sharp because they are among them. */
+const points = (s) => s.form === 'line' ? spread([s.a, s.b]) : s.form === 'arc' ? Array.from({ length: 72 }, (_, i) => { const t = i / 71, u = 1 - t; return { x: u * u * s.a.x + 2 * u * t * s.m.x + t * t * s.b.x, y: u * u * s.a.y + 2 * u * t * s.m.y + t * t * s.b.y }; }) : s.form === 'poly' ? poly(s.p) : s.form === 'rect' ? poly([[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([x, y]) => spin({ x: s.x + x * s.w / 2, y: s.y + y * s.h / 2 }, s, s.a))) : Array.from({ length: 96 }, (_, i) => { const t = i / 96 * 2 * Math.PI; return spin({ x: s.x + s.w / 2 * Math.cos(t), y: s.y + s.h / 2 * Math.sin(t) }, s, s.a); });
+const closed = (s) => s.form !== 'line' && s.form !== 'arc';
+/* While the pen is still down the clean shape can be sized and turned. Shift, or a second finger, makes it regular. */
+function pulled(s, from, to, exact) {
+  if (s.form === 'line') { let b = to; if (exact) { const g = Math.atan2(to.y - s.a.y, to.x - s.a.x), r = Math.round(g / (Math.PI / 12)) * Math.PI / 12, d = dist(s.a, to); b = { x: s.a.x + d * Math.cos(r), y: s.a.y + d * Math.sin(r) }; } return { ...s, b }; }
+  const c = middle(s), v0 = { x: from.x - c.x, y: from.y - c.y }, v1 = { x: to.x - c.x, y: to.y - c.y }, k = clamp(Math.hypot(v1.x, v1.y) / (Math.hypot(v0.x, v0.y) || 1), .15, 6); let a = Math.atan2(v1.y, v1.x) - Math.atan2(v0.y, v0.x); if (exact) a = Math.round(a / (Math.PI / 12)) * Math.PI / 12; else if (Math.abs(a) < .09) a = 0;
+  if (s.form === 'arc') return { ...s, m: spin(s.m, c, a, k), b: spin(s.b, c, a, k) };
+  if (s.form === 'poly') { let p = s.p.map((q) => spin(q, c, a, k)); if (exact) { const r = p.reduce((t, q) => t + dist(q, c), 0) / 3, g = Math.atan2(p[0].y - c.y, p[0].x - c.x), o = Math.sign((p[1].x - p[0].x) * (p[2].y - p[0].y) - (p[1].y - p[0].y) * (p[2].x - p[0].x)); p = [0, 1, 2].map((i) => ({ x: c.x + r * Math.cos(g + o * i * 2 * Math.PI / 3), y: c.y + r * Math.sin(g + o * i * 2 * Math.PI / 3) })); } return { ...s, p }; }
+  const w = s.w * k, h = s.h * k, e = Math.sqrt(w * h); return { ...s, a: s.a + a, w: exact ? e : w, h: exact ? e : h, name: exact ? (s.form === 'oval' ? 'Circle' : 'Square') : s.name };
+}
+const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+function toShape() { const s = read(pen.raw); pen.made = pen.now = s; pen.from = pen.at; pen.t0 = still() ? -1e4 : performance.now(); let clean = points(s), rough = spread(pen.raw, clean.length); if (closed(s)) { let k = 0, bd = 1e9; clean.forEach((p, i) => { const d = dist(p, rough[0]); if (d < bd) { bd = d; k = i; } }); clean = [...clean.slice(k), ...clean.slice(0, k)]; const sg = (l) => Math.sign(l.reduce((a, p, i) => { const q = l[(i + 1) % l.length]; return a + p.x * q.y - q.x * p.y; }, 0)); if (sg(clean) !== sg(rough)) clean = [clean[0], ...clean.slice(1).reverse()]; } pen.morph = [rough, clean]; ui.say(s.name); navigator.vibrate?.(8); }
+function tick(t) { raf = 0; if (!pen) return; if (!pen.made && !pen.keys) { const w = t - pen.moved; pen.wait = clamp((w - STILL) / (HOLD - STILL), 0, 1); if (w >= HOLD && long(pen.raw) > 40) toShape(); } draw(); raf = requestAnimationFrame(tick); }
+const run = () => { if (!raf) raf = requestAnimationFrame(tick); };
+function down(p, keys) { if (film) stopFilm(); first = false; pen = { raw: [p], at: p, moved: performance.now(), wait: 0, keys }; run(); }
+function move(p, exact) { if (!pen) return; if (pen.made) { pen.at = p; pen.now = dist(p, pen.from) < 5 / view.k && !exact ? pen.made : pulled(pen.made, pen.from, p, exact); if (dist(p, pen.from) >= 5 / view.k) pen.t0 = -1e4; return; } const l = pen.raw.at(-1), d = dist(l, p); if (dist(p, pen.rest || pen.at) > 4 / view.k) { pen.moved = performance.now(); pen.rest = p; } pen.at = p; if (d > 1.5) pen.raw.push(p); }
+function up(off) { const q = pen; pen = null; if (!q || off) return draw(); if (long(q.raw) < 8) return draw(); keep(); lines = [...lines, { raw: q.raw }]; if (q.made) { keep(); lines = [...lines.slice(0, -1), { raw: q.raw, s: q.now }]; } draw(); }
+const lineArt = (o) => `<path class="pen" d="${o.s ? dOf(points(o.s), closed(o.s)) : soft(o.raw)}" stroke-width="${SW}"/>`;
+const waitArt = (p, w) => { const k = view.k, r = 20 / k, c = 2 * Math.PI * r; return `<circle class="wait--bg" cx="${p.x}" cy="${p.y}" r="${r}" stroke-width="${4 / k}"/><circle class="wait" cx="${p.x}" cy="${p.y}" r="${r}" stroke-width="${4 / k}" stroke-dasharray="${c * w} ${c}" transform="rotate(-90 ${p.x} ${p.y})"/>`; };
+const SAMPLE = wobble(circ(450, 270, 150, -70, 90, 338, .95), 4);
+function draw() {
+  let h = grid() + lines.map(lineArt).join('');
+  if (first && !lines.length && !film) { const z = SAMPLE.at(-1), k = view.k, c = read(SAMPLE); h += `<path class="pen pen--rough" d="${soft(SAMPLE)}" stroke-width="${SW}"/><path class="pen pen--clean" d="${dOf(points(c), true)}" stroke-width="${SW}"/>${waitArt(z, .75)}<g class="tag" transform="translate(${z.x + 6 / k} ${z.y - 58 / k}) scale(${1 / k})"><rect x="-68" width="136" height="26" rx="5"/><text y="18">Keep still here</text></g>`; }
+  if (pen) { const m = pen.made && clamp((performance.now() - pen.t0) / 200, 0, 1); if (pen.made && m < 1) { const e = 1 - (1 - m) ** 3, [a, b] = pen.morph; h += `<path class="pen pen--clean" d="${dOf(a.map((p, i) => ({ x: p.x + (b[i].x - p.x) * e, y: p.y + (b[i].y - p.y) * e })), closed(pen.made) && e > .6)}" stroke-width="${SW}"/>`; } else if (pen.made) h += `<path class="pen pen--rough" d="${soft(pen.raw)}" stroke-width="1.5"/><path class="pen pen--clean" d="${dOf(points(pen.now), closed(pen.now))}" stroke-width="${SW}"/>`; else h += `<path class="pen" d="${soft(pen.raw)}" stroke-width="${SW}"/>${pen.wait > 0 && long(pen.raw) > 40 ? waitArt(pen.at, pen.wait) : ''}`; }
+  art.innerHTML = h + crossArt(); bars(); const z = lines.at(-1); $('#mine').disabled = !z?.s || !!pen; $('#clear').disabled = !lines.length || !!pen;
+  $('#hint').textContent = pen?.made ? `${pen.now.name}. Move on to size and turn it, or lift the pen.` : pen ? 'Keep still at the end, without lifting.' : z?.s ? `${z.s.name}. Draw the next one, or go back to your own line.` : z ? 'Lifted at once: your line stays as you drew it.' : 'Draw a circle, box, triangle or line, and keep still at the end.';
+}
+let held = null; art.addEventListener('pointerdown', (e) => { if (held !== null) { if (pen?.made) { pen.exact = true; move(pen.at, true); } return; } if (e.button) return; held = e.pointerId; art.setPointerCapture(held); cross = null; keyPen = false; down(at(e)); });
+art.addEventListener('pointermove', (e) => { if (e.pointerId !== held) return; const l = e.getCoalescedEvents?.() || []; (l.length ? l : [e]).forEach((x) => move(at(x), e.shiftKey || pen?.exact)); });
+art.addEventListener('pointerup', (e) => { if (e.pointerId === held) { held = null; up(); } else if (pen) pen.exact = false; }); art.addEventListener('pointercancel', (e) => { if (e.pointerId === held) { held = null; up(true); } }); art.addEventListener('contextmenu', (e) => e.preventDefault());
+art.addEventListener('keydown', (e) => { const s = arrow(e); if (s) { e.preventDefault(); const n = e.shiftKey ? 25 : 8; cross = cross ? stay({ x: cross.x + s[0] * n, y: cross.y + s[1] * n }) : { x: 450, y: 280 }; if (keyPen) move(cross); draw(); } else if (e.key === ' ') { e.preventDefault(); cross ||= { x: 450, y: 280 }; if (keyPen) { keyPen = false; up(); } else { keyPen = true; down({ ...cross }, true); } ui.say(keyPen ? 'Pen down' : 'Pen lifted'); } else if (e.key === 'Enter' && keyPen && pen && !pen.made && long(pen.raw) > 40) { e.preventDefault(); toShape(); } else if (e.key === 'Escape' && keyPen) { keyPen = false; up(true); } });
+$('#mine').onclick = () => { const z = lines.at(-1); keep(); lines = [...lines.slice(0, -1), { raw: z.raw }]; draw(); }; $('#clear').onclick = () => { keep(); lines = []; draw(); ui.toast('Sheet cleared', { action: 'Undo', onAction: () => go(hist, ahead) }); };
+function stopFilm() { clearInterval(film); film = 0; $('#show').disabled = false; }
+$('#show').onclick = () => { if (pen) return; $('#show').disabled = true; const l = SAMPLE; let i = 1; down({ ...l[0] }); film = setInterval(() => { if (!pen) { stopFilm(); return; } if (i < l.length) { move(l[i++]); return; } if (pen.made && performance.now() - pen.t0 > 900) { stopFilm(); up(); } }, 14); };
+const PIN = [{ raw: wobble(circ(450, 210, 120)), s: { name: 'Circle', form: 'oval', x: 450, y: 210, w: 240, h: 240, a: 0 } }, { raw: [], s: { name: 'Line', form: 'line', a: { x: 344, y: 266 }, b: { x: 450, y: 470 } } }, { raw: [], s: { name: 'Line', form: 'line', a: { x: 556, y: 266 }, b: { x: 450, y: 470 } } }];
+if (ui.state === 'lifted-at-once') { first = false; lines = [{ raw: SAMPLE }]; } if (ui.state === 'finished-pin') { first = false; lines = [...PIN, { raw: wobble(circ(450, 210, 46), .5), s: { name: 'Circle', form: 'oval', x: 450, y: 210, w: 92, h: 92, a: 0 } }]; }
+if (ui.state === 'blank') first = false; new ResizeObserver(size).observe($('#stage'));
+</script>
+</body>
+</html>

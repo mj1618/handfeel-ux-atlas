@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Habit page: run of days, share done and calendar</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.wrap { max-width: 1000px; margin: 0 auto; padding: 32px; display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 32px 72px; align-items: start; }
+h1 { margin: 0; font-size: 28px; line-height: 36px; letter-spacing: -.02em; } .plan { margin: 4px 0 24px; color: var(--text-muted); font-size: 16px; }
+.run { margin: 28px 0 0; font-size: 96px; line-height: 100px; font-weight: 600; letter-spacing: -.045em; font-variant-numeric: tabular-nums; } .run + p { margin: 0; font-size: 16px; line-height: 24px; }
+.facts { margin: 24px 0 0; } .facts > div { display: flex; justify-content: space-between; gap: 12px; } .facts dd { text-align: right; } 
+.mon { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; } .mon h2 { margin: 0; font-size: 20px; line-height: 28px; }
+.cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; } .cal > span { text-align: center; font-size: 13px; color: var(--text-muted); padding-bottom: 4px; }
+.d { position: relative; aspect-ratio: 1; max-height: 68px; width: 100%; border: 1px solid transparent; border-radius: var(--r-lg); background: var(--surface-2); color: var(--text); font: 500 16px/1 var(--font-ui); font-variant-numeric: tabular-nums; cursor: pointer; padding: 0; } .d:hover:not(:disabled) { border-color: var(--line-press); } .d:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.d.done { background: var(--primary); color: var(--on-primary); } .d.skip { background: none; border: 1px dashed var(--line-field); color: var(--text-muted); } .d.today { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); } .d:disabled { background: none; color: var(--text-muted); cursor: default; }
+.key { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 14px 0 0; padding: 0; list-style: none; font-size: 13px; color: var(--text-muted); } .key li { display: flex; align-items: center; gap: 8px; } .key i { width: 14px; height: 14px; border-radius: 4px; background: var(--surface-2); } .key .a { background: var(--primary); } .key .c { background: none; border: 1px dashed var(--line-field); }
+@media (max-width: 860px) { .wrap { grid-template-columns: minmax(0, 1fr); padding: 20px 16px; gap: 28px; } h1 { font-size: 24px; line-height: 32px; } .plan { margin-bottom: 16px; } .run { margin-top: 20px; font-size: 80px; line-height: 84px; } .cal { gap: 4px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section><h1>Read for 20 minutes</h1><p class="plan">Every day, after dinner</p>
+    <button class="ui-btn ui-btn--xl ui-btn--block" id="today"></button>
+    <p class="run" id="run"></p><p id="run-t"></p>
+    <dl class="ui-dl ui-dl--rows facts"><div><dt id="sh-l"></dt><dd class="ui-num" id="sh"></dd></div><div><dt>Longest run</dt><dd class="ui-num" id="long"></dd></div><div><dt>Missed most often</dt><dd id="wd"></dd></div></dl></section>
+  <section><div class="mon"><button class="ui-btn ui-btn--ghost ui-btn--icon" id="pv" aria-label="Month before"><i data-ui-icon="chevron-left"></i></button><h2 id="mn" aria-live="polite"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" id="nx" aria-label="Month after"><i data-ui-icon="chevron-right"></i></button></div>
+    <div class="cal" id="cal" role="group" aria-label="Days"></div>
+    <ul class="key"><li><i class="a"></i>Done</li><li><i></i>Missed</li><li><i class="c"></i>Skipped, does not break the run</li></ul></section>
+</main>
+<div class="ui-menu" id="dm" popover><div class="ui-menu__label" id="dm-t"></div><button class="ui-menu__item" role="menuitemradio" data-v="done"><i data-ui-icon="check"></i><span>Done</span></button><button class="ui-menu__item" role="menuitemradio" data-v="miss"><i data-ui-icon="check"></i><span>Missed</span></button><button class="ui-menu__item" role="menuitemradio" data-v="skip"><i data-ui-icon="check"></i><span>Skipped: ill or away</span></button></div>
+<script>
+const $ = id => document.getElementById(id), D = ui.date, today = D.today(), iso = D.iso(today); let log = {}, began, m0 = new Date(2026, 11, 1), pick = null;
+function seed() { began = new Date(2026, 8, 7); const miss = ['2026-09-11','2026-09-18','2026-09-22','2026-10-02','2026-10-09','2026-10-10','2026-10-23','2026-11-06','2026-11-14','2026-11-20','2026-12-04','2026-12-11','2026-12-15'], skip = ['2026-10-16','2026-10-17','2026-12-20','2026-12-21']; for (let d = new Date(began); D.iso(d) < iso; d = D.addDays(d, 1)) { const k = D.iso(d); log[k] = miss.includes(k) ? 'miss' : skip.includes(k) ? 'skip' : 'done'; } }
+const of = k => log[k] || (k === iso ? '' : 'miss');
+function runs() { let cur = 0, best = 0; for (let d = new Date(began); D.iso(d) <= iso; d = D.addDays(d, 1)) { const v = of(D.iso(d)); if (v === 'done') best = Math.max(best, ++cur); else if (v === 'miss') cur = 0; } return [cur, best]; }
+const days = n => `${n} day${n === 1 ? '' : 's'}`;
+function draw() {
+  const [cur, best] = runs(), done = log[iso] === 'done', t = $('today');
+  t.classList.toggle('ui-btn--primary', !done); t.classList.toggle('ui-btn--done', done); t.innerHTML = done ? ui.icon('check') + 'Done today' : log[iso] === 'skip' ? 'Skipped today. Did it after all?' : 'Done today?'; t.setAttribute('aria-pressed', done);
+  $('run').textContent = cur; $('run-t').innerHTML = `<b>${cur === 1 ? 'day' : 'days'} in a row</b>${!done && cur ? '<br><span class="ui-muted">Today still counts until midnight.</span>' : !cur ? '<br><span class="ui-muted">' + (best ? 'One day is enough to begin again.' : 'Your first day starts the run.') + '</span>' : ''}`; $('long').textContent = days(best);
+  const y = m0.getFullYear(), m = m0.getMonth(), n = new Date(y, m + 1, 0).getDate(), lead = (new Date(y, m, 1).getDay() + 6) % 7; let ok = 0, all = 0, h = ['Mo','Tu','We','Th','Fr','Sa','Su'].map(x => `<span aria-hidden="true">${x}</span>`).join('') + (lead ? `<span style="grid-column:span ${lead}"></span>` : '');
+  for (let i = 1; i <= n; i++) { const d = new Date(y, m, i), k = D.iso(d), out = k > iso || k < D.iso(began), v = out ? '' : of(k); if (v === 'done') ok++; if (v === 'done' || v === 'miss') all++; h += `<button class="d ${v} ${k === iso ? 'today' : ''}" ${out ? 'disabled' : `data-ui-menu="dm" data-k="${k}"`} aria-label="${d.toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'long' })}${out ? '' : ', ' + ({ done: 'done', miss: 'missed', skip: 'skipped' }[v] || 'not yet')}">${i}</button>`; }
+  $('cal').innerHTML = h; const mn = D.MONTHS[m].length > 3 ? D.MONTHS[m] : m0.toLocaleDateString('en-AU', { month: 'long' }); if ($('mn').textContent !== `${mn} ${y}`) $('mn').textContent = `${mn} ${y}`; $('sh-l').textContent = `Done in ${mn}`; $('sh').textContent = all ? `${ok} of ${all}, ${Math.round(ok / all * 100)}%` : 'No days yet';
+  const w = Array(7).fill(0); for (let d = new Date(began); D.iso(d) < iso; d = D.addDays(d, 1)) if (of(D.iso(d)) === 'miss') w[d.getDay()]++; const x = Math.max(...w); $('wd').textContent = x > 2 ? ['Sundays','Mondays','Tuesdays','Wednesdays','Thursdays','Fridays','Saturdays'][w.indexOf(x)] : 'No pattern yet';
+  $('nx').disabled = m0.getMonth() === today.getMonth() && y === today.getFullYear(); $('pv').disabled = D.iso(m0) <= D.iso(new Date(began.getFullYear(), began.getMonth(), 1));
+}
+function set(k, v) { const old = { ...log }; if (v) log[k] = v; else delete log[k]; draw(); const nm = k === iso ? 'Today' : D.fromIso(k).toLocaleDateString('en-AU', { day: 'numeric', month: 'long' }); ui.toast(`${nm}: ${{ done: 'done', miss: 'missed', skip: 'skipped' }[v] || 'open again'}`, { action: 'Undo', onAction() { log = old; draw(); } }); }
+$('today').onclick = () => { if (log[iso] === 'done') { set(iso, ''); return; } set(iso, 'done'); };
+$('pv').onclick = () => { m0 = D.addMonths(m0, -1); draw(); }; $('nx').onclick = () => { m0 = D.addMonths(m0, 1); draw(); };
+$('cal').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (!b) return; pick = b.dataset.k; $('dm-t').textContent = D.fromIso(pick).toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'long' }); $('dm').querySelectorAll('[data-v]').forEach(i => i.setAttribute('aria-checked', of(pick) === i.dataset.v)); });
+$('cal').addEventListener('keydown', e => { const s = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key], a = [...$('cal').querySelectorAll('.d:not(:disabled)')], i = a.indexOf(document.activeElement); if (s && i >= 0) { e.preventDefault(); e.stopPropagation(); a[i + s]?.focus(); } }, true);
+$('dm').addEventListener('click', e => { const v = e.target.closest('[data-v]')?.dataset.v; if (!v) return; const k = pick; ui.hide($('dm')); set(k, v); setTimeout(() => $('cal').querySelector(`[data-k="${k}"]`)?.focus()); });
+document.addEventListener('ui:state', () => { const s = ui.state; seed(); if (s === 'done-today') log[iso] = 'done'; if (s === 'after-a-break') ['25','26','27'].forEach(d => log['2026-12-' + d] = 'miss'); if (s === 'new') { log = {}; began = new Date(today); } draw(); });
+</script>
+</body>
+</html>

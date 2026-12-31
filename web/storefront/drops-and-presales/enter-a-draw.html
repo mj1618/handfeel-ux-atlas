@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enter a draw</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); font-weight: 600; }
+.sub { margin: var(--sp-1) 0 0; color: var(--text-muted); }
+.big { margin: 0; font-size: clamp(34px, 5vw, 48px); line-height: 1.1; font-weight: 600; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.lab { margin: 0 0 var(--sp-1); font-weight: 600; }
+.note { margin: 0; color: var(--text-muted); }
+.note:empty { display: none; }
+.note.is-bad { color: var(--bad); }
+.drop { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--sp-12); align-items: center; }
+.pic { display: grid; place-items: center; min-height: 480px; padding: var(--sp-6); border-radius: var(--r-lg); background: var(--surface-2); }
+.buy { display: grid; gap: var(--sp-6); min-width: 0; }
+.acts { display: grid; gap: var(--sp-3); justify-items: start; }
+.acts .ui-btn--block { min-height: 48px; }
+@media (max-width: 860px) { .drop { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .pic { min-height: 0; padding: var(--sp-3); } .pic .shoe { width: min(240px, 70%); } .buy { gap: var(--sp-5); } }
+.shoe { width: 100%; max-width: 440px; height: auto; }
+.s-body { fill: var(--surface); stroke: var(--text); stroke-width: 3; } .s-dark { fill: var(--text); } .s-sole { fill: var(--surface); stroke: var(--text); stroke-width: 3; }
+.s-line, .s-lace { fill: none; stroke: var(--text); stroke-width: 2; } .s-lace { stroke-width: 5; } .s-floor { fill: color-mix(in oklab, var(--text) 10%, transparent); }
+.sizes { border: 0; margin: 0; padding: 0; min-width: 0; }
+.sizes legend { padding: 0; margin-bottom: var(--sp-2); font-weight: 500; }
+.sizes div { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--sp-2); }
+.sz { position: relative; display: grid; place-items: center; min-height: 44px; border: 1px solid var(--line-press); border-radius: var(--r-md); cursor: pointer; font-variant-numeric: tabular-nums; }
+.sz input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: inherit; }
+.sz:hover { background: var(--wash-1); }
+.sz:has(:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); font-weight: 600; }
+.sz:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sz:has(:disabled) { cursor: default; border-style: dashed; border-color: var(--line); background: none; box-shadow: none; color: var(--text-muted); text-decoration: line-through; font-weight: 400; }
+.pay { display: grid; gap: var(--sp-5); }
+</style>
+</head>
+<body>
+<main class="ui-page"><div class="drop">
+  <div class="pic"><svg class="shoe" viewBox="0 0 400 230" role="img" aria-label="Court Low, a white low shoe with a dark heel and stripe"><g stroke-linejoin="round" stroke-linecap="round"><path class="s-body" d="M50 168C46 138 52 104 62 78c4-10 18-12 26-4 14 14 38 14 56 2l18-12c8-5 18-4 25 3l62 54c18 14 48 17 74 24 26 7 37 17 38 27Z"/><path class="s-dark" d="M50 168C46 138 52 104 62 78c4-10 18-12 26-4 5 5 11 8 18 10-8 26-10 54-6 84Z"/><path class="s-dark" d="M158 168c10-20 30-44 56-62l16 13c-20 14-36 30-46 49Z"/><path class="s-line" d="M249 121c-10 6-18 14-22 24m-83-69c10 4 18 10 22 18M284 136c-8 8-12 20-12 32"/><path class="s-lace" d="m178 84 22-10m-10 21 22-10m-10 21 22-10m-10 21 22-10"/><path class="s-sole" d="M44 168h318c8 0 10 6 9 14-2 12-10 18-24 18H62c-14 0-21-8-22-20-1-7 0-12 4-12Z"/><path class="s-line" d="M42 184h328"/></g><ellipse class="s-floor" cx="204" cy="212" rx="164" ry="5"/></svg></div>
+  <div class="buy">
+    <header><h1 id="h"></h1><p class="sub" id="lead"></p></header>
+    <form class="pay" id="form">
+      <fieldset class="sizes" id="sizes"><legend>Size</legend><div></div></fieldset>
+      <div class="ui-field"><label class="ui-label" for="card">Card, charged only if you win</label><span class="ui-select"><select id="card"><option>Visa ending 4471</option><option>Mastercard ending 0032</option></select></span></div>
+      <div class="acts"><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="go">Enter the draw</button><p class="note" id="note" role="status"></p></div>
+    </form>
+    <div class="acts" id="after" hidden><button class="ui-btn ui-btn--lg" id="a1"></button><button class="ui-btn ui-btn--link" id="a2"></button></div>
+  </div>
+</div></main>
+<script>
+const el = (id) => document.getElementById(id), $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const say2 = (text, bad) => { el('note').textContent = text; el('note').classList.toggle('is-bad', !!bad); };
+const SIZES = [40, 41, 42, 43, 44, 45];
+const drawSizes = () => { $('#sizes div').innerHTML = SIZES.map((n) => `<label class="sz"><input type="radio" name="size" value="${n}">${n}</label>`).join(''); };
+const setSizes = (chosen, gone = []) => $$('#sizes input').forEach((i) => { i.disabled = gone.includes(+i.value); i.checked = +i.value === chosen && !i.disabled; });
+const size = () => $('#sizes input:checked')?.value;
+drawSizes();
+let phase, watch, mine = 42;
+const TEXT = {
+  open: ['Court Low draw: 600 pairs', 'Enter until 8:00 pm today. Everybody has the same chance, first or last.'],
+  entered: ['You’re in the draw', () => `Size ${mine}. We email you by 8:30 pm today, win or not.`],
+  drawing: ['The draw is running', () => `Entries closed at 8:00 pm. Your answer for size ${mine} comes by 8:30 pm.`],
+  won: ['You won a pair', () => `Size ${mine}, $189.00 paid with ${el('card').value}. It arrives on Thursday 31 December.`],
+  lost: ['Not drawn this time', 'You paid nothing. 4,810 people entered for 600 pairs.'],
+  closed: ['This draw has closed', 'Entries ended at 8:00 pm. All 600 pairs are drawn.'] };
+function draw(p) {
+  phase = p; const [h, l] = TEXT[p], a1 = el('a1'), a2 = el('a2'), on = p === 'open' || p === 'edit';
+  el('h').textContent = h; el('lead').textContent = typeof l === 'function' ? l() : l;
+  el('form').hidden = !on; el('after').hidden = on || p === 'drawing';
+  a1.textContent = { entered: 'Change size or card', won: 'See order F-20418' }[p] || (watch ? 'We will email you' : p === 'lost' ? `Tell me if size ${mine} comes back` : 'Tell me about the next draw');
+  a2.hidden = p !== 'entered'; a2.textContent = 'Leave the draw';
+}
+el('form').onsubmit = (e) => {
+  e.preventDefault(); if (el('go').getAttribute('aria-busy')) return;
+  if (!size()) { say2('Choose a size first.', true); $('#sizes input').focus(); return; }
+  el('go').setAttribute('aria-busy', 'true');
+  setTimeout(() => { el('go').removeAttribute('aria-busy'); mine = size(); draw('entered'); ui.settle(el('after')); el('a1').focus(); ui.say(`You are in the draw with size ${mine}`); }, 500);
+};
+el('sizes').addEventListener('change', () => say2('You pay nothing to enter.'));
+el('a1').onclick = () => {
+  if (phase === 'entered') { draw('open'); el('h').textContent = 'Change your entry'; el('lead').textContent = 'Your entry stays in while you change it.'; el('go').textContent = 'Save my entry'; $('#sizes input:checked').focus(); return; }
+  if (phase === 'won') return ui.toast('The order would open here');
+  watch = !watch; draw(phase);
+};
+el('a2').onclick = () => { el('go').textContent = 'Enter the draw'; draw('open'); el('go').focus(); ui.toast('You left the draw', { action: 'Undo', onAction() { draw('entered'); } }); };
+document.addEventListener('ui:state', () => { watch = false; mine = 42; setSizes(42); el('go').textContent = 'Enter the draw'; say2('You pay nothing to enter.'); draw({ entered: 'entered', drawing: 'drawing', won: 'won', 'not-drawn': 'lost', closed: 'closed' }[ui.state] || 'open'); });
+</script>
+</body>
+</html>

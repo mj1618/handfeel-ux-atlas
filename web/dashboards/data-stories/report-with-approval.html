@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report that is approved section by section</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body{margin:0;background:var(--surface);color:var(--text)}
+.bar{display:flex;gap:12px;align-items:center;padding:12px 24px;border-bottom:1px solid var(--line);flex-wrap:wrap}.bar h1{font-size:var(--fs-20);line-height:1.3;margin:0}.bar p{margin:0;color:var(--text-muted);font-size:var(--fs-14)}.bar .t{flex:1;min-width:200px}
+.work{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:calc(100vh - 73px)}
+.list{border-right:1px solid var(--line);padding:12px;margin:0;list-style:none}
+.sec{width:100%;display:grid;grid-template-columns:20px 1fr;gap:10px;border:0;background:none;text-align:left;padding:10px;border-radius:var(--r-md);cursor:pointer;color:var(--text);font:var(--fw-medium) var(--fs-14)/1.35 var(--font-ui)}
+.sec small{display:block;font-weight:400;font-size:var(--fs-13);color:var(--text-muted)}.sec:hover{background:var(--wash-1)}.sec[aria-current]{background:var(--wash-2)}.sec:focus-visible{outline:2px solid var(--accent)}
+.sec .ui-icon{color:var(--text-muted)}.sec.is-mine .ui-icon,.sec.is-mine small{color:var(--warn)}.sec.is-mine{font-weight:var(--fw-strong)}
+.ring{width:14px;height:14px;border:2px solid var(--line-field);border-radius:50%;margin:2px 1px;box-sizing:border-box}
+.read{padding:40px 48px 140px;max-width:680px}
+.read h2{font-size:30px;line-height:1.2;letter-spacing:-.015em;margin:0 0 6px}.read .by{color:var(--text-muted);font-size:var(--fs-14);margin:0 0 24px}.read .tx{font-size:18px;line-height:1.65;margin:0 0 16px}
+.read del{color:var(--text-muted);text-decoration-thickness:1.5px;margin-right:4px}.read ins{text-decoration:none;font-weight:var(--fw-strong);background:color-mix(in oklab,var(--warn) 18%,var(--surface));padding:1px 5px;border-radius:4px}
+.why{border:1px solid var(--line);border-radius:var(--r-md);padding:14px 16px;margin:0 0 24px;font-size:var(--fs-14);line-height:1.5}.why b{display:block;font-size:var(--fs-16)}
+.note{border-top:1px solid var(--line);padding-top:16px;font-size:var(--fs-14);line-height:1.5}
+.act{position:sticky;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:14px 48px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.act p{margin:0;font-size:var(--fs-14);color:var(--text-muted);flex:1}
+.pane{display:grid;grid-template:1fr auto/minmax(0,1fr);min-width:0}
+.back{display:none}
+@media (max-width:820px){.bar{padding:12px 16px}.bar .ui-btn{width:100%}.work{grid-template-columns:minmax(0,1fr)}.list{border:0;padding:8px}.sec{padding:14px 10px;font-size:16px}.pane{display:none}body.is-open .pane{display:grid}body.is-open .list,body.is-open .bar{display:none}.back{display:inline-flex;margin:0 0 16px -10px}.read{padding:16px 20px 40px}.read h2{font-size:26px}.read .tx{font-size:17px}.act{padding:12px 16px}.act .ui-btn{flex:1}.act p{flex:1 0 100%}body.is-open .work{min-height:100dvh}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="t"><h1>Report to the board, December</h1><p id="sum"></p></div><button class="ui-btn" id="pub"></button></header>
+<main class="work"><ol class="list" id="list" aria-label="Sections"></ol><section class="pane" id="pane" aria-label="Section"><article class="read" id="read" tabindex="-1" style="outline:none"></article><div class="act" id="act" data-ui-foot></div></section></main>
+<dialog class="ui-dialog" id="send"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Send the report to the board?</h2></div><div class="ui-dialog__body"><p>It goes to 6 people. The figures stop changing at this moment, and the sections cannot be edited any more.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Not yet</button><button class="ui-btn ui-btn--primary" data-ui-close="send">Send to 6 people</button></div></dialog>
+<dialog class="ui-dialog" id="ask"><form method="dialog"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="askT">Ask for a change</h2></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="what">What should change?</label><textarea class="ui-textarea" id="what" autofocus></textarea><p class="ui-error" id="whatE" hidden><i data-ui-icon="alert sm"></i><span>Say what should change, so the writer can act on it</span></p></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="submit">Send to the writer</button></div></form></dialog>
+<script>
+/* One year of an online shop, the same in every option of this type. */
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], M3 = MONTHS.map((m) => m.slice(0, 3));
+const ORDERS = [3620, 3480, 3710, 3690, 3840, 3910, 3870, 3760, 3980, 4310, 5120, 5480], LATE = [6, 6, 7, 8, 12, 19, 23, 21, 13, 8, 5, 4], BACK = [42, 42, 41, 41, 39, 34, 29, 27, 32, 38, 43, 45], VALUE = 84;
+const STATES_JULY = [['Western Australia', 41, 'WA'], ['Queensland', 28, 'Qld'], ['South Australia', 21, 'SA'], ['New South Wales', 16, 'NSW'], ['Victoria', 14, 'Vic']];
+const num = (n) => Math.round(n).toLocaleString('en-AU');
+const $ = (id) => document.getElementById(id), esc = ui.escape, body = document.body, wide = () => innerWidth > 820;
+/* {old|new} is a figure that changed after somebody approved the section */
+const START = [
+  { t: 'Summary', by: 'Malik Osei', st: 'ok', who: 'You', when: '22 December', x: ['Parcels are on time again and regular customers have returned. The second warehouse in Perth stays.'] },
+  { t: 'Deliveries', by: 'Malik Osei', st: 'changed', who: 'You', when: '22 December', x: ['In December {5%|4%} of parcels came late: {158|219} of {3,160|5,480} orders. In July it was 23%.', 'All parcels to Western Australia now leave from Perth.'], why: 'Three figures changed since you approved this on 22 December. The month went on, the words are the same.' },
+  { t: 'Customers', by: 'Hannah Pell', st: 'wait', x: ['45% of orders came from people who had bought before. In January it was 42%.', 'Nobody has asked yet why people came back. We plan a short survey in February.'] },
+  { t: 'Sales', by: 'Tomas Rowe', st: 'ok', who: 'Aisha Bell', when: '23 December', x: ['Sales for the month are $460,320, from 5,480 orders at $84 on average.'] },
+  { t: 'Plan for 2027', by: 'Hannah Pell', st: 'other', who: 'Aisha Bell', x: ['We look for a warehouse in Queensland and expect to sign by June.'] }
+];
+let secs, at, sent = false; const copy = () => START.map((s) => ({ ...s })), mine = (s) => s.st === 'wait' || s.st === 'changed';
+const line = (s) => s.st === 'ok' ? `Approved by ${s.who === 'You' ? 'you' : s.who}` : s.st === 'changed' ? 'Figures changed, look again' : s.st === 'wait' ? 'Waits for you' : s.st === 'asked' ? `${s.by} is changing it` : `Waits for ${s.who}`;
+const text = (p, s) => esc(p).replace(/\{([^|}]+)\|([^}]+)\}/g, (_, a, b) => s.st === 'changed' ? `<del>${a}</del><ins>${b}</ins>` : b);
+function draw() {
+  const ok = secs.filter((s) => s.st === 'ok').length, my = secs.filter(mine).length, left = secs.length - ok;
+  $('sum').textContent = sent ? 'Sent on 28 December to 6 people. The figures no longer change.' : my ? `${my} section${my > 1 ? 's wait' : ' waits'} for you. ${ok} of ${secs.length} approved.` : left ? `Nothing waits for you. ${ok} of ${secs.length} approved.` : 'All sections are approved.';
+  const p = $('pub'); p.textContent = sent ? 'Download PDF' : 'Send to the board'; p.classList.toggle('ui-btn--primary', !left && !sent); p.setAttribute('aria-disabled', !!left && !sent);
+  $('list').innerHTML = secs.map((s, i) => `<li><button class="sec ${mine(s) && !sent ? 'is-mine' : ''}" data-i="${i}" ${i === at ? 'aria-current="true"' : ''}>${s.st === 'ok' ? ui.icon('check') : s.st === 'changed' ? ui.icon('alert') : '<span class="ring"></span>'}<span>${s.t}<small>${line(s)}</small></span></button></li>`).join('');
+  const s = secs[at]; $('read').innerHTML = `<button class="ui-btn ui-btn--ghost back" id="back">${ui.icon('chevron-left')}All sections</button><h2>${s.t}</h2><p class="by">Written by ${s.by}</p>${s.st === 'changed' ? `<div class="why">${s.why}</div>` : ''}${s.x.map((x) => `<p class="tx">${text(x, s)}</p>`).join('')}${s.ask ? `<p class="note"><b>You asked:</b> ${esc(s.ask)}</p>` : ''}`;
+  $('act').innerHTML = sent ? `<p>Approved by ${s.who === 'You' ? 'you' : s.who} on ${s.when}</p>` : mine(s) ? `<button class="ui-btn ui-btn--primary" data-ok>${s.st === 'changed' ? 'Approve the new figures' : `Approve ${s.t}`}</button><button class="ui-btn" data-ask>Ask for a change</button>` : s.st === 'ok' ? `<p>Approved by ${s.who === 'You' ? 'you' : s.who} on ${s.when}</p>${s.who === 'You' ? '<button class="ui-btn" data-un>Take back</button>' : ''}` : s.st === 'asked' ? `<p>${s.by} has your note. The section comes back to you.</p>` : `<p>${s.who} approves this section</p><button class="ui-btn" data-remind>Remind ${s.who.split(' ')[0]}</button>`;
+}
+const go = (i, open) => { at = i; if (open) body.classList.add('is-open'); draw(); if (!wide()) scrollTo(0, 0); };
+$('list').addEventListener('click', (e) => { const b = e.target.closest('.sec'); if (b) { go(+b.dataset.i, true); wide() ? $('list').querySelector('[aria-current]').focus() : $('read').focus(); } });
+$('list').addEventListener('keydown', (e) => { const d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (d && wide()) { e.preventDefault(); go(Math.max(0, Math.min(secs.length - 1, at + d))); $('list').querySelector('[aria-current]').focus(); } });
+$('read').addEventListener('click', (e) => { if (e.target.closest('#back')) { body.classList.remove('is-open'); $('list').querySelector('[aria-current]').focus(); } });
+const next = () => { const n = secs.findIndex(mine); if (n >= 0) return go(n); if (!wide()) body.classList.remove('is-open'); draw(); };
+$('act').addEventListener('click', (e) => {
+  const b = e.target.closest('button'), s = secs[at], was = { ...s }, i = at; if (!b) return; const undo = { action: 'Undo', onAction() { secs[i] = was; go(i, !wide()); } };
+  if ('ok' in b.dataset) { Object.assign(s, { st: 'ok', who: 'You', when: '28 December' }); next(); ui.settle($('act')); ui.toast(`${s.t} approved`, undo); $('read').focus({ preventScroll: true }); }
+  if ('un' in b.dataset) { s.st = 'wait'; draw(); $('act').querySelector('button').focus(); }
+  if ('remind' in b.dataset) { b.classList.add('ui-btn--done'); b.setAttribute('aria-disabled', 'true'); b.innerHTML = `${ui.icon('check')}Reminder sent`; }
+  if ('ask' in b.dataset) { $('askT').textContent = `Ask ${s.by} for a change`; $('what').value = ''; $('whatE').hidden = true; $('what').removeAttribute('aria-invalid'); ui.open('ask', b); }
+});
+$('ask').querySelector('form').addEventListener('submit', (e) => { e.preventDefault(); const v = $('what').value.trim(); if (!v) { $('whatE').hidden = false; $('what').setAttribute('aria-invalid', 'true'); $('what').focus(); return; } const s = secs[at]; s.st = 'asked'; s.ask = v; ui.close('ask'); next(); ui.toast(`Sent to ${s.by}`); });
+$('pub').onclick = () => { if (sent) return ui.toast('Report to the board, December.pdf downloaded'); const w = secs.filter((s) => s.st !== 'ok'); if (w.length) return ui.toast(`Not yet: ${w.map((s) => s.t).join(', ')} ${w.length > 1 ? 'are' : 'is'} not approved`, { kind: 'warn' }); ui.open('send', $('pub')); };
+$('send').addEventListener('close', () => { if ($('send').returnValue === 'send') { sent = true; draw(); ui.toast('Sent to 6 people'); } });
+document.addEventListener('ui:state', () => { secs = copy(); sent = false; body.classList.toggle('is-open', ui.state === 'one-section'); if (ui.state === 'all-approved' || ui.state === 'sent') secs.forEach((s) => { if (s.st !== 'ok') Object.assign(s, { st: 'ok', who: s.who || 'You', when: '28 December' }); }); sent = ui.state === 'sent'; go(ui.state === 'one-section' ? 2 : ui.state === 'default' ? 1 : 0); }); secs = copy(); go(1);
+</script>
+</body>
+</html>

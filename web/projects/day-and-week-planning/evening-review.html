@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evening review</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.ev{max-width:1040px;margin:0 auto;padding:clamp(20px,4vw,40px) 16px 32px}
+.ev h1{font-size:var(--fs-24);line-height:1.25;outline:0}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,56px);margin-top:24px}
+.two h2{font-size:var(--fs-16);margin-bottom:8px}
+.op{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.op>span:first-child{flex:1;min-width:0;overflow-wrap:anywhere}
+.op .ui-select{width:132px;flex:none}
+#txt{min-height:236px;line-height:1.5}
+.send{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.send .ui-select{flex:1 1 160px}
+.end{max-width:520px;margin:clamp(24px,10vh,96px) auto;text-align:center;display:grid;gap:8px;justify-items:center}
+@media(max-width:760px){.two{grid-template-columns:1fr}.send .ui-btn{flex:1 1 100%}}
+</style>
+</head>
+<body>
+<main class="ev" id="ev">
+  <div id="work"><h1>How did Monday go?</h1>
+  <div class="two"><section>
+    <h2>Finished</h2><div class="ui-choices" id="fin"></div>
+    <div id="openbox"><h2 style="margin-top:28px">Not finished</h2><div id="opn"></div></div>
+  </section><section>
+    <h2><label for="txt">Summary for the team</label></h2>
+    <textarea class="ui-textarea" id="txt" spellcheck="false"></textarea>
+    <p class="ui-help" id="hand" hidden>You changed the text, so it no longer follows the list. <button class="ui-link" id="again" type="button">Write it again</button></p>
+    <div class="send"><span class="ui-select"><select id="to" aria-label="Share with"><option value="team">Studio team</option><option value="malik">Malik Osei</option><option value="me">Only me</option></select></span><button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Share and close the day</button></div>
+    <p class="ui-error" id="err" hidden style="margin-top:8px"><i data-ui-icon="alert sm"></i><span>Not shared: no connection. Your text is safe. Try again.</span></p>
+  </section></div></div>
+  <div id="over" hidden></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let T,hand;
+const base=()=>[['Weekly plan',1],['Quote for Bellbird Primary School',1],['Call with Okafor and Daughters',1],['Website text checked with Malik',1],['Check freight costs',0,'tomorrow'],['Send invoice to Lantern Café',0,'tomorrow'],['Tidy shared folders',0,'later']];
+const text=()=>{const d=T.filter(t=>t[1]),o=T.filter(t=>!t[1]&&t[2]==='tomorrow'),b=a=>a.map(t=>'• '+t[0]).join('\n');return [d.length?'Done today\n'+b(d):'Nothing finished today.',o.length?'Tomorrow\n'+b(o):''].filter(Boolean).join('\n\n')};
+function lists(){
+  $('fin').innerHTML=T.map((t,n)=>t[1]?`<label class="ui-choice"><input class="ui-check" type="checkbox" checked data-n="${n}"><span>${ui.escape(t[0])}</span></label>`:'').join('')||'<p class="ui-muted">Nothing ticked today. Tick something below if it is done.</p>';
+  const o=T.some(t=>!t[1]);$('openbox').hidden=!o;
+  $('opn').innerHTML=T.map((t,n)=>t[1]?'':`<div class="op"><label class="ui-choice" style="flex:1;min-width:0"><input class="ui-check" type="checkbox" data-n="${n}"><span>${ui.escape(t[0])}</span></label><span class="ui-select"><select data-w="${n}" aria-label="Move ${ui.escape(t[0])} to">${[['tomorrow','Tomorrow'],['week','This week'],['later','Later'],['drop','Drop it']].map(x=>`<option value="${x[0]}" ${x[0]===t[2]?'selected':''}>${x[1]}</option>`).join('')}</select></span></div>`).join('')}
+function write(){if(!hand)$('txt').value=text()}
+$('work').addEventListener('change',e=>{const n=e.target.dataset.n,w=e.target.dataset.w;
+  if(n){const t=T[n];t[1]=e.target.checked?1:0;t[2]=t[2]||'tomorrow';lists();document.querySelector(`[data-n="${n}"]`).focus({preventScroll:true});write()}
+  if(w){T[w][2]=e.target.value;write()}if(e.target.id==='to')btn()});
+$('txt').addEventListener('input',()=>{hand=$('txt').value!==text();$('hand').hidden=!hand});
+$('again').onclick=()=>{const old=$('txt').value;hand=false;$('hand').hidden=true;ui.write($('txt'),text());$('txt').focus();ui.toast('Written from your list',{action:'Undo',onAction(){$('txt').value=old;hand=true;$('hand').hidden=false}})};
+function btn(){$('go').textContent=$('to').value==='me'?'Close the day':'Share and close the day'}
+$('go').onclick=()=>{const b=$('go');if(b.getAttribute('aria-busy'))return;b.setAttribute('aria-busy','true');$('err').hidden=true;setTimeout(()=>{b.removeAttribute('aria-busy');end()},500)};
+function end(f=true){$('work').hidden=true;const c=T.filter(t=>!t[1]&&t[2]==='tomorrow'),me=$('to').value==='me';const o=$('over');o.hidden=false;
+  o.innerHTML=`<div class="end">${ui.icon('moon')}<h1 tabindex="-1">Monday is done</h1><p class="ui-muted">${me?'Your summary is saved in your journal.':`Shared with ${ui.escape($('to').selectedOptions[0].text)} at 5:20 pm.`}</p><p>Tomorrow starts with ${c.length?`<b>${ui.escape(c[0][0])}</b>`:'<b>nothing planned</b>'}${c.length>1?` and ${c.length-1} more`:''}.</p><button class="ui-btn" id="re" style="margin-top:12px">Open the day again</button></div>`;
+  $('re').onclick=()=>{o.hidden=true;$('work').hidden=false;$('go').focus()};if(f)o.querySelector('h1').focus()}
+document.addEventListener('ui:state',()=>{const s=ui.state;T=base();hand=false;$('hand').hidden=$('err').hidden=$('over').hidden=true;$('work').hidden=false;$('to').value='team';
+  if(s==='nothing-finished')T=T.map(t=>[t[0],0,t[2]||'tomorrow']);if(s==='all-finished')T=T.map(t=>[t[0],1,t[2]]);lists();write();btn();$('err').hidden=s!=='not-shared';if(s==='closed')end(false)});
+</script>
+</body>
+</html>

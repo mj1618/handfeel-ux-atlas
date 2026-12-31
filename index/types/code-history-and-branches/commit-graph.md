@@ -72,3 +72,4 @@ Rows of 64 px with the branch name above the message. Lines stand closer togethe
 
 - [Commit history by day](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-history-and-branches/commit-history-by-day.md): Every change under its day: message, who and when. Press one to see what it changed.
 - [Branches page](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-history-and-branches/branches-page.md): A table of all branches: whose, how far from main, and which ones can go.
+- Alternative to [Lineage graph](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-catalogues/lineage-graph.md) in Data catalogues and dataset pages: Boxes from source to report, joined by lines. Press one to light up all it touches.

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workout noticed by itself</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+.wrap { min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: var(--sp-8) var(--sp-4); background: var(--surface-2); }
+.card { width: 100%; max-width: 600px; background: var(--surface); border-radius: 24px; padding: var(--sp-8); display: grid; gap: var(--sp-6); box-shadow: var(--shadow); }
+.head { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 18px; align-items: center; } .head .i { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: var(--wash-accent); color: var(--accent); } .head .ui-icon { width: 38px; height: 38px; } .head h1 { font-size: 30px; line-height: 1.15; font-weight: 600; letter-spacing: -.02em; } .head p { margin-top: 4px; font-size: var(--fs-16); color: var(--text-muted); }
+.tl { display: grid; gap: 10px; } .tl .b { display: flex; align-items: flex-end; gap: 3px; height: 72px; } .tl .b i { flex: 1; border-radius: 2px 2px 0 0; background: color-mix(in oklab, var(--text) 16%, var(--surface)); } .tl .b .on { background: var(--c1); } .tl .ends { display: flex; justify-content: space-between; color: var(--text-muted); font-size: var(--fs-13); font-variant-numeric: tabular-nums; }
+.from { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; } .from > span:first-child { font-size: var(--fs-16); font-weight: 500; } .from .set { display: flex; align-items: center; gap: 4px; font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; } .from .set output { min-width: 84px; text-align: center; } .from .ui-btn { min-width: 44px; height: 44px; }
+.acts { display: grid; gap: 10px; } .acts .ui-btn--primary { height: 60px; font-size: 18px; border-radius: 14px; } .acts .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .acts .two .ui-btn { height: 48px; }
+.t { font-size: clamp(72px, 20vw, 120px); font-weight: 600; line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; text-align: center; } .sub { text-align: center; font-size: 20px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) { .card { padding: var(--sp-5); border-radius: 20px; } .head { grid-template-columns: 52px minmax(0, 1fr); gap: 14px; } .head .i { width: 52px; height: 52px; } .head .ui-icon { width: 32px; height: 32px; } .head h1 { font-size: 25px; } }
+</style>
+</head>
+<body>
+<main class="wrap"><section class="card" id="card" aria-live="polite"></section></main>
+<div class="ui-menu ui-menu--sheet" id="kinds" popover aria-label="What are you doing?"></div>
+<script>
+const $ = id => document.getElementById(id);
+const SPLITS = [341, 333, 328, 326, 324, 331, 319, 312], mmss = s => { s = Math.round(s); const h = s / 3600 | 0, m = (s % 3600) / 60 | 0, x = String(s % 60).padStart(2, '0'); return h ? `${h}:${String(m).padStart(2, '0')}:${x}` : `${m}:${x}`; };
+const SVG = { run: '<circle cx="12.6" cy="3.4" r="1.6"/><path d="M5 8.4 8 6.2l3.5 1-2 4.4 3 2.1.3 4.1M9.4 11.7 7.9 14.8H4M11.7 7.6l1.7 2.2h2.8"/>', walk: '<circle cx="10.8" cy="3.2" r="1.6"/><path d="M10.2 6.5 9.2 11.4l2.4 2.6.9 3.8M9.2 11.4l-.7 3.3L6.3 17.8M10.2 6.5 7.3 8.2v2.7M10.5 7.2l1.6 2.3 2.2.8"/>', bike: '<circle cx="4.8" cy="13" r="3.1"/><circle cx="15.2" cy="13" r="3.1"/><path d="m4.8 13 3-5.6h4.9l2.5 5.6M7.8 7.4l3 5.6h-6M10.8 13l1.9-5.6M6.4 7.4h2.4M12.7 7.4 12 5h2.2"/>', swim: '<circle cx="14.8" cy="7.2" r="1.6"/><path d="m3 11.6 7.2-3.8L7 5.4M2.5 15c1.25 0 1.25-1 2.5-1s1.25 1 2.5 1 1.25-1 2.5-1 1.25 1 2.5 1 1.25-1 2.5-1 1.25 1 2.5 1"/>', gym: '<path d="M6.3 10h7.4M5 5.8v8.4M15 5.8v8.4M2.6 8v4M17.4 8v4"/>', yoga: '<circle cx="10" cy="3.8" r="1.7"/><path d="M10 7v5M10 8.4 5.2 12M10 8.4l4.8 3.6M3.4 16.6c2.7 0 4.2-1.7 6.6-4.6 2.4 2.9 3.9 4.6 6.6 4.6M7 16.6h6"/>', hike: '<path d="m2.4 16 5-9.2 3 5.2 2-3L17.6 16z"/>', tread: '<circle cx="9.6" cy="3.3" r="1.5"/><path d="M9.2 6.2 8.4 10l2 1.9-.3 3.2M8.4 10l-1 2.6-2.6.6M9.2 6.4 6.6 7.8M9.6 6.8l1.8 1.6h1.9M2.6 17.4h12.2L16.6 6h-2"/>', row: '<circle cx="8.6" cy="5" r="1.6"/><path d="M8.2 8 7 12.4h5.4l3 2.2M8.4 8.6l4 1.6 4.4-2.6M2.5 16.6h15"/>', other: '<circle cx="10" cy="10" r="7"/><path d="M6.6 10h.01M10 10h.01M13.4 10h.01"/>' };
+const pic = k => `<svg class="ui-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SVG[k]}</svg>`;
+const K = { run: ['running', 'Run', 'a run', 5.5], walk: ['walking', 'Walk', 'a walk', 11], bike: ['cycling', 'Ride', 'a ride', 3], row: ['rowing', 'Row', 'a row', 5] }; let k, from, to, mode, now, tick;
+const clock = m => `${(m / 60 | 0) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`, dist = m => (m / K[k][3]).toFixed(2);
+// Movement for each minute from 6:44 am: quiet, on the way out, then running.
+const MOVE = [4, 3, 6, 5, 8, 22, 30, 26, 82, 90, 88, 92, 86, 91, 89, 93, 87, 90, 92], T0 = 404;
+function seed() { const s = ui.state; clearInterval(tick); k = 'run'; from = 412; now = 423; to = 456; mode = { recording: 'rec', 'forgot-to-stop': 'stop', 'after-the-run': 'after', 'turned-off': 'off' }[s] || 'ask'; draw(); }
+function bars(end) { const n = mode === 'ask' ? 19 : 64; return `<div class="tl"><div class="b" role="img" aria-label="Movement per minute. Counted from ${clock(from)}${end ? ` to ${clock(end)}` : ''}">${Array.from({ length: n }, (_, i) => { const m = T0 + i, v = i < 8 ? MOVE[i] : m >= 456 ? 6 + i * 7 % 9 : MOVE[8 + (i - 8) % 11]; return `<i class="${m >= from && (!end || m < end) ? 'on' : ''}" style="height:${v}%"></i>`; }).join('')}</div><div class="ends"><span>${clock(T0)}</span><span>${mode === 'ask' ? 'now' : clock(T0 + n)}</span></div></div>`; }
+const head = (h, p) => `<header class="head"><span class="i">${pic(k)}</span><div><h1 tabindex="-1" id="h">${h}</h1><p>${p}</p></div></header>`, adj = (l, v, w) => `<div class="from"><span>${l}</span><span class="set"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-a="${w}" data-d="-1" aria-label="One minute earlier">${ui.icon('minus')}</button><output>${clock(v)}</output><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-a="${w}" data-d="1" aria-label="One minute later">${ui.icon('plus')}</button></span></div>`;
+function draw() { const c = $('card'); $('kinds').innerHTML = `<div class="ui-menu__label">What was it?</div>${Object.keys(K).map(x => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${x === k}" data-k="${x}">${ui.icon('check')}<span>${K[x][1]}</span></button>`).join('')}`;
+  const two = no => `<div class="two"><button class="ui-btn" type="button" data-ui-menu="kinds">Something else</button><button class="ui-btn" type="button" id="no">${no}</button></div>`, on = (id, f) => { if ($(id)) $(id).onclick = f; };
+  if (mode === 'ask') c.innerHTML = `${head(`Are you ${K[k][0]}?`, `For ${now - from} minutes so far, about ${dist(now - from)} km`)}${bars()}${adj('Count from', from, 'from')}<div class="acts"><button class="ui-btn ui-btn--primary" type="button" id="yes">Yes, record it from ${clock(from)}</button>${two('Not a workout')}</div>`;
+  if (mode === 'rec') { c.innerHTML = `${head(K[k][1], `Recording since ${clock(from)}`)}<div><div class="t" id="t" role="timer" aria-live="off"></div><p class="sub" id="d"></p></div><div class="acts"><button class="ui-btn ui-btn--primary" type="button" id="end">End ${K[k][1].toLowerCase()}</button></div>`; const t0 = performance.now() - (now - from) * 60000, p = () => { const s = (performance.now() - t0) / 1000; if (!$('t')) return clearInterval(tick); $('t').textContent = mmss(s); $('d').textContent = `${dist(s / 60)} km`; }; p(); clearInterval(tick); tick = setInterval(p, 500); }
+  if (mode === 'stop') c.innerHTML = `${head('Have you finished?', `You stopped ${K[k][0]} 12 minutes ago`)}${bars(to)}${adj('End at', to, 'to')}<div class="acts"><button class="ui-btn ui-btn--primary" type="button" id="fin">End at ${clock(to)}, ${dist(to - from)} km</button><div class="two"><button class="ui-btn" type="button" id="still">I am still going</button><button class="ui-btn" type="button" id="drop">Delete it</button></div></div>`;
+  if (mode === 'after') c.innerHTML = `${head(`Was that ${K[k][2]}?`, `This morning, ${to - from} minutes, about ${dist(to - from)} km`)}${bars(to)}${adj('Started', from, 'from')}${adj('Ended', to, 'to')}<div class="acts"><button class="ui-btn ui-btn--primary" type="button" id="add">Add this ${K[k][1].toLowerCase()}</button>${two('Leave it out')}</div>`;
+  if (mode === 'saved') c.innerHTML = `${head(`${K[k][1]} saved`, `${clock(from)} to ${clock(to)}, ${dist(to - from)} km`)}<div class="acts"><button class="ui-btn" type="button" id="undo" style="height:48px">Undo</button></div>`;
+  if (mode === 'no') c.innerHTML = `${head('Not recorded', 'We ask again the next time you move for 10 minutes.')}<div class="acts"><div class="two"><button class="ui-btn" type="button" id="undo">Undo</button><button class="ui-btn" type="button" id="off">Stop asking</button></div></div>`;
+  if (mode === 'off') c.innerHTML = `${head('Workouts are not noticed', 'You start and end them yourself.')}<label class="ui-choice" style="min-height:44px"><input class="ui-switch ui-switch--lg" type="checkbox" role="switch" id="sw"><span class="ui-choice__text"><span>Ask when I seem to be working out</span><span class="ui-small ui-muted">After 10 minutes of steady movement</span></span></label>`;
+  const to_ = (m, f) => { const old = mode; return () => { if (f) f(); clearInterval(tick); if (m !== 'back') draw.prev = old; mode = m === 'back' ? draw.prev : m; draw(); $('h').focus({ preventScroll: true, focusVisible: false }); ui.settle(c); }; };
+  on('yes', to_('rec')); on('no', to_('no')); on('end', to_('saved', () => { to = now; })); on('fin', to_('saved')); on('still', to_('rec', () => { now = 468; })); on('drop', to_('no')); on('add', to_('saved')); on('undo', to_('back')); on('off', to_('off')); if ($('sw')) $('sw').onchange = to_('ask', () => { ui.toast('We ask from now on'); }); }
+$('card').addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b) return; if (b.dataset.a === 'from') from = Math.min(418, Math.max(T0, from + +b.dataset.d)); else to = Math.min(466, Math.max(430, to + +b.dataset.d)); const s = `[data-a="${b.dataset.a}"][data-d="${b.dataset.d}"]`; draw(); $('card').querySelector(s).focus(); });
+$('kinds').onclick = e => { const b = e.target.closest('[data-k]'); if (!b) return; ui.hide($('kinds')); k = b.dataset.k; draw(); };
+document.addEventListener('ui:state', seed); seed();
+</script>
+</body>
+</html>

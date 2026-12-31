@@ -106,6 +106,7 @@ One column. In a card the difference comes first, then the table with its three 
 - [Changes since your last visit](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/changes-since-last-visit.md) in Change history and audit logs: Fields that changed since you last opened the record are highlighted, with the old value.
 - Alternative to [Only what changed since my review](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-reviews/since-my-last-review.md) in Code review pages: After an update you read only the lines that differ from the version you already read.
 - Alternative to [Commit by commit (stacked changes)](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-reviews/commit-by-commit.md) in Code review pages: A big change as small steps in order; approve each, and merge the first ones early.
+- Alternative to [Report with approval by section](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-stories/report-with-approval.md) in Data stories and written reports: Each section has a writer and an approver, and changed figures ask for approval again.
 
 ## Tested by agents, not by people
 

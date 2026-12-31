@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Browse data by topic</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+:where(.tp button){border:0;background:none;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer}
+.bt{max-width:1040px;margin:0 auto;padding:clamp(16px,3vw,36px) clamp(16px,3vw,32px) 48px}
+.bt h1{font-size:var(--fs-24);outline:0}
+.tp{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,228px),1fr));gap:12px;margin-top:20px}
+.tp button{text-align:left;border:1px solid var(--line-press);border-radius:var(--r-lg);padding:20px;background:var(--surface);display:flex;flex-direction:column;gap:6px;min-height:148px}
+.tp button:hover{border-color:var(--accent);background:var(--wash-1)}
+.tp b{font-size:var(--fs-16)}.tp .ui-small{margin-top:auto}
+.start{border:1px solid var(--line-press);border-radius:var(--r-lg);padding:20px;margin:20px 0 28px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.start>div{flex:1 1 280px;min-width:0}.start b{font-size:var(--fs-20);display:block}
+.gl{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,5vw,56px)}
+.gl h2{font-size:var(--fs-16);margin-bottom:4px}
+.back{margin:0 0 8px -8px}
+@media(max-width:760px){.gl{grid-template-columns:1fr}.tp{grid-template-columns:1fr 1fr}.tp button{padding:14px;min-height:132px}.start .ui-btn{flex:1 1 100%}}
+</style>
+</head>
+<body>
+<main class="bt" id="m"></main>
+<script>
+const $=id=>document.getElementById(id),E=ui.escape;
+const T={
+ Sales:['cart','What was sold, where and for how much','Priya Raghunathan',[['Orders','One row for every order, with its total and status.'],['Order lines','One row for each product in an order.'],['Refunds','Money given back, with the reason.'],['Monthly sales report','Net sales by shop and month, as shown to the board.']],[['Net sales','What customers paid, less refunds and tax.'],['Order','A basket that was paid. Baskets left behind do not count.'],['Channel','Where it was sold: online, in a shop or by phone.']]],
+ Customers:['users','Who buys, how often and since when','Malik Osei',[['Customer groups','New, regular, trade or lapsed.'],['Customers','Names and email addresses. You have to ask for access.',1]],[['Active customer','Bought at least once in the last 12 months.'],['Trade customer','A business with its own price list.']]],
+ Stock:['box','What we have, where, and what runs out','Hana Whitcombe',[['Stock levels','What every shop had at the end of each day.'],['Products','Everything we sell or used to sell.'],['Stocktakes','Counted against expected, per shop.']],[['On hand','In the shop now, also when it is promised to somebody.'],['Free stock','On hand, less what is promised.']]],
+ Deliveries:['truck','Parcels, carriers and how long they take','Tomasz Adeyemi',[['Deliveries','Each parcel from packing to the door.'],['Carrier prices','What each carrier charges by weight and zone.']],[['On time','At the door on or before the day we promised.']]],
+ Website:['globe','Visits, searches and what people look at','Ada Lindqvist',[['Website visits','One row per visit, without names.'],['Shop searches','What people typed, and if they found something.']],[['Visit','One person’s pages until 30 minutes of nothing.']]],
+ Marketing:['send','Campaigns, what they cost and what they brought','Ada Lindqvist',[['Marketing spend','What each campaign cost per day.'],['Newsletter results','Sent, opened and clicked.']],[['Cost per order','Spend, divided by orders that came from it.']]],
+ Money:['bank','Invoices, payments and what is owed','Grace Moana',[['Invoices','Sent and received, with due dates.'],['Payments','Every payment in and out.']],[['Overdue','Not paid on the day after the due date.']]],
+ Staff:['clock','Shifts and hours, without names or pay','Grace Moana',[],[]]};
+let cur=null;
+function draw(focus){
+  if(!cur){$('m').innerHTML=`<h1 tabindex="-1">What do you want to know about?</h1><div class="tp">${Object.entries(T).map(([k,t])=>`<button data-t="${k}">${ui.icon(t[0])}<b>${k}</b><span>${t[1]}</span><span class="ui-small ui-muted">${t[3].length?`${t[3].length} sets of data`:'Nothing yet'}</span></button>`).join('')}</div>`}
+  else{const t=T[cur],s=t[3][0];
+    $('m').innerHTML=`<button class="ui-btn ui-btn--ghost back" id="bk">${ui.icon('chevron-left')}All topics</button><h1 tabindex="-1">${cur}</h1><p class="ui-muted">${t[1]}</p>`+(!s?`<div class="ui-empty"><h3>Nothing here yet</h3><p>${t[2]} looks after this topic and can tell you what is planned.</p><div class="ui-empty__actions"><button class="ui-btn" id="ask">Ask Grace</button></div></div>`:
+    `<div class="start"><div><span class="ui-small ui-muted">Start here</span><b>${s[0]}</b><p>${s[1]} Right for most questions about ${cur.toLowerCase()}.</p></div><button class="ui-btn ui-btn--primary ui-btn--lg" data-o="${s[0]}">Open ${s[0].toLowerCase()}</button></div>
+    <div class="gl"><section><h2>Also about ${cur.toLowerCase()}</h2><ul class="ui-list ui-list--flush">${t[3].slice(1).map(d=>`<li><button class="ui-list__row" style="width:100%;text-align:left" data-o="${d[0]}"><span class="ui-two ui-two--wrap ui-list__main"><span>${d[0]}</span><small>${d[1]}</small></span><span class="ui-list__end">${ui.icon(d[2]?'lock':'chevron-right','sm')}</span></button></li>`).join('')||'<li class="ui-muted ui-list__row">Nothing else.</li>'}</ul><p class="ui-small ui-muted" style="margin-top:16px">Questions? ${t[2]} looks after ${cur.toLowerCase()}. <button class="ui-link" id="ask">Ask ${t[2].split(' ')[0]}</button></p></section>
+    <section><h2>What the words mean</h2><dl class="ui-dl--words">${t[4].map(w=>`<dt class="ui-strong" style="margin-top:12px">${w[0]}</dt><dd style="margin:2px 0 0">${w[1]}</dd>`).join('')}</dl></section></div>`);
+    $('bk').onclick=()=>{const k=cur;cur=null;draw();$('m').querySelector(`[data-t="${k}"]`).focus()};
+    if($('ask'))$('ask').onclick=()=>ui.toast(`Your question goes to ${t[2]}`)}
+  if(focus)$('m').querySelector('h1').focus({preventScroll:true});if(focus)scrollTo(0,0)}
+$('m').addEventListener('click',e=>{const b=e.target.closest('[data-t]'),o=e.target.closest('[data-o]');if(b){cur=b.dataset.t;draw(true);ui.settle($('m'))}else if(o)ui.toast(`Opens the page of “${o.dataset.o}”`)});
+document.addEventListener('ui:state',()=>{cur={topic:'Sales','nothing-yet':'Staff'}[ui.state]||null;draw()});
+</script>
+</body>
+</html>

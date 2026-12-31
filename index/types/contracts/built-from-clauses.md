@@ -82,3 +82,4 @@ What is left comes first, then the contract. A chosen clause opens in a sheet ov
 
 - [Contract page](https://mj1618.github.io/handfeel-ux-atlas/index/types/contracts/contract-page.md): One contract to read: next date on top, clauses in the middle, parties and signatures beside.
 - [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
+- Alternative to [Lease builder with live document](https://mj1618.github.io/handfeel-ux-atlas/index/types/letting-a-home/lease-builder.md) in Letting a home: free units, viewings and lease: Fill in the terms on the left and watch the sentences of the lease change on the right.

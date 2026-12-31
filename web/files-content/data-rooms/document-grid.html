@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Document grid data room</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: var(--sp-3) var(--sp-8); border-bottom: 1px solid var(--line); min-height: 56px; } .top > * { min-width: 0; } .top h1 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: 600; }
+.no { flex: none; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+@media (max-width: 860px) { .top { padding-inline: var(--sp-4); } }
+.hero { display: grid; gap: 6px; } .hero h1 { margin: 0; font-size: var(--fs-32); line-height: var(--lh-32); } .hero p { margin: 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: var(--sp-6) var(--sp-5); }
+.tile { display: grid; gap: var(--sp-2); padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; align-content: start; min-width: 0; }
+.thumb { display: block; padding: 16px 14px; aspect-ratio: 4 / 5; overflow: hidden; max-width: none; width: 100%; margin: 0; } .thumb b { display: block; font-size: 13px; line-height: 16px; margin-bottom: 12px; overflow-wrap: anywhere; } .thumb i { display: block; height: 4px; margin: 6px 0; border-radius: 1px; background: var(--surface-2); } .thumb br { line-height: 8px; }
+.tile:hover .thumb { box-shadow: 0 0 0 2px var(--line-press); } .tile .nm { font-weight: 600; overflow-wrap: anywhere; } .tile small { display: flex; align-items: center; gap: 4px; color: var(--text-muted); font-size: 13px; }
+.sec h2 { margin: 0 0 var(--sp-4); font-size: var(--fs-20); line-height: var(--lh-20); }
+.gate { width: min(480px, 100%); margin: 6vh auto; display: grid; gap: var(--sp-5); } .gate h1 { margin: 0; }
+.gate .txt { max-height: 160px; overflow: auto; padding: var(--sp-4); border: 1px solid var(--line); border-radius: var(--r-md); } .gate .txt p { margin: 0 0 var(--sp-3); }
+#read { width: min(900px, 100vw); } #read .big { padding: 40px; } #read .big i { display: block; height: 8px; margin: 11px 0; border-radius: 2px; background: var(--surface-2); } #read .big b { display: block; font-size: 22px; line-height: 28px; margin-bottom: 20px; }
+@media (max-width: 480px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-5) var(--sp-4); } .hero h1 { font-size: var(--fs-24); line-height: var(--lh-24); } #read .big { padding: 24px; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide" id="room" data-ui-when="default half-read">
+  <header class="hero"><h1>Harbour Bakery</h1><p class="ui-muted" id="prog" role="status"></p></header>
+  <div id="secs" class="ui-stack ui-stack--lg" style="gap:var(--sp-8)"></div>
+</main>
+<main class="ui-page" data-ui-when="confidentiality" hidden><form class="gate" id="gate">
+  <h1 class="ui-title">Before you see the Harbour Bakery papers</h1>
+  <div class="txt" tabindex="0" role="region" aria-label="Confidentiality terms"><p>You use the papers only to decide whether to invest in Harbour Bakery.</p><p>You share them only with advisers who are bound by the same terms.</p><p>You return or delete copies within 14 days when we ask.</p><p>The terms end two years after you agree.</p></div>
+  <div class="ui-field"><label class="ui-label" for="nm">Your full name</label><input class="ui-input" id="nm" autocomplete="name"><p class="ui-error" id="nm-e" hidden><i data-ui-icon="alert sm"></i><span>Write your first and last name</span></p></div>
+  <button class="ui-btn ui-btn--primary ui-btn--xl">Agree and open the papers</button><p class="ui-small ui-muted" style="margin:0">We send you a copy of the terms. Opened for dana@corvane.example.</p></form></main>
+<main class="ui-page" data-ui-when="expired" hidden><div class="ui-empty"><i data-ui-icon="clock"></i><h3>This link ended on 21 December</h3><p>Ailsa McKinnon can open it again for you.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="again">Ask Ailsa for a new link</button></div></div></main>
+<dialog class="ui-dialog ui-dialog--full" id="read" aria-label="Paper"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="r-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-paper big" id="r-p"></div></div><div class="ui-dialog__foot"><button class="ui-btn is-start" id="prev">Back</button><button class="ui-btn ui-btn--primary" id="next"></button></div></dialog>
+<script>
+/* The room: a bakery is for sale. Every folder and paper has a number people quote. r: v = view only, d = may download. n = added since the last visit. */
+const doc = (t, p, r = 'd', when = '14 Dec', n = 0) => ({ t, p, r, when, n });
+const ROOM = [
+  { t: 'Company', d: [doc('Constitution', 24), doc('Share register', 3), doc('Board minutes 2024 to 2026', 88, 'v')] },
+  { t: 'Finance', f: [
+    { t: 'Yearly accounts', d: [doc('Accounts 2024, audited', 46), doc('Accounts 2025, audited', 48), doc('Accounts 2026, draft', 41, 'v', '22 Dec', 1)] },
+    { t: 'Forecast', d: [doc('Budget and forecast 2027', 18, 'v', '22 Dec', 1), doc('Notes to the forecast', 6, 'v')] }] },
+  { t: 'Contracts', f: [
+    { t: 'Customers', d: [doc('Supply agreement, Larkin Supermarkets', 34, 'v'), doc('Supply agreement, Bellbird Schools', 22, 'v'), doc('Letter about the Larkin price review', 2, 'v', '23 Dec', 1), doc('Standard terms of sale', 5)] },
+    { t: 'Suppliers', d: [doc('Flour supply agreement, Northmill', 19, 'v'), doc('Packaging agreement', 12)] },
+    { t: 'Leased equipment', d: [doc('Lease of ovens 1 to 4', 27), doc('Lease of delivery vans', 16)] }] },
+  { t: 'Property', d: [doc('Lease, 12 Harbour Street', 52), doc('Lease, Fitzroy shop', 38), doc('Building report 2026', 64)] },
+  { t: 'People', f: [
+    { t: 'Terms', d: [doc('Standard employment contract', 9), doc('Staff list without names', 4, 'v')] },
+    { t: 'Claims', d: [] }] },
+  { t: 'Tax and insurance', d: [doc('Company tax returns 2023 to 2025', 57), doc('Insurance summary', 7), doc('Claims history', 3)] }
+];
+const FOLD = [], DOCS = [];
+(function walk(list, pre, up) { list.forEach((f, i) => { f.no = pre + (i + 1); f.up = up; FOLD.push(f); (f.d || []).forEach((d, j) => { d.no = `${f.no}.${j + 1}`; d.in = f; DOCS.push(d); }); walk(f.f || [], f.no + '.', f); }); })(ROOM, '');
+const GROUPS = [['corv', 'Corvane Capital'], ['north', 'Northlight Partners'], ['stel', 'Stellan Group'], ['adair', 'Adair Moss Lawyers']];
+const esc = t => ui.escape(t);
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+/* A page of a paper: headings and grey lines, enough to know it by its look. */
+const page = (d, n = 1) => `<b>${n === 1 ? d.t : `${n}. ${['Parties', 'Term', 'Price and review', 'Delivery', 'Ending the agreement'][n % 5]}`}</b>${[92, 100, 96, 60, 0, 100, 88, 97, 74, 0, 95, 100, 48].map((w, i) => w ? `<i style="width:${(w * (7 + (n + i) % 4)) / 10}%"></i>` : '<br>').join('')}`;
+const pick = (h, ...n) => ({ h, d: n.map(x => DOCS.find(d => d.no === x)) });
+const pitch = { t: 'Introduction to Harbour Bakery', p: 14, no: 'intro' };
+const SECS = [{ h: 'Start here', d: [pitch, DOCS.find(d => d.t.startsWith('Budget'))] }, pick('Finance', '2.1.3', '2.1.2', '2.1.1'), pick('Customers and property', '3.1.1', '3.1.2', '4.1', '4.3'), pick('Company', '1.1', '1.2', '6.1')];
+const ALL = SECS.flatMap(s => s.d), read = new Map(); let at = 0, pg = 1;
+const st = d => { const r = read.get(d.no); return !r ? `${d.p} pages` : r >= Math.min(3, d.p) ? 'Read' : `Page ${r} of ${d.p}`; };
+function draw() {
+  const left = ALL.filter(d => st(d) !== 'Read').length;
+  $('#prog').textContent = read.size ? left ? `${left} of ${ALL.length} papers left to read` : 'You have read everything' : `${ALL.length} papers for Corvane Capital. Open until 31 January.`;
+  $('#secs').innerHTML = SECS.map(s => `<section class="sec"><h2>${s.h}</h2><div class="grid">${s.d.map(d => `<button class="tile" data-i="${ALL.indexOf(d)}"><span class="thumb ui-paper" aria-hidden="true">${page(d)}</span><span class="nm">${d.t}</span><small>${st(d) === 'Read' ? ui.icon('check', 'sm') + ' Read' : st(d)}</small></button>`).join('')}</div></section>`).join('');
+}
+function show() { const d = ALL[at], end = pg >= Math.min(3, d.p); read.set(d.no, Math.max(pg, read.get(d.no) || 0)); $('#r-t').textContent = d.t; $('#r-p').innerHTML = page(d, pg) + `<p class="ui-small ui-muted">Page ${pg} of ${d.p}</p>`; $('#prev').disabled = at === 0 && pg === 1; $('#next').textContent = !end ? 'Next page' : at < ALL.length - 1 ? `Next: ${ALL[at + 1].t.split(',')[0]}` : 'Finish'; $('#read .ui-dialog__body').scrollTop = 0; }
+const next = () => { const d = ALL[at]; if (pg < Math.min(3, d.p)) pg++; else if (at < ALL.length - 1) { at++; pg = 1; } else return ui.close('read'); show(); };
+const prev = () => { if (pg > 1) pg--; else if (at) { at--; pg = Math.min(3, ALL[at].p); } show(); };
+$('#next').onclick = next; $('#prev').onclick = prev;
+$('#read').addEventListener('keydown', e => { if (e.key === 'ArrowRight') next(); if (e.key === 'ArrowLeft') prev(); });
+$('#read').addEventListener('close', () => { draw(); $(`[data-i="${at}"]`)?.focus(); });
+$('#secs').onclick = e => { const t = e.target.closest('[data-i]'); if (!t) return; at = +t.dataset.i; const r = read.get(ALL[at].no) || 1; pg = st(ALL[at]) === 'Read' ? 1 : r; show(); ui.open('read', t); };
+$('#gate').onsubmit = e => { e.preventDefault(); if (!/\S+\s+\S+/.test($('#nm').value)) { $('#nm-e').hidden = false; $('#nm').setAttribute('aria-invalid', 'true'); return $('#nm').focus(); } ui.setState('default'); ui.toast('Agreed. A copy of the terms is on its way to you.'); };
+$('#nm').oninput = () => { $('#nm-e').hidden = true; $('#nm').removeAttribute('aria-invalid'); };
+$('#again').onclick = e => { e.target.className = 'ui-btn ui-btn--done'; e.target.textContent = 'Ailsa has your request'; e.target.setAttribute('aria-disabled', 'true'); };
+document.addEventListener('ui:state', () => { read.clear(); if (ui.state === 'half-read') { ['intro', '2.2.1', '2.1.3', '3.1.1'].forEach(n => read.set(n, 3)); read.set('2.1.2', 2); } draw(); });
+</script>
+</body>
+</html>

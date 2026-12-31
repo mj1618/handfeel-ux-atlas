@@ -79,3 +79,4 @@ The budget comes first, nutrients in four small columns, then the meals. Search 
 - [Photo food diary](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries/photo-food-diary.md): Photos of meals by the hour, no counting; a week view shows when you eat.
 - [Budgets and cash forecasts](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts.md): Know whether the money will last, and change course while there is time.
 - Alternative to [Workout log with a table per exercise](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/workout-log.md) in Habit and fitness trackers: Each set has weight and repeats from last time filled in; tick it when done.
+- Alternative to [Chronic condition diary](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-health-readings/condition-diary.md) in Health readings taken at home: Sugar, meals and pills stand in one day by time, with the readings drawn above them.

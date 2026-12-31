@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workout summary that asks how hard it was first</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+.wrap { max-width: 720px; min-height: 100vh; margin: 0 auto; padding: var(--sp-10) var(--sp-8) var(--sp-16); display: grid; gap: var(--sp-8); align-content: center; } .wrap.is-done { align-content: start; }
+.fact { color: var(--text-muted); font-size: 18px; font-variant-numeric: tabular-nums; } .wrap h1 { margin-top: 8px; font-size: 40px; line-height: 1.12; font-weight: 600; letter-spacing: -.025em; text-wrap: balance; }
+.scale { display: grid; gap: 8px; } .scale button { display: grid; grid-template-columns: 96px minmax(0, 1fr); align-items: center; gap: 20px; min-height: 72px; padding: 10px 20px; border: 1px solid var(--line-press); border-radius: 14px; background: var(--surface); color: inherit; font: inherit; text-align: left; cursor: pointer; } .scale button:hover { background: var(--wash-1); } .scale b { display: block; font-size: 20px; font-weight: 600; } .scale small { font-size: var(--fs-14); color: var(--text-muted); }
+.lv { display: flex; align-items: flex-end; gap: 5px; height: 34px; } .lv i { flex: 1; border-radius: 3px; background: color-mix(in oklab, var(--text) 14%, var(--surface)); } .lv i:nth-child(1) { height: 30%; } .lv i:nth-child(2) { height: 47%; } .lv i:nth-child(3) { height: 64%; } .lv i:nth-child(4) { height: 82%; } .lv i:nth-child(5) { height: 100%; } .lv .on { background: var(--c1); }
+.you { display: flex; align-items: center; gap: 14px; } .you .lv { width: 72px; height: 28px; } .you span { font-size: 18px; font-weight: 500; }
+.good { display: grid; gap: var(--sp-4); } .good h2, .next h2 { font-size: var(--fs-16); font-weight: 600; } .good li { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 16px; align-items: baseline; padding: 14px 0; border-top: 1px solid var(--line); } .good li b { font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -.02em; } .good li span { font-size: var(--fs-16); }
+.next { background: var(--surface-2); border-radius: 16px; padding: var(--sp-5) var(--sp-6); display: grid; gap: var(--sp-3); } .next p { font-size: 18px; } .next p + p { font-size: var(--fs-14); }
+@media (max-width: 640px) { .wrap { padding: var(--sp-6) var(--sp-4) var(--sp-12); gap: var(--sp-6); align-content: start; } .wrap h1 { font-size: 30px; } .fact { font-size: var(--fs-16); } .scale button { grid-template-columns: 72px minmax(0, 1fr); padding: 10px 16px; gap: 16px; } .good li { grid-template-columns: 96px minmax(0, 1fr); } .next { padding: var(--sp-4); } .next .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="wrap" id="app"></main>
+<script>
+const $ = id => document.getElementById(id);
+const SPLITS = [341, 333, 328, 326, 324, 331, 319, 312], mmss = s => { s = Math.round(s); const h = s / 3600 | 0, m = (s % 3600) / 60 | 0, x = String(s % 60).padStart(2, '0'); return h ? `${h}:${String(m).padStart(2, '0')}:${x}` : `${m}:${x}`; };
+const LEVEL = [['Very easy', 'I could have sung'], ['Easy', 'I could talk the whole time'], ['Moderate', 'A few words at a time'], ['Hard', 'I wanted to slow down'], ['As hard as I can', 'Nothing left']];
+const HEAD = ['Easy for you, and still steady', 'Easy, and you got faster', 'Well paced from start to finish', 'Hard work, and you got faster', 'You gave it everything'];
+let level, moved, plan;
+const bars = n => `<span class="lv" aria-hidden="true">${LEVEL.map((_, i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>`;
+function seed() { const s = ui.state; moved = false; plan = s === 'harder-than-planned' ? 1 : -1; level = s === 'rated' ? 3 : s === 'harder-than-planned' ? 4 : s === 'skipped' ? -1 : null; draw(); }
+function draw() { const A = $('app'); A.classList.toggle('is-done', level !== null);
+  if (level === null) { A.innerHTML = `<div><p class="fact">Run finished. 8.20 km in 44:37</p><h1 tabindex="-1" id="h">How hard was it?</h1></div><div class="scale" id="sc">${LEVEL.map((l, i) => `<button type="button" data-l="${i}">${bars(i)}<span><b>${l[0]}</b><small>${l[1]}</small></span></button>`).join('')}</div><div><button class="ui-btn ui-btn--ghost ui-btn--lg" type="button" id="skip">Skip, show my run</button></div>`; $('skip').onclick = () => set(-1); return; }
+  const tough = level > 2, over = plan >= 0 && level > plan + 1;
+  A.innerHTML = `<div><p class="fact">8.20 km in 44:37</p><h1 tabindex="-1" id="h">${over ? 'Harder than it was meant to be' : level < 0 ? 'You got faster towards the end' : HEAD[level]}</h1></div>
+  <div class="you">${level < 0 ? '<button class="ui-btn ui-btn--lg" type="button" id="ch">Say how hard it was</button>' : `${bars(level)}<span>${LEVEL[level][0]}${plan >= 0 ? `. Planned: ${LEVEL[plan][0].toLowerCase()}` : ''}</span><button class="ui-btn ui-btn--ghost" type="button" id="ch">Change</button>`}</div>
+  <section class="good"><h2>What went well</h2><ul><li><b>13 s</b><span>faster per kilometre in the last three than in the first three</span></li><li><b>26:52</b><span>for your best 5 km, your fastest this year</span></li>${level === 1 || level === 0 ? '<li><b>5:26</b><span>per kilometre felt easy. In October the same pace felt hard</span></li>' : ''}</ul></section>
+  <section class="next"><h2>Next run</h2>${moved ? '<p><b>Friday: 6 fast laps of 400 m</b></p><p class="ui-muted">Wednesday is free now.</p><div><button class="ui-btn" type="button" id="un">Back to Wednesday</button></div>' : `<p><b>Wednesday: 6 fast laps of 400 m</b></p>${tough ? '<p class="ui-muted">Today was hard. Two more days in between may feel better.</p><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" type="button" id="mv">Move it to Friday</button><button class="ui-btn" type="button" id="keep">Keep Wednesday</button></div>' : '<p class="ui-muted">Nothing to change.</p>'}`}</section>
+  <details class="ui-accordion"><summary>All figures</summary><dl class="ui-dl ui-dl--rows" style="padding-bottom:var(--sp-4)">${[['Average pace', '5:26 per km'], ['Climb', '64 m'], ['Average heart rate', '152'], ...SPLITS.map((s, i) => [`Kilometre ${i + 1}`, mmss(s)])].map(r => `<div><dt>${r[0]}</dt><dd class="ui-num">${r[1]}</dd></div>`).join('')}</dl></details>`;
+  $('ch').onclick = () => { level = null; draw(); $('h').focus({ focusVisible: false }); ui.settle(A); }; const go = (id, f) => { if ($(id)) $(id).onclick = f; };
+  go('mv', () => { moved = true; draw(); $('un').focus({ focusVisible: false }); ui.settle(document.querySelector('.next')); ui.say('Moved to Friday'); }); go('un', () => { moved = false; draw(); const b = $('mv') || $('ch'); b.focus({ focusVisible: false }); ui.settle(document.querySelector('.next')); }); go('keep', () => { const n = document.querySelector('.next'); n.innerHTML = '<h2>Next run</h2><p tabindex="-1" id="kp"><b>Wednesday: 6 fast laps of 400 m</b></p><p class="ui-muted">Kept as planned.</p>'; $('kp').focus({ focusVisible: false }); }); }
+function set(l) { level = l; draw(); scrollTo(0, 0); $('h').focus({ focusVisible: false }); ui.settle($('app')); }
+$('app').addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (b) set(+b.dataset.l); });
+document.addEventListener('ui:state', seed); seed();
+</script>
+</body>
+</html>

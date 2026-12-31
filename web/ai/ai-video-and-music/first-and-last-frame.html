@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First and last frame</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.film { position: relative; margin: 0 auto; overflow: hidden; border-radius: var(--r-lg); background: var(--surface-2); }
+  .film canvas { display: block; width: 100%; height: 100%; }
+  .film__play { position: absolute; inset: 0; margin: auto; display: grid; place-items: center; width: 64px; height: 64px; padding: 0; border: 0; border-radius: 50%; background: var(--strong); color: var(--on-strong); cursor: pointer; }
+  .film__play svg { fill: currentColor; } .film__play:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .film.is-on .film__play { opacity: 0; } .film.is-on:hover .film__play, .film.is-on .film__play:focus-visible { opacity: 1; }
+  .film__bar { display: flex; align-items: center; gap: 12px; margin: 0 auto; } .film__bar .ui-range { flex: 1; min-width: 0; } .film__bar span { color: var(--text-muted); font-size: var(--fs-13); }
+  body { background: var(--surface); } p, h1, h2 { margin: 0; }
+  main { max-width: 1200px; margin: 0 auto; padding: 32px 24px; display: grid; gap: 24px; }
+  .row { display: grid; grid-template-columns: minmax(0, 270px) minmax(0, 1fr) minmax(0, 270px); gap: 24px; align-items: start; } .mid { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; position: relative; }
+  .slot { display: grid; gap: 8px; min-width: 0; } .slot h2 { font-size: var(--fs-16); display: flex; justify-content: space-between; align-items: center; min-height: 28px; } .mid h2 { font-size: var(--fs-16); min-height: 28px; display: flex; align-items: center; justify-content: space-between; }
+  .pic { display: block; width: 100%; aspect-ratio: 1; padding: 0; border: 0; border-radius: var(--r-lg); overflow: hidden; background: none; cursor: pointer; position: relative; color: var(--text); font: inherit; } .pic canvas { display: block; width: 100%; height: 100%; } .pic:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; } .pic .ui-btn { position: absolute; left: 12px; bottom: 12px; pointer-events: none; } .pic.is-none { border: 1.5px dashed var(--line-field); display: grid; place-content: center; justify-items: center; gap: 8px; color: var(--text-muted); } .pic.is-none:hover { background: var(--wash-1); }
+  .wait { display: grid; place-content: center; justify-items: center; gap: 12px; aspect-ratio: 16 / 9; border-radius: var(--r-lg); background: var(--surface-2); padding: 24px; text-align: center; color: var(--text-muted); } .wait .ui-progress { width: min(240px, 50vw); }
+  .ask { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 12px; align-items: end; max-width: 860px; width: 100%; margin: 0 auto; } .hint { display: flex; gap: 8px; align-items: start; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; max-width: 860px; width: 100%; margin: -12px auto 0; } .hint svg { flex: none; margin-top: 2px; }
+  .old { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; max-width: 860px; width: 100%; margin: 0 auto; } .pair { flex: 0 0 auto; display: flex; align-items: center; gap: 4px; padding: 6px; border: 1px solid var(--line); border-radius: var(--r-md); background: none; cursor: pointer; color: var(--text-muted); } .pair canvas { width: 72px; height: 48px; border-radius: 4px; } .pair[aria-pressed=true] { outline: 2px solid var(--accent); } .pair:hover { background: var(--wash-1); }
+  .grid { display: grid; grid-template-columns: repeat(4, 96px); gap: 8px; } .grid button { display: grid; gap: 4px; padding: 0; border: 0; background: none; color: var(--text); font: inherit; font-size: var(--fs-12); line-height: 16px; text-align: left; cursor: pointer; border-radius: var(--r-md); align-content: start; } .grid canvas { width: 100%; aspect-ratio: 1; border-radius: var(--r-md); } .grid button:focus-visible, .grid button[aria-pressed=true] { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (max-width: 860px) { main { padding: 16px; gap: 16px; } .row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 12px; } .mid { grid-column: 1 / -1; grid-row: 2; } .ask { grid-template-columns: minmax(0, 1fr); } .hint { margin-top: 0; } .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; } .slot h2 .ui-btn { margin-right: -8px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1 class="ui-sr">Make a clip between two pictures</h1>
+  <div class="row">
+    <section class="slot"><h2>Start <button class="ui-btn ui-btn--ghost ui-btn--sm" id="swap" aria-label="Swap start and end">Swap</button></h2><button class="pic" id="pa" data-ui-popover="pick"></button></section>
+    <section class="mid"><h2><span id="mt">The clip</span></h2><div class="wait" id="wait"><p id="ww"></p><progress class="ui-progress" max="100" value="0" aria-label="Making the clip" hidden></progress></div><div id="shown" hidden><div id="film"></div><div id="bar"></div></div></section>
+    <section class="slot"><h2>End <button class="ui-btn ui-btn--ghost ui-btn--sm" id="drop">Remove</button></h2><button class="pic" id="pb" data-ui-popover="pick"></button></section>
+  </div>
+  <form class="ask" id="f"><div class="ui-field"><label class="ui-label" for="w">What happens in between <span class="ui-label__hint">Optional</span></label><input class="ui-input ui-input--lg" id="w" placeholder="The camera moves in as the coffee is poured" autocomplete="off"></div>
+    <div class="ui-field"><label class="ui-label" for="len">Length</label><span class="ui-select"><select id="len"><option value="4">4 seconds</option><option value="6" selected>6 seconds</option><option value="8">8 seconds</option></select></span></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Make clip</button></form>
+  <p class="hint" id="hint" hidden></p>
+  <div class="ui-alert ui-alert--bad" id="bad" role="alert" hidden><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">The clip was not made</p><p>Nothing was charged. Your two pictures are still here.</p></div></div>
+  <div class="old" id="old" role="group" aria-label="Clips made so far" hidden></div>
+</main>
+<div class="ui-popover ui-popover--sheet" id="pick" popover aria-label="Choose a picture"><div class="grid" id="grid"></div></div>
+<script>
+/* ---- the pictures: one stoneware mug, drawn from numbers. A clip goes from one set of numbers to another ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), lerp = (a, b, k) => a + (b - a) * k, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const col = (l, c, h, a = 1) => `oklch(${l.toFixed(3)} ${c.toFixed(3)} ${h.toFixed(1)} / ${a.toFixed(3)})`;
+const BASE = { room: 1, eve: 0, zoom: 1, fx: 0, fy: -.46, angle: 20, level: 1, steam: 1, pour: 0, trio: 0, gl: .9, gc: .02, gh: 85 };
+const GLAZES = { cream: [.9, .02, 85], blue: [.52, .09, 245], green: [.6, .07, 150], charcoal: [.36, .012, 260], terracotta: [.62, .12, 42], yellow: [.82, .12, 88] };
+const glaze = n => ({ gl: GLAZES[n][0], gc: GLAZES[n][1], gh: GLAZES[n][2] });
+const RATIO = { wide: 16 / 9, square: 1, tall: 9 / 16 };
+const between = (a, b, k) => { const p = {}; k = k * k * (3 - 2 * k); for (const q in BASE) p[q] = lerp(a[q], b[q], k); return p; };
+function mug(g, x, y, s, p, time) {
+  const an = p.angle * Math.PI / 180, r = .42 * s, lo = .35 * s, h = .92 * s, ry = r * .25, c = (d, a = 1, k = 1) => col(clamp(p.gl + d, 0, 1), p.gc * k, p.gh, a);
+  let sh;
+  g.save(); g.translate(x + .2 * s, y); g.scale(1, .2); sh = g.createRadialGradient(0, 0, .1 * s, 0, 0, .8 * s); sh.addColorStop(0, col(.2, .02, 50, .5)); sh.addColorStop(1, col(.2, .02, 50, 0)); g.fillStyle = sh; g.beginPath(); g.arc(0, 0, .8 * s, 0, 7); g.fill(); g.restore();
+  const handle = () => { const cs = Math.cos(an), hx = x + cs * r * .93, out = cs * .36 * s; g.lineCap = 'round'; for (const [w, d] of [[.125, -.16], [.085, -.05], [.03, .06]]) { g.strokeStyle = c(d); g.lineWidth = w * s; g.beginPath(); g.moveTo(hx, y - h * .8); g.bezierCurveTo(hx + out, y - h * .86, hx + out * .95, y - h * .24, hx - cs * .02 * s, y - h * .27); g.stroke(); } };
+  if (Math.sin(an) <= .25) handle();
+  const body = () => { g.beginPath(); g.moveTo(x - r, y - h); g.bezierCurveTo(x - r * 1.03, y - h * .5, x - lo * 1.06, y - h * .14, x - lo, y - .03 * s); g.quadraticCurveTo(x, y + ry * .95, x + lo, y - .03 * s); g.bezierCurveTo(x + lo * 1.06, y - h * .14, x + r * 1.03, y - h * .5, x + r, y - h); g.ellipse(x, y - h, r, ry, 0, 0, Math.PI, false); g.closePath(); };
+  let q = g.createLinearGradient(x - r, 0, x + r, 0); q.addColorStop(0, c(-.06)); q.addColorStop(.26, c(.05)); q.addColorStop(.55, c(-.04)); q.addColorStop(1, c(-.27)); body(); g.fillStyle = q; g.fill();
+  g.save(); body(); g.clip();
+  for (let i = 0; i < 90; i++) { const th = i * 2.399 + an, d = Math.sin(th); if (Math.cos(th) < 0) continue; g.fillStyle = col(.35, .04, 50, .28 + (i % 4) * .08); g.beginPath(); g.arc(x + d * r * .97, y - h * (.2 + .76 * (Math.abs(Math.sin(i * 12.9898) * 43758.5) % 1)) + ry * Math.cos(th) * .8, s * (.004 + (i % 3) * .0028), 0, 7); g.fill(); }
+  q = g.createLinearGradient(x - r, 0, x + r, 0); q.addColorStop(0, col(.62, .07, 55)); q.addColorStop(.3, col(.72, .07, 58)); q.addColorStop(1, col(.42, .06, 48)); g.fillStyle = q; g.beginPath(); g.moveTo(x - r, y - h * .13); g.quadraticCurveTo(x, y - h * .13 + ry * 1.7, x + r, y - h * .13); g.lineTo(x + r, y + s); g.lineTo(x - r, y + s); g.fill(); g.restore();
+  g.fillStyle = c(.07); g.beginPath(); g.ellipse(x, y - h, r, ry, 0, 0, 7); g.fill();
+  g.save(); g.beginPath(); g.ellipse(x, y - h, r * .92, ry * .88, 0, 0, 7); g.clip(); q = g.createLinearGradient(x - r, 0, x + r, 0); q.addColorStop(0, c(-.34)); q.addColorStop(1, c(-.1)); g.fillStyle = q; g.fillRect(x - r, y - h - ry, 2 * r, 2 * ry);
+  if (p.level > .02) { const d = (1 - p.level) * ry * 1.7 + ry * .22; g.fillStyle = col(.3, .05, 48); g.beginPath(); g.ellipse(x, y - h + d, r * .9, ry * .86, 0, 0, 7); g.fill(); g.fillStyle = col(.62, .09, 62, .5); g.lineWidth = s * .012; g.strokeStyle = col(.6, .09, 60, .7); g.beginPath(); g.ellipse(x, y - h + d, r * .86, ry * .8, 0, .2, 2.9); g.stroke(); } g.restore();
+  if (Math.sin(an) > .25) handle();
+  if (p.pour > .02) { const a = p.pour; g.strokeStyle = col(.34, .06, 48, a); g.lineCap = 'round'; g.lineWidth = s * (.045 + .006 * Math.sin(time * 14)); g.beginPath(); g.moveTo(x + .02 * s, y - h + ry * .5); g.bezierCurveTo(x + .02 * s, y - 1.5 * s, x + .06 * s, y - 1.75 * s, x + .2 * s, y - 1.86 * s); g.stroke(); q = g.createLinearGradient(0, y - 2.4 * s, 0, y - 1.7 * s); q.addColorStop(0, col(.5, .01, 260, a)); q.addColorStop(1, col(.32, .01, 260, a)); g.fillStyle = q; g.beginPath(); g.moveTo(x + .13 * s, y - 1.92 * s); g.quadraticCurveTo(x + .5 * s, y - 1.9 * s, x + .72 * s, y - 1.62 * s); g.lineTo(x + 1.9 * s, y - 2.2 * s); g.lineTo(x + 1.4 * s, y - 3.3 * s); g.lineTo(x + .62 * s, y - 2.5 * s); g.quadraticCurveTo(x + .44 * s, y - 2.02 * s, x + .13 * s, y - 1.92 * s); g.fill(); }
+  if (p.steam > .02) for (let i = 0; i < 3; i++) for (const [w, a] of [[.2, .05], [.11, .08], [.05, .1]]) { const x0 = x + (i - 1) * .17 * s, y0 = y - h - .02 * s, top = 1.0 * s; g.lineCap = 'round'; g.lineWidth = w * s; q = g.createLinearGradient(0, y0, 0, y0 - top); q.addColorStop(0, col(1, 0, 0, 0)); q.addColorStop(.25, col(1, 0, 0, a * p.steam)); q.addColorStop(1, col(1, 0, 0, 0)); g.strokeStyle = q; g.beginPath(); for (let k = 0; k <= 12; k++) { const u = k / 12, sx = x0 + Math.sin(u * 5 - time * 1.6 + i * 2) * .09 * s * (.3 + u); g[k ? 'lineTo' : 'moveTo'](sx, y0 - u * top); } g.stroke(); }
+}
+function draw(g, W, H, p, time = 0) {
+  const U = Math.min(W * .62, H * .52) * p.zoom, X = x => W / 2 + (x - p.fx) * U, Y = y => H / 2 + (y - p.fy) * U, b = Math.min(W * .62, H * .52) * lerp(1, p.zoom, .55), BX = x => W / 2 + (x - p.fx * .6) * b, BY = y => H / 2 + (y - p.fy) * b;
+  let q = g.createLinearGradient(0, 0, 0, H); q.addColorStop(0, col(.86, .025, 60)); q.addColorStop(.62, col(.92, .02, 65)); q.addColorStop(1, col(.8, .035, 58)); g.fillStyle = q; g.fillRect(0, 0, W, H);
+  if (p.room > .01) { g.save(); g.globalAlpha = clamp(p.room, 0, 1);
+    q = g.createLinearGradient(0, 0, W, 0); q.addColorStop(0, col(.92, .025, 88)); q.addColorStop(1, col(.78, .035, 75)); g.fillStyle = q; g.fillRect(0, 0, W, H);
+    const wx = BX(-1.95), wy = BY(-2.1), ww = 1.25 * b, wh = 1.65 * b; g.fillStyle = col(.97, .008, 90); g.fillRect(wx - .06 * b, wy - .06 * b, ww + .12 * b, wh + .14 * b);
+    q = g.createLinearGradient(0, wy, 0, wy + wh); q.addColorStop(0, col(lerp(.84, .42, p.eve), .06, lerp(230, 285, p.eve))); q.addColorStop(1, col(lerp(.95, .72, p.eve), lerp(.03, .12, p.eve), lerp(120, 45, p.eve))); g.fillStyle = q; g.fillRect(wx, wy, ww, wh);
+    g.fillStyle = col(.62, .06, 150, .75); g.beginPath(); g.moveTo(wx, wy + wh); for (let i = 0; i <= 24; i++) g.lineTo(wx + ww * i / 24, wy + wh * (.72 + .07 * Math.sin(i * .42 + .6) + .02 * Math.sin(i * 1.3))); g.lineTo(wx + ww, wy + wh); g.fill();
+    g.fillStyle = col(.97, .008, 90); g.fillRect(wx + ww / 2 - .03 * b, wy, .06 * b, wh); g.fillRect(wx, wy + wh * .45, ww, .05 * b);
+    g.fillStyle = col(.6, .06, 60); g.fillRect(BX(.75), BY(-1.42), 1.7 * b, .06 * b); [[.5, .09, 245, .3], [.62, .11, 42, .42], [.6, .07, 150, .34], [.86, .02, 85, .26]].forEach(([l, c, h, t], i) => { g.fillStyle = col(l, c, h); g.beginPath(); g.roundRect(BX(.88 + i * .36), BY(-1.42) - t * b, .25 * b, t * b, .04 * b); g.fill(); });
+    q = g.createLinearGradient(0, BY(-.38), 0, H); q.addColorStop(0, col(.7, .07, 62)); q.addColorStop(1, col(.52, .075, 52)); g.fillStyle = q; g.fillRect(0, BY(-.38), W, H); g.strokeStyle = col(.45, .06, 50, .22); g.lineWidth = Math.max(1, .008 * b); for (let i = 1; i < 6; i++) { g.beginPath(); const y = BY(-.38) + b * .1 * i * i * .5; g.moveTo(0, y); g.bezierCurveTo(W * .3, y + 4, W * .6, y - 5, W, y + 2); g.stroke(); }
+    g.fillStyle = col(.97, .06, 90, .28 * (1 - p.eve)); g.beginPath(); g.moveTo(BX(-1.2), BY(-.38)); g.lineTo(BX(.1), BY(-.38)); g.lineTo(BX(1), BY(1.4)); g.lineTo(BX(-.8), BY(1.4)); g.fill(); g.restore(); }
+  if (p.trio > .02) { g.save(); g.globalAlpha = clamp(p.trio * 1.4, 0, 1); const o = (2 - p.trio) * 1.12; mug(g, X(-o), Y(-.1), U * .94, { ...p, ...glaze('blue'), angle: 200, steam: 0, pour: 0, level: 0 }, time); mug(g, X(o), Y(-.1), U * .94, { ...p, ...glaze('green'), angle: 20, steam: 0, pour: 0, level: 0 }, time); g.restore(); }
+  mug(g, X(0), Y(0), U, p, time);
+  if (p.eve > .01) { g.save(); g.globalCompositeOperation = 'multiply'; g.fillStyle = col(lerp(1, .7, p.eve), .045 * p.eve, 300); g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'screen'; q = g.createRadialGradient(W * .8, H * .1, 0, W * .8, H * .1, W * .9); q.addColorStop(0, col(.74, .13, 62, .7 * p.eve)); q.addColorStop(1, col(.3, .1, 50, 0)); g.fillStyle = q; g.fillRect(0, 0, W, H); g.restore(); }
+}
+/* text on the picture: big line, second line, how far it has come in (0 to 1) */
+function words(g, W, H, c, t) { const lit = lerp(c.a.eve, c.b.eve, t * t * (3 - 2 * t)) > .5;
+  if (!c.line && !c.line2) return; const k = clamp((t - .18) / .16, 0, 1), s = Math.min(W * .082, H * .115), pad = W * .06, y = H * .07 + (1 - k) * s * .5; g.save(); g.globalAlpha = k; g.textBaseline = 'top'; if (c.a.room > .5) { const q = g.createLinearGradient(0, 0, 0, H * .5); q.addColorStop(0, lit ? col(.2, .04, 300, .7) : col(.96, .02, 85, .8)); q.addColorStop(.5, lit ? col(.2, .04, 300, .5) : col(.96, .02, 85, .62)); q.addColorStop(1, lit ? col(.2, .04, 300, 0) : col(.96, .02, 85, 0)); g.fillStyle = q; g.fillRect(0, 0, W, H * .5); }
+  g.fillStyle = lit ? col(.98, .01, 85) : col(.26, .02, 50);
+  const put = (text, size, yy, w) => { g.font = `${w} ${size}px system-ui, sans-serif`; const out = []; let row = ''; for (const word of text.split(' ')) { const n = row ? row + ' ' + word : word; if (g.measureText(n).width > W - pad * 2 && row) { out.push(row); row = word; } else row = n; } out.push(row); out.slice(0, 3).forEach((r, i) => g.fillText(r, pad, yy + i * size * 1.12)); return yy + Math.min(3, out.length) * size * 1.12; };
+  const next = c.line ? put(c.line, s, y, 700) : y; if (c.line2) put(c.line2, s * .56, next + s * .16, 500); g.restore();
+}
+function paint(cv, c, t) { if (c.pick) [c, t] = c.pick(t); const d = Math.min(2, devicePixelRatio || 1), W = Math.round(cv.clientWidth * d), H = Math.round(cv.clientHeight * d); if (!W || !H) return; if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; } const g = cv.getContext('2d'); draw(g, W, H, between(c.a, c.b, t), t * (c.len || 8)); words(g, W, H, c, t); }
+const stills = (root = document) => $$('canvas[data-t]', root).forEach(cv => { if (cv.clip) paint(cv, cv.clip, +cv.dataset.t); });
+const PAUSE = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 4h3v12h-3zM11.5 4h3v12h-3z" fill="currentColor" stroke="none"/></svg>';
+const sec = s => '0:' + String(Math.floor(s + .01)).padStart(2, '0');
+/* a small player for one clip; f.load(clip) changes what it shows */
+function film(box, bar, o = {}) {
+  box.classList.add('film'); box.innerHTML = '<canvas role="img"></canvas><button class="film__play" type="button"></button>';
+  bar.classList.add('film__bar'); bar.innerHTML = '<button class="ui-btn ui-btn--ghost ui-btn--icon" type="button"></button><input class="ui-range" type="range" min="0" max="1000" value="0" aria-label="Position in the clip"><span class="ui-num"></span>' + (o.save ? '<button class="ui-btn ui-btn--sm" type="button" data-save>Download</button>' : '');
+  if (o.save) $('[data-save]', bar).onclick = () => ui.toast(`Saved ${o.save()} to your downloads`, { kind: 'good' });
+  const cv = $('canvas', box), big = $('.film__play', box), small = $('button', bar), r = $('input', bar), out = $('span', bar); let last = 0;
+  const f = { t: 0, on: false, clip: null,
+    show() { paint(cv, f.clip, f.t); r.value = f.t * 1000; r.dispatchEvent(new Event('input')); out.textContent = `${sec(f.t * f.clip.len)} / ${sec(f.clip.len)}`; r.setAttribute('aria-valuetext', sec(f.t * f.clip.len)); o.time && o.time(f.t); },
+    size() { if (!f.clip) return; const k = RATIO[f.clip.shape || 'wide'], max = typeof o.max === 'function' ? o.max() : o.max || 460, w = Math.min(box.parentElement.clientWidth, max * k); box.style.width = w + 'px'; box.style.height = w / k + 'px'; bar.style.width = Math.max(Math.min(280, box.parentElement.clientWidth), w) + 'px'; f.show(); },
+    load(c, play) { f.clip = c; f.t = play ? 0 : c.at ?? .55; cv.setAttribute('aria-label', c.alt || 'The clip'); f.size(); if (play && !calm) f.play(); else f.stop(); },
+    face() { box.classList.toggle('is-on', f.on); for (const b of [big, small]) { b.innerHTML = f.on ? PAUSE : ui.icon('play'); b.setAttribute('aria-label', f.on ? 'Pause' : 'Play'); } },
+    stop() { f.on = false; f.face(); }, play() { if (f.t >= .995 || f.fresh) f.t = 0; f.on = true; last = performance.now(); f.face(); requestAnimationFrame(run); }, toggle() { f.on ? f.stop() : f.play(); } };
+  function run(now) { if (!f.on) return; f.t += Math.max(0, now - last) / 1000 / f.clip.len; last = now; if (f.t >= 1) { f.t = 1; f.show(); f.stop(); o.end && o.end(); return; } f.show(); requestAnimationFrame(run); }
+  r.addEventListener('input', e => { if (!e.isTrusted) return; f.t = r.value / 1000; paint(cv, f.clip, f.t); out.textContent = `${sec(f.t * f.clip.len)} / ${sec(f.clip.len)}`; o.time && o.time(f.t); });
+  big.onclick = small.onclick = () => f.toggle(); cv.onclick = () => f.toggle(); new ResizeObserver(() => f.size()).observe(box.parentElement); f.face(); return f;
+}
+document.addEventListener('visibilitychange', () => document.hidden && $$('.film.is-on .film__play').forEach(b => b.click()));
+/* making takes a while: tick(percent) until done() */
+function work(ms, tick, done) { const t0 = performance.now(); let off = false; (function go() { if (off) return; const k = clamp((performance.now() - t0) / ms, 0, 1); tick(Math.round(k * 100)); k < 1 ? setTimeout(go, 90) : done(); })(); return () => { off = true; }; }
+
+const P = o => ({ ...BASE, ...o });
+const PICS = [['On the table', P({ steam: 0, level: 0 })], ['Coffee, close up', P({ zoom: 1.75, fy: -.86, angle: 38 })], ['Evening', P({ eve: 1, angle: -8 })], ['Plain, handle right', P({ room: 0, level: 0, steam: 0, angle: 8 })], ['Plain, handle left', P({ room: 0, level: 0, steam: 0, angle: 172 })], ['Three glazes', P({ room: 0, level: 0, steam: 0, angle: 20, trio: 1, zoom: .7 })], ['Blue glaze', P({ ...glaze('blue'), angle: 30 })], ['Charcoal, plain', P({ room: 0, steam: 0, level: 0, angle: 8, ...glaze('charcoal') })]];
+let a = 0, b = 1, made = [], cur = -1, busy = false, slot = 'a';
+const pl = film($('#film'), $('#bar'), { max: 420, save: () => `clip-${cur + 1}.mp4` });
+const key = () => [a, b, $('#w').value.trim(), $('#len').value].join('|');
+function pic(el, i, side) { el.classList.toggle('is-none', i < 0); el.innerHTML = i < 0 ? ui.icon('image') + `<span>Choose ${side === 'a' ? 'a start' : 'an end'} picture</span>` : `<canvas></canvas><span class="ui-btn ui-btn--sm">Change</span>`; el.setAttribute('aria-label', `${side === 'a' ? 'Start' : 'End'} picture: ${i < 0 ? 'none yet, choose one' : PICS[i][0] + ', change it'}`); if (i >= 0) paint($('canvas', el), { a: PICS[i][1], b: PICS[i][1] }, 0); }
+function clip() { const A = { ...PICS[a][1] }, B = b < 0 ? { ...A, zoom: A.zoom * 1.3, fy: A.fy - .1, angle: A.angle + 16 } : { ...PICS[b][1] }, w = $('#w').value.toLowerCase(); if (a === b || (b >= 0 && /turn|spin/.test(w))) B.angle += 360; if (/pour/.test(w) && B.level > .5) { A.pour = 1; B.pour = 1; A.level = Math.min(A.level, .2); } if (/dark|evening|night/.test(w) && b < 0) B.eve = 1; return { a: A, b: B, len: +$('#len').value, shape: 'wide', key: key(), pa: a, pb: b, w: $('#w').value, alt: `From ${PICS[a][0]} to ${b < 0 ? 'an open end' : PICS[b][0]}` }; }
+function face() {
+  pic($('#pa'), a, 'a'); pic($('#pb'), b, 'b'); $('#drop').hidden = b < 0; $('#swap').hidden = a < 0 || b < 0; $('#go').disabled = a < 0 || busy; const old = made[cur], stale = old && old.key !== key();
+  $('#shown').hidden = !old || busy; $('#wait').hidden = !!old && !busy; $('#wait progress').hidden = !busy; if (!busy) $('#ww').textContent = a < 0 ? 'Choose the start picture. The end is optional.' : 'The clip appears here'; $('#mt').textContent = stale && !busy ? 'The clip, made before your last change' : 'The clip'; $('#go').textContent = old ? 'Make again' : 'Make clip';
+  let h = ''; if (a >= 0 && a === b) h = 'Same picture at both ends: the clip loops without a jump.'; else if (a >= 0 && b >= 0) { const x = PICS[a][1], y = PICS[b][1], n = (x.room !== y.room) + (x.gl !== y.gl) + (x.eve !== y.eve); if (n > 1) h = 'These pictures differ in more than one way, so things may melt into each other. Two pictures of the same place move best.'; } else if (a >= 0) h = 'Without an end picture, the clip is free to go where your words lead.'; $('#hint').hidden = !h; $('#hint').innerHTML = ui.icon('info', 'sm') + `<span>${h}</span>`;
+  $('#old').hidden = made.length < 2 && !made.length; $('#old').innerHTML = made.length ? made.map((c, i) => `<button class="pair" type="button" data-i="${i}" aria-pressed="${i === cur}" aria-label="Clip ${i + 1}: ${esc(c.alt)}"><canvas data-t="0"></canvas>${ui.icon('arrow-right', 'sm')}<canvas data-t="1"></canvas></button>`).join('') + '<button class="ui-btn" type="button" id="more">Continue from the end</button>' : ''; $$('.pair').forEach(p => { $$('canvas', p).forEach(c => c.clip = made[p.dataset.i]); p.onclick = () => { const i = +p.dataset.i, c = made[i]; cur = i; a = c.pa; b = c.pb; $('#w').value = c.w; $('#len').value = c.len; face(); pl.load(c); $(`.pair[data-i="${i}"]`).focus(); }; }); stills($('#old'));
+  const m = $('#more'); if (m) { m.disabled = busy || made[cur].pb < 0; m.onclick = () => { a = made[cur].pb; b = -1; $('#w').value = ''; face(); $('#pb').focus(); ui.toast('The end picture is now the start. Choose where to go next.'); }; }
+}
+function make(o = {}) {
+  if (a < 0 || busy) return; busy = true; pl.stop(); $('#bad').hidden = true; const c = clip(); face(); ui.say('Making the clip'); const tick = p => { $('#ww').textContent = `${p}%, usually under a minute`; $('#wait progress').value = p; };
+  if (o.hold) return tick(45); work(3000, tick, () => { busy = false; made.push(c); cur = made.length - 1; face(); pl.load(c, true); ui.say('The clip is ready'); });
+}
+$('#f').onsubmit = e => { e.preventDefault(); make(); }; $('#w').oninput = $('#len').onchange = () => { const old = made[cur]; $('#mt').textContent = old && old.key !== key() ? 'The clip, made before your last change' : 'The clip'; };
+$('#swap').onclick = () => { [a, b] = [b, a]; face(); $('#swap').focus(); }; $('#drop').onclick = () => { const was = b; b = -1; face(); $('#pb').focus(); ui.toast('End picture removed', { action: 'Undo', onAction() { b = was; face(); } }); };
+for (const [id, s] of [['pa', 'a'], ['pb', 'b']]) document.getElementById(id).addEventListener('click', () => { slot = s; }, true);
+$('#pick').addEventListener('toggle', e => { if (e.newState === 'open') { $$('#grid button').forEach((x, i) => x.setAttribute('aria-pressed', i === (slot === 'a' ? a : b))); stills($('#grid')); } });
+$('#grid').innerHTML = PICS.map(p => `<button type="button"><canvas data-t="0"></canvas><span>${p[0]}</span></button>`).join(''); $$('#grid button').forEach((x, i) => { $('canvas', x).clip = { a: PICS[i][1], b: PICS[i][1] }; x.onclick = () => { if (slot === 'a') a = i; else b = i; ui.hide($('#pick')); face(); $(slot === 'a' ? '#pa' : '#pb').focus(); }; });
+addEventListener('load', () => { const st = ui.state; if (st === 'empty') { a = b = -1; } if (st === 'one-picture') b = -1; if (st === 'far-apart') { a = 2; b = 7; } if (st === 'default' || st === 'changed') { $('#w').value = 'The camera moves in as the coffee is poured'; made.push(clip()); cur = 0; } if (st === 'changed') b = 2; face(); if (cur >= 0) pl.load(made[cur]); if (st === 'making') make({ hold: true }); if (st === 'failed') $('#bad').hidden = false; addEventListener('resize', () => { pic($('#pa'), a, 'a'); pic($('#pb'), b, 'b'); }); });
+</script>
+</body>
+</html>

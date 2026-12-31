@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site plan with free homes</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+.wrap { display: grid; grid-template-columns: minmax(0, 1fr) 380px; min-height: 100vh; } .plan { background: color-mix(in oklab, var(--good) 13%, var(--surface)); position: relative; display: grid; align-items: center; overflow: hidden; } .plan svg { display: block; width: 100%; max-height: 100vh; overflow: visible; }
+.side { padding: var(--sp-8) var(--sp-6); display: grid; gap: var(--sp-5); align-content: start; border-left: 1px solid var(--line); } h1 { font-size: 26px; line-height: 1.2; font-weight: 600; letter-spacing: -.015em; }
+.road { fill: none; stroke: color-mix(in oklab, var(--text) 16%, var(--surface)); } .lot { fill: color-mix(in oklab, var(--good) 22%, var(--surface)); stroke: var(--surface); stroke-width: 2; } .roof { fill: color-mix(in oklab, var(--text) 24%, var(--surface)); } .ridge { stroke: var(--surface); stroke-width: 1.5; } .tree { fill: color-mix(in oklab, var(--good) 48%, var(--surface)); } .plan text { font: 600 17px var(--font-ui); fill: var(--text); text-anchor: middle; font-variant-numeric: tabular-nums; } .plan .lbl { font-weight: 500; font-size: 14px; }
+.p { cursor: pointer; outline: none; } .p:hover .lot { stroke: var(--text); } .p.is-free .lot { fill: var(--surface); stroke: var(--accent); stroke-width: 3; } .p.is-free .roof { fill: var(--primary); } .p.is-free text { fill: var(--on-primary); } .p.is-later .lot { stroke: var(--accent); stroke-width: 3; stroke-dasharray: 7 5; fill: var(--surface); } .p[aria-pressed=true] .lot { stroke: var(--text); stroke-width: 6; stroke-dasharray: none; } .p:focus-visible .lot { stroke: var(--text); stroke-width: 6; }
+.li button { width: 100%; display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 14px; align-items: center; min-height: 72px; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; padding: 8px; } .li button:hover { background: var(--wash-1); } .li i { width: 44px; height: 44px; border-radius: 10px; display: grid; place-items: center; font-style: normal; font-weight: 600; font-size: 18px; border: 2px dashed var(--accent); } .li .fr i { background: var(--primary); color: var(--on-primary); border-color: transparent; } .li b { font-weight: 600; display: block; } .li small { font-size: var(--fs-13); color: var(--text-muted); } .li .ui-num { font-weight: 600; }
+.one h2 { font-size: 28px; font-weight: 600; letter-spacing: -.02em; line-height: 1.2; } .one { display: grid; gap: var(--sp-5); } .one .m { font-size: 20px; font-weight: 600; margin-top: 4px; }
+@media (max-width: 860px) { .wrap { grid-template-columns: minmax(0, 1fr); align-content: start; } .plan { order: 1; } .side { order: 2; border: 0; padding: var(--sp-5) var(--sp-4) var(--sp-12); } .plan text { font-size: 24px; } .plan .lbl { font-size: 20px; } }
+</style>
+</head>
+<body>
+<main class="wrap"><div class="plan"><svg id="svg" viewBox="0 0 800 620" role="group" aria-label="Site plan of Orchard Row, north is up"></svg></div><section class="side" id="side"></section></main>
+<script>
+const $ = id => document.getElementById(id), D = ui.date, today = D.today(), day = s => D.fromIso(s), days = (a, b) => Math.round((b - a) / 864e5), short = d => `${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`;
+const KC = 'Kestrel Court', OR = 'Orchard Row';
+// kind: ready, turn (being made ready), notice (somebody still lives there), let
+const HOMES = () => [
+  { id: 'k203', no: '203', at: KC, beds: 2, m2: 72, rent: 620, kind: 'ready', since: '2026-12-04', free: '2026-12-28', note: '3 viewings on Wednesday' },
+  { id: 'k401', no: '401', at: KC, beds: 1, m2: 52, rent: 540, kind: 'ready', since: '2026-12-19', free: '2026-12-28', note: '1 application to read' },
+  { id: 'o7', no: '7', at: OR, beds: 3, m2: 118, rent: 820, kind: 'ready', since: '2026-12-26', free: '2026-12-28', note: 'Advertised, nobody has asked yet' },
+  { id: 'k104', no: '104', at: KC, beds: 1, m2: 50, rent: 510, kind: 'turn', since: '2026-12-18', free: '2027-01-05', jobs: [['Paint the living room', 'Tran Painting, until 30 Dec', 0], ['Clean', 'Brightside, 4 Jan', 0], ['Change the lock', 'Done on 21 Dec', 1]] },
+  { id: 'k302', no: '302', at: KC, beds: 2, m2: 74, rent: 635, kind: 'turn', since: '2026-12-21', free: '2027-01-08', jobs: [['Repair the bathroom fan', 'Done on 23 Dec', 1], ['Clean', '', 0], ['Change the lock', 'You, 7 Jan', 0]] },
+  { id: 'o3', no: '3', at: OR, beds: 4, m2: 136, rent: 880, kind: 'turn', since: '2026-12-23', free: '2027-01-11', jobs: [['New carpet upstairs', 'Loomis Floors, 6 Jan', 0], ['Clean', 'Brightside, 8 Jan', 0]] },
+  { id: 'k502', no: '502', at: KC, beds: 3, m2: 98, rent: 790, kind: 'notice', leaves: '2027-01-15', free: '2027-01-22', ad: 1 },
+  { id: 'o11', no: '11', at: OR, beds: 3, m2: 118, rent: 820, kind: 'notice', leaves: '2027-01-29', free: '2027-02-03' },
+  { id: 'k303', no: '303', at: KC, beds: 2, m2: 72, rent: 640, kind: 'notice', leaves: '2027-01-31', free: '2027-02-05' }];
+const beds = n => `${n} bedroom${n > 1 ? 's' : ''}`, name = h => `${h.no} ${h.at}`;
+// 14 plots: 1 to 7 north of the lane from the west, 8 to 14 south of it from the east
+const X = i => 26 + (i < 7 ? i : 13 - i) * 107, FACT = { 3: ['Garden to the north, 90 m²', 'Middle of the row, quiet'], 7: ['Garden to the north, 140 m²', 'End house, beside Mill Road'], 11: ['Garden to the south, 80 m²', 'Middle of the row, near the playground'] };
+let H, cur, booked;
+function seed() { const s = ui.state; H = {}; HOMES().filter(h => h.at === OR).forEach(h => H[h.no] = h); if (s === 'none-free') H = {}; if (s === 'application-first') H[7].held = 1; cur = { 'house-chosen': '7', 'application-first': '7' }[s] || null; booked = null; plan(); side(); }
+const free = h => h && h.free <= '2026-12-28';
+function plan() { let s = `<path class="road" d="M-40 310H800" stroke-width="64"/><path class="road" d="M784 -600V1300" stroke-width="32"/><path d="M0 310H760" style="stroke:var(--surface);stroke-width:2;stroke-dasharray:14 12"/>`;
+  for (let i = 0; i < 14; i++) { const no = String(i + 1), x = X(i), up = i < 7, y = up ? 62 : 350, h = H[no], hy = up ? y + 98 : y + 12, k = free(h) ? 'is-free' : h ? 'is-later' : ''; s += `<g class="p ${k}" role="button" tabindex="0" data-p="${no}" aria-pressed="false" aria-label="${no} Orchard Row, ${free(h) ? 'free now' : h ? `free from ${short(day(h.free))}` : 'let'}"><rect class="lot" x="${x}" y="${y}" width="101" height="208" rx="4"/><circle class="tree" cx="${x + 24 + i * 13 % 40}" cy="${up ? y + 36 : y + 170}" r="${13 + i % 3 * 3}"/><circle class="tree" cx="${x + 74 - i * 7 % 20}" cy="${up ? y + 62 : y + 142}" r="9"/><rect class="roof" x="${x + 10}" y="${hy}" width="81" height="92" rx="2"/><path class="ridge" d="M${x + 10} ${hy + (up ? 26 : 66)}H${x + 91}"/><text x="${x + 50.5}" y="${hy + (up ? 66 : 42)}">${no}</text></g>`; }
+  s += '<text class="lbl" x="120" y="316">Orchard Row</text><text class="lbl" transform="rotate(90 780 180)" x="780" y="185">Mill Road</text><text class="lbl" x="400" y="600">Playground</text><g transform="translate(34 30)"><path d="M0-18 8 8 0 3-8 8z" style="fill:var(--text)"/><text class="lbl" x="22" y="4">N</text></g>'; [310, 336, 466, 494].forEach((x, i) => { s += `<circle class="tree" cx="${x}" cy="${594 - i % 2 * 6}" r="11"/>`; }); $('svg').innerHTML = s; mark(); }
+const mark = () => $('svg').querySelectorAll('.p').forEach(g => g.setAttribute('aria-pressed', g.dataset.p === cur));
+function side() { const S = $('side'), L = Object.values(H).sort((a, b) => a.free < b.free ? -1 : a.free > b.free ? 1 : 0);
+  if (!cur) { S.innerHTML = `<div><h1>${L.length ? `${L.length} houses to let in Orchard Row` : 'No house is free in Orchard Row'}</h1><p class="ui-muted" style="margin-top:6px">${L.length ? 'Press a house on the plan.' : 'Leave your email and we write when one is.'}</p></div>${L.length ? `<ul class="li">${L.map(h => `<li><button type="button" data-l="${h.no}" class="${free(h) ? 'fr' : ''}"><i>${h.no}</i><span><b>${free(h) ? 'Free now' : `From ${short(day(h.free))}`}</b><small>${beds(h.beds)}, ${h.m2} m²</small></span><span class="ui-num">$${h.rent}</span></button></li>`).join('')}</ul><p class="ui-small ui-muted">Rent for one week.</p>` : '<form id="f" class="ui-stack"><div class="ui-field"><label class="ui-label" for="em">Email</label><input class="ui-input" id="em" type="email" required autocomplete="email"></div><button class="ui-btn ui-btn--primary ui-btn--lg">Write to me</button></form>'}`; if ($('f')) $('f').onsubmit = e => { e.preventDefault(); $('f').innerHTML = `<p tabindex="-1" id="ok">${ui.icon('check', 'sm')} We write to ${ui.escape($('em').value)} when a house is free.</p>`; $('ok').focus(); }; return; }
+  const h = H[cur], back = `<div><button class="ui-btn ui-btn--ghost" type="button" id="bk" style="margin-left:-10px">${ui.icon('arrow-left', 'sm')}${L.length ? 'All houses to let' : 'Back'}</button></div>`;
+  S.innerHTML = `${back}<div class="one"><div><h2 tabindex="-1" id="t">${cur} Orchard Row</h2>${h ? `<p class="m">$${h.rent} a week</p>` : '<p class="ui-muted" style="margin-top:6px">Somebody lives here. This house is not to let.</p>'}</div>${h ? `<dl class="ui-dl ui-dl--rows"><div><dt>Free</dt><dd>${free(h) ? 'Now' : `From ${D.text(day(h.free))}`}</dd></div><div><dt>Size</dt><dd>${beds(h.beds)}, ${h.m2} m²</dd></div><div><dt>Garden</dt><dd>${FACT[cur][0].replace('Garden to the ', 'To the ')}</dd></div><div><dt>Where</dt><dd>${FACT[cur][1]}</dd></div></dl>${h.held ? '<p>Somebody has applied. We answer them by 30 December.</p><button class="ui-btn ui-btn--lg" type="button" id="wl">Tell me if it stays free</button>' : booked === cur ? `<div class="ui-alert ui-alert--good">${ui.icon('check-circle')}<div class="ui-alert__body"><p class="ui-alert__title">Viewing asked for</p><p>We ring you today to agree a time.</p></div><button class="ui-btn ui-btn--sm" type="button" id="un">Undo</button></div>` : '<button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="bv">Ask for a viewing</button>'}` : ''}</div>`;
+  $('bk').onclick = () => { const w = cur; cur = null; mark(); side(); const b = S.querySelector(`[data-l="${w}"]`); (b || $('svg').querySelector(`[data-p="${w}"]`)).focus({ focusVisible: false, preventScroll: true }); }; const go = (id, f) => { if ($(id)) $(id).onclick = f; }; go('bv', () => { booked = cur; side(); $('un').focus({ focusVisible: false }); ui.settle(S); }); go('un', () => { booked = null; side(); $('bv').focus({ focusVisible: false }); ui.settle(S); }); go('wl', () => { $('wl').outerHTML = `<p tabindex="-1" id="w2">${ui.icon('check', 'sm')} We tell you on 30 December.</p>`; $('w2').focus({ focusVisible: false }); }); }
+function pick(no, focus) { cur = no; mark(); side(); if (focus) $('t').focus({ focusVisible: false, preventScroll: true }); if (innerWidth <= 860) $('side').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+$('svg').onclick = e => { const g = e.target.closest('.p'); if (g) pick(g.dataset.p); }; $('svg').onkeydown = e => { const g = e.target.closest('.p'); if (!g) return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(g.dataset.p); } const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); const a = [...$('svg').querySelectorAll('.p')].sort((p, q) => p.getBoundingClientRect().top - q.getBoundingClientRect().top || p.getBoundingClientRect().left - q.getBoundingClientRect().left), t = a[a.indexOf(g) + d]; if (t) t.focus(); } };
+$('side').addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (b) pick(b.dataset.l, true); });
+document.addEventListener('ui:state', seed); seed();
+</script>
+</body>
+</html>

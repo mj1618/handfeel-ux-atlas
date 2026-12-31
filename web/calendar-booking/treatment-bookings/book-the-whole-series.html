@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a series of visits at once</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, h4, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; } h1:focus, h2:focus { outline: 0; }
+  .page { width: min(1160px, 100% - 64px); margin-inline: auto; padding-block: 32px 56px; }
+  .top { margin-bottom: 24px; } .top h1 { font: var(--fw-strong) 26px/34px var(--font-display); letter-spacing: -.018em; } .top p { margin-top: 4px; color: var(--text-muted); }
+  .fine { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .sides { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; align-items: start; } h2 { font: var(--fw-strong) var(--fs-16)/24px var(--font-display); }
+  .side { position: sticky; top: 24px; padding: 20px; border: 1px solid var(--line); border-radius: var(--r-lg); } .side .ui-btn--xl { margin-top: 16px; } .pairs li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px solid var(--line); } .pairs li > :last-child { flex: none; } .pairs .is-sum { border-top: 2px solid var(--text); font-weight: var(--fw-strong); }
+  .times { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 8px; } .times .ui-btn { min-height: 44px; padding-inline: 4px; } .times [aria-pressed="true"], .days [aria-pressed="true"] { border-color: var(--primary); background: var(--primary); color: var(--on-primary); }
+  .done { max-width: 600px; margin: 24px auto; } .done h1 { font: var(--fw-strong) 26px/34px var(--font-display); } .done > p { margin-top: 4px; color: var(--text-muted); } .done .pairs { margin: 20px 0; } .done__do { display: flex; flex-wrap: wrap; gap: 8px; }
+  @media (max-width: 800px) { .sides { grid-template-columns: minmax(0, 1fr); gap: 24px; } .side { position: static; } .done { margin-top: 0; } }
+  .page { max-width: 860px; } .set { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 16px; margin-bottom: 24px; } .rows { border-top: 1px solid var(--line); } .rows > li { display: grid; grid-template-columns: 32px minmax(0, 1fr) 150px 150px; gap: 4px 16px; align-items: center; min-height: 60px; padding: 8px 0; border-bottom: 1px solid var(--line); } .rows .nr { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--surface-2); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .rows b { font-size: var(--fs-16); } .rows small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .is-bad .nr { background: var(--bad); color: var(--surface); } .is-bad small { color: var(--bad); font-weight: var(--fw-medium); } .rows > li > :last-child { justify-self: end; }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; margin-top: 20px; }
+  @media (max-width: 800px) { .set { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .set > :first-child { grid-column: 1 / -1; } .rows > li { grid-template-columns: 32px minmax(0, 1fr) auto; } .rows .who { display: none; } .foot { position: sticky; bottom: 0; z-index: 2; margin: 16px -16px 0; padding: 12px 16px; border-top: 1px solid var(--line); background: var(--surface); } .foot .ui-btn { width: 100%; } html { --bar-bottom: 120px; } }
+</style>
+</head>
+<body>
+<main class="page"><div id="book"><header class="top"><h1>Book all 6 back massages now</h1><p>Say when the first one is. The others follow, and you can move each one.</p></header>
+  <div class="set"><div class="ui-field"><label class="ui-label" for="d0">First visit</label><span class="ui-select"><select id="d0"></select></span></div><div class="ui-field"><label class="ui-label" for="t0">Time</label><span class="ui-select"><select id="t0"></select></span></div><div class="ui-field"><label class="ui-label" for="gap">Then every</label><span class="ui-select"><select id="gap"><option value="1">week</option><option value="2" selected>2 weeks</option><option value="3">3 weeks</option><option value="4">4 weeks</option></select></span></div></div>
+  <ol class="rows" id="rows"></ol><footer class="foot" id="foot"></footer></div><section class="done" id="end" hidden></section></main>
+<div class="ui-menu ui-menu--sheet" id="mv" popover></div>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], D = ui.date, state = ui.state, esc = ui.escape;
+const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`;
+const put = (el, html) => { const k = el.contains(document.activeElement) && document.activeElement.dataset.k; el.innerHTML = html; if (k) $(`[data-k="${CSS.escape(k)}"]`, el)?.focus({ preventScroll: true }); };
+const day = (iso, long) => { const d = D.fromIso(iso); return `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${long ? D.MONTHS[d.getMonth()] : D.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const tm = (m) => `${(Math.floor(m / 60) + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`;
+const finish = (hide, h, p, rows, back) => { $(hide).hidden = true; const e = $('#end'); e.hidden = false; e.innerHTML = `<h1 tabindex="-1">${h}</h1><p>${p}</p><ul class="pairs">${rows.map(([a, b]) => `<li><span>${a}</span><b class="ui-num">${b}</b></li>`).join('')}</ul><div class="done__do"><button class="ui-btn ui-btn--lg" type="button" id="back">${back}</button></div>`; ui.settle(e); $('h1', e).focus(); scrollTo(0, 0); $('#back').onclick = () => { e.hidden = true; $(hide).hidden = false; $('button:not(:disabled)', $(hide))?.focus(); }; };
+const TAKEN = { '2027-02-02': 'Leila Haddad is away', '2027-01-26': 'Closed for a public holiday', '2027-03-08': 'Closed for a public holiday' }, FULL = { '2027-03-02': 630 }; let d0 = '2027-01-05', t0 = 630, gap = 2, moved = {};
+$('#d0').innerHTML = [0, 1, 2, 3, 7, 8, 9].map((i) => D.iso(D.addDays(D.fromIso('2027-01-04'), i))).map((d) => `<option value="${d}" ${d === d0 ? 'selected' : ''}>${day(d, 1)}</option>`).join(''); $('#t0').innerHTML = [540, 630, 720, 840, 960].map((t) => `<option value="${t}" ${t === t0 ? 'selected' : ''}>${tm(t)}</option>`).join('');
+const why = (d, t) => TAKEN[d] || (FULL[d] === t ? `${tm(t)} is taken` : ''), plan = (i) => D.iso(D.addDays(D.fromIso(d0), i * gap * 7));
+const near = (d) => { const r = []; for (const x of [0, 1, -1, 2, -2]) { const q = D.addDays(D.fromIso(d), x), iso = D.iso(q); if (q.getDay() % 7 === 0) continue; for (const t of [t0, t0 === 840 ? 720 : 840]) if (!why(iso, t) && r.length < 4) r.push([iso, t]); } return r; };
+if (state === 'all-fit') { moved = { 2: ['2027-02-03', 630], 4: ['2027-03-02', 840] }; }
+function draw() {
+  const V = Array.from({ length: 6 }, (_, i) => { const [d, t] = moved[i] || [plan(i), t0]; return { i, d, t, bad: why(d, t), was: plan(i) }; }), bad = V.filter((v) => v.bad);
+  put($('#rows'), V.map((v) => { return `<li class="${v.bad ? 'is-bad' : ''}"><span class="nr">${v.i + 1}</span><span><b>${day(v.d, 1)}</b><small>${v.bad ? `${v.bad}. Choose another time` : moved[v.i] ? `${tm(v.t)}, moved from ${day(v.was)}` : tm(v.t)}</small></span><span class="who ui-muted">Leila Haddad</span><button class="ui-btn" type="button" data-i="${v.i}" data-k="s${v.i}" data-ui-menu="mv" data-ui-align="end" aria-label="${v.bad ? 'Choose another time for' : 'Move'} visit ${v.i + 1}">${v.bad ? 'Choose a time' : 'Move'}</button></li>`; }).join(''));
+  put($('#foot'), `<span><b>${bad.length ? `${bad.length} of 6 need another time` : 'All 6 fit'}</b><br><span class="ui-muted">Until ${day(V[5].d, 1)}. Paid with your pack.</span></span>${bad.length ? '<button class="ui-btn ui-btn--primary ui-btn--xl" type="button" data-k="near">Take the nearest free times</button>' : '<button class="ui-btn ui-btn--primary ui-btn--xl" type="button" data-k="go">Book all 6 visits</button>'}`); draw.V = V;
+}
+$('#d0').onchange = (e) => { d0 = e.target.value; moved = {}; draw(); }; $('#t0').onchange = (e) => { t0 = +e.target.value; moved = {}; draw(); }; $('#gap').onchange = (e) => { gap = +e.target.value; moved = {}; draw(); };
+let cur; document.addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (!b) return; cur = +b.dataset.i; const v = draw.V[cur], key = v.d + '/' + v.t; $('#mv').innerHTML = `<div class="ui-menu__label">Visit ${cur + 1}, free times nearby</div>` + near(v.was).map((x) => x.join('/')).map((x) => { const [d, t] = x.split('/'); return `<button class="ui-menu__item" role="menuitemradio" aria-checked="${x === key}" data-to="${x}">${ui.icon('check')}<span>${day(d)}</span><span class="ui-menu__end">${tm(+t)}</span></button>`; }).join(''); }, true);
+$('#mv').addEventListener('click', (e) => { const b = e.target.closest('[data-to]'); if (!b) return; ui.hide($('#mv')); const [d, t] = b.dataset.to.split('/'); if (d === plan(cur) && +t === t0) delete moved[cur]; else moved[cur] = [d, +t]; draw(); });
+$('#foot').onclick = (e) => { const k = e.target.closest('button')?.dataset.k; if (k === 'near') { const b = draw.V.filter((v) => v.bad); b.forEach((v) => { moved[v.i] = near(v.was)[0]; }); draw(); ui.settle($('#foot')); $('#foot button').focus(); ui.toast(b.map((v) => `Visit ${v.i + 1} is now ${day(moved[v.i][0])}, ${tm(moved[v.i][1])}`).join('. '), { action: 'Undo', onAction() { b.forEach((v) => delete moved[v.i]); draw(); } }); } if (k === 'go') book(); };
+function book() { finish('#book', 'All 6 visits are booked', 'Each one can be moved or cancelled alone, until the day before.', draw.V.map((v) => [`${v.i + 1}. ${day(v.d, 1)}`, tm(v.t)]), 'Change the visits'); }
+draw(); if (state === 'booked') { moved = { 2: ['2027-02-03', 630], 4: ['2027-03-02', 840] }; draw(); book(); }
+</script>
+</body>
+</html>

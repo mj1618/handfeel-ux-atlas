@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Access request to approve</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); font-weight: 600; } h2 { margin: 0; font-size: var(--fs-16); font-weight: 600; }
+.lead { margin: var(--sp-2) 0 0; color: var(--text-muted); }
+.col { width: 100%; max-width: 600px; margin-inline: auto; display: grid; gap: var(--sp-6); }
+.log { list-style: none; margin: var(--sp-2) 0 0; padding: 0; } .log li { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; min-height: 48px; padding: var(--sp-2) 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; } .log time { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+@media (max-width: 480px) { .log li { grid-template-columns: minmax(0, 1fr) auto; } .log time { grid-column: 1 / -1; margin-bottom: calc(-1 * var(--sp-2)); } }
+.ask { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: var(--sp-6); display: grid; gap: var(--sp-5); background: var(--surface); }
+.ask h1 { font-size: var(--fs-20); line-height: var(--lh-20); } .ask .ui-dl { margin: 0; }
+.who { display: flex; gap: var(--sp-3); align-items: center; }
+.msg { display: grid; gap: var(--sp-1); justify-items: start; } .msg.is-me { justify-items: end; } .msg .ui-bubble { max-width: min(420px, 90%); }
+@media (max-width: 640px) { .ask { padding: var(--sp-4); } .acts .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page"><div class="col">
+  <div class="ui-chat"><div class="ui-bubble ui-bubble--me">14 invoice emails came back today. Can you see why?</div><span class="ui-chat__meta ui-chat__meta--me">You, 2:31 pm</span></div>
+  <section class="ask" aria-labelledby="h">
+    <div class="who"><span class="ui-avatar ui-avatar--lg ui-avatar--3">TB</span><div><h1 id="h" tabindex="-1"></h1><p class="ui-muted" id="sub" style="margin:4px 0 0"></p></div></div>
+    <dl class="ui-dl ui-dl--start" id="facts"><dt>Why</dt><dd>To find out why 14 invoice emails came back</dd><dt>Can see</dt><dd>Invoices and email settings, nothing else</dd><dt>Can change</dt><dd>Nothing</dd></dl>
+    <div class="ui-field" id="howlong" style="max-width:220px"><label class="ui-label" for="len">For</label><span class="ui-select"><select id="len"><option value="30 minutes">30 minutes</option><option value="2 hours" selected>2 hours, as asked</option></select></span></div>
+    <div id="hist" hidden><ul class="log" id="log"></ul></div>
+    <div class="ui-row ui-row--wrap acts" id="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="yes"></button><button class="ui-btn ui-btn--lg" id="no"></button></div>
+  </section>
+  <div class="msg" id="reply" hidden><div class="ui-bubble" id="rb"></div><span class="ui-chat__meta">Tom Becker</span></div>
+</div></main>
+<script>
+const el = (id) => document.getElementById(id), $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+let phase, tick, timer;
+const LOG = [['2:36 pm', 'Opened Email settings'], ['2:38 pm', 'Opened the list of returned emails'], ['2:41 pm', 'Closed your account']];
+const P = {
+  ask: ['Tom Becker asks to look at your account', 'Tallybook support, about your question of 2:31 pm'],
+  on: ['Tom Becker can look at your account', () => `For ${el('len').value} at most. It ends when he is done`],
+  done: ['Tom Becker is finished', 'He looked for 5 minutes and changed nothing'],
+  no: ['You said no', 'Tom cannot see your account'],
+  stopped: ['You stopped it', 'Tom cannot see your account any more'],
+  late: ['This request ran out', 'Nobody answered within 12 hours, so support got no access'] };
+const SAY = { done: 'Found it. The sender address ends in .exmaple. Correct it under Settings, Invoice emails, and send them again.', no: 'No problem. Then please send me a screenshot of Settings, Invoice emails.', stopped: 'All right. Then please send me a screenshot of Settings, Invoice emails.', late: 'I still need a look to find the cause. Shall I ask again?' };
+function draw() {
+  const [h, s] = P[phase], ask = phase === 'ask'; el('h').textContent = h; el('sub').textContent = typeof s === 'function' ? s() : s;
+  el('facts').hidden = !ask; el('howlong').hidden = !ask; el('hist').hidden = phase !== 'on' && phase !== 'done'; el('acts').hidden = phase === 'done';
+  el('yes').textContent = ask ? `Allow for ${el('len').value}` : phase === 'on' ? 'Stop access now' : phase === 'no' || phase === 'stopped' ? 'Allow after all' : 'Let him ask again'; el('yes').classList.toggle('ui-btn--primary', ask || phase === 'on'); el('no').hidden = !ask; el('no').textContent = 'Say no';
+  el('reply').hidden = !SAY[phase]; el('rb').textContent = SAY[phase] || '';
+  el('log').innerHTML = LOG.slice(0, phase === 'done' ? 3 : tick).map(([t, w]) => `<li><time>${t}</time><span>${w}</span></li>`).join('') || '<li style="display:block">Tom has not opened it yet.</li>';
+}
+function to(p) { phase = p; tick = 0; draw(); ui.settle(el('acts')); el('h').focus(); }
+el('len').onchange = draw;
+el('no').onclick = () => to('no');
+el('yes').onclick = () => to(phase === 'ask' ? 'on' : phase === 'on' ? 'stopped' : 'ask');
+setInterval(() => { if (hf.paused || phase !== 'on') return; tick += .25; if (tick === 1 || tick === 2) draw(); if (tick >= 3) { phase = 'done'; draw(); ui.say('Tom is finished. He changed nothing.'); } }, 1000);
+document.addEventListener('ui:state', () => { phase = { allowed: 'on', finished: 'done', refused: 'no', 'ran-out': 'late' }[ui.state] || 'ask'; tick = ui.state === 'allowed' ? 1 : 0; el('len').value = '2 hours'; draw(); });
+</script>
+</body>
+</html>

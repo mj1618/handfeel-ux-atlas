@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book page with wait time and pick-up</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: var(--sp-3) var(--sp-8); border-bottom: 1px solid var(--line); min-height: 52px; }
+.top > * { min-width: 0; }
+.cover { --k: var(--c1); position: relative; display: flex; flex-direction: column; justify-content: space-between; flex: none; width: var(--w, 56px); aspect-ratio: 2 / 3; overflow: hidden; border-radius: 2px var(--r-sm) var(--r-sm) 2px; background: color-mix(in oklab, var(--k) 20%, var(--surface)); color: var(--text); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--k) 40%, var(--surface)); }
+.cover svg { position: absolute; inset: auto 0 0; width: 100%; color: var(--k); }
+.cover b { position: relative; padding: 10px 10px 0 12px; font-size: 13px; line-height: 16px; font-weight: 600; overflow-wrap: anywhere; }
+.k1 { --k: var(--c1); } .k2 { --k: var(--c2); } .k3 { --k: var(--c3); } .k4 { --k: var(--c4); } .k5 { --k: var(--c5); } .k6 { --k: var(--c6); }
+.yes { color: var(--good); font-weight: var(--fw-medium); }
+@media (max-width: 860px) { .top { padding-inline: var(--sp-4); } }
+.book { display: grid; grid-template-columns: 200px minmax(0, 560px); gap: var(--sp-10); justify-content: center; align-items: start; }
+.book h1 { margin: 0; font-size: var(--fs-32); line-height: var(--lh-32); } .book h1 + p { margin: 4px 0 var(--sp-6); }
+.way { align-items: center; } .way .ui-choice__text { flex: 1; min-width: 0; } .way .when { margin-left: auto; text-align: right; font-weight: 600; flex: none; max-width: 45%; }
+.when.is-now { color: var(--good); }
+.set { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-4); margin: var(--sp-5) 0; }
+.set > [hidden] { display: none; }
+.done { padding: var(--sp-5); border: 1px solid var(--line); border-radius: var(--r-lg); } .done h2 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); } .done p { margin: 6px 0 0; } .done .ui-row { margin-top: var(--sp-5); }
+@media (max-width: 720px) { .book { grid-template-columns: 88px minmax(0, 1fr); gap: var(--sp-4); } #cov .cover { --w: 88px !important; } #cov b { display: none; } .book > div { display: contents; } .ttl { align-self: center; } .book h1 { font-size: var(--fs-24); line-height: var(--lh-24); } .book h1 + p { margin-bottom: 0; } .rest { grid-column: 1 / -1; } .set { grid-template-columns: minmax(0, 1fr); } #go { width: 100%; } }
+</style>
+</head>
+<body>
+<header class="top"><b>Merriford Libraries</b><span class="ui-small ui-muted ui-truncate">Imogen Kerr</span></header>
+<main class="ui-page ui-page--wide"><div class="book"><span id="cov" style="display:contents"></span><div>
+  <div class="ttl"><h1 id="t"></h1><p class="ui-muted" id="a"></p></div>
+  <div class="rest">
+    <form id="form">
+      <div class="ui-choices ui-choices--list" role="radiogroup" aria-label="How do you want it" id="ways"></div>
+      <div class="set" id="set">
+        <div class="ui-field" id="f-br"><label class="ui-label" for="br">Pick up at</label><span class="ui-select"><select id="br"><option value="c">Central</option><option value="n">Northgate</option><option value="h">Harbourside</option></select></span></div>
+        <div class="ui-field"><label class="ui-label" for="nb">Not before <span class="ui-label__hint">Optional</span></label><div class="ui-control" data-ui-date id="nbox"><input class="ui-input" id="nb" data-min="2026-12-28" placeholder="As soon as possible" aria-describedby="nb-h"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div><p class="ui-help" id="nb-h">Away or busy? You keep your place in line.</p></div>
+      </div>
+      <button class="ui-btn ui-btn--primary ui-btn--lg" id="go"></button>
+    </form>
+    <section class="done" id="done" hidden tabindex="-1" aria-label="Your reservation"></section>
+  </div>
+</div></div></main>
+<script>
+/* The library: three branches, one shelf of gardening books. in = copies on the shelf now, of = copies owned, q = people waiting. */
+const BR = { c: 'Central', n: 'Northgate', h: 'Harbourside' };
+const bk = (id, t, a, y, call, sub, k, f, stock, q = 0, age = 'Adults') => ({ id, t, a, y, call, sub, k, f, stock, q, age });
+const BOOKS = [
+  bk('comp', 'Composting for Beginners', 'Bea Tamsin', 2022, '631.8 TAM', 'Soil', 5, ['Book', 'E-book'], { c: [1, 2], h: [1, 1] }),
+  bk('soil', 'Soil First', 'Amara Osei-Bonsu', 2023, '631.4 OSE', 'Soil', 2, ['Book', 'Audiobook'], { c: [0, 1], n: [1, 1] }),
+  bk('seed', 'Saving Your Own Seed', 'Ida Kowalczyk', 2017, '631.5 KOW', 'Soil', 4, ['Book'], { c: [1, 1] }),
+  bk('fruit', 'Fruit Trees for Small Gardens', 'Wendell Okoro', 2025, '634 OKO', 'Fruit', 6, ['Book', 'E-book'], { c: [0, 1], n: [0, 1] }, 7),
+  bk('prune', 'Pruning Without Fear', 'Greta Solheim', 2018, '634.04 SOL', 'Fruit', 1, ['Book', 'Large print'], { n: [1, 1], h: [0, 1] }),
+  bk('berry', 'The Berry Patch', 'Callum Reyes', 2020, '634.7 REY', 'Fruit', 3, ['Book'], { h: [1, 1] }),
+  bk('week', 'The Weekend Gardener', 'Priya Venkataraman', 2021, '635 VEN', 'Vegetables', 4, ['Book', 'Audiobook'], { c: [2, 2], h: [1, 2] }),
+  bk('first', 'First Garden: Growing Things with Children', 'Hana Mori', 2023, 'J 635 MOR', 'Vegetables', 6, ['Book'], { c: [1, 2], n: [1, 1] }, 0, 'Ages 6 to 9'),
+  bk('kitchen', 'The Small Kitchen Garden', 'Nora Haddow', 2024, '635.04 HAD', 'Vegetables', 1, ['Book', 'Large print', 'E-book'], { c: [2, 3], h: [1, 1] }),
+  bk('pots', 'Growing Vegetables in Pots', 'Tomas Lindqvist', 2022, '635.04 LIN', 'Vegetables', 3, ['Book', 'Large print', 'Audiobook'], { c: [0, 2], n: [0, 1] }, 5),
+  bk('salad', 'A Year of Salads from the Garden', 'Lucien Marchetti', 2020, '635.5 MAR', 'Vegetables', 5, ['Book'], { c: [1, 1] }),
+  bk('herb', 'Herbs for Windowsills and Balconies', 'June Abernathy', 2019, '635.7 ABE', 'Herbs', 2, ['Book', 'E-book'], { c: [0, 1], h: [1, 1] }),
+  bk('rose', 'Roses, Properly', 'Edmund Fairleigh', 2016, '635.93 FAI', 'Flowers', 6, ['Book', 'Large print'], { c: [1, 1] }),
+  bk('bulb', 'Bulbs for Every Month', 'Saskia de Wit', 2021, '635.94 DEW', 'Flowers', 4, ['Book'], { n: [1, 1] }),
+  bk('house', 'Houseplants That Forgive You', 'Marcus Delacroix', 2023, '635.96 DEL', 'Houseplants', 1, ['Book', 'E-book', 'Audiobook'], { c: [0, 2], n: [0, 1] }, 1),
+  bk('shade', 'Green in the Shade', 'Oona Bright', 2018, '635.95 BRI', 'Flowers', 3, ['Book'], { c: [1, 1] })
+];
+const book = id => BOOKS.find(b => b.id === id);
+const ART = ['<path d="M0 60V38C18 26 30 44 46 32S82 22 100 34v26Z" fill="currentColor"/>', '<circle cx="50" cy="52" r="30" fill="currentColor"/>', '<path d="M14 60V34h20v26Zm26 0V20h20v40Zm26 0V40h20v20Z" fill="currentColor"/>', '<path d="M50 60C20 52 20 18 50 4c30 14 30 48 0 56Z" fill="currentColor"/>'];
+const cover = (b, w = 56) => `<span class="cover k${b.k}" style="--w:${w}px" aria-hidden="true">${w > 90 ? `<b>${b.t}</b>` : ''}<svg viewBox="0 0 100 60">${ART[(b.y + b.k) % 4]}</svg></span>`;
+const copies = b => Object.values(b.stock).reduce((n, s) => n + s[1], 0);
+const inAt = (b, br) => (b.stock[br] || [0])[0];
+const elsewhere = b => Object.keys(b.stock).find(br => inAt(b, br));
+/* Loans last 3 weeks. Your place divided by the copies is how many loans must end first. */
+const waitText = b => { const r = Math.ceil((b.q + 1) / copies(b)); return r < 2 ? 'up to 3 weeks' : `${r * 3 - 3} to ${r * 3} weeks`; };
+const nth = n => n + (['th', 'st', 'nd', 'rd'][n % 10 > 3 || ~~(n % 100 / 10) === 1 ? 0 : n % 10]);
+const day = d => `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`;
+const inDays = n => day(ui.date.addDays(ui.date.today(), n));
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+let b, ways, pick, nb = '';
+const D = ui.date, range = () => { const r = Math.ceil((b.q + 1) / copies(b)); return [r * 21 - 21, r * 21].map(n => D.addDays(D.today(), n)); };
+function setWays() {
+  const e = elsewhere(b), at = $('#br').value, n = b.q;
+  ways = [
+    b.f.includes('Audiobook') && { id: 'audio', n: 'Audiobook', d: 'Plays in the app for 3 weeks', w: 'Now', now: 1, go: 'Borrow the audiobook now' },
+    b.f.includes('E-book') && { id: 'ebook', n: 'E-book', d: 'Opens in the app for 3 weeks', w: 'Now', now: 1, go: 'Borrow the e-book now' },
+    b.f.includes('Large print') && { id: 'large', n: 'Large print', d: at === 'h' ? 'On the shelf at Harbourside' : 'Comes over from Harbourside', w: at === 'h' ? 'Today' : inDays(2), now: at === 'h', go: 'Reserve the large print' },
+    { id: 'book', n: 'Book', d: e ? (inAt(b, at) ? `On the shelf, ${b.call}` : `Comes over from ${BR[e]}`) : `${n} people waiting for ${copies(b)} copies`, w: e ? (inAt(b, at) ? 'Today' : inDays(2)) : waitText(b).replace('up to', 'Up to'), now: inAt(b, at), go: 'Reserve the book' }
+  ].filter(Boolean);
+  if (e) ways.unshift(ways.pop());
+  $('#ways').innerHTML = ways.map(w => `<label class="ui-choice way"><input class="ui-radio" type="radio" name="w" value="${w.id}" ${w.id === pick ? 'checked' : ''}><span class="ui-choice__text"><span>${w.n}</span><span class="ui-small ui-muted">${w.d}</span></span><span class="when ${w.now ? 'is-now' : ''}">${w.w}</span></label>`).join('');
+  chosen();
+}
+const chosen = () => { const w = ways.find(x => x.id === pick), dig = pick === 'audio' || pick === 'ebook'; $('#go').textContent = w.go; $('#set').hidden = dig; };
+function finish() {
+  const w = ways.find(x => x.id === pick), at = BR[$('#br').value], [lo, hi] = range(), later = nb && D.fromIso(nb), dig = pick === 'audio' || pick === 'ebook', queue = pick === 'book' && !elsewhere(b);
+  $('#done').innerHTML = dig ? `<h2>It is yours until ${day(D.addDays(D.today(), 21))}</h2><p>Open it in the app. It goes back by itself.</p><div class="ui-row"><button class="ui-btn" data-x>Give it back</button></div>`
+    : `<h2>${queue ? `You are ${nth(b.q + 1)} in line` : 'Reserved for you'}</h2><p>${later && (!queue || later > lo) ? `We keep your place and bring it to ${at} after ${day(later)}.` : queue ? `Likely at ${at} between ${day(lo)} and ${day(hi)}.` : `At ${at}: ${w.w.toLowerCase() === 'today' ? 'within the hour' : w.w}.`}</p><p class="ui-muted">We send you a message, then hold it for 7 days.</p><div class="ui-row ui-row--wrap"><button class="ui-btn" data-e>Change</button><button class="ui-btn ui-btn--danger-quiet" data-x>Cancel reservation</button></div>`;
+  $('#form').hidden = true; $('#done').hidden = false; ui.settle($('#done'));
+}
+function open(id, p) { b = book(id); pick = p; $('#cov').innerHTML = cover(b, 200); $('#t').textContent = b.t; $('#a').textContent = `${b.a}, ${b.y}`; $('#form').hidden = false; $('#done').hidden = true; setWays(); }
+$('#ways').addEventListener('change', e => { pick = e.target.value; chosen(); });
+$('#br').onchange = setWays; $('#nbox').addEventListener('ui:change', e => { nb = e.detail.value || ''; });
+$('#form').onsubmit = e => { e.preventDefault(); if ($('#nb').getAttribute('aria-invalid') === 'true') return $('#nb').focus(); finish(); $('#done').focus(); };
+$('#done').onclick = e => { const x = e.target.closest('[data-x]'); if (!x && !e.target.closest('[data-e]')) return; $('#form').hidden = false; $('#done').hidden = true; ui.settle($('#form')); $('#go').focus(); if (x) ui.toast('Cancelled. The next person moves up.', { action: 'Undo', onAction: finish }); };
+document.addEventListener('ui:state', () => { nb = ''; const s = ui.state; open(s === 'on-the-shelf' ? 'kitchen' : 'pots', 'book'); queueMicrotask(() => { if (s === 'deliver-later') { nb = '2027-03-01'; $('#nbox').uiSet(nb); } else $('#nbox').uiSet(''); if (s === 'reserved' || s === 'deliver-later') finish(); }); });
+</script>
+</body>
+</html>

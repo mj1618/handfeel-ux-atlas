@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SLA by team</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page { max-width: 1120px; margin-inline: auto; }
+.ui-page > *, .ui-stack > * { min-width: 0; }
+h1 { font-size: var(--fs-16); line-height: 32px; font-weight: var(--fw-strong); }
+.top { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-6); align-items: center; justify-content: space-between; }
+.fig { font-size: 40px; line-height: 48px; font-weight: var(--fw-strong); letter-spacing: -.028em; font-variant-numeric: tabular-nums; text-wrap: balance; overflow-wrap: anywhere; }
+.why { font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); text-wrap: pretty; margin-top: var(--sp-1); } .why b { color: var(--text); font-weight: var(--fw-strong); }
+.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bad { color: var(--bad); font-weight: var(--fw-strong); }
+.rows { list-style: none; padding: 0; border-top: 1px solid var(--line); } .rows > li { border-bottom: 1px solid var(--line); padding: var(--sp-3) 0; display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); align-items: center; justify-content: space-between; } .rows > li > :first-child { flex: 1 1 160px; min-width: 0; }
+.per { display: flex; align-items: center; gap: var(--sp-1); } .per b { min-width: 172px; text-align: center; font-weight: var(--fw-medium); }
+.track { display: block; height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; } .track i { display: block; height: 100%; width: calc(var(--v) * 1%); background: var(--c1); }
+.pv { display: none; }
+@container ui-table (max-width: 640px) { .pv { display: inline; } .ui-table--reflow tbody tr.ui-table__expand:not([hidden]) { display: block; padding: 0; } .ui-table--reflow tbody tr.ui-table__expand > td { display: block; padding: 4px 0 12px; } .ui-table--reflow tfoot, .ui-table--reflow tfoot tr { display: block; } .ui-table--reflow tfoot td { display: none; border: 0 !important; } .ui-table--reflow tfoot tr { display: flex; justify-content: space-between; padding: 12px 16px 12px 2px; } .ui-table--reflow tfoot [data-m="title"], .ui-table--reflow tfoot [data-m="end"] { display: block; padding: 0; height: auto; } }
+@media (max-width: 640px) { .ui-page { padding-bottom: 96px; } .fig { font-size: 30px; line-height: 38px; } .per { width: 100%; justify-content: space-between; } .per b { min-width: 0; } }
+.m { width: 100%; border-collapse: separate; border-spacing: 4px; table-layout: fixed; margin-inline: -4px; } .m th { text-align: left; font-weight: var(--fw-medium); padding: 4px 8px 4px 0; overflow-wrap: anywhere; } .m thead th { font-size: var(--fs-13); color: var(--text-muted); vertical-align: bottom; } .m thead th:not(:first-child) { padding-left: 12px; } .m thead small { display: block; font-size: var(--fs-13); font-weight: var(--fw-regular); } .m tbody th small { display: block; font-size: var(--fs-13); color: var(--text-muted); font-weight: var(--fw-regular); }
+.m td { padding: 0; } .c { font: inherit; width: 100%; min-height: 60px; text-align: left; padding: 8px 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); cursor: pointer; display: grid; font-variant-numeric: tabular-nums; } .c:hover { background: var(--wash-1); } .c b { font-size: var(--fs-16); } .c span { font-size: var(--fs-13); color: var(--text-muted); }
+.c.low { background: color-mix(in oklab, var(--bad) 9%, var(--surface)); border-color: color-mix(in oklab, var(--bad) 40%, var(--surface)); } .c.low b { color: var(--bad); } .c.low span { color: var(--text); } .c[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--accent); }
+.nope { color: var(--text-muted); padding: 0 12px; } .pp { display: grid; grid-template-columns: minmax(0, 200px) minmax(0, 1fr) 124px; gap: var(--sp-4); align-items: center; width: 100%; } .pp .track { position: relative; overflow: visible; } .pp .track i { border-radius: 4px; } .pp .track u { position: absolute; top: -4px; bottom: -4px; left: calc(var(--g) * 1%); border-left: 2px solid var(--text); } .pp .n { text-align: right; } #ph { font-size: var(--fs-16); } .rows > li > .pp { flex: 1 1 100%; }
+@media (max-width: 640px) { .m, .m tbody { display: block; margin: 0; } .m thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .m tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding-bottom: var(--sp-4); } .m tbody th { grid-column: 1 / -1; } .m td::before { content: attr(data-l); display: block; font-size: var(--fs-12); color: var(--text-muted); } .c { padding: 6px 8px; min-height: 56px; } .c span { font-size: var(--fs-12); } .nope { padding: 0 8px; } .pp { grid-template-columns: minmax(0, 1fr) auto; gap: 6px var(--sp-3); } .pp .track { grid-column: 1 / -1; grid-row: 2; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="top"><h1 tabindex="-1">SLA by team</h1><span class="ui-segment" role="group" aria-label="Show"><button aria-pressed="true" data-value="share">Share in time</button><button aria-pressed="false" data-value="time">Usual time</button></span></header>
+  <div class="ui-stack ui-stack--lg" data-ui-when="default team-open all-kept">
+    <div aria-live="polite"><p class="fig" id="ans"></p><p class="why" id="sub"></p></div>
+    <table class="m"><caption class="ui-sr">Teams and promises, last 4 weeks</caption><thead id="mh"></thead><tbody id="mb"></tbody></table>
+    <section aria-live="polite"><h2 id="ph"></h2><p class="ui-small ui-muted" id="ps" style="padding-bottom:var(--sp-3)"></p><ul class="rows" id="pl"></ul></section>
+  </div>
+  <div data-ui-when="loading" hidden aria-busy="true" class="ui-stack ui-stack--lg"><span class="ui-sr">Loading</span><span class="ui-skel" style="width:min(420px,80%);height:40px"></span><span class="ui-skel" style="width:min(560px,95%)"></span><span class="ui-skel" style="height:200px"></span><span class="ui-skel"></span><span class="ui-skel"></span><span class="ui-skel" style="width:70%"></span></div>
+  <div data-ui-when="not-loaded" hidden><div class="ui-alert ui-alert--bad" role="alert"><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">The figures could not be loaded</p><p>Your inbox and orders still work. Nothing is lost.</p></div><button class="ui-btn ui-btn--sm" data-again>Try again</button></div></div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date;
+const sum = (a, f = x => x) => a.reduce((t, x, i) => t + f(x, i), 0), many = (n, w, p) => n.toLocaleString('en-AU') + ' ' + (n === 1 ? w : p || w + 's');
+const cash = n => (n < 0 ? '\u2212' : '') + '$' + Math.round(Math.abs(n)).toLocaleString('en-AU'), rnd = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const day = d => d.getDate() + ' ' + MON[d.getMonth()];
+document.addEventListener('click', e => { if (e.target.closest('[data-again]')) { ui.setState('default'); $('h1').focus(); ui.say('Loaded'); } });
+// Half of the cases were faster than the usual time (the median), so one that lay for weeks does not pull it up.
+const P = [['First reply', 95, 'within 4 working hours', 4, 'h'], ['Solved', 90, 'within 2 working days', 2, 'd'], ['Delivered', 95, 'by the date in the order', 0, '']];
+// share, usual time, cases, for each promise
+const TEAMS = [['Returns', [[78, 5.2, 164], [81, 2.4, 158], null], [['Malik Osei', 88, 61], ['Imogen Kaur', 84, 47], ['Oluwaseun Adebayo-Fitzgerald', 62, 56]]], ['Phone and chat', [[97, .3, 512], [92, .6, 498], null], [['Rosa Lindqvist', 98, 204], ['Tom Delgado', 97, 188], ['Grace Menon', 95, 120]]], ['Email', [[93, 2.6, 388], [88, 1.6, 371], null], [['Priya Raghunathan', 97, 142], ['Noah Krause', 94, 131], ['Kira Tanaka', 87, 115]]], ['Warehouse', [null, null, [96, 2.1, 634]], [['Leo Ashgrove', 98, 240], ['Olga Thornbury', 96, 214], ['Ines Moreau', 94, 180]]], ['Large orders', [[96, 1.4, 72], [94, 1.1, 70], [86, 6.5, 58]], [['Sami Redfern', 97, 40], ['Pavel Okafor', 95, 32]]]];
+let view, sel, T;
+const time = (v, i) => i === 0 ? (v < 1 ? Math.round(v * 60) + ' min' : v.toFixed(1) + ' h') : v.toFixed(1) + ' days';
+function draw() {
+  const cells = T.flatMap(([t, c], k) => c.map((x, i) => x && { t, k, i, s: x[0], n: x[2], gap: P[i][1] - x[0] }).filter(Boolean)), low = cells.filter(c => c.gap > 0).sort((a, b) => b.gap - a.gap), w = low[0]; if (!sel) sel = w ? [w.k, w.i] : [0, 0];
+  $('#ans').textContent = w ? w.t + ' ' + (w.i === 2 ? 'delivers' : 'answers') + ' ' + w.s + '% in time' : 'Every team keeps its promises'; $('#sub').innerHTML = w ? '<b>The goal is ' + P[w.i][1] + '%.</b> ' + (low.length > 1 ? low.length + ' of ' + cells.length + ' figures are below their goal.' : 'All other figures reach their goal.') + ' Last 4 weeks.' : 'Last 4 weeks.';
+  $('#mh').innerHTML = '<tr><th scope="col">Team</th>' + P.map(p => '<th scope="col">' + p[0] + '<small>' + (view === 'share' ? 'Goal ' + p[1] + '%' : p[3] ? 'Promised: ' + p[3] + (p[4] === 'h' ? ' hours' : ' days') : 'Promised date') + '</small></th>').join('') + '</tr>';
+  $('#mb').innerHTML = T.map(([t, c], k) => '<tr><th scope="row">' + t + '<small>' + T[k][2].length + ' people</small></th>' + c.map((x, i) => '<td data-l="' + P[i][0] + '">' + (x ? '<button class="c' + (x[0] < P[i][1] ? ' low' : '') + '" data-k="' + k + '" data-i="' + i + '" aria-pressed="' + (sel[0] === k && sel[1] === i) + '" aria-label="' + t + ', ' + P[i][0] + ', ' + x[0] + '% in time, goal ' + P[i][1] + '%"><b>' + (view === 'share' ? x[0] + '%' : time(x[1], i)) + '</b><span>' + (view === 'share' ? Math.round(x[2] * (100 - x[0]) / 100) + ' of ' + x[2] + ' late' : 'half were faster') + '</span></button>' : '<span class="nope">Not theirs</span>') + '</td>').join('') + '</tr>').join('');
+  const [k, i] = sel, x = T[k][1][i], base = sum(T[k][2], p => p[1] * p[2]) / sum(T[k][2], p => p[2]), G = P[i][1];
+  $('#ph').textContent = T[k][0] + ', ' + P[i][0].toLowerCase(); $('#ps').textContent = 'Promised ' + P[i][2] + '. The line marks the goal of ' + G + '%.';
+  $('#pl').innerHTML = T[k][2].map(p => { const n = Math.round(p[2] * x[2] / sum(T[k][2], p => p[2])), v = Math.min(100, Math.round(p[1] - base + x[0])); return [p[0], v, n]; }).sort((a, b) => a[1] - b[1]).map(p => '<li><div class="pp"><span>' + p[0] + '</span><span class="track" style="--v:' + p[1] + ';--g:' + G + '"><i></i><u></u></span><span class="n"><b' + (p[1] < G - 10 ? ' class="bad"' : '') + '>' + p[1] + '%</b> of ' + p[2] + '</span></div></li>').join('');
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) { sel = [+b.dataset.k, +b.dataset.i]; draw(); $('[data-k="' + sel[0] + '"][data-i="' + sel[1] + '"]').focus(); if (innerWidth < 641) $('#ph').scrollIntoView({ block: 'center', behavior: 'smooth' }); } });
+$('.ui-segment').addEventListener('ui:change', e => { view = e.detail.value; draw(); });
+document.addEventListener('ui:state', () => { view = 'share'; sel = ui.state === 'team-open' ? [4, 2] : null; T = TEAMS.map(([t, c, p]) => ui.state === 'all-kept' ? [t, c.map((x, i) => x && [Math.max(x[0], P[i][1] + 1), x[1] * .7, x[2]]), p.map((q, i) => [q[0], 97 - i % 2, q[2]])] : [t, c, p]); draw(); });
+</script>
+</body>
+</html>

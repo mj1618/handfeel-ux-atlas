@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cookies are off</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+main { max-width: var(--w, 960px); margin-inline: auto; padding: 48px 24px 64px; display: grid; gap: 24px; } main * { min-width: 0; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } h1:focus, h2:focus { outline: 0; }
+h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.012em; text-wrap: balance; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.g { display: grid; gap: var(--gap, 12px); align-content: start; } .q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.box { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 24px; background: var(--surface); }
+.steps { padding-left: 20px; display: grid; gap: 6px; line-height: 22px; } .steps b { font-weight: var(--fw-strong); }
+/* A picture of the browser's own setting. Its switch works, so that the fix can be tried. */
+.shot { border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface-2); padding: 12px 14px; display: grid; gap: 8px; } .shot > p { font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); }
+.shot .ui-choice { display: flex; align-items: center; flex-direction: row-reverse; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: 10px 12px; } .shot .ui-choice > span { flex: 1; overflow-wrap: anywhere; }
+.more { border: 0; background: none; padding: 0; cursor: pointer; font: inherit; min-height: 24px; text-align: start; justify-self: start; }
+@media (max-width: 640px) { main { padding: 24px 16px 40px; } h1 { font-size: 22px; line-height: 28px; } .box { padding: 16px; } .acts > .ui-btn:not(.ui-btn--link) { flex: 1 1 100%; } .more { min-height: 44px; } }
+/* This option */
+main { --w: 480px; padding-top: 56px; gap: 20px; }
+.lead { margin-top: 6px; line-height: 22px; text-wrap: pretty; }
+.ui-control + .ui-error { margin-top: 6px; }
+</style>
+</head>
+<body>
+<main>
+<div class="g" style="--gap:20px" data-view="off"><div><h1 tabindex="-1">Turn on cookies to sign in</h1><p class="lead">Your browser blocks all cookies. We need one, to remember that it is you while you work.</p></div>
+  <div class="ui-field"><label class="ui-label" for="b">Your browser</label><span class="ui-select"><select id="b"><option value="chrome">Chrome</option><option value="edge">Edge</option><option value="safari">Safari on a Mac</option><option value="other">Another browser</option></select></span></div>
+  <ol class="steps" id="steps"></ol>
+  <div class="shot"><p>Your browser’s settings (try it)</p><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="sw"><span id="sw-t"></span></label></div>
+  <div class="g" style="--gap:8px"><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="check">Check again</button><p class="q" id="said" role="status"></p></div></div>
+<form class="g" style="--gap:20px" data-view="on" hidden novalidate id="in"><div><h1 tabindex="-1">Sign in</h1><p class="lead ui-row"><i data-ui-icon="check"></i>Cookies are on</p></div>
+  <div class="ui-field"><label class="ui-label" for="mail">Email</label><input class="ui-input" id="mail" type="email" autocomplete="email" aria-describedby="mail-e"><p class="ui-error" id="mail-e" hidden><i data-ui-icon="alert sm"></i><span>Type your email, such as name@company.example</span></p></div>
+  <div class="ui-field"><label class="ui-label" for="pw">Password</label><div class="ui-control"><input class="ui-input" id="pw" type="password" autocomplete="current-password"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-reveal="pw" aria-label="Show password"><i data-ui-icon="eye"></i></button></div></div>
+  <button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block">Sign in</button></form>
+<div class="g" data-view="in" hidden><h1 tabindex="-1">You are signed in</h1><p>You stay signed in on this computer until you sign out.</p></div>
+</main>
+<script>
+const $ = id => document.getElementById(id), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+// One view at a time. After a press the heading of the new view gets the focus, and a double press does nothing.
+const view = (name, pressed) => { $$('[data-view]').forEach(v => { v.hidden = !v.dataset.view.split(' ').includes(name); }); if (pressed) { const v = $$('[data-view]').find(v => !v.hidden && v.querySelector('[tabindex="-1"]')); if (v) { v.querySelector('[tabindex="-1"]').focus(); ui.settle(v); } } };
+const wait = (button, ms, then) => { if (button.getAttribute('aria-busy') === 'true') return; button.setAttribute('aria-busy', 'true'); setTimeout(() => { button.removeAttribute('aria-busy'); then(); }, ms); };
+const fold = (button, part, open = part.hidden) => { part.hidden = !open; button.setAttribute('aria-expanded', open); };
+// The words are the browser's own, so that people can look for them.
+const HOW = { chrome: [['Open the menu at the top right, then <b>Settings</b>', 'Search the settings for <b>on-device site data</b>', 'Allow sites to save data on your device'], 'Sites can save data on your device'],
+  edge: [['Open the menu at the top right, then <b>Settings</b>', 'Choose <b>Privacy, search, and services</b>, then <b>Cookies</b>', 'Turn on <b>Allow sites to save and read cookie data</b>'], 'Allow sites to save and read cookie data'],
+  safari: [['In the menu bar, choose <b>Safari</b>, then <b>Settings</b>', 'Press <b>Advanced</b>', 'Untick <b>Block all cookies</b>'], 'Cookies are allowed'],
+  other: [['Open the settings of your browser', 'Search them for <b>cookies</b>', 'Allow cookies for <b>tallyroad.example</b>'], 'Allow cookies'] };
+const steps = () => { const [list, words] = HOW[$('b').value]; $('steps').innerHTML = list.map(s => `<li>${s}</li>`).join(''); $('sw-t').textContent = words; };
+$('b').onchange = steps;
+// Real page: write a small cookie and read it back. navigator.cookieEnabled alone is not always right.
+const ok = () => $('sw').checked;
+$('check').onclick = e => wait(e.currentTarget, 700, () => { if (ok()) return view('on', true); $('said').innerHTML = '<span class="ui-error" style="margin:0"><i data-ui-icon="alert sm"></i><span>Cookies are still off. Follow the steps, then check again.</span></span>'; });
+// Coming back from the settings is enough: the page looks by itself. Here the switch stands for that.
+$('sw').onchange = () => { if (ok()) { $('said').textContent = 'Cookies are on. One moment'; setTimeout(() => { if (ok() && !$$('[data-view=off]')[0].hidden) view('on', true); }, 900); } else said0(); };
+const said0 = () => { $('said').textContent = 'This page also checks by itself when you come back to it.'; };
+$('in').onsubmit = e => { e.preventDefault(); const bad = !/.+@.+\..+/.test($('mail').value); $('mail-e').hidden = !bad; bad ? $('mail').setAttribute('aria-invalid', 'true') : $('mail').removeAttribute('aria-invalid'); bad ? $('mail').focus() : wait(e.submitter, 700, () => view('in', true)); };
+document.addEventListener('ui:state', () => { const s = ui.state; $('b').value = s === 'another-browser' ? 'safari' : 'chrome'; $('sw').checked = s === 'turned-on'; steps(); said0(); view(s === 'turned-on' ? 'on' : 'off'); if (s === 'still-off') $('check').click(); });
+</script>
+</body>
+</html>

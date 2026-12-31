@@ -90,6 +90,8 @@ Steps stack with the picture of the address bar in full width. The steps are tho
 - [Message beside the button](https://mj1618.github.io/handfeel-ux-atlas/index/types/inline-messages/at-the-control.md) in Alerts and inline messages: The result appears next to the button you pressed, with Undo or a fix.
 - [Pre-call device check](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-permission-prompts/pre-call-device-check.md): A page before the call shows your picture and sound level, and names what does not work.
 - Alternative to [Site permissions panel at the address bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/visibility-settings/this-site-only.md) in Who can see and reach you: A small panel at the address: camera, microphone, alerts and sound of the site you are on.
+- Alternative to [Pop-up blocked message](https://mj1618.github.io/handfeel-ux-atlas/index/types/blocked-by-the-browser/pop-up-blocked.md) in Blocked by the browser: Says the new window was blocked and gives a button that opens it.
+- Alternative to [Cookies are off message with steps](https://mj1618.github.io/handfeel-ux-atlas/index/types/blocked-by-the-browser/cookies-are-off.md) in Blocked by the browser: In place of the sign-in form: why one cookie is needed, and three steps for your browser.
 
 ## Tested by agents, not by people
 

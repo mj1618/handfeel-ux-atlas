@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live restaurant dashboard</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page { max-width: 1120px; margin-inline: auto; }
+.ui-page > *, .ui-stack > * { min-width: 0; }
+h1 { font-size: var(--fs-16); line-height: 32px; font-weight: var(--fw-strong); }
+.top { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-6); align-items: center; justify-content: space-between; }
+.fig { font-size: 40px; line-height: 48px; font-weight: var(--fw-strong); letter-spacing: -.028em; font-variant-numeric: tabular-nums; text-wrap: balance; overflow-wrap: anywhere; }
+.why { font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); text-wrap: pretty; margin-top: var(--sp-1); } .why b { color: var(--text); font-weight: var(--fw-strong); }
+.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bad { color: var(--bad); font-weight: var(--fw-strong); }
+.rows { list-style: none; padding: 0; border-top: 1px solid var(--line); } .rows > li { border-bottom: 1px solid var(--line); padding: var(--sp-3) 0; display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); align-items: center; justify-content: space-between; } .rows > li > :first-child { flex: 1 1 160px; min-width: 0; }
+.per { display: flex; align-items: center; gap: var(--sp-1); } .per b { min-width: 172px; text-align: center; font-weight: var(--fw-medium); }
+.track { display: block; height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; } .track i { display: block; height: 100%; width: calc(var(--v) * 1%); background: var(--c1); }
+.pv { display: none; }
+@container ui-table (max-width: 640px) { .pv { display: inline; } .ui-table--reflow tbody tr.ui-table__expand:not([hidden]) { display: block; padding: 0; } .ui-table--reflow tbody tr.ui-table__expand > td { display: block; padding: 4px 0 12px; } .ui-table--reflow tfoot, .ui-table--reflow tfoot tr { display: block; } .ui-table--reflow tfoot td { display: none; border: 0 !important; } .ui-table--reflow tfoot tr { display: flex; justify-content: space-between; padding: 12px 16px 12px 2px; } .ui-table--reflow tfoot [data-m="title"], .ui-table--reflow tfoot [data-m="end"] { display: block; padding: 0; height: auto; } }
+@media (max-width: 640px) { .ui-page { padding-bottom: 96px; } .fig { font-size: 30px; line-height: 38px; } .per { width: 100%; justify-content: space-between; } .per b { min-width: 0; } }
+.bars { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: var(--sp-2); position: relative; padding-top: var(--sp-6); }
+.slot { font: inherit; color: var(--text); background: none; border: 0; padding: 0 0 4px; display: grid; gap: 4px; cursor: pointer; border-radius: var(--r-md); text-align: center; font-variant-numeric: tabular-nums; }
+.col { height: 180px; display: flex; flex-direction: column; justify-content: flex-end; border-bottom: 1px solid var(--line-press); } .col b { font-size: var(--fs-13); line-height: 18px; margin: 0 auto 1px; padding: 0 4px; border-radius: 3px; position: relative; z-index: 3; background: var(--surface); }
+.col i { display: block; background: var(--c1); height: calc(var(--v) * 1.5px); border-radius: 3px 3px 0 0; } .col .o { background: var(--bad); } .col .o + i { border-radius: 0; }
+.slot.later i:not(.o) { background: color-mix(in oklab, var(--c1) 32%, var(--surface)); box-shadow: inset 0 0 0 1px var(--c1); } .slot:hover .col { background: var(--wash-1); } .slot[aria-pressed="true"] { background: var(--wash-accent); } .slot[aria-pressed="true"] small { font-weight: var(--fw-strong); color: var(--text); }
+.slot small { font-size: var(--fs-13); color: var(--text-muted); } .over b { color: var(--bad); }
+.cap { position: absolute; left: 0; right: 0; top: calc(var(--sp-6) + 180px - 135px); border-top: 1px dashed var(--text-muted); z-index: 2; pointer-events: none; } .cap span { position: absolute; left: 0; bottom: 2px; font-size: var(--fs-13); color: var(--text-muted); background: var(--surface); padding-right: 6px; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: var(--sp-6) var(--sp-10); } .two h2 { font-size: var(--fs-16); padding-bottom: var(--sp-2); }
+@media (max-width: 640px) { .bars { gap: 3px; } .slot small { font-size: var(--fs-12); } .slot small span { display: none; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="top"><h1 tabindex="-1">Tonight</h1><span class="ui-small ui-muted" id="at"></span></header>
+  <div class="ui-stack ui-stack--lg" data-ui-when="default quiet-night out-of-date">
+    <div class="ui-alert ui-alert--warn" id="old" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">The till at the bar has been offline since 7:05 pm</p><p>Its sales are missing below. Guests and tables are up to date.</p></div></div>
+    <div aria-live="polite"><p class="fig" id="ans"></p><p class="why" id="sub"></p></div>
+    <dl class="ui-stats" id="st"></dl>
+    <section aria-labelledby="gh"><h2 class="ui-strong" id="gh" style="font-size:var(--fs-16)">Guests in the house</h2><div class="bars" id="g"></div></section>
+    <div class="two"><section aria-live="polite"><h2 id="lh"></h2><ul class="rows" id="ll"></ul></section><section><h2>Waiting for food</h2><ul class="rows" id="wf"></ul></section></div>
+  </div>
+  <div data-ui-when="loading" hidden aria-busy="true" class="ui-stack ui-stack--lg"><span class="ui-sr">Loading</span><span class="ui-skel" style="width:min(420px,80%);height:40px"></span><span class="ui-skel" style="width:min(560px,95%)"></span><span class="ui-skel" style="height:200px"></span><span class="ui-skel"></span><span class="ui-skel"></span><span class="ui-skel" style="width:70%"></span></div>
+  <div data-ui-when="not-loaded" hidden><div class="ui-alert ui-alert--bad" role="alert"><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">The figures could not be loaded</p><p>Tables and orders on the till still work.</p></div><button class="ui-btn ui-btn--sm" data-again>Try again</button></div></div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date;
+const sum = (a, f = x => x) => a.reduce((t, x, i) => t + f(x, i), 0), many = (n, w, p) => n.toLocaleString('en-AU') + ' ' + (n === 1 ? w : p || w + 's');
+const cash = n => (n < 0 ? '\u2212' : '') + '$' + Math.round(Math.abs(n)).toLocaleString('en-AU'), rnd = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const day = d => d.getDate() + ' ' + MON[d.getMonth()];
+document.addEventListener('click', e => { if (e.target.closest('[data-again]')) { ui.setState('default'); $('h1').focus(); ui.say('Loaded'); } });
+const SEATS = 90, NOW = 5, T = i => (5 + Math.floor(i / 2)) + (i % 2 ? ':30' : '') + ' pm'; let H, P, sel;
+const parties = () => [['Nadia Okafor', 6, 6], ['Hugo Krause', 6, 2], ['Whitcombe & Partners Accountants', 6, 8], ['Elena Moreau', 6, 4], ['Sami Tanaka', 6, 4], ['Olga Redfern', 6, 6], ['Jonas Menon', 7, 4], ['Ruth Marlowe', 7, 2], ['Ben Calloway', 7, 6], ['Mina Ashgrove', 8, 2], ['Pavel Thornbury', 8, 2]].map(([n, s, g]) => ({ n, s, g, asked: '' }));
+function draw() {
+  const quiet = ui.state === 'quiet-night', over = H.findIndex((h, i) => i > NOW && h > SEATS), stale = ui.state === 'out-of-date';
+  $('#at').textContent = 'Monday 28 December, 7:40 pm';
+  $('#ans').textContent = H[NOW] + ' of ' + SEATS + ' seats taken';
+  $('#sub').innerHTML = '<b>' + (over > 0 ? T(over) + ' is overbooked by ' + (H[over] - SEATS) + ' seats.</b> ' : 'Enough seats for everybody who booked.</b> ') + sum(P, p => p.g) + ' more guests are booked tonight.';
+  const s = quiet ? [2140, 3760, 41, 'Table 4', 9] : [stale ? 3390 : 4180, 3760, stale ? 36 : 29, 'Table 12', 26];
+  $('#st').innerHTML = [['Sales so far' + (stale ? ', without the bar' : ''), cash(s[0]), cash(s[1]) + ' last Monday by now'], ['Labour, share of sales', s[2] + '%', 'goal 28%'], ['Longest wait for food', s[4] + ' min', s[3]]].map(x => '<div class="ui-stat"><dt>' + x[0] + '</dt><dd class="n">' + x[1] + ' <span class="ui-delta">' + x[2] + '</span></dd></div>').join('');
+  $('#g').innerHTML = '<div class="cap" aria-hidden="true"><span>' + SEATS + ' seats</span></div>' + H.map((h, i) => { const o = Math.max(0, h - SEATS); return '<button class="slot' + (i > NOW ? ' later' : '') + (o ? ' over' : '') + '" data-s="' + i + '" aria-pressed="' + (sel === i) + '" aria-label="' + T(i) + ', ' + h + ' guests' + (i > NOW ? ' booked' : '') + (o ? ', ' + o + ' more than seats' : '') + '"><span class="col"><b>' + h + '</b>' + (o ? '<i class="o" style="--v:' + o + '"></i>' : '') + '<i style="--v:' + (h - o) + '"></i></span><small>' + (i === NOW ? '<b>Now</b>' : T(i).replace(' pm', '<span> pm</span>')) + '</small></button>'; }).join('');
+  const L = P.filter(p => p.s === sel).sort((a, b) => b.g - a.g);
+  if (sel <= NOW) { $('#lh').textContent = sel === NOW ? 'In the house now' : 'At ' + T(sel); $('#ll').innerHTML = '<li><span>Guests</span><b class="n">' + H[sel] + '</b></li><li><span>Seats free</span><b class="n">' + (SEATS - H[sel]) + '</b></li>'; }
+  else { $('#lh').textContent = 'Arriving at ' + T(sel) + ': ' + many(sum(L, p => p.g), 'guest'); $('#ll').innerHTML = L.map(p => '<li><span class="ui-two ui-two--wrap"><span>' + esc(p.n) + '</span><small>' + many(p.g, 'guest') + '</small></span>' + (p.asked ? '<span class="ui-small ui-muted">' + p.asked + '</span>' : sel < H.length - 1 ? '<button class="ui-btn ui-btn--sm" data-p="' + esc(p.n) + '" aria-label="Offer ' + esc(p.n) + ' ' + T(sel + 1) + '">Offer ' + T(sel + 1) + '</button>' : '') + '</li>').join('') || '<li><span class="ui-muted">Nobody booked for this time</span></li>'; }
+  $('#wf').innerHTML = (quiet ? [['Table 4', 2, 9]] : [['Table 12', 4, 26], ['Table 7', 6, 19], ['Table 3', 2, 11]]).map(t => '<li><span class="ui-two"><span>' + t[0] + '</span><small>' + t[1] + ' guests</small></span><span class="n' + (t[2] > 20 ? ' bad' : '') + '">' + t[2] + ' min</span></li>').join('');
+}
+// A party that comes half an hour later stays an hour and a half from then on.
+function shift(p, by) { const a = by > 0 ? p.s : p.s + by; H[a] -= by * p.g; if (a + 3 < H.length) H[a + 3] += by * p.g; p.s += by; }
+document.addEventListener('click', e => { const s = e.target.closest('[data-s]'), b = e.target.closest('[data-p]');
+  if (s) { sel = +s.dataset.s; draw(); $('[data-s="' + sel + '"]').focus(); }
+  if (b) { const p = P.find(p => p.n === b.dataset.p), at = p.s; p.asked = 'Asked, no answer yet'; draw(); ($('#ll [data-p]') || $('[data-s="' + sel + '"]')).focus();
+    setTimeout(() => { if (!P.includes(p)) return; const f = document.activeElement?.dataset?.p; shift(p, 1); p.asked = 'Said yes to ' + T(at + 1); draw(); if (f) [...$$('[data-p]')].find(x => x.dataset.p === f)?.focus(); ui.toast(p.n + ' said yes to ' + T(at + 1), { kind: 'good' }); }, 2500); } });
+document.addEventListener('keydown', e => { const b = e.target.closest?.('[data-s]'), d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (b && d) { e.preventDefault(); $('[data-s="' + (+b.dataset.s + d) + '"]')?.focus(); } });
+document.addEventListener('ui:state', () => { const q = ui.state === 'quiet-night'; H = q ? [8, 14, 22, 28, 31, 27, 34, 26, 14, 6] : [18, 34, 52, 61, 66, 64, 96, 84, 58, 31]; P = parties(); if (q) P = P.filter((p, i) => i % 3 === 1); sel = 6; $('#old').hidden = ui.state !== 'out-of-date'; draw(); });
+</script>
+</body>
+</html>

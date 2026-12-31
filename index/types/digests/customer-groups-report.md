@@ -75,3 +75,4 @@ The group list keeps its three columns. The chosen group opens under the list.
 - [Customer segments list](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-lists/segments-with-size.md) in Customer, company and lead lists: Named groups with how many are in them, how that changed and what uses them.
 - [Funnels and retention](https://mj1618.github.io/handfeel-ux-atlas/index/types/funnel-retention-charts.md): See where people drop out, and whether customers stay.
 - [Inactive customer alerts](https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights/gone-quiet.md) in To-do cards and insights: Lists regulars who are late against their own habit, with the message ready to send.
+- Alternative to [Written report with live figures](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-stories/report-with-live-figures.md) in Data stories and written reports: Plain sentences with figures inside that follow the month you choose.

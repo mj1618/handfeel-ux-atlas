@@ -75,3 +75,4 @@ While recording the product fills the screen, with a dark bar at the bottom: 2 s
 - [Screen recording controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/screenshot-tools/screen-recording-controls.md): A small floating bar with the time, pause, microphone, camera and Stop while you record.
 - [Screenshot markup editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/screenshot-tools/screenshot-markup-editor.md): Draw arrows, boxes, numbers and text on the shot, and blur what is private.
 - [Documentation pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md): Find the exact piece I need, copy it, and get back to work.
+- Alternative to [Exploratory testing session](https://mj1618.github.io/handfeel-ux-atlas/index/types/software-testing/exploratory-session.md) in Testing a new version by hand and by picture: A question, a clock and one box for notes. Mark a note as a bug and it becomes a report.

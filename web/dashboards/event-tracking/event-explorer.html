@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Event explorer with a live event stream</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.top { display: flex; align-items: center; gap: 12px; } h1 { margin: 0 auto 0 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); }
+.dot { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid currentColor; } [aria-pressed="true"] .dot { background: currentColor; }
+.mins { margin: 0; } .mins > div { display: flex; align-items: flex-end; gap: 3px; height: 56px; border-bottom: 1px solid var(--line-press); } .mins button { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; background: none; display: flex; align-items: flex-end; cursor: pointer; } .mins button span { width: 100%; min-height: 1px; border-radius: 2px 2px 0 0; background: color-mix(in oklab, var(--accent) 45%, var(--surface)); } .mins button:hover span, .mins button[aria-pressed="true"] span { background: var(--accent); } .mins button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; } .mins figcaption { display: flex; justify-content: space-between; margin-top: 4px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+.bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .bar .ui-control { flex: 1 1 240px; max-width: 360px; min-width: 0; }
+.new { position: sticky; top: 8px; z-index: 3; justify-self: center; display: flex; }
+.ui-table { table-layout: fixed; } .ui-table th:nth-child(1) { width: 130px; } .ui-table th:nth-child(2) { width: 220px; } .ui-table th:nth-child(4) { width: 34%; }
+.ev { min-height: 24px; display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: none; color: inherit; font: var(--fw-medium) var(--fs-14)/20px var(--font-ui); text-align: left; cursor: pointer; } .ev .ui-icon { color: var(--text-muted); flex: none; } tr.row { cursor: pointer; } tr.row.is-open td { border-bottom-color: transparent; } td.cut { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fresh td { animation: in 1.6s var(--ease-out); } @keyframes in { from { background: var(--wash-accent); } }
+.props { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--sp-8); padding: 0 0 var(--sp-4) 22px; white-space: normal; } .props h3 { margin: 4px 0; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); color: var(--text-muted); } .props dl { margin: 0; } .props dl > div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 12px; padding: 5px 0; border-top: 1px solid var(--line); } .props dt { color: var(--text-muted); } .props dd { margin: 0; overflow-wrap: anywhere; } .props dd button { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line-field); text-underline-offset: 3px; } .props dd button:hover { color: var(--accent); } .props .act { grid-column: 1 / -1; margin-top: 12px; }
+@media (prefers-reduced-motion: reduce) { .fresh td { animation: none; } }
+@media (max-width: 760px) { h1 { font-size: 22px; } .props { grid-template-columns: minmax(0, 1fr); gap: 12px; padding-left: 0; } .bar .ui-control { max-width: none; flex-basis: 100%; } .mins button:nth-child(-n+10) { display: none; } .ui-table { table-layout: auto; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <div class="top"><h1>Events</h1><button class="ui-btn ui-btn--toggle" id="live" aria-pressed="true"><span class="dot"></span><span>Live</span></button></div>
+  <div id="stopped" hidden class="ui-alert ui-alert--bad"><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">No events since 1:59 pm</p><p>There are usually about 6 a minute. The website was changed at 1:58 pm.</p></div><button class="ui-btn ui-btn--sm" id="last">Show the last ones</button></div>
+  <div id="body" class="ui-stack ui-stack--lg">
+    <figure class="mins"><div role="group" aria-label="Events per minute" id="mins"></div><figcaption><span id="from"></span><span id="sum"></span><span>Now</span></figcaption></figure>
+    <div class="bar"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="find" type="search" placeholder="Person, page or value" aria-label="Find in events" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
+      <button class="ui-btn" data-ui-menu="kinds"><span id="kind-l">All events</span><i data-ui-icon="chevron-down sm"></i></button><span id="chips" class="ui-row ui-row--wrap"></span></div>
+    <button class="ui-btn ui-btn--primary new" id="new" hidden></button>
+    <div id="list"></div>
+  </div>
+  <div id="none" class="ui-empty" hidden><i data-ui-art="search"></i><h3>No event has arrived yet</h3><p>Put this line on every page of your site. The first event shows here within seconds.</p><div class="ui-code" style="width:100%;max-width:560px;text-align:left"><div class="ui-code__head">Before the closing head tag<button class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-copy="#snip">Copy</button></div><pre id="snip" style="white-space:pre-wrap;overflow-wrap:anywhere"><code>&lt;script defer src="https&#58;//count.pellrowe.example/v2" data-site="8841"&gt;&lt;/script&gt;</code></pre></div><p><span class="ui-spinner ui-spinner--sm" role="img" aria-label="Waiting"></span> Waiting for the first event</p></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="kinds" popover></div>
+<script>
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape;
+/* Pellrowe is an invented invoicing app with a website. It is 2:41 pm on Monday 28 December 2026. */
+const NOW = 14 * 3600 + 41 * 60 + 8;
+const clock = (s, sec = true) => { const h = Math.floor(s / 3600) % 24, m = Math.floor(s / 60) % 60, p = (n) => String(n).padStart(2, '0'); return `${h % 12 || 12}:${p(m)}${sec ? `:${p(Math.floor(s) % 60)}` : ''} ${h < 12 ? 'am' : 'pm'}`; };
+const PEOPLE = [['Priya Raghunathan', 'priya@lowerfield.example', 'Melbourne', 'Chrome on a Mac'], ['Tom Abernethy', 'tom@abernethyjoinery.example', 'Hobart', 'Safari on an iPhone'], ['Visitor 7F3A', '', 'Perth', 'Chrome on Android'], ['Margaux Oyelaran-Whitcombe', 'margaux.oyelaran-whitcombe@bellbirdprimary.example', 'Geelong', 'Edge on Windows'], ['Visitor C210', '', 'Auckland', 'Safari on an iPad'], ['Daniel Osei', 'daniel@oseiandco.example', 'Brisbane', 'Chrome on Windows'], ['Visitor 09BE', '', 'Sydney', 'Safari on an iPhone'], ['Ailsa McKinnon', 'ailsa@mckinnonfloral.example', 'Adelaide', 'Firefox on a Mac']];
+const KINDS = { 'Page viewed': (r) => ({ page: ['/pricing', '/', '/features/reminders', '/help/bank-feeds', '/welcome'][r % 5], 'time on page': `${8 + (r * 7) % 90} s` }), 'Trial started': (r) => ({ plan: ['Solo', 'Studio'][r % 2], 'signed up with': ['email', 'Google'][r % 2] }), 'Invoice created': (r) => ({ amount: [4290, 318.4, 1204, 86.5][r % 4], currency: 'AUD', lines: 1 + r % 5 }), 'Invoice sent': (r) => ({ amount: [4290, 318.4, 1204, 86.5][r % 4], currency: 'AUD', 'sent by': ['email', 'link'][r % 2] }), 'Price list downloaded': () => ({ file: 'price-list-2027.pdf', page: '/pricing' }), 'Demo booked': () => ({ day: '6 January 2027', people: 4 }), 'Payment failed': () => ({ reason: 'card has expired', amount: 49, plan: 'Studio' }) };
+const ORDER = ['Page viewed', 'Page viewed', 'Invoice created', 'Page viewed', 'Invoice sent', 'Page viewed', 'Trial started', 'Page viewed', 'Page viewed', 'Invoice created', 'Page viewed', 'Price list downloaded', 'Page viewed', 'Invoice sent', 'Page viewed', 'Demo booked', 'Page viewed', 'Payment failed', 'Page viewed'];
+const show = (k, v) => k === 'amount' ? ui.money(v) : String(v);
+let n = 0; const make = (at) => { const i = n++, kind = ORDER[(i * 7) % ORDER.length], known = /Invoice|Payment|Trial/.test(kind) ? PEOPLE.filter((x) => x[1]) : PEOPLE, p = known[(i * 3 + (i >> 2)) % known.length]; return { id: `e${i}`, at, kind, p, own: KINDS[kind](i), visit: { person: p[0], email: p[1], city: p[2], browser: p[3], 'came from': ['Google', 'a link in an email', 'the address bar'][i % 3] } }; };
+let all, now, live, waiting, open, kind, minute, only, timer, gap = 0;
+const seed = (until = NOW) => { n = 0; all = []; let t = until - 30 * 60 + 20, i = 0; while (t < until - 2) { all.push(make(t)); t += 6 + ((i * 37) % 13) + (i % 29 === 0 ? 20 : 0); i++; } all.reverse(); };
+const detail = (e) => Object.entries(e.own).slice(0, 2).map(([k, v]) => show(k, v)).join(', ');
+const hit = (e) => (!kind || e.kind === kind) && (minute === null || Math.floor((now - e.at) / 60) === minute) && only.every(([k, v]) => String(({ ...e.own, ...e.visit })[k]) === v) && ui.matches([e.kind, ...Object.values(e.visit), ...Object.values(e.own)].join(' '), $('#find').value);
+const row = (e, fresh) => { const on = open === e.id; return `<tr class="row ${on ? 'is-open' : ''} ${fresh ? 'fresh' : ''}" data-id="${e.id}"><td data-m="end" class="ui-num ui-muted">${clock(e.at)}</td><td data-m="title"><button class="ev" aria-expanded="${on}">${ui.icon(on ? 'chevron-down' : 'chevron-right', 'sm')}${e.kind}</button></td><td data-m="meta" class="cut">${e.p[0]}</td><td class="cut ui-muted">${esc(detail(e))}</td></tr>${on ? `<tr class="ui-table__expand" data-for="${e.id}"><td colspan="4" data-m="title"><div class="props">${[['Sent with the event', e.own], ['About the visit', e.visit]].map(([t, o]) => `<div><h3>${t}</h3><dl>${Object.entries(o).filter(([, v]) => v !== '').map(([k, v]) => `<div><dt>${k}</dt><dd><button data-only="${esc(k)}" data-v="${esc(String(v))}" aria-label="Show only events where ${esc(k)} is ${esc(show(k, v))}">${esc(show(k, v))}</button></dd></div>`).join('')}</dl></div>`).join('')}<div class="act"><button class="ui-btn ui-btn--sm" data-ui-copy="${esc(JSON.stringify({ event: e.kind, time: clock(e.at), ...e.own, ...e.visit }, null, 1))}">Copy as text</button></div></div></td></tr>` : ''}`; };
+const mins = () => { const c = Array(30).fill(0); all.forEach((e) => { const m = Math.floor((now - e.at) / 60); if (m >= 0 && m < 30 && (!kind || e.kind === kind)) c[m]++; }); const top = Math.max(...c, 1); const f = document.activeElement?.dataset?.min; $('#mins').innerHTML = c.map((x, m) => `<button data-min="${m}" aria-pressed="${minute === m}" aria-label="${clock(now - m * 60, false)}: ${x} events"><span style="height:${x / top * 100}%"></span></button>`).reverse().join(''); if (f) $(`[data-min="${f}"]`)?.focus(); $('#sum').textContent = minute === null ? `${c.reduce((a, b) => a + b, 0)} events in 30 minutes` : `${clock(now - minute * 60, false)}: ${c[minute]} events`; $('#from').textContent = matchMedia('(max-width: 760px)').matches ? '20 min ago' : '30 min ago'; };
+const list = () => {
+  const l = all.filter(hit), cut = l.slice(0, 60);
+  $('#list').innerHTML = l.length ? `<div class="ui-tablewrap"><table class="ui-table ui-table--compact ui-table--reflow"><thead><tr><th>Time</th><th>Event</th><th>Who</th><th>Details</th></tr></thead><tbody>${cut.map((e) => row(e)).join('')}</tbody></table></div>${l.length > 60 ? `<p class="ui-small ui-muted">The newest 60 of ${l.length}. Search or press a minute to see others.</p>` : ''}` : `<div class="ui-empty"><h3>No event fits</h3><p>Nothing in the last 30 minutes. It may still arrive while Live is on.</p><div class="ui-empty__actions"><button class="ui-btn" id="reset">Show all events</button></div></div>`;
+  $('#chips').innerHTML = [...only.map(([k, v], i) => `<span class="ui-chip"><button type="button" tabindex="-1">${esc(k)} <b>${esc(show(k, k === 'amount' ? +v : v))}</b></button><button type="button" data-off="${i}" aria-label="Remove ${esc(k)}">${ui.icon('x', 'sm')}</button></span>`), minute !== null ? `<span class="ui-chip"><button type="button" tabindex="-1">Minute <b>${clock(now - minute * 60, false)}</b></button><button type="button" data-off="m" aria-label="Remove minute">${ui.icon('x', 'sm')}</button></span>` : ''].join('');
+  $('#kind-l').textContent = kind || 'All events';
+};
+const busy = () => !live || open || minute !== null || scrollY > 260;
+const pill = () => { const b = $('#new'); b.hidden = !waiting.length || !live; b.textContent = `${waiting.length} new event${waiting.length === 1 ? '' : 's'}`; };
+const flush = () => { waiting = []; open = null; minute = null; pill(); mins(); list(); };
+const tick = () => { now += 3; if (hf.paused || !live) return; if (++gap % 2) return; const e = make(now); all.unshift(e); if (busy()) { if (hit(e)) waiting.push(e); pill(); return; } mins(); if (hit(e)) { const b = $('#list tbody'); if (b) { b.insertAdjacentHTML('afterbegin', row(e, true)); if (b.rows.length > 60) b.lastElementChild.remove(); } else list(); } };
+const setLive = (on) => { live = on; $('#live').setAttribute('aria-pressed', on); $('#live span:last-child').textContent = on ? 'Live' : 'Paused'; if (on) flush(); else pill(); };
+const toggle = (id) => { open = open === id ? null : id; list(); $(`[data-id="${id}"] .ev`)?.focus({ preventScroll: true }); if (!open && waiting.length && scrollY <= 260) flush(); };
+document.addEventListener('click', (e) => { let b; const at = (s) => e.target.closest?.(s);
+  if (b = at('[data-only]')) { const k = b.dataset.only; only = [...only.filter((x) => x[0] !== k), [k, b.dataset.v]]; open = null; list(); $('#chips button:last-of-type')?.focus(); } else if (b = at('tr.row')) toggle(b.dataset.id);
+  else if (b = at('[data-min]')) { minute = minute === +b.dataset.min ? null : +b.dataset.min; open = null; mins(); list(); } else if (b = at('[data-off]')) { if (b.dataset.off === 'm') minute = null; else only.splice(+b.dataset.off, 1); mins(); list(); $('#find').focus(); }
+  else if (b = at('[data-kind]')) { kind = b.dataset.kind; kinds(); mins(); list(); } else if (at('#reset')) { kind = ''; minute = null; only = []; $('#find').value = ''; kinds(); mins(); list(); $('#find').focus(); } else if (at('#new')) { flush(); scrollTo({ top: 0 }); $('.ev')?.focus({ preventScroll: true }); } });
+const kinds = () => { $('#kinds').innerHTML = ['', ...Object.keys(KINDS)].map((k) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${k === kind}" data-kind="${k}">${ui.icon('check')}<span>${k || 'All events'}</span></button>`).join(''); };
+$('#live').addEventListener('click', () => setLive(!live)); $('#find').addEventListener('input', () => { open = null; list(); });
+$('#list').addEventListener('keydown', (e) => { const d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!d || !e.target.matches('.ev')) return; e.preventDefault(); const l = $$('.ev'); (l[l.indexOf(e.target) + d] || $('#find')).focus(); });
+$('#last').addEventListener('click', () => { $('#list').scrollIntoView(); $('.ev')?.focus(); });
+document.addEventListener('ui:state', () => { const s = ui.state; clearInterval(timer); now = NOW; waiting = []; open = null; kind = ''; minute = null; only = []; live = !['paused', 'stopped'].includes(s); $('#find').value = s === 'no-match' ? 'refund' : '';
+  seed(s === 'stopped' ? NOW - 42 * 60 : NOW); if (s === 'stopped') now = NOW; if (s === 'open') open = all.find((e) => e.kind === 'Invoice sent').id; if (s === 'filtered') only = [['plan', 'Studio']];
+  $('#none').hidden = s !== 'empty'; $('#body').hidden = s === 'empty'; $('.top .ui-btn').hidden = s === 'empty'; $('#stopped').hidden = s !== 'stopped'; $('.mins').hidden = s === 'stopped'; $('.top .ui-btn').hidden ||= s === 'stopped';
+  $('#live').setAttribute('aria-pressed', live); $('#live span:last-child').textContent = live ? 'Live' : 'Paused'; kinds(); pill(); mins(); list(); if (s !== 'empty' && s !== 'stopped') timer = setInterval(tick, 2000); });
+</script>
+</body>
+</html>

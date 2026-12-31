@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deal ageing by person</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page { max-width: 1120px; margin-inline: auto; }
+.ui-page > *, .ui-stack > * { min-width: 0; }
+h1 { font-size: var(--fs-16); line-height: 32px; font-weight: var(--fw-strong); }
+.top { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-6); align-items: center; justify-content: space-between; }
+.fig { font-size: 40px; line-height: 48px; font-weight: var(--fw-strong); letter-spacing: -.028em; font-variant-numeric: tabular-nums; text-wrap: balance; overflow-wrap: anywhere; }
+.why { font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); text-wrap: pretty; margin-top: var(--sp-1); } .why b { color: var(--text); font-weight: var(--fw-strong); }
+.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bad { color: var(--bad); font-weight: var(--fw-strong); }
+.rows { list-style: none; padding: 0; border-top: 1px solid var(--line); } .rows > li { border-bottom: 1px solid var(--line); padding: var(--sp-3) 0; display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); align-items: center; justify-content: space-between; } .rows > li > :first-child { flex: 1 1 160px; min-width: 0; }
+.per { display: flex; align-items: center; gap: var(--sp-1); } .per b { min-width: 172px; text-align: center; font-weight: var(--fw-medium); }
+.track { display: block; height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; } .track i { display: block; height: 100%; width: calc(var(--v) * 1%); background: var(--c1); }
+.pv { display: none; }
+@container ui-table (max-width: 640px) { .pv { display: inline; } .ui-table--reflow tbody tr.ui-table__expand:not([hidden]) { display: block; padding: 0; } .ui-table--reflow tbody tr.ui-table__expand > td { display: block; padding: 4px 0 12px; } .ui-table--reflow tfoot, .ui-table--reflow tfoot tr { display: block; } .ui-table--reflow tfoot td { display: none; border: 0 !important; } .ui-table--reflow tfoot tr { display: flex; justify-content: space-between; padding: 12px 16px 12px 2px; } .ui-table--reflow tfoot [data-m="title"], .ui-table--reflow tfoot [data-m="end"] { display: block; padding: 0; height: auto; } }
+@media (max-width: 640px) { .ui-page { padding-bottom: 96px; } .fig { font-size: 30px; line-height: 38px; } .per { width: 100%; justify-content: space-between; } .per b { min-width: 0; } }
+.pp { list-style: none; padding: 0; } .pp > li { display: grid; grid-template-columns: 200px minmax(0, 1fr) 96px; gap: var(--sp-2) var(--sp-5); align-items: center; padding: var(--sp-2) 0; }
+.bar { display: flex; gap: 2px; width: calc(var(--w) * 1%); min-width: 120px; } .sg { flex: var(--v) 1 0; min-width: 14px; height: 36px; border: 0; padding: 0; cursor: pointer; font: inherit; font-size: var(--fs-13); font-variant-numeric: tabular-nums; border-radius: 3px; background: var(--b); color: var(--text); overflow: hidden; white-space: nowrap; container-type: inline-size; } .sg span { display: none; } @container (min-width: 56px) { .sg span { display: inline; } }
+.sg:hover { box-shadow: inset 0 0 0 2px var(--text-muted); } .sg[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--text); } .b0 { --b: color-mix(in oklab, var(--c1) 9%, var(--surface)); } .b1 { --b: color-mix(in oklab, var(--c1) 18%, var(--surface)); } .b2 { --b: color-mix(in oklab, var(--c1) 28%, var(--surface)); } .b3 { --b: var(--bad); } .sg.b3 { color: var(--surface); font-weight: var(--fw-strong); }
+.key { display: flex; flex-wrap: wrap; gap: 4px var(--sp-5); font-size: var(--fs-13); color: var(--text-muted); } .key i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; background: var(--b); vertical-align: -2px; margin-right: 6px; } .tot { text-align: right; } .tot small { display: block; color: var(--text-muted); font-size: var(--fs-13); }
+@media (max-width: 640px) { .pp > li { grid-template-columns: minmax(0, 1fr) auto; padding: var(--sp-3) 0; } .bar { grid-column: 1 / -1; grid-row: 2; width: 100%; } .sg { height: 44px; min-width: 28px; } .tot small { display: inline; } #t [data-m="status"] { grid-column: 2 / -1; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="top"><h1 tabindex="-1">Deal ageing by person</h1><span class="ui-small ui-muted">Days since the deal last moved on</span></header>
+  <div class="ui-stack ui-stack--lg" data-ui-when="default all-of-one-person nothing-old">
+    <div aria-live="polite"><p class="fig" id="ans"></p><p class="why" id="sub"></p></div>
+    <div class="ui-stack ui-stack--sm"><p class="key" id="k"></p><ul class="pp" id="p"></ul></div>
+    <section><div class="ui-heading"><h2 id="lh" tabindex="-1"></h2><button class="ui-btn ui-btn--sm" id="wide"></button></div>
+      <div class="ui-bulk" id="bulk" hidden><input class="ui-check" type="checkbox" data-ui-all aria-label="Select all"><b data-ui-count></b><span class="ui-bulk__sep"></span><button class="ui-btn ui-btn--sm" data-ui-menu="gm">Give to<i data-ui-icon="chevron-down sm"></i></button></div>
+      <div class="ui-tablewrap"><table class="ui-table ui-table--reflow" id="t" data-ui-select="bulk"><thead><tr><th class="is-check"><input class="ui-check" type="checkbox" data-ui-all aria-label="Select all"></th><th>Deal</th><th>Stage</th><th>Next step</th><th class="is-num">Worth</th><th class="is-num">Stands for</th></tr></thead><tbody id="tb"></tbody></table></div></section>
+  </div>
+  <div data-ui-when="loading" hidden aria-busy="true" class="ui-stack ui-stack--lg"><span class="ui-sr">Loading</span><span class="ui-skel" style="width:min(420px,80%);height:40px"></span><span class="ui-skel" style="width:min(560px,95%)"></span><span class="ui-skel" style="height:200px"></span><span class="ui-skel"></span><span class="ui-skel"></span><span class="ui-skel" style="width:70%"></span></div>
+  <div data-ui-when="not-loaded" hidden><div class="ui-alert ui-alert--bad" role="alert"><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">The figures could not be loaded</p><p>The pipeline and all deals are safe. Only this report is missing.</p></div><button class="ui-btn ui-btn--sm" data-again>Try again</button></div></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="gm" popover aria-label="Give to"></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date;
+const sum = (a, f = x => x) => a.reduce((t, x, i) => t + f(x, i), 0), many = (n, w, p) => n.toLocaleString('en-AU') + ' ' + (n === 1 ? w : p || w + 's');
+const cash = n => (n < 0 ? '\u2212' : '') + '$' + Math.round(Math.abs(n)).toLocaleString('en-AU'), rnd = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const day = d => d.getDate() + ' ' + MON[d.getMonth()];
+document.addEventListener('click', e => { if (e.target.closest('[data-again]')) { ui.setState('default'); $('h1').focus(); ui.say('Loaded'); } });
+// usual: half of the won deals had left the stage by then. slow: 85 of 100 had.
+const STAGE = [['New lead', 3, 7], ['Contacted', 6, 14], ['Quote sent', 9, 21], ['Negotiation', 8, 18], ['Contract', 4, 10]].map(([n, usual, slow], i) => ({ n, usual, slow, short: ['New', 'Contact', 'Quote', 'Terms', 'Contract'][i] }));
+const TEAM = ['Tom Delgado', 'Priya Raghunathan', 'Grace Menon', 'Oluwaseun Adebayo-Fitzgerald', 'Noah Krause'];
+const DEAL = [
+  ['Thornbury Library', 2, 47, 38400, 0, 'No next step'], ['Calloway & Partners Chartered Accountants', 2, 36, 52600, 0, 'No next step'], ['Bellbird Primary School', 2, 29, 21800, 1, 'Waits for the board'], ['Harbour Physiotherapy', 2, 24, 9600, 2, 'No next step'], ['Marlowe Dental', 2, 16, 14200, 0, 'Call on 30 December'], ['Eastgate Hotel', 2, 13, 44900, 3, 'Quote changed'], ['Redfern Bakery', 2, 9, 5400, 1, 'Call on 29 December'], ['Okafor and Daughters', 2, 8, 12700, 4, 'Reminder sent'], ['Lindqvist Architects', 2, 6, 18300, 2, 'Meeting on 5 January'], ['Tanaka Studio', 2, 4, 7900, 1, 'Reads the quote'], ['Moreau Interiors', 2, 2, 16500, 4, 'Reads the quote'], ['Hillside Clinic', 2, 1, 23600, 3, 'Reads the quote'],
+  ['Ashgrove Clinic', 3, 33, 27300, 3, 'Wants a lower price'], ['Northside Council', 3, 22, 61200, 1, 'No next step'], ['Krause Engineering', 3, 14, 19800, 0, 'Call on 29 December'], ['Riverbank School', 3, 9, 33500, 2, 'Meeting on 6 January'], ['Oyelaran Legal', 3, 7, 11200, 4, 'Terms sent'], ['Whitcombe Coaches', 3, 5, 8800, 1, 'Terms sent'], ['Menon Travel', 3, 2, 15400, 3, 'Terms sent'],
+  ['Greenfield Nursery', 1, 25, 6700, 3, 'No answer to 3 emails'], ['Delta Print', 1, 17, 9100, 0, 'No next step'], ['Kaur Pharmacy', 1, 12, 13400, 4, 'Call on 30 December'], ['Southbank Gym', 1, 9, 17600, 2, 'Visit on 4 January'], ['Foxglove Florist', 1, 7, 3200, 1, 'Sends the floor plan'], ['Osei Consulting', 1, 6, 8400, 4, 'Call on 29 December'], ['Parkview Dental', 1, 5, 12100, 2, 'Sends the floor plan'], ['Union Hall', 1, 3, 26800, 3, 'Visit on 5 January'], ['Beacon Radio', 1, 2, 5900, 1, 'Call on 31 December'], ['Elm Street Studio', 1, 1, 4700, 4, 'Call on 31 December'],
+  ['Westfield Vets', 0, 11, 7300, 4, 'Nobody has called yet'], ['Copper Kettle Cafe', 0, 6, 4100, 1, 'Call today'], ['Ridgeway Church', 0, 4, 9800, 2, 'Call today'], ['Summit Outdoor', 0, 3, 14600, 3, 'Call on 29 December'], ['Finch Accounting', 0, 2, 6200, 0, 'Call on 29 December'], ['Orchard Montessori', 0, 1, 11900, 1, 'Call on 29 December'], ['Lakeside Motel', 0, 1, 8500, 4, 'Call on 29 December'],
+  ['Granite Construction', 4, 15, 48700, 2, 'Waits for a signature'], ['Pepperwood Cafe', 4, 6, 7600, 3, 'Waits for a signature'], ['Silverlake Homes', 4, 4, 29400, 1, 'Signs on 30 December'], ['Quayside Offices', 4, 2, 36200, 4, 'Signs on 31 December']
+].map(([n, s, d, v, o, next]) => ({ n, s, d, v, o, next }));
+const B = [['Up to 7 days', 0, 7], ['8 to 14', 8, 14], ['15 to 30', 15, 30], ['Over 30 days', 31, 999]], buck = d => B.findIndex(b => d.d <= b[2]); let L, sel;
+const of = (o, b) => L.filter(d => d.o === o && (b == null || buck(d) === b)), worth = a => sum(a, d => d.v), first = n => n.split(' ')[0];
+function draw() {
+  const R = TEAM.map((n, o) => ({ n, o, t: worth(of(o)), old: worth(of(o, 3)), c: of(o).length })).sort((a, b) => b.old - a.old || worth(of(b.o, 2)) - worth(of(a.o, 2))), w = R[0], max = Math.max(...R.map(r => r.t)), all = L.filter(d => buck(d) === 3);
+  sel ||= w.old ? [w.o, 3] : [w.o, null];
+  $('#ans').textContent = w.old ? w.n + ' has ' + cash(w.old) + ' standing for over 30 days' : 'No deal has stood for over 30 days';
+  $('#sub').innerHTML = w.old ? '<b>That is ' + many(of(w.o, 3).length, 'deal') + (all.length > of(w.o, 3).length ? ' of the ' + all.length + ' this old' : '') + '.</b> The team has ' + L.length + ' open deals worth ' + cash(worth(L)) + '.' : '<b>' + L.length + ' open deals, worth ' + cash(worth(L)) + '.</b>';
+  $('#k').innerHTML = B.map((b, i) => '<span class="b' + i + '"><i></i>' + b[0] + '</span>').join('');
+  $('#p').innerHTML = R.map(r => '<li><span>' + r.n + '</span><span class="bar" style="--w:' + r.t / max * 100 + '" role="group" aria-label="' + r.n + '">' + [3, 2, 1, 0].map(b => { const a = of(r.o, b), v = worth(a); return a.length ? '<button class="sg b' + b + '" style="--v:' + v + '" data-o="' + r.o + '" data-b="' + b + '" aria-pressed="' + (sel[0] === r.o && (sel[1] === b || sel[1] == null)) + '" aria-label="' + r.n + ', ' + B[b][0].toLowerCase() + ', ' + cash(v) + ', ' + many(a.length, 'deal') + '"><span>$' + (v / 1000).toFixed(0) + 'k</span></button>' : ''; }).join('') + '</span><span class="tot n">' + cash(r.t) + '<small> ' + many(r.c, 'deal') + '</small></span></li>').join('');
+  const [o, b] = sel, S = of(o, b).sort((x, y) => y.d - x.d); $('#lh').textContent = TEAM[o] + (b == null ? ', all deals' : ', ' + B[b][0].toLowerCase()) + ': ' + S.length; $('#wide').hidden = b == null && !w.old; $('#wide').textContent = b == null ? 'Only the oldest' : 'All deals of ' + first(TEAM[o]);
+  $('#tb').innerHTML = S.map(d => '<tr data-id="' + esc(d.n) + '"><td class="is-check" data-m="check"><input class="ui-check" type="checkbox" aria-label="Select ' + esc(d.n) + '"></td><td data-m="title">' + esc(d.n) + '</td><td data-m="meta">' + STAGE[d.s].n + '</td><td data-m="status">' + d.next + '</td><td class="is-num" data-m="end">' + cash(d.v) + '</td><td class="is-num" data-m="meta-end">' + many(d.d, 'day') + '</td></tr>').join('') || '<tr><td colspan="6" data-m="title" class="ui-muted">No deals here any more</td></tr>';
+  $('#gm').innerHTML = '<div class="ui-menu__label">Give to</div>' + TEAM.map((n, i) => i === o ? '' : '<button class="ui-menu__item" data-give="' + i + '"><span>' + n + '</span><span class="ui-menu__end">' + many(of(i).length, 'deal') + '</span></button>').join('');
+}
+document.addEventListener('click', e => { const s = e.target.closest('.sg'), g = e.target.closest('[data-give]');
+  if (s) { sel = [+s.dataset.o, +s.dataset.b]; draw(); $('.sg[data-o="' + sel[0] + '"][data-b="' + sel[1] + '"]').focus(); clear(); }
+  if (g) { const ids = $$('#tb input:checked').map(i => i.closest('tr').dataset.id), to = +g.dataset.give, from = sel[0], M = L.filter(d => d.o === from && ids.includes(d.n)); ui.hide($('#gm')); M.forEach(d => d.o = to); draw(); clear(); $('#lh').focus();
+    ui.toast(many(M.length, 'deal') + ' given to ' + TEAM[to], { action: 'Undo', onAction() { M.forEach(d => d.o = from); draw(); } }); } });
+function clear() { $('#bulk').hidden = true; $$('#t thead input, #bulk input').forEach(x => { x.checked = x.indeterminate = false; }); }
+document.addEventListener('keydown', e => { const b = e.target.closest?.('.sg'), s = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (b && s) { e.preventDefault(); const A = $$('.sg'); A[A.indexOf(b) + s]?.focus(); } });
+$('#wide').addEventListener('click', () => { sel = sel[1] == null ? null : [sel[0], null]; draw(); clear(); });
+document.addEventListener('ui:state', () => { L = DEAL.map(d => ({ ...d, d: ui.state === 'nothing-old' ? Math.min(d.d, 26) : d.d })); sel = ui.state === 'all-of-one-person' ? [1, null] : null; draw(); });
+</script>
+</body>
+</html>

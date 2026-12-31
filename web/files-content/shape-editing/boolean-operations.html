@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boolean operations</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 24px; background: var(--bg); }
+  .ed { max-width: 1120px; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: clip; }
+  .ed__top, .ed__foot { display: flex; align-items: center; gap: 8px; padding: 10px 16px; min-width: 0; } .ed__top { border-bottom: 1px solid var(--line); } .ed__foot { border-top: 1px solid var(--line); min-height: 56px; flex-wrap: wrap; column-gap: 16px; }
+  .ed__top h1 { flex: 1; min-width: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); margin: 0; }
+  .ed__foot p { flex: 1 1 240px; margin: 0; min-width: 0; }
+  .stage { position: relative; overflow: hidden; }
+  .art { position: relative; display: block; width: 100%; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; outline-offset: -3px; }
+  .art:focus-visible { outline: 3px solid var(--accent); }
+  .dot { display: inline-block; width: 16px; height: 16px; border-radius: 50%; border: 1px solid var(--line-press); flex: none; }
+  @media (max-width: 859px) { body { padding: 0; background: var(--surface); } .ed { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; } }
+  @media (max-width: 639px) { .ed__foot p { flex-basis: 100%; min-height: 40px; } }
+  .stage { background: var(--surface); }
+  .dotgrid { fill: var(--line-press); } .shape { fill: color-mix(in oklab, var(--accent) 26%, transparent); stroke: var(--primary); stroke-linejoin: round; } .shape.is-off { fill: color-mix(in oklab, var(--text) 9%, transparent); stroke: var(--text-muted); }
+  .solid { fill: color-mix(in oklab, var(--accent) 42%, var(--surface)); stroke: var(--primary); stroke-linejoin: round; } .thin { fill: none; stroke: var(--primary); } .faint { fill: none; stroke: var(--text-muted); } .none { fill: transparent; stroke: none; }
+  .grip { fill: var(--surface); stroke: var(--primary); } .grip.is-on { fill: var(--primary); stroke: var(--surface); } .pen { fill: none; stroke: var(--text); stroke-linecap: round; stroke-linejoin: round; }
+  .tag rect { fill: var(--strong); } .tag text { fill: var(--on-strong); font: var(--fw-medium) 13px var(--font-ui); text-anchor: middle; }
+  @media (max-width: 859px) { .stage { border-bottom: 0; } }
+
+  .ops { display: grid; grid-template-columns: repeat(5, minmax(0, 104px)); gap: 8px; } .op { display: grid; justify-items: center; gap: 4px; min-width: 0; padding: 8px 4px 8px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: var(--fw-medium) var(--fs-13)/var(--lh-13) var(--font-ui); cursor: pointer; } .op canvas { width: 72px; height: 60px; max-width: 100%; object-fit: contain; }
+  .op:hover:not(:disabled) { background: var(--wash-1); } .op:active:not(:disabled) { background: var(--wash-3); } .op:disabled { color: var(--text-muted); cursor: default; border-color: var(--line); }
+  .ed__foot { padding: 14px 16px; } .side { display: flex; flex-direction: column; gap: 8px; flex: 1 1 240px; align-items: flex-start; } .side p { flex: none; }
+  @media (max-width: 639px) { .ops { flex: 1 1 100%; gap: 6px; } .op { font-size: var(--fs-12); } }
+</style>
+</head>
+<body>
+<main class="ed">
+  <header class="ed__top"><h1>Boolean operations</h1>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" type="button" data-ui-tip="Undo" data-ui-tip-key="mod+z" data-ui-key="mod+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="undo"></i></button>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="redo" type="button" data-ui-tip="Redo" data-ui-key="mod+shift+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="redo"></i></button>
+    
+  </header>
+  <div class="stage" id="stage"><svg class="art" id="art" tabindex="0" role="application" aria-label="Two overlapping shapes and a small circle" aria-describedby="hint keys"></svg></div>
+  <footer class="ed__foot" data-ui-foot><div class="side"><p class="ui-small" id="hint"></p><div class="ui-row"><button class="ui-btn ui-btn--sm" id="all" type="button">Select all</button><button class="ui-btn ui-btn--sm" id="swap" type="button">Swap front and back</button></div></div>
+    <div class="ops" id="ops" role="group" aria-label="Make one shape"></div></footer>
+  <p class="ui-sr" id="keys">Arrow keys go from shape to shape, Space adds one to the selection, Alt with the arrow keys moves what is selected. Option Shift and U, S, I, E or D makes one shape.</p>
+</main>
+<script>
+const $ = (s) => document.querySelector(s), tone = (v, a = 1) => `rgb(${v.join(' ')} / ${a})`, n1 = (v) => Math.round(v * 10) / 10, dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), coarse = matchMedia('(pointer: coarse)').matches;
+
+const H = 560, art = $('#art'); let hist = [], ahead = [], view = { k: 1, x: -110, w: 1120 };
+const grid = () => { const k = view.k; return `<defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse" x="10" y="10"><circle class="dotgrid" cx="10" cy="10" r="${.8 / k}"/></pattern></defs><rect x="${view.x}" y="0" width="${view.w}" height="${H}" fill="url(#dots)"/>`; };
+const at = (e) => { const r = art.getBoundingClientRect(); return { x: view.x + (e.clientX - r.left) / view.k, y: (e.clientY - r.top) / view.k }; };
+const reach = (e) => (e?.pointerType === 'touch' ? 22 : 9) / view.k, ring = (x, y, r) => `M${n1(x - r)} ${n1(y)}a${r} ${r} 0 1 1 ${2 * r} 0a${r} ${r} 0 1 1 ${-2 * r} 0z`;
+const keep = () => { hist.push(snap()); ahead = []; }, go = (from, to) => { if (!from.length) return; to.push(snap()); load(from.pop()); draw(); };
+const bars = () => { $('#undo').disabled = !hist.length; $('#redo').disabled = !ahead.length; };
+$('#undo').onclick = () => go(hist, ahead); $('#redo').onclick = () => go(ahead, hist);
+function size() { const w = art.parentNode.clientWidth; if (!w) return; const k = Math.min(1, w / 640); view = { k, x: 450 - w / k / 2, w: w / k }; art.style.height = `${H * k}px`; art.setAttribute('viewBox', `${view.x} 0 ${view.w} ${H}`); draw(); }
+const ARROWS = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }, arrow = (e) => !e.metaKey && !e.ctrlKey && ARROWS[e.key];
+
+/* The outline of an area that is known only as covered pixels: smooth closed loops, simplified. */
+function contour(f, w, h, tol = .2) {
+  const s = (x, y) => x < 0 || y < 0 || x >= w || y >= h ? 0 : f[y * w + x], L = 127.5, S = w + 2, next = new Map(), pt = new Map();
+  const put = (id, x0, y0, x1, y1) => { if (!pt.has(id)) { const a = s(x0, y0), b = s(x1, y1), t = (L - a) / (b - a); pt.set(id, { x: x0 + (x1 - x0) * t + .5, y: y0 + (y1 - y0) * t + .5 }); } };
+  for (let y = -1; y < h; y++) for (let x = -1; x < w; x++) {
+    const a = s(x, y) > L, b = s(x + 1, y) > L, c = s(x + 1, y + 1) > L, d = s(x, y + 1) > L; if (a === b && b === c && c === d) continue;
+    const at = (y + 1) * S + x + 1, cr = [];
+    if (a !== b) { put(2 * at, x, y, x + 1, y); cr.push([2 * at, a]); } if (b !== c) { put(2 * at + 3, x + 1, y, x + 1, y + 1); cr.push([2 * at + 3, b]); }
+    if (c !== d) { put(2 * (at + S), x, y + 1, x + 1, y + 1); cr.push([2 * (at + S), c]); } if (d !== a) { put(2 * at + 1, x, y, x, y + 1); cr.push([2 * at + 1, d]); }
+    cr.forEach(([id, out], i) => { if (out) next.set(id, cr[(i - 1 + cr.length) % cr.length][0]); });
+  }
+  const loops = [];
+  while (next.size) { const first = next.keys().next().value, l = []; let id = first; do { l.push(pt.get(id)); const n = next.get(id); next.delete(id); id = n; } while (id !== undefined && id !== first); if (l.length > 5) loops.push(thin(l, tol)); }
+  return loops;
+}
+function thin(l, tol) {
+  const keep = new Uint8Array(l.length), todo = [[0, l.length >> 1], [l.length >> 1, l.length]]; keep[0] = keep[l.length >> 1] = 1;
+  while (todo.length) { const [a, b] = todo.pop(), p = l[a], q = l[b % l.length], dx = q.x - p.x, dy = q.y - p.y, m = Math.hypot(dx, dy) || 1; let far = 0, at = -1; for (let i = a + 1; i < b; i++) { const d = Math.abs((l[i].x - p.x) * dy - (l[i].y - p.y) * dx) / m; if (d > far) { far = d; at = i; } } if (far > tol) { keep[at] = 1; todo.push([a, at], [at, b]); } }
+  return l.filter((_, i) => keep[i]);
+}
+const loopD = (loops, k = 1, dx = 0, dy = 0) => loops.map((l) => 'M' + l.map((p) => `${Math.round((p.x / k + dx) * 100) / 100} ${Math.round((p.y / k + dy) * 100) / 100}`).join('L') + 'Z').join('');
+
+/* Shapes are combined as covered pixels at several times the size, and the result is traced back into an outline. No library needed. */
+const paper = document.createElement('canvas'), pc = paper.getContext('2d', { willReadFrequently: true });
+const frameOf = (list, S) => { const x = Math.floor(Math.min(...list.map((o) => o.b[0] + o.dx))) - 3, y = Math.floor(Math.min(...list.map((o) => o.b[1] + o.dy))) - 3; return { x, y, S, w: Math.ceil((Math.max(...list.map((o) => o.b[0] + o.dx + o.b[2])) + 3 - x) * S), h: Math.ceil((Math.max(...list.map((o) => o.b[1] + o.dy + o.b[3])) + 3 - y) * S) }; };
+function cover(o, f) { paper.width = f.w; paper.height = f.h; pc.setTransform(f.S, 0, 0, f.S, (o.dx - f.x) * f.S, (o.dy - f.y) * f.S); pc.fill(new Path2D(o.d)); const a = pc.getImageData(0, 0, f.w, f.h).data, m = new Uint8Array(f.w * f.h); for (let i = 0; i < m.length; i++) m[i] = a[4 * i + 3]; return m; }
+const back = (m, f) => { const l = contour(m, f.w, f.h, .3); if (!l.length) return null; const xs = l.flat().map((p) => p.x / f.S + f.x), ys = l.flat().map((p) => p.y / f.S + f.y), x = Math.min(...xs), y = Math.min(...ys); return { d: loopD(l, f.S, f.x, f.y), b: [x, y, Math.max(...xs) - x, Math.max(...ys) - y], dx: 0, dy: 0 }; };
+const MIX = { unite: Math.max, subtract: (a, b) => Math.min(a, 255 - b), intersect: Math.min, exclude: (a, b) => Math.abs(a - b) };
+function combine(list, ops, S = 3) { const f = frameOf(list, S), m = cover(list[0], f); list.slice(1).forEach((o, n) => { const b = cover(o, f), g = MIX[typeof ops === 'string' ? ops : ops[n]]; for (let i = 0; i < m.length; i++) m[i] = g(m[i], b[i]); }); return back(m, f); }
+/* Every separate part that overlapping shapes make: which shapes cover it, and one piece each. */
+function regions(list, S = 2) {
+  const f = frameOf(list, S), c = list.map((o) => cover(o, f)), n = f.w * f.h, bits = new Uint8Array(n), lab = new Int16Array(n), out = [], Q = new Int32Array(n); c.forEach((m, j) => { for (let i = 0; i < n; i++) if (m[i] > 127) bits[i] |= 1 << j; });
+  for (let s = 0; s < n; s++) { if (!bits[s] || lab[s]) continue; let a = 0, e = 0, id = out.length + 1; Q[e++] = s; lab[s] = id; while (a < e) { const i = Q[a++], x = i % f.w; for (const j of [x ? i - 1 : -1, x < f.w - 1 ? i + 1 : -1, i - f.w, i + f.w]) if (j >= 0 && j < n && !lab[j] && bits[j] === bits[s]) { lab[j] = id; Q[e++] = j; } } out.push({ bits: bits[s], n: e }); }
+  out.forEach((r, k) => { const m = new Uint8Array(n); for (let y = 0; y < f.h; y++) for (let x = 0; x < f.w; x++) { const i = y * f.w + x; let ok = lab[i] === k + 1; if (!ok && lab[i] !== k + 1) { ok = (x && lab[i - 1] === k + 1) || (x < f.w - 1 && lab[i + 1] === k + 1) || (y && lab[i - f.w] === k + 1) || (y < f.h - 1 && lab[i + f.w] === k + 1); } if (!ok) continue; let v = 255; c.forEach((q, j) => { v = Math.min(v, r.bits >> j & 1 ? q[i] : 255 - q[i]); }); m[i] = v; } r.m = m; });
+  return { f, lab, list: out };
+}
+
+const TRI = 'M343.6 265.4L556.4 265.4L450 470z'; const OPS = [['unite', 'Unite', 'U'], ['subtract', 'Subtract', 'S'], ['intersect', 'Intersect', 'I'], ['exclude', 'Exclude', 'E'], ['divide', 'Divide', 'D']];
+let shapes = [{ id: 1, name: 'Circle', d: ring(450, 210, 120), b: [330, 90, 240, 240], dx: 0, dy: 0 }, { id: 2, name: 'Triangle', d: TRI, b: [343, 265, 214, 205], dx: 0, dy: 0 }, { id: 3, name: 'Small circle', d: ring(450, 210, 46), b: [404, 164, 92, 92], dx: 0, dy: 0 }], sel = [1, 2], next = 4, cur = 1, drag = null;
+const snap = () => ({ shapes: shapes.map((o) => ({ ...o })), sel: [...sel], next }), load = (s) => { ({ shapes, sel, next } = s); };
+const chosen = () => shapes.filter((o) => sel.includes(o.id));
+$('#ops').innerHTML = OPS.map(([k, n, key]) => `<button class="op" type="button" data-op="${k}" aria-keyshortcuts="Alt+Shift+${key}"><canvas width="144" height="120" aria-hidden="true"></canvas><span>${n}</span></button>`).join('');
+/* Each button shows what it would make of exactly these shapes. */
+function tiles() {
+  const l = chosen().length > 1 || shapes.length < 2 ? chosen() : shapes, col = getComputedStyle(art).color; let f; if (l.length) { f = frameOf(l, 1); }
+  document.querySelectorAll('.op').forEach((b) => {
+    const k = b.dataset.op, cv = b.firstChild, c = cv.getContext('2d', { willReadFrequently: true }); cv.width = 144; const ok = sel.length > 1; b.disabled = !ok; if (!l.length) return; const s = Math.min(132 / f.w, 108 / f.h); c.fillStyle = c.strokeStyle = col;
+    const put = (o, how, line) => { c.globalCompositeOperation = how; c.setTransform(s, 0, 0, s, 72 - s * (f.x + f.w / 2 - o.dx), 60 - s * (f.y + f.h / 2 - o.dy)); const p = new Path2D(o.d); if (line) { c.lineWidth = (line === 2 ? 2 : 5) / s; c.stroke(p); } else c.fill(p); };
+    l.forEach((o, i) => put(o, i ? { unite: 'source-over', divide: 'source-over', subtract: 'destination-out', intersect: 'destination-in', exclude: 'xor' }[k] : 'source-over')); if (k === 'divide') l.forEach((o) => put(o, 'destination-out', true));
+    c.globalAlpha = ok ? 1 : .5;
+    let any = 0; const a = c.getImageData(0, 0, 144, 120).data; for (let i = 3; i < a.length; i += 16) any += a[i] > 90; if (ok && any < 6) b.disabled = true; b.title = ok && any < 6 ? 'Nothing would be left' : ''; /* a faint outline of what went in */ c.globalAlpha = .45; if (k !== 'divide') l.forEach((o) => { put(o, 'destination-over', 2); }); c.globalAlpha = 1;
+  });
+}
+function draw() {
+  const k = view.k; art.innerHTML = grid() + shapes.map((o) => `<path class="shape${sel.includes(o.id) ? '' : ' is-off'}" data-id="${o.id}" d="${o.d}" transform="translate(${o.dx} ${o.dy})" stroke-width="${(sel.includes(o.id) ? 2.5 : 1.5) / k}"/>`).join('') + chosen().map((o) => { const x = o.b[0] + o.dx, y = o.b[1] + o.dy, s = 7 / k; return [[x, y], [x + o.b[2], y], [x, y + o.b[3]], [x + o.b[2], y + o.b[3]]].map(([a, b]) => `<rect class="grip" x="${a - s / 2}" y="${b - s / 2}" width="${s}" height="${s}" stroke-width="${1.5 / k}"/>`).join(''); }).join('') + (drag?.box ? `<rect class="thin" x="${drag.box.x}" y="${drag.box.y}" width="${drag.box.w}" height="${drag.box.h}" stroke-width="${1.5 / k}" stroke-dasharray="${5 / k} ${4 / k}"/>` : '');
+  bars(); tiles(); const n = sel.length, l = chosen(); $('#swap').disabled = n !== 2; $('#all').disabled = n === shapes.length;
+  $('#hint').textContent = n > 1 ? (n === 2 ? `${l[1].name} is in front of ${l[0].name.toLowerCase()}. Subtract cuts with the front one.` : `${n} shapes selected. Subtract cuts all of them out of the one at the back.`) : shapes.length === 1 ? 'One shape now.' : n ? (coarse ? 'Tap a second shape.' : 'Shift-click a second shape.') : 'Select two shapes that overlap.';
+}
+function apply(k) {
+  const l = chosen(); if (l.length < 2) return; let made; if (k === 'divide') { const r = regions(l, 3); made = r.list.map((q) => back(q.m, r.f)).filter((o) => o && o.b[2] * o.b[3] > 12).map((o) => ({ ...o, name: 'Part' })); } else { const o = combine(l, k); if (!o) { ui.toast('Nothing would be left', { kind: 'warn' }); return; } made = [{ ...o, name: 'Shape' }]; }
+  keep(); const i = shapes.findIndex((o) => o.id === l.at(-1).id) - l.length + 1; shapes = shapes.filter((o) => !sel.includes(o.id)); made.forEach((o) => { o.id = next++; }); shapes.splice(Math.max(0, i), 0, ...made); sel = made.map((o) => o.id); cur = sel[0]; if (k === 'divide') sel = [cur]; draw(); ui.say(k === 'divide' ? `${made.length} parts` : 'One shape now');
+}
+$('#ops').addEventListener('click', (e) => { const b = e.target.closest('.op'); if (b) apply(b.dataset.op); });
+$('#all').onclick = () => { sel = shapes.map((o) => o.id); draw(); }; $('#swap').onclick = () => { keep(); const [a, b] = sel.map((id) => shapes.findIndex((o) => o.id === id)); [shapes[a], shapes[b]] = [shapes[b], shapes[a]]; draw(); };
+art.addEventListener('pointerdown', (e) => { if (e.button || drag) return; art.setPointerCapture(e.pointerId); const id = +e.target.dataset?.id || 0, p = at(e), plus = e.shiftKey || e.pointerType === 'touch', was = sel.includes(id); if (id) { if (!was) sel = plus ? [...sel, id] : [id]; cur = id; } else if (!plus) sel = []; drag = { id: e.pointerId, p, on: id, was, plus, from: id ? chosen().map((o) => [o, o.dx, o.dy]) : null }; draw(); });
+art.addEventListener('pointermove', (e) => { if (!drag || drag.id !== e.pointerId) return; const p = at(e), dx = p.x - drag.p.x, dy = p.y - drag.p.y; if (!drag.moved && Math.hypot(dx, dy) < 4 / view.k) return; if (drag.on) { if (!drag.moved) { keep(); } drag.from.forEach(([o, x, y]) => { o.dx = x + dx; o.dy = y + dy; }); } else drag.box = { x: Math.min(p.x, drag.p.x), y: Math.min(p.y, drag.p.y), w: Math.abs(dx), h: Math.abs(dy) }; drag.moved = true; draw(); });
+const end = (e) => { const d = drag; if (!d || d.id !== e.pointerId) return; drag = null; if (!d.moved) { if (d.on && d.was) sel = d.plus ? sel.filter((s) => s !== d.on) : [d.on]; else if (!d.on) sel = []; } else if (d.box) { const q = d.box, l = shapes.filter((o) => { const x = o.b[0] + o.dx, y = o.b[1] + o.dy; return x < q.x + q.w && x + o.b[2] > q.x && y < q.y + q.h && y + o.b[3] > q.y; }).map((o) => o.id); sel = d.plus ? [...new Set([...sel, ...l])] : l; } draw(); }; art.addEventListener('pointerup', end); art.addEventListener('pointercancel', end);
+art.addEventListener('keydown', (e) => { const s = arrow(e); if (s) { e.preventDefault(); if (e.altKey) { if (!sel.length) return; keep(); const m = e.shiftKey ? 20 : 5; chosen().forEach((o) => { o.dx += s[0] * m; o.dy += s[1] * m; }); } else { const i = shapes.findIndex((o) => o.id === cur); cur = shapes[(i + s[0] + s[1] + shapes.length) % shapes.length].id; if (!e.shiftKey) sel = [cur]; else if (!sel.includes(cur)) sel.push(cur); ui.say(shapes.find((o) => o.id === cur).name); } draw(); } else if (e.key === ' ') { e.preventDefault(); const l = shapes.filter((o) => !sel.includes(o.id)); if (l.length) { sel.push(l[0].id); ui.say(`${l[0].name} added`); draw(); } } else if (e.key === 'Escape') { sel = []; draw(); } else if (ui.isKey(e, 'mod+a')) { e.preventDefault(); $('#all').click(); } });
+document.addEventListener('keydown', (e) => { if (!e.altKey || !e.shiftKey) return; const o = OPS.find((q) => e.code === 'Key' + q[2]); if (o) { e.preventDefault(); apply(o[0]); } });
+if (ui.state === 'joined') { sel = [1, 2]; apply('unite'); hist = []; sel = shapes.map((o) => o.id); } if (ui.state === 'divided') { sel = [1, 2, 3]; apply('divide'); hist = []; shapes.forEach((o, i) => { const c = [o.b[0] + o.b[2] / 2 - 450, o.b[1] + o.b[3] / 2 - 250]; o.dx = c[0] * .4 + (i % 2 ? 26 : -26) * (i > 1 ? 1 : 0); o.dy = c[1] * .5; }); } if (ui.state === 'no-overlap') { shapes[1].dx = 190; shapes[1].dy = 0; shapes[0].dx = -130; shapes[2].dx = -130; }
+new ResizeObserver(size).observe($('#stage')); hf.on?.('theme', () => setTimeout(draw, 30));
+</script>
+</body>
+</html>

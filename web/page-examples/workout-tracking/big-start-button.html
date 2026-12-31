@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start screen with one big button</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+.map { position: absolute; inset: 0; width: 100%; height: 100%; display: block; background: color-mix(in oklab, var(--text) 7%, var(--surface)); }
+.map .st { stroke: var(--surface); stroke-width: 9; } .map .st--l { stroke-width: 20; }
+.map .park { fill: color-mix(in oklab, var(--good) 16%, var(--surface)); } .map .water { fill: none; stroke: color-mix(in oklab, var(--c1) 30%, var(--surface)); stroke-width: 44; stroke-linecap: round; }
+.map .path { fill: none; stroke: var(--surface); stroke-width: 4; stroke-dasharray: 9 7; }
+.map text { font: 500 17px var(--font-ui); fill: var(--text); }
+.map .r { fill: none; stroke-linecap: round; stroke-linejoin: round; } .map .r--case { stroke: var(--surface); stroke-width: 15; } .map .r--plan { stroke: var(--text-muted); stroke-width: 6; stroke-dasharray: .001 .11; } .map .r--done { stroke: var(--accent); stroke-width: 9; } .map .r--hi { stroke: var(--text); stroke-width: 13; }
+.map .me { fill: var(--accent); stroke: var(--surface); stroke-width: 5; } .map .halo { fill: var(--accent); fill-opacity: .16; } .map .end { fill: var(--surface); stroke: var(--text); stroke-width: 5; }
+.stage { position: relative; height: 100vh; height: 100dvh; min-height: 600px; overflow: hidden; }
+.gps { position: absolute; top: 20px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; max-width: calc(100% - 32px); padding: 10px 16px; border-radius: 22px; background: var(--surface-float); box-shadow: var(--shadow); font-weight: 500; }
+.dock { position: absolute; inset: auto 0 0; background: var(--surface); border-top: 1px solid var(--line); padding: var(--sp-4) 0 var(--sp-6); display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: var(--sp-4); }
+.car { position: relative; width: 100%; max-width: 620px; } .car ul { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-inline: calc(50% - 52px); mask-image: linear-gradient(90deg, transparent, var(--text) 18%, var(--text) 82%, transparent); } .car ul::-webkit-scrollbar { display: none; }
+.car li { flex: 0 0 104px; scroll-snap-align: center; } .car label { display: grid; justify-items: center; gap: 6px; padding: 8px 4px; cursor: pointer; font-weight: 500; color: var(--text-muted); text-align: center; line-height: 1.2; } .car input { position: absolute; opacity: 0; pointer-events: none; }
+.car .i { width: 56px; height: 56px; display: grid; place-items: center; border-radius: 50%; border: 2px solid transparent; } .car .i .ui-icon { width: 30px; height: 30px; } .car input:checked + .i { border-color: var(--accent); color: var(--accent); background: var(--wash-accent); } .car input:checked ~ span:last-child { color: var(--text); font-weight: 600; } .car input:focus-visible + .i { outline: 2px solid var(--accent); outline-offset: 3px; }
+.go { width: 128px; height: 128px; border-radius: 50%; border: 0; background: var(--primary); color: var(--on-primary); font: 600 26px var(--font-ui); cursor: pointer; transition: transform var(--dur-1); } .go:hover { background: color-mix(in oklab, var(--primary) 88%, var(--text)); } .go:active { transform: scale(.96); } .go:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.three { width: 100%; max-width: 480px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; justify-items: center; gap: 12px; padding-inline: var(--sp-4); } .three .ui-btn { min-height: 44px; }
+.run { position: absolute; inset: auto 0 0; background: var(--surface); border-top: 1px solid var(--line); padding: var(--sp-6); display: grid; justify-items: center; gap: var(--sp-5); text-align: center; } .run .t { font-size: 88px; font-weight: 600; line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.count { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--primary); color: var(--on-primary); } .count[open] { display: grid; place-items: center; align-content: center; gap: var(--sp-6); text-align: center; } .count::backdrop { background: var(--primary); }
+.count h2 { font-size: var(--fs-20); font-weight: 600; } .count b { font-size: clamp(180px, 40vmin, 340px); font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -.04em; } .count div { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; } .count button { min-width: 140px; }
+@media (max-width: 640px) { .go { width: 116px; height: 116px; font-size: 24px; } }
+</style>
+</head>
+<body>
+<main class="stage" id="stage"><svg class="map" id="map" role="img" aria-label="Map around you"></svg><p class="gps" id="gps" role="status"></p><div id="low"></div></main>
+<div class="ui-menu ui-menu--sheet" id="goals" popover aria-label="Goal"></div>
+<dialog class="count" id="count" aria-labelledby="ct"><h2 id="ct"></h2><b id="cn" role="timer" aria-live="assertive">3</b><div><button class="ui-btn ui-btn--xl" type="button" id="cc">Cancel</button><button class="ui-btn ui-btn--xl" type="button" id="cgo" autofocus>Start now</button></div></dialog>
+<script>
+const $ = id => document.getElementById(id);
+// The map is drawn: streets, a creek, a park and one loop of 8.2 km. Real products put their map here.
+const PTS = [[300, 690], [330, 610], [410, 590], [440, 500], [520, 470], [545, 380], [500, 300], [560, 210], [670, 170], [780, 195], [850, 280], [835, 390], [760, 440], [700, 520], [720, 610], [660, 700], [560, 730], [450, 720], [370, 745], [300, 690]];
+const ROUTE = PTS.reduce((d, p, i, a) => { if (!i) return `M${p}`; const q = a[i - 1], b = a[i - 2] || q, n = a[i + 1] || p, k = 7; return `${d}C${q[0] + (p[0] - b[0]) / k},${q[1] + (p[1] - b[1]) / k} ${p[0] - (n[0] - q[0]) / k},${p[1] - (n[1] - q[1]) / k} ${p}`; }, '');
+const KM = 8.2, line = (c, a = 0, b = KM) => `<path class="r ${c}" d="${ROUTE}" pathLength="${KM}" stroke-dasharray="0 ${a} ${Math.max(0, b - a)} 99"/>`;
+const land = () => { let s = ''; for (let i = -22; i < 36; i++) s += `<path class="st${i % 4 ? '' : ' st--l'}" d="M${i * 95} -1600V2600"/><path class="st${i % 4 ? '' : ' st--l'}" d="M-2200 ${i * 80}H3400"/>`;
+  return `<g transform="rotate(-11 560 450)">${s}</g><path class="park" d="M590 95C720 60 900 110 950 230c40 100 5 220-90 280-80 50-140 20-190-40-60-70-160-110-150-210 5-80 10-145 70-165z"/><path class="path" d="M610 330c60-60 150-40 260-130M680 130c10 120 60 180 150 260"/><path class="water" d="M-1500 1500C-600 1250-100 1010 180 890 420 790 380 650 500 560 600 480 420 400 440 260 460 90 700 20 760-160 860-450 1400-900 2300-1500"/><text x="690" y="285">Linden Park</text>`; };
+function fit(svg, pad = {}, box = [280, 150, 590, 620]) { const r = svg.getBoundingClientRect(), p = { t: 30, r: 30, b: 30, l: 30, ...pad }, w = Math.max(60, r.width - p.l - p.r), h = Math.max(60, r.height - p.t - p.b), k = Math.max(box[2] / w, box[3] / h) || 1;
+  svg.setAttribute('viewBox', [box[0] + box[2] / 2 - (p.l + w / 2) * k, box[1] + box[3] / 2 - (p.t + h / 2) * k, r.width * k || 1, r.height * k || 1].map(n => n.toFixed(1)).join(' ')); }
+const at = (svg, km) => { const p = svg.querySelector('.r'), q = p.getPointAtLength(p.getTotalLength() * Math.min(1, km / KM)); return [q.x.toFixed(1), q.y.toFixed(1)]; };
+const SVG = { run: '<circle cx="12.6" cy="3.4" r="1.6"/><path d="M5 8.4 8 6.2l3.5 1-2 4.4 3 2.1.3 4.1M9.4 11.7 7.9 14.8H4M11.7 7.6l1.7 2.2h2.8"/>', walk: '<circle cx="10.8" cy="3.2" r="1.6"/><path d="M10.2 6.5 9.2 11.4l2.4 2.6.9 3.8M9.2 11.4l-.7 3.3L6.3 17.8M10.2 6.5 7.3 8.2v2.7M10.5 7.2l1.6 2.3 2.2.8"/>', bike: '<circle cx="4.8" cy="13" r="3.1"/><circle cx="15.2" cy="13" r="3.1"/><path d="m4.8 13 3-5.6h4.9l2.5 5.6M7.8 7.4l3 5.6h-6M10.8 13l1.9-5.6M6.4 7.4h2.4M12.7 7.4 12 5h2.2"/>', swim: '<circle cx="14.8" cy="7.2" r="1.6"/><path d="m3 11.6 7.2-3.8L7 5.4M2.5 15c1.25 0 1.25-1 2.5-1s1.25 1 2.5 1 1.25-1 2.5-1 1.25 1 2.5 1 1.25-1 2.5-1 1.25 1 2.5 1"/>', gym: '<path d="M6.3 10h7.4M5 5.8v8.4M15 5.8v8.4M2.6 8v4M17.4 8v4"/>', yoga: '<circle cx="10" cy="3.8" r="1.7"/><path d="M10 7v5M10 8.4 5.2 12M10 8.4l4.8 3.6M3.4 16.6c2.7 0 4.2-1.7 6.6-4.6 2.4 2.9 3.9 4.6 6.6 4.6M7 16.6h6"/>', hike: '<path d="m2.4 16 5-9.2 3 5.2 2-3L17.6 16z"/>', tread: '<circle cx="9.6" cy="3.3" r="1.5"/><path d="M9.2 6.2 8.4 10l2 1.9-.3 3.2M8.4 10l-1 2.6-2.6.6M9.2 6.4 6.6 7.8M9.6 6.8l1.8 1.6h1.9M2.6 17.4h12.2L16.6 6h-2"/>', row: '<circle cx="8.6" cy="5" r="1.6"/><path d="M8.2 8 7 12.4h5.4l3 2.2M8.4 8.6l4 1.6 4.4-2.6M2.5 16.6h15"/>', other: '<circle cx="10" cy="10" r="7"/><path d="M6.6 10h.01M10 10h.01M13.4 10h.01"/>' };
+const pic = k => `<svg class="ui-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SVG[k]}</svg>`;
+let cd, cb; const stopCount = () => { clearInterval(cd); if ($('count').open) $('count').close(); };
+function count(title, then, hold) { cb = then; let n = 3; $('ct').textContent = title; $('cn').textContent = n; if (!$('count').open) $('count').showModal(); clearInterval(cd); if (hold) return; cd = setInterval(() => { if (--n) $('cn').textContent = n; else { stopCount(); cb(); } }, 1000); }
+$('cc').onclick = stopCount; $('cgo').onclick = () => { stopCount(); cb(); }; $('count').addEventListener('cancel', () => clearInterval(cd));
+const SP = { gym: ['Strength', 0], bike: ['Ride', 1], run: ['Run', 1], walk: ['Walk', 1], hike: ['Hike', 1], tread: ['Treadmill', 0], swim: ['Swim', 0] };
+const GOALS = { run: ['No goal', '5 km', '10 km', '30 min'], bike: ['No goal', '20 km', '40 km', '60 min'], walk: ['No goal', '3 km', '30 min'], hike: ['No goal', '10 km', '2 hours'], tread: ['No goal', '5 km', '30 min'], gym: ['No goal', '30 min', '45 min'], swim: ['No goal', '1 km', '30 min'] };
+let sport, goal, voice = true, t0, timer;
+$('map').innerHTML = `${land()}<circle class="halo" id="halo" r="60"/><circle class="me" id="me" r="15"/>`;
+const ME = [610, 640]; for (const c of ['halo', 'me']) { $(c).setAttribute('cx', ME[0]); $(c).setAttribute('cy', ME[1]); }
+const size = () => fit($('map'), { b: ($('low').firstElementChild || $('low')).offsetHeight + 20, t: 80 }, [460, 500, 300, 280]);
+const gps = () => { const s = ui.state, out = SP[sport][1]; $('halo').setAttribute('r', s === 'weak-gps' ? 150 : 52); $('me').style.display = $('halo').style.display = s === 'no-location' ? 'none' : ''; $('gps').hidden = !out;
+  $('gps').innerHTML = s === 'weak-gps' ? '<span class="ui-spinner ui-spinner--sm"></span><span>Finding you. Go into the open, or start anyway</span>' : s === 'no-location' ? `${ui.icon('alert', 'sm')}<span>Location is off. <button class="ui-link" type="button" id="allow">Turn it on</button> to measure distance</span>` : `${ui.icon('check', 'sm')}<span>GPS ready</span>`;
+  if ($('allow')) $('allow').onclick = () => { ui.setState('default'); $('go').focus(); }; };
+function ready() { clearInterval(timer); $('low').innerHTML = `<div class="dock"><div class="car"><ul role="radiogroup" aria-label="Sport" id="car">${Object.entries(SP).map(([k, v]) => `<li><label><input type="radio" name="s" value="${k}"${k === sport ? ' checked' : ''}><span class="i">${pic(k)}</span><span>${v[0]}</span></label></li>`).join('')}</ul></div><div class="three"><button class="ui-btn ui-btn--ghost" type="button" id="gb" data-ui-menu="goals"><span id="gl"></span>${ui.icon('chevron-down', 'sm')}</button><button class="go" type="button" id="go">Start</button><button class="ui-btn ui-btn--ghost" type="button" id="vo" aria-pressed="${voice}"></button></div></div>`;
+  $('car').onchange = e => pickSport(e.target.value); $('car').onscroll = settleScroll; $('go').onclick = start; $('vo').onclick = () => { voice = !voice; $('vo').setAttribute('aria-pressed', voice); vo(); }; vo(); pickSport(sport, true); size(); }
+const vo = () => { $('vo').innerHTML = `${ui.icon(voice ? 'bell' : 'bell-off', 'sm')}${voice ? 'Voice on' : 'Voice off'}`; };
+let quiet = 0, st; const center = (k, smooth) => { const li = $('car').querySelector(`[value=${k}]`).closest('li'); quiet = performance.now() + (smooth ? 700 : 150); $('car').scrollTo({ left: li.offsetLeft + li.offsetWidth / 2 - $('car').clientWidth / 2, behavior: smooth && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto' }); };
+function settleScroll() { clearTimeout(st); if (performance.now() < quiet) return; st = setTimeout(() => { const c = $('car'); if (!c) return; const m = c.scrollLeft + c.clientWidth / 2, n = [...c.children].reduce((a, b) => Math.abs(b.offsetLeft + b.offsetWidth / 2 - m) < Math.abs(a.offsetLeft + a.offsetWidth / 2 - m) ? b : a).querySelector('input'); if (n.value !== sport) { n.checked = true; pickSport(n.value); } }, 120); }
+function pickSport(k, first) { if (k !== sport || first) { if (k !== sport) goal = 'No goal'; sport = k; } center(k, !first); $('go').setAttribute('aria-label', `Start ${SP[k][0].toLowerCase()}`); $('gl').textContent = goal; gps();
+  $('goals').innerHTML = `<div class="ui-menu__label">Goal</div>${GOALS[k].map(g => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${g === goal}">${ui.icon('check')}<span>${g}</span></button>`).join('')}`; }
+$('goals').onclick = e => { const b = e.target.closest('.ui-menu__item'); if (!b) return; goal = b.textContent.trim(); $('gl').textContent = goal; [...$('goals').querySelectorAll('.ui-menu__item')].forEach(x => x.setAttribute('aria-checked', x === b)); };
+function start() { count(`${SP[sport][0]}${goal === 'No goal' ? '' : `, ${goal}`}`, live, ui.state === 'countdown'); }
+function live() { t0 = performance.now(); $('gps').hidden = true; $('low').innerHTML = `<div class="run"><div><h1 class="ui-title" tabindex="-1" id="rh">${SP[sport][0]}${goal === 'No goal' ? '' : `, ${goal}`}</h1><div class="t" id="t" role="timer">0:00</div></div><button class="ui-btn ui-btn--xl" type="button" id="end">End workout</button></div>`; $('rh').focus({ preventScroll: true }); size(); ui.settle($('low')); ui.say('Started');
+  timer = setInterval(() => { const s = (performance.now() - t0) / 1000 | 0; if ($('t')) $('t').textContent = `${s / 60 | 0}:${String(s % 60).padStart(2, '0')}`; }, 250);
+  $('end').onclick = () => { const w = t0; ready(); $('go').focus({ preventScroll: true }); ui.settle($('low')); ui.toast('Workout saved', { at: 'top', action: 'Go on with it', onAction() { live(); t0 = w; } }); }; }
+function seed() { if ($('count').open) stopCount(); sport = 'run'; goal = ui.state === 'default' ? 'No goal' : '5 km'; if (ui.state === 'indoors') { sport = 'tread'; goal = '30 min'; } ready(); if (ui.state === 'countdown') queueMicrotask(start); }
+addEventListener('resize', () => { size(); if ($('car')) center(sport); }); document.addEventListener('ui:state', seed); seed();
+</script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data catalogue with search</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+:where(.r){border:0;background:none;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer}
+.cat{max-width:1120px;margin:0 auto;padding:clamp(16px,3vw,32px) clamp(16px,3vw,32px) 48px}
+.cat h1{font-size:var(--fs-24);margin-bottom:16px}
+.big{display:flex;gap:8px}.big .ui-control{flex:1;min-width:0}
+.cols{display:grid;grid-template-columns:200px minmax(0,1fr);gap:40px;margin-top:24px}
+.flt fieldset{margin-bottom:20px}
+.flt .n{margin-left:auto;color:var(--text-muted);font-size:var(--fs-13)}
+.flt .ui-choice{width:100%}
+.res{list-style:none;margin:0;padding:0}
+.res li{border-bottom:1px solid var(--line)}
+.res button.r{display:block;width:100%;text-align:left;padding:16px 8px;border-radius:var(--r-md)}
+.res button.r:hover{background:var(--wash-1)}
+.res .t{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.res .t b{font-size:var(--fs-16)}
+.res p{margin:4px 0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:4px;min-height:40px}
+.only{display:none}
+@media(max-width:860px){.cols{grid-template-columns:1fr;gap:0;margin-top:12px}.cols>.flt{display:none}.only{display:inline-flex}.res button.r{padding:14px 0}}
+</style>
+</head>
+<body>
+<main class="cat">
+  <h1>Find data</h1>
+  <div class="big"><div class="ui-control ui-control--xl"><i data-ui-icon="search"></i><input class="ui-input ui-input--xl" type="search" id="q" aria-label="Find data" placeholder="Orders, refunds, stock" data-ui-key="/" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></div>
+  <div class="cols"><aside class="flt" id="flt" aria-label="Filters"></aside>
+  <section><div class="top"><p id="cnt" class="ui-muted" aria-live="polite"></p><div class="ui-row"><button class="ui-btn only" data-ui-dialog="fsheet"><i data-ui-icon="filter"></i><span id="fb">Filter</span></button><span class="ui-select"><select id="sort" aria-label="Sort"><option value="best">Best match</option><option value="used">Most used</option><option value="new">Last updated</option></select></span></div></div><ul class="res" id="res"></ul><div id="none"></div></section></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="fsheet"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Filter</h2></div><div class="ui-dialog__body flt" id="flt2"></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" data-ui-close id="shw">Show</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--drawer" id="look"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="lt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="lb"></div><div class="ui-dialog__foot" id="lf"></div></dialog>
+<script>
+const $=id=>document.getElementById(id),E=ui.escape;
+// name, table, meaning, topic, kind, owner, hours since update, uses a month, trust, open, fields, other words
+const X=[
+['Orders','shop.orders','One row for every order placed online or in a shop, with its total and status.','Sales','Table','Priya Raghunathan',4,412,'ok',1,['order_no','customer_id','placed_at','total','channel'],'sales revenue turnover purchases'],
+['Order lines','shop.order_lines','One row for each product in an order: how many, at what price.','Sales','Table','Priya Raghunathan',4,230,'ok',1,['order_no','product_id','quantity','unit_price'],'sales items basket'],
+['Refunds','shop.refunds','Money given back, with the reason and who approved it.','Sales','Table','Priya Raghunathan',4,96,'ok',1,['order_no','refund_reason','amount','approved_by'],'returns money back'],
+['Customers','crm.customers','People and companies that have bought or signed up. Holds names and email addresses.','Customers','Table','Malik Osei',9,305,'ok',0,['customer_id','name','email','first_order'],'clients people contacts'],
+['Customer groups','crm.customer_groups','Which group each customer is in: new, regular, trade or lapsed.','Customers','Table','Malik Osei',9,120,'ok',1,['customer_id','group','since'],'segments'],
+['Stock levels','stock.levels_daily','How many of each product every shop had at the end of each day.','Stock','Table','Hana Whitcombe',30,188,'late',1,['product_id','shop','on_hand','day'],'inventory warehouse'],
+['Products','shop.products','Everything we sell or used to sell, with price, size and supplier.','Stock','Table','Hana Whitcombe',11,260,'ok',1,['product_id','name','price','supplier'],'items catalogue sku'],
+['Deliveries','logistics.deliveries','Each parcel from packing to the door, with the times of every scan.','Deliveries','Table','Tomasz Adeyemi',1,142,'ok',1,['parcel_no','order_no','delivered_at','carrier'],'shipping parcels freight'],
+['Monthly sales report','reports.monthly_sales','Net sales by shop and month, as shown to the board.','Sales','Report','Priya Raghunathan',280,77,'ok',1,['month','shop','net_sales'],'revenue turnover'],
+['Marketing spend','marketing.spend','What each campaign cost per day, sent by hand from the agency.','Marketing','File','Ada Lindqvist',170,41,'none',1,['campaign','day','cost'],'ads campaigns budget'],
+['Website visits','web.visits','Visits to the online shop, one row per visit, without names.','Marketing','Table','Ada Lindqvist',2,150,'ok',1,['visit_id','page','started_at','order_no'],'sessions traffic'],
+['Orders 2019 to 2022 (old shop system, kept for the tax office)','archive.orders_old','Orders from the shop system we used before. Use Orders for anything newer.','Sales','Table','',21000,6,'old',1,['id','amount','date'],'sales archive']];
+const G=[['Topic',3],['Kind',4],['Owner',5]];let f,q='';
+const upd=h=>h<2?'an hour ago':h<12?`today, ${h===4?'6:10':h===9?'1:05':'0:15'} am`:h<48?'yesterday':h<2000?`${Math.round(h/24)} days ago`:'2022';
+const tr={ok:'',late:'<span class="ui-badge ui-badge--warn">Updates late</span>',none:'<span class="ui-badge ui-badge--outline">Not checked</span>',old:'<span class="ui-badge">Replaced by Orders</span>'};
+const fit=(x,s)=>{if(!s)return 1;const a=s.toLowerCase().split(/\s+/).filter(Boolean);let t=0;for(const w of a){const st=w.replace(/s$/,'');const p=x[0].toLowerCase().startsWith(st)?9:x[0].toLowerCase().includes(st)?6:x[1].includes(st)?5:x[11].includes(st)?4:x[10].some(z=>z.includes(st))?3:x[2].toLowerCase().includes(st)?2:x[5].toLowerCase().includes(st)?2:0;if(!p)return 0;t+=p}return t-(x[8]==='old'?8:0)+(x[8]==='old'&&t?1:0)||.5};
+const pass=(x,skip)=>G.every(([g,i])=>g===skip||!f[g].size||f[g].has(x[i]))&&(!f.ok||x[8]==='ok');
+function filters(el){const pool=X.filter(x=>fit(x,q));
+  el.innerHTML=`<label class="ui-choice" style="margin-bottom:20px"><input class="ui-switch" type="checkbox" role="switch" data-ok ${f.ok?'checked':''}><span>Only checked data</span></label>`+G.map(([g,i])=>`<fieldset class="ui-choices"><legend>${g}</legend>${[...new Set(X.map(x=>x[i]).filter(Boolean))].map(v=>{const n=pool.filter(x=>x[i]===v&&pass(x,g)).length;return `<label class="ui-choice"><input class="ui-check" type="checkbox" data-g="${g}" value="${E(v)}" ${f[g].has(v)?'checked':''}><span>${E(v)}</span><span class="n ui-num">${n}</span></label>`}).join('')}</fieldset>`).join('')}
+function rows(){const s=$('sort').value;let l=X.map((x,n)=>({x,n,s:fit(x,q)})).filter(o=>o.s&&pass(o.x));
+  l.sort((a,b)=>s==='used'?b.x[7]-a.x[7]:s==='new'?a.x[6]-b.x[6]:(q?b.s-a.s:0)||b.x[7]-a.x[7]);
+  const nf=G.reduce((a,[g])=>a+f[g].size,0)+(f.ok?1:0);$('fb').textContent=nf?`Filter (${nf})`:'Filter';$('shw').textContent=`Show ${l.length}`;
+  $('cnt').textContent=q||nf?`${l.length} of ${X.length}`:`${X.length} sets of data`;
+  $('res').innerHTML=l.map(({x,n})=>{const fd=q&&x[10].find(z=>q.toLowerCase().split(/\s+/).some(w=>w&&z.includes(w.replace(/s$/,''))));return `<li><button class="r" data-n="${n}"><span class="t"><b>${ui.mark(x[0],q)}</b>${x[9]?'':ui.icon('lock','sm')+'<span class="ui-sr">Ask for access</span>'}${tr[x[8]]}</span><p>${ui.mark(x[2],q)}</p><span class="ui-small ui-muted">${x[5]?E(x[5]):'Nobody looks after this'} · Updated ${upd(x[6])}${fd&&!x[0].toLowerCase().includes(q.toLowerCase())?` · Has the field <span class="ui-mono">${ui.mark(fd,q)}</span>`:''}</span></button></li>`}).join('');
+  $('none').innerHTML=l.length?'':`<div class="ui-empty"><h3>No data found${q?` for “${E(q)}”`:''}</h3><p>${nf?'The filters may hide it.':'Try another word, or ask the data team. They may know where it is.'}</p><div class="ui-empty__actions">${nf?'<button class="ui-btn" id="clr">Clear filters</button>':''}<button class="ui-btn" id="ask">Ask the data team</button></div></div>`;
+  if($('clr'))$('clr').onclick=()=>{reset();all();$('q').focus()};if($('ask'))$('ask').onclick=()=>{ui.toast(`Asked the data team about “${q||'missing data'}”`)}}
+function reset(){f={Topic:new Set,Kind:new Set,Owner:new Set,ok:false}}
+function all(){filters($('flt'));filters($('flt2'));rows()}
+for(const id of ['flt','flt2'])$(id).addEventListener('change',e=>{const c=e.target;if('ok' in c.dataset)f.ok=c.checked;else f[c.dataset.g][c.checked?'add':'delete'](c.value);
+  const key='ok' in c.dataset?'[data-ok]':`[value="${CSS.escape(c.value)}"]`;all();$(id).querySelector(key).focus({preventScroll:true})});
+$('q').addEventListener('input',()=>{q=$('q').value.trim();if(q)$('sort').value='best';all()});$('sort').onchange=rows;
+function look(n){const x=X[n];$('lt').textContent=x[0];$('lb').innerHTML=`<p>${E(x[2])}</p>${x[8]==='late'?`<div class="ui-alert ui-alert--warn" style="margin:12px 0">${ui.icon('alert')}<div class="ui-alert__body"><p>Should update every night. The last time was yesterday at 4:40 am.</p></div></div>`:''}<dl class="ui-dl ui-dl--start" style="margin:16px 0"><dt>Looked after by</dt><dd>${E(x[5])||'Nobody'}</dd><dt>Updated</dt><dd>${upd(x[6])}</dd><dt>Used</dt><dd>${x[7]} times last month</dd><dt>Table</dt><dd class="ui-mono">${x[1]}</dd></dl><h3 class="ui-strong" style="margin-bottom:6px">Fields</h3><p class="ui-mono" style="line-height:1.8">${x[10].join('<br>')}</p>`;
+  $('lf').innerHTML=x[9]?`<button class="ui-btn" data-ui-copy="${x[1]}">Copy table name</button><button class="ui-btn ui-btn--primary" data-ui-close>Open ${x[4].toLowerCase()}</button>`:`<button class="ui-btn ui-btn--primary" id="acc">Ask for access</button>`;
+  if($('acc'))$('acc').onclick=()=>{const b=$('acc');b.outerHTML=`<span class="ui-muted">Asked ${E(x[5])}. Usually answers within 4 hours.</span>`;ui.say('Asked')};ui.open('look')}
+$('res').onclick=e=>{const b=e.target.closest('[data-n]');if(b)look(+b.dataset.n)};
+document.addEventListener('ui:state',()=>{const s=ui.state;reset();q=s==='by-field'?'reason':s==='nothing-found'?'payroll':'';$('q').value=q;$('sort').value='best';all();
+  if(s==='filtered'){f.Topic.add('Sales');f.ok=true;all()}if(s==='quick-look')setTimeout(()=>look(5),60)});
+</script>
+</body>
+</html>

@@ -84,6 +84,7 @@ The box stands first under the title. Its two buttons share a row below the word
 - email: “Still waiting for Helen, 3 days” to the sender once, with Remind as the one button.
 - watch: “Helen approved the chairs” as a notification, nothing while it waits.
 - chat: A line that changes in place: Waiting for Helen, then Approved 2:15 pm.
+- Equivalent to [Report with approval by section](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-stories/report-with-approval.md) in Data stories and written reports: Each section has a writer and an approver, and changed figures ask for approval again.
 
 ## Also consider
 

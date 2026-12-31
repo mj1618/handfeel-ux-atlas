@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deal ageing by stage</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page { max-width: 1120px; margin-inline: auto; }
+.ui-page > *, .ui-stack > * { min-width: 0; }
+h1 { font-size: var(--fs-16); line-height: 32px; font-weight: var(--fw-strong); }
+.top { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-6); align-items: center; justify-content: space-between; }
+.fig { font-size: 40px; line-height: 48px; font-weight: var(--fw-strong); letter-spacing: -.028em; font-variant-numeric: tabular-nums; text-wrap: balance; overflow-wrap: anywhere; }
+.why { font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); text-wrap: pretty; margin-top: var(--sp-1); } .why b { color: var(--text); font-weight: var(--fw-strong); }
+.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bad { color: var(--bad); font-weight: var(--fw-strong); }
+.rows { list-style: none; padding: 0; border-top: 1px solid var(--line); } .rows > li { border-bottom: 1px solid var(--line); padding: var(--sp-3) 0; display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); align-items: center; justify-content: space-between; } .rows > li > :first-child { flex: 1 1 160px; min-width: 0; }
+.per { display: flex; align-items: center; gap: var(--sp-1); } .per b { min-width: 172px; text-align: center; font-weight: var(--fw-medium); }
+.track { display: block; height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; } .track i { display: block; height: 100%; width: calc(var(--v) * 1%); background: var(--c1); }
+.pv { display: none; }
+@container ui-table (max-width: 640px) { .pv { display: inline; } .ui-table--reflow tbody tr.ui-table__expand:not([hidden]) { display: block; padding: 0; } .ui-table--reflow tbody tr.ui-table__expand > td { display: block; padding: 4px 0 12px; } .ui-table--reflow tfoot, .ui-table--reflow tfoot tr { display: block; } .ui-table--reflow tfoot td { display: none; border: 0 !important; } .ui-table--reflow tfoot tr { display: flex; justify-content: space-between; padding: 12px 16px 12px 2px; } .ui-table--reflow tfoot [data-m="title"], .ui-table--reflow tfoot [data-m="end"] { display: block; padding: 0; height: auto; } }
+@media (max-width: 640px) { .ui-page { padding-bottom: 96px; } .fig { font-size: 30px; line-height: 38px; } .per { width: 100%; justify-content: space-between; } .per b { min-width: 0; } }
+.plot { display: grid; grid-template-columns: 40px repeat(5, minmax(0, 1fr)); gap: 0 4px; } .area { position: relative; height: 300px; background: var(--surface); border-bottom: 1px solid var(--line-press); border-radius: var(--r-md) var(--r-md) 0 0; }
+.area .ok { position: absolute; left: 0; right: 0; bottom: 0; background: var(--surface-2); border-top: 1px dashed var(--text-muted); } .area .ok span { position: absolute; left: 6px; top: -21px; font-size: var(--fs-12); color: var(--text-muted); white-space: nowrap; }
+.area.on { background: var(--wash-accent); } .y { position: relative; font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; } .y span { position: absolute; right: 4px; transform: translateY(50%); }
+.dot { position: absolute; width: 28px; height: 28px; margin: 0 0 -14px -14px; border: 0; background: none; padding: 0; cursor: pointer; border-radius: 50%; display: grid; place-items: center; z-index: 1; } .dot::before { content: ""; width: 13px; height: 13px; border-radius: 50%; background: var(--c1); border: 2px solid var(--c1); box-shadow: 0 0 0 1.5px var(--surface); } .dot.old::before { background: var(--bad); border-color: var(--bad); } .dot.set::before { background: var(--surface); } .dot:hover { background: var(--wash-3); } .dot[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--text); }
+.st { font: inherit; border: 0; background: none; color: var(--text); padding: 8px 4px; border-radius: 0 0 var(--r-md) var(--r-md); cursor: pointer; display: grid; min-width: 0; } .st:hover { background: var(--wash-1); } .st[aria-pressed="true"] { background: var(--wash-accent); font-weight: var(--fw-strong); } .st small { font-size: var(--fs-13); color: var(--text-muted); font-weight: var(--fw-regular); } .st small.bad { color: var(--bad); font-weight: var(--fw-strong); }
+.rows > li.me { background: var(--wash-accent); box-shadow: 0 0 0 6px var(--wash-accent); } .age { min-width: 72px; text-align: right; } .do { min-width: 116px; display: flex; justify-content: flex-end; } .nx { flex: 0 1 190px; font-size: var(--fs-13); color: var(--text-muted); } #lh { font-size: var(--fs-16); padding-bottom: var(--sp-2); }
+.sh { display: none; }
+@media (max-width: 640px) { .sh { display: inline; } .lg { display: none; } .plot { grid-template-columns: 24px repeat(5, minmax(0, 1fr)); gap: 0 2px; } .area { height: 240px; } .area .ok span { display: none; } .dot { pointer-events: none; } .dot::before { width: 9px; height: 9px; } .st { padding: 6px 0; font-size: var(--fs-12); min-height: 60px; align-content: start; } .st small { font-size: var(--fs-12); } .st > span { overflow-wrap: anywhere; } .nx { flex: 1 1 100%; order: 3; } .age { order: 1; } .do { order: 4; flex: 1 1 100%; justify-content: flex-start; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="top"><h1 tabindex="-1">Deal ageing</h1><label class="ui-row ui-small"><span>Owner</span><span class="ui-select ui-select--sm"><select id="who"></select></span></label></header>
+  <div class="ui-stack ui-stack--lg" data-ui-when="default deal-chosen all-moving">
+    <div aria-live="polite"><p class="fig" id="ans"></p><p class="why" id="sub"></p></div>
+    <div class="plot" id="p" role="group" aria-label="Open deals by stage and days in the stage"></div>
+    <section><h2 id="lh" aria-live="polite"></h2><ul class="rows" id="l"></ul><button class="ui-btn ui-btn--ghost" id="more" style="margin-top:var(--sp-2)"></button></section>
+  </div>
+  <div data-ui-when="empty" hidden><div class="ui-empty"><i data-ui-art="box"></i><h3>No open deals</h3><p>Add a deal and it shows here how long it has been in its stage.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" data-again>Add a deal</button></div></div></div>
+  <div data-ui-when="loading" hidden aria-busy="true" class="ui-stack ui-stack--lg"><span class="ui-sr">Loading</span><span class="ui-skel" style="width:min(420px,80%);height:40px"></span><span class="ui-skel" style="width:min(560px,95%)"></span><span class="ui-skel" style="height:200px"></span><span class="ui-skel"></span><span class="ui-skel"></span><span class="ui-skel" style="width:70%"></span></div>
+  <div data-ui-when="not-loaded" hidden><div class="ui-alert ui-alert--bad" role="alert"><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">The figures could not be loaded</p><p>The pipeline and all deals are safe. Only this report is missing.</p></div><button class="ui-btn ui-btn--sm" data-again>Try again</button></div></div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date;
+const sum = (a, f = x => x) => a.reduce((t, x, i) => t + f(x, i), 0), many = (n, w, p) => n.toLocaleString('en-AU') + ' ' + (n === 1 ? w : p || w + 's');
+const cash = n => (n < 0 ? '\u2212' : '') + '$' + Math.round(Math.abs(n)).toLocaleString('en-AU'), rnd = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const day = d => d.getDate() + ' ' + MON[d.getMonth()];
+document.addEventListener('click', e => { if (e.target.closest('[data-again]')) { ui.setState('default'); $('h1').focus(); ui.say('Loaded'); } });
+// usual: half of the won deals had left the stage by then. slow: 85 of 100 had.
+const STAGE = [['New lead', 3, 7], ['Contacted', 6, 14], ['Quote sent', 9, 21], ['Negotiation', 8, 18], ['Contract', 4, 10]].map(([n, usual, slow], i) => ({ n, usual, slow, short: ['New', 'Contact', 'Quote', 'Terms', 'Contract'][i] }));
+const TEAM = ['Tom Delgado', 'Priya Raghunathan', 'Grace Menon', 'Oluwaseun Adebayo-Fitzgerald', 'Noah Krause'];
+const DEAL = [
+  ['Thornbury Library', 2, 47, 38400, 0, 'No next step'], ['Calloway & Partners Chartered Accountants', 2, 36, 52600, 0, 'No next step'], ['Bellbird Primary School', 2, 29, 21800, 1, 'Waits for the board'], ['Harbour Physiotherapy', 2, 24, 9600, 2, 'No next step'], ['Marlowe Dental', 2, 16, 14200, 0, 'Call on 30 December'], ['Eastgate Hotel', 2, 13, 44900, 3, 'Quote changed'], ['Redfern Bakery', 2, 9, 5400, 1, 'Call on 29 December'], ['Okafor and Daughters', 2, 8, 12700, 4, 'Reminder sent'], ['Lindqvist Architects', 2, 6, 18300, 2, 'Meeting on 5 January'], ['Tanaka Studio', 2, 4, 7900, 1, 'Reads the quote'], ['Moreau Interiors', 2, 2, 16500, 4, 'Reads the quote'], ['Hillside Clinic', 2, 1, 23600, 3, 'Reads the quote'],
+  ['Ashgrove Clinic', 3, 33, 27300, 3, 'Wants a lower price'], ['Northside Council', 3, 22, 61200, 1, 'No next step'], ['Krause Engineering', 3, 14, 19800, 0, 'Call on 29 December'], ['Riverbank School', 3, 9, 33500, 2, 'Meeting on 6 January'], ['Oyelaran Legal', 3, 7, 11200, 4, 'Terms sent'], ['Whitcombe Coaches', 3, 5, 8800, 1, 'Terms sent'], ['Menon Travel', 3, 2, 15400, 3, 'Terms sent'],
+  ['Greenfield Nursery', 1, 25, 6700, 3, 'No answer to 3 emails'], ['Delta Print', 1, 17, 9100, 0, 'No next step'], ['Kaur Pharmacy', 1, 12, 13400, 4, 'Call on 30 December'], ['Southbank Gym', 1, 9, 17600, 2, 'Visit on 4 January'], ['Foxglove Florist', 1, 7, 3200, 1, 'Sends the floor plan'], ['Osei Consulting', 1, 6, 8400, 4, 'Call on 29 December'], ['Parkview Dental', 1, 5, 12100, 2, 'Sends the floor plan'], ['Union Hall', 1, 3, 26800, 3, 'Visit on 5 January'], ['Beacon Radio', 1, 2, 5900, 1, 'Call on 31 December'], ['Elm Street Studio', 1, 1, 4700, 4, 'Call on 31 December'],
+  ['Westfield Vets', 0, 11, 7300, 4, 'Nobody has called yet'], ['Copper Kettle Cafe', 0, 6, 4100, 1, 'Call today'], ['Ridgeway Church', 0, 4, 9800, 2, 'Call today'], ['Summit Outdoor', 0, 3, 14600, 3, 'Call on 29 December'], ['Finch Accounting', 0, 2, 6200, 0, 'Call on 29 December'], ['Orchard Montessori', 0, 1, 11900, 1, 'Call on 29 December'], ['Lakeside Motel', 0, 1, 8500, 4, 'Call on 29 December'],
+  ['Granite Construction', 4, 15, 48700, 2, 'Waits for a signature'], ['Pepperwood Cafe', 4, 6, 7600, 3, 'Waits for a signature'], ['Silverlake Homes', 4, 4, 29400, 1, 'Signs on 30 December'], ['Quayside Offices', 4, 2, 36200, 4, 'Signs on 31 December']
+].map(([n, s, d, v, o, next]) => ({ n, s, d, v, o, next }));
+const MAX = 50, old = d => d.d > STAGE[d.s].slow; let L, st, me, all, owner = '';
+const mine = () => L.filter(d => owner === '' || d.o === +owner), stage = i => mine().filter(d => d.s === i).sort((a, b) => b.d - a.d);
+function draw() {
+  const o = mine().filter(old), v = sum(o, d => d.v), worst = STAGE.map((s, i) => ({ s, i, n: stage(i).filter(old).length, v: sum(stage(i).filter(old), d => d.v) })).sort((a, b) => b.v - a.v)[0];
+  if (st == null) st = worst.v ? worst.i : 2;
+  $('#ans').textContent = o.length ? many(o.length, 'deal stands', 'deals stand') + ' still, worth ' + cash(v) : 'Every deal is moving'; $('#sub').innerHTML = o.length ? '<b>Most of it in ' + worst.s.n.toLowerCase() + ': ' + cash(worst.v) + '.</b> ' + mine().length + ' deals are open. Each dot is a deal, and it climbs by a day every day.' : '<b>' + many(mine().length, 'open deal') + '.</b> None has been in its stage longer than usual.';
+  // All dots are one stop for Tab; the arrow keys go through them.
+  const stop = me || (o.sort((a, b) => a.s - b.s || b.d - a.d)[0] || mine()[0])?.n;
+  $('#p').innerHTML = '<div class="y" aria-hidden="true">' + [0, 10, 20, 30, 40].map(y => '<span style="bottom:' + y / MAX * 100 + '%">' + y + '</span>').join('') + '<span style="bottom:98%">days</span></div>' + STAGE.map((s, i) => { const D = stage(i), put = [];
+    return '<div class="area' + (st === i ? ' on' : '') + '"><div class="ok" style="height:' + s.slow / MAX * 100 + '%"><span>usual: up to ' + s.slow + '</span></div>' + D.map(d => { let k = 0; const X = [50, 66, 34, 82, 18]; while (put.some(p => p.x === X[k] && Math.abs(p.d - d.d) < 4) && k < 4) k++; put.push({ x: X[k], d: d.d });
+      return '<button class="dot' + (old(d) ? ' old' : '') + (d.plan ? ' set' : '') + '" data-n="' + esc(d.n) + '" tabindex="' + (matchMedia('(max-width: 640px)').matches || d.n !== stop ? -1 : 0) + '" style="left:' + X[k] + '%;bottom:' + Math.min(d.d, 49) / MAX * 100 + '%" aria-pressed="' + (me === d.n) + '" data-ui-tip="' + esc(d.n) + ', ' + many(d.d, 'day') + '" aria-label="' + esc(d.n) + ', ' + many(d.d, 'day') + ' in ' + s.n.toLowerCase() + (old(d) ? ', stands still' : '') + '"></button>'; }).join('') + '</div>'; }).join('') +
+    '<span></span>' + STAGE.map((s, i) => { const n = stage(i).filter(old).length; return '<button class="st" data-s="' + i + '" aria-pressed="' + (st === i) + '" aria-label="' + s.n + ', ' + (n ? n + ' stand still' : 'all moving') + '"><span><span class="lg">' + s.n + '</span><span class="sh">' + s.short + '</span></span><small' + (n ? ' class="bad"' : '') + '>' + (n ? n + ' stuck' : 'moving') + '</small></button>'; }).join('');
+  const S = stage(st), hot = S.filter(d => old(d) || d.n === me), show = all || !hot.length ? S : hot, rest = S.length - hot.length;
+  $('#lh').textContent = STAGE[st].n + ': ' + (S.filter(old).length ? many(S.filter(old).length, 'deal stands', 'deals stand') + ' still' : S.length ? 'all moving' : 'no deals');
+  $('#l').innerHTML = show.map(d => '<li' + (d.n === me ? ' class="me"' : '') + '><span class="ui-two ui-two--wrap"><span>' + esc(d.n) + '</span><small>' + cash(d.v) + ', ' + TEAM[d.o] + '</small></span><span class="nx">' + (d.plan || d.next) + '</span><b class="n age' + (old(d) ? ' bad' : '') + '">' + many(d.d, 'day') + '</b><span class="do">' + (old(d) && !d.plan ? '<button class="ui-btn ui-btn--sm" data-call="' + esc(d.n) + '" aria-label="Plan a call with ' + esc(d.n) + '">Plan a call</button>' : '') + '</span></li>').join('');
+  $('#more').hidden = !hot.length || !rest; $('#more').textContent = all ? 'Show only those standing still' : 'Show ' + many(rest, 'other deal');
+}
+const focusDot = () => $$('.dot').find(b => b.dataset.n === me)?.focus();
+document.addEventListener('click', e => { const s = e.target.closest('[data-s]'), n = e.target.closest('.dot'), c = e.target.closest('[data-call]');
+  if (s) { st = +s.dataset.s; me = ''; all = false; draw(); $('[data-s="' + st + '"]').focus(); }
+  if (n) { const d = L.find(d => d.n === n.dataset.n); me = d.n; st = d.s; all = false; draw(); focusDot(); ui.say(d.n + ', ' + cash(d.v) + ', ' + d.next); }
+  if (c) { const d = L.find(d => d.n === c.dataset.call); d.plan = 'Call on 29 December'; draw(); ($('[data-call]') || $('[data-s="' + st + '"]')).focus(); ui.toast('Call with ' + d.n + ' is in your diary for tomorrow', { action: 'Undo', onAction() { d.plan = ''; draw(); } }); } });
+document.addEventListener('keydown', e => { const b = e.target.closest?.('.dot, .st'); if (!b || !e.key.startsWith('Arrow')) return; const A = $$(b.matches('.dot') ? '.dot' : '.st'), t = A[A.indexOf(b) + (e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : -1)]; e.preventDefault(); t?.focus(); });
+$('#more').addEventListener('click', () => { all = !all; draw(); });
+$('#who').innerHTML = '<option value="">Everybody</option>' + TEAM.map((t, i) => '<option value="' + i + '">' + t + '</option>').join(''); $('#who').addEventListener('change', e => { owner = e.target.value; st = null; me = ''; all = false; draw(); });
+document.addEventListener('ui:state', () => { L = DEAL.map(d => ({ ...d, d: ui.state === 'all-moving' ? Math.min(d.d, STAGE[d.s].slow - d.v % 3) : d.d })); st = null; all = false; me = ui.state === 'deal-chosen' ? 'Northside Council' : ''; if (me) st = 3; draw(); });
+matchMedia('(max-width: 640px)').addEventListener('change', draw);
+</script>
+</body>
+</html>

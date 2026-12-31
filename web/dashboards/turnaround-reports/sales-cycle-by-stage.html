@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sales cycle by stage</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page { max-width: 1120px; margin-inline: auto; }
+.ui-page > *, .ui-stack > * { min-width: 0; }
+h1 { font-size: var(--fs-16); line-height: 32px; font-weight: var(--fw-strong); }
+.top { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-6); align-items: center; justify-content: space-between; }
+.fig { font-size: 40px; line-height: 48px; font-weight: var(--fw-strong); letter-spacing: -.028em; font-variant-numeric: tabular-nums; text-wrap: balance; overflow-wrap: anywhere; }
+.why { font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); text-wrap: pretty; margin-top: var(--sp-1); } .why b { color: var(--text); font-weight: var(--fw-strong); }
+.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bad { color: var(--bad); font-weight: var(--fw-strong); }
+.rows { list-style: none; padding: 0; border-top: 1px solid var(--line); } .rows > li { border-bottom: 1px solid var(--line); padding: var(--sp-3) 0; display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); align-items: center; justify-content: space-between; } .rows > li > :first-child { flex: 1 1 160px; min-width: 0; }
+.per { display: flex; align-items: center; gap: var(--sp-1); } .per b { min-width: 172px; text-align: center; font-weight: var(--fw-medium); }
+.track { display: block; height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; } .track i { display: block; height: 100%; width: calc(var(--v) * 1%); background: var(--c1); }
+.pv { display: none; }
+@container ui-table (max-width: 640px) { .pv { display: inline; } .ui-table--reflow tbody tr.ui-table__expand:not([hidden]) { display: block; padding: 0; } .ui-table--reflow tbody tr.ui-table__expand > td { display: block; padding: 4px 0 12px; } .ui-table--reflow tfoot, .ui-table--reflow tfoot tr { display: block; } .ui-table--reflow tfoot td { display: none; border: 0 !important; } .ui-table--reflow tfoot tr { display: flex; justify-content: space-between; padding: 12px 16px 12px 2px; } .ui-table--reflow tfoot [data-m="title"], .ui-table--reflow tfoot [data-m="end"] { display: block; padding: 0; height: auto; } }
+@media (max-width: 640px) { .ui-page { padding-bottom: 96px; } .fig { font-size: 30px; line-height: 38px; } .per { width: 100%; justify-content: space-between; } .per b { min-width: 0; } }
+.cyc { display: grid; gap: var(--sp-5); } .line { display: grid; grid-template-columns: 170px minmax(0, 1fr) 72px; gap: 2px var(--sp-4); align-items: center; } .line > .n { text-align: right; font-weight: var(--fw-strong); }
+.line.big { align-items: start; } .line.big > span:not(.bar) { line-height: 40px; }
+.bar { display: flex; gap: 2px; width: calc(var(--w) * 1%); } .sg { flex: var(--v) 1 0; min-width: 0; font: inherit; text-align: left; border: 0; background: none; color: var(--text); padding: 0; display: grid; gap: 4px; cursor: pointer; border-radius: 3px; font-variant-numeric: tabular-nums; } .sg i { height: 40px; border-radius: 3px; background: var(--b); } .sg span { font-size: var(--fs-13); padding-right: 6px; overflow-wrap: anywhere; } .sg:hover i { box-shadow: inset 0 0 0 2px var(--text-muted); } .sg[aria-pressed="true"] span { font-weight: var(--fw-strong); }
+.sm i { display: block; flex: var(--v) 1 0; height: 16px; border-radius: 2px; background: var(--b); } .dim { --b: var(--surface-2) !important; } .s0 { --b: color-mix(in oklab, var(--c1) 26%, var(--surface)); } .s1 { --b: color-mix(in oklab, var(--c1) 42%, var(--surface)); } .s2 { --b: color-mix(in oklab, var(--c1) 100%, var(--surface)); } .s3 { --b: color-mix(in oklab, var(--c1) 62%, var(--surface)); } .s4 { --b: color-mix(in oklab, var(--c1) 34%, var(--surface)); }
+.parts { list-style: none; padding: 0; } .parts li { padding: 7px 0; } h2 { font-size: var(--fs-16); } .hd { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); align-items: center; justify-content: space-between; padding-bottom: var(--sp-2); }
+@media (max-width: 640px) { .line.big > span:not(.bar) { line-height: inherit; } .line { grid-template-columns: minmax(0, 1fr) auto; } .line > .bar { grid-column: 1 / -1; grid-row: 2; } .sg span { display: none; } .leg { display: grid !important; } }
+.leg { display: none; gap: 0; list-style: none; padding: 0; } .leg button { font: inherit; color: var(--text); width: 100%; min-height: 44px; border: 0; border-bottom: 1px solid var(--line); background: none; padding: 0; display: flex; gap: 10px; align-items: center; text-align: left; } .leg i { width: 14px; height: 14px; border-radius: 3px; background: var(--b); } .leg .n { margin-left: auto; } .leg [aria-pressed="true"] { font-weight: var(--fw-strong); }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="top"><h1 tabindex="-1">Sales cycle</h1><div class="per" role="group" aria-label="Quarter"><button class="ui-btn ui-btn--icon" id="prev" aria-label="Quarter before"><i data-ui-icon="chevron-left"></i></button><b id="ql" aria-live="polite"></b><button class="ui-btn ui-btn--icon" id="next" aria-label="Next quarter"><i data-ui-icon="chevron-right"></i></button></div></header>
+  <div class="ui-stack ui-stack--lg" data-ui-when="default stage-chosen few-deals">
+    <div aria-live="polite"><p class="fig" id="ans"></p><p class="why" id="sub"></p></div>
+    <div class="ui-alert ui-alert--info" id="few" hidden><i data-ui-icon="info"></i><div class="ui-alert__body"><p class="ui-alert__title">Only 4 deals were won</p><p>One slow deal changes these figures a lot. Wait for about 10 before you act on them.</p></div></div>
+    <div class="cyc" id="c"></div>
+    <section><div class="hd"><h2 id="bh"></h2><span class="ui-segment" role="group" aria-label="Compare"><button aria-pressed="true" data-value="src">Source</button><button aria-pressed="false" data-value="who">Person</button><button aria-pressed="false" data-value="size">Deal size</button></span></div><ul class="parts" id="b"></ul></section>
+    <section><div class="hd"><h2 id="sh"></h2></div><ul class="rows" id="s"></ul></section>
+  </div>
+  <div data-ui-when="loading" hidden aria-busy="true" class="ui-stack ui-stack--lg"><span class="ui-sr">Loading</span><span class="ui-skel" style="width:min(420px,80%);height:40px"></span><span class="ui-skel" style="width:min(560px,95%)"></span><span class="ui-skel" style="height:200px"></span><span class="ui-skel"></span><span class="ui-skel"></span><span class="ui-skel" style="width:70%"></span></div>
+  <div data-ui-when="not-loaded" hidden><div class="ui-alert ui-alert--bad" role="alert"><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">The figures could not be loaded</p><p>The pipeline and all deals are safe. Only this report is missing.</p></div><button class="ui-btn ui-btn--sm" data-again>Try again</button></div></div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date;
+const sum = (a, f = x => x) => a.reduce((t, x, i) => t + f(x, i), 0), many = (n, w, p) => n.toLocaleString('en-AU') + ' ' + (n === 1 ? w : p || w + 's');
+const cash = n => (n < 0 ? '\u2212' : '') + '$' + Math.round(Math.abs(n)).toLocaleString('en-AU'), rnd = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const day = d => d.getDate() + ' ' + MON[d.getMonth()];
+document.addEventListener('click', e => { if (e.target.closest('[data-again]')) { ui.setState('default'); $('h1').focus(); ui.say('Loaded'); } });
+// Average days that the deals WON in the quarter spent in each stage. Open and lost deals are not in it.
+// usual: half of the won deals had left the stage by then. slow: 85 of 100 had.
+const STAGE = [['New lead', 3, 7], ['Contacted', 6, 14], ['Quote sent', 9, 21], ['Negotiation', 8, 18], ['Contract', 4, 10]].map(([n, usual, slow], i) => ({ n, usual, slow, short: ['New', 'Contact', 'Quote', 'Terms', 'Contract'][i] }));
+const TEAM = ['Tom Delgado', 'Priya Raghunathan', 'Grace Menon', 'Oluwaseun Adebayo-Fitzgerald', 'Noah Krause'];
+const DEAL = [
+  ['Thornbury Library', 2, 47, 38400, 0, 'No next step'], ['Calloway & Partners Chartered Accountants', 2, 36, 52600, 0, 'No next step'], ['Bellbird Primary School', 2, 29, 21800, 1, 'Waits for the board'], ['Harbour Physiotherapy', 2, 24, 9600, 2, 'No next step'], ['Marlowe Dental', 2, 16, 14200, 0, 'Call on 30 December'], ['Eastgate Hotel', 2, 13, 44900, 3, 'Quote changed'], ['Redfern Bakery', 2, 9, 5400, 1, 'Call on 29 December'], ['Okafor and Daughters', 2, 8, 12700, 4, 'Reminder sent'], ['Lindqvist Architects', 2, 6, 18300, 2, 'Meeting on 5 January'], ['Tanaka Studio', 2, 4, 7900, 1, 'Reads the quote'], ['Moreau Interiors', 2, 2, 16500, 4, 'Reads the quote'], ['Hillside Clinic', 2, 1, 23600, 3, 'Reads the quote'],
+  ['Ashgrove Clinic', 3, 33, 27300, 3, 'Wants a lower price'], ['Northside Council', 3, 22, 61200, 1, 'No next step'], ['Krause Engineering', 3, 14, 19800, 0, 'Call on 29 December'], ['Riverbank School', 3, 9, 33500, 2, 'Meeting on 6 January'], ['Oyelaran Legal', 3, 7, 11200, 4, 'Terms sent'], ['Whitcombe Coaches', 3, 5, 8800, 1, 'Terms sent'], ['Menon Travel', 3, 2, 15400, 3, 'Terms sent'],
+  ['Greenfield Nursery', 1, 25, 6700, 3, 'No answer to 3 emails'], ['Delta Print', 1, 17, 9100, 0, 'No next step'], ['Kaur Pharmacy', 1, 12, 13400, 4, 'Call on 30 December'], ['Southbank Gym', 1, 9, 17600, 2, 'Visit on 4 January'], ['Foxglove Florist', 1, 7, 3200, 1, 'Sends the floor plan'], ['Osei Consulting', 1, 6, 8400, 4, 'Call on 29 December'], ['Parkview Dental', 1, 5, 12100, 2, 'Sends the floor plan'], ['Union Hall', 1, 3, 26800, 3, 'Visit on 5 January'], ['Beacon Radio', 1, 2, 5900, 1, 'Call on 31 December'], ['Elm Street Studio', 1, 1, 4700, 4, 'Call on 31 December'],
+  ['Westfield Vets', 0, 11, 7300, 4, 'Nobody has called yet'], ['Copper Kettle Cafe', 0, 6, 4100, 1, 'Call today'], ['Ridgeway Church', 0, 4, 9800, 2, 'Call today'], ['Summit Outdoor', 0, 3, 14600, 3, 'Call on 29 December'], ['Finch Accounting', 0, 2, 6200, 0, 'Call on 29 December'], ['Orchard Montessori', 0, 1, 11900, 1, 'Call on 29 December'], ['Lakeside Motel', 0, 1, 8500, 4, 'Call on 29 December'],
+  ['Granite Construction', 4, 15, 48700, 2, 'Waits for a signature'], ['Pepperwood Cafe', 4, 6, 7600, 3, 'Waits for a signature'], ['Silverlake Homes', 4, 4, 29400, 1, 'Signs on 30 December'], ['Quayside Offices', 4, 2, 36200, 4, 'Signs on 31 December']
+].map(([n, s, d, v, o, next]) => ({ n, s, d, v, o, next }));
+const Q = [['April to June', [3.1, 6.4, 8.2, 8.0, 4.1], 38], ['July to September', [3, 6.2, 9.1, 8.3, 4], 41], ['October to December', [2.6, 6, 14.2, 8.8, 4.3], 36]];
+const CUT = { src: [['Phone calls', [.8, .8, .85, .9, 1]], ['Recommended by a customer', [.6, .7, .7, .75, .9]], ['Website form', [1.2, 1.1, 1.05, 1.05, 1]], ['Trade fair', [1.5, 1.4, 1.45, 1.3, 1.1]]], who: TEAM.map((t, i) => [t, [[1.1, 1, 1.5, 1.1, 1], [.7, .9, .7, .9, 1], [1, 1.1, .9, 1, .9], [1.2, 1, 1.1, 1.2, 1.1], [1, 1, .8, .8, 1]][i]]), size: [['Under $5,000', [.8, .6, .45, .4, .6]], ['$5,000 to $20,000', [1, 1, .9, .9, .9]], ['Over $20,000', [1.2, 1.4, 1.65, 1.7, 1.5]]] };
+const WON = [['Pinewood Medical Centre', 'Trade fair', 0, [4, 12, 41, 14, 6]], ['Hartley Transport', 'Website form', 3, [6, 9, 33, 12, 4]], ['St Clement’s College', 'Trade fair', 1, [3, 14, 18, 22, 7]], ['Kestrel Insurance', 'Phone calls', 2, [2, 6, 27, 9, 5]], ['Maple Court Residential', 'Website form', 4, [5, 8, 16, 11, 3]]];
+let at, st, by = 'src'; const d0 = n => many(Math.round(n), 'day');
+function draw() {
+  const [n, a, won] = Q[at], few = ui.state === 'few-deals' && at === 2, T = sum(a), P = Q[at - 1], pt = P && sum(P[1]), dif = P ? Math.round(T) - Math.round(pt) : 0, grow = P && a.map((v, i) => ({ i, g: v - P[1][i] })).sort((x, y) => y.g - x.g)[0], long = a.indexOf(Math.max(...a)), max = Math.max(T, pt || 0);
+  $('#few').hidden = !few; $('#ql').textContent = n; $('#prev').disabled = !at; $('#next').disabled = at === 2;
+  $('#ans').textContent = d0(T) + ' from lead to won'; $('#sub').innerHTML = (P ? '<b>' + (dif ? d0(Math.abs(dif)) + (dif > 0 ? ' longer' : ' shorter') : 'As long as') + (dif ? ' than' : '') + ' the quarter before.</b> ' : '') + (grow && grow.g > 1.5 ? 'Nearly all of it in ' + STAGE[grow.i].n.toLowerCase() + ': ' + d0(a[grow.i]) + ' instead of ' + Math.round(P[1][grow.i]) + '. ' : STAGE[long].n + ' takes the longest: ' + d0(a[long]) + '. ') + (few ? 4 : won) + ' deals were won.';
+  const bar = (v, w, big) => '<span class="bar' + (big ? '' : ' sm') + '" style="--w:' + w + '">' + v.map((x, i) => { const c = 's' + i + (st >= 0 && st !== i ? ' dim' : ''); return big ? '<button class="sg ' + c + '" style="--v:' + x + '" data-s="' + i + '" aria-pressed="' + (st === i) + '" aria-label="' + STAGE[i].n + ', ' + d0(x) + '"><i></i><span>' + STAGE[i].n + '<br>' + d0(x) + '</span></button>' : '<i class="' + c + '" style="--v:' + x + '"></i>'; }).join('') + '</span>';
+  $('#c').innerHTML = '<div class="line big"><span>' + n + '</span>' + bar(a, T / max * 100, true) + '<span class="n">' + d0(T) + '</span></div><ul class="leg">' + a.map((x, i) => '<li><button class="s' + i + '" data-s="' + i + '" aria-pressed="' + (st === i) + '"><i></i>' + STAGE[i].n + '<span class="n">' + d0(x) + '</span></button></li>').join('') + '</ul>' + (P ? '<div class="line"><span class="ui-muted">' + P[0] + '</span>' + bar(P[1], pt / max * 100) + '<span class="n" style="font-weight:var(--fw-regular)">' + d0(pt) + '</span></div>' : '');
+  const R = CUT[by].map(([t, f]) => { const v = f.map((x, i) => x * a[i]); return { t, v, k: st < 0 ? sum(v) : v[st] }; }).sort((x, y) => y.k - x.k), m = Math.max(...R.map(r => r.k));
+  $('#bh').textContent = (st < 0 ? 'Lead to won' : 'Days in ' + STAGE[st].n.toLowerCase()) + ', slowest first';
+  $('#b').innerHTML = R.map(r => '<li class="line"><span>' + r.t + '</span>' + (st < 0 ? bar(r.v, r.k / m * 100) : '<span class="bar sm" style="--w:' + r.k / m * 100 + '"><i class="s2" style="--v:1"></i></span>') + '<span class="n">' + d0(r.k) + '</span></li>').join('');
+  const W = WON.map(w => { const v = w[3].map((x, i) => Math.round(x * a[i] / Q[2][1][i])); return { w, k: st < 0 ? sum(v) : v[st] }; }).sort((x, y) => y.k - x.k).slice(0, few ? 4 : 5); $('#sh').textContent = 'Deals that took longest' + (st < 0 ? '' : ' in ' + STAGE[st].n.toLowerCase());
+  $('#s').innerHTML = W.map(({ w, k }) => '<li><span class="ui-two ui-two--wrap"><span>' + w[0] + '</span><small>' + w[1] + ', ' + TEAM[w[2]] + '</small></span><b class="n">' + d0(k) + '</b></li>').join('');
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (!b) return; const i = +b.dataset.s, c = b.matches('.sg') ? '.sg' : '.leg button'; st = st === i ? -1 : i; draw(); $(c + '[data-s="' + i + '"]').focus(); });
+document.addEventListener('keydown', e => { const b = e.target.closest?.('.sg'), s = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (b && s) { e.preventDefault(); $('.sg[data-s="' + (+b.dataset.s + s) + '"]')?.focus(); } });
+$('.ui-segment').addEventListener('ui:change', e => { by = e.detail.value; draw(); }); $('#prev').addEventListener('click', () => { at--; draw(); }); $('#next').addEventListener('click', () => { at++; draw(); });
+document.addEventListener('ui:state', () => { at = 2; st = ui.state === 'stage-chosen' ? 2 : -1; draw(); });
+</script>
+</body>
+</html>

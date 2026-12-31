@@ -84,6 +84,7 @@ A 56 px bar with Menu, name and search. Menu lets a panel down from the bar, as 
 - [Header and sidebar layout](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells/sections-on-top-pages-at-side.md): The top bar picks an area, the sidebar shows the pages of that area.
 - [Responsive sidebar and bottom bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells/tabs-below-on-phone.md): A sidebar on a computer, a bar with four places at the bottom of a phone.
 - Alternative to [Footer at the bottom of short pages (sticky footer)](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layouts/footer-at-the-bottom.md) in Page layouts, grids and sections: On a short page the footer sits at the end of the window; a long page pushes it down.
+- Alternative to [App window with a slim bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/standalone-web-apps/slim-bar-window.md) in Web apps without the browser around them: One thin bar with back, reload and the address stands above the app.
 
 ## Tested by agents, not by people
 

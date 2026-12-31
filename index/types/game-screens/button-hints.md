@@ -79,3 +79,4 @@ Starts with signs for keys and changes to three round buttons with the first tou
 - [Health bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-screens/health-bar.md): Shows how much life is left. The same value as a bar, as hearts, in parts or as a number.
 - [Focus rings and keyboard focus](https://mj1618.github.io/handfeel-ux-atlas/index/types/keyboard-focus.md): Always see where the keyboard or remote is, and never lose it.
 - [On-screen keyboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/on-screen-keyboards.md): Type by touch, with the keys and shortcuts that the entry needs.
+- Alternative to [Controller picture with labels](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens/controller-picture.md) in Game setup and controls: Lines go from each button of the controller to what it does; press one to change it.

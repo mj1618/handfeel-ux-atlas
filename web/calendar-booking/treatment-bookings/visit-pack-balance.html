@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visit pack balance</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, h4, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; } h1:focus, h2:focus { outline: 0; }
+  .page { width: min(1160px, 100% - 64px); margin-inline: auto; padding-block: 32px 56px; }
+  .top { margin-bottom: 24px; } .top h1 { font: var(--fw-strong) 26px/34px var(--font-display); letter-spacing: -.018em; } .top p { margin-top: 4px; color: var(--text-muted); }
+  .fine { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .sides { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; align-items: start; } h2 { font: var(--fw-strong) var(--fs-16)/24px var(--font-display); }
+  .side { position: sticky; top: 24px; padding: 20px; border: 1px solid var(--line); border-radius: var(--r-lg); } .side .ui-btn--xl { margin-top: 16px; } .pairs li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px solid var(--line); } .pairs li > :last-child { flex: none; } .pairs .is-sum { border-top: 2px solid var(--text); font-weight: var(--fw-strong); }
+  .times { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 8px; } .times .ui-btn { min-height: 44px; padding-inline: 4px; } .times [aria-pressed="true"], .days [aria-pressed="true"] { border-color: var(--primary); background: var(--primary); color: var(--on-primary); }
+  .done { max-width: 600px; margin: 24px auto; } .done h1 { font: var(--fw-strong) 26px/34px var(--font-display); } .done > p { margin-top: 4px; color: var(--text-muted); } .done .pairs { margin: 20px 0; } .done__do { display: flex; flex-wrap: wrap; gap: 8px; }
+  @media (max-width: 800px) { .sides { grid-template-columns: minmax(0, 1fr); gap: 24px; } .side { position: static; } .done { margin-top: 0; } }
+  .page { max-width: 720px; } .big { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 32px; } .big h1 { font: var(--fw-strong) 40px/46px var(--font-display); letter-spacing: -.025em; } .big p { margin-top: 4px; font-size: var(--fs-16); line-height: 24px; } .soon { color: var(--bad); font-weight: var(--fw-strong); }
+  .marks { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 8px; margin: 24px 0 8px; } .marks li { display: grid; place-items: center; aspect-ratio: 1; border-radius: 50%; background: var(--primary); color: var(--on-primary); } .marks .is-left .ui-icon { display: none; } .marks .is-used { background: var(--surface-2); color: var(--text-muted); } .marks .is-booked { background: var(--surface); color: var(--primary); box-shadow: inset 0 0 0 2px var(--primary); } .marks .is-gone { background: none; color: var(--text-muted); box-shadow: inset 0 0 0 1px var(--line-press); }
+  .key { display: flex; flex-wrap: wrap; gap: 4px 20px; color: var(--text-muted); } .act { display: flex; flex-wrap: wrap; gap: 8px; } .pace { margin-top: 20px; padding: 14px 16px; border-radius: var(--r-md); background: var(--surface-2); } .pace .ui-btn { margin-top: 10px; }
+  .hist { margin-top: 32px; } .hist h2 { padding-bottom: 8px; } .hist li { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 60px; padding: 10px 0; border-top: 1px solid var(--line); } .hist b { font-weight: var(--fw-medium); } .hist small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  @media (max-width: 800px) { .big h1 { font-size: 34px; line-height: 40px; } .marks { grid-template-columns: repeat(5, 48px); justify-content: space-between; gap: 10px; } .act, .act .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="page" id="page"></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="give" aria-labelledby="gt"><form id="gf" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="gt">Give a visit away</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="mail">Their email</label><input class="ui-input" id="mail" type="email" autocomplete="off" autofocus aria-describedby="mh"><p class="ui-help" id="mh">They book it themselves. It ends on the same day as your pack.</p></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Give 1 visit</button></div></form></dialog>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], D = ui.date, state = ui.state, esc = ui.escape;
+const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`;
+const put = (el, html) => { const k = el.contains(document.activeElement) && document.activeElement.dataset.k; el.innerHTML = html; if (k) $(`[data-k="${CSS.escape(k)}"]`, el)?.focus({ preventScroll: true }); };
+const day = (iso, long) => { const d = D.fromIso(iso); return `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${long ? D.MONTHS[d.getMonth()] : D.MONTHS[d.getMonth()].slice(0, 3)}`; };
+let end = state === 'ends-soon' ? '2027-01-15' : state === 'ran-out' ? '2026-12-20' : '2027-03-17', added = false, H = [['b', '2027-01-05', 'Booked with Leila Haddad, 10:30 am'], ['u', '2026-12-08', 'With Leila Haddad'], ['u', '2026-11-17', 'With Sofia Lindqvist'], ['u', '2026-10-20', 'With Leila Haddad'], ['u', '2026-09-22', 'With Leila Haddad']];
+if (state === 'ran-out') H.shift(); if (state === 'all-used') H = [...['2026-12-22', '2026-12-15', '2026-12-10', '2026-12-03', '2026-12-01', '2026-11-17'].map((d) => ['u', d, 'With Sofia Lindqvist']), ...H.slice(1)];
+const over = () => D.fromIso(end) < D.today(), left = () => 10 - H.length, weeks = () => Math.floor((D.fromIso(end) - D.today()) / 6048e5);
+function draw() {
+  const n = left(), gone = over(), used = H.filter((h) => h[0] !== 'b').length, bk = H.length - used, w = weeks(), soon = !gone && n > w, el = $('#page');
+  put(el, `<header class="big"><div><p class="ui-muted">10 back massages, 45 minutes each</p><h1 tabindex="-1">${gone ? `${many(n, 'visit')} ran out` : n ? `${many(n, 'visit')} left` : 'All 10 visits used'}</h1><p>${gone ? `on ${day(end, 1)}` : n ? `Use ${n === 1 ? 'it' : 'them'} by <span class="${soon ? 'soon' : 'ui-strong'}">${day(end, 1)} ${end.slice(0, 4)}</span>` : 'A new pack of 10 is $765.00, that is $76.50 a visit'}</p></div><div class="act">${gone ? '<button class="ui-btn ui-btn--primary ui-btn--xl" type="button" data-k="ask">Ask the salon for them back</button>' : n ? '<button class="ui-btn ui-btn--primary ui-btn--xl" type="button" data-k="book">Book a visit</button><button class="ui-btn ui-btn--xl" type="button" data-ui-dialog="give" data-k="give">Give one away</button>' : '<button class="ui-btn ui-btn--primary ui-btn--xl" type="button" data-k="buy">Buy another 10</button>'}</div></header>
+  <ul class="marks" aria-label="${n} left, ${bk} booked, ${used} used">${Array.from({ length: 10 }, (_, i) => { const k = i < used ? 'used' : i < used + bk ? 'booked' : gone ? 'gone' : 'left'; return `<li class="is-${k}">${ui.icon({ used: 'check', booked: 'calendar', gone: 'x', left: '' }[k] || 'circle')}</li>`; }).join('')}</ul><p class="key ui-small"><span>${used} used</span>${bk ? `<span>${bk} booked</span>` : ''}<span>${n} ${gone ? 'ran out' : 'left'}</span></p>
+  ${!gone && n ? soon ? `<div class="pace"><b>${many(n, 'visit')}, but only ${many(w, 'week')}.</b> ${added ? 'You had your 4 extra weeks. Give some away, or book two a week.' : 'You can add 4 weeks for free, once.'}${added ? '' : '<br><button class="ui-btn" type="button" data-k="more">Add 4 weeks</button>'}</div>` : `<p class="pace">One visit every ${Math.floor(w / n) > 1 ? `${Math.floor(w / n)} weeks` : 'week'} uses them all in time.</p>` : ''}
+  <section class="hist"><h2>Visits</h2><ul>${H.map(([k, d, t], i) => `<li><span><b>${day(d, 1)}</b><small>${esc(t)}</small></span>${k === 'b' ? `<button class="ui-btn" type="button" data-x="${i}" aria-label="Cancel ${day(d, 1)}">Cancel visit</button>` : `<span class="ui-muted">${k === 'g' ? 'Given away' : 'Used'}</span>`}</li>`).join('')}</ul></section>`);
+}
+$('#page').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const k = b.dataset.k; if (b.dataset.x) { const old = [...H], x = H.splice(+b.dataset.x, 1)[0]; draw(); $('h1').focus(); ui.toast(`${day(x[1])} is cancelled. The visit is back in your pack`, { action: 'Undo', onAction() { H = old; draw(); } }); }
+  if (k === 'more') { end = D.iso(D.addDays(D.fromIso(end), 28)); added = true; draw(); $('h1').focus(); ui.toast(`Now until ${day(end, 1)}`); } if (k === 'book') { const taken = H.filter((h) => h[0] === 'b').map((h) => h[1]); let d = D.fromIso('2027-01-05'); while (taken.includes(D.iso(d))) d = D.addDays(d, 7); if (d > D.fromIso(end)) return ui.toast('No free time before the pack ends', { kind: 'warn' }); const old = [...H]; H.unshift(['b', D.iso(d), 'Booked with Leila Haddad, 10:30 am']); H.sort((a, c) => c[1].localeCompare(a[1])); draw(); ui.toast(`Booked for ${day(D.iso(d))}, 10:30 am, the next free time`, { action: 'Undo', onAction() { H = old; draw(); } }); }
+  if (k === 'ask') { b.outerHTML = '<p class="ui-row"><i data-ui-icon="check-circle"></i>Asked. You get an answer by email.</p>'; } if (k === 'buy') ui.toast('The demo ends here'); };
+$('#gf').onsubmit = (e) => { e.preventDefault(); const i = $('#mail'), ok = /^\S+@\S+\.\S+$/.test(i.value.trim()), f = i.closest('.ui-field'); $('.ui-error', f)?.remove(); i.setAttribute('aria-invalid', !ok); if (!ok) { f.insertAdjacentHTML('beforeend', `<p class="ui-error" id="me">${ui.icon('alert', 'sm')}<span>Write a full address, such as sam@post.example</span></p>`); i.setAttribute('aria-describedby', 'me'); return i.focus(); } const old = [...H], t = i.value.trim(); H.unshift(['g', D.iso(D.today()), `To ${t}`]); i.value = ''; ui.close('give'); draw(); ui.toast(`1 visit is on its way to ${t}`, { action: 'Undo', onAction() { H = old; draw(); } }); };
+draw();
+</script>
+</body>
+</html>

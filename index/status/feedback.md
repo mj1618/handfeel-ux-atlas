@@ -147,13 +147,13 @@ Generated from `map/feedback.json` and the files. Mapped: we know it exists. Bui
 | Your idea was built `feedback-follow-up` | component | 27 | built | `feedback-follow-up` | 3 of 3 | Tells people what became of their feedback |
 | Leaving this site notice `leaving-site` | component | 27 | built | `in-between-pages` | 1 of 6 | Says that a link goes to another site |
 | Follow-up of a low score `low-score-follow-up` | flow | 27 | built | `feedback-follow-up` | 3 of 3 | A bad rating goes to a person who answers, puts it right and notes the outcome |
-| Give support access `support-access` | component | 27 | mapped, brief ready |  | 0 of 3 | Lets a support person look at your account for a time |
-| Something is blocked in your browser `blocked-by-browser` | component | 26 | mapped |  | 0 of 3 | Pop-up, script or storage is off, and how to allow it |
+| Give support access `support-access` | component | 27 | built | `support-access` | 4 of 4 | Lets a support person look at your account for a time |
+| Something is blocked in your browser `blocked-by-browser` | component | 26 | built | `blocked-by-the-browser` | 5 of 5 | Pop-up, script or storage is off, and how to allow it |
 | Device idle status `device-idle-status` | element | 26 | mapped |  | 0 of 0 | Shows that someone is away |
 | Account closing for inactivity notice `inactive-account-warning` | component | 26 | mapped |  | 0 of 1 | Warns that an unused account will be deleted, by when, and what to do to keep it |
 | Page not responding `not-responding` | component | 26 | reviewed | `loading` | 1 of 3 | Wait for or leave something that is stuck |
 | Weather warning list `weather-warning-list` | component | 26 | mapped |  | 0 of 0 | Warnings by area, level and time |
-| Ad blocker notice `adblock-notice` | component | 25 | mapped |  | 0 of 5 | Asks people to allow ads or to pay |
+| Ad blocker notice `adblock-notice` | component | 25 | built | `blocked-by-the-browser` | 2 of 5 | Asks people to allow ads or to pay |
 | Alarm history `alarm-history` | screen | 25 | mapped |  | 1 of 2 | Past alarms with times and who answered |
 | Empty canvas hint `empty-canvas-hint` | component | 25 | mapped |  | 0 of 3 | Faint words and arrows on a blank page show where to begin |
 | File changed outside `file-changed-outside` | component | 25 | reviewed | `saving-changes` | 1 of 3 | Another program changed the open file |

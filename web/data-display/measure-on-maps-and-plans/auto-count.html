@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28" data-ui-toasts="center">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auto count</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the map or plan, and the panel beside it (below it on a phone) */
+  html, body { height: 100%; } body { margin: 0; }
+  .app { position: relative; display: grid; grid-template-columns: 372px minmax(0, 1fr); height: 100%; min-height: 600px; overflow: hidden; background: var(--surface); }
+  .app > .map { min-width: 0; min-height: 0; }
+  .panel { display: flex; flex-direction: column; min-width: 0; min-height: 0; border-right: 1px solid var(--line); background: var(--surface); }
+  .panel__in { flex: 1; min-height: 0; overflow: auto; padding: var(--sp-5); display: flex; flex-direction: column; gap: var(--sp-4); } .panel__in > * { flex: none; }
+  .panel__foot { display: flex; flex-wrap: wrap; gap: var(--sp-2); padding: var(--sp-3) var(--sp-5); border-top: 1px solid var(--line); } .panel__foot .ui-btn--primary { flex: 1; }
+  .panel h1, .panel h2, .panel h3, .panel p { margin: 0; } .panel h1 { font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  .panel h1:focus { outline: none; }
+  .app--float { grid-template-columns: minmax(0, 1fr); } .app--float .panel { position: absolute; z-index: 6; top: var(--sp-4); left: var(--sp-4); width: 320px; max-height: calc(100% - 32px); border: 0; border-radius: var(--r-lg); background: var(--surface-float); box-shadow: var(--shadow); } .app--float .panel__in { padding: var(--sp-4); gap: var(--sp-3); }
+  .map { --sea: color-mix(in oklab, var(--c1) 20%, var(--surface)); --land: color-mix(in oklab, var(--text) 3.5%, var(--surface)); --town: color-mix(in oklab, var(--text) 6%, var(--surface)); --park: color-mix(in oklab, var(--good) 24%, var(--surface));
+    --road: light-dark(var(--surface), color-mix(in oklab, var(--text) 20%, var(--surface))); --edge: color-mix(in oklab, var(--text) 22%, var(--surface));
+    position: relative; overflow: hidden; isolation: isolate; background: var(--land); cursor: grab; user-select: none; -webkit-user-select: none; touch-action: none; }
+  .map:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; } .map.is-held { cursor: grabbing; } .map.is-press { cursor: crosshair; }
+  .map > svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; } .map:not(.is-plan) [data-g] :is(path, circle, rect) { vector-effect: non-scaling-stroke; }
+  .m-town { fill: var(--town); } .m-park { fill: var(--park); } .m-sea { fill: var(--sea); } .m-line, .m-edge, .m-rail { fill: none; stroke-linejoin: round; stroke-linecap: round; stroke: var(--road); } .m-edge { stroke: var(--edge); } .m-rail { stroke: color-mix(in oklab, var(--text) 48%, var(--surface)); stroke-width: 1.4px; stroke-dasharray: 7 3; }
+  .m-names text { font: 500 12px/1 var(--font-ui); fill: var(--text); stroke: var(--town); stroke-width: 3px; stroke-linejoin: round; paint-order: stroke; text-anchor: middle; dominant-baseline: central; } .m-names .is-area { font-weight: 600; font-size: 13px; }
+  .m-pins { position: absolute; inset: 0; pointer-events: none; } .map .m-pins > * { position: absolute; left: 0; top: 0; pointer-events: auto; }
+  .m-ctl { position: absolute; z-index: 5; right: var(--sp-3); bottom: var(--sp-3); display: grid; border-radius: var(--r-md); background: var(--surface-float); box-shadow: var(--shadow); } .m-ctl .ui-btn + .ui-btn { border-top: 1px solid var(--line); border-radius: 0 0 var(--r-md) var(--r-md); }
+  .m-scale { position: absolute; z-index: 4; left: var(--sp-3); bottom: var(--sp-3); height: 18px; padding: 0 5px; border: solid var(--text); border-width: 0 1.5px 1.5px; box-sizing: border-box; font-size: var(--fs-12); line-height: 15px; color: var(--text); pointer-events: none; white-space: nowrap; }
+  .m-aim { position: absolute; z-index: 4; left: 50%; top: 50%; width: 34px; height: 34px; translate: -50% -50%; pointer-events: none; color: var(--text); } .m-aim svg { width: 100%; height: 100%; } .m-aim path { fill: none; stroke: currentColor; stroke-width: 2; } .m-aim path:first-child { stroke: var(--surface); stroke-width: 5; }
+  .m-aim { display: none; } .map.can-aim:focus-visible .m-aim { display: block; }
+  /* a named place on the map */
+  .poi { display: flex; align-items: center; gap: 5px; min-height: 28px; padding: 0; border: 0; background: none; color: var(--text); font: 500 var(--fs-13)/16px var(--font-ui); text-align: left; cursor: pointer; margin: -14px 0 0 -13px; white-space: nowrap; }
+  .poi__dot { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--surface); box-shadow: 0 0 0 1px var(--edge), var(--shadow); } .poi__dot .ui-icon { width: 15px; height: 15px; }
+  .poi__name { text-shadow: 0 0 2px var(--town), 0 0 3px var(--town), 0 0 4px var(--town), 0 0 4px var(--town); } .poi:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--r-md); }
+  .pin { position: relative; display: block; width: 38px; height: 47px; padding: 0; border: 0; background: none; color: var(--on-primary); --fill: var(--primary); margin: -46px 0 0 -19px; z-index: 3; }
+  .pin > svg:first-child { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 1px 2px color-mix(in oklab, var(--text) 40%, transparent)); } .pin > svg:first-child path { fill: var(--fill); stroke: var(--surface); stroke-width: 2; }
+  .pin__in { position: absolute; left: 50%; top: 19px; translate: -50% -50%; display: grid; place-items: center; } .pin__in .ui-icon { width: 20px; height: 20px; } button.pin { cursor: pointer; } .pin:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: var(--r-md); }
+  .pin--old { --fill: var(--surface); color: var(--text-muted); z-index: 2; } .pin--old > svg:first-child path { stroke: var(--text-muted); stroke-dasharray: 3 2; stroke-width: 1.5; }
+  .pin--off { --fill: var(--text-muted); color: var(--surface); }
+  .tag { padding: 3px 8px; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); font: 600 var(--fs-13)/18px var(--font-ui); font-variant-numeric: tabular-nums; white-space: nowrap; pointer-events: none !important; z-index: 4; }
+  .tag--mid { translate: -50% -50%; } .tag--up { translate: -50% calc(-100% - 12px); } .tag--quiet { background: var(--surface-float); color: var(--text); font-weight: 500; font-size: var(--fs-12); padding: 1px 6px; box-shadow: 0 0 0 1px var(--line-press); }
+  /* lines, areas and points somebody has measured */
+  .k-line { fill: none; stroke: var(--ink, var(--primary)); stroke-width: 3.5; stroke-linejoin: round; stroke-linecap: round; } .k-halo { fill: none; stroke: var(--surface); stroke-width: 7; stroke-linejoin: round; stroke-linecap: round; } .k-area { fill: color-mix(in oklab, var(--ink, var(--primary)) 20%, transparent); stroke: none; } .k-next { fill: none; stroke: var(--ink, var(--primary)); stroke-width: 2.5; stroke-dasharray: 2 6; stroke-linecap: round; }
+  .knob { position: relative; width: 16px; height: 16px; margin: -8px 0 0 -8px; padding: 0; border: 3px solid var(--ink, var(--primary)); border-radius: 50%; background: var(--surface); cursor: grab; touch-action: none; z-index: 3; } .knob::after { content: ""; position: absolute; inset: -16px; border-radius: 50%; } .knob:hover, .knob.is-dragged { scale: 1.3; } .knob.is-dragged { cursor: grabbing; } .knob:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .big { font-size: var(--fs-32); line-height: var(--lh-32); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  /* the plan */
+  .is-plan { background: var(--surface-2); } .p-sheet { fill: var(--surface); stroke: var(--line-press); stroke-width: 2; } .p-wall { fill: none; stroke: var(--text); } .p-thin { fill: none; stroke: color-mix(in oklab, var(--text) 62%, var(--surface)); stroke-width: 3; } .p-gap { fill: none; stroke: var(--surface); } .p-solid { fill: color-mix(in oklab, var(--text) 62%, var(--surface)); }
+  .is-plan .m-names text { stroke: var(--surface); }
+  @media (max-width: 859px) {
+    .app, .app--float { display: flex; flex-direction: column-reverse; min-height: 560px; } .app > .map { flex: 1 1 0; min-height: 230px; }
+    .panel, .app--float .panel { position: static; width: auto; flex: none; max-height: 62%; border: 0; border-top: 1px solid var(--line); border-radius: 0; box-shadow: none; } .panel__in, .app--float .panel__in { padding: var(--sp-4); gap: var(--sp-3); } .panel__foot { padding: var(--sp-3) var(--sp-4); }
+    .m-ctl .ui-btn { min-height: 44px; min-width: 44px; } .poi::after, .pin::after { content: ""; position: absolute; inset: -9px -5px; } .map.aim-phone .m-aim { display: block; }
+  }
+  /* this option */
+  .hit { position: relative; width: 28px; height: 28px; margin: -14px 0 0 -14px; padding: 0; border: 3px solid var(--primary); border-radius: 50%; background: color-mix(in oklab, var(--primary) 18%, transparent); cursor: pointer; } .hit::after { content: ""; position: absolute; inset: -8px; } .hit:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .hit.is-maybe { width: 30px; height: 30px; margin: -15px 0 0 -15px; border: 0; background: var(--strong); color: var(--on-strong); font: 600 var(--fs-16)/30px var(--font-ui); z-index: 2; } .hit.is-now { scale: 1.35; box-shadow: 0 0 0 4px var(--surface), 0 0 0 6px var(--strong); z-index: 3; }
+  .close { display: block; width: 100%; height: 170px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); } .pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2); } .pick { display: flex; align-items: center; gap: var(--sp-3); } .pick svg { flex: none; width: 48px; height: 48px; border: 1px solid var(--line); border-radius: var(--r-md); } .pick .ui-two { flex: 1; } .k-frame { fill: none; stroke: var(--primary); stroke-width: 2.5; stroke-dasharray: 5 4; }
+  @media (max-width: 859px) { .close { height: 110px; } }
+</style>
+</head>
+<body>
+<main class="app">
+  <section class="panel" aria-label="Count" id="panel"></section>
+  <div id="map" aria-label="Plan of the ground floor. Arrow keys move it, plus and minus zoom, Enter marks the middle."></div>
+</main>
+<script>
+/* ---------- A map or a plan that can be moved and zoomed. World units go in, screen pixels come out. ---------- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, ic = ui.icon;
+const range = (a, lo, hi) => Math.min(hi, Math.max(lo, a)), still = () => window.hf?.reducedMotion, narrow = matchMedia('(max-width: 859px)'); if (narrow.matches) document.documentElement.dataset.uiToasts = 'top center';   /* on a phone the buttons are at the bottom */
+const far = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+function stage(box, o) {
+  const v = { x: 0, y: 0, k: 1, ...o.at }, lim = [o.min, o.max], edge = o.edge, pins = new Map(), one = o.metres; let w = 1, h = 1, run = 0, held = null;
+  box.tabIndex = 0; box.setAttribute('role', 'group'); box.setAttribute('aria-roledescription', o.kind || 'map'); box.classList.add('map'); if (o.aim) box.classList.add('can-aim'); if (o.press) box.classList.add('is-press'); if (o.kind === 'plan') box.classList.add('is-plan');
+  box.innerHTML = `<svg aria-hidden="true"><g data-g${o.id ? ` id="${o.id}"` : ''}>${o.base}</g></svg><svg class="m-names" aria-hidden="true"></svg><svg class="m-ink" aria-hidden="true"></svg><div class="m-pins"></div>${one && o.scale !== false ? '<span class="m-scale" aria-hidden="true"></span>' : ''}<span class="m-aim" aria-hidden="true"><svg viewBox="0 0 34 34"><path d="M17 2v11M17 21v11M2 17h11M21 17h11"/><path d="M17 2v11M17 21v11M2 17h11M21 17h11"/></svg></span>`
+    + `<div class="m-ctl m-stay"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-z="1" aria-label="Zoom in">${ic('plus')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-z="-1" aria-label="Zoom out">${ic('minus')}</button></div>`;
+  const g = $('[data-g]', box), widths = $$('[data-w]', box), names = $('.m-names', box), ink = $('.m-ink', box), layer = $('.m-pins', box), bar = $('.m-scale', box);
+  const px = (p) => [w / 2 + (p[0] - v.x) * v.k, h / 2 + (p[1] - v.y) * v.k], world = (p) => [v.x + (p[0] - w / 2) / v.k, v.y + (p[1] - h / 2) / v.k];
+  function write() {   /* names: none on top of another or of a place */
+    if (!o.names) return; const taken = (o.marks?.() || []).slice(), out = [];
+    o.names(v.k).forEach(([t, x0, y0, a = 0, cls = '']) => { const [x, y] = px([x0, y0]); while (a > 1.58) a -= Math.PI; while (a < -1.58) a += Math.PI; const len = t.length * (cls ? 7.4 : 6.4) + 10, c = Math.abs(Math.cos(a)), s = Math.abs(Math.sin(a)), bw = len * c + 14 * s, bh = len * s + 16 * c;
+      if (x < bw / 2 || x > w - bw / 2 || y < bh / 2 || y > h - bh / 2 || taken.some((b) => Math.abs(b[0] - x) < (b[2] + bw) / 2 && Math.abs(b[1] - y) < (b[3] + bh) / 2)) return; taken.push([x, y, bw, bh]);
+      out.push(`<text class="${cls}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(a * 57.3).toFixed(1)})">${esc(t)}</text>`); }); names.innerHTML = out.join('');
+  }
+  function put(e, p) { const [x, y] = px(p); e.style.left = `${x.toFixed(1)}px`; e.style.top = `${y.toFixed(1)}px`; e.style.visibility = x < -30 || y < -10 || x > w + 30 || y > h + 50 ? 'hidden' : ''; }
+  function draw() {
+    g.setAttribute('transform', `translate(${w / 2} ${h / 2}) scale(${v.k}) translate(${-v.x} ${-v.y})`);
+    widths.forEach((e) => { const n = +e.dataset.w; e.style.strokeWidth = `${range(n * v.k * .95, n * .85 + (n > 2 ? .7 : 0), n * 12) + (e.dataset.rim ? 2 : 0)}px`; });
+    pins.forEach((p, e) => put(e, p)); if (bar) { const s = roundLength(56 / v.k * one); bar.style.width = `${s / one * v.k}px`; bar.textContent = s < 1000 ? `${s} m` : `${s / 1000} km`; }
+    o.moved?.(v); write();
+  }
+  const keep = () => { v.k = range(v.k, ...lim); v.x = range(v.x, edge[0], edge[2]); v.y = range(v.y, edge[1], edge[3]); };
+  function go(to, quiet) {
+    cancelAnimationFrame(run); const a = { ...v }, b = { ...v, ...to }; b.k = range(b.k, ...lim); if (quiet || still() || !box.offsetWidth) { Object.assign(v, b); keep(); draw(); return; } const t0 = performance.now();
+    const step = (t) => { const f = range((t - t0) / 320, 0, 1), e = 1 - (1 - f) ** 3, k = a.k * (b.k / a.k) ** e, z = Math.abs(b.k - a.k) < .001 ? e : (1 / a.k - 1 / k) / (1 / a.k - 1 / b.k); v.k = k; v.x = a.x + (b.x - a.x) * z; v.y = a.y + (b.y - a.y) * z; keep(); draw(); if (f < 1) run = requestAnimationFrame(step); }; run = requestAnimationFrame(step);
+  }
+  const zoomAt = (f, p = [w / 2, h / 2], quiet) => { const at = world(p), k = range(v.k * f, ...lim); go({ k, x: at[0] - (p[0] - w / 2) / k, y: at[1] - (p[1] - h / 2) / k }, quiet); };   /* the place under a point stays under it */
+  function fit(points, { pad = 60, max = lim[1], quiet, left = 0 } = {}) { const xs = points.map((p) => p[0]), ys = points.map((p) => p[1]), a = Math.min(...xs), b = Math.max(...xs), c = Math.min(...ys), d = Math.max(...ys); if (narrow.matches) left = 0;
+    const k = range(Math.min((w - 2 * pad - left) / Math.max(.01, b - a), (h - 2 * pad) / Math.max(.01, d - c), max), ...lim); go({ k, x: (a + b) / 2 - left / 2 / k, y: (c + d) / 2 }, quiet); }
+  const spot = (e) => { const r = box.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  const on = new Map(); let gap = 0, skip = false;   /* a drag may start on a place: it is a press only when nothing moved */
+  box.addEventListener('click', (e) => { if (skip) { skip = false; e.stopPropagation(); e.preventDefault(); } }, true);
+  box.addEventListener('pointerdown', (e) => { if (e.target.closest('.m-stay') || e.button) return; if (!on.size) skip = false; on.set(e.pointerId, spot(e)); cancelAnimationFrame(run); held = { pin: e.target.closest('button'), from: spot(e), moved: false }; if (on.size === 2) { const [a, b] = [...on.values()]; gap = far(a, b); held.moved = true; } });
+  addEventListener('pointermove', (e) => { if (!on.has(e.pointerId)) return; const p = spot(e), was = on.get(e.pointerId); on.set(e.pointerId, p); const slide = (n) => { v.x -= (p[0] - was[0]) / v.k / n; v.y -= (p[1] - was[1]) / v.k / n; };
+    if (on.size === 2) { const [a, b] = [...on.values()], n = far(a, b); slide(2); zoomAt(n / (gap || n), [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], true); gap = n; return; }
+    if (!held.moved && far(p, held.from) < (e.pointerType === 'touch' ? 8 : 4)) return; if (!held.moved) { held.moved = true; box.classList.add('is-held'); } slide(1); keep(); draw(); });
+  const end = (e) => { if (!on.delete(e.pointerId)) return; box.classList.remove('is-held'); if (held.moved) { skip = !!held.pin; setTimeout(() => { skip = false; }, 60); } if (e.type === 'pointerup' && !held.moved && !held.pin && !on.size) o.press?.(world(held.from), e); }; addEventListener('pointerup', end); addEventListener('pointercancel', end);
+  box.addEventListener('wheel', (e) => { e.preventDefault(); zoomAt(Math.exp(-range(e.deltaY, -120, 120) * (e.ctrlKey ? .01 : .0025)), spot(e), true); }, { passive: false });
+  box.addEventListener('keydown', (e) => { if (e.target !== box || e.metaKey || e.ctrlKey || e.altKey) return; const n = e.shiftKey ? 8 : 60, m = { ArrowLeft: [-n, 0], ArrowRight: [n, 0], ArrowUp: [0, -n], ArrowDown: [0, n] }[e.key];
+    if (m) go({ x: v.x + m[0] / v.k, y: v.y + m[1] / v.k }, true); else if (e.key === '+' || e.key === '=') zoomAt(1.6); else if (e.key === '-') zoomAt(1 / 1.6); else if (e.key === 'Enter' && o.press && !e.repeat) o.press(world([w / 2, h / 2]), e); else return; e.preventDefault(); });
+  $('.m-ctl', box).addEventListener('click', (e) => { const b = e.target.closest('[data-z]'); if (b) zoomAt(b.dataset.z > 0 ? 1.8 : 1 / 1.8); });
+  const size = () => { if (!box.offsetWidth) return; const first = w < 2; w = box.clientWidth; h = box.clientHeight; if (first) o.ready?.(); draw(); }; new ResizeObserver(size).observe(box); w = box.clientWidth || 1; h = box.clientHeight || 1;
+  return { box, v, px, world, go, fit, zoomAt, draw, spot, ink, layer, get w() { return w; }, get h() { return h; }, middle: () => world([w / 2, h / 2]), aiming: () => getComputedStyle($('.m-aim', box)).display !== 'none', pin(e, p) { if (!e.isConnected) layer.append(e); pins.set(e, p); put(e, p); return e; }, unpin(e) { pins.delete(e); e.remove(); } };
+}
+function roundLength(m) { const p = 10 ** Math.floor(Math.log10(m)); return +([1, 2, 5, 10].find((n) => n * p >= m * .999) * p).toPrecision(3); }
+/* something on the map that can be dragged, or moved with the arrow keys while it has the focus */
+function grab(map, e, { move, end, start, press }) {
+  e.classList.add('m-stay'); let from = null, off = [0, 0], moved = false;
+  e.addEventListener('pointerdown', (ev) => { if (ev.button) return; ev.preventDefault(); e.focus({ focusVisible: false }); e.setPointerCapture(ev.pointerId); from = map.spot(ev); const at = start(); const q = map.px(at); off = [q[0] - from[0], q[1] - from[1]]; moved = false; });
+  e.addEventListener('pointermove', (ev) => { if (!from) return; const s = map.spot(ev); if (!moved && far(s, from) < 4) return; moved = true; e.classList.add('is-dragged'); move(map.world([s[0] + off[0], s[1] + off[1]]), ev); });
+  const up = (ev) => { if (!from) return; from = null; e.classList.remove('is-dragged'); if (moved) end?.(); else if (ev.type === 'pointerup') press?.(ev); }; e.addEventListener('pointerup', up); e.addEventListener('pointercancel', up);
+  e.addEventListener('keydown', (ev) => { const n = ev.shiftKey ? 10 : 2, m = { ArrowLeft: [-n, 0], ArrowRight: [n, 0], ArrowUp: [0, -n], ArrowDown: [0, n] }[ev.key]; if (m) { ev.preventDefault(); const p = start(); move([p[0] + m[0] / map.v.k, p[1] + m[1] / map.v.k], ev); end?.(); } else if ((ev.key === 'Enter' || ev.key === ' ') && press && !ev.repeat) { ev.preventDefault(); press(ev); } });
+}
+/* the plan: the ground floor of an office, 24 by 14 metres. One unit is 1 cm */
+const ROOMS = [['Open office', 700, 420], ['Meeting 1', 1650, 280], ['Meeting 2', 2150, 280], ['Corridor', 1900, 700], ['Reception', 300, 1120], ['Kitchen', 840, 1120], ['Store', 1240, 1120], ['Toilets', 1600, 1120], ['Office', 2100, 1120]];
+const DOORS = [[1500, 560, 90, -1], [2000, 560, 90, -1], [200, 840, 90, 1], [700, 840, 90, 1], [1160, 840, 90, 1], [1480, 840, 90, 1], [1900, 840, 90, 1], [250, 1400, 100, -1]];   /* x, y, width, which way it opens */
+const SOCKETS = [[150, 0, 0], [500, 0, 0], [900, 0, 0], [1250, 0, 0], [0, 200, 270], [0, 560, 270], [420, 840, 180], [1000, 840, 180], [1400, 250, 90], [1400, 160, 270], [1650, 0, 0], [1900, 420, 90], [1900, 330, 270], [2250, 0, 0], [2400, 300, 90], [2400, 1000, 90], [2150, 1400, 180], [1800, 1150, 270], [0, 1050, 270], [480, 1400, 180], [760, 1400, 180], [960, 1400, 180]];
+const DATA = [[320, 0, 0], [1080, 0, 0], [0, 380, 270], [1780, 0, 0], [2120, 0, 0], [2400, 1160, 90], [0, 1200, 270]], LIGHTS = [[250, 210], [700, 210], [1150, 210], [250, 630], [700, 630], [1150, 630], [1650, 180], [2150, 180], [1650, 700], [2150, 700], [300, 1000], [840, 1000], [1240, 1000], [1600, 1000], [2100, 1000]];
+const WALLS = [[0, 0, 2400, 0], [2400, 0, 2400, 1400], [2400, 1400, 0, 1400], [0, 1400, 0, 0]], INNER = [[1400, 0, 1400, 600], [1400, 560, 2400, 560], [1900, 0, 1900, 560], [0, 840, 2400, 840], [600, 840, 600, 1400], [1080, 840, 1080, 1400], [1400, 840, 1400, 1400], [1800, 840, 1800, 1400]];
+const WINDOWS = [[180, 0, 1], [620, 0, 1], [960, 0, 1], [1480, 0, 1], [1980, 0, 1], [0, 620, 0], [2400, 80, 0], [2400, 1160, 0], [640, 1400, 1], [1880, 1400, 1]].map(([x, y, flat]) => (flat ? [x, y, x + 220, y] : [x, y, x, y + 160]));
+const SIZES = [[0, -110, 1400, -110, '14,000'], [1400, -110, 1900, -110, '5,000'], [1900, -110, 2400, -110, '5,000'], [-110, 0, -110, 840, '8,400'], [-110, 840, -110, 1400, '5,600']];
+const segs = (list) => list.map((l) => `M${l[0]} ${l[1]}L${l[2]} ${l[3]}`).join('');
+const sign = { single: '<path class="p-thin" d="M-15 9a15 15 0 0 1 30 0zM0 -7v-14"/>', socket: '<path class="p-thin" d="M-15 9a15 15 0 0 1 30 0zM-7 -5v-14M7 -5v-14"/>', data: '<path class="p-solid" d="M-13 9h26L0 -14z"/>', light: '<circle class="p-thin" r="17"/><path class="p-thin" d="M-12-12l24 24M12-12l-24 24"/>' };
+const inward = ([x, y, turn], by = 24) => { const a = turn / 57.29578; return [x - Math.sin(a) * by, y + Math.cos(a) * by]; };   /* a sign stands just inside its wall */
+const at = (kind, p, turn = 0) => `<g transform="translate(${p[0].toFixed(1)} ${p[1].toFixed(1)}) rotate(${turn + 180})">${sign[kind]}</g>`;
+const PLAN = `<path class="p-sheet" d="M-260 -260H2560V1640H-260z"/><path class="p-wall" stroke-width="14" d="${segs(INNER)}"/><path class="p-wall" stroke-width="30" stroke-linecap="square" d="${segs(WALLS)}"/>`
+  + `<path class="p-gap" stroke-width="22" d="${segs(WINDOWS)}"/><path class="p-thin" d="${segs(WINDOWS)}"/>`
+  + DOORS.map(([x, y, n, up]) => `<path class="p-gap" stroke-width="34" d="M${x} ${y}h${n}"/><path class="p-thin" d="M${x} ${y}v${up * n}A${n} ${n} 0 0 ${up > 0 ? 0 : 1} ${x + n} ${y}"/>`).join('')
+  + SOCKETS.map((s, i) => at(i === 12 ? 'single' : 'socket', inward(s), s[2])).join('') + `<path class="p-thin" d="${[SOCKETS[7], SOCKETS[17], DATA[4]].map((s) => { const [x, y] = inward(s); return `M${x - 40} ${y - 26}L${x + 40} ${y + 22}`; }).join('')}"/>` + DATA.map((s) => at('data', inward(s), s[2])).join('') + LIGHTS.map((s) => at('light', s)).join('')
+  + `<path class="p-thin" d="${segs(SIZES)}${SIZES.flatMap((s) => [[s[0], s[1]], [s[2], s[3]]]).map((p) => `M${p[0] - 14} ${p[1] + 14}l28-28`).join('')}"/>`;
+const planNames = (k) => [...ROOMS.map((r) => [r[0], r[1], r[2], 0, 'is-area']), ...SIZES.map((s) => [s[4], (s[0] + s[2]) / 2 - (s[0] === s[2] ? 14 / k : 0), (s[1] + s[3]) / 2 - (s[1] === s[3] ? 12 / k : 0), s[0] === s[2] ? -1.57 : 0]), ...(k > .3 ? [['Ground floor, 64 Harbour Road. Scale 1:100 at A3. Sizes in millimetres', 1980, 1560]] : [])];
+const CORNERS = [...WALLS, ...INNER].flatMap((l) => [[l[0], l[1]], [l[2], l[3]]]).concat(SIZES.flatMap((s) => [[s[0], s[1]], [s[2], s[3]]]), [[1400, 840]]);
+const plan = (box, o) => stage(box, { base: PLAN, names: planNames, kind: 'plan', id: 'plan', min: .1, max: 4, edge: [-260, -260, 2560, 1640], at: { x: 1150, y: 690, k: .3 }, ...o });
+const toCorner = (map, p, px = 14) => { let best = p, d = px / map.v.k; CORNERS.forEach((c) => { const n = far(c, p); if (n < d) { d = n; best = c; } }); return best; };   /* lines jump to a corner that is close */
+/* lengths and areas of points on the map */
+const run = (pts, closed) => pts.reduce((s, p, i) => s + (i ? far(p, pts[i - 1]) : closed && pts.length > 2 ? far(p, pts.at(-1)) : 0), 0);
+const area = (pts) => Math.abs(pts.reduce((s, p, i) => { const q = pts[(i + 1) % pts.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0)) / 2;
+const middleOf = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], centreOf = (pts) => [pts.reduce((s, p) => s + p[0], 0) / pts.length, pts.reduce((s, p) => s + p[1], 0) / pts.length];
+const pathOf = (map, pts, closed) => (pts.length ? `M${pts.map((p) => map.px(p).map((n) => n.toFixed(1)).join(' ')).join('L')}${closed ? 'z' : ''}` : '');
+const num = (n, d = 0) => n.toLocaleString('en-AU', { minimumFractionDigits: d, maximumFractionDigits: d });
+
+/* ---------- This option ---------- */
+const panel = $('#panel'), FIT = [[-150, -150], [2440, 1440]], KIND = { socket: ['Double socket', SOCKETS, [7, 12, 17], 'Is this one a double socket?'], data: ['Data point', DATA, [4], 'Is this one a data point?'], light: ['Ceiling light', LIGHTS, [], ''] };
+const spots = (k) => KIND[k][1].map((s) => (k === 'light' ? s : inward(s))), turnOf = (k, i) => (k === 'light' ? 0 : KIND[k][1][i][2]);
+let step = 'pick', kind = '', hits = [], now = null, pins = [], used = false;
+const map = plan($('#map'), { aim: true, press: (p) => press(p) }); map.fit(FIT, { pad: 20, quiet: true });
+const sure = () => hits.filter((h) => h.yes).length, open = () => hits.filter((h) => h.yes === null), crop = (p, r) => `<svg viewBox="${p[0] - r} ${p[1] - r} ${r * 2} ${r * 2}" aria-hidden="true">${PLAN}</svg>`;
+function press(p) {
+  if (used) return; if (step === 'pick') { let best = null, d = 34 / map.v.k; Object.keys(KIND).forEach((k) => spots(k).forEach((s, i) => { const n = far(s, p); if (n < d) { d = n; best = [k, i]; } })); if (best) look(best[0]); else { $('#none').hidden = false; ui.say('No symbol here. Press right on one.'); } return; }
+  if (step === 'found' && !hits.some((h) => h.yes && far(map.px(h.p), map.px(p)) < 14)) { const at = spots(kind).find((s) => far(map.px(s), map.px(p)) < 20) || p, was = hits.find((h) => far(h.p, at) < 5); if (was) was.yes = true; else hits.push({ p: at, yes: true, own: true }); next(); ui.say(`${sure()} counted`); }
+}
+function look(k) { kind = k; step = 'looking'; show(); setTimeout(() => { hits = spots(k).map((p, i) => ({ p, i, yes: KIND[k][2].includes(i) ? null : true })); step = 'found'; next(); $('h1', panel).focus(); }, 800); }
+function next(stay) { now = open()[0] || null; show(); marks(); if (now && !stay) { const [x, y] = map.px(now.p); if (x < 50 || y < 50 || x > map.w - 50 || y > map.h - 50) map.go({ x: now.p[0], y: now.p[1] }); } }
+function marks() {
+  const had = pins.indexOf(document.activeElement); pins.forEach((e) => map.unpin(e)); pins = []; if (step !== 'found') return; let first = true;
+  hits.forEach((h) => { if (h.yes === false) return; const e = document.createElement('button'); e.type = 'button'; e.className = `hit${h.yes ? '' : ' is-maybe'}${h === now ? ' is-now' : ''}`; e.textContent = h.yes ? '' : '?'; e.tabIndex = first ? 0 : -1; first = false; e.setAttribute('aria-label', h.yes ? `${KIND[kind][0]}, counted. Press to leave it out.` : `${KIND[kind][0]}, not sure`); if (used) e.disabled = true;
+    e.addEventListener('click', () => { if (h.yes) { h.yes = false; next(true); ui.toast('Left out', { action: 'Undo', onAction() { h.yes = true; next(true); } }); } else { now = h; show(); marks(); } }); e.addEventListener('keydown', (ev) => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[ev.key]; if (!d) return; ev.preventDefault(); const n = pins[(pins.indexOf(e) + d + pins.length) % pins.length]; e.tabIndex = -1; n.tabIndex = 0; n.focus(); }); pins.push(map.pin(e, h.p)); }); if (had >= 0) (pins[Math.min(had, pins.length - 1)] || map.box).focus({ preventScroll: true });
+}
+function show() {
+  const K = KIND[kind], left = open().length, row = K ? `<div class="pick">${crop(spots(kind)[0], 46)}<span class="ui-two"><span>${K[0]}</span><small>Your example</small></span>${used ? '' : '<button class="ui-btn ui-btn--sm" type="button" data-do="other">Change</button>'}</div>` : '';
+  if (step === 'pick') panel.innerHTML = `<div class="panel__in"><h1 tabindex="-1">Press one symbol on the plan</h1><p>All the others like it are found and counted for you.</p><p class="ui-error" id="none" hidden>${ic('alert', 'sm')}<span>No symbol here. Zoom in and press right on one.</span></p></div>`;
+  else if (step === 'looking') panel.innerHTML = `<div class="panel__in">${row}<p class="ui-row"><span class="ui-spinner" role="img" aria-label="Loading"></span>Looking on this page</p></div>`;
+  else panel.innerHTML = `<div class="panel__in"><div><h1 class="big" tabindex="-1">${sure()} found</h1><p>${used ? `In your takeoff as “${K[0]}s”.` : left ? `${left} more to check` : 'All checked. Missing one? Press it on the plan.'}</p></div>${row}
+    ${now && !used ? `<div class="ui-stack ui-stack--sm"><p class="ui-strong">${K[3]}</p>${crop(now.p, 70).replace('<svg', '<svg class="close"')}<div class="pair"><button class="ui-btn ui-btn--lg" type="button" data-do="yes">Yes, count it</button><button class="ui-btn ui-btn--lg" type="button" data-do="no">No</button></div></div>` : ''}</div>
+    <div class="panel__foot">${used ? '<button class="ui-btn" type="button" data-do="back">Take it out again</button>' : `<button class="ui-btn ${left ? '' : 'ui-btn--primary'}" style="flex:1" type="button" data-do="use">${left ? `Use ${sure()} without checking` : `Use ${sure()}`}</button>`}</div>`;
+}
+panel.addEventListener('click', (e) => { const d = e.target.closest('[data-do]')?.dataset.do; if (!d) return;
+  if (d === 'yes' || d === 'no') { const h = now; h.yes = d === 'yes'; next(); ui.settle(panel); ($(`[data-do="${d}"]`) || $('[data-do="use"]')).focus(); ui.toast(d === 'yes' ? 'Counted' : 'Left out', { action: 'Undo', onAction() { h.yes = null; next(); } }); ui.say(`${sure()} counted, ${open().length} to check`); }
+  if (d === 'other') { step = 'pick'; kind = ''; hits = []; now = null; show(); marks(); $('h1', panel).focus(); } if (d === 'use') { hits.forEach((h) => { if (h.yes === null) { h.yes = false; h.skipped = true; } }); used = true; now = null; show(); marks(); ui.settle(panel); $('h1', panel).focus(); } if (d === 'back') { used = false; hits.forEach((h) => { if (h.skipped) { h.yes = null; h.skipped = false; } }); next(); $('h1', panel).focus(); } });
+if (ui.state === 'start') show(); else { kind = 'socket'; hits = spots('socket').map((p, i) => ({ p, i, yes: KIND.socket[2].includes(i) ? (ui.state === 'all-checked' ? i !== 12 : null) : true })); step = 'found'; next(); } map.draw();
+</script>
+</body>
+</html>

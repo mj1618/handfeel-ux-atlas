@@ -77,3 +77,4 @@ Four columns stay, with tiles 84 px high. All 12 fit above the bar without scrol
 - [Level map with a path](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-screens/level-map.md): Levels stand along a path and your figure walks to the one you choose.
 - [Level select carousel](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-screens/level-carousel.md): One large picture at a time. Swipe, or use the arrows, for the level before or after.
 - [Card grids](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids.md): Let people find and choose things they recognise by a picture or a few facts.
+- Alternative to [Character select grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens/character-select-grid.md) in Game setup and controls: Small pictures of everybody, one large figure of the chosen one, and a button with its name.

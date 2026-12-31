@@ -68,6 +68,7 @@ The sheet comes up from below. Each step is a row with the picture at the left a
 
 - tablet: The Share button is at the top right on iPad, so the picture has to change.
 - desktop: On a computer, "Send to my phone" with a code to scan helps more than steps.
+- Equivalent to [App window without browser bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/standalone-web-apps/own-window-no-bars.md) in Web apps without the browser around them: The site opens like a program: only a title bar, with Back, Reload and Copy link in the page.
 
 ## Also consider
 

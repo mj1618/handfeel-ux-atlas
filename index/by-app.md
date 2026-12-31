@@ -16,7 +16,7 @@ For somebody starting a product. These types have options made for that kind of 
 ## CRM: contacts, deals, quotes
 
 - Screens: customer-profiles, support-inboxes, report-library-pages, quotes, customer-lists, crm-screen, review-management, automation-runs
-- Parts: pipelines, campaigns, lead-handling, sales-targets, call-centre, target-accounts, tenders, patient-and-business-referrals
+- Parts: pipelines, campaigns, lead-handling, sales-targets, call-centre, target-accounts, tenders, turnaround-reports
 
 ## Help desk: inbox, tickets, help centre
 
@@ -26,12 +26,12 @@ For somebody starting a product. These types have options made for that kind of 
 ## Projects: tasks, boards, plans
 
 - Screens: app-home-pages, task-lists, project-home-pages, approvals, quotes, projects-screen, template-gallery-pages, discussion-pages
-- Parts: gantt, project-settings, hours-reports, job-sheets, sales-targets, prioritise-ideas, job-costing, project-responsibilities
+- Parts: gantt, project-settings, job-sheets, sales-targets, prioritise-ideas, job-costing, release-planning, project-responsibilities
 
 ## Booking: appointments, reservations, calendars
 
 - Screens: baskets, local-business-pages, my-bookings-pages, page-builders, point-of-sale, rewards-referrals, availability-results-pages, booking-reports
-- Parts: payouts, travel-search-forms, ticket-pickers, traveller-details, queues-check-in, court-and-equipment-booking, guest-check-in, place-facts-and-photos
+- Parts: payouts, travel-search-forms, traveller-details, queues-check-in, court-and-equipment-booking, guest-check-in, place-facts-and-photos, treatment-bookings
 
 ## Banking: accounts, payments, cards
 
@@ -45,7 +45,7 @@ For somebody starting a product. These types have options made for that kind of 
 
 ## Analytics: reports, charts, metrics
 
-- Screens: dashboards, dashboard-designs, docs-pages, analytics-report-pages, report-library-pages, analytics-screen, template-gallery-pages, social-dashboards
+- Screens: dashboards, dashboard-designs, docs-pages, analytics-report-pages, report-library-pages, analytics-screen, social-dashboards, daily-operations-dashboards
 - Parts: data-tables, share-dialogs, pipelines, funnel-retention-charts, session-replays, customer-paths, dashboard-filters, ad-spending
 
 ## Content: articles, pages, media
@@ -55,7 +55,7 @@ For somebody starting a product. These types have options made for that kind of 
 
 ## Health: patients, records, appointments
 
-- Screens: slot-pickers, booking-screen, patient-forms, health-topic-pages, health-screen, medicines-and-interactions, health-record-pages, hospital-boards
+- Screens: patient-forms, health-topic-pages, health-screen, medicines-and-interactions, health-record-pages, hospital-boards, home-health-readings, workout-tracking
 - Parts: patient-records, health-diaries, prescriptions, vaccinations-allergies, patient-lists, habit-and-fitness-trackers, vital-signs, medical-calculators
 
 ## Education: courses, lessons, students
@@ -66,7 +66,7 @@ For somebody starting a product. These types have options made for that kind of 
 ## Property: listings, tenants, viewings
 
 - Screens: project-home-pages, quotes, saved-items-pages, client-portal-pages, map-search-pages, listing-detail-pages, review-management, property-screen
-- Parts: getting-paid, bills-expenses, inspections, job-sheets, model-and-plan-viewers, place-facts-and-photos, price-history-and-advice, equipment-service-plans
+- Parts: getting-paid, inspections, job-sheets, place-facts-and-photos, price-history-and-advice, letting-a-home, equipment-service-plans, hotel-rates-and-rooms
 
 ## Logistics: shipments, routes, warehouse
 

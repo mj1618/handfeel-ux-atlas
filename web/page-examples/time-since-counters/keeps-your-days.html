@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Counter that keeps your days after a slip</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.wrap { max-width: 1000px; margin: 0 auto; padding: 32px; display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 32px 72px; align-items: start; }
+h1 { margin: 0; font-size: 16px; line-height: 24px; } .big { margin: 0; font-size: 112px; line-height: 116px; font-weight: 600; letter-spacing: -.05em; font-variant-numeric: tabular-nums; } .of { margin: 0 0 20px; font-size: 24px; line-height: 32px; font-weight: 600; }
+.say { margin: 0 0 24px; font-size: 16px; line-height: 24px; color: var(--text-muted); }
+.mo { display: grid; gap: 16px; } .mo section { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 16px; align-items: start; } .mo h2 { margin: 0; font-size: 14px; line-height: 28px; font-weight: 500; }
+.dots { display: grid; grid-template-columns: repeat(10, minmax(0, 30px)); gap: 8px; } .dot { width: 100%; aspect-ratio: 1; border-radius: 50%; border: 0; padding: 0; background: var(--primary); cursor: pointer; } .dot:hover { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--line-press); } .dot:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.dot.slip { background: none; border: 2px solid var(--line-field); } .dot.today { background: none; border: 2px dashed var(--primary); }
+.key { display: flex; gap: 20px; flex-wrap: wrap; margin: 20px 0 0; padding: 0; list-style: none; font-size: 13px; color: var(--text-muted); } .key li { display: flex; gap: 8px; align-items: center; } .key i { width: 14px; height: 14px; border-radius: 50%; background: var(--primary); } .key .s { background: none; border: 2px solid var(--line-field); }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 860px) { .wrap { grid-template-columns: minmax(0, 1fr); padding: 20px 16px; gap: 32px; } .big { font-size: 96px; line-height: 100px; } .mo section { grid-template-columns: minmax(0, 1fr); gap: 4px; } .dots { grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section><h1>Smoke-free</h1><p class="big" id="big"></p><p class="of" id="of"></p><p class="say" id="say"></p><button class="ui-btn ui-btn--xl ui-btn--block" id="slip">I smoked today</button></section>
+  <section><div class="mo" id="mo"></div><ul class="key"><li><i></i>Smoke-free</li><li><i class="s"></i>Smoked</li></ul></section>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="why"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="w-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><p id="w-p"></p><div class="ui-stack ui-stack--sm"><b id="w-q">What was going on?</b><div class="tags" role="group" aria-labelledby="w-q" id="tags"></div></div><p id="w-h" hidden></p></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--danger-quiet is-start" id="undo">It was smoke-free</button><button class="ui-btn ui-btn--primary" data-ui-close>Done</button></div></dialog>
+<script>
+const $ = id => document.getElementById(id), D = ui.date, today = D.iso(D.today()); let from = '2026-10-03', slips = { '2026-10-20': ['Out with friends'], '2026-11-27': ['Stress at work'] }, cur = null;
+const T = ['Out with friends', 'Stress at work', 'After a meal', 'Bored', 'Bad day'], TIP = { 'Out with friends': 'tell one friend before you go out', 'Stress at work': 'take a five minute walk when it gets tight', 'After a meal': 'get up and clear the table at once', 'Bored': 'keep something in your hands', 'Bad day': 'call somebody before you go to the shop' };
+const pl = n => `${n} day${n === 1 ? '' : 's'}`, nice = k => k === today ? 'Today' : D.fromIso(k).toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'long' }).replace(',', '');
+function draw() {
+  const ks = []; for (let d = D.fromIso(from); D.iso(d) <= today; d = D.addDays(d, 1)) ks.push(D.iso(d)); const full = ks.filter(k => k !== today || slips[k]), ok = full.filter(k => !slips[k]).length; let run = 0; for (const k of full) run = slips[k] ? 0 : run + 1;
+  $('big').textContent = full.length ? ok : 'Day 1'; $('of').textContent = full.length ? `of ${pl(full.length)}` : ''; const n = Object.keys(slips).length;
+  $('say').textContent = !full.length ? 'Your first day is running. It fills at midnight.' : slips[today] ? ok ? `Today does not take any of the ${ok} away. Tomorrow adds one again.` : 'Tomorrow can be your first smoke-free day.' : n ? `${pl(run)} since the last one.` : 'Every single day so far.';
+  $('slip').textContent = slips[today] ? 'Today is noted' : 'I smoked today'; $('slip').classList.toggle('ui-btn--soft', !!slips[today]);
+  const mo = {}; ks.forEach(k => (mo[k.slice(0, 7)] ||= []).push(k));
+  $('mo').innerHTML = Object.entries(mo).map(([m, a]) => `<section><h2>${D.fromIso(m + '-01').toLocaleDateString('en-AU', { month: 'long' })}</h2><div class="dots" role="group">${a.map(k => `<button class="dot ${slips[k] ? 'slip' : k === today ? 'today' : ''}" data-k="${k}" aria-label="${nice(k)}, ${slips[k] ? 'smoked' : k === today ? 'still running' : 'smoke-free'}" title="${nice(k)}"></button>`).join('')}</div></section>`).join('');
+}
+function tags() { $('tags').innerHTML = T.map(t => `<button class="ui-btn ui-btn--toggle" aria-pressed="${slips[cur].includes(t)}" data-t="${t}">${t}</button>`).join(''); const t = slips[cur].at(-1); $('w-h').hidden = !t; if (t) $('w-h').textContent = `For next time: ${TIP[t]}.`; }
+function note(k) { cur = k; const was = !!slips[k]; slips[k] ||= []; draw(); const ok = +$('big').textContent; $('w-t').textContent = was ? nice(k) : `${nice(k)} is noted`; $('w-p').textContent = ok ? `You keep your ${ok} smoke-free day${ok === 1 ? '' : 's'}.${was ? '' : ' One cigarette does not undo them.'}` : 'Tomorrow can be your first smoke-free day.'; tags(); ui.open('why'); }
+$('slip').onclick = () => note(today); $('mo').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) note(b.dataset.k); });
+$('mo').addEventListener('keydown', e => { const s = { ArrowLeft: -1, ArrowRight: 1 }[e.key], a = [...$('mo').querySelectorAll('.dot')], i = a.indexOf(document.activeElement); if (s && i >= 0) { e.preventDefault(); a[i + s]?.focus(); } });
+$('tags').addEventListener('click', e => { const t = e.target.closest('[data-t]')?.dataset.t; if (!t) return; const a = slips[cur]; a.includes(t) ? a.splice(a.indexOf(t), 1) : a.push(t); tags(); $('tags').querySelector(`[data-t="${t}"]`).focus(); });
+$('undo').onclick = () => { delete slips[cur]; draw(); ui.close('why'); ui.toast(cur === today ? 'Today is running again' : `${nice(cur)} is smoke-free`); };
+document.addEventListener('ui:state', () => { if (ui.state === 'first-day') { from = today; slips = {}; } if (ui.state === 'no-slips') slips = {}; if (ui.state === 'slipped-today') slips[today] = []; draw(); });
+</script>
+</body>
+</html>

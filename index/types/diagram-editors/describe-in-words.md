@@ -76,3 +76,4 @@ Two tabs, Description and Flow chart. Drawing goes to the chart. Pressing the da
 - [AI automation builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders/describe-and-check.md) in Automation builders: Write what should happen in your own words, then answer questions about the drafted steps.
 - [Text beside the diagram](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors/text-to-diagram.md): Type lines such as “Order -> Pack” and the diagram draws itself beside them.
 - [Flowchart maker with plus buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors/flowchart-maker.md): Press a plus to add the next step; the chart arranges itself, down or across.
+- Alternative to [Shape suggestions](https://mj1618.github.io/handfeel-ux-atlas/index/types/shape-editing/shape-suggestions.md) in Shape editing: Draw it, lift the pen and choose from three clean versions, or keep your own.

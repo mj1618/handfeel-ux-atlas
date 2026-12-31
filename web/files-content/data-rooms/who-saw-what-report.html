@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who saw what report</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: var(--sp-3) var(--sp-8); border-bottom: 1px solid var(--line); min-height: 56px; } .top > * { min-width: 0; } .top h1 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: 600; }
+.no { flex: none; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+@media (max-width: 860px) { .top { padding-inline: var(--sp-4); } }
+.wrap { padding: var(--sp-5) var(--sp-8) var(--sp-12); display: grid; gap: var(--sp-6); }
+.wrap h2 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); } .wrap h2 + p { margin: 4px 0 0; }
+.scroll { overflow-x: auto; } .heat { width: 100%; border-collapse: separate; border-spacing: 3px; } .heat th { text-align: left; font-weight: 600; padding: var(--sp-2) var(--sp-2) var(--sp-2) 0; } .heat thead th { font-size: 13px; font-weight: 500; color: var(--text-muted); vertical-align: bottom; padding-left: 4px; }
+.heat tbody th { width: 210px; } .heat td { padding: 0; }
+.h { display: block; width: 100%; min-height: 48px; padding: 0 10px; border: 0; border-radius: var(--r-sm); background: color-mix(in oklab, var(--c1) calc(var(--v) * 1%), var(--surface-2)); color: var(--text); font: inherit; font-variant-numeric: tabular-nums; text-align: left; cursor: pointer; } .h:hover { box-shadow: inset 0 0 0 2px var(--line-field); } .h.z { display: flex; align-items: center; background: none; box-shadow: inset 0 0 0 1px var(--line); color: var(--text-muted); cursor: default; }
+.who { padding: 4px 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 600; text-align: left; cursor: pointer; } .who:hover { text-decoration: underline; }
+.pages { display: flex; align-items: flex-end; gap: 2px; height: 72px; } .pages i { flex: 1; min-width: 2px; background: var(--c1); border-radius: 1px 1px 0 0; }
+.papers { list-style: none; margin: 0; padding: 0; } .papers li { padding: var(--sp-4) 0; border-top: 1px solid var(--line); display: grid; gap: 2px; } .papers .l { display: flex; justify-content: space-between; gap: var(--sp-4); }
+.phone { display: none; }
+@media (max-width: 860px) { .wrap { padding: var(--sp-4) var(--sp-4) var(--sp-10); } .scroll { display: none; } .phone { display: block; } .phone h3 { margin: var(--sp-5) 0 var(--sp-2); font-size: var(--fs-16); } .phone .h { display: flex; align-items: center; justify-content: space-between; margin-bottom: 3px; } }
+</style>
+</head>
+<body>
+<header class="top"><h1>Who read what</h1><span class="ui-row"><span class="ui-segment" role="group" aria-label="Period" id="per"><button aria-pressed="true" data-value="1">7 days</button><button aria-pressed="false" data-value="2.6">All</button></span></span></header>
+<main class="wrap" id="main"></main>
+<dialog class="ui-dialog ui-dialog--drawer" id="dr"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="d-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="d-b"></div></dialog>
+<script>
+/* The room: a bakery is for sale. Every folder and paper has a number people quote. r: v = view only, d = may download. n = added since the last visit. */
+const doc = (t, p, r = 'd', when = '14 Dec', n = 0) => ({ t, p, r, when, n });
+const ROOM = [
+  { t: 'Company', d: [doc('Constitution', 24), doc('Share register', 3), doc('Board minutes 2024 to 2026', 88, 'v')] },
+  { t: 'Finance', f: [
+    { t: 'Yearly accounts', d: [doc('Accounts 2024, audited', 46), doc('Accounts 2025, audited', 48), doc('Accounts 2026, draft', 41, 'v', '22 Dec', 1)] },
+    { t: 'Forecast', d: [doc('Budget and forecast 2027', 18, 'v', '22 Dec', 1), doc('Notes to the forecast', 6, 'v')] }] },
+  { t: 'Contracts', f: [
+    { t: 'Customers', d: [doc('Supply agreement, Larkin Supermarkets', 34, 'v'), doc('Supply agreement, Bellbird Schools', 22, 'v'), doc('Letter about the Larkin price review', 2, 'v', '23 Dec', 1), doc('Standard terms of sale', 5)] },
+    { t: 'Suppliers', d: [doc('Flour supply agreement, Northmill', 19, 'v'), doc('Packaging agreement', 12)] },
+    { t: 'Leased equipment', d: [doc('Lease of ovens 1 to 4', 27), doc('Lease of delivery vans', 16)] }] },
+  { t: 'Property', d: [doc('Lease, 12 Harbour Street', 52), doc('Lease, Fitzroy shop', 38), doc('Building report 2026', 64)] },
+  { t: 'People', f: [
+    { t: 'Terms', d: [doc('Standard employment contract', 9), doc('Staff list without names', 4, 'v')] },
+    { t: 'Claims', d: [] }] },
+  { t: 'Tax and insurance', d: [doc('Company tax returns 2023 to 2025', 57), doc('Insurance summary', 7), doc('Claims history', 3)] }
+];
+const FOLD = [], DOCS = [];
+(function walk(list, pre, up) { list.forEach((f, i) => { f.no = pre + (i + 1); f.up = up; FOLD.push(f); (f.d || []).forEach((d, j) => { d.no = `${f.no}.${j + 1}`; d.in = f; DOCS.push(d); }); walk(f.f || [], f.no + '.', f); }); })(ROOM, '');
+const GROUPS = [['corv', 'Corvane Capital'], ['north', 'Northlight Partners'], ['stel', 'Stellan Group'], ['adair', 'Adair Moss Lawyers']];
+const esc = t => ui.escape(t);
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+/* A page of a paper: headings and grey lines, enough to know it by its look. */
+const page = (d, n = 1) => `<b>${n === 1 ? d.t : `${n}. ${['Parties', 'Term', 'Price and review', 'Delivery', 'Ending the agreement'][n % 5]}`}</b>${[92, 100, 96, 60, 0, 100, 88, 97, 74, 0, 95, 100, 48].map((w, i) => w ? `<i style="width:${(w * (7 + (n + i) % 4)) / 10}%"></i>` : '<br>').join('')}`;
+const BID = GROUPS.slice(0, 3), PEOPLE = { corv: [['Dana Whitlock', 0.6, 'Today, 9:12 am'], ['Rafael Quintero', 0.4, 'Yesterday, 6:40 pm']], north: [['Mei-Lin Castellanos', 1, 'Wed 23 Dec']], stel: [['Oskar Brandvold', 1, 'Fri 18 Dec'], ['Philippa Nnamdi', 0, 'Never']] };
+const MIN = { corv: [12, 96, 214, 31, 18, 0], north: [22, 41, 9, 74, 0, 6], stel: [8, 0, 0, 0, 0, 0] };
+let k = 1, quiet = false;
+const m = (g, i) => quiet ? 0 : Math.round(MIN[g][i] * (g === 'stel' && k === 1 ? 0 : k)), tot = g => MIN[g].reduce((n, _, i) => n + m(g, i), 0);
+const t = n => n >= 60 ? `${Math.floor(n / 60)} h${n % 60 ? ` ${n % 60} min` : ''}` : `${n} min`;
+const ranked = () => [...BID].sort((a, b) => tot(b[0]) - tot(a[0]));
+const cell = (g, i, n) => { const v = m(g, i), f = ROOM[i]; return v ? `<button class="h" style="--v:${Math.min(21, 4 + v / 11)}" data-c="${g}|${i}" aria-label="${n}, ${f.t}: ${t(v)}"><span class="lab"></span>${t(v)}</button>` : `<span class="h z">Not opened</span>`; };
+function draw() {
+  const r = ranked(), top = r[0], mi = MIN[top[0]].indexOf(Math.max(...MIN[top[0]])), cold = r.filter(([g]) => !tot(g)), when = k === 1 ? 'in the last 7 days' : 'since 1 December';
+  $('#main').innerHTML = !tot(top[0]) ? `<div class="ui-empty"><i data-ui-icon="eye"></i><h3>Nobody has opened a paper yet</h3><p>3 groups were invited this morning. You get a message at the first visit.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" data-rem="all">Remind the groups</button></div></div>`
+  : `<div><h2>${top[1]} reads most, above all ${ROOM[mi].t}</h2><p class="ui-muted">${t(tot(top[0]))} ${when}${cold.length ? `. ${cold.map(c => c[1]).join(' and ')} opened nothing` : ''}</p></div>
+  <div class="scroll"><table class="heat" aria-label="Reading time by group and folder"><thead><tr><th>Group</th>${ROOM.map(f => `<th>${f.t}</th>`).join('')}</tr></thead><tbody>${r.map(([g, n]) => `<tr><th scope="row"><button class="who" data-g="${g}">${n}</button><div class="ui-small ui-muted" style="font-weight:400">${tot(g) ? t(tot(g)) : 'No visit'}</div></th>${ROOM.map((f, i) => `<td>${cell(g, i, n)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+  <div class="phone">${r.map(([g, n]) => `<h3><button class="who" data-g="${g}">${n}</button></h3>${ROOM.map((f, i) => m(g, i) ? cell(g, i, n).replace('<span class="lab"></span>', `<span>${f.t}</span>`) : '').join('') || '<p class="ui-muted" style="margin:0">Opened nothing</p>'}`).join('')}</div>
+  <div class="ui-row ui-row--wrap">${cold.map(c => `<button class="ui-btn ui-btn--primary" data-rem="${c[0]}">Remind ${c[1]}</button>`).join('')}<button class="ui-btn" id="log">Show every visit</button></div>`;
+}
+const bars = (d, g) => { const n = Math.min(d.p, 34); return `<div class="pages" role="img" aria-label="Time per page. Most on page ${Math.ceil(n * 0.4)}">${Array.from({ length: n }, (_, i) => `<i style="height:${8 + Math.round(92 * Math.exp(-(((i - n * 0.38) / (n * 0.09)) ** 2)) + ((i * 7 + d.p) % 9) * 2) * 0.9}%"></i>`).join('')}</div>`; };
+function papers(g, i, by) { const f = ROOM[i], l = DOCS.filter(d => d.no.startsWith(f.no + '.')), v = m(g, i), w = l.map((d, j) => 1 / (j + 1.3)), s = w.reduce((a, b) => a + b);
+  $('#d-t').textContent = `${GROUPS.find(x => x[0] === g)[1]}: ${f.t}`;
+  $('#d-b').innerHTML = `<p>${t(v)} in ${l.length} papers</p><ul class="papers">${l.map((d, j) => { const n = Math.round(v * w[j] / s); return `<li><span class="l"><span><span class="no">${d.no}</span> <b>${d.t}</b></span><span class="ui-num">${n ? t(n) : 'Not opened'}</span></span>${j === 0 ? `${bars(d)}<span class="ui-small ui-muted">Pages 1 to ${Math.min(d.p, 34)}. Longest on page ${Math.ceil(Math.min(d.p, 34) * 0.4)}, the price review</span>`.replace(', the price review', d.no === '3.1.1' ? ', the price review' : '') : ''}</li>`; }).join('')}</ul>`; ui.open('dr', by); }
+function people(g, by) { $('#d-t').textContent = GROUPS.find(x => x[0] === g)[1]; $('#d-b').innerHTML = `<ul class="ui-list ui-list--flush">${PEOPLE[g].map(([n, s, w]) => `<li class="ui-list__row"><span class="ui-two ui-list__main"><span>${n}</span><small>Last here: ${w}</small></span><span class="ui-num">${s && tot(g) ? t(Math.round(tot(g) * s)) : 'No visit'}</span></li>`).join('')}</ul>`; ui.open('dr', by); }
+function log(by) { $('#d-t').textContent = 'Every visit'; const L = [['Today, 9:12 am', 'Dana Whitlock', 'read', '3.1.1', '18 min'], ['Today, 9:04 am', 'Dana Whitlock', 'read', '3.1.3', '6 min'], ['Yesterday, 6:40 pm', 'Rafael Quintero', 'downloaded', '4.1', ''], ['Yesterday, 6:22 pm', 'Rafael Quintero', 'read', '2.1.3', '17 min'], ['Wed 23 Dec, 11:05 am', 'Mei-Lin Castellanos', 'read', '4.3', '41 min'], ['Wed 23 Dec, 10:58 am', 'Mei-Lin Castellanos', 'printed', '4.2', '']]; $('#d-b').innerHTML = `<button class="ui-btn ui-btn--sm" id="csv">${ui.icon('download')}Download as a table</button><ul class="papers" style="margin-top:var(--sp-4)">${L.map(([w, n, a, d, x]) => `<li><span class="l"><span><b>${n}</b> ${a} ${d} ${DOCS.find(q => q.no === d).t}</span><span class="ui-num">${x}</span></span><span class="ui-small ui-muted">${w}</span></li>`).join('')}</ul>`; ui.open('dr', by); }
+document.addEventListener('click', e => { const f = s => e.target.closest(s); let x;
+  if (x = f('[data-c]')) { const [g, i] = x.dataset.c.split('|'); papers(g, +i, x); } if (x = f('[data-g]')) people(x.dataset.g, x); if (x = f('#log')) log(x); if (f('#csv')) ui.toast('Downloading visits.csv');
+  if (x = f('[data-rem]')) { x.setAttribute('aria-disabled', 'true'); x.className = 'ui-btn ui-btn--done'; x.innerHTML = ui.icon('check') + 'Reminder sent'; delete x.dataset.rem; } });
+$('#per').addEventListener('ui:change', e => { k = +e.detail.value; draw(); });
+document.addEventListener('ui:state', () => { const s = ui.state; quiet = s === 'nobody-yet'; draw(); queueMicrotask(() => { if (s === 'one-folder') papers('corv', 2, $('[data-c="corv|2"]')); if (s === 'every-visit') log($('#log')); }); });
+</script>
+</body>
+</html>

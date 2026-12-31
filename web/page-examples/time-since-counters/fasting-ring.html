@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fasting timer with stages on a ring</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.wrap { max-width: 1000px; margin: 0 auto; padding: 32px; display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: 32px 72px; align-items: center; }
+.ring { position: relative; width: 100%; max-width: 440px; margin: 0 auto; aspect-ratio: 1; } .ring svg { width: 100%; height: 100%; display: block; }
+.ring .t { fill: none; stroke: var(--surface-2); stroke-width: 24; stroke-linecap: butt; } .ring .f { fill: none; stroke: var(--primary); stroke-width: 24; } .ring .f.past { stroke: color-mix(in oklab, var(--primary) 45%, var(--surface)); }
+.ring .hit { fill: none; stroke: transparent; stroke-width: 44; cursor: pointer; }
+.mid { position: absolute; inset: 60px; display: grid; place-content: center; text-align: center; pointer-events: none; } .mid p { margin: 0; }
+.el { font-size: 60px; line-height: 68px; font-weight: 600; letter-spacing: -.04em; font-variant-numeric: tabular-nums; } .mid .ui-muted { font-size: 16px; line-height: 24px; }
+.side { display: grid; gap: 24px; min-width: 0; } .end { margin: 0; font-size: 28px; line-height: 36px; font-weight: 600; letter-spacing: -.02em; } .from { margin: 4px 0 0; font-size: 16px; line-height: 24px; color: var(--text-muted); }
+.st { list-style: none; margin: 0; padding: 0; } .st li { border-top: 1px solid var(--line); } .st button { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; width: 100%; min-height: 48px; align-items: center; padding: 8px; border: 0; background: none; color: var(--text-muted); font: inherit; text-align: left; border-radius: var(--r-md); cursor: pointer; } .st button:hover { background: var(--wash-1); } .st button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .st .is-now button { color: var(--text); font-weight: 600; } .st p { margin: 0; padding: 0 8px 12px; color: var(--text); text-wrap: pretty; }
+.goal { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+@media (max-width: 860px) { .wrap { grid-template-columns: minmax(0, 1fr); padding: 20px 16px; gap: 24px; } .ring { max-width: 310px; } .mid { inset: 40px; } .el { font-size: 46px; line-height: 54px; } .end { font-size: 24px; line-height: 32px; } .side > div:first-child { text-align: center; } .goal .ui-segment { width: 100%; } .goal .ui-segment button { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="ring"><svg viewBox="0 0 400 400" id="svg" role="img"></svg><div class="mid" id="mid"></div></div>
+  <section class="side"><div><h1 class="end" id="end"></h1><p class="from" id="from"></p></div>
+    <button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="go"></button>
+    <div class="goal" id="goal-w"><span class="ui-segment" role="group" aria-label="Goal" id="goal"></span></div>
+    <ul class="st" id="st"></ul>
+    <p class="ui-small ui-muted" style="margin:0">Example data, not medical advice. The hours differ from person to person. Fasting is not for everybody: ask a doctor first if you are pregnant, take medicine for diabetes, or have had an eating disorder.</p></section>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="stop"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="sp-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><form id="sp-f"><div class="ui-dialog__body ui-stack"><p id="sp-p"></p><div class="ui-field"><label class="ui-label" for="sp-e">Ended at</label><div class="ui-combo" data-ui-time="15" id="sp-b"><div class="ui-control"><i data-ui-icon="clock"></i><input class="ui-input" id="sp-e" data-value="10:42 am"></div><div class="ui-listbox" role="listbox" aria-label="Times"></div></div><p class="ui-error" id="sp-x" hidden></p></div></div><div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close autofocus>Keep fasting</button><button class="ui-btn ui-btn--primary">End the fast</button></div></form></dialog>
+<div class="ui-popover ui-popover--sheet" id="ch" popover aria-label="When did you start?"><form id="ch-f" class="ui-stack"><div class="ui-field"><label class="ui-label" for="ch-t">Last bite, yesterday at</label><div class="ui-combo" data-ui-time="15" id="ch-b"><div class="ui-control"><i data-ui-icon="clock"></i><input class="ui-input" id="ch-t" data-value="8:00 pm"></div><div class="ui-listbox" role="listbox" aria-label="Times"></div></div></div><button class="ui-btn ui-btn--block">Use this time</button></form></div>
+<script>
+const $ = id => document.getElementById(id), T0 = Date.now(), H = 36e5, now = () => new Date(2026, 11, 28, 10, 42).getTime() + Date.now() - T0;
+$('goal').innerHTML = [14, 16, 18, 20].map(g => `<button type="button" data-value="${g}" aria-pressed="${g === 16}">${g} hours</button>`).join('');
+const ST = [[0, 'Digesting', 'Your last meal is still being used, and what is left over is stored.'], [4, 'Living on stored sugar', 'Blood sugar falls slowly. The body turns the sugar stored in the liver back into energy, and near the end uses more fat.'], [18, 'Living mostly on fat', 'The store in the liver runs empty, so fat and some protein take over. This lasts up to about two days.']];
+let from = new Date(2026, 11, 27, 20, 0).getTime(), goal = 16, on = true, open = 1, last = null, shown = '';
+const t = ms => new Date(ms).toLocaleTimeString('en-AU', { hour: 'numeric', minute: '2-digit' }), day = ms => new Date(ms).toDateString() === new Date(now()).toDateString() ? '' : new Date(ms) < now() ? 'yesterday, ' : 'tomorrow, ', dur = ms => { const m = Math.floor(ms / 6e4), h = Math.floor(m / 60); return [h && `${h} h`, (m % 60 || !h) && `${m % 60} min`].filter(Boolean).join(' '); };
+const arc = (a, b, c, x = '') => { const R = 170, p = v => { const g = v * Math.PI * 2 - Math.PI / 2; return `${(200 + R * Math.cos(g)).toFixed(2)} ${(200 + R * Math.sin(g)).toFixed(2)}`; }; if (b - a >= .9999) b = a + .9999; return `<path class="${c}" ${x} d="M${p(a)}A${R} ${R} 0 ${b - a > .5 ? 1 : 0} 1 ${p(b)}"/>`; };
+function draw() {
+  const el = Math.max(0, now() - from), h = el / H, span = Math.max(goal, on ? Math.min(h, 48) : 0), over = h >= goal, cur = ST.findLastIndex(s => h >= s[0]), segs = ST.map((s, i) => [s[0], Math.min(ST[i + 1]?.[0] ?? 99, span), i]).filter(s => s[0] < span);
+  const gap = segs.length > 1 ? .006 : 0, sig = [on, goal, Math.floor(h * 60), from].join();
+  if (sig !== shown) { shown = sig;
+    $('svg').innerHTML = segs.map(([a, b]) => arc(a / span + (a ? gap : 0), b / span - (b < span ? gap : 0), 't')).join('') + (on ? segs.filter(([a]) => h > a).map(([a, b, i]) => { const z = Math.min(h, b); return z / span - a / span > gap * 2 ? arc(a / span + (a ? gap : 0), z / span - (z === b && b < span ? gap : 0), i === cur ? 'f' : 'f past') : ''; }).join('') : '') + (over && on && span > goal ? (() => { const g = goal / span * Math.PI * 2 - Math.PI / 2; return `<path d="M${200 + 152 * Math.cos(g)} ${200 + 152 * Math.sin(g)}L${200 + 188 * Math.cos(g)} ${200 + 188 * Math.sin(g)}" stroke="var(--text)" stroke-width="4"/>`; })() : '') + (on ? segs.map(([a, b, i]) => arc(a / span, b / span, 'hit', `data-s="${i}"`)).join('') : '');
+    $('svg').setAttribute('aria-label', on ? `${dur(el)} of ${goal} hours. ${ST[cur][1]}.` : 'Not fasting');
+    $('end').textContent = !on ? 'You can eat' : over ? `Goal reached at ${t(from + goal * H)}` : `Ends at ${t(from + goal * H)}`;
+    $('from').innerHTML = on ? `Last bite ${day(from)}${t(from)} <button class="ui-link" id="chg" data-ui-popover="ch" aria-label="Change the start">Change</button>` : last ? `Your last fast: ${dur(last)}` : 'Press start after your last bite.';
+    $('go').textContent = on ? 'End the fast' : 'Start a fast now'; $('go').classList.toggle('ui-btn--primary', !on || over);
+    $('st').innerHTML = !on ? '' : ST.map((s, i) => `<li class="${i === cur ? 'is-now' : ''}"><button data-s="${i}" aria-expanded="${open === i}" ${i === cur ? 'aria-current="step"' : ''}><span>${s[1]}</span><span class="ui-num">${i === cur ? 'Now' : `${h >= s[0] ? '' : 'from '}${t(from + s[0] * H)}`}</span></button>${open === i ? `<p>${s[2]}</p>` : ''}</li>`).join('');
+  }
+  const s = Math.floor(el / 1000), txt = `${Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+  if (!$('mid').children.length) $('mid').innerHTML = '<p class="ui-muted" id="m1"></p><p class="el" id="m2" role="timer"></p><p class="ui-muted" id="m3"></p>';
+  $('m1').textContent = on ? 'Fasted' : 'Goal'; $('m2').textContent = on ? txt : `${goal} h`; $('m3').textContent = !on ? `until ${day(now() + goal * H)}${t(now() + goal * H)}` : over ? `${dur(el - goal * H)} past ${goal} hours` : `${dur(goal * H - el + 59999)} to go`;
+}
+const re = () => { shown = ''; draw(); };
+$('goal').addEventListener('ui:change', e => { goal = +e.detail.value; re(); });
+document.addEventListener('click', e => { const s = e.target.closest('[data-s]'); if (s) { const i = +s.dataset.s, viaList = s.tagName === 'BUTTON'; open = viaList && open === i ? -1 : i; re(); if (viaList) $('st').querySelector(`[data-s="${i}"]`).focus(); } });
+$('go').onclick = () => { if (!on) { const a = [from, last]; from = now(); on = true; open = 0; re(); ui.settle($('go')); ui.toast('Fast started', { action: 'Undo', onAction() { on = false; [from, last] = a; re(); } }); return; } const el = now() - from; $('sp-t').textContent = `${dur(el)} fasted`; $('sp-p').textContent = el >= goal * H ? `That is your ${goal} hours and more.` : `${dur(goal * H - el + 59999)} short of ${goal} hours. It still counts.`; $('sp-b').uiSet?.(t(now())); $('sp-x').hidden = true; ui.open('stop'); };
+const at = (v, base) => { const m = v.match(/(\d+):(\d+) (am|pm)/); if (!m) return null; const d = new Date(base); d.setHours(m[1] % 12 + (m[3] === 'pm' ? 12 : 0), +m[2], 0, 0); return d.getTime(); };
+$('sp-f').addEventListener('submit', e => { e.preventDefault(); let z = at($('sp-e').value, now()); if (!z) { $('sp-e').focus(); return; } if (z > now() + 6e4) z -= 24 * H; if (z <= from) { $('sp-x').hidden = false; $('sp-x').textContent = `That is before your last bite at ${t(from)}.`; return; } const old = [from, last]; last = z - from; on = false; ui.close('stop'); re(); ui.settle($('go')); ui.toast(`${dur(last)} saved`, { action: 'Undo', onAction() { [from, last] = old; on = true; re(); } }); });
+$('ch').addEventListener('ui:change', () => setTimeout(() => $('ch-f').requestSubmit()));
+$('ch-f').addEventListener('submit', e => { e.preventDefault(); if (!$('ch').matches(':popover-open')) return; let z = at($('ch-t').value, now()); if (!z || $('ch-t').getAttribute('aria-invalid') === 'true') return; if (z > now()) z -= 24 * H; const old = from; ui.hide($('ch')); if (z === old) return; from = z; re(); ui.toast(`Counting from ${t(from)}`, { action: 'Undo', onAction() { from = old; re(); } }); });
+document.addEventListener('ui:state', () => { const s = ui.state; if (s === 'eating') { on = false; last = 16.4 * H; } if (s === 'past-goal') { from = new Date(2026, 11, 27, 15, 30).getTime(); open = 2; } re(); });
+setInterval(() => { if (!window.hf?.paused) draw(); }, 1000);
+</script>
+</body>
+</html>
