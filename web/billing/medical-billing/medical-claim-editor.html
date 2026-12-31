@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Insurance claim, checked before it goes out</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { padding: 0; border: 0; min-width: 0; } p { text-wrap: pretty; }
+  h1, h2 { font-family: var(--font-display); font-weight: var(--fw-strong); text-wrap: balance; } h3 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .ui-status { white-space: normal; } .muted { color: var(--text-muted); } .num { font-variant-numeric: tabular-nums; white-space: nowrap; } .end { margin-top: 40px; font-size: var(--fs-13); color: var(--text-muted); }
+  h1 { font-size: 24px; line-height: 32px; letter-spacing: -.015em; } h2 { font-size: var(--fs-16); line-height: 24px; }
+  .wrap { width: min(1120px, 100% - 64px); margin-inline: auto; padding: 28px 0 48px; }
+  @media (max-width: 860px) { .wrap { width: calc(100% - 32px); padding: 20px 0 40px; } h1 { font-size: 22px; line-height: 28px; } }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 288px; gap: 32px 48px; margin-top: 20px; } .main { min-width: 0; display: grid; gap: 32px; align-content: start; } .side { align-self: start; position: sticky; top: 24px; display: grid; gap: 14px; }
+  .who { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 24px; padding: 14px 0; border-block: 1px solid var(--line); } .who dt { font-size: var(--fs-13); color: var(--text-muted); } .who dd { overflow-wrap: anywhere; }
+  .dx { margin: 10px 0 12px; border-top: 1px solid var(--line); } .dx li { display: grid; grid-template-columns: 28px 84px minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 48px; border-bottom: 1px solid var(--line); } .let { font-weight: var(--fw-strong); } .code { font-family: var(--font-mono); font-size: var(--fs-13); } .old { color: var(--bad); }
+  .ln { margin-top: 10px; border-top: 1px solid var(--line); } .lh, .ln li { display: grid; grid-template-columns: 64px minmax(0, 1fr) 124px 128px 88px; gap: 16px; align-items: center; } .lh { margin-top: 10px; font-size: var(--fs-13); color: var(--text-muted); } .lh span:last-child, .chg { text-align: right; } .ln li { min-height: 60px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .pts { display: flex; gap: 4px; } .pts .ui-btn { min-width: 36px; padding-inline: 0; } .need { color: var(--bad); font-size: var(--fs-13); line-height: 18px; grid-column: 2 / -1; display: flex; gap: 6px; } .tot { display: flex; justify-content: space-between; padding-top: 14px; font-size: var(--fs-16); } .tot b { font-size: 20px; }
+  .fixes { display: grid; border-top: 1px solid var(--line-press); } .fixes [data-to] { display: grid; gap: 2px; width: 100%; padding: 12px 0; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .fixes [data-to]:hover b { text-decoration: underline; } .fixes b { font-weight: var(--fw-medium); } .fixes [data-to]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .count { font-family: var(--font-display); font-size: 24px; line-height: 30px; }
+  @media (max-width: 1000px) { .two { grid-template-columns: minmax(0, 1fr); } .side { position: static; order: -1; } .who { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .lh { display: none; } .ln li { grid-template-columns: 56px minmax(0, 1fr) auto; gap: 10px 12px; padding: 14px 0; } .chg { grid-column: 3; grid-row: 1; } .un { grid-column: 1 / 3; } .pts { grid-column: 3; justify-content: end; } .need { grid-column: 1 / -1; } .dx li { grid-template-columns: 20px 68px minmax(0, 1fr) auto; gap: 10px; padding: 6px 0; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="ui-spread"><div><h1>Claim for Grace Ballantyne</h1><p class="muted">Visit on 14 December 2026, to Northway Health</p></div><span id="st"></span></div>
+  <div class="two"><div class="main">
+    <dl class="who"><div><dt>Member ID</dt><dd class="num" id="mem">NW 4471 2086</dd></div><div><dt>Birth date</dt><dd>14 May 1984</dd></div><div><dt>Seen by</dt><dd>Dana Whitlock</dd></div><div><dt>Where</dt><dd>11, Office</dd></div></dl>
+    <section aria-labelledby="dh"><h2 id="dh">Why she came</h2><ul class="dx" id="dx"></ul><div class="ui-field" id="addf" style="max-width:420px"><label class="ui-label" for="add">Add a diagnosis</label><div class="ui-combo" data-ui-combo id="addc"><div class="ui-control"><input class="ui-input" id="add" placeholder="Code or words, such as knee"></div><div class="ui-listbox" role="listbox" aria-label="Diagnoses"><div class="ui-option" role="option" data-value="M54.51">M54.51 Vertebrogenic low back pain</div><div class="ui-option" role="option" data-value="M54.59">M54.59 Other low back pain</div></div></div></div></section>
+    <section aria-labelledby="lh"><h2 id="lh">What was done</h2><div class="lh" aria-hidden="true"><span>Code</span><span>Treatment</span><span>Units</span><span>For diagnosis</span><span>Charge</span></div><ul class="ln" id="ln"></ul><p class="tot"><span>Total charge</span><b class="num" id="tot"></b></p></section>
+  </div><aside class="side" id="side" aria-label="Check before sending" aria-live="polite"></aside></div>
+  <p class="end">Example data, not medical advice.</p>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape, D = ui.date;
+const day = (n) => D.addDays(D.today(), n), WD = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MO = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const long = (d) => `${WD[d.getDay()]} ${d.getDate()} ${MO[d.getMonth()]}`, short = (d) => `${WD[d.getDay()].slice(0, 3)} ${d.getDate()} ${MO[d.getMonth()].slice(0, 3)}`;
+const NAME = { 'M54.5': 'Low back pain', 'M54.50': 'Low back pain, unspecified', 'M54.51': 'Vertebrogenic low back pain', 'M54.59': 'Other low back pain' };
+let dx = ['M54.5'], st = 'draft'; const L = [{ c: '97161', n: 'Evaluation, low complexity', s: 'Once a visit', u: 1, p: 180, d: ['M54.5'], one: true }, { c: '97110', n: 'Therapeutic exercise', s: '15 minutes a unit', u: 2, p: 55, d: ['M54.5'] }, { c: '97140', n: 'Manual therapy', s: '15 minutes a unit', u: 1, p: 60, d: [] }];
+const LET = 'ABCDEFGHIJKL', usd = (n) => ui.money(n), lock = () => st === 'sent';
+const faults = () => [...dx.filter((c) => c === 'M54.5').map(() => ['fix-dx', 'M54.5 is no longer a valid code', 'Choose the longer one: M54.50']), ...(dx.length ? [] : [['add', 'No diagnosis yet', 'A claim needs at least one']]), ...L.map((l, i) => l.d.length ? 0 : [`p${i}-0`, `${l.n} has no diagnosis`, 'Press the letter it was done for']).filter(Boolean), ...(st === 'rejected' ? [['resend', 'Member ID was not found', 'We sent NW 4471 2068. Her card says NW 4471 2086.']] : [])];
+function draw(focus) {
+  $('#dx').innerHTML = dx.map((c, i) => `<li><span class="let">${LET[i]}</span><span class="code ${c === 'M54.5' ? 'old' : ''}">${c}</span><span>${NAME[c]}</span>${lock() ? '<span></span>' : c === 'M54.5' ? `<button class="ui-btn ui-btn--sm" id="fix-dx">Use M54.50</button>` : `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-rm="${i}" aria-label="Remove ${NAME[c]}">${ui.icon('x', 'sm')}</button>`}</li>`).join('') || '<li style="display:block;padding:12px 0" class="muted">Nothing yet. Add the reason for the visit below.</li>';
+  $('#ln').innerHTML = L.map((l, i) => `<li><span class="code">${l.c}</span><span class="ui-two ui-two--wrap"><span>${l.n}</span><small>${l.s}</small></span><span class="un">${l.one || lock() ? `<span class="num">${l.u}</span>` : `<span class="ui-row"><button class="ui-btn ui-btn--icon ui-btn--sm" id="m${i}" data-u="-1" data-i="${i}" ${l.u < 2 ? 'aria-disabled="true"' : ''} aria-label="One unit less, ${l.n}">${ui.icon('minus', 'sm')}</button><b class="num" style="min-width:16px;text-align:center">${l.u}</b><button class="ui-btn ui-btn--icon ui-btn--sm" id="q${i}" data-u="1" data-i="${i}" aria-label="One unit more, ${l.n}">${ui.icon('plus', 'sm')}</button></span>`}</span><span class="pts" role="group" aria-label="${l.n} was for">${dx.map((c, k) => `<button class="ui-btn ui-btn--toggle ui-btn--sm" id="p${i}-${k}" data-p="${k}" data-i="${i}" aria-pressed="${l.d.includes(c)}" ${lock() ? 'disabled' : ''} aria-label="${LET[k]}, ${NAME[c]}">${LET[k]}</button>`).join('')}</span><span class="chg num">${usd(l.u * l.p)}</span>${l.d.length ? '' : `<span class="need">${ui.icon('alert', 'sm')}Which diagnosis was this for?</span>`}</li>`).join('');
+  $('#tot').textContent = usd(L.reduce((a, l) => a + l.u * l.p, 0)); const f = faults(), n = f.length; $('#addf').hidden = lock();
+  $('#mem').textContent = st === 'rejected' ? 'NW 4471 2068' : 'NW 4471 2086';
+  $('#st').innerHTML = { draft: '<span class="ui-status">Draft</span>', sent: '<span class="ui-status ui-status--part">Sent, waiting for the insurer</span>', rejected: '<span class="ui-status ui-status--stopped ui-status--bad">Sent back</span>' }[st];
+  $('#side').innerHTML = st === 'sent' ? `<h2 class="count">Sent today, 10:16 am</h2><p class="muted">Northway Health usually answers within 14 days, by ${long(day(14))}. The answer turns up here.</p><button class="ui-btn" id="back">Take it back</button><p class="ui-small muted">Possible until 5:00 pm, when it leaves us.</p>`
+    : n ? `<h2 class="count">${n} ${n === 1 ? 'thing' : 'things'} to fix</h2><div class="fixes">${f.map(([id, a, b]) => id === 'resend' ? `<div style="padding:12px 0"><b>${a}</b><p class="ui-small muted">${b}</p><button class="ui-btn ui-btn--primary" id="resend" style="margin-top:10px">Use this ID and send again</button></div>` : `<button data-to="${id}"><b>${a}</b><span class="ui-small muted">${b}</span></button>`).join('')}</div>${st === 'rejected' ? '' : '<button class="ui-btn ui-btn--lg" disabled>Send claim</button>'}`
+    : `<h2 class="count">Ready to send</h2><p class="muted">Codes, units and diagnoses fit together. The insurer decides what it pays.</p><button class="ui-btn ui-btn--primary ui-btn--lg" id="send">Send claim for ${$('#tot').textContent}</button>`;
+  if (focus) (document.getElementById(focus) || $('#send') || $('#side button:not(:disabled)'))?.focus({ preventScroll: true }); }
+document.querySelector('main').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (b.id === 'fix-dx') { const i = dx.indexOf('M54.5'); dx[i] = 'M54.50'; L.forEach((l) => l.d = l.d.map((c) => c === 'M54.5' ? 'M54.50' : c)); draw('send'); ui.say('Changed to M54.50'); }
+  if (d.rm) { const c = dx[d.rm], old = L.map((l) => [...l.d]), was = [...dx]; dx.splice(+d.rm, 1); L.forEach((l) => l.d = l.d.filter((x) => x !== c)); draw('add'); ui.toast(`${NAME[c]} removed`, { action: 'Undo', onAction() { dx = was; L.forEach((l, i) => l.d = old[i]); draw(); } }); }
+  if (d.u) { const l = L[d.i], n = l.u + +d.u; if (n >= 1 && n <= 8) { l.u = n; draw(b.id); ui.say(`${n} units, ${usd(n * l.p)}`); } }
+  if (d.p) { const l = L[d.i], c = dx[d.p]; if (l.d.includes(c)) l.d = l.d.filter((x) => x !== c); else if (l.d.length < 4) l.d.push(c); else return ui.toast('Four diagnoses is the most for one line'); draw(b.id); }
+  if (d.to) { const t = document.getElementById(d.to); t.scrollIntoView({ block: 'center' }); t.focus(); }
+  if (b.id === 'send' || b.id === 'resend') { b.setAttribute('aria-busy', 'true'); setTimeout(() => { st = 'sent'; draw('back'); ui.settle($('#side')); }, 700); } if (b.id === 'back') { st = 'draft'; draw('send'); } });
+document.getElementById('addc').addEventListener('ui:change', (e) => { const v = e.detail.value; if (!v || !NAME[v]) return; if (!dx.includes(v)) { if (dx.length > 11) return ui.toast('Twelve diagnoses is the most for one claim'); dx.push(v); } queueMicrotask(() => { document.getElementById('addc').uiSet(''); draw('add'); ui.say(`${NAME[v]} added as ${LET[dx.indexOf(v)]}`); }); });
+document.addEventListener('ui:state', () => { const s = ui.state; if (s !== 'default') { dx = ['M54.50']; L.forEach((l) => l.d = ['M54.50']); } if (s === 'sent') st = 'sent'; if (s === 'sent-back') st = 'rejected'; if (s === 'nothing-entered') { dx = []; L.forEach((l) => l.d = []); } draw(); });
+</script>
+</body>
+</html>

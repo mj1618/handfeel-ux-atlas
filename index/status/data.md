@@ -164,7 +164,7 @@ Generated from `map/data.json` and the files. Mapped: we know it exists. Built: 
 | Scenarios `scenario-manager` | screen | 30 | mapped |  | 0 of 2 | Named sets of inputs to swap and compare |
 | Sheet tabs `sheet-tabs` | component | 30 | mapped |  | 0 of 3 | Several sheets of one file, as tabs along the bottom |
 | News and insights panels on a home page `news-and-insights-panels-on-a-home-page` | component | 29 | mapped |  | 0 of 0 | Company news and business hints on a home page |
-| Ten-day forecast `daily-forecast` | component | 28 | mapped |  | 0 of 2 | Low and high of each day on one scale |
+| Ten-day forecast `daily-forecast` | component | 28 | built | `weather-forecasts` | 2 of 2 | Low and high of each day on one scale |
 | Dependency graph `dependency-graph` | component | 28 | mapped |  | 1 of 3 | What needs what, and what breaks if it stops |
 | Exchange rate table `exchange-rates` | component | 28 | mapped |  | 0 of 3 | Today's prices of currencies or metals |
 | Formula bar `formula-bar` | component | 28 | mapped |  | 0 of 3 | Shows and edits what is really in the chosen cell |
@@ -173,7 +173,7 @@ Generated from `map/data.json` and the files. Mapped: we know it exists. Built: 
 | League table `standings` | component | 28 | mapped |  | 0 of 6 | Teams by points, with form and who goes up or down |
 | Turned table `transposed-table` | component | 28 | mapped |  | 1 of 2 | Records as columns and their facts as rows |
 | Value that flashes on change `value-flash` | element | 28 | reviewed | `data-tables` | 2 of 5 | A figure lights up briefly when it changes |
-| Weather page `weather-page` | screen | 28 | mapped |  | 0 of 3 | Now, the next hours and the days ahead |
+| Weather page `weather-page` | screen | 28 | built | `weather-forecasts` | 5 of 5 | Now, the next hours and the days ahead |
 | Grid with a preview row `grid-with-a-preview-row` | component | 27 | mapped |  | 0 of 0 | Press a picture and facts open under its row |
 | Pinboard `bulletin-wall` | component | 26 | mapped |  | 0 of 3 | Cards placed freely on a wall |
 | Cell range picker `cell-range-picker` | component | 26 | mapped |  | 0 of 0 | Fill a field in a dialog by marking cells in the sheet behind it |

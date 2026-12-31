@@ -91,6 +91,7 @@ The cards stand under each other, and only the chosen one shows what is included
 - [Trust profile](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages/trust-profile.md) in Public profile pages: Rating, finished jobs, answer time and checks first, with a booking box beside them.
 - [Small business website pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages.md): See whether a local business does what you need, what it costs and when it is open, then book or go there.
 - [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md): Let someone book an appointment, a visit or a place that suits them.
+- Alternative to [Bids on a job](https://mj1618.github.io/handfeel-ux-atlas/index/types/freelance-hiring/bids-on-a-job.md) in Hiring a freelancer: bids and safe payment: A list of offers: price, days and the start of the message. Open one to hire.
 
 ## Tested by agents, not by people
 

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camera translator</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; } h1, h2, h3, p, ul, ol { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; } .muted { color: var(--text-muted); } .pic { display: block; width: 100%; height: 100%; }
+  html, body { height: 100%; } main { position: relative; height: max(100dvh, 560px); display: grid; grid-template-rows: auto minmax(0, 1fr) auto; overflow: clip; container-type: size; background: #15191c; color: #ffffff; } .wall { position: absolute; inset: 0; } .wall.dim { filter: brightness(.22); }
+  .top, .foot { position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; gap: 12px; padding: 12px 16px; background: #15191c; } .top { font-weight: var(--fw-medium); } .top .r { position: absolute; right: 12px; } .foot { display: grid; grid-template-columns: 1fr auto 1fr; padding-block: 14px 18px; } .foot > :first-child { justify-self: end; } .foot > :last-child { justify-self: start; }
+  .dk { min-height: 44px; min-width: 44px; padding: 0 16px; border: 1px solid #8b959c; border-radius: 22px; background: #15191c; color: #ffffff; font: var(--fw-medium) var(--fs-14)/1 var(--font-ui); display: inline-flex; align-items: center; gap: 8px; cursor: pointer; } .dk:hover { background: #2c3338; } .dk[aria-pressed="true"] { background: #ffffff; color: #15191c; } .dk:focus-visible, .shut:focus-visible, .ln:focus-visible { outline: 3px solid #ffd24d; outline-offset: 3px; } .dk.sq { padding: 0; width: 44px; justify-content: center; }
+  .shut { width: 68px; height: 68px; border-radius: 50%; border: 4px solid #ffffff; background: none; padding: 5px; cursor: pointer; display: grid; } .shut i { background: #ffffff; border-radius: 50%; transition: border-radius var(--dur-1); } .shut[aria-pressed="true"] i { border-radius: 8px; margin: 8px; }
+  .view { position: relative; z-index: 1; display: grid; place-items: center; min-height: 0; } .sign { width: min(760px, 92cqw); border-radius: 14px; padding: clamp(16px, 4cqh, 40px) clamp(14px, 4cqw, 44px); display: grid; justify-items: start; gap: clamp(2px, 1cqh, 10px); transform: rotate(var(--rot, -1.2deg)); box-shadow: 0 10px 30px #00000055; } .sign.dim { filter: brightness(.2) blur(4px); }
+  .ln { font: 600 clamp(17px, min(4.6cqh, 5cqw), 32px)/1.22 var(--font-ui); text-align: left; color: inherit; background: none; border: 0; border-radius: 6px; padding: 6px 10px; margin: 0; cursor: pointer; min-height: 44px; overflow-wrap: anywhere; } .ln.big { font-size: clamp(28px, min(9cqh, 9cqw), 64px); font-weight: 750; line-height: 1.1; } .ln.tr { background: var(--patch); } .ln:hover { box-shadow: 0 0 0 2px currentColor; } .ln[aria-expanded="true"] { box-shadow: 0 0 0 3px currentColor; }
+  .blue { background: #1f4e79; color: #ffffff; --patch: #17405f; border: 5px solid #ffffff; } .paper { background: #f6f1e4; color: #20262a; --patch: #e8dfc9; --rot: 1.4deg; } .white { background: #ffffff; color: #20262a; --patch: #e6ebee; --rot: -.6deg; }
+  .cardx { position: absolute; z-index: 3; bottom: 12px; left: 50%; transform: translateX(-50%); width: min(560px, 100% - 24px); background: var(--surface); color: var(--text); border-radius: var(--r-lg); box-shadow: var(--shadow); padding: 14px 16px; } .cardx .hd { display: flex; justify-content: space-between; align-items: start; gap: 12px; } .cardx b { font-size: 20px; line-height: 26px; } .cardx .acts { display: flex; gap: 8px; margin-top: 12px; }
+  .note { position: absolute; z-index: 3; top: 40%; display: grid; gap: 12px; justify-items: center; text-align: center; padding: 16px; font-size: 20px; line-height: 26px; font-weight: var(--fw-strong); }
+</style>
+</head>
+<body>
+<main>
+  <div class="wall" id="wall"></div>
+  <div class="top"><h1 class="ui-sr">Camera translator</h1><span id="dir">Portuguese to English</span><button class="dk sq r" id="torch" aria-pressed="false" aria-label="Light"><i data-ui-icon="bolt"></i></button></div>
+  <div class="view" id="view"></div>
+  <div class="foot"><button class="dk" id="orig" aria-pressed="false">Original</button><button class="shut" id="shut" aria-pressed="false" aria-label="Hold the picture still"><i></i></button><button class="dk" id="next">Next picture</button></div>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape;
+/* the same talk in every option: Nora receives 24 office chairs, Mateus delivers them. s: who speaks */
+const TALK = [
+  { s: 'en', en: 'Good morning. We received the 24 chairs, but two have a broken armrest.', pt: 'Bom dia. Recebemos as 24 cadeiras, mas duas têm o braço partido.' }, { s: 'pt', en: 'I am very sorry. Can you show me which ones?', pt: 'Lamento muito. Pode mostrar-me quais são?' },
+  { s: 'en', en: 'These two, from box 11.', pt: 'Estas duas, da caixa 11.' }, { s: 'pt', en: 'I will bring two new ones on Thursday the 7th at 10 o’clock.', pt: 'Trago duas novas na quinta-feira, dia 7, às 10 horas.' },
+  { s: 'en', en: 'Can you take the broken ones with you?', pt: 'Pode levar as partidas consigo?' }, { s: 'pt', en: 'Yes, of course. You pay nothing.', pt: 'Sim, claro. Não paga nada.' },
+  { s: 'en', en: 'Thank you. Please ring the bell at the back door.', pt: 'Obrigada. Toque à campainha da porta das traseiras, por favor.' }, { s: 'pt', en: 'Agreed. See you on Thursday.', pt: 'Combinado. Até quinta-feira.' }
+];
+const NAME = { en: 'Nora', pt: 'Mateus' }, other = (l) => l === 'en' ? 'pt' : 'en';
+/* days, times and numbers are what goes wrong most: they stand out */
+const facts = (t) => esc(t).replace(/(\d+(?:th)?(?: o’clock| horas)?|Thursday|quinta-feira|\btwo\b|\bduas\b)/gi, '<b>$1</b>');
+/* time that stands still while the page is paused */
+function clock() { let id = 0, left = 0, fn = null, at = 0; const run = () => { at = performance.now(); id = setTimeout(() => { fn = null; const f = go; go = null; f?.(); }, left); }; let go = null; hf.on?.('pause', (p) => { if (!fn) return; clearTimeout(id); if (p) left -= performance.now() - at; else run(); }); return { in(ms, f) { clearTimeout(id); left = ms; go = f; fn = f; if (!hf.paused) run(); }, stop() { clearTimeout(id); fn = go = null; } }; }
+/* words arrive one after the other, as from a microphone */
+function stream(c, text, word, end, ms = 170) { const w = text.split(' '); let i = 0; const next = () => { i++; word(w.slice(0, i).join(' '), i / w.length); i < w.length ? c.in(ms, next) : c.in(ms * 2, end); }; next(); }
+/* reads a text aloud with a voice of this computer, if it has one for the language. No network */
+function aloud(text, lang) { const s = window.speechSynthesis; if (!s) return; s.cancel(); const v = s.getVoices().find((x) => x.localService && x.lang.toLowerCase().startsWith(lang)); if (!v) return; const u = new SpeechSynthesisUtterance(text); u.voice = v; u.lang = v.lang; s.speak(u); }
+const R = (x, y, w, h, f, r = 0, m = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" rx="${r}" ${m}/>`, C = (x, y, r, f, m = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${m}/>`, P = (d, f, m = '') => `<path d="${d}" fill="${f}" ${m}/>`, L = (d, s, w = 2, m = '') => `<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${m}/>`;
+const svg = (w, h, b, name) => `<svg class="pic" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" ${name ? `role="img" aria-label="${name}"` : 'aria-hidden="true"'}>${b}</svg>`;
+/* head and shoulders, 300 wide, 340 high */
+const nora = P('M20 340q6-92 92-104h76q86 12 92 104z', '#46586f') + R(126, 190, 48, 62, '#c98f72', 18) + P('M126 214q24 20 48 0v14q-24 18-48 0z', '#b27a5e') + P('M82 210Q66 60 150 52t68 158q-18 14-30 6V120h-76v96q-12 8-30-6z', '#3a2a24') + C(150, 136, 56, '#d9a184') + P('M94 128q2-62 56-62t56 62q-22-6-38-34-24 32-74 34z', '#3a2a24') + C(130, 140, 5, '#2a2f33') + C(170, 140, 5, '#2a2f33') + L('M120 126q8-6 18-2M162 124q10-4 18 2', '#3a2a24', 3.5) + P('M134 164q16 14 32 0-6 14-16 14t-16-14z', '#ffffff') + L('M150 144l-3 10h6', '#b27a5e', 2.5) + P('M112 238l38 32 38-32-10-6-28 22-28-22z', '#f4f1ea');
+const mateus = P('M10 340q6-96 100-108h80q94 12 100 108z', '#b9694a') + R(124, 190, 52, 60, '#a96f4c', 18) + P('M124 212q26 22 52 0v14q-26 20-52 0z', '#8f5a3b') + C(150, 134, 60, '#bd8159') + P('M90 146q4 66 60 70 56-4 60-70-8 26-22 28-16-14-38-14t-38 14q-14-2-22-28z', '#2b2220') + P('M88 128q-6-70 62-72t62 72q-8-22-20-34-42 12-84 0-12 12-20 34z', '#2b2220') + C(129, 136, 5, '#1d2529') + C(171, 136, 5, '#1d2529') + L('M118 122q10-6 20-1M162 121q10-5 20 1', '#2b2220', 4.5) + P('M132 172q18 12 36 0-6 12-18 12t-18-12z', '#ffffff') + L('M150 142l-4 12h8', '#8f5a3b', 2.5) + R(60, 266, 34, 20, '#f4f1ea', 3);
+const SCENES = [
+  { cls: 'blue', name: 'a sign on a warehouse door', l: [['Entregas', 'Deliveries', 1], ['Segunda a sexta, das 8h às 12h', 'Monday to Friday, 8 am to 12 pm'], ['Toque à campainha e aguarde', 'Ring the bell and wait'], ['Volumes grandes: porta das traseiras', 'Large items: back door'], ['Não estacionar em frente ao portão', 'No parking in front of the gate']] },
+  { cls: 'paper', name: 'a label on a box', l: [['Frágil', 'Fragile', 1], ['Cadeiras de escritório, caixa 11 de 12', 'Office chairs, box 11 of 12'], ['31 kg: levantar com duas pessoas', '31 kg: lift with two people'], ['Verificar antes de assinar', 'Check before you sign']] },
+  { cls: 'white', name: 'instructions on paper', l: [['Montar o braço', 'Fit the armrest', 1], ['1. Retire os dois parafusos', '1. Take out the two screws'], ['2. Encaixe o braço novo', '2. Push in the new armrest'], ['3. Aperte até ouvir um clique', '3. Tighten until you hear a click'], ['Não usar óleo', 'Do not use oil']] }
+];
+const WALL = [() => { let s = R(0, 0, 1280, 800, '#8f9a9c'); for (let i = 0; i < 14; i++) s += R(0, i * 60, 1280, 3, '#7b8688'); return s + R(1130, 300, 60, 100, '#5e696c', 8) + C(1160, 350, 16, '#e8e2d2') + R(0, 700, 1280, 100, '#6c7679'); }, () => R(0, 0, 1280, 800, '#b88d5c') + R(0, 0, 1280, 800, '#c69a67') + R(600, 0, 90, 800, '#d9bd8f') + L('M0 690H1280', '#9c7545', 6) + P('M1090 90l50-60 50 60h-32v90h-36V90z', '#8a6438'), () => { let s = R(0, 0, 1280, 800, '#a47c4d'); for (let i = 0; i < 6; i++) s += L(`M0 ${90 + i * 130}q400-30 700 0t580 0`, '#8f6a3f', 3); return s + C(1130, 200, 26, '#c5cbcf') + C(1130, 200, 12, '#7b8288') + C(1190, 270, 26, '#c5cbcf') + C(1190, 270, 12, '#7b8288'); }];
+let n = { 'box-label': 1, instructions: 2 }[ui.state] ?? 0, still = ui.state === 'held-still', orig = ui.state === 'original', light = false, dark = ui.state === 'too-dark', open = ui.state === 'line-open' ? 3 : null;
+function draw() {
+  const s = SCENES[n], dim = dark && !light; $('#wall').innerHTML = svg(1280, 800, WALL[n]()); $('#wall').classList.toggle('dim', dim);
+  $('#view').innerHTML = `<div class="sign ${s.cls} ${dim ? 'dim' : ''}" role="group" aria-label="Camera on ${s.name}">${s.l.map(([p, e, big], i) => dim ? `<span class="ln ${big ? 'big' : ''}">${esc(p)}</span>` : `<button class="ln ${big ? 'big' : ''} ${orig ? '' : 'tr'}" data-i="${i}" lang="${orig ? 'pt' : 'en'}" aria-expanded="${open === i}">${esc(orig ? p : e)}</button>`).join('')}</div>${dim ? `<div class="note" role="status">Too dark to read<button class="dk" id="lamp">${ui.icon('bolt')}Turn on the light</button></div>` : ''}${open !== null && !dim ? `<div class="cardx" id="card"><div class="hd"><div><p class="muted" lang="pt">${esc(s.l[open][0])}</p><b>${esc(s.l[open][1])}</b></div><button class="ui-btn ui-btn--ghost ui-btn--icon" id="x" aria-label="Close">${ui.icon('x')}</button></div><div class="acts"><button class="ui-btn" id="cp">Copy</button><button class="ui-btn" id="li">Listen</button></div></div>` : ''}`;
+  $('#dir').textContent = still ? 'Held still' : 'Portuguese to English'; $('#orig').setAttribute('aria-pressed', orig); $('#orig').style.visibility = dim ? 'hidden' : ''; $('#shut').disabled = dim; $('#shut').setAttribute('aria-pressed', still); $('#torch').setAttribute('aria-pressed', light); $('#next').textContent = still ? 'Copy all' : 'Next picture';
+}
+const copy = async (t) => { try { await navigator.clipboard.writeText(t); } catch { /* not allowed in a frame */ } ui.toast('Copied', { at: 'top' }); };
+$('#view').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'lamp') { light = true; draw(); $('#torch').focus(); ui.settle($('#view')); return; } if (b.id === 'cp') return copy(SCENES[n].l[open][1]); if (b.id === 'li') return aloud(SCENES[n].l[open][1], 'en'); const was = open; if (b.id === 'x') open = null; else open = open === +b.dataset.i ? null : +b.dataset.i; draw(); $(`[data-i="${open ?? was}"]`)?.focus(); if (open !== null) ui.say(`${SCENES[n].l[open][1]}. In Portuguese: ${SCENES[n].l[open][0]}`); });
+$('#orig').addEventListener('click', () => { orig = !orig; draw(); }); $('#torch').addEventListener('click', () => { light = !light; draw(); });
+$('#shut').addEventListener('click', () => { still = !still; draw(); ui.say(still ? 'Picture held still' : 'Camera is live'); }); $('#next').addEventListener('click', () => { if (still) return copy(SCENES[n].l.map((l) => l[1]).join('\n')); n = (n + 1) % 3; open = null; draw(); ui.say(`Camera on ${SCENES[n].name}`); });
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && open !== null) { const w = open; open = null; draw(); $(`[data-i="${w}"]`).focus(); } }); draw();
+</script>
+</body>
+</html>

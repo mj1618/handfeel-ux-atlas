@@ -77,3 +77,4 @@ The same. This is where it helps most, because the photo fills the screen and th
 - [Image with a fixed aspect ratio](https://mj1618.github.io/handfeel-ux-atlas/index/types/images/image-in-a-fixed-shape.md): The picture is cut to a set shape and keeps its place while it loads or fails.
 - [Skeleton screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/loading/shape-of-the-page.md) in Loading states: Grey bars in the shape of the content, until the content takes their place.
 - [Progressive loading](https://mj1618.github.io/handfeel-ux-atlas/index/types/loading/piece-by-piece.md) in Loading states: Each part of the page appears as soon as it is ready, without waiting for the rest.
+- Alternative to [Tap to load pictures](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-saver/tap-to-load-pictures.md) in Data saver: Pictures wait as a blur with their size. Tap one, or load all with one button.

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workout builder</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+[hidden] { display: none !important; }
+[tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+.page { max-width: 640px; margin-inline: auto; }
+h1, h2, h3, p { margin: 0; overflow-wrap: anywhere; }
+h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.lines { margin: 0; padding: 0; list-style: none; } .lines > li { display: flex; align-items: center; gap: var(--sp-3); min-height: 56px; padding-block: 8px; border-bottom: 1px solid var(--line); } .lines > li:last-child { border-bottom: 0; } .lines .grow { flex: 1; min-width: 0; } .lines .ui-num { text-align: right; }
+.end { font-size: var(--fs-13); color: var(--text-muted); }
+.page { max-width: 1160px; } .cols { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: var(--sp-10); align-items: start; } .cols > * { min-width: 0; }
+.blocks { display: grid; gap: var(--sp-6); } .bh { display: flex; align-items: center; gap: 8px; } .bh h2 { flex: 1; }
+.cap, .ex { display: grid; grid-template-columns: 32px 28px minmax(0, 1fr) 64px 84px 84px 36px; gap: 8px; align-items: center; } .cap { font-size: var(--fs-13); color: var(--text-muted); } .cap span:nth-child(n+2) { text-align: right; } .cap span:first-child { grid-column: 1 / 4; }
+.ex { position: relative; min-height: 52px; border-bottom: 1px solid var(--line); background: var(--surface); } .ex .tag { color: var(--text-muted); font-variant-numeric: tabular-nums; font-size: var(--fs-13); } .ex b { font-weight: var(--fw-medium); } .ex .ui-input { text-align: right; }
+.ex.is-link { border-bottom-color: transparent; } .ex.is-link::after { content: "Superset"; position: absolute; left: 68px; bottom: -9px; z-index: 1; padding: 0 6px; background: var(--surface); font-size: 12px; line-height: 18px; color: var(--accent); } .ex.is-link .tag, .ex.is-link + .ex .tag { color: var(--accent); font-weight: var(--fw-strong); }
+.grip { width: 32px; height: 40px; padding: 0; border: 0; background: none; color: var(--text-muted); cursor: grab; touch-action: none; display: grid; place-items: center; border-radius: var(--r-md); } .grip:hover { background: var(--wash-1); color: var(--text); }
+.nothing { padding: 16px; border: 1px dashed var(--line-press); border-radius: var(--r-md); color: var(--text-muted); } .is-from { background: var(--wash-2); }
+#line { position: fixed; z-index: 20; height: 3px; border-radius: 2px; background: var(--accent); pointer-events: none; } #ghost { position: fixed; z-index: 21; padding: 10px 14px; border-radius: var(--r-md); background: var(--surface-float); box-shadow: var(--shadow); pointer-events: none; font-weight: var(--fw-medium); }
+.lib { position: sticky; top: 16px; display: grid; gap: var(--sp-3); } .lib ul { max-height: 460px; overflow: auto; } .find { display: flex; align-items: center; gap: 4px; min-height: 48px; border-bottom: 1px solid var(--line); } .find .ui-two { flex: 1; }
+.lib, #pick .lib ul { min-width: 0; } #pick .lib { position: static; } #pick .grip { display: none; }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); } .cols > .lib { display: none; } }
+@media (max-width: 640px) { .cap { display: none; } .ex { grid-template-columns: 44px 26px repeat(3, minmax(0, 1fr)) 44px; padding-block: 8px; } .ex b { grid-column: 3 / 6; } .ex .menu { grid-column: 6; grid-row: 1; } .ex label { position: relative; grid-row: 2; } .ex label:nth-of-type(1) { grid-column: 3; } .ex label:nth-of-type(2) { grid-column: 4; } .ex label:nth-of-type(3) { grid-column: 5; } .ex label .ui-input { width: 100%; } .ex label i { display: block; font-style: normal; font-size: 12px; color: var(--text-muted); } .ex.is-link::after { left: 80px; } .grip { width: 44px; height: 44px; } }
+@media (min-width: 641px) { .ex label i { position: absolute; clip-path: inset(50%); } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="h">Lower body A</h1></div><div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary" id="save">Save for Tom</button></div><p class="ui-pagehead__lead" id="total" aria-live="polite"></p></header>
+  <div class="cols"><div class="blocks" id="blocks"></div><aside class="lib" id="lib" aria-label="Exercises"></aside></div>
+  <p class="end">Example data, not medical advice.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="pick"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="pt">Add an exercise</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="lib" id="lib2"></div></div></dialog>
+<div class="ui-menu ui-menu--sheet" id="more" popover></div>
+<div id="line" hidden></div><div id="ghost" hidden></div>
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], esc = ui.escape, m = n => ui.money(n), ic = (n, s) => ui.icon(n, s);
+const DN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const day = (n, long) => { const d = ui.date.addDays(ui.date.today(), n); return (long ? DN[d.getDay()] : DN[d.getDay()].slice(0, 3)) + ' ' + d.getDate() + ' ' + (long ? MN[d.getMonth()] : MN[d.getMonth()].slice(0, 3)); };
+const LIB = [['Goblet squat', 'Legs', 3, '10', 90], ['Romanian deadlift', 'Legs', 3, '8', 120], ['Back squat', 'Legs', 4, '6', 150], ['Split squat', 'Legs', 3, '10', 60], ['Leg curl', 'Legs', 3, '12', 60], ['Calf raise', 'Legs', 3, '15', 45], ['Hip bridge', 'Hips', 2, '12', 30], ['Dumbbell bench press', 'Chest', 3, '10', 90], ['Seated row', 'Back', 3, '10', 90], ['Lat pull-down', 'Back', 3, '10', 90], ['Shoulder press', 'Shoulders', 3, '8', 90], ['Plank', 'Core', 3, '40 s', 30], ['Side plank', 'Core', 2, '30 s', 30], ['Farmer’s walk', 'Core', 3, '40 m', 60], ['Rowing machine', 'Cardio', 1, '5 min', 0], ['Exercise bike', 'Cardio', 1, '5 min', 0], ['Skipping rope', 'Cardio', 4, '60 s', 30]];
+let id = 0; const mk = (n, over = {}) => { const l = LIB.find(x => x[0] === n); return { id: ++id, n, sets: l[2], reps: l[3], rest: l[4], link: false, ...over }; };
+const full = () => [{ n: 'Warm-up', ex: [mk('Exercise bike'), mk('Hip bridge')] }, { n: 'Strength', ex: [mk('Back squat'), mk('Romanian deadlift'), mk('Split squat', { link: true, rest: 0 }), mk('Plank')] }, { n: 'Finisher', ex: [mk('Farmer’s walk')] }];
+let B = full(), target = 1, q = '';
+const secs = r => { const v = parseFloat(r) || 0; return /min/.test(r) ? v * 60 : /s\b/.test(r) ? v : v * 4; };
+function total() { const ex = B.flatMap(b => b.ex), t = ex.reduce((s, e) => s + e.sets * (secs(e.reps) + 10 + (+e.rest || 0)), 0); $('#total').textContent = ex.length ? `About ${Math.round(t / 60)} minutes, ${ex.reduce((s, e) => s + (+e.sets || 0), 0)} sets` : 'Nothing in it yet'; }
+function draw(focus) {
+  $('#blocks').innerHTML = B.map((b, i) => { let L = 0, k = 0; return `<section data-b="${i}"><div class="bh"><h2>${b.n}</h2><button class="ui-btn ui-btn--sm" data-add="${i}" aria-label="Add an exercise to ${b.n}">${ic('plus', 'sm')}Add</button></div>${i === B.findIndex(x => x.ex.length) ? `<div class="cap" aria-hidden="true"><span></span><span>Sets</span><span>Reps</span><span>Rest, s</span><span></span></div>` : ''}<div class="rows">${b.ex.map((e, j) => { const prev = j && b.ex[j - 1].link; if (prev) k++; else { L++; k = 1; } const t = String.fromCharCode(64 + L) + (prev || e.link ? k : ''); return `<div class="ex ${e.link && b.ex[j + 1] ? 'is-link' : ''}" data-id="${e.id}"><button class="grip" aria-label="Move ${e.n}. Up and down keys move it.">${ic('grip')}</button><span class="tag">${t}</span><b>${e.n}</b>${[['sets', 'Sets'], ['reps', 'Reps'], ['rest', 'Rest, s']].map(f => `<label><i>${f[1]}</i><input class="ui-input ui-input--sm" data-f="${f[0]}" value="${esc(String(e[f[0]]))}" aria-label="${f[1]}, ${e.n}" ${f[0] === 'reps' ? '' : 'inputmode="numeric"'}></label>`).join('')}<button class="ui-btn ui-btn--ghost ui-btn--icon menu" data-ui-menu="more" data-ui-align="end" aria-label="More for ${e.n}">${ic('more')}</button></div>`; }).join('') || '<p class="nothing">Drag an exercise here, or press Add.</p>'}</div></section>`; }).join('');
+  total(); if (focus) $(focus)?.focus();
+}
+function libs() { for (const [box, k] of [['#lib', 'a'], ['#lib2', 'b']]) { $(box).innerHTML = `<div class="ui-field"><label class="ui-label" for="q${k}">Exercises</label><div class="ui-control">${ic('search')}<input class="ui-input" id="q${k}" type="search" placeholder="Squat, back, core" autocomplete="off"></div></div><ul class="lines"></ul>`; $(box + ' input').oninput = e => { q = e.target.value; rows(); }; } rows(); }
+function rows() { const l = LIB.filter(x => ui.matches(x[0] + ' ' + x[1], q)); $$('.lib ul').forEach(u => u.innerHTML = l.map(x => `<li class="find" data-n="${x[0]}"><button class="grip" tabindex="-1" aria-hidden="true">${ic('grip')}</button><span class="ui-two"><span>${ui.mark(x[0], q)}</span><small>${x[1]}</small></span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-new aria-label="Add ${x[0]} to ${B[target].n}">${ic('plus')}</button></li>`).join('') || `<li class="ui-muted">Nothing called “${esc(q)}”</li>`); }
+const snap = () => { const s = JSON.stringify(B); return () => { B = JSON.parse(s); draw(); }; }, find = i => { for (const [b, x] of B.entries()) { const j = x.ex.findIndex(e => e.id === +i); if (j >= 0) return [b, j]; } };
+const tidy = () => B.forEach(b => b.ex.length && (b.ex.at(-1).link = false));
+function add(n, b = target, j = B[b].ex.length) { const back = snap(); B[b].ex.splice(j, 0, mk(n)); tidy(); draw(); ui.toast(`${n} added to ${B[b].n}`, { action: 'Undo', onAction: back }); }
+function move(i, b, j) { const [b0, j0] = find(i), e = B[b0].ex[j0]; if (b0 === b && (j === j0 || j === j0 + 1)) return; const back = snap(); if (j0) B[b0].ex[j0 - 1].link &&= false; e.link = false; B[b0].ex.splice(j0, 1); if (b0 === b && j > j0) j--; B[b].ex.splice(j, 0, e); tidy(); draw(`[data-id="${i}"] .grip`); ui.toast(`${e.n} moved to ${B[b].n}`, { action: 'Undo', onAction: back }); }
+function shift(i, d) { const [b, j] = find(i); if (d < 0) { if (j) move(i, b, j - 1); else if (b) move(i, b - 1, B[b - 1].ex.length); } else if (j < B[b].ex.length - 1) move(i, b, j + 2); else if (b < B.length - 1) move(i, b + 1, 0); }
+/* drag: by the grip, from the workout or from the exercise list */
+let d = null; const stop = () => { d = null; $('#line').hidden = $('#ghost').hidden = true; $$('.is-from').forEach(x => x.classList.remove('is-from')); };
+document.addEventListener('pointerdown', e => { const g = e.target.closest('.grip'); if (!g || e.button) return; const r = g.closest('.ex, .find'); d = { id: r.dataset.id, n: r.dataset.n || r.querySelector('b').textContent, x: e.clientX, y: e.clientY, r, p: e.pointerId }; });
+document.addEventListener('pointermove', e => { if (!d || e.pointerId !== d.p) return; if (!d.on && Math.hypot(e.clientX - d.x, e.clientY - d.y) < 5) return; d.on = true; e.preventDefault(); d.r.classList.add('is-from');
+  const G = $('#ghost'), L = $('#line'); G.hidden = false; G.textContent = d.n; G.style.left = Math.min(e.clientX + 12, innerWidth - G.offsetWidth - 8) + 'px'; G.style.top = e.clientY - 20 + 'px'; if (e.clientY < 60) scrollBy(0, -12); if (e.clientY > innerHeight - 60) scrollBy(0, 12);
+  let best = null; const wide = $('#blocks').getBoundingClientRect(); if (e.clientX < wide.left - 40 || e.clientX > wide.right + 20) { d.to = null; L.hidden = true; return; }
+  $$('#blocks section').forEach((s, b) => { const box = s.querySelector('.rows'), ex = [...s.querySelectorAll('.ex')], ys = ex.length ? [...ex.map(x => x.getBoundingClientRect().top), ex.at(-1).getBoundingClientRect().bottom] : [box.getBoundingClientRect().top + 20]; ys.forEach((y, j) => { const far = Math.abs(y - e.clientY); if (!best || far < best.far) best = { far, y, b, j }; }); });
+  d.to = best; L.hidden = false; L.style.cssText = `left:${wide.left}px;width:${wide.width}px;top:${best.y - 2}px`; }, { passive: false });
+document.addEventListener('pointerup', () => { if (!d) return; const x = d; stop(); if (x.on && x.to) x.id ? move(x.id, x.to.b, x.to.j) : add(x.n, x.to.b, x.to.j); });
+document.addEventListener('pointercancel', stop); document.addEventListener('keydown', e => { if (e.key === 'Escape' && d) stop(); });
+$('#blocks').addEventListener('keydown', e => { const g = e.target.closest('.grip'); if (g && /^Arrow(Up|Down)$/.test(e.key)) { e.preventDefault(); shift(g.closest('.ex').dataset.id, e.key === 'ArrowUp' ? -1 : 1); } });
+$('#blocks').addEventListener('input', e => { const f = e.target.dataset.f; if (!f) return; const [b, j] = find(e.target.closest('.ex').dataset.id); B[b].ex[j][f] = e.target.value; total(); });
+$('#blocks').addEventListener('click', e => { const a = e.target.closest('[data-add]'); if (a) { target = +a.dataset.add; q = ''; $$('.lib input').forEach(x => x.value = ''); rows(); if (innerWidth <= 860) { $('#pt').textContent = 'Add to ' + B[target].n; ui.open('pick', a); } else { $('#qa').focus(); $('#qa').placeholder = 'Add to ' + B[target].n; } }
+  const k = e.target.closest('.menu'); if (k) menu(k.closest('.ex').dataset.id); });
+function menu(i) { const [b, j] = find(i), e = B[b].ex[j], next = B[b].ex[j + 1]; $('#more').innerHTML = `<button class="ui-menu__item" data-m="up" ${!b && !j ? 'disabled' : ''}>${ic('arrow-up')}<span>Move up</span></button><button class="ui-menu__item" data-m="down" ${b === B.length - 1 && !next ? 'disabled' : ''}>${ic('arrow-down')}<span>Move down</span></button><button class="ui-menu__item" data-m="link" ${next ? '' : 'disabled'}>${ic('link')}<span>${e.link ? 'End superset' : next ? 'Superset with ' + next.n : 'Superset with the next'}</span></button><button class="ui-menu__item" data-m="copy">${ic('copy')}<span>Copy</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-m="del">${ic('trash')}<span>Remove</span></button>`; $('#more').dataset.i = i; }
+$('#more').addEventListener('click', e => { const a = e.target.closest('[data-m]')?.dataset.m, i = $('#more').dataset.i; if (!a) return; ui.hide($('#more')); const [b, j] = find(i), x = B[b].ex[j]; if (a === 'up' || a === 'down') return shift(i, a === 'up' ? -1 : 1); const back = snap();
+  if (a === 'link') { x.link = !x.link; draw(`[data-id="${i}"] .menu`); } if (a === 'copy') { B[b].ex.splice(j + 1, 0, { ...x, id: ++id, link: false }); draw(`[data-id="${i}"] .menu`); } if (a === 'del') { if (j && !x.link) B[b].ex[j - 1].link = false; B[b].ex.splice(j, 1); tidy(); draw(`[data-add="${b}"]`); ui.toast(`${x.n} removed`, { action: 'Undo', onAction: back }); } });
+document.addEventListener('click', e => { const n = e.target.closest('[data-new]'); if (n) { add(n.closest('.find').dataset.n); if ($('#pick').open) ui.close('pick'); } });
+$('#save').onclick = e => { const b = e.currentTarget; if (!B.some(x => x.ex.length)) return ui.toast('Add at least one exercise first', { kind: 'warn' }); b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); ui.toast('Saved. Tom sees it on his phone now', { kind: 'good' }); }, 500); };
+document.addEventListener('ui:state', () => { const s = ui.state; B = s === 'empty' ? [{ n: 'Warm-up', ex: [] }, { n: 'Strength', ex: [] }, { n: 'Finisher', ex: [] }] : full(); if (s === 'no-superset') B[1].ex.forEach(e => e.link = false); q = s === 'nothing-found' ? 'kettle swing' : ''; draw(); libs(); $$('.lib input').forEach(x => x.value = q); if (q && innerWidth <= 860) queueMicrotask(() => { $('#pt').textContent = 'Add to Strength'; ui.open('pick'); }); });
+</script>
+</body>
+</html>

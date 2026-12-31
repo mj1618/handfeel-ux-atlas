@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shift log</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); padding: 24px; } .card { max-width: 800px; margin: 0 auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); } .card--wide { max-width: 1120px; }
+  .head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 20px 24px 16px; } .head > div:first-child { flex: 1 1 260px; min-width: 0; } .head h1 { font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); margin: 0 0 2px; } .head p, .foot p { margin: 0; }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 16px 24px; border-top: 1px solid var(--line); } .foot p { flex: 1 1 220px; min-width: 0; }
+  p:has(> .ui-icon) { display: flex; align-items: center; gap: 8px; } p > .ui-icon { flex: none; }
+  .due { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  @media (max-width: 859px) { body { padding: 0; background: var(--surface); } .card { border: 0; border-radius: 0; } .head { padding: 16px 16px 12px; } .foot { padding: 12px 16px; } }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 340px; border-top: 1px solid var(--line); } .log { padding: 16px 24px 24px; min-width: 0; } .next { border-left: 1px solid var(--line); padding: 20px 24px; background: var(--surface-2); border-radius: 0 0 var(--r-lg) 0; min-width: 0; } .next h2 { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); margin: 0 0 12px; } .next ul { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 12px; } .next li { display: grid; grid-template-columns: 68px minmax(0, 1fr); gap: 8px; } .next p { margin: 0 0 12px; }
+  .write { display: grid; gap: 10px; padding-bottom: 16px; } .write__row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; } .write__row .ui-choice { flex: 1 1 200px; }
+  .log ol { list-style: none; margin: 0; padding: 0; } .log li { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 8px; padding: 12px 0; border-top: 1px solid var(--line); align-items: start; } .log time, .next time { color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; } .log li p { margin: 0; overflow-wrap: anywhere; } .log s { color: var(--text-muted); } .log .group { display: block; font-weight: var(--fw-strong); padding: 20px 0 8px; border: 0; } .log .group + li { border-top-color: var(--line-press); }
+  .find { flex: 0 1 240px; } .flag[aria-pressed="true"] svg { fill: currentColor; }
+  @media (max-width: 859px) { .two { grid-template-columns: minmax(0, 1fr); } .log { display: contents; } .write { order: 1; padding: 16px; } .next { order: 2; border-left: 0; padding: 16px; border-radius: 0; } .log ol { order: 3; padding: 0 16px 16px; } .log li { grid-template-columns: minmax(0, 1fr) auto; } .log li time { grid-column: 1; } .log li .txt { grid-column: 1; } .log li .acts { grid-column: 2; grid-row: 1 / span 2; } .find { flex: 1 1 100%; } .next .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="card card--wide">
+  <header class="head"><div><h1>Shift log</h1><p class="ui-small ui-muted">Customer service, Monday 28 December. Early shift: Imogen and Tom.</p></div>
+    <div class="ui-control find"><i data-ui-icon="search"></i><input class="ui-input" id="find" type="search" placeholder="Search the log" aria-label="Search the log"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></header>
+  <div class="two">
+    <section class="log" aria-label="Log">
+      <form class="write" id="write"><label class="ui-label" for="text">What happened?</label><textarea class="ui-textarea" id="text" rows="2" placeholder="Courier came late, 9:40"></textarea><div class="write__row"><label class="ui-choice"><input class="ui-check" type="checkbox" id="flag"><span>The next shift needs to know</span></label><button class="ui-btn" id="save">Write down</button></div></form>
+      <ol id="list"></ol></section>
+    <aside class="next" aria-labelledby="nt"><h2 id="nt"></h2><ul id="next"></ul><div id="end"></div></aside>
+  </div>
+</main>
+<div class="ui-menu" id="menu" popover><button class="ui-menu__item" id="fix"><i data-ui-icon="edit"></i><span>Correct</span></button></div>
+<dialog class="ui-dialog" id="dlg"><form method="dialog" id="fixform"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Correct this entry</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="newtext">Entry</label><textarea class="ui-textarea" id="newtext" rows="3" autofocus></textarea><p class="ui-help">The old text stays in the log, crossed out.</p></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Correct</button></div></form></dialog>
+<script>
+const $ = (s) => document.querySelector(s), esc = ui.escape;
+let log = [
+  { id: 1, day: 'Today, early shift', t: '1:15 pm', who: 'Imogen', x: 'Bellbird Primary School: two chairs arrived broken. Promised a call by 4 pm today.', flag: 1 },
+  { id: 2, day: 'Today, early shift', t: '12:20 pm', who: 'Tom', x: 'Order 2046: payment of $1,377.60 is on its way. Release the order when it shows.', flag: 1 },
+  { id: 3, day: 'Today, early shift', t: '11:05 am', who: 'Imogen', x: 'Counter till checked: $412.50, correct.' },
+  { id: 4, day: 'Today, early shift', t: '9:40 am', who: 'Tom', x: 'Courier came 40 minutes late. All parcels are gone.' , was: 'Courier came 20 minutes late.' },
+  { id: 5, day: 'Today, early shift', t: '7:30 am', who: 'Imogen', x: 'Label printer 2 jams again. Technician booked for tomorrow, 9 am. Use printer 1.', flag: 1 },
+  { id: 6, day: 'Yesterday, late shift', t: '8:50 pm', who: 'Malik', x: 'Quiet evening. 11 orders, nothing open.' },
+  { id: 7, day: 'Yesterday, late shift', t: '5:10 pm', who: 'Ana', x: 'Customer collected order 2039 without a receipt. Checked her licence instead.' }
+], stage = 'open', minute = 41, target = null;
+function draw() {
+  const q = $('#find').value.trim(), hits = log.filter((e) => !q || ui.matches(`${e.x} ${e.who} ${e.day}`, q)); let day = '';
+  $('#list').innerHTML = hits.map((e) => { const g = e.day !== day ? `<li class="group">${day = e.day}</li>` : ''; const mine = e.day.startsWith('Today') && stage === 'open'; return `${g}<li data-id="${e.id}"><time>${e.t}</time><div class="txt"><p>${q ? ui.mark(e.x, q) : esc(e.x)}</p><p class="ui-small ui-muted">${e.was ? `<s>${esc(e.was)}</s> ` : ''}${e.who}</p></div><div class="acts ui-row">${mine ? `<button class="ui-btn ui-btn--ghost ui-btn--icon flag" type="button" data-flag aria-pressed="${!!e.flag}" aria-label="The next shift needs to know: ${esc(e.x.slice(0, 40))}">${ui.icon('flag')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-more data-ui-menu="menu" data-ui-align="end" aria-label="More for ${e.t}">${ui.icon('more')}</button>` : ''}</div></li>`; }).join('') || (log.length ? `<li style="display:block"><p>Nothing in the log with “${esc(q)}”.</p></li>` : '<li style="display:block"><p class="ui-muted">Nothing written down yet today.</p></li>');
+  const f = log.filter((e) => e.flag && e.day.startsWith('Today')).reverse().reverse();
+  $('#nt').textContent = f.length ? `${f.length} for the late shift` : 'For the late shift'; $('#next').innerHTML = f.map((e) => `<li><time>${e.t}</time><span>${esc(e.x)}</span></li>`).join(''); $('#next').hidden = !f.length;
+  $('#end').innerHTML = stage === 'closed' ? `<p>${ui.icon('check', 'sm')} Handed over by Imogen, 1:58 pm</p><p>${ui.icon('check', 'sm')} Read by Malik, 2:03 pm</p>` : `${f.length ? '' : '<p>Nothing yet. Press the flag beside an entry and it stands here.</p>'}<button class="ui-btn ui-btn--primary" type="button" id="give">${f.length ? 'Hand over to Malik' : 'Hand over with nothing open'}</button>`;
+  $('#write').hidden = stage === 'closed';
+}
+$('#write').onsubmit = (e) => { e.preventDefault(); const t = $('#text'), v = t.value.trim(); if (!v) { t.focus(); return; } log.unshift({ id: Date.now(), day: 'Today, early shift', t: `1:${minute++} pm`, who: 'Imogen', x: v, flag: $('#flag').checked }); t.value = ''; $('#flag').checked = false; $('#find').value = ''; draw(); t.focus(); ui.say('Written down'); };
+$('#text').addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+enter')) { e.preventDefault(); $('#write').requestSubmit(); } });
+$('#list').addEventListener('click', (e) => { const li = e.target.closest('li[data-id]'); if (!li) return; const x = log.find((l) => l.id === +li.dataset.id); target = x; if (e.target.closest('[data-flag]')) { x.flag = !x.flag; draw(); $(`li[data-id="${x.id}"] [data-flag]`).focus(); ui.say(x.flag ? 'Stands in the handover' : 'Taken out of the handover'); } });
+$('#fix').onclick = () => { ui.open('dlg'); $('#newtext').value = target.x; $('#newtext').focus(); };
+$('#fixform').onsubmit = () => { const v = $('#newtext').value.trim(); if (v && v !== target.x) { target.was = target.x; target.x = v; draw(); ui.toast('Corrected. The old text is still there.'); } };
+$('#end').addEventListener('click', (e) => { if (!e.target.closest('#give')) return; stage = 'closed'; draw(); ui.toast('Handed over. The early shift log is closed.', { action: 'Undo', onAction() { stage = 'open'; draw(); } }); });
+$('#find').addEventListener('input', draw);
+if (ui.state === 'nothing-flagged') log.forEach((e) => { e.flag = 0; }); if (ui.state === 'handed-over') stage = 'closed'; if (ui.state === 'search') $('#find').value = 'printer'; if (ui.state === 'empty') log = log.filter((e) => !e.day.startsWith('Today'));
+draw();
+</script>
+</body>
+</html>

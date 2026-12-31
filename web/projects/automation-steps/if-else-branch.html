@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>If/else branch with paths side by side</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .rule { width: 560px; max-width: calc(100vw - 16px); } .cond { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; } .cond > * { flex: 1 1 130px; min-width: 0; } .cond > .cond__join { flex: 0 0 72px; margin-right: 60%; } .cond > .ui-btn { flex: none; }
+  .rule__foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; } .rule__foot [data-ui-close] { margin-left: auto; }
+  .try { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; } .try .ui-select { min-width: 0; max-width: 100%; }
+  @media (max-width: 640px) { .rule { width: 100vw; max-width: none; } .cond > * { flex-basis: 100%; } .cond > .cond__join { margin-right: 0; } .try, .try .ui-select { width: 100%; } }
+  .page { max-width: 1080px; margin: 0 auto; padding: 24px 32px 80px; } .try { justify-content: flex-end; margin-bottom: 24px; }
+  .col { display: grid; justify-items: center; } .v { width: 1px; height: 24px; background: var(--line-field); }
+  .step { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; max-width: 340px; min-height: 52px; padding: 8px 12px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); } .step > .ui-icon { flex: none; color: var(--text-muted); } .step span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .paths { --n: 2; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); width: 100%; }
+  .path { position: relative; display: grid; grid-template-rows: auto auto 1fr; justify-items: center; padding: 24px 12px 0; }
+  .path::before, .path::after { content: ""; position: absolute; left: 0; right: 0; height: 1px; background: var(--line-field); } .path::before { top: 0; } .path::after { bottom: 0; }
+  .path:first-child::before, .path:first-child::after { left: 50%; } .path:last-child::before, .path:last-child::after { right: 50%; }
+  .stem { position: absolute; top: 0; left: calc(50% - .5px); width: 1px; height: 100%; background: var(--line-field); } .path > *:not(.stem) { position: relative; }
+  .when { display: grid; gap: 2px; width: 100%; max-width: 340px; padding: 14px 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: inherit; font: inherit; text-align: left; cursor: pointer; } .when:hover { border-color: var(--text-muted); } .when b { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); font-weight: var(--fw-medium); } .when span { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .when.is-else { cursor: default; border-color: var(--line); }
+  .when.is-bad { border-color: var(--bad); } .when.is-bad span { color: var(--bad); } .whenbox { width: 100%; max-width: 340px; } .whenbox .ui-btn { position: absolute; right: 8px; top: 8px; }
+  .steps { display: grid; justify-items: center; align-content: start; width: 100%; padding-bottom: 24px; } .plus { margin: 12px 0 0; background: var(--surface); }
+  .is-on .when, .is-on .step { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); } .is-on .stem { width: 3px; left: calc(50% - 1.5px); background: var(--accent); } .goes { min-height: 28px; margin: 0; padding-top: 6px; } .goes span { background: var(--bg); padding: 0 8px; font-size: var(--fs-13); line-height: 20px; color: var(--accent); font-weight: var(--fw-medium); }
+  .tabs { display: none; } .addp { margin-left: auto; }
+  @media (max-width: 760px) { .page { padding: 16px 16px 64px; } .tabs { display: flex; width: 100%; margin-top: 8px; } .paths { grid-template-columns: minmax(0, 1fr); } .path { padding-inline: 0; } .path:not(.is-shown) { display: none; } .path::before, .path::after { display: none; } .step, .when, .whenbox { max-width: none; } .try { justify-content: start; margin-bottom: 16px; } .addp { margin-left: 0; } }
+</style>
+</head>
+<body>
+<main class="page">
+<div class="try"><label class="ui-label" for="try">Try with</label><span class="ui-select"><select id="try"></select></span></div>
+  <div class="col">
+    <div class="step"><i data-ui-icon="cart"></i><span>An order is placed</span></div><div class="v"></div>
+    <div class="ui-tabs tabs" role="group" aria-label="Paths" id="tabs"></div>
+    <div class="paths" id="paths"></div>
+    <div class="v"></div><div class="step"><i data-ui-icon="box"></i><span>Pack the order</span></div>
+    <button class="ui-btn" id="add" style="margin-top:32px"><i data-ui-icon="plus sm"></i>Add a path</button>
+  </div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="kinds" popover aria-label="Add a step"></div>
+<div class="ui-menu ui-menu--sheet" id="more" popover><button class="ui-menu__item" data-act="left"><i data-ui-icon="arrow-left"></i><span>Check earlier</span></button><button class="ui-menu__item" data-act="right"><i data-ui-icon="arrow-right"></i><span>Check later</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-act="del"><i data-ui-icon="trash"></i><span>Remove path</span></button></div>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc } = ui;
+  const ORDERS = [
+    { no: '10482', who: 'Hannah Whitlock', total: 3480, items: 12, country: 'Australia', type: 'Trade' },
+    { no: '10481', who: 'Dev Anand', total: 212.5, items: 1, country: 'New Zealand', type: 'Retail' },
+    { no: '10479', who: 'Oluwaseun Adeyemi-Clarke', total: 1960, items: 4, country: 'Australia', type: 'Retail' },
+    { no: '10476', who: 'Mei Tanaka', total: 5120, items: 20, country: 'Japan', type: 'Trade' },
+  ];
+  const FORK = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v5M10 8c0 4-5 2-5 7M10 8c0 4 5 2 5 7M3 13l2 2.5 2-2.5M13 13l2 2.5 2-2.5"/></svg>';
+  const FIELD = { total: ['Order total', 'money'], items: ['Number of items', 'number'], country: ['Country', ['Australia', 'New Zealand', 'Japan', 'Singapore']], type: ['Customer type', ['Trade', 'Retail']] };
+  const OPS = { number: { gt: 'is more than', lt: 'is less than', eq: 'is exactly' }, list: { is: 'is', not: 'is not' } }, kindOf = (f) => (Array.isArray(FIELD[f][1]) ? 'list' : 'number');
+  const C = (f, op, v) => ({ f, op, v }), R = (...on) => ({ on, any: false });
+  const worth = (c) => (FIELD[c.f][1] === 'money' && c.v !== '' ? ui.money(+c.v).replace(/\.00$/, '') : c.v);
+  const lacks = (r) => !r.on.length || r.on.some((c) => c.v === '' || c.v === undefined);
+  const says = (r) => (lacks(r) ? 'Choose when' : r.on.map((c, i) => `${i ? FIELD[c.f][0].toLowerCase() : FIELD[c.f][0]} ${OPS[kindOf(c.f)][c.op]} ${worth(c)}`).join(r.any ? ' or ' : ' and '));
+  const test = (c, o) => ({ gt: o[c.f] > +c.v, lt: o[c.f] < +c.v, eq: o[c.f] === +c.v, is: o[c.f] === c.v, not: o[c.f] !== c.v })[c.op];
+  const holds = (r, o) => !lacks(r) && (r.any ? r.on.some((c) => test(c, o)) : r.on.every((c) => test(c, o)));
+  /* the rule editor: a small form beside the rule, a sheet on a phone. Every change counts at once. */
+  let ruleNow = null, ruleDone = () => {};
+  document.body.insertAdjacentHTML('beforeend', '<div class="ui-popover ui-popover--sheet rule" id="rule" popover aria-label="When this path is taken"><div id="rule-in"></div><div class="rule__foot"><button class="ui-btn ui-btn--ghost" id="rule-add"><i data-ui-icon="plus sm"></i>Add a condition</button><button class="ui-btn ui-btn--primary" data-ui-close>Done</button></div></div>');
+  const opt = (v, t, on) => `<option value="${esc(v)}"${v === on ? ' selected' : ''}>${esc(t)}</option>`;
+  function ruleDraw() {
+    const r = ruleNow;
+    $('#rule-in').innerHTML = r.on.map((c, i) => `<div class="cond" data-i="${i}">${i ? `<span class="ui-select ui-select--sm cond__join"><select data-k="any" aria-label="Both or one of them">${opt('and', 'and', r.any ? 'or' : 'and')}${opt('or', 'or', r.any ? 'or' : 'and')}</select></span>` : ''}
+      <span class="ui-select"><select data-k="f" aria-label="What to look at">${Object.keys(FIELD).map((f) => opt(f, FIELD[f][0], c.f)).join('')}</select></span><span class="ui-select"><select data-k="op" aria-label="How to compare">${Object.entries(OPS[kindOf(c.f)]).map(([k, t]) => opt(k, t, c.op)).join('')}</select></span>
+      ${kindOf(c.f) === 'list' ? `<span class="ui-select"><select data-k="v" aria-label="Value"><option value="">Choose</option>${FIELD[c.f][1].map((v) => opt(v, v, c.v)).join('')}</select></span>` : `<div class="ui-control">${FIELD[c.f][1] === 'money' ? '<span class="ui-control__affix">$</span>' : ''}<input class="ui-input" data-k="v" inputmode="decimal" aria-label="Value" value="${esc(String(c.v))}"></div>`}
+      ${r.on.length > 1 ? `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-off aria-label="Remove this condition">${icon('x', 'sm')}</button>` : ''}</div>`).join('');
+    $('#rule-add').hidden = r.on.length > 2;
+  }
+  function editRule(r, by, done) { ruleNow = r; ruleDone = done; ruleDraw(); ui.show($('#rule'), by); $('#rule [data-k=f]').focus(); }
+  $('#rule').addEventListener('input', (e) => {
+    const k = e.target.dataset.k, i = +e.target.closest('.cond').dataset.i, c = ruleNow.on[i];
+    if (k === 'any') { ruleNow.any = e.target.value === 'or'; ruleDraw(); $(`.cond[data-i="${i}"] [data-k=any]`).focus(); }
+    else if (k === 'f') { c.f = e.target.value; c.op = kindOf(c.f) === 'list' ? 'is' : 'gt'; c.v = ''; ruleDraw(); $(`.cond[data-i="${i}"] [data-k=f]`).focus(); }
+    else if (k === 'v' && kindOf(c.f) === 'number') { const n = e.target.value.replace(/[$,\s]/g, ''), ok = n === '' || !Number.isNaN(+n); e.target.toggleAttribute('aria-invalid', false); if (!ok) e.target.setAttribute('aria-invalid', 'true'); c.v = ok ? n : ''; }
+    else c[k] = e.target.value;
+    ruleDone();
+  });
+  $('#rule').addEventListener('click', (e) => { const b = e.target.closest('[data-off]'); if (b) { ruleNow.on.splice(+b.closest('.cond').dataset.i, 1); ruleDraw(); $('#rule-add').focus(); ruleDone(); } });
+  $('#rule').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('input')) ui.hide($('#rule')); });
+  $('#rule-add').onclick = () => { ruleNow.on.push(C('country', 'is', '')); ruleDraw(); $$('.cond:last-child [data-k=f]')[0].focus(); ruleDone(); };
+  const KINDS = [['shield', 'Ask Priya to approve'], ['mail', 'Email the customer'], ['check-circle', 'Create a task'], ['tag', 'Add a tag'], ['truck', 'Prepare customs papers']];
+  let paths, order = 0, tab = 0, at = 0;
+  $('#try').innerHTML = `<option value="">No order</option>${ORDERS.map((o, i) => `<option value="${i}">#${o.no}, ${ui.money(o.total)}, ${o.country}</option>`).join('')}`;
+  $('#kinds').innerHTML = `<div class="ui-menu__label">Add a step</div>${KINDS.map(([ic, t], i) => `<button class="ui-menu__item" data-kind="${i}">${icon(ic)}<span>${t}</span></button>`).join('')}`;
+  const taken = () => { const o = ORDERS[order]; if (!o) return -1; const i = paths.findIndex((p) => p.rule && holds(p.rule, o)); return i < 0 ? paths.length - 1 : i; };
+  const short = (p, i) => (p.rule ? `Path ${i + 1}` : 'Otherwise');
+  function head(p, i) {
+    const bad = p.rule && lacks(p.rule);
+    return p.rule ? `<button class="when${bad ? ' is-bad' : ''}" data-rule="${i}" aria-haspopup="dialog"><b>${i ? `Path ${i + 1}, otherwise if` : 'Path 1, if'}</b><span>${esc(says(p.rule))}</span></button>${paths.length > 2 ? `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-ui-menu="more" data-ui-align="end" data-more="${i}" aria-label="More for path ${i + 1}">${icon('more')}</button>` : ''}`
+      : '<div class="when is-else"><b>Everything else</b><span>Otherwise</span></div>';
+  }
+  function draw() {
+    const on = taken(); $('#paths').style.setProperty('--n', paths.length); tab = Math.min(tab, paths.length - 1);
+    $('#paths').innerHTML = paths.map((p, i) => `<section class="path${i === on ? ' is-on' : ''}${i === tab ? ' is-shown' : ''}" aria-label="${short(p, i)}"><i class="stem"></i><div class="whenbox">${head(p, i)}</div><p class="goes">${i === on ? `<span>#${ORDERS[order].no} goes here</span>` : ''}</p>
+      <div class="steps">${p.steps.map((s, j) => `${j ? '<div class="v"></div>' : ''}<div class="step">${icon(KINDS[s][0])}<span>${KINDS[s][1]}</span><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-off="${i},${j}" aria-label="Remove ${KINDS[s][1]}">${icon('x', 'sm')}</button></div>`).join('')}<button class="ui-btn ui-btn--sm plus" data-ui-menu="kinds" data-plus="${i}">${icon('plus', 'sm')}Add a step</button></div></section>`).join('');
+    $('#tabs').innerHTML = paths.map((p, i) => `<button class="ui-tab" data-tab="${i}" aria-pressed="${i === tab}"${i === tab ? ' aria-current="true"' : ''}>${short(p, i)}${i === on ? ` ${icon('check', 'sm')}` : p.rule && lacks(p.rule) ? ` <span style="color:var(--bad);display:inline-flex">${icon('alert', 'sm')}</span><span class="ui-sr">not finished</span>` : ''}</button>`).join('');
+    $('#add').hidden = paths.length > 3;
+  }
+  /* while a rule is typed only its words and the marks change, so the editor stays where it is */
+  const light = () => { const on = taken(); $$('.path').forEach((el, i) => { el.classList.toggle('is-on', i === on); $('.goes', el).innerHTML = i === on ? `<span>#${ORDERS[order].no} goes here</span>` : ''; const w = $('.when', el); if (paths[i].rule) { $('span', w).textContent = says(paths[i].rule); w.classList.toggle('is-bad', lacks(paths[i].rule)); } }); };
+  const undo = (text, was) => ui.toast(text, { action: 'Undo', onAction() { paths = JSON.parse(was); draw(); } });
+  document.addEventListener('click', (e) => { const p = e.target.closest?.('[data-plus]'), m = e.target.closest?.('[data-more]'); if (p) at = +p.dataset.plus; if (m) { at = +m.dataset.more; $('[data-act=left]').disabled = !at; $('[data-act=right]').disabled = at > paths.length - 3; } }, true);
+  $('#paths').addEventListener('click', (e) => {
+    const r = e.target.closest('[data-rule]'), x = e.target.closest('[data-off]');
+    if (r) editRule(paths[+r.dataset.rule].rule, r, light);
+    if (x) { const [i, j] = x.dataset.off.split(',').map(Number), was = JSON.stringify(paths), k = paths[i].steps.splice(j, 1)[0]; draw(); $(`[data-plus="${i}"]`).focus(); undo(`${KINDS[k][1]} removed`, was); }
+  });
+  $('#kinds').addEventListener('click', (e) => { const b = e.target.closest('[data-kind]'); if (!b) return; ui.hide($('#kinds')); paths[at].steps.push(+b.dataset.kind); draw(); $(`[data-plus="${at}"]`).focus(); });
+  $('#more').addEventListener('click', (e) => { const a = e.target.closest('[data-act]')?.dataset.act; if (!a) return; ui.hide($('#more')); const was = JSON.stringify(paths), [p] = paths.splice(at, 1); if (a === 'del') { draw(); undo('Path removed', was); return $('.when').focus(); } const to = at + (a === 'left' ? -1 : 1); paths.splice(to, 0, p); tab = to; draw(); $(`[data-more="${to}"]`).focus(); });
+  $('#tabs').onclick = (e) => { const b = e.target.closest('[data-tab]'); if (b) { tab = +b.dataset.tab; draw(); $(`[data-tab="${tab}"]`).focus(); } };
+  $('#add').onclick = () => { const i = paths.length - 1; paths.splice(i, 0, { rule: R(C('country', 'is', '')), steps: [] }); tab = i; draw(); const b = $(`[data-rule="${i}"]`); b.scrollIntoView({ block: 'nearest' }); editRule(paths[i].rule, b, light); };
+  $('#try').onchange = (e) => { order = e.target.value === '' ? -1 : +e.target.value; const on = taken(); if (on >= 0) tab = on; draw(); if (on >= 0) ui.say(`Order goes to ${short(paths[on], on)}`); };
+  document.addEventListener('ui:state', () => {
+    const s = ui.state; order = s === 'no-test' ? -1 : 0; tab = 0; $('#try').value = order < 0 ? '' : order;
+    paths = [{ rule: R(C('total', 'gt', '2000')), steps: [0, 2] }, { rule: null, steps: [1] }];
+    if (s === 'more-paths' || s === 'unfinished') paths.splice(1, 0, { rule: R(C('country', 'not', s === 'unfinished' ? '' : 'Australia')), steps: s === 'unfinished' ? [] : [4, 1] });
+    if (s === 'more-paths') { order = 1; $('#try').value = 1; tab = 1; }
+    draw(); if (s === 'edit-rule') queueMicrotask(() => editRule(paths[0].rule, $('[data-rule="0"]'), light));
+  });
+})();
+</script>
+</body>
+</html>

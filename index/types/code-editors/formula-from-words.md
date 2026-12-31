@@ -85,3 +85,4 @@ The same in one column: sentence, formula, parts, rows, change. The buttons are 
 - [Formula editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors/formula-editor.md): Type a formula with suggestions, read it back in words, and see it work on real rows.
 - [Formula builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors/formula-builder.md): Pick a ready-made formula, or build one from steps that each show the value so far.
 - [Write SQL from words](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors/text-to-sql.md): Ask in a sentence, check how it was read, then run the query it became.
+- Alternative to [Expression editor with live result](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-steps/expression-editor.md) in Steps inside an automation: Type text and {{ expressions }} in a window; the result for a real order stands beside it.

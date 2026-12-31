@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camera with the last photo as a see-through overlay</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); overflow-wrap: break-word; } h1, h2, h3, p, dl, dd, ul, ol, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } [hidden] { display: none !important; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); text-wrap: balance; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h1:focus, h2:focus { outline: 0; }
+.fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; } .acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 28px 32px 36px; display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px 40px; align-items: start; } .wrap > * { min-width: 0; } .side { display: grid; gap: 20px; } .side > * { min-width: 0; } .full { grid-column: 1 / -1; }
+.checks { display: grid; gap: 10px; } .checks li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; line-height: 20px; } .checks .ui-icon { color: var(--text-muted); } .checks .ok .ui-icon { color: var(--good); } .checks .no { font-weight: var(--fw-medium); } .checks .no .ui-icon { color: var(--bad); } .checks small { display: block; font-size: var(--fs-13); color: var(--text-muted); font-weight: var(--fw-regular); }
+.cam { position: relative; overflow: hidden; border-radius: var(--r-lg); background: oklch(.25 .01 240); touch-action: none; } .cam > svg { display: block; width: 100%; height: 100%; }
+.cam > svg.see { overflow: visible; } .cam svg { text-rendering: geometricPrecision; }
+.tell { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); width: max-content; max-width: calc(100% - 28px); padding: 8px 16px; border-radius: 20px; background: oklch(.18 0 0 / .92); color: oklch(1 0 0); font-size: var(--fs-16); font-weight: var(--fw-medium); line-height: 22px; text-align: center; }
+.shut { width: 64px; height: 64px; padding: 0; border: 4px solid var(--surface); border-radius: 50%; background: var(--primary); box-shadow: 0 0 0 2px var(--primary); cursor: pointer; } .shut:hover { background: color-mix(in oklab, var(--primary) 85%, var(--surface)); } .shut:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+@media (max-width: 860px) { .wrap { grid-template-columns: minmax(0, 1fr); padding: 16px 16px 28px; gap: 16px; } }
+@media (max-width: 640px) { h1 { font-size: 22px; line-height: 28px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+/* ---- this option ---- */
+.cam { height: min(660px, 84vh); min-height: 460px; cursor: grab; } .cam:active { cursor: grabbing; } .cam:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; } .go { display: grid; justify-items: start; gap: 8px; } .cam.is-ok { box-shadow: 0 0 0 4px var(--good); } .last { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 14px; align-items: center; } .last svg { width: 72px; height: 96px; border-radius: var(--r-sm); display: block; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 640px; } .pair svg { display: block; width: 100%; border-radius: var(--r-md); } figcaption { padding-top: 6px; } .setr { display: grid; gap: 8px; } .go { grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 16px; }
+@media (max-width: 860px) { .cam { height: 60vh; min-height: 380px; margin: 0 -16px; border-radius: 0; } .side { gap: 14px; } .go { order: -1; justify-self: center; } }
+</style>
+</head>
+<body>
+<main>
+<section class="wrap" id="live"><h1 class="full">Stand as you did last time</h1><div class="cam" id="cam" tabindex="0" role="group" aria-label="Camera. Drag or use the arrow keys to move the phone, plus and minus to step closer or back"><svg class="see" viewBox="-150 -78 300 500" aria-hidden="true"><g id="now"></g><g id="ghost"></g></svg><p class="tell" id="tell" role="status"></p></div>
+  <div class="side"><div class="go"><button class="shut" id="shut" aria-label="Take the photo"></button><span id="hint" class="fine">Take it whenever you like</span></div><div class="last" id="lastbox"><svg viewBox="-150 -40 300 480" preserveAspectRatio="xMidYMid slice" id="mini" role="img" aria-label="Last photo"></svg><span class="ui-two ui-two--wrap"><b>Last photo</b><small>14 December, 2 weeks ago</small></span></div>
+    <div class="setr" id="setr"><label for="o">How strong the last photo shows</label><input class="ui-range" type="range" id="o" min="0" max="80" value="45"></div><p class="fine">This demo shows a drawn picture, not your camera. Drag it, or use the arrow keys, + and -, to move the phone.</p></div></section>
+<section class="wrap" id="review" hidden><h1 class="full" tabindex="-1" id="rh"></h1><div class="pair full"><figure><svg viewBox="-150 -40 300 480" id="a" role="img" aria-label="Last photo"></svg><figcaption class="fine">14 December</figcaption></figure><figure><svg viewBox="-150 -40 300 480" id="b" role="img" aria-label="New photo"></svg><figcaption class="fine">Today</figcaption></figure></div><div class="acts full"><button class="ui-btn ui-btn--primary ui-btn--lg" id="keep">Keep photo</button><button class="ui-btn ui-btn--lg" id="again">Take another</button></div></section>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], icon = ui.icon, esc = ui.escape, wait = (ms) => new Promise((r) => setTimeout(r, ms));
+/* ---- this option ---- */
+/* a drawn figure in sports clothes: the top of the head is at 0, the soles at 400, the middle at x = 0 */
+const SKIN = 'oklch(.74 .075 60)', DARK = 'oklch(.67 .075 55)', HAIR = 'oklch(.27 .03 50)', flip = (d) => `<g transform="scale(-1 1)">${d}</g>`, P = (d, f) => `<path d="${d}" fill="${f}"/>`;
+const figure = (view = 'front', top = 'oklch(.45 .07 250)') => { const shorts = 'oklch(.3 .015 250)', shoe = 'oklch(.93 .005 240)';
+  if (view === 'side') return P('M-13 216C-15 260-10 300-13 340L-12 384H6L8 340C12 300 16 262 15 216Z', SKIN) + P('M-14 382H8L27 392Q30 400 22 400H-14Q-18 392-14 382Z', shoe) + P('M-10 46V68H9V46Z', DARK) + P('M-10 62C-24 76-23 104-18 132L-17 182H17C21 150 24 118 18 92 15 74 10 66 7 62Q-2 70-10 62Z', top) + P('M-18 176H18L19 244H-18Z', shorts) + P('M-17 26C-17 8-8 2 2 2 14 2 19 12 18 24L23 33 18 36C18 46 14 51 6 51 0 51-4 48-8 48-14 44-17 36-17 26Z', SKIN) + P('M-19 30C-22 8-10 0 3 0 14 0 20 8 18 17 8 20 4 20 2 26L-1 34C-5 32-7 36-6 42L-10 46C-16 42-18 36-19 30Z', HAIR) + P('M-9 76C-2 72 8 78 8 92L7 136 12 194C13 204 4 206 2 198L-6 140C-12 116-14 86-9 76Z', DARK);
+  const arm = P('M-42 72C-56 76-58 96-60 128L-68 198C-69 209-59 211-56 202L-46 140-38 104Z', SKIN), leg = P('M-37 236L-34 292-28 384H-11L-7 296-3 236Z', SKIN) + P('M-30 380H-9V395Q-9 400-14 400H-32Q-39 396-30 380Z', shoe), back = view === 'back';
+  return arm + flip(arm) + leg + flip(leg) + P('M-11 44V60C-14 68-40 68-48 84L-36 112H36L48 84C40 68 14 68 11 60V44Z', back ? SKIN : DARK) + P(back ? 'M-22 64C-30 70-40 74-40 82L-34 110C-32 132-34 152-34 182H34C34 152 32 132 34 110L40 82C40 74 30 70 22 64Q0 76-22 64Z' : 'M-24 65C-32 70-41 74-41 82L-35 110C-32 132-34 152-34 182H34C34 152 32 132 35 110L41 82C41 74 32 70 24 65Q0 96-24 65Z', top) + P('M-34 178H34L42 246H5L0 216-5 246H-42Z', shorts)
+    + (back ? P('M-20 28C-22 8-12 0 0 0S22 8 20 28C20 42 12 50 0 50S-20 42-20 28Z', HAIR) + P('M-23 26h4v10h-4zM19 26h4v10h-4z', SKIN) : P('M-18 24C-18 8-10 2 0 2S18 8 18 24C18 40 10 52 0 52S-18 40-18 24Z', SKIN) + P('M-20 28C-23 8-12 0 0 0S23 8 20 28C18 20 16 16 13 14 4 17-6 16-12 12-16 16-18 21-20 28Z', HAIR) + '<path d="M-7 26v1M7 26v1M-4 40Q0 42 4 40" fill="none" stroke="oklch(.3 .03 50)" stroke-width="2.600" stroke-linecap="round"/>'); };
+const room = (light = 0) => `<rect x="-400" y="-300" width="800" height="674" fill="oklch(${.86 + light} .012 80)"/><rect x="-400" y="374" width="800" height="400" fill="oklch(${.62 + light} .035 65)"/><rect x="-400" y="364" width="800" height="10" fill="oklch(${.95 + light / 2} .005 80)"/><path d="M96-60H190V374H96Z" fill="oklch(${.93 + light / 2} .006 80)" stroke="oklch(.76 .012 80)" stroke-width="3"/><circle cx="110" cy="170" r="5" fill="oklch(.6 .02 80)"/>`;
+/* only the outer line of the figure */
+const outline = (view, id) => { const s = figure(view).replace(/fill="[^"]*"/g, '').replace(/stroke="[^"]*"/g, ''); return `<mask id="${id}" maskUnits="userSpaceOnUse" x="-120" y="-30" width="240" height="460"><g fill="oklch(1 0 0)" stroke="oklch(1 0 0)" stroke-width="9" stroke-linejoin="round">${s}</g><g fill="oklch(0 0 0)" stroke="oklch(0 0 0)" stroke-width="2">${s}</g></mask><g style="filter:drop-shadow(0 0 2.5px oklch(0 0 0 / .8))"><rect x="-120" y="-30" width="240" height="460" fill="oklch(1 0 0)" mask="url(#${id})"/></g>`; };
+const st = ui.state, first = st === 'first-photo', scene = (top, l) => room(l) + figure('front', top), LAST = scene('oklch(.5 .13 25)', -.04), NOW = () => `<g transform="translate(${x} ${y}) translate(0 200) scale(${z}) translate(0 -200)">${scene('oklch(.45 .07 250)', .02)}</g>`; let x = 24, y = -8, z = .9, kept = false;
+if (st === 'lined-up') { x = 2; y = 1; z = 1; } $('#ghost').innerHTML = first ? `<g opacity=".9">${outline('front', 'ol')}</g>` : LAST; $('#mini').innerHTML = $('#a').innerHTML = LAST;
+const off = () => Math.abs(z - 1) > .04 ? (z < 1 ? 'Come a little closer' : 'Step back a little') : Math.abs(x) > 7 ? (x > 0 ? 'Turn the phone to the right' : 'Turn the phone to the left') : Math.abs(y) > 8 ? (y > 0 ? 'Tilt the phone down' : 'Tilt the phone up') : '';
+const draw = () => { $('#now').innerHTML = NOW(); const t = off(); if (!first) $('#ghost').setAttribute('opacity', $('#o').value / 100); const m = t || (first ? 'You are in the outline' : 'Same place as last time'); if ($('#tell').textContent !== m) $('#tell').textContent = m; $('#cam').classList.toggle('is-ok', !t); $('#hint').textContent = t ? 'Take it whenever you like' : 'Now is a good moment'; };
+const move = (a, b) => { x = Math.max(-90, Math.min(90, x + a)); y = Math.max(-70, Math.min(70, y + b)); draw(); }, zoom = (d) => { z = Math.max(.6, Math.min(1.4, z + d)); draw(); }, cam = $('#cam'); let p = null;
+cam.addEventListener('pointerdown', (e) => { p = [e.clientX, e.clientY]; cam.setPointerCapture(e.pointerId); }); cam.addEventListener('pointermove', (e) => { if (!p) return; const u = 500 / cam.clientHeight; move((e.clientX - p[0]) * u, (e.clientY - p[1]) * u); p = [e.clientX, e.clientY]; }); ['pointerup', 'pointercancel'].forEach((t) => cam.addEventListener(t, () => { p = null; })); cam.addEventListener('wheel', (e) => { e.preventDefault(); zoom(e.deltaY > 0 ? -.02 : .02); }, { passive: false });
+cam.addEventListener('keydown', (e) => { const d = { ArrowLeft: [-4, 0], ArrowRight: [4, 0], ArrowUp: [0, -4], ArrowDown: [0, 4] }[e.key]; if (d) { e.preventDefault(); move(...d); } else if (e.key === '+' || e.key === '=') zoom(.02); else if (e.key === '-') zoom(-.02); }); $('#o').addEventListener('input', draw);
+const show = (id) => { $('#live').hidden = id !== 'live'; $('#review').hidden = id !== 'review'; }, shoot = (quiet) => { const t = off(); $('#b').innerHTML = NOW(); $('#rh').textContent = first ? 'Your first photo' : t ? 'Close, but not the same place' : 'A good match'; $('#a').closest('figure').hidden = first; show('review'); if (!quiet) { $('#rh').focus(); ui.settle($('#review')); } };
+$('#shut').addEventListener('click', () => shoot()); $('#again').addEventListener('click', () => { show('live'); draw(); cam.focus(); }); $('#keep').addEventListener('click', () => { ui.toast('Photo kept. Next one on Monday 11 January.', { action: 'Undo', onAction: () => show('review') }); });
+if (first) { $('#live h1').textContent = 'Stand inside the outline'; $('#lastbox').hidden = $('#setr').hidden = true; } draw(); if (st === 'compared') { x = 2; y = 1; z = 1; draw(); shoot(true); }
+</script>
+</body>
+</html>

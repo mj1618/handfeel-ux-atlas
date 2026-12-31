@@ -87,3 +87,4 @@ The drawer fills the screen. The US number moves under the size, so the table fi
 - [Comparisons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md): Let someone see how two or more things differ, and pick one.
 - [Drawers and sheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawers.md): View or edit one record without leaving the page.
 - Alternative to [Your likely size](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-option-pickers/likely-size-named.md): Names one size from what you kept and sent back, and says if this one runs small.
+- Alternative to [Jewellery shop: design your own ring](https://mj1618.github.io/handfeel-ux-atlas/index/types/beauty-furniture-and-flower-shops/design-your-own-ring.md) in Beauty, furniture, flower and jewellery shops: Change stone, metal and band on one large ring. The price moves with it, and a drawing comes first.

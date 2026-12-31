@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Undo a payment match</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.two { height: 100dvh; --list: 380px; }
+.two > section { padding: 24px; } .two h1 { margin: 0 0 4px; }
+.rows { list-style: none; margin: 12px -8px 0; padding: 0; } .rows li { display: flex; align-items: center; gap: 4px; padding: 0 8px; border-radius: var(--r-md); } .rows li:hover { background: var(--wash-1); } .rows li.is-on { background: var(--wash-accent); }
+.rows label { display: grid; place-items: center; width: 28px; min-height: 56px; } .rows button { flex: 1; min-width: 0; display: flex; gap: 12px; align-items: center; min-height: 56px; border: 0; background: none; padding: 6px 4px; font: inherit; color: inherit; text-align: left; cursor: pointer; } .rows .ui-two { flex: 1; min-width: 0; }
+.detail { max-width: 640px; display: grid; gap: 24px; align-content: start; }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1fr); align-items: center; } .pair > div { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 16px; display: grid; gap: 4px; min-width: 0; align-self: stretch; align-content: start; } .pair p, .detail p { margin: 0; } .pair b { font-size: 20px; line-height: 28px; font-variant-numeric: tabular-nums; }
+.tie { display: grid; place-items: center; position: relative; height: 32px; } .tie::before { content: ""; position: absolute; inset: 50% 0 auto; border-top: 2px solid var(--line-field); } .tie .ui-icon { position: relative; background: var(--surface); padding: 4px; width: 28px; height: 28px; } .is-cut .tie::before { border-top: 2px dashed var(--line); }
+.after { margin: 0; display: grid; } .after div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); } .after dt { color: var(--text-muted); } .after dd { margin: 0; }
+.next { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 12px 0; border-block: 1px solid var(--line); } .next .ui-two { flex: 1 1 200px; } .back { display: none; }
+@media (max-width: 860px) { .two { height: auto; } .two > section { padding: 16px; overflow: visible; } .two.is-list > .right, .two:not(.is-list) > .left { display: none; } .back { display: inline-flex; justify-self: start; } .pair { grid-template-columns: minmax(0, 1fr); } .tie { height: 36px; } .tie::before { inset: 0 auto 0 50%; border: 0; border-left: 2px solid var(--line-field); } .is-cut .tie::before { border: 0; border-left: 2px dashed var(--line); } }
+</style>
+</head>
+<body>
+<main class="ui-panes two" id="two">
+  <section class="left" aria-labelledby="h"><h1 class="ui-title" id="h">Matched payments</h1><p class="ui-small ui-muted" style="margin:0">Tick several to undo them together</p><ul class="rows" id="rows"></ul></section>
+  <section class="right"><div class="detail" id="detail"></div></section>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, usd = (n) => ui.money(n), sum = (a) => a.reduce((s, x) => s + x.sum, 0);
+const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`;
+const START = () => [
+  { id: 1, day: '16 Dec', from: 'BELLBIRD PRIMARY SCH', inv: 'INV-2046', who: 'Bellbird Primary School', sum: 4290, due: 'due 9 December, 19 days late', other: ['INV-2064', 'Bellbird Primary School, due 13 January'], file: 'Remittance.pdf' },
+  { id: 2, day: '15 Dec', from: 'OKAFOR AND DAUGHTERS', inv: 'INV-2051', who: 'Okafor and Daughters', sum: 1204, due: 'due 30 December' },
+  { id: 3, day: '15 Dec', from: 'NORTHCOTE LEGAL PTY', inv: 'INV-2049', who: 'Northcote Legal', sum: 865.5, due: 'due 22 December, 6 days late' },
+  { id: 4, day: '15 Dec', from: 'HARBOUR CLINIC GROUP', inv: 'INV-2048', who: 'Harbour Clinic Group', sum: 2310, due: 'due 2 January' },
+  { id: 5, day: '11 Dec', from: 'CITY LIBRARY SERVICE', inv: 'INV-2039', who: 'City Library Service', sum: 518.4, due: 'due 18 December, 10 days late' },
+  { id: 6, day: '28 Oct', from: 'LINDQVIST-ABERNATHY', inv: 'INV-1987', who: 'Lindqvist-Abernathy Family Dentistry', sum: 742, due: 'due 30 October', locked: 'October' }];
+let list = START(), at = 1, ticks = new Set(), del = false, done = null;
+const one = () => list.find((x) => x.id === at), picked = () => ticks.size ? list.filter((x) => ticks.has(x.id)) : one() ? [one()] : [];
+function rows() { $('#rows').innerHTML = list.map((x) => `<li class="${ticks.has(x.id) || (!ticks.size && x.id === at && !done) ? 'is-on' : ''}"><label>${x.locked ? `<span role="img" aria-label="Locked month">${ui.icon('lock', 'sm')}</span>` : `<input class="ui-check" type="checkbox" data-tick="${x.id}" ${ticks.has(x.id) ? 'checked' : ''} aria-label="Tick ${x.inv}">`}</label><button type="button" data-open="${x.id}"><span class="ui-two"><span>${x.who}</span><small>${x.day}, ${x.inv}</small></span><span class="ui-num">${usd(x.sum)}</span></button></li>`).join('') || '<li class="ui-muted">Nothing is matched yet</li>'; }
+const pair = (x, cut) => `<div class="pair ${cut ? 'is-cut' : ''}"><div><p class="ui-small ui-muted">On the bank statement</p><b>${usd(x.sum)}</b><p>${x.from}</p><p class="ui-small ui-muted">${x.day} 2026</p></div><span class="tie" role="img" aria-label="${cut ? 'No longer matched' : 'Matched'}">${ui.icon(cut ? 'x' : 'link')}</span><div><p class="ui-small ui-muted">Invoice ${x.inv}</p><b>${usd(x.sum)}</b><p>${x.who}</p><p class="ui-small ui-muted">${cut ? `Open again, ${x.due}` : 'Paid'}</p></div></div>`;
+const back = '<button class="ui-btn back" type="button" data-back>' + ui.icon('arrow-left') + 'Matched payments</button>';
+function detail() {
+  const p = picked(), n = p.length, x = p[0], box = $('#detail');
+  if (done) { const d = done.items, f = d[0]; box.innerHTML = back + `<h2 class="ui-title" style="margin:0" tabindex="-1" id="res">${d.length > 1 ? `${d.length} invoices are open again` : `${f.inv} is open again`}</h2>` + (d.length > 1 ? `<ul class="ui-list">${d.map((i) => `<li class="ui-list__row"><span class="ui-two ui-two--wrap"><span>${i.inv}, ${i.who}</span><small>${i.due}</small></span><span class="ui-list__end ui-num">${usd(i.sum)}</span></li>`).join('')}</ul>` : pair(f, true))
+      + (d.length === 1 && f.other ? `<div><p class="ui-strong">Where does the ${usd(f.sum)} belong?</p><div class="next" style="margin-top:12px"><span class="ui-two ui-two--wrap"><span>${f.other[0]}, same amount</span><small>${f.other[1]}</small></span><button class="ui-btn ui-btn--primary" id="match">Match ${f.other[0]}</button></div></div>` : '')
+      + `<p class="ui-muted">${done.del ? 'The payment entry is deleted. ' : ''}${d.length > 1 ? 'The bank lines wait' : 'The bank line waits'} under “To match”.</p><div><button class="ui-btn" id="redo">${ui.icon('undo')}Match again as before</button></div>`;
+    $('#redo').onclick = redo; if ($('#match')) $('#match').onclick = () => { const it = { ...f, inv: f.other[0], due: 'due 13 January', other: null }; list = [it, ...list.filter((i) => i.id !== it.id)]; done = null; at = it.id; draw(); $('#detail h2').focus(); ui.toast(`${usd(it.sum)} matched with ${it.inv}`); }; return; }
+  if (!n) { box.innerHTML = '<div class="ui-empty"><h3>No matched payment chosen</h3><p>Press one in the list to see what it is matched with.</p></div>'; return; }
+  const title = n > 1 ? `${n} matched payments, ${usd(sum(p))}` : `Payment matched with ${x.inv}`;
+  if (n === 1 && x.locked) { box.innerHTML = back + `<h2 class="ui-title" style="margin:0" tabindex="-1">${title}</h2>${pair(x)}<div class="ui-alert">${ui.icon('lock')}<div class="ui-alert__body"><p class="ui-alert__title">${x.locked} is locked</p><p>Undoing this match would change a finished month. Ruth Adeyemi can open it.</p></div><button class="ui-btn ui-btn--sm" id="ask">Ask Ruth</button></div>`; $('#ask').onclick = (e) => { e.target.outerHTML = '<span class="ui-badge">Asked today</span>'; ui.say('Ruth has been asked'); }; return; }
+  box.innerHTML = back + `<h2 class="ui-title" style="margin:0" tabindex="-1">${title}</h2>${n > 1 ? `<ul class="ui-list">${p.map((i) => `<li class="ui-list__row"><span class="ui-two"><span>${i.inv}, ${i.who}</span><small>${i.day}, ${i.from}</small></span><span class="ui-list__end ui-num">${usd(i.sum)}</span></li>`).join('')}</ul>` : pair(x)}
+    <div class="ui-choices" role="radiogroup" aria-label="What to undo"><label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="keep" ${del ? '' : 'checked'}><span class="ui-choice__text"><span>Undo the match only</span><span class="ui-small ui-muted">The payment is right but sits on the wrong invoice</span></span></label>
+    <label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="del" ${del ? 'checked' : ''}><span class="ui-choice__text"><span>Undo and delete the payment entry</span><span class="ui-small ui-muted">It was entered twice or never happened</span></span></label></div>
+    <dl class="after" id="after"></dl><div><button class="ui-btn ui-btn--primary ui-btn--lg" id="undo"></button></div>`;
+  const after = () => { $('#after').innerHTML = [[n > 1 ? `${n} invoices` : `Invoice ${x.inv}`, n > 1 ? `Open again, ${many(p.filter((i) => /late/.test(i.due)).length, 'is', 'are')} late` : `Open again, ${x.due}`], [n > 1 ? 'Bank lines' : 'Bank line', 'Back under “To match”'], [n > 1 ? 'Payment entries' : 'Payment entry', del ? `Deleted${n === 1 && x.file ? `, with ${x.file}` : ''}` : `Kept, ${usd(sum(p))} not used yet`]].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join(''); $('#undo').textContent = `Undo ${n > 1 ? many(n, 'match', 'matches') : 'match'}${del ? ` and delete ${n > 1 ? 'entries' : 'entry'}` : ''}`; };
+  after(); $$('[name=how]').forEach((r) => { r.onchange = () => { del = r.value === 'del'; after(); }; });
+  $('#undo').onclick = () => { done = { items: p, del, was: [...list] }; list = list.filter((i) => !p.includes(i)); ticks.clear(); draw(); $('#res').focus({ preventScroll: true }); ui.settle($('#detail')); };
+}
+function redo() { list = done.was; at = done.items[0].id; if (done.items.length > 1) ticks = new Set(done.items.map((i) => i.id)); done = null; draw(); $('#detail h2').focus({ preventScroll: true }); ui.say('Matched again as before'); }
+const draw = () => { rows(); detail(); };
+const side = (listed) => { $('#two').classList.toggle('is-list', listed); if (innerWidth <= 860) scrollTo(0, 0); };
+$('#rows').addEventListener('click', (e) => { const o = e.target.closest('[data-open]'), t = e.target.closest('[data-tick]');
+  if (o) { at = +o.dataset.open; done = null; del = false; ticks.clear(); draw(); side(false); (innerWidth <= 860 ? $('[data-back]') : $(`[data-open="${at}"]`)).focus({ preventScroll: true }); }
+  if (t) { const id = +t.dataset.tick; done = null; ticks[t.checked ? 'add' : 'delete'](id); if (ticks.size === 0) at = id; draw(); $(`[data-tick="${id}"]`).focus(); more(); } });
+function more() { $('#more')?.remove(); if (ticks.size && innerWidth <= 860) { $('.left').insertAdjacentHTML('beforeend', `<div class="ui-savebar" id="more"><p>${many(ticks.size, 'payment')}, ${usd(sum(picked()))}</p><button class="ui-btn ui-btn--primary">Continue</button></div>`); $('#more button').onclick = () => { $('#more').remove(); side(false); $('[data-back]').focus(); }; } }
+$('#detail').addEventListener('click', (e) => { if (e.target.closest('[data-back]')) { side(true); ticks.clear(); if (done) { done = null; at = list[0]?.id; } draw(); $('#rows button')?.focus({ preventScroll: true }); } });
+document.addEventListener('ui:state', (e) => queueMicrotask(() => { const s = e.detail?.value ?? ui.state; list = START(); ticks = new Set(s === 'several' ? [2, 3, 4] : []); del = s === 'delete-entry'; done = null; at = s === 'locked-month' ? 6 : 1; side(s === 'list'); draw(); if (s === 'undone') $('#undo').click(); if (s === 'list') $('#rows').scrollIntoView({ block: 'nearest' }); }));
+</script>
+</body>
+</html>

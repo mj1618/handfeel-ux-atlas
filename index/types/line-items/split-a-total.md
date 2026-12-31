@@ -104,6 +104,7 @@ Each line takes two rows: purpose and Remove, then amount, share and “Put the 
 - [Currency input](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/typed-money.md) in Number, money and slider fields: Type or paste an amount any way; it is formatted as money when you leave.
 - Alternative to [Department and project on each line](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items/tags-on-each-line.md): Each line has a department, a project and a place; one press sets many lines at once.
 - Alternative to [Journal entry form](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports/journal-entry-form.md) in Financial reports and ledgers: Lines with debit and credit that must come out equal; what is missing is always shown.
+- Alternative to [Proposal form](https://mj1618.github.io/handfeel-ux-atlas/index/types/freelance-hiring/proposal-form.md) in Hiring a freelancer: bids and safe payment: The freelancer types a price, days, a message and payment steps that add up.
 
 ## Tested by agents, not by people
 

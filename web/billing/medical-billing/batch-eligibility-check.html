@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Insurance check for tomorrow's patients</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { padding: 0; border: 0; min-width: 0; } p { text-wrap: pretty; }
+  h1, h2 { font-family: var(--font-display); font-weight: var(--fw-strong); text-wrap: balance; } h3 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .ui-status { white-space: normal; } .muted { color: var(--text-muted); } .num { font-variant-numeric: tabular-nums; white-space: nowrap; } .end { margin-top: 40px; font-size: var(--fs-13); color: var(--text-muted); }
+  h1 { font-size: 24px; line-height: 32px; letter-spacing: -.015em; } h2 { font-size: var(--fs-16); line-height: 24px; }
+  .wrap { width: min(1120px, 100% - 64px); margin-inline: auto; padding: 28px 0 48px; }
+  @media (max-width: 860px) { .wrap { width: calc(100% - 32px); padding: 20px 0 40px; } h1 { font-size: 22px; line-height: 28px; } }
+  .hd { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; } .hd h1 { font-size: 28px; line-height: 34px; } .run { margin-top: 20px; }
+  .grp { margin: 28px 0 0; display: flex; gap: 8px; align-items: baseline; } .rows { margin-top: 8px; border-top: 1px solid var(--line-press); } .r { display: grid; grid-template-columns: 76px minmax(0, 1.1fr) minmax(0, 1.5fr) 190px; gap: 4px 20px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); min-height: 48px; } .r > * { min-width: 0; } .r.ok { padding: 8px 0; } .r .t { color: var(--text-muted); } .r b { font-weight: var(--fw-strong); } .r .act { display: flex; gap: 8px; justify-content: end; align-items: center; } .r small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .fix { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: end; padding: 4px 0 8px; } .fix .ui-field { flex: 0 1 220px; }
+  @media (max-width: 860px) { .hd h1 { font-size: 24px; line-height: 30px; } .r, .r.ok { grid-template-columns: minmax(0, 1fr) auto; padding: 12px 0; } .r .t { grid-column: 2; grid-row: 1; } .r .who { grid-column: 1; grid-row: 1; } .r .why { grid-column: 1 / -1; } .r .act { grid-column: 1 / -1; justify-content: start; } .r.ok .why { grid-column: 1; } .r.ok .act { grid-column: 2; grid-row: 2; } .fix { grid-column: 1 / -1; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="hd"><div><h1 id="h" tabindex="-1"></h1><p class="muted" id="sub"></p></div><button class="ui-btn" id="all">Ask for everybody again</button></div>
+  <div class="run" id="run" hidden><p class="ui-small muted" id="rt" role="status"></p><progress class="ui-progress" id="rp" max="12" value="0" aria-label="Patients checked"></progress></div>
+  <div id="list"></div>
+  <p class="end">Example data, not medical advice.</p>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape, D = ui.date;
+const day = (n) => D.addDays(D.today(), n), WD = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MO = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const long = (d) => `${WD[d.getDay()]} ${d.getDate()} ${MO[d.getMonth()]}`, short = (d) => `${WD[d.getDay()].slice(0, 3)} ${d.getDate()} ${MO[d.getMonth()].slice(0, 3)}`;
+const bad = (id, text) => { const i = document.getElementById(id); let e = document.getElementById(`${id}-e`); if (!text) { e?.remove(); i.removeAttribute('aria-invalid'); return true; } if (!e) { e = document.createElement('p'); e.className = 'ui-error'; e.id = `${id}-e`; i.closest('.ui-field').append(e); } e.innerHTML = `${ui.icon('alert', 'sm')}<span>${text}</span>`; i.setAttribute('aria-invalid', 'true'); i.setAttribute('aria-describedby', e.id); i.focus(); return false; };
+const P = [['8:30', 'Tomasz Wieczorek', 'Northway Health', 'ended', 'Plan ended on 30 November', 'We have no newer card'], ['9:15', 'Priya Raghunathan', 'Calder Mutual', 'dob', 'Birth date does not match', 'We sent 3 August 1991'], ['11:00', 'Oluwaseun Adebayo-Fitzgerald', 'Northway Health', 'appr', 'Needs approval before the visit', 'His 20 visits are used up'],
+  ['8:00', 'Imogen Kerr', 'Northway Health', 'ok', 30], ['9:45', 'Malik Osei', 'Calder Mutual', 'ok', 45], ['10:30', 'Grace Ballantyne', 'Northway Health', 'ok', 30], ['10:30', 'Jonas Haddad', 'Harbour Care', 'ok', 0], ['11:45', 'Ailsa McKinnon', 'Northway Health', 'ok', 30], ['1:00', 'Margaux Oyelaran', 'Harbour Care', 'ok', 25], ['1:45', 'Ruben Castellano', 'Calder Mutual', 'ok', 45], ['2:30', 'Hana Suzuki', 'Pays herself', 'self', 120], ['3:15', 'Dermot Quigley', 'Northway Health', 'ok', 30]].map((p, i) => ({ i, t: p[0], n: p[1], ins: p[2], k: p[3], a: p[4], b: p[5], done: '' }));
+let open = -1, busy = 0;
+const BTN = { ended: 'Text for a new card', dob: 'Correct it', appr: 'Ask for approval' }, DONE = { ended: 'Text sent, waiting for the card', appr: 'Asked, answer by 5:00 pm today' };
+const need = () => P.filter((p) => BTN[p.k] && !p.done), when = (p) => `${p.t} ${+p.t.split(':')[0] < 7 || p.t.startsWith('12') ? 'pm' : 'am'}`, mins = (p) => { const [h, m] = p.t.split(':').map(Number); return (h < 7 ? h + 12 : h) * 60 + m; };
+function row(p) { const nd = BTN[p.k]; return `<li class="r ${nd ? '' : 'ok'}"><span class="t num">${when(p)}</span><span class="who"><b>${esc(p.n)}</b><small>${p.ins}</small></span><span class="why">${nd ? (p.done ? `<span class="ui-status ui-status--part">${p.done}</span>` : `<b>${p.a}</b><small>${p.b}</small>`) : p.k === 'self' ? 'No insurer to ask' : '<span class="ui-status ui-status--done">Covered</span>'}</span><span class="act">${nd ? (p.done ? `<button class="ui-btn ui-btn--link" data-undo="${p.i}">Undo</button>` : `<button class="ui-btn" data-act="${p.i}" ${p.k === 'dob' ? `aria-expanded="${open === p.i}"` : ''}>${BTN[p.k]}</button>`) : `<span class="num">${p.a ? `Take $${p.a}` : 'Nothing to take'}</span>`}</span>${open === p.i ? `<form class="fix" id="fix" novalidate><div class="ui-field"><label class="ui-label" for="nd">Birth date on the card or ID</label><input class="ui-input" id="nd" value="3 August 1991" autocomplete="off"></div><button class="ui-btn ui-btn--primary ui-btn--lg">Ask again</button></form>` : ''}</li>`; }
+function draw() { const n = need().length, a = P.filter((p) => BTN[p.k]), ok = P.filter((p) => !BTN[p.k]).sort((x, y) => mins(x) - mins(y));
+  $('#h').textContent = n ? `${n} of ${P.length} patients need you today` : 'Everybody is ready for tomorrow'; $('#sub').textContent = `Tomorrow, ${long(day(1))}. The insurers were asked last night at 2:00 am.`;
+  $('#list').innerHTML = `${a.length ? `<h2 class="grp">Needs you before tomorrow <span class="ui-count">${n}</span></h2><ul class="rows">${a.map(row).join('')}</ul>` : ''}<h2 class="grp">Ready <span class="ui-count">${ok.length}</span></h2><ul class="rows">${ok.map(row).join('')}</ul>`; }
+$('#list').onclick = (e) => { const a = e.target.closest('[data-act]'), u = e.target.closest('[data-undo]'); if (a) { const p = P[a.dataset.act]; if (p.k === 'dob') { open = open === p.i ? -1 : p.i; draw(); if (open < 0) $(`[data-act="${p.i}"]`).focus(); else { $('#nd').focus(); $('#nd').select(); } } else { p.done = DONE[p.k]; draw(); $(`[data-undo="${p.i}"]`).focus(); ui.settle($('#list')); ui.say(p.done); } } if (u) { P[u.dataset.undo].done = ''; draw(); $(`[data-act="${u.dataset.undo}"]`).focus(); } };
+$('#list').onsubmit = (e) => { e.preventDefault(); const d = D.parse($('#nd').value); if (!d) return bad('nd', 'Write it like 3 August 1991'); if (D.iso(d) === '1991-08-03') return bad('nd', 'This is the date we already sent. Look at the card'); const p = P[1], b = $('#fix .ui-btn'); b.setAttribute('aria-busy', 'true'); setTimeout(() => { const was = p.a; open = -1; p.k = 'ok'; p.a = 45; draw(); $('#h').focus(); ui.toast(`${p.n} is covered. Take $45`, { kind: 'good', action: 'Undo', onAction() { p.k = 'dob'; p.a = was; draw(); } }); }, 900); };
+const run = (stop) => { clearInterval(busy); let n = stop || 0; $('#run').hidden = false; $('#all').setAttribute('aria-busy', 'true'); const w = () => { $('#rp').value = n; $('#rt').textContent = `Asked for ${n} of ${P.length}. You can keep working.`; }; w(); if (stop) return; busy = setInterval(() => { n++; w(); if (n >= P.length) { clearInterval(busy); $('#run').hidden = true; $('#all').removeAttribute('aria-busy'); ui.toast(need().length ? `Asked again. Still ${need().length} to sort out` : 'Asked again. Everybody is ready'); } }, 180); };
+$('#all').onclick = () => run();
+document.addEventListener('ui:state', () => { const s = ui.state; if (s === 'nobody-needs-you') { P[0].k = P[1].k = P[2].k = 'ok'; P[0].a = 30; P[1].a = 45; P[2].a = 30; } if (s === 'correct-a-birth-date') open = 1; if (s === 'asked-and-waiting') { P[0].done = DONE.ended; P[2].done = DONE.appr; } draw(); if (s === 'asking') run(7); });
+</script>
+</body>
+</html>

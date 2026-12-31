@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leave a payment out of the totals</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.wrap { max-width: 1040px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 24px 40px; padding: 24px 32px 48px; align-items: start; }
+.wrap h1, .wrap h2, .wrap p { margin: 0; } .total { grid-column: 1 / -1; display: grid; gap: 8px; } .total b { font-size: 32px; line-height: 40px; font-variant-numeric: tabular-nums; } .total__row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; }
+.over { color: var(--bad); font-weight: 600; }
+.ui-list__row.is-out .ui-num, .ui-list__row.is-out .ui-two > span { color: var(--text-muted); }
+button.ui-list__row { width: 100%; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; } button.ui-list__row[aria-current] { background: var(--wash-accent); }
+.pay { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 20px; display: grid; gap: 20px; position: sticky; top: 24px; } .pay__sum { font-size: 24px; line-height: 32px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.sw { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 16px; border-top: 1px solid var(--line); cursor: pointer; } .sw > span { display: grid; }
+.like { display: grid; gap: 12px; padding-top: 16px; border-top: 1px solid var(--line); }
+@media (max-width: 860px) { .wrap { grid-template-columns: minmax(0, 1fr); padding: 16px; } .side { display: none; } .sheet-body .pay { border: 0; padding: 0; position: static; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="total"><h1 class="ui-title">Spending in December</h1><div class="total__row"><b id="sum" aria-live="polite"></b><span id="left"></span></div><progress class="ui-progress ui-progress--thick" id="bar" max="12000" aria-label="Part of the budget used"></progress></header>
+  <section><ul class="ui-list" id="list"></ul></section>
+  <aside class="side" id="side"></aside>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="sheet" aria-label="Payment"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__body sheet-body" id="body"></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--block" data-ui-close>Done</button></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, usd = (n) => ui.money(n), sum = (a) => a.reduce((s, x) => s + x.sum, 0);
+const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`;
+const PAID = () => [[1, '24 Dec', 'Kettle and Co Catering', 'Staff lunch', 'Meals', 486], [2, '23 Dec', 'Transfer to savings account', 'Account ending 2208', 'Other', 10000], [3, '22 Dec', 'Brightline Software', 'Monthly plan', 'Software', 149], [4, '21 Dec', 'Harbour Freight', 'Four deliveries', 'Freight', 920], [5, '18 Dec', 'Skyline Flights', 'Perth return, card ending 4471', 'Travel', 1284], [6, '17 Dec', 'Paperhouse Wholesale', 'Invoice 88120', 'Stock', 2310.4], [7, '15 Dec', 'City Power', 'Direct debit', 'Utilities', 412.75], [8, '14 Dec', 'Dock Street Hardware', 'Card ending 4471', 'Repairs', 318.4], [9, '11 Dec', 'Corner Press', 'Christmas flyer', 'Advertising', 640], [10, '9 Dec', 'Harbour Freight', 'Two deliveries', 'Freight', 385.5], [11, '4 Dec', 'Metro Fuel', 'Card ending 4471', 'Travel', 96.2], [12, '2 Dec', 'Dock Street Property', 'Rent for December', 'Rent', 3250], [13, '1 Dec', 'Transfer to savings account', 'Account ending 2208', 'Other', 2500]].map(([id, day, name, note, cat, sum]) => ({ id, day, name, note, cat, sum }));
+const BUDGET = 12000; let list = PAID(), at = 2, rules = new Set();
+const PAST = { 'Transfer to savings account': 9, 'Harbour Freight': 14, 'Metro Fuel': 11, 'Skyline Flights': 1 };
+const one = () => list.find((x) => x.id === at), phone = () => innerWidth <= 860;
+function totals() { const n = sum(list.filter((x) => !x.out)), d = BUDGET - n; $('#sum').textContent = usd(n); $('#left').innerHTML = d < 0 ? `<span class="over">${usd(-d)} over the budget of $12,000</span>` : `${usd(d)} left of $12,000`; const b = $('#bar'); b.value = Math.min(n, BUDGET); b.classList.toggle('ui-progress--bad', d < 0); }
+function rows() { $('#list').innerHTML = list.map((x) => `<li><button class="ui-list__row ${x.out ? 'is-out' : ''}" data-id="${x.id}" ${x.id === at && !phone() ? 'aria-current="true"' : ''}><span class="ui-two"><span>${x.name}</span><small>${x.day}, ${x.cat}</small></span><span class="ui-list__end">${x.out ? `<span class="ui-badge">${x.out === 'budget' ? 'Not in budget' : 'Not counted'}</span>` : ''}<span class="ui-num">${usd(x.sum)}</span></span></button></li>`).join(''); }
+function pay(box) { const x = one(), same = list.filter((y) => y.name === x.name), rule = rules.has(x.name), past = PAST[x.name] || 0;
+  box.innerHTML = `<div class="pay"><div><h2 class="ui-title">${x.name}</h2><p class="ui-muted">${x.day} 2026, ${x.note}</p></div><div class="pay__sum">${usd(x.sum)}</div>
+    <label class="sw"><span><span class="ui-strong">Count this payment</span><span class="ui-small ui-muted">In the budget and the charts</span></span><input class="ui-switch ui-switch--lg" type="checkbox" role="switch" id="count" ${x.out ? '' : 'checked'}></label>
+    ${x.out ? `<div class="ui-choices" role="radiogroup" aria-label="Leave it out of"><label class="ui-choice"><input class="ui-radio" type="radio" name="from" value="all" ${x.out === 'all' ? 'checked' : ''}><span>Out of budget and charts</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="from" value="budget" ${x.out === 'budget' ? 'checked' : ''}><span>Out of the budget only</span></label></div>
+    <div class="like"><label class="ui-choice"><input class="ui-check" type="checkbox" id="rule" ${rule ? 'checked' : ''}><span class="ui-choice__text"><span>Do this for all like it</span><span class="ui-small ui-muted">Every payment named “${x.name}”: ${past ? `${past + same.length} so far` : `${same.length} so far`}, and new ones</span></span></label></div>
+    <p class="ui-small ui-muted">It stays in the list, on the statement and in the books.</p>` : ''}</div>`;
+  $('#count', box).onchange = (e) => { set(e.target.checked ? null : 'all'); pay(box); $('#count', box).focus(); };
+  $$('[name=from]', box).forEach((r) => { r.onchange = () => { set(r.value); }; });
+  if ($('#rule', box)) $('#rule', box).onchange = (e) => { const was = list.map((y) => y.out), on = e.target.checked; rules[on ? 'add' : 'delete'](x.name); same.forEach((y) => { if (y !== x) y.out = on ? x.out : null; }); refresh(); ui.toast(on ? `${many(past + same.length, 'payment')} left out, and new ones from now on` : 'Only this payment is left out', { action: 'Undo', onAction() { rules[on ? 'delete' : 'add'](x.name); list.forEach((y, i) => { y.out = was[i]; }); refresh(); pay(box); } }); }; }
+function set(v) { const x = one(); if (rules.has(x.name)) { list.forEach((y) => { if (y.name === x.name && (v || y === x)) y.out = v; }); if (!v) rules.delete(x.name); } else x.out = v; refresh(); }
+const refresh = () => { totals(); rows(); };
+$('#list').onclick = (e) => { const b = e.target.closest('[data-id]'); if (!b) return; at = +b.dataset.id; if (phone()) { pay($('#body')); ui.open('sheet', b); } else { rows(); pay($('#side')); $(`[data-id="${at}"]`).focus(); } };
+document.addEventListener('ui:state', (e) => queueMicrotask(() => { const s = e.detail?.value ?? ui.state; list = PAID(); rules.clear(); list.find((x) => x.id === 5).out = 'all'; at = s === 'budget-only' ? 5 : 2; if (s === 'left-out') one().out = 'all'; if (s === 'budget-only') one().out = 'budget'; if (s === 'all-like-it') { rules.add(one().name); list.forEach((y) => { if (y.name === one().name) y.out = 'all'; }); } refresh(); pay($('#side')); if (phone() && s !== 'default') { pay($('#body')); ui.open('sheet', $(`[data-id="${at}"]`)); } }));
+</script>
+</body>
+</html>

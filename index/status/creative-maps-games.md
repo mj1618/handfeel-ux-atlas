@@ -119,7 +119,7 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Meme maker `meme-maker` | component | 30 | mapped |  | 0 of 0 | Quick words over a picture |
 | One-tap enhance `one-tap-enhance` | component | 30 | built | `image-editors` | 1 of 1 | One button sets light and colour |
 | Pan tool `pan-tool` | component | 30 | mapped |  | 0 of 3 | Move the view without moving the work |
-| Pen tool `pen-tool` | component | 30 | mapped |  | 0 of 3 | Set points and pull curves to draw an exact outline |
+| Pen tool `pen-tool` | component | 30 | built | `drawing-tools` | 3 of 4 | Set points and pull curves to draw an exact outline |
 | Photo import `photo-import` | flow | 30 | mapped |  | 0 of 0 | Bring pictures from a phone, camera or other service |
 | Photo info panel `photo-info-panel` | component | 30 | reviewed | `media-library-pages` | 1 of 1 | Camera, place, date and caption of a picture |
 | Playhead and scrubber `playhead-and-scrubber` | component | 30 | built | `media-players` | 1 of 4 | The line you drag to move through time |
@@ -146,25 +146,25 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Camera viewer `live-camera` | component | 29 | mapped |  | 0 of 1 | Live picture from a camera |
 | Mind map `mind-map` | screen | 29 | mapped |  | 0 of 7 | Ideas as branches from the middle |
 | Array and repeat `array-and-repeat` | component | 28 | mapped |  | 0 of 4 | Make many evenly placed copies of one thing |
-| Brush picker `brush-picker` | component | 28 | mapped |  | 0 of 3 | Choose a brush by look and tag |
-| Brush size and hardness control `brush-size-and-hardness-control` | component | 28 | mapped |  | 0 of 3 | Change size while painting |
+| Brush picker `brush-picker` | component | 28 | built | `drawing-tools` | 2 of 3 | Choose a brush by look and tag |
+| Brush size and hardness control `brush-size-and-hardness-control` | component | 28 | built | `drawing-tools` | 2 of 3 | Change size while painting |
 | Business card and flyer designer `business-card-and-flyer-designer` | screen | 28 | mapped |  | 0 of 0 | A small printed design from ready parts |
 | Character panel `character-panel` | component | 28 | mapped |  | 0 of 0 | Every setting of letters in one place |
 | Clip finder `clip-finder` | component | 28 | mapped |  | 0 of 0 | Offers the best short parts of a long recording |
 | Colour value fields `colour-value-fields` | component | 28 | reviewed | `colour-pickers` | 1 of 1 | Type a colour as hex, RGB, HSL or CMYK |
-| Controller button hints `controller-button-hints` | component | 28 | mapped |  | 0 of 0 | The right button signs for the pad in use |
+| Controller button hints `controller-button-hints` | component | 28 | built | `game-screens` | 1 of 1 | The right button signs for the pad in use |
 | Design file page list `design-file-page-list` | component | 28 | built | `canvas-editors` | 1 of 1 | Switch between the pages of one file |
 | Distance measuring between objects `distance-measuring-between-objects` | component | 28 | built | `canvas-editors` | 1 of 1 | Hold a key to see the gaps between things |
 | Filter preview dialog `filter-preview-dialog` | component | 28 | built | `image-editors` | 1 of 1 | Settings beside a preview with a before switch |
 | Follow a person `follow-a-person` | component | 28 | built | `sync-presence` | 1 of 1 | Lock your view to what somebody else looks at |
 | Guides `guides` | component | 28 | mapped |  | 0 of 3 | Lines pulled from the rulers to line things up with |
-| Health bar `health-bar` | component | 28 | mapped |  | 0 of 4 | How much life is left |
+| Health bar `health-bar` | component | 28 | built | `game-screens` | 1 of 4 | How much life is left |
 | Heat map layer `heat-map-layer` | component | 28 | mapped |  | 0 of 0 | A glow where many points are |
-| ID photo maker `id-photo-maker` | flow | 28 | mapped |  | 2 of 6 | Crop and check a passport photo against the rules |
+| ID photo maker `id-photo-maker` | flow | 28 | built | `guided-photos` | 6 of 6 | Crop and check a passport photo against the rules |
 | Invitation designer `invitation-designer` | screen | 28 | mapped |  | 0 of 0 | Card, words, send, see who opened it |
-| Level select `level-select` | screen | 28 | mapped |  | 0 of 3 | Pick a level |
+| Level select `level-select` | screen | 28 | built | `game-screens` | 3 of 3 | Pick a level |
 | Live score `live-score` | component | 28 | mapped |  | 0 of 4 | Teams, score, time and last events |
-| Loading screen `loading-screen` | screen | 28 | mapped |  | 0 of 3 | Wait with a tip or a picture |
+| Loading screen `loading-screen` | screen | 28 | built | `game-screens` | 2 of 3 | Wait with a tip or a picture |
 | Map from a table of places `map-from-a-table-of-places` | component | 28 | mapped |  | 0 of 2 | Rows with addresses or coordinates become pins; check the ones not found |
 | Nearby departures board `nearby-departures-board` | page | 28 | mapped |  | 0 of 3 | Lines close by with minutes to go |
 | Old photo repair `old-photo-repair` | component | 28 | mapped |  | 0 of 1 | Mends scratches and adds colour |
@@ -174,11 +174,11 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Podcast recorder `podcast-recorder` | screen | 28 | mapped |  | 0 of 0 | Record guests far away, each with own level |
 | Recovery of unsaved work `recovery-of-unsaved-work` | flow | 28 | mapped |  | 0 of 2 | After a crash, offer what was saved by itself |
 | Render queue `render-queue` | component | 28 | mapped |  | 0 of 2 | Exports waiting, running and done |
-| Same-pose progress photo capture `same-pose-progress-photo-capture` | component | 28 | mapped |  | 0 of 3 | Outline of the last photo helps to take the same one |
+| Same-pose progress photo capture `same-pose-progress-photo-capture` | component | 28 | built | `guided-photos` | 2 of 3 | Outline of the last photo helps to take the same one |
 | Save slots `save-slots` | screen | 28 | reviewed | `confirmations-on-console` | 0 of 3 | Kept games with picture, place and time |
 | Shape library `shape-library` | component | 28 | built | `diagram-editors` | 1 of 4 | Ready shapes to drag onto the surface |
 | Tint and shade scale maker `tint-and-shade-scale-maker` | component | 28 | mapped |  | 0 of 0 | Even light to dark steps of one colour |
-| Title screen `title-screen` | screen | 28 | mapped |  | 0 of 2 | The first picture, waiting for a press |
+| Title screen `title-screen` | screen | 28 | built | `game-screens` | 1 of 2 | The first picture, waiting for a press |
 | Tool group flyout `tool-group-flyout` | component | 28 | mapped |  | 0 of 0 | Related tools share one button; hold it for the rest |
 | Weather map `weather-map` | component | 28 | mapped |  | 0 of 3 | Rain, wind and time on a map |
 | Colours of a picture `colours-of-a-picture` | component | 27 | mapped |  | 0 of 0 | Find the main colours in a picture |

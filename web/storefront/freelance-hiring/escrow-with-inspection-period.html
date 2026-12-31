@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escrow with an inspection period</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.wrap { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--sp-8) var(--sp-12); align-items: start; }
+.lead h1 { margin: 0; font-size: 32px; line-height: 40px; letter-spacing: -.02em; text-wrap: balance; } .lead p { margin: var(--sp-2) 0 0; max-width: 54ch; font-size: var(--fs-16); line-height: 24px; }
+.act { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.agreed { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .agreed li { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: var(--sp-3); padding: 10px 0; border-bottom: 1px solid var(--line); } .agreed span { color: var(--text-muted); }
+h2 { margin: 0 0 var(--sp-3); font-size: var(--fs-16); }
+.pic { display: block; width: 100%; border-radius: var(--r-lg); background: color-mix(in oklab, var(--text) 6%, var(--surface)); margin-bottom: var(--sp-5); }
+.pic .board { fill: color-mix(in oklab, var(--text) 82%, var(--surface)); } .pic .paint { fill: none; stroke: var(--surface); } .pic text { fill: var(--surface); font: 600 27px var(--font-display, serif); text-anchor: middle; } .pic .rope { fill: none; stroke: var(--text-muted); stroke-width: 2; }
+@media (max-width: 860px) { .wrap { grid-template-columns: minmax(0, 1fr); } .lead h1 { font-size: 26px; line-height: 32px; } .pic { max-height: 160px; } }
+@media (max-width: 640px) { .act .ui-btn:not(.ui-btn--link) { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page" style="max-width:1000px;margin-inline:auto">
+  <div class="wrap">
+    <div class="ui-stack ui-stack--lg">
+      <header class="lead" aria-live="polite"><h1 id="t" tabindex="-1"></h1><p id="p"></p></header>
+      <div class="act" id="act"></div>
+      <section id="agreed"><h2>What Theo agreed to make</h2><ul class="agreed"><li><span>Sign</span>Hand-painted shop sign, both sides</li><li><span>Size</span>90 by 60 cm</li><li><span>Made of</span>Oak, sealed for outdoors</li><li><span>Comes with</span>Two brackets and screws</li></ul></section>
+    </div>
+    <aside>
+      <svg class="pic" viewBox="0 0 320 190" role="img" aria-label="Dark oak sign with the words Marlow Kitchenware"><path class="rope" d="M80 0v44M240 0v44"/><rect class="board" x="40" y="44" width="240" height="116" rx="6"/><rect class="paint" x="49" y="53" width="222" height="98" rx="3" stroke-width="1.5"/><text x="160" y="99">Marlow</text><text x="160" y="129" style="font-size:18px;font-weight:400">Kitchenware</text></svg>
+      <ol class="ui-timeline" id="line"></ol>
+    </aside>
+  </div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="pay" data-ui-strict aria-labelledby="pay-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="pay-t">Pay Theo Brandt $680?</h2></div><div class="ui-dialog__body"><p>The sign is then yours, and the money cannot be taken back.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Not yet</button><button class="ui-btn ui-btn--primary" id="pay-go">Pay Theo $680</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="bad" aria-labelledby="bad-t">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="bad-t">What is wrong?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <form id="bad-f" novalidate><div class="ui-dialog__body ui-stack ui-stack--lg">
+    <div><div class="ui-choices" role="radiogroup" aria-label="What is wrong"><label class="ui-choice"><input class="ui-radio" type="radio" name="why" value="It is damaged"><span>It is damaged</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="why" value="It is not what we agreed"><span>It is not what we agreed</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="why" value="Something is missing"><span>Something is missing</span></label></div><p class="ui-error" id="why-e" hidden><i data-ui-icon="alert sm"></i><span>Pick one, so Theo knows what happened</span></p></div>
+    <label class="ui-drop ui-drop--sm"><i data-ui-icon="image"></i><b id="pics">Add photos</b><input type="file" accept="image/*" multiple aria-label="Add photos"></label>
+    <fieldset class="ui-choices" id="want"><legend>What would make it right?</legend>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="want" value="fix" checked><span>Theo repairs or replaces it</span></label>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="want" value="part"><span>I keep it and pay less</span></label>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="want" value="back"><span class="ui-choice__text"><span>I send it back and get my $680</span><span class="ui-small ui-muted">You pay the return</span></span></label></fieldset>
+    <div class="ui-field" id="less" hidden><label class="ui-label" for="off">I want back</label><div class="ui-control" style="max-width:160px;margin-inline:auto"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="off" inputmode="decimal" aria-describedby="off-e"></div><p class="ui-error" id="off-e" hidden><i data-ui-icon="alert sm"></i><span>Type an amount from $1 to $680</span></p></div>
+  </div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Stop the clock</button></div></form>
+</dialog>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+const whole = (n) => `$${Math.round(n).toLocaleString('en-AU')}`;
+const inDays = (n) => ui.date.addDays(ui.date.today(), n);
+const day = (d) => `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`;
+let at = ({ 'money-held': 'held', 'on-its-way': 'way', 'last-day': 'last', problem: 'problem', 'sending-back': 'back', accepted: 'paid' })[ui.state] || 'look', more = 0, why = 'It is damaged', want = 'fix', off = 0;
+const end = () => inDays(5 + more);
+function draw(focus) {
+  const B = (id, text, k = '') => `<button class="ui-btn ${k}" data-do="${id}">${text}</button>`, P = 'ui-btn--primary ui-btn--lg', L = 'ui-btn--lg';
+  const V = {
+    held: ['Your $680 is safe with us', `Theo is making the sign and sends it by ${day(inDays(9))}. He is paid only after you have checked it.`, B('msg', 'Message Theo', L)],
+    way: ['Your sign is on its way', `It should arrive ${day(inDays(2))}. Your 5 days to check it start when it is delivered.`, B('came', 'It has arrived', L)],
+    look: [`Check your sign by ${day(end())}`, `It arrived today. If you say nothing, Theo gets the $680 on ${day(end())} at 5 pm.`, B('pay', 'All good, pay $680', P) + B('bad', 'Something is wrong', L) + (more ? '' : B('more', 'I need 2 more days', 'ui-btn--ghost ' + L))],
+    last: ['Last day to check your sign', 'If you say nothing, Theo gets the $680 today at 5 pm.', B('pay', 'All good, pay $680', P) + B('bad', 'Something is wrong', L) + (more ? '' : B('more', 'I need 2 more days', 'ui-btn--ghost ' + L))],
+    problem: ['The clock is stopped', `You told Theo: ${why.toLowerCase()}. ${want === 'part' ? `You want ${whole(off)} back and keep the sign.` : 'You want it repaired or replaced.'} He answers by ${day(inDays(2))}, and the $680 stays here until then.`, B('msg', 'Message Theo', L) + B('undo', 'It is fine after all', 'ui-btn--ghost ' + L)],
+    back: [`Send the sign back by ${day(inDays(10))}`, 'Theo has 2 days to check it when it arrives. Then you get your $680 back.', B('sent', 'I have sent it', P) + B('undo', 'Keep it after all', 'ui-btn--ghost ' + L)],
+    returning: ['Your sign is going back to Theo', 'Your $680 comes back 2 days after it arrives, unless he finds it damaged on the way.', B('msg', 'Message Theo', L)],
+    paid: ['Theo has his $680', 'You accepted the sign today. The receipt is in your email.', B('msg', 'Leave a review', L)] };
+  const [t, p, b] = V[at]; $('t').textContent = t; $('p').textContent = p; $('act').innerHTML = b;
+  const n = { held: 1, way: 2, look: 3, last: 3, problem: 3, back: 3, returning: 3, paid: 5 }[at];
+  const late = at === 'last' ? -5 : 0;
+  $('line').innerHTML = [['You paid us $680', day(inDays(-14 + late))], ['Sent by Theo', n > 1 ? day(inDays((at === 'way' ? -1 : -4) + late)) : `By ${day(inDays(9))}`], ['Arrived', n > 2 ? (late ? day(inDays(late)) : 'Today') : at === 'way' ? `About ${day(inDays(2))}` : ''],
+    [{ problem: 'Problem being solved', back: 'Going back', returning: 'Going back' }[at] || 'You check it', { paid: 'Today', problem: 'Clock stopped', back: 'Clock stopped', returning: 'Sent today', last: 'Until 5 pm today', look: `Until ${day(end())}, 5 pm` }[at] || '5 days'], [at === 'back' || at === 'returning' ? 'You get $680 back' : 'Theo gets $680', at === 'paid' ? 'Today' : '']]
+    .map(([a, w], i) => `<li class="${i < n ? 'is-done' : i === n ? 'is-now' : 'is-next'}">${i === n ? `<b>${a}</b>` : `<span>${a}</span>`}${w ? `<time>${w}</time>` : ''}</li>`).join('');
+  if (focus) { ui.settle($('act')); $('t').focus(); }
+}
+const go = (s) => { at = s; draw(true); };
+$('act').addEventListener('click', (e) => { const d = e.target.closest('[data-do]')?.dataset.do; if (!d) return;
+  if (d === 'pay') ui.open('pay', e.target); if (d === 'bad') ui.open('bad', e.target);
+  if (d === 'more') { more = 2; if (at === 'last') at = 'look', more = -3; draw(true); ui.toast(`You have until ${day(end())}. This works once.`); }
+  if (d === 'came') go('look'); if (d === 'sent') go('returning');
+  if (d === 'undo') { go('look'); ui.toast('The clock runs again'); }
+  if (d === 'msg') ui.toast(at === 'paid' ? 'The review page opens here' : 'The chat with Theo opens here'); });
+$('pay-go').addEventListener('click', () => { $('pay-go').setAttribute('aria-busy', 'true'); setTimeout(() => { $('pay-go').removeAttribute('aria-busy'); ui.close('pay'); go('paid'); }, 700); });
+$('want').addEventListener('change', (e) => { $('less').hidden = e.target.value !== 'part'; });
+$('bad').addEventListener('ui:files', (e) => { $('pics').textContent = `${e.detail.files.length} photo${e.detail.files.length === 1 ? '' : 's'} added`; });
+$('bad').addEventListener('change', (e) => { if (e.target.name === 'why') $('why-e').hidden = true; });
+$('bad-f').addEventListener('submit', (e) => { e.preventDefault(); const f = new FormData(e.target); want = f.get('want'); off = parseFloat($('off').value.replace(/[^\d.]/g, '')) || 0;
+  if (!f.get('why')) { $('why-e').hidden = false; document.querySelector('[name=why]').focus(); return; }
+  if (want === 'part' && !(off >= 1 && off <= 680)) { $('off-e').hidden = false; $('off').setAttribute('aria-invalid', 'true'); $('off').focus(); return; }
+  $('off-e').hidden = true; $('off').removeAttribute('aria-invalid'); why = f.get('why'); ui.close('bad'); go(want === 'back' ? 'back' : 'problem'); });
+draw();
+</script>
+</body>
+</html>

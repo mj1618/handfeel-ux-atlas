@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brush pop-up</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 24px; background: var(--bg); }
+  .ed { max-width: 1120px; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: clip; }
+  .ed__top, .ed__foot { display: flex; align-items: center; gap: 8px; padding: 10px 16px; min-width: 0; } .ed__top { border-bottom: 1px solid var(--line); } .ed__foot { border-top: 1px solid var(--line); min-height: 56px; flex-wrap: wrap; }
+  .ed__top h1 { flex: 1; min-width: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); margin: 0; }
+  .ed__foot p { flex: 1 1 240px; margin: 0; min-width: 0; }
+  .art { display: block; width: 100%; height: 508px; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; outline-offset: -3px; }
+  .art:focus-visible { outline: 3px solid var(--accent); }
+  @media (max-width: 859px) { body { padding: 0; background: var(--surface); } .ed { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; } .ed__top, .ed__foot { padding: 8px 16px; } .art { height: min(440px, 62vh); } }
+  .sheet { position: relative; min-width: 0; } .art { cursor: none; }
+  .ring { position: absolute; left: 0; top: 0; border-radius: 50%; pointer-events: none; border: 1.5px solid var(--ink, currentColor); box-shadow: 0 0 0 1px var(--halo), inset 0 0 0 1px var(--halo); } .ring[hidden] { display: none; }
+  .ring i { position: absolute; border-radius: 50%; border: 1px dashed var(--ink, currentColor); inset: 0; margin: auto; }
+  .colours { display: flex; gap: 2px; } .colour { width: 32px; height: 32px; padding: 0; border: 0; background: none; border-radius: 50%; display: grid; place-items: center; cursor: pointer; } .colour::before { content: ""; width: 20px; height: 20px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px var(--line-press); } .colour[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--primary); }
+  @media (max-width: 639px), (pointer: coarse) { .colour { width: 44px; height: 44px; } .colour::before { width: 26px; height: 26px; } }
+  .art { height: 560px; }
+  .wheel { position: absolute; left: 0; top: 0; width: 280px; height: 280px; margin: -140px; border-radius: 50%; background: var(--surface-float); color: var(--text); box-shadow: var(--shadow); touch-action: none; transform-origin: center; } .wheel[hidden] { display: none; }
+  @media (prefers-reduced-motion: no-preference) { .wheel { animation: grow var(--dur-1) var(--ease-out); } @keyframes grow { from { scale: .85; opacity: 0; } } }
+  .slot { position: absolute; left: 50%; top: 50%; width: 60px; height: 60px; margin: -30px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; display: grid; place-items: center; cursor: pointer; } .slot canvas { width: 46px; height: 46px; pointer-events: none; border-radius: 50%; background: var(--paper); } .slot.is-near, .slot:hover { background: var(--wash-2); } .slot[aria-checked="true"] { box-shadow: inset 0 0 0 2px var(--primary); }
+  .dot { position: absolute; left: 50%; top: 50%; width: 32px; height: 32px; margin: -16px; border-radius: 50%; border: 0; padding: 0; background: none; display: grid; place-items: center; cursor: pointer; } .dot::before { content: ""; width: 22px; height: 22px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px var(--line-press); } .dot[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--primary); }
+  .hub { position: absolute; left: 50%; top: 50%; width: 76px; height: 60px; translate: -50% -50%; display: grid; place-items: center; text-align: center; font-size: var(--fs-12); line-height: var(--lh-12); font-weight: var(--fw-medium); pointer-events: none; }
+  .foot-l { flex: 1; }
+  @media (max-width: 859px) { .art { height: min(560px, 70vh); } .wheel { width: 312px; height: 312px; margin: -156px; } .slot { width: 66px; height: 66px; margin: -33px; } .dot { width: 44px; height: 44px; margin: -22px; } }
+</style>
+</head>
+<body>
+<main class="ed">
+  <header class="ed__top"><h1>Brush pop-up</h1>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" type="button" data-ui-tip="Undo" data-ui-tip-key="mod+z" data-ui-key="mod+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="undo"></i></button>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="redo" type="button" data-ui-tip="Redo" data-ui-key="mod+shift+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="redo"></i></button>
+    <button class="ui-btn ui-btn--ghost" id="clear" type="button">Clear</button>
+  </header>
+<div class="sheet" id="sheet"><canvas class="art" id="art" tabindex="0" role="application" aria-label="Sheet with a vase to paint on" aria-describedby="keys"></canvas><div class="ring" id="ring" hidden><i></i></div><div class="wheel" id="wheel" role="dialog" aria-label="Brushes and colours" hidden></div>
+</div>
+  <footer class="ed__foot"><p class="ui-small" id="hint"></p><button class="ui-btn" type="button" id="open" aria-haspopup="dialog" aria-expanded="false" data-ui-tip="Open the brushes" data-ui-tip-key="b"><i data-ui-icon="edit"></i><span id="nowname"></span></button></footer>
+  <p class="ui-sr" id="keys">Arrow keys move the brush, with Shift faster. Space puts it down and lifts it. B opens the brushes. 1 to 8 choose one directly.</p>
+</main>
+<script>
+/* The sample picture: a vase on a table, drawn here. A photo keeps its colours in every theme, so they do not come from the theme. */
+const $ = (s) => document.querySelector(s), tone = (v) => `rgb(${v})`;
+const VASE = 'M272 72H368C368 104 346 120 350 150C355.3 190 432 210 432 290C432 350 400 388 384 412H256C240 388 208 350 208 290C208 210 284.7 190 290 150C294 120 272 104 272 72Z';
+/* The picture is laid out so that the vase fits, whatever shape the screen has. */
+const fit = (w, h) => { const k = Math.min(w / 380, h / 440); return { k, x: 320 - w / k / 2, y: 242 - h / k / 2, w: w / k, h: h / k }; };
+const INKS = { Clay: [178, 92, 62], Blue: [44, 92, 132], Green: [72, 112, 82], Yellow: [222, 164, 58], Black: [40, 38, 36], White: [250, 248, 244] };
+const art = $('#art'), g = art.getContext('2d'), done0 = document.createElement('canvas'), dg = done0.getContext('2d'), wet = document.createElement('canvas'), wg = wet.getContext('2d');
+let view = fit(800, 508), dpr = 1, strokes = [], ahead = [], live = null, colour = 'Clay', pen = null, keyDown = false, lock = false;
+/* A brush is a tip that is stamped again and again along the line. hard: how much of it is solid. gap: distance between stamps, as a part of the size. */
+const TIPS = {
+  round: { gap: .08 }, ink: { gap: .05, press: .85 }, pencil: { gap: .22, grain: .55 }, chalk: { gap: .16, grain: .62 }, marker: { gap: .05, flat: .28, op: .72 }, wash: { gap: .1, op: .42, wet: 1 }, bristle: { gap: .06, hairs: 26 }, spray: { gap: .16, dots: 16 }, soft: { gap: .1, op: .8 }
+};
+const rnd = (s) => () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+const tips = new Map();
+/* One stamp as a small picture, kept for the next time. */
+function tip(b, px, rgb) {
+  const key = [b.tip, Math.round(px * 2), b.hard, rgb].join(); if (tips.has(key)) return tips.get(key); if (tips.size > 240) tips.clear();
+  const n = Math.max(2, Math.ceil(px) + 2), c = document.createElement('canvas'); c.width = c.height = n; const x = c.getContext('2d'), m = n / 2, r = px / 2, t = TIPS[b.tip], rand = rnd(7), hard = Math.min(.98, b.hard / 100), col = (a) => `rgba(${rgb},${a})`;
+  if (t.hairs) { for (let i = 0; i < t.hairs; i++) { const a = rand() * 6.283, d = Math.sqrt(rand()) * r * .95; x.fillStyle = col(.25 + rand() * .7); x.beginPath(); x.arc(m + Math.cos(a) * d, m + Math.sin(a) * d, Math.max(.5, px * .035 * (.5 + rand())), 0, 7); x.fill(); } }
+  else {
+    if (t.flat) { x.translate(m, m); x.rotate(-.7); x.scale(1, t.flat); x.translate(-m, -m); }
+    if (hard > .9) { x.fillStyle = col(1); x.beginPath(); x.arc(m, m, r, 0, 7); x.fill(); } else { const f = x.createRadialGradient(m, m, 0, m, m, r); f.addColorStop(0, col(1)); f.addColorStop(hard, col(1)); f.addColorStop(hard + (1 - hard) * .5, col(.4)); f.addColorStop(hard + (1 - hard) * .8, col(.08)); f.addColorStop(1, col(0)); x.fillStyle = f; x.fillRect(0, 0, n, n); }
+    if (t.grain) { const s = Math.max(1, Math.round(n / 26)); for (let i = 0; i < n; i += s) for (let j = 0; j < n; j += s) if (rand() < t.grain) x.clearRect(i, j, s, s); }
+  }
+  tips.set(key, c); return c;
+}
+/* Stamps the part of a stroke that has not been drawn yet. */
+function stamp(x, s, k, from) {
+  const t = TIPS[s.tip], rgb = s.rgb || INKS[s.colour], p = s.pts; if (!from) from = { i: 0, rest: 0, rand: rnd(s.seed || 3) };
+  const dab = (q) => { const w = Math.max(.8, s.size * (t.press ? 1 - t.press + t.press * q.p : 1) * k); if (t.dots) { x.fillStyle = tone(rgb); for (let i = 0; i < t.dots; i++) { const a = from.rand() * 6.283, d = Math.pow(from.rand(), 1.1 - s.hard / 200) * w / 2; x.globalAlpha = .25 + from.rand() * .6; x.fillRect(q.x * k + Math.cos(a) * d, q.y * k + Math.sin(a) * d, Math.max(1, w * .018), Math.max(1, w * .018)); } x.globalAlpha = 1; return; }
+    const c = tip(s, w, rgb); if (t.grain) { x.save(); x.translate(q.x * k, q.y * k); x.rotate(from.rand() * 6.283); x.drawImage(c, -c.width / 2, -c.height / 2); x.restore(); } else x.drawImage(c, q.x * k - c.width / 2, q.y * k - c.height / 2); };
+  if (!from.i && p.length) { dab(p[0]); from.i = 1; }
+  for (; from.i < p.length; from.i++) { const a = p[from.i - 1], b = p[from.i], l = dist(a, b); let d = from.rest; const step = Math.max(.6 / k, s.size * t.gap); for (; d <= l; d += step) { const f = l ? d / l : 0; dab({ x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f, p: a.p + (b.p - a.p) * f }); } from.rest = d - l; }
+  return from;
+}
+const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+/* A whole stroke has one strength, however often it crosses itself. */
+function lay(x, s, k, cv) { x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = TIPS[s.tip].op || 1; if (TIPS[s.tip].wet || s.tip === 'marker') x.globalCompositeOperation = 'multiply'; x.drawImage(cv, 0, 0); x.restore(); }
+function redo0() {
+  const w = art.width, h = art.height; done0.width = wet.width = w; done0.height = wet.height = h; const k = view.k * dpr; dg.fillStyle = tone([252, 250, 246]); dg.fillRect(0, 0, w, h);
+  dg.setTransform(k, 0, 0, k, -view.x * k, -view.y * k); dg.strokeStyle = tone([188, 180, 168]); dg.lineWidth = 2; dg.stroke(new Path2D(VASE)); dg.beginPath(); dg.moveTo(-2000, 370); dg.lineTo(219, 370); dg.moveTo(412, 370); dg.lineTo(3000, 370); dg.stroke(); dg.setTransform(1, 0, 0, 1, 0, 0);
+  strokes.forEach((s) => { wipe(); stamp(wg, s, k); lay(dg, s, k, wet); }); wipe(); show();
+}
+function wipe() { wg.setTransform(1, 0, 0, 1, 0, 0); wg.clearRect(0, 0, wet.width, wet.height); wg.setTransform(1, 0, 0, 1, -view.x * view.k * dpr, -view.y * view.k * dpr); }
+function show() { g.drawImage(done0, 0, 0); if (live) lay(g, live, 0, wet); buttons(); }
+const buttons = () => { $('#undo').disabled = !strokes.length; $('#redo').disabled = !ahead.length; };
+function size0() { const r = art.getBoundingClientRect(); if (!r.width) return; dpr = Math.min(2, devicePixelRatio || 1); view = fit(r.width, r.height); art.width = r.width * dpr; art.height = r.height * dpr; redo0(); ringAt(pen); }
+const at = (e) => { const r = art.getBoundingClientRect(); return { x: view.x + (e.clientX - r.left) / view.k, y: view.y + (e.clientY - r.top) / view.k }; };
+let run = null, smoothP = .7;
+function begin(p, pressure) { smoothP = pressure || .35; live = { tip: brush.tip, size: brush.size, hard: brush.hard, colour, seed: strokes.length * 91 + 5, pts: [{ ...p, p: smoothP }] }; ahead = []; wipe(); run = stamp(wg, live, view.k * dpr); show(); }
+function go(p, pressure) { const a = live.pts.at(-1), d = dist(a, p); if (d < .7) return; const want = pressure || Math.max(.25, 1 - d / 26); smoothP += (want - smoothP) * .3; live.pts.push({ ...p, p: smoothP }); }
+const flow = () => { run = stamp(wg, live, view.k * dpr, run); show(); };
+function end() { if (!live) return; lay(dg, live, 0, wet); strokes.push(live); live = null; wipe(); show(); }
+function undo() { const s = strokes.pop(); if (s) { ahead.push(s); redo0(); } } function redo() { const s = ahead.pop(); if (s) { strokes.push(s); redo0(); } }
+/* The ring shows how large the brush is. The dashed one inside shows how much of it is solid. */
+const ring = $('#ring');
+function ringAt(p) { pen = p; ring.hidden = !p; if (!p) return; const d = Math.max(3, brush.size * view.k); ring.style.cssText = `width:${d}px;height:${d}px;transform:translate(${(p.x - view.x) * view.k - d / 2}px,${(p.y - view.y) * view.k - d / 2}px);--ink:${tone([40, 38, 36])};--halo:${tone([252, 250, 246])}`; const i = ring.firstElementChild, h = brush.hard; i.style.width = i.style.height = `${h}%`; i.hidden = h > 92 || h < 5 || d < 18; }
+art.addEventListener('pointerdown', (e) => { if (e.button || lock || e.altKey) return; art.setPointerCapture(e.pointerId); keyDown = false; const p = at(e); begin(p, e.pointerType === 'pen' ? e.pressure : 0); ringAt(p); });
+art.addEventListener('pointermove', (e) => { const p = at(e); if (lock) return; if (e.pointerType !== 'touch' || live) ringAt(p); if (live && !keyDown) { (e.getCoalescedEvents?.() || []).concat(e).forEach((x) => go(at(x), x.pointerType === 'pen' ? x.pressure : 0)); flow(); } });
+const lift = (e) => { if (!keyDown) end(); if (e.pointerType === 'touch') ringAt(null); }; art.addEventListener('pointerup', lift); art.addEventListener('pointercancel', lift);
+art.addEventListener('pointerleave', () => { if (!live && !lock) ringAt(null); });
+const MOVES = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+art.addEventListener('keydown', (e) => {
+  if (e.metaKey || e.ctrlKey || lock) return; const m = MOVES[e.key];
+  if (m) { e.preventDefault(); const k = e.shiftKey ? 20 : 6, p = pen || { x: 320, y: 270 }, q = { x: p.x + m[0] * k, y: p.y + m[1] * k }; ringAt(q); if (keyDown && live) { go(q, .7); flow(); } }
+  if (e.key === ' ') { e.preventDefault(); const p = pen || { x: 320, y: 270 }; ringAt(p); keyDown = !keyDown; if (keyDown) { begin({ x: p.x, y: p.y }, .7); ui.say('Brush down'); } else { end(); ui.say('Brush up'); } }
+});
+art.addEventListener('blur', () => { if (keyDown) { keyDown = false; end(); } });
+$('#undo').onclick = undo; $('#redo').onclick = redo; $('#clear').onclick = () => { if (!strokes.length) return; const was = strokes; strokes = []; ahead = []; redo0(); ui.toast('Sheet cleared', { action: 'Undo', onAction() { strokes = [...was, ...strokes]; redo0(); } }); };
+function colours(el) { el.innerHTML = Object.keys(INKS).map((n) => `<button class="colour" type="button" data-ink="${n}" aria-pressed="${n === colour}" aria-label="${n}" style="--c:${tone(INKS[n])}"></button>`).join(''); }
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-ink]'); if (!b) return; colour = b.dataset.ink; document.querySelectorAll('[data-ink]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.ink === colour))); dispatchEvent(new Event('ink')); });
+/* A stroke through some places, as if somebody had drawn it: for the samples. */
+const through = (list, n = 90) => { const o = [], m = list.length - 1, P = (i) => list[Math.max(0, Math.min(m, i))]; for (let j = 0; j <= n; j++) { const f = j / n * m, i = Math.min(m - 1, Math.floor(f)), t = f - i, [a, b, c, d] = [P(i - 1), P(i), P(i + 1), P(i + 2)], h = (k) => .5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t * t + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t * t * t); o.push({ x: h(0), y: h(1), p: .12 + .88 * Math.sin(Math.PI * Math.min(1, .04 + j / n * .96)) }); } return o; };
+const made = (tipName, size, hard, ink, list) => ({ tip: tipName, size, hard, colour: ink, seed: 11, pts: through(list) });
+const FAV = [['Ink pen', 'ink', 12, 95], ['Round paint', 'round', 26, 78], ['Dry bristle', 'bristle', 34, 90], ['Soft charcoal', 'chalk', 28, 40], ['Pencil 2B', 'pencil', 7, 80], ['Broad marker', 'marker', 26, 95], ['Watercolour wash', 'wash', 42, 55], ['Airbrush', 'soft', 44, 0]].map(([name, t, size, hard]) => ({ name, tip: t, size, hard }));
+let brush = FAV[2], wheel = $('#wheel'), press = null, from = null; const narrow = matchMedia('(max-width: 859px)'), R = () => narrow.matches ? [120, 66, 156] : [107, 58, 140];
+const place = (i, n, r) => { const a = i / n * 2 * Math.PI - Math.PI / 2; return `transform:translate(${n1(Math.cos(a) * r)}px,${n1(Math.sin(a) * r)}px)`; }, n1 = (v) => Math.round(v * 10) / 10;
+/* Each brush shows a short stroke made with it, in the colour in use. */
+function mark(cv, b) { const k = 2, n = 46 * k; cv.width = cv.height = n; const size = Math.max(3, Math.min(18, b.size * .5)), s = { ...b, size, rgb: null, colour, seed: 5, pts: through([[10, 31], [18, 17], [28, 29], [36, 15]], 40) }; const t = document.createElement('canvas'); t.width = t.height = n; stamp(t.getContext('2d'), s, k); const x = cv.getContext('2d'); x.globalAlpha = TIPS[b.tip].op || 1; x.drawImage(t, 0, 0); }
+function fill() {
+  const [r1, r2] = R(), inks = Object.keys(INKS);
+  tint(); wheel.innerHTML = `<div role="radiogroup" aria-label="Brush">${FAV.map((b, i) => `<button class="slot" type="button" role="radio" data-i="${i}" aria-checked="${b === brush}" tabindex="${b === brush ? 0 : -1}" aria-label="${b.name}, key ${i + 1}" style="${place(i, 8, r1)}"><canvas aria-hidden="true"></canvas></button>`).join('')}</div><div role="group" aria-label="Colour">${inks.map((n, i) => `<button class="dot" type="button" data-ink="${n}" aria-pressed="${n === colour}" aria-label="${n}" style="--c:${tone(INKS[n])};${place(i + .5, inks.length, r2)}"></button>`).join('')}</div><div class="hub" aria-hidden="true"></div>`;
+  wheel.querySelectorAll('.slot').forEach((s, i) => mark(s.firstElementChild, FAV[i])); hub(brush.name);
+}
+/* The strokes stand on paper, so that black shows in the dark and white in the light. */
+const tint = () => wheel.style.setProperty('--paper', tone(colour === 'White' ? [168, 162, 154] : [252, 250, 246]));
+const hub = (t) => { const h = wheel.querySelector('.hub'); if (h) h.textContent = t; }, isOpen = () => !wheel.hidden;
+const tellHint = () => { $('#nowname').textContent = brush.name; $('#hint').textContent = matchMedia('(pointer: coarse)').matches || narrow.matches ? 'Hold a finger on the sheet to change the brush.' : 'Right-click the sheet to change the brush.'; };
+/* Opens with its middle at the pen, moved just enough to stay inside the sheet. */
+function openAt(p, by) { const r = R()[2] + 6, W = art.offsetWidth, H = art.offsetHeight, x = Math.max(r, Math.min(W - r, (p.x - view.x) * view.k)), y = Math.max(r, Math.min(H - r, (p.y - view.y) * view.k)); from = by || art; fill(); wheel.style.left = x + 'px'; wheel.style.top = y + 'px'; wheel.hidden = false; lock = true; ringAt(null); $('#open').setAttribute('aria-expanded', 'true'); wheel.querySelector('.slot[aria-checked="true"]').focus({ preventScroll: true }); }
+function shut(back = true) { if (!isOpen()) return; wheel.hidden = true; lock = false; $('#open').setAttribute('aria-expanded', 'false'); if (back) (from || art).focus({ preventScroll: true }); }
+function take(i) { brush = FAV[i]; tellHint(); ui.say(`${brush.name} chosen`); }
+const under = (e) => { const r = wheel.getBoundingClientRect(), dx = e.clientX - r.left - r.width / 2, dy = e.clientY - r.top - r.height / 2, d = Math.hypot(dx, dy), [r1, r2] = R(); if (d < (r1 + r2) / 2 + 2) return null; return wheel.querySelectorAll('.slot')[Math.round((Math.atan2(dy, dx) + Math.PI / 2) / (Math.PI / 4) + 8) % 8]; };
+const near = (s) => { wheel.querySelectorAll('.slot').forEach((x) => x.classList.toggle('is-near', x === s)); hub(s ? FAV[s.dataset.i].name : brush.name); };
+art.addEventListener('contextmenu', (e) => e.preventDefault());
+/* Right button: a click leaves the ring open. Hold, pull towards a brush and let go: chosen in one movement. */
+art.addEventListener('pointerdown', (e) => {
+  if (isOpen()) { shut(); return; }
+  if (e.button === 2) { e.preventDefault(); art.setPointerCapture(e.pointerId); openAt(at(e)); press = { x: e.clientX, y: e.clientY }; return; }
+  if (e.pointerType === 'touch') { const p = at(e), s = { x: e.clientX, y: e.clientY, id: setTimeout(() => { if (!press || press.far) return; live = null; wipe(); show(); openAt(p); press = { x: e.clientX, y: e.clientY }; }, 420) }; press = s; }
+}, true);
+art.addEventListener('pointermove', (e) => { if (!press) return; if (Math.hypot(e.clientX - press.x, e.clientY - press.y) > 10) { press.far = true; clearTimeout(press.id); } if (isOpen() && press.far) near(under(e)); });
+art.addEventListener('pointerup', (e) => { if (!press) return; clearTimeout(press.id); const s = isOpen() && press.far && under(e); press = null; if (s) { take(+s.dataset.i); shut(); } }); art.addEventListener('pointercancel', () => { if (press) clearTimeout(press.id); press = null; });
+wheel.addEventListener('click', (e) => { const s = e.target.closest('.slot'); if (s) { take(+s.dataset.i); shut(); } }); wheel.addEventListener('pointerover', (e) => near(e.target.closest('.slot'))); wheel.addEventListener('focusin', (e) => hub(e.target.dataset.i ? FAV[e.target.dataset.i].name : e.target.dataset.ink)); wheel.addEventListener('contextmenu', (e) => e.preventDefault());
+addEventListener('ink', () => { if (isOpen()) tint(), wheel.querySelectorAll('.slot').forEach((s, i) => mark(s.firstElementChild, FAV[i])); });
+wheel.addEventListener('keydown', (e) => { const s = e.target.closest('.slot'), d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); const all = [...(s ? wheel.querySelectorAll('.slot') : wheel.querySelectorAll('.dot'))], n = all[(all.indexOf(e.target) + d + all.length) % all.length]; n.focus(); } });
+wheel.addEventListener('focusout', (e) => { if (e.relatedTarget && !wheel.contains(e.relatedTarget)) shut(false); });
+document.addEventListener('pointerdown', (e) => { if (isOpen() && !wheel.contains(e.target) && e.target !== art && !e.target.closest('#open')) shut(false); });
+addEventListener('keydown', (e) => { if (e.metaKey || e.ctrlKey || e.altKey) return; if (e.key === 'Escape' && isOpen()) { e.preventDefault(); return shut(); } if (e.key.toLowerCase() === 'b') { e.preventDefault(); isOpen() ? shut() : openAt(pen || { x: 320, y: 242 }, document.activeElement === $('#open') ? $('#open') : art); } if (/^[1-8]$/.test(e.key)) { take(e.key - 1); if (isOpen()) shut(); } });
+$('#open').onclick = () => isOpen() ? shut() : openAt({ x: 320, y: 242 }, $('#open'));
+strokes = [made('bristle', 34, 90, 'Clay', [[232, 262], [290, 284], [350, 260], [408, 276]]), made('ink', 12, 95, 'Black', [[230, 330], [270, 316], [310, 338], [360, 314], [408, 332]]), made('wash', 42, 55, 'Blue', [[250, 366], [320, 352], [386, 368]])];
+tellHint(); let started = false; new ResizeObserver(() => { size0(); if (!started && art.offsetWidth) { started = true; if (ui.state !== 'painting') { openAt(ui.state === 'edge' ? { x: view.x, y: view.y } : { x: 366, y: 226 }); wheel.querySelector(':focus')?.blur(); } } else if (isOpen()) shut(false); }).observe(art);
+</script>
+</body>
+</html>

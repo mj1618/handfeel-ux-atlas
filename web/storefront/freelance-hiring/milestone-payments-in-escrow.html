@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Milestone payments in escrow</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.next { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-3) var(--sp-6); align-items: center; padding: var(--sp-6); border: 1px solid var(--line-press); border-radius: var(--r-lg); }
+.next h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; } .next p { margin: 4px 0 0; max-width: 60ch; }
+.next .ui-row { justify-content: flex-end; }
+.steps { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.steps li { display: grid; grid-template-columns: 24px minmax(0, 1fr) 150px 96px; gap: 0 var(--sp-4); align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.steps .n { color: var(--text-muted); } .steps b { font-weight: var(--fw-strong); } .steps .amt { text-align: right; font-size: var(--fs-16); font-weight: var(--fw-strong); }
+.money { display: grid; gap: var(--sp-3); }
+.track { display: flex; gap: 2px; height: 10px; border-radius: 5px; overflow: hidden; background: var(--surface); }
+.track span { flex: var(--v) 0 0; } .track span[style="--v:0"] { display: none; }
+.t-paid { background: var(--text); } .t-held { background: color-mix(in oklab, var(--text) 45%, var(--surface)); } .t-open { background: color-mix(in oklab, var(--text) 12%, var(--surface)); }
+.key { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: var(--sp-3); margin: 0; }
+.key dt { display: flex; align-items: center; gap: var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); } .key dt i { width: 10px; height: 10px; border-radius: 3px; flex: none; } .key dd { margin: 2px 0 0; font-size: var(--fs-20); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.sub { margin: 0 0 var(--sp-2); font-size: var(--fs-14); } .files { list-style: none; margin: 0 0 var(--sp-5); padding: 0; } .files li { display: flex; align-items: center; gap: var(--sp-2); padding: 8px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.files .ui-btn { margin-left: auto; }
+@media (max-width: 640px) {
+  .next { grid-template-columns: minmax(0, 1fr); padding: var(--sp-4); } .next .ui-btn { flex: 1 1 100%; } .next .ui-row { flex-wrap: wrap; }
+  .steps li { grid-template-columns: 20px minmax(0, 1fr) auto; } .steps .st { grid-column: 2; grid-row: 2; } .steps .amt { grid-column: 3; grid-row: 1; } .key { gap: var(--sp-2); } .key dd { font-size: var(--fs-16); }
+}
+@media (min-width: 641px) { .ui-dl--rows dd { text-align: right; } }
+</style>
+</head>
+<body>
+<main class="ui-page" style="max-width:860px;margin-inline:auto">
+  <header class="ui-pagehead">
+    <div class="ui-pagehead__title"><h1>Product page redesign</h1></div>
+    <div class="ui-pagehead__actions"><span class="ui-segment" role="group" aria-label="Seen by" id="side"><button aria-pressed="true" data-value="client">Client</button><button aria-pressed="false" data-value="worker">Freelancer</button></span></div>
+    <p class="ui-pagehead__lead" id="lead"></p>
+  </header>
+  <section class="next" id="next" aria-live="polite"><div><h2 id="next-t" tabindex="-1"></h2><p id="next-p"></p></div><div class="ui-row" id="next-b"></div></section>
+  <section class="money" aria-label="Where the money is"><div class="track" id="track" aria-hidden="true"></div><dl class="key" id="key"></dl></section>
+  <ol class="steps" id="steps" aria-label="Milestones"></ol>
+</main>
+
+<dialog class="ui-dialog ui-dialog--sheet" id="look" aria-labelledby="look-t">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="look-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><ul class="files" id="files"></ul>
+    <fieldset class="ui-choices" id="agreed"><legend>What you agreed on</legend></fieldset>
+    <p class="ui-small ui-muted" style="margin:var(--sp-4) 0 0">Once released, the money cannot be taken back.</p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn is-start ui-btn--ghost" id="trouble">Get help</button><button class="ui-btn" id="changes">Ask for changes</button><button class="ui-btn ui-btn--primary" id="release"></button></div>
+</dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="ask" aria-labelledby="ask-t">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ask-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="what" id="what-l"></label><textarea class="ui-textarea" id="what" rows="5" autofocus aria-describedby="what-h what-e"></textarea><p class="ui-help" id="what-h"></p><p class="ui-error" id="what-e" hidden><i data-ui-icon="alert sm"></i><span>Say what it is about</span></p></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="ask-go"></button></div>
+</dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="fund" data-ui-strict aria-labelledby="fund-t">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="fund-t"></h2></div>
+  <div class="ui-dialog__body"><dl class="ui-dl ui-dl--rows" id="fund-d"></dl><p class="ui-muted" style="margin:var(--sp-4) 0 0">We hold it. Ines gets it when you release it.</p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Not now</button><button class="ui-btn ui-btn--primary" id="fund-go"></button></div>
+</dialog>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+const whole = (n) => `$${Math.round(n).toLocaleString('en-AU')}`;
+const inDays = (n) => ui.date.addDays(ui.date.today(), n);
+const day = (d) => `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`;
+// each step goes: open -> held -> delivered -> paid, with changes and help as detours
+const S = [
+  { name: 'Plan and wireframes', price: 900, at: 'paid', files: ['Page plan.pdf'], checks: ['Plan for phone and desktop'], when: day(inDays(-10)) },
+  { name: 'First designs', price: 1200, at: 'delivered', files: ['Product page, phone.pdf', 'Product page, desktop.pdf'], checks: ['Phone and desktop version', 'Long product names fit', 'Size guide has a place'] },
+  { name: 'Build in your shop', price: 1300, at: 'open', files: ['Preview link'], checks: ['Works in your shop', 'Loads as fast as before', 'Your 20 best sellers moved over'] }];
+let side = 'client', ticks = new Set(), mode = 'changes';
+const set = (...a) => a.forEach((v, i) => { S[i].at = v; });
+if (ui.state === 'nothing-set-aside') set('open', 'open', 'open');
+if (ui.state === 'work-under-way') set('paid', 'held', 'open');
+if (ui.state === 'changes-asked') { set('paid', 'changes', 'open'); S[1].note = 'The size guide is missing on the phone.'; }
+if (ui.state === 'help') { set('paid', 'help', 'open'); S[1].note = 'Two of the three pages are missing.'; }
+if (ui.state === 'finished') { set('paid', 'paid', 'paid'); S[1].when = day(inDays(-6)); S[2].when = 'today'; }
+const cur = () => S.find((s) => s.at !== 'paid'), nth = (s) => S.indexOf(s) + 1;
+const WORD = { open: ['Not set aside', ''], held: ['Set aside', 'part'], delivered: ['Delivered', 'part'], changes: ['Changes asked', 'part'], help: ['On hold', 'part'], paid: ['Paid', 'done'] };
+
+function draw(focus) {
+  const c = cur(), me = side === 'client', sum = (f) => S.filter(f).reduce((n, s) => n + s.price, 0), total = sum(() => true);
+  const paid = sum((s) => s.at === 'paid'), open = sum((s) => s.at === 'open'), held = total - paid - open;
+  $('lead').textContent = me ? 'With Ines Duarte' : 'For Marlow Kitchenware';
+  const btn = (id, text, first) => `<button class="ui-btn ${first ? 'ui-btn--primary' : ''}" data-do="${id}">${text}</button>`;
+  let t, p, b = '';
+  if (!c) { t = me ? 'All done, and all paid' : 'All done. You were paid in full'; p = me ? 'Ines has the full $3,400. The files stay here.' : 'The last $1,300 reaches your bank in about 3 working days.'; }
+  else if (c.at === 'open') { t = me ? `Set aside ${whole(c.price)} so Ines can start` : `Wait for ${whole(c.price)} before you start`; p = me ? `Step ${nth(c)}: ${c.name}. You release it when the work is done.` : `Marlow Kitchenware has not set the money aside for “${c.name}” yet.`; b = me ? btn('fund', `Set aside ${whole(c.price)}`, 1) : btn('nudge', 'Remind them'); }
+  else if (c.at === 'held') { t = me ? `Ines is working on “${c.name}”` : `Safe to start: ${whole(c.price)} is set aside`; p = me ? `Due ${day(inDays(4))}. ${whole(c.price)} is set aside and stays with us until then.` : `Hand over “${c.name}” by ${day(inDays(4))}.`; b = me ? btn('message', 'Message Ines') : btn('deliver', 'Hand over the work', 1); }
+  else if (c.at === 'delivered') { t = me ? `Look at “${c.name}”` : `Marlow Kitchenware is looking at “${c.name}”`; p = me ? `Ines handed it over today. If we hear nothing from you by ${day(inDays(14))}, she gets the ${whole(c.price)}.` : `You get ${whole(c.price)} when they release it, on ${day(inDays(14))} at the latest.`; b = me ? btn('look', 'Look at the work', 1) : btn('message', 'Message them'); }
+  else if (c.at === 'changes') { t = me ? 'Ines is making your changes' : 'They asked for a change'; p = `“${esc(c.note)}” ${me ? `The ${whole(c.price)} stays set aside, and you get a new 14 days to look.` : `The ${whole(c.price)} is still set aside.`}`; b = me ? btn('message', 'Message Ines') : btn('deliver', 'Hand it over again', 1); }
+  else { t = `We are looking into it. ${whole(c.price)} is on hold`; p = `“${esc(c.note)}” ${me ? 'Nobody gets the money until this is settled.' : 'Tell us your side.'} Our answer comes by ${day(inDays(3))}.`; b = me ? btn('settled', 'We solved it') : btn('message', 'Tell us your side'); }
+  $('next-t').textContent = t; $('next-p').innerHTML = p.includes('“' + esc(c?.note ?? '\n')) ? p : esc(p); $('next-b').innerHTML = b; $('next-b').hidden = !b;
+  $('track').innerHTML = `<span class="t-paid" style="--v:${paid}"></span><span class="t-held" style="--v:${held}"></span><span class="t-open" style="--v:${open}"></span>`;
+  $('key').innerHTML = [['t-paid', me ? 'Paid out' : 'Paid to you', paid], ['t-held', 'Set aside', held], ['t-open', 'Still to come', open]].map(([k, w, v]) => `<div><dt><i class="${k}"></i>${w}</dt><dd>${whole(v)}</dd></div>`).join('');
+  $('steps').innerHTML = S.map((s, i) => { const [w, k] = WORD[s.at]; return `<li${s === c ? ' aria-current="step"' : ''}><span class="n ui-num">${i + 1}</span><span>${s === c ? `<b>${esc(s.name)}</b>` : esc(s.name)}</span><span class="st"><span class="ui-status${k ? ` ui-status--${k}` : ''}">${w}${s.when && s.at === 'paid' ? ` ${s.when}` : ''}</span></span><span class="amt ui-num">${whole(s.price)}</span></li>`; }).join('');
+  if (focus) { ui.settle($('next')); $('next-t').focus(); }
+}
+const wait = (b, f) => { b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); f(); }, 700); };
+function relabel() { $('release').textContent = `Release ${whole(cur().price)}`; }
+function look() { const c = cur(); ticks.clear(); $('look-t').textContent = c.name;
+  $('files').innerHTML = c.files.map((f) => `<li>${ui.icon('file')}<span>${esc(f)}</span><button class="ui-btn ui-btn--sm" data-file="${esc(f)}">Open</button></li>`).join('');
+  $('agreed').innerHTML = `<legend>What you agreed on</legend>${c.checks.map((k, i) => `<label class="ui-choice"><input class="ui-check" type="checkbox" data-i="${i}"><span>${esc(k)}</span></label>`).join('')}`; relabel(); ui.open('look', $('next-b').firstElementChild); }
+function asking(m, text = '') { mode = m; const c = cur(), T = { changes: ['Ask for changes', 'What should Ines change?', 'The money stays set aside. You get a new 14 days when she hands it over again.', 'Send to Ines'], help: ['Get help with this step', 'What went wrong?', `We put ${whole(c.price)} on hold and write to you both by ${day(inDays(3))}.`, 'Put it on hold'], message: ['Send a message', 'Message', '', 'Send'], deliver: [`Hand over “${c.name}”`, 'What should they look at?', `They have 14 days to look. After that ${whole(c.price)} is yours.`, 'Hand it over'] }[m];
+  $('ask-t').textContent = T[0]; $('what-l').textContent = T[1]; $('what-h').textContent = T[2]; $('ask-go').textContent = T[3]; $('what').value = text; $('what-e').hidden = true; $('what').removeAttribute('aria-invalid'); ui.open('ask'); }
+$('next-b').addEventListener('click', (e) => { const d = e.target.closest('[data-do]')?.dataset.do, c = cur(); if (!d) return;
+  if (d === 'fund') { $('fund-t').textContent = `Set aside ${whole(c.price)}?`; $('fund-d').innerHTML = `<div><dt>For</dt><dd>${esc(c.name)}</dd></div><div><dt>From</dt><dd>Card ending 4471</dd></div><div><dt>Fee</dt><dd class="ui-num">$0</dd></div>`; $('fund-go').textContent = `Set aside ${whole(c.price)}`; ui.open('fund', e.target); }
+  if (d === 'look') look(); if (d === 'deliver' || d === 'message') asking(d);
+  if (d === 'nudge') { const b = e.target.closest('button'); b.className = 'ui-btn ui-btn--done'; b.innerHTML = `${ui.icon('check')}Reminder sent`; b.setAttribute('aria-disabled', 'true'); b.removeAttribute('data-do'); }
+  if (d === 'settled') { c.at = 'delivered'; draw(true); ui.toast('Hold lifted. You can release the money or ask for changes.'); } });
+$('files').addEventListener('click', (e) => { const f = e.target.closest('[data-file]'); if (f) ui.toast(`${f.dataset.file} opens in a new tab`); });
+$('agreed').addEventListener('change', (e) => { const i = +e.target.dataset.i; e.target.checked ? ticks.add(i) : ticks.delete(i); });
+$('changes').addEventListener('click', () => { const c = cur(), left = c.checks.filter((_, i) => !ticks.has(i)); asking('changes', ticks.size && left.length ? `Still open: ${left.join(', ').toLowerCase()}. ` : ''); });
+$('trouble').addEventListener('click', () => asking('help'));
+$('release').addEventListener('click', () => wait($('release'), () => { const c = cur(); c.at = 'paid'; c.when = 'today'; ui.close('look'); draw(true); ui.toast(`${whole(c.price)} released to Ines`, { kind: 'good' }); }));
+$('fund-go').addEventListener('click', () => wait($('fund-go'), () => { const c = cur(); c.at = 'held'; ui.close('fund'); draw(true); }));
+$('what').addEventListener('input', () => { $('what-e').hidden = true; $('what').removeAttribute('aria-invalid'); });
+$('ask-go').addEventListener('click', () => { const text = $('what').value.trim(), c = cur(); if (!text && mode !== 'deliver') { $('what-e').hidden = false; $('what').setAttribute('aria-invalid', 'true'); $('what').focus(); return; }
+  ui.close('ask'); ui.close('look'); if (mode === 'message') { ui.toast('Message sent', { kind: 'good' }); return; }
+  if (mode === 'deliver') c.at = 'delivered'; else { c.at = mode; c.note = text; } draw(true); });
+$('side').addEventListener('ui:change', (e) => { side = e.detail.value; draw(); });
+draw();
+if (ui.state === 'looking') document.addEventListener('DOMContentLoaded', () => look());
+</script>
+</body>
+</html>

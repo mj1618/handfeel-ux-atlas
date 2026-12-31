@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freeze card</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+[hidden] { display: none !important; }
+[tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+.page { max-width: 640px; margin-inline: auto; }
+h1, h2, h3, p { margin: 0; overflow-wrap: anywhere; }
+h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.plastic { display: grid; align-content: space-between; aspect-ratio: 1.586; width: 100%; max-width: 340px; padding: 18px 20px; border-radius: 14px; background: var(--strong); color: var(--on-strong); font-variant-numeric: tabular-nums; }
+.plastic > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; } .plastic b { font-weight: var(--fw-strong); } .plastic .no { font-size: 18px; letter-spacing: 1.2px; }
+.plastic.is-off { background: var(--surface-2); color: var(--text); box-shadow: inset 0 0 0 1px var(--line-press); }
+.lines { margin: 0; padding: 0; list-style: none; } .lines > li { display: flex; align-items: center; gap: var(--sp-3); min-height: 56px; padding-block: 8px; border-bottom: 1px solid var(--line); } .lines > li:last-child { border-bottom: 0; } .lines .grow { flex: 1; min-width: 0; } .lines .ui-num { text-align: right; }
+.end { font-size: var(--fs-13); color: var(--text-muted); }
+.page { max-width: 420px; gap: var(--sp-5); justify-items: center; text-align: center; } .page > * { width: 100%; }
+.plastic { max-width: none; text-align: left; transition: background-color var(--dur-2); }
+.big { min-height: 64px; font-size: var(--fs-16); } .stack { display: grid; gap: var(--sp-2); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-5); text-align: left; } .two h2 { font-size: var(--fs-14); line-height: 20px; margin-bottom: 4px; } .two ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; color: var(--text-muted); } .two li { display: flex; gap: 8px; align-items: flex-start; } .two .ui-icon { margin-top: 2px; flex: none; }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <div class="stack"><h1 id="h" tabindex="-1"></h1><p id="lead" class="ui-muted"></p></div>
+  <div id="card"></div>
+  <div id="part" class="stack" style="gap:20px"></div>
+  <p class="end">Example data.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="gone"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Cancel this card for good?</h2></div><div class="ui-dialog__body"><p>A new one reaches 18 Alder Street by <span id="by"></span>. The old one never works again, even if you find it.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep it frozen</button><button class="ui-btn ui-btn--danger" data-ui-close="yes">Cancel and replace</button></div></dialog>
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], esc = ui.escape, m = n => ui.money(n), ic = (n, s) => ui.icon(n, s);
+const DN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const day = (n, long) => { const d = ui.date.addDays(ui.date.today(), n); return (long ? DN[d.getDay()] : DN[d.getDay()].slice(0, 3)) + ' ' + d.getDate() + ' ' + (long ? MN[d.getMonth()] : MN[d.getMonth()].slice(0, 3)); };
+let st = 'on', ask = 3; $('#by').textContent = day(8, 1);
+function draw(move) {
+  const off = st !== 'on' && st !== 'failed';
+  $('#h').textContent = { on: 'Cannot find your card?', failed: 'Your card is not frozen', off: 'Your card is frozen', still: 'Did you find your card?', gone: 'A new card is coming' }[st];
+  $('#lead').textContent = { on: 'Freeze it now. You can undo it any time.', failed: 'We could not reach the card network. It still works.', off: 'Since 2:14 pm today. Nobody can pay with it.', still: 'It has been frozen since Friday 25 December.', gone: `It arrives by ${day(8, 1)}. This one is cancelled.` }[st];
+  $('#card').innerHTML = `<div class="plastic ${off ? 'is-off' : ''}"><div><b>Everyday card</b><span>${st === 'gone' ? 'Cancelled' : off ? 'Frozen' : ''}</span></div><div class="no">•••• 4471</div><div><span>Hannah Cole</span><span>09/29</span></div></div>`;
+  const list = `<div class="two"><div><h2>Stopped</h2><ul>${['Shops', 'Online', 'Cash machines'].map(x => `<li>${ic('x', 'sm')}${x}</li>`).join('')}</ul></div><div><h2>Goes on</h2><ul>${['Rent and bills', 'Refunds to you', 'Your other card'].map(x => `<li>${ic('check', 'sm')}${x}</li>`).join('')}</ul></div></div>`;
+  $('#part').innerHTML = { on: `<button class="ui-btn ui-btn--primary ui-btn--xl big" data-do="freeze">${ic('pause')}Freeze card</button>`,
+    failed: `<div class="stack"><button class="ui-btn ui-btn--primary ui-btn--xl big" data-do="retry">Try again</button><a class="ui-btn ui-btn--xl" href="#call">${ic('phone')}Call 1800 555 014</a></div>`,
+    off: `<div class="stack"><button class="ui-btn ui-btn--primary ui-btn--xl" data-do="thaw">I found it, unfreeze</button><button class="ui-btn ui-btn--xl" data-do="gone">I cannot find it</button></div>${list}<div class="ui-field" style="text-align:left"><label class="ui-label" for="ask">Ask me again</label><span class="ui-select"><select id="ask">${[[1, 'Tomorrow'], [3, day(3, 1)], [7, day(7, 1)], [0, 'Do not ask']].map(o => `<option value="${o[0]}" ${o[0] === ask ? 'selected' : ''}>${o[1]}</option>`).join('')}</select></span></div>`,
+    still: `<div class="stack"><button class="ui-btn ui-btn--primary ui-btn--xl" data-do="thaw">Yes, unfreeze it</button><button class="ui-btn ui-btn--xl" data-do="gone">No, send a new one</button><button class="ui-btn ui-btn--ghost ui-btn--xl" data-do="later">Still looking</button></div>`,
+    gone: `<p>Add the new card to this phone and keep paying today.</p><button class="ui-btn ui-btn--primary ui-btn--xl" data-do="wallet">${ic('mobile')}Pay with this phone</button>` }[st];
+  if (move) { ui.settle($('#part')); $('#h').focus(); ui.say($('#h').textContent + '. ' + $('#lead').textContent); }
+}
+const go = s => { st = s; draw(1); };
+$('#part').addEventListener('click', e => { const b = e.target.closest('[data-do]'); if (!b || b.getAttribute('aria-busy')) return; const d = b.dataset.do;
+  if (d === 'freeze' || d === 'retry') { b.setAttribute('aria-busy', 'true'); setTimeout(() => go('off'), 450); }
+  if (d === 'thaw') { const was = st; go('on'); ui.toast('Your card works again', { kind: 'good', action: 'Freeze again', onAction() { go(was); } }); }
+  if (d === 'gone') ui.open('gone', b);
+  if (d === 'later') { ask = 3; go('off'); ui.toast(`We ask again on ${day(3, 1)}`); }
+  if (d === 'wallet') { b.outerHTML = `<button class="ui-btn ui-btn--done ui-btn--xl" aria-disabled="true">${ic('check')}Ready on this phone</button>`; ui.toast('Hold this phone to a card reader to pay', { kind: 'good' }); } });
+$('#part').addEventListener('change', e => { if (e.target.id === 'ask') { ask = +e.target.value; ui.toast(ask ? `We ask again ${ask === 1 ? 'tomorrow' : 'on ' + day(ask, 1)}` : 'We will not ask. It stays frozen'); } });
+$('#gone').addEventListener('close', () => { if ($('#gone').returnValue === 'yes') go('gone'); });
+document.addEventListener('ui:state', () => { st = { frozen: 'off', 'freeze-failed': 'failed', 'three-days-later': 'still', replaced: 'gone' }[ui.state] || 'on'; draw(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notes beside the video</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.top { display: flex; align-items: center; gap: var(--sp-3); min-height: 52px; padding: 6px var(--sp-6); border-bottom: 1px solid var(--line); }
+.top b { font-weight: var(--fw-strong); } .top span { margin-left: auto; color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; }
+h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; text-wrap: balance; }
+h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+p { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; }
+.at { flex: none; display: inline-flex; align-items: center; justify-content: center; min-height: 28px; padding: 0 8px; border: 1px solid var(--line-press); border-radius: var(--r-sm); background: var(--surface); color: var(--accent); font: inherit; font-size: var(--fs-13); font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; cursor: pointer; } .at:hover { background: var(--wash-1); }
+@media (max-width: 640px) { .top { padding: 6px var(--sp-4); } .at { min-height: 44px; min-width: 52px; } }
+/* the video: a shared screen drawn from the time */
+.film { min-width: 0; } .film__pic { position: relative; container-type: inline-size; overflow: hidden; border-radius: var(--r-lg); background: color-mix(in oklab, var(--text) 9%, var(--bg)); }
+.film__in { height: 56.25cqw; padding: 2.4cqw 5cqw 0; font-size: 2.15cqw; }
+.sheet { overflow: hidden; border: 1px solid var(--line); border-radius: .5em; background: var(--surface); color: var(--text); } .sheet p { margin: 0; padding: .5em 1em; border-bottom: 1px solid var(--line); font-family: var(--font-mono); font-size: 1.15em; } .sheet p span { margin-right: 1em; color: var(--text-muted); }
+.sheet table { width: 100%; border-collapse: collapse; table-layout: fixed; font-variant-numeric: tabular-nums; } .sheet td { height: 2.5em; padding: 0 .7em; border: 1px solid var(--line); text-align: right; white-space: nowrap; } .sheet td:first-child { text-align: left; } .sheet tr:first-child td { font-weight: var(--fw-strong); } .sheet td.is-bad { background: color-mix(in oklab, var(--bad) 11%, var(--surface)); } .sheet td.is-on { box-shadow: inset 0 0 0 .16em var(--accent); } .sheet td.is-empty { box-shadow: inset 0 0 0 .16em var(--warn); }
+.film__key { display: grid; place-content: center; justify-items: center; gap: .5em; height: 44cqw; font-size: 2.6cqw; } .film__key b { padding: .35em .8em; border: 1px solid var(--line-press); border-bottom-width: .16em; border-radius: .25em; background: var(--surface); font-family: var(--font-mono); font-size: 2.3em; line-height: 1.2; } .film__key span { font-family: var(--font-mono); font-size: 1.3em; }
+.film__words { position: absolute; left: 50%; bottom: 1.6cqw; width: max-content; max-width: 90%; margin: 0; padding: 5px 12px; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); font-size: clamp(13px, 2cqw, 18px); line-height: 1.4; text-align: center; transform: translateX(-50%); }
+.film__bar { display: flex; align-items: center; gap: var(--sp-2); min-height: 48px; } .film__bar time { font-size: var(--fs-13); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.film__line { position: relative; flex: 1; min-width: 0; display: grid; align-items: center; } .film__line .ui-range { width: 100%; } .film__marks { position: absolute; inset: 0 8px; pointer-events: none; }
+.film__marks button { position: absolute; top: 50%; width: 24px; height: 24px; margin: -29px 0 0 -12px; padding: 0; border: 0; background: none; pointer-events: auto; cursor: pointer; } .film__marks button::after { content: ""; position: absolute; left: 7px; bottom: 2px; width: 10px; height: 10px; border-radius: 50% 50% 50% 0; background: var(--text-muted); transform: rotate(-45deg); } .film__marks button.is-on::after, .film__marks button:hover::after { background: var(--accent); }
+@media (max-width: 640px) { .film__pic { border-radius: 0; } .film__in { height: 68cqw; font-size: 2.5cqw; padding-inline: 3cqw; } .film__key { height: 54cqw; } .film__bar { padding: 0 var(--sp-3) 0 var(--sp-1); } .film__marks button { pointer-events: none; } }
+.page { display: grid; grid-template-columns: minmax(0, 1fr) 400px; min-height: calc(100dvh - 53px); } .page > main { min-width: 0; padding: var(--sp-6); display: grid; align-content: start; gap: var(--sp-3); }
+.side { display: flex; flex-direction: column; min-width: 0; border-left: 1px solid var(--line); height: calc(100dvh - 53px); position: sticky; top: 0; } .side > .ui-tabs { margin: 0; padding: 0 var(--sp-3); }
+#p-notes { flex: 1; min-height: 0; display: flex; flex-direction: column; } #p-notes[hidden] { display: none; } #p-list { overflow: auto; }
+#text { flex: 1; min-height: 220px; width: 100%; padding: var(--sp-5); border: 0; outline-offset: -2px; background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-16); line-height: 26px; resize: none; } #text::placeholder { color: var(--text-muted); }
+.saved { display: flex; align-items: center; gap: 6px; min-height: 44px; margin: 0; padding: 6px var(--sp-5); border-top: 1px solid var(--line); color: var(--text-muted); font-size: var(--fs-13); } .saved.is-off { color: var(--text); } .saved.is-off svg { color: var(--warn); flex: none; }
+.les { margin: 0; padding: var(--sp-2) 0; list-style: none; } .les button { display: grid; gap: 2px; width: 100%; min-height: 48px; padding: 8px var(--sp-5); border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .les button:hover { background: var(--wash-1); } .les [aria-current] { background: var(--wash-accent); } .les small { overflow: hidden; color: var(--text-muted); font-size: var(--fs-13); text-overflow: ellipsis; white-space: nowrap; }
+.go { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3); } .soon { display: grid; place-content: center; aspect-ratio: 16 / 9; border-radius: var(--r-lg); background: var(--surface-2); color: var(--text-muted); text-align: center; } [hidden] { display: none !important; }
+@media (max-width: 860px) { .page { display: block; } .page > main { padding: 0; gap: 0; position: sticky; top: 0; z-index: 3; background: var(--surface); border-bottom: 1px solid var(--line); } .go { padding: 0 var(--sp-4) var(--sp-3); } .go h1 { font-size: var(--fs-16); line-height: 22px; } .go .ui-btn { display: none; } .soon { border-radius: 0; } .side { position: static; height: auto; border: 0; } .side > .ui-tabs { padding: 0 var(--sp-2); } #text { min-height: 260px; padding: var(--sp-4); field-sizing: content; } .saved { padding-inline: var(--sp-4); } .les button { padding-inline: var(--sp-4); } }
+</style>
+</head>
+<body>
+<header class="top"><b>Spreadsheets for work</b><span id="far"></span></header>
+<div class="page">
+  <main><div id="film"></div><div class="soon" id="soon" hidden></div><div class="go"><h1 id="title"></h1><button class="ui-btn" id="next">Next lesson<i data-ui-icon="arrow-right sm"></i></button></div></main>
+  <aside class="side" aria-label="Notes and lessons">
+    <div class="ui-tabs" role="tablist" aria-label="Beside the video"><button class="ui-tab" role="tab" aria-controls="p-notes" id="tab-notes">My notes</button><button class="ui-tab" role="tab" aria-controls="p-list" id="tab-list">Lessons</button></div>
+    <div id="p-notes"><textarea id="text" aria-label="My notes for this lesson" placeholder="Write while you watch. Only you see this." spellcheck="true"></textarea><p class="saved" id="saved" role="status"></p></div>
+    <div id="p-list"><ul class="les" id="les"></ul></div>
+  </aside>
+</div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, clamp = (n, a, b) => Math.min(b, Math.max(a, n));
+const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+const TITLE = 'Keep one cell fixed when you copy a formula';
+const END = 172;
+const WORDS = [
+  [0, 'Priya sold 42,500 this month, and her commission is 8 per cent.'], [7, 'The rate sits in one place, in cell E2.'], [14, 'So in C2 we write B2 times E2, and the answer is right.'],
+  [24, 'Now copy that formula down to everybody else.'], [31, 'And every other commission comes out as nothing.'],
+  [40, 'Look at what C3 holds now: B3 times E3.'], [48, 'B2 has become B3, and that is what we wanted.'], [56, 'But E2 has become E3, and E3 is empty.'], [65, 'A copied formula moves every cell in it by the same step.'],
+  [76, 'To keep a cell where it is, put a dollar sign before the letter and before the number.'], [88, 'So write B2 times dollar E dollar 2, and copy it down again.'], [98, 'Now every row finds the rate, and all five answers are right.'],
+  [110, 'You do not have to type the dollar signs.'], [116, 'Click the cell in the formula and press F4.'], [124, 'On some laptops you hold Fn and press F4.'],
+  [134, 'One dollar sign locks one half.'], [141, 'Before the letter it locks the column, before the number it locks the row.'], [153, 'You need that when you copy to the side as well as down.'], [162, 'Now try it yourself, with five prices and one discount.'],
+];
+const PEOPLE = [['Priya', 42500], ['Malik', 38200], ['Imogen', 51900], ['Tomasz', 27400], ['Ana', 33750]];
+function picture(t) {
+  if (t >= 110 && t < 134) return '<div class="film__key"><b>F4</b><span>E2 &rarr; $E$2</span></div>';
+  if (t >= 134) return '<div class="film__key"><span>$E2 locks the column</span><span>E$2 locks the row</span><span>$E$2 locks both</span></div>';
+  const copied = t >= 24, fixed = t >= 98, wrong = t >= 31 && !fixed, bar = fixed ? ['C3', '=B3*$E$2'] : t >= 88 ? ['C2', '=B2*$E$2'] : t >= 40 ? ['C3', '=B3*E3'] : ['C2', '=B2*E2'];
+  const n = (v, d = 0) => v.toLocaleString('en-AU', { minimumFractionDigits: d });
+  return `<div class="sheet"><p><span>${bar[0]}</span>${bar[1]}</p><table><tr><td>Name</td><td>Sales</td><td>Commission</td><td>Rate</td></tr>${PEOPLE.map(([who, v], i) =>
+    `<tr><td>${who}</td><td>${n(v)}</td><td class="${wrong && i ? 'is-bad ' : ''}${bar[0] === `C${i + 2}` ? 'is-on' : ''}">${!i || fixed ? n(v * .08, 2) : copied && t >= 31 ? '0.00' : ''}</td><td class="${i === 1 && t >= 56 && t < 88 ? 'is-empty' : ''}">${i ? '' : '8%'}</td></tr>`).join('')}</table></div>`;
+}
+const wordAt = (t) => WORDS.findLast(([a]) => a <= t);
+/* film(place, { at, marks, time }): marks() gives [{ t, id, label }], time(t) runs when the second changes */
+function film(place, { at = 0, marks = () => [], time = () => {}, pick = () => {} } = {}) {
+  place.classList.add('film');
+  place.innerHTML = `<div class="film__pic"><div class="film__in" role="img" aria-label="A spreadsheet with sales and commission"></div><p class="film__words"></p></div>
+    <div class="film__bar"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-play aria-label="Play">${ui.icon('play')}</button><div class="film__line"><input class="ui-range" type="range" min="0" max="${END}" value="${at}" aria-label="Place in the video"><div class="film__marks"></div></div><time></time></div>`;
+  const pic = $('.film__in', place), cap = $('.film__words', place), line = $('input', place), btn = $('[data-play]', place), pins = $('.film__marks', place);
+  let shown = -1, drawn = '', last = 0;
+  const f = { t: at, playing: false,
+    draw() { const s = Math.floor(f.t); if (s === shown) return; shown = s; const p = picture(s); if (p !== drawn) pic.innerHTML = drawn = p; cap.textContent = wordAt(s)[1]; line.value = s; line.setAttribute('aria-valuetext', clock(s)); $('time', place).textContent = `${clock(s)} / ${clock(END)}`; f.lit(); time(s); },
+    set(on) { if (on && f.t >= END) f.t = 0; f.playing = on; btn.innerHTML = ui.icon(on ? 'pause' : 'play'); btn.setAttribute('aria-label', on ? 'Pause' : 'Play'); last = 0; if (on) requestAnimationFrame(step); },
+    play() { f.set(true); }, pause() { f.set(false); }, seek(t) { f.t = clamp(t, 0, END); f.draw(); },
+    marks() { pins.innerHTML = marks().map((m) => `<button type="button" tabindex="-1" data-t="${m.t}" data-id="${m.id}" aria-label="${esc(m.label)}, ${clock(m.t)}" style="left:${m.t / END * 100}%"></button>`).join(''); f.lit(); },
+    lit() { const now = $$('button', pins).findLast((b) => +b.dataset.t <= f.t + .5 && f.t - b.dataset.t < 12); $$('button', pins).forEach((b) => b.classList.toggle('is-on', b === now)); } };
+  const step = (n) => { if (!f.playing) return; if (last && !hf.paused) f.t += Math.min(.25, (n - last) / 1000); last = n; if (f.t >= END) { f.t = END; f.set(false); } f.draw(); requestAnimationFrame(step); };
+  btn.onclick = () => f.set(!f.playing); line.oninput = () => f.seek(+line.value);
+  pins.onclick = (e) => { const b = e.target.closest('button'); if (b) { f.seek(+b.dataset.t); pick(b.dataset.id); } };
+  f.marks(); queueMicrotask(() => f.draw()); return f;
+}
+/* one page of notes for each lesson */
+const LESSONS = [
+  { n: 5, name: 'Add up a column', text: 'SUM(B2:B6) adds everything between.\nAlt and = writes it for me.' },
+  { n: 6, name: 'Write your own formula', text: 'Always start with =\nClick the cells, do not type their names.' },
+  { n: 7, name: 'Copy a formula', text: 'Pull the small square in the corner down.\nDouble-click it: fills to the end of the list.' },
+  { n: 8, name: 'Work with percentages', text: '' },
+  { n: 9, name: TITLE, text: '- Commission came out as 0.00 because E2 moved to E3\n- $E$2 keeps the cell where it is\n- F4 puts the dollar signs in\n\nFix this in the December bonus sheet. The freight rate has the same problem.' },
+  { n: 10, name: 'Averages, highest and lowest', text: '' },
+];
+let now = 4, timer = 0;
+const text = $('#text'), saved = $('#saved'), offline = () => ui.state === 'offline';
+const video = film($('#film'), { at: 98 });
+const say = (t, off) => { saved.classList.toggle('is-off', !!off); saved.innerHTML = t && `${ui.icon(off ? 'offline' : 'check', 'sm')}<span>${t}</span>`; };
+const list = () => { $('#les').innerHTML = LESSONS.map((l, i) => `<li><button type="button" data-i="${i}" ${i === now ? 'aria-current="true"' : ''}><span>${l.n}. ${esc(l.name)}</span>${l.text.trim() ? `<small>${esc(l.text.trim().split('\n').join(' '))}</small>` : ''}</button></li>`).join(''); };
+function open(i) {
+  save(); now = i; const l = LESSONS[i]; video.pause();
+  $('#title').textContent = l.name; $('#far').textContent = `Lesson ${l.n} of 24`; text.value = l.text; text.scrollTop = 0;
+  $('#film').hidden = l.n !== 9; $('#soon').hidden = l.n === 9; $('#soon').textContent = `Video of lesson ${l.n}`; $('#next').hidden = i === LESSONS.length - 1;
+  say(l.text ? offline() ? 'You are offline. Kept on this computer.' : 'Saved' : '', l.text && offline()); list();
+}
+function save() { if (!timer) return; clearTimeout(timer); timer = 0; LESSONS[now].text = text.value; say(offline() ? 'You are offline. Kept on this computer.' : 'Saved', offline()); list(); }
+text.oninput = () => { LESSONS[now].text = text.value; if (!offline()) say(''); clearTimeout(timer); timer = setTimeout(save, 800); }; text.onblur = save;
+text.onkeydown = (e) => { /* Enter in a list starts the next point, Enter on an empty point ends the list */
+  if (e.key !== 'Enter' || e.shiftKey || e.isComposing) return; const a = text.value.lastIndexOf('\n', text.selectionStart - 1) + 1, row = text.value.slice(a, text.selectionStart);
+  if (!row.startsWith('- ')) return; e.preventDefault(); if (row === '- ') { text.setSelectionRange(a, text.selectionStart); document.execCommand('delete'); } else document.execCommand('insertText', false, '\n- '); };
+$('#les').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; open(+b.dataset.i); $('#tab-notes').click(); };
+$('#next').onclick = () => { open(now + 1); };
+document.addEventListener('ui:state', () => { const s = ui.state; LESSONS[4].text = s === 'empty' ? '' : LESSONS[4].text; timer = 0; now = 4; open(4); });
+</script>
+</body>
+</html>

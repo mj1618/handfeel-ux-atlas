@@ -71,3 +71,6 @@ The sheet fills the screen, and the bar has two rows within reach of the thumb. 
 - [Image annotation](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/annotate.md) in Image editors: Draw arrows, boxes and text on the photo, and cover what is private.
 - [Draw your signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields/draw-signature.md) in Signature fields: An empty box with a line. Sign on it with a finger, pen or mouse.
 - [Whiteboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors/whiteboard.md): An open surface for sticky notes, boxes and arrows that several people move at once.
+- Alternative to [Pen tool](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools/pen-tool.md) in Pen and brush tools: Click for a corner, drag for a curve, and press the first point to close the outline.
+- Alternative to [Brush library](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools/brush-library.md) in Pen and brush tools: A grid of brushes, each shown as a painted stroke. Search by name or narrow it by tag.
+- Alternative to [Freehand pencil](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools/freehand-pencil.md) in Pen and brush tools: Draw the outline in one movement, smooth it afterwards, and draw over any part again.

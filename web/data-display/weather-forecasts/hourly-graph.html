@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hourly graph: temperature, rain and wind on one time line</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); font-size: var(--fs-14); line-height: var(--lh-14); }
+  .wi { display: inline-block; width: 28px; height: 28px; flex: none; vertical-align: middle; } .wi { --sun: var(--c4); } @supports (color: oklch(from red l c h)) { .wi { --sun: oklch(from var(--c4) calc(l + .13) calc(c + .04) h); } } .wi .s { fill: var(--sun); stroke: var(--sun); } .wi .m { fill: var(--text-muted); } .wi .c { fill: color-mix(in oklab, var(--text-muted) 45%, var(--surface)); } .wi .r { stroke: var(--c1); } .wi .b { fill: var(--sun); }
+  .rainy { color: var(--c1); font-weight: var(--fw-medium); } html[data-theme="plain"] .rainy { color: color-mix(in oklab, var(--c1) 80%, var(--text)); }
+  .example { margin: 0; color: var(--text-muted); font-size: var(--fs-13); }
+  h1, h2, h3, p { margin: 0; }
+  .box { max-width: 1160px; margin: 0 auto; padding: 28px 32px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; } .head { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; } h1 { font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); }
+  .read { display: flex; align-items: center; gap: 28px; min-height: 60px; font-variant-numeric: tabular-nums; } .read b { font-size: 34px; line-height: 40px; font-weight: 400; } .read > div:first-child { min-width: 128px; font-weight: var(--fw-strong); font-size: var(--fs-16); } .read small { display: block; color: var(--text-muted); font-size: var(--fs-13); font-weight: 400; } .read .v { font-size: var(--fs-16); min-width: 92px; } .read .t { display: flex; align-items: center; gap: 10px; min-width: 112px; }
+  .g { position: relative; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: crosshair; } .g svg.plot { display: block; width: 100%; overflow: visible; } .g:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: 4px; }
+  .plot text { fill: var(--text-muted); font-size: 12px; font-variant-numeric: tabular-nums; } .plot .day { fill: var(--text); font-size: 14px; font-weight: 600; } .plot .val { fill: var(--text); font-size: 13px; font-weight: 600; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; } .plot .grid { stroke: var(--line); } .plot .mid { stroke: var(--line-press); } .plot .nite { fill: var(--surface-2); opacity: .7; } .plot .line { fill: none; stroke: var(--c2); stroke-width: 2.5; stroke-linejoin: round; } .plot .rain { fill: var(--c1); } .plot .arrow { stroke: var(--text-muted); stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; } .plot .strong { stroke: var(--text); stroke-width: 2; } .plot .cur { stroke: var(--text); stroke-width: 1.5; } .plot .dot { fill: var(--c2); stroke: var(--surface); stroke-width: 2; }
+  @media (max-width: 640px) { .box { padding: 16px; } .read { gap: 6px 14px; flex-wrap: wrap; } .read > div:first-child { flex: 1 0 100%; display: flex; gap: 8px; align-items: baseline; } .read .v { min-width: 84px; font-size: var(--fs-14); } .read b { font-size: 28px; } .read .t { min-width: 92px; } .head .ui-segment { width: 100%; } .head .ui-segment button { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="box"><div class="head"><h1>Harrow Bay, hour by hour</h1><span class="ui-segment" id="seg" role="group" aria-label="How far ahead"><button type="button" aria-pressed="false" data-value="24">24 hours</button><button type="button" aria-pressed="true" data-value="72">3 days</button><button type="button" aria-pressed="false" data-value="229">10 days</button></span></div>
+  <div class="read" id="read" aria-hidden="true"></div>
+  <div class="g" id="g" tabindex="0" role="slider" aria-label="Hour of the forecast"></div>
+  <p class="example">Shaded: night. Example data for an invented town, not a real forecast.</p></main>
+<script>
+/* Example weather for an invented town: ten days, worked out hour by hour */
+const today = ui.date.today(), NOW = 10; /* it is 10 am */
+const DAYS = [
+  { lo: 15, hi: 27, sky: 'partly', word: 'Rain in the late afternoon', wind: 22, dir: 200, uv: 9, rain: [[16, 1.2, 60], [17, 3.4, 80], [18, 1.6, 70]] },
+  { lo: 13, hi: 20, sky: 'rain', word: 'Showers until the evening', wind: 31, dir: 225, uv: 5, rain: [[4, .6, 50], [5, .8, 60], [8, 1, 70], [9, 1.8, 80], [10, .9, 70], [13, 1.5, 80], [14, 2.1, 90], [17, .5, 50]] },
+  { lo: 12, hi: 21, sky: 'cloud', word: 'Cloudy and dry', wind: 18, dir: 210, uv: 6, rain: [[6, .1, 20]] },
+  { lo: 14, hi: 26, sky: 'sun', word: 'Sunny', wind: 14, dir: 160, uv: 11, rain: [] },
+  { lo: 17, hi: 33, sky: 'sun', word: 'Sunny and hot', wind: 19, dir: 20, uv: 12, rain: [] },
+  { lo: 21, hi: 38, sky: 'sun', word: 'Very hot and windy', wind: 44, dir: 350, uv: 12, rain: [] },
+  { lo: 16, hi: 24, sky: 'storm', word: 'Thunderstorms in the afternoon', wind: 36, dir: 240, uv: 7, rain: [[13, 2.2, 50], [14, 6.4, 70], [15, 4.1, 70], [16, 1, 40]] },
+  { lo: 14, hi: 22, sky: 'partly', word: 'Some cloud', wind: 20, dir: 190, uv: 9, rain: [[7, .2, 20]] },
+  { lo: 15, hi: 25, sky: 'sun', word: 'Sunny', wind: 16, dir: 170, uv: 11, rain: [] },
+  { lo: 16, hi: 28, sky: 'partly', word: 'Some cloud', wind: 17, dir: 150, uv: 10, rain: [[19, .3, 30]] }];
+const RISE = 5.98, SET = 20.75;
+DAYS.forEach((d, i) => { d.i = i; d.date = ui.date.addDays(today, i); d.name = i ? ui.date.DAYS[d.date.getDay()] : 'Today'; d.short = i ? d.name.slice(0, 3) : 'Today'; d.md = d.date.getDate() + ' ' + ui.date.MONTHS[d.date.getMonth()].slice(0, 3); d.mm = Math.round(d.rain.reduce((s, r) => s + r[1], 0)); d.pc = Math.max(0, ...d.rain.map((r) => r[2])); });
+/* one hour: temperature runs from the low at 5 am to the high at 3 pm */
+function hour(h) {
+  const i = Math.floor(h / 24), d = DAYS[i], k = ((h % 24) + 24) % 24, next = DAYS[Math.min(9, i + 1)], prev = DAYS[Math.max(0, i - 1)], ease = (x) => (1 - Math.cos(Math.PI * x)) / 2;
+  let t = k < 5 ? prev.hi + (d.lo - prev.hi) * ease((k + 9) / 14) : k <= 15 ? d.lo + (d.hi - d.lo) * ease((k - 5) / 10) : d.hi + (next.lo - d.hi) * ease((k - 15) / 14); if (i === 0 && k < 5) t = d.lo + (5 - k) * .5;
+  const r = d.rain.find((x) => x[0] === k), day = k >= 6 && k < 21, wind = Math.round(d.wind * (.45 + .55 * Math.max(0, Math.sin(Math.PI * (k - 4) / 20)) ** 1.2)), sky = r && r[1] >= .3 ? (d.sky === 'storm' ? 'storm' : 'rain') : d.sky === 'rain' || d.sky === 'storm' ? (k % 5 ? 'cloud' : 'partly') : d.sky;
+  return { h, i, k, t: Math.round(t), exact: t, mm: r ? r[1] : 0, pc: r ? r[2] : (d.sky === 'rain' ? 20 : 0), wind, gust: Math.round(wind * 1.5), dir: d.dir + Math.round(12 * Math.sin(k)), uv: day ? Math.max(0, Math.round(d.uv * Math.sin(Math.PI * (k - 6) / 14.5) ** 1.6 || 0)) : 0, hum: Math.round(Math.max(24, Math.min(96, 118 - t * 2.4 + (r ? 20 : 0)))), day, sky: day ? sky : { sun: 'night', partly: 'nightpartly' }[sky] || sky };
+}
+const HOURS = Array.from({ length: 240 }, (_, h) => hour(h));
+const clock = (k) => { k = ((k % 24) + 24) % 24; const m = Math.round((k % 1) * 60), h = Math.floor(k); return `${h % 12 || 12}${m ? ':' + String(m).padStart(2, '0') : ''} ${h < 12 ? 'am' : 'pm'}`; };
+const WORD = { sun: 'Sunny', partly: 'Partly cloudy', cloud: 'Cloudy', rain: 'Rain', storm: 'Thunderstorm', night: 'Clear', nightpartly: 'Partly cloudy' };
+const FROM = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'], from = (d) => FROM[Math.round((((d % 360) + 360) % 360) / 45) % 8];
+/* pictures: a sun, a moon, a cloud, drops and a flash, put together */
+const SUN = (x, y, r) => `<g class="s" stroke-width="2" stroke-linecap="round"><circle cx="${x}" cy="${y}" r="${r}"/>${[0, 45, 90, 135, 180, 225, 270, 315].map((a) => { const c = Math.cos(a * Math.PI / 180), s = Math.sin(a * Math.PI / 180); return `<path d="M${(x + c * (r + 3)).toFixed(1)} ${(y + s * (r + 3)).toFixed(1)}L${(x + c * (r + 5)).toFixed(1)} ${(y + s * (r + 5)).toFixed(1)}"/>`; }).join('')}</g>`;
+const CLOUD = '<path class="c" d="M9 25a5.500 5.500 0 0 1 .6-11 7.500 7.500 0 0 1 14.200 1.800A4.700 4.700 0 0 1 23.500 25z"/>', LOW = '<path class="c" d="M9 21a5.500 5.500 0 0 1 .6-11 7.500 7.500 0 0 1 14.200 1.800A4.700 4.700 0 0 1 23.500 21z"/>', MOON = (x, y) => `<path class="m" transform="translate(${x} ${y})" d="M7 0a8 8 0 1 0 7 12A8 8 0 0 1 7 0z"/>`;
+const ART = { sun: SUN(16, 16, 6.5), partly: SUN(12, 11, 4.500) + CLOUD, cloud: CLOUD, rain: LOW + '<g class="r" stroke-width="2.200" stroke-linecap="round"><path d="M11 25l-1.500 3.500M17 25l-1.500 3.500M23 25l-1.500 3.500"/></g>', storm: LOW + '<path class="b" d="M17 20l-5 6.500h3.500L14 31l6-7h-3.700z"/>', night: MOON(8, 7), nightpartly: '<g transform="scale(.75) translate(2 -1)">' + MOON(8, 7) + '</g>' + CLOUD };
+const wi = (k, size = 28, label) => `<svg class="wi" viewBox="0 0 32 32" style="width:${size}px;height:${size}px" ${label === false ? 'aria-hidden="true"' : `role="img" aria-label="${WORD[k]}"`}>${ART[k]}</svg>`;
+/* a colour for a temperature, cold to hot, from the series colours */
+const warm = (t) => t <= 20 ? `color-mix(in oklab, var(--c4) ${Math.max(0, (t - 8) / 12 * 100)}%, var(--c1))` : `color-mix(in oklab, var(--c2) ${Math.min(100, (t - 20) / 14 * 100)}%, var(--c4))`;
+const g = document.getElementById('g'), read = document.getElementById('read'); let span = 72, at = NOW, geo;
+function draw() {
+  const W = g.clientWidth, narrow = W < 640, L = 30, T = 42, HT = narrow ? 210 : 250, RT = T + HT + 34, HR = 74, WT = RT + HR + 34, H = WT + 46, hs = HOURS.slice(NOW, NOW + span + 1), step = (W - L - 14) / (hs.length - 1), x = (i) => L + i * step;
+  const lo = Math.floor((Math.min(...hs.map((h) => h.exact)) - 1) / 5) * 5, hi = Math.ceil((Math.max(...hs.map((h) => h.exact)) + 2) / 5) * 5, y = (t) => T + (hi - t) / (hi - lo) * HT, mx = Math.max(4, ...hs.map((h) => h.mm)); let s = '';
+  geo = { hs, x, y, step, L, T, H, RT, HR };
+  /* nights first, then lines, then what matters */
+  for (let i = 0; i < hs.length; i++) if (!hs[i].day) { let j = i; while (j + 1 < hs.length && !hs[j + 1].day) j++; const a = Math.max(L, x(i) - step / 2), b = Math.min(W - 14, x(j) + step / 2); s += `<rect class="nite" x="${a}" y="${T}" width="${b - a}" height="${WT + 14 - T}"/>`; i = j; }
+  for (let t = lo; t <= hi; t += (hi - lo > 20 ? 10 : 5)) s += `<path class="grid" d="M${L} ${y(t)}H${W - 14}"/><text x="${L - 8}" y="${y(t) + 4}" text-anchor="end">${t}°</text>`;
+  s += `<path class="mid" d="M${L} ${RT + HR}H${W - 14}"/><text x="${L + 5}" y="${RT - 10}">Rain, mm an hour</text><text x="${L + 5}" y="${WT - 8}">Wind, km/h</text>`;
+  hs.forEach((h, i) => { if (h.k === 0 && i) s += `<path class="mid" d="M${x(i)} ${T - 22}V${WT - 6}"/>`; });
+  const starts = [0, ...hs.map((h, i) => h.k === 0 && i ? i : 0).filter(Boolean)]; starts.forEach((i, n) => { const w = ((starts[n + 1] ?? hs.length - 1) - i) * step; const d = DAYS[hs[i].i]; if (w > 26) s += `<text class="day" x="${x(i) + (n ? 6 : 0)}" y="${T - 12}">${w > 130 ? (d.i ? d.name + ' ' + d.md : 'Today') : w > 44 ? d.short : d.short.slice(0, 2)}</text>`; });
+  hs.forEach((h, i) => { if (h.mm) { const b = Math.max(2, h.mm / mx * (HR - 16)), w = Math.max(2, (i === hs.length - 1 ? step / 2 : step) - (step > 6 ? 3 : .5)); s += `<rect class="rain" x="${x(i) - (i === hs.length - 1 ? step / 2 - 1.5 : w / 2)}" y="${RT + HR - b}" width="${w}" height="${b}" rx="1"/>`; } });
+  /* a number above each shower, not above each bar */
+  for (let i = 0; i < hs.length; i++) if (hs[i].mm) { let j = i; const near = Math.max(2, Math.ceil(52 / step)); for (let n = i + 1; n < hs.length && n <= j + near; n++) if (hs[n].mm) j = n; const sum = hs.slice(i, j + 1).reduce((a, h) => a + h.mm, 0), top = Math.max(...hs.slice(i, j + 1).map((h) => h.mm)); if (sum >= 1) s += `<text class="val" x="${(x(i) + x(j)) / 2}" y="${RT + HR - top / mx * (HR - 16) - 5}" text-anchor="middle">${Math.round(sum)} mm</text>`; i = j; }
+  s += `<path class="line" d="M${hs.map((h, i) => `${x(i).toFixed(1)} ${y(h.exact).toFixed(1)}`).join('L')}"/>`;
+  DAYS.forEach((d) => { [[15, d.hi, -10], [5, d.lo, 20]].forEach(([k, t, dy]) => { const i = d.i * 24 + k - NOW; if (i < 1 || i >= hs.length - 1 || (step * 24 < 60 && k === 5)) return; s += `<text class="val" x="${Math.min(W - 24, x(i))}" y="${y(t) + dy}" text-anchor="middle">${t}°</text>`; }); });
+  const every = Math.max(1, Math.ceil((narrow ? 34 : 40) / step)), nice = [1, 2, 3, 4, 6, 12, 24].find((n) => n >= every) || 24;
+  hs.forEach((h, i) => { if (h.k % nice || x(i) > W - 20) return; const strong = h.wind >= 35, a = h.dir + 180; s += `<path class="arrow${strong ? ' strong' : ''}" transform="translate(${x(i)} ${WT + 6}) rotate(${a})" d="M0 6V-6M-3.500 -2.500L0 -6L3.500 -2.500"/><text x="${x(i)}" y="${WT + 28}" text-anchor="middle"${strong ? ' style="fill:var(--text);font-weight:600"' : ''}>${h.wind}</text>`; if (step * nice > 30 && nice < 24) s += `<text x="${x(i)}" y="${H}" text-anchor="middle">${narrow ? clock(h.k).replace(' ', '') : clock(h.k)}</text>`; });
+  g.innerHTML = `<svg class="plot" viewBox="0 0 ${W} ${H + 6}" height="${H + 6}" aria-hidden="true">${s}<g id="cur"><path class="cur"/><circle class="dot" r="6"/></g></svg>`; g.setAttribute('aria-valuemin', NOW); g.setAttribute('aria-valuemax', NOW + span); move(Math.min(at, NOW + span));
+}
+function move(h) { at = Math.max(NOW, Math.min(NOW + span, h)); const v = HOURS[at], x = geo.x(at - NOW), c = document.getElementById('cur'); c.firstChild.setAttribute('d', `M${x} ${geo.T}V${geo.H - 14}`); c.lastChild.setAttribute('cx', x); c.lastChild.setAttribute('cy', geo.y(v.exact)); const day = v.i ? DAYS[v.i].name : 'Today';
+  read.innerHTML = `<div><span>${day}</span><small>${at === NOW ? 'Now, 10 am' : clock(v.k)}</small></div><div class="t">${wi(v.sky, 40, false)}<b>${v.t}°</b></div><div class="v"><span class="${v.pc >= 20 ? 'rainy' : ''}">${v.mm ? v.mm + ' mm' : 'Dry'}</span><small>${v.pc}% chance of rain</small></div><div class="v">${v.wind} km/h<small>from the ${from(v.dir)}</small></div>`;
+  g.setAttribute('aria-valuenow', at); g.setAttribute('aria-valuetext', `${day} ${clock(v.k)}: ${WORD[v.sky]}, ${v.t} degrees, ${v.mm ? v.mm + ' millimetres of rain' : 'dry'}, wind ${v.wind} kilometres an hour`); }
+const point = (e) => move(NOW + Math.round((e.clientX - g.getBoundingClientRect().x - geo.L) / geo.step));
+g.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' || e.buttons) point(e); }); g.addEventListener('pointerdown', (e) => { point(e); if (e.pointerType !== 'mouse') g.setPointerCapture(e.pointerId); });
+g.addEventListener('keydown', (e) => { const d = { ArrowLeft: -1, ArrowRight: 1, ArrowDown: -1, ArrowUp: 1, PageUp: 24, PageDown: -24 }[e.key]; if (d) { e.preventDefault(); move(at + d * (e.shiftKey ? 6 : 1)); } if (e.key === 'Home') { e.preventDefault(); move(NOW); } if (e.key === 'End') { e.preventDefault(); move(NOW + span); } });
+document.getElementById('seg').addEventListener('ui:change', (e) => { span = +e.detail.value; draw(); });
+let w = 0; new ResizeObserver(() => { if (g.clientWidth !== w) { w = g.clientWidth; draw(); } }).observe(g);
+document.addEventListener('ui:state', () => { const s = ui.state; span = s === 'one-day' ? 24 : s === 'ten-days' ? 229 : 72; if (innerWidth < 640 && s === 'default') span = 24; at = s === 'hour-chosen' || hf.preview ? 41 - 24 : NOW; if (s === 'windy-day') { span = 229; at = 5 * 24 + 14; } document.querySelectorAll('#seg button').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.value === span)); draw(); });
+</script>
+</body>
+</html>

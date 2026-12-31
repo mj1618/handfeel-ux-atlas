@@ -82,3 +82,4 @@ The passcode dialog comes up from the bottom with the number keys open. Label an
 - [Card flip](https://mj1618.github.io/handfeel-ux-atlas/index/types/virtual-cards/card-flip.md): Press the card and it turns over. Passcode, number and code are on its back.
 - [Card page for the holder](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-cards/my-card.md) in Company cards: Your own card: what is left, a Freeze button, and the receipts you still owe.
 - [One card per shop](https://mj1618.github.io/handfeel-ux-atlas/index/types/virtual-cards/one-card-per-shop.md): Each subscription gets its own card, which locks to the first shop that charges it.
+- Alternative to [Replace card](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-card-help/replace-card.md) in Lost cards and extra cardholders: One page: why, how fast, and where to. Then it lists who needs the new number.

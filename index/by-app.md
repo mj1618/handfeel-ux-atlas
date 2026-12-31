@@ -6,17 +6,17 @@ For somebody starting a product. These types have options made for that kind of 
 ## Shop: products, orders, stock, checkout
 
 - Screens: product-listings, product-pages, baskets, order-detail-pages, shop-home-pages, shop-category-pages, buying-choices, campaign-pages
-- Parts: price-displays, product-option-pickers, promotion-sections, basket-extras, selling-forms, pickup-dropoff, product-personalisers, food-delivery
+- Parts: price-displays, product-option-pickers, promotion-sections, basket-extras, selling-forms, pickup-dropoff, product-personalisers, beauty-furniture-and-flower-shops
 
 ## Accounting: invoices, bills, bank, reports
 
 - Screens: order-history-pages, approvals, accounting-screen, transaction-history-pages, banking-screen, bank-overview-pages, automation-runs, stock-dashboards
-- Parts: invoice-editors, bank-reconciliation, financial-reports, chart-of-accounts, tax-returns, asset-registers, expense-logs, closing-the-books
+- Parts: invoice-editors, bank-reconciliation, chart-of-accounts, tax-returns, asset-registers, expense-logs, closing-the-books, correct-transactions
 
 ## CRM: contacts, deals, quotes
 
 - Screens: customer-profiles, support-inboxes, report-library-pages, quotes, customer-lists, crm-screen, review-management, automation-runs
-- Parts: attention-insights, pipelines, automation-builders, campaigns, funnel-retention-charts, lead-handling, sales-targets, customer-paths
+- Parts: pipelines, automation-builders, campaigns, funnel-retention-charts, lead-handling, sales-targets, customer-paths, automation-steps
 
 ## Help desk: inbox, tickets, help centre
 
@@ -26,7 +26,7 @@ For somebody starting a product. These types have options made for that kind of 
 ## Projects: tasks, boards, plans
 
 - Screens: app-home-pages, task-lists, project-home-pages, approvals, quotes, projects-screen, template-gallery-pages, discussion-pages
-- Parts: kanban, text-editors, task-project-creation, gantt, project-settings, hours-reports, inspections, sales-targets
+- Parts: kanban, text-editors, gantt, project-settings, hours-reports, inspections, sales-targets, transcription
 
 ## Booking: appointments, reservations, calendars
 
@@ -36,7 +36,7 @@ For somebody starting a product. These types have options made for that kind of 
 ## Banking: accounts, payments, cards
 
 - Screens: faq-pages, help-centres, contact-pages, accounting-screen, transaction-history-pages, banking-screen, bank-overview-pages, rewards-referrals
-- Parts: budgets-forecasts, company-cards, send-money, savings-goals, expense-logs, scheduled-payments, insurance-and-loans, virtual-cards
+- Parts: company-cards, send-money, savings-goals, expense-logs, scheduled-payments, insurance-and-loans, virtual-cards, bank-card-help
 
 ## HR: staff, leave, rosters, pay
 

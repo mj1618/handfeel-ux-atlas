@@ -74,3 +74,4 @@ Sentences work as they are. Words wrap in pairs, at least 48 px high, about five
 
 - [Side by side translation](https://mj1618.github.io/handfeel-ux-atlas/index/types/translations/side-by-side-translation.md): Original and translation in columns; point at a sentence and its partner lights up.
 - [Translate selected text](https://mj1618.github.io/handfeel-ux-atlas/index/types/translations/translate-selected-text.md): Mark a word or sentence and see what it means beside it; the page stays as it is.
+- Alternative to [Camera translator](https://mj1618.github.io/handfeel-ux-atlas/index/types/translators/camera-translator.md) in Translators: Point the camera at a sign. The translation stands in place of the words.

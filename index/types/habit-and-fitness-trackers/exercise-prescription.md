@@ -77,3 +77,4 @@ A switch between Plan (3) and Add exercises. The plan opens first, with Send fix
 - [Home exercises with feedback](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/home-exercises.md): Watch the movement, tick each set, then say how much it hurt.
 - [Prescriptions and treatment](https://mj1618.github.io/handfeel-ux-atlas/index/types/prescriptions.md): Prescribe safely, agree on a treatment, and note how it goes.
 - [Workout log with a table per exercise](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/workout-log.md): Each set has weight and repeats from last time filled in; tick it when done.
+- Alternative to [Workout builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans/workout-builder.md) in Workout plans and challenges: Drag exercises into blocks, then type sets, reps and rest. The length adds up on top.

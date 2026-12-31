@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resize on the canvas</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 24px; background: var(--bg); }
+  .ed { max-width: 1120px; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: clip; }
+  .ed__top, .ed__foot { display: flex; align-items: center; gap: 8px; padding: 10px 16px; min-width: 0; } .ed__top { border-bottom: 1px solid var(--line); } .ed__foot { border-top: 1px solid var(--line); min-height: 56px; flex-wrap: wrap; }
+  .ed__top h1 { flex: 1; min-width: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); margin: 0; }
+  .ed__foot p { flex: 1 1 240px; margin: 0; min-width: 0; }
+  .art { display: block; width: 100%; height: 508px; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; outline-offset: -3px; }
+  .art:focus-visible { outline: 3px solid var(--accent); }
+  @media (max-width: 859px) { body { padding: 0; background: var(--surface); } .ed { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; } .ed__top, .ed__foot { padding: 8px 16px; } .art { height: min(440px, 62vh); } }
+  .sheet { position: relative; min-width: 0; } .art { cursor: none; }
+  .ring { position: absolute; left: 0; top: 0; border-radius: 50%; pointer-events: none; border: 1.5px solid var(--ink, currentColor); box-shadow: 0 0 0 1px var(--halo), inset 0 0 0 1px var(--halo); } .ring[hidden] { display: none; }
+  .ring i { position: absolute; border-radius: 50%; border: 1px dashed var(--ink, currentColor); inset: 0; margin: auto; }
+  .colours { display: flex; gap: 2px; } .colour { width: 32px; height: 32px; padding: 0; border: 0; background: none; border-radius: 50%; display: grid; place-items: center; cursor: pointer; } .colour::before { content: ""; width: 20px; height: 20px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px var(--line-press); } .colour[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--primary); }
+  @media (max-width: 639px), (pointer: coarse) { .colour { width: 44px; height: 44px; } .colour::before { width: 26px; height: 26px; } }
+  .art { height: 520px; }
+  .tell { position: absolute; left: 0; top: 0; pointer-events: none; background: var(--strong); color: var(--on-strong); border-radius: var(--r-md); padding: 6px 10px; font-size: var(--fs-13); line-height: var(--lh-13); white-space: nowrap; font-variant-numeric: tabular-nums; } .tell[hidden] { display: none; } .tell b { font-weight: var(--fw-strong); }
+  .fill { position: absolute; left: 0; top: 0; pointer-events: none; } .fill[hidden] { display: none; }
+  .pad { touch-action: none; cursor: move; min-width: 210px; justify-content: center; font-variant-numeric: tabular-nums; } .pad.is-on { background: var(--wash-3); }
+  .how { display: flex; flex-wrap: wrap; gap: 6px 20px; flex: 1 1 300px; font-size: var(--fs-13); } .how span { display: inline-flex; align-items: center; gap: 6px; }
+  @media (max-width: 859px), (pointer: coarse) { .how { display: none; } .pad { flex: 1 1 100%; } .art { height: min(470px, 62vh); } .ed__foot { justify-content: center; } .colours { order: -1; } }
+</style>
+</head>
+<body>
+<main class="ed">
+  <header class="ed__top"><h1>Resize on the canvas</h1>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" type="button" data-ui-tip="Undo" data-ui-tip-key="mod+z" data-ui-key="mod+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="undo"></i></button>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="redo" type="button" data-ui-tip="Redo" data-ui-key="mod+shift+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="redo"></i></button>
+    <button class="ui-btn ui-btn--ghost" id="clear" type="button">Clear</button>
+  </header>
+<div class="sheet" id="sheet"><canvas class="art" id="art" tabindex="0" role="application" aria-label="Sheet with a vase to paint on" aria-describedby="keys"></canvas><div class="ring" id="ring" hidden><i></i></div><canvas class="fill" id="fill" hidden></canvas><div class="tell" id="tell" hidden></div>
+</div>
+  <footer class="ed__foot"><div class="how"><span><kbd class="ui-kbd" data-ui-kbd="alt"></kbd>+ drag</span><span><kbd class="ui-kbd">[</kbd><kbd class="ui-kbd">]</kbd>Size</span><span><kbd class="ui-kbd" data-ui-kbd="shift"></kbd><kbd class="ui-kbd">[</kbd><kbd class="ui-kbd">]</kbd>Hardness</span></div><button class="ui-btn pad" type="button" id="pad"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14M7.5 5.5 10 3l2.5 2.5M7.5 14.5 10 17l2.5-2.5M5.5 7.5 3 10l2.5 2.5M14.5 7.5 17 10l-2.5 2.5" fill="none"/></svg><span id="padtext"></span></button><div class="colours" id="colours" role="group" aria-label="Colour"></div></footer>
+  <p class="ui-sr" id="keys">Arrow keys move the brush, with Shift faster. Space puts it down and lifts it. Square brackets change the size, with Shift the hardness.</p>
+</main>
+<script>
+/* The sample picture: a vase on a table, drawn here. A photo keeps its colours in every theme, so they do not come from the theme. */
+const $ = (s) => document.querySelector(s), tone = (v) => `rgb(${v})`;
+const VASE = 'M272 72H368C368 104 346 120 350 150C355.3 190 432 210 432 290C432 350 400 388 384 412H256C240 388 208 350 208 290C208 210 284.7 190 290 150C294 120 272 104 272 72Z';
+/* The picture is laid out so that the vase fits, whatever shape the screen has. */
+const fit = (w, h) => { const k = Math.min(w / 380, h / 440); return { k, x: 320 - w / k / 2, y: 242 - h / k / 2, w: w / k, h: h / k }; };
+const INKS = { Clay: [178, 92, 62], Blue: [44, 92, 132], Green: [72, 112, 82], Yellow: [222, 164, 58], Black: [40, 38, 36], White: [250, 248, 244] };
+const art = $('#art'), g = art.getContext('2d'), done0 = document.createElement('canvas'), dg = done0.getContext('2d'), wet = document.createElement('canvas'), wg = wet.getContext('2d');
+let view = fit(800, 508), dpr = 1, strokes = [], ahead = [], live = null, colour = 'Clay', pen = null, keyDown = false, lock = false;
+/* A brush is a tip that is stamped again and again along the line. hard: how much of it is solid. gap: distance between stamps, as a part of the size. */
+const TIPS = {
+  round: { gap: .08 }, ink: { gap: .05, press: .85 }, pencil: { gap: .22, grain: .55 }, chalk: { gap: .16, grain: .62 }, marker: { gap: .05, flat: .28, op: .72 }, wash: { gap: .1, op: .42, wet: 1 }, bristle: { gap: .06, hairs: 26 }, spray: { gap: .16, dots: 16 }, soft: { gap: .1, op: .8 }
+};
+const rnd = (s) => () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+const tips = new Map();
+/* One stamp as a small picture, kept for the next time. */
+function tip(b, px, rgb) {
+  const key = [b.tip, Math.round(px * 2), b.hard, rgb].join(); if (tips.has(key)) return tips.get(key); if (tips.size > 240) tips.clear();
+  const n = Math.max(2, Math.ceil(px) + 2), c = document.createElement('canvas'); c.width = c.height = n; const x = c.getContext('2d'), m = n / 2, r = px / 2, t = TIPS[b.tip], rand = rnd(7), hard = Math.min(.98, b.hard / 100), col = (a) => `rgba(${rgb},${a})`;
+  if (t.hairs) { for (let i = 0; i < t.hairs; i++) { const a = rand() * 6.283, d = Math.sqrt(rand()) * r * .95; x.fillStyle = col(.25 + rand() * .7); x.beginPath(); x.arc(m + Math.cos(a) * d, m + Math.sin(a) * d, Math.max(.5, px * .035 * (.5 + rand())), 0, 7); x.fill(); } }
+  else {
+    if (t.flat) { x.translate(m, m); x.rotate(-.7); x.scale(1, t.flat); x.translate(-m, -m); }
+    if (hard > .9) { x.fillStyle = col(1); x.beginPath(); x.arc(m, m, r, 0, 7); x.fill(); } else { const f = x.createRadialGradient(m, m, 0, m, m, r); f.addColorStop(0, col(1)); f.addColorStop(hard, col(1)); f.addColorStop(hard + (1 - hard) * .5, col(.4)); f.addColorStop(hard + (1 - hard) * .8, col(.08)); f.addColorStop(1, col(0)); x.fillStyle = f; x.fillRect(0, 0, n, n); }
+    if (t.grain) { const s = Math.max(1, Math.round(n / 26)); for (let i = 0; i < n; i += s) for (let j = 0; j < n; j += s) if (rand() < t.grain) x.clearRect(i, j, s, s); }
+  }
+  tips.set(key, c); return c;
+}
+/* Stamps the part of a stroke that has not been drawn yet. */
+function stamp(x, s, k, from) {
+  const t = TIPS[s.tip], rgb = s.rgb || INKS[s.colour], p = s.pts; if (!from) from = { i: 0, rest: 0, rand: rnd(s.seed || 3) };
+  const dab = (q) => { const w = Math.max(.8, s.size * (t.press ? 1 - t.press + t.press * q.p : 1) * k); if (t.dots) { x.fillStyle = tone(rgb); for (let i = 0; i < t.dots; i++) { const a = from.rand() * 6.283, d = Math.pow(from.rand(), 1.1 - s.hard / 200) * w / 2; x.globalAlpha = .25 + from.rand() * .6; x.fillRect(q.x * k + Math.cos(a) * d, q.y * k + Math.sin(a) * d, Math.max(1, w * .018), Math.max(1, w * .018)); } x.globalAlpha = 1; return; }
+    const c = tip(s, w, rgb); if (t.grain) { x.save(); x.translate(q.x * k, q.y * k); x.rotate(from.rand() * 6.283); x.drawImage(c, -c.width / 2, -c.height / 2); x.restore(); } else x.drawImage(c, q.x * k - c.width / 2, q.y * k - c.height / 2); };
+  if (!from.i && p.length) { dab(p[0]); from.i = 1; }
+  for (; from.i < p.length; from.i++) { const a = p[from.i - 1], b = p[from.i], l = dist(a, b); let d = from.rest; const step = Math.max(.6 / k, s.size * t.gap); for (; d <= l; d += step) { const f = l ? d / l : 0; dab({ x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f, p: a.p + (b.p - a.p) * f }); } from.rest = d - l; }
+  return from;
+}
+const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+/* A whole stroke has one strength, however often it crosses itself. */
+function lay(x, s, k, cv) { x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = TIPS[s.tip].op || 1; if (TIPS[s.tip].wet || s.tip === 'marker') x.globalCompositeOperation = 'multiply'; x.drawImage(cv, 0, 0); x.restore(); }
+function redo0() {
+  const w = art.width, h = art.height; done0.width = wet.width = w; done0.height = wet.height = h; const k = view.k * dpr; dg.fillStyle = tone([252, 250, 246]); dg.fillRect(0, 0, w, h);
+  dg.setTransform(k, 0, 0, k, -view.x * k, -view.y * k); dg.strokeStyle = tone([188, 180, 168]); dg.lineWidth = 2; dg.stroke(new Path2D(VASE)); dg.beginPath(); dg.moveTo(-2000, 370); dg.lineTo(219, 370); dg.moveTo(412, 370); dg.lineTo(3000, 370); dg.stroke(); dg.setTransform(1, 0, 0, 1, 0, 0);
+  strokes.forEach((s) => { wipe(); stamp(wg, s, k); lay(dg, s, k, wet); }); wipe(); show();
+}
+function wipe() { wg.setTransform(1, 0, 0, 1, 0, 0); wg.clearRect(0, 0, wet.width, wet.height); wg.setTransform(1, 0, 0, 1, -view.x * view.k * dpr, -view.y * view.k * dpr); }
+function show() { g.drawImage(done0, 0, 0); if (live) lay(g, live, 0, wet); buttons(); }
+const buttons = () => { $('#undo').disabled = !strokes.length; $('#redo').disabled = !ahead.length; };
+function size0() { const r = art.getBoundingClientRect(); if (!r.width) return; dpr = Math.min(2, devicePixelRatio || 1); view = fit(r.width, r.height); art.width = r.width * dpr; art.height = r.height * dpr; redo0(); ringAt(pen); }
+const at = (e) => { const r = art.getBoundingClientRect(); return { x: view.x + (e.clientX - r.left) / view.k, y: view.y + (e.clientY - r.top) / view.k }; };
+let run = null, smoothP = .7;
+function begin(p, pressure) { smoothP = pressure || .35; live = { tip: brush.tip, size: brush.size, hard: brush.hard, colour, seed: strokes.length * 91 + 5, pts: [{ ...p, p: smoothP }] }; ahead = []; wipe(); run = stamp(wg, live, view.k * dpr); show(); }
+function go(p, pressure) { const a = live.pts.at(-1), d = dist(a, p); if (d < .7) return; const want = pressure || Math.max(.25, 1 - d / 26); smoothP += (want - smoothP) * .3; live.pts.push({ ...p, p: smoothP }); }
+const flow = () => { run = stamp(wg, live, view.k * dpr, run); show(); };
+function end() { if (!live) return; lay(dg, live, 0, wet); strokes.push(live); live = null; wipe(); show(); }
+function undo() { const s = strokes.pop(); if (s) { ahead.push(s); redo0(); } } function redo() { const s = ahead.pop(); if (s) { strokes.push(s); redo0(); } }
+/* The ring shows how large the brush is. The dashed one inside shows how much of it is solid. */
+const ring = $('#ring');
+function ringAt(p) { pen = p; ring.hidden = !p; if (!p) return; const d = Math.max(3, brush.size * view.k); ring.style.cssText = `width:${d}px;height:${d}px;transform:translate(${(p.x - view.x) * view.k - d / 2}px,${(p.y - view.y) * view.k - d / 2}px);--ink:${tone([40, 38, 36])};--halo:${tone([252, 250, 246])}`; const i = ring.firstElementChild, h = brush.hard; i.style.width = i.style.height = `${h}%`; i.hidden = h > 92 || h < 5 || d < 18; }
+art.addEventListener('pointerdown', (e) => { if (e.button || lock || e.altKey) return; art.setPointerCapture(e.pointerId); keyDown = false; const p = at(e); begin(p, e.pointerType === 'pen' ? e.pressure : 0); ringAt(p); });
+art.addEventListener('pointermove', (e) => { const p = at(e); if (lock) return; if (e.pointerType !== 'touch' || live) ringAt(p); if (live && !keyDown) { (e.getCoalescedEvents?.() || []).concat(e).forEach((x) => go(at(x), x.pointerType === 'pen' ? x.pressure : 0)); flow(); } });
+const lift = (e) => { if (!keyDown) end(); if (e.pointerType === 'touch') ringAt(null); }; art.addEventListener('pointerup', lift); art.addEventListener('pointercancel', lift);
+art.addEventListener('pointerleave', () => { if (!live && !lock) ringAt(null); });
+const MOVES = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+art.addEventListener('keydown', (e) => {
+  if (e.metaKey || e.ctrlKey || lock) return; const m = MOVES[e.key];
+  if (m) { e.preventDefault(); const k = e.shiftKey ? 20 : 6, p = pen || { x: 320, y: 270 }, q = { x: p.x + m[0] * k, y: p.y + m[1] * k }; ringAt(q); if (keyDown && live) { go(q, .7); flow(); } }
+  if (e.key === ' ') { e.preventDefault(); const p = pen || { x: 320, y: 270 }; ringAt(p); keyDown = !keyDown; if (keyDown) { begin({ x: p.x, y: p.y }, .7); ui.say('Brush down'); } else { end(); ui.say('Brush up'); } }
+});
+art.addEventListener('blur', () => { if (keyDown) { keyDown = false; end(); } });
+$('#undo').onclick = undo; $('#redo').onclick = redo; $('#clear').onclick = () => { if (!strokes.length) return; const was = strokes; strokes = []; ahead = []; redo0(); ui.toast('Sheet cleared', { action: 'Undo', onAction() { strokes = [...was, ...strokes]; redo0(); } }); };
+function colours(el) { el.innerHTML = Object.keys(INKS).map((n) => `<button class="colour" type="button" data-ink="${n}" aria-pressed="${n === colour}" aria-label="${n}" style="--c:${tone(INKS[n])}"></button>`).join(''); }
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-ink]'); if (!b) return; colour = b.dataset.ink; document.querySelectorAll('[data-ink]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.ink === colour))); dispatchEvent(new Event('ink')); });
+/* A stroke through some places, as if somebody had drawn it: for the samples. */
+const through = (list, n = 90) => { const o = [], m = list.length - 1, P = (i) => list[Math.max(0, Math.min(m, i))]; for (let j = 0; j <= n; j++) { const f = j / n * m, i = Math.min(m - 1, Math.floor(f)), t = f - i, [a, b, c, d] = [P(i - 1), P(i), P(i + 1), P(i + 2)], h = (k) => .5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t * t + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t * t * t); o.push({ x: h(0), y: h(1), p: .12 + .88 * Math.sin(Math.PI * Math.min(1, .04 + j / n * .96)) }); } return o; };
+const made = (tipName, size, hard, ink, list) => ({ tip: tipName, size, hard, colour: ink, seed: 11, pts: through(list) });
+let brush = { tip: 'round', size: 60, hard: 50 }, hold = null, tellT;
+const narrow = matchMedia('(max-width: 859px)');
+const words = () => { $('#padtext').textContent = `${brush.size} px, ${brush.hard}% hard`; $('#pad').setAttribute('aria-label', `Brush size ${brush.size} pixels, hardness ${brush.hard} per cent. Drag sideways for size, up for hardness, or use the arrow keys.`); };
+/* The brush stands still while it changes: drawn filled, so the soft edge can be seen, with both numbers beside it. */
+function telling(p, stay) {
+  const c = $('#fill'), t = $('#tell'), k = Math.min(2, devicePixelRatio || 1), d = brush.size * view.k, n = Math.ceil(d) + 4, x0 = (p.x - view.x) * view.k, y0 = (p.y - view.y) * view.k; c.width = c.height = n * k; c.style.cssText = `width:${n}px;height:${n}px;transform:translate(${x0 - n / 2}px,${y0 - n / 2}px)`; const im = tip(brush, d * k, INKS[colour]); c.getContext('2d').drawImage(im, (n * k - im.width) / 2, (n * k - im.height) / 2); c.hidden = false;
+  t.innerHTML = `<b>${brush.size}</b> px &nbsp; <b>${brush.hard}</b>% hard`; t.hidden = false; const w = t.offsetWidth, W = art.offsetWidth, right = x0 + d / 2 + 12; const tx = right + w < W - 8 ? right : x0 - d / 2 - 12 - w, inside = tx < 8; t.style.transform = `translate(${inside ? Math.max(8, Math.min(W - w - 8, x0 - w / 2)) : tx}px,${inside ? Math.min(art.offsetHeight - 40, y0 + d / 2 + 10) : y0 - 16}px)`; clearTimeout(tellT); ringAt(p); if (!stay) tellT = setTimeout(quiet, 800); words();
+}
+const quiet = () => { $('#fill').hidden = $('#tell').hidden = true; if (narrow.matches) ringAt(null); };
+const put = (s, h) => { brush.size = Math.max(1, Math.min(200, Math.round(s))); brush.hard = Math.max(0, Math.min(100, Math.round(h / 5) * 5)); };
+const middle = () => ({ x: view.x + view.w / 2, y: view.y + view.h / 2 });
+/* Sideways is size, up is harder. 2 pixels of hand are 1 pixel of size below 40, and one for one above. */
+const start = (e, p) => { hold = { x: e.clientX, y: e.clientY, s: brush.size, h: brush.hard, p }; lock = true; clearTimeout(tellT); telling(p, true); };
+const change = (e) => { const dx = e.clientX - hold.x, dy = hold.y - e.clientY; put(hold.s + dx * (hold.s < 40 ? .5 : 1), hold.h + (Math.abs(dy) > 8 ? (dy - Math.sign(dy) * 8) * .6 : 0)); telling(hold.p, true); };
+const stop = () => { if (!hold) return; const p = hold.p; hold = null; lock = false; $('#pad').classList.remove('is-on'); telling(p); ui.say(`Size ${brush.size}, hardness ${brush.hard} per cent`); };
+art.addEventListener('contextmenu', (e) => e.preventDefault());
+art.addEventListener('pointerdown', (e) => { if (!(e.button === 2 || (e.button === 0 && e.altKey))) return; e.preventDefault(); art.setPointerCapture(e.pointerId); start(e, at(e)); });
+art.addEventListener('pointermove', (e) => { if (hold) change(e); }); art.addEventListener('pointerup', stop); art.addEventListener('pointercancel', stop);
+const pad = $('#pad'); pad.addEventListener('pointerdown', (e) => { if (e.button) return; pad.setPointerCapture(e.pointerId); pad.classList.add('is-on'); start(e, middle()); }); pad.addEventListener('pointermove', (e) => { if (hold) change(e); }); pad.addEventListener('pointerup', stop); pad.addEventListener('pointercancel', stop);
+pad.addEventListener('keydown', (e) => { const m = MOVES[e.key]; if (!m) return; e.preventDefault(); put(brush.size + m[0] * step(), brush.hard - m[1] * 5); telling(middle()); });
+const step = () => brush.size < 10 ? 1 : brush.size < 50 ? 5 : 10;
+/* The keys work anywhere on the page, also in the middle of a stroke: the next part of it has the new size. */
+addEventListener('keydown', (e) => {
+  if (e.metaKey || e.ctrlKey || e.altKey || !/^(BracketLeft|BracketRight)$/.test(e.code) && !'[]{}'.includes(e.key)) return; e.preventDefault(); const more = e.code === 'BracketRight' || e.key === ']' || e.key === '}';
+  if (e.shiftKey) put(brush.size, brush.hard + (more ? 25 : -25)); else put(brush.size + (more ? step() : -(brush.size <= 10 ? 1 : brush.size <= 50 ? 5 : 10)), brush.hard);
+  if (live) { const p = live.pts.at(-1); lay(dg, live, 0, wet); live.part = true; strokes.push(live); live = null; begin(p, 0); live.joined = true; ringAt(p); words(); } else telling(pen || middle());
+});
+/* A stroke whose size changed half way is one stroke for undo. */
+const undo1 = () => { let s; do { s = strokes.pop(); if (s) ahead.push(s); } while (s?.joined); redo0(); }, redo1 = () => { let s; do { s = ahead.pop(); if (s) strokes.push(s); } while (ahead.at(-1)?.joined); redo0(); }; $('#undo').onclick = undo1; $('#redo').onclick = redo1;
+strokes = [made('round', 60, 0, 'Clay', [[246, 300], [300, 276], [340, 296], [396, 262]]), made('round', 16, 100, 'Black', [[250, 356], [320, 340], [390, 358]])];
+colours($('#colours')); words(); new ResizeObserver(() => { size0(); if (['default', 'soft'].includes(ui.state) && !started) { started = true; if (ui.state === 'soft') { put(150, 0); } if (art.offsetWidth) telling({ x: ui.state === 'soft' ? 320 : 330, y: 216 }, true); } }).observe(art); let started = false;
+art.addEventListener('pointerenter', () => { if (!hold) quiet(); });
+</script>
+</body>
+</html>

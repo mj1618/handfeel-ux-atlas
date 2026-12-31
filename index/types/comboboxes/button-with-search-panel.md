@@ -103,6 +103,7 @@ The button stays as it is. It opens a full screen: back arrow, search box, one l
 - [Filter dropdown bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/row-of-dropdowns.md) in Filters: The usual filters sit in a row above the list; each button shows what is chosen.
 - [Inline select](https://mj1618.github.io/handfeel-ux-atlas/index/types/selects/quiet-in-the-sentence.md) in Selects: Looks like text; click it, pick another value, and it is saved.
 - [Assignee picker with availability](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes/who-is-free.md): People listed with status and workload, best choice suggested first.
+- Alternative to [Branch menu with search](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-history-and-branches/branch-menu.md) in Code history and branches: A button shows the branch; press it, type a few letters, and the same page shows the other one.
 
 ## Tested by agents, not by people
 

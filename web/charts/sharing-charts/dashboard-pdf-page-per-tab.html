@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard PDF with a page per tab</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.two { display: grid; grid-template-columns: 320px minmax(0, 1fr); min-height: 100dvh; }
+.set { background: var(--surface); border-right: 1px solid var(--line); padding: 24px; display: grid; gap: 20px; align-content: start; } .set h1 { margin: 0; }
+.tabs { list-style: none; margin: 0; padding: 0; } .tabs li { display: flex; align-items: center; gap: 4px; min-height: 52px; border-bottom: 1px solid var(--line); } .tabs .ui-choice { flex: 1; min-width: 0; }
+.desk { padding: 32px; min-width: 0; display: grid; gap: 24px; justify-items: center; align-content: start; background: var(--surface-2); height: 100dvh; overflow-y: auto; }
+.scale { position: relative; } .scale .sheet { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.sheet { position: relative; overflow: hidden; max-width: none; padding: 0; margin: 0; }
+.sheet h2 { margin: 0; font-size: 24px; line-height: 32px; } .sheet h3 { margin: 0 0 8px; font-size: 16px; line-height: 24px; } .sheet p { margin: 0; }
+.sheet table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 20px; } .sheet th { text-align: left; font-weight: 600; border-bottom: 1px solid var(--line-field); padding: 6px 8px 6px 0; } .sheet td { border-bottom: 1px solid var(--line); padding: 6px 8px 6px 0; } .sheet .n { text-align: right; padding-right: 0; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hb { display: grid; grid-template-columns: 150px minmax(0, 1fr) 72px; gap: 12px; align-items: center; font-size: 14px; line-height: 20px; padding: 5px 0; } .hb i { display: block; height: 14px; border-radius: 0 3px 3px 0; background: var(--c1); } .hb b { text-align: right; font-variant-numeric: tabular-nums; }
+.figs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; } .figs b { display: block; font-size: 24px; line-height: 32px; font-variant-numeric: tabular-nums; } .figs span { font-size: 14px; color: var(--text-muted); }
+.sheet { padding: 0; } .in { position: absolute; inset: 48px 56px 56px; display: grid; gap: 28px; align-content: start; }
+.top { display: flex; justify-content: space-between; gap: 24px; align-items: baseline; border-bottom: 1px solid var(--line-field); padding-bottom: 12px; } .top p { font-size: 14px; color: var(--text-muted); text-align: right; }
+.end { position: absolute; left: 56px; right: 56px; bottom: 24px; display: flex; justify-content: space-between; font-size: 13px; color: var(--text-muted); }
+.toc { list-style: none; margin: 0; padding: 0; } .toc li { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 16px; } .cover h2 { font-size: 32px; line-height: 40px; margin-top: 160px; }
+.gone { border: 1px solid var(--line-field); padding: 24px; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } .desk { height: auto; padding: 16px 16px 96px; } .set { border: 0; border-bottom: 1px solid var(--line); padding: 16px; } .go { position: fixed; z-index: 2; left: 0; right: 0; bottom: 0; padding: 12px 16px; background: var(--surface); border-top: 1px solid var(--line); } }
+@media print { .set { display: none; } .two, .desk { display: block; padding: 0; height: auto; min-height: 0; overflow: visible; background: none; } .scale { width: auto !important; height: auto !important; break-after: page; } .scale:last-child { break-after: auto; } .scale .sheet { transform: none !important; box-shadow: none; position: relative; } .sheet { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+</style>
+</head>
+<body>
+<style id="paper-size"></style>
+<main class="two">
+  <form class="set" id="set"><h1 class="ui-title">Dashboard as PDF</h1>
+    <div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="print"></button></div>
+    <div id="warn"></div>
+    <section aria-labelledby="h-tabs"><div class="ui-heading"><h2 id="h-tabs">Tabs</h2></div><ul class="tabs" id="tabs"></ul></section>
+    <label class="ui-choice"><input class="ui-check" type="checkbox" id="cover"><span>Cover page with contents</span></label>
+    <div class="ui-field"><label class="ui-label" for="paper">Paper</label><span class="ui-select"><select id="paper"><option value="a4">A4</option><option value="letter">US Letter</option></select></span></div>
+  </form>
+  <section class="desk" id="desk" aria-label="Preview of all pages" tabindex="0"></section>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const WEEKS = ['5 Oct', '12 Oct', '19 Oct', '26 Oct', '2 Nov', '9 Nov', '16 Nov', '23 Nov', '30 Nov', '7 Dec', '14 Dec', '21 Dec'];
+const SALES = [24100, 25300, 24800, 26200, 27400, 26900, 18400, 28700, 31900, 33600, 35200, 29800];
+const ONLINE = [13900, 14800, 14300, 15400, 16200, 15900, 8200, 17300, 20100, 21700, 22600, 19400];
+const SHOP = SALES.map((v, i) => v - ONLINE[i]);
+const usd = (n) => '$' + Math.round(n).toLocaleString('en-AU');
+// Bars with their figures written on them: a still picture and a sheet of paper have no hover.
+function bars(el, { labels, values, h = 200 }) {
+  const draw = () => {
+    const w = el.clientWidth; if (!w) return;
+    const T = 22, B = 24, top = Math.max(...values), low = values.indexOf(Math.min(...values)), n = values.length - 1, slot = w / labels.length, bw = Math.min(56, slot * 0.68), every = Math.ceil(48 / slot);
+    el.innerHTML = `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true" style="display:block"><line class="ui-chart__base" x1="0" x2="${w}" y1="${h - B}" y2="${h - B}"/>` + values.map((v, i) => {
+      const bh = (h - T - B) * v / top, x = slot * i + (slot - bw) / 2, y = h - B - bh, mid = slot * (i + 0.5), say = slot >= 46 || i === n || i === low || (v === top && n - i > 1);
+      return `<path class="ui-chart__bar ui-s1" d="M${x} ${h - B}v${3 - bh}q0 -3 3 -3h${bw - 6}q3 0 3 3v${bh - 3}z"/>${say ? `<text class="ui-chart__label" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round" x="${Math.min(mid, w - 19)}" y="${y - 7}" text-anchor="middle">$${(v / 1000).toFixed(1)}k</text>` : ''}${(n - i) % every ? '' : `<text class="ui-chart__tick" x="${Math.min(mid, w - 19)}" y="${h - 6}" text-anchor="middle">${labels[i]}</text>`}`;
+    }).join('') + '</svg>';
+  };
+  draw(); el.watch?.disconnect(); let was = el.clientWidth; el.watch = new ResizeObserver(() => { if (el.clientWidth !== was) { was = el.clientWidth; draw(); } }); el.watch.observe(el);
+}
+// The sheet is drawn at its true size and only looks smaller on the screen, so the print is exactly the preview.
+const PAPER = { a4: [794, 1123, 'A4'], letter: [816, 1056, 'letter'] };
+const setPaper = (w, h, size) => { $('#paper-size').textContent = `@page { size: ${size}; margin: 0; } @media print { .sheet { width: ${w}px; height: ${h}px; } }`; };
+const share = (rows, max) => rows.map(([name, v]) => `<div class="hb"><span>${name}</span><i style="width:${v / max * 100}%"></i><b>${usd(v)}</b></div>`).join('');
+const BEST = [['Desk chairs', 71400], ['Copy paper, A4', 58900], ['Gift sets', 44200], ['Standing desks', 41800], ['Toner', 36700], ['Notebooks', 21500]];
+const CUST = [['Bellbird Primary School', 38400], ['Okafor and Daughters', 29150], ['Northcote Legal', 22800], ['Harbour Clinic Group', 19600], ['City Library Service', 17250]];
+const table = (head, rows) => `<table><thead><tr>${head.map((h, i) => `<th class="${i > head.length - 2 ? 'n' : ''}">${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => `<td class="${i > r.length - 2 ? 'n' : ''}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+const SUM = SALES.reduce((a, b) => a + b, 0), WHO = [...CUST.map((c) => c[0]), 'Harrow Street Studio', 'Pell and Rowe Architects', 'Wattle Park Kindergarten', 'Ridgeway Physio', 'Lindqvist-Abernathy Family Dentistry'];
+const ORDERS = Array.from({ length: 46 }, (_, i) => ['#' + (4182 - i), ui.date.text(ui.date.addDays(ui.date.today(), -Math.floor(i / 5) - 1)), WHO[(i * 7) % WHO.length], '$' + (84 + (i * 137) % 940).toLocaleString('en-AU') + '.' + ['00', '50', '95'][i % 3]]);
+const TABS = {
+  sales: ['Sales', () => [`<div class="figs"><div><b>${usd(SUM)}</b><span>Sales, up 9% on last year</span></div><div><b>1,284</b><span>Orders, 1,190 last year</span></div><div><b>${usd(SUM / 1284)}</b><span>Average order</span></div></div><div><h3>Sales by week</h3><div class="plot" data-of="all"></div></div><div><h3>Online sales by week</h3><div class="plot" data-of="online"></div></div>`]],
+  orders: ['Orders', () => { const per = 26, out = []; for (let i = 0; i < ORDERS.length; i += per) out.push(`<div><h3>Orders${i ? ', continued' : ' of the last 10 days'}</h3>${table(['Order', 'Date', 'Customer', 'Total'], ORDERS.slice(i, i + per))}</div>`); return out; }],
+  products: ['Products', () => ['<div><h3>Best-selling products</h3>' + share(BEST, BEST[0][1]) + '</div><div><h3>Same figures as a table</h3>' + table(['Product', 'Share of sales', 'Sales'], BEST.map(([p, v]) => [p, Math.round(v / SUM * 100) + '%', usd(v)])) + '</div>']],
+  customers: ['Customers', () => [failed ? '<div class="gone"><h3>Customers could not be loaded</h3><p>This page was printed without its figures on 28 December 2026, 9:12 am.</p></div>' : '<div><h3>Largest customers</h3>' + share(CUST, CUST[0][1]) + '</div>']] };
+let order = Object.keys(TABS), on = new Set(order), failed = false, paper = 'a4';
+function tabs() {
+  $('#tabs').innerHTML = order.map((k, i) => { const p = TABS[k][1]().length; return `<li><label class="ui-choice"><input class="ui-check" type="checkbox" value="${k}" ${on.has(k) ? 'checked' : ''}><span class="ui-choice__text"><span>${TABS[k][0]}</span><span class="ui-small ui-muted">${k === 'customers' && failed ? 'Could not be loaded' : p > 1 ? p + ' pages' : '1 page'}</span></span></label>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-move="-1" data-tab="${k}" aria-label="${TABS[k][0]} earlier" ${i ? '' : 'disabled'}>${ui.icon('arrow-up', 'sm')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-move="1" data-tab="${k}" aria-label="${TABS[k][0]} later" ${i < order.length - 1 ? '' : 'disabled'}>${ui.icon('arrow-down', 'sm')}</button></li>`; }).join('');
+}
+function draw() {
+  const [w, h, name] = PAPER[paper]; setPaper(w, h, name + ' portrait');
+  const pages = order.filter((k) => on.has(k)).flatMap((k) => TABS[k][1]().map((html, i) => ({ k, i, html }))), cover = $('#cover').checked && pages.length, all = pages.length + (cover ? 1 : 0);
+  const sheet = (inside, no) => `<div class="scale"><article class="ui-paper sheet" aria-label="Page ${no} of ${all}" style="width:${w}px;height:${h}px"><div class="in">${inside}</div><div class="end"><span>Marlow Office Supplies</span><span>Page ${no} of ${all}</span></div></article></div>`;
+  $('#desk').innerHTML = (cover ? sheet(`<div class="cover"><h2>Shop report</h2><p>5 October to 27 December 2026, all sales</p></div><ul class="toc">${order.filter((k) => on.has(k)).map((k) => `<li><span>${TABS[k][0]}</span><span>${pages.findIndex((p) => p.k === k) + 2}</span></li>`).join('')}</ul>`, 1) : '')
+    + pages.map((p, i) => sheet(`<header class="top"><h2>${TABS[p.k][0]}</h2><p>5 October to 27 December 2026, all sales</p></header>${p.html}`, i + 1 + (cover ? 1 : 0))).join('') || '<div class="ui-empty"><h3>No pages yet</h3><p>Tick at least one tab.</p></div>';
+  $$('.plot').forEach((p) => bars(p, { labels: WEEKS, values: p.dataset.of === 'online' ? ONLINE : SALES, h: 250 }));
+  $('#print').disabled = !all; $('#print').innerHTML = ui.icon('printer') + (all ? `Print or save ${all} page${all > 1 ? 's' : ''}` : 'Print or save');
+  $('#warn').innerHTML = failed && on.has('customers') ? `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">Customers could not be loaded</p><p>Its page would say so.</p></div><button class="ui-btn ui-btn--sm" type="button" id="retry">Try again</button></div>` : '';
+  if ($('#retry')) $('#retry').onclick = () => { failed = false; tabs(); draw(); $('#print').focus(); ui.toast('Customers loaded'); };
+  look();
+}
+function look() { const [w, h] = PAPER[paper], phone = innerWidth < 860, s = Math.min(1, ($('#desk').clientWidth - (phone ? 32 : 64)) / w, phone ? 1 : 0.82); $$('.scale').forEach((x) => { x.style.width = w * s + 'px'; x.style.height = h * s + 'px'; x.firstElementChild.style.transform = `scale(${s})`; }); }
+const go = (k) => { const i = $$('.sheet').findIndex((p) => $('.top h2', p)?.textContent === TABS[k][0]); if (i >= 0 && innerWidth >= 860) $('#desk').scrollTop = $$('.scale')[i].offsetTop - $('#desk').offsetTop - 32; };
+$('#tabs').onchange = (e) => { on[e.target.checked ? 'add' : 'delete'](e.target.value); draw(); if (e.target.checked) go(e.target.value); };
+$('#tabs').onclick = (e) => { const b = e.target.closest('[data-move]'); if (!b) return; const i = order.indexOf(b.dataset.tab), j = i + +b.dataset.move; [order[i], order[j]] = [order[j], order[i]]; tabs(); draw(); go(b.dataset.tab); const again = $(`[data-tab="${b.dataset.tab}"][data-move="${b.dataset.move}"]`); (again.disabled ? $(`[data-tab="${b.dataset.tab}"]:not(:disabled)`) : again).focus(); ui.say(`${TABS[b.dataset.tab][0]} is now number ${j + 1}`); };
+$('#cover').onchange = () => { draw(); $('#desk').scrollTop = 0; };
+$('#paper').onchange = (e) => { paper = e.target.value; draw(); };
+$('#set').onsubmit = (e) => { e.preventDefault(); print(); };
+addEventListener('resize', look);
+document.addEventListener('ui:state', (e) => queueMicrotask(() => { const s = e.detail?.value ?? ui.state; failed = s === 'tab-not-loaded'; on = new Set(s === 'nothing-ticked' ? [] : order); $('#cover').checked = s === 'with-cover'; tabs(); draw(); if (s === 'long-table') requestAnimationFrame(() => { $('#desk').scrollTop = $$('.scale')[2].offsetTop - $('#desk').offsetTop - 32; if (innerWidth < 860) $$('.scale')[2].scrollIntoView(); }); }));
+</script>
+</body>
+</html>

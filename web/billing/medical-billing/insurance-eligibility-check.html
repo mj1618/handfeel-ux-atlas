@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Insurance check for one patient</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { padding: 0; border: 0; min-width: 0; } p { text-wrap: pretty; }
+  h1, h2 { font-family: var(--font-display); font-weight: var(--fw-strong); text-wrap: balance; } h3 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .ui-status { white-space: normal; } .muted { color: var(--text-muted); } .num { font-variant-numeric: tabular-nums; white-space: nowrap; } .end { margin-top: 40px; font-size: var(--fs-13); color: var(--text-muted); }
+  h1 { font-size: 24px; line-height: 32px; letter-spacing: -.015em; } h2 { font-size: var(--fs-16); line-height: 24px; }
+  .wrap { width: min(1120px, 100% - 64px); margin-inline: auto; padding: 28px 0 48px; }
+  @media (max-width: 860px) { .wrap { width: calc(100% - 32px); padding: 20px 0 40px; } h1 { font-size: 22px; line-height: 28px; } }
+  .two { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 24px 56px; margin-top: 24px; } .ask { display: grid; gap: 16px; align-content: start; }
+  .ans { min-width: 0; min-height: 420px; } .big { font-family: var(--font-display); font-size: 40px; line-height: 46px; font-weight: var(--fw-strong); letter-spacing: -.025em; margin: 10px 0 4px; } .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .facts { margin-top: 28px; } .facts > div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 4px 20px; padding: 14px 0; border-top: 1px solid var(--line); } .facts dt { color: var(--text-muted); } .facts dd { min-width: 0; } .facts b { font-weight: var(--fw-strong); } .facts .ui-progress { width: 100%; margin-top: 8px; } .facts small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .wait { display: grid; gap: 14px; padding-top: 12px; }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } .ans { order: -1; min-height: 0; } .big { font-size: 32px; line-height: 38px; } .facts > div { grid-template-columns: minmax(0, 1fr); } .is-before .ans { order: 0; } }
+</style>
+</head>
+<body>
+<main class="wrap" id="page">
+  <h1>Grace Ballantyne</h1><p class="muted">Today, 10:30 am with Dana Whitlock</p>
+  <div class="two">
+    <form class="ask" id="f" novalidate aria-label="What to ask the insurer">
+      <div class="ui-field"><label class="ui-label" for="ins">Insurer</label><span class="ui-select"><select id="ins"><option>Northway Health</option><option>Calder Mutual</option></select></span></div>
+      <div class="ui-field"><label class="ui-label" for="mid">Member ID</label><input class="ui-input" id="mid" value="NW 4471 2086" autocomplete="off" spellcheck="false"></div>
+      <div class="ui-field"><label class="ui-label" for="dob">Birth date</label><input class="ui-input" id="dob" value="14 May 1984" autocomplete="off"></div>
+      <div class="ui-field"><label class="ui-label" for="svc">What for</label><span class="ui-select"><select id="svc"><option value="pt">Physical therapy</option><option value="ma">Massage</option></select></span></div>
+      <button class="ui-btn ui-btn--lg" id="go">Ask the insurer</button>
+    </form>
+    <section class="ans" id="ans" aria-live="polite" aria-label="Answer from the insurer"></section>
+  </div>
+  <p class="end">Example data, not medical advice.</p>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape, D = ui.date;
+const bad = (id, text) => { const i = document.getElementById(id); let e = document.getElementById(`${id}-e`); if (!text) { e?.remove(); i.removeAttribute('aria-invalid'); return true; } if (!e) { e = document.createElement('p'); e.className = 'ui-error'; e.id = `${id}-e`; i.closest('.ui-field').append(e); } e.innerHTML = `${ui.icon('alert', 'sm')}<span>${text}</span>`; i.setAttribute('aria-invalid', 'true'); i.setAttribute('aria-describedby', e.id); i.focus(); return false; };
+let at = '10:12 am', taken = false, timer = 0;
+const facts = (rows) => `<dl class="facts">${rows.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`, from = () => `<p class="ui-small muted" style="margin-top:16px">${esc($('#ins').value)} answered at ${at}. Not a promise to pay.</p>`;
+const view = {
+  before: () => `<h2>Not asked yet</h2><p class="muted">The answer takes about ten seconds.</p>`,
+  checking: () => `<div class="wait"><p class="ui-row"><span class="ui-spinner" role="img" aria-label="Asking"></span><b>Asking ${esc($('#ins').value)}</b></p><span class="ui-skel" style="width:50%;height:36px"></span><span class="ui-skel" style="width:80%"></span><span class="ui-skel" style="width:65%"></span></div>`,
+  covered: () => `<span class="ui-badge ui-badge--good">Covered</span><p class="big">${taken ? 'Paid $30 today' : 'Take $30 today'}</p><p class="muted">About $84 more by bill, once the insurer has paid.</p><div class="acts">${taken ? '<span class="ui-status ui-status--done">Copay taken by card</span><button class="ui-btn ui-btn--link" data-do="undo">Undo</button>' : '<button class="ui-btn ui-btn--primary ui-btn--lg" data-do="take">Take $30</button><button class="ui-btn ui-btn--lg" data-do="save">Save to her record</button>'}</div>${facts([['Yearly deductible', '<b class="num">$84 left</b> of $500<progress class="ui-progress" max="500" value="416" aria-label="$416 of $500 paid this year"></progress>'], ['Visits', '<b>12 left</b> of 20 this year'], ['Approval first', 'Not needed'], ['In their network', 'The insurer did not say<small>Look at the back of the card, or ring them.</small>'], ['Plan', 'Northway Choice, until 31 December 2027']])}${from()}`,
+  notcovered: () => `<span class="ui-badge ui-badge--bad">Massage is not covered</span><p class="big">She pays $95 herself</p><p class="muted">Her plan is active, but it does not pay for massage.</p><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" data-do="pt">Ask for physical therapy instead</button></div>${from()}`,
+  ended: () => `<span class="ui-badge ui-badge--bad">Not covered</span><p class="big">The plan ended on 30 November</p><p class="muted">Ask if there is a new card. Without one, the visit costs $120.</p><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" data-do="card">Enter a new card</button><button class="ui-btn ui-btn--lg" data-do="self">She pays herself</button></div>${from()}`,
+  nomatch: () => `<span class="ui-badge ui-badge--warn">No match</span><p class="big">The birth date is different</p><p class="muted">${esc($('#ins').value)} knows this member ID, but with another birth date. Compare it with the card or an ID.</p><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" data-do="dob">Correct the birth date</button></div>${from()}`,
+  silent: () => `<span class="ui-badge ui-badge--warn">No answer</span><p class="big">We do not know yet</p><p class="muted">${esc($('#ins').value)} does not answer right now. We keep asking every five minutes. The visit can go ahead: take the copay printed on the card.</p><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" data-do="again">Ask again now</button><a class="ui-btn ui-btn--lg" href="tel:5550142">Ring them, 555 0142</a></div>` };
+const show = (k) => { $('#page').classList.toggle('is-before', k === 'before'); $('#ans').innerHTML = view[k](); $('#go').classList.toggle('ui-btn--primary', k === 'before'); $('#go').textContent = k === 'before' ? 'Ask the insurer' : 'Ask again'; };
+const answer = () => { if ($('#ins').value === 'Calder Mutual') return 'silent'; const id = $('#mid').value.replace(/\W/g, ''); if (/7$/.test(id)) return 'ended'; const d = D.parse($('#dob').value); if (!d || D.iso(d) !== '1984-05-14') return 'nomatch'; return $('#svc').value === 'ma' ? 'notcovered' : 'covered'; };
+const ask = () => { if (!bad('mid', $('#mid').value.replace(/\W/g, '').length >= 8 ? '' : 'Copy the whole number from the card') || !bad('dob', D.parse($('#dob').value) ? '' : 'Write it like 14 May 1984')) return; clearTimeout(timer); taken = false; show('checking'); $('#go').setAttribute('aria-busy', 'true'); timer = setTimeout(() => { $('#go').removeAttribute('aria-busy'); at = '10:14 am'; show(answer()); ui.settle($('#ans')); }, 1100); };
+$('#f').onsubmit = (e) => { e.preventDefault(); ask(); };
+/* an old answer must not stand beside new questions */
+$('#f').addEventListener('input', () => { if ($('#go').getAttribute('aria-busy')) return; show('before'); });
+$('#ans').onclick = (e) => { const k = e.target.closest('[data-do]')?.dataset.do; if (!k) return;
+  if (k === 'take' || k === 'undo') { taken = k === 'take'; show('covered'); $(`[data-do="${taken ? 'undo' : 'take'}"]`).focus(); }
+  if (k === 'save') ui.toast('Saved to Grace’s record', { kind: 'good' });
+  if (k === 'pt') { $('#svc').value = 'pt'; ask(); } if (k === 'again') ask();
+  if (k === 'card') { $('#mid').value = ''; $('#mid').focus(); show('before'); } if (k === 'dob') { $('#dob').focus(); $('#dob').select(); }
+  if (k === 'self') { $('#ans').innerHTML = '<span class="ui-badge">Without insurance</span><p class="big">Take $120 today</p><p class="muted">Agreed at the desk. No claim goes out for this visit.</p><div class="acts"><button class="ui-btn" data-do="again">Back to insurance</button></div>'; $('[data-do=again]').focus(); } };
+document.addEventListener('ui:state', () => { const s = ui.state; if (s === 'plan-ended') $('#mid').value = 'NW 4471 2087'; if (s === 'wrong-birth-date') $('#dob').value = '15 May 1984'; if (s === 'no-answer') $('#ins').value = 'Calder Mutual'; if (s === 'service-not-covered') $('#svc').value = 'ma'; show(s === 'not-asked' ? 'before' : s === 'asking' ? 'checking' : answer()); });
+</script>
+</body>
+</html>

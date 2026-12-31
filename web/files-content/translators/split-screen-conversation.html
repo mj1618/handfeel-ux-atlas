@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Split-screen conversation</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; } h1, h2, h3, p, ul, ol { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; } .muted { color: var(--text-muted); } .pic { display: block; width: 100%; height: 100%; }
+  html, body { height: 100%; } main { height: max(100dvh, 560px); display: grid; grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr); } .half { display: flex; flex-direction: column; min-height: 0; min-width: 0; padding: 20px clamp(16px, 5vw, 72px); } .pt { background: var(--strong); color: var(--on-strong); } main:not(.side) .pt { rotate: 180deg; }
+  .old, .now { max-width: 1000px; width: 100%; margin-inline: auto; } .txt { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 14px; overflow: hidden; } .old { font-size: 17px; line-height: 24px; } .now { font-size: clamp(25px, 3.4vw, 42px); line-height: 1.2; font-weight: 550; letter-spacing: -.015em; text-wrap: pretty; min-height: 2.4em; display: grid; align-content: end; } .now b { font-weight: 800; }
+  .old span { display: block; font-size: 13px; line-height: 18px; } .en .old { color: var(--text-muted); } .foot { display: flex; align-items: center; justify-content: center; gap: 12px; padding-top: 16px; }
+  .mic { min-height: 60px; padding: 0 28px; border-radius: 30px; border: 0; display: inline-flex; align-items: center; justify-content: center; gap: 10px; font: var(--fw-strong) 18px/1.2 var(--font-ui); cursor: pointer; background: var(--primary); color: var(--on-primary); min-width: 210px; } .pt .mic, .pt .aga { background: var(--on-strong); color: var(--strong); } .mic:focus-visible, .aga:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; } .pt .mic:focus-visible, .pt .aga:focus-visible { outline-color: var(--on-strong); } .mic.on { background: var(--bad); color: var(--surface); } .mic[aria-disabled="true"] { background: none; color: inherit; border: 1px solid currentColor; cursor: default; font-weight: var(--fw-regular); }
+  .aga { min-height: 60px; padding: 0 20px; border-radius: 30px; border: 1px solid currentColor; background: none; color: inherit; font: var(--fw-medium) 16px/1.2 var(--font-ui); cursor: pointer; } .pt .aga { background: none; color: inherit; }
+  .mid { display: flex; justify-content: center; align-items: center; gap: 12px; padding: 6px 16px; border-block: 1px solid var(--line); background: var(--surface); }
+  .side { grid-template: minmax(0, 1fr) auto / repeat(2, minmax(0, 1fr)); } .side .en { order: 1; } .side .pt { order: 2; } .side .mid { order: 3; grid-column: 1 / -1; }
+  @media (max-width: 640px) { .half { padding-block: 14px; } .mic { min-height: 54px; min-width: 0; flex: 1; padding-inline: 14px; font-size: 17px; } .aga { min-height: 54px; padding-inline: 14px; } .txt { gap: 8px; } .side .foot { flex-direction: column; align-items: stretch; } .side .mic, .side .aga { flex: none; } }
+</style>
+</head>
+<body>
+<main id="app">
+  <section class="half pt" lang="pt" aria-label="Mateus, Portuguese"><div class="txt"><p class="old"></p><p class="now" aria-live="polite"></p></div><div class="foot"></div></section>
+  <div class="mid"><h1 class="ui-sr">Conversation</h1><button class="ui-btn ui-btn--ghost" id="view"></button><button class="ui-btn ui-btn--ghost" id="new">New talk</button></div>
+  <section class="half en" aria-label="Nora, English"><div class="txt"><p class="old"></p><p class="now" aria-live="polite"></p></div><div class="foot"></div></section>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape;
+/* the same talk in every option: Nora receives 24 office chairs, Mateus delivers them. s: who speaks */
+const TALK = [
+  { s: 'en', en: 'Good morning. We received the 24 chairs, but two have a broken armrest.', pt: 'Bom dia. Recebemos as 24 cadeiras, mas duas têm o braço partido.' }, { s: 'pt', en: 'I am very sorry. Can you show me which ones?', pt: 'Lamento muito. Pode mostrar-me quais são?' },
+  { s: 'en', en: 'These two, from box 11.', pt: 'Estas duas, da caixa 11.' }, { s: 'pt', en: 'I will bring two new ones on Thursday the 7th at 10 o’clock.', pt: 'Trago duas novas na quinta-feira, dia 7, às 10 horas.' },
+  { s: 'en', en: 'Can you take the broken ones with you?', pt: 'Pode levar as partidas consigo?' }, { s: 'pt', en: 'Yes, of course. You pay nothing.', pt: 'Sim, claro. Não paga nada.' },
+  { s: 'en', en: 'Thank you. Please ring the bell at the back door.', pt: 'Obrigada. Toque à campainha da porta das traseiras, por favor.' }, { s: 'pt', en: 'Agreed. See you on Thursday.', pt: 'Combinado. Até quinta-feira.' }
+];
+const NAME = { en: 'Nora', pt: 'Mateus' }, other = (l) => l === 'en' ? 'pt' : 'en';
+/* days, times and numbers are what goes wrong most: they stand out */
+const facts = (t) => esc(t).replace(/(\d+(?:th)?(?: o’clock| horas)?|Thursday|quinta-feira|\btwo\b|\bduas\b)/gi, '<b>$1</b>');
+/* time that stands still while the page is paused */
+function clock() { let id = 0, left = 0, fn = null, at = 0; const run = () => { at = performance.now(); id = setTimeout(() => { fn = null; const f = go; go = null; f?.(); }, left); }; let go = null; hf.on?.('pause', (p) => { if (!fn) return; clearTimeout(id); if (p) left -= performance.now() - at; else run(); }); return { in(ms, f) { clearTimeout(id); left = ms; go = f; fn = f; if (!hf.paused) run(); }, stop() { clearTimeout(id); fn = go = null; } }; }
+/* words arrive one after the other, as from a microphone */
+function stream(c, text, word, end, ms = 170) { const w = text.split(' '); let i = 0; const next = () => { i++; word(w.slice(0, i).join(' '), i / w.length); i < w.length ? c.in(ms, next) : c.in(ms * 2, end); }; next(); }
+/* reads a text aloud with a voice of this computer, if it has one for the language. No network */
+function aloud(text, lang) { const s = window.speechSynthesis; if (!s) return; s.cancel(); const v = s.getVoices().find((x) => x.localService && x.lang.toLowerCase().startsWith(lang)); if (!v) return; const u = new SpeechSynthesisUtterance(text); u.voice = v; u.lang = v.lang; s.speak(u); }
+const T = { en: { talk: 'Speak English', on: 'Listening. Press when done', wait: 'Mateus is speaking', again: 'Say again?', asked: 'Please say that again.', start: 'Hello. Press the button and speak.', you: 'You said' }, pt: { talk: 'Falar português', on: 'A ouvir. Toque no fim', wait: 'A Nora está a falar', again: 'Repita?', asked: 'Pode repetir, por favor?', start: 'Olá. Toque no botão e fale.', you: 'Disse' } };
+const c = clock(); let done = 4, live = null, side = ui.state === 'side-by-side', ask = null; if (ui.state === 'start') done = 0; if (ui.state === 'say-again') ask = 'en';
+/* done: how many lines have been said. live: { s, part } while somebody speaks. ask: who asked for a repeat */
+function draw(focus) {
+  $('#app').classList.toggle('side', side); $('#view').textContent = side ? 'Sit opposite each other' : 'Sit side by side';
+  for (const l of ['en', 'pt']) { const h = $(`.${l}`), t = T[l], last = TALK[done - 1], prev = TALK[done - 2]; let now, old = '';
+    if (live) { now = live.s === l ? facts(live.part) : `<span>${esc(t.wait)}…</span>`; if (last) old = last[l]; } else if (ask && ask !== l) { now = esc(t.asked); old = last[l]; } else { now = last ? facts(last[l]) : esc(t.start); old = prev?.[l] ?? ''; }
+    $('.now', h).innerHTML = `<span>${now}</span>`; $('.old', h).textContent = old;
+    const mine = live?.s === l; $('.foot', h).innerHTML = `<button class="mic ${mine ? 'on' : ''}" data-l="${l}" ${live && !mine ? 'aria-disabled="true"' : ''}>${ui.icon(mine ? 'stop' : 'mic')}${esc(live && !mine ? t.wait : mine ? t.on : t.talk)}</button>${!live && last && last.s !== l && ask !== l ? `<button class="aga" data-a="${l}">${esc(t.again)}</button>` : ''}`; }
+  if (focus) $(focus)?.focus();
+}
+/* the next thing this person says in the script; asked to repeat, they say the last one again */
+const nextOf = (l) => { if (ask && ask !== l) return done - 1; for (let i = done; i < TALK.length; i++) if (TALK[i].s === l) return i; return TALK.findIndex((x) => x.s === l); };
+function speak(l) { const i = nextOf(l); ask = null; live = { s: l, i, part: '…' }; draw(`.mic[data-l="${l}"]`); stream(c, TALK[i][l], (p) => { live.part = p; $(`.${l} .now`).innerHTML = `<span>${facts(p)}</span>`; }, () => end(l), 230); }
+function end(l) { c.stop(); done = live.i + 1; live = null; const f = document.activeElement?.dataset?.l === l; draw(f && `.mic[data-l="${l}"]`); aloud(TALK[done - 1][other(l)], other(l)); ui.settle($(`.${l} .foot`)); }
+$('#app').addEventListener('click', (e) => { const m = e.target.closest('.mic'), a = e.target.closest('.aga'); if (m && m.getAttribute('aria-disabled') !== 'true') live ? end(m.dataset.l) : speak(m.dataset.l); if (a) { ask = a.dataset.a; draw(`.mic[data-l="${a.dataset.a}"]`); } });
+$('#view').addEventListener('click', () => { side = !side; draw(); });
+$('#new').addEventListener('click', () => { const was = [done, ask]; c.stop(); live = null; ask = null; done = 0; draw(); ui.toast('New talk', { action: 'Undo', at: 'center', onAction() { [done, ask] = was; draw(); } }); });
+draw(); if (ui.state === 'listening') { live = { s: 'en', i: 4, part: 'Can you take the' }; draw(); }
+</script>
+</body>
+</html>

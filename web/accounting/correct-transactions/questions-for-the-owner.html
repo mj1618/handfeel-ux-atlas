@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Questions for the owner</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.wrap { max-width: 520px; margin: 0 auto; min-height: 100dvh; align-content: start; }
+.how { display: flex; align-items: center; gap: 12px; } .how progress { flex: 1; } .how .ui-btn[hidden] { display: inline-flex; visibility: hidden; }
+.what { text-align: center; padding: 12px 0; } .what p { margin: 0; } .what b { display: block; font-size: 40px; line-height: 48px; font-weight: 600; font-variant-numeric: tabular-nums; } .what h1 { margin: 0; font-size: 20px; line-height: 28px; overflow-wrap: anywhere; }
+.ask { margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; }
+.opts { display: grid; gap: 8px; } .opts .ui-choice { min-height: 48px; }
+.more { display: grid; gap: 16px; } .acts { display: grid; gap: 8px; }
+.sum { list-style: none; margin: 0; padding: 0; } .sum li { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--line); } .sum .ui-two { min-width: 0; }
+</style>
+</head>
+<body>
+<main class="ui-page wrap" id="page"></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, usd = (n) => ui.money(n), sum = (a) => a.reduce((s, x) => s + x.sum, 0);
+const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`;
+const ASKED = () => [
+  { sum: 318.4, name: 'SQ *K TRAN', day: 'Tuesday 22 December', card: 'Your card ending 4471', q: 'What was this for?' },
+  { sum: 400, name: 'Cash from the machine in Dock Street', day: 'Saturday 19 December', card: 'Business account', q: 'What was the cash used for?' },
+  { sum: 1450, name: 'PAYMENT 00418852', day: 'Wednesday 9 December', card: 'Business account', q: 'Who did you pay here?' }];
+const KINDS = ['Something for the shop', 'Travel or fuel', 'Meal with a customer or the team', 'Private', 'I do not remember'];
+let items = ASKED(), at = 0, mode = 'ask';
+const kept = (x) => { x.note = $('#note')?.value ?? x.note; };
+function draw(focus) {
+  const x = items[at];
+  if (mode === 'none') { $('#page').innerHTML = `<div class="ui-empty">${ui.art('done')}<h1 class="ui-title">Nothing to answer</h1><p>You answered everything on 21 December. Ruth writes again when she needs you.</p></div>`; return; }
+  if (mode === 'done') { const open = items.filter((i) => !i.kind).length;
+    $('#page').innerHTML = `<h1 class="ui-title" tabindex="-1" id="head" style="margin:0">${open ? `${many(open, 'question')} left` : 'Thank you, Ruth has your answers'}</h1><p style="margin:0">${open ? 'The others are with Ruth. This link stays open until 11 January.' : 'You can still change them until she closes December.'}</p><ul class="sum">${items.map((i, k) => `<li><span class="ui-two ui-two--wrap"><span>${usd(i.sum)}, ${i.name}</span><small>${i.kind ? i.kind + (i.note ? `: ${esc(i.note)}` : '') + (i.file ? `. ${esc(i.file)}` : '') : 'Not answered yet'}</small></span><button class="ui-btn ui-btn--sm" data-go="${k}" aria-label="${i.kind ? 'Change' : 'Answer'} ${usd(i.sum)}">${i.kind ? 'Change' : 'Answer'}</button></li>`).join('')}</ul>`;
+    if (focus) $('#head').focus(); return; }
+  $('#page').innerHTML = `<div class="how"><button class="ui-btn ui-btn--ghost ui-btn--icon" id="back" aria-label="Question before" ${at ? '' : 'hidden'}>${ui.icon('arrow-left')}</button><progress class="ui-progress" max="${items.length}" value="${at + 1}" aria-label="Questions"></progress><span class="ui-small ui-muted ui-num">${at + 1} of ${items.length}</span></div>
+    <div class="what"><b>${usd(x.sum)}</b><h1 tabindex="-1" id="head">${x.name}</h1><p class="ui-muted">${x.day}<br>${x.card}</p></div>
+    <form class="more" id="f" novalidate><p class="ask" id="q">Ruth asks: ${x.q}</p><div class="opts" role="radiogroup" aria-labelledby="q">${KINDS.map((k) => `<label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="k" value="${k}" ${x.kind === k ? 'checked' : ''}><span>${k}</span></label>`).join('')}</div>
+    <p class="ui-error" id="err" role="alert" hidden>${ui.icon('alert', 'sm')}<span>Choose what fits best</span></p><div class="more" id="more"></div>
+    <div class="acts"><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="next">${at === items.length - 1 ? 'Send answers' : 'Next'}</button><button class="ui-btn ui-btn--ghost ui-btn--block" type="button" id="later">Answer this later</button></div></form>`;
+  more(); $('#f').onchange = (e) => { if (e.target.name === 'k') { kept(x); x.kind = e.target.value; $('#err').hidden = true; more(); } };
+  $('#f').onsubmit = (e) => { e.preventDefault(); if (!x.kind) { $('#err').hidden = false; $('[name=k]').focus(); return; } kept(x); go(1); };
+  $('#later').onclick = () => { x.kind = ''; go(1); }; $('#back').onclick = () => { kept(x); at--; draw(true); };
+  if (focus) { $('#head').focus({ preventScroll: true }); scrollTo(0, 0); ui.settle($('#page')); }
+}
+function more() { const x = items[at], box = $('#more'), k = x.kind; box.hidden = !k; if (!k) return; const quiet = k === 'Private' || k === 'I do not remember';
+  box.innerHTML = quiet ? `<p style="margin:0" class="ui-muted">${k === 'Private' ? 'Fine. Ruth books it as your own money, not as a cost of the shop.' : 'Fine. Ruth will look it up with the bank.'}</p>`
+    : `<div class="ui-field"><label class="ui-label" for="note">A few words <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="note" value="${esc(x.note || '')}" placeholder="Shelf for the storeroom"></div>${x.file ? `<div class="ui-spread"><span>${ui.icon('receipt')} ${esc(x.file)}</span><button class="ui-btn ui-btn--sm" type="button" id="off">Remove</button></div>` : `<label class="ui-drop ui-drop--sm">${ui.icon('receipt')}<b>Add a photo of the receipt</b><input type="file" accept="image/*,.pdf" id="file" aria-label="Photo of the receipt"></label>`}`;
+  if (quiet) x.note = ''; if ($('#file')) $('#file').onchange = (e) => { if (e.target.files[0]) { kept(x); x.file = e.target.files[0].name; more(); $('#off').focus(); } }; if ($('#off')) $('#off').onclick = () => { kept(x); x.file = ''; more(); $('#file').focus(); }; }
+function go(n) { at += n; if (at >= items.length || fix) { mode = 'done'; at = Math.min(at, items.length - 1); fix = false; } draw(true); }
+let fix = false;
+$('#page').addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) { at = +b.dataset.go; mode = 'ask'; fix = true; draw(true); $('#next').textContent = 'Save answer'; } });
+document.addEventListener('ui:state', (e) => queueMicrotask(() => { const s = e.detail?.value ?? ui.state; items = ASKED(); at = 0; mode = 'ask'; if (s === 'business-answer') Object.assign(items[0], { kind: KINDS[0], note: 'Repair of the front door lock' }); if (s === 'private-answer') items[0].kind = 'Private';
+  if (s === 'sent' || s === 'one-left') { Object.assign(items[0], { kind: KINDS[0], note: 'Repair of the front door lock', file: 'Receipt-Tran.jpg' }); Object.assign(items[1], { kind: KINDS[2], note: 'Drinks at the staff party' }); if (s === 'sent') items[2].kind = 'I do not remember'; mode = 'done'; } if (s === 'nothing-to-answer') mode = 'none'; draw(); }));
+</script>
+</body>
+</html>

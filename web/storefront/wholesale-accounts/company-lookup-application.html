@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trade account with company lookup</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+main { max-width: 600px; margin: 0 auto; padding: 56px 24px 72px; display: grid; gap: var(--sp-6); }
+h1 { margin: 0; font-size: 28px; line-height: 36px; letter-spacing: -.02em; } .lead { margin: 4px 0 0; color: var(--text-muted); }
+.firm { display: grid; gap: var(--sp-4); padding: var(--sp-6); border: 1px solid var(--line-press); border-radius: var(--r-lg); } .firm h2 { margin: 0; font-size: 20px; line-height: 28px; overflow-wrap: anywhere; } .firm p { margin: 0; }
+.firm.is-set { padding: var(--sp-4) var(--sp-5); grid-template-columns: minmax(0, 1fr) auto; align-items: center; } .firm.is-set h2 { font-size: var(--fs-16); line-height: 24px; }
+.ui-listbox .ui-two small { white-space: normal; }
+@media (max-width: 640px) { main { padding: 28px 16px 56px; } .firm .ui-row { flex-wrap: wrap; } .firm:not(.is-set) .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main>
+  <header><h1 id="h" tabindex="-1">Open a trade account</h1><p class="lead" id="lead">Find your company and we fill in the rest.</p></header>
+  <div class="ui-field" id="find"><label class="ui-label" for="q">Company name or number</label>
+    <div class="ui-combo" style="position:relative"><div class="ui-control ui-control--xl"><i data-ui-icon="search"></i><input class="ui-input ui-input--xl" id="q" type="search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits" aria-describedby="q-h"></div>
+      <div class="ui-listbox" id="hits" role="listbox" aria-label="Companies found" popover="manual"></div></div>
+    <p class="ui-help" id="q-h" role="status">Try “fielding” or 4418 2093</p></div>
+  <section class="firm" id="firm" hidden></section>
+  <form id="f" class="ui-form" novalidate hidden><div class="ui-fields">
+    <div class="ui-field" data-hand hidden><label class="ui-label" for="name">Business name</label><input class="ui-input" id="name" autocomplete="organization" aria-describedby="name-e"><p class="ui-error" id="name-e" hidden><i data-ui-icon="alert sm"></i><span>Type the name of your business</span></p></div>
+    <div class="ui-field" data-hand hidden><label class="ui-label" for="addr">Address</label><input class="ui-input" id="addr" autocomplete="street-address" aria-describedby="addr-e"><p class="ui-error" id="addr-e" hidden><i data-ui-icon="alert sm"></i><span>Type the address</span></p></div>
+    <div class="ui-field"><label class="ui-label" for="you">Your name</label><input class="ui-input" id="you" autocomplete="name" aria-describedby="you-e"><p class="ui-error" id="you-e" hidden><i data-ui-icon="alert sm"></i><span>Type your name</span></p></div>
+    <div class="ui-field"><label class="ui-label" for="mail">Work email</label><input class="ui-input" id="mail" type="email" autocomplete="email" aria-describedby="mail-h mail-e"><p class="ui-help" id="mail-h"></p><p class="ui-error" id="mail-e" hidden><i data-ui-icon="alert sm"></i><span>Type an email address, such as you@yourshop.example</span></p></div>
+    </div><div class="ui-form__actions"><button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Send application</button></div></form>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+const whole = (n) => `$${Math.round(n).toLocaleString('en-AU')}`;
+const inDays = (n) => ui.date.addDays(ui.date.today(), n);
+const day = (d) => `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`;
+const FIRMS = [
+  { no: '4418 2093', name: 'Fielding Home Pty Ltd', addr: '212 Smith Street, Collingwood 3066', since: 2017, web: 'fieldinghome.example' },
+  { no: '3902 7716', name: 'Fielding and Sons Building Supplies Pty Ltd', addr: '8 Quarry Road, Lilydale 3140', since: 1994, web: 'fieldingandsons.example' },
+  { no: '5127 0048', name: 'Fielding Street Cafe Pty Ltd', addr: '41 Fielding Street, Ballarat 3350', since: 2021, web: 'fieldingstreet.example', closed: 'March 2025' },
+  { no: '2280 9354', name: 'Harrow Street Goods Pty Ltd', addr: '19 Harrow Street, Fitzroy 3065', since: 2012, web: 'harrow.example', has: 'Imogen K.' },
+  { no: '6071 3382', name: 'Bellbird Interiors Pty Ltd', addr: '5 Station Parade, Kew 3101', since: 2019, web: 'bellbird.example' }];
+let firm = null, hand = false, timer, picked = null;
+const q = $('q'), hits = $('hits'), bare = (s) => s.replace(/\s/g, '');
+const nav = ui.listbox(q, hits, { first: true, pick(o) { shut(); o.dataset.no ? choose(FIRMS.find((f) => f.no === o.dataset.no)) : byHand(); } });
+function shut() { if (hits.matches(':popover-open')) ui.hide(hits); q.setAttribute('aria-expanded', 'false'); }
+function search() {
+  const t = q.value.trim(), digits = /^[\d\s]+$/.test(t), n = bare(t).length; firm = null; $('firm').hidden = true;
+  if (!t) { shut(); $('q-h').textContent = 'Try “fielding” or 4418 2093'; return; }
+  if (digits && n < 8) { shut(); $('q-h').textContent = `${8 - n} more digit${n === 7 ? '' : 's'}`; return; }
+  if (!digits && n < 3) { shut(); $('q-h').textContent = 'Type at least 3 letters'; return; }
+  const found = FIRMS.filter((f) => (digits ? bare(f.no) === bare(t) : ui.matches(f.name, t)));
+  if (digits && found.length) { shut(); $('q-h').textContent = ''; choose(found[0]); return; }
+  $('q-h').textContent = found.length ? `${found.length} found` : 'Nothing found by that ' + (digits ? 'number' : 'name');
+  hits.innerHTML = found.map((f) => `<div class="ui-option" role="option" data-no="${f.no}"><span class="ui-two ui-two--wrap"><span>${ui.mark(f.name, t)}</span><small>${esc(f.addr)}</small></span></div>`).join('') + `<div class="ui-option" role="option"><span class="ui-option__text">${found.length ? 'It is not here' : 'Fill it in by hand'}</span></div>`;
+  ui.show(hits, q.closest('.ui-control'), { width: true, manual: true }); q.setAttribute('aria-expanded', 'true'); nav.refresh();
+}
+q.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(search, 250); });
+q.addEventListener('keydown', (e) => { if (e.key === 'Escape' && hits.matches(':popover-open')) { e.preventDefault(); shut(); } });
+q.addEventListener('blur', () => setTimeout(() => { if (document.activeElement !== q) shut(); }, 150));
+function choose(f) {
+  firm = f; const b = $('firm'); b.hidden = false; b.className = 'firm'; $('f').hidden = true;
+  const base = `<div><h2>${esc(f.name)}</h2><p>${esc(f.addr)}</p><p class="ui-small ui-muted ui-num">${f.no}, since ${f.since}</p></div>`;
+  b.innerHTML = f.closed ? `${base}<p><b>This company closed in ${f.closed}.</b> If you trade under a new one, search for that.</p><div class="ui-row"><button class="ui-btn" data-again>Search again</button></div>`
+    : f.has ? `${base}<p><b>It already has a trade account.</b> ${esc(f.has)} looks after it and can add you.</p><div class="ui-row"><button class="ui-btn ui-btn--primary" data-join>Ask ${esc(f.has.split(' ')[0])} to add me</button><button class="ui-btn" data-again>Not my company</button></div>`
+      : `${base}<div class="ui-row"><button class="ui-btn ui-btn--primary" data-yes>Yes, this is us</button><button class="ui-btn" data-again>Search again</button></div>`;
+  ui.settle(b); if (document.activeElement === q) b.querySelector('button').focus();
+}
+function yes() { hand = false; const b = $('firm'); b.className = 'firm is-set'; b.innerHTML = `<div><h2>${esc(firm.name)}</h2><p class="ui-small ui-muted">${esc(firm.addr)}</p></div><button class="ui-btn ui-btn--sm" data-again>Change</button>`; $('find').hidden = true; form(); }
+function byHand() { hand = true; firm = null; $('firm').hidden = true; $('find').hidden = true; $('name').value = /\d{4}/.test(q.value) ? '' : q.value.trim(); form(); $('lead').innerHTML = 'New companies can take a week to show up. We check yours by hand. <button class="ui-link" type="button" data-again>Search again</button>'; }
+function form() { document.querySelectorAll('[data-hand]').forEach((e) => { e.hidden = !hand; }); $('f').hidden = false; $('mail-h').textContent = hand ? 'We answer to this address.' : `With an address at ${firm.web} we can answer at once.`; ui.settle($('f')); $(hand ? 'name' : 'you').focus(); }
+document.addEventListener('click', (e) => { if (e.target.closest('[data-yes]')) yes();
+  if (e.target.closest('[data-again]')) { firm = null; $('firm').hidden = $('f').hidden = true; $('find').hidden = false; $('lead').textContent = 'Find your company and we fill in the rest.'; $('q-h').textContent = 'Try “fielding” or 4418 2093'; q.value = ''; q.focus(); }
+  const j = e.target.closest('[data-join]'); if (j) { j.className = 'ui-btn ui-btn--done'; j.innerHTML = `${ui.icon('check')}Imogen has your request`; j.setAttribute('aria-disabled', 'true'); j.removeAttribute('data-join'); } });
+const RULE = { name: (v) => !hand || v, addr: (v) => !hand || v, you: (v) => v, mail: (v) => /^\S+@\S+\.\S{2,}$/.test(v) };
+const test = (id) => { const ok = !!RULE[id]($(id).value.trim()); $(id + '-e').hidden = ok; ok ? $(id).removeAttribute('aria-invalid') : $(id).setAttribute('aria-invalid', 'true'); return ok; };
+Object.keys(RULE).forEach((id) => { $(id).addEventListener('change', () => { if ($(id).value) test(id); }); $(id).addEventListener('input', () => { if ($(id).hasAttribute('aria-invalid') && RULE[id]($(id).value.trim())) test(id); }); });
+function done() { const fast = firm && $('mail').value.trim().endsWith('@' + firm.web); $('f').hidden = $('firm').hidden = $('find').hidden = true;
+  $('h').textContent = fast ? 'Your trade account is open' : `You hear from us by ${day(inDays(hand ? 4 : 2))}`; $('lead').textContent = fast ? `The company and your address belong together, so there was nothing left to check. We sent a sign-in link to ${$('mail').value.trim()}.` : `We are checking ${hand ? $('name').value.trim() : firm.name} and write to ${$('mail').value.trim()}.`; }
+$('f').addEventListener('submit', (e) => { e.preventDefault(); const wrong = Object.keys(RULE).filter((id) => !test(id)); if (wrong.length) { $(wrong[0]).focus(); return; } $('go').setAttribute('aria-busy', 'true'); setTimeout(() => { $('go').removeAttribute('aria-busy'); done(); $('h').focus(); }, 700); });
+document.addEventListener('DOMContentLoaded', () => { const s = ui.state, go = (v) => { q.value = v; search(); };
+  if (s === 'default') choose((q.value = '4418 2093', $('q-h').textContent = '', FIRMS[0]));
+  if (s === 'start') q.focus(); if (s === 'typing') { q.focus(); go('fielding'); } if (s === 'not-found') { q.focus(); go('Moss and Marigold'); }
+  if (s === 'has-account') go('2280 9354'); if (s === 'closed') go('5127 0048');
+  if (s === 'open-at-once') { firm = FIRMS[0]; $('mail').value = 'priya@fieldinghome.example'; done(); } });
+</script>
+</body>
+</html>

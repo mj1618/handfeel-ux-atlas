@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freehand pencil</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 24px; background: var(--bg); }
+  .ed { max-width: 1120px; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: clip; }
+  .ed__top, .ed__foot { display: flex; align-items: center; gap: 8px; padding: 10px 16px; min-width: 0; } .ed__top { border-bottom: 1px solid var(--line); } .ed__foot { border-top: 1px solid var(--line); min-height: 56px; flex-wrap: wrap; }
+  .ed__top h1 { flex: 1; min-width: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); margin: 0; }
+  .ed__foot p { flex: 1 1 240px; margin: 0; min-width: 0; }
+  .art { display: block; width: 100%; height: 508px; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; outline-offset: -3px; }
+  .art:focus-visible { outline: 3px solid var(--accent); }
+  @media (max-width: 859px) { body { padding: 0; background: var(--surface); } .ed { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; } .ed__top, .ed__foot { padding: 8px 16px; } .art { height: min(440px, 62vh); } }
+  .art { cursor: crosshair; }
+  .line-under { fill: none; stroke: var(--on-primary); } .line { fill: none; stroke: var(--primary); } .line--next { stroke-dasharray: 6 5; }
+  .arm { stroke: var(--primary); fill: none; } .frame { stroke: var(--primary); fill: none; stroke-dasharray: 3 4; }
+  .node { fill: var(--surface); stroke: var(--primary); } .node.is-on { fill: var(--primary); stroke: var(--surface); } .knob { fill: var(--primary); stroke: var(--surface); } .closer { fill: none; stroke: var(--primary); }
+  .cross { stroke: var(--primary); fill: none; }
+  html[data-theme$="dark"] .node, html[data-theme$="dark"] .line-under { --surface: var(--on-strong); }
+  .veil { fill: var(--on-primary); opacity: .3; pointer-events: none; }
+  .sq1 { fill: var(--surface); } .sq2 { fill: var(--surface-2); }
+</style>
+</head>
+<body>
+<main class="ed">
+  <header class="ed__top"><h1>Freehand pencil</h1>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" type="button" data-ui-tip="Undo" data-ui-tip-key="mod+z" data-ui-key="mod+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="undo"></i></button>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="redo" type="button" data-ui-tip="Redo" data-ui-key="mod+shift+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="redo"></i></button>
+    <button class="ui-btn ui-btn--ghost" id="clear" type="button">Clear</button>
+    <button class="ui-btn ui-btn--primary" id="cut" type="button" disabled>Cut out</button><button class="ui-btn" id="back" type="button" hidden>Edit outline</button>
+  </header>
+  <svg class="art" id="art" tabindex="0" role="application" aria-label="Photo of a vase to draw an outline on" aria-describedby="hint keys"></svg>
+  <footer class="ed__foot"><p class="ui-small" id="hint"></p><div class="ui-row" id="tools" hidden><label class="ui-small" for="soft">Smoothing</label><input class="ui-range" type="range" id="soft" min="0" max="100" value="40" style="width:160px"><span class="ui-small ui-muted ui-num" id="count"></span></div></footer>
+  <p class="ui-sr" id="keys">Arrow keys move the pencil, with Shift faster. Space puts it down and lifts it.</p>
+</main>
+<script>
+/* The sample picture: a vase on a table, drawn here. A photo keeps its colours in every theme, so they do not come from the theme. */
+const $ = (s) => document.querySelector(s), tone = (v) => `rgb(${v})`;
+const VASE = 'M272 72H368C368 104 346 120 350 150C355.3 190 432 210 432 290C432 350 400 388 384 412H256C240 388 208 350 208 290C208 210 284.7 190 290 150C294 120 272 104 272 72Z';
+/* The picture is laid out so that the vase fits, whatever shape the screen has. */
+const fit = (w, h) => { const k = Math.min(w / 380, h / 440); return { k, x: 320 - w / k / 2, y: 242 - h / k / 2, w: w / k, h: h / k }; };
+const NS = 'http://www.w3.org/2000/svg', art = $('#art');
+art.innerHTML = `<defs>
+<linearGradient id="wall" x2="1" y2="1"><stop offset="0" stop-color="${tone([236, 231, 222])}"/><stop offset="1" stop-color="${tone([206, 199, 187])}"/></linearGradient>
+<linearGradient id="clay" x2="1"><stop offset="0" stop-color="${tone([214, 146, 112])}"/><stop offset=".3" stop-color="${tone([224, 160, 126])}"/><stop offset="1" stop-color="${tone([148, 84, 60])}"/></linearGradient>
+<radialGradient id="shade"><stop offset="0" stop-color="${tone([60, 44, 34])}" stop-opacity=".5"/><stop offset="1" stop-color="${tone([60, 44, 34])}" stop-opacity="0"/></radialGradient>
+<pattern id="none" width="20" height="20" patternUnits="userSpaceOnUse"><rect class="sq1" width="20" height="20"/><path class="sq2" d="M0 0h10v10H0zM10 10h10v10H10z"/></pattern>
+<clipPath id="keep"><path id="keep-d"/></clipPath></defs>
+<rect id="blank" x="-2000" y="-2000" width="5000" height="5000" fill="url(#none)" hidden></rect>
+<g id="photo"><rect x="-2000" y="-2000" width="5000" height="2370" fill="url(#wall)"/><rect x="-2000" y="370" width="5000" height="2000" fill="${tone([186, 152, 116])}"/><rect x="-2000" y="370" width="5000" height="3" fill="${tone([160, 126, 92])}"/>
+<ellipse cx="352" cy="412" rx="150" ry="16" fill="url(#shade)"/><path d="${VASE}" fill="url(#clay)"/><ellipse cx="320" cy="72" rx="48" ry="6" fill="${tone([112, 62, 44])}"/><path d="M236 268c2-34 22-52 42-68" fill="none" stroke="${tone([250, 222, 204])}" stroke-width="9" stroke-linecap="round" opacity=".45"/><rect class="veil" x="-2000" y="-2000" width="5000" height="5000"/></g><g id="ink"></g>`;
+const ink = $('#ink'), n1 = (v) => Math.round(v * 10) / 10, dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+let view = fit(800, 508), cut = false;
+const at = (e) => { const r = art.getBoundingClientRect(); return { x: view.x + (e.clientX - r.left) / view.k, y: view.y + (e.clientY - r.top) / view.k }; };
+const reach = (e) => (e.pointerType === 'mouse' ? 9 : 20) / view.k;
+const dOf = (segs, closed) => segs.length ? `M${n1(segs[0][0].x)} ${n1(segs[0][0].y)}` + segs.map(([, a, b, c]) => `C${n1(a.x)} ${n1(a.y)} ${n1(b.x)} ${n1(b.y)} ${n1(c.x)} ${n1(c.y)}`).join('') + (closed ? 'Z' : '') : '';
+const on = ([a, b, c, d], t) => { const u = 1 - t, f = (k) => u * u * u * a[k] + 3 * u * u * t * b[k] + 3 * u * t * t * c[k] + t * t * t * d[k]; return { x: f('x'), y: f('y') }; };
+/* The nearest place on the outline: which piece, how far along, how far away. */
+const nearest = (segs, p) => { let best = { d: 1e9 }; segs.forEach((s, i) => { for (let j = 0; j <= 40; j++) { const q = on(s, j / 40), d = dist(p, q); if (d < best.d) best = { d, i, t: j / 40, q }; } }); return best; };
+function size0() { const r = art.getBoundingClientRect(); if (!r.width) return; view = fit(r.width, r.height); art.setAttribute('viewBox', `${view.x} ${view.y} ${view.w} ${view.h}`); draw(); }
+function showCut(yes, d) {
+  cut = yes; $('#keep-d').setAttribute('d', d); $('#blank').toggleAttribute('hidden', !yes); $('#blank').style.display = yes ? '' : 'none';
+  yes ? $('#photo').setAttribute('clip-path', 'url(#keep)') : $('#photo').removeAttribute('clip-path'); ink.style.display = yes ? 'none' : ''; $('.veil').style.display = yes ? 'none' : '';
+  $('#cut').hidden = yes; $('#back').hidden = !yes;
+}
+/* What the hand drew stays as it was. The outline is worked out from it, so the smoothing can change afterwards. */
+let raw = [], closed = false, live = null, joint = null, smooth = 40, hist = [], ahead = [], segs = [], cross = null, down = false;
+const v = (x, y) => ({ x, y }), sub = (a, b) => v(a.x - b.x, a.y - b.y), dot = (a, b) => a.x * b.x + a.y * b.y, unit = (a) => { const l = Math.hypot(a.x, a.y) || 1; return v(a.x / l, a.y / l); };
+const copy = (x) => JSON.parse(JSON.stringify(x)), now = () => copy({ raw, closed, smooth }), keep = () => { hist.push(now()); ahead = []; };
+const load = (s) => { ({ raw, closed, smooth } = s); $('#soft').value = smooth; if (cut) showCut(false, ''); work(); };
+/* Fits as few curves as possible to the drawn line, no further from it than err. */
+function fitCurve(p, t1, t2, err, out) {
+  if (p.length < 3) { const l = dist(p[0], p.at(-1)) / 3, a = p[0], b = p.at(-1); out.push([a, v(a.x + t1.x * l, a.y + t1.y * l), v(b.x + t2.x * l, b.y + t2.y * l), b]); return; }
+  const len = [0]; for (let i = 1; i < p.length; i++) len.push(len[i - 1] + dist(p[i], p[i - 1])); const u = len.map((l) => l / (len.at(-1) || 1)), a = p[0], b = p.at(-1);
+  let c00 = 0, c01 = 0, c11 = 0, x0 = 0, x1 = 0; u.forEach((t, i) => { const s = 1 - t, b0 = s * s * s, b1 = 3 * t * s * s, b2 = 3 * t * t * s, b3 = t * t * t, A = v(t1.x * b1, t1.y * b1), B = v(t2.x * b2, t2.y * b2), r = v(p[i].x - a.x * (b0 + b1) - b.x * (b2 + b3), p[i].y - a.y * (b0 + b1) - b.y * (b2 + b3)); c00 += dot(A, A); c01 += dot(A, B); c11 += dot(B, B); x0 += dot(A, r); x1 += dot(B, r); });
+  const det = c00 * c11 - c01 * c01, span = dist(a, b); let l1 = det ? (x0 * c11 - x1 * c01) / det : 0, l2 = det ? (c00 * x1 - c01 * x0) / det : 0; if (l1 < span * .05 || l2 < span * .05 || l1 > span * 3 || l2 > span * 3) l1 = l2 = span / 3;
+  const s = [a, v(a.x + t1.x * l1, a.y + t1.y * l1), v(b.x + t2.x * l2, b.y + t2.y * l2), b]; let worst = 0, at0 = p.length >> 1; for (let i = 1; i < p.length - 1; i++) { let d = 1e9; for (let j = -4; j <= 4; j++) { const t = Math.min(1, Math.max(0, u[i] + j * .025)); d = Math.min(d, dist(on(s, t), p[i])); } if (d > worst) { worst = d; at0 = i; } }
+  if (worst <= err) { out.push(s); return; }
+  const m = Math.min(p.length - 2, Math.max(1, at0)), k = Math.max(1, Math.min(4, m, p.length - 1 - m)), t = unit(sub(p[m - k], p[m + k])); fitCurve(p.slice(0, m + 1), t1, t, err, out); fitCurve(p.slice(m), v(-t.x, -t.y), t2, err, out);
+}
+/* Sharp bends stay corners: the line is cut there before it is fitted. */
+function work() {
+  segs = []; if (raw.length > 2) {
+    let p = closed ? [...raw, raw[0]] : raw; const even = [p[0]]; for (const q of p.slice(1)) { let a = even.at(-1), d = dist(a, q); while (d >= 5) { a = v(a.x + (q.x - a.x) * 5 / d, a.y + (q.y - a.y) * 5 / d); even.push(a); d = dist(a, q); } } even.push(p.at(-1)); p = even;
+    for (let r = 0; r < Math.round(smooth / 12); r++) p = p.map((q, i) => i && i < p.length - 1 && !sharp(p, i) ? v((p[i - 1].x + 2 * q.x + p[i + 1].x) / 4, (p[i - 1].y + 2 * q.y + p[i + 1].y) / 4) : q);
+    const cuts = [0]; for (let i = 4; i < p.length - 4; i++) if (sharp(p, i) && i - cuts.at(-1) > 5) cuts.push(i); cuts.push(p.length - 1);
+    for (let c = 1; c < cuts.length; c++) { const part = p.slice(cuts[c - 1], cuts[c] + 1); if (part.length > 1) { const k = Math.min(3, part.length - 1); fitCurve(part, unit(sub(part[k], part[0])), unit(sub(part.at(-1 - k), part.at(-1))), .8 + smooth * .07, segs); } }
+  } draw();
+}
+const sharp = (p, i) => { const a = p[Math.max(0, i - 5)], b = p[Math.min(p.length - 1, i + 5)], c = p[i]; return i > 4 && i < p.length - 5 && dot(unit(sub(a, c)), unit(sub(b, c))) > -.35; };
+function draw() {
+  const u = 1 / view.k, d = dOf(segs, closed); let h = '';
+  if (d) h += `<path class="line-under" d="${d}" stroke-width="${6.5 * u}"/><path class="line" d="${d}" stroke-width="${3 * u}"/>` + segs.map((s) => `<circle class="node" cx="${s[0].x}" cy="${s[0].y}" r="${3.5 * u}" stroke-width="${1.5 * u}"/>`).join('') + (closed ? '' : [segs[0][0], segs.at(-1)[3]].map((q) => `<rect class="node" x="${q.x - 6 * u}" y="${q.y - 6 * u}" width="${12 * u}" height="${12 * u}" stroke-width="${2 * u}"/>`).join(''));
+  if (live) h += `<path class="line-under" d="M${live.map((q) => `${n1(q.x)} ${n1(q.y)}`).join('L')}" stroke-width="${5 * u}"/><path class="line" d="M${live.map((q) => `${n1(q.x)} ${n1(q.y)}`).join('L')}" stroke-width="${2.5 * u}"/>`;
+  if (cross) h += `<path class="cross" d="M${cross.x - 12 * u} ${cross.y}h${24 * u}M${cross.x} ${cross.y - 12 * u}v${24 * u}" stroke-width="${1.5 * u}"/>`;
+  ink.innerHTML = h; $('#undo').disabled = !hist.length; $('#redo').disabled = !ahead.length; $('#cut').disabled = !closed; $('#tools').hidden = !raw.length || cut;
+  $('#count').textContent = `${segs.length + (closed ? 0 : 1)} points`;
+  $('#hint').textContent = cut ? 'The background is gone. The outline stays, so you can still change it.' : !raw.length ? 'Press and draw around the vase. End where you began.' : closed ? 'Draw over a part of the line to do that part again.' : 'Go on from either end. Meet the other end to close.';
+}
+/* Where a new line meets the old one decides what it does: go on, close, replace a part, or start again. */
+function finish() {
+  const s = live, r = 18 / view.k; live = null; if (!s || s.length < 4) return draw(); const a = s[0], b = s.at(-1), old = raw; keep();
+  if (!old.length) { raw = s; closed = dist(a, b) < r * 1.4; if (closed) raw = s.slice(0, -1); }
+  else {
+    const idx = (p) => old.reduce((m, q, i) => dist(p, q) < m.d ? { d: dist(p, q), i } : m, { d: 1e9 }), A = idx(a), B = idx(b), end = old.length - 1;
+    const edge = (p) => closed ? '' : dist(p, old[0]) < r * 1.3 ? 'start' : dist(p, old[end]) < r * 1.3 ? 'end' : '';
+    if (edge(a) && edge(b) && edge(a) !== edge(b)) { raw = edge(a) === 'end' ? [...old, ...s] : [...old, ...s.slice().reverse()]; closed = true; }
+    else if (edge(a) === 'end') raw = [...old, ...s]; else if (edge(a) === 'start') raw = [...s.slice().reverse(), ...old];
+    else if (A.d < r && B.d < r) { let i = A.i, j = B.i, t = s; if (i > j) { [i, j] = [j, i]; t = s.slice().reverse(); } const inner = j - i, outer = old.length - inner; raw = closed && outer < inner ? [...old.slice(i, j + 1), ...t.slice().reverse()] : [...old.slice(0, i), ...t, ...old.slice(j + 1)]; ui.say('That part was drawn again'); }
+    else { raw = s; closed = dist(a, b) < r * 1.4; ui.toast('Started a new outline', { action: 'Undo', onAction: undo }); }
+  }
+  if (closed) ui.say('Outline closed'); work();
+}
+const undo = () => { if (hist.length) { ahead.push(now()); load(hist.pop()); } }, redo = () => { if (ahead.length) { hist.push(now()); load(ahead.pop()); } };
+art.addEventListener('pointerdown', (e) => { if (e.button || cut) return; art.setPointerCapture(e.pointerId); cross = null; down = false; live = [at(e)]; });
+art.addEventListener('pointermove', (e) => { if (!live || down) return; (e.getCoalescedEvents?.() || [e]).concat(e).forEach((x) => { const p = at(x); if (dist(p, live.at(-1)) > 1.5) live.push(p); }); draw(); });
+art.addEventListener('pointerup', () => { if (!down) finish(); }); art.addEventListener('pointercancel', () => { live = null; draw(); });
+const MOVES = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+art.addEventListener('keydown', (e) => {
+  if (cut || e.metaKey || e.ctrlKey) return; const m = MOVES[e.key];
+  if (m) { e.preventDefault(); const k = e.shiftKey ? 16 : 5; cross = cross || copy(!closed && raw.length ? raw.at(-1) : v(272, 72)); cross = v(cross.x + m[0] * k, cross.y + m[1] * k); if (down) live.push(copy(cross)); draw(); }
+  else if (e.key === ' ') { e.preventDefault(); cross = cross || v(272, 72); down = !down; if (down) { live = [copy(cross)]; ui.say('Pencil down'); draw(); } else { ui.say('Pencil up'); finish(); } }
+  else if (e.key === 'Escape') { live = null; down = false; cross = null; draw(); }
+});
+art.addEventListener('blur', () => { if (down) { down = false; finish(); } cross = null; if (!cut) draw(); });
+const soft = $('#soft'); let was = null; soft.addEventListener('input', () => { was = was || now(); smooth = +soft.value; work(); }); soft.addEventListener('change', () => { if (was) { hist.push(was); ahead = []; was = null; draw(); } });
+$('#undo').onclick = undo; $('#redo').onclick = redo;
+$('#cut').onclick = () => { showCut(true, dOf(segs, true)); draw(); $('#back').focus({ preventScroll: true }); ui.say('Background removed'); }; $('#back').onclick = () => { showCut(false, ''); draw(); art.focus({ preventScroll: true }); };
+$('#clear').onclick = () => { if (!raw.length) return; keep(); raw = []; closed = false; if (cut) showCut(false, ''); work(); ui.toast('Outline cleared', { action: 'Undo', onAction: undo }); };
+/* The sample: the edge of the vase as a slightly shaky hand would draw it. */
+const sample = (upTo) => { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', VASE); const L = p.getTotalLength(), o = []; for (let s = 0; s < L * upTo; s += 4) { const q = p.getPointAtLength(s), w = Math.min(1, s / 20); o.push(v(q.x + w * (Math.sin(s * .09) * 1.6 + Math.sin(s * .31) * 1.1), q.y + w * (Math.cos(s * .11) * 1.4 + Math.sin(s * .27) * 1.1))); } return o; };
+if (ui.state === 'empty') raw = []; else if (ui.state === 'open') raw = sample(.55); else { raw = sample(1); closed = true; } work(); $('#blank').style.display = 'none';
+if (ui.state === 'cut') { showCut(true, dOf(segs, true)); draw(); }
+new ResizeObserver(size0).observe(art);
+</script>
+</body>
+</html>

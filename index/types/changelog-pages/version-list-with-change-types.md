@@ -87,6 +87,8 @@ The version column becomes a menu that stays under the header and always shows t
 - [Changelog stream by date](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages/dated-changelog-stream.md): Releases run down one page by date: one story with a picture, then short lines.
 - [Upgrade guide between versions](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages/upgrade-guide-between-versions.md): Pick the version you have and the one you want, and get one checklist for the jump.
 - [Single-page manual](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages/single-page-manual.md) in Documentation pages: The whole manual on one page, with a contents list and a search inside it.
+- Alternative to [Release page](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-package-pages/release-page.md) in Code package and project pages: One version: what it brings in plain words, and the right file for your computer.
+- Alternative to [Version list with downloads](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-package-pages/versions-list.md) in Code package and project pages: All versions by main number, each with its state, its downloads and its own Copy button.
 
 ## Tested by agents, not by people
 

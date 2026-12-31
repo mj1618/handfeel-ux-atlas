@@ -82,3 +82,4 @@ The time button goes under the tick box. The list of waiting things is its own s
 - [Remind me menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders/remind-me.md): Press the bell on a task or message and pick later today, tomorrow or next week.
 - [Payment reminder schedule](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid/payment-reminder-schedule.md) in Payments in and reminders: Reminders stand on a line around the due date. Press one to change its day and words.
 - [Chat with open questions on top](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads/open-questions.md) in Conversations and threads: Questions to you stay on top of the chat until you answer them.
+- Alternative to [Wait step](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-steps/wait-step.md) in Steps inside an automation: Wait for a time, until a date, or until something happens, and see the day it goes on.

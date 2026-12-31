@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comment on a data point</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.wrap { max-width: 880px; margin: 0 auto; }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; } .top h1 { margin: 0; }
+.stage { position: relative; padding-top: 44px; }
+.pt { position: absolute; width: 28px; height: 28px; margin: -14px 0 0 -14px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; display: grid; place-items: center; }
+.pt::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--surface); border: 2px solid var(--c1); } .pt:is(:hover, :focus-visible, [aria-expanded="true"])::before { width: 13px; height: 13px; background: var(--c1); }
+.pin { position: absolute; translate: -50% -100%; display: grid; justify-items: center; border: 0; padding: 0; background: none; cursor: pointer; }
+.pin span { min-width: 32px; height: 32px; padding: 0 8px; border-radius: 16px 16px 16px 4px; display: flex; gap: 4px; align-items: center; justify-content: center; background: var(--primary); color: var(--on-primary); font-weight: 600; font-size: 13px; font-variant-numeric: tabular-nums; }
+.pin.is-under { translate: -50% 0; } .pin.is-under span { border-radius: 4px 16px 16px; }
+.pin.is-done span { background: var(--surface); color: var(--text); box-shadow: inset 0 0 0 1px var(--line-field); }
+.thread { width: 340px; max-width: 100%; display: grid; gap: 16px; } .thread h2 { margin: 0; font-size: 16px; line-height: 24px; } .thread p { margin: 0; }
+.thread__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.talk { display: grid; gap: 16px; max-height: 260px; overflow-y: auto; }
+.thread .ui-textarea { min-height: 64px; }
+.under { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; min-height: 36px; }
+@media (max-width: 640px) { .pt { width: 26px; margin-left: -13px; } .thread { width: auto; } }
+</style>
+</head>
+<body>
+<main class="ui-page wrap">
+  <div class="top"><h1 class="ui-title">Sales by week</h1><span class="ui-segment" role="group" aria-label="Weeks" id="span"><button aria-pressed="false" data-value="4">4 weeks</button><button aria-pressed="true" data-value="12">12 weeks</button></span></div>
+  <div class="stage" id="stage"><figure class="ui-chart" id="fig"></figure><div id="over" role="group" aria-label="Weeks. Press one to comment"></div></div>
+  <div class="under" id="under"></div>
+</main>
+<div class="ui-popover ui-popover--sheet" id="pop" popover aria-label="Comments on this week"><div class="thread" id="thread"></div></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const WEEKS = ['5 Oct', '12 Oct', '19 Oct', '26 Oct', '2 Nov', '9 Nov', '16 Nov', '23 Nov', '30 Nov', '7 Dec', '14 Dec', '21 Dec'];
+const SALES = [24100, 25300, 24800, 26200, 27400, 26900, 18400, 28700, 31900, 33600, 35200, 29800];
+const ONLINE = [13900, 14800, 14300, 15400, 16200, 15900, 8200, 17300, 20100, 21700, 22600, 19400];
+const SHOP = SALES.map((v, i) => v - ONLINE[i]);
+const usd = (n) => '$' + Math.round(n).toLocaleString('en-AU');
+const P = { priya: ['PR', 'Priya Raghunathan', 5], malik: ['MO', 'Malik Osei', 1], me: ['IK', 'Imogen Kerr', 2] };
+const FIRST = () => [
+  { at: 2, done: true, talk: [['malik', '26 Oct, 9:20 am', 'School holidays, same as last year.']] },
+  { at: 6, was: 17950, talk: [['malik', '23 Nov, 8:55 am', 'Why did we lose a third here?'], ['priya', '23 Nov, 9:10 am', 'Card payments were down from Tuesday to Thursday. The showroom was not affected.']] },
+  { at: 10, talk: [['priya', '21 Dec, 8:40 am', 'Best week so far. The gift sets made up $6,200 of it.']] }];
+let threads = FIRST(), n = 12, open = null, showDone = false, drafts = {};
+const from = () => 12 - n, find = (i) => threads.find((t) => t.at === i);
+function draw() {
+  ui.chart($('#fig'), { type: 'line', title: 'Sales by week', format: 'money', height: innerWidth < 640 ? 260 : 320, labels: WEEKS.slice(-n), series: [{ name: 'Sales', values: SALES.slice(-n) }] });
+  place(); under();
+}
+function place() {
+  const path = $('#fig .ui-chart__line'); if (!path) return;
+  const s = $('#stage').getBoundingClientRect(), g = $('#fig svg').getBoundingClientRect(), dx = g.left - s.left, dy = g.top - s.top, focus = document.activeElement?.dataset?.pt;
+  const pts = path.getAttribute('d').slice(1).split('L').map((p) => p.split(' ').map(Number));
+  $('#over').innerHTML = pts.map(([x, y], k) => {
+    const i = k + from(), t = find(i), pin = t && (!t.done || showDone), dip = k && k < pts.length - 1 && y > pts[k - 1][1] + 8 && y > pts[k + 1][1] + 8, name = `Week of ${WEEKS[i]}, ${usd(SALES[i])}`;
+    return `<button class="pt" data-pt="${i}" tabindex="${k === pts.length - 1 ? 0 : -1}" aria-haspopup="dialog" aria-label="${name}, ${pin ? `${t.talk.length} comment${t.talk.length > 1 ? 's' : ''}` : 'comment'}" style="left:${x + dx}px;top:${y + dy}px"></button>` +
+      (pin ? `<button class="pin ${t.done ? 'is-done' : ''} ${dip ? 'is-under' : ''}" data-pin="${i}" tabindex="-1" aria-hidden="true" style="left:${x + dx}px;top:${y + dy + (dip ? 12 : -12)}px"><span>${ui.icon(t.done ? 'check' : 'chat', 'sm')}${t.talk.length}</span></button>` : '');
+  }).join('');
+  if (focus !== undefined) $(`[data-pt="${focus}"]`)?.focus();
+}
+function under() {
+  const live = threads.filter((t) => !t.done), out = live.filter((t) => t.at < from()), done = threads.filter((t) => t.done).length;
+  $('#under').innerHTML = out.length ? `<span>${out.length} comment${out.length > 1 ? 's' : ''} on a week not shown</span><button class="ui-btn ui-btn--sm" id="all">Show 12 weeks</button>`
+    : `<span class="ui-muted">${live.length || showDone ? 'Press a week to comment on it.' : 'No open comments. Press a week to start one.'}</span>${done ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" id="done" aria-pressed="${showDone}">${showDone ? 'Hide' : 'Show'} ${done} resolved</button>` : ''}`;
+  if ($('#all')) $('#all').onclick = () => { span(12); $('[data-pt="11"]').focus(); };
+  if ($('#done')) $('#done').onclick = () => { showDone = !showDone; place(); under(); $('#done').focus(); };
+}
+const words = ([who, at, text]) => `<div class="ui-comment"><span class="ui-avatar ui-avatar--sm ui-avatar--${P[who][2]}">${P[who][0]}</span><div class="ui-comment__head"><b>${P[who][1]}</b><time>${at}</time></div><p class="ui-comment__body">${esc(text)}</p></div>`;
+function show(i, by) {
+  open = i; const t = find(i);
+  $('#thread').innerHTML = `<div class="thread__head"><div><h2>Week of ${WEEKS[i]}</h2><p class="ui-num">${usd(SALES[i])}${t?.was ? ` <span class="ui-small ui-muted">was ${usd(t.was)} at the first comment</span>` : ''}</p></div><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${ui.icon('x')}</button></div>
+    ${t ? `<div class="talk" tabindex="0" role="region" aria-label="Comments">${t.talk.map(words).join('')}</div>` : ''}
+    <form class="ui-stack ui-stack--sm"><textarea class="ui-textarea" id="say" aria-label="${t ? 'Reply' : 'Comment on this week'}" placeholder="${t ? 'Reply' : 'What happened this week?'}" autofocus>${esc(drafts[i] || '')}</textarea>
+    <div class="ui-spread"><button class="ui-btn ui-btn--primary">${t ? 'Reply' : 'Comment'}</button>${t ? `<button class="ui-btn" type="button" id="res">${t.done ? 'Open again' : 'Resolve'}</button>` : ''}</div></form>`;
+  $('#say').oninput = (e) => { drafts[i] = e.target.value; };
+  $('#say').onkeydown = (e) => { if (ui.isKey(e, 'mod+enter')) { e.preventDefault(); e.target.form.requestSubmit(); } };
+  $('#thread form').onsubmit = (e) => { e.preventDefault(); const text = $('#say').value.trim(); if (!text) { $('#say').focus(); return; }
+    const line = ['me', 'Today, 9:12 am', text]; if (t) { t.talk.push(line); t.done = false; } else threads.push({ at: i, talk: [line] });
+    delete drafts[i]; place(); under(); show(i); $('.talk').scrollTop = 1e4; ui.say('Comment added'); };
+  if ($('#res')) $('#res').onclick = () => { const was = t.done; t.done = !was; ui.hide($('#pop')); place(); under(); $(`[data-pt="${i}"]`)?.focus();
+    ui.toast(was ? 'Comment open again' : 'Comment resolved', { action: 'Undo', onAction() { t.done = was; place(); under(); } }); };
+  const at = by ?? $(`[data-pt="${i}"]`); if (!$('#pop').matches(':popover-open')) ui.show($('#pop'), at); else ui.place($('#pop'), $(`[data-pt="${i}"]`)); $('#say')?.focus();
+}
+function span(v) { n = v; $$('#span button').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.value === v)); draw(); }
+$('#span').addEventListener('ui:change', (e) => span(+e.detail.value));
+$('#over').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { const i = +(b.dataset.pt ?? b.dataset.pin); ui.hide($('#pop')); show(i, $(`[data-pt="${i}"]`)); } });
+$('#over').addEventListener('keydown', (e) => { const all = $$('.pt'), k = all.indexOf(document.activeElement), to = { ArrowRight: k + 1, ArrowLeft: k - 1, Home: 0, End: all.length - 1 }[e.key]; if (k < 0 || to === undefined) return; e.preventDefault(); const b = all[Math.max(0, Math.min(all.length - 1, to))]; all.forEach((x) => { x.tabIndex = x === b ? 0 : -1; }); b.focus(); });
+let wide = innerWidth; new ResizeObserver(() => { if (innerWidth !== wide) { wide = innerWidth; requestAnimationFrame(place); } }).observe(document.body);
+// A press anywhere over a week counts as a press on its point.
+$('#fig').addEventListener('click', (e) => { const r = e.target.closest('.ui-chart__hit'); if (r) show(+r.dataset.i + from()); });
+document.addEventListener('ui:state', (e) => queueMicrotask(() => {
+  const s = e.detail?.value ?? ui.state; threads = s === 'no-comments' ? [] : FIRST(); showDone = s === 'resolved-shown'; ui.hide($('#pop')); span(s === 'week-not-shown' ? 4 : 12);
+  if (s === 'open-thread') setTimeout(() => show(6), 60); if (s === 'new-comment') setTimeout(() => show(4), 60);
+}));
+</script>
+</body>
+</html>

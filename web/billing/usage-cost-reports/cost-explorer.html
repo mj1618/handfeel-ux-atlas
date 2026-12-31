@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cost explorer with stacked bars</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h2, h3, p { text-wrap: pretty; } .ui-page > section { min-width: 0; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+.note { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); }
+/* Columns that are buttons: one tab stop, arrow keys between days */
+.days { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); height: var(--h, 160px); border-bottom: 1px solid var(--line-field); }
+.days button { position: relative; display: flex; flex-direction: column-reverse; align-items: stretch; gap: 1px; min-width: 0; padding: 0 12%; border: 0; background: none; cursor: pointer; } .days button:hover { background: var(--wash-1); } .days button[aria-pressed="true"] { background: var(--wash-2); } .days button:disabled { cursor: default; background: none; }
+.days button:focus-visible { outline: 2px solid var(--accent); outline-offset: -1px; z-index: 1; }
+.days i { display: block; flex: none; width: 100%; max-width: 28px; margin-inline: auto; background: var(--_s, var(--c1)); } .days i:last-child { border-radius: 3px 3px 0 0; }
+.axis { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin-top: 6px; color: var(--text-muted); font-size: var(--fs-12); line-height: var(--lh-12); } .axis span { width: 0; justify-self: center; display: flex; justify-content: center; white-space: nowrap; } .axis span:first-child { justify-self: start; justify-content: flex-start; } .axis span:last-child { justify-self: end; justify-content: flex-end; }
+.lead { margin: 0; } .lead b { font-size: 32px; line-height: 40px; letter-spacing: -.02em; } .lead span { display: block; }
+.tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-4); } .tools .ui-select { margin-left: auto; }
+.wrap { display: grid; grid-template-columns: 48px minmax(0, 1fr); } .wrap .axis { grid-column: 2; } .scale { position: relative; color: var(--text-muted); font-size: var(--fs-12); } .scale span { position: absolute; left: 0; translate: 0 50%; } .days::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(to top, transparent 0 calc(var(--g) - 1px), var(--line) calc(var(--g) - 1px) var(--g)); pointer-events: none; } .days.has-on button:not([aria-pressed="true"]) i { background: color-mix(in oklab, var(--_s, var(--c1)) 45%, var(--surface)); }
+.ch { min-height: 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2); }
+.r { display: grid; grid-template-columns: 12px minmax(0, 1.3fr) minmax(0, 1fr) 96px 88px 16px; align-items: center; gap: var(--sp-3); width: 100%; min-height: 48px; padding: var(--sp-1) 0; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; } button.r { cursor: pointer; } button.r:hover { background: var(--wash-1); } .r .ui-num { text-align: right; } .r > b { font-weight: var(--fw-strong); } .r--head { min-height: 32px; color: var(--text-muted); font-size: var(--fs-13); } .r--sum { font-weight: var(--fw-strong); border-bottom: 0; } .r > .ui-muted { font-size: var(--fs-13); }
+.sw { width: 12px; height: 12px; border-radius: 3px; background: var(--_s); } .m { height: 6px; border-radius: 3px; background: var(--surface-2); } .m i { display: block; height: 100%; border-radius: 3px; background: var(--_s); }
+.is-up { color: var(--bad); font-weight: var(--fw-medium); }
+@media (max-width: 640px) { .r { grid-template-columns: 12px minmax(0, 1fr) 72px 64px 16px; gap: var(--sp-2); } .m, .r--head > :nth-child(3) { display: none; } .wrap { grid-template-columns: 40px minmax(0, 1fr); } .tools .ui-select { margin-left: 0; } }
+</style>
+</head>
+<body>
+<main class="ui-page" style="max-width:1080px;margin-inline:auto">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Cloud costs</h1></div><div class="ui-pagehead__actions"><button class="ui-btn" id="csv"><i data-ui-icon="download"></i>Export</button></div></header>
+  <div class="ui-empty" id="none" hidden><i data-ui-art="money"></i><h3>No costs yet</h3><p>The first day appears tomorrow morning, once your provider has sent it.</p></div>
+  <div class="ui-stack ui-stack--lg" id="all">
+    <p class="lead" role="status"><b class="ui-num" id="tot"></b> <span class="ui-muted" id="cmp"></span></p>
+    <div class="tools"><span class="ui-segment" role="group" aria-label="Group by" id="by"><button data-value="s" aria-pressed="true">By service</button><button data-value="t" aria-pressed="false">By team</button><button data-value="e" aria-pressed="false">By tag</button></span><span id="chips" class="ui-row ui-row--wrap"></span><span class="ui-select"><select id="per" aria-label="Period"><option value="now">This billing month</option><option value="last">Last billing month</option></select></span></div>
+    <section aria-label="Costs by day"><div class="wrap"><div class="scale" id="scale" aria-hidden="true"></div><div class="days" id="days" role="group" aria-label="Cost by day, press a day to see only that day" style="--h:240px"></div><div class="axis" id="axis" aria-hidden="true"></div></div></section>
+    <section aria-labelledby="lt"><div class="ch"><h2 class="h2" id="lt" aria-live="polite"></h2><span class="ui-row" id="whole" hidden><button class="ui-btn ui-btn--sm ui-btn--icon" data-step="-1" aria-label="Day before"><i data-ui-icon="chevron-left sm"></i></button><button class="ui-btn ui-btn--sm ui-btn--icon" data-step="1" aria-label="Day after"><i data-ui-icon="chevron-right sm"></i></button><button class="ui-btn ui-btn--sm" data-step="0">All days</button></span></div><div id="rows"></div></section>
+  </div>
+  <p class="note">Costs up to yesterday, before tax. Example data.</p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape, today = ui.date.today(), at = (n) => ui.date.addDays(today, n);
+const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], day = (d) => `${d.getDate()} ${MON[d.getMonth()]}`, short = (d) => `${d.getDate()} ${MON[d.getMonth()].slice(0, 3)}`;
+/* Draw again and keep the focus on the same control */
+const put = (el, html) => { const a = document.activeElement, k = el.contains(a) && a.dataset.k; el.innerHTML = html; if (k) el.querySelector(`[data-k="${k}"]`)?.focus({ preventScroll: true }); };
+document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) e.preventDefault(); });
+/* The same company in every option of this type: Marlow Supply. The billing month runs from the 12th to the 11th.
+   Day 0 is 12 December, day 15 is yesterday. Days -30 to -1 are the month before */
+const TEAMS = ['Shop', 'Payments', 'Search', 'Data', 'Platform', 'No team tag'], SERV = ['Compute', 'Databases', 'AI models', 'Storage', 'Network', 'Logs'], ENV = ['Production', 'Staging', 'Development'];
+const BASE = [[210, 95, 39.3, 22, 38, 14], [120, 110, 6.88, 10, 14, 22], [160, 40, 68.8, 18, 12, 9], [90, 130, 22, 46, 16, 8], [70, 20, 5.44, 30, 28, 40], [45, 18, 0, 20, 5, 3]], SPLIT = [[0.78, 0.14, 0.08], [0.72, 0.2, 0.08], [0.55, 0.15, 0.3], [0.6, 0.1, 0.3], [0.66, 0.24, 0.1], [0.2, 0.25, 0.55]];
+const LAST = 15, LEN = 31, date = (d) => at(d - 16);
+const cost = (d, t, s) => { let v = (BASE[t][s] + (t === 2 && s === 2 && d >= 5 ? 139 : 0)) * (1 + (((((d + 60) * 13 + t * 7 + s * 5) % 9) - 4) / 70)); if (s === 0 && [0, 6].includes(date(d).getDay())) v *= 0.86; if (s === 3) v *= 1 + (d + 30) * 0.003; if (t === 4 && s === 5 && d >= 8) v += 55; if (t === 3 && s === 0 && d >= 0) v *= 0.62; if (t === 0 && s === 4 && d >= 0) v *= 1.3; return v; };
+const usd = (n) => `$${Math.round(n).toLocaleString('en-AU')}`, diff = (n) => `${n < 0 ? '−' : '+'}${usd(Math.abs(n))}`, pct = (n) => `${Math.abs(n) < 0.005 ? '' : n < 0 ? '−' : '+'}${Math.abs(Math.round(n * 100))}%`, sum = (a) => a.reduce((x, y) => x + y, 0), span = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+document.addEventListener('keydown', (e) => { const b = e.target.closest?.('.days button'), n = { ArrowLeft: -1, ArrowRight: 1, Home: -99, End: 99 }[e.key]; if (!b || !n) return; e.preventDefault(); const all = [...b.parentElement.querySelectorAll('button:not(:disabled)')], to = all[Math.max(0, Math.min(all.length - 1, all.indexOf(b) + n))]; all.forEach((x) => { x.tabIndex = -1; }); to.tabIndex = 0; to.focus(); });
+const DIM = { s: ['service', SERV], t: ['team', TEAMS], e: ['environment tag', ENV] }, NEXT = { s: 't', t: 's', e: 's' }; let by, only, sel, per;
+const val = (d, g, i) => { let x = 0; for (let t = 0; t < 6; t++) for (let s = 0; s < 6; s++) { if ((only.t !== undefined && only.t !== t) || (only.s !== undefined && only.s !== s) || (g === 't' && i !== t) || (g === 's' && i !== s)) continue; const e = g === 'e' ? i : only.e; x += cost(d, t, s) * (e === undefined ? 1 : SPLIT[t][e]); } return x; };
+const colour = (g, i) => g === 't' && i === 5 ? 0 : i + 1;
+function draw() { const range = per === 'now' ? span(0, LAST) : span(-30, -1), before = per === 'now' ? span(-30, -15) : null, [word, names] = DIM[by], pick = sel === null ? range : [sel], old = sel === null ? before : null;
+  const rows = names.map((n, i) => ({ n, i, now: sum(pick.map((d) => val(d, by, i))), was: old && sum(old.map((d) => val(d, by, i))) })).filter((r) => r.now > 0.5).sort((a, b) => b.now - a.now), all = sum(rows.map((r) => r.now)), was = before && sum(before.map((d) => val(d))), whole = sum(range.map((d) => val(d)));
+  $('tot').textContent = usd(whole); $('cmp').textContent = `${day(date(range[0]))} to ${day(date(range.at(-1)))}${was ? `. ${usd(Math.abs(whole - was))} ${whole > was ? 'more' : 'less'} than the same days last month` : ''}`;
+  put($('chips'), Object.entries(only).map(([g, i]) => `<span class="ui-chip"><button type="button" data-k="c${g}" data-off="${g}" aria-label="Remove filter ${DIM[g][1][i]}">${DIM[g][0][0].toUpperCase()}${DIM[g][0].slice(1)} <b>${DIM[g][1][i]}</b>${ui.icon('x', 'sm')}</button></span>`).join(''));
+  const days = per === 'now' ? span(0, LEN - 1) : range, max = Math.max(...range.map((d) => val(d))), step = [10, 20, 50, 100, 200, 500, 1000].find((s) => max / s <= 5), top = Math.ceil(max / step) * step, order = names.map((_, i) => i).sort((a, b) => sum(range.map((d) => val(d, by, b))) - sum(range.map((d) => val(d, by, a))));
+  $('scale').innerHTML = span(0, top / step).map((k) => `<span style="bottom:${k * step / top * 100}%">$${(k * step).toLocaleString('en-AU')}</span>`).join(''); $('days').style.setProperty('--g', `${240 / (top / step)}px`); $('days').classList.toggle('has-on', sel !== null);
+  put($('days'), days.map((d) => { const no = d > LAST; return `<button data-k="d${d}" data-d="${d}" tabindex="${d === (sel ?? range.at(-1)) ? 0 : -1}" aria-pressed="${sel === d}" aria-label="${day(date(d))}, ${no ? 'not yet' : usd(val(d))}"${no ? ' disabled' : ` title="${short(date(d))}: ${usd(val(d))}"`}>${no ? '' : order.map((i) => { const v = val(d, by, i); return v > 0.5 ? `<i class="ui-s${colour(by, i)}" style="height:calc(${v / top * 100}% - 1px)"></i>` : ''; }).join('')}</button>`; }).join(''));
+  $('axis').innerHTML = days.map((d, i) => `<span>${i % 7 === 0 && i < 29 ? short(date(d)) : ''}</span>`).join('');
+  const nx = NEXT[by], can = only[nx] === undefined ? nx : ['s', 't', 'e'].find((g) => g !== by && only[g] === undefined); $('lt').textContent = `${sel === null ? 'Costs' : day(date(sel))} by ${word}`; $('whole').hidden = sel === null;
+  put($('rows'), `<div class="r r--head"><span></span><span>${word[0].toUpperCase()}${word.slice(1)}</span><span></span><span class="ui-num">Cost</span><span class="ui-num">${old ? 'Change' : 'Share'}</span><span></span></div>` + rows.map((r) => { const ch = old ? (r.now - r.was) / r.was : 0, t = can ? 'button' : 'div'; return `<${t} class="r"${can ? ` data-k="r${by}${r.i}" data-r="${r.i}" data-to="${can}"` : ''}><span class="sw ui-s${colour(by, r.i)}"></span><span>${r.n}</span><span class="m ui-s${colour(by, r.i)}"><i style="width:${r.now / rows[0].now * 100}%"></i></span><b class="ui-num">${usd(r.now)}</b><span class="ui-num ${old && ch > 0.2 ? 'is-up' : 'ui-muted'}">${old ? pct(ch) : `${Math.round(r.now / all * 100)}%`}</span>${can ? ui.icon('chevron-right', 'sm') : '<span></span>'}</${t}>`; }).join('') + `<div class="r r--sum"><span></span><span>Total</span><span></span><span class="ui-num">${usd(all)}</span><span></span><span></span></div>`);
+  document.querySelectorAll('#by button').forEach((b) => { b.setAttribute('aria-pressed', b.dataset.value === by); b.hidden = only[b.dataset.value] !== undefined; }); }
+$('by').addEventListener('ui:change', (e) => { by = e.detail.value; draw(); });
+$('per').onchange = () => { per = $('per').value; sel = null; draw(); };
+$('days').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const d = +b.dataset.d; sel = sel === d ? null : d; draw(); };
+$('whole').onclick = (e) => { const b = e.target.closest('[data-step]'); if (!b) return; const n = +b.dataset.step, was = sel; sel = n ? Math.max(per === 'now' ? 0 : -30, Math.min(per === 'now' ? LAST : -1, sel + n)) : null; draw(); if (!n) $('days').querySelector(`[data-d="${was}"]`).focus(); };
+$('rows').onclick = (e) => { const b = e.target.closest('[data-r]'); if (!b) return; only[by] = +b.dataset.r; by = b.dataset.to; draw(); $('chips').querySelector('button:last-of-type')?.focus({ preventScroll: true }); scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); ui.settle($('rows')); };
+$('chips').onclick = (e) => { const g = e.target.closest('[data-off]')?.dataset.off; if (!g) return; delete only[g]; by = g; draw(); $('by').querySelector('[aria-pressed="true"]').focus(); };
+$('csv').onclick = () => { const names = DIM[by][1], range = per === 'now' ? span(0, LAST) : span(-30, -1), a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([[`Day,${names.join(',')}`, ...range.map((d) => [ui.date.iso(date(d)), ...names.map((_, i) => val(d, by, i).toFixed(2))].join(','))].join('\n')], { type: 'text/csv' })); a.download = `cloud-costs-by-${DIM[by][0]}.csv`; a.click(); ui.toast(`Exported ${range.length} days by ${DIM[by][0]}`); };
+document.addEventListener('ui:state', () => { const s = ui.state; by = s === 'by-team' ? 't' : 's'; only = s === 'one-team' ? { t: 2 } : {}; sel = s === 'one-day' ? 8 : null; per = 'now'; $('per').value = per; $('none').hidden = s !== 'no-costs-yet'; $('all').hidden = s === 'no-costs-yet'; $('csv').hidden = s === 'no-costs-yet'; draw(); });
+by = 's'; only = {}; sel = null; per = 'now'; draw();
+</script>
+</body>
+</html>

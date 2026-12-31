@@ -38,6 +38,8 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - in-between-pages (Open in app and leaving; interstitial): text-links, quick-contact-marks, menus
 - closed-or-not-eligible-pages (deadline passed; no longer accepting responses): checkers-calculators, multi-step-forms
 - health-record-pages (test results; medical history): timelines, trend-charts, description-lists, small-screen-tables, share-dialogs
+- windows-and-panels (split view; side by side): side-panels, list-and-detail, launchers, tabs, saved-views, menus
+- game-screens (hud; heads-up display): keyboard-focus, quizzes, badges-and-streaks
 
 ## Settings
 
@@ -139,6 +141,8 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - streaming-homes (Film and music start; film and series home): media-players, video-galleries
 - support-and-safety-pages (manuals and downloads; serial number lookup): help-blocks, content-moderation, post-composers
 - translations (Translated pages and texts; translate this): language-region-pickers, message-kinds
+- pull-requests (pull request list; merge box): table-filters, comments, status-trackers
+- code-package-pages (npm page; library page): code-blocks, tabs
 
 ## Forms
 

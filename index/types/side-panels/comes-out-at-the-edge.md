@@ -79,3 +79,4 @@ There is no pointer and no edge: a swipe from the edge already means back. The S
 - [Hover-to-expand sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars/opens-while-you-point.md) in Sidebars: A strip of icons. Rest the pointer on it and the full menu opens over the page.
 - [Properties panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/side-panels/properties-panel.md): A panel at the side shows the settings of whatever you select.
 - [Push side panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawers/beside-the-page.md) in Drawers and sheets: Pushes the page aside. The list stays usable and the panel follows your clicks.
+- Alternative to [Dockable panels](https://mj1618.github.io/handfeel-ux-atlas/index/types/windows-and-panels/dockable-panels.md) in Windows and movable panels: Drag any panel by its name; shaded places show where it will dock, stack as a tab or float.

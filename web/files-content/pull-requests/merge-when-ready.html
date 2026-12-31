@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merge when ready (auto-merge)</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } .page { max-width: 760px; margin: 0 auto; padding: 48px 32px 96px; } .page > h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; } .page > h1 span { color: var(--text-muted); font-weight: 400; } .page > p { margin: 4px 0 24px; color: var(--text-muted); }
+  .mb { border: 1px solid var(--line-press); border-radius: var(--r-lg); } .mb__head { display: flex; gap: 12px; align-items: flex-start; padding: 20px 24px; } .mb__head h2 { margin: 0; font-size: 18px; line-height: 24px; } .mb__head p { margin: 2px 0 0; color: var(--text-muted); } .mb__head > .ui-icon { margin-top: 2px; flex: none; } .is-good > .ui-icon { color: var(--good); } .is-bad > .ui-icon { color: var(--bad); }
+  .mb__foot { padding: 16px 24px 20px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; } .mb__foot p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); flex: 1 1 200px; min-width: 0; }
+  .steps { list-style: none; margin: 0; padding: 4px 24px 12px; } .steps > li { position: relative; display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 0 12px; padding: 10px 0; } .steps > li:not(:last-child)::after { content: ""; position: absolute; left: 11px; top: 36px; bottom: -8px; width: 2px; background: var(--line-press); } .steps .dot { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--line-press); background: var(--surface); } .steps .done .dot { border-color: var(--good); color: var(--good); } .steps .bad .dot { border-color: var(--bad); color: var(--bad); } .steps .now .dot { border-color: var(--accent); }
+  .steps b { font-weight: 400; line-height: 24px; } .steps .now b, .steps .bad b { font-weight: 600; } .steps small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .line { list-style: none; margin: 8px 0 0; padding: 0; border: 1px solid var(--line); border-radius: var(--r-md); } .line li { display: flex; gap: 12px; padding: 8px 12px; } .line li + li { border-top: 1px solid var(--line); } .line .me { font-weight: 600; background: var(--wash-accent); } .line i { font-style: normal; margin-left: auto; color: var(--text-muted); font-weight: 400; white-space: nowrap; }
+  @media (max-width: 640px) { .page { padding: 20px 16px 96px; } .mb__head, .mb__foot { padding-inline: 16px; } .steps { padding-inline: 16px; } .mb__foot > .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <h1>Free shipping from $150 <span>#482</span></h1><p>Priya Raghunathan wants to add 5 commits to main</p>
+  <section class="mb" aria-labelledby="mb-t"><div class="mb__head" id="head"></div><ol class="steps" id="steps"></ol><div class="mb__foot" id="foot"></div></section>
+</main>
+<script>
+/* ---- The shop team's open changes. The same people and changes in every option. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+const ME = 'Imogen Katz', FACE = { 'Priya Raghunathan': 5, 'Malik Osei': 2, 'Imogen Katz': 1, 'Hana Field': 3, 'Tomasz Wierzbicki': 4 };
+const first = (who) => who.split(' ')[0], you = (who) => who === ME ? 'you' : first(who);
+const face = (who, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${FACE[who]}" aria-hidden="true">${who.split(' ').map((w) => w[0]).join('')}</span>`;
+/* ---- This option ---- */
+let M, timers = [];
+const OTHERS = [[486, 'Show delivery dates in the cart'], [475, 'Remember the last delivery address']];
+const START = { default: { tests: 4 }, on: { tests: 5, on: true }, 'in-line': { tests: 7, ok: true, on: true, pos: 2 }, stopped: { tests: 7, ok: true, fail: true }, merged: { tests: 7, ok: true, on: true, pos: 0, merged: true } };
+const waits = () => [M.tests < 7 && 'the checks', !M.ok && 'Hana\u2019s approval'].filter(Boolean);
+function draw() {
+  const w = waits(), head = (cls, ic, t, p) => { $('#head').className = 'mb__head ' + cls; $('#head').innerHTML = `${icon(ic)}<div><h2 id="mb-t" tabindex="-1">${t}</h2><p>${p}</p></div>`; };
+  if (M.merged) head('is-good', 'check-circle', 'Merged by itself', 'Today, 2:58 pm, as you asked. All 5 commits became 1 in main.');
+  else if (M.fail) head('is-bad', 'x-circle', 'Not merged: a check failed', 'Merging by itself is off. You and Priya got a message.');
+  else if (M.on && M.pos) head('', 'clock', M.pos === 1 ? 'You are next' : `${M.pos === 3 ? 'Third' : 'Second'} in line, about ${M.pos * 4} minutes`, 'Changes go in one after the other, so main never breaks.');
+  else if (M.on) head('', 'clock', 'Merges by itself when it is ready', `Still waiting for ${w.join(' and ')}. You can close this page.`);
+  else head('', 'clock', 'Not ready yet', `Waiting for ${w.join(' and ')}.`);
+  const step = (cls, t, s = '', more = '') => `<li class="${cls}"><span class="dot">${cls === 'done' ? icon('check', 'sm') : cls === 'bad' ? icon('x', 'sm') : ''}</span><div><b>${t}</b>${s ? `<small>${s}</small>` : ''}${more}</div></li>`;
+  const line = M.on && M.pos ? `<ol class="line" aria-label="Line to main">${[...OTHERS.slice(3 - M.pos), [482, 'Free shipping from $150']].map(([n, t], i) => `<li${n === 482 ? ' class="me"' : ''}><span>${t}</span><i>${i ? '' : 'Testing now'}</i></li>`).join('')}</ol>` : '';
+  $('#steps').innerHTML = step(M.fail ? 'bad' : M.tests === 7 ? 'done' : 'now', M.fail ? 'Checks: 6 of 7 passed' : `Checks: ${M.tests} of 7 passed`, M.fail ? 'Checkout: the total was $9.95 too high' : '')
+    + step(M.ok ? 'done' : 'now', M.ok ? 'Approved by Malik and Hana' : 'Hana approves', M.ok ? '' : 'Malik has approved')
+    + step(M.merged ? 'done' : M.pos ? 'now' : '', 'Its turn in the line', M.pos ? '' : M.merged ? '' : '2 changes are ahead right now', line) + step(M.merged ? 'done' : '', M.merged ? 'Merged into main' : 'Merge into main');
+  $('#foot').innerHTML = M.merged ? '<button class="ui-btn" data-a="revert">Undo with a new pull request</button>'
+    : M.fail ? '<button class="ui-btn ui-btn--primary" data-a="retry">Run again, then merge</button><p>If it passes, the change goes back to the end of the line.</p>'
+    : M.on ? '<button class="ui-btn" data-a="off">Do not merge by itself</button><p>New commits by somebody else also turn it off.</p>'
+    : '<button class="ui-btn ui-btn--primary" data-a="on">Merge when ready</button><p>You do not have to come back. It goes in when all steps are done.</p>';
+}
+const stop = () => { timers.forEach(clearTimeout); timers = []; };
+/* The real wait is minutes or hours. Here each step takes 3 seconds. */
+function run() {
+  stop(); const go = [];
+  for (let t = M.tests + 1; t <= 7; t++) go.push([() => { M.tests = t; }, 1200]);
+  if (!M.ok) go.push([() => { M.ok = true; }, 3000]);
+  for (let p = M.pos ? M.pos - 1 : 3; p > 0; p--) go.push([() => { M.pos = p; }, 3000]);
+  go.push([() => { M.pos = 0; M.merged = true; }, 3000]);
+  let at = ui.state === 'default' ? 0 : 2500; go.forEach(([fn, ms]) => { at += ms; timers.push(setTimeout(() => { const was = $('#mb-t').textContent, f = document.activeElement?.dataset?.a; fn(); draw(); if (f) ($(`[data-a="${f}"]`) || $('#mb-t')).focus(); if ($('#mb-t').textContent !== was) ui.say($('#mb-t').textContent); }, at)); });
+}
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return;
+  if (a === 'on') { M.on = true; draw(); run(); }
+  if (a === 'off') { stop(); M.on = false; M.pos = 0; if (!waits().length) M.ok = false; draw(); }
+  if (a === 'retry') { Object.assign(M, { fail: false, on: true, tests: 6 }); draw(); run(); }
+  if (a === 'revert') { const b = e.target.closest('button'); b.disabled = true; b.textContent = 'Pull request #489 opened'; $('#mb-t').focus(); return ui.toast('Opened #489, which takes this change back out'); }
+  ui.settle($('#foot')); $('#mb-t').focus(); 
+});
+document.addEventListener('ui:state', () => { stop(); M = { pos: 0, ...START[ui.state] }; draw(); if (M.on && !M.merged) run(); });
+</script>
+</body>
+</html>

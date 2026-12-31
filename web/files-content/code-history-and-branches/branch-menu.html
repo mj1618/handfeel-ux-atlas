@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Branch menu with search</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.top { display: flex; align-items: center; gap: var(--sp-2); min-height: 52px; padding: 6px var(--sp-6); border-bottom: 1px solid var(--line); } .top b { font-weight: var(--fw-strong); }
+h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; } h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } p { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; } [hidden] { display: none !important; }
+.by { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .by b { color: var(--text); font-weight: var(--fw-regular); }
+.hash { font-family: var(--font-mono); font-size: var(--fs-13); } .path { font-family: var(--font-mono); font-size: var(--fs-13); overflow-wrap: anywhere; }
+.red { display: inline-flex; align-items: center; gap: 4px; color: var(--bad); font-size: var(--fs-13); font-weight: var(--fw-medium); white-space: nowrap; }
+.diff { margin: 0; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-md); font-family: var(--font-mono); font-size: 13px; line-height: 22px; tab-size: 2; } .diff > div { width: max-content; min-width: 100%; padding: 6px 0; } .diff span { display: block; padding: 0 14px 0 28px; white-space: pre; position: relative; min-height: 22px; } .diff span::before { position: absolute; left: 12px; } .diff .is-add { background: color-mix(in oklab, var(--good) 13%, var(--surface)); } .diff .is-add::before { content: "+"; } .diff .is-del { background: color-mix(in oklab, var(--bad) 11%, var(--surface)); } .diff .is-del::before { content: "\2212"; } .diff .is-gap { color: var(--text-muted); }
+@media (max-width: 640px) { .top { padding: 6px var(--sp-4); } h1 { font-size: 22px; line-height: 28px; } }
+.page { display: grid; grid-template-columns: minmax(0, 620px) minmax(0, 400px); justify-content: center; gap: var(--sp-16); padding: var(--sp-10) var(--sp-6); align-items: start; } .page > * { min-width: 0; }
+.repo__bar { display: flex; align-items: center; gap: var(--sp-3); margin-bottom: var(--sp-3); } .repo__bar > .ui-btn { min-width: 0; max-width: 320px; } .repo__bar > span { color: var(--text-muted); font-size: var(--fs-13); }
+.files { min-height: 440px; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: var(--r-lg); list-style: none; } .files li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 10px; align-items: center; min-height: 44px; padding: 6px var(--sp-4); border-bottom: 1px solid var(--line); } .files li > span:last-child { color: var(--text-muted); font-size: var(--fs-13); }
+#pick { width: 380px; max-width: calc(100vw - 24px); } .pk { display: grid; } .pk .ui-tabs { margin: 0; padding: 0 var(--sp-2); } .pk__find { padding: var(--sp-3) var(--sp-3) var(--sp-1); } .pk .ui-listbox { max-height: 304px; overflow: auto; padding: var(--sp-1); } .pk .ui-option__check { visibility: hidden; } .pk .is-here .ui-option__check { visibility: visible; } .pk .ui-option__text { overflow-wrap: anywhere; } .pk__none { margin: 0; padding: var(--sp-4) var(--sp-5) var(--sp-5); color: var(--text-muted); }
+.forms h2 { margin-bottom: var(--sp-2); } .forms dl { margin: 0; } .forms div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: var(--sp-3); align-items: center; padding: var(--sp-3) 0; border-top: 1px solid var(--line); } .forms dt { color: var(--text-muted); font-size: var(--fs-13); } .forms dd { margin: 0; min-width: 0; }
+.bn { display: inline-flex; align-items: center; gap: 5px; max-width: 100%; min-height: 26px; padding: 1px 8px; border: 0; border-radius: var(--r-sm); background: var(--wash-accent); color: var(--accent); font: inherit; font-family: var(--font-mono); font-size: 13px; line-height: 20px; text-align: left; overflow-wrap: anywhere; } button.bn { cursor: pointer; } button.bn:hover { text-decoration: underline; } .bn svg { flex: none; }
+@media (max-width: 1000px) { .page { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } } @media (max-width: 640px) { .page { padding: var(--sp-4) var(--sp-4) var(--sp-12); } button.bn { min-height: 44px; } .repo__bar > .ui-btn { max-width: 230px; } #pick { width: calc(100vw - 32px); } .files { min-height: 480px; } .pk .ui-listbox { max-height: 290px; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <section class="repo" aria-label="Files"><div class="repo__bar"><button class="ui-btn ui-btn--lg" id="btn" type="button" data-ui-popover="pick"><span data-gi></span><span class="ui-truncate" id="cur"></span><i data-ui-icon="chevron-down sm"></i></button><span id="when"></span></div><ul class="files" id="files"></ul></section>
+  <section class="forms"><h2>The branch label</h2><dl><div><dt>Press to copy</dt><dd><button class="bn" type="button" data-ui-copy="fix-invoice-rounding">fix-invoice-rounding</button></dd></div><div><dt>From and into</dt><dd><span class="bn">customer-portal</span> into <span class="bn">main</span></dd></div><div><dt>Long name</dt><dd><span class="bn">reminder-emails-in-the-language-of-the-customer</span></dd></div><div><dt>Protected</dt><dd><span class="bn"><i data-ui-icon="lock sm"></i>main</span></dd></div><div><dt>Deleted</dt><dd><span class="bn" style="background:var(--surface-2);color:var(--text-muted);text-decoration:line-through">bank-import</span></dd></div></dl></section>
+</main>
+<div class="ui-popover ui-popover--flush" id="pick" popover aria-label="Choose a branch or tag"><div class="pk"><div class="pk__find"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="find" type="search" role="combobox" aria-expanded="true" aria-controls="list" aria-label="Find a branch" placeholder="Find a branch" autocomplete="off" autofocus></div></div>
+  <div class="ui-tabs" role="tablist" aria-label="Show"><button class="ui-tab" role="tab" aria-controls="panel" data-value="branch">Branches</button><button class="ui-tab" role="tab" aria-controls="panel" data-value="tag">Tags</button></div><div id="panel"><div class="ui-listbox" id="list" role="listbox" aria-label="Branches"></div><p class="pk__none" id="none" hidden></p></div></div></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const PEOPLE = { Malik: ['Malik Osei', 'MO', 2], Priya: ['Priya Raghunathan', 'PR', 5], Ana: ['Ana Ferreira', 'AF', 3], Imogen: ['Imogen Kerr', 'IK', 1], Tomasz: ['Tomasz Lis', 'TL', 4] };
+const full = (w) => PEOPLE[w][0], face = (w, s = 'xs') => `<span class="ui-avatar ui-avatar--${s} ui-avatar--${PEOPLE[w][2]}" aria-hidden="true">${PEOPLE[w][1]}</span>`;
+/* one file through six versions, oldest first */
+const FILE = 'src/invoices/total.ts', V1 = `import { Line } from './types';
+
+export function invoiceTotals(lines: Line[]) {
+  let net = 0;
+  let taxed = 0;
+  for (const line of lines) {
+    net += line.quantity * line.price;
+    taxed += line.quantity * line.price * line.taxRate;
+  }
+  return { net, tax: taxed, total: net + taxed };
+}`;
+const V2 = `import { Line } from './types';
+import { toCents } from '../money';
+
+export type Totals = { net: number; tax: number; total: number };
+
+export function invoiceTotals(lines: Line[]): Totals {
+  let net = 0;
+  let taxed = 0;
+  for (const line of lines) {
+    const amount = lineAmount(line);
+    net += amount;
+    taxed += amount * line.taxRate;
+  }
+  const tax = Math.round(taxed);
+  return { net, tax, total: net + tax };
+}
+
+export function lineAmount(line: Line): number {
+  return line.quantity * toCents(line.price);
+}`;
+const V3 = V2.replace("{ Line }", "{ Line, Discount }").replace('(lines: Line[])', '(lines: Line[], discount?: Discount)').replace('= lineAmount(line)', '= lineAmount(line, discount)').replace('(line: Line): number {\n  return line.quantity * toCents(line.price);', '(line: Line, discount?: Discount): number {\n  const full = line.quantity * toCents(line.price);\n  if (!discount) return full;\n  return full - Math.round(full * discount.rate);');
+const V4 = V3.replace('if (!discount) return', 'if (!discount || line.isDelivery) return');
+const V5 = V4.replace('export function invoiceTotals', '// Tax is rounded on each line, as it is printed.\nexport function invoiceTotals').replace('let taxed = 0', 'let tax = 0').replace('taxed += amount * line.taxRate;', 'tax += Math.round(amount * line.taxRate);').replace('  const tax = Math.round(taxed);\n', '');
+const V6 = V5.replace('const full = line.quantity * toCents(line.price);', 'const full = Math.round(line.quantity * toCents(line.price));');
+/* hash, who, day, time, title, why, files [path, added, removed], patch, checks that went wrong, parents */
+const C = (id, who, day, time, title, why, files, patch, bad = '', parents) => ({ id, who, day, time, title, why, files, patch, bad, parents });
+const LOG = [
+  C('b41d9e7', 'Malik', '2026-12-28', '4:12 pm', 'Allow quantities with decimals', 'Two and a half hours of work came out as a fraction of a cent. The amount of a line is now rounded once.', [[FILE, 1, 1]], V6, 'tests'),
+  C('7c0a35f', 'Priya', '2026-12-28', '11:05 am', 'Show the due date in the invoice list', 'Support is asked for it several times a day.', [['src/invoices/list.tsx', 2, 0]], '   <td>{invoice.customer}</td>\n+  <td>{shortDate(invoice.dueDate)}</td>\n   <td>{money(invoice.total)}</td>', 'tests'),
+  C('e92b610', 'Ana', '2026-12-24', '2:30 pm', 'Merge bank-import', 'Brings in 2 commits: read bank files with a header line, and match payments by reference.', [['src/bank/read.ts', 64, 0], ['src/bank/match.ts', 41, 3]], '+import { matchPayments } from \'./bank/match\';\n+onUpload(readBankFile, matchPayments);', 'tests', ['30d5c8a', 'ab09c54']),
+  C('30d5c8a', 'Imogen', '2026-12-23', '5:46 pm', 'Keep the chosen currency after a reload', 'It went back to dollars each time.', [['src/settings/currency.ts', 3, 1]], '-const currency = \'AUD\';\n+const currency = saved.currency ?? \'AUD\';', 'tests'),
+  C('a6f71d2', 'Tomasz', '2026-12-22', '3:40 pm', 'Round tax on each line', 'Customers add up the printed lines and miss a cent. The tax is now rounded on every line, so the lines and the total agree.', [[FILE, 3, 3]], V5, 'tests'),
+  C('5be0943', 'Priya', '2026-12-22', '10:12 am', 'Send reminders at 9 am in the customer’s time zone', 'Reminders reached Perth at 6 in the morning.', [['src/reminders/send.ts', 4, 2]], '-const at = nineAm(company.timeZone);\n+const at = nineAm(customer.timeZone ?? company.timeZone);'),
+  C('f18c2a4', 'Malik', '2026-12-21', '4:55 pm', 'Add a filter for late invoices', '', [['src/invoices/list.tsx', 12, 1]], '+const late = (i) => !i.paid && i.dueDate < today();'),
+  C('09d7e3b', 'Ana', '2026-12-21', '9:20 am', 'Speed up the customer search', 'With 20,000 customers it took four seconds. It now looks in the index.', [['src/customers/search.ts', 9, 14]], '-return all.filter((c) => c.name.includes(text));\n+return index.search(text, { limit: 20 });'),
+  C('c3a8f56', 'Imogen', '2026-12-18', '1:15 pm', 'Update the PDF library', 'Letters with accents were missing in the printed invoice.', [['package.json', 1, 1]], '-"pdf-writer": "4.1.0"\n+"pdf-writer": "4.3.2"', 'build'),
+  C('d750b19', 'Tomasz', '2026-12-17', '2:08 pm', 'Say why a card was declined', '', [['src/payments/card.tsx', 7, 2]], '-<p>Payment failed</p>\n+<p>{reason(error.code)}</p>'),
+  C('8e2f4c0', 'Priya', '2026-12-16', '11:31 am', 'Rename client to customer everywhere, in the code, the texts, the exports and the addresses of the pages', 'Two words for one thing. Old addresses still lead to the new ones.', [['src/customers/page.tsx', 38, 38], ['src/routes.ts', 6, 4]], '-route(\'/clients/:id\', ClientPage);\n+route(\'/customers/:id\', CustomerPage);\n+redirect(\'/clients/:id\', \'/customers/:id\');'),
+  C('1f6b9da', 'Imogen', '2026-12-10', '3:05 pm', 'Leave delivery out of the discount', 'A discount is for goods. Delivery is always charged in full.', [[FILE, 1, 1]], V4),
+  C('6ad03e8', 'Ana', '2026-11-19', '10:47 am', 'Take the discount off before tax', '', [[FILE, 6, 4]], V3),
+  C('92c7b5e', 'Priya', '2026-11-03', '4:20 pm', 'Count in cents, not in dollars', 'Adding prices with decimals drifts. Everything is whole cents now, and the tax is rounded once at the end.', [[FILE, 14, 5]], V2),
+  C('47e1f0d', 'Imogen', '2026-10-12', '9:55 am', 'Add invoice totals', '', [[FILE, 11, 0]], V1),
+];
+/* work on other branches */
+const SIDE = [
+  C('d2e07b8', 'Imogen', '2026-12-28', '3:20 pm', 'Check that lines add up to the total', '', [['src/invoices/total.test.ts', 18, 0]], '+expect(sum(lines)).toBe(totals.total);', '', ['4fa6c13']),
+  C('4fa6c13', 'Imogen', '2026-12-28', '2:02 pm', 'Round once and share out the cent', 'Rounds the whole invoice, then gives the odd cent to the largest line.', [[FILE, 5, 2]], '-tax += Math.round(amount * line.taxRate);\n+taxed += amount * line.taxRate;', '', ['7c0a35f']),
+  C('0c93ea7', 'Priya', '2026-12-28', '9:40 am', 'Let customers download a receipt', '', [['src/portal/receipt.tsx', 31, 0]], '+<a href={receiptUrl(payment)}>Download receipt</a>', '', ['be5d218']),
+  C('be5d218', 'Priya', '2026-12-24', '11:15 am', 'Sign in with a link by email', 'No password to forget for people who come once a month.', [['src/portal/sign-in.tsx', 54, 0]], '+await sendSignInLink(customer.email);', '', ['7710fbc']),
+  C('ab09c54', 'Ana', '2026-12-23', '10:30 am', 'Match payments by reference', '', [['src/bank/match.ts', 41, 3]], '+return invoices.find((i) => payment.text.includes(i.number));', '', ['3e84d60']),
+  C('3e84d60', 'Ana', '2026-12-22', '5:10 pm', 'Read bank files with a header line', '', [['src/bank/read.ts', 64, 0]], '+const rows = hasHeader(file) ? file.slice(1) : file;', '', ['f18c2a4']),
+  C('7710fbc', 'Priya', '2026-12-21', '2:10 pm', 'Start the customer page', '', [['src/portal/page.tsx', 22, 0]], '+export function CustomerPage({ customer }) {', '', ['09d7e3b']),
+];
+LOG.forEach((c, i) => { c.parents ??= LOG[i + 1] ? [LOG[i + 1].id] : []; });
+const byId = (id) => LOG.find((c) => c.id === id) || SIDE.find((c) => c.id === id);
+const dayText = (iso) => { const d = ui.date.fromIso(iso), n = Math.round((ui.date.today() - d) / 864e5); return n === 0 ? 'Today' : n === 1 ? 'Yesterday' : d.toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'long' }); };
+const shortDay = (iso) => ui.date.fromIso(iso).toLocaleDateString('en-AU', { day: 'numeric', month: 'short' });
+/* lines of two texts: [' ' | '+' | '-', text, index in the new text] */
+function diff(a, b) { const A = a ? a.split('\n') : [], B = b.split('\n'), n = A.length, m = B.length, L = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0)); for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = A[i] === B[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  const out = []; let i = 0, j = 0; while (i < n || j < m) { if (i < n && j < m && A[i] === B[j]) out.push([' ', B[j], j++], i++) && 0; else if (i < n && (j >= m || L[i + 1][j] >= L[i][j + 1])) out.push(['-', A[i++]]); else out.push(['+', B[j], j++]); } return out.filter(Array.isArray); }
+const VERSIONS = LOG.filter((c) => c.files[0][0] === FILE), before = (c) => VERSIONS[VERSIONS.indexOf(c) + 1]?.patch || '';
+const rowsOf = (c) => VERSIONS.includes(c) ? diff(before(c), c.patch) : c.patch.split('\n').map((l) => [l[0], l.slice(1)]);
+/* the changed lines with two lines around them; whole: every line */
+function diffHtml(c, whole) { const r = rowsOf(c), keep = r.map((_, i) => whole || r.slice(Math.max(0, i - 2), i + 3).some((x) => x[0] !== ' ')); let out = '', gap = false; r.forEach((x, i) => { if (!keep[i]) { gap = true; return; } if (gap && out) out += '<span class="is-gap">…</span>'; gap = false; out += `<span class="${x[0] === '+' ? 'is-add' : x[0] === '-' ? 'is-del' : ''}">${esc(x[1])}</span>`; }); return `<div class="diff" tabindex="0" role="region" aria-label="What changed"><div>${out}</div></div>`; }
+const byline = (c, when = c.time) => `<span class="by">${face(c.who)}<b>${full(c.who)}</b> ${when}</span>`;
+const hashBtn = (c) => `<button class="ui-btn ui-btn--ghost ui-btn--sm hash" type="button" data-ui-copy="${c.id}" aria-label="Copy the commit id ${c.id}">${c.id}</button>`;
+const GI = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6" cy="4.5" r="2"/><circle cx="6" cy="15.5" r="2"/><circle cx="14" cy="6.5" r="2"/><path d="M6 6.5v7M14 8.5c0 3-8 2-8 5"/></svg>'; $('[data-gi]').outerHTML = `<span data-gi style="display:grid">${GI}</span>`;
+/* name, last change; the first is the default branch, the rest newest first */
+let BRANCHES = [['main', 'Today'], ['fix-invoice-rounding', 'Today'], ['customer-portal', 'Today'], ['bank-import', '23 Dec'], ['reminder-emails-in-the-language-of-the-customer', '18 Dec'], ['pdf-templates', '11 Dec'], ['faster-exports', '4 Dec'], ['release-3.8', '30 Nov'], ['card-errors', '12 Nov'], ['release-3.7', '2 Oct']], TAGS = [['v3.8.0', '30 Nov'], ['v3.7.2', '19 Oct'], ['v3.7.1', '8 Oct'], ['v3.7.0', '2 Oct']];
+const EXTRA = { 'customer-portal': ['portal', 'Let customers download a receipt'], 'bank-import': ['bank', 'Match payments by reference'], 'pdf-templates': ['templates', 'Add a plain template'] };
+let kind = 'branch', here = 'main', hereKind = 'branch'; const find = $('#find'), list = $('#list');
+const nav = ui.listbox(find, list, { pick(o) { hereKind = kind; go(o.dataset.value); ui.hide($('#pick')); }, first: true });
+function rows() { const s = find.value.trim(), all = kind === 'branch' ? BRANCHES : TAGS, l = all.filter(([n]) => ui.matches(n, s)).sort((a, b) => (b[0] === here) - (a[0] === here)); list.innerHTML = l.map(([n, w], i) => `<div class="ui-option ${n === here ? 'is-here' : ''}" role="option" data-value="${esc(n)}" ${n === here ? 'aria-label="' + esc(n) + ', you are here"' : ''}><svg class="ui-icon ui-option__check" aria-hidden="true"><use href="#i-check"/></svg><span class="ui-option__text">${ui.mark(n, s)}</span>${n === 'main' ? '<span class="ui-badge">Default</span>' : ''}<span class="ui-option__end">${w}</span></div>`).join('');
+  list.hidden = !l.length; $('#none').hidden = !!l.length; $('#none').textContent = s ? `No ${kind} called “${s}”` : `No ${kind === 'branch' ? 'branches' : 'tags'} yet`; nav.refresh(); }
+function go(n, quiet) { here = n; $('#cur').textContent = n; $('#btn').setAttribute('aria-label', `Branch ${n}, change`); $('#when').textContent = `Changed ${(BRANCHES.concat(TAGS).find((b) => b[0] === n)?.[1] || '').replace('Today', 'today')}`; const f = [['folder', 'src/customers', '21 Dec'], ['folder', 'src/invoices', 'Today'], ['folder', 'src/payments', '17 Dec'], ['folder', 'src/reminders', '22 Dec'], ['file', 'package.json', '18 Dec'], ['file', 'README.md', '2 Oct']]; if (EXTRA[n]) f.splice(2, 0, ['folder', `src/${EXTRA[n][0]}`, BRANCHES.find((b) => b[0] === n)[1]]); $('#files').innerHTML = f.map(([i, a, d]) => `<li>${ui.icon(i)}<span>${a}</span><span>${d}</span></li>`).join(''); if (!quiet) ui.say(`Showing ${n}`); }
+find.oninput = rows; $('.pk .ui-tabs').addEventListener('ui:change', (e) => { kind = e.detail.value; find.placeholder = kind === 'branch' ? 'Find a branch' : 'Find a tag'; find.setAttribute('aria-label', find.placeholder); rows(); });
+$('#pick').addEventListener('beforetoggle', (e) => { if (e.newState === 'open') { find.value = ui.state === 'no-match' && !find.dataset.x ? (find.dataset.x = 'refunds') : ''; rows(); } });
+document.addEventListener('ui:state', () => { if (ui.state === 'only-main') BRANCHES = BRANCHES.slice(0, 1); if (ui.state === 'long-name') here = BRANCHES[4][0]; go(here, true); rows(); if (ui.state !== 'closed') setTimeout(() => ui.show($('#pick'), $('#btn')), 60); });
+</script>
+</body>
+</html>

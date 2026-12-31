@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accept point by point</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); padding: 24px; } .card { max-width: 800px; margin: 0 auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); } .card--wide { max-width: 1120px; }
+  .head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 20px 24px 16px; } .head > div:first-child { flex: 1 1 260px; min-width: 0; } .head h1 { font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); margin: 0 0 2px; } .head p, .foot p { margin: 0; }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 16px 24px; border-top: 1px solid var(--line); } .foot p { flex: 1 1 220px; min-width: 0; }
+  p:has(> .ui-icon) { display: flex; align-items: center; gap: 8px; } p > .ui-icon { flex: none; }
+  .due { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  @media (max-width: 859px) { body { padding: 0; background: var(--surface); } .card { border: 0; border-radius: 0; } .head { padding: 16px 16px 12px; } .foot { padding: 12px 16px; } }
+  .card { max-width: 640px; } .steps { display: flex; gap: 6px; padding: 0 24px; } .steps button { flex: 1; height: 28px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; align-items: center; } .steps button::before { content: ""; height: 6px; border-radius: 3px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); } .steps .is-done::before { background: var(--primary); box-shadow: none; } .steps .is-asked::before { background: var(--warn); box-shadow: none; } .steps [aria-current]::before { outline: 2px solid var(--primary); outline-offset: 2px; }
+  .point { padding: 20px 24px 24px; min-height: 300px; } .point h2 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); margin: 4px 0 16px; } .point dl { margin: 0; display: grid; gap: 12px; } .point dt { font-size: var(--fs-13); color: var(--text-muted); } .point dd { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); }
+  .talk { margin-top: 20px; display: grid; gap: 12px; } .say { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; } .say p { margin: 0; } .ask { margin-top: 20px; display: grid; gap: 12px; } .quick { display: flex; flex-wrap: wrap; gap: 8px; }
+  .foot .ui-btn--primary { min-width: 140px; } .foot p { order: -1; } .sum { list-style: none; margin: 0; padding: 0; } .sum li { display: flex; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); align-items: flex-start; } .sum li > span:first-child { flex: none; width: 20px; } .sum .ui-link { margin-left: auto; white-space: nowrap; }
+  @media (max-width: 859px) { .steps { padding: 0 16px; } .steps button { height: 44px; } .point { padding: 12px 16px 24px; min-height: 380px; } .foot { position: sticky; bottom: 0; background: var(--surface); } .foot .ui-btn { flex: 1 1 0; } .foot p { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="card">
+  <header class="head"><div><h1>Take over from Imogen</h1><p class="ui-small ui-muted" id="sub"></p></div></header>
+  <nav class="steps" id="steps" aria-label="Points"></nav>
+  <section class="point" id="point" tabindex="-1" aria-live="polite"></section>
+  <footer class="foot" id="foot" data-ui-foot></footer>
+</main>
+<script>
+const $ = (s) => document.querySelector(s), esc = ui.escape;
+const P = [
+  { due: 'Today, by 4 pm', what: 'Call Bellbird Primary School back', done: 'Two chairs arrived broken. I promised a call today.', next: 'Tell them when the new chairs come. They need them by Thursday.', answer: 'Yes, two are in stock. Rack 14, already put aside.' },
+  { due: 'Today, 5:30 pm', what: 'Give the courier 6 return parcels', done: 'Packed and labelled. They stand at door B.', next: 'Hand them over and keep the receipt.', answer: 'He rings at door B. The receipt goes in the blue folder.' },
+  { due: 'Today, by 6 pm', what: 'Release order 2046 when the payment shows', done: '$1,377.60 by bank transfer, sent this morning.', next: 'Look at the bank at 5 pm. If it is there, release the order.', answer: 'If it is not there, leave it. I will call them tomorrow.' },
+  { due: 'Tomorrow, 9 am', what: 'Label printer 2 jams', done: 'Cleaned it twice, no better. The technician comes tomorrow.', next: 'Use printer 1 until then.', answer: 'Only printer 2. Number 1 is fine.' }
+].map((p) => ({ ...p, state: '', talk: [] }));
+const QUICK = ['Who do I speak to?', 'What if it does not work out?', 'Where do I find it?']; let at = 0, asking = false, signed = false, away = false;
+const left = () => P.filter((p) => p.state !== 'taken').length, open = () => P.filter((p) => p.talk.length && !p.talk.at(-1).back).length;
+const talk = (p) => p.talk.length ? `<div class="talk">${p.talk.map((t) => `<div class="say"><span class="ui-avatar ui-avatar--sm ui-avatar--2">MO</span><p><b>You</b><br>${esc(t.q)}</p></div>${t.back ? `<div class="say"><span class="ui-avatar ui-avatar--sm ui-avatar--5">IK</span><p><b>Imogen</b><br>${esc(t.back)}</p></div>` : `<p class="ui-small ui-muted">${away ? 'Imogen has gone home. She gets your question on her phone.' : 'Imogen is here until 2:15 pm.'}</p>`}`).join('')}</div>` : '';
+function draw(focus) {
+  $('#steps').innerHTML = P.map((p, i) => `<button type="button" data-i="${i}" class="${p.state === 'taken' ? 'is-done' : p.talk.length && !p.talk.at(-1).back ? 'is-asked' : ''}" ${i === at ? 'aria-current="step"' : ''} aria-label="Point ${i + 1}: ${esc(p.what)}, ${p.state === 'taken' ? 'taken over' : p.talk.length ? 'question asked' : 'open'}"></button>`).join('');
+  const p = P[at];
+  if (p) {
+    $('#sub').textContent = `Late shift, Monday 28 December. Point ${at + 1} of ${P.length}.`;
+    $('#point').innerHTML = `<p class="due ui-strong" style="margin:0">${p.due}</p><h2>${p.what}</h2><dl><div><dt>So far</dt><dd>${p.done}</dd></div><div><dt>What you do</dt><dd>${p.next}</dd></div></dl>${talk(p)}${asking ? `<form class="ask" id="ask"><div class="ui-field"><label class="ui-label" for="q">Your question to Imogen</label><textarea class="ui-textarea" id="q" rows="2"></textarea></div><div class="quick">${QUICK.map((q) => `<button class="ui-btn ui-btn--sm" type="button" data-q>${q}</button>`).join('')}</div></form>` : ''}`;
+    $('#foot').innerHTML = asking ? '<button class="ui-btn" type="button" data-do="back">Cancel</button><button class="ui-btn ui-btn--primary" type="button" data-do="send">Send question</button>' : p.state === 'taken' ? `<p class="ui-small">${ui.icon('check', 'sm')} You have taken this over.</p><button class="ui-btn" type="button" data-do="next">Next</button>` : `<button class="ui-btn" type="button" data-do="ask">Ask Imogen</button>${p.talk.length ? '<button class="ui-btn" type="button" data-do="next">Later</button>' : ''}<button class="ui-btn ui-btn--primary" type="button" data-do="take">I take this over</button>`;
+  } else {
+    const n = left(); $('#sub').textContent = 'Late shift, Monday 28 December.';
+    $('#point').innerHTML = `<h2>${signed ? 'The shift is yours' : n ? `${n} ${n === 1 ? 'point is' : 'points are'} not taken over yet` : `All ${P.length} points are yours`}</h2><ul class="sum">${P.map((x, i) => `<li><span>${x.state === 'taken' ? ui.icon('check') : ui.icon('help')}</span><span class="ui-two ui-two--wrap"><span>${x.what}</span><small>${x.state === 'taken' ? x.due : x.talk.length ? (x.talk.at(-1).back ? 'Imogen has answered' : 'Waiting for Imogen') : 'Not looked at yet'}</small></span>${signed ? '' : `<button class="ui-link" type="button" data-i="${i}" aria-label="Open ${esc(x.what)}">Open</button>`}</li>`).join('')}</ul>`;
+    $('#foot').innerHTML = signed ? `<p>Taken over by Malik Osei, 2:09 pm${n ? `. ${n} still with Imogen` : ''}.</p>` : `${n ? '<p class="ui-small ui-muted">What you do not take over stays with Imogen, and she is told.</p>' : ''}<button class="ui-btn ui-btn--primary" type="button" data-do="sign">${n ? `Start with ${P.length - n} of ${P.length}` : 'Start the shift'}</button>`;
+    if (P.length === n) $('#foot [data-do="sign"]')?.setAttribute('disabled', '');
+  }
+  if (focus) { $('#point').focus({ preventScroll: true }); ui.settle($('#foot')); }
+}
+const go = (i) => { at = i; asking = false; draw(true); }, onwards = () => { const n = P.findIndex((p, i) => i > at && p.state !== 'taken'); go(n < 0 ? P.length : n); };
+document.addEventListener('click', (e) => {
+  const s = e.target.closest('[data-i]'), d = e.target.closest('[data-do]')?.dataset.do, q = e.target.closest('[data-q]'); if (s) return go(+s.dataset.i);
+  if (q) { const t = $('#q'); t.focus(); t.select(); ui.write(t, q.textContent); return; }
+  if (d === 'take') { const p = P[at]; p.state = 'taken'; const was = at; onwards(); ui.toast('Taken over', { action: 'Undo', onAction() { p.state = ''; signed = false; go(was); } }); }
+  if (d === 'next') onwards(); if (d === 'back') { asking = false; draw(); $('[data-do="ask"]').focus(); } if (d === 'ask') { asking = true; draw(); $('#q').focus(); }
+  if (d === 'send') send(); if (d === 'sign') { signed = true; draw(true); }
+});
+function send() { const t = $('#q'), v = t.value.trim(); if (!v) { t.setAttribute('aria-invalid', 'true'); t.focus(); return; } const p = P[at]; p.talk.push({ q: v }); asking = false; draw(true); if (!away) setTimeout(() => { p.talk.at(-1).back = p.answer; ui.say(`Imogen: ${p.answer}`); if (P[at] === p && !asking) draw(); else if (P[at] !== p) { if (!P[at]) draw(); ui.toast(`Imogen answered: ${p.what}`, { action: 'Open', onAction: () => go(P.indexOf(p)) }); } }, 2500); }
+document.addEventListener('keydown', (e) => { if (e.target.id === 'q' && e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } if (e.key === 'Escape' && asking) { asking = false; draw(); $('[data-do="ask"]').focus(); } });
+if (ui.state === 'question') { P[0].talk = [{ q: 'Do we have two chairs in stock?', back: P[0].answer }]; } if (ui.state === 'gone-home') { away = true; P[0].state = 'taken'; at = 1; P[1].talk = [{ q: 'Which courier is it?' }]; }
+if (ui.state === 'summary') { P[0].state = P[1].state = P[3].state = 'taken'; P[2].talk = [{ q: 'What if it does not work out?' }]; away = true; at = 4; } if (ui.state === 'started') { P.forEach((p) => { p.state = 'taken'; }); at = 4; signed = true; }
+draw();
+</script>
+</body>
+</html>

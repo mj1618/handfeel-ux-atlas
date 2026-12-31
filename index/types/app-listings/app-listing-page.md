@@ -78,3 +78,4 @@ Icon and name, then Install at full width. The pictures are swiped sideways, one
 - [Permissions before install](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-listings/permissions-before-install.md): Shows what the app can see, change and never touch, and lets you switch off extras.
 - [Versions and reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-listings/versions-and-reviews.md): Pick a version to see what changed, if it works for you, and what people say about it.
 - [App store listing](https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages/app-store-listing.md) in Download pages: The page in the store: icon, name, rating, and a row of pictures or a film that sells the app.
+- Alternative to [Package page](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-package-pages/package-page.md) in Code package and project pages: Readme on the left; install command, downloads and signs of health on the right.

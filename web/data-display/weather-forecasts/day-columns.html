@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day columns: morning, afternoon, evening and night</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); font-size: var(--fs-14); line-height: var(--lh-14); }
+  .wi { display: inline-block; width: 28px; height: 28px; flex: none; vertical-align: middle; } .wi { --sun: var(--c4); } @supports (color: oklch(from red l c h)) { .wi { --sun: oklch(from var(--c4) calc(l + .13) calc(c + .04) h); } } .wi .s { fill: var(--sun); stroke: var(--sun); } .wi .m { fill: var(--text-muted); } .wi .c { fill: color-mix(in oklab, var(--text-muted) 45%, var(--surface)); } .wi .r { stroke: var(--c1); } .wi .b { fill: var(--sun); }
+  .rainy { color: var(--c1); font-weight: var(--fw-medium); } html[data-theme="plain"] .rainy { color: color-mix(in oklab, var(--c1) 80%, var(--text)); }
+  .example { margin: 0; color: var(--text-muted); font-size: var(--fs-13); }
+  h1, h2, h3, p { margin: 0; }
+  .box { max-width: 1240px; margin: 0 auto; padding: 28px 32px; } h1 { font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); margin-bottom: 16px; }
+  .wrap { overflow-x: auto; margin-bottom: 16px; } table { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 1100px; table-layout: fixed; font-variant-numeric: tabular-nums; }
+  th { font-weight: var(--fw-regular); text-align: center; padding: 8px 4px 12px; border-bottom: 1px solid var(--line-press); } thead th:first-child, tbody th { width: 92px; } tbody th { position: sticky; left: 0; z-index: 1; background: var(--surface); text-align: left; padding: 0 8px 0 0; color: var(--text-muted); border-bottom: 1px solid var(--line); vertical-align: middle; } tbody th small { display: block; font-size: var(--fs-12); }
+  thead b { display: block; font-weight: var(--fw-strong); font-size: var(--fs-16); } thead small { color: var(--text-muted); font-size: var(--fs-13); } td { padding: 0; border-bottom: 1px solid var(--line); } .is-we { background: var(--bg); }
+  .cell { display: grid; justify-items: center; align-content: center; gap: 2px; width: 100%; height: 100px; padding: 6px 2px; border: 0; background: none; cursor: pointer; } .cell:hover { background: var(--wash-1); } .cell[aria-expanded=true] { background: var(--wash-accent); } .cell:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .cell b { font-size: var(--fs-16); font-weight: var(--fw-medium); } .cell small { min-height: 18px; font-size: var(--fs-13); color: var(--text-muted); } .cell small.is-wind { color: var(--text); font-weight: var(--fw-medium); } .gone { display: grid; place-items: center; height: 100px; color: var(--text-muted); }
+  .pop h2 { font-size: var(--fs-16); font-weight: var(--fw-strong); margin-bottom: 4px; } .pop table { min-width: 0; margin-top: 10px; } .pop td, .pop th { width: auto; padding: 5px 8px 5px 0; text-align: right; border-bottom: 1px solid var(--line); position: static; } .pop th { color: var(--text-muted); font-size: var(--fs-13); } .pop td:first-child, .pop th:first-child { text-align: left; } .pop tr:last-child td { border: 0; }
+  .cards { display: none; }
+  @media (min-width: 641px) { .pop { width: 320px; } }
+  @media (max-width: 859px) { .box { padding: 16px; } .wrap { display: none; } .cards { display: table; min-width: 0; margin-bottom: 16px; } .cards thead th { font-size: var(--fs-12); color: var(--text-muted); padding: 4px 0 8px; } .cards thead th:first-child, .cards tbody th { width: 64px; } .cards tbody th { color: var(--text); } .cards tbody th b { font-weight: var(--fw-strong); display: block; } .cards tbody th small { color: var(--text-muted); } .cards .cell { height: 84px; } .cards .gone { height: 84px; } }
+</style>
+</head>
+<body>
+<main class="box"><h1>Harrow Bay, next ten days</h1><div class="wrap" tabindex="0" role="region" aria-label="Forecast by day and part of the day"><table id="wide"></table></div><table class="cards" id="tall"></table><p class="example">Example data for an invented town, not a real forecast.</p></main>
+<div class="ui-popover ui-popover--sheet pop" id="pop" popover></div>
+<script>
+/* Example weather for an invented town: ten days, worked out hour by hour */
+const today = ui.date.today(), NOW = 10; /* it is 10 am */
+const DAYS = [
+  { lo: 15, hi: 27, sky: 'partly', word: 'Rain in the late afternoon', wind: 22, dir: 200, uv: 9, rain: [[16, 1.2, 60], [17, 3.4, 80], [18, 1.6, 70]] },
+  { lo: 13, hi: 20, sky: 'rain', word: 'Showers until the evening', wind: 31, dir: 225, uv: 5, rain: [[4, .6, 50], [5, .8, 60], [8, 1, 70], [9, 1.8, 80], [10, .9, 70], [13, 1.5, 80], [14, 2.1, 90], [17, .5, 50]] },
+  { lo: 12, hi: 21, sky: 'cloud', word: 'Cloudy and dry', wind: 18, dir: 210, uv: 6, rain: [[6, .1, 20]] },
+  { lo: 14, hi: 26, sky: 'sun', word: 'Sunny', wind: 14, dir: 160, uv: 11, rain: [] },
+  { lo: 17, hi: 33, sky: 'sun', word: 'Sunny and hot', wind: 19, dir: 20, uv: 12, rain: [] },
+  { lo: 21, hi: 38, sky: 'sun', word: 'Very hot and windy', wind: 44, dir: 350, uv: 12, rain: [] },
+  { lo: 16, hi: 24, sky: 'storm', word: 'Thunderstorms in the afternoon', wind: 36, dir: 240, uv: 7, rain: [[13, 2.2, 50], [14, 6.4, 70], [15, 4.1, 70], [16, 1, 40]] },
+  { lo: 14, hi: 22, sky: 'partly', word: 'Some cloud', wind: 20, dir: 190, uv: 9, rain: [[7, .2, 20]] },
+  { lo: 15, hi: 25, sky: 'sun', word: 'Sunny', wind: 16, dir: 170, uv: 11, rain: [] },
+  { lo: 16, hi: 28, sky: 'partly', word: 'Some cloud', wind: 17, dir: 150, uv: 10, rain: [[19, .3, 30]] }];
+const RISE = 5.98, SET = 20.75;
+DAYS.forEach((d, i) => { d.i = i; d.date = ui.date.addDays(today, i); d.name = i ? ui.date.DAYS[d.date.getDay()] : 'Today'; d.short = i ? d.name.slice(0, 3) : 'Today'; d.md = d.date.getDate() + ' ' + ui.date.MONTHS[d.date.getMonth()].slice(0, 3); d.mm = Math.round(d.rain.reduce((s, r) => s + r[1], 0)); d.pc = Math.max(0, ...d.rain.map((r) => r[2])); });
+/* one hour: temperature runs from the low at 5 am to the high at 3 pm */
+function hour(h) {
+  const i = Math.floor(h / 24), d = DAYS[i], k = ((h % 24) + 24) % 24, next = DAYS[Math.min(9, i + 1)], prev = DAYS[Math.max(0, i - 1)], ease = (x) => (1 - Math.cos(Math.PI * x)) / 2;
+  let t = k < 5 ? prev.hi + (d.lo - prev.hi) * ease((k + 9) / 14) : k <= 15 ? d.lo + (d.hi - d.lo) * ease((k - 5) / 10) : d.hi + (next.lo - d.hi) * ease((k - 15) / 14); if (i === 0 && k < 5) t = d.lo + (5 - k) * .5;
+  const r = d.rain.find((x) => x[0] === k), day = k >= 6 && k < 21, wind = Math.round(d.wind * (.45 + .55 * Math.max(0, Math.sin(Math.PI * (k - 4) / 20)) ** 1.2)), sky = r && r[1] >= .3 ? (d.sky === 'storm' ? 'storm' : 'rain') : d.sky === 'rain' || d.sky === 'storm' ? (k % 5 ? 'cloud' : 'partly') : d.sky;
+  return { h, i, k, t: Math.round(t), exact: t, mm: r ? r[1] : 0, pc: r ? r[2] : (d.sky === 'rain' ? 20 : 0), wind, gust: Math.round(wind * 1.5), dir: d.dir + Math.round(12 * Math.sin(k)), uv: day ? Math.max(0, Math.round(d.uv * Math.sin(Math.PI * (k - 6) / 14.5) ** 1.6 || 0)) : 0, hum: Math.round(Math.max(24, Math.min(96, 118 - t * 2.4 + (r ? 20 : 0)))), day, sky: day ? sky : { sun: 'night', partly: 'nightpartly' }[sky] || sky };
+}
+const HOURS = Array.from({ length: 240 }, (_, h) => hour(h));
+const clock = (k) => { k = ((k % 24) + 24) % 24; const m = Math.round((k % 1) * 60), h = Math.floor(k); return `${h % 12 || 12}${m ? ':' + String(m).padStart(2, '0') : ''} ${h < 12 ? 'am' : 'pm'}`; };
+const WORD = { sun: 'Sunny', partly: 'Partly cloudy', cloud: 'Cloudy', rain: 'Rain', storm: 'Thunderstorm', night: 'Clear', nightpartly: 'Partly cloudy' };
+const FROM = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'], from = (d) => FROM[Math.round((((d % 360) + 360) % 360) / 45) % 8];
+/* pictures: a sun, a moon, a cloud, drops and a flash, put together */
+const SUN = (x, y, r) => `<g class="s" stroke-width="2" stroke-linecap="round"><circle cx="${x}" cy="${y}" r="${r}"/>${[0, 45, 90, 135, 180, 225, 270, 315].map((a) => { const c = Math.cos(a * Math.PI / 180), s = Math.sin(a * Math.PI / 180); return `<path d="M${(x + c * (r + 3)).toFixed(1)} ${(y + s * (r + 3)).toFixed(1)}L${(x + c * (r + 5)).toFixed(1)} ${(y + s * (r + 5)).toFixed(1)}"/>`; }).join('')}</g>`;
+const CLOUD = '<path class="c" d="M9 25a5.500 5.500 0 0 1 .6-11 7.500 7.500 0 0 1 14.200 1.800A4.700 4.700 0 0 1 23.500 25z"/>', LOW = '<path class="c" d="M9 21a5.500 5.500 0 0 1 .6-11 7.500 7.500 0 0 1 14.200 1.800A4.700 4.700 0 0 1 23.500 21z"/>', MOON = (x, y) => `<path class="m" transform="translate(${x} ${y})" d="M7 0a8 8 0 1 0 7 12A8 8 0 0 1 7 0z"/>`;
+const ART = { sun: SUN(16, 16, 6.5), partly: SUN(12, 11, 4.500) + CLOUD, cloud: CLOUD, rain: LOW + '<g class="r" stroke-width="2.200" stroke-linecap="round"><path d="M11 25l-1.500 3.500M17 25l-1.500 3.500M23 25l-1.500 3.500"/></g>', storm: LOW + '<path class="b" d="M17 20l-5 6.500h3.500L14 31l6-7h-3.700z"/>', night: MOON(8, 7), nightpartly: '<g transform="scale(.75) translate(2 -1)">' + MOON(8, 7) + '</g>' + CLOUD };
+const wi = (k, size = 28, label) => `<svg class="wi" viewBox="0 0 32 32" style="width:${size}px;height:${size}px" ${label === false ? 'aria-hidden="true"' : `role="img" aria-label="${WORD[k]}"`}>${ART[k]}</svg>`;
+/* a colour for a temperature, cold to hot, from the series colours */
+const warm = (t) => t <= 20 ? `color-mix(in oklab, var(--c4) ${Math.max(0, (t - 8) / 12 * 100)}%, var(--c1))` : `color-mix(in oklab, var(--c2) ${Math.min(100, (t - 20) / 14 * 100)}%, var(--c4))`;
+const PARTS = [['Morning', 6, 12], ['Afternoon', 12, 18], ['Evening', 18, 24], ['Night', 24, 30]], pop = document.getElementById('pop');
+/* a part of the day: its wettest hour gives the picture, the temperature people will feel in it */
+function part(i, p) { const hs = HOURS.slice(i * 24 + PARTS[p][1], i * 24 + PARTS[p][2]).filter((x) => i || x.h >= NOW - 1 || p); if (!hs.length || (i === 9 && p === 3)) return null; const wet = hs.reduce((a, x) => x.pc > a.pc ? x : a), t = hs.map((x) => x.t), mm = hs.reduce((s, x) => s + x.mm, 0); return { hs, sky: wet.pc >= 40 ? wet.sky : hs[Math.floor(hs.length / 2)].sky, t: p === 3 ? Math.min(...t) : p === 1 ? Math.max(...t) : Math.round(t.reduce((a, b) => a + b) / t.length), pc: wet.pc, mm, wind: Math.max(...hs.map((x) => x.wind)) }; }
+const cell = (d, p) => { const x = part(d.i, p); if (!x || (ui.state === 'later-days-missing' && d.i > 6)) return '<span class="gone" aria-label="No forecast yet">–</span>'; const strong = x.wind >= 35; return `<button class="cell" type="button" data-ui-popover="pop" data-c="${d.i}-${p}" aria-label="${d.name} ${PARTS[p][0].toLowerCase()}: ${WORD[x.sky]}, ${x.t} degrees${x.pc >= 20 ? ', ' + x.pc + '% chance of rain' : ''}${strong ? ', wind ' + x.wind + ' kilometres an hour' : ''}">${wi(x.sky, 34, false)}<b>${x.t}°</b>${x.pc >= 20 ? `<small class="rainy">${x.pc}%</small>` : strong ? `<small class="is-wind">${x.wind} km/h</small>` : '<small></small>'}</button>`; };
+function draw() {
+  const we = (d) => d.date.getDay() % 6 === 0 ? ' class="is-we"' : '';
+  if (ui.state === 'loading') { document.getElementById('wide').innerHTML = document.getElementById('tall').innerHTML = `<tbody>${`<tr>${'<td style="padding:14px;border:0"><span class="ui-skel" style="height:64px"></span></td>'.repeat(5)}</tr>`.repeat(4)}</tbody>`; return; }
+  document.getElementById('wide').innerHTML = `<thead><tr><th><span class="ui-sr">Part of the day</span></th>${DAYS.map((d) => `<th scope="col"${we(d)}><b>${d.short}</b><small>${d.md}</small></th>`).join('')}</tr></thead><tbody>${PARTS.map((p, k) => `<tr><th scope="row">${p[0]}<small>${clock(p[1])} to ${clock(p[2])}</small></th>${DAYS.map((d) => `<td${we(d)}>${cell(d, k)}</td>`).join('')}</tr>`).join('')}</tbody>`;
+  document.getElementById('tall').innerHTML = `<thead><tr><th><span class="ui-sr">Day</span></th>${PARTS.map((p) => `<th scope="col">${p[0]}</th>`).join('')}</tr></thead><tbody>${DAYS.map((d) => `<tr${we(d)}><th scope="row"${we(d)}><b>${d.short}</b><small>${d.md}</small></th>${PARTS.map((p, k) => `<td>${cell(d, k)}</td>`).join('')}</tr>`).join('')}</tbody>`;
+}
+function fill(key) { const [i, p] = key.split('-').map(Number), x = part(i, p), wet = x.hs.filter((h) => h.mm); pop.innerHTML = `<h2>${DAYS[i].name} ${PARTS[p][0].toLowerCase()}</h2><p class="ui-muted">${wet.length ? `Rain ${wet.length > 1 ? `between ${clock(wet[0].k)} and ${clock(wet.at(-1).k + 1)}` : 'around ' + clock(wet[0].k)}, about ${x.mm.toFixed(1)} mm.` : 'No rain expected.'} Wind up to ${x.wind} km/h from the ${from(x.hs[0].dir)}.</p><table><thead><tr><th>Hour</th><th>Temp.</th><th>Rain</th><th>Wind</th></tr></thead><tbody>${x.hs.map((h) => `<tr><td>${clock(h.k)}</td><td>${h.t}°</td><td${h.pc >= 20 ? ' class="rainy"' : ''}>${h.pc}%</td><td>${h.wind}</td></tr>`).join('')}</tbody></table>`; }
+['click', 'keydown'].forEach((t) => document.addEventListener(t, (e) => { const b = e.target.closest && e.target.closest('[data-c]'); if (b) fill(b.dataset.c); }, true));
+document.getElementById('wide').addEventListener('keydown', (e) => { const b = e.target.closest('[data-c]'), d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!b || !d || pop.matches(':popover-open')) return; e.preventDefault(); const [i, p] = b.dataset.c.split('-').map(Number); document.querySelector(`#wide [data-c="${i + d[0]}-${p + d[1]}"]`)?.focus(); });
+document.addEventListener('ui:state', () => { draw(); if (ui.state === 'part-open') queueMicrotask(() => setTimeout(() => { const b = [...document.querySelectorAll('[data-c="1-1"]')].find((x) => x.offsetWidth); fill('1-1'); ui.show(pop, b); }, 60)); });
+</script>
+</body>
+</html>

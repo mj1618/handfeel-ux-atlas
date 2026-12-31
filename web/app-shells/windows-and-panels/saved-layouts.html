@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saved layouts: one arrangement per job</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  html, body { height: 100%; }
+  body { overflow: hidden; font-size: var(--fs-14); line-height: var(--lh-14); }
+  .desk { display: flex; flex-direction: column; height: 100dvh; }
+  .desk__bar { flex: none; display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 8px 16px; background: var(--surface); border-bottom: 1px solid var(--line); }
+  .desk__bar h1 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+  .desk__end { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+  /* what the panels hold */
+  .pb { container-type: inline-size; height: 100%; overflow-y: auto; overscroll-behavior: contain; background: var(--surface); }
+  .pb__in { padding: 12px 16px 16px; }
+  .mrow { display: block; width: 100%; padding: 10px 16px; border: 0; border-bottom: 1px solid var(--line); background: none; text-align: left; cursor: pointer; }
+  .mrow:hover { background: var(--wash-1); } .mrow[aria-current="true"] { background: var(--wash-accent); }
+  .mrow:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .mrow > span { display: flex; gap: 8px; justify-content: space-between; } .mrow b { font-weight: var(--fw-strong); }
+  .mrow b, .mrow small { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mrow small, .mrow time { color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; } .mrow small { display: block; }
+  .talk { display: flex; flex-direction: column; min-height: 100%; padding: 16px; gap: 12px; }
+  .talk h2, .pb h2 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  .say { max-width: 46ch; padding: 10px 12px; border-radius: var(--r-lg); background: var(--surface-2); } .say p { margin: 0; }
+  .say.is-us { align-self: flex-end; background: var(--wash-accent); }
+  .say small { display: block; margin-top: 4px; color: var(--text-muted); font-size: var(--fs-13); }
+  .reply { margin-top: auto; display: grid; gap: 8px; } .reply .ui-btn { justify-self: end; }
+  .reply textarea, .notes textarea { width: 100%; min-height: 76px; resize: none; }
+  .notes { display: flex; height: 100%; padding: 12px; } .notes textarea { flex: 1; }
+  .lines { margin: 12px 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .lines li { display: flex; gap: 12px; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .lines li > span:first-child { min-width: 0; overflow-wrap: anywhere; } .lines small { display: block; color: var(--text-muted); font-size: var(--fs-13); }
+  .facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 16px; margin: 12px 0 0; } .facts dt { color: var(--text-muted); } .facts dd { margin: 0; overflow-wrap: anywhere; }
+  .tot { display: flex; justify-content: space-between; gap: 12px; font-weight: var(--fw-strong); }
+  @media (max-width: 640px) { .mrow { min-height: 56px; } }
+  .work { position: relative; flex: 1; min-height: 0; display: flex; background: var(--bg); }
+  .dock { position: relative; flex: 1; min-width: 0; padding: 8px; display: flex; }
+  .split { display: flex; flex: 1 1 0; min-width: 0; min-height: 0; } .split.is-col { flex-direction: column; }
+  .grp { display: flex; flex-direction: column; flex: 1 1 0; min-width: 0; min-height: 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+  .grp__bar { flex: none; display: flex; align-items: center; height: 36px; padding: 0 4px 0 4px; border-bottom: 1px solid var(--line); background: var(--surface); touch-action: none; user-select: none; -webkit-user-select: none; }
+  .grp__tabs { display: flex; flex: 1; min-width: 0; height: 100%; }
+  .ptab { flex: 0 1 auto; min-width: 0; padding: 0 10px; border: 0; background: none; color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-medium); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: grab; touch-action: none; }
+  .ptab[aria-selected="true"] { color: var(--text); } .grp__tabs:has(.ptab + .ptab) .ptab[aria-selected="true"] { box-shadow: inset 0 -2px var(--accent); }
+  .ptab:hover { color: var(--text); } .ptab:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; border-radius: 6px; }
+  .grp__body { flex: 1; min-height: 0; }
+  .bar { flex: 0 0 8px; position: relative; touch-action: none; border-radius: 4px; } .bar::after { content: ""; position: absolute; border-radius: 2px; background: transparent; }
+  .split:not(.is-col) > .bar { cursor: col-resize; } .split:not(.is-col) > .bar::after { inset: 0 3px; } .split.is-col > .bar { cursor: row-resize; } .split.is-col > .bar::after { inset: 3px 0; }
+  .bar:hover::after, .bar:focus-visible::after, .bar.is-on::after { background: var(--accent); } .bar:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; }
+  .float { position: absolute; z-index: 5; display: flex; box-shadow: var(--shadow); border-radius: var(--r-lg); } .float .grp__bar { cursor: grab; }
+  .float__size { position: absolute; right: 0; bottom: 0; width: 26px; height: 26px; border: 0; background: none; cursor: nwse-resize; touch-action: none; color: var(--text-muted); padding: 0; z-index: 1; } .float__size svg { display: block; width: 22px; height: 22px; }
+  .shade { position: absolute; z-index: 8; pointer-events: none; display: grid; place-items: center; border: 2px solid var(--accent); border-radius: var(--r-lg); background: color-mix(in oklab, var(--accent) 16%, transparent); }
+  .shade.is-float { border-style: dashed; }
+  .ghost { position: absolute; z-index: 10; pointer-events: none; padding: 6px 12px; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); font-size: var(--fs-13); font-weight: var(--fw-medium); white-space: nowrap; box-shadow: var(--shadow); }
+  .guide { position: absolute; z-index: 9; width: 40px; height: 40px; display: grid; place-items: center; border-radius: var(--r-md); background: var(--surface-float, var(--surface)); border: 1px solid var(--line-press); color: var(--text); pointer-events: none; box-shadow: var(--shadow); }
+  .guide svg { width: 24px; height: 24px; } .guide .g-in { fill: color-mix(in oklab, var(--accent) 30%, var(--surface)); } .guide.is-on { background: var(--primary); border-color: var(--primary); color: var(--on-primary); } .guide.is-on .g-in { fill: var(--on-primary); }
+  .is-dragging, .is-dragging * { cursor: grabbing !important; }
+  .strip { flex: none; display: flex; flex-direction: column; gap: 4px; width: 68px; padding: 8px 4px; border-left: 1px solid var(--line); background: var(--surface); }
+  .strip button { display: grid; justify-items: center; gap: 2px; width: 100%; padding: 8px 2px; border: 0; border-radius: var(--r-md); background: none; color: var(--text); font-size: var(--fs-12); cursor: pointer; } .strip button:hover { background: var(--wash-1); } .strip button[aria-expanded="true"] { background: var(--wash-accent); }
+  .fly { position: absolute; z-index: 6; top: 8px; bottom: 8px; right: 76px; width: 320px; display: flex; box-shadow: var(--shadow); border-radius: var(--r-lg); }
+  .void { flex: 1; display: grid; place-items: center; }
+  /* one panel at a time on a phone, or two */
+  .phone { flex: 1; min-width: 0; display: flex; flex-direction: column; min-height: 0; }
+  .phone .grp { border-radius: 0; border-width: 0 0 1px; } .phone .grp__bar { height: 48px; padding: 0 4px 0 16px; } .phone .grp__bar b { flex: 1; font-weight: var(--fw-strong); } .phone .grp + .grp { border-top: 6px solid var(--surface-2); }
+  .phone__tabs { flex: none; display: flex; overflow-x: auto; border-top: 1px solid var(--line); background: var(--surface); padding-bottom: env(safe-area-inset-bottom); }
+  .phone__tabs button { flex: 1 0 64px; min-height: 56px; display: grid; justify-items: center; align-content: center; gap: 2px; padding: 4px 2px; border: 0; background: none; color: var(--text-muted); font-size: var(--fs-12); } .phone__tabs button[aria-pressed="true"] { color: var(--accent); font-weight: var(--fw-strong); } .phone__tabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+  .lay { flex: none; display: flex; align-items: center; gap: 4px; padding: 6px 16px 0; background: var(--surface); border-bottom: 1px solid var(--line); }
+  .lay__tabs { display: flex; align-items: stretch; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  .ltab { position: relative; flex: none; display: flex; align-items: center; } .ltab.is-on { box-shadow: inset 0 -2px var(--accent); }
+  .ltab > [role=tab] { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border: 0; border-radius: 6px 6px 0 0; background: none; color: var(--text-muted); font-weight: var(--fw-medium); white-space: nowrap; cursor: pointer; } .ltab.is-on > [role=tab] { color: var(--text); padding-right: 4px; font-weight: var(--fw-strong); } .ltab > [role=tab]:hover { color: var(--text); background: var(--wash-1); } .ltab > [role=tab]:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+  .mini { width: 26px; height: 18px; flex: none; } .mini rect { fill: none; stroke: currentColor; stroke-width: 1.2; } .is-on .mini { color: var(--accent); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+  .lay__end { margin-left: auto; display: flex; align-items: center; gap: 8px; padding-bottom: 4px; }
+  .lay__end[hidden] { display: none; }
+  @media (max-width: 859px) { .lay { padding-inline: 8px; } .lay__end, .desk__bar { display: none; } }
+</style>
+</head>
+<body>
+<main class="desk">
+  <header class="desk__bar"><h1>Customer messages</h1><div class="desk__end"><button class="ui-btn" type="button" data-ui-menu="panels" data-ui-align="end">Panels<i data-ui-icon="chevron-down sm"></i></button></div></header>
+  <div class="lay"><div class="lay__tabs" role="tablist" aria-label="Layouts"></div>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-popover="add" aria-label="New layout"><i data-ui-icon="plus"></i></button>
+    <div class="lay__end" hidden><span class="ui-small ui-muted">Changed</span><button class="ui-btn ui-btn--sm" type="button" id="putback">Put back</button><button class="ui-btn ui-btn--sm ui-btn--primary" type="button" id="keep">Save layout</button></div></div>
+  <div class="work" id="work" role="tabpanel" aria-label="Panels"><div class="dock"></div></div>
+</main>
+<div class="ui-menu" id="panels" popover></div>
+<div class="ui-menu" id="pmenu" popover></div>
+<div class="ui-menu ui-menu--sheet" id="lmenu" popover></div>
+<div class="ui-menu" id="keepas" popover><button class="ui-menu__item" type="button" data-keep="all"><i data-ui-icon="users"></i><span>Save for the whole team</span></button><button class="ui-menu__item" type="button" data-keep="own"><i data-ui-icon="user"></i><span>Save as my own layout</span></button></div>
+<form class="ui-popover ui-popover--sheet" id="add" popover style="width:300px"><div class="ui-stack"><div class="ui-field"><label class="ui-label" for="lname">Name of the new layout</label><input class="ui-input" id="lname" maxlength="30" autocomplete="off" placeholder="Refunds"><p class="ui-error" id="lerr" hidden></p></div><p class="ui-small ui-muted" style="margin:0">Keeps the panels as they stand now.</p><label class="ui-choice"><input class="ui-check" type="checkbox" id="lteam"><span>Share with the team</span></label><button class="ui-btn ui-btn--primary ui-btn--block">Save layout</button></div></form>
+<dialog class="ui-dialog ui-dialog--sm" id="ren"><form method="dialog"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Rename layout</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="rname">Name</label><input class="ui-input" id="rname" maxlength="30" autocomplete="off" autofocus></div></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" type="submit" value="ok">Rename</button></div></form></dialog>
+<script>
+/* The work: messages from customers of a shop, and what belongs to each */
+const CASES = [
+  { who: 'Priya Raghunathan', subj: 'Swap two of the lamps', time: '9:42 am', no: '10482', st: 'To pack', placed: '27 December', ship: 14,
+    talk: [[0, 'Hi, I ordered four desk lamps yesterday. Could two of them be white instead of black?', '9:12 am'], [1, 'Hello Priya, that should work. Let me check that we have two white ones.', '9:30 am'], [0, 'Thank you. If not, please send the four black ones as they are.', '9:42 am']],
+    lines: [['Desk lamp, black', 4, 64], ['LED bulb, warm white', 4, 9.5], ['Cable clips, pack of 20', 1, 12]],
+    mail: 'priya@pellrowe.example', since: 'March 2023', n: 11, spent: 2846.4, to: '48 Napier Street, Fitzroy 3065' },
+  { who: 'Marcus Lindqvist-Oyelaran', subj: 'Invoice with our company name', time: '9:20 am', no: '10479', st: 'Sent', placed: '24 December', ship: 0,
+    talk: [[0, 'Could you put Lindqvist-Oyelaran & Partners on the invoice? Our bookkeeper sent it back.', '9:20 am']],
+    lines: [['Standing desk, oak, 160 cm', 2, 749], ['Cable tray', 2, 39]], mail: 'accounts@lindqvist-oyelaran.example', since: 'June 2021', n: 34, spent: 18920, to: 'Level 3, 210 Collins Street, Melbourne 3000' },
+  { who: 'Hannah Okafor', subj: 'Parcel says delivered, not here', time: '8:55 am', no: '10466', st: 'Delivered', placed: '21 December', ship: 14,
+    talk: [[0, 'Tracking says it was delivered on Thursday, but nothing has arrived. Can you look into it?', '8:55 am']],
+    lines: [['Desk lamp, white', 1, 64]], mail: 'hannah.okafor@mail.example', since: 'December 2026', n: 1, spent: 78, to: '9 Barkly Street, Brunswick 3056' },
+  { who: 'Tom Vella', subj: 'Return of one chair', time: 'Yesterday', no: '10441', st: 'Return open', placed: '15 December', ship: 0,
+    talk: [[0, 'One of the six chairs wobbles. I would like to send it back.', 'Yesterday, 4:10 pm'], [1, 'Sorry about that, Tom. The return label is in your email.', 'Yesterday, 4:40 pm']],
+    lines: [['Meeting chair, grey', 6, 185]], mail: 'tom@vellacafe.example', since: 'May 2024', n: 7, spent: 4310, to: '2 Station Place, Footscray 3011' },
+  { who: 'Aiko Brandt', subj: 'Do you ship to Hobart?', time: 'Yesterday', no: '10437', st: 'Not paid', placed: '14 December', ship: 32,
+    talk: [[0, 'Do you ship bookshelves to Hobart, and what would it cost?', 'Yesterday, 11:05 am']],
+    lines: [['Bookshelf, ash, tall', 1, 420]], mail: 'aiko.brandt@mail.example', since: 'December 2026', n: 1, spent: 0, to: '17 Salamanca Row, Hobart 7000' }];
+const STOCK = [['Desk lamp, white', 23], ['Desk lamp, black', 61], ['LED bulb, warm white', 240], ['Meeting chair, grey', 4], ['Standing desk, oak, 160 cm', 0], ['Bookshelf, ash, tall', 9], ['Cable clips, pack of 20', 118]];
+CASES.forEach((c) => { c.draft = ''; c.note = ''; }); CASES[0].note = 'Prefers delivery before noon.';
+let now = 0;
+const esc = ui.escape, sum = (c) => c.lines.reduce((s, l) => s + l[1] * l[2], c.ship);
+const PANELS = {
+  messages: { name: 'Messages', icon: 'inbox', draw: () => CASES.map((c, i) => `<button class="mrow" type="button" data-case="${i}"${i === now ? ' aria-current="true"' : ''}><span><b>${esc(c.who)}</b><time>${c.time}</time></span><small>${esc(c.subj)}</small></button>`).join('') },
+  conversation: { name: 'Conversation', icon: 'chat', draw: (c) => `<div class="talk"><h2>${esc(c.subj)}</h2>${c.talk.map((t) => `<div class="say${t[0] ? ' is-us' : ''}"><p>${esc(t[1])}</p><small>${t[0] ? 'You' : esc(c.who.split(' ')[0])}, ${t[2]}</small></div>`).join('')}<form class="reply"><textarea class="ui-input ui-textarea" aria-label="Reply to ${esc(c.who)}" placeholder="Reply to ${esc(c.who.split(' ')[0])}" data-keep="draft"></textarea><button class="ui-btn ui-btn--primary">Send reply</button></form></div>` },
+  order: { name: 'Order', icon: 'box', draw: (c) => `<div class="pb__in"><h2>Order ${c.no}</h2><div class="ui-small ui-muted">${c.st}, placed ${c.placed}</div><ul class="lines">${c.lines.map((l) => `<li><span>${esc(l[0])}<small>${l[1]} × ${ui.money(l[2])}</small></span><span class="ui-num">${ui.money(l[1] * l[2])}</span></li>`).join('')}<li><span>Delivery</span><span class="ui-num">${ui.money(c.ship)}</span></li></ul><div class="tot"><span>Total</span><span class="ui-num">${ui.money(sum(c))}</span></div></div>` },
+  customer: { name: 'Customer', icon: 'user', draw: (c) => `<div class="pb__in"><h2>${esc(c.who)}</h2><dl class="facts"><dt>Email</dt><dd>${esc(c.mail)}</dd><dt>Address</dt><dd>${esc(c.to)}</dd><dt>Since</dt><dd>${c.since}</dd><dt>Orders</dt><dd>${c.n}</dd><dt>Spent</dt><dd>${ui.money(c.spent)}</dd></dl></div>` },
+  stock: { name: 'Stock', icon: 'barcode', draw: () => `<div class="pb__in"><ul class="lines" style="margin:0;border-top:0">${STOCK.map((s) => `<li><span>${s[0]}</span><span class="ui-num">${s[1] || '<b style="color:var(--bad)">None left</b>'}</span></li>`).join('')}</ul></div>` },
+  notes: { name: 'Notes', icon: 'edit', draw: (c) => `<div class="notes"><textarea class="ui-input ui-textarea" aria-label="Notes about ${esc(c.who)}" placeholder="Notes only your team can see" data-keep="note"></textarea></div>` }
+};
+/* Every panel is one element that is moved, never drawn twice: text, cursor and scroll position survive */
+function fill(id) { const p = PANELS[id], c = CASES[now]; p.el.innerHTML = p.draw(c); p.el.querySelectorAll('[data-keep]').forEach((t) => { t.value = c[t.dataset.keep]; }); if (id === 'conversation') p.el.scrollTop = 1e5; }
+Object.keys(PANELS).forEach((id) => { const el = PANELS[id].el = document.createElement('div'); el.className = 'pb'; el.dataset.panel = id; fill(id); });
+function openCase(i) { now = i; ['conversation', 'order', 'customer', 'notes'].forEach(fill); PANELS.messages.el.querySelectorAll('[data-case]').forEach((b) => { if (+b.dataset.case === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); }); ui.emit(document.body, 'case', { i }); }
+function wire(doc) {
+  doc.addEventListener('click', (e) => { const b = e.target.closest('[data-case]'); if (b) openCase(+b.dataset.case); });
+  doc.addEventListener('input', (e) => { const k = e.target.dataset && e.target.dataset.keep; if (k) CASES[e.target.dataset.of || now][k] = e.target.value; });
+  doc.addEventListener('submit', (e) => { if (!e.target.matches('.reply')) return; e.preventDefault(); const c = CASES[now], t = c.draft.trim(); if (!t) { e.target.querySelector('textarea').focus(); return; } c.talk.push([1, t, 'just now']); c.draft = ''; fill('conversation'); PANELS.conversation.el.querySelector('textarea').focus(); ui.say('Reply sent'); });
+}
+wire(document);
+/* The arrangement is a tree: splits (row or column) that hold groups, and groups that hold panels as tabs */
+const copy = (o) => JSON.parse(JSON.stringify(o));
+const G = (size, ...ids) => ({ ids, on: ids[0], size });
+const S = (dir, size, ...kids) => ({ dir, size, kids });
+const PIC = { left: '<rect class="g-in" x="3" y="4" width="8" height="16"/>', right: '<rect class="g-in" x="13" y="4" width="8" height="16"/>', top: '<rect class="g-in" x="3" y="4" width="18" height="7"/>', bottom: '<rect class="g-in" x="3" y="13" width="18" height="7"/>', tab: '<rect class="g-in" x="3" y="8" width="18" height="12"/><path d="M3 8h18M9 4v4M15 4v4"/>' };
+const pic = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" rx="2"/>${PIC[k]}</svg>`;
+class Dock {
+  constructor(work, o) {
+    Object.assign(this, { work, o, floats: [], folded: [], past: [], fly: null, one: null, pin: null });
+    this.host = work.querySelector('.dock'); this.tree = copy(o.tree); this.small = matchMedia('(max-width: 859px)');
+    this.small.addEventListener('change', () => this.draw());
+    work.addEventListener('pointerdown', (e) => this.down(e));
+    work.addEventListener('keydown', (e) => this.key(e));
+    work.addEventListener('click', (e) => this.click(e));
+    document.addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+z') && !e.target.closest('input, textarea') && this.past.length) { e.preventDefault(); this.undo(); } });
+  }
+  /* reading the tree */
+  groups(n = this.tree, out = []) { if (!n) return out; if (n.ids) out.push(n); else n.kids.forEach((k) => this.groups(k, out)); return out; }
+  groupOf(id) { return this.groups().find((g) => g.ids.includes(id)); }
+  parent(n, at = this.tree) { if (!at || at.ids) return null; if (at.kids.includes(n)) return at; for (const k of at.kids) { const p = this.parent(n, k); if (p) return p; } return null; }
+  open() { return [...this.groups().flatMap((g) => g.ids), ...this.floats.flatMap((f) => f.ids)]; }
+  /* changing it */
+  save() { this.past.push(copy({ tree: this.tree, floats: this.floats, folded: this.folded })); if (this.past.length > 40) this.past.shift(); }
+  undo() { const p = this.past.pop(); if (!p) return; Object.assign(this, p); this.fly = null; this.changed('Put back'); }
+  changed(say) { this.draw(); if (say) ui.say(say); if (this.o.onchange) this.o.onchange(this); }
+  tidy(n) { if (!n) return null; if (n.ids) { if (!n.ids.length) return null; if (!n.ids.includes(n.on)) n.on = n.ids[0]; return n; }
+    n.kids = n.kids.map((k) => this.tidy(k)).filter(Boolean); if (!n.kids.length) return null; if (n.kids.length === 1) { n.kids[0].size = n.size; return n.kids[0]; }
+    n.kids = n.kids.flatMap((k) => { if (k.dir !== n.dir) return [k]; const s = k.kids.reduce((a, x) => a + x.size, 0); k.kids.forEach((x) => { x.size = x.size / s * k.size; }); return k.kids; }); return n; }
+  take(ids) { this.groups().concat(this.floats).forEach((g) => { g.ids = g.ids.filter((i) => !ids.includes(i)); if (!g.ids.includes(g.on)) g.on = g.ids[0]; }); this.folded = this.folded.filter((f) => !ids.includes(f.id)); if (ids.includes(this.fly)) this.fly = null; }
+  put(ids, to, side, on = ids[0]) { /* to: a group, or null for the edge of the whole space */
+    this.take(ids);
+    if (side === 'tab' && to) { to.ids.push(...ids); to.on = on; }
+    else { const g = { ids: ids.slice(), on, size: 1 }, dir = side === 'left' || side === 'right' ? 'row' : 'col', first = side === 'left' || side === 'top';
+      if (!to || !this.tree) { const t = this.tidy(this.tree); if (!t) this.tree = g; else { t.size = 3; this.tree = { dir, size: 1, kids: first ? [g, t] : [t, g] }; } }
+      else { const p = this.parent(to), half = { dir, size: to.size, kids: first ? [g, to] : [to, g] }; to.size = 1; if (p) p.kids[p.kids.indexOf(to)] = half; else this.tree = half; } }
+    this.floats = this.floats.filter((f) => f.ids.length); this.tree = this.tidy(this.tree);
+  }
+  move(ids, to, side) { this.save(); this.put(ids, to, side); this.changed(PANELS[ids[0]].name + ' moved'); this.focus(ids[0]); }
+  float(ids, at) { this.save(); this.take(ids); this.tree = this.tidy(this.tree); this.floats = this.floats.filter((f) => f.ids.length); const b = this.host.getBoundingClientRect(); this.floats.push(Object.assign({ ids, on: ids[0], w: 340, h: Math.min(380, b.height - 40), x: Math.max(16, b.width / 2 - 170), y: 72 }, at)); this.changed(PANELS[ids[0]].name + ' floats'); this.focus(ids[0]); }
+  back(id) { const g = this.groupOf(id); if (!g) return null; const near = g.ids.find((i) => i !== id); if (near) return { near, side: 'tab' }; const p = this.parent(g); if (!p) return null; const i = p.kids.indexOf(g), o = p.kids[i ? i - 1 : 1]; return { near: this.groups(o)[0].ids[0], side: p.dir === 'row' ? (i ? 'right' : 'left') : (i ? 'bottom' : 'top') }; }
+  fold(id) { this.save(); const b = this.back(id); this.take([id]); this.folded.push({ id, back: b }); this.tidyAll(); this.changed(PANELS[id].name + ' folded to the side'); const s = this.work.querySelector(`[data-fly="${id}"]`); if (s) s.focus(); }
+  tidyAll() { this.floats = this.floats.filter((f) => f.ids.length); this.tree = this.tidy(this.tree); }
+  close(id) { this.save(); this.take([id]); this.tidyAll(); this.changed(); ui.toast(PANELS[id].name + ' closed', { action: 'Undo', onAction: () => this.undo() }); }
+  show(id) { const f = this.folded.find((x) => x.id === id), b = f && f.back, to = b && this.groupOf(b.near); this.save(); this.put([id], to || null, to ? b.side : 'right'); this.changed(PANELS[id].name + ' opened'); this.focus(id); }
+  focus(id) { const t = this.work.querySelector(`[data-tab="${id}"]`); if (t) t.focus(); }
+  /* drawing: the panels themselves are only moved */
+  draw() {
+    const act = document.activeElement, keep = act && act.closest('.pb') ? act : null, tab = act && act.dataset && act.dataset.tab, scroll = Object.keys(PANELS).map((id) => [PANELS[id].el, PANELS[id].el.scrollTop]);
+    this.work.querySelectorAll('.float, .fly, .strip, .phone').forEach((n) => n.remove()); this.host.hidden = this.small.matches;
+    if (this.small.matches) this.drawPhone();
+    else {
+      this.host.replaceChildren(this.tree ? this.node(this.tree) : Object.assign(document.createElement('div'), { className: 'void', innerHTML: '<p class="ui-muted">No panels open. Choose one under Panels.</p>' }));
+      this.floats.forEach((f) => { const d = document.createElement('div'); d.className = 'float'; d.style.cssText = `left:${f.x}px;top:${f.y}px;width:${f.w}px;height:${f.h}px`; f.el = d; Object.defineProperty(f, 'el', { enumerable: false, value: d, writable: true, configurable: true }); d.append(this.group(f)); d.insertAdjacentHTML('beforeend', '<button class="float__size" type="button" aria-label="Change size with the arrow keys"><svg viewBox="0 0 22 22" aria-hidden="true" fill="none" stroke="currentColor"><path d="M17 9l-8 8M17 14l-3 3"/></svg></button>'); d._f = f; this.work.append(d); });
+      if (this.folded.length) { const s = document.createElement('div'); s.className = 'strip'; s.setAttribute('role', 'group'); s.setAttribute('aria-label', 'Folded panels'); s.innerHTML = this.folded.map((f) => `<button type="button" data-fly="${f.id}" aria-expanded="${this.fly === f.id}">${ui.icon(PANELS[f.id].icon)}<span>${PANELS[f.id].name}</span></button>`).join(''); this.work.append(s); }
+      if (this.fly) { const d = document.createElement('div'); d.className = 'fly'; d.innerHTML = `<section class="grp" aria-label="${PANELS[this.fly].name}"><div class="grp__bar" style="padding-left:14px"><b class="ui-small" style="flex:1">${PANELS[this.fly].name}</b><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-dock="${this.fly}">Keep open</button><button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" type="button" data-unfly aria-label="Fold ${PANELS[this.fly].name} again">${ui.icon('x', 'sm')}</button></div><div class="grp__body"></div></section>`; d.querySelector('.grp__body').append(PANELS[this.fly].el); this.work.append(d); }
+    }
+    scroll.forEach(([el, y]) => { el.scrollTop = y; }); if (keep && keep.isConnected) keep.focus({ preventScroll: true }); else if (tab) this.focus(tab);
+  }
+  node(n) {
+    if (n.ids) return this.group(n);
+    const d = document.createElement('div'); d.className = 'split' + (n.dir === 'col' ? ' is-col' : ''); d.style.flexGrow = n.size;
+    n.kids.forEach((k, i) => { if (i) { const b = document.createElement('div'); b.className = 'bar'; b.tabIndex = 0; b.setAttribute('role', 'separator'); b.setAttribute('aria-orientation', n.dir === 'row' ? 'vertical' : 'horizontal'); const a = n.kids[i - 1], pc = Math.round(a.size / (a.size + k.size) * 100); b.setAttribute('aria-valuenow', pc); b.setAttribute('aria-valuemin', 10); b.setAttribute('aria-valuemax', 90); b.setAttribute('aria-label', `Between ${this.groups(a)[0].on} and ${this.groups(k)[0].on}`); b._s = [n, i]; d.append(b); } d.append(this.node(k)); }); return d;
+  }
+  group(g) {
+    const s = document.createElement('section'); s.className = 'grp'; s.style.flexGrow = g.size || 1; s._g = g; s.setAttribute('aria-label', g.ids.map((i) => PANELS[i].name).join(', '));
+    s.innerHTML = `<div class="grp__bar"><div class="grp__tabs" role="tablist" aria-label="Panels here">${g.ids.map((i) => `<button class="ptab" type="button" role="tab" data-tab="${i}" aria-selected="${i === g.on}" tabindex="${i === g.on ? 0 : -1}">${PANELS[i].name}</button>`).join('')}</div><button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" type="button" data-ui-menu="pmenu" data-ui-align="end" data-of="${g.on}" aria-label="Move or close ${PANELS[g.on].name}">${ui.icon('more', 'sm')}</button></div><div class="grp__body" role="tabpanel" aria-label="${PANELS[g.on].name}"></div>`;
+    s.querySelector('.grp__body').append(PANELS[g.on].el); return s;
+  }
+  drawPhone() {
+    const ids = this.o.phoneIds ? this.o.phoneIds(this) : Object.keys(PANELS); if (!ids.includes(this.pin)) this.pin = null;
+    if (!ids.includes(this.one)) this.one = ids.includes('conversation') ? 'conversation' : ids[0]; if (this.one === this.pin) this.one = ids.find((i) => i !== this.pin);
+    const d = document.createElement('div'); d.className = 'phone'; const box = (id, top) => { const s = document.createElement('section'); s.className = 'grp'; s.setAttribute('aria-label', PANELS[id].name); s.innerHTML = `<div class="grp__bar" style="touch-action:auto"><b>${PANELS[id].name}</b><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-pin="${id}">${ui.icon('pin', 'sm')}${top ? 'Let go' : 'Keep on top'}</button></div><div class="grp__body"></div>`; s.querySelector('.grp__body').append(PANELS[id].el); return s; };
+    if (this.pin) d.append(box(this.pin, true)); d.append(box(this.one));
+    d.insertAdjacentHTML('beforeend', `<div class="phone__tabs" role="group" aria-label="Panels" data-ui-foot>${ids.map((i) => `<button type="button" data-one="${i}" aria-pressed="${i === this.one || i === this.pin}">${ui.icon(PANELS[i].icon)}<span>${PANELS[i].name === 'Conversation' ? 'Reply' : PANELS[i].name}</span></button>`).join('')}</div>`); this.work.append(d);
+  }
+  /* pressing */
+  click(e) {
+    const q = (s) => e.target.closest(s); let b;
+    if ((b = q('[data-fly]'))) { const id = b.dataset.fly; this.fly = this.fly === id ? null : id; this.draw(); const n = this.work.querySelector(`[data-fly="${id}"]`); n.focus(); }
+    else if (q('[data-unfly]')) { const id = this.fly; this.fly = null; this.draw(); this.work.querySelector(`[data-fly="${id}"]`).focus(); }
+    else if ((b = q('[data-dock]'))) this.show(b.dataset.dock);
+    else if ((b = q('[data-one]'))) { if (b.dataset.one !== this.pin) this.one = b.dataset.one; this.draw(); this.work.querySelector(`[data-one="${b.dataset.one}"]`).focus(); }
+    else if ((b = q('[data-pin]'))) { const id = b.dataset.pin; if (this.pin === id) { this.pin = null; this.one = id; } else { this.pin = id; } this.draw(); const n = this.work.querySelector(`[data-pin="${id}"]`); if (n) n.focus(); }
+    else if (e.target.closest('[data-case]') && this.small.matches && !this.pin && Object.keys(PANELS).includes('conversation')) { const ids = this.o.phoneIds ? this.o.phoneIds(this) : Object.keys(PANELS); if (ids.includes('conversation')) { this.one = 'conversation'; this.draw(); } }
+    else if (this.fly && !q('.fly') && !q('.strip')) { this.fly = null; this.draw(); }
+  }
+  pick(g, id) { g.on = id; this.draw(); this.focus(id); if (this.o.onchange) this.o.onchange(this); }
+  key(e) {
+    const t = e.target, st = e.shiftKey ? 64 : 16, dx = { ArrowLeft: -1, ArrowRight: 1 }[e.key] || 0, dy = { ArrowUp: -1, ArrowDown: 1 }[e.key] || 0;
+    if (e.key === 'Escape' && this.fly && !this.drag) { const id = this.fly; this.fly = null; this.draw(); this.work.querySelector(`[data-fly="${id}"]`).focus(); return; }
+    if (t.matches('.bar') && (dx || dy)) { e.preventDefault(); this.resize(t, (t._s[0].dir === 'row' ? dx : dy) * st); this.endResize(); return; }
+    if (t.matches('.float__size') && (dx || dy)) { e.preventDefault(); const f = t.parentNode._f; f.w = Math.max(240, f.w + dx * st); f.h = Math.max(160, f.h + dy * st); t.parentNode.style.width = f.w + 'px'; t.parentNode.style.height = f.h + 'px'; return; }
+    if (t.matches('.ptab')) { const g = t.closest('.grp')._g, i = g.ids.indexOf(t.dataset.tab), fl = t.closest('.float');
+      if (e.altKey && fl && (dx || dy)) { e.preventDefault(); this.place(fl, fl._f.x + dx * st, fl._f.y + dy * st); }
+      else if (dx && g.ids.length > 1) { e.preventDefault(); this.pick(g, g.ids[(i + dx + g.ids.length) % g.ids.length]); }
+      else if (e.key === 'Delete') { e.preventDefault(); this.close(t.dataset.tab); } }
+  }
+  place(el, x, y) { const f = el._f, b = this.work.getBoundingClientRect(); f.x = Math.min(b.width - 80, Math.max(80 - f.w, x)); f.y = Math.min(b.height - 40, Math.max(4, y)); el.style.left = f.x + 'px'; el.style.top = f.y + 'px'; }
+  resize(bar, by) { const [n, i] = bar._s, a = n.kids[i - 1], b = n.kids[i], ea = bar.previousElementSibling, eb = bar.nextElementSibling, k = n.dir === 'row' ? 'width' : 'height', pa = ea.getBoundingClientRect()[k], pb = eb.getBoundingClientRect()[k], min = n.dir === 'row' ? 180 : 100, t = pa + pb, s = a.size + b.size; const na = Math.max(Math.min(min, pa), Math.min(t - Math.min(min, pb), pa + by)); a.size = na / t * s; b.size = s - a.size; ea.style.flexGrow = a.size; eb.style.flexGrow = b.size; bar.setAttribute('aria-valuenow', Math.round(na / t * 100)); }
+  endResize() { if (this.o.onchange) this.o.onchange(this); }
+  /* dragging */
+  down(e) {
+    if (e.button || this.small.matches) return; const t = e.target, bar = t.closest('.bar'), size = t.closest('.float__size'), head = t.closest('.grp__bar');
+    if (bar) { e.preventDefault(); bar.focus(); this.save(); let last = bar._s[0].dir === 'row' ? e.clientX : e.clientY; const row = bar._s[0].dir === 'row'; bar.classList.add('is-on'); this.follow((m) => { const p = row ? m.clientX : m.clientY, r = bar.getBoundingClientRect(), mid = row ? r.x + 4 : r.y + 4; if ((p - last) * (p - mid) > 0) this.resize(bar, p - mid); last = p; }, () => { bar.classList.remove('is-on'); this.endResize(); }); return; }
+    if (size) { e.preventDefault(); size.focus(); const el = size.parentNode, f = el._f, w = f.w - e.clientX, h = f.h - e.clientY; this.follow((m) => { f.w = Math.max(240, w + m.clientX); f.h = Math.max(160, h + m.clientY); el.style.width = f.w + 'px'; el.style.height = f.h + 'px'; }, () => this.endResize()); return; }
+    if (!head || t.closest('.ui-btn') || t.closest('.fly')) return;
+    const sec = head.closest('.grp'), g = sec._g, tab = t.closest('.ptab'), id = tab ? tab.dataset.tab : g.on, ids = tab ? [id] : g.ids.slice(), fl = sec.closest('.float'), whole = fl && ids.length === g.ids.length, x0 = e.clientX, y0 = e.clientY, r = sec.getBoundingClientRect(); let on = false;
+    this.follow((m) => { if (!on) { if (Math.hypot(m.clientX - x0, m.clientY - y0) < 6) return; on = true; this.start(ids, whole && fl, x0 - r.x, y0 - r.y, r); } this.over(m.clientX, m.clientY); },
+      (ok) => { if (!on) { if (tab && ok) this.pick(g, id); return; } this.drop(ok); });
+  }
+  follow(move, end) {
+    const esc = (e) => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); done(false); } }, up = () => done(true), no = () => done(false);
+    const done = (ok) => { removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', no); removeEventListener('keydown', esc, true); end(ok); };
+    addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', no); addEventListener('keydown', esc, true);
+  }
+  start(ids, el, dx, dy, r) {
+    this.drag = { ids, el, dx, dy, w: Math.min(360, r.width), h: Math.min(380, r.height), from: el && { x: el._f.x, y: el._f.y } }; document.body.classList.add('is-dragging');
+    const add = (c, h = '') => { const d = document.createElement('div'); d.className = c; d.innerHTML = h; this.work.append(d); return d; };
+    this.drag.shade = add('shade'); this.drag.shade.hidden = true; this.drag.ghost = add('ghost', PANELS[ids[0]].name + (ids.length > 1 ? ' and ' + (ids.length - 1) + ' more' : ''));
+    this.drag.guides = ['left', 'right', 'top', 'bottom', 'tab'].map((k) => ({ k, n: add('guide', pic(k)) })).concat(['left', 'right', 'top', 'bottom'].map((k) => ({ k, edge: true, n: add('guide', pic(k)) })));
+  }
+  over(cx, cy) {
+    const d = this.drag, W = this.work.getBoundingClientRect(), H = this.host.getBoundingClientRect(), x = cx - W.x, y = cy - W.y; d.x = cx; d.y = cy; d.to = null;
+    if (d.el) this.place(d.el, x - d.dx, y - d.dy);
+    const grp = [...this.host.querySelectorAll('.grp')].find((n) => { const r = n.getBoundingClientRect(); return cx >= r.x && cx <= r.right && cy >= r.y && cy <= r.bottom; });
+    const own = grp && grp._g.ids.every((i) => d.ids.includes(i)), r = grp && grp.getBoundingClientRect(), off = { left: [-44, 0], right: [44, 0], top: [0, -44], bottom: [0, 44], tab: [0, 0] };
+    d.guides.forEach((g) => { let px, py, ok = true; if (g.edge) { const p = { left: [H.x + 30, H.y + H.height / 2], right: [H.right - 30, H.y + H.height / 2], top: [H.x + H.width / 2, H.y + 30], bottom: [H.x + H.width / 2, H.bottom - 30] }[g.k]; [px, py] = p; } else if (grp && !own) { px = r.x + r.width / 2 + off[g.k][0]; py = r.y + r.height / 2 + off[g.k][1]; if (g.k === 'tab' && d.ids.some((i) => grp._g.ids.includes(i))) ok = false; } else ok = false;
+      g.n.hidden = !ok; if (!ok) return; g.n.style.left = px - W.x - 20 + 'px'; g.n.style.top = py - W.y - 20 + 'px'; const hit = !d.to && Math.abs(cx - px) <= 22 && Math.abs(cy - py) <= 22; g.n.classList.toggle('is-on', hit); if (hit) d.to = { g: g.edge ? null : grp._g, side: g.k, r: g.edge ? H : r, edge: g.edge }; });
+    if (!d.to && grp && !own && cy < r.y + 36 && !d.ids.some((i) => grp._g.ids.includes(i))) d.to = { g: grp._g, side: 'tab', r };
+    let b, name = PANELS[d.ids[0]].name, say;
+    if (d.to) { const q = d.to.r, f = d.to.edge ? 0.25 : 0.5, s = d.to.side; b = { x: q.x - W.x, y: q.y - W.y, w: q.width, h: q.height }; if (s === 'left' || s === 'right') { if (s === 'right') b.x += b.w * (1 - f); b.w *= f; } if (s === 'top' || s === 'bottom') { if (s === 'bottom') b.y += b.h * (1 - f); b.h *= f; }
+      const near = d.to.g ? PANELS[d.to.g.on].name : ''; say = s === 'tab' ? `${name}: a tab with ${near}` : d.to.edge ? `${name}: ${s === 'left' || s === 'right' ? s + ' edge' : s}` : `${name}: ${{ left: 'left of', right: 'right of', top: 'above', bottom: 'below' }[s]} ${near}`; }
+    else if (this.o.float === false) say = name + ': let go on an arrow'; else { if (!d.el) b = { x: x - Math.min(d.dx, d.w - 20), y: y - d.dy, w: d.w, h: d.h }; say = d.el ? name : name + ': float here'; }
+    d.shade.hidden = !b; d.shade.classList.toggle('is-float', !d.to); if (b) d.shade.style.cssText = `left:${b.x}px;top:${b.y}px;width:${b.w}px;height:${b.h}px`;
+    d.ghost.textContent = say; d.ghost.style.left = Math.min(x + 16, W.width - d.ghost.offsetWidth - 8) + 'px'; d.ghost.style.top = Math.min(y + 18, W.height - 40) + 'px'; d.box = b;
+  }
+  drop(ok) {
+    const d = this.drag; this.drag = null; document.body.classList.remove('is-dragging'); [d.shade, d.ghost, ...d.guides.map((g) => g.n)].forEach((n) => n.remove());
+    if (!ok) { if (d.el) this.place(d.el, d.from.x, d.from.y); return; }
+    if (d.to) { this.save(); this.put(d.ids, d.to.g, d.to.side); this.changed(PANELS[d.ids[0]].name + ' docked'); this.focus(d.ids[0]); }
+    else if (d.el) this.endResize(); else if (this.o.float !== false) this.float(d.ids, { x: Math.max(4, d.box.x), y: Math.max(4, d.box.y), w: Math.max(280, d.w), h: Math.max(220, d.h) });
+  }
+  /* the menu at every panel: all of it without dragging */
+  menu(m, id) {
+    const g = this.groupOf(id), fl = this.floats.find((f) => f.ids.includes(id)), it = (act, icon, t, end = '') => `<button class="ui-menu__item" type="button" data-act="${act}">${ui.icon(icon)}<span>${t}</span>${end}</button>`, others = this.groups().filter((x) => x !== g);
+    m.innerHTML = `<div class="ui-menu__label">${PANELS[id].name}</div>${it('left', 'arrow-left', 'Dock at the left')}${it('right', 'arrow-right', 'Dock at the right')}${it('bottom', 'arrow-down', 'Dock at the bottom')}${others.map((o) => it('tab:' + o.on, 'layers', 'Tab with ' + PANELS[o.on].name)).join('')}${this.o.float === false ? '' : '<div class="ui-menu__sep"></div>' + (fl ? '' : it('float', 'external', 'Float')) + it('fold', 'chevrons-right', 'Fold to the side')}<div class="ui-menu__sep"></div>${it('close', 'x', 'Close panel')}`;
+    m.onclick = (e) => { const b = e.target.closest('[data-act]'); if (!b) return; const a = b.dataset.act; ui.hide(m); if (a === 'float') this.float([id]); else if (a === 'fold') this.fold(id); else if (a === 'close') this.close(id); else if (a.startsWith('tab:')) this.move([id], this.groupOf(a.slice(4)), 'tab'); else this.move([id], null, a); };
+  }
+}
+function panelMenu(dock) { ['click', 'keydown'].forEach((t) => document.addEventListener(t, (e) => { const b = e.target.closest && e.target.closest('[data-ui-menu="pmenu"]'); if (b) dock.menu(document.getElementById('pmenu'), b.dataset.of); }, true)); }
+const START = () => [
+  { id: 'reply', name: 'Reply', tree: S('row', 1, G(26, 'messages'), G(44, 'conversation'), G(30, 'order', 'customer')) },
+  { id: 'pack', name: 'Pack orders', team: 'Imogen', tree: S('row', 1, G(55, 'order'), S('col', 45, G(60, 'stock'), G(40, 'notes'))) },
+  { id: 'refund', name: 'Returns', team: 'Imogen', tree: S('row', 1, S('col', 34, G(50, 'order'), G(50, 'customer')), G(40, 'conversation'), G(26, 'notes')) }];
+const KEY = 'windows-and-panels/layouts', $ = (id) => document.getElementById(id);
+const store = { get() { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } }, set() { if (ui.state === 'default' && !hf.preview) try { localStorage.setItem(KEY, JSON.stringify({ all, on })); } catch { /* private window */ } } };
+let all, on;
+const cur = () => all.find((l) => l.id === on), shape = (t) => JSON.stringify(t, (k, v) => k === 'on' ? undefined : k === 'size' ? undefined : v) + widths(t), changed = (l) => !!l.now && shape(l.now) !== shape(l.tree);
+/* widths count as a change from 4 % on, so a nudge does not */
+function widths(t) { if (!t || t.ids) return ''; const s = t.kids.reduce((a, k) => a + k.size, 0); return t.kids.map((k) => Math.round(k.size / s * 25) + widths(k)).join(','); }
+const dock = new Dock($('work'), { tree: null, float: false, phoneIds: (d) => d.groups().flatMap((g) => g.ids), onchange: (d) => { cur().now = copy(d.tree); tabs(); store.set(); } });
+panelMenu(dock);
+/* the small drawing is made from the arrangement itself */
+function mini(t) { let out = ''; const go = (n, x, y, w, h) => { if (!n) return; if (n.ids) { out += `<rect x="${(x + .6).toFixed(1)}" y="${(y + .6).toFixed(1)}" width="${Math.max(1, w - 1.6).toFixed(1)}" height="${Math.max(1, h - 1.6).toFixed(1)}" rx="1.2"/>`; return; } const s = n.kids.reduce((a, k) => a + k.size, 0); let p = 0; n.kids.forEach((k) => { const f = k.size / s; if (n.dir === 'row') go(k, x + p * w, y, w * f, h); else go(k, x, y + p * h, w, h * f); p += f; }); }; go(t, 0, 0, 26, 18); return `<svg class="mini" viewBox="0 0 26 18" aria-hidden="true">${out}</svg>`; }
+function tabs() {
+  const box = document.querySelector('.lay__tabs'), had = box.contains(document.activeElement) && document.activeElement.dataset.lay;
+  box.innerHTML = all.map((l, i) => { const me = l.id === on; return `<div class="ltab${me ? ' is-on' : ''}" role="presentation"><button type="button" role="tab" data-lay="${l.id}" aria-selected="${me}" aria-controls="work" tabindex="${me ? 0 : -1}" title="Alt ${i + 1}">${mini(l.now || l.tree)}<span>${ui.escape(l.name)}</span>${changed(l) ? '<span class="dot"></span><span class="ui-sr">changed</span>' : ''}</button>${me ? `<button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" type="button" data-ui-menu="lmenu" aria-label="Layout ${ui.escape(l.name)}">${ui.icon('chevron-down', 'sm')}</button>` : ''}</div>`; }).join('');
+  if (had) box.querySelector(`[data-lay="${had}"]`)?.focus(); const c = changed(cur()); document.querySelector('.lay__end').hidden = !c;
+}
+function go(id, focus) { on = id; const l = cur(); dock.tree = copy(l.now || l.tree); dock.past = []; dock.folded = []; dock.one = null; dock.pin = null; dock.draw(); tabs(); store.set(); const t = document.querySelector(`[data-lay="${id}"]`); if (focus) t.focus(); t.scrollIntoView({ block: 'nearest', inline: 'nearest' }); ui.say('Layout ' + l.name); }
+document.querySelector('.lay__tabs').addEventListener('click', (e) => { const b = e.target.closest('[data-lay]'); if (b) go(b.dataset.lay, true); });
+document.querySelector('.lay__tabs').addEventListener('keydown', (e) => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!d || !e.target.dataset.lay) return; e.preventDefault(); const i = all.findIndex((l) => l.id === on); go(all[(i + d + all.length) % all.length].id, true); });
+document.addEventListener('keydown', (e) => { const n = e.altKey && !e.ctrlKey && !e.metaKey && /^Digit[1-9]$/.test(e.code) ? +e.code.slice(5) : 0; if (n && all[n - 1]) { e.preventDefault(); go(all[n - 1].id); } });
+$('putback').addEventListener('click', putBack);
+function putBack() { const l = cur(), was = l.now; l.now = null; go(on, true); ui.toast(`${l.name} is back as saved`, { action: 'Undo', onAction: () => { l.now = was; go(l.id); } }); }
+$('keep').addEventListener('click', (e) => { if (cur().team) ui.show($('keepas'), e.currentTarget, { align: 'end' }); else keep(); });
+function keep() { const l = cur(), was = l.tree; l.tree = l.now; l.now = null; go(on, true); ui.toast(`${l.name} saved${l.team ? ' for the whole team' : ''}`, { action: 'Undo', onAction: () => { l.now = l.tree; l.tree = was; go(l.id); } }); }
+$('keepas').addEventListener('click', (e) => { const b = e.target.closest('[data-keep]'); if (!b) return; ui.hide($('keepas')); if (b.dataset.keep === 'all') keep(); else keepOwn(); });
+function keepOwn() { const l = cur(); addLayout('My ' + l.name.toLowerCase(), false, l.now); l.now = null; tabs(); store.set(); }
+function addLayout(name, team, tree) { const n = { id: 'l' + Date.now(), name, team: team ? 'you' : undefined, tree: copy(tree || dock.tree) }; all.push(n); go(n.id, true); ui.toast(`${name} saved`, { kind: 'good' }); }
+$('add').addEventListener('submit', (e) => { e.preventDefault(); const v = $('lname').value.trim(), taken = all.some((l) => l.name.toLowerCase() === v.toLowerCase()); $('lerr').hidden = !!v && !taken; $('lerr').textContent = v ? `There is a layout called ${v} already.` : 'Give it a name, such as Refunds.'; if (!v || taken) { $('lname').setAttribute('aria-invalid', 'true'); $('lname').focus(); return; }
+  const from = cur(), tree = copy(dock.tree), t = $('lteam').checked; ui.hide($('add')); from.now = null; $('lname').value = ''; $('lteam').checked = false; addLayout(v, t, tree); });
+$('lname').addEventListener('input', () => { $('lname').removeAttribute('aria-invalid'); $('lerr').hidden = true; });
+/* what one layout offers */
+const lm = $('lmenu');
+['click', 'keydown'].forEach((t) => document.addEventListener(t, (e) => { if (!e.target.closest) return; if (e.target.closest('[data-ui-menu="lmenu"]')) drawL(); if (e.target.closest('[data-ui-menu="panels"]')) drawP(); }, true));
+function drawL() { const l = cur(), it = (a, i, t) => `<button class="ui-menu__item" type="button" data-a="${a}">${ui.icon(i)}<span>${t}</span></button>`, mine = !l.team || l.team === 'you';
+  lm.innerHTML = `<div class="ui-menu__label">${l.team ? (l.team === 'you' ? 'Shared by you' : 'Shared by ' + l.team) : 'Only you see this'}</div>${changed(l) ? it('save', 'check', l.team ? 'Save for the whole team' : 'Save changes') + (l.team ? it('own', 'user', 'Save as my own layout') : '') + it('back', 'undo', 'Put back as saved') : ''}${mine ? it('ren', 'edit', 'Rename') : ''}${it('copy', 'copy', 'Duplicate')}${mine ? it('share', 'users', l.team ? 'Stop sharing' : 'Share with the team') : ''}${all.length > 1 ? '<div class="ui-menu__sep"></div>' + it('del', 'trash', l.team && !mine ? 'Remove from my tabs' : 'Delete') : ''}<div class="ui-menu__sep"></div>${it('all', 'refresh', 'Restore the ready-made layouts')}`; }
+lm.addEventListener('click', (e) => { const b = e.target.closest('[data-a]'); if (!b) return; const a = b.dataset.a, l = cur(); ui.hide(lm);
+  if (a === 'back') putBack(); if (a === 'save') keep(); if (a === 'own') keepOwn(); if (a === 'copy') addLayout(l.name + ' copy', false, l.now || l.tree);
+  if (a === 'share') { l.team = l.team ? undefined : 'you'; tabs(); store.set(); ui.toast(l.team ? `The team now has ${l.name} in their tabs` : `Only you see ${l.name} now`); }
+  if (a === 'ren') { $('rname').value = l.name; ui.open('ren'); $('rname').select(); }
+  if (a === 'del') { const i = all.indexOf(l); all.splice(i, 1); go(all[Math.max(0, i - 1)].id, true); ui.toast(`${l.name} ${l.team && l.team !== 'you' ? 'removed' : 'deleted'}`, { action: 'Undo', ms: 10000, onAction: () => { all.splice(i, 0, l); go(l.id); } }); }
+  if (a === 'all') { const was = all, o = on, own = all.filter((x) => !START().some((s) => s.id === x.id)); all = START().concat(own); go(all.some((x) => x.id === on) ? on : 'reply', true); ui.toast('Reply, Pack orders and Returns are as delivered', { action: 'Undo', onAction: () => { all = was; go(o); } }); } });
+$('ren').addEventListener('close', () => { const v = $('rname').value.trim(); if ($('ren').returnValue === 'ok' && v) { cur().name = v; tabs(); store.set(); } $('ren').returnValue = ''; });
+function drawP() { const open = dock.open(); $('panels').innerHTML = Object.keys(PANELS).map((id) => `<button class="ui-menu__item" type="button" role="menuitemcheckbox" aria-checked="${open.includes(id)}" data-show="${id}">${ui.icon('check')}<span>${PANELS[id].name}</span></button>`).join(''); }
+$('panels').addEventListener('click', (e) => { const b = e.target.closest('[data-show]'); if (!b) return; ui.hide($('panels')); if (dock.open().includes(b.dataset.show)) dock.close(b.dataset.show); else dock.show(b.dataset.show); });
+document.addEventListener('ui:state', () => {
+  all = START(); on = 'reply'; const s = ui.state, v = s === 'default' && !hf.preview && store.get(); if (v && v.all && v.all.length) ({ all, on } = v);
+  if (s === 'changed' || hf.preview) { on = 'pack'; cur().now = S('row', 1, G(40, 'order'), G(32, 'stock'), G(28, 'notes', 'customer')); }
+  if (s === 'returns') on = 'refund';
+  if (s === 'many') { all.push(...['Phone orders', 'Stocktake', 'Wholesale', 'Lost parcels', 'Morning check', 'Second screen', 'Training new people', 'End of month'].map((name, i) => ({ id: 'm' + i, name, tree: i % 2 ? S('row', 1, G(40, 'stock'), G(60, 'order')) : S('row', 1, G(30, 'messages'), S('col', 70, G(50, 'conversation'), G(50, 'customer'))) }))); on = 'm4'; }
+  go(on);
+});
+</script>
+</body>
+</html>

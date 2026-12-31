@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Send a proposal</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: var(--sp-6) var(--sp-12); align-items: start; }
+form { display: grid; gap: var(--sp-6); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-5); }
+.pair .ui-input { font-size: var(--fs-20); font-weight: var(--fw-strong); }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; } legend { padding: 0; margin-bottom: var(--sp-3); font-size: var(--fs-16); font-weight: var(--fw-strong); }
+.step { display: grid; grid-template-columns: minmax(0, 1fr) 132px 40px; gap: var(--sp-2); margin-bottom: var(--sp-2); }
+.left { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--sp-2); }
+.job { position: sticky; top: var(--sp-6); display: grid; gap: var(--sp-5); padding-left: var(--sp-6); border-left: 1px solid var(--line); }
+.job h2 { margin: 0; font-size: var(--fs-16); } .job ul { margin: 0; padding-left: 18px; }
+.ui-dl dd.get { font-size: var(--fs-20); font-weight: var(--fw-strong); }
+.foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-4); }
+.left #rest { display: flex; align-items: center; gap: 6px; }
+#net { display: none; }
+.sent { max-width: 560px; }
+.quote { margin: 0; white-space: pre-line; overflow-wrap: anywhere; }
+@media (max-width: 860px) { #net { display: block; } #net b { color: var(--text); } .job .fee, .job .n { display: none; } .two { grid-template-columns: minmax(0, 1fr); } .job { position: static; order: -1; padding: 0 0 var(--sp-5); border: 0; border-bottom: 1px solid var(--line); } }
+@media (max-width: 640px) { .step { grid-template-columns: minmax(0, 1fr) 40px; } .step .ui-control { grid-column: 1; } .step [data-name] { grid-column: 1 / -1; } .step { margin-bottom: var(--sp-4); } .foot .ui-btn--primary { flex: 1 1 100%; } }
+@media (min-width: 641px) { .ui-dl--rows dd { text-align: right; } }
+</style>
+</head>
+<body>
+<main class="ui-page" style="max-width:1000px;margin-inline:auto">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="h">Send a proposal</h1></div><p class="ui-pagehead__lead" id="lead">Product page redesign, for Marlow Kitchenware</p></header>
+
+  <div class="two" id="make">
+    <form id="form" novalidate>
+      <div class="ui-alert ui-alert--bad" id="sum" tabindex="-1" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title" id="sum-t"></p></div></div>
+      <div class="pair">
+        <div class="ui-field"><label class="ui-label" for="price">Your price</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="price" inputmode="decimal" autocomplete="off" aria-describedby="price-h price-e"></div><p class="ui-help" id="price-h"></p><p class="ui-help" id="net"></p><p class="ui-error" id="price-e" hidden><i data-ui-icon="alert sm"></i><span>Type a price</span></p></div>
+        <div class="ui-field"><label class="ui-label" for="days">Ready in</label><div class="ui-control"><input class="ui-input ui-input--num" id="days" inputmode="numeric" autocomplete="off" aria-describedby="days-h days-e"><span class="ui-control__affix">days</span></div><p class="ui-help" id="days-h"></p><p class="ui-error" id="days-e" hidden><i data-ui-icon="alert sm"></i><span>Type a number of days</span></p></div>
+      </div>
+      <div class="ui-field"><label class="ui-label" for="msg">Message</label><textarea class="ui-textarea" id="msg" rows="7" aria-describedby="msg-h msg-e"></textarea><p class="ui-help" id="msg-h">They see the first two lines in the list, so start with their shop.</p><p class="ui-error" id="msg-e" hidden><i data-ui-icon="alert sm"></i><span>Write a few sentences about their job</span></p></div>
+      <fieldset id="pay"><legend>How you want to be paid</legend>
+        <div class="ui-choices" role="radiogroup" aria-label="How you want to be paid" style="margin-bottom:var(--sp-4)">
+          <label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="steps" checked><span>In steps, each when it is done</span></label>
+          <label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="once"><span>All at the end</span></label></div>
+        <div id="steps"><div id="rows"></div>
+          <div class="left"><button class="ui-btn ui-btn--sm" type="button" id="add"><i data-ui-icon="plus sm"></i>Add a step</button><span id="rest" class="ui-num" role="status"></span></div>
+          <p class="ui-error" id="rows-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+      </fieldset>
+      <div class="foot"><button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Send proposal</button><span class="ui-small ui-muted" id="saved">You can change it until they open it.</span></div>
+    </form>
+    <aside class="job" aria-label="The job">
+      <div><h2>They want</h2><ul><li>Phone and desktop design</li><li>Built in their shop</li><li>Two rounds of changes</li><li>Help after launch</li></ul></div>
+      <dl class="ui-dl"><dt>Budget</dt><dd class="ui-num">$3,000 to $4,000</dd><dt class="n">Bids so far</dt><dd class="n">6</dd></dl>
+      <dl class="ui-dl fee"><dt>Your price</dt><dd class="ui-num" id="p1"></dd><dt>Our fee, 10%</dt><dd class="ui-num" id="p2"></dd><dt><b>You get</b></dt><dd class="ui-num get" id="p3"></dd></dl>
+    </aside>
+  </div>
+
+  <section class="sent ui-stack" id="sent" hidden>
+    <dl class="ui-dl ui-dl--rows" id="sent-dl"></dl><p class="quote" id="sent-m"></p>
+    <div class="ui-row ui-row--wrap" id="sent-b"><button class="ui-btn" id="edit">Change it</button><button class="ui-btn ui-btn--danger-quiet" data-ui-dialog="pull">Withdraw</button></div>
+  </section>
+  <section class="ui-empty" id="closed" hidden><h3>This job takes no more bids</h3><p>Marlow Kitchenware hired somebody this morning. Your draft is kept, so you can use the text again.</p><div class="ui-empty__actions"><button class="ui-btn" data-ui-copy="#msg">Copy my text</button></div></section>
+</main>
+<dialog class="ui-dialog ui-dialog--sm" id="pull"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Withdraw your proposal?</h2></div><div class="ui-dialog__body"><p>Marlow Kitchenware will no longer see it. You can send a new one while the job is open.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep it</button><button class="ui-btn ui-btn--danger" data-ui-close="yes">Withdraw</button></div></dialog>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+const whole = (n) => `$${Math.round(n).toLocaleString('en-AU')}`;
+const inDays = (n) => ui.date.addDays(ui.date.today(), n);
+const day = (d) => `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`;
+const num = (t) => { const n = parseFloat(String(t).replace(/[^\d.]/g, '')); return n > 0 ? n : 0; };
+const TOP = 4000; let made = 0;
+function addRow(name = '', amount = '') {
+  const id = ++made, d = document.createElement('div'); d.className = 'step';
+  d.innerHTML = `<input class="ui-input" data-name aria-label="What you hand over" placeholder="What you hand over"><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" data-amount inputmode="decimal" autocomplete="off" aria-label="Amount"></div><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--lg" type="button" data-off aria-label="Remove this step">${ui.icon('x', 'sm')}</button>`;
+  d.querySelector('[data-name]').value = name; d.querySelector('[data-amount]').value = amount; $('rows').append(d); return d;
+}
+const rows = () => [...$('rows').children].map((r) => ({ el: r, name: r.querySelector('[data-name]').value.trim(), amount: num(r.querySelector('[data-amount]').value) }));
+const inSteps = () => document.querySelector('[name=how]:checked').value === 'steps';
+const rest = () => num($('price').value) - rows().reduce((n, r) => n + r.amount, 0);
+function figures() {
+  const p = num($('price').value), d = Math.round(num($('days').value)), r = rest();
+  $('p1').textContent = ui.money(p); $('p2').textContent = ui.money(-p / 10); $('p3').textContent = ui.money(p * .9);
+  $('net').innerHTML = p ? `You get <b>${whole(p * .9)}</b> after our 10% fee` : '';
+  $('price-h').textContent = p > TOP ? `${whole(p - TOP)} over their budget. Say why in the message.` : 'For the whole job, tax included';
+  $('days-h').textContent = d ? `${day(inDays(d))}, if they hire you today` : 'From the day you are hired';
+  $('steps').hidden = !inSteps();
+  $('rest').innerHTML = !p ? '' : r === 0 ? `${ui.icon('check', 'sm')} Adds up to ${whole(p)}` : r > 0 ? `<b>${whole(r)}</b> left to share out` : `<b>${whole(-r)}</b> too much`;
+  if (r === 0) bad('rows', '');
+}
+function bad(id, text) { const e = $(id + '-e'), f = $(id); e.hidden = !text; if (id === 'rows') e.lastElementChild.textContent = text; else text ? f.setAttribute('aria-invalid', 'true') : f.removeAttribute('aria-invalid'); return !!text; }
+function check() {
+  const p = num($('price').value), r = rest(), list = rows();
+  const faults = [bad('price', p ? '' : 'x') && 'price', bad('days', num($('days').value) ? '' : 'x') && 'days', bad('msg', $('msg').value.trim().length > 20 ? '' : 'x') && 'msg',
+    bad('rows', !inSteps() || !p ? '' : list.some((x) => !x.name) ? 'Say what you hand over in each step' : r > 0 ? `${whole(r)} is in no step yet` : r < 0 ? `The steps are ${whole(-r)} more than your price` : '') && 'rows'].filter(Boolean);
+  $('sum').hidden = !faults.length; $('sum-t').textContent = faults.length === 1 ? 'One thing to fix before you send this' : `${faults.length} things to fix before you send this`;
+  if (faults.length) { const f = faults[0] === 'rows' ? (list.find((x) => !x.name)?.el || $('rows').lastElementChild).querySelector(list.some((x) => !x.name) ? '[data-name]' : '[data-amount]') : $(faults[0]); f.focus(); }
+  return !faults.length;
+}
+let saving; $('form').addEventListener('input', () => { figures(); clearTimeout(saving); saving = setTimeout(() => { $('saved').textContent = 'Draft saved'; }, 800); });
+$('form').addEventListener('change', (e) => { const t = e.target; if (t.name === 'how') figures(); if (t.matches('#price, [data-amount]') && num(t.value)) ui.write(t, Math.round(num(t.value)).toLocaleString('en-AU')); if (t.id === 'days' && num(t.value)) bad('days', ''); if (t.id === 'price' && num(t.value)) bad('price', ''); if (t.id === 'msg' && t.value.trim().length > 20) bad('msg', ''); });
+$('add').addEventListener('click', () => { const r = rest(), d = addRow('', r > 0 ? r.toLocaleString('en-AU') : ''); figures(); d.querySelector('[data-name]').focus(); });
+$('rows').addEventListener('click', (e) => { const b = e.target.closest('[data-off]'); if (!b) return; const row = b.closest('.step'), next = row.nextElementSibling; row.remove(); figures(); (next?.querySelector('[data-name]') || $('add')).focus();
+  ui.toast('Step removed', { action: 'Undo', onAction() { $('rows').insertBefore(row, next?.isConnected ? next : null); figures(); row.querySelector('[data-name]').focus(); } }); });
+$('form').addEventListener('submit', (e) => { e.preventDefault(); if (!check()) return; $('go').setAttribute('aria-busy', 'true'); setTimeout(() => { $('go').removeAttribute('aria-busy'); showSent(true); }, 700); });
+function showSent(focus) {
+  const p = num($('price').value), d = Math.round(num($('days').value));
+  $('make').hidden = true; $('sent').hidden = false; $('h').textContent = 'Proposal sent'; $('h').tabIndex = -1; if (focus) $('h').focus(); $('lead').textContent = 'Marlow Kitchenware has not opened it yet. Bidding ends Thu 7 Jan.';
+  $('sent-dl').innerHTML = `<div><dt>Your price</dt><dd class="ui-num"><b>${whole(p)}</b></dd></div><div><dt>Ready in</dt><dd>${d} days</dd></div><div><dt>Paid</dt><dd>${inSteps() ? `in ${rows().length} step${rows().length === 1 ? '' : 's'}` : 'all at the end'}</dd></div>`;
+  $('sent-m').textContent = $('msg').value; ui.settle($('sent-b')); scrollTo(0, 0);
+}
+function back(title) { $('make').hidden = false; $('sent').hidden = true; $('h').textContent = title; $('lead').textContent = 'Product page redesign, for Marlow Kitchenware'; }
+$('edit').addEventListener('click', () => { back('Change your proposal'); $('go').textContent = 'Send the change'; $('price').focus(); });
+$('pull').addEventListener('close', () => { if ($('pull').returnValue === 'yes') { back('Send a proposal'); $('go').textContent = 'Send proposal'; $('price').focus(); ui.toast('Proposal withdrawn. Your text is still here.'); } });
+
+if (ui.state !== 'blank') {
+  $('price').value = '3,400'; $('days').value = '18';
+  $('msg').value = 'I redesigned product pages for three kitchen and homeware shops last year. Yours has great photos that sit too low on the page, so I would start there.\n\nI draw phone first, build it in your shop myself, and stay on for two weeks after it goes live.';
+  addRow('Plan and wireframes', '900'); addRow('First designs', '1,200'); addRow('Build in your shop', ui.state === 'errors' ? '900' : '1,300');
+} else { addRow('', ''); }
+if (ui.state === 'errors') $('msg').value = '';
+figures();
+if (ui.state === 'errors') { document.addEventListener('DOMContentLoaded', () => check()); }
+if (ui.state === 'sent') showSent();
+if (ui.state === 'closed') { $('make').hidden = true; $('closed').hidden = false; $('h').textContent = 'Product page redesign'; $('lead').textContent = 'Marlow Kitchenware'; }
+</script>
+</body>
+</html>

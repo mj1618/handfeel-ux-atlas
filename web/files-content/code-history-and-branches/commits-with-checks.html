@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commits with checks</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.top { display: flex; align-items: center; gap: var(--sp-2); min-height: 52px; padding: 6px var(--sp-6); border-bottom: 1px solid var(--line); } .top b { font-weight: var(--fw-strong); }
+h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; } h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } p { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; } [hidden] { display: none !important; }
+.by { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .by b { color: var(--text); font-weight: var(--fw-regular); }
+.hash { font-family: var(--font-mono); font-size: var(--fs-13); } .path { font-family: var(--font-mono); font-size: var(--fs-13); overflow-wrap: anywhere; }
+.red { display: inline-flex; align-items: center; gap: 4px; color: var(--bad); font-size: var(--fs-13); font-weight: var(--fw-medium); white-space: nowrap; }
+.diff { margin: 0; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-md); font-family: var(--font-mono); font-size: 13px; line-height: 22px; tab-size: 2; } .diff > div { width: max-content; min-width: 100%; padding: 6px 0; } .diff span { display: block; padding: 0 14px 0 28px; white-space: pre; position: relative; min-height: 22px; } .diff span::before { position: absolute; left: 12px; } .diff .is-add { background: color-mix(in oklab, var(--good) 13%, var(--surface)); } .diff .is-add::before { content: "+"; } .diff .is-del { background: color-mix(in oklab, var(--bad) 11%, var(--surface)); } .diff .is-del::before { content: "\2212"; } .diff .is-gap { color: var(--text-muted); }
+@media (max-width: 640px) { .top { padding: 6px var(--sp-4); } h1 { font-size: 22px; line-height: 28px; } }
+.page { max-width: 1080px; margin: 0 auto; padding: var(--sp-6) var(--sp-6) var(--sp-16); } .lead { display: grid; gap: 4px; margin-bottom: var(--sp-5); } .lead h1 { display: flex; align-items: flex-start; gap: 10px; } .lead h1 svg { flex: none; width: 24px; height: 24px; margin-top: 4px; color: var(--bad); } .lead.is-ok h1 svg { color: var(--good); } .lead p .ui-link { display: inline-block; padding: 4px 0; } .lead p { margin: 0; color: var(--text-muted); } .bar { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-3); margin-bottom: var(--sp-2); }
+.g { width: 100%; border-collapse: collapse; } .g th { padding: 8px; font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); text-align: left; } .g tbody tr { border-top: 1px solid var(--line); } .g td { padding: 4px 8px; vertical-align: middle; } .g td:first-child, .g th:first-child { padding-left: 0; } .g td:first-child > b { display: block; line-height: 20px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .g .chk { width: 104px; }
+.cell { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 8px; margin-left: -8px; border: 1px solid transparent; border-radius: var(--r-md); background: none; color: var(--text-muted); font: inherit; font-size: var(--fs-13); white-space: nowrap; } button.cell { cursor: pointer; border-color: color-mix(in oklab, var(--bad) 45%, var(--surface)); background: color-mix(in oklab, var(--bad) 9%, var(--surface)); color: var(--bad); font-weight: var(--fw-medium); margin-left: 0; } button.cell:hover, button.cell[aria-expanded="true"] { background: color-mix(in oklab, var(--bad) 17%, var(--surface)); } .g .is-first td { background: color-mix(in oklab, var(--bad) 5%, var(--surface)); } .g .is-first td:first-child { box-shadow: -12px 0 0 color-mix(in oklab, var(--bad) 5%, var(--surface)); }
+.why td { padding: var(--sp-3) 0 var(--sp-5) !important; } .why pre { margin: 0 0 var(--sp-3); padding: var(--sp-3) var(--sp-4); overflow-x: auto; border-radius: var(--r-md); background: var(--surface-2); font-family: var(--font-mono); font-size: 13px; line-height: 21px; } .why h3 { margin: 0 0 6px; font-size: var(--fs-14); }
+@media (max-width: 760px) { .page { padding: var(--sp-4) var(--sp-4) var(--sp-12); } .g, .g tbody, .g td, .g tr { display: block; } .g thead { display: none; } .g tbody tr { padding: 10px 0; } .g tr:not(.why) { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; } .g td { padding: 0; } .g td:first-child { grid-column: 1 / -1; padding-bottom: 4px; } .g .chk { width: auto; } .g .chk::before { content: attr(data-l); display: block; font-size: 12px; color: var(--text-muted); } .cell { padding: 0; margin: 0; gap: 4px; min-height: 28px; } button.cell { width: 100%; min-height: 44px; justify-content: center; } .cell .t { display: none; } .g .is-first td:first-child { box-shadow: none; } .g .is-first td { background: none; } .g .is-first { margin: 0 -12px; padding-inline: 12px !important; background: color-mix(in oklab, var(--bad) 5%, var(--surface)); } }
+</style>
+</head>
+<body>
+<header class="top"><b>invoice-app</b><span class="ui-muted">main</span></header>
+<main class="page"><div class="lead" id="lead" role="status"></div>
+  <div class="bar"><h2>Commits</h2><span class="ui-segment" role="group" aria-label="Show" id="show"><button aria-pressed="true" data-value="all">All</button><button aria-pressed="false" data-value="bad">Failed</button></span></div>
+  <table class="g"><thead><tr><th scope="col">Change</th><th scope="col">Style</th><th scope="col">Tests</th><th scope="col">Build</th><th scope="col">Test site</th></tr></thead><tbody id="rows"></tbody></table>
+  <p class="ui-muted" id="none" hidden>Nothing failed in these commits.</p>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const PEOPLE = { Malik: ['Malik Osei', 'MO', 2], Priya: ['Priya Raghunathan', 'PR', 5], Ana: ['Ana Ferreira', 'AF', 3], Imogen: ['Imogen Kerr', 'IK', 1], Tomasz: ['Tomasz Lis', 'TL', 4] };
+const full = (w) => PEOPLE[w][0], face = (w, s = 'xs') => `<span class="ui-avatar ui-avatar--${s} ui-avatar--${PEOPLE[w][2]}" aria-hidden="true">${PEOPLE[w][1]}</span>`;
+/* one file through six versions, oldest first */
+const FILE = 'src/invoices/total.ts', V1 = `import { Line } from './types';
+
+export function invoiceTotals(lines: Line[]) {
+  let net = 0;
+  let taxed = 0;
+  for (const line of lines) {
+    net += line.quantity * line.price;
+    taxed += line.quantity * line.price * line.taxRate;
+  }
+  return { net, tax: taxed, total: net + taxed };
+}`;
+const V2 = `import { Line } from './types';
+import { toCents } from '../money';
+
+export type Totals = { net: number; tax: number; total: number };
+
+export function invoiceTotals(lines: Line[]): Totals {
+  let net = 0;
+  let taxed = 0;
+  for (const line of lines) {
+    const amount = lineAmount(line);
+    net += amount;
+    taxed += amount * line.taxRate;
+  }
+  const tax = Math.round(taxed);
+  return { net, tax, total: net + tax };
+}
+
+export function lineAmount(line: Line): number {
+  return line.quantity * toCents(line.price);
+}`;
+const V3 = V2.replace("{ Line }", "{ Line, Discount }").replace('(lines: Line[])', '(lines: Line[], discount?: Discount)').replace('= lineAmount(line)', '= lineAmount(line, discount)').replace('(line: Line): number {\n  return line.quantity * toCents(line.price);', '(line: Line, discount?: Discount): number {\n  const full = line.quantity * toCents(line.price);\n  if (!discount) return full;\n  return full - Math.round(full * discount.rate);');
+const V4 = V3.replace('if (!discount) return', 'if (!discount || line.isDelivery) return');
+const V5 = V4.replace('export function invoiceTotals', '// Tax is rounded on each line, as it is printed.\nexport function invoiceTotals').replace('let taxed = 0', 'let tax = 0').replace('taxed += amount * line.taxRate;', 'tax += Math.round(amount * line.taxRate);').replace('  const tax = Math.round(taxed);\n', '');
+const V6 = V5.replace('const full = line.quantity * toCents(line.price);', 'const full = Math.round(line.quantity * toCents(line.price));');
+/* hash, who, day, time, title, why, files [path, added, removed], patch, checks that went wrong, parents */
+const C = (id, who, day, time, title, why, files, patch, bad = '', parents) => ({ id, who, day, time, title, why, files, patch, bad, parents });
+const LOG = [
+  C('b41d9e7', 'Malik', '2026-12-28', '4:12 pm', 'Allow quantities with decimals', 'Two and a half hours of work came out as a fraction of a cent. The amount of a line is now rounded once.', [[FILE, 1, 1]], V6, 'tests'),
+  C('7c0a35f', 'Priya', '2026-12-28', '11:05 am', 'Show the due date in the invoice list', 'Support is asked for it several times a day.', [['src/invoices/list.tsx', 2, 0]], '   <td>{invoice.customer}</td>\n+  <td>{shortDate(invoice.dueDate)}</td>\n   <td>{money(invoice.total)}</td>', 'tests'),
+  C('e92b610', 'Ana', '2026-12-24', '2:30 pm', 'Merge bank-import', 'Brings in 2 commits: read bank files with a header line, and match payments by reference.', [['src/bank/read.ts', 64, 0], ['src/bank/match.ts', 41, 3]], '+import { matchPayments } from \'./bank/match\';\n+onUpload(readBankFile, matchPayments);', 'tests', ['30d5c8a', 'ab09c54']),
+  C('30d5c8a', 'Imogen', '2026-12-23', '5:46 pm', 'Keep the chosen currency after a reload', 'It went back to dollars each time.', [['src/settings/currency.ts', 3, 1]], '-const currency = \'AUD\';\n+const currency = saved.currency ?? \'AUD\';', 'tests'),
+  C('a6f71d2', 'Tomasz', '2026-12-22', '3:40 pm', 'Round tax on each line', 'Customers add up the printed lines and miss a cent. The tax is now rounded on every line, so the lines and the total agree.', [[FILE, 3, 3]], V5, 'tests'),
+  C('5be0943', 'Priya', '2026-12-22', '10:12 am', 'Send reminders at 9 am in the customer’s time zone', 'Reminders reached Perth at 6 in the morning.', [['src/reminders/send.ts', 4, 2]], '-const at = nineAm(company.timeZone);\n+const at = nineAm(customer.timeZone ?? company.timeZone);'),
+  C('f18c2a4', 'Malik', '2026-12-21', '4:55 pm', 'Add a filter for late invoices', '', [['src/invoices/list.tsx', 12, 1]], '+const late = (i) => !i.paid && i.dueDate < today();'),
+  C('09d7e3b', 'Ana', '2026-12-21', '9:20 am', 'Speed up the customer search', 'With 20,000 customers it took four seconds. It now looks in the index.', [['src/customers/search.ts', 9, 14]], '-return all.filter((c) => c.name.includes(text));\n+return index.search(text, { limit: 20 });'),
+  C('c3a8f56', 'Imogen', '2026-12-18', '1:15 pm', 'Update the PDF library', 'Letters with accents were missing in the printed invoice.', [['package.json', 1, 1]], '-"pdf-writer": "4.1.0"\n+"pdf-writer": "4.3.2"', 'build'),
+  C('d750b19', 'Tomasz', '2026-12-17', '2:08 pm', 'Say why a card was declined', '', [['src/payments/card.tsx', 7, 2]], '-<p>Payment failed</p>\n+<p>{reason(error.code)}</p>'),
+  C('8e2f4c0', 'Priya', '2026-12-16', '11:31 am', 'Rename client to customer everywhere, in the code, the texts, the exports and the addresses of the pages', 'Two words for one thing. Old addresses still lead to the new ones.', [['src/customers/page.tsx', 38, 38], ['src/routes.ts', 6, 4]], '-route(\'/clients/:id\', ClientPage);\n+route(\'/customers/:id\', CustomerPage);\n+redirect(\'/clients/:id\', \'/customers/:id\');'),
+  C('1f6b9da', 'Imogen', '2026-12-10', '3:05 pm', 'Leave delivery out of the discount', 'A discount is for goods. Delivery is always charged in full.', [[FILE, 1, 1]], V4),
+  C('6ad03e8', 'Ana', '2026-11-19', '10:47 am', 'Take the discount off before tax', '', [[FILE, 6, 4]], V3),
+  C('92c7b5e', 'Priya', '2026-11-03', '4:20 pm', 'Count in cents, not in dollars', 'Adding prices with decimals drifts. Everything is whole cents now, and the tax is rounded once at the end.', [[FILE, 14, 5]], V2),
+  C('47e1f0d', 'Imogen', '2026-10-12', '9:55 am', 'Add invoice totals', '', [[FILE, 11, 0]], V1),
+];
+/* work on other branches */
+const SIDE = [
+  C('d2e07b8', 'Imogen', '2026-12-28', '3:20 pm', 'Check that lines add up to the total', '', [['src/invoices/total.test.ts', 18, 0]], '+expect(sum(lines)).toBe(totals.total);', '', ['4fa6c13']),
+  C('4fa6c13', 'Imogen', '2026-12-28', '2:02 pm', 'Round once and share out the cent', 'Rounds the whole invoice, then gives the odd cent to the largest line.', [[FILE, 5, 2]], '-tax += Math.round(amount * line.taxRate);\n+taxed += amount * line.taxRate;', '', ['7c0a35f']),
+  C('0c93ea7', 'Priya', '2026-12-28', '9:40 am', 'Let customers download a receipt', '', [['src/portal/receipt.tsx', 31, 0]], '+<a href={receiptUrl(payment)}>Download receipt</a>', '', ['be5d218']),
+  C('be5d218', 'Priya', '2026-12-24', '11:15 am', 'Sign in with a link by email', 'No password to forget for people who come once a month.', [['src/portal/sign-in.tsx', 54, 0]], '+await sendSignInLink(customer.email);', '', ['7710fbc']),
+  C('ab09c54', 'Ana', '2026-12-23', '10:30 am', 'Match payments by reference', '', [['src/bank/match.ts', 41, 3]], '+return invoices.find((i) => payment.text.includes(i.number));', '', ['3e84d60']),
+  C('3e84d60', 'Ana', '2026-12-22', '5:10 pm', 'Read bank files with a header line', '', [['src/bank/read.ts', 64, 0]], '+const rows = hasHeader(file) ? file.slice(1) : file;', '', ['f18c2a4']),
+  C('7710fbc', 'Priya', '2026-12-21', '2:10 pm', 'Start the customer page', '', [['src/portal/page.tsx', 22, 0]], '+export function CustomerPage({ customer }) {', '', ['09d7e3b']),
+];
+LOG.forEach((c, i) => { c.parents ??= LOG[i + 1] ? [LOG[i + 1].id] : []; });
+const byId = (id) => LOG.find((c) => c.id === id) || SIDE.find((c) => c.id === id);
+const dayText = (iso) => { const d = ui.date.fromIso(iso), n = Math.round((ui.date.today() - d) / 864e5); return n === 0 ? 'Today' : n === 1 ? 'Yesterday' : d.toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'long' }); };
+const shortDay = (iso) => ui.date.fromIso(iso).toLocaleDateString('en-AU', { day: 'numeric', month: 'short' });
+/* lines of two texts: [' ' | '+' | '-', text, index in the new text] */
+function diff(a, b) { const A = a ? a.split('\n') : [], B = b.split('\n'), n = A.length, m = B.length, L = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0)); for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = A[i] === B[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  const out = []; let i = 0, j = 0; while (i < n || j < m) { if (i < n && j < m && A[i] === B[j]) out.push([' ', B[j], j++], i++) && 0; else if (i < n && (j >= m || L[i + 1][j] >= L[i][j + 1])) out.push(['-', A[i++]]); else out.push(['+', B[j], j++]); } return out.filter(Array.isArray); }
+const VERSIONS = LOG.filter((c) => c.files[0][0] === FILE), before = (c) => VERSIONS[VERSIONS.indexOf(c) + 1]?.patch || '';
+const rowsOf = (c) => VERSIONS.includes(c) ? diff(before(c), c.patch) : c.patch.split('\n').map((l) => [l[0], l.slice(1)]);
+/* the changed lines with two lines around them; whole: every line */
+function diffHtml(c, whole) { const r = rowsOf(c), keep = r.map((_, i) => whole || r.slice(Math.max(0, i - 2), i + 3).some((x) => x[0] !== ' ')); let out = '', gap = false; r.forEach((x, i) => { if (!keep[i]) { gap = true; return; } if (gap && out) out += '<span class="is-gap">…</span>'; gap = false; out += `<span class="${x[0] === '+' ? 'is-add' : x[0] === '-' ? 'is-del' : ''}">${esc(x[1])}</span>`; }); return `<div class="diff" tabindex="0" role="region" aria-label="What changed"><div>${out}</div></div>`; }
+const byline = (c, when = c.time) => `<span class="by">${face(c.who)}<b>${full(c.who)}</b> ${when}</span>`;
+const hashBtn = (c) => `<button class="ui-btn ui-btn--ghost ui-btn--sm hash" type="button" data-ui-copy="${c.id}" aria-label="Copy the commit id ${c.id}">${c.id}</button>`;
+const KINDS = [['style', 'Style', '14 s'], ['tests', 'Tests', '1 min 52 s'], ['build', 'Build', '48 s'], ['site', 'Test site', '1 min 5 s']];
+const RUNS = LOG.slice(0, 12).map((c) => ({ c, r: { style: 'ok', tests: c.bad === 'tests' ? 'bad' : 'ok', build: c.bad === 'build' ? 'bad' : 'ok', site: c.bad ? 'not' : 'ok' } }));
+const LOGS = { tests: ['1 of 214 tests failed', `src/invoices/total.test.ts\n  three lines at 33.35 with tax\n    expected  tax 1001\n    received  tax 1002`], build: ['The package could not be downloaded', 'pdf-writer 4.3.2\n  the registry did not answer within 30 seconds'] };
+let show = 'all', open = ''; const fails = (x, k) => x && (x.r[k] === 'bad' || x.again === k); /* while it runs again it still counts as failed */
+const cell = (x, [k, name, t]) => { const v = x.r[k]; return `<td class="chk" data-l="${name}">${v === 'bad' ? `<button class="cell" type="button" data-k="${k}" aria-expanded="${open === x.c.id + k}" aria-label="${name} failed, show why">${ui.icon('x', 'sm')}Failed</button>` : v === 'run' ? '<span class="cell"><span class="ui-spinner ui-spinner--sm" role="img" aria-label="Running"></span><span class="t">Running</span></span>' : v === 'not' ? '<span class="cell" title="An earlier check failed">Not run</span>' : v === 'wait' ? '<span class="cell">Waiting</span>' : `<span class="cell" title="Passed in ${t}">${ui.icon('check', 'sm')}<span class="ui-sr">Passed in ${t}</span></span>`}</td>`; };
+function draw() { const newest = RUNS[0], bad = KINDS.find(([k]) => fails(newest, k)), run = KINDS.some(([k]) => newest.r[k] === 'run'); let first; if (bad) { let i = 0; while (fails(RUNS[i + 1], bad[0])) i++; first = RUNS[i]; }
+  const lead = $('#lead'); lead.className = `lead ${first ? '' : 'is-ok'}`; lead.innerHTML = first ? `<h1>${ui.icon('x-circle')}<span>${bad[1]} have failed since ${shortDay(first.c.day)}</span></h1><p>It began with <button class="ui-link" type="button" data-first="${first.c.id}">${esc(first.c.title)}</button> by ${full(first.c.who)}.</p>` : run ? `<h1><span>Checking the newest change</span></h1><p>Everything before it passed. About 2 minutes left.</p>` : `<h1>${ui.icon('check-circle')}<span>Everything passes on main</span></h1><p>Last checked ${newest.c.time}, ${esc(newest.c.title)}.</p>`;
+  const l = RUNS.filter((x) => show === 'all' || x.again || Object.values(x.r).includes('bad')); $('#rows').innerHTML = l.map((x) => { const k = KINDS.find(([n]) => open === x.c.id + n); return `<tr data-id="${x.c.id}" class="${x === first ? 'is-first' : ''}"><td><b>${esc(x.c.title)}</b>${byline(x.c, `${shortDay(x.c.day)}, ${x.c.time}`)}</td>${KINDS.map((y) => cell(x, y)).join('')}</tr>${k && x.r[k[0]] === 'bad' ? `<tr class="why"><td colspan="5"><h3>${LOGS[k[0]][0]}</h3><pre tabindex="0">${esc(LOGS[k[0]][1])}</pre><div class="ui-row ui-row--wrap"><button class="ui-btn" type="button" data-run="${x.c.id}" data-k="${k[0]}">Run again</button>${hashBtn(x.c)}</div></td></tr>` : ''}`; }).join('');
+  $('.g').hidden = !l.length; $('#none').hidden = !!l.length; }
+$('#show').addEventListener('ui:change', (e) => { show = e.detail.value; draw(); });
+document.addEventListener('click', (e) => { const f = e.target.closest('[data-first]'), r = e.target.closest('[data-run]'), c = e.target.closest('button.cell');
+  if (f) { const k = KINDS.find(([n]) => fails(RUNS[0], n))[0]; open = f.dataset.first + k; draw(); const t = $(`[data-id="${f.dataset.first}"] button.cell`); t.focus({ preventScroll: true }); t.closest('tr').scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+  else if (c) { const id = c.closest('tr').dataset.id + c.dataset.k; open = open === id ? '' : id; draw(); $(`[data-id="${c.closest('tr').dataset.id}"] button.cell`)?.focus({ preventScroll: true }); }
+  else if (r) { const x = RUNS.find((y) => y.c.id === r.dataset.run), k = r.dataset.k; x.r[k] = 'run'; x.again = k; open = ''; draw(); ui.say('Running again'); setTimeout(() => { const good = k === 'build'; x.r[k] = good ? 'ok' : 'bad'; x.again = ''; if (good) x.r.site = 'ok'; else open = x.c.id + k; draw(); ui.toast(good ? 'The build passed this time' : 'Tests failed again, in the same place', { kind: good ? 'good' : 'bad' }); }, 1800); } });
+document.addEventListener('ui:state', () => { if (ui.state === 'all-pass' || ui.state === 'running') RUNS.forEach((x) => KINDS.forEach(([k]) => { x.r[k] = 'ok'; })); if (ui.state === 'running') Object.assign(RUNS[0].r, { tests: 'run', build: 'run', site: 'wait' }); if (ui.state === 'why-open') open = 'a6f71d2tests'; draw(); if (open) setTimeout(() => $('.why').scrollIntoView({ block: 'center' }), 60); });
+</script>
+</body>
+</html>

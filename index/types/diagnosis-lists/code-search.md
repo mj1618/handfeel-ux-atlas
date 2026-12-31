@@ -85,5 +85,5 @@ The same. Titles wrap, the code stays at the right, and each result is at least 
 - [Autocomplete combobox](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes/filter-as-you-type.md) in Search and pick fields: Type a few letters and the list narrows; Enter takes the highlighted row.
 - [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md): Let someone type a few words and get to the right thing.
 - Alternative to [Problem list](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagnosis-lists/problem-list.md): Active problems with code and start date on top. Past ones fold away below.
+- Alternative to [Medical claim editor with checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing/medical-claim-editor.md) in Medical bills and insurance claims: Diagnoses, treatments and charges in plain rows, with a list of what is still wrong.
 - Alternative to [Codes suggested from the note](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagnosis-lists/codes-from-note.md): Codes are suggested from what you wrote. Add or leave out each one.
-- Alternative to [Diagnosis calculator](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagnosis-lists/diagnosis-calculator.md): Choose the illness, press answers such as side and stage, and the exact code builds up.

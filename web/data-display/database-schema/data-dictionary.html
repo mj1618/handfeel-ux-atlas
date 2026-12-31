@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data dictionary table</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } .page { max-width: 1160px; margin: 0 auto; padding: 28px 32px 80px; } h1 { margin: 0 0 16px; font-size: var(--fs-24); line-height: var(--lh-24); } .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; } .bar .ui-control { flex: 1 1 260px; max-width: 360px; min-width: 0; }
+  #rows .ui-table__group td { padding-top: 28px; white-space: normal; } #rows .ui-table__group b { font-size: var(--fs-16); color: var(--text); } #rows .ui-table__group span { color: var(--text-muted); font-weight: 400; margin-left: 8px; } #rows td { vertical-align: top; padding-block: 10px; } #rows td b { font-weight: 600; overflow-wrap: anywhere; } .soft { color: var(--text-muted); } .ex { font-family: var(--font-mono); font-size: 13px; color: var(--text-muted); overflow-wrap: anywhere; } .what { max-width: 46ch; } .flash td { background: var(--wash-accent); }
+  #rows .ui-link { min-height: 24px; } .ed { display: flex; gap: 8px; } .ed .ui-input { flex: 1; min-width: 0; } .ui-table { scroll-margin-top: 12px; } tr.ui-table__group { scroll-margin-top: 8px; }
+  @media (max-width: 640px) { .page { padding: 20px 16px 80px; } .bar .ui-control { flex-basis: 100%; max-width: none; } }
+</style>
+</head>
+<body>
+<main class="page"><h1>Shop database</h1>
+  <div class="bar" role="search"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" aria-label="Find a field" placeholder="Find a field, such as email" data-ui-key="/"></div><button class="ui-btn" data-ui-menu="m"><span id="ml">All tables</span><i data-ui-icon="chevron-down sm"></i></button><button class="ui-btn ui-btn--toggle" id="need" aria-pressed="false">Only required</button></div>
+  <div class="ui-tablewrap" id="wrap"><table class="ui-table ui-table--reflow"><thead><tr><th style="width:18%">Field</th><th style="width:18%">Type</th><th style="width:10%">Required</th><th>What it holds</th><th style="width:20%">Example</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <div class="ui-empty" id="none" hidden></div><p class="ui-sr" role="status" id="say"></p>
+</main><div class="ui-menu ui-menu--sheet" id="m" popover aria-label="Table"></div>
+<script>
+/* ---- The database of an online shop. The same tables in every option. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+/* name type [key] [need] [unique] [> table]. need: a row cannot be saved without it */
+const SHOP = `customers
+id number key
+name text need
+email text need unique
+phone text
+created_at date need
+addresses
+id number key
+customer_id number need >customers
+street text need
+suburb text need
+postcode text need
+orders
+id number key
+customer_id number need >customers
+address_id number >addresses
+status choice need
+total money need
+placed_at date need
+note text
+order_items
+id number key
+order_id number need >orders
+product_id number need >products
+quantity number need
+price money need
+products
+id number key
+category_id number >categories
+name text need
+sku text need unique
+price money need
+stock number need
+categories
+id number key
+name text need unique
+payments
+id number key
+order_id number need >orders
+amount money need
+method choice need
+paid_at date`;
+const readShop = () => { const out = []; for (const l of SHOP.split('\n')) { const [name, type, ...rest] = l.split(' '); if (!type) { out.push({ name, fields: [] }); continue; } out.at(-1).fields.push({ name, type, key: rest.includes('key'), need: rest.includes('need') || rest.includes('key'), unique: rest.includes('unique'), to: rest.find((r) => r[0] === '>')?.slice(1) || '' }); } return out; };
+const one = (t) => ({ customers: 'customer', addresses: 'address', orders: 'order', order_items: 'order item', products: 'product', categories: 'category', payments: 'payment' }[t] || t.replace(/_/g, ' ').replace(/ies$/, 'y').replace(/s$/, '')), many = (t) => t.replace(/_/g, ' ');
+/* ---- This option ---- */
+const ABOUT = { customers: 'Everybody who has bought something or made an account', addresses: 'Where orders are delivered', orders: 'One row for each order', order_items: 'What was in an order, one row for each product', products: 'Everything the shop sells or has sold', categories: 'How products are grouped in the shop', payments: 'Money that came in for an order' };
+const HOLDS = {
+  'customers.name': ['First and last name, or the company', 'Margaux Oyelaran'], 'customers.email': ['Where receipts go. Also used to sign in', 'margaux@oyelaran.example'], 'customers.phone': ['For the courier. Only asked for large parcels', '03 5550 0142'], 'customers.created_at': ['When the account was made', '14 Mar 2025, 9:12 am'],
+  'addresses.customer_id': ['Whose address it is', '2071'], 'addresses.street': ['Street and number, with the unit', 'Unit 4, 18 Alder Lane'], 'addresses.suburb': ['Suburb or town', 'Fitzroy'], 'addresses.postcode': ['Text and not a number, because some start with 0', '0800'],
+  'orders.customer_id': ['Who ordered', '2071'], 'orders.address_id': ['Where it goes. Empty when it is picked up', '615'], 'orders.status': ['open, paid, sent or cancelled', 'paid'], 'orders.total': ['With GST and shipping, in Australian dollars', '412.50'], 'orders.placed_at': ['When the customer pressed Pay', '28 Dec 2026, 2:14 pm'], 'orders.note': ['', 'Leave at the back door'],
+  'order_items.order_id': ['The order it belongs to', '4182'], 'order_items.product_id': ['What was bought', '88'], 'order_items.quantity': ['How many, at least 1', '2'], 'order_items.price': ['Price for one on that day. Later price changes do not touch it', '48.00'],
+  'products.category_id': ['Where it is shown in the shop. Empty means hidden', '6'], 'products.name': ['As shown to customers', 'Stoneware bowl, blue'], 'products.sku': ['Our own article number, printed on the label', 'BWL-BLU-02'], 'products.price': ['Price today, with GST', '52.00'], 'products.stock': ['How many are on the shelf. Below 0 means sold before delivery', '14'],
+  'categories.name': ['As shown in the menu of the shop', 'Tableware'], 'payments.order_id': ['What was paid for', '4182'], 'payments.amount': ['Refunds are negative', '412.50'], 'payments.method': ['card, bank or gift card', 'card'], 'payments.paid_at': ['Empty until the money has arrived', '28 Dec 2026, 2:15 pm'] };
+const KIND = { number: 'Number', text: 'Text', date: 'Date and time', money: 'Money', choice: 'Choice' };
+let T = readShop(), F = { q: '', t: '', need: false }, editing = '';
+const info = (t, f) => HOLDS[`${t.name}.${f.name}`] || ['Number that finds this row. Never changes', { orders: '4182', products: '88' }[t.name] || '1'];
+function draw() {
+  let n = 0; const out = T.map((t) => { if (F.t && t.name !== F.t) return ''; const l = t.fields.filter((f) => (!F.need || f.need) && ui.matches(`${t.name} ${f.name} ${info(t, f)[0]} ${KIND[f.type]}`, F.q)); n += l.length; if (!l.length) return ''; const m = (x) => F.q ? ui.mark(x, F.q) : esc(x);
+    return `<tr class="ui-table__group" id="g-${t.name}"><td colspan="5"><b>${m(t.name)}</b><span>${esc(ABOUT[t.name])}</span></td></tr>` + l.map((f) => { const [what, ex] = info(t, f), id = `${t.name}.${f.name}`; return `<tr data-id="${id}"><td data-m="title"><b>${m(f.name)}</b></td><td data-m="end">${f.key ? 'Number, key' : f.to ? `Link to <button class="ui-link" data-go="${f.to}">${f.to}</button>` : KIND[f.type]}${f.unique ? '<span class="soft">, no doubles</span>' : ''}</td><td data-m="meta-end">${f.need ? 'Required' : '<span class="soft">Optional</span>'}</td><td data-m="meta" class="what">${editing === id ? `<form class="ed"><input class="ui-input ui-input--sm" aria-label="What ${f.name} holds" value="${esc(what)}" maxlength="120"><button class="ui-btn ui-btn--sm">Save</button></form>` : what ? m(what) : `<button class="ui-btn ui-btn--sm" data-edit>Describe it</button>`}</td><td><span class="ex">${esc(ex)}</span></td></tr>`; }).join(''); }).join('');
+  $('#rows').innerHTML = out; $('#wrap').hidden = !n; $('#none').hidden = !!n; $('#say').textContent = `${n} fields`;
+  if (!n) $('#none').innerHTML = `<h3>No field fits${F.q ? ` \u201C${esc(F.q)}\u201D` : ''}</h3><p>${F.t || F.need ? 'Only a part of the database is shown.' : 'Names and descriptions were searched.'}</p><div class="ui-empty__actions"><button class="ui-btn" data-clear>Show all fields</button></div>`;
+  $('#need').setAttribute('aria-pressed', F.need); $('#ml').textContent = F.t || 'All tables'; $('#m').innerHTML = ['', ...T.map((t) => t.name)].map((v) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${v === F.t}" data-t="${v}">${icon('check')}<span>${v || 'All tables'}</span></button>`).join('');
+}
+$('#q').addEventListener('input', (e) => { F.q = e.target.value; draw(); });
+$('#need').addEventListener('click', () => { F.need = !F.need; draw(); });
+document.addEventListener('click', (e) => {
+  const q = (s) => e.target.closest(s); if (q('[data-t]')) { F.t = q('[data-t]').dataset.t; draw(); }
+  if (q('[data-clear]')) { F = { q: '', t: '', need: false }; $('#q').value = ''; draw(); $('#q').focus(); }
+  if (q('[data-go]')) { const to = q('[data-go]').dataset.go; F = { q: '', t: F.t ? to : '', need: false }; $('#q').value = ''; draw(); const g = $(`#g-${to}`); g.tabIndex = -1; g.scrollIntoView({ block: 'start' }); g.focus({ preventScroll: true }); g.classList.add('flash'); setTimeout(() => g.classList.remove('flash'), 1600); }
+  if (q('[data-edit]')) { editing = q('tr').dataset.id; draw(); $('.ed input').focus(); }
+});
+document.addEventListener('submit', (e) => { e.preventDefault(); const id = editing, v = $('.ed input').value.trim(); (HOLDS[id] ||= ['', ''])[0] = v; editing = ''; draw(); ($(`[data-id="${id}"] [data-edit]`) || $('#q')).focus({ preventScroll: true }); if (v) ui.toast('Description saved', { action: 'Undo', onAction() { HOLDS[id][0] = ''; draw(); } }); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && editing) { const id = editing; editing = ''; draw(); $(`[data-id="${id}"] [data-edit]`)?.focus(); } });
+document.addEventListener('ui:state', () => { F = { q: ui.state === 'search' ? 'price' : ui.state === 'no-match' ? 'voucher' : '', t: ui.state === 'one-table' ? 'orders' : '', need: false }; $('#q').value = F.q; draw(); });
+</script>
+</body>
+</html>

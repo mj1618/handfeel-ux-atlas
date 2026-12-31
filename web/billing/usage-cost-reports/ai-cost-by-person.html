@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI cost by person</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h2, h3, p { text-wrap: pretty; } .ui-page > section { min-width: 0; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+.note { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); }
+.lead { margin: 0; } .lead b { font-size: 32px; line-height: 40px; letter-spacing: -.02em; } .lead span { display: block; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: var(--sp-10); align-items: start; } .list { margin: 0; padding: 0; list-style: none; } .p { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 4px var(--sp-3); align-items: center; width: 100%; min-height: 60px; padding: var(--sp-2) var(--sp-3); border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .p:hover { background: var(--wash-1); } .p[aria-current="true"] { background: var(--wash-accent); } .p > .ui-avatar { grid-row: span 2; } .p > b { font-weight: var(--fw-strong); } .p .m { grid-column: 2 / -1; height: 6px; border-radius: 3px; background: var(--surface-2); } .m i { display: block; height: 100%; border-radius: 3px; background: var(--c1); } .p > span > small { margin-left: var(--sp-1); color: var(--text-muted); font-size: var(--fs-13); }
+.det { display: grid; gap: var(--sp-5); min-width: 0; padding-left: var(--sp-10); border-left: 1px solid var(--line); } .det h2 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); } .det h2:focus { outline: none; } .det p { margin: 0; }
+.mini { display: flex; align-items: flex-end; gap: 3px; height: 72px; border-bottom: 1px solid var(--line-field); } .mini i { flex: 1; min-height: 1px; background: var(--c1); border-radius: 2px 2px 0 0; } .mini + p { display: flex; justify-content: space-between; margin-top: 4px; }
+.task { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--sp-4); padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); } .task:first-child { border-top: 1px solid var(--line); } .task > span { min-width: 0; } .task small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); } .task > b { font-weight: var(--fw-strong); }
+#back { display: none; justify-self: start; margin-left: -8px; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } .det { padding-left: 0; border-left: 0; } .two:not(.is-in) .det, .two.is-in .list, .is-in ~ .lead { display: none; } #back { display: inline-flex; } .p { padding-inline: 0; } .p[aria-current="true"] { background: none; } main:has(.is-in) :is(.lead, .ui-pagehead) { display: none; } }
+</style>
+</head>
+<body>
+<main class="ui-page" style="max-width:1080px;margin-inline:auto">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>AI cost by person</h1></div></header>
+  <p class="lead"><b class="ui-num" id="tot"></b> <span class="ui-muted" id="sub"></span></p>
+  <div class="two" id="two"><ul class="list" id="list" aria-label="People, highest cost first"></ul><section class="det" id="det" aria-live="polite"></section></div>
+  <p class="note">A high cost is not bad work. Look at the tasks before you talk about it. 12 to 27 December, example data.</p>
+</main>
+<div class="ui-popover ui-popover--sheet" id="lim" popover><form class="ui-stack" id="lf" novalidate><div class="ui-field"><label class="ui-label" for="lv" id="ll"></label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="lv" inputmode="numeric"></div><p class="ui-help" id="lh"></p><p class="ui-error" id="le" hidden><i data-ui-icon="alert sm"></i><span>Write an amount, such as 500</span></p></div><div class="ui-row"><button class="ui-btn ui-btn--primary">Set limit</button><button class="ui-btn" type="button" id="nolim">No limit</button></div></form></div>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape, today = ui.date.today(), at = (n) => ui.date.addDays(today, n);
+const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], day = (d) => `${d.getDate()} ${MON[d.getMonth()]}`, short = (d) => `${d.getDate()} ${MON[d.getMonth()].slice(0, 3)}`;
+/* Draw again and keep the focus on the same control */
+const put = (el, html) => { const a = document.activeElement, k = el.contains(a) && a.dataset.k; el.innerHTML = html; if (k) el.querySelector(`[data-k="${k}"]`)?.focus({ preventScroll: true }); };
+document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) e.preventDefault(); });
+const usd = (n) => `$${Math.round(n).toLocaleString('en-AU')}`, sum = (a) => a.reduce((x, y) => x + y, 0);
+/* The same company in every option of this type: Marlow Supply, 12 to 27 December. Name, team, colour, cost, requests, shape of the days, dearest tasks */
+const PEOPLE = [['mo', 'Malik Osei', 'Search', 2, 612, 1840, [1, 1, 2, 9, 14, 4, 1, 1, 12, 11, 2, 1, 1, 1, 0, 0], [['Move the search code to the new server', 244, 'Read 1,400 files again at every step', 'Start a new chat for each part, and name the folder'], ['Find why results are slow', 131, 'Ran for 6 hours on the Large model', 'Try Standard first'], ['Rewrite of the test files', 88, '212 files, one by one', '']]], ['pr', 'Priya Raghunathan', 'Shop', 1, 284, 1210, [2, 3, 4, 3, 2, 0, 0, 4, 5, 3, 3, 2, 0, 0, 1, 1], [['New checkout page', 72, '64 requests over 3 days', ''], ['Translate product texts', 51, '900 texts, on the Large model', 'Small did as well in your last test']]], ['nt', 'Nightly tests', 'Automation, owned by Platform', 0, 198, 5760, Array(16).fill(3), [['Check every change', 198, 'Runs each night, also when nothing changed', 'Skip nights without changes']]], ['hp', 'Hannah Park', 'Data', 4, 171, 640, [1, 2, 1, 1, 2, 0, 0, 3, 2, 2, 1, 1, 0, 0, 0, 1], [['Monthly sales questions', 63, '12 long tables pasted in full', 'Attach the file once instead']]], ['dw', 'Dana Whitlock', 'Payments', 3, 96, 410, [1, 0, 1, 1, 1, 0, 0, 1, 1, 2, 1, 1, 0, 0, 0, 0], [['Bank file reader', 41, '38 requests', '']]], ['lf', 'Leo Fontaine', 'Platform', 5, 64, 388, [0, 1, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 0, 0, 0, 1], [['Clean-up of old logs', 22, '19 requests', '']]]], REST = [28, 236];
+let who, limit, hide;
+const p = () => PEOPLE.find((x) => x[0] === who), nm = (x) => hide && x[3] ? `Person in ${x[2]}` : x[1], av = (x, big = '') => x[3] && !hide ? `<span class="ui-avatar ui-avatar--${x[3]}${big}">${x[1].split(' ').map((w) => w[0]).join('')}</span>` : `<span class="ui-avatar ui-avatar--none${big}">${ui.icon(x[3] ? 'user' : 'command', 'sm')}</span>`;
+function list() { const all = sum(PEOPLE.map((x) => x[4])) + REST[1]; $('tot').textContent = usd(all); $('sub').textContent = `for ${PEOPLE.length - 1 + REST[0]} people and 1 automation, 12 to 27 December`;
+  put($('list'), PEOPLE.map((x) => `<li><button class="p" data-k="${x[0]}" data-p="${x[0]}" aria-current="${who === x[0]}">${av(x)}<span>${nm(x)}${hide ? '' : `<small>${x[3] ? x[2] : 'Automation'}</small>`}</span><b class="ui-num">${usd(x[4])}</b><span class="m"><i style="width:${x[4] / PEOPLE[0][4] * 100}%"></i></span></button></li>`).join('') + `<li class="note" style="padding:var(--sp-3)">${REST[0]} more people under $60 each, ${usd(REST[1])} together</li>`); }
+function detail() { const x = p(), t = x[7], first = nm(x).split(' ')[0], top = sum(t.map((a) => a[1])), mx = Math.max(...x[6]), L = limit[who]; $('det').innerHTML = `<button class="ui-btn ui-btn--ghost ui-btn--sm" id="back">${ui.icon('chevron-left', 'sm')}Everybody</button><div><h2 tabindex="-1" id="dh">${nm(x)}, <span class="ui-num">${usd(x[4])}</span></h2><p class="ui-muted">${x[2]}. ${x[5].toLocaleString('en-AU')} requests${L ? `. ${x[4] >= L ? `Stopped at the limit of ${usd(L)}` : `Limit ${usd(L)} a month`}` : ''}</p></div>
+  <div><div class="mini" role="img" aria-label="Cost by day, highest on ${day(at(x[6].indexOf(mx) - 16))}">${x[6].map((v) => `<i style="height:${v / mx * 100}%"></i>`).join('')}</div><p class="note"><span>12 Dec</span><span>27 Dec</span></p></div>
+  <div><h3 class="h2" style="margin-bottom:var(--sp-2)">${t.length > 1 ? `${t.length} tasks are ${Math.round(top / x[4] * 100)}% of it` : 'Costliest task'}</h3>${t.map(([n, c, w, tip]) => `<div class="task"><span>${hide && x[3] ? 'Title hidden' : n}<small>${w}</small>${tip ? `<small>Cheaper: ${tip[0].toLowerCase()}${tip.slice(1)}</small>` : ''}</span><b class="ui-num">${usd(c)}</b></div>`).join('')}</div>
+  <div class="ui-row ui-row--wrap">${hide && x[3] ? '' : `<button class="ui-btn" id="ask">${x[3] ? `Message ${first}` : 'Message the Platform team'}</button>`}<button class="ui-btn" id="sl" data-ui-popover="lim">${L ? 'Change limit' : 'Set a limit'}</button></div>`; }
+const go = (k, inn) => { who = k; list(); detail(); $('two').classList.toggle('is-in', inn); if (inn && innerWidth <= 860) { scrollTo(0, 0); $('dh').focus({ preventScroll: true }); } };
+$('list').onclick = (e) => { const b = e.target.closest('[data-p]'); if (b) go(b.dataset.p, true); };
+$('list').onkeydown = (e) => { const n = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!n) return; e.preventDefault(); const i = PEOPLE.findIndex((x) => x[0] === who), to = PEOPLE[Math.max(0, Math.min(PEOPLE.length - 1, i + n))][0]; go(to, false); $('list').querySelector(`[data-p="${to}"]`).focus(); };
+$('det').onclick = (e) => { const b = e.target.closest('button'); if (b?.id === 'back') { $('two').classList.remove('is-in'); $('list').querySelector(`[data-p="${who}"]`).focus(); } if (b?.id === 'ask') ui.toast('Your message opens here, with these tasks in it'); };
+$('lim').addEventListener('ui:open', () => { const x = p(); $('ll').textContent = `Most ${nm(x)} can spend a month`; $('lh').textContent = `${usd(x[4])} used since 12 December. Below that, AI stops at once.`; $('lv').value = limit[who] ?? Math.ceil(x[4] * 1.3 / 50) * 50; $('le').hidden = true; $('lv').removeAttribute('aria-invalid'); });
+const set = (v) => { const old = limit[who], k = who; v ? limit[k] = v : delete limit[k]; ui.hide($('lim')); detail(); $('sl').focus(); ui.toast(v ? `Limit set to ${usd(v)} a month` : 'No limit', { action: 'Undo', onAction() { old ? limit[k] = old : delete limit[k]; detail(); } }); };
+$('lf').onsubmit = (e) => { e.preventDefault(); const v = +$('lv').value.replace(/[^\d.]/g, ''); $('le').hidden = v > 0; if (!(v > 0)) { $('lv').setAttribute('aria-invalid', 'true'); $('lv').focus(); return; } set(Math.round(v)); }; $('nolim').onclick = () => set(0);
+document.addEventListener('ui:state', () => { const s = ui.state; hide = s === 'names-hidden'; limit = s === 'at-the-limit' ? { mo: 600 } : {}; go(s === 'automation' ? 'nt' : 'mo', s === 'automation' || s === 'at-the-limit'); });
+limit = {}; who = 'mo'; list(); detail();
+</script>
+</body>
+</html>

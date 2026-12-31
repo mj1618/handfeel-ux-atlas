@@ -79,3 +79,5 @@ The box comes right after the tabs, then the description and the talk.
 - [All changed files on one page](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-reviews/all-files-diff.md): Every changed file below the other, with a file list and a tick for each one read.
 - [Preview beside the code](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-reviews/preview-beside-code.md): Try the changed page on the left; press a part of it to see its code on the right.
 - [Review with pinned comments](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/review-with-pinned-comments.md) in Approvals: Press a place on the drawing to comment there, then approve that version or request changes.
+- Alternative to [Pull request list](https://mj1618.github.io/handfeel-ux-atlas/index/types/pull-requests/pull-request-list.md) in Pull requests: A table of all open changes, the longest waiting first, with filters above.
+- Alternative to [Merge box with a list of checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/pull-requests/merge-box.md) in Pull requests: A box says how many things are left, one row for each, and holds the Merge button.

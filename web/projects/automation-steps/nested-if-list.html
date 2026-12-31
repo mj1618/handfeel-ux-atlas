@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>If and otherwise as an indented list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .rule { width: 560px; max-width: calc(100vw - 16px); } .cond { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; } .cond > * { flex: 1 1 130px; min-width: 0; } .cond > .cond__join { flex: 0 0 72px; margin-right: 60%; } .cond > .ui-btn { flex: none; }
+  .rule__foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; } .rule__foot [data-ui-close] { margin-left: auto; }
+  .try { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; } .try .ui-select { min-width: 0; max-width: 100%; }
+  @media (max-width: 640px) { .rule { width: 100vw; max-width: none; } .cond > * { flex-basis: 100%; } .cond > .cond__join { margin-right: 0; } .try, .try .ui-select { width: 100%; } }
+  .page { max-width: 800px; margin: 0 auto; padding: 24px 32px 80px; } .try { margin-bottom: 20px; }
+  ol { list-style: none; margin: 0; padding: 0; } .list { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); padding: 8px; }
+  .kids { margin-left: 19px; padding-left: 20px; border-left: 2px solid var(--line-press); } .arm.is-on > .kids { border-color: var(--accent); }
+  .row { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 4px 4px 4px 10px; border-radius: var(--r-md); } .row:hover { background: var(--wash-1); } .row:focus-visible { outline-offset: -2px; } .row > .ui-icon { flex: none; color: var(--text-muted); } .row > span, .row > .q { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .q { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; } .q b { font-weight: var(--fw-strong); } .q .ui-btn { white-space: normal; text-align: left; height: auto; min-height: var(--h-md); padding-block: 4px; font-weight: var(--fw-regular); } .q .is-bad { border-color: var(--bad); color: var(--bad); }
+  .row small { flex: none; color: var(--text-muted); font-size: var(--fs-13); } .row.did > .ui-icon, .row.did small { color: var(--accent); } .row.not { color: var(--text-muted); }
+  .fold { width: 28px; margin: 0 -4px 0 -6px; } .fold .ui-icon { transition: transform var(--dur-1); } .fold[aria-expanded="false"] .ui-icon { transform: rotate(-90deg); } .none { padding: 10px 10px 6px; color: var(--text-muted); } .addrow { display: flex; flex-wrap: wrap; gap: 4px; padding: 2px 0 8px 2px; }
+  @media (max-width: 640px) { .page { padding: 16px 8px 64px; } .kids { margin-left: 8px; padding-left: 8px; } .row { min-height: 48px; padding-left: 6px; } .row small { font-size: var(--fs-12); } .try { padding-inline: 8px; } }
+  @media (prefers-reduced-motion: reduce) { .fold .ui-icon { transition: none; } }
+</style>
+</head>
+<body>
+<main class="page">
+<div class="try"><label class="ui-label" for="try">Try with</label><span class="ui-select"><select id="try"></select></span></div>
+  <ol class="list" id="list" aria-label="Steps"></ol>
+</main>
+<div class="ui-menu ui-menu--sheet" id="kinds" popover aria-label="Add a step"></div>
+<div class="ui-menu ui-menu--sheet" id="more" popover><button class="ui-menu__item" data-act="up"><i data-ui-icon="arrow-up"></i><span>Move up</span></button><button class="ui-menu__item" data-act="down"><i data-ui-icon="arrow-down"></i><span>Move down</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-act="del"><i data-ui-icon="trash"></i><span>Remove</span></button></div>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc } = ui;
+  const ORDERS = [
+    { no: '10482', who: 'Hannah Whitlock', total: 3480, items: 12, country: 'Australia', type: 'Trade' },
+    { no: '10481', who: 'Dev Anand', total: 212.5, items: 1, country: 'New Zealand', type: 'Retail' },
+    { no: '10479', who: 'Oluwaseun Adeyemi-Clarke', total: 1960, items: 4, country: 'Australia', type: 'Retail' },
+    { no: '10476', who: 'Mei Tanaka', total: 5120, items: 20, country: 'Japan', type: 'Trade' },
+  ];
+  const FORK = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v5M10 8c0 4-5 2-5 7M10 8c0 4 5 2 5 7M3 13l2 2.5 2-2.5M13 13l2 2.5 2-2.5"/></svg>';
+  const FIELD = { total: ['Order total', 'money'], items: ['Number of items', 'number'], country: ['Country', ['Australia', 'New Zealand', 'Japan', 'Singapore']], type: ['Customer type', ['Trade', 'Retail']] };
+  const OPS = { number: { gt: 'is more than', lt: 'is less than', eq: 'is exactly' }, list: { is: 'is', not: 'is not' } }, kindOf = (f) => (Array.isArray(FIELD[f][1]) ? 'list' : 'number');
+  const C = (f, op, v) => ({ f, op, v }), R = (...on) => ({ on, any: false });
+  const worth = (c) => (FIELD[c.f][1] === 'money' && c.v !== '' ? ui.money(+c.v).replace(/\.00$/, '') : c.v);
+  const lacks = (r) => !r.on.length || r.on.some((c) => c.v === '' || c.v === undefined);
+  const says = (r) => (lacks(r) ? 'Choose when' : r.on.map((c, i) => `${i ? FIELD[c.f][0].toLowerCase() : FIELD[c.f][0]} ${OPS[kindOf(c.f)][c.op]} ${worth(c)}`).join(r.any ? ' or ' : ' and '));
+  const test = (c, o) => ({ gt: o[c.f] > +c.v, lt: o[c.f] < +c.v, eq: o[c.f] === +c.v, is: o[c.f] === c.v, not: o[c.f] !== c.v })[c.op];
+  const holds = (r, o) => !lacks(r) && (r.any ? r.on.some((c) => test(c, o)) : r.on.every((c) => test(c, o)));
+  /* the rule editor: a small form beside the rule, a sheet on a phone. Every change counts at once. */
+  let ruleNow = null, ruleDone = () => {};
+  document.body.insertAdjacentHTML('beforeend', '<div class="ui-popover ui-popover--sheet rule" id="rule" popover aria-label="When this path is taken"><div id="rule-in"></div><div class="rule__foot"><button class="ui-btn ui-btn--ghost" id="rule-add"><i data-ui-icon="plus sm"></i>Add a condition</button><button class="ui-btn ui-btn--primary" data-ui-close>Done</button></div></div>');
+  const opt = (v, t, on) => `<option value="${esc(v)}"${v === on ? ' selected' : ''}>${esc(t)}</option>`;
+  function ruleDraw() {
+    const r = ruleNow;
+    $('#rule-in').innerHTML = r.on.map((c, i) => `<div class="cond" data-i="${i}">${i ? `<span class="ui-select ui-select--sm cond__join"><select data-k="any" aria-label="Both or one of them">${opt('and', 'and', r.any ? 'or' : 'and')}${opt('or', 'or', r.any ? 'or' : 'and')}</select></span>` : ''}
+      <span class="ui-select"><select data-k="f" aria-label="What to look at">${Object.keys(FIELD).map((f) => opt(f, FIELD[f][0], c.f)).join('')}</select></span><span class="ui-select"><select data-k="op" aria-label="How to compare">${Object.entries(OPS[kindOf(c.f)]).map(([k, t]) => opt(k, t, c.op)).join('')}</select></span>
+      ${kindOf(c.f) === 'list' ? `<span class="ui-select"><select data-k="v" aria-label="Value"><option value="">Choose</option>${FIELD[c.f][1].map((v) => opt(v, v, c.v)).join('')}</select></span>` : `<div class="ui-control">${FIELD[c.f][1] === 'money' ? '<span class="ui-control__affix">$</span>' : ''}<input class="ui-input" data-k="v" inputmode="decimal" aria-label="Value" value="${esc(String(c.v))}"></div>`}
+      ${r.on.length > 1 ? `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-off aria-label="Remove this condition">${icon('x', 'sm')}</button>` : ''}</div>`).join('');
+    $('#rule-add').hidden = r.on.length > 2;
+  }
+  function editRule(r, by, done) { ruleNow = r; ruleDone = done; ruleDraw(); ui.show($('#rule'), by); $('#rule [data-k=f]').focus(); }
+  $('#rule').addEventListener('input', (e) => {
+    const k = e.target.dataset.k, i = +e.target.closest('.cond').dataset.i, c = ruleNow.on[i];
+    if (k === 'any') { ruleNow.any = e.target.value === 'or'; ruleDraw(); $(`.cond[data-i="${i}"] [data-k=any]`).focus(); }
+    else if (k === 'f') { c.f = e.target.value; c.op = kindOf(c.f) === 'list' ? 'is' : 'gt'; c.v = ''; ruleDraw(); $(`.cond[data-i="${i}"] [data-k=f]`).focus(); }
+    else if (k === 'v' && kindOf(c.f) === 'number') { const n = e.target.value.replace(/[$,\s]/g, ''), ok = n === '' || !Number.isNaN(+n); e.target.toggleAttribute('aria-invalid', false); if (!ok) e.target.setAttribute('aria-invalid', 'true'); c.v = ok ? n : ''; }
+    else c[k] = e.target.value;
+    ruleDone();
+  });
+  $('#rule').addEventListener('click', (e) => { const b = e.target.closest('[data-off]'); if (b) { ruleNow.on.splice(+b.closest('.cond').dataset.i, 1); ruleDraw(); $('#rule-add').focus(); ruleDone(); } });
+  $('#rule').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('input')) ui.hide($('#rule')); });
+  $('#rule-add').onclick = () => { ruleNow.on.push(C('country', 'is', '')); ruleDraw(); $$('.cond:last-child [data-k=f]')[0].focus(); ruleDone(); };
+  const KINDS = [['shield', 'Ask Priya to approve'], ['mail', 'Email the customer'], ['check-circle', 'Create a task'], ['tag', 'Add a tag'], ['truck', 'Prepare customs papers'], ['box', 'Pack the order']];
+  let n = 0, tree, order = 0, target = null, ran;
+  const S = (k) => ({ id: ++n, k }), I = (...arms) => ({ id: ++n, arms }), A = (rule, ...steps) => ({ id: ++n, rule, steps, shut: false });
+  $('#try').innerHTML = `<option value="">No order</option>${ORDERS.map((o, i) => `<option value="${i}">#${o.no}, ${ui.money(o.total)}, ${o.country}</option>`).join('')}`;
+  $('#kinds').innerHTML = `<div class="ui-menu__label">Add a step</div>${KINDS.map(([ic, t], i) => `<button class="ui-menu__item" data-kind="${i}">${icon(ic)}<span>${t}</span></button>`).join('')}<div class="ui-menu__sep"></div><button class="ui-menu__item" data-kind="if">${FORK}<span>If</span></button>`;
+  /* where everything stands: each thing with the list that holds it */
+  function find(id, list = tree, arm = null, node = null) { for (let i = 0; i < list.length; i++) { const x = list[i]; if (x.id === id) return { x, list, i, arm, node }; for (const a of x.arms ?? []) { if (a.id === id) return { x: a, node: x, i: x.arms.indexOf(a), list: x.arms, isArm: true }; const f = find(id, a.steps, a, x); if (f) return f; } } return null; }
+  function go() { ran = new Set(); const o = ORDERS[order]; if (!o) return; const walk = (list) => list.forEach((x) => { ran.add(x.id); if (x.arms) { const a = x.arms.find((y) => !y.rule || holds(y.rule, o)); if (a) { ran.add(a.id); walk(a.steps); } } }); walk(tree); }
+  const count = (a) => a.steps.reduce((s, x) => s + 1 + (x.arms ?? []).reduce((t, y) => t + count(y), 0), 0);
+  const note = (id, arm) => (ORDERS[order] ? (ran.has(id) ? `<small>${arm ? 'Yes' : 'Runs'}</small>` : `<small>${arm ? 'No' : 'Skipped'}</small>`) : ''), cls = (id) => (ORDERS[order] ? (ran.has(id) ? ' did' : ' not') : '');
+  const dots = (id, what) => `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-ui-menu="more" data-ui-align="end" data-more="${id}" aria-label="More for ${esc(what)}">${icon('more')}</button>`;
+  const rows = (list, arm) => list.map((x) => (x.arms ? `<li>${x.arms.map((a, i) => { const word = !i ? 'If' : a.rule ? 'Otherwise if' : 'Otherwise';
+    return `<div class="arm${ran.has(a.id) ? ' is-on' : ''}" role="group" aria-label="${word}"><div class="row${cls(a.id)}" tabindex="0" data-id="${i ? a.id : x.id}"><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm ui-btn--fold fold" data-fold="${a.id}" aria-expanded="${!a.shut}" aria-label="${word}, show the steps">${icon('chevron-down', 'sm')}</button><div class="q"><b>${word}</b>${a.rule ? `<button class="ui-btn${lacks(a.rule) ? ' is-bad' : ''}" data-rule="${a.id}">${esc(says(a.rule))}</button>` : ''}${a.shut ? `<small>${count(a)} step${count(a) === 1 ? '' : 's'}</small>` : ''}</div>${note(a.id, true)}${a.rule || i === 0 ? dots(i ? a.id : x.id, word) : dots(a.id, word)}</div>${a.shut ? '' : `<ol class="kids">${rows(a.steps, a)}</ol>`}</div>`; }).join('')}</li>`
+    : `<li><div class="row${cls(x.id)}" tabindex="0" data-id="${x.id}">${icon(KINDS[x.k][0])}<span>${KINDS[x.k][1]}</span>${note(x.id)}${dots(x.id, KINDS[x.k][1])}</div></li>`)).join('')
+    + `<li class="addrow"><button class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-menu="kinds" data-into="${arm?.id ?? 0}">${icon('plus', 'sm')}Add a step</button>${arm && find(arm.id).i === find(arm.id).list.filter((a) => a.rule).length - 1 ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-elseif="${arm.id}">${icon('plus', 'sm')}Otherwise if</button>` : ''}${arm?.rule && !find(arm.id).list.some((a) => !a.rule) && find(arm.id).list.at(-1) === arm ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-else="${arm.id}">${icon('plus', 'sm')}Otherwise</button>` : ''}</li>`;
+  function draw(focus) { go(); $('#list').innerHTML = (tree.length ? '' : '<li class="none">No steps yet. Orders pass through and nothing happens.</li>') + rows(tree); if (focus) $(focus)?.focus(); }
+  const light = () => { go(); $$('[data-rule]').forEach((b) => { const a = find(+b.dataset.rule).x; b.textContent = says(a.rule); b.classList.toggle('is-bad', lacks(a.rule)); }); $$('.row').forEach((r) => { let id = +r.dataset.id; const f = find(id), arm = f.x.arms ? f.x.arms[0] : f.isArm ? f.x : null; id = arm?.id ?? id; r.classList.toggle('did', ran.has(id) && order >= 0); r.classList.toggle('not', !ran.has(id) && order >= 0); const s = $(':scope > small', r); if (s) s.textContent = arm ? (ran.has(id) ? 'Yes' : 'No') : ran.has(id) ? 'Runs' : 'Skipped'; r.parentElement.classList.toggle('is-on', !!arm && ran.has(id)); }); };
+  /* one line up or down, also into an If and out of it again */
+  function move(id, d) {
+    const f = find(id), { list, i, x } = f; if (f.isArm) { const to = i + d; if (!x.rule || to < 0 || !list[to]?.rule) return false; list.splice(i, 1); list.splice(to, 0, x); return true; }
+    const next = list[i + d]; if (next) { list.splice(i, 1); if (next.arms) { const a = d < 0 ? next.arms.at(-1) : next.arms[0]; a.shut = false; d < 0 ? a.steps.push(x) : a.steps.unshift(x); } else list.splice(i + d, 0, x); return true; }
+    if (!f.arm) return false; list.splice(i, 1); const arms = f.node.arms, k = arms.indexOf(f.arm) + d;
+    if (arms[k]) { arms[k].shut = false; d < 0 ? arms[k].steps.push(x) : arms[k].steps.unshift(x); } else { const p = find(f.node.id); p.list.splice(p.i + (d > 0 ? 1 : 0), 0, x); } return true;
+  }
+  function remove(id) {
+    const was = JSON.stringify(tree), f = find(id), name = f.isArm ? 'Path' : f.x.arms ? 'If' : KINDS[f.x.k][1], inside = f.isArm ? count(f.x) : f.x.arms ? f.x.arms.reduce((s, a) => s + count(a), 0) : 0;
+    f.list.splice(f.i, 1); draw(); ($$('.row')[0] ?? $('[data-into]')).focus(); ui.toast(`${name} removed${inside ? `, with ${inside} step${inside === 1 ? '' : 's'} inside` : ''}`, { action: 'Undo', onAction() { tree = JSON.parse(was); draw(); } });
+  }
+  document.addEventListener('click', (e) => { const b = e.target.closest?.('[data-into], [data-more]'); if (b) target = +(b.dataset.into ?? b.dataset.more); }, true);
+  $('#list').addEventListener('click', (e) => {
+    const r = e.target.closest('[data-rule]'), f = e.target.closest('[data-fold]'), l = e.target.closest('[data-elseif]'), o = e.target.closest('[data-else]');
+    if (o) { const a = A(null); find(+o.dataset.else).list.push(a); draw(`[data-into="${a.id}"]`); }
+    if (r) editRule(find(+r.dataset.rule).x.rule, r, light);
+    if (f) { const a = find(+f.dataset.fold).x; a.shut = !a.shut; draw(`[data-fold="${a.id}"]`); }
+    if (l) { const p = find(+l.dataset.elseif), a = A(R(C('type', 'is', ''))); p.list.splice(p.i + 1, 0, a); draw(); editRule(a.rule, $(`[data-rule="${a.id}"]`), light); }
+  });
+  $('#kinds').addEventListener('click', (e) => { const b = e.target.closest('[data-kind]'); if (!b) return; ui.hide($('#kinds')); const list = target ? find(target).x.steps : tree, k = b.dataset.kind, x = k === 'if' ? I(A(R(C('total', 'gt', ''))), A(null)) : S(+k); list.push(x); draw(`.row[data-id="${x.id}"]`); if (x.arms) editRule(x.arms[0].rule, $(`[data-rule="${x.arms[0].id}"]`), light); });
+  $('#more').addEventListener('click', (e) => { const a = e.target.closest('[data-act]')?.dataset.act; if (!a) return; ui.hide($('#more')); if (a === 'del') return remove(target); if (move(target, a === 'up' ? -1 : 1)) draw(`.row[data-id="${target}"]`); else ui.toast(`It cannot go further ${a}`, { replace: true }); });
+  $('#list').addEventListener('keydown', (e) => { if (!e.target.matches('.row')) return; const all = $$('.row'), i = all.indexOf(e.target), id = +e.target.dataset.id;
+    if (['ArrowDown', 'ArrowUp'].includes(e.key)) { e.preventDefault(); const d = e.key === 'ArrowDown' ? 1 : -1; if (e.altKey) { if (move(id, d)) draw(`.row[data-id="${id}"]`); } else all[i + d]?.focus(); }
+    if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); remove(id); } if (e.key === 'Enter') { e.preventDefault(); ($('[data-rule]', e.target) ?? $('[data-more]', e.target)).click(); } });
+  $('#try').onchange = (e) => { order = e.target.value === '' ? -1 : +e.target.value; draw(); };
+  document.addEventListener('ui:state', () => {
+    const s = ui.state; order = s === 'no-test' ? -1 : 3; $('#try').value = order < 0 ? '' : order;
+    tree = [I(A(R(C('total', 'gt', '2000')), S(0), I(A(R(C('country', 'not', 'Australia')), S(4)))), A(R(C('type', 'is', s === 'unfinished' ? '' : 'Trade')), S(3)), A(null, S(1))), S(5)];
+    if (s === 'empty') tree = []; if (s === 'folded') tree[0].arms.forEach((a) => { a.shut = true; });
+    draw();
+  });
+})();
+</script>
+</body>
+</html>

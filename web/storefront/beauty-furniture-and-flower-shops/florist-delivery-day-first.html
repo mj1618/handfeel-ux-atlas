@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Petal Street Flowers: choose the delivery day</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  html { scroll-padding-top: 80px; } body { background: var(--surface); } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  h1, h2, h3, p, ul, ol, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } h1, h2, h3 { text-wrap: balance; } p { text-wrap: pretty; }
+  h1, h2 { font-family: var(--font-display); font-weight: var(--fw-strong); } h1 { font-size: 36px; line-height: 42px; letter-spacing: -.024em; } h2 { font-size: 24px; line-height: 30px; letter-spacing: -.015em; } h3 { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); } .ui-dialog__title { font-family: inherit; letter-spacing: 0; }
+  .wrap { width: min(1200px, 100% - 64px); margin-inline: auto; } .muted { color: var(--text-muted); } .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .site { position: sticky; top: 0; z-index: 5; background: var(--surface); border-bottom: 1px solid var(--line); } .site .wrap { display: flex; align-items: center; gap: var(--sp-6); min-height: 60px; } .brand { font-size: 18px; font-weight: var(--fw-strong); color: var(--text); text-decoration: none; margin-right: auto; padding-block: 10px; } .site nav { display: flex; gap: var(--sp-6); } .site nav a { color: var(--text); text-decoration: none; padding-block: 10px; } .site nav a:hover { text-decoration: underline; }
+  .site .ui-link, .foot .ui-link { padding-block: 4px; }
+  .pic { display: block; width: 100%; height: 100%; } main { padding-block: 28px 64px; }
+  .foot { border-top: 1px solid var(--line); padding-block: 16px 28px; } .foot .wrap { display: flex; flex-wrap: wrap; gap: 4px 32px; justify-content: space-between; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--text-muted); }
+  .picks { display: grid; gap: 8px; border: 0; padding: 0; margin: 0; min-width: 0; } .picks legend { padding: 0 0 8px; font-weight: var(--fw-medium); }
+  .pick { position: relative; display: grid; place-content: center; text-align: center; min-width: 0; min-height: 44px; padding: 6px; border: 1px solid var(--line-press); border-radius: var(--r-md); cursor: pointer; } .pick small { font-size: var(--fs-13); line-height: var(--lh-13); color: var(--text-muted); } .pick:hover { background: var(--wash-1); }
+  .pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .pick:has(:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); } .pick:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; } .pick:has(:disabled) { background: var(--surface-2); border-color: var(--line); color: var(--text-muted); } .pick input:disabled { cursor: default; }
+  .sw { position: relative; display: inline-grid; width: 44px; height: 44px; place-items: center; cursor: pointer; } .sw i { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line-field); } .sw input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .sw:has(:checked) i { outline: 2px solid var(--accent); outline-offset: 2px; } .sw:has(:focus-visible) i { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .lines li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-block: 8px; border-bottom: 1px solid var(--line); } .lines li > span:first-child { flex: 1; min-width: 0; } .total { display: flex; justify-content: space-between; gap: 16px; font-weight: var(--fw-strong); font-size: var(--fs-16); line-height: var(--lh-16); }
+  @media (max-width: 860px) { .wrap { width: calc(100% - 32px); } h1 { font-size: 26px; line-height: 32px; } h2 { font-size: 20px; line-height: 26px; } .site nav { display: none; } .site .wrap { min-height: 52px; } main { padding-block: 18px 40px; } }
+  .bunches { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; } .bunch { display: grid; align-content: start; gap: 2px; padding: 0; border: 0; background: none; font: inherit; color: var(--text); text-align: left; cursor: pointer; min-width: 0; } .bunch .shot { aspect-ratio: 5 / 6; border-radius: var(--r-lg); overflow: clip; margin-bottom: 8px; } .bunch:hover b { text-decoration: underline; } .bunch:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: var(--r-lg); } .bunch > span { display: flex; justify-content: space-between; gap: 8px; }
+  .ord { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px; align-items: start; } .ord .shot { aspect-ratio: 5 / 6; border-radius: var(--r-md); overflow: clip; } .ord .flds { display: grid; gap: 16px; } .ord .three { grid-template-columns: repeat(3, minmax(0, 1fr)); } .ord .four { grid-template-columns: repeat(4, minmax(0, 1fr)); } .ideas { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  @media (max-width: 860px) { .bunches { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; } } @media (max-width: 640px) { .ord { grid-template-columns: minmax(0, 1fr); } .ord .shot { display: none; } .bunch .shot { aspect-ratio: 1; } }
+  .ask { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 12px 24px; align-items: start; margin: 20px 0 12px; } .days { grid-template-columns: repeat(7, minmax(0, 1fr)); } .days .pick { min-height: 84px; } .days b { font-size: 24px; line-height: 28px; } .days legend, .ask .ui-label { font-weight: var(--fw-medium); }
+  .days legend { padding-bottom: 6px; } .hd { margin: 28px 0 16px; } #list + .hd { margin-top: 44px; }
+  @media (max-width: 860px) { .ask { grid-template-columns: minmax(0, 1fr); margin-top: 14px; } .days { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; } .days .pick { min-height: 72px; } .days b { font-size: 20px; line-height: 24px; } .hd { margin-top: 20px; } }
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap"><a class="brand" href="#top">Petal Street Flowers</a><a class="ui-link" href="tel:+61355500188">(03) 5550 0188</a></div></header>
+<main id="top"><div class="wrap">
+  <h1>When should the flowers arrive?</h1>
+  <div class="ask"><form class="ui-field" id="pf" novalidate><label class="ui-label" for="pc">Postcode they go to</label><input class="ui-input ui-input--xl num" id="pc" inputmode="numeric" maxlength="4" value="3141" autocomplete="off" aria-describedby="pe"><p class="ui-help" id="pe" aria-live="polite"></p></form><fieldset class="picks days" id="days"></fieldset></div>
+  <div class="hd"><h2 id="h" aria-live="polite"></h2></div><div class="bunches" id="list"></div>
+  <div class="hd" id="lh"><h2>On a later day</h2></div><div class="bunches" id="later"></div>
+</div></main>
+<footer class="foot"><div class="wrap"><span>41 Petal Street. Closed on Sundays and on New Year’s Day.</span><a class="ui-link" href="mailto:hello@petalstreet.example">hello@petalstreet.example</a></div></footer>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape, D = ui.date, TODAY = D.today();
+const WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MO = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const usd = (n) => `$${Math.round(n).toLocaleString('en-AU')}`, plus = (n) => D.addDays(TODAY, n), dm = (d) => `${WD[d.getDay()]} ${d.getDate()} ${MO[d.getMonth()]}`, nn = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+/* pictures, drawn for these demos */
+let _g = 0;
+const svg = (w, h, body, name, fit = 'slice') => `<svg class="pic" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid ${fit}" ${name ? `role="img" aria-label="${esc(name)}"` : 'aria-hidden="true"'}>${body}</svg>`;
+const R = (x, y, w, h, f, r = 0, m = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" rx="${r}" ${m}/>`, C = (x, y, r, f, m = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${m}/>`, E = (x, y, a, b, f, m = '') => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${m}/>`;
+const P = (d, f, m = '') => `<path d="${d}" fill="${f}" ${m}/>`, L = (d, s, w = 2, m = '') => `<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${m}/>`;
+const grad = (a, b, x2 = 0, y2 = 1) => { const id = `g${++_g}`; return [`<defs><linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>`, `url(#${id})`]; };
+const leaf = (x, y, a, c = '#6f8f6a', s = 1) => `<path d="M0 0q-14-26 0-56 14 30 0 56z" fill="${c}" transform="translate(${x} ${y}) rotate(${a}) scale(${s})"/>`, around = (n, f) => Array.from({ length: n }, (_, i) => f(i * 360 / n)).join('');
+const FL = {
+  rose: (x, y, r, [a, b]) => C(x, y, r, a) + `<g transform="translate(${x} ${y}) scale(${r / 30})">${P('M-22 6q6 22 24 20 22-2 20-24-10 18-26 16-12-2-18-12z', b)}${L('M-14-6q4-14 18-12 14 4 8 16-6 10-16 4-6-6 2-10', b, 4)}</g>`,
+  daisy: (x, y, r, [a, b]) => `<g transform="translate(${x} ${y})">${around(11, (d) => E(0, -r * .62, r * .2, r * .42, a, `transform="rotate(${d})"`))}</g>` + C(x, y, r * .3, b),
+  sun: (x, y, r, [a, b]) => `<g transform="translate(${x} ${y})">${around(16, (d) => P(`M0 ${-r * .3}q${-r * .2}${-r * .4} 0${-r * .75} ${r * .2} ${r * .35} 0 ${r * .75}z`, a, `transform="rotate(${d})"`))}</g>` + C(x, y, r * .46, b) + C(x, y, r * .26, '#3f2a1b'),
+  tulip: (x, y, r, [a, b]) => P(`M${x - r * .7} ${y - r * .7}q${r * .3} ${r * .1} ${r * .35} ${r * .3}L${x} ${y - r}l${r * .35} ${r * .6}q${r * .05}${-r * .2} ${r * .35}${-r * .3}q${r * .3} ${r * 1.5}${-r * .7} ${r * 1.5}t${-r * .7}${-r * 1.5}z`, a) + P(`M${x} ${y - r}l${r * .35} ${r * .7}q0 ${r * .9}${-r * .35} ${r * .9}t${-r * .35}${-r * .9}z`, b),
+  ball: (x, y, r, [a, b]) => C(x, y, r, a) + around(7, (d) => C(x + Math.cos(d / 57.3) * r * .55, y + Math.sin(d / 57.3) * r * .55, r * .2, b)) + C(x, y, r * .2, b)
+};
+/* places in the dome: back row first */
+const SPOTS = [[92, 78, 24], [150, 56, 26], [208, 78, 24], [58, 122, 24], [120, 104, 28], [182, 102, 28], [242, 122, 24], [86, 160, 27], [150, 150, 32], [214, 160, 27], [120, 194, 24], [180, 194, 24]];
+function bouquet(b, name) {
+  const [g, bg] = grad(b.bg[0], b.bg[1]); let s = g + R(0, 0, 300, 360, bg);
+  s += [[50, 130, -50], [90, 80, -26], [150, 50, 0], [210, 80, 26], [250, 130, 50], [66, 190, -74], [234, 190, 74], [120, 70, -12], [180, 70, 12]].map(([x, y, a], i) => leaf(x, y, a, i % 2 ? b.leaf ?? '#6f8f6a' : '#87a27a', 1.1)).join('');
+  if (b.box) return svg(300, 360, g + R(0, 0, 300, 360, bg) + [0, 1, 2, 3, 4].map((i) => L(`M${72 + i * 34} 300V${130 - (i % 2) * 26}`, '#6f8f6a', 6) + leaf(74 + i * 34, 250, i % 2 ? 24 : -24, '#87a27a', 1.2) + FL.tulip(72 + i * 34, 118 - (i % 2) * 26, 28, b.fl[i % b.fl.length][1])).join('') + R(40, 236, 220, 82, '#c99f6c', 4) + R(40, 236, 220, 18, '#b0864f', 4) + R(118, 268, 64, 26, '#f5efe2', 2), name);
+  s += L('M110 210L150 270 190 210M130 210L150 270 170 210', '#5c7a57', 6);
+  s += SPOTS.map(([x, y, r], i) => { const [k, c] = b.fl[i % b.fl.length]; return FL[k](x, y, r * (b.big ?? 1), c); }).join('');
+  s += P('M62 206q88 44 176 0L176 330h-52z', b.paper[0]) + P('M62 206q88 44 176 0l-14 28q-74 26-150-2z', b.paper[1], 'opacity=".55"') + P('M128 288h44l4 14h-52z', b.tie) + P('M150 300l-22 34 12 2 12-28 12 28 12-2-22-34z', b.tie);
+  return svg(300, 360, s, name);
+}
+const red = ['#b8413f', '#8d2c2e'], pink = ['#e7a3a6', '#c97379'], coral = ['#e58a68', '#c0633f'], white = ['#fbf8f0', '#ddd3bd'], yel = ['#edb948', '#6d4526'], lil = ['#a08bb8', '#7d679a'], straw = ['#d9b779', '#b08b4e'], dW = ['#fffdf6', '#e8b64a'];
+/* lead: working days it needs. post: goes by post to any address in the country */
+const BUNCHES = [
+  { id: 'market', name: 'Market bunch', text: 'What is best this week', price: 55, lead: 0, fl: [['rose', coral], ['daisy', dW], ['ball', lil], ['rose', pink]], bg: ['#f3e7dc', '#e9d6c4'], paper: ['#d8b98c', '#b8935f'], tie: '#7d5a36' },
+  { id: 'roses', name: 'Twelve red roses', text: 'Long stems, tied by hand', price: 89, lead: 0, fl: [['rose', red]], bg: ['#efe3e0', '#e0cbc8'], paper: ['#f7f1e6', '#d9cdb6'], tie: '#8d2c2e' },
+  { id: 'white', name: 'White and green', text: 'No lilies, almost no scent', price: 75, lead: 0, fl: [['rose', white], ['daisy', dW], ['ball', ['#b9cbb0', '#94ad8b']]], bg: ['#e1e8df', '#cbd7c8'], paper: ['#f7f1e6', '#d9cdb6'], tie: '#637254' },
+  { id: 'sun', name: 'Sunflowers', text: 'Twelve large heads', price: 62, lead: 1, fl: [['sun', yel]], big: 1.25, bg: ['#dfe8ec', '#c8d8de'], paper: ['#d8b98c', '#b8935f'], tie: '#46586f' },
+  { id: 'garden', name: 'Big garden bunch', text: 'Three times the market bunch', price: 120, lead: 2, big: 1.15, fl: [['rose', pink], ['ball', lil], ['rose', white], ['daisy', dW], ['tulip', coral]], bg: ['#ece2ea', '#dac9d8'], paper: ['#f7f1e6', '#d9cdb6'], tie: '#7d679a' },
+  { id: 'letterbox', name: 'Letterbox tulips', text: 'Fits through the letterbox', price: 42, lead: 2, post: 1, box: 1, fl: [['tulip', coral], ['tulip', pink]], bg: ['#f1e8da', '#e3d5bf'] },
+  { id: 'dried', name: 'Dried flowers', text: 'Needs no water, lasts a year', price: 58, lead: 2, post: 1, fl: [['ball', straw], ['daisy', ['#efe2c4', '#a9803f']], ['ball', ['#c99a86', '#a87460']]], leaf: '#a9a077', bg: ['#ebe4d8', '#d8cdbb'], paper: ['#c9a883', '#a88966'], tie: '#64402a' }
+];
+const CLOSED = { '2027-01-01': 'New Year' }, open = (d) => d.getDay() !== 0 && !CLOSED[D.iso(d)];
+/* the first day a bunch can arrive: today until 2 pm (it is 11:50 am here), otherwise so many open days later */
+const firstDay = (b) => { let d = TODAY, n = b.lead; while (n > 0) { d = D.addDays(d, 1); if (open(d)) n--; } return d; };
+const can = (b, d) => open(d) && D.iso(d) >= D.iso(firstDay(b)), when = (d) => D.iso(d) === D.iso(TODAY) ? 'today' : D.iso(d) === D.iso(plus(1)) ? 'tomorrow' : dm(d);
+const WEEK = Array.from({ length: 7 }, (_, i) => plus(i)), SIZES = [['Small', 0], ['Medium', 20], ['Large', 45]];
+const card = (b, line) => `<button class="bunch" data-b="${b.id}"><span class="shot">${bouquet(b)}</span><span><b>${esc(b.name)}</b><b class="num">${usd(b.price)}</b></span><small class="muted">${esc(line)}</small></button>`;
+/* the order: one sheet for size, day, address and card */
+document.body.insertAdjacentHTML('beforeend', '<dialog class="ui-dialog ui-dialog--lg ui-dialog--sheet" id="order" data-ui-strict><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ot" tabindex="-1"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><form class="ui-dialog__body" id="of" novalidate></form><div class="ui-dialog__foot" id="oo"></div></dialog>');
+let ord = null; const FEE = 12, sum = () => ord.b.price + SIZES[ord.size][1] + (ord.b.post ? 0 : FEE);
+function order(id, o = {}) {
+  const b = BUNCHES.find((x) => x.id === id), days = Array.from({ length: 12 }, (_, i) => plus(i)).filter((d) => can(b, d)).slice(0, 4); if (o.day && can(b, D.fromIso(o.day)) && !days.some((d) => D.iso(d) === o.day)) days[3] = D.fromIso(o.day);
+  ord = { b, size: 0, day: o.day && can(b, D.fromIso(o.day)) ? o.day : D.iso(days[0]) }; $('#ot').textContent = b.name;
+  $('#of').innerHTML = `<div class="ord"><div class="shot">${bouquet(b)}</div><div class="flds"><fieldset class="picks three"><legend>Size</legend>${SIZES.map(([n, p], i) => `<label class="pick"><input type="radio" name="size" value="${i}" ${i ? '' : 'checked'}><span>${n}</span><small class="num">${usd(b.price + p)}</small></label>`).join('')}</fieldset>
+  <fieldset class="picks four"><legend>Arrives</legend>${days.map((d) => `<label class="pick"><input type="radio" name="day" value="${D.iso(d)}" ${D.iso(d) === ord.day ? 'checked' : ''}><span>${D.iso(d) === D.iso(TODAY) ? 'Today' : WD[d.getDay()]}</span><small class="num">${d.getDate()} ${MO[d.getMonth()]}</small></label>`).join('')}</fieldset>
+  <div class="ui-field"><label class="ui-label" for="to">Who are they for, and where?</label><input class="ui-input" id="to" value="${esc(o.to ?? '')}" placeholder="Name, street, suburb" aria-describedby="to-e"><p class="ui-error" id="to-e" hidden>Add a name and an address</p></div>
+  <div class="ui-field"><label class="ui-label" for="msg">Card <span class="ui-label__hint">Free, written by hand</span></label><textarea class="ui-textarea" id="msg" rows="2" maxlength="180"></textarea><div class="ideas">${(o.words ?? ['Happy birthday', 'Thank you for everything']).map((w) => `<button class="ui-btn ui-btn--sm" type="button" data-w="${esc(w)}">${esc(w)}</button>`).join('')}</div></div></div></div>`;
+  foot(); if (!$('#order').open) ui.open('order');
+}
+const foot = () => { const t = `Order for ${usd(sum())}`; if ($('#pay')) { $('#pay').textContent = t; $('#od').textContent = pays(); } else $('#oo').innerHTML = `<span class="is-start muted" id="od">${pays()}</span><button class="ui-btn ui-btn--primary ui-btn--lg" id="pay">${t}</button>`; };
+const pays = () => ord.b.post ? 'Post is included' : `With $${FEE} delivery`;
+$('#of').addEventListener('change', (e) => { if (e.target.name === 'size') ord.size = +e.target.value; if (e.target.name === 'day') ord.day = e.target.value; foot(); });
+$('#of').addEventListener('input', (e) => { if (e.target.id === 'to' && e.target.value.trim()) { e.target.removeAttribute('aria-invalid'); $('#to-e').hidden = true; } });
+$('#of').addEventListener('click', (e) => { const w = e.target.closest('[data-w]'); if (w) { ui.write($('#msg'), w.dataset.w); $('#msg').focus(); } });
+$('#of').addEventListener('submit', (e) => { e.preventDefault(); $('#pay')?.click(); });
+$('#oo').addEventListener('click', (e) => { if (!e.target.closest('#pay')) return; const to = $('#to'); if (!to.value.trim()) { to.setAttribute('aria-invalid', 'true'); $('#to-e').hidden = false; to.focus(); return; } done(to.value.trim(), $('#msg').value.trim()); });
+function done(to, msg) { const d = D.fromIso(ord.day); $('#ot').textContent = `Ordered: they arrive ${when(d)}`; $('#of').innerHTML = `<ul class="lines"><li><span>${esc(ord.b.name)}, ${SIZES[ord.size][0].toLowerCase()}</span><span class="num">${usd(sum())}</span></li><li><span>${esc(to)}</span></li>${msg ? `<li><span>“${esc(msg)}”</span></li>` : ''}</ul><p class="muted" style="margin-top:12px">We text you when they are handed over. Something to change? Call us before they leave: (03) 5550 0188.</p>`; $('#oo').innerHTML = '<button class="ui-btn" data-ui-close>Done</button>'; $('#ot').focus(); ui.settle($('#oo')); }
+/* our own van goes to 3000 to 3207. Everywhere else: what can go by post */
+let pc = ui.state === 'by-post' ? '0872' : ui.state === 'wrong-postcode' ? '99' : '3141', day = D.iso(plus(ui.state === 'later-day' ? 5 : ['by-post'].includes(ui.state) ? 2 : 0)); $('#pc').value = pc;
+const van = () => +pc >= 3000 && +pc <= 3207, set = () => BUNCHES.filter((b) => van() || b.post), usable = (d) => set().some((b) => can(b, d)), cheapest = (d) => Math.min(...set().filter((b) => can(b, d)).map((b) => b.price));
+function drawDays() {
+  if (!usable(D.fromIso(day))) day = D.iso(WEEK.find(usable));
+  $('#days').innerHTML = `<legend>Day</legend>${WEEK.map((d) => { const k = D.iso(d), ok = usable(d); return `<label class="pick"><input type="radio" name="d" value="${k}" ${k === day ? 'checked' : ''} ${ok ? '' : 'disabled'}><span>${k === D.iso(TODAY) ? 'Today' : WD[d.getDay()]}</span><b class="num">${d.getDate()}</b><small class="num">${ok ? `from ${usd(cheapest(d))}` : open(d) ? 'Too soon' : 'Closed'}</small></label>`; }).join('')}`;
+}
+function draw() {
+  const d = D.fromIso(day), yes = set().filter((b) => can(b, d)).sort((a, b) => b.lead - a.lead || a.price - b.price), no = set().filter((b) => !can(b, d));
+  $('#h').textContent = `${nn(yes.length, 'bunch').replace('bunchs', 'bunches')} can arrive ${when(d)}${day === D.iso(TODAY) ? ' if you order by 2 pm' : ''}`;
+  $('#list').innerHTML = yes.map((b) => card(b, b.text)).join(''); $('#lh').hidden = !no.length; $('#later').innerHTML = no.map((b) => card(b, `From ${when(firstDay(b))}`)).join('');
+}
+function place(final) {
+  const v = $('#pc').value.trim(), ok = /^\d{4}$/.test(v), e = $('#pe'); if (ok && v !== pc) { pc = v; drawDays(); draw(); }
+  const bad = !ok && final; $('#pc').toggleAttribute('aria-invalid', false); if (bad) $('#pc').setAttribute('aria-invalid', 'true');
+  e.className = bad ? 'ui-error' : 'ui-help'; e.textContent = bad ? 'A postcode has 4 digits' : !ok ? '' : van() ? 'Our own van, $12' : 'Too far for our van. These go by post, free.';
+}
+$('#pc').addEventListener('input', () => place(false)); $('#pc').addEventListener('change', () => place(true)); $('#pf').addEventListener('submit', (e) => { e.preventDefault(); place(true); });
+$('#days').addEventListener('change', (e) => { day = e.target.value; draw(); });
+const go = (e) => { const b = e.target.closest('.bunch'); if (!b) return; if (!/^\d{4}$/.test($('#pc').value.trim())) { place(true); $('#pc').focus(); return; } order(b.dataset.b, { day }); };
+$('#list').addEventListener('click', go); $('#later').addEventListener('click', go); drawDays(); draw(); place(true);
+if (ui.state === 'order') addEventListener('load', () => order('roses', { day }));
+</script>
+</body>
+</html>

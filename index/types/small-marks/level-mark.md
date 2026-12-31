@@ -75,3 +75,4 @@ Same. In a table that becomes cards, the marks go under and beside the name, alw
 - [Priority mark](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-cards/priority-mark.md) in Task cards, due dates and priority: Bars, a flag, a word or a code that shows the level, and stays clear without colour.
 - [Status badges and tags](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-labels.md): Show what state something is in, or which tags it has, and whether somebody must act.
 - Alternative to [Grade or score label](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-marks/grade-label.md) in Marks on text and rows: A letter or a number with its word sums up quality or risk; press it to see why.
+- Alternative to [Connection strength bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-saver/connection-strength-bars.md) in Data saver: Four bars show how good the connection is. Words come only when it is weak or gone.

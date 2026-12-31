@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shared handover checklist</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); padding: 24px; } .card { max-width: 800px; margin: 0 auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); } .card--wide { max-width: 1120px; }
+  .head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 20px 24px 16px; } .head > div:first-child { flex: 1 1 260px; min-width: 0; } .head h1 { font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); margin: 0 0 2px; } .head p, .foot p { margin: 0; }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 16px 24px; border-top: 1px solid var(--line); } .foot p { flex: 1 1 220px; min-width: 0; }
+  p:has(> .ui-icon) { display: flex; align-items: center; gap: 8px; } p > .ui-icon { flex: none; }
+  .due { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  @media (max-width: 859px) { body { padding: 0; background: var(--surface); } .card { border: 0; border-radius: 0; } .head { padding: 16px 16px 12px; } .foot { padding: 12px 16px; } }
+  .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line); } .col { padding: 20px 24px; min-width: 0; } .col + .col { border-left: 1px solid var(--line); } .col__head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; } .col__head h2 { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); margin: 0; flex: 1; } .col ul { list-style: none; margin: 0 0 12px; padding: 0; } .col li { display: flex; align-items: flex-start; gap: 12px; padding: 10px 8px; margin: 0 -8px; border-radius: var(--r-md); } .col li .ui-choice { flex: 1; min-width: 0; } .col li .due { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .col .is-next { background: var(--wash-accent); } .col .is-next .ui-choice__text > span:first-child { font-weight: var(--fw-strong); } .col .is-done .ui-choice__text > span:first-child { color: var(--text-muted); text-decoration: line-through; } .col .is-late .due { color: var(--bad); font-weight: var(--fw-strong); }
+  .day { flex: 0 1 220px; } .tabs { display: none; } .new { display: flex; gap: 8px; } .new .ui-input { flex: 1; min-width: 0; } .bar { padding: 0 24px 20px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; }
+  @media (max-width: 859px) { .cols { grid-template-columns: minmax(0, 1fr); border-top: 0; } .col + .col { border-left: 0; } .col { padding: 8px 16px 20px; } .tabs { display: block; padding: 0 16px 8px; } .tabs .ui-segment { display: flex; } .tabs button { flex: 1; } .cols[data-show="0"] .col:nth-child(2), .cols[data-show="1"] .col:nth-child(1) { display: none; } .bar { padding: 0 16px 16px; } .day { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="card card--wide">
+  <header class="head"><div><h1>Handover of Bellbird Primary School</h1><p id="sub"></p></div>
+    <div class="ui-field day"><label class="ui-label" for="day">Malik takes over on</label><div class="ui-control" id="daybox" data-ui-date><input class="ui-input" id="day" data-value="2027-01-11" data-min="2026-12-29"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div></header>
+  <div class="bar"><progress class="ui-progress" id="prog" aria-label="Tasks done"></progress><span class="ui-small ui-num" id="count"></span></div>
+  <div class="tabs"><span class="ui-segment" id="tabs" role="group" aria-label="Whose tasks"><button type="button" data-value="0" aria-pressed="true"></button><button type="button" data-value="1" aria-pressed="false"></button></span></div>
+  <div class="cols" id="cols" data-show="0"></div>
+</main>
+<script>
+const $ = (s) => document.querySelector(s), esc = ui.escape, D = ui.date;
+const PEOPLE = [{ n: 'Imogen', r: 'Contact until now', a: 'IK', c: 5 }, { n: 'Malik', r: 'New contact', a: 'MO', c: 2 }];
+/* What would fall on a weekend is due on the Friday before.
+   off: days before or after the day of the switch. after: the task that has to be done first. */
+let T = [
+  { id: 'brief', w: 0, x: 'Write the brief', off: -13 }, { id: 'inv', w: 0, x: 'Invite Malik to the January meeting', off: -12 }, { id: 'intro', w: 0, x: 'Introduce Malik to Jo Duffy', off: -4, after: 'talk' }, { id: 'give', w: 0, x: 'Give Malik the open quotes and orders', off: 0, after: 'intro' }, { id: 'off', w: 0, x: 'Leave the shared email address', off: 14, after: 'alone' },
+  { id: 'read', w: 1, x: 'Read the brief', off: -11, after: 'brief' }, { id: 'ask', w: 1, x: 'Write down questions', off: -7, after: 'read' }, { id: 'talk', w: 1, x: 'Talk with Imogen, 30 minutes', off: -6, after: 'read' }, { id: 'call', w: 1, x: 'Send the invitation for the monthly call', off: 1, after: 'give' }, { id: 'alone', w: 1, x: 'First call without Imogen', off: 10, after: 'call' }
+], done = new Set(['brief']), day = D.fromIso('2027-01-11'), draft = ['', ''], show = 0;
+const get = (id) => T.find((t) => t.id === id), waits = (t) => t.after && !done.has(t.after) && get(t.after), when = (t) => { const d = D.addDays(day, t.off), w = d.getDay(); return w === 0 ? D.addDays(d, -2) : w === 6 ? D.addDays(d, -1) : d; }, today = D.iso(D.today());
+const label = (d) => { const s = D.iso(d); return s === today ? 'Today' : s === D.iso(D.addDays(D.today(), 1)) ? 'Tomorrow' : `${['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getDay()]} ${d.getDate()} ${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getMonth()]}`; };
+function draw() {
+  T.sort((a, b) => a.off - b.off); const nexts = PEOPLE.map((p, i) => T.find((t) => t.w === i && !done.has(t.id) && !waits(t))), n = T.filter((t) => done.has(t.id)).length, soon = nexts.filter(Boolean).sort((a, b) => a.off - b.off)[0];
+  $('#sub').innerHTML = soon ? `Next: <b>${PEOPLE[soon.w].n}, ${esc(soon.x.charAt(0).toLowerCase() + soon.x.slice(1))}</b>` : `<b>Everything is done.</b> Malik is the contact.`; $('#prog').max = T.length; $('#prog').value = n; $('#count').textContent = `${n} of ${T.length} done`;
+  $('#cols').dataset.show = show; $('#tabs').querySelectorAll('button').forEach((b, i) => { b.setAttribute('aria-pressed', String(i === show)); b.textContent = `${PEOPLE[i].n}, ${T.filter((t) => t.w === i && !done.has(t.id)).length} open`; });
+  $('#cols').innerHTML = PEOPLE.map((p, i) => `<section class="col" aria-labelledby="h${i}"><div class="col__head"><span class="ui-avatar ui-avatar--sm ui-avatar--${p.c}">${p.a}</span><h2 id="h${i}">${p.n}</h2><span class="ui-small ui-muted">${p.r}</span></div><ul>${T.filter((t) => t.w === i).map((t) => { const w = waits(t), d = done.has(t.id), late = !d && D.iso(when(t)) < today; return `<li class="${d ? 'is-done' : t === nexts[i] ? 'is-next' : ''} ${late ? 'is-late' : ''}"><label class="ui-choice"><input class="ui-check" type="checkbox" data-t="${t.id}" ${d ? 'checked' : ''} ${w && !d ? 'disabled' : ''}><span class="ui-choice__text"><span>${esc(t.x)}</span>${w && !d ? `<span class="ui-small ui-muted">Waits for${w.w === i ? ':' : ` ${PEOPLE[w.w].n}:`} ${esc(w.x.charAt(0).toLowerCase() + w.x.slice(1))}</span>` : ''}</span></label><span class="due">${late ? 'Late, ' : ''}${label(when(t))}</span></li>`; }).join('')}</ul><form class="new" data-new="${i}"><input class="ui-input" aria-label="Add a task for ${p.n}" placeholder="Add a task" value="${esc(draft[i])}"><button class="ui-btn ui-btn--lg">Add</button></form></section>`).join('');
+}
+$('#cols').addEventListener('change', (e) => { const id = e.target.dataset.t; if (!id) return; if (e.target.checked) done.add(id); else { done.delete(id); let again = true; while (again) { again = false; T.forEach((t) => { if (done.has(t.id) && waits(t)) { done.delete(t.id); again = true; } }); } } const t = get(id), free = T.filter((x) => x.after === id && !done.has(x.id)); draw(); $(`[data-t="${id}"]`).focus(); if (e.target.checked && free.length) ui.toast(`${PEOPLE[free[0].w].n} can go on: ${free[0].x.charAt(0).toLowerCase() + free[0].x.slice(1)}`); });
+$('#cols').addEventListener('input', (e) => { const f = e.target.closest('[data-new]'); if (f) draft[f.dataset.new] = e.target.value; });
+$('#cols').addEventListener('submit', (e) => { e.preventDefault(); const i = +e.target.dataset.new, v = draft[i].trim(); if (v) { T.push({ id: 'n' + T.length, w: i, x: v, off: 0 }); draft[i] = ''; draw(); ui.say('Task added'); } $(`[data-new="${i}"] input`).focus(); });
+$('#daybox').addEventListener('ui:change', (e) => { if (!e.detail.value || e.detail.bad) return; day = D.fromIso(e.detail.value); draw(); ui.toast('All dates have moved with it'); });
+$('#tabs').addEventListener('ui:change', (e) => { show = +e.detail.value; draw(); });
+if (ui.state === 'late') { day = D.fromIso('2027-01-07'); $('#day').dataset.value = '2027-01-07'; done = new Set(); } if (ui.state === 'finished') done = new Set(T.map((t) => t.id)); if (ui.state === 'half-way') done = new Set(['brief', 'inv', 'read', 'ask', 'talk', 'intro']);
+draw();
+</script>
+</body>
+</html>

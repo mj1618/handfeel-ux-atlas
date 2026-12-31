@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Name each voice from a short sample</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .page { max-width: 880px; margin: 0 auto; padding: 32px 32px 96px; }
+  .page h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  .page__sub { margin: 4px 0 0; color: var(--text-muted); }
+  .talk { margin: 24px 0 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+  .turn { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 0 12px; padding: 8px 12px 10px; margin-inline: -12px; border-radius: var(--r-lg); transition: background var(--dur-3); }
+  .turn time { padding-top: 6px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-align: right; font-variant-numeric: tabular-nums; }
+  .turn p { grid-column: 2; margin: 2px 0 0; font-size: var(--fs-16); line-height: 26px; overflow-wrap: anywhere; }
+  .foot { margin: 32px 0 0; color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 640px) { .page { padding: 20px 16px 96px; } .page h1 { font-size: 22px; line-height: 28px; } .turn { grid-template-columns: 36px minmax(0, 1fr); gap: 0 8px; } }
+  @media (prefers-reduced-motion: reduce) { .turn { transition: none; } }
+  .page { max-width: 760px; } .voices { list-style: none; margin: 24px 0 0; padding: 0; border-top: 1px solid var(--line); }
+  .voice { display: grid; grid-template-columns: 44px minmax(0, 1fr) 236px; gap: 4px 16px; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--line); }
+  .play { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; padding: 0; } .said { min-width: 0; }
+  .said p { margin: 0; font-size: var(--fs-16); line-height: 24px; overflow-wrap: anywhere; } .said span.is-said { background: var(--wash-accent); border-radius: 3px; box-shadow: 0 0 0 2px var(--wash-accent); }
+  .said small { display: flex; flex-wrap: wrap; gap: 0 12px; align-items: center; margin-top: 2px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; min-height: 28px; }
+  .name { display: grid; gap: 6px; } .name .ui-help { margin: 0; }
+  .few { margin: 0; } .few summary { padding: 14px 0; cursor: pointer; font-weight: var(--fw-medium); } .few .voices { margin-top: 0; }
+  .end { display: grid; gap: 20px; justify-items: start; margin-top: 24px; }
+  .talk b { line-height: 32px; font-weight: var(--fw-strong); } .again { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+  @media (max-width: 720px) { .voice { grid-template-columns: 44px minmax(0, 1fr); align-items: start; } .name { grid-column: 2; margin-top: 8px; } .end > .ui-btn { width: 100%; } .few summary { min-height: 48px; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <section id="ask">
+    <h1>Who is speaking?</h1>
+    <p class="page__sub" id="sub"></p>
+    <form id="form">
+      <ul class="voices" id="voices"></ul>
+      <details class="few" id="few" hidden><summary></summary><ul class="voices" id="short"></ul></details>
+      <div class="end">
+        <label class="ui-choice" id="keep"><input class="ui-check" type="checkbox"><span class="ui-choice__text"><span>Recognise these voices in later recordings</span><span class="ui-small ui-muted">Ask the people first</span></span></label>
+        <button class="ui-btn ui-btn--primary ui-btn--lg" id="save"></button>
+      </div>
+    </form>
+  </section>
+  <section id="done" hidden><div class="again"><h1>Website kickoff with Bellbird Homewares</h1><button class="ui-btn" id="change">Change names</button></div><ol class="talk" id="talk"></ol></section>
+  <p class="foot">Example recording. Play marks the words, without sound.</p>
+</main>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc } = ui;
+  const PEOPLE = [['Imogen Kerr', 'IK', 1], ['Malik Osei', 'MO', 2], ['Priya Raghunathan', 'PR', 5], ['Tobias Lindqvist', 'TL', 3]];
+  /* voice, second, words */
+  const TALK = [
+    [1, 4, 'Thanks for making the time, everyone. Today is about the new shop: what moves over, who does what, and when we go live.'],
+    [2, 19, 'The main thing for us is stock. We keep about four thousand SKUs in Stocktrack, and the shop has to show what is really there.'],
+    [3, 38, 'Does Stocktrack send changes by itself, or do we have to ask for them?'],
+    [2, 45, 'It sends them every fifteen minutes. That is fine for us.'],
+    [2, 52, 'Good, then we plan for fifteen minutes. Malik, can you draw the product page first?'],
+    [3, 66, 'Yes. You will have a first version on Friday, with real SKUs from the export.'],
+    [2, 72, 'Please send it to Tobias Lindqvist as well. He looks after our warehouse in Harrow Street.'],
+    [1, 84, 'I will add him. Does he see the same numbers in Stocktrack as you do?'],
+    [2, 91, 'He does. Only the SKUs with a colour in the name are still a mess.'],
+    [3, 103, 'Then I will leave the colour out of the name and make it a choice on the page.'],
+    [2, 112, 'That would help the team in Harrow Street a lot.'],
+    [1, 120, 'Good. The next call is on Monday, and Stocktrack is the first point.'],
+  ];
+  const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  let voices, playing = null, timer = 0;
+  const FIX = TALK.map((t, i) => (i === 4 ? [1, t[1], t[2]] : t));
+  const mins = (s) => (s < 60 ? `${s} seconds` : `${Math.round(s / 60)} minutes`);
+  const samples = (n) => FIX.filter((t) => t[0] === n).map((t) => t[2]);
+  const words = (t) => t.split(' ').map((w) => `<span>${esc(w)}</span>`).join(' ');
+  const row = (v) => `<li class="voice" data-id="${v.id}"><button class="ui-btn play" type="button" aria-label="Play voice ${v.id}">${icon('play')}</button>
+    <div class="said"><p>${words(v.say[v.at])}</p><small><span>Speaks for ${mins(v.secs)}</span>${v.say.length > 1 ? '<button class="ui-btn ui-btn--link ui-btn--sm" type="button" data-next>Another sample</button>' : ''}</small></div>
+    <div class="name"><label class="ui-sr" for="v${v.id}">Name of voice ${v.id}</label><span class="ui-select"><select id="v${v.id}"><option value="">Choose a name</option>${PEOPLE.map((p) => `<option${v.name === p[0] ? ' selected' : ''}>${esc(p[0])}</option>`).join('')}<option value="*">Somebody else</option></select></span>
+      <input class="ui-input" aria-label="Name of voice ${v.id}, typed" placeholder="First and last name" maxlength="60" hidden><p class="ui-help" role="status"></p></div></li>`;
+  const li = (id) => $(`.voice[data-id="${id}"]`);
+  function notes() {
+    voices.forEach((v) => {
+      const twin = v.name && voices.find((x) => x !== v && x.name.toLowerCase() === v.name.toLowerCase());
+      $('.ui-help', li(v.id)).textContent = twin ? 'Two voices with this name become one person' : v.known && v.name === v.known ? 'Recognised from 3 earlier recordings' : '';
+    });
+    const n = voices.filter((v) => v.name).length;
+    $('#save').textContent = n === voices.length ? (n === 1 ? 'Save name' : `Save ${n} names`) : n ? `Save ${n} of ${voices.length} names` : 'Skip for now';
+    $('#save').classList.toggle('ui-btn--primary', n > 0); $('#keep').hidden = !n;
+  }
+  function draw() {
+    const long = voices.filter((v) => v.secs >= 10), few = voices.filter((v) => v.secs < 10);
+    $('#sub').textContent = `${voices.length === 1 ? '1 voice' : `${voices.length} voices`} in “Website kickoff with Bellbird Homewares”`;
+    $('#voices').innerHTML = long.map(row).join(''); $('#short').innerHTML = few.map(row).join('');
+    $('#few').hidden = !few.length; $('#few summary').textContent = `${few.length} more voices with only a few words`;
+    $$('.voice').forEach((x) => { const v = voices.find((y) => y.id === +x.dataset.id); if (v.name && !PEOPLE.some((p) => p[0] === v.name)) { $('select', x).value = '*'; $('input', x).hidden = false; $('input', x).value = v.name; } });
+    notes();
+  }
+  function stop() { clearInterval(timer); if (!playing) return; const x = li(playing); playing = null; if (x) { $('.play', x).innerHTML = icon('play'); $('.play', x).setAttribute('aria-label', `Play voice ${x.dataset.id}`); $$('.is-said', x).forEach((s) => s.classList.remove('is-said')); } }
+  function play(id) {
+    const same = playing === id; stop(); if (same) return;
+    playing = id; const x = li(id), list = $$('.said p span', x); let i = 0;
+    $('.play', x).innerHTML = icon('pause'); $('.play', x).setAttribute('aria-label', `Stop voice ${id}`);
+    const step = () => { list[i - 1]?.classList.remove('is-said'); if (i >= list.length) return stop(); list[i++].classList.add('is-said'); }; step(); timer = setInterval(step, 260);
+  }
+  $('#form').addEventListener('click', (e) => {
+    const x = e.target.closest('.voice'); if (!x) return; const v = voices.find((y) => y.id === +x.dataset.id);
+    if (e.target.closest('.play')) play(v.id);
+    if (e.target.closest('[data-next]')) { stop(); v.at = (v.at + 1) % v.say.length; $('.said p', x).innerHTML = words(v.say[v.at]); play(v.id); }
+  });
+  $('#form').addEventListener('change', (e) => {
+    if (!e.target.matches('.name select')) return;
+    const x = e.target.closest('.voice'), v = voices.find((y) => y.id === +x.dataset.id), other = e.target.value === '*', box = $('.name input', x);
+    box.hidden = !other; v.name = other ? box.value.trim() : e.target.value; if (other) box.focus(); notes();
+  });
+  $('#form').addEventListener('input', (e) => { if (e.target.matches('.name input')) { voices.find((y) => y.id === +e.target.closest('.voice').dataset.id).name = e.target.value.trim(); notes(); } });
+  $('#form').addEventListener('submit', (e) => { e.preventDefault(); if (e.submitter !== $('#save') && e.submitter) return; stop(); result(); $('#change').focus({ preventScroll: true }); const n = new Set(voices.map((v) => v.name.toLowerCase()).filter(Boolean)).size; if (n) ui.toast(`${n} ${n === 1 ? 'person' : 'people'} named in the transcript`, { kind: 'good' }); });
+  function result() {
+    $('#ask').hidden = true; $('#done').hidden = false; scrollTo(0, 0);
+    const lines = FIX.filter((t) => voices.some((v) => v.id === t[0]));
+    $('#talk').innerHTML = lines.map(([n, s, t]) => { const v = voices.find((x) => x.id === n); return `<li class="turn"><time>${clock(s)}</time><b>${esc(v.name || `Speaker ${n}`)}</b><p>${esc(t)}</p></li>`; }).join('');
+  }
+  $('#change').onclick = () => { $('#done').hidden = true; $('#ask').hidden = false; $('.name select').focus(); };
+  document.addEventListener('ui:state', () => {
+    const s = ui.state, V = (id, secs, name = '', say = samples(id), known) => ({ id, secs, name, say, at: 0, known });
+    voices = s === 'one-voice' ? [V(1, 1410)] : [V(1, 420, s === 'named' || s === 'same-person' ? 'Imogen Kerr' : ''), V(2, 560, s === 'named' ? 'Priya Raghunathan' : s === 'same-person' ? 'Imogen Kerr' : ''), V(3, 310, 'Malik Osei', samples(3), 'Malik Osei')];
+    if (s === 'many-voices') voices.push(V(4, 96, '', ['We can send the photos of the glassware by the end of the week.']), V(5, 7, '', ['Sorry, I was on mute.']), V(6, 4, '', ['Yes, that works.']), V(7, 3, '', ['Bye, everyone.']));
+    $('#done').hidden = true; $('#ask').hidden = false; draw(); if (s === 'named') result();
+  });
+})();
+</script>
+</body>
+</html>

@@ -97,6 +97,7 @@ No bar of tabs. On top is the name of what is open and a button with the number 
 - [Customizable sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars/your-own-order.md) in Sidebars: Pin, reorder and hide items. Hidden ones move under More.
 - [Global search in the top bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.
 - Alternative to [Workspace rail](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers/workspace-rail.md) in Account and workspace switchers: All your companies stay in a strip at the left, with a count of what is new in each.
+- Alternative to [Split view (two tabs side by side)](https://mj1618.github.io/handfeel-ux-atlas/index/types/windows-and-panels/split-tabs.md) in Windows and movable panels: Drag a tab to the side, or press Split, and two open items stand next to each other.
 
 ## Tested by agents, not by people
 

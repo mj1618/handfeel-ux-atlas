@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check recent payments</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+[hidden] { display: none !important; }
+[tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+.page { max-width: 640px; margin-inline: auto; }
+h1, h2, h3, p { margin: 0; overflow-wrap: anywhere; }
+h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.plastic { display: grid; align-content: space-between; aspect-ratio: 1.586; width: 100%; max-width: 340px; padding: 18px 20px; border-radius: 14px; background: var(--strong); color: var(--on-strong); font-variant-numeric: tabular-nums; }
+.plastic > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; } .plastic b { font-weight: var(--fw-strong); } .plastic .no { font-size: 18px; letter-spacing: 1.2px; }
+.plastic.is-off { background: var(--surface-2); color: var(--text); box-shadow: inset 0 0 0 1px var(--line-press); }
+.lines { margin: 0; padding: 0; list-style: none; } .lines > li { display: flex; align-items: center; gap: var(--sp-3); min-height: 56px; padding-block: 8px; border-bottom: 1px solid var(--line); } .lines > li:last-child { border-bottom: 0; } .lines .grow { flex: 1; min-width: 0; } .lines .ui-num { text-align: right; }
+.end { font-size: var(--fs-13); color: var(--text-muted); }
+.page { padding-bottom: 120px; gap: var(--sp-4); }
+.pay { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 4px var(--sp-4); align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); } .pay .ui-num { text-align: right; font-weight: var(--fw-strong); } .pay p { grid-column: 1 / -1; font-size: var(--fs-13); color: var(--text-muted); }
+.pay.is-not b, .pay.is-not .ui-num { color: var(--bad); } .day { margin: var(--sp-3) 0 0; font-size: var(--fs-13); color: var(--text-muted); font-weight: var(--fw-medium); }
+.ans { display: inline-flex; gap: 6px; } .ans button { min-width: 72px; } .ans [data-a="not"][aria-pressed="true"] { background: color-mix(in oklab, var(--bad) 12%, var(--surface)); border-color: var(--bad); color: var(--text); }
+.bar { position: fixed; inset: auto 0 0; z-index: 5; background: var(--surface); border-top: 1px solid var(--line-press); } .bar > div { max-width: 640px; margin-inline: auto; padding: 12px var(--sp-8); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px var(--sp-4); }
+@media (max-width: 640px) { .pay { grid-template-columns: minmax(0, 1fr) auto; } .ans { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; } .ans button { min-height: 44px; } .bar > div { padding-inline: var(--sp-4); } .bar .ui-btn { width: 100%; min-height: 48px; } .page { padding-bottom: 150px; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header><h1 id="h" tabindex="-1">Was this you?</h1><p class="ui-muted" id="lead"></p></header>
+  <section id="part"></section>
+  <p class="end">Example data. Real banks set their own times for an answer.</p>
+</main>
+<div class="bar" id="bar"><div><span id="sum" aria-live="polite"></span><button class="ui-btn ui-btn--primary ui-btn--lg" id="send"></button></div></div>
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], esc = ui.escape, m = n => ui.money(n), ic = (n, s) => ui.icon(n, s);
+const DN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const day = (n, long) => { const d = ui.date.addDays(ui.date.today(), n); return (long ? DN[d.getDay()] : DN[d.getDay()].slice(0, 3)) + ' ' + d.getDate() + ' ' + (long ? MN[d.getMonth()] : MN[d.getMonth()].slice(0, 3)); };
+const all = [
+  { id: 1, d: 'Today', n: 'Kelso Petrol', s: 'KELSO FUEL 3081', h: '1:52 pm, tapped in Dandenong', v: 96.2, wait: 1 }, { id: 2, d: 'Today', n: 'Brightside Electronics', s: 'BRGHTSD ELEC MEL', h: '1:31 pm, tapped in Melbourne', v: 189 },
+  { id: 3, d: 'Today', n: 'Corner Bean Cafe', s: 'CRNR BEAN PRESTON', h: '12:08 pm, tapped in Preston', v: 14.5 }, { id: 4, d: 'Yesterday', n: 'Freshfields Supermarket', s: 'FRESHFLDS 0419', h: '6:40 pm, with your PIN', v: 82.35 },
+  { id: 5, d: 'Saturday 26 December', n: 'Northgate Pharmacy', s: 'NGATE PHARM 22', h: '10:15 am, tapped in Preston', v: 23.9 }, { id: 6, d: 'Friday 25 December', n: 'Lumo Streaming', s: 'LUMO*MONTHLY', h: 'Online, every month since March', v: 16.99 }];
+let ans = {}, done = '';
+const nots = () => all.filter(p => ans[p.id] === 'not'), tot = l => l.reduce((s, p) => s + p.v, 0);
+function draw() {
+  $('#lead').textContent = done === 'sent' ? `Case 7742. We write to you by ${day(14, 1)}.` : done === 'fine' ? 'All payments are yours. Your card stays frozen until you unfreeze it.' : done === 'empty' ? 'Nothing was paid with this card in the last 30 days.' : 'Card ending 4471 is frozen. These are its last payments.';
+  $('#h').textContent = done === 'sent' ? `We are looking into ${m(tot(nots()))}` : done === 'fine' ? 'Nothing to get back' : done === 'empty' ? 'No payments to check' : 'Was this you?';
+  $('#bar').hidden = !!done; let d = '';
+  $('#part').innerHTML = done === 'sent' ? `<ul class="lines">${nots().map(p => `<li><span class="ui-two grow"><span>${p.n}</span><small>${p.wait ? 'Not booked yet. We start when it is.' : 'With the shop’s bank now'}</small></span><b class="ui-num">${m(p.v)}</b></li>`).join('')}</ul><p style="margin:16px 0">If we agree, the money goes back into your account. You do not have to call.</p><button class="ui-btn" data-back>Change my answers</button>` : done === 'fine' ? `<button class="ui-btn" data-back>Change my answers</button>` : done ? '' :
+    all.map(p => `${p.d !== d ? `<h2 class="day">${d = p.d}</h2>` : ''}<div class="pay ${ans[p.id] === 'not' ? 'is-not' : ''}" data-id="${p.id}"><span class="ui-two ui-two--wrap"><b>${p.n}</b><small>${p.h}</small></span><span class="ui-num">${m(p.v)}</span><span class="ans" role="group" aria-label="${p.n}, ${m(p.v)}"><button class="ui-btn" data-a="me" aria-pressed="${ans[p.id] === 'me'}">Me</button><button class="ui-btn" data-a="not" aria-pressed="${ans[p.id] === 'not'}">Not me</button></span><p class="why" ${ans[p.id] === 'not' ? '' : 'hidden'}>On your statement: ${p.s}${p.wait ? '. Still waiting to be booked.' : ''}</p></div>`).join('');
+  foot();
+}
+function foot() { const n = nots(), open = all.length - Object.keys(ans).length;
+  $('#sum').innerHTML = n.length ? `<b>${n.length} not you, ${m(tot(n))}</b>` : `<span class="ui-muted">Press Not me where you did not pay</span>`;
+  $('#send').textContent = n.length ? open ? 'The rest is mine, report' : 'Report these' : 'All of these are mine'; }
+$('#part').addEventListener('click', e => { if (e.target.closest('[data-back]')) { done = ''; draw(); return $('#h').focus(); } const b = e.target.closest('[data-a]'); if (!b) return; const row = b.closest('.pay'), id = row.dataset.id, a = b.dataset.a;
+  if (ans[id] === a) delete ans[id]; else ans[id] = a;
+  row.classList.toggle('is-not', ans[id] === 'not'); row.querySelector('.why').hidden = ans[id] !== 'not'; row.querySelectorAll('[data-a]').forEach(x => x.setAttribute('aria-pressed', ans[id] === x.dataset.a)); foot(); });
+$('#send').onclick = e => { const b = e.currentTarget; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); done = nots().length ? 'sent' : 'fine'; draw(); $('#h').focus(); scrollTo(0, 0); }, 600); };
+document.addEventListener('ui:state', () => { const s = ui.state; ans = ['two-marked', 'reported'].includes(s) ? { 1: 'not', 2: 'not', 3: 'me' } : {}; done = { reported: 'sent', 'all-mine': 'fine', 'no-payments': 'empty' }[s] || ''; draw(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Highlight the transcript</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.top { display: flex; align-items: center; gap: var(--sp-3); min-height: 52px; padding: 6px var(--sp-6); border-bottom: 1px solid var(--line); }
+.top b { font-weight: var(--fw-strong); } .top span { margin-left: auto; color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; }
+h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; text-wrap: balance; }
+h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+p { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; }
+.at { flex: none; display: inline-flex; align-items: center; justify-content: center; min-height: 28px; padding: 0 8px; border: 1px solid var(--line-press); border-radius: var(--r-sm); background: var(--surface); color: var(--accent); font: inherit; font-size: var(--fs-13); font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; cursor: pointer; } .at:hover { background: var(--wash-1); }
+@media (max-width: 640px) { .top { padding: 6px var(--sp-4); } .at { min-height: 44px; min-width: 52px; } }
+/* the video: a shared screen drawn from the time */
+.film { min-width: 0; } .film__pic { position: relative; container-type: inline-size; overflow: hidden; border-radius: var(--r-lg); background: color-mix(in oklab, var(--text) 9%, var(--bg)); }
+.film__in { height: 56.25cqw; padding: 2.4cqw 5cqw 0; font-size: 2.15cqw; }
+.sheet { overflow: hidden; border: 1px solid var(--line); border-radius: .5em; background: var(--surface); color: var(--text); } .sheet p { margin: 0; padding: .5em 1em; border-bottom: 1px solid var(--line); font-family: var(--font-mono); font-size: 1.15em; } .sheet p span { margin-right: 1em; color: var(--text-muted); }
+.sheet table { width: 100%; border-collapse: collapse; table-layout: fixed; font-variant-numeric: tabular-nums; } .sheet td { height: 2.5em; padding: 0 .7em; border: 1px solid var(--line); text-align: right; white-space: nowrap; } .sheet td:first-child { text-align: left; } .sheet tr:first-child td { font-weight: var(--fw-strong); } .sheet td.is-bad { background: color-mix(in oklab, var(--bad) 11%, var(--surface)); } .sheet td.is-on { box-shadow: inset 0 0 0 .16em var(--accent); } .sheet td.is-empty { box-shadow: inset 0 0 0 .16em var(--warn); }
+.film__key { display: grid; place-content: center; justify-items: center; gap: .5em; height: 44cqw; font-size: 2.6cqw; } .film__key b { padding: .35em .8em; border: 1px solid var(--line-press); border-bottom-width: .16em; border-radius: .25em; background: var(--surface); font-family: var(--font-mono); font-size: 2.3em; line-height: 1.2; } .film__key span { font-family: var(--font-mono); font-size: 1.3em; }
+.film__words { position: absolute; left: 50%; bottom: 1.6cqw; width: max-content; max-width: 90%; margin: 0; padding: 5px 12px; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); font-size: clamp(13px, 2cqw, 18px); line-height: 1.4; text-align: center; transform: translateX(-50%); }
+.film__bar { display: flex; align-items: center; gap: var(--sp-2); min-height: 48px; } .film__bar time { font-size: var(--fs-13); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.film__line { position: relative; flex: 1; min-width: 0; display: grid; align-items: center; } .film__line .ui-range { width: 100%; } .film__marks { position: absolute; inset: 0 8px; pointer-events: none; }
+.film__marks button { position: absolute; top: 50%; width: 24px; height: 24px; margin: -29px 0 0 -12px; padding: 0; border: 0; background: none; pointer-events: auto; cursor: pointer; } .film__marks button::after { content: ""; position: absolute; left: 7px; bottom: 2px; width: 10px; height: 10px; border-radius: 50% 50% 50% 0; background: var(--text-muted); transform: rotate(-45deg); } .film__marks button.is-on::after, .film__marks button:hover::after { background: var(--accent); }
+@media (max-width: 640px) { .film__pic { border-radius: 0; } .film__in { height: 68cqw; font-size: 2.5cqw; padding-inline: 3cqw; } .film__key { height: 54cqw; } .film__bar { padding: 0 var(--sp-3) 0 var(--sp-1); } .film__marks button { pointer-events: none; } }
+.page { display: grid; grid-template-columns: 440px minmax(0, 1fr); gap: var(--sp-10); max-width: 1240px; margin: 0 auto; padding: var(--sp-6); } .page > * { min-width: 0; }
+.left { position: sticky; top: var(--sp-6); align-self: start; display: grid; gap: var(--sp-5); max-height: calc(100dvh - 48px); } .left > * { min-width: 0; }
+.words { max-width: 66ch; padding-bottom: 120px; font-size: 17px; line-height: 32px; } .words h1 { margin-bottom: var(--sp-4); } .words p { margin: 0 0 var(--sp-5); } .words h2 { margin: 0 0 2px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+.s { padding: 3px 1px; border-radius: 4px; cursor: text; } .s.is-said { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 6px; } .s:focus { outline: 0; } .s:focus-visible, .s.is-picked { outline: 2px solid var(--accent); outline-offset: 1px; }
+.s mark { padding: 3px 0; background: color-mix(in oklab, var(--warn) 26%, var(--surface)); color: var(--text); font-weight: inherit; text-decoration: none; cursor: pointer; } .s mark.has-note { border-bottom: 2px solid var(--warn); }
+.bar { display: flex; gap: 2px; padding: 4px; } .bar .ui-btn { white-space: nowrap; } .bar form { display: grid; gap: var(--sp-2); width: 300px; padding: 6px; }
+.mine { display: grid; grid-template-rows: auto minmax(0, 1fr); min-height: 0; } .mine ul { margin: var(--sp-2) 0 0; padding: 0; overflow: auto; list-style: none; } .mine li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--sp-3); align-items: start; padding: 10px 0; border-top: 1px solid var(--line); } .mine li p { margin: 3px 0 0; line-height: 22px; overflow-wrap: anywhere; } .mine li small { display: block; color: var(--text-muted); font-size: var(--fs-13); } .head { display: flex; align-items: center; gap: 8px; }
+.phone { display: none; }
+@media (max-width: 860px) { .page { display: block; padding: 0; } .left { position: sticky; top: 0; z-index: 3; gap: 0; background: var(--surface); border-bottom: 1px solid var(--line); } .words { padding: var(--sp-5) var(--sp-4) 140px; } .left .mine { display: none; } .phone { display: flex; position: fixed; right: 16px; bottom: 16px; box-shadow: var(--shadow); } .mine li p { margin-top: 11px; } }
+</style>
+</head>
+<body>
+<header class="top"><b>Spreadsheets for work</b><span>Lesson 9 of 24</span></header>
+<div class="page">
+  <div class="left"><div id="film"></div><section class="mine" aria-labelledby="mine-t"><div class="head"><h2 id="mine-t">My highlights</h2><span class="ui-muted" data-count></span></div><ul data-list></ul></section></div>
+  <main class="words"><h1>Keep one cell fixed when you copy a formula</h1><p class="ui-small ui-muted" id="how">Select words to highlight them.</p><div id="words"></div></main>
+</div>
+<button class="ui-btn ui-btn--lg phone" data-ui-dialog="sheet">My highlights <span data-count></span></button>
+<dialog class="ui-dialog ui-dialog--sheet" id="sheet" aria-labelledby="sh-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="sh-t">My highlights</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body mine"><ul data-list></ul></div></dialog>
+<div class="ui-popover ui-popover--flush" id="bar" popover="manual" role="group" aria-label="With these words"><div class="bar"></div></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, clamp = (n, a, b) => Math.min(b, Math.max(a, n));
+const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+const TITLE = 'Keep one cell fixed when you copy a formula';
+const END = 172;
+const WORDS = [
+  [0, 'Priya sold 42,500 this month, and her commission is 8 per cent.'], [7, 'The rate sits in one place, in cell E2.'], [14, 'So in C2 we write B2 times E2, and the answer is right.'],
+  [24, 'Now copy that formula down to everybody else.'], [31, 'And every other commission comes out as nothing.'],
+  [40, 'Look at what C3 holds now: B3 times E3.'], [48, 'B2 has become B3, and that is what we wanted.'], [56, 'But E2 has become E3, and E3 is empty.'], [65, 'A copied formula moves every cell in it by the same step.'],
+  [76, 'To keep a cell where it is, put a dollar sign before the letter and before the number.'], [88, 'So write B2 times dollar E dollar 2, and copy it down again.'], [98, 'Now every row finds the rate, and all five answers are right.'],
+  [110, 'You do not have to type the dollar signs.'], [116, 'Click the cell in the formula and press F4.'], [124, 'On some laptops you hold Fn and press F4.'],
+  [134, 'One dollar sign locks one half.'], [141, 'Before the letter it locks the column, before the number it locks the row.'], [153, 'You need that when you copy to the side as well as down.'], [162, 'Now try it yourself, with five prices and one discount.'],
+];
+const PEOPLE = [['Priya', 42500], ['Malik', 38200], ['Imogen', 51900], ['Tomasz', 27400], ['Ana', 33750]];
+function picture(t) {
+  if (t >= 110 && t < 134) return '<div class="film__key"><b>F4</b><span>E2 &rarr; $E$2</span></div>';
+  if (t >= 134) return '<div class="film__key"><span>$E2 locks the column</span><span>E$2 locks the row</span><span>$E$2 locks both</span></div>';
+  const copied = t >= 24, fixed = t >= 98, wrong = t >= 31 && !fixed, bar = fixed ? ['C3', '=B3*$E$2'] : t >= 88 ? ['C2', '=B2*$E$2'] : t >= 40 ? ['C3', '=B3*E3'] : ['C2', '=B2*E2'];
+  const n = (v, d = 0) => v.toLocaleString('en-AU', { minimumFractionDigits: d });
+  return `<div class="sheet"><p><span>${bar[0]}</span>${bar[1]}</p><table><tr><td>Name</td><td>Sales</td><td>Commission</td><td>Rate</td></tr>${PEOPLE.map(([who, v], i) =>
+    `<tr><td>${who}</td><td>${n(v)}</td><td class="${wrong && i ? 'is-bad ' : ''}${bar[0] === `C${i + 2}` ? 'is-on' : ''}">${!i || fixed ? n(v * .08, 2) : copied && t >= 31 ? '0.00' : ''}</td><td class="${i === 1 && t >= 56 && t < 88 ? 'is-empty' : ''}">${i ? '' : '8%'}</td></tr>`).join('')}</table></div>`;
+}
+const wordAt = (t) => WORDS.findLast(([a]) => a <= t);
+/* film(place, { at, marks, time }): marks() gives [{ t, id, label }], time(t) runs when the second changes */
+function film(place, { at = 0, marks = () => [], time = () => {}, pick = () => {} } = {}) {
+  place.classList.add('film');
+  place.innerHTML = `<div class="film__pic"><div class="film__in" role="img" aria-label="A spreadsheet with sales and commission"></div><p class="film__words"></p></div>
+    <div class="film__bar"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-play aria-label="Play">${ui.icon('play')}</button><div class="film__line"><input class="ui-range" type="range" min="0" max="${END}" value="${at}" aria-label="Place in the video"><div class="film__marks"></div></div><time></time></div>`;
+  const pic = $('.film__in', place), cap = $('.film__words', place), line = $('input', place), btn = $('[data-play]', place), pins = $('.film__marks', place);
+  let shown = -1, drawn = '', last = 0;
+  const f = { t: at, playing: false,
+    draw() { const s = Math.floor(f.t); if (s === shown) return; shown = s; const p = picture(s); if (p !== drawn) pic.innerHTML = drawn = p; cap.textContent = wordAt(s)[1]; line.value = s; line.setAttribute('aria-valuetext', clock(s)); $('time', place).textContent = `${clock(s)} / ${clock(END)}`; f.lit(); time(s); },
+    set(on) { if (on && f.t >= END) f.t = 0; f.playing = on; btn.innerHTML = ui.icon(on ? 'pause' : 'play'); btn.setAttribute('aria-label', on ? 'Pause' : 'Play'); last = 0; if (on) requestAnimationFrame(step); },
+    play() { f.set(true); }, pause() { f.set(false); }, seek(t) { f.t = clamp(t, 0, END); f.draw(); },
+    marks() { pins.innerHTML = marks().map((m) => `<button type="button" tabindex="-1" data-t="${m.t}" data-id="${m.id}" aria-label="${esc(m.label)}, ${clock(m.t)}" style="left:${m.t / END * 100}%"></button>`).join(''); f.lit(); },
+    lit() { const now = $$('button', pins).findLast((b) => +b.dataset.t <= f.t + .5 && f.t - b.dataset.t < 12); $$('button', pins).forEach((b) => b.classList.toggle('is-on', b === now)); } };
+  const step = (n) => { if (!f.playing) return; if (last && !hf.paused) f.t += Math.min(.25, (n - last) / 1000); last = n; if (f.t >= END) { f.t = END; f.set(false); } f.draw(); requestAnimationFrame(step); };
+  btn.onclick = () => f.set(!f.playing); line.oninput = () => f.seek(+line.value);
+  pins.onclick = (e) => { const b = e.target.closest('button'); if (b) { f.seek(+b.dataset.t); pick(b.dataset.id); } };
+  f.marks(); queueMicrotask(() => f.draw()); return f;
+}
+/* a highlight is { id, s: sentence, a, b: letters from and to, note } ; one over several sentences is kept as parts with the same id */
+let id = 3, marks = [{ id: 1, s: 7, a: 0, b: 37, note: '' }, { id: 2, s: 10, a: 9, b: 35, note: 'Also for the freight rate' }], pick = null, video;
+const HEADS = { 0: 'What goes wrong', 5: 'Why it happens', 9: 'The dollar sign', 12: 'The quick key', 15: 'Locking one half' };
+const box = $('#words'), bar = $('#bar'), inner = $('.bar'), sent = (i) => $(`.s[data-i="${i}"]`);
+const inside = (i) => { const t = WORDS[i][1]; let out = '', p = 0; for (const m of marks.filter((x) => x.s === i).sort((x, y) => x.a - y.a)) { out += esc(t.slice(p, m.a)) + `<mark data-id="${m.id}" class="${m.note ? 'has-note' : ''}">${esc(t.slice(m.a, m.b))}</mark>`; p = m.b; } return out + esc(t.slice(p)); };
+{ let html = ''; WORDS.forEach((w, i) => { if (HEADS[i]) html += `${i ? '</p>' : ''}<h2>${HEADS[i]}</h2><p>`; html += `<span class="s" data-i="${i}" tabindex="${i ? -1 : 0}" role="button" aria-label="${clock(w[0])}, ${esc(w[1])}"></span> `; }); box.innerHTML = html + '</p>'; }
+const paint = () => WORDS.forEach((_, i) => { sent(i).innerHTML = inside(i); });
+const all = () => { const by = new Map(); marks.toSorted((x, y) => x.s - y.s || x.a - y.a).forEach((m) => { const h = by.get(m.id) || { id: m.id, t: WORDS[m.s][0], text: '', note: '' }; h.text += (h.text ? ' ' : '') + WORDS[m.s][1].slice(m.a, m.b); h.note ||= m.note; by.set(m.id, h); }); return [...by.values()]; };
+function draw() { paint(); const hs = all(); $$('[data-count]').forEach((e) => { e.textContent = hs.length || ''; });
+  $$('[data-list]').forEach((u) => { u.innerHTML = hs.map((h) => `<li data-id="${h.id}"><button class="at" type="button" aria-label="Play from ${clock(h.t)}">${clock(h.t)}</button><p>${esc(h.text)}${h.note ? `<small>${esc(h.note)}</small>` : ''}</p><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-del aria-label="Remove highlight">${ui.icon('x', 'sm')}</button></li>`).join('') || '<li class="ui-muted" style="display:block">Words you highlight are kept here, with their place in the video.</li>'; }); video?.marks(); }
+const hide = () => { ui.hide(bar); $$('.is-picked').forEach((e) => e.classList.remove('is-picked')); pick = null; };
+function buttons(old) { inner.innerHTML = old ? `<button class="ui-btn ui-btn--ghost" data-do="note">${ui.icon('edit', 'sm')}${old.note ? 'Change note' : 'Add note'}</button><button class="ui-btn ui-btn--ghost" data-do="del">Remove</button>`
+  : `<button class="ui-btn ui-btn--primary" data-do="mark">Highlight</button><button class="ui-btn ui-btn--ghost" data-do="note">Add note</button>`; inner.insertAdjacentHTML('beforeend', '<button class="ui-btn ui-btn--ghost" data-do="play">Play</button>'); }
+function show(parts, rect, old) { hide(); pick = { parts, old }; buttons(old); ui.show(bar, sent(parts[0].s), { at: { x: rect.left, y: rect.bottom + 6 }, manual: true }); }
+function fromSelection() { const sel = getSelection(); if (!sel.rangeCount || sel.isCollapsed) return false; const r = sel.getRangeAt(0), parts = [];
+  $$('.s', box).forEach((el) => { if (!r.intersectsNode(el)) return; const at = (node, off) => { const q = document.createRange(); q.selectNodeContents(el); q.setEnd(node, off); return q.toString().length; }; let a = el.contains(r.startContainer) ? at(r.startContainer, r.startOffset) : 0, b = el.contains(r.endContainer) ? at(r.endContainer, r.endOffset) : el.textContent.length; const t = el.textContent;
+    while (a > 0 && /\S/.test(t[a - 1]) && /\S/.test(t[a] || ' ')) a--; while (b < t.length && /\S/.test(t[b]) && /\S/.test(t[b - 1] || ' ')) b++; while (a < b && t[a] === ' ') a++; while (b > a && t[b - 1] === ' ') b--; if (b > a) parts.push({ s: +el.dataset.i, a, b }); });
+  if (!parts.length) return false; show(parts, r.getClientRects()[r.getClientRects().length - 1] || r.getBoundingClientRect()); return true; }
+function add(note = '') { const n = ++id; for (const p of pick.parts) { marks = marks.flatMap((m) => m.s !== p.s || m.b <= p.a || m.a >= p.b ? [m] : (note ||= m.note, p.a = Math.min(p.a, m.a), p.b = Math.max(p.b, m.b), [])); marks.push({ id: n, ...p, note }); } getSelection().removeAllRanges(); const s = pick.parts[0].s; hide(); draw(); sent(s).focus({ preventScroll: true }); ui.say('Highlighted'); }
+function drop(i) { const was = marks; marks = marks.filter((m) => m.id !== i); hide(); draw(); ui.toast('Highlight removed', { action: 'Undo', onAction() { marks = was; draw(); } }); }
+function whole(el) { const i = +el.dataset.i; show([{ s: i, a: 0, b: WORDS[i][1].length }], el.getClientRects()[0]); el.classList.add('is-picked'); }
+/* drag selects words; a plain press takes the whole sentence; a press on a highlight changes it */
+box.addEventListener('pointerup', (e) => setTimeout(() => { if (fromSelection()) return; const m = e.target.closest?.('mark'), s = e.target.closest?.('.s'); if (m) { const old = all().find((h) => h.id === +m.dataset.id); show(marks.filter((x) => x.id === old.id), m.getBoundingClientRect(), old); } else if (s) whole(s); }, 10));
+document.addEventListener('selectionchange', () => { if (hf.touch || matchMedia('(pointer:coarse)').matches) { clearTimeout(box.t); box.t = setTimeout(() => { if (!getSelection().isCollapsed && box.contains(getSelection().anchorNode)) fromSelection(); }, 400); } });
+document.addEventListener('pointerdown', (e) => { if (!e.target.closest('#bar, .s')) hide(); });
+box.onkeydown = (e) => { const s = e.target.closest('.s'); if (!s) return; const i = +s.dataset.i, go = { ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i - 1, ArrowLeft: i - 1, Home: 0, End: WORDS.length - 1 }[e.key];
+  if (go !== undefined) { e.preventDefault(); const n = sent(clamp(go, 0, WORDS.length - 1)); hide(); $$('.s').forEach((x) => { x.tabIndex = x === n ? 0 : -1; }); n.focus(); n.scrollIntoView({ block: 'nearest' }); }
+  else if (e.key === 'h') { whole(s); add(); } else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); const m = $('mark', s), old = m && all().find((h) => h.id === +m.dataset.id); old ? show(marks.filter((x) => x.id === old.id), m.getBoundingClientRect(), old) : whole(s); $('button', inner).focus(); } };
+bar.addEventListener('keydown', (e) => { if (e.key === 'Escape') { const s = pick?.parts[0].s; hide(); if (s !== undefined) sent(s).focus(); } if (e.key === 'Enter' && !e.shiftKey && e.target.matches('textarea')) { e.preventDefault(); e.target.form.requestSubmit(); } });
+bar.addEventListener('pointerdown', (e) => { if (!e.target.closest('textarea')) e.preventDefault(); });
+bar.onclick = (e) => { const d = e.target.closest('[data-do]')?.dataset.do; if (!d) return; if (d === 'mark') add(); if (d === 'del') drop(pick.old.id); if (d === 'play') { const s = pick.parts[0].s; hide(); video.seek(WORDS[s][0]); video.play(); }
+  if (d === 'note') { const { parts, old } = pick; inner.innerHTML = `<form><textarea class="ui-textarea" rows="2" aria-label="Note" placeholder="Your note">${esc(old?.note || '')}</textarea><button class="ui-btn ui-btn--primary">Save</button></form>`; { const f = $('textarea', inner); f.focus(); f.setSelectionRange(f.value.length, f.value.length); }
+    $('form', inner).onsubmit = (ev) => { ev.preventDefault(); const v = $('textarea', inner).value.trim(); pick = { parts, old }; if (old) { marks.forEach((m) => { if (m.id === old.id) m.note = v; }); hide(); draw(); sent(parts[0].s).focus({ preventScroll: true }); } else add(v); }; } };
+document.addEventListener('click', (e) => { const li = e.target.closest('[data-list] li[data-id]'); if (!li) return; if (e.target.closest('[data-del]')) drop(+li.dataset.id); if (e.target.closest('.at')) { const h = all().find((x) => x.id === +li.dataset.id); $('#sheet').open && ui.close('sheet'); video.seek(h.t); video.play(); $(`mark[data-id="${h.id}"]`).scrollIntoView({ block: 'center' }); } });
+video = film($('#film'), { at: 56, marks: () => all().map((h) => ({ ...h, label: h.text })), time: (t) => { const i = WORDS.indexOf(wordAt(t)); $$('.s').forEach((s) => s.classList.toggle('is-said', +s.dataset.i === i)); } });
+document.addEventListener('ui:state', () => { if (ui.state === 'empty') marks = []; draw(); if (ui.state === 'selected') queueMicrotask(() => setTimeout(() => { sent(8).scrollIntoView({ block: 'center' }); whole(sent(8)); }, 60)); });
+</script>
+</body>
+</html>

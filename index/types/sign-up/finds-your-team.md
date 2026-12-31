@@ -94,6 +94,7 @@ One column. The button for a new workspace goes under its text too. Buttons go u
 - [Email-only sign-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up/email-only.md): Type your email, open the link we send, and you are in. No password.
 - Alternative to [Email-first sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in/email-first.md) in Sign-in: Type your email first, then get the right next step: password, SSO or sign-up.
 - Alternative to [Company lookup that fills the form](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes/company-lookup.md) in Search and pick fields: Pick a company from the public register; its number and address fill in.
+- Alternative to [Company looked up by number](https://mj1618.github.io/handfeel-ux-atlas/index/types/wholesale-accounts/company-lookup-application.md) in Wholesale and trade accounts: Type a company name or number, say "Yes, this is us", add your name and email.
 
 ## Tested by agents, not by people
 

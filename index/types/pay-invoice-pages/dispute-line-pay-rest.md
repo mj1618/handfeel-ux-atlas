@@ -112,6 +112,7 @@ One column: the invoice, then the payment. The form opens under its line at full
 - [Quote with change requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes/ask-for-a-change.md) in Quotes and approvals by customers: Say on each line what should differ. The next version shows only what changed.
 - [Self-service return request](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds/self-service-return-request.md) in Returns and refunds: The customer picks items, a reason and what they want, and gets a return code at once.
 - Alternative to [Forward to the person who pays](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages/approve-then-pay.md): Check the invoice, add a note, and send it to a colleague who pays.
+- Alternative to [Patient statement](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing/patient-statement.md) in Medical bills and insurance claims: What you owe on top, then charge, discount, insurer and copay as steps down to it.
 
 ## Tested by agents, not by people
 

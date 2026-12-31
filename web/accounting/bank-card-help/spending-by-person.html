@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Family cards: limits and spending</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+[hidden] { display: none !important; }
+[tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+.page { max-width: 640px; margin-inline: auto; }
+h1, h2, h3, p { margin: 0; overflow-wrap: anywhere; }
+h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.plastic { display: grid; align-content: space-between; aspect-ratio: 1.586; width: 100%; max-width: 340px; padding: 18px 20px; border-radius: 14px; background: var(--strong); color: var(--on-strong); font-variant-numeric: tabular-nums; }
+.plastic > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; } .plastic b { font-weight: var(--fw-strong); } .plastic .no { font-size: 18px; letter-spacing: 1.2px; }
+.plastic.is-off { background: var(--surface-2); color: var(--text); box-shadow: inset 0 0 0 1px var(--line-press); }
+.lines { margin: 0; padding: 0; list-style: none; } .lines > li { display: flex; align-items: center; gap: var(--sp-3); min-height: 56px; padding-block: 8px; border-bottom: 1px solid var(--line); } .lines > li:last-child { border-bottom: 0; } .lines .grow { flex: 1; min-width: 0; } .lines .ui-num { text-align: right; }
+.end { font-size: var(--fs-13); color: var(--text-muted); }
+.page { max-width: 1080px; } .panes { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: var(--sp-10); align-items: start; } .panes > * { min-width: 0; }
+.who { display: grid; gap: 8px; } .p { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px 12px; align-items: center; width: 100%; padding: 14px 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: var(--text); font: inherit; text-align: left; cursor: pointer; } .p:hover { background: var(--wash-1); } .p[aria-current="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); } .p .ui-progress { grid-column: 1 / -1; width: 100%; } .p .ui-num { text-align: right; font-weight: var(--fw-strong); }
+.big { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.022em; font-variant-numeric: tabular-nums; }
+.det { display: grid; gap: var(--sp-5); } .acts { display: flex; flex-wrap: wrap; gap: 8px; } .edit { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; padding: 16px; border-radius: var(--r-lg); background: var(--surface-2); } .edit .ui-control { width: 160px; } .edit .ui-error { flex-basis: 100%; }
+#back { display: none; justify-self: start; }
+@media (max-width: 860px) { .panes { grid-template-columns: minmax(0, 1fr); } .page.is-open .who, .page.is-open .ui-pagehead, .page:not(.is-open) .det { display: none; } #back { display: inline-flex; } .p[aria-current="true"] { border-color: var(--line-press); box-shadow: none; } .acts .ui-btn { flex: 1; min-height: 48px; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="h"></h1></div><div class="ui-pagehead__actions"><button class="ui-btn" id="add"><i data-ui-icon="user-plus"></i>Add a person</button></div><p class="ui-pagehead__lead" id="lead"></p></header>
+  <div class="panes" id="panes"><div class="who" id="who"></div><section class="det" id="det" aria-label="One person"></section></div>
+  <div class="ui-empty" id="none" hidden><i data-ui-art="people"></i><h3>Only you have a card</h3><p>Give a family member a card with a monthly limit.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="add2">Add a person</button></div></div>
+  <p class="end">Example data.</p>
+</main>
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], esc = ui.escape, m = n => ui.money(n), ic = (n, s) => ui.icon(n, s);
+const DN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const day = (n, long) => { const d = ui.date.addDays(ui.date.today(), n); return (long ? DN[d.getDay()] : DN[d.getDay()].slice(0, 3)) + ' ' + d.getDate() + ' ' + (long ? MN[d.getMonth()] : MN[d.getMonth()].slice(0, 3)); };
+const start = () => [
+  { n: 'Hannah', full: 'Hannah Cole (you)', i: 'HC', c: 1, no: '4471', lim: 0, buys: [['Corner Bean Cafe', 'Today, 12:08 pm', 14.5], ['Freshfields Supermarket', 'Yesterday', 382.35], ['Northgate Pharmacy', 'Sat 26 Dec', 23.9], ['Harbour Gym', 'Tue 1 Dec', 34]] },
+  { n: 'Daniel', full: 'Daniel Cole', i: 'DC', c: 2, no: '2209', lim: 800, buys: [['Kelso Petrol', 'Today, 8:20 am', 71.4], ['Tully Hardware', 'Sun 27 Dec', 164.95], ['Freshfields Supermarket', 'Thu 24 Dec', 118.2]] },
+  { n: 'Mia', full: 'Mia Cole', i: 'MC', c: 3, no: '6630', lim: 200, buys: [['Pagewell Books', 'Yesterday', 42.9], ['Citywide Cinema', 'Sat 26 Dec', 38], ['Juniper Clothing', 'Mon 21 Dec', 89.95], ['Tram ticket', 'Fri 18 Dec', 11]] },
+  { n: 'Ruth', full: 'Ruth Adeyemi-Cole', i: 'RA', c: 4, no: '9184', lim: 300, buys: [['Northgate Pharmacy', 'Wed 23 Dec', 46.1]] }];
+let P = start(), at = 2, edit = false, off = new Set(), open = false; const used = p => p.buys.reduce((s, b) => s + b[2], 0), near = p => p.lim && used(p) / p.lim >= .9;
+const cash = n => '$' + n.toLocaleString('en-AU');
+function head() { $('#h').textContent = 'Family cards'; $('#lead').textContent = `${m(P.reduce((s, p) => s + used(p), 0))} spent in December, 3 days to go`; }
+function list() { $('#who').innerHTML = P.map((p, i) => `<button class="p" data-i="${i}" aria-current="${i === at}"><span class="ui-avatar ui-avatar--${p.c}">${p.i}</span><span class="ui-two"><b>${p.full}</b><small>${off.has(i) ? 'Frozen' : p.lim ? `${m(Math.max(0, p.lim - used(p)))} left of ${cash(p.lim)}` : 'No limit'}</small></span><span class="ui-num">${m(used(p))}</span>${p.lim ? `<progress class="ui-progress ${near(p) ? 'ui-progress--warn' : ''}" max="${p.lim}" value="${Math.min(used(p), p.lim)}" aria-label="Spent of the limit"></progress>` : ''}</button>`).join(''); }
+function det() { const p = P[at], f = off.has(at), left = p.lim - used(p);
+  $('#det').innerHTML = `<button class="ui-btn ui-btn--ghost" id="back">${ic('chevron-left')}Family cards</button><div><h2 id="dh" tabindex="-1">${p.full}</h2><p class="big">${p.lim ? m(Math.max(0, left)) + ' left' : m(used(p)) + ' spent'}</p><p class="ui-muted">${p.lim ? `${m(used(p))} of ${cash(p.lim)} spent. Starts again on 1 January.` : 'Your own card has no limit.'} Card ending ${p.no}${f ? ', frozen' : ''}.</p></div>
+    <div class="acts">${p.lim ? `<button class="ui-btn ${near(p) ? 'ui-btn--primary' : ''}" id="chg" aria-expanded="${edit}">Change limit</button>` : ''}<button class="ui-btn" id="frz">${ic(f ? 'play' : 'pause')}${f ? 'Unfreeze' : 'Freeze card'}</button></div>
+    ${edit ? `<form class="edit" id="ef" novalidate><div class="ui-field"><label class="ui-label" for="nl">New monthly limit</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="nl" inputmode="numeric" value="${p.lim}" aria-describedby="nl-e"></div></div><button class="ui-btn ui-btn--primary ui-btn--lg">Save</button><button class="ui-btn ui-btn--lg" type="button" id="nx">Cancel</button><p class="ui-error" id="nl-e" hidden>${ic('alert', 'sm')}<span></span></p></form>` : ''}
+    <div><h2>December</h2><ul class="lines">${p.buys.length ? p.buys.map(b => `<li><span class="ui-two grow"><span>${b[0]}</span><small>${b[1]}</small></span><span class="ui-num">${m(b[2])}</span></li>`).join('') : '<li class="ui-muted">Nothing yet this month</li>'}</ul></div>`; }
+const all = () => { $('.page').classList.toggle('is-open', open); $('#panes').hidden = P.length < 2; $('#none').hidden = P.length > 1; $('#add').hidden = P.length < 2; head(); list(); det(); };
+$('#who').onclick = e => { const b = e.target.closest('.p'); if (!b) return; at = +b.dataset.i; edit = false; open = true; all(); if (innerWidth <= 860) { $('#dh').focus(); scrollTo(0, 0); } else $(`[data-i="${at}"]`).focus(); };
+$('#det').onclick = e => { const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'back') { open = false; all(); $(`[data-i="${at}"]`).focus(); }
+  if (b.id === 'chg' || b.id === 'nx') { edit = b.id === 'chg' && !edit; det(); edit ? $('#nl').focus() : $('#chg').focus(); }
+  if (b.id === 'frz') { const i = at, was = off.has(i), flip = () => { off.has(i) ? off.delete(i) : off.add(i); list(); det(); }; flip(); $('#frz').focus(); ui.toast(was ? `${P[i].n}’s card works again` : `${P[i].n}’s card is frozen`, { action: 'Undo', onAction: flip }); } };
+$('#det').addEventListener('submit', e => { e.preventDefault(); const v = +$('#nl').value.replace(/[$,\s]/g, ''), p = P[at], bad = !(v >= 10 && v <= 5000) ? 'Choose between $10 and $5,000.' : v < used(p) ? `${p.n} has spent ${m(used(p))} already. Freeze the card to stop it now.` : '';
+  if (bad) { $('#nl-e').hidden = false; $('#nl-e span').textContent = bad; $('#nl').setAttribute('aria-invalid', 'true'); return $('#nl').focus(); }
+  const was = p.lim; p.lim = v; edit = false; list(); det(); $('#chg').focus(); ui.toast(`${p.n} can spend ${cash(v)} a month`, { kind: 'good', action: 'Undo', onAction() { p.lim = was; list(); det(); } }); });
+$('#det').addEventListener('keydown', e => { if (e.key === 'Escape' && edit) { edit = false; det(); $('#chg').focus(); } });
+$('#add').onclick = $('#add2').onclick = () => ui.toast('Next: name, mobile number and limit, as in “Add another cardholder”');
+document.addEventListener('ui:state', () => { const s = ui.state; P = start(); at = 2; edit = s === 'change-limit'; open = s !== 'default'; off = new Set(s === 'frozen' ? [2] : []); if (s === 'nothing-spent') { P[3].buys = []; at = 3; } if (s === 'only-you') P = P.slice(0, 1), at = 0, open = false; all(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open in its own window: the order on a second screen</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  html, body { height: 100%; }
+  body { overflow: hidden; font-size: var(--fs-14); line-height: var(--lh-14); }
+  .desk { display: flex; flex-direction: column; height: 100dvh; }
+  .desk__bar { flex: none; display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 8px 16px; background: var(--surface); border-bottom: 1px solid var(--line); }
+  .desk__bar h1 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+  .desk__end { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+  /* what the panels hold */
+  .pb { container-type: inline-size; height: 100%; overflow-y: auto; overscroll-behavior: contain; background: var(--surface); }
+  .pb__in { padding: 12px 16px 16px; }
+  .mrow { display: block; width: 100%; padding: 10px 16px; border: 0; border-bottom: 1px solid var(--line); background: none; text-align: left; cursor: pointer; }
+  .mrow:hover { background: var(--wash-1); } .mrow[aria-current="true"] { background: var(--wash-accent); }
+  .mrow:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .mrow > span { display: flex; gap: 8px; justify-content: space-between; } .mrow b { font-weight: var(--fw-strong); }
+  .mrow b, .mrow small { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mrow small, .mrow time { color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; } .mrow small { display: block; }
+  .talk { display: flex; flex-direction: column; min-height: 100%; padding: 16px; gap: 12px; }
+  .talk h2, .pb h2 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  .say { max-width: 46ch; padding: 10px 12px; border-radius: var(--r-lg); background: var(--surface-2); } .say p { margin: 0; }
+  .say.is-us { align-self: flex-end; background: var(--wash-accent); }
+  .say small { display: block; margin-top: 4px; color: var(--text-muted); font-size: var(--fs-13); }
+  .reply { margin-top: auto; display: grid; gap: 8px; } .reply .ui-btn { justify-self: end; }
+  .reply textarea, .notes textarea { width: 100%; min-height: 76px; resize: none; }
+  .notes { display: flex; height: 100%; padding: 12px; } .notes textarea { flex: 1; }
+  .lines { margin: 12px 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .lines li { display: flex; gap: 12px; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .lines li > span:first-child { min-width: 0; overflow-wrap: anywhere; } .lines small { display: block; color: var(--text-muted); font-size: var(--fs-13); }
+  .facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 16px; margin: 12px 0 0; } .facts dt { color: var(--text-muted); } .facts dd { margin: 0; overflow-wrap: anywhere; }
+  .tot { display: flex; justify-content: space-between; gap: 12px; font-weight: var(--fw-strong); }
+  @media (max-width: 640px) { .mrow { min-height: 56px; } }
+  body { background: var(--surface-2); }
+  .stage { position: relative; height: 100dvh; padding: 20px 20px 12px; display: grid; grid-template-columns: minmax(0, 1fr) 396px; grid-template-rows: minmax(0, 1fr) 28px; gap: 0 28px; }
+  .screen { position: relative; min-width: 0; min-height: 0; display: flex; flex-direction: column; border: 7px solid var(--strong); border-radius: 12px; overflow: hidden; background: var(--surface); }
+  .screen--2 { background: color-mix(in oklab, var(--accent) 14%, var(--surface-2)); }
+  .cap { grid-row: 2; align-self: end; text-align: center; color: var(--text-muted); font-size: var(--fs-13); }
+  .app { flex: 1; min-height: 0; display: grid; grid-template-columns: 210px minmax(0, 1fr) 274px; } .app > * { min-width: 0; min-height: 0; } .app > * + * { border-left: 1px solid var(--line); }
+  .slot { display: flex; flex-direction: column; } .slot__head { flex: none; display: flex; align-items: center; gap: 4px; min-height: 48px; padding: 6px 8px 6px 16px; border-bottom: 1px solid var(--line); } .slot__head b { flex: 1; font-weight: var(--fw-strong); }
+  .slot__body { flex: 1; min-height: 0; } .gone { height: 100%; display: grid; align-content: start; justify-items: center; gap: 8px; padding: 40px 20px; text-align: center; background: var(--bg); } .gone p { margin: 0; } .gone svg.pic { width: 72px; color: var(--text-muted); }
+  .win { position: absolute; z-index: 5; display: flex; flex-direction: column; border-radius: var(--r-lg); overflow: hidden; background: var(--surface); box-shadow: 0 0 0 1px var(--line-press), var(--shadow); }
+  .win__bar { flex: none; display: flex; align-items: center; gap: 2px; min-height: 40px; padding: 4px 4px 4px 14px; background: var(--bg); border-bottom: 1px solid var(--line); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; } .win__bar b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: var(--fw-strong); } .win__bar:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .win__body { flex: 1; min-height: 0; } .win__size { position: absolute; right: 0; bottom: 0; width: 26px; height: 26px; padding: 0; border: 0; background: none; cursor: nwse-resize; touch-action: none; color: var(--text-muted); }
+  .note { margin-top: 16px; } .note textarea { width: 100%; min-height: 68px; resize: none; }
+  .win .pb h2 { display: none; }
+  .flip { display: none; }
+  @media (max-width: 1079px) { .stage { display: block; padding: 0; } .screen { height: 100%; border: 0; border-radius: 0; } .screen--2, .cap { display: none; } }
+  @media (max-width: 859px) { .app { display: block; } .app > * { height: 100%; border: 0 !important; } .app:not([data-at=messages]) > .a-messages, .app:not([data-at=conversation]) > .a-conversation, .app:not([data-at=order]) > .slot { display: none; }
+    .flip { flex: none; display: flex; border-top: 1px solid var(--line); background: var(--surface); } .flip button { flex: 1; min-height: 56px; border: 0; background: none; color: var(--text-muted); display: grid; justify-items: center; align-content: center; gap: 2px; font-size: var(--fs-12); } .flip button[aria-pressed=true] { color: var(--accent); font-weight: var(--fw-strong); } .flip button:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; } .win__bar { min-height: 48px; } .win { transition: left var(--dur-2) var(--ease-out), top var(--dur-2) var(--ease-out); } .win.is-held { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .win { transition: none !important; } }
+</style>
+</head>
+<body>
+<main class="stage" id="stage">
+  <div class="screen"><header class="desk__bar"><h1>Customer messages</h1></header>
+    <div class="app" id="app" data-at="conversation"><div class="a-messages"></div><div class="a-conversation"></div>
+      <section class="slot" aria-label="Order"><div class="slot__head" id="head"><b>Order</b><span class="ui-btn-group" id="pop"><button class="ui-btn ui-btn--sm" type="button" id="out"><i data-ui-icon="external sm"></i>Pop out</button><button class="ui-btn ui-btn--sm ui-btn--icon" type="button" data-ui-menu="ways" data-ui-align="end" data-ui-anchor="pop" aria-label="Where to open it"><i data-ui-icon="chevron-down sm"></i></button></span></div><div class="slot__body" id="slot"></div></section></div>
+    <div class="flip" role="group" aria-label="Show" data-ui-foot><button type="button" data-at="messages" aria-pressed="false"><i data-ui-icon="inbox"></i>Messages</button><button type="button" data-at="conversation" aria-pressed="true"><i data-ui-icon="chat"></i>Reply</button><button type="button" data-at="order" aria-pressed="false"><i data-ui-icon="box"></i>Order</button></div></div>
+  <div class="screen screen--2" id="two" aria-label="Second screen"></div>
+  <div class="cap">Screen 1</div><div class="cap">Screen 2</div>
+</main>
+<div class="ui-menu" id="ways" popover></div>
+<script>
+/* The work: messages from customers of a shop, and what belongs to each */
+const CASES = [
+  { who: 'Priya Raghunathan', subj: 'Swap two of the lamps', time: '9:42 am', no: '10482', st: 'To pack', placed: '27 December', ship: 14,
+    talk: [[0, 'Hi, I ordered four desk lamps yesterday. Could two of them be white instead of black?', '9:12 am'], [1, 'Hello Priya, that should work. Let me check that we have two white ones.', '9:30 am'], [0, 'Thank you. If not, please send the four black ones as they are.', '9:42 am']],
+    lines: [['Desk lamp, black', 4, 64], ['LED bulb, warm white', 4, 9.5], ['Cable clips, pack of 20', 1, 12]],
+    mail: 'priya@pellrowe.example', since: 'March 2023', n: 11, spent: 2846.4, to: '48 Napier Street, Fitzroy 3065' },
+  { who: 'Marcus Lindqvist-Oyelaran', subj: 'Invoice with our company name', time: '9:20 am', no: '10479', st: 'Sent', placed: '24 December', ship: 0,
+    talk: [[0, 'Could you put Lindqvist-Oyelaran & Partners on the invoice? Our bookkeeper sent it back.', '9:20 am']],
+    lines: [['Standing desk, oak, 160 cm', 2, 749], ['Cable tray', 2, 39]], mail: 'accounts@lindqvist-oyelaran.example', since: 'June 2021', n: 34, spent: 18920, to: 'Level 3, 210 Collins Street, Melbourne 3000' },
+  { who: 'Hannah Okafor', subj: 'Parcel says delivered, not here', time: '8:55 am', no: '10466', st: 'Delivered', placed: '21 December', ship: 14,
+    talk: [[0, 'Tracking says it was delivered on Thursday, but nothing has arrived. Can you look into it?', '8:55 am']],
+    lines: [['Desk lamp, white', 1, 64]], mail: 'hannah.okafor@mail.example', since: 'December 2026', n: 1, spent: 78, to: '9 Barkly Street, Brunswick 3056' },
+  { who: 'Tom Vella', subj: 'Return of one chair', time: 'Yesterday', no: '10441', st: 'Return open', placed: '15 December', ship: 0,
+    talk: [[0, 'One of the six chairs wobbles. I would like to send it back.', 'Yesterday, 4:10 pm'], [1, 'Sorry about that, Tom. The return label is in your email.', 'Yesterday, 4:40 pm']],
+    lines: [['Meeting chair, grey', 6, 185]], mail: 'tom@vellacafe.example', since: 'May 2024', n: 7, spent: 4310, to: '2 Station Place, Footscray 3011' },
+  { who: 'Aiko Brandt', subj: 'Do you ship to Hobart?', time: 'Yesterday', no: '10437', st: 'Not paid', placed: '14 December', ship: 32,
+    talk: [[0, 'Do you ship bookshelves to Hobart, and what would it cost?', 'Yesterday, 11:05 am']],
+    lines: [['Bookshelf, ash, tall', 1, 420]], mail: 'aiko.brandt@mail.example', since: 'December 2026', n: 1, spent: 0, to: '17 Salamanca Row, Hobart 7000' }];
+const STOCK = [['Desk lamp, white', 23], ['Desk lamp, black', 61], ['LED bulb, warm white', 240], ['Meeting chair, grey', 4], ['Standing desk, oak, 160 cm', 0], ['Bookshelf, ash, tall', 9], ['Cable clips, pack of 20', 118]];
+CASES.forEach((c) => { c.draft = ''; c.note = ''; }); CASES[0].note = 'Prefers delivery before noon.';
+let now = 0;
+const esc = ui.escape, sum = (c) => c.lines.reduce((s, l) => s + l[1] * l[2], c.ship);
+const PANELS = {
+  messages: { name: 'Messages', icon: 'inbox', draw: () => CASES.map((c, i) => `<button class="mrow" type="button" data-case="${i}"${i === now ? ' aria-current="true"' : ''}><span><b>${esc(c.who)}</b><time>${c.time}</time></span><small>${esc(c.subj)}</small></button>`).join('') },
+  conversation: { name: 'Conversation', icon: 'chat', draw: (c) => `<div class="talk"><h2>${esc(c.subj)}</h2>${c.talk.map((t) => `<div class="say${t[0] ? ' is-us' : ''}"><p>${esc(t[1])}</p><small>${t[0] ? 'You' : esc(c.who.split(' ')[0])}, ${t[2]}</small></div>`).join('')}<form class="reply"><textarea class="ui-input ui-textarea" aria-label="Reply to ${esc(c.who)}" placeholder="Reply to ${esc(c.who.split(' ')[0])}" data-keep="draft"></textarea><button class="ui-btn ui-btn--primary">Send reply</button></form></div>` },
+  order: { name: 'Order', icon: 'box', draw: (c) => `<div class="pb__in"><h2>Order ${c.no}</h2><div class="ui-small ui-muted">${c.st}, placed ${c.placed}</div><ul class="lines">${c.lines.map((l) => `<li><span>${esc(l[0])}<small>${l[1]} × ${ui.money(l[2])}</small></span><span class="ui-num">${ui.money(l[1] * l[2])}</span></li>`).join('')}<li><span>Delivery</span><span class="ui-num">${ui.money(c.ship)}</span></li></ul><div class="tot"><span>Total</span><span class="ui-num">${ui.money(sum(c))}</span></div></div>` },
+  customer: { name: 'Customer', icon: 'user', draw: (c) => `<div class="pb__in"><h2>${esc(c.who)}</h2><dl class="facts"><dt>Email</dt><dd>${esc(c.mail)}</dd><dt>Address</dt><dd>${esc(c.to)}</dd><dt>Since</dt><dd>${c.since}</dd><dt>Orders</dt><dd>${c.n}</dd><dt>Spent</dt><dd>${ui.money(c.spent)}</dd></dl></div>` },
+  stock: { name: 'Stock', icon: 'barcode', draw: () => `<div class="pb__in"><ul class="lines" style="margin:0;border-top:0">${STOCK.map((s) => `<li><span>${s[0]}</span><span class="ui-num">${s[1] || '<b style="color:var(--bad)">None left</b>'}</span></li>`).join('')}</ul></div>` },
+  notes: { name: 'Notes', icon: 'edit', draw: (c) => `<div class="notes"><textarea class="ui-input ui-textarea" aria-label="Notes about ${esc(c.who)}" placeholder="Notes only your team can see" data-keep="note"></textarea></div>` }
+};
+/* Every panel is one element that is moved, never drawn twice: text, cursor and scroll position survive */
+function fill(id) { const p = PANELS[id], c = CASES[now]; p.el.innerHTML = p.draw(c); p.el.querySelectorAll('[data-keep]').forEach((t) => { t.value = c[t.dataset.keep]; }); if (id === 'conversation') p.el.scrollTop = 1e5; }
+Object.keys(PANELS).forEach((id) => { const el = PANELS[id].el = document.createElement('div'); el.className = 'pb'; el.dataset.panel = id; fill(id); });
+function openCase(i) { now = i; ['conversation', 'order', 'customer', 'notes'].forEach(fill); PANELS.messages.el.querySelectorAll('[data-case]').forEach((b) => { if (+b.dataset.case === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); }); ui.emit(document.body, 'case', { i }); }
+function wire(doc) {
+  doc.addEventListener('click', (e) => { const b = e.target.closest('[data-case]'); if (b) openCase(+b.dataset.case); });
+  doc.addEventListener('input', (e) => { const k = e.target.dataset && e.target.dataset.keep; if (k) CASES[e.target.dataset.of || now][k] = e.target.value; });
+  doc.addEventListener('submit', (e) => { if (!e.target.matches('.reply')) return; e.preventDefault(); const c = CASES[now], t = c.draft.trim(); if (!t) { e.target.querySelector('textarea').focus(); return; } c.talk.push([1, t, 'just now']); c.draft = ''; fill('conversation'); PANELS.conversation.el.querySelector('textarea').focus(); ui.say('Reply sent'); });
+}
+wire(document);
+const $ = (id) => document.getElementById(id), wide = matchMedia('(min-width: 1080px)'), small = matchMedia('(max-width: 859px)');
+document.querySelector('.a-messages').append(PANELS.messages.el); document.querySelector('.a-conversation').append(PANELS.conversation.el);
+/* the part that travels: one element, wherever it is */
+let at = 'in', win = null, real = null, held = null, last = null, blocked = false;
+const part = document.createElement('div'); part.className = 'pb';
+function show() { const i = held ?? now, c = CASES[i], y = part.scrollTop; part.innerHTML = PANELS.order.draw(c).replace(/<\/div>$/, `<div class="note"><label class="ui-label" for="nt">Note for the packer</label><textarea class="ui-input ui-textarea" id="nt" data-keep="note" data-of="${i}"></textarea></div></div>`); part.querySelector('textarea').value = c.note; part.scrollTop = y; const t = 'Order ' + c.no; if (win) win.querySelector('b').textContent = t; if (real && !real.closed) real.document.title = t; if (at !== 'in') { const w = $('goneName'); if (w) w.textContent = t; } }
+document.addEventListener('case', () => { show(); if (small.matches) flip('conversation'); });
+const MON = '<svg class="pic" viewBox="0 0 72 44" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="6" width="34" height="26" rx="3" stroke-dasharray="4 4"/><path d="M40 19h8m-3-4 4 4-4 4"/><rect x="52" y="6" width="18" height="26" rx="3"/></svg>';
+function slot() {
+  $('pop').hidden = at !== 'in'; const s = $('slot');
+  if (at === 'in') { s.replaceChildren(part); if (blocked) { const d = document.createElement('div'); d.innerHTML = `<div class="ui-alert ui-alert--warn" style="margin:12px"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">The browser blocked the window</p><p>Allow pop-ups for this site, or keep the order on top of this page.</p><button class="ui-btn ui-btn--sm" type="button" data-way="top" style="margin-top:8px">Keep on top here</button></div></div>`; d.style.height = '100%'; d.style.overflow = 'auto'; part.style.height = 'auto'; d.append(part); s.replaceChildren(d); } else part.style.height = ''; return; }
+  part.style.height = ''; const where = { screen: 'is on screen 2', top: 'is in the small window', window: 'is in its own window' }[at];
+  s.innerHTML = `<div class="gone">${MON}<p><b id="goneName"></b><br><span class="ui-muted">${where}</span></p><button class="ui-btn" type="button" id="back">${ui.icon('undo', 'sm')}Bring it back</button><button class="ui-btn ui-btn--link" type="button" id="find">Show the window</button></div>`;
+  $('back').onclick = () => home(true); $('find').onclick = () => { if (real && !real.closed) real.focus(); else if (win) { win.style.zIndex = 6; win.querySelector('.win__bar').focus(); if (!hf.reducedMotion) win.animate([{ translate: '0' }, { translate: '0 -8px' }, { translate: '0' }], { duration: 240 }); } };
+}
+function out(way, focus = true) {
+  blocked = false; if (at !== 'in') clear();
+  if (way === 'window') { real = window.open('', 'order-window', 'popup,width=380,height=620'); if (!real) { at = 'in'; blocked = true; slot(); show(); ui.say('The browser blocked the window'); return; } const d = real.document; d.head.innerHTML = ''; document.querySelectorAll('link[rel=stylesheet], style').forEach((n) => { const c = n.cloneNode(true); if (c.href) c.href = n.href; d.head.append(c); }); d.documentElement.dataset.theme = hf.theme; d.documentElement.lang = 'en-AU'; d.body.replaceChildren(part); wire(d); at = 'window'; const r = real; r.addEventListener('pagehide', () => { if (real === r) { real = null; home(false); } }); slot(); show(); return; }
+  at = way; const W = $('stage').getBoundingClientRect(); let b;
+  if (way === 'screen') { const t = $('two').getBoundingClientRect(); b = last || { x: t.x + 32, y: t.y + 36, w: t.width - 64, h: Math.min(560, t.height - 72) }; } else { const w = small.matches ? Math.min(320, W.width - 24) : 262; b = { w, h: small.matches ? 250 : 290, x: W.width - w - (small.matches ? 12 : wide.matches ? 456 : 6), y: W.height - (small.matches ? 250 + 68 : 290 + 60) }; if (small.matches) b.y = 64; }
+  win = document.createElement('section'); win.className = 'win'; win.setAttribute('role', 'dialog'); win.setAttribute('aria-label', 'Order window'); win.box = b;
+  win.innerHTML = `<div class="win__bar" tabindex="0" role="group" aria-label="Order window. Arrow keys move it"><b></b><button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon ui-btn--toggle" type="button" id="hold" aria-pressed="${held !== null}" data-ui-tip="Stay on this order">${ui.icon('pin', 'sm')}</button><button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" type="button" id="shut" aria-label="Close and bring it back">${ui.icon('x', 'sm')}</button></div><div class="win__body"></div><button class="win__size" type="button" aria-label="Change size with the arrow keys"><svg viewBox="0 0 22 22" aria-hidden="true" fill="none" stroke="currentColor"><path d="M17 9l-8 8M17 14l-3 3"/></svg></button>`;
+  win.querySelector('.win__body').append(part); $('stage').append(win); place(); slot(); show(); $('shut').onclick = () => home(true); $('hold').onclick = () => { held = held === null ? now : null; $('hold').setAttribute('aria-pressed', held !== null); show(); ui.say(held === null ? 'Follows the message you open' : 'Stays on this order'); }; if (focus) win.querySelector('.win__bar').focus(); ui.say('Order opened in its own window');
+}
+function place() { const b = win.box, W = $('stage').getBoundingClientRect(); b.w = Math.max(240, Math.min(b.w, W.width - 8)); b.h = Math.max(180, Math.min(b.h, W.height - 8)); b.x = Math.max(4, Math.min(b.x, W.width - b.w - 4)); b.y = Math.max(4, Math.min(b.y, W.height - b.h - 4)); win.style.cssText = `left:${b.x}px;top:${b.y}px;width:${b.w}px;height:${b.h}px`; if (at === 'screen') last = b; }
+function clear() { if (win) win.remove(); win = null; if (real) { const r = real; real = null; if (!r.closed) { document.adoptNode(part); r.close(); } } held = null; }
+function home(focus) { clear(); at = 'in'; slot(); show(); if (small.matches && focus) flip('order'); if (focus) $('out').focus(); ui.say('The order is back in the page'); }
+$('out').addEventListener('click', () => out(wide.matches ? 'screen' : 'top'));
+['click', 'keydown'].forEach((t) => document.addEventListener(t, (e) => { if (!e.target.closest('[data-ui-menu="ways"]')) return; const it = (w, i, a, b) => `<button class="ui-menu__item" type="button" data-way="${w}">${ui.icon(i)}<span class="ui-two"><span>${a}</span><small>${b}</small></span></button>`; $('ways').innerHTML = (wide.matches ? it('screen', 'monitor', 'On the other screen', 'Remembers the place you give it') : '') + it('top', 'layers', 'Small window on top', 'Stays in sight over everything') + (small.matches ? '' : it('window', 'external', 'New browser window', 'A real one, to move anywhere')); }, true));
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-way]'); if (b) { if ($('ways').contains(b)) ui.hide($('ways')); out(b.dataset.way); if (small.matches) flip('conversation'); } const f = e.target.closest('.flip [data-at]'); if (f) flip(f.dataset.at); });
+function flip(to) { $('app').dataset.at = to; document.querySelectorAll('.flip button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.at === to)); if (to === 'conversation') PANELS.conversation.el.scrollTop = 1e5; }
+/* moving and sizing the window */
+$('stage').addEventListener('pointerdown', (e) => { if (e.button || !win || !win.contains(e.target)) return; const size = e.target.closest('.win__size'), bar = e.target.closest('.win__bar'); if (!size && (!bar || e.target.closest('button'))) return; const b = win.box, was = { ...b }, x = e.clientX, y = e.clientY; win.classList.add('is-held');
+  const move = (m) => { if (size) { b.w = was.w + m.clientX - x; b.h = was.h + m.clientY - y; } else { b.x = was.x + m.clientX - x; b.y = was.y + m.clientY - y; } place(); }, up = () => { stop(); if (small.matches && win && !size) { const W = $('stage').getBoundingClientRect(); b.x = b.x + b.w / 2 < W.width / 2 ? 12 : W.width - b.w - 12; b.y = b.y + b.h / 2 < W.height / 2 ? 64 : W.height - b.h - 68; place(); } }, key = (k) => { if (k.key === 'Escape') { stop(); Object.assign(b, was); place(); } };
+  const stop = () => { win && win.classList.remove('is-held'); removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); removeEventListener('keydown', key); }; addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', up); addEventListener('keydown', key); });
+$('stage').addEventListener('keydown', (e) => { if (!win) return; const d = { ArrowLeft: [-16, 0], ArrowRight: [16, 0], ArrowUp: [0, -16], ArrowDown: [0, 16] }[e.key], b = win.box; if (d && e.target.matches('.win__bar')) { e.preventDefault(); b.x += d[0]; b.y += d[1]; place(); } else if (d && e.target.matches('.win__size')) { e.preventDefault(); b.w += d[0]; b.h += d[1]; place(); } });
+addEventListener('resize', () => { if (win) { if (at === 'screen' && !wide.matches) { last = null; out('top', false); } else place(); } });
+addEventListener('pagehide', () => { if (real) real.close(); }); hf.on('theme', (k) => { if (real) real.document.documentElement.dataset.theme = k; });
+document.addEventListener('ui:state', () => { const s = ui.state; clear(); last = null; at = 'in'; blocked = false; show(); slot();
+  if (s === 'default') out(wide.matches ? 'screen' : 'top', false); if (s === 'small-window-on-top') out('top', false); if (s === 'blocked') { blocked = true; slot(); if (small.matches) flip('order'); } if (s === 'in-the-page' && small.matches) flip('order'); if (s === 'stays-on-this-order') { out(wide.matches ? 'screen' : 'top', false); $('hold').click(); openCase(2); } });
+</script>
+</body>
+</html>

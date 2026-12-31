@@ -95,6 +95,7 @@ Days are 52 px high and show "5:30" without pm. The chosen day sticks to the bot
 - [Preferred days and times first](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/your-times-first.md): Tick the days and hours that suit you; only free times that fit are listed, soonest first.
 - Alternative to [Month calendar of events](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-discovery-pages/month-calendar-of-events.md) in Event listing pages: A whole month with event names in each day, and the chosen day in full beside it.
 - Alternative to [Holiday rental website with calendar first](https://mj1618.github.io/handfeel-ux-atlas/index/types/holiday-rental-websites/availability-calendar-first.md) in Holiday rental websites: Two months with a price in every free night. Press the day you arrive and the day you leave.
+- Alternative to [Moving company website: price by rooms and distance](https://mj1618.github.io/handfeel-ux-atlas/index/types/delivery-and-moving-websites/moving-website-price-by-rooms.md) in Courier, freight and moving websites: Bedrooms, two places and a day give a price range at once, with packing and storage to add.
 
 ## Tested by agents, not by people
 

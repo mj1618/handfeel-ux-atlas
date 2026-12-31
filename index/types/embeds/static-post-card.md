@@ -73,3 +73,4 @@ Full width, same parts. Several cards stand under each other.
 - [Text post](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-posts/text-post.md) in Social posts and likes: Person, time and text, cut after six lines, with like, comment and share below.
 - Alternative to [Click to load](https://mj1618.github.io/handfeel-ux-atlas/index/types/embeds/click-to-load.md): A still picture and a button stand in for the video, map or post until you press.
 - Alternative to [Embedded profile feed](https://mj1618.github.io/handfeel-ux-atlas/index/types/embeds/profile-feed.md): A box with your account, a Follow button and your latest posts to scroll.
+- Alternative to [Repository card](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-package-pages/repository-card.md) in Code package and project pages: One project in a card: name, one sentence, language, stars and last change.

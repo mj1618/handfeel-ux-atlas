@@ -73,6 +73,7 @@ The paragraph button is always visible, because the phone puts its own menu at a
 - phone: An entry in the phone’s own selection menu, answer in a sheet.
 - e-reader: Hold a word for its meaning, and collect them in a list.
 - desktop: A key looks up the marked words in any app.
+- Equivalent to [Translator with two boxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/translators/two-box-translator.md) in Translators: Your text on the left, the translation on the right. It changes as you type.
 
 ## Also consider
 

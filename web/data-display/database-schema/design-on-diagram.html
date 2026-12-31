@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual table designer on a diagram</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 340px; height: 100dvh; min-height: 480px; } .stage { position: relative; min-width: 0; min-height: 0; display: grid; } .tools { position: absolute; left: 16px; top: 16px; z-index: 2; display: flex; gap: 8px; } .tools .ui-btn:not(.ui-btn--primary) { background: var(--surface-float); }
+  .side { border-left: 1px solid var(--line); padding: 20px 20px 32px; overflow-y: auto; min-width: 0; } .side h2 { margin: 24px 0 8px; font-size: var(--fs-14); } .side > p { margin: 0; color: var(--text-muted); } .fl { display: grid; grid-template-columns: minmax(0, 1fr) 104px 32px; gap: 6px; margin-bottom: 6px; align-items: center; } .fl b, .fl em { font-style: normal; font-weight: 400; padding: 0 10px; line-height: 36px; overflow-wrap: anywhere; } .fl em { color: var(--text-muted); } .lk { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--line); } .lk span { flex: 1; min-width: 0; } .foot { margin-top: 28px; }
+  .dg { position: relative; overflow: hidden; background: var(--bg); touch-action: none; cursor: grab; min-width: 0; min-height: 0; } .dg.is-pan { cursor: grabbing; } .dg__in { position: absolute; left: 0; top: 0; transform-origin: 0 0; } .dg svg.wires { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; pointer-events: none; }
+  .wires path { fill: none; stroke: color-mix(in oklab, var(--text-muted) 65%, var(--bg)); stroke-width: 1.5; } .wires .on path { stroke: var(--accent); stroke-width: 2.5; }
+  .tb { position: absolute; width: 204px; background: var(--surface); border: 1px solid var(--line-press); border-radius: var(--r-md); user-select: none; cursor: pointer; } .tb:hover { border-color: var(--line-field); } .tb.is-near { border-color: var(--accent); } .tb.is-on { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+  .tb__name { display: block; width: 100%; height: 34px; padding: 0 12px; border: 0; background: none; color: inherit; font: 600 14px/34px var(--font-ui); text-align: left; cursor: inherit; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .tb__name:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--r-md); }
+  .tb ul { list-style: none; margin: 0; padding: 4px 0; border-top: 1px solid var(--line); } .tb li { position: relative; display: flex; gap: 8px; height: 24px; padding: 0 12px; font-size: 13px; line-height: 24px; } .tb li span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .tb li em { font-style: normal; color: var(--text-muted); } .tb .k span { font-weight: 600; } .tb.is-flat { width: 144px; } .tb.is-flat .tb__name { height: 44px; line-height: 44px; text-align: center; padding: 0 8px; } .tb li.lit { background: var(--wash-accent); }
+  .zoom { position: absolute; right: 16px; bottom: 16px; z-index: 2; display: flex; gap: 8px; } .zoom .ui-btn { background: var(--surface-float); }
+  .plug { position: absolute; right: -9px; top: 26px; z-index: 1; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--accent); background: var(--surface); cursor: crosshair; display: grid; place-items: center; touch-action: none; } .plug::before { content: ""; position: absolute; inset: -9px; } .tb .plug { display: none; } .tb:is(:hover, .is-on, :focus-within) .plug { display: grid; } .tb.is-flat .plug { display: none; } .plug::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); } .tb.is-over { border-color: var(--accent); background: var(--wash-accent); box-shadow: 0 0 0 3px var(--accent); }
+  .rubber { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; } .rubber path { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-dasharray: 6 5; } .kinds { display: grid; gap: 4px; width: 300px; } .kinds p { margin: 0 0 8px; font-weight: 600; } .kinds button { height: auto; padding-block: 8px; justify-content: flex-start; text-align: left; white-space: normal; }
+  @media (max-width: 860px) { .wrap { grid-template-columns: minmax(0, 1fr); grid-template-rows: 500px auto; height: auto; } .side { border-left: 0; border-top: 1px solid var(--line); padding: 16px 16px 40px; } .tools { left: 12px; top: 12px; } .fl { grid-template-columns: minmax(0, 1fr) 116px 44px; } }
+</style>
+</head>
+<body>
+<main class="wrap"><div class="stage"><div class="tools"><button class="ui-btn ui-btn--primary" id="new"><i data-ui-icon="plus"></i>Add table</button><button class="ui-btn ui-btn--icon" id="undo" data-ui-tip="Undo" data-ui-tip-key="mod+z" disabled><i data-ui-icon="undo"></i></button></div><div class="dg" id="dg" role="group" aria-label="Tables of the shop database"></div><svg class="rubber" id="rub" aria-hidden="true"></svg></div><aside class="side" id="side" aria-label="Chosen table"></aside></main>
+<div class="ui-popover" id="how" popover><div class="kinds" id="kinds"></div></div>
+<script>
+/* ---- The database of an online shop. The same tables in every option. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+/* name type [key] [need] [unique] [> table]. need: a row cannot be saved without it */
+const SHOP = `customers
+id number key
+name text need
+email text need unique
+phone text
+created_at date need
+addresses
+id number key
+customer_id number need >customers
+street text need
+suburb text need
+postcode text need
+orders
+id number key
+customer_id number need >customers
+address_id number >addresses
+status choice need
+total money need
+placed_at date need
+note text
+order_items
+id number key
+order_id number need >orders
+product_id number need >products
+quantity number need
+price money need
+products
+id number key
+category_id number >categories
+name text need
+sku text need unique
+price money need
+stock number need
+categories
+id number key
+name text need unique
+payments
+id number key
+order_id number need >orders
+amount money need
+method choice need
+paid_at date`;
+const readShop = () => { const out = []; for (const l of SHOP.split('\n')) { const [name, type, ...rest] = l.split(' '); if (!type) { out.push({ name, fields: [] }); continue; } out.at(-1).fields.push({ name, type, key: rest.includes('key'), need: rest.includes('need') || rest.includes('key'), unique: rest.includes('unique'), to: rest.find((r) => r[0] === '>')?.slice(1) || '' }); } return out; };
+const one = (t) => ({ customers: 'customer', addresses: 'address', orders: 'order', order_items: 'order item', products: 'product', categories: 'category', payments: 'payment' }[t] || t.replace(/_/g, ' ').replace(/ies$/, 'y').replace(/s$/, '')), many = (t) => t.replace(/_/g, ' ');
+/* ---- The diagram: boxes, lines, a tidy layout, drag, zoom ---- */
+function Diagram(host, o) {
+  const inner = document.createElement('div'); inner.className = 'dg__in'; host.prepend(inner);
+  let tables = [], at = {}, via = {}, moved = new Set(), sel = '', view = { x: 0, y: 0, k: 1 }, flat = false, drag = null, own = false;
+  const W = () => flat ? 144 : 204, H = (t) => flat ? 46 : 36 + (t.fields.length ? 9 : 0) + t.fields.length * 24, get = (n) => tables.find((t) => t.name === n);
+  const links = () => tables.flatMap((t) => t.fields.filter((f) => f.to && get(f.to)).map((f) => ({ from: t.name, field: f.name, to: f.to, need: f.need, unique: f.unique })));
+  /* Columns by what a table points at; tables that are pointed at come first. Long lines get a free lane. */
+  function tidy() {
+    const rank = {}, find = (n, seen = []) => rank[n] ??= seen.includes(n) ? 0 : Math.max(-1, ...get(n).fields.filter((f) => f.to && f.to !== n && get(f.to) && !seen.includes(f.to)).map((f) => find(f.to, [...seen, n]))) + 1;
+    tables.forEach((t) => find(t.name)); at = {}; via = {}; moved.clear();
+    const cols = [], push = (r, x) => (cols[r] ||= []).push(x), gap = flat ? 16 : 28, step = flat ? 104 : 288;
+    tables.forEach((t) => push(rank[t.name], { id: t.name, s: flat ? W() : H(t), up: [] })); const node = {}; cols.flat().forEach((n) => { node[n.id] = n; });
+    links().forEach((l) => { let prev = node[l.to]; const key = l.from + '.' + l.field; for (let r = rank[l.to] + 1; r < rank[l.from]; r++) { const d = { id: key + r, lane: key, s: flat ? 12 : 16, up: [prev] }; push(r, d); prev = d; } if (prev && l.from !== l.to) node[l.from].up.push(prev); });
+    const mid = (n) => n.p + n.s / 2;
+    for (let r = 0; r < cols.length; r++) { const c = cols[r] ||= []; c.forEach((n) => { n.want = n.up.length ? n.up.reduce((a, u) => a + mid(u), 0) / n.up.length : 0; }); if (r) c.sort((a, b) => a.want - b.want); let p = -1e9; c.forEach((n) => { n.p = Math.max(p, r ? n.want - n.s / 2 : p < 0 ? 0 : p); p = n.p + n.s + gap; }); const low = Math.min(...c.map((n) => n.p)); if (low < 0 && !flat) c.forEach((n) => { n.p -= low; }); }
+    if (flat) { const wide = Math.max(...cols.map((c) => c.length ? c.at(-1).p + c.at(-1).s - c[0].p : 0)); cols.forEach((c) => { if (!c.length) return; const w = c.at(-1).p + c.at(-1).s - c[0].p, d = (wide - w) / 2 - c[0].p; c.forEach((n) => { n.p += d; }); }); }
+    cols.forEach((c, r) => c.forEach((n) => { const q = flat ? { x: n.p, y: r * step } : { x: r * step, y: n.p }; if (n.lane) (via[n.lane] ||= []).push(flat ? { x: q.x + 6, y: q.y, y2: q.y + 46 } : { x: q.x, y: q.y + 8, x2: q.x + W() }); else at[n.id] = q; }));
+  }
+  function wires() {
+    const near = new Set(), all = links(); let s = '';
+    const curve = (a, b) => flat ? `C${a.x} ${(a.y + b.y) / 2} ${b.x} ${(a.y + b.y) / 2} ${b.x} ${b.y}` : `C${a.x + (b.d || 1) * Math.max(36, Math.abs(b.x - a.x) / 2)} ${a.y} ${b.x - (b.e || 1) * Math.max(36, Math.abs(b.x - a.x) / 2)} ${b.y} ${b.x} ${b.y}`;
+    all.forEach((l) => {
+      const A = at[l.to], B = at[l.from], w = W(); if (!A || !B) return; const on = sel && (l.from === sel || l.to === sel); if (on) near.add(l.from === sel ? l.to : l.from);
+      let a, b, foot; const row = get(l.from).fields.findIndex((f) => f.name === l.field), sib = all.filter((x) => x.from === l.from), i = sib.indexOf(l);
+      if (flat) { const down = B.y >= A.y; a = { x: A.x + w / 2, y: A.y + (down ? 46 : 0) }; b = { x: B.x + w * (i + 1) / (sib.length + 1), y: B.y + (down ? 0 : 46) }; const d = down ? -1 : 1; foot = `M${b.x} ${b.y + 9 * d}L${b.x - 5} ${b.y}M${b.x} ${b.y + 9 * d}L${b.x + 5} ${b.y}`; }
+      else { const right = B.x >= A.x + w / 2, self = l.from === l.to, tr = get(l.to).fields.findIndex((f) => f.key); a = { x: A.x + (right || self ? w : 0), y: A.y + 40 + Math.max(0, tr) * 24 + 13 }; b = { x: B.x + (right && !self ? 0 : self ? w : w), y: B.y + 40 + row * 24 + 13 }; const da = right || self ? 1 : -1, db = right && !self ? 1 : -1; b.d = da; b.e = db; foot = l.unique ? `M${b.x - 7 * db} ${b.y - 6}v12` : `M${b.x - 10 * db} ${b.y}L${b.x} ${b.y - 6}M${b.x - 10 * db} ${b.y}L${b.x} ${b.y + 6}`; foot += `M${a.x + 7 * da} ${a.y - 6}v12`; }
+      const lane = !moved.has(l.from) && !moved.has(l.to) && via[l.from + '.' + l.field]; let d = `M${a.x} ${a.y}`, p = a;
+      if (lane) lane.forEach((v) => { d += curve(p, { x: v.x, y: v.y }); p = flat ? { x: v.x, y: v.y2 } : { x: v.x2, y: v.y }; d += `L${p.x} ${p.y}`; }); d += curve(p, b);
+      s += `<g class="${on ? 'on' : ''}"><path d="${d}"/><path d="${foot}"/></g>`;
+    });
+    $('.wires', inner).innerHTML = s; $$('.tb', inner).forEach((e) => { e.classList.toggle('is-on', e.dataset.t === sel); e.classList.toggle('is-near', near.has(e.dataset.t)); $('.tb__name', e).setAttribute('aria-pressed', e.dataset.t === sel); });
+  }
+  const place = () => $$('.tb', inner).forEach((e) => { const p = at[e.dataset.t]; e.style.transform = `translate(${p.x}px, ${p.y}px)`; });
+  const show = () => { inner.style.transform = `translate(${view.x}px, ${view.y}px) scale(${view.k})`; };
+  function fit() { const b = tables.map((t) => ({ ...at[t.name], w: W(), h: H(t) })); if (!b.length) return; const x0 = Math.min(...b.map((q) => q.x)), y0 = Math.min(...b.map((q) => q.y)), x1 = Math.max(...b.map((q) => q.x + q.w)), y1 = Math.max(...b.map((q) => q.y + q.h)), pad = flat ? 14 : 28, w = host.clientWidth, top = flat && o.top || 0, h = host.clientHeight - 48 - top; if (!w) return; const k = Math.max(flat ? .7 : .3, Math.min(flat ? 1.1 : 1, (w - pad * 2) / (x1 - x0), (h - pad * 2) / (y1 - y0))); view = { k, x: Math.max(pad, (w - (x1 - x0) * k) / 2) - x0 * k, y: top + Math.max(pad, (h - (y1 - y0) * k) / 2) - y0 * k }; own = false; show(); }
+  function paint() {
+    const focus = document.activeElement?.closest?.('.tb')?.dataset.t;
+    inner.innerHTML = `<svg class="wires" aria-hidden="true"></svg>` + tables.map((t) => `<div class="tb${flat ? ' is-flat' : ''}" data-t="${esc(t.name)}"><button class="tb__name" aria-pressed="false" title="${esc(t.name)}">${esc(t.name)}</button>${flat || !t.fields.length ? '' : `<ul>${t.fields.map((f) => `<li class="${f.key ? 'k' : ''}" data-f="${esc(f.name)}"><span>${esc(f.name)}</span><em>${f.key ? 'key' : esc(f.type)}</em>${o.handle ? o.handle(t, f) : ''}</li>`).join('')}</ul>`}</div>`).join('');
+    place(); wires(); if (focus) [...$$('.tb', inner)].find((e) => e.dataset.t === focus)?.querySelector('button').focus({ preventScroll: true });
+  }
+  /* Until somebody drags a box, every change is laid out again. After that, boxes stay and new ones go below. */
+  function set(list, again) { tables = list; if (again || !moved.size) tidy(); else { let y = Math.max(...list.filter((t) => at[t.name]).map((t) => at[t.name].y + H(t)), 0); list.forEach((t) => { if (!at[t.name]) { at[t.name] = { x: 0, y: y + 28 }; moved.add(t.name); y += 28 + H(t); } }); } paint(); if (!own || again) fit(); }
+  const zoom = (f, cx = host.clientWidth / 2, cy = host.clientHeight / 2) => { const k = Math.min(2, Math.max(.3, view.k * f)); view = { k, x: cx - (cx - view.x) * k / view.k, y: cy - (cy - view.y) * k / view.k }; own = true; show(); };
+  host.addEventListener('pointerdown', (e) => { if (e.button || e.target.closest('.zoom, [data-nodrag]')) return; const t = e.target.closest('.tb')?.dataset.t; drag = { t, x: e.clientX, y: e.clientY, ox: t ? at[t].x : view.x, oy: t ? at[t].y : view.y, far: false, id: e.pointerId }; });
+  host.addEventListener('pointermove', (e) => { if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (!drag.far && Math.hypot(dx, dy) < 5) return; if (!drag.far) { drag.far = true; host.setPointerCapture(drag.id); host.classList.add('is-pan'); } own = true; if (drag.t) { at[drag.t] = { x: drag.ox + dx / view.k, y: drag.oy + dy / view.k }; moved.add(drag.t); place(); wires(); } else { view.x = drag.ox + dx; view.y = drag.oy + dy; show(); } });
+  const drop = () => { if (drag?.far) { host.dataset.dragged = '1'; setTimeout(() => delete host.dataset.dragged); } drag = null; host.classList.remove('is-pan'); };
+  host.addEventListener('pointerup', drop); host.addEventListener('pointercancel', drop);
+  host.addEventListener('wheel', (e) => { e.preventDefault(); const r = host.getBoundingClientRect(); if (e.ctrlKey || e.metaKey) zoom(Math.exp(-e.deltaY / 200), e.clientX - r.left, e.clientY - r.top); else { view.x -= e.deltaX; view.y -= e.deltaY; own = true; show(); } }, { passive: false });
+  host.addEventListener('click', (e) => { if (host.dataset.dragged || e.target.closest('.zoom, [data-nodrag]')) return; const t = e.target.closest('.tb')?.dataset.t; o.pick?.(t || ''); });
+  host.addEventListener('keydown', (e) => { const t = e.target.closest('.tb')?.dataset.t, d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!t || !d) return; e.preventDefault(); if (e.altKey) { at[t] = { x: at[t].x + d[0] * 16, y: at[t].y + d[1] * 16 }; moved.add(t); place(); return wires(); } const c = at[t], best = tables.filter((x) => x.name !== t).map((x) => { const dx = at[x.name].x - c.x, dy = at[x.name].y - c.y, along = dx * d[0] + dy * d[1], off = Math.abs(dx * d[1]) + Math.abs(dy * d[0]); return { n: x.name, s: along > 8 ? along + off * 2 : Infinity }; }).sort((a, b) => a.s - b.s)[0]; if (best && best.s < Infinity) api.focus(best.n); });
+  const api = { set, fit, zoom, tidy() { tidy(); paint(); fit(); }, select(n) { sel = n; wires(); }, focus(n) { const e = $$('.tb', inner).find((x) => x.dataset.t === n); e?.querySelector('button').focus({ preventScroll: true }); api.reveal(n); }, reveal(n) { const p = at[n], t = get(n); if (!p) return; const x = view.x + p.x * view.k, y = view.y + p.y * view.k, w = W() * view.k, h = H(t) * view.k; const nx = x < 12 ? 12 - x : x + w > host.clientWidth - 12 ? host.clientWidth - 12 - x - w : 0, ny = y < 12 ? 12 - y : y + h > host.clientHeight - 12 ? Math.max(12 - y, host.clientHeight - 12 - y - h) : 0; if (nx || ny) { view.x += nx; view.y += ny; show(); } }, links, get inner() { return inner; }, get at() { return at; }, get view() { return view; } };
+  let last = 0; new ResizeObserver(() => { const f = innerWidth < 700; if (f !== flat) { flat = f; if (tables.length) { tidy(); paint(); } } if (host.clientWidth !== last) { last = host.clientWidth; own = false; } if (tables.length && !own) fit(); }).observe(host); flat = innerWidth < 700;
+  host.insertAdjacentHTML('beforeend', `<div class="zoom"><button class="ui-btn" data-z="tidy">${o.tidy || 'Tidy up'}</button><span class="ui-btn-group"><button class="ui-btn ui-btn--icon" data-z="out" aria-label="Smaller">${icon('minus')}</button><button class="ui-btn ui-btn--icon" data-z="in" aria-label="Larger">${icon('plus')}</button></span></div>`);
+  $('.zoom', host).addEventListener('click', (e) => { const z = e.target.closest('[data-z]')?.dataset.z; if (z === 'tidy') api.tidy(); if (z === 'in') zoom(1.25); if (z === 'out') zoom(.8); });
+  return api;
+}
+/* ---- This option ---- */
+const TYPES = [['text', 'Text'], ['number', 'Number'], ['money', 'Money'], ['date', 'Date'], ['choice', 'Choice'], ['yes/no', 'Yes or no']];
+let T, cur = '', past = [], pull = null, pair = null, held = '';
+const tidyName = (s) => s.trim().toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, ''), get = (n) => T.find((t) => t.name === n);
+const dg = Diagram($('#dg'), { top: 48, pick: (n) => { cur = n; dg.select(n); side(); if (n) dg.reveal(n); } });
+const remember = (key = '') => { if (key && key === held) return; held = key; past.push(JSON.stringify(T)); $('#undo').disabled = false; };
+function paint() { dg.set(T); $$('.tb', dg.inner).forEach((e) => { const p = document.createElement('span'); p.className = 'plug'; p.dataset.nodrag = ''; p.title = 'Drag to another table to link them'; e.append(p); }); dg.select(cur); $('.zoom').hidden = !T.length; }
+function side() {
+  const t = get(cur), s = $('#side');
+  if (!T.length) { s.innerHTML = '<p>Add a first table, for example customers. Then add orders, and drag from one to the other.</p>'; return; }
+  if (!t) { s.innerHTML = '<p>Press a table to change it. Drag from its round handle to another table to link the two.</p>'; return; }
+  const ls = dg.links().filter((l) => l.from === cur || l.to === cur);
+  s.innerHTML = `<div class="ui-field"><label class="ui-label" for="tn">Table name</label><input class="ui-input" id="tn" value="${esc(t.name)}" autocomplete="off" spellcheck="false" autocapitalize="off"><p class="ui-error" id="tn-e" hidden></p></div><h2>Fields</h2><div id="fs">${t.fields.map((f, i) => f.key || f.to ? `<div class="fl"><b>${esc(f.name)}</b><em>${f.key ? 'Key' : 'Link'}</em></div>` : `<div class="fl" data-i="${i}"><input class="ui-input" value="${esc(f.name)}" aria-label="Field name" autocomplete="off" spellcheck="false" autocapitalize="off"><span class="ui-select"><select aria-label="Type of ${esc(f.name)}">${TYPES.map(([v, n]) => `<option value="${v}"${v === f.type ? ' selected' : ''}>${n}</option>`).join('')}</select></span><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-del aria-label="Remove ${esc(f.name)}">${icon('x', 'sm')}</button></div>`).join('')}</div><button class="ui-btn ui-btn--sm" id="addf">${icon('plus', 'sm')}Add field</button>
+  <h2>Links</h2>${ls.map((l) => `<div class="lk"><span>${l.to === cur ? `One ${one(cur)} has many <b>${many(l.from)}</b>` : `Each ${one(cur)} belongs to one <b>${one(l.to)}</b>`}</span><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-cut="${l.from}.${l.field}" aria-label="Remove the link to ${l.to === cur ? l.from : l.to}">${icon('x', 'sm')}</button></div>`).join('') || '<p class="ui-muted ui-small" style="margin:0 0 8px">None yet</p>'}${T.length > 1 ? `<button class="ui-btn ui-btn--sm" id="link" data-ui-menu="tos" style="margin-top:10px">Link to a table${icon('chevron-down', 'sm')}</button><div class="ui-menu" id="tos" popover aria-label="Link to">${T.filter((x) => x !== t).map((x) => `<button class="ui-menu__item" data-to="${esc(x.name)}"><span>${esc(x.name)}</span></button>`).join('')}</div>` : ''}<div class="foot"><button class="ui-btn ui-btn--danger-quiet" id="kill">Delete table</button></div>`;
+}
+/* Which way round? Asked in words, because that is where people go wrong. */
+function ask(a, b, by, at) { pair = [a, b]; const A = one(a), B = one(b); $('#kinds').innerHTML = `<p>How do they belong together?</p><button class="ui-btn" data-kind="ab">One ${A} has many ${many(b)}</button><button class="ui-btn" data-kind="ba">One ${B} has many ${many(a)}</button><button class="ui-btn" data-kind="mm">Many ${many(a)} belong to many ${many(b)}</button>`; ui.show($('#how'), by, at ? { at } : {}); $('#kinds button').focus(); }
+function link(kind) {
+  const [a, b] = pair, col = (n) => { const base = one(n).replace(/ /g, '_') + '_id'; return base; }, put = (child, parent) => { const t = get(child); let n = col(parent), i = 2; while (t.fields.some((f) => f.name === n)) n = `${col(parent)}_${i++}`; t.fields.splice(1, 0, { name: n, type: 'number', need: true, to: parent }); return n; };
+  remember(); ui.hide($('#how')); let text;
+  if (kind === 'ab') text = `${b} got the field ${put(b, a)}`; if (kind === 'ba') text = `${a} got the field ${put(a, b)}`;
+  if (kind === 'mm') { let n = `${one(a).replace(/ /g, '_')}_${b}`; while (get(n)) n += '_2'; T.push({ name: n, fields: [{ name: 'id', type: 'number', key: true, need: true, to: '' }] }); put(n, b); put(n, a); text = `Added the table ${n} between them`; cur = n; }
+  paint(); side(); dg.focus(cur); ui.toast(text);
+}
+$('#kinds').addEventListener('click', (e) => { const k = e.target.closest('[data-kind]'); if (k) link(k.dataset.kind); });
+/* Drag from the round handle to another table */
+document.addEventListener('pointerdown', (e) => { const p = e.target.closest?.('.plug'); if (!p) return; e.preventDefault(); const q = p.getBoundingClientRect(), r = $('#rub').getBoundingClientRect(); pull = { from: p.closest('.tb').dataset.t, x: q.x + 9 - r.x, y: q.y + 9 - r.y, r }; });
+const under = (e) => document.elementsFromPoint(e.clientX, e.clientY).map((x) => x.closest?.('.tb')).find(Boolean);
+document.addEventListener('pointermove', (e) => { if (!pull) return; const x = e.clientX - pull.r.x, y = e.clientY - pull.r.y, t = under(e); $('#rub').innerHTML = `<path d="M${pull.x} ${pull.y}C${(pull.x + x) / 2} ${pull.y} ${(pull.x + x) / 2} ${y} ${x} ${y}"/>`; $$('.tb').forEach((b) => b.classList.toggle('is-over', b === t && b.dataset.t !== pull.from)); });
+document.addEventListener('pointerup', (e) => { if (!pull) return; const t = under(e), a = pull.from; pull = null; $('#rub').innerHTML = ''; $$('.is-over').forEach((b) => b.classList.remove('is-over')); if (t && t.dataset.t !== a) setTimeout(() => ask(a, t.dataset.t, $('.tb__name', t), { x: e.clientX, y: e.clientY })); });
+document.addEventListener('pointercancel', () => { pull = null; $('#rub').innerHTML = ''; });
+$('#new').addEventListener('click', () => { remember(); let n = 'new_table', i = 2; while (get(n)) n = `new_table_${i++}`; T.push({ name: n, fields: [{ name: 'id', type: 'number', key: true, need: true, to: '' }, { name: 'name', type: 'text', need: true, to: '' }] }); cur = n; paint(); side(); dg.fit(); $('#tn').focus(); $('#tn').select(); });
+function undo() { if (!past.length) return; held = ''; T = JSON.parse(past.pop()); if (!get(cur)) cur = ''; paint(); side(); $('#undo').disabled = !past.length; ui.say('Undone'); }
+$('#undo').addEventListener('click', undo);
+document.addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+z') && !e.target.closest('input,select,textarea')) { e.preventDefault(); undo(); } });
+$('#side').addEventListener('input', (e) => { const row = e.target.closest('[data-i]'), t = get(cur); if (!row || !t) return; const f = t.fields[+row.dataset.i]; remember(cur + row.dataset.i + e.target.tagName); if (e.target.tagName === 'SELECT') f.type = e.target.value; else f.name = tidyName(e.target.value) || f.name; paint(); });
+$('#side').addEventListener('change', (e) => {
+  const t = get(cur); held = ''; if (e.target.closest('[data-i]') && e.target.tagName === 'INPUT') { const f = t.fields[+e.target.closest('[data-i]').dataset.i]; if (t.fields.some((x) => x !== f && x.name === f.name)) { let i = 2; const b = f.name; while (t.fields.some((x) => x !== f && x.name === f.name)) f.name = `${b}_${i++}`; paint(); } ui.write(e.target, f.name); return; }
+  if (e.target.id !== 'tn') return; const n = tidyName(e.target.value), err = !n ? 'Give the table a name' : n !== cur && get(n) ? `There already is a table called ${esc(n)}` : ''; $('#tn-e').hidden = !err; $('#tn-e').innerHTML = err ? `${icon('alert', 'sm')}<span>${err}</span>` : ''; e.target.toggleAttribute('aria-invalid', !!err); if (err) { e.target.setAttribute('aria-invalid', 'true'); return; }
+  if (n !== cur) { remember(); const p = dg.at[cur]; dg.at[n] = p; t.name = n; T.forEach((x) => x.fields.forEach((f) => { if (f.to === cur) f.to = n; })); cur = n; paint(); $$('#side .lk').length && setTimeout(() => { if (!$('#side').contains(document.activeElement)) side(); }); } if (e.target.value !== n) ui.write(e.target, n);
+});
+$('#side').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.closest('[data-i]') && e.target.tagName === 'INPUT') { e.preventDefault(); $('#addf').click(); } });
+document.addEventListener('click', (e) => {
+  const t = get(cur), q = (s) => e.target.closest(s);
+  if (q('#addf')) { remember(); let n = 'field', i = 2; while (t.fields.some((f) => f.name === n)) n = `field_${i++}`; t.fields.push({ name: n, type: 'text', need: false, to: '' }); paint(); side(); const x = $$('#fs input').at(-1); x.focus(); x.select(); }
+  if (q('[data-del]')) { remember(); t.fields.splice(+q('[data-i]').dataset.i, 1); paint(); side(); $('#addf').focus(); }
+  if (q('[data-cut]')) { remember(); const [a, f] = q('[data-cut]').dataset.cut.split('.'); get(a).fields = get(a).fields.filter((x) => x.name !== f); paint(); side(); $('#link').focus(); ui.toast(`Removed the field ${f} from ${a}`, { action: 'Undo', onAction: undo }); }
+  if (q('[data-to]')) { const to = q('[data-to]').dataset.to; ui.hide($('#tos')); setTimeout(() => ask(cur, to, $('#link')), 30); }
+  if (q('#kill')) { remember(); const n = cur; T = T.filter((x) => x !== t); T.forEach((x) => { x.fields = x.fields.filter((f) => f.to !== n); }); cur = ''; paint(); side(); $('#new').focus(); ui.toast(`Deleted ${n} and its links`, { action: 'Undo', onAction: undo }); }
+});
+document.addEventListener('ui:state', () => { T = readShop(); past = []; cur = 'products'; if (ui.state === 'empty') { T = []; cur = ''; } if (ui.state === 'new-table') { T.push({ name: 'suppliers', fields: [{ name: 'id', type: 'number', key: true, need: true, to: '' }, { name: 'name', type: 'text', need: true, to: '' }] }); cur = 'suppliers'; } dg.set(T, true); paint(); side(); if (ui.state === 'linking') setTimeout(() => ask('products', 'customers', $('#link')), 60); });
+new MutationObserver(() => { if ($('.tb', dg.inner) && !$('.plug', dg.inner)) paint(); }).observe(dg.inner, { childList: true });
+</script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weather page: now, the next hours and the days ahead</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); font-size: var(--fs-14); line-height: var(--lh-14); }
+  .wi { display: inline-block; width: 28px; height: 28px; flex: none; vertical-align: middle; } .wi { --sun: var(--c4); } @supports (color: oklch(from red l c h)) { .wi { --sun: oklch(from var(--c4) calc(l + .13) calc(c + .04) h); } } .wi .s { fill: var(--sun); stroke: var(--sun); } .wi .m { fill: var(--text-muted); } .wi .c { fill: color-mix(in oklab, var(--text-muted) 45%, var(--surface)); } .wi .r { stroke: var(--c1); } .wi .b { fill: var(--sun); }
+  .rainy { color: var(--c1); font-weight: var(--fw-medium); } html[data-theme="plain"] .rainy { color: color-mix(in oklab, var(--c1) 80%, var(--text)); }
+  .example { margin: 0; color: var(--text-muted); font-size: var(--fs-13); }
+  h1, h2, h3, p { margin: 0; }
+  .wp { max-width: 1040px; margin: 0 auto; padding: 24px 32px 40px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 40px; margin-left: -10px; } .top .ui-btn b { font-size: var(--fs-16); font-weight: var(--fw-strong); }
+  .now { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px 28px; align-items: center; } .now__t { display: flex; align-items: center; gap: 12px; font-size: 88px; line-height: 1; font-weight: 300; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+  .now h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); } .now p { color: var(--text-muted); }
+  .facts { display: grid; grid-template-columns: auto auto; gap: 4px 16px; margin: 0; } .facts dt { color: var(--text-muted); } .facts dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+  h2 { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); margin-bottom: 8px; }
+  .hours { display: flex; margin: 0; padding: 0; list-style: none; overflow-x: auto; border-block: 1px solid var(--line); scrollbar-width: thin; } .hours li { flex: 0 0 64px; display: grid; justify-items: center; gap: 4px; padding: 12px 0; font-variant-numeric: tabular-nums; } .hours small { font-size: var(--fs-13); color: var(--text-muted); white-space: nowrap; } .hours b { font-size: var(--fs-16); font-weight: var(--fw-medium); } .hours .rainy { font-size: var(--fs-13); min-height: 18px; } .hours .is-day { border-left: 1px solid var(--line); }
+  .hours:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .days { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .days > li { border-bottom: 1px solid var(--line); }
+  .day { display: grid; grid-template-columns: 96px 32px 46px 34px minmax(60px, 1fr) 34px 20px; gap: 12px; align-items: center; width: 100%; min-height: 48px; padding: 4px 0; border: 0; background: none; text-align: left; cursor: pointer; font-variant-numeric: tabular-nums; } .day:hover { background: var(--wash-1); } .day:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .day > :nth-child(4) { color: var(--text-muted); text-align: right; } .day b { font-weight: var(--fw-medium); } .day .ui-icon { color: var(--text-muted); transition: rotate var(--dur-1); } .day[aria-expanded=true] .ui-icon { rotate: 180deg; }
+  .trk { position: relative; height: 6px; border-radius: 3px; background: var(--surface-2); } .trk i { position: absolute; inset-block: 0; border-radius: 3px; }
+  .more { padding: 0 0 14px; } .more p { color: var(--text-muted); margin-bottom: 6px; } .more .hours { border: 0; } .more .hours li { padding: 4px 0; }
+  @media (max-width: 640px) { .wp { padding: 8px 16px 32px; gap: 22px; } .now { grid-template-columns: minmax(0, 1fr); } .now__t { font-size: 76px; } .facts { grid-template-columns: auto auto auto; justify-content: space-between; padding-top: 6px; } .facts div { display: grid; } .facts dd { text-align: left; } .hours { margin-inline: -16px; padding-left: 4px; } .hours li { flex-basis: 58px; } .day { grid-template-columns: 52px 28px 40px 28px minmax(40px, 1fr) 30px; gap: 8px; } .day > .ui-icon { display: none; } .day .long { display: none; } }
+  @media (min-width: 641px) { .day .brief { display: none; } .facts div { display: contents; } }
+  @media (prefers-reduced-motion: reduce) { .day .ui-icon { transition: none; } }
+</style>
+</head>
+<body>
+<main class="wp" id="page"></main>
+<div class="ui-menu" id="places" popover aria-label="Place"><label class="ui-menu__search"><i data-ui-icon="search sm"></i><input type="search" placeholder="Find a town" aria-label="Find a town"></label><div role="menu" aria-label="Places"><button class="ui-menu__item" type="button" role="menuitemradio" aria-checked="true" data-p="0"><i data-ui-icon="map-pin"></i><span>Harrow Bay</span><span class="ui-menu__end">24°</span></button><button class="ui-menu__item" type="button" role="menuitemradio" aria-checked="false" data-p="1"><i data-ui-icon="check"></i><span>Pellrowe</span><span class="ui-menu__end">20°</span></button><button class="ui-menu__item" type="button" role="menuitemradio" aria-checked="false" data-p="2"><i data-ui-icon="check"></i><span>Eastmere</span><span class="ui-menu__end">26°</span></button></div><p class="ui-menu__none" hidden>No town by that name</p></div>
+<script>
+/* Example weather for an invented town: ten days, worked out hour by hour */
+const today = ui.date.today(), NOW = 10; /* it is 10 am */
+const DAYS = [
+  { lo: 15, hi: 27, sky: 'partly', word: 'Rain in the late afternoon', wind: 22, dir: 200, uv: 9, rain: [[16, 1.2, 60], [17, 3.4, 80], [18, 1.6, 70]] },
+  { lo: 13, hi: 20, sky: 'rain', word: 'Showers until the evening', wind: 31, dir: 225, uv: 5, rain: [[4, .6, 50], [5, .8, 60], [8, 1, 70], [9, 1.8, 80], [10, .9, 70], [13, 1.5, 80], [14, 2.1, 90], [17, .5, 50]] },
+  { lo: 12, hi: 21, sky: 'cloud', word: 'Cloudy and dry', wind: 18, dir: 210, uv: 6, rain: [[6, .1, 20]] },
+  { lo: 14, hi: 26, sky: 'sun', word: 'Sunny', wind: 14, dir: 160, uv: 11, rain: [] },
+  { lo: 17, hi: 33, sky: 'sun', word: 'Sunny and hot', wind: 19, dir: 20, uv: 12, rain: [] },
+  { lo: 21, hi: 38, sky: 'sun', word: 'Very hot and windy', wind: 44, dir: 350, uv: 12, rain: [] },
+  { lo: 16, hi: 24, sky: 'storm', word: 'Thunderstorms in the afternoon', wind: 36, dir: 240, uv: 7, rain: [[13, 2.2, 50], [14, 6.4, 70], [15, 4.1, 70], [16, 1, 40]] },
+  { lo: 14, hi: 22, sky: 'partly', word: 'Some cloud', wind: 20, dir: 190, uv: 9, rain: [[7, .2, 20]] },
+  { lo: 15, hi: 25, sky: 'sun', word: 'Sunny', wind: 16, dir: 170, uv: 11, rain: [] },
+  { lo: 16, hi: 28, sky: 'partly', word: 'Some cloud', wind: 17, dir: 150, uv: 10, rain: [[19, .3, 30]] }];
+const RISE = 5.98, SET = 20.75;
+DAYS.forEach((d, i) => { d.i = i; d.date = ui.date.addDays(today, i); d.name = i ? ui.date.DAYS[d.date.getDay()] : 'Today'; d.short = i ? d.name.slice(0, 3) : 'Today'; d.md = d.date.getDate() + ' ' + ui.date.MONTHS[d.date.getMonth()].slice(0, 3); d.mm = Math.round(d.rain.reduce((s, r) => s + r[1], 0)); d.pc = Math.max(0, ...d.rain.map((r) => r[2])); });
+/* one hour: temperature runs from the low at 5 am to the high at 3 pm */
+function hour(h) {
+  const i = Math.floor(h / 24), d = DAYS[i], k = ((h % 24) + 24) % 24, next = DAYS[Math.min(9, i + 1)], prev = DAYS[Math.max(0, i - 1)], ease = (x) => (1 - Math.cos(Math.PI * x)) / 2;
+  let t = k < 5 ? prev.hi + (d.lo - prev.hi) * ease((k + 9) / 14) : k <= 15 ? d.lo + (d.hi - d.lo) * ease((k - 5) / 10) : d.hi + (next.lo - d.hi) * ease((k - 15) / 14); if (i === 0 && k < 5) t = d.lo + (5 - k) * .5;
+  const r = d.rain.find((x) => x[0] === k), day = k >= 6 && k < 21, wind = Math.round(d.wind * (.45 + .55 * Math.max(0, Math.sin(Math.PI * (k - 4) / 20)) ** 1.2)), sky = r && r[1] >= .3 ? (d.sky === 'storm' ? 'storm' : 'rain') : d.sky === 'rain' || d.sky === 'storm' ? (k % 5 ? 'cloud' : 'partly') : d.sky;
+  return { h, i, k, t: Math.round(t), exact: t, mm: r ? r[1] : 0, pc: r ? r[2] : (d.sky === 'rain' ? 20 : 0), wind, gust: Math.round(wind * 1.5), dir: d.dir + Math.round(12 * Math.sin(k)), uv: day ? Math.max(0, Math.round(d.uv * Math.sin(Math.PI * (k - 6) / 14.5) ** 1.6 || 0)) : 0, hum: Math.round(Math.max(24, Math.min(96, 118 - t * 2.4 + (r ? 20 : 0)))), day, sky: day ? sky : { sun: 'night', partly: 'nightpartly' }[sky] || sky };
+}
+const HOURS = Array.from({ length: 240 }, (_, h) => hour(h));
+const clock = (k) => { k = ((k % 24) + 24) % 24; const m = Math.round((k % 1) * 60), h = Math.floor(k); return `${h % 12 || 12}${m ? ':' + String(m).padStart(2, '0') : ''} ${h < 12 ? 'am' : 'pm'}`; };
+const WORD = { sun: 'Sunny', partly: 'Partly cloudy', cloud: 'Cloudy', rain: 'Rain', storm: 'Thunderstorm', night: 'Clear', nightpartly: 'Partly cloudy' };
+const FROM = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'], from = (d) => FROM[Math.round((((d % 360) + 360) % 360) / 45) % 8];
+/* pictures: a sun, a moon, a cloud, drops and a flash, put together */
+const SUN = (x, y, r) => `<g class="s" stroke-width="2" stroke-linecap="round"><circle cx="${x}" cy="${y}" r="${r}"/>${[0, 45, 90, 135, 180, 225, 270, 315].map((a) => { const c = Math.cos(a * Math.PI / 180), s = Math.sin(a * Math.PI / 180); return `<path d="M${(x + c * (r + 3)).toFixed(1)} ${(y + s * (r + 3)).toFixed(1)}L${(x + c * (r + 5)).toFixed(1)} ${(y + s * (r + 5)).toFixed(1)}"/>`; }).join('')}</g>`;
+const CLOUD = '<path class="c" d="M9 25a5.500 5.500 0 0 1 .6-11 7.500 7.500 0 0 1 14.200 1.800A4.700 4.700 0 0 1 23.500 25z"/>', LOW = '<path class="c" d="M9 21a5.500 5.500 0 0 1 .6-11 7.500 7.500 0 0 1 14.200 1.800A4.700 4.700 0 0 1 23.500 21z"/>', MOON = (x, y) => `<path class="m" transform="translate(${x} ${y})" d="M7 0a8 8 0 1 0 7 12A8 8 0 0 1 7 0z"/>`;
+const ART = { sun: SUN(16, 16, 6.5), partly: SUN(12, 11, 4.500) + CLOUD, cloud: CLOUD, rain: LOW + '<g class="r" stroke-width="2.200" stroke-linecap="round"><path d="M11 25l-1.500 3.500M17 25l-1.500 3.500M23 25l-1.500 3.500"/></g>', storm: LOW + '<path class="b" d="M17 20l-5 6.500h3.500L14 31l6-7h-3.700z"/>', night: MOON(8, 7), nightpartly: '<g transform="scale(.75) translate(2 -1)">' + MOON(8, 7) + '</g>' + CLOUD };
+const wi = (k, size = 28, label) => `<svg class="wi" viewBox="0 0 32 32" style="width:${size}px;height:${size}px" ${label === false ? 'aria-hidden="true"' : `role="img" aria-label="${WORD[k]}"`}>${ART[k]}</svg>`;
+/* a colour for a temperature, cold to hot, from the series colours */
+const warm = (t) => t <= 20 ? `color-mix(in oklab, var(--c4) ${Math.max(0, (t - 8) / 12 * 100)}%, var(--c1))` : `color-mix(in oklab, var(--c2) ${Math.min(100, (t - 20) / 14 * 100)}%, var(--c4))`;
+const PLACES = [['Harrow Bay', 0], ['Pellrowe', -4], ['Eastmere', 2]]; let place = 0, openDay = null;
+const page = document.getElementById('page'), lo = Math.min(...DAYS.map((d) => d.lo)), hi = Math.max(...DAYS.map((d) => d.hi)), pct = (t) => (t - lo) / (hi - lo) * 100;
+const strip = (list, first, add, label) => `<ul class="hours" tabindex="0" aria-label="${label}">${list.map((x, n) => `<li${n && x.k === 0 ? ' class="is-day"' : ''}><small>${n === 0 && first ? first : x.k === 0 && n ? DAYS[x.i].short : clock(x.k)}</small>${wi(x.sky, 30)}<b>${x.t + add}°</b><span class="rainy">${x.pc >= 20 ? x.pc + '%' : ''}</span></li>`).join('')}</ul>`;
+function draw() {
+  const s = ui.state, add = PLACES[place][1], n = HOURS[NOW], old = s === 'offline';
+  if (s === 'loading') { page.innerHTML = `<div class="top"></div><div class="now" aria-busy="true"><span class="ui-skel" style="width:200px;height:88px"></span><div class="ui-stack ui-stack--sm"><span class="ui-skel" style="width:60%"></span><span class="ui-skel" style="width:40%"></span></div></div><span class="ui-skel" style="height:112px"></span><div class="ui-stack">${'<span class="ui-skel" style="height:24px"></span>'.repeat(6)}</div>`; return; }
+  if (s === 'no-place') { page.innerHTML = '<div class="ui-empty"><i data-ui-icon="map-pin"></i><h3>Which town?</h3><p>We could not see where you are. Choose a town and it is kept for next time.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" type="button" data-ui-menu="places">Choose a town</button></div></div>'; return; }
+  const warn = s === 'warning' ? `<div class="ui-alert ui-alert--warn"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">Very hot on Saturday: up to ${DAYS[5].hi + add}°</p><p>From 11 am to 7 pm, with strong north wind. Cooler from Sunday.</p></div><button class="ui-btn ui-btn--sm" type="button" data-go="5">See Saturday</button></div>` : '';
+  page.innerHTML = `<div class="top"><button class="ui-btn ui-btn--ghost" type="button" data-ui-menu="places"><i data-ui-icon="map-pin"></i><b>${PLACES[place][0]}</b><i data-ui-icon="chevron-down sm"></i></button>${old ? '<span class="ui-badge ui-badge--warn">Offline. From 7 am</span>' : ''}</div>${warn}
+  <section class="now" aria-label="Now"><div class="now__t">${wi(n.sky, 84)}<span>${n.t + add}°</span></div><div><h1>Rain from 4 to 7 pm</h1><p>${WORD[n.sky]} now. Up to ${DAYS[0].hi + add}° today, ${DAYS[0].lo + add}° tonight.</p></div><dl class="facts"><div><dt>Feels like</dt><dd>${n.t + add + 1}°</dd></div><div><dt>Wind</dt><dd>${n.wind} km/h</dd></div><div><dt>Sunset</dt><dd>${clock(SET)}</dd></div></dl></section>
+  <section><h2>Next 24 hours</h2>${strip(HOURS.slice(NOW, NOW + 25), old ? clock(NOW) : 'Now', add, 'Next 24 hours, scrolls sideways')}</section>
+  <section><h2>Ten days</h2><ul class="days">${DAYS.map((d) => { const o = openDay === d.i; return `<li><button class="day" type="button" data-d="${d.i}" aria-expanded="${o}"><span><b class="brief">${d.short}</b><b class="long">${d.name}</b></span>${wi(d.sky)}<span class="rainy">${d.pc >= 20 ? d.pc + '%' : ''}</span><span><span class="ui-sr">Low </span>${d.lo + add}°</span><span class="trk"><i style="left:${pct(d.lo)}%;right:${100 - pct(d.hi)}%;background:linear-gradient(90deg, ${warm(d.lo + add)}, ${warm(d.hi + add)})"></i></span><b><span class="ui-sr">High </span>${d.hi + add}°</b>${ui.icon('chevron-down', 'sm')}</button>${o ? `<div class="more"><p>${d.word}. Wind up to ${d.wind} km/h.</p>${strip(HOURS.slice(d.i ? d.i * 24 + 6 : NOW, d.i * 24 + 24), '', add, d.name + ' by the hour')}</div>` : ''}</li>`; }).join('')}</ul></section><p class="example">Example data for an invented town, not a real forecast. ${old ? 'Last updated 7:00 am.' : 'Updated 9:50 am.'}</p>`;
+}
+function turn(i) { openDay = openDay === i ? null : i; const y = scrollY; draw(); scrollTo(0, y); const b = page.querySelector(`[data-d="${i}"]`); b.focus({ preventScroll: true }); b.scrollIntoView({ block: 'nearest' }); }
+page.addEventListener('click', (e) => { const b = e.target.closest('[data-d]'), g = e.target.closest('[data-go]'); if (b) turn(+b.dataset.d); if (g) { openDay = null; turn(5); page.querySelector('[data-d="5"]').scrollIntoView({ block: 'center' }); } });
+document.getElementById('places').addEventListener('click', (e) => { const b = e.target.closest('[data-p]'); if (!b) return; place = +b.dataset.p; document.querySelectorAll('[data-p]').forEach((x) => x.setAttribute('aria-checked', x === b)); ui.hide(document.getElementById('places')); openDay = null; if (ui.state === 'no-place') ui.setState('default'); else draw(); page.querySelector('[data-ui-menu]').focus(); ui.say('Weather for ' + PLACES[place][0]); });
+document.addEventListener('ui:state', () => { openDay = ui.state === 'day-open' ? 1 : null; draw(); });
+</script>
+</body>
+</html>

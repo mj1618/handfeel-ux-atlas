@@ -81,3 +81,4 @@ Along the top of the screen, full width, one at a time. On the lock screen the a
 - [Approve a payment: full screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-cards/approve-payment-full-screen.md): An online purchase opens one full screen: amount, shop, Approve, or I am not buying this.
 - [Confirm only when unusual](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations/ask-only-when-unusual.md) in Confirmations and undo: Ordinary deletions go at once. It asks only when something is unusual, and shows what.
 - [Notification centres](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres.md): Show people what is new, and take them to it.
+- Alternative to [No card: pays from my account and asks](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-card-help/pay-from-my-account.md) in Lost cards and extra cardholders: Someone pays from your account with their phone. Above a cap, you say yes or no first.

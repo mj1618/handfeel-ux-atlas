@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team step race</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+[hidden] { display: none !important; }
+[tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+.page { max-width: 640px; margin-inline: auto; }
+h1, h2, h3, p { margin: 0; overflow-wrap: anywhere; }
+h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.lines { margin: 0; padding: 0; list-style: none; } .lines > li { display: flex; align-items: center; gap: var(--sp-3); min-height: 56px; padding-block: 8px; border-bottom: 1px solid var(--line); } .lines > li:last-child { border-bottom: 0; } .lines .grow { flex: 1; min-width: 0; } .lines .ui-num { text-align: right; }
+.end { font-size: var(--fs-13); color: var(--text-muted); }
+.page { max-width: 1000px; } .lanes { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.lane { display: grid; grid-template-columns: 24px 170px minmax(0, 1fr) 76px; gap: 14px; align-items: center; width: 100%; min-height: 68px; padding: 8px; border: 0; border-radius: var(--r-lg); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .lane:hover { background: var(--wash-1); } .lane.is-me { background: var(--wash-accent); } .lane .no { font-size: var(--fs-20); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .lane .ui-num { text-align: right; font-weight: var(--fw-strong); } .lane b { font-weight: var(--fw-strong); }
+.track { position: relative; height: 12px; border-radius: 6px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); margin-right: 14px; } .track i { position: absolute; inset: 0 auto 0 0; border-radius: 6px; background: color-mix(in oklab, var(--text-muted) 55%, var(--surface)); transition: width var(--dur-3) var(--ease-out); } .is-me .track i { background: var(--accent); } .track em { position: absolute; top: 50%; width: 28px; height: 28px; margin: -14px 0 0 -14px; display: grid; place-items: center; border-radius: 50%; background: var(--surface); box-shadow: 0 0 0 2px var(--text-muted); transition: left var(--dur-3) var(--ease-out); } .is-me .track em { box-shadow: 0 0 0 2px var(--accent); } .track em svg { width: 16px; height: 16px; }
+.marks { display: grid; grid-template-columns: 24px 170px minmax(0, 1fr) 76px; gap: 14px; padding: 0 8px; font-size: 12px; line-height: 16px; color: var(--text-muted); } .marks div { grid-column: 3; display: flex; justify-content: space-between; margin-right: 0; }
+.mem { padding: 4px 8px 16px 46px; } .mem .lines > li { min-height: 44px; } .you { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 16px 20px; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .you .big { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) { .lane { grid-template-columns: 22px minmax(0, 1fr) auto; gap: 6px 10px; padding-block: 12px; } .track { grid-column: 1 / -1; grid-row: 2; margin: 8px 14px; } .marks { display: none; } .mem { padding-left: 8px; } .you .ui-btn { width: 100%; min-height: 48px; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="h" tabindex="-1"></h1></div><p class="ui-pagehead__lead" id="lead"></p></header>
+  <div id="you"></div>
+  <section aria-label="The race"><div class="marks" aria-hidden="true"><div><span>Start</span><span>100,000</span><span>200,000 steps each</span></div></div><ol class="lanes" id="lanes"></ol><p class="ui-small ui-muted" style="margin-top:12px">Teams are ranked by steps per person, so a small team can win.</p></section>
+  <p class="end">Example data, not medical advice.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="hand"><button class="ui-sheet__grip" type="button"></button><form id="hf" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title">Add steps by hand</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="st">Steps today that your phone missed</label><input class="ui-input ui-input--xl ui-input--num" id="st" inputmode="numeric" autofocus aria-describedby="st-h st-e"><p class="ui-help" id="st-h">Your team sees that these were added by hand.</p><p class="ui-error" id="st-e" hidden><i data-ui-icon="alert sm"></i><span>Write a number from 1 to 30,000.</span></p></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Add steps</button></div></form></dialog>
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], esc = ui.escape, m = n => ui.money(n), ic = (n, s) => ui.icon(n, s);
+const DN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const day = (n, long) => { const d = ui.date.addDays(ui.date.today(), n); return (long ? DN[d.getDay()] : DN[d.getDay()].slice(0, 3)) + ' ' + d.getDate() + ' ' + (long ? MN[d.getMonth()] : MN[d.getMonth()].slice(0, 3)); };
+const GOAL = 200000, shoe = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M2.500 5.500v8.500h15v-1.500c0-1.800-2-2.300-4-2.800-1.500-.4-2.500-2-3.500-4.200C8.500 7.500 5 7.500 2.500 5.500zM2.500 16.500h15M10.500 9l1.500-1"/></svg>', k = n => Math.round(n).toLocaleString('en-AU');
+let T, open, st, hand; const avg = t => t.m.reduce((s, x) => s + x[1], 0) / t.m.length, sorted = () => [...T].sort((a, b) => avg(b) - avg(a)), mine = () => T.find(t => t.me);
+const base = () => [{ n: 'Sales', m: [['Priya Raghunathan', 148200], ['Malik Osei', 121400], ['Jonas Weber', 109300], ['Hana Sato', 117900]] }, { n: 'Workshop', me: 1, m: [['You', 131240], ['Rosa Delgado', 124800], ['Samuel Adeyemi', 119600], ['Wen Li', 98700], ['Imogen Kerr', 116900]] }, { n: 'Office', m: [['Ailsa McKinnon', 122300], ['Daniel Cole', 96800], ['Bartholomew Featherstone-Hughes', 87500]] }, { n: 'Warehouse', m: [['Hannah Cole', 99400], ['Tom Whitlock', 91200], ['Elena Varga', 84700], ['Ruth Adeyemi', 71600], ['Lars Holm', 0]] }];
+function you() { $('#you').innerHTML = st === 'over' ? '' : st === 'off' ? `<div class="you"><div><p class="big">Your steps are not counted yet</p><p class="ui-muted">Allow this page to read the steps from your phone. Nothing else is read.</p></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="con">${ic('mobile')}Count my steps</button></div>` : `<div class="you"><div><p class="big">${k(6240 + hand)} steps today</p><p class="ui-muted">From your phone, 2:10 pm${hand ? `, with ${k(hand)} by hand` : ''}</p></div><button class="ui-btn ui-btn--lg" id="add">Add by hand</button></div>`; }
+function draw(f) { const l = sorted(), me = l.findIndex(t => t.me), gap = me ? avg(l[me - 1]) - avg(l[me]) : avg(l[0]) - avg(l[1]);
+  $('#h').textContent = st === 'over' ? `${l[0].n} won the step race` : me ? `Workshop is ${['', '2nd', '3rd', 'last'][me]}, ${k(gap)} steps behind` : `Workshop leads by ${k(gap)} steps`; $('#lead').textContent = st === 'over' ? 'It ended on Sunday 27 December.' : `Steps per person. The first team at ${k(GOAL)} wins, or the one in front on ${day(13, 1)}.`; you();
+  $('#lanes').innerHTML = l.map((t, i) => { const p = Math.min(100, avg(t) / GOAL * 100); return `<li><button class="lane ${t.me ? 'is-me' : ''}" data-t="${t.n}" aria-expanded="${open === t.n}"><span class="no">${i + 1}</span><span class="ui-two"><b>${t.n}${t.me ? ', your team' : ''}</b><small>${t.m.length} people</small></span><span class="track"><i style="width:${p}%"></i><em style="left:${p}%">${shoe}</em></span><span class="ui-num">${k(avg(t))}</span></button>${open === t.n ? `<div class="mem"><ul class="lines">${[...t.m].sort((a, b) => b[1] - a[1]).map(x => `<li><span class="grow">${x[0]}${x[0] === 'You' && hand ? ' <span class="ui-small ui-muted">some by hand</span>' : ''}</span><span class="ui-num ${x[1] ? '' : 'ui-muted'}">${x[1] ? k(x[1]) : 'No steps yet'}</span></li>`).join('')}</ul></div>` : ''}</li>`; }).join(''); if (f) $(f)?.focus(); }
+$('#lanes').onclick = e => { const b = e.target.closest('.lane'); if (b) { open = open === b.dataset.t ? '' : b.dataset.t; draw(`[data-t="${b.dataset.t}"]`); } };
+$('#you').onclick = e => { const b = e.target.closest('button'); if (b?.id === 'add') { $('#hf').reset(); $('#st-e').hidden = true; $('#st').removeAttribute('aria-invalid'); ui.open('hand', b); } if (b?.id === 'con') { b.setAttribute('aria-busy', 'true'); setTimeout(() => { st = 'on'; mine().m[0][1] = 131240; draw('#add'); ui.toast('Your steps count from the first day', { kind: 'good' }); }, 700); } };
+$('#hf').onsubmit = e => { e.preventDefault(); const v = +$('#st').value.replace(/[,\s]/g, ''), bad = !(v >= 1 && v <= 30000 && Number.isInteger(v)); $('#st-e').hidden = !bad; $('#st').setAttribute('aria-invalid', bad); if (bad) return $('#st').focus(); const was = sorted().findIndex(t => t.me); hand += v; mine().m[0][1] += v; ui.close('hand'); draw('#add'); const now = sorted().findIndex(t => t.me); ui.toast(now < was ? `${k(v)} steps added. Your team moves up` : `${k(v)} steps added`, { kind: 'good', action: 'Undo', onAction() { hand -= v; mine().m[0][1] -= v; draw(); } }); };
+document.addEventListener('ui:state', () => { const s = ui.state; T = base(); open = s === 'team-open' ? 'Workshop' : ''; hand = 0; st = 'on'; if (s === 'phone-not-connected') { st = 'off'; mine().m[0][1] = 0; } if (s === 'in-front') { hand = 30000; mine().m[0][1] += 30000; } if (s === 'ended') { st = 'over'; T.forEach((t, i) => t.m.forEach(x => x[1] = Math.round(x[1] * [1.42, 1.5, 1.4, 1.3][i]))); } draw(); });
+</script>
+</body>
+</html>

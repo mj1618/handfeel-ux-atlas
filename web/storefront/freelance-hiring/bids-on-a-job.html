@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bids on a job</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.bids { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.bid { position: relative; display: grid; grid-template-columns: 40px minmax(0, 1fr) 128px 40px; gap: 0 var(--sp-4); padding: 18px 12px; border-bottom: 1px solid var(--line); }
+.bid:hover { background: var(--wash-1); }
+.bid__who { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--sp-3); }
+.bid__name { padding: 0; border: 0; background: none; color: var(--text); font: inherit; font-size: var(--fs-16); font-weight: var(--fw-strong); text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+.bid__name::after { content: ''; position: absolute; inset: 0; }
+.bid__name:focus-visible { outline: 0; } .bid:has(.bid__name:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: var(--r-md); }
+.bid__msg { margin: 4px 0 0; color: var(--text-muted); max-width: 66ch; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.bid__price { text-align: right; } .bid__price b { display: block; font-size: var(--fs-20); line-height: 26px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.bid .ui-btn { position: relative; }
+.star[aria-pressed="true"] .ui-icon { fill: currentColor; }
+.say p { margin: 0 0 var(--sp-3); }
+.big { display: flex; gap: var(--sp-8); margin: 0 0 var(--sp-5); } .big div { display: grid; } .big b { font-size: var(--fs-24); line-height: 32px; font-variant-numeric: tabular-nums; }
+.sub { margin: var(--sp-6) 0 var(--sp-2); font-size: var(--fs-14); }
+#more { margin-top: var(--sp-4); }
+@media (max-width: 640px) {
+  .bid { grid-template-columns: minmax(0, 1fr) auto 40px; gap: 0 var(--sp-2); padding: 14px 4px; } .bid > .ui-avatar { display: none; }
+  .bid__msg { grid-column: 1 / -1; } .bid__body { display: contents; } .bid__who { align-content: start; } .bid__name { flex: 1 1 100%; }
+  .bid__price { grid-column: 2; grid-row: 1; } .star { grid-column: 3; grid-row: 1; } .bid__who { grid-column: 1; grid-row: 1; }
+  .ui-toolbar .ui-segment { flex: 1 1 100%; } .ui-toolbar .ui-segment button { flex: 1; } .ui-toolbar__end, .ui-toolbar__end .ui-select { flex: 1 1 100%; margin: 0; }
+}
+@media (min-width: 641px) { .ui-dl--rows dd { text-align: right; } }
+</style>
+</head>
+<body>
+<main class="ui-page" style="max-width:920px;margin-inline:auto">
+  <header class="ui-pagehead">
+    <div class="ui-pagehead__title"><h1>Product page redesign</h1></div>
+    <p class="ui-pagehead__lead" id="lead"></p>
+  </header>
+
+  <div class="ui-alert ui-alert--good" id="hired" hidden><i data-ui-icon="check-circle"></i><div class="ui-alert__body"><p class="ui-alert__title" id="hired-t"></p><p id="hired-p"></p></div><button class="ui-btn ui-btn--sm" id="undo">Undo</button></div>
+
+  <section id="list-part" class="ui-stack">
+    <div class="ui-toolbar">
+      <span class="ui-segment" role="group" aria-label="Which bids" id="which"><button aria-pressed="true" data-value="all">All bids <span id="n-all"></span></button><button aria-pressed="false" data-value="short">Shortlist <span id="n-short"></span></button></span>
+      <div class="ui-toolbar__end"><span class="ui-select ui-select--sm"><select id="order" aria-label="Order of the bids"><option value="fit">Best fit first</option><option value="price">Lowest price first</option><option value="days">Ready soonest first</option><option value="rate">Highest rated first</option></select></span></div>
+    </div>
+    <ul class="bids" id="bids" aria-label="Bids"></ul>
+    <div class="ui-empty" id="none" hidden><h3 id="none-t"></h3><p id="none-p"></p></div>
+    <button class="ui-btn" id="more" hidden></button>
+  </section>
+
+  <section class="ui-empty" id="empty" hidden><i data-ui-art="people"></i><h3>No bids yet</h3><p>Your job went up 20 minutes ago. Most first bids arrive within a day, and we email you each one.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="invite">Invite freelancers</button></div></section>
+</main>
+
+<dialog class="ui-dialog ui-dialog--drawer" id="bid" aria-labelledby="bid-name">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="bid-name"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body" id="bid-body"></div>
+  <div class="ui-dialog__foot"><button class="ui-btn is-start ui-btn--ghost" id="no">Not for me</button><button class="ui-btn" id="ask">Message</button><button class="ui-btn ui-btn--primary" id="hire">Hire</button></div>
+</dialog>
+
+<dialog class="ui-dialog ui-dialog--sheet" id="sure" data-ui-strict aria-labelledby="sure-t">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="sure-t"></h2></div>
+  <div class="ui-dialog__body" id="sure-b"></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Go back</button><button class="ui-btn ui-btn--primary" id="yes"></button></div>
+</dialog>
+
+<dialog class="ui-dialog ui-dialog--sheet" id="write" aria-labelledby="write-t">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="write-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="text">Message</label><textarea class="ui-textarea" id="text" rows="5" autofocus></textarea><p class="ui-error" id="text-e" hidden><span>Write something first</span></p></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="send">Send message</button></div>
+</dialog>
+
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+const whole = (n) => `$${Math.round(n).toLocaleString('en-AU')}`;
+const inDays = (n) => ui.date.addDays(ui.date.today(), n);
+const day = (d) => `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`;
+const BIDS = [
+  { id: 'ines', name: 'Ines Duarte', ini: 'ID', c: 5, price: 3400, days: 18, rate: 4.9, jobs: 38, like: 9, isNew: true,
+    msg: ['I redesigned product pages for three kitchen and homeware shops last year. Yours has great photos that sit too low on the page, so I would start there.', 'I draw phone first, build it in your shop myself, and stay on for two weeks after it goes live. Is your size guide a page of its own, or part of each product?'],
+    parts: [['Plan and wireframes', 900], ['First designs', 1200], ['Build in your shop', 1300]] },
+  { id: 'tomasz', name: 'Tomasz Wieczorek', ini: 'TW', c: 2, price: 2600, days: 12, rate: 4.8, jobs: 112, like: 4, isNew: true,
+    msg: ['I can start on Monday and send first designs within five days. The price is for the designs only.', 'Your developer gets clean files with every size and colour marked. I can build it too, for $700 more.'],
+    parts: [['Designs for phone and desktop', 1800], ['Files for your developer', 800]] },
+  { id: 'hana', name: 'Hana Okafor', ini: 'HO', c: 1, price: 3950, days: 25, rate: 5, jobs: 14, like: 6,
+    msg: ['Good product pages are mostly good words. My price includes rewriting the texts of your 20 best sellers.', 'I work with one client at a time, so you always know what I am doing. I would need your sales figures by product to choose the 20.'],
+    parts: [['Plan and texts', 1450], ['Designs', 1300], ['Build and handover', 1200]] },
+  { id: 'ravi', name: 'Ravi Menon', ini: 'RM', c: 3, price: 3100, days: 21, rate: 4.6, jobs: 51, like: 2,
+    msg: ['I have built more than fifty shops and will keep your pages fast.', 'I use your current theme and change only the product template, so nothing else can break.'],
+    parts: [['Design', 1500], ['Build', 1600]] },
+  { id: 'aleks', name: 'Aleksandra Konstantinopoulou-Whitfield', ini: 'AK', c: 4, price: 3650, days: 20, rate: 4.7, jobs: 9, like: 3,
+    msg: ['I would test your page with five of your customers before I draw anything, and again before we build.', 'That way we argue about what they did, not about taste.'],
+    parts: [['Customer tests and plan', 1250], ['Designs', 1200], ['Build', 1200]] },
+  { id: 'pell', name: 'Pell Street Studio', ini: 'PS', c: 6, price: 4900, days: 30, rate: 4.9, jobs: 73, like: 21,
+    msg: ['We are a team of six. You get a designer, a developer and one person to call.', 'The price includes a year of small changes, up to two hours a month.'],
+    parts: [['Workshop and plan', 1400], ['Designs', 1700], ['Build and launch', 1800]] },
+  { id: 'chloe', name: 'Chloe Bexley', ini: 'CB', c: 2, price: 2200, days: 14, rate: 0, jobs: 0, like: 0,
+    msg: ['I have worked in a shop team for four years and am new to working for myself, so my price is low for the first jobs.', 'I can show you two product pages I designed there, and my former manager will take your call.'],
+    parts: [['Designs', 1200], ['Build', 1000]] }];
+const rating = (b) => (b.jobs ? `${b.rate.toFixed(1)} from ${b.jobs} jobs` : 'No reviews yet');
+const BUDGET = [3000, 4000], TOP = BUDGET[1], first = ['Amara', 'Jonas', 'Leila', 'Marcus', 'Sofia', 'Dev', 'Freya', 'Oscar'], last = ['Nilsen', 'Park', 'Castellano', 'Boateng', 'Hargreaves', 'Ivanova', 'Tran'];
+let all = [...BIDS], short = new Set(['ines', 'hana']), gone = new Set(), seen = new Set(), which = 'all', limit = 20, now = null, hired = null;
+const by = { fit: (b) => 0, price: (b) => b.price, days: (b) => b.days, rate: (b) => (b.jobs ? -b.rate * 1000 - b.jobs / 1000 : 0) };
+
+function draw() {
+  const open = all.filter((b) => !gone.has(b.id)), rows = open.filter((b) => which === 'all' || short.has(b.id));
+  const how = by[$('order').value]; rows.sort((a, b) => how(a) - how(b));
+  $('lead').textContent = hired ? 'Closed today.' : `Your budget is ${whole(BUDGET[0])} to ${whole(TOP)}. Bidding ends ${day(inDays(10))}.`;
+  $('n-all').textContent = open.length; $('n-short').textContent = open.filter((b) => short.has(b.id)).length;
+  $('bids').innerHTML = rows.slice(0, limit).map((b) => `<li class="bid" data-id="${b.id}">
+    <span class="ui-avatar ui-avatar--${b.c} ui-avatar--lg">${b.ini}</span>
+    <div class="bid__body"><div class="bid__who"><button class="bid__name" type="button">${esc(b.name)}</button><span class="ui-small ui-muted">${rating(b)}</span>${b.isNew && !seen.has(b.id) ? '<span class="ui-small"><span class="ui-badge ui-badge--accent">New</span></span>' : ''}</div>
+    <p class="bid__msg">${esc(b.msg[0])}</p></div>
+    <div class="bid__price"><b>${whole(b.price)}</b><span class="ui-small ui-muted ui-num">in ${b.days} days</span>${b.price > TOP ? `<br><span class="ui-small ui-num">${whole(b.price - TOP)} over</span>` : ''}</div>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon star" type="button" aria-pressed="${short.has(b.id)}" aria-label="Shortlist ${esc(b.name)}">${ui.icon('star')}</button></li>`).join('');
+  $('bids').hidden = !rows.length; $('none').hidden = rows.length > 0;
+  $('none-t').textContent = which === 'short' ? 'Nobody on your shortlist' : 'No bids left'; $('none-p').textContent = which === 'short' ? 'Press the star beside a bid to keep it here.' : 'You turned down every bid. New ones appear here until bidding ends.';
+  $('more').hidden = rows.length <= limit; $('more').textContent = `Show ${Math.min(20, rows.length - limit)} more`;
+}
+const focusRow = (id) => document.querySelector(`.bid[data-id="${id}"] .bid__name`)?.focus();
+
+function openBid(id) {
+  const b = now = all.find((x) => x.id === id); seen.add(id);
+  $('bid-name').textContent = b.name;
+  $('bid-body').innerHTML = `<div class="big"><div><b>${whole(b.price)}</b><span class="ui-small ui-muted">${b.price > TOP ? `${whole(b.price - TOP)} over your budget` : 'whole job'}</span></div><div><b>${b.days} days</b><span class="ui-small ui-muted">ready ${day(inDays(b.days))}</span></div></div>
+    <div class="say">${b.msg.map((m) => `<p>${esc(m)}</p>`).join('')}</div>
+    <h3 class="sub">Paid in ${b.parts.length} steps</h3><dl class="ui-dl ui-dl--rows">${b.parts.map((p) => `<div><dt>${esc(p[0])}</dt><dd class="ui-num">${whole(p[1])}</dd></div>`).join('')}</dl>
+    <h3 class="sub">Before this</h3><p>${b.jobs ? `${rating(b)}. ${b.like ? `${b.like} were product pages.` : ''}` : 'This would be the first job here.'}</p>`;
+  $('hire').textContent = `Hire ${b.name.split(' ')[0]}`; ui.open('bid'); draw();
+}
+$('bids').addEventListener('click', (e) => {
+  const li = e.target.closest('.bid'); if (!li) return;
+  const star = e.target.closest('.star');
+  if (!star) return openBid(li.dataset.id);
+  const id = li.dataset.id, on = !short.has(id); on ? short.add(id) : short.delete(id);
+  if (which === 'all') { star.setAttribute('aria-pressed', on); $('n-short').textContent = all.filter((b) => short.has(b.id) && !gone.has(b.id)).length; }
+  else { draw(); (document.querySelector('.star') || $('which').querySelector('[data-value=short]')).focus(); ui.toast('Taken off the shortlist', { action: 'Undo', onAction() { short.add(id); draw(); } }); }
+});
+$('which').addEventListener('ui:change', (e) => { which = e.detail.value; limit = 20; draw(); });
+$('order').addEventListener('change', () => { limit = 20; draw(); });
+$('more').addEventListener('click', () => { const n = limit; limit += 20; draw(); document.querySelectorAll('.bid__name')[n]?.focus(); });
+
+$('no').addEventListener('click', () => { const b = now; ui.close('bid'); gone.add(b.id); draw(); document.querySelector('.bid__name')?.focus(); ui.toast(`${b.name} turned down`, { action: 'Undo', ms: 10000, onAction() { gone.delete(b.id); draw(); focusRow(b.id); } }); });
+$('ask').addEventListener('click', () => { $('write-t').textContent = `Message ${now.name}`; $('text').value = ''; $('text-e').hidden = true; ui.open('write', $('ask')); });
+$('send').addEventListener('click', () => { if (!$('text').value.trim()) { $('text-e').hidden = false; $('text').focus(); return; } ui.close('write'); ui.toast(`Message sent to ${now.name}`, { kind: 'good' }); });
+$('hire').addEventListener('click', () => {
+  const b = now, p = b.parts[0];
+  $('sure-t').textContent = `Hire ${b.name} for ${whole(b.price)}?`;
+  $('sure-b').innerHTML = `<dl class="ui-dl ui-dl--rows"><div><dt>Set aside today</dt><dd class="ui-num"><b>${whole(p[1])}</b></dd></div><div><dt>For</dt><dd>${esc(p[0])}</dd></div><div><dt>From</dt><dd>Card ending 4471</dd></div></dl><p class="ui-muted" style="margin:var(--sp-4) 0 0">We hold the money. ${esc(b.name.split(' ')[0])} gets it when you say this step is done.</p>`;
+  $('yes').textContent = `Hire and set aside ${whole(p[1])}`; ui.open('sure', $('hire'));
+});
+function setHired(b) {
+  hired = b; const p = b.parts[0];
+  $('hired-t').textContent = `You hired ${b.name}`; $('hired-p').textContent = `${whole(p[1])} is set aside for “${p[0]}”. We tell the other ${all.length - 1} in an hour.`;
+  $('hired').hidden = false; $('list-part').hidden = true; draw();
+}
+$('yes').addEventListener('click', () => { $('yes').setAttribute('aria-busy', 'true'); setTimeout(() => { $('yes').removeAttribute('aria-busy'); ui.close('sure'); ui.close('bid'); setHired(now); ui.settle($('hired')); $('undo').focus(); }, 700); });
+$('undo').addEventListener('click', () => { const b = hired; hired = null; $('hired').hidden = true; $('list-part').hidden = false; draw(); focusRow(b.id); ui.toast(`Hiring undone. ${whole(b.parts[0][1])} goes back to your card.`); });
+$('invite').addEventListener('click', () => { $('invite').className = 'ui-btn ui-btn--done'; $('invite').innerHTML = `${ui.icon('check')}Invited 5 freelancers who did similar jobs`; $('invite').setAttribute('aria-disabled', 'true'); });
+
+if (ui.state === 'many') for (let i = 0; i < 57; i++) { const n = `${first[i % 8]} ${last[(i * 3) % 7]}`; all.push({ id: 'x' + i, name: n, ini: n.split(' ').map((w) => w[0]).join(''), c: i % 6 + 1, price: 1900 + (i * 370) % 2900, days: 7 + (i * 5) % 26, rate: 4 + (i % 10) / 10, jobs: 3 + (i * 11) % 90, like: i % 6, msg: ['I have done similar work for online shops and can start this week. Happy to show you examples.'], parts: [['Design', 1100], ['Build', 800 + (i * 370) % 2900]] }); }
+if (ui.state === 'empty') { $('list-part').hidden = true; $('empty').hidden = false; }
+draw();
+if (ui.state === 'one-bid-open') openBid('ines');
+if (ui.state === 'hired') setHired(BIDS[0]);
+</script>
+</body>
+</html>

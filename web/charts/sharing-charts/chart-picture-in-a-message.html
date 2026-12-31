@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chart picture in a message</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.wrap { max-width: 680px; margin: 0 auto; }
+.pic { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 16px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; min-width: 0; }
+.pic__top { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+.pic h3 { margin: 0; font-size: 16px; line-height: 24px; }
+.pic p { margin: 0; }
+.write { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+.foot { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; justify-content: space-between; }
+.foot p { margin: 0; flex: 1 1 240px; }
+.mail { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
+.mail__head { padding: 20px 24px 16px; border-bottom: 1px solid var(--line); display: grid; gap: 12px; }
+.mail__head h2 { margin: 0; font-size: 20px; line-height: 28px; }
+.mail__body { padding: 24px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; justify-items: start; }
+.mail__body > * { max-width: 100%; margin: 0; }
+.mail__body .pic, .chat .pic { width: 100%; }
+.chat { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 4px 12px; border-top: 1px solid var(--line); padding-top: 20px; }
+.chat > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; } .chat p { margin: 0; }
+.off { border: 1px dashed var(--line-field); border-radius: var(--r-md); padding: 24px 16px; color: var(--text-muted); display: flex; gap: 12px; align-items: flex-start; }
+@media (max-width: 640px) { .mail__head { padding: 16px; } .mail__body { padding: 16px; } .foot .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page wrap">
+  <form class="write" id="write" novalidate>
+    <div class="ui-spread"><h1 class="ui-title">Send this chart</h1>
+      <span class="ui-segment" role="group" aria-label="Send as" id="way"><button type="button" aria-pressed="true" data-value="email">Email</button><button type="button" aria-pressed="false" data-value="chat">Chat</button></span></div>
+    <div class="ui-field" id="f-mail"><label class="ui-label" for="to">To</label>
+      <div class="ui-combo" data-ui-combo data-ui-multi data-ui-create="Send to “{}”" id="people"><div class="ui-control"><input class="ui-input" id="to" placeholder="Name or email"></div>
+        <div class="ui-listbox" role="listbox" aria-label="People">
+          <div class="ui-option" role="option" aria-selected="true" data-value="malik"><span>Malik Osei</span></div>
+          <div class="ui-option" role="option" data-value="ruth"><span>Ruth Adeyemi</span></div>
+          <div class="ui-option" role="option" data-value="tomas"><span>Tomas Lindqvist-Abernathy</span></div></div></div>
+      <p class="ui-error" id="to-e" hidden><i data-ui-icon="alert sm"></i><span>Add at least one person</span></p></div>
+    <div class="ui-field" id="f-chat" hidden><label class="ui-label" for="room">To</label><span class="ui-select"><select id="room"><option># sales</option><option># management</option><option>Malik Osei</option></select></span></div>
+    <div class="ui-field"><label class="ui-label" for="note">Message</label><textarea class="ui-textarea" id="note" rows="2">Malik, this is the week the card payments were down. We have caught up since.</textarea></div>
+    <div class="pic" id="draft">
+      <div class="pic__top"><h3>Sales by week</h3><span class="ui-select ui-select--sm"><select id="span" aria-label="Weeks in the picture"><option value="12">Last 12 weeks</option><option value="8">Last 8 weeks</option><option value="4">Last 4 weeks</option></select></span></div>
+      <p id="line"></p><div class="plot"></div>
+    </div>
+    <div class="foot"><p class="ui-small ui-muted">Sent as a picture. It stays as it is now, and nobody needs an account to see it.</p><button class="ui-btn ui-btn--primary ui-btn--lg">Send picture</button></div>
+  </form>
+  <section id="sent" hidden></section>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const WEEKS = ['5 Oct', '12 Oct', '19 Oct', '26 Oct', '2 Nov', '9 Nov', '16 Nov', '23 Nov', '30 Nov', '7 Dec', '14 Dec', '21 Dec'];
+const SALES = [24100, 25300, 24800, 26200, 27400, 26900, 18400, 28700, 31900, 33600, 35200, 29800];
+const ONLINE = [13900, 14800, 14300, 15400, 16200, 15900, 8200, 17300, 20100, 21700, 22600, 19400];
+const SHOP = SALES.map((v, i) => v - ONLINE[i]);
+const usd = (n) => '$' + Math.round(n).toLocaleString('en-AU');
+// Bars with their figures written on them: a still picture and a sheet of paper have no hover.
+function bars(el, { labels, values, h = 200 }) {
+  const draw = () => {
+    const w = el.clientWidth; if (!w) return;
+    const T = 22, B = 24, top = Math.max(...values), low = values.indexOf(Math.min(...values)), n = values.length - 1, slot = w / labels.length, bw = Math.min(56, slot * 0.68), every = Math.ceil(48 / slot);
+    el.innerHTML = `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true" style="display:block"><line class="ui-chart__base" x1="0" x2="${w}" y1="${h - B}" y2="${h - B}"/>` + values.map((v, i) => {
+      const bh = (h - T - B) * v / top, x = slot * i + (slot - bw) / 2, y = h - B - bh, mid = slot * (i + 0.5), say = slot >= 46 || i === n || i === low || (v === top && n - i > 1);
+      return `<path class="ui-chart__bar ui-s1" d="M${x} ${h - B}v${3 - bh}q0 -3 3 -3h${bw - 6}q3 0 3 3v${bh - 3}z"/>${say ? `<text class="ui-chart__label" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round" x="${Math.min(mid, w - 19)}" y="${y - 7}" text-anchor="middle">$${(v / 1000).toFixed(1)}k</text>` : ''}${(n - i) % every ? '' : `<text class="ui-chart__tick" x="${Math.min(mid, w - 19)}" y="${h - 6}" text-anchor="middle">${labels[i]}</text>`}`;
+    }).join('') + '</svg>';
+  };
+  draw(); el.watch?.disconnect(); let was = el.clientWidth; el.watch = new ResizeObserver(() => { if (el.clientWidth !== was) { was = el.clientWidth; draw(); } }); el.watch.observe(el);
+}
+let way = 'email', n = 12, off = false;
+const cut = (a) => a.slice(-n);
+const sentence = () => { const v = cut(SALES), low = Math.min(...v); return `${usd(v.at(-1))} in the week of 21 December. ` + (low === 18400 ? 'Lowest in the week of 16 November, $18,400.' : `Highest in the week of 14 December, ${usd(Math.max(...v))}.`); };
+const STAMP = 'As of Mon 28 Dec 2026, 9:12 am';
+function plot(root) { bars($('.plot', root), { labels: cut(WEEKS), values: cut(SALES) }); }
+function draw() { $('#line').textContent = sentence(); plot($('#draft')); }
+const names = () => $('#people').uiValue ? [].concat($('#people').uiValue) : [];
+const picture = () => off
+  ? `<div class="off" role="img" aria-label="Sales by week. ${sentence()}">${ui.icon('image')}<span><b>Sales by week.</b> ${sentence()} ${STAMP}.</span></div>`
+  : `<div class="pic" role="img" aria-label="Sales by week. ${sentence()}"><h3>Sales by week</h3><div class="plot"></div><p class="ui-small ui-muted">${STAMP}</p></div>`;
+function arrive() {
+  const note = esc($('#note').value.trim()), text = note ? `<p>${note}</p>` : '';
+  $('#write').hidden = true; const box = $('#sent'); box.hidden = false;
+  const who = $$('#people .ui-token').map((t) => t.firstChild.textContent.trim()).join(', ') || 'Malik Osei';
+  box.innerHTML = `<div class="ui-stack ui-stack--lg"><div class="ui-spread"><h1 class="ui-title" tabindex="-1" id="got">${way === 'email' ? 'What they get' : esc($('#room').value)}</h1><button class="ui-btn" id="again">${ui.icon('arrow-left')}Write another</button></div>` + (way === 'email'
+    ? `<article class="mail"><div class="mail__head"><h2>Sales by week, ${n} weeks to 27 December</h2><span class="ui-person"><span class="ui-avatar ui-avatar--2">IK</span><span class="ui-two"><span>Imogen Kerr</span><small>to ${esc(who)}, 9:12 am</small></span></span></div>
+       <div class="mail__body">${text}${off ? '' : `<p>${sentence()}</p>`}${picture()}<a class="ui-btn" href="#chart">Open the live chart</a></div></article>`
+    : `<div class="chat"><span class="ui-avatar ui-avatar--2">IK</span><div><p><b>Imogen Kerr</b> <span class="ui-small ui-muted">9:12 am</span></p>${text}${picture()}<p class="ui-small"><a class="ui-link" href="#chart">Open the live chart</a></p></div></div>`) + '</div>';
+  if (!off) plot(box);
+  $('#again').onclick = back; ui.settle(box);
+}
+function back() { off = false; $('#sent').hidden = true; $('#write').hidden = false; draw(); $('#note').focus(); }
+function setWay(v) { way = v; $('#f-mail').hidden = v !== 'email'; $('#f-chat').hidden = v !== 'chat'; $$('#way button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v)); }
+$('#way').addEventListener('ui:change', (e) => setWay(e.detail.value));
+$('#people').addEventListener('ui:change', () => { $('#to-e').hidden = true; });
+$('#span').onchange = (e) => { n = +e.target.value; draw(); };
+$('#write').onsubmit = (e) => {
+  e.preventDefault();
+  if (way === 'email' && !$$('#people .ui-token').length) { $('#to-e').hidden = false; $('#to').setAttribute('aria-invalid', 'true'); $('#to').focus(); return; }
+  $('#to').removeAttribute('aria-invalid'); arrive(); $('#got').focus({ preventScroll: true }); scrollTo(0, 0);
+  ui.toast('Chart sent', { action: 'Undo', onAction: back, ms: 10000 });
+};
+document.addEventListener('click', (e) => { if (e.target.closest('a[href="#chart"]')) { e.preventDefault(); ui.toast('Opens the chart in reports, for people with an account', { kind: 'info' }); } });
+document.addEventListener('ui:state', (e) => queueMicrotask(() => {
+  const s = e.detail?.value ?? ui.state; draw(); if (s === 'default') return;
+  if (s === 'chat-message') setWay('chat'); off = s === 'pictures-blocked'; arrive();
+}));
+</script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order catering for a group: Long Table</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; } @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { background: var(--surface); } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } p { text-wrap: pretty; }
+  h1, h2, h3 { text-wrap: balance; } h1, h2 { font-family: var(--font-display); font-weight: var(--fw-strong); }
+  h1 { font-size: 40px; line-height: 46px; letter-spacing: -.026em; } h2 { font-size: 28px; line-height: 34px; letter-spacing: -.018em; } h3 { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+  .wrap { width: min(1200px, 100% - 64px); margin-inline: auto; } .muted { color: var(--text-muted); } .num { font-variant-numeric: tabular-nums; white-space: nowrap; } .lead { font-size: var(--fs-16); line-height: 26px; }
+  .pic { display: block; width: 100%; height: 100%; } .shot { border-radius: var(--r-lg); overflow: clip; background: var(--surface-2); } .fine { margin-top: 40px; font-size: var(--fs-13); color: var(--text-muted); }
+  @media (max-width: 860px) { .wrap { width: calc(100% - 32px); } h1 { font-size: 30px; line-height: 36px; } h2 { font-size: 24px; line-height: 30px; } }
+  .ui-stepper { justify-self: start; width: max-content; }
+  .sum { display: grid; gap: 6px; } .sum div { display: flex; justify-content: space-between; gap: var(--sp-4); } .sum .tot { font-weight: var(--fw-strong); font-size: var(--fs-16); padding-top: 6px; }
+  #ask .ui-dialog__title { letter-spacing: 0; font-family: inherit; } #ask .sum { padding-bottom: var(--sp-4); margin-bottom: var(--sp-4); border-bottom: 1px solid var(--line); } #ask .extra { margin-bottom: var(--sp-5); }
+  main { padding-block: 40px 56px; } h1 + .lead { margin: 8px 0 28px; } .cols { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 48px; align-items: start; } .pks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } .pks label { position: relative; display: block; border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: clip; cursor: pointer; } .pks label:hover { background: var(--wash-1); } .pks label:has(:checked) { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); background: var(--wash-accent); } .pks label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; } .pks input { position: absolute; top: 14px; left: 14px; z-index: 1; } .pks .pc { display: block; aspect-ratio: 16 / 8; } .pks .tx { display: block; padding: 12px 16px 16px; } .pks .hd { display: flex; justify-content: space-between; gap: 12px; font-size: var(--fs-16); font-weight: var(--fw-strong); }
+  .out { position: sticky; top: 16px; border: 1px solid var(--line); border-radius: var(--r-lg); padding: 20px; display: grid; gap: 16px; } .out h2 { font-size: var(--fs-20); line-height: 28px; letter-spacing: -.01em; } .ln { display: flex; justify-content: space-between; align-items: center; gap: 12px; } .diet { display: grid; gap: 6px; } .two { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 12px; } .tot { font-size: 28px; line-height: 34px; font-weight: var(--fw-strong); } .pay { border-top: 1px solid var(--line); padding-top: 14px; display: grid; gap: 12px; }
+  @media (max-width: 860px) { main { padding-block: 24px 32px; } h1 + .lead { margin-bottom: 20px; } .cols { grid-template-columns: minmax(0, 1fr); gap: 24px; } .out { position: static; border: 0; padding: 0; } .pks { gap: 10px; } .pks .tx { padding: 10px 12px 12px; } .pks .hd { flex-direction: column; gap: 0; } .pay { position: sticky; bottom: 0; background: var(--surface); margin-inline: -16px; padding: 10px 16px; grid-template-columns: minmax(0, 1fr) auto; align-items: center; } .tot { font-size: 24px; line-height: 30px; } .pay .bad { grid-column: 1 / -1; } }
+  @media (max-width: 400px) { .pks .muted { font-size: var(--fs-13); line-height: 18px; } }
+</style>
+</head>
+<body>
+<main class="wrap"><h1>Food for your group, priced per person</h1><p class="lead">Choose one, say how many, and we bring it. From 8 people.</p>
+  <div class="cols"><div class="pks" role="radiogroup" aria-label="Package" id="pks"></div>
+  <form class="out" id="f" novalidate><h2 id="nm"></h2><div class="ln"><label for="n"><b>People</b></label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="n" type="number" min="1" max="200" value="18"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more"><i data-ui-icon="plus sm"></i></button></div></div>
+    <div class="diet" id="diet"><p class="muted" id="any"></p></div>
+    <div class="two"><div class="ui-field"><label class="ui-label" for="dt">Day</label><div class="ui-control" data-ui-date id="dbox"><input class="ui-input" id="dt" data-value="2026-12-30" data-min="2026-12-28" data-disabled="2027-01-01"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div><div class="ui-field"><label class="ui-label" for="tm">By</label><span class="ui-select"><select id="tm"></select></span></div></div>
+    <div class="pay"><p class="bad ui-error" id="bad" role="alert" hidden><i data-ui-icon="alert sm"></i><span></span></p><div><p class="tot num" id="tot" aria-live="polite"></p><p class="muted" id="per"></p></div><button class="ui-btn ui-btn--primary ui-btn--xl">Order</button></div></form></div><p class="fine">Invented company, food and prices, tax and delivery included.</p></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="ask" aria-labelledby="ask-t"><button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ask-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <form id="ask-f" novalidate style="display:contents"><div class="ui-dialog__body" id="ask-b"></div><div class="ui-dialog__foot" id="ask-x"></div></form></dialog>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape, D = ui.date, TODAY = D.today();
+const plus = (d, n) => D.addDays(d, n), iso = (d) => D.iso(d), day = (s) => D.fromIso(s), usd = (n) => `$${Math.round(n).toLocaleString('en-AU')}`;
+const WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], WDL = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MO = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const dm = (d) => `${WD[d.getDay()]} ${d.getDate()} ${MO[d.getMonth()].slice(0, 3)}`, dl = (d) => `${WDL[d.getDay()]} ${d.getDate()} ${MO[d.getMonth()]}`, nn = (n, w, p) => `${n} ${n === 1 ? w : p || `${w}s`}`;
+/* pictures, drawn for this demo */
+let _g = 0;
+const svg = (w, h, body, name) => `<svg class="pic" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" ${name ? `role="img" aria-label="${name}"` : 'aria-hidden="true"'}>${body}</svg>`;
+const R = (x, y, w, h, f, r = 0, more = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" rx="${r}" ${more}/>`;
+const P = (d, f, more = '') => `<path d="${d}" fill="${f}" ${more}/>`, C = (x, y, r, f, more = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${more}/>`, O = (x, y, a, b, f, more = '') => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${more}/>`;
+const L = (d, s, w = 2, more = '') => `<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${more}/>`;
+const grad = (a, b) => { const id = `g${++_g}`; return [`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>`, `url(#${id})`]; };
+const at = (x, y, s, b) => `<g transform="translate(${x} ${y}) scale(${s})">${b}</g>`, many = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
+/* food seen from above, 600 by 400 */
+const spot = (n, rx, ry, f, o = 0) => many(n, (i) => { const a = i * 2.400 + o, r = Math.sqrt((i + .5) / n); return f(300 + rx * r * Math.cos(a), 200 + ry * r * Math.sin(a), (a * 57.300) % 360, i); });
+const turn = (x, y, a, b) => `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(0)})">${b}</g>`, leaf = (c = '#7ea05c') => P('M-16 0Q0 -13 16 0Q0 13 -16 0Z', c) + L('M-12 0H12', '#5f8247', 1.500);
+const board = (c = '#b98a63') => R(66, 72, 468, 268, 'rgba(50,35,25,.18)', 40) + R(60, 60, 480, 270, c, 40) + many(5, (i) => L(`M92 ${98 + i * 48}H508`, '#a07350', 2, 'opacity=".45"')), plate = (c = '#fffdf7') => O(304, 212, 226, 166, 'rgba(50,35,25,.18)') + O(300, 200, 226, 166, c) + O(300, 200, 186, 132, '#f1ebdf');
+const grid = (cols, rows, f) => many(cols * rows, (i) => f(300 + ((i % cols) - (cols - 1) / 2) * (400 / cols), 195 + (Math.floor(i / cols) - (rows - 1) / 2) * (220 / rows), i));
+const FOOD = {
+  sandwich: () => board() + grid(6, 3, (x, y, i) => turn(x, y, i % 2 ? 180 : 0, P('M-27 24L0 -26L27 24Z', '#e7c48f') + P('M-22 20L0 -18L22 20Z', '#fff4dc') + L('M-17 12H17', ['#c4573f', '#7ea05c', '#e2a64a'][i % 3], 6) + L('M-12 3H12', '#7ea05c', 4))),
+  wrap: () => board('#a8764c') + grid(6, 3, (x, y, i) => C(x, y, 27, '#efd3a2') + C(x, y, 21, '#7ea05c') + C(x - 6, y - 4, 8, '#fff4dc') + C(x + 7, y - 3, 7, i % 2 ? '#c4573f' : '#e2a64a') + C(x, y + 9, 6, '#8d6a86')),
+  skewer: () => plate() + many(9, (i) => turn(300, 88 + i * 28, (i % 3) * 3 - 3, L('M-150 0H150', '#c9a06b', 4) + many(6, (k) => R(-122 + k * 42, -11, 32, 22, k % 3 === 1 ? '#e2a64a' : k % 3 === 2 ? '#7ea05c' : '#a5562f', 7)))),
+  salad: () => plate('#5d7f86') + spot(42, 158, 108, (x, y, a) => turn(x, y, a, leaf(a > 180 ? '#7ea05c' : '#93b56c'))) + spot(13, 140, 92, (x, y) => C(x, y, 13, '#c4573f') + C(x - 3, y - 4, 4, '#e88a72'), 1) + spot(10, 130, 90, (x, y, a) => turn(x, y, a, R(-10, -10, 20, 20, '#fffaf0', 4)), 2.200) + spot(9, 140, 90, (x, y) => C(x, y, 8, '#4b3a55'), .6),
+  roast: () => plate() + spot(16, 170, 112, (x, y, a) => turn(x, y, a, O(0, 0, 24, 17, '#e0aa55') + O(-4, -4, 12, 6, '#f2cd8c'))) + many(7, (i) => turn(200 + i * 34, 196 + (i % 2) * 10, 72, O(0, 0, 58, 26, '#8f4a30') + O(0, 0, 47, 18, '#c98270') + O(0, 0, 26, 9, '#d99a88'))) + spot(9, 165, 112, (x, y, a) => turn(x, y, a, leaf()), .8),
+  bbq: () => board('#6d4b34') + many(5, (i) => turn(130 + i * 40, 195, 88, R(-92, -14, 184, 28, '#9c4a2c', 14) + many(5, (k) => L(`M${-66 + k * 32} -9l12 18`, '#6b2f1c', 4)))) + many(3, (i) => turn(388 + (i % 2) * 74, 120 + i * 76, i * 20 - 15, R(-46, -14, 92, 28, '#f0c14d', 14) + many(6, (k) => L(`M${-34 + k * 13} -10v20`, '#d9a02f', 3)))) + spot(6, 60, 80, (x, y, a) => turn(x + 160, y, a, leaf())),
+  canape: () => board('#3f4a4f') + grid(8, 4, (x, y, i) => C(x, y, 20, '#e7c48f') + C(x, y, 15, '#fffaf0') + (i % 3 === 0 ? P(`M${x - 11} ${y + 4}q11-20 22 0q-11 8-22 0Z`, '#e88a62') : i % 3 === 1 ? C(x, y, 9, '#c4573f') : O(x, y, 11, 6, '#4b3a55')) + C(x + 5, y - 5, 4, '#7ea05c')),
+  fruit: () => plate('#e9d9bf') + many(9, (i) => turn(300 + 150 * Math.cos(i * .7), 200 + 104 * Math.sin(i * .7), i * 40, P('M-34 -10A36 36 0 0 0 34 -10Z', '#5f8a5e') + P('M-29 -10A31 31 0 0 0 29 -10Z', '#e0604f') + C(-9, -1, 2, '#3a2620') + C(9, -1, 2, '#3a2620'))) + spot(26, 100, 62, (x, y, a, i) => C(x, y, i % 3 ? 13 : 17, ['#6b4a78', '#e2a64a', '#c4425a'][i % 3]) + C(x - 4, y - 4, 4, '#fff', 'opacity=".5"')),
+  cake: () => board('#e9d9bf') + grid(6, 3, (x, y, i) => i % 3 === 0 ? R(x - 25, y - 22, 50, 44, '#6b3f2a', 5) + R(x - 25, y - 22, 50, 14, '#8a5638', 5) + C(x, y + 4, 6, '#c4425a') : i % 3 === 1 ? C(x, y, 25, '#e7b96f') + C(x, y, 18, '#f7dc8e') + C(x, y, 5, '#c4425a') : R(x - 25, y - 20, 50, 40, '#f3d9b0', 6) + L(`M${x - 17} ${y - 6}h34M${x - 17} ${y + 6}h34`, '#c4573f', 5)),
+  croissant: () => board() + grid(5, 3, (x, y, i) => turn(x, y, (i * 37) % 50 - 25, i % 4 === 3 ? C(0, 0, 27, '#d99a4e') + C(0, 0, 14, '#f7dc8e') + C(0, 0, 7, '#c4425a') : P('M-36 14Q-30 -26 0 -26T36 14Q24 -2 0 0T-36 14Z', '#d99a4e') + L('M-18 -16l6 14M0 -25v23M18 -16l-6 14', '#b5742f', 4))),
+  box: () => R(96, 66, 416, 276, 'rgba(50,35,25,.18)', 12) + R(90, 56, 416, 276, '#c9a57a', 12) + R(104, 70, 246, 248, '#f3e6d0', 8) + R(364, 70, 128, 118, '#f3e6d0', 8) + R(364, 200, 128, 118, '#f3e6d0', 8) + turn(226, 150, 0, R(-94, -40, 188, 74, '#e0aa55', 34) + R(-86, -12, 172, 18, '#7ea05c', 8) + R(-86, 0, 172, 12, '#c4573f', 6) + many(5, (i) => L(`M${-56 + i * 28} -32l8 8`, '#c08a3a', 4))) + many(12, (i) => turn(130 + (i % 6) * 38, 244 + Math.floor(i / 6) * 36, i * 50, leaf(i % 2 ? '#93b56c' : '#7ea05c'))) + C(180, 262, 13, '#c4573f') + C(276, 254, 13, '#c4573f') + C(428, 130, 40, '#c9713f') + C(416, 116, 10, '#e29a62') + R(384, 224, 88, 70, '#6b3f2a', 8) + R(384, 224, 88, 20, '#8a5638', 8),
+  dip: () => plate('#d8c7ae') + many(24, (i) => { const a = i * Math.PI / 12; return turn(300 + 150 * Math.cos(a), 200 + 106 * Math.sin(a), a * 57.300, R(-26, -7, 52, 14, ['#e08a3a', '#7ea05c', '#f0d9a8', '#c4573f'][i % 4], 7)); }) + O(300, 200, 96, 64, '#fffdf7') + O(300, 200, 82, 52, '#ead7a9') + L('M250 200q24-24 50 0t50 0', '#c9a24f', 5) + C(300, 184, 6, '#c4573f') + C(322, 216, 5, '#7ea05c'),
+};
+const food = (k, name, bg = '#efe6d8') => svg(600, 400, R(0, 0, 600, 400, bg) + FOOD[k](), name);
+/* one dialog for every booking: o = { title, sum: [[label, value, isTotal]], extra, phone, button, done: { title, text(mail) }, after() } */
+let asked = null;
+function ask(o) {
+  asked = o; $('#ask-t').textContent = o.title;
+  const f = (id, l, more, err) => `<div class="ui-field"><label class="ui-label" for="${id}">${l}</label><input class="ui-input" id="${id}" ${more}><p class="ui-error" id="${id}-e" hidden><i data-ui-icon="alert sm"></i><span>${err}</span></p></div>`;
+  $('#ask-b').innerHTML = `<div class="sum" id="ask-s"></div>${o.extra ? `<div class="extra">${o.extra}</div>` : ''}<div class="ui-fields">${f('ask-n', o.who || 'Your name', 'autocomplete="name"', 'Write a name, so we know who is coming')}${f('ask-m', 'Email', 'type="email" autocomplete="email"', 'Write the whole address, such as lena@brightwater.example')}</div>`;
+  $('#ask-x').innerHTML = `<button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="ask-go">${o.button}</button>`; askSum(o.sum); ui.open('ask');
+}
+const askSum = (rows, button) => { $('#ask-s').innerHTML = rows.map(([a, b, t]) => `<div${t ? ' class="tot"' : ''}><span>${esc(a)}</span><span class="num">${esc(b || '')}</span></div>`).join(''); if (button) $('#ask-go').textContent = button; };
+const askBad = (id, bad) => { $(`#${id}`).setAttribute('aria-invalid', bad); if (bad) $(`#${id}`).setAttribute('aria-describedby', `${id}-e`); else $(`#${id}`).removeAttribute('aria-describedby'); $(`#${id}-e`).hidden = !bad; return bad; };
+$('#ask-b').addEventListener('input', (e) => { if (['ask-n', 'ask-m'].includes(e.target.id)) askBad(e.target.id, false); });
+$('#ask-f').addEventListener('submit', (e) => {
+  e.preventDefault(); const n = $('#ask-n'), m = $('#ask-m'), go = $('#ask-go'); if (!n || go.getAttribute('aria-busy')) return;
+  const a = askBad('ask-n', !n.value.trim()), b = askBad('ask-m', !/^\S+@\S+\.\S+$/.test(m.value.trim())); if (a || b) { (a ? n : m).focus(); return; }
+  const mail = m.value.trim(); go.setAttribute('aria-busy', 'true');
+  setTimeout(() => { if (!$('#ask').open) return; $('#ask-t').textContent = asked.done.title; $('#ask-b').innerHTML = `<div tabindex="-1" id="ask-ok">${asked.done.text(esc(mail))}</div>`; $('#ask-x').innerHTML = '<button class="ui-btn ui-btn--lg ui-btn--block" type="button" data-ui-close>Done</button>'; $('#ask-ok').focus(); ui.settle($('#ask-x')); ui.say(asked.done.title); asked.after?.(); }, 600);
+});
+const PK = [['box', 'Lunch boxes', 19, 'Roll, salad, fruit and a brownie, one box each', 'box', 11], ['break', 'Breakfast', 14, 'Croissants, fruit, yoghurt, coffee and tea', 'croissant', 7], ['hot', 'Hot lunch', 26, 'Roast meat or vegetables, potatoes, greens', 'roast', 11], ['tea', 'Afternoon cakes', 12, 'Three small cakes each, coffee and tea', 'cake', 13]], DI = [['Vegetarian', 0], ['Vegan', 0], ['Gluten-free', 0]];
+let pk = PK[0], n = 18, tried = false; if (ui.state === 'with-diets') { DI[0][1] = 4; DI[1][1] = 1; DI[2][1] = 2; } if (ui.state === 'below-minimum') { n = 5; $('#n').value = 5; } if (ui.state === 'too-late') $('#dt').dataset.value = '2026-12-28';
+$('#pks').innerHTML = PK.map(([k, nm, p, d, f], i) => `<label><input class="ui-radio" type="radio" name="pk" value="${k}" ${i ? '' : 'checked'}><span class="pc">${food(f)}</span><span class="tx"><span class="hd"><span>${nm}</span><span class="num">$${p} each</span></span><span class="muted">${d}</span></span></label>`).join('');
+$('#any').insertAdjacentHTML('beforebegin', DI.map(([d], i) => `<div class="ln"><label for="d${i}">${d}</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One ${d.toLowerCase()} fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="d${i}" type="number" min="0" max="200" value="${DI[i][1]}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One ${d.toLowerCase()} more"><i data-ui-icon="plus sm"></i></button></div></div>`).join(''));
+const diets = () => DI.reduce((s, d) => s + d[1], 0), at0 = (h) => `${h % 12 || 12}:00 ${h < 12 ? 'am' : 'pm'}`;
+const times = () => { const was = $('#tm').value; $('#tm').innerHTML = [0, 1, 2, 3].map((i) => `<option>${at0(pk[5] + i)}</option>`).join(''); if ([...$('#tm').options].some((o) => o.value === was)) $('#tm').value = was; else $('#tm').selectedIndex = 1; };
+const wrong = () => { const v = $('#dbox').uiValue || $('#dt').dataset.value, bad = $('#dt').getAttribute('aria-invalid') === 'true' || !$('#dt').value; if (n < 8) return ['n', `We bring food for 8 people and more. ${8 - n} more needed.`]; if (diets() > n) return ['d0', `${diets()} special diets for ${n} people. Lower one of them.`]; if (bad) return ['dt', 'Choose a day.']; if (v === iso(TODAY)) return ['dt', 'Too late for today. Tomorrow works if you order by noon.']; return null; };
+function draw() {
+  $('#nm').textContent = pk[1]; $('#tot').textContent = usd(n * pk[2]); $('#per').textContent = `${n} × $${pk[2]}, delivered`; const r = n - diets(); $('#any').textContent = diets() ? r >= 0 ? `${nn(r, 'person eats', 'people eat')} everything` : '' : 'Nobody with a special diet yet';
+  const w = wrong(), show = w && (tried || ['n', 'd0'].includes(w[0]) || $('#dbox').uiValue === iso(TODAY)); $('#bad').hidden = !show; if (show) $('#bad span').textContent = w[1]; ['n', 'd0', 'dt'].forEach((i) => { if (i !== 'dt' || !$('#dt').getAttribute('aria-describedby')) $(`#${i}`).setAttribute('aria-invalid', !!show && w[0] === i); });
+}
+$('#pks').onchange = (e) => { pk = PK.find((p) => p[0] === e.target.value); times(); draw(); }; const num = (el) => Math.max(0, parseInt(el.value, 10) || 0);
+$('#f').addEventListener('input', (e) => { if (e.target.id === 'n') n = num(e.target); if (/^d\d$/.test(e.target.id)) DI[+e.target.id[1]][1] = num(e.target); if (e.target.type === 'number') draw(); }); $('#dbox').addEventListener('ui:change', () => queueMicrotask(draw));
+const go = () => { const d = day($('#dbox').uiValue || $('#dt').dataset.value), t = $('#tm').value, di = DI.filter((x) => x[1]).map((x) => `${x[1]} ${x[0].toLowerCase()}`).join(', '); ask({ title: 'Order this', sum: [[`${n} × ${pk[1].toLowerCase()}`, usd(n * pk[2])], ...(di ? [[di, '']] : []), [`${dl(d)}, by ${t}`, 'Delivery free'], ['Total, tax included', usd(n * pk[2]), 1]], extra: '<div class="ui-field"><label class="ui-label" for="ad">Bring it to</label><input class="ui-input" id="ad" value="Brightwater Office, 40 Mill Street, level 3" autocomplete="street-address"></div>', button: `Order for ${usd(n * pk[2])}`, done: { title: 'Ordered', text: (m) => `<p><b>${n} × ${pk[1].toLowerCase()}</b>, ${dl(d)}, by ${t}.</p><p>Change the number or the diets until noon on ${dl(plus(d, -1))}.</p><p class="muted">The order and an invoice for ${usd(n * pk[2])} go to ${m}.</p>` } }); };
+$('#f').onsubmit = (e) => { e.preventDefault(); tried = true; draw(); const w = wrong(); if (w) { $(`#${w[0]}`).focus(); return; } go(); };
+times(); draw(); addEventListener('load', () => queueMicrotask(() => { draw(); if (ui.state === 'booking') go(); }));
+</script>
+</body>
+</html>

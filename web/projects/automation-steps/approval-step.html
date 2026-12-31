@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Approval step with a time limit</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .page { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 32px 56px; max-width: 1120px; margin: 0 auto; padding: 32px 32px 64px; align-items: start; } h1, h2 { margin: 0; font-weight: var(--fw-strong); } h1 { font-size: var(--fs-20); line-height: 28px; } h2 { font-size: var(--fs-13); line-height: 28px; color: var(--text-muted); font-weight: var(--fw-medium); }
+  .set { display: grid; gap: 22px; } .line { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; } .line .ui-input--num { width: 72px; text-align: center; } .line .ui-select { width: auto; max-width: 100%; } .people { display: grid; gap: 0; } .people .ui-choice { min-height: 44px; } .set .ui-segment { justify-self: start; } .set .ui-error, .set .ui-help { margin: 0; } .warn { color: var(--warn); }
+  .see { display: grid; gap: 8px; } .req { padding: 24px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); display: grid; gap: 16px; } .req h3 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); } .req p { margin: 0; } .req .ui-dl { margin: 0; } .acts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .said { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: var(--fw-strong); } .said > span { flex: 1; min-width: 0; }
+  .ways { display: grid; gap: 0; margin: 8px 0 0; padding: 0; list-style: none; } .way { display: grid; grid-template-columns: 20px 148px minmax(0, 1fr); gap: 10px; align-items: center; min-height: 52px; padding: 6px 12px; border: 1px solid transparent; border-radius: var(--r-md); } .way > .ui-icon { color: var(--text-muted); } .way b { font-weight: var(--fw-medium); } .way.is-on { border-color: var(--accent); background: var(--wash-accent); } .way.is-on > .ui-icon { color: var(--accent); }
+  @media (max-width: 860px) { .page { grid-template-columns: minmax(0, 1fr); padding: 20px 16px 48px; } .req { padding: 16px; } .way { grid-template-columns: 20px minmax(0, 1fr); padding: 10px; } .way .ui-select, .way > span:last-child { grid-column: 2; } .req h3 { font-size: 22px; line-height: 28px; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <form class="set" id="set"><h1>Ask for approval</h1>
+    <fieldset class="ui-choices people" id="who"><legend>Who can say yes</legend></fieldset>
+    <div class="ui-field" id="howbox"><span class="ui-label" id="how-l">How many must agree</span><span class="ui-segment" role="group" aria-labelledby="how-l" id="how"><button type="button" data-value="one" aria-pressed="true">One is enough</button><button type="button" data-value="all" aria-pressed="false">Everybody</button></span></div>
+    <div class="ui-field"><span class="ui-label">Remind them</span><div class="line"><span>after</span><input class="ui-input ui-input--num" id="rem" inputmode="numeric" value="1" aria-label="Days until the reminder"><span>day, and every day after that</span></div></div>
+    <div class="ui-field"><span class="ui-label">If nobody answers</span><div class="line"><span>after</span><input class="ui-input ui-input--num" id="max" inputmode="numeric" value="3" aria-label="Days until it goes on without an answer"><span>days</span><span class="ui-select"><select id="late" aria-label="What happens without an answer"><option value="ask">ask Sam Okoro instead</option><option value="no">count it as declined</option><option value="yes">count it as approved</option></select></span></div><p class="ui-help" id="lim"></p></div>
+  </form>
+  <section class="see"><h2 id="for">What Priya sees</h2>
+    <div class="req"><h3>Approve order #10482?</h3><dl class="ui-dl ui-dl--start"><dt>Total</dt><dd class="ui-num"><b>$3,480.00</b></dd><dt>Customer</dt><dd>Hannah Whitlock, Whitlock and Rowe Architects</dd><dt>Why you</dt><dd>Orders over $2,000 need a yes</dd></dl>
+      <div id="ans"></div></div>
+    <ul class="ways" id="ways" aria-label="What comes next"></ul>
+    <span><button class="ui-btn ui-btn--ghost ui-btn--sm" id="skip"></button></span>
+  </section>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="no"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" style="font-size:var(--fs-20);color:var(--text)">Decline order #10482?</h2></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="why">Reason <span class="ui-label__hint">Goes into the next step</span></label><textarea class="ui-textarea" id="why" rows="3" autofocus></textarea></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--danger" data-ui-close="no">Decline</button></div></dialog>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc } = ui;
+  const ORDERS = [
+    { no: '10482', who: 'Hannah Whitlock', total: 3480, items: 12, country: 'Australia', type: 'Trade' },
+    { no: '10481', who: 'Dev Anand', total: 212.5, items: 1, country: 'New Zealand', type: 'Retail' },
+    { no: '10479', who: 'Oluwaseun Adeyemi-Clarke', total: 1960, items: 4, country: 'Australia', type: 'Retail' },
+    { no: '10476', who: 'Mei Tanaka', total: 5120, items: 20, country: 'Japan', type: 'Trade' },
+  ];
+  const FORK = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v5M10 8c0 4-5 2-5 7M10 8c0 4 5 2 5 7M3 13l2 2.5 2-2.5M13 13l2 2.5 2-2.5"/></svg>';
+  const TEAM = [['Priya Nair', 'PN', 5, 'Head of sales'], ['Malik Osei', 'MO', 2, 'Finance'], ['Sam Okoro', 'SO', 3, 'Shop manager']];
+  let who, yes, end = null, why = '', skipped = false; const how = () => $('#how [aria-pressed="true"]').dataset.value;
+  const first = (n) => n.split(' ')[0], join = (l) => (l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} and ${l.at(-1)}`), days = (n) => `${n} day${n === 1 ? '' : 's'}`;
+  const read = (el, lo) => { const n = /^\d+$/.test(el.value.trim()) ? +el.value : 0, ok = n >= lo && n <= 60; if (ok) el.removeAttribute('aria-invalid'); else el.setAttribute('aria-invalid', 'true'); return ok ? n : null; };
+  $('#who').insertAdjacentHTML('beforeend', TEAM.map((p, i) => `<label class="ui-choice"><input class="ui-check" type="checkbox" value="${i}"><span class="ui-avatar ui-avatar--sm ui-avatar--${p[2]}">${p[1]}</span><span>${p[0]} <span class="ui-muted">${p[3]}</span></span></label>`).join('') + '<p class="ui-error" id="who-e" hidden>Choose at least one person</p>');
+  $('#ways').innerHTML = [['yes', 'check', ['Confirm the order', 'Create an invoice']], ['no', 'x', ['Tell the customer', 'Create a task', 'Stop here']], ['late', 'clock']].map(([k, ic, l]) => `<li class="way" data-k="${k}">${icon(ic)}<b></b>${l ? `<span class="ui-select"><select aria-label="What comes next">${l.map((x) => `<option>${x}</option>`).join('')}</select></span>` : '<span></span>'}</li>`).join('');
+  function draw() {
+    const rem = read($('#rem'), 1), max = read($('#max'), 1), late = $('#late').value, over = max && rem && rem >= max;
+    const boss = $('option[value=ask]', $('#late')); boss.disabled = who.includes(2); if (boss.disabled && late === 'ask') $('#late').value = 'no';
+    $('#who-e').hidden = who.length > 0; $('#howbox').hidden = who.length < 2; $$('#who input').forEach((x) => { x.checked = who.includes(+x.value); });
+    $('#lim').className = `ui-help${over || $('#late').value === 'yes' ? ' warn' : ''}`; $('#lim').textContent = !max || !rem ? 'Type a number of days from 1 to 60' : over ? 'The reminder would come too late' : $('#late').value === 'yes' ? 'Orders then go out without anybody looking' : ''; $('#rem').parentElement.lastElementChild.textContent = `day${rem === 1 ? '' : 's'}, and every day after that`;
+    const names = who.map((i) => first(TEAM[i][0])); $('#for').textContent = who.length ? `What ${join(names)} ${who.length > 1 ? 'see' : 'sees'}` : 'What they see';
+    $('[data-k=yes] b').textContent = 'Approved'; $('[data-k=no] b').textContent = 'Declined'; $('[data-k=late] b').textContent = `No answer, ${max ? days(max) : '?'}`; $('[data-k=late] span').textContent = { ask: 'Ask Sam Okoro instead', no: 'Same as declined', yes: 'Same as approved' }[$('#late').value];
+    $$('.way').forEach((w) => w.classList.toggle('is-on', w.dataset.k === end)); $('#skip').hidden = !!end || !max || !who.length; $('#skip').textContent = `Try it: ${days(max ?? 0)} without an answer`; answer();
+  }
+  function answer() {
+    const box = $('#ans'), all = how() === 'all' && who.length > 1, wait = who.filter((i) => !yes.includes(i)), me = TEAM[wait[0]]?.[0], again = '<button class="ui-btn ui-btn--sm" data-a="again">Try again</button>';
+    const now = end ? `<div class="said">${icon({ yes: 'check-circle', no: 'x-circle', late: 'clock' }[end])}<span>${end === 'yes' ? `Approved by ${join((all ? who : yes).map((i) => TEAM[i][0]))}` : end === 'no' ? `Declined by ${TEAM[who.find((i) => !yes.includes(i)) ?? 0][0]}${why ? `: ${esc(why)}` : ''}` : { ask: 'No answer. Sam Okoro is asked now', no: 'No answer, so declined', yes: 'No answer, so approved' }[$('#late').value]}</span>${again}</div>`
+      : `${all ? `<p class="ui-muted" style="margin-bottom:12px">${yes.length ? `${join(yes.map((i) => TEAM[i][0]))} said yes. Waiting for ${join(wait.map((i) => TEAM[i][0]))}.` : `${who.length} people must say yes.`}</p>` : ''}<div class="acts"><button class="ui-btn ui-btn--lg" data-a="no"${me ? '' : ' disabled'}>Decline</button><button class="ui-btn ui-btn--primary ui-btn--lg" data-a="yes"${me ? '' : ' disabled'}>${all && me ? `Approve as ${first(me)}` : 'Approve'}</button></div>`;
+    if (box.dataset.is !== now) { box.dataset.is = now; box.innerHTML = now; }
+  }
+  const clear = () => { yes = []; end = null; why = ''; };
+  $('#ans').addEventListener('click', (e) => { const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return; if (a === 'no') return ui.open('no', e.target.closest('button')); if (a === 'again') clear(); if (a === 'yes') { yes.push(who.find((i) => !yes.includes(i))); if (how() === 'one' || yes.length === who.length) end = 'yes'; } draw(); ui.settle($('#ans')); $('#ans button').focus({ preventScroll: true }); if (end) ui.say('Approved'); });
+  $('#no').addEventListener('close', () => { if ($('#no').returnValue === 'no') { end = 'no'; why = $('#why').value.trim(); draw(); $('#ans button').focus(); } $('#why').value = ''; });
+  $('#skip').onclick = () => { end = 'late'; draw(); $('#ans button').focus({ preventScroll: true }); };
+  $('#who').addEventListener('change', (e) => { const i = +e.target.value; who = e.target.checked ? [...who, i].sort() : who.filter((x) => x !== i); clear(); draw(); }); $('#how').addEventListener('ui:change', () => { clear(); draw(); });
+  $('#set').addEventListener('input', (e) => { if (e.target.closest('#who')) return; if (end === 'late') clear(); draw(); }); $('#set').addEventListener('submit', (e) => e.preventDefault());
+  document.addEventListener('ui:state', () => {
+    const s = ui.state; clear(); who = s === 'nobody' ? [] : s === 'everybody' ? [0, 1] : [0]; $$('#how button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === (s === 'everybody' ? 'all' : 'one')));
+    if (s === 'everybody') yes = [0]; if (s === 'approved') { yes = [0]; end = 'yes'; } if (s === 'no-answer') end = 'late'; if (s === 'declined') { end = 'no'; why = 'Credit limit is used up'; } draw();
+  });
+})();
+</script>
+</body>
+</html>

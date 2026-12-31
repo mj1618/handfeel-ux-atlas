@@ -75,3 +75,4 @@ The cards stand under each other, each with a button across the whole width. Two
 - [Food delivery home with cuisine icons](https://mj1618.github.io/handfeel-ux-atlas/index/types/food-delivery/cuisine-icons-and-places.md): Pictures for pizza, burgers and noodles on top, then the places that are open now.
 - [Order history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-history-pages.md): Find something I bought, see where it is, send it back or buy it again.
 - [Shopping carts](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md): See what you are buying and what it costs, change it, and go on to pay.
+- Alternative to [Catering packages per person](https://mj1618.github.io/handfeel-ux-atlas/index/types/wedding-and-catering-websites/catering-packages-per-person.md) in Wedding venue and catering websites: Choose a package, say how many people and which diets, pick day and hour, see the total, order.

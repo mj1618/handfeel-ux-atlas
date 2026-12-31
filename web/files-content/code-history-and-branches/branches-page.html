@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Branches page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.top { display: flex; align-items: center; gap: var(--sp-2); min-height: 52px; padding: 6px var(--sp-6); border-bottom: 1px solid var(--line); } .top b { font-weight: var(--fw-strong); }
+h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; } h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } p { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; } [hidden] { display: none !important; }
+.by { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .by b { color: var(--text); font-weight: var(--fw-regular); }
+.hash { font-family: var(--font-mono); font-size: var(--fs-13); } .path { font-family: var(--font-mono); font-size: var(--fs-13); overflow-wrap: anywhere; }
+.red { display: inline-flex; align-items: center; gap: 4px; color: var(--bad); font-size: var(--fs-13); font-weight: var(--fw-medium); white-space: nowrap; }
+.diff { margin: 0; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-md); font-family: var(--font-mono); font-size: 13px; line-height: 22px; tab-size: 2; } .diff > div { width: max-content; min-width: 100%; padding: 6px 0; } .diff span { display: block; padding: 0 14px 0 28px; white-space: pre; position: relative; min-height: 22px; } .diff span::before { position: absolute; left: 12px; } .diff .is-add { background: color-mix(in oklab, var(--good) 13%, var(--surface)); } .diff .is-add::before { content: "+"; } .diff .is-del { background: color-mix(in oklab, var(--bad) 11%, var(--surface)); } .diff .is-del::before { content: "\2212"; } .diff .is-gap { color: var(--text-muted); }
+@media (max-width: 640px) { .top { padding: 6px var(--sp-4); } h1 { font-size: 22px; line-height: 28px; } }
+.page { max-width: 1120px; margin: 0 auto; padding: var(--sp-6) var(--sp-6) var(--sp-16); } .head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3); margin-bottom: var(--sp-4); } .bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--sp-3); margin-bottom: var(--sp-3); } .bar .ui-control { flex: 1 1 220px; max-width: 320px; } .bar .ui-tabs { flex: 1 1 auto; min-width: 0; margin: 0; }
+.nm { font-family: var(--font-mono); font-size: 13px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .gap { display: grid; grid-template-columns: 72px 72px; font-size: 12px; line-height: 16px; font-variant-numeric: tabular-nums; } .gap span { position: relative; padding: 0 5px 8px; } .gap span:first-child { text-align: right; border-right: 1px solid var(--line-field); } .gap span:last-child { text-align: left; } .gap i { position: absolute; bottom: 0; height: 4px; border-radius: 2px; background: var(--text-muted); } .gap span:first-child i { right: 0; } .gap span:last-child i { left: 0; background: var(--accent); } .do { display: flex; gap: 4px; justify-content: flex-end; } .here { color: var(--text-muted); font-size: var(--fs-13); padding: 0 8px; } .ui-table td { vertical-align: middle; } .merged { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2); padding: 10px 14px; margin-bottom: var(--sp-3); border-radius: var(--r-md); background: var(--surface-2); } .merged p { margin: 0; }
+@media (max-width: 640px) { .page { padding: var(--sp-4) var(--sp-4) var(--sp-16); } .bar .ui-control { max-width: none; flex-basis: 100%; } .bar .ui-tabs { flex-basis: 100%; } }
+</style>
+</head>
+<body>
+<header class="top"><b>invoice-app</b></header>
+<main class="page"><div class="head"><h1>Branches</h1><button class="ui-btn ui-btn--primary" type="button" data-ui-popover="mk">New branch</button></div>
+  <div class="bar"><div class="ui-tabs" role="tablist" aria-label="Which branches" id="tabs"></div><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="find" type="search" aria-label="Find a branch" placeholder="Find a branch" data-ui-key="/"></div></div>
+  <div id="panel"><div class="merged" id="mbar" hidden><p>Their work is already in main.</p><button class="ui-btn ui-btn--sm" type="button" id="delall"></button></div><div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Branch</th><th>Last change</th><th id="gh">Behind and ahead of main</th><th>State</th><th><span class="ui-sr">Actions</span></th></tr></thead><tbody id="rows"></tbody></table></div><div class="ui-empty" id="none" hidden><h3></h3><p></p></div></div>
+</main>
+<form class="ui-popover" id="mk" popover aria-label="New branch" novalidate><div class="ui-stack"><div class="ui-field"><label class="ui-label" for="nm">Name</label><input class="ui-input" id="nm" autocapitalize="off" spellcheck="false" autocomplete="off" placeholder="fix-late-reminders" aria-describedby="nm-h"><p class="ui-help" id="nm-h">Small letters, numbers and hyphens.</p></div><div class="ui-field"><label class="ui-label" for="src">Start from</label><span class="ui-select"><select id="src"></select></span></div><button class="ui-btn ui-btn--primary">Create branch</button></div></form>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const PEOPLE = { Malik: ['Malik Osei', 'MO', 2], Priya: ['Priya Raghunathan', 'PR', 5], Ana: ['Ana Ferreira', 'AF', 3], Imogen: ['Imogen Kerr', 'IK', 1], Tomasz: ['Tomasz Lis', 'TL', 4] };
+const full = (w) => PEOPLE[w][0], face = (w, s = 'xs') => `<span class="ui-avatar ui-avatar--${s} ui-avatar--${PEOPLE[w][2]}" aria-hidden="true">${PEOPLE[w][1]}</span>`;
+/* one file through six versions, oldest first */
+const FILE = 'src/invoices/total.ts', V1 = `import { Line } from './types';
+
+export function invoiceTotals(lines: Line[]) {
+  let net = 0;
+  let taxed = 0;
+  for (const line of lines) {
+    net += line.quantity * line.price;
+    taxed += line.quantity * line.price * line.taxRate;
+  }
+  return { net, tax: taxed, total: net + taxed };
+}`;
+const V2 = `import { Line } from './types';
+import { toCents } from '../money';
+
+export type Totals = { net: number; tax: number; total: number };
+
+export function invoiceTotals(lines: Line[]): Totals {
+  let net = 0;
+  let taxed = 0;
+  for (const line of lines) {
+    const amount = lineAmount(line);
+    net += amount;
+    taxed += amount * line.taxRate;
+  }
+  const tax = Math.round(taxed);
+  return { net, tax, total: net + tax };
+}
+
+export function lineAmount(line: Line): number {
+  return line.quantity * toCents(line.price);
+}`;
+const V3 = V2.replace("{ Line }", "{ Line, Discount }").replace('(lines: Line[])', '(lines: Line[], discount?: Discount)').replace('= lineAmount(line)', '= lineAmount(line, discount)').replace('(line: Line): number {\n  return line.quantity * toCents(line.price);', '(line: Line, discount?: Discount): number {\n  const full = line.quantity * toCents(line.price);\n  if (!discount) return full;\n  return full - Math.round(full * discount.rate);');
+const V4 = V3.replace('if (!discount) return', 'if (!discount || line.isDelivery) return');
+const V5 = V4.replace('export function invoiceTotals', '// Tax is rounded on each line, as it is printed.\nexport function invoiceTotals').replace('let taxed = 0', 'let tax = 0').replace('taxed += amount * line.taxRate;', 'tax += Math.round(amount * line.taxRate);').replace('  const tax = Math.round(taxed);\n', '');
+const V6 = V5.replace('const full = line.quantity * toCents(line.price);', 'const full = Math.round(line.quantity * toCents(line.price));');
+/* hash, who, day, time, title, why, files [path, added, removed], patch, checks that went wrong, parents */
+const C = (id, who, day, time, title, why, files, patch, bad = '', parents) => ({ id, who, day, time, title, why, files, patch, bad, parents });
+const LOG = [
+  C('b41d9e7', 'Malik', '2026-12-28', '4:12 pm', 'Allow quantities with decimals', 'Two and a half hours of work came out as a fraction of a cent. The amount of a line is now rounded once.', [[FILE, 1, 1]], V6, 'tests'),
+  C('7c0a35f', 'Priya', '2026-12-28', '11:05 am', 'Show the due date in the invoice list', 'Support is asked for it several times a day.', [['src/invoices/list.tsx', 2, 0]], '   <td>{invoice.customer}</td>\n+  <td>{shortDate(invoice.dueDate)}</td>\n   <td>{money(invoice.total)}</td>', 'tests'),
+  C('e92b610', 'Ana', '2026-12-24', '2:30 pm', 'Merge bank-import', 'Brings in 2 commits: read bank files with a header line, and match payments by reference.', [['src/bank/read.ts', 64, 0], ['src/bank/match.ts', 41, 3]], '+import { matchPayments } from \'./bank/match\';\n+onUpload(readBankFile, matchPayments);', 'tests', ['30d5c8a', 'ab09c54']),
+  C('30d5c8a', 'Imogen', '2026-12-23', '5:46 pm', 'Keep the chosen currency after a reload', 'It went back to dollars each time.', [['src/settings/currency.ts', 3, 1]], '-const currency = \'AUD\';\n+const currency = saved.currency ?? \'AUD\';', 'tests'),
+  C('a6f71d2', 'Tomasz', '2026-12-22', '3:40 pm', 'Round tax on each line', 'Customers add up the printed lines and miss a cent. The tax is now rounded on every line, so the lines and the total agree.', [[FILE, 3, 3]], V5, 'tests'),
+  C('5be0943', 'Priya', '2026-12-22', '10:12 am', 'Send reminders at 9 am in the customer’s time zone', 'Reminders reached Perth at 6 in the morning.', [['src/reminders/send.ts', 4, 2]], '-const at = nineAm(company.timeZone);\n+const at = nineAm(customer.timeZone ?? company.timeZone);'),
+  C('f18c2a4', 'Malik', '2026-12-21', '4:55 pm', 'Add a filter for late invoices', '', [['src/invoices/list.tsx', 12, 1]], '+const late = (i) => !i.paid && i.dueDate < today();'),
+  C('09d7e3b', 'Ana', '2026-12-21', '9:20 am', 'Speed up the customer search', 'With 20,000 customers it took four seconds. It now looks in the index.', [['src/customers/search.ts', 9, 14]], '-return all.filter((c) => c.name.includes(text));\n+return index.search(text, { limit: 20 });'),
+  C('c3a8f56', 'Imogen', '2026-12-18', '1:15 pm', 'Update the PDF library', 'Letters with accents were missing in the printed invoice.', [['package.json', 1, 1]], '-"pdf-writer": "4.1.0"\n+"pdf-writer": "4.3.2"', 'build'),
+  C('d750b19', 'Tomasz', '2026-12-17', '2:08 pm', 'Say why a card was declined', '', [['src/payments/card.tsx', 7, 2]], '-<p>Payment failed</p>\n+<p>{reason(error.code)}</p>'),
+  C('8e2f4c0', 'Priya', '2026-12-16', '11:31 am', 'Rename client to customer everywhere, in the code, the texts, the exports and the addresses of the pages', 'Two words for one thing. Old addresses still lead to the new ones.', [['src/customers/page.tsx', 38, 38], ['src/routes.ts', 6, 4]], '-route(\'/clients/:id\', ClientPage);\n+route(\'/customers/:id\', CustomerPage);\n+redirect(\'/clients/:id\', \'/customers/:id\');'),
+  C('1f6b9da', 'Imogen', '2026-12-10', '3:05 pm', 'Leave delivery out of the discount', 'A discount is for goods. Delivery is always charged in full.', [[FILE, 1, 1]], V4),
+  C('6ad03e8', 'Ana', '2026-11-19', '10:47 am', 'Take the discount off before tax', '', [[FILE, 6, 4]], V3),
+  C('92c7b5e', 'Priya', '2026-11-03', '4:20 pm', 'Count in cents, not in dollars', 'Adding prices with decimals drifts. Everything is whole cents now, and the tax is rounded once at the end.', [[FILE, 14, 5]], V2),
+  C('47e1f0d', 'Imogen', '2026-10-12', '9:55 am', 'Add invoice totals', '', [[FILE, 11, 0]], V1),
+];
+/* work on other branches */
+const SIDE = [
+  C('d2e07b8', 'Imogen', '2026-12-28', '3:20 pm', 'Check that lines add up to the total', '', [['src/invoices/total.test.ts', 18, 0]], '+expect(sum(lines)).toBe(totals.total);', '', ['4fa6c13']),
+  C('4fa6c13', 'Imogen', '2026-12-28', '2:02 pm', 'Round once and share out the cent', 'Rounds the whole invoice, then gives the odd cent to the largest line.', [[FILE, 5, 2]], '-tax += Math.round(amount * line.taxRate);\n+taxed += amount * line.taxRate;', '', ['7c0a35f']),
+  C('0c93ea7', 'Priya', '2026-12-28', '9:40 am', 'Let customers download a receipt', '', [['src/portal/receipt.tsx', 31, 0]], '+<a href={receiptUrl(payment)}>Download receipt</a>', '', ['be5d218']),
+  C('be5d218', 'Priya', '2026-12-24', '11:15 am', 'Sign in with a link by email', 'No password to forget for people who come once a month.', [['src/portal/sign-in.tsx', 54, 0]], '+await sendSignInLink(customer.email);', '', ['7710fbc']),
+  C('ab09c54', 'Ana', '2026-12-23', '10:30 am', 'Match payments by reference', '', [['src/bank/match.ts', 41, 3]], '+return invoices.find((i) => payment.text.includes(i.number));', '', ['3e84d60']),
+  C('3e84d60', 'Ana', '2026-12-22', '5:10 pm', 'Read bank files with a header line', '', [['src/bank/read.ts', 64, 0]], '+const rows = hasHeader(file) ? file.slice(1) : file;', '', ['f18c2a4']),
+  C('7710fbc', 'Priya', '2026-12-21', '2:10 pm', 'Start the customer page', '', [['src/portal/page.tsx', 22, 0]], '+export function CustomerPage({ customer }) {', '', ['09d7e3b']),
+];
+LOG.forEach((c, i) => { c.parents ??= LOG[i + 1] ? [LOG[i + 1].id] : []; });
+const byId = (id) => LOG.find((c) => c.id === id) || SIDE.find((c) => c.id === id);
+const dayText = (iso) => { const d = ui.date.fromIso(iso), n = Math.round((ui.date.today() - d) / 864e5); return n === 0 ? 'Today' : n === 1 ? 'Yesterday' : d.toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'long' }); };
+const shortDay = (iso) => ui.date.fromIso(iso).toLocaleDateString('en-AU', { day: 'numeric', month: 'short' });
+/* lines of two texts: [' ' | '+' | '-', text, index in the new text] */
+function diff(a, b) { const A = a ? a.split('\n') : [], B = b.split('\n'), n = A.length, m = B.length, L = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0)); for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = A[i] === B[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  const out = []; let i = 0, j = 0; while (i < n || j < m) { if (i < n && j < m && A[i] === B[j]) out.push([' ', B[j], j++], i++) && 0; else if (i < n && (j >= m || L[i + 1][j] >= L[i][j + 1])) out.push(['-', A[i++]]); else out.push(['+', B[j], j++]); } return out.filter(Array.isArray); }
+const VERSIONS = LOG.filter((c) => c.files[0][0] === FILE), before = (c) => VERSIONS[VERSIONS.indexOf(c) + 1]?.patch || '';
+const rowsOf = (c) => VERSIONS.includes(c) ? diff(before(c), c.patch) : c.patch.split('\n').map((l) => [l[0], l.slice(1)]);
+/* the changed lines with two lines around them; whole: every line */
+function diffHtml(c, whole) { const r = rowsOf(c), keep = r.map((_, i) => whole || r.slice(Math.max(0, i - 2), i + 3).some((x) => x[0] !== ' ')); let out = '', gap = false; r.forEach((x, i) => { if (!keep[i]) { gap = true; return; } if (gap && out) out += '<span class="is-gap">…</span>'; gap = false; out += `<span class="${x[0] === '+' ? 'is-add' : x[0] === '-' ? 'is-del' : ''}">${esc(x[1])}</span>`; }); return `<div class="diff" tabindex="0" role="region" aria-label="What changed"><div>${out}</div></div>`; }
+const byline = (c, when = c.time) => `<span class="by">${face(c.who)}<b>${full(c.who)}</b> ${when}</span>`;
+const hashBtn = (c) => `<button class="ui-btn ui-btn--ghost ui-btn--sm hash" type="button" data-ui-copy="${c.id}" aria-label="Copy the commit id ${c.id}">${c.id}</button>`;
+/* name, who, day, behind, ahead, state */
+let B = [['fix-invoice-rounding', 'Imogen', '2026-12-28', 1, 2, 'review'], ['customer-portal', 'Priya', '2026-12-28', 7, 3, ''], ['reminder-emails-in-the-language-of-the-customer', 'Tomasz', '2026-12-18', 9, 5, 'failed'], ['pdf-templates', 'Malik', '2026-12-11', 12, 4, ''], ['bank-import', 'Ana', '2026-12-23', 3, 0, 'merged'], ['card-errors', 'Tomasz', '2026-12-17', 9, 0, 'merged'], ['late-filter', 'Malik', '2026-12-21', 6, 0, 'merged'], ['faster-exports', 'Imogen', '2026-08-04', 58, 1, 'old'], ['try-new-date-box', 'Priya', '2026-07-12', 71, 6, 'old']].map(([name, who, day, behind, ahead, state]) => ({ name, who, day, behind, ahead, state }));
+let tab = 'active', here = 'main'; const TABS = [['active', 'Active', (b) => !['merged', 'old'].includes(b.state)], ['merged', 'Merged', (b) => b.state === 'merged'], ['old', 'Quiet for 3 months', (b) => b.state === 'old']], find = $('#find');
+$('#tabs').innerHTML = TABS.map(([v, t]) => `<button class="ui-tab" role="tab" aria-controls="panel" data-value="${v}">${t} <span class="ui-tab__n" data-n="${v}"></span></button>`).join('');
+const STATE = { review: '<span class="ui-status ui-status--part">In review</span>', failed: `<span class="red">${ui.icon('x-circle', 'sm')}Tests failed</span>`, merged: '<span class="ui-status ui-status--done">Merged</span>' };
+const gap = (b) => `<div class="gap" role="img" aria-label="${b.behind} behind, ${b.ahead} ahead"><span>${b.behind}<i style="width:${Math.min(64, b.behind * 4)}px"></i></span><span>${b.ahead}<i style="width:${Math.min(64, b.ahead * 4)}px"></i></span></div>`;
+function draw() { const s = find.value.trim(), t = TABS.find(([v]) => v === tab), l = s ? B.filter((b) => ui.matches(`${b.name} ${full(b.who)}`, s)) : B.filter(t[2]).sort((a, b) => b.day.localeCompare(a.day)); TABS.forEach(([v, , f]) => { $(`[data-n="${v}"]`).textContent = B.filter(f).length; });
+  const main = `<tr><td data-m="title"><span class="nm">main</span> <span class="ui-badge">Default</span></td><td data-m="meta">${byline(LOG[0], 'today')}</td><td></td><td data-m="status">${STATE.failed}</td><td data-m="end"><div class="do">${here === 'main' ? '<span class="here" tabindex="-1">You are here</span>' : '<button class="ui-btn ui-btn--sm" type="button" data-to="main">Switch</button>'}</div></td></tr>`;
+  $('#rows').innerHTML = (tab === 'active' && !s ? main : '') + l.map((b) => `<tr data-b="${esc(b.name)}"><td data-m="title"><span class="nm">${ui.mark(b.name, s)}</span></td><td data-m="meta">${byline(b, shortDay(b.day) === shortDay('2026-12-28') ? 'today' : shortDay(b.day))}</td><td data-m="meta-end">${gap(b)}</td><td data-m="status">${STATE[b.state] || ''}</td><td data-m="end"><div class="do">${here === b.name ? '<span class="here" tabindex="-1">You are here</span>' : `<button class="ui-btn ui-btn--sm" type="button" data-to="${esc(b.name)}" aria-label="Switch to ${esc(b.name)}">Switch</button>`}<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-del ${here === b.name ? 'disabled' : ''} aria-label="Delete ${esc(b.name)}">${ui.icon('trash')}</button></div></td></tr>`).join('');
+  const m = B.filter(TABS[1][2]).filter((b) => b.name !== here); $('#mbar').hidden = tab !== 'merged' || !!s || !m.length; $('#delall').textContent = `Delete ${m.length === 1 ? 'it' : `all ${m.length}`}`; const no = $('#none'), empty = !l.length && (s || tab !== 'active'); no.hidden = !empty; $('.ui-tablewrap').hidden = empty; $('h3', no).textContent = s ? `No branch matches “${s}”` : tab === 'merged' ? 'No merged branches left' : 'Nothing has gone quiet'; $('p', no).textContent = s ? 'Names and people are searched, in all three lists.' : 'Nothing to tidy here.'; }
+const drop = (gone, words) => { const was = B; B = B.filter((b) => !gone.includes(b)); draw(); ui.toast(words, { action: 'Undo', ms: 10000, onAction() { B = was; draw(); } }); ($('#rows .ui-btn') || $('#tabs [aria-selected="true"]')).focus(); };
+let ask = null; document.body.insertAdjacentHTML('beforeend', '<dialog class="ui-dialog ui-dialog--sm" id="sure" aria-labelledby="su-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="su-t"></h2></div><div class="ui-dialog__body"><p></p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep it</button><button class="ui-btn ui-btn--danger" data-ui-close="yes">Delete branch</button></div></dialog>');
+$('#sure').addEventListener('close', () => { if ($('#sure').returnValue === 'yes' && ask) drop([ask], `Deleted ${ask.name}`); ask = null; $('#sure').returnValue = ''; });
+$('#rows').onclick = (e) => { const t = e.target.closest('[data-to]'), d = e.target.closest('[data-del]'); if (t) { here = t.dataset.to; draw(); ui.toast(`You are on ${here}`); $('.here').focus(); } if (d) { const b = B.find((x) => x.name === d.closest('tr').dataset.b); if (!b.ahead) drop([b], `Deleted ${b.name}`); else { ask = b; $('#su-t').textContent = `Delete ${b.name}?`; $('#sure p').textContent = `${b.ahead} ${b.ahead === 1 ? 'commit is' : 'commits are'} only here and not in main.`; ui.open('sure', d); } } };
+$('#delall').onclick = () => { const g = B.filter((b) => b.state === 'merged' && b.name !== here); drop(g, `Deleted ${g.length} merged ${g.length === 1 ? 'branch' : 'branches'}`); }; $('#tabs').addEventListener('ui:change', (e) => { tab = e.detail.value; find.value = ''; draw(); }); find.oninput = draw;
+$('#mk').addEventListener('beforetoggle', (e) => { if (e.newState === 'open') { $('#src').innerHTML = ['main', ...B.filter(TABS[0][2]).map((b) => b.name)].map((n) => `<option>${n}</option>`).join(''); help(''); } }); const help = (t) => { const h = $('#nm-h'); h.className = t ? 'ui-error' : 'ui-help'; h.textContent = t || 'Small letters, numbers and hyphens.'; $('#nm').toggleAttribute('aria-invalid', !!t); if (t) $('#nm').setAttribute('aria-invalid', 'true'); };
+$('#nm').oninput = () => help(''); $('#mk').onsubmit = (e) => { e.preventDefault(); const n = $('#nm').value.trim(), src = B.find((b) => b.name === $('#src').value); if (!/^[a-z0-9][a-z0-9._/-]*[a-z0-9]$/i.test(n) || /\.\.|\/\//.test(n)) { help(n ? 'Use letters, numbers and hyphens, without spaces.' : 'Give the branch a name.'); $('#nm').focus(); return; } if (n === 'main' || B.some((b) => b.name === n)) { help('There is a branch with this name.'); $('#nm').focus(); return; }
+  B.unshift({ name: n, who: 'Imogen', day: '2026-12-28', behind: src?.behind || 0, ahead: src?.ahead || 0, state: '' }); $('#nm').value = ''; ui.hide($('#mk')); here = n; $('[data-value="active"]').click(); find.value = ''; draw(); ui.toast(`Made ${n}. You are on it now.`); };
+document.addEventListener('ui:state', () => { if (ui.state === 'only-main') B = []; draw(); if (ui.state === 'merged') queueMicrotask(() => $('[data-value="merged"]').click()); if (ui.state === 'no-match') { find.value = 'refund'; draw(); } });
+</script>
+</body>
+</html>

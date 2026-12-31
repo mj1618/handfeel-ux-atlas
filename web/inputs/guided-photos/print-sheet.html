@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Print sheet with several passport photos</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); overflow-wrap: break-word; } h1, h2, h3, p, dl, dd, ul, ol, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } [hidden] { display: none !important; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); text-wrap: balance; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h1:focus, h2:focus { outline: 0; }
+.fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; } .acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 28px 32px 36px; display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px 40px; align-items: start; } .wrap > * { min-width: 0; } .side { display: grid; gap: 20px; } .side > * { min-width: 0; } .full { grid-column: 1 / -1; }
+.checks { display: grid; gap: 10px; } .checks li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; line-height: 20px; } .checks .ui-icon { color: var(--text-muted); } .checks .ok .ui-icon { color: var(--good); } .checks .no { font-weight: var(--fw-medium); } .checks .no .ui-icon { color: var(--bad); } .checks small { display: block; font-size: var(--fs-13); color: var(--text-muted); font-weight: var(--fw-regular); }
+.cam { position: relative; overflow: hidden; border-radius: var(--r-lg); background: oklch(.25 .01 240); touch-action: none; } .cam > svg { display: block; width: 100%; height: 100%; }
+.cam > svg.see { overflow: visible; } .cam svg { text-rendering: geometricPrecision; }
+.tell { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); width: max-content; max-width: calc(100% - 28px); padding: 8px 16px; border-radius: 20px; background: oklch(.18 0 0 / .92); color: oklch(1 0 0); font-size: var(--fs-16); font-weight: var(--fw-medium); line-height: 22px; text-align: center; }
+.shut { width: 64px; height: 64px; padding: 0; border: 4px solid var(--surface); border-radius: 50%; background: var(--primary); box-shadow: 0 0 0 2px var(--primary); cursor: pointer; } .shut:hover { background: color-mix(in oklab, var(--primary) 85%, var(--surface)); } .shut:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+@media (max-width: 860px) { .wrap { grid-template-columns: minmax(0, 1fr); padding: 16px 16px 28px; gap: 16px; } }
+@media (max-width: 640px) { h1 { font-size: 22px; line-height: 28px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+/* ---- this option ---- */
+.wrap { grid-template-columns: minmax(0, 1fr) 300px; } .desk { display: grid; place-items: center; padding: 28px; border-radius: var(--r-lg); background: var(--surface-2); min-height: 460px; } #sheet { display: block; max-width: 100%; max-height: 560px; background: oklch(1 0 0); box-shadow: var(--shadow); } #sheet text { font: 2.6px var(--font-ui); fill: oklch(.35 0 0); } .is-tall #sheet { height: 560px; }
+@media (max-width: 860px) { .wrap { grid-template-columns: minmax(0, 1fr); } .desk { min-height: 0; padding: 16px; } .is-tall #sheet { height: 420px; } }
+@media print { body * { visibility: hidden; } #sheet, #sheet * { visibility: visible; } #sheet { position: fixed; left: 0; top: 0; width: var(--w) !important; height: var(--h) !important; max-width: none; max-height: none; box-shadow: none; } }
+</style>
+</head>
+<body>
+<style id="page"></style><main class="wrap"><h1 class="full">Print sheet</h1><div class="desk" id="desk"><svg id="sheet" role="img"></svg></div>
+  <div class="side"><div class="ui-field"><label class="ui-label" for="paper">Paper</label><span class="ui-select"><select id="paper"><option value="p">Photo paper, 10 × 15 cm</option><option value="q">Photo paper, 13 × 18 cm</option><option value="a">A4</option></select></span></div>
+    <div class="ui-field"><label class="ui-label" for="size">Photo</label><span class="ui-select"><select id="size"><option value="35x45">35 × 45 mm</option><option value="50x70">50 × 70 mm</option><option value="51x51">51 × 51 mm (2 × 2 inches)</option></select></span></div>
+    <div class="ui-field"><label class="ui-label" for="n">Copies</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="n" type="number" min="1" max="8" value="8" aria-describedby="nh"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more"><i data-ui-icon="plus sm"></i></button></div><p class="ui-help" id="nh"></p></div>
+    <button class="ui-btn ui-btn--primary ui-btn--lg" id="print"><i data-ui-icon="printer"></i>Print</button>
+    <p class="fine"><b>Print at 100 %.</b> “Fit to page” makes the photos too small. Then measure the line on the sheet: it must be 50 mm.</p></div></main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], icon = ui.icon, esc = ui.escape, wait = (ms) => new Promise((r) => setTimeout(r, ms));
+/* ---- this option ---- */
+/* a drawn portrait: the top of the head is at 0, the chin at 100, the middle of the face at x = 0 */
+const portrait = ({ glasses, shade, shirt = 'oklch(.42 .06 250)' } = {}) => `<rect x="-400" y="-300" width="800" height="1000" fill="oklch(.92 .004 240)"/><path d="M-120 262C-120 178-84 156-30 140H30C84 156 120 178 120 262V700H-120Z" fill="${shirt}"/><path d="M-30 140Q0 176 30 140L22 133H-22Z" fill="oklch(.36 .055 250)"/><path d="M-20 84V138Q0 160 20 138V84Z" fill="oklch(.66 .075 55)"/><path d="M-20 98Q2 124 20 96V112Q0 130-20 112Z" fill="oklch(.58 .075 50)"/>
+<ellipse cx="-35" cy="55" rx="6" ry="11" fill="oklch(.7 .08 55)"/><ellipse cx="35" cy="55" rx="6" ry="11" fill="oklch(.66 .08 52)"/><path d="M-35 44C-36 18-20 8 0 8S36 18 35 44C35 68 28 84 15 95 6 102-6 102-15 95-28 84-35 68-35 44Z" fill="oklch(.76 .075 60)"/><path d="M35 44C35 68 28 84 15 95 9 100 4 100 0 100 16 88 24 66 22 30L30 26Q35 34 35 44Z" fill="oklch(.68 .078 55 / .55)"/>
+<path d="M-38 54C-46 14-26 0 0 0S46 14 38 54C37 42 34 33 28 27 10 33-14 31-25 23-33 32-36 42-38 54Z" fill="oklch(.27 .03 50)"/><path d="M-24 14C-12 5 8 4 20 10 6 10-10 12-24 14Z" fill="oklch(.36 .035 50)"/>
+<g fill="none" stroke="oklch(.3 .03 50)" stroke-linecap="round"><path d="M-25 43Q-17 38-9 42M9 42Q17 38 25 43" stroke-width="2.8"/><path d="M-24 52Q-16 46.500-8.500 52M8.500 52Q16 46.500 24 52" stroke-width="1.600"/></g><path d="M-24 52Q-16 47-8.500 52-16 56.500-24 52ZM8.500 52Q16 47 24 52 16 56.500 8.500 52Z" fill="oklch(.97 .005 80)"/><g fill="oklch(.34 .05 60)"><circle cx="-16.200" cy="51.600" r="3.300"/><circle cx="16.200" cy="51.600" r="3.300"/></g><g fill="oklch(1 0 0)"><circle cx="-15.200" cy="50.600" r=".9"/><circle cx="17.200" cy="50.600" r=".9"/></g>
+<path d="M-2 54Q-4 64-6 68-3 71 0 71T6 68" fill="none" stroke="oklch(.58 .08 48)" stroke-width="1.700" stroke-linecap="round"/><path d="M-12 82Q-5 79 0 80.500 5 79 12 82 0 88-12 82Z" fill="oklch(.58 .1 28)"/><path d="M-12.500 82Q0 83.500 12.500 82" fill="none" stroke="oklch(.42 .08 28)" stroke-width="1"/>
+${glasses ? '<g fill="oklch(.95 .02 230 / .45)" stroke="oklch(.22 .01 250)" stroke-width="2.400"><rect x="-28" y="43" width="23" height="18" rx="7"/><rect x="5" y="43" width="23" height="18" rx="7"/><path d="M-5 50Q0 47 5 50M-28 49-37 47M28 49 37 47" fill="none"/></g><path d="M-24 58-14 45M9 58 19 45" stroke="oklch(1 0 0 / .9)" stroke-width="3"/>' : ''}${shade ? '<path d="M0-60H400V400H0Q10 140 2 60Z" fill="oklch(.2 .02 260 / .42)"/>' : ''}`;
+const PAPER = { p: [152.4, 101.6, '10 × 15 cm'], q: [178, 127, '13 × 18 cm'], a: [210, 297, 'A4'] }, HEAD = { '35x45': 34, '50x70': 33.5, '51x51': 30 }, EDGE = 5; let max = 8, touched = false; const n = $('#n');
+const grid = (W, H, w, h) => [Math.floor((W - 2 * EDGE) / w), Math.floor((H - 2 * EDGE - 1) / h)];
+const draw = () => { let [W, H, name] = PAPER[$('#paper').value]; const key = $('#size').value, [w, h] = key.split('x').map(Number); let [c, r] = grid(W, H, w, h); const [c2, r2] = grid(H, W, w, h); if (c2 * r2 > c * r) { [W, H] = [H, W]; [c, r] = [c2, r2]; } max = c * r; n.max = max; if (!touched || +n.value > max) n.value = max; const k = Math.max(1, Math.min(max, Math.round(+n.value) || 1));
+  const rows = Math.ceil(k / c), cols = Math.min(k, c), x0 = (W - cols * w) / 2, y0 = r * h > H - 16 ? (H - r * h) / 2 - 1 : 8, head = HEAD[key], top = (h - head) * .35; let s = '';
+  for (let i = 0; i < k; i++) { const x = x0 + i % c * w, y = y0 + Math.floor(i / c) * h; s += `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="${-w / 2} ${-top} ${w} ${h}"><g transform="scale(${head / 100})">${i ? '<use href="#one"/>' : `<g id="one">${portrait()}</g>`}</g></svg><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="oklch(.6 0 0)" stroke-width=".15"/>`; }
+  for (let i = 0; i <= cols; i++) s += `<path d="M${x0 + i * w} ${y0 - 1}v-3" stroke="oklch(0 0 0)" stroke-width=".2"/>`; for (let j = 0; j <= rows; j++) s += `<path d="M${x0 - 1} ${y0 + j * h}h-3" stroke="oklch(0 0 0)" stroke-width=".2"/>`;
+  const ly = H - 3; s += `<path d="M${x0} ${ly}h50M${x0} ${ly - 1}v2M${x0 + 50} ${ly - 1}v2" stroke="oklch(0 0 0)" stroke-width=".25" fill="none"/><text x="${x0 + 52}" y="${ly + 1}">50 mm</text>`;
+  const el = $('#sheet'); el.setAttribute('viewBox', `0 0 ${W} ${H}`); el.innerHTML = s; el.setAttribute('aria-label', `${name} with ${k} ${k === 1 ? 'photo' : 'photos'} of ${w} by ${h} mm`); el.style.setProperty('--w', `${W}mm`); el.style.setProperty('--h', `${H}mm`); el.style.width = ''; $('#desk').classList.toggle('is-tall', H > W); $('#page').textContent = `@page { size: ${W}mm ${H}mm; margin: 0; }`; $('#nh').textContent = `${max} fit on this paper`; };
+$('#paper').addEventListener('change', () => { touched = false; draw(); }); $('#size').addEventListener('change', () => { touched = false; draw(); }); n.addEventListener('input', () => { touched = true; if (n.value) draw(); }); n.addEventListener('change', () => { touched = true; draw(); });
+$('#print').addEventListener('click', () => { if (hf.preview) return; window.print(); });
+if (ui.state === 'a4') $('#paper').value = 'a'; if (ui.state === 'large-photos') $('#size').value = '51x51'; if (ui.state === 'two-copies') { n.value = 2; touched = true; } draw();
+</script>
+</body>
+</html>

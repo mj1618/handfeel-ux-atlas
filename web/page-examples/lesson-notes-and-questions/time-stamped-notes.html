@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time-stamped notes</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.top { display: flex; align-items: center; gap: var(--sp-3); min-height: 52px; padding: 6px var(--sp-6); border-bottom: 1px solid var(--line); }
+.top b { font-weight: var(--fw-strong); } .top span { margin-left: auto; color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; }
+h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; text-wrap: balance; }
+h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+p { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; }
+.at { flex: none; display: inline-flex; align-items: center; justify-content: center; min-height: 28px; padding: 0 8px; border: 1px solid var(--line-press); border-radius: var(--r-sm); background: var(--surface); color: var(--accent); font: inherit; font-size: var(--fs-13); font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; cursor: pointer; } .at:hover { background: var(--wash-1); }
+@media (max-width: 640px) { .top { padding: 6px var(--sp-4); } .at { min-height: 44px; min-width: 52px; } }
+/* the video: a shared screen drawn from the time */
+.film { min-width: 0; } .film__pic { position: relative; container-type: inline-size; overflow: hidden; border-radius: var(--r-lg); background: color-mix(in oklab, var(--text) 9%, var(--bg)); }
+.film__in { height: 56.25cqw; padding: 2.4cqw 5cqw 0; font-size: 2.15cqw; }
+.sheet { overflow: hidden; border: 1px solid var(--line); border-radius: .5em; background: var(--surface); color: var(--text); } .sheet p { margin: 0; padding: .5em 1em; border-bottom: 1px solid var(--line); font-family: var(--font-mono); font-size: 1.15em; } .sheet p span { margin-right: 1em; color: var(--text-muted); }
+.sheet table { width: 100%; border-collapse: collapse; table-layout: fixed; font-variant-numeric: tabular-nums; } .sheet td { height: 2.5em; padding: 0 .7em; border: 1px solid var(--line); text-align: right; white-space: nowrap; } .sheet td:first-child { text-align: left; } .sheet tr:first-child td { font-weight: var(--fw-strong); } .sheet td.is-bad { background: color-mix(in oklab, var(--bad) 11%, var(--surface)); } .sheet td.is-on { box-shadow: inset 0 0 0 .16em var(--accent); } .sheet td.is-empty { box-shadow: inset 0 0 0 .16em var(--warn); }
+.film__key { display: grid; place-content: center; justify-items: center; gap: .5em; height: 44cqw; font-size: 2.6cqw; } .film__key b { padding: .35em .8em; border: 1px solid var(--line-press); border-bottom-width: .16em; border-radius: .25em; background: var(--surface); font-family: var(--font-mono); font-size: 2.3em; line-height: 1.2; } .film__key span { font-family: var(--font-mono); font-size: 1.3em; }
+.film__words { position: absolute; left: 50%; bottom: 1.6cqw; width: max-content; max-width: 90%; margin: 0; padding: 5px 12px; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); font-size: clamp(13px, 2cqw, 18px); line-height: 1.4; text-align: center; transform: translateX(-50%); }
+.film__bar { display: flex; align-items: center; gap: var(--sp-2); min-height: 48px; } .film__bar time { font-size: var(--fs-13); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.film__line { position: relative; flex: 1; min-width: 0; display: grid; align-items: center; } .film__line .ui-range { width: 100%; } .film__marks { position: absolute; inset: 0 8px; pointer-events: none; }
+.film__marks button { position: absolute; top: 50%; width: 24px; height: 24px; margin: -29px 0 0 -12px; padding: 0; border: 0; background: none; pointer-events: auto; cursor: pointer; } .film__marks button::after { content: ""; position: absolute; left: 7px; bottom: 2px; width: 10px; height: 10px; border-radius: 50% 50% 50% 0; background: var(--text-muted); transform: rotate(-45deg); } .film__marks button.is-on::after, .film__marks button:hover::after { background: var(--accent); }
+@media (max-width: 640px) { .film__pic { border-radius: 0; } .film__in { height: 68cqw; font-size: 2.5cqw; padding-inline: 3cqw; } .film__key { height: 54cqw; } .film__bar { padding: 0 var(--sp-3) 0 var(--sp-1); } .film__marks button { pointer-events: none; } }
+.page { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: var(--sp-8); max-width: 1320px; margin: 0 auto; padding: var(--sp-5) var(--sp-6) var(--sp-10); } .page > * { min-width: 0; }
+.add { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; gap: var(--sp-2); margin-top: var(--sp-2); padding: var(--sp-2); border: 1px solid var(--line-field); border-radius: var(--r-lg); } .add:focus-within { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.add output { display: grid; place-items: center; min-width: 52px; height: 36px; border-radius: var(--r-md); background: var(--wash-accent); color: var(--accent); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .add textarea { min-height: 36px; max-height: 160px; padding: 7px 4px; border: 0; outline: 0; background: none; color: inherit; font: inherit; font-size: var(--fs-16); line-height: 22px; resize: none; field-sizing: content; } .add textarea::placeholder { color: var(--text-muted); }
+.hint { min-height: 20px; margin: 6px 0 0; }
+.list { margin: var(--sp-2) 0 0; padding: 0; list-style: none; } .list li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--sp-3); align-items: start; padding: var(--sp-3) var(--sp-2); border-top: 1px solid var(--line); } .list li:first-child { border-top: 0; } .list li.is-now { background: var(--wash-accent); border-radius: var(--r-md); border-color: transparent; } .list p { margin: 3px 0 0; line-height: 22px; overflow-wrap: anywhere; white-space: pre-wrap; } .list form { display: grid; gap: var(--sp-2); grid-column: 2 / -1; } .list li:has(form) > p, .list li:has(form) > .ui-btn { display: none; }
+.head { display: flex; align-items: baseline; gap: 8px; } h1 { margin-bottom: var(--sp-3); }
+@media (max-width: 860px) { .page { display: block; padding: 0 0 var(--sp-10); } h1 { padding: var(--sp-3) var(--sp-4); margin: 0; font-size: var(--fs-16); line-height: 22px; } .add { margin: var(--sp-2) var(--sp-4) 0; } .add output { height: 40px; } .add textarea { min-height: 40px; padding-top: 9px; } .hint { margin-inline: var(--sp-4); } aside { padding: var(--sp-4) var(--sp-4) 0; } .list p { margin-top: 11px; } .list li { padding: 6px var(--sp-1); } }
+</style>
+</head>
+<body>
+<header class="top"><b>Spreadsheets for work</b><span>Lesson 9 of 24</span></header>
+<div class="page">
+  <main><h1>Keep one cell fixed when you copy a formula</h1><div id="film"></div>
+    <form class="add" id="add"><output id="when" aria-label="Time of the note"></output><textarea id="text" rows="1" aria-label="Note at this time" placeholder="Add a note at this moment" data-ui-key="n"></textarea><button class="ui-btn ui-btn--primary ui-btn--lg" id="save">Save</button></form>
+    <p class="hint ui-small ui-muted" id="hint" role="status"></p></main>
+  <aside aria-labelledby="mine"><div class="head"><h2 id="mine">My notes</h2><span class="ui-muted" id="count"></span></div><ul class="list" id="list"></ul><div class="ui-empty" id="none" hidden><h3>No notes in this lesson yet</h3><p>Start typing under the video. It waits, and the note keeps the time.</p></div></aside>
+</div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, clamp = (n, a, b) => Math.min(b, Math.max(a, n));
+const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+const TITLE = 'Keep one cell fixed when you copy a formula';
+const END = 172;
+const WORDS = [
+  [0, 'Priya sold 42,500 this month, and her commission is 8 per cent.'], [7, 'The rate sits in one place, in cell E2.'], [14, 'So in C2 we write B2 times E2, and the answer is right.'],
+  [24, 'Now copy that formula down to everybody else.'], [31, 'And every other commission comes out as nothing.'],
+  [40, 'Look at what C3 holds now: B3 times E3.'], [48, 'B2 has become B3, and that is what we wanted.'], [56, 'But E2 has become E3, and E3 is empty.'], [65, 'A copied formula moves every cell in it by the same step.'],
+  [76, 'To keep a cell where it is, put a dollar sign before the letter and before the number.'], [88, 'So write B2 times dollar E dollar 2, and copy it down again.'], [98, 'Now every row finds the rate, and all five answers are right.'],
+  [110, 'You do not have to type the dollar signs.'], [116, 'Click the cell in the formula and press F4.'], [124, 'On some laptops you hold Fn and press F4.'],
+  [134, 'One dollar sign locks one half.'], [141, 'Before the letter it locks the column, before the number it locks the row.'], [153, 'You need that when you copy to the side as well as down.'], [162, 'Now try it yourself, with five prices and one discount.'],
+];
+const PEOPLE = [['Priya', 42500], ['Malik', 38200], ['Imogen', 51900], ['Tomasz', 27400], ['Ana', 33750]];
+function picture(t) {
+  if (t >= 110 && t < 134) return '<div class="film__key"><b>F4</b><span>E2 &rarr; $E$2</span></div>';
+  if (t >= 134) return '<div class="film__key"><span>$E2 locks the column</span><span>E$2 locks the row</span><span>$E$2 locks both</span></div>';
+  const copied = t >= 24, fixed = t >= 98, wrong = t >= 31 && !fixed, bar = fixed ? ['C3', '=B3*$E$2'] : t >= 88 ? ['C2', '=B2*$E$2'] : t >= 40 ? ['C3', '=B3*E3'] : ['C2', '=B2*E2'];
+  const n = (v, d = 0) => v.toLocaleString('en-AU', { minimumFractionDigits: d });
+  return `<div class="sheet"><p><span>${bar[0]}</span>${bar[1]}</p><table><tr><td>Name</td><td>Sales</td><td>Commission</td><td>Rate</td></tr>${PEOPLE.map(([who, v], i) =>
+    `<tr><td>${who}</td><td>${n(v)}</td><td class="${wrong && i ? 'is-bad ' : ''}${bar[0] === `C${i + 2}` ? 'is-on' : ''}">${!i || fixed ? n(v * .08, 2) : copied && t >= 31 ? '0.00' : ''}</td><td class="${i === 1 && t >= 56 && t < 88 ? 'is-empty' : ''}">${i ? '' : '8%'}</td></tr>`).join('')}</table></div>`;
+}
+const wordAt = (t) => WORDS.findLast(([a]) => a <= t);
+/* film(place, { at, marks, time }): marks() gives [{ t, id, label }], time(t) runs when the second changes */
+function film(place, { at = 0, marks = () => [], time = () => {}, pick = () => {} } = {}) {
+  place.classList.add('film');
+  place.innerHTML = `<div class="film__pic"><div class="film__in" role="img" aria-label="A spreadsheet with sales and commission"></div><p class="film__words"></p></div>
+    <div class="film__bar"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-play aria-label="Play">${ui.icon('play')}</button><div class="film__line"><input class="ui-range" type="range" min="0" max="${END}" value="${at}" aria-label="Place in the video"><div class="film__marks"></div></div><time></time></div>`;
+  const pic = $('.film__in', place), cap = $('.film__words', place), line = $('input', place), btn = $('[data-play]', place), pins = $('.film__marks', place);
+  let shown = -1, drawn = '', last = 0;
+  const f = { t: at, playing: false,
+    draw() { const s = Math.floor(f.t); if (s === shown) return; shown = s; const p = picture(s); if (p !== drawn) pic.innerHTML = drawn = p; cap.textContent = wordAt(s)[1]; line.value = s; line.setAttribute('aria-valuetext', clock(s)); $('time', place).textContent = `${clock(s)} / ${clock(END)}`; f.lit(); time(s); },
+    set(on) { if (on && f.t >= END) f.t = 0; f.playing = on; btn.innerHTML = ui.icon(on ? 'pause' : 'play'); btn.setAttribute('aria-label', on ? 'Pause' : 'Play'); last = 0; if (on) requestAnimationFrame(step); },
+    play() { f.set(true); }, pause() { f.set(false); }, seek(t) { f.t = clamp(t, 0, END); f.draw(); },
+    marks() { pins.innerHTML = marks().map((m) => `<button type="button" tabindex="-1" data-t="${m.t}" data-id="${m.id}" aria-label="${esc(m.label)}, ${clock(m.t)}" style="left:${m.t / END * 100}%"></button>`).join(''); f.lit(); },
+    lit() { const now = $$('button', pins).findLast((b) => +b.dataset.t <= f.t + .5 && f.t - b.dataset.t < 12); $$('button', pins).forEach((b) => b.classList.toggle('is-on', b === now)); } };
+  const step = (n) => { if (!f.playing) return; if (last && !hf.paused) f.t += Math.min(.25, (n - last) / 1000); last = n; if (f.t >= END) { f.t = END; f.set(false); } f.draw(); requestAnimationFrame(step); };
+  btn.onclick = () => f.set(!f.playing); line.oninput = () => f.seek(+line.value);
+  pins.onclick = (e) => { const b = e.target.closest('button'); if (b) { f.seek(+b.dataset.t); pick(b.dataset.id); } };
+  f.marks(); queueMicrotask(() => f.draw()); return f;
+}
+let id = 9, notes = [
+  { id: 1, t: 31, text: 'This is what happened in my freight sheet. All zeros.' }, { id: 2, t: 65, text: 'Everything in the formula moves by the same step.' },
+  { id: 3, t: 88, text: '=B2*$E$2' }, { id: 4, t: 124, text: 'My laptop: hold Fn, then F4.' } ];
+let held = null, resume = false, edit = 0;
+const text = $('#text'), hint = $('#hint'), list = $('#list');
+const lit = () => { const n = notes.findLast((x) => x.t <= video.t + .5 && video.t - x.t < 12); $$('li', list).forEach((li) => li.classList.toggle('is-now', !!n && +li.dataset.id === n.id)); };
+const video = film($('#film'), { at: 88, marks: () => notes.map((n) => ({ ...n, label: n.text })), time: () => { if (held === null) $('#when').textContent = clock(video.t); lit(); }, pick: (i) => $(`[data-id="${i}"]`, list)?.scrollIntoView({ block: 'nearest' }) });
+function draw() {
+  notes.sort((a, b) => a.t - b.t);
+  list.innerHTML = notes.map((n) => `<li data-id="${n.id}"><button class="at" type="button" data-go aria-label="Play from ${clock(n.t)}">${clock(n.t)}</button><p>${esc(n.text)}</p><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-more data-ui-menu="more" aria-label="Edit or delete the note at ${clock(n.t)}">${ui.icon('more')}</button></li>`).join('');
+  list.hidden = !notes.length; $('#none').hidden = !!notes.length; $('#count').textContent = notes.length || ''; video.marks(); lit();
+}
+/* the first letter holds the time and stops the video; saving lets it go on */
+const letGo = () => { held = null; $('#when').textContent = clock(video.t); hint.textContent = ''; };
+text.oninput = () => { if (held === null && text.value) { held = Math.floor(video.t); resume = video.playing; video.pause(); $('#when').textContent = clock(held); hint.textContent = resume ? 'The video waits. Enter saves and plays on.' : 'Enter saves.'; } else if (!text.value && held !== null) { letGo(); if (resume) video.play(); } };
+text.onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('#add').requestSubmit(); } if (e.key === 'Escape') { text.blur(); } };
+$('#add').onsubmit = (e) => { e.preventDefault(); const v = text.value.trim(); if (!v) { text.focus(); return; }
+  if (ui.state === 'error') { hint.innerHTML = '<span class="ui-error">Not saved: no connection. Your words are still here, try again.</span>'; return; }
+  const n = { id: ++id, t: held ?? Math.floor(video.t), text: v }; notes.push(n); text.value = ''; const on = resume; letGo(); draw(); ui.say(`Note saved at ${clock(n.t)}`); $(`[data-id="${n.id}"]`, list).scrollIntoView({ block: 'nearest' }); if (on) video.play(); resume = false; };
+document.body.insertAdjacentHTML('beforeend', `<div class="ui-menu" id="more" popover><button class="ui-menu__item" data-do="edit">${ui.icon('edit')}<span>Edit</span></button><button class="ui-menu__item ui-menu__item--danger" data-do="del">${ui.icon('trash')}<span>Delete</span></button></div>`);
+list.onclick = (e) => { const li = e.target.closest('li'); if (!li) return; const n = notes.find((x) => x.id === +li.dataset.id); if (e.target.closest('[data-go]')) { video.seek(n.t); video.play(); } if (e.target.closest('[data-more]')) edit = n.id; if (e.target.closest('[data-stop]')) { draw(); $(`[data-id="${n.id}"] [data-more]`).focus(); } };
+list.onsubmit = (e) => { e.preventDefault(); const n = notes.find((x) => x.id === edit), v = $('textarea', e.target).value.trim(); if (v) n.text = v; draw(); $(`[data-id="${n.id}"] [data-more]`).focus(); };
+list.onkeydown = (e) => { if (e.target.matches('textarea') && e.key === 'Escape') { draw(); $(`[data-id="${edit}"] [data-more]`).focus(); } if (e.target.matches('textarea') && e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); e.target.form.requestSubmit(); } };
+$('#more').onclick = (e) => { const what = e.target.closest('[data-do]')?.dataset.do; if (!what) return; const n = notes.find((x) => x.id === edit);
+  if (what === 'del') { notes = notes.filter((x) => x !== n); draw(); ui.toast('Note deleted', { action: 'Undo', onAction() { notes.push(n); draw(); } }); $('.at', list)?.focus(); }
+  else setTimeout(() => { $(`[data-id="${n.id}"]`, list).insertAdjacentHTML('beforeend', `<form><textarea class="ui-textarea" rows="2" aria-label="Change the note">${esc(n.text)}</textarea><div class="ui-row"><button class="ui-btn ui-btn--sm ui-btn--soft">Save</button><button class="ui-btn ui-btn--sm ui-btn--ghost" type="button" data-stop>Cancel</button></div></form>`); const f = $('form textarea', list); f.focus(); f.setSelectionRange(f.value.length, f.value.length); }, 30); };
+document.addEventListener('ui:state', () => { if (ui.state === 'empty') notes = []; if (ui.state === 'error') { text.value = 'Ask Jana whether F4 works in the browser too'; text.dispatchEvent(new Event('input')); $('#add').requestSubmit(); } draw(); });
+</script>
+</body>
+</html>

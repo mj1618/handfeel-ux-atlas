@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Custom vocabulary: words to spell right</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .page { max-width: 760px; margin: 0 auto; padding: 32px 32px 96px; } .page h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); } .page__sub { margin: 4px 0 24px; color: var(--text-muted); }
+  .add { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 0 12px; align-items: end; } .add .ui-btn { height: var(--h-lg); } .msg { min-height: 20px; margin: 8px 0 16px; display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; }
+  .msg p { margin: 0; }
+  .tools { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding-bottom: 12px; border-bottom: 1px solid var(--line); } .tools .ui-control { flex: 0 1 260px; } .tools h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .rows { list-style: none; margin: 0; padding: 0; } .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 0 12px; align-items: center; min-height: 52px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+  .row b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .row span { color: var(--text-muted); overflow-wrap: anywhere; } .row__acts { display: flex; gap: 4px; } .row.is-new { background: var(--wash-accent); }
+  .none { padding: 24px 0; color: var(--text-muted); } #more { margin-top: 16px; }
+  @media (max-width: 640px) { .page { padding: 20px 16px 96px; } .page h1 { font-size: 22px; line-height: 28px; } .add { grid-template-columns: minmax(0, 1fr); gap: 16px; } .row { grid-template-columns: minmax(0, 1fr) auto; padding: 8px 0; } .row b, .row span { grid-column: 1; } .row__acts { grid-column: 2; grid-row: 1 / span 2; } .row.is-edit > * { grid-column: 1 / -1; grid-row: auto; margin-top: 8px; } .tools .ui-control { flex: 1; min-width: 0; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <h1>Custom vocabulary</h1>
+  <p class="page__sub">Names and trade words that transcripts should spell right.</p>
+  <form class="add" id="add">
+    <div class="ui-field"><label class="ui-label" for="word">Word or name</label><input class="ui-input" id="word" autocomplete="off" maxlength="60" aria-describedby="msg" spellcheck="false"></div>
+    <div class="ui-field"><label class="ui-label" for="heard">Often written as <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="heard" autocomplete="off" placeholder="stock truck, stuck track" maxlength="120" aria-describedby="msg" spellcheck="false"></div>
+    <button class="ui-btn ui-btn--primary ui-btn--lg">Add</button>
+  </form>
+  <div class="msg" id="msg" role="status"></div>
+  <section id="some"><div class="tools"><h2 id="count"></h2><label class="ui-control" id="findbox"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="find" placeholder="Find a word" aria-label="Find a word"></label><button class="ui-btn" id="paste">Paste a list</button></div>
+    <ul class="rows" id="rows"></ul><button class="ui-btn" id="more" hidden>Show 50 more</button></section>
+  <div class="ui-empty" id="empty" hidden><h3>No words yet</h3><p>Start with your company, your products and the people you talk to most.</p><div class="ui-empty__actions"><button class="ui-btn" id="paste2">Paste a list</button></div></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="bulk"><button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title">Paste a list</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="lot">One word per line, or with commas</label><textarea class="ui-textarea" id="lot" rows="7" autofocus spellcheck="false"></textarea><p class="ui-help" id="lot-n" role="status"></p></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="lot-add">Add words</button></div></dialog>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc } = ui;
+  const START = [['Bellbird Homewares', 'bell bird'], ['Harrow Street', 'Harold Street'], ['Imogen Kerr', 'Emma Jean Kerr'], ['Lindqvist', 'Lind quist, Linkvist'], ['Priya Raghunathan', 'Rag Nathan'], ['SKU', 'skew'], ['SKUs', 'skews'], ['Stocktrack', 'stock truck']];
+  const EVERYDAY = ['order', 'stock', 'truck', 'track', 'street', 'bill', 'mark', 'will', 'may', 'rose', 'price', 'shop', 'bell', 'bird', 'the', 'and', 'page'], MAX = 500;
+  let list = [], edit = null, fresh = [], shown = 50, before = null;
+  const low = (s) => s.trim().toLowerCase(), has = (w, not) => list.find((x) => x !== not && low(x[0]) === low(w)), tidy = (s) => s.split(/[,;\n]/).map((x) => x.trim().replace(/\s+/g, ' ')).filter(Boolean);
+  const save = () => { before = JSON.stringify(list); }, undo = { action: 'Undo', ms: 10000, onAction() { list = JSON.parse(before); fresh = []; draw(); } };
+  const say = (html = '') => { $('#msg').innerHTML = html; };
+  const err = (t) => say(`<p class="ui-error">${icon('alert', 'sm')}<span>${t}</span></p>`);
+  function draw() {
+    list.sort((a, b) => a[0].localeCompare(b[0]));
+    const q = $('#find').value.trim(), hit = list.filter((x) => ui.matches(`${x[0]} ${x[1]}`, q));
+    $('#some').hidden = !list.length; $('#empty').hidden = !!list.length; $('#findbox').hidden = list.length < 10; $('#paste').hidden = list.length >= 10 && innerWidth < 640;
+    $('#count').textContent = q ? `${hit.length} of ${list.length}` : `${list.length} word${list.length === 1 ? '' : 's'}`;
+    $('#rows').innerHTML = hit.slice(0, shown).map((x) => { const i = list.indexOf(x);
+      return x === edit ? `<li class="row is-edit" data-i="${i}"><input class="ui-input" aria-label="Word or name" value="${esc(x[0])}" maxlength="60"><input class="ui-input" aria-label="Often written as" value="${esc(x[1])}" maxlength="120"><div class="row__acts"><button class="ui-btn ui-btn--lg" data-do="ok">Save</button><button class="ui-btn ui-btn--ghost ui-btn--lg" data-do="no">Cancel</button></div></li>`
+        : `<li class="row${fresh.includes(x[0]) ? ' is-new' : ''}" data-i="${i}"><b>${ui.mark(x[0], q)}</b><span>${x[1] ? ui.mark(x[1], q) : ''}</span><div class="row__acts"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-do="edit" aria-label="Edit ${esc(x[0])}">${icon('edit')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-do="del" aria-label="Remove ${esc(x[0])}">${icon('trash')}</button></div></li>`; }).join('') || `<li class="none">No word like “${esc(q)}”. <button class="ui-link" id="addthis">Add it</button></li>`;
+    $('#more').hidden = hit.length <= shown; $('#more').textContent = `Show ${Math.min(50, hit.length - shown)} more`;
+  }
+  const risky = (heard) => tidy(heard).find((h) => EVERYDAY.includes(low(h)));
+  function add(words, heard = '') {
+    const news = [], old = []; words.forEach((w) => (has(w) || news.some((n) => low(n) === low(w)) ? old : news).push(w));
+    if (list.length + news.length > MAX) { err(`The list holds ${MAX} words. Remove ${list.length + news.length - MAX} first.`); return false; }
+    if (news.length) { save(); news.forEach((w) => list.push([w, heard])); fresh = news; $('#find').value = ''; draw(); setTimeout(() => { fresh = []; $$('.is-new').forEach((x) => x.classList.remove('is-new')); }, 2200); }
+    return { news, old };
+  }
+  $('#add').onsubmit = (e) => {
+    e.preventDefault(); const w = tidy($('#word').value), h = tidy($('#heard').value).join(', ');
+    if (!w.length) { err('Type a word or a name'); return $('#word').focus(); }
+    if (w.length === 1 && has(w[0])) { err(`“${esc(has(w[0])[0])}” is already in the list`); $('#msg').insertAdjacentHTML('beforeend', '<button class="ui-btn ui-btn--sm" id="goedit">Edit it</button>'); return; }
+    if (w.length === 1 && risky(h) && $('#msg').dataset.ok !== h) { err(`“${esc(risky(h))}” is an everyday word. Every “${esc(risky(h))}” would turn into ${esc(w[0])}.`); $('#msg').insertAdjacentHTML('beforeend', '<button class="ui-btn ui-btn--sm" id="anyway">Add anyway</button>'); return; }
+    const r = add(w, w.length === 1 ? h : ''); if (!r) return;
+    $('#word').value = $('#heard').value = ''; delete $('#msg').dataset.ok; say(); $('#word').focus();
+    ui.toast(w.length === 1 ? `${w[0]} added. It counts from the next recording on` : `${r.news.length} words added${r.old.length ? `, ${r.old.length} were there already` : ''}`, undo);
+  };
+  $('#msg').onclick = (e) => {
+    if (e.target.id === 'goedit') { edit = has($('#word').value); $('#find').value = ''; shown = Math.max(shown, list.indexOf(edit) + 1); say(); $('#word').value = ''; draw(); $('.is-edit input').focus(); }
+    if (e.target.id === 'anyway') { $('#msg').dataset.ok = tidy($('#heard').value).join(', '); $('#add').requestSubmit(); }
+  };
+  $('#rows').onclick = (e) => {
+    if (e.target.id === 'addthis') { $('#word').value = $('#find').value.trim(); $('#find').value = ''; draw(); return $('#heard').focus(); }
+    const b = e.target.closest('[data-do]'); if (!b) return; const i = +b.closest('.row').dataset.i, x = list[i];
+    if (b.dataset.do === 'edit') { edit = x; draw(); $('.is-edit input').focus(); }
+    if (b.dataset.do === 'no') close(x); if (b.dataset.do === 'ok') keep(x);
+    if (b.dataset.do === 'del') { save(); list.splice(i, 1); draw(); (($$('.row [data-do=del]')[Math.min(i, list.length - 1)]) ?? $('#word')).focus(); ui.toast(`${x[0]} removed`, undo); }
+  };
+  const close = (x) => { edit = null; draw(); $(`.row[data-i="${list.indexOf(x)}"] [data-do=edit]`)?.focus(); };
+  const keep = (x) => { const [a, b] = $$('.is-edit input'), w = a.value.trim(); if (!w || has(w, x)) { a.setAttribute('aria-invalid', 'true'); ui.toast(w ? `“${w}” is already in the list` : 'Type a word or a name', { kind: 'bad', replace: true }); return a.focus(); } save(); x[0] = w; x[1] = tidy(b.value).join(', '); close(x); ui.toast('Saved', undo); };
+  $('#rows').onkeydown = (e) => { if (!edit || !e.target.matches('input')) return; if (e.key === 'Enter') { e.preventDefault(); keep(edit); } if (e.key === 'Escape') close(edit); };
+  $('#find').oninput = () => { shown = 50; edit = null; draw(); }; $('#more').onclick = () => { shown += 50; draw(); };
+  const count = () => { const w = [...new Map(tidy($('#lot').value).map((x) => [low(x), x])).values()], n = w.filter((x) => !has(x)); $('#lot-n').textContent = w.length ? `${n.length} new${w.length - n.length ? `, ${w.length - n.length} already in the list` : ''}` : ''; $('#lot-add').textContent = n.length ? `Add ${n.length} word${n.length === 1 ? '' : 's'}` : 'Add words'; $('#lot-add').disabled = !n.length; return w; };
+  const bulk = (e) => { $('#lot').value = ''; count(); ui.open('bulk', e.currentTarget); }; $('#paste').onclick = bulk; $('#paste2').onclick = bulk; $('#lot').oninput = count;
+  $('#lot-add').onclick = () => { const r = add(count()); ui.close('bulk'); if (r) ui.toast(`${r.news.length} word${r.news.length === 1 ? '' : 's'} added`, undo); };
+  document.addEventListener('ui:state', () => {
+    const s = ui.state; list = START.map((x) => [...x]); edit = null; $('#word').value = $('#heard').value = $('#find').value = ''; say();
+    if (s === 'empty') list = [];
+    if (s === 'many') { const A = ['Oak', 'Linen', 'Harrow', 'Clay', 'Juniper', 'Marble', 'Willow', 'Cobalt'], B = ['Serving Bowl', 'Table Runner', 'Side Plate', 'Floor Lamp', 'Bread Board', 'Water Jug', 'Wall Hook', 'Bath Mat', 'Door Stop', 'Egg Cup']; A.forEach((a) => B.forEach((b, i) => list.push([`${a} ${b}`, i === 4 ? `${a.toLowerCase()} bored` : '']))); for (let i = 1; i <= 152; i++) list.push([`BB-${String(1000 + i * 7)}`, '']); }
+    if (s === 'duplicate') { $('#word').value = 'stocktrack'; queueMicrotask(() => $('#add').requestSubmit()); }
+    if (s === 'everyday-word') { $('#word').value = 'Trakk'; $('#heard').value = 'track'; queueMicrotask(() => $('#add').requestSubmit()); }
+    draw();
+    if (s === 'paste') queueMicrotask(() => { ui.open('bulk'); $('#lot').value = 'Marlow glass range\nTobias Lindqvist\nStocktrack\nclick and collect\nflat rate freight'; count(); });
+  });
+})();
+</script>
+</body>
+</html>

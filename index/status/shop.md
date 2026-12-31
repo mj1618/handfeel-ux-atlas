@@ -290,7 +290,7 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Travel assistance request `travel-assistance-request` | flow | 32 | built | `traveller-details` | 1 of 3 | A traveller says what help is needed on the way, such as a wheelchair or a guide |
 | My bids and offers `bids-list` | screen | 31 | mapped |  | 0 of 3 | Where you lead, where you were outbid, what you won |
 | Can I bring this item? `can-i-pack-this` | page | 31 | mapped |  | 0 of 3 | Type an item and see if it may go in hand or hold luggage, or not at all |
-| Catering and event food order `catering-request` | flow | 31 | mapped |  | 0 of 3 | Food for many people on a date |
+| Catering and event food order `catering-request` | flow | 31 | built | `wedding-and-catering-websites` | 3 of 3 | Food for many people on a date |
 | Collection desk list `click-collect-desk` | screen | 31 | reviewed | `order-handling` | 1 of 3 | Orders waiting to be picked up, found fast |
 | Today's menu `daily-specials` | section | 31 | mapped |  | 0 of 3 | What is on only today or this week |
 | In-app purchase sheet `in-app-purchase` | component | 31 | mapped |  | 0 of 3 | The system sheet that confirms a purchase in an app |
@@ -338,7 +338,7 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Extras for a stay `stay-extras` | component | 29 | built | `booking-extras` | 1 of 4 | Breakfast, parking, late leaving added to a booking |
 | Stops of a trip `stop-list` | component | 29 | mapped |  | 0 of 3 | Every stop with time, platform and where the train is now |
 | Discount at the till `till-discount` | component | 29 | mapped |  | 0 of 3 | Take money off a line or sale, with who allowed it |
-| Trade account application `trade-account-application` | flow | 29 | mapped |  | 0 of 2 | A firm asks for trade prices and terms |
+| Trade account application `trade-account-application` | flow | 29 | built | `wholesale-accounts` | 4 of 4 | A firm asks for trade prices and terms |
 | Feedback for buyer and seller `two-way-feedback` | flow | 29 | built | `review-management` | 1 of 2 | Both sides rate each other after a deal |
 | Parcel marked delivered but not here `delivered-but-not-here` | flow | 28 | mapped |  | 0 of 2 | Look in the likely places, ask at home, then report it; ends found, resent or paid back |
 | Price advice for sellers `price-suggestion` | component | 28 | mapped |  | 0 of 4 | What to ask, from what like things sold for |

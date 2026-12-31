@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Words learned from your own corrections</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .page { max-width: 880px; margin: 0 auto; padding: 32px 32px 96px; }
+  .page h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  .page__sub { margin: 4px 0 0; color: var(--text-muted); }
+  .talk { margin: 24px 0 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+  .turn { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 0 12px; padding: 8px 12px 10px; margin-inline: -12px; border-radius: var(--r-lg); transition: background var(--dur-3); }
+  .turn time { padding-top: 6px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-align: right; font-variant-numeric: tabular-nums; }
+  .turn p { grid-column: 2; margin: 2px 0 0; font-size: var(--fs-16); line-height: 26px; overflow-wrap: anywhere; }
+  .foot { margin: 32px 0 0; color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 640px) { .page { padding: 20px 16px 96px; } .page h1 { font-size: 22px; line-height: 28px; } .turn { grid-template-columns: 36px minmax(0, 1fr); gap: 0 8px; } }
+  @media (prefers-reduced-motion: reduce) { .turn { transition: none; } }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 48px; max-width: 1200px; margin: 0 auto; padding: 32px 32px 64px; align-items: start; } .two .page { max-width: none; padding: 0; margin: 0; }
+  .turn b { font-weight: var(--fw-strong); line-height: 32px; } .turn p { border-radius: var(--r-sm); cursor: text; } .turn p:hover { background: var(--wash-1); } .turn p:focus { outline: 2px solid var(--accent); outline-offset: 4px; background: none; }
+  ::highlight(places) { background-color: color-mix(in oklab, var(--warn) 26%, var(--surface)); color: var(--text); }
+  .side { position: sticky; top: 32px; display: grid; gap: 32px; } .side h2 { margin: 0 0 12px; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .card { display: grid; gap: 14px; padding: 20px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); }
+  .swap { display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: center; margin: 0; font-size: var(--fs-20); line-height: 28px; overflow-wrap: anywhere; } .swap s { color: var(--text-muted); } .swap b { font-weight: var(--fw-strong); } .swap .ui-icon { color: var(--text-muted); }
+  .spots { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .spots mark { color: var(--text); background: color-mix(in oklab, var(--warn) 26%, var(--surface)); }
+  .card__acts { display: flex; flex-wrap: wrap; gap: 8px; } .card p { margin: 0; } .got { margin: 0; padding: 0; list-style: none; } .got li { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--line); } .got .ui-two { flex: 1; }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 20px 16px 24px; } .two.has-card { padding-bottom: 260px; } .side { position: static; } #ask.is-on { position: fixed; z-index: 3; inset: auto 0 0; } #ask.is-on h2, .spots { display: none; } #ask.is-on .card { border-width: 1px 0 0; border-radius: var(--r-lg) var(--r-lg) 0 0; box-shadow: var(--shadow); padding: 16px; gap: 10px; } }
+</style>
+</head>
+<body>
+<main class="two" id="two">
+  <div class="page"><h1>Website kickoff with Bellbird Homewares</h1><p class="page__sub">Press the text to correct it.</p><ol class="talk" id="talk"></ol><p class="foot">Example recording.</p></div>
+  <aside class="side" aria-label="Spelling"><section id="ask" data-ui-foot aria-live="polite"></section><section id="learned"></section></aside>
+</main>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc } = ui;
+  const PEOPLE = [['Imogen Kerr', 'IK', 1], ['Malik Osei', 'MO', 2], ['Priya Raghunathan', 'PR', 5], ['Tobias Lindqvist', 'TL', 3]];
+  /* voice, second, words */
+  const TALK = [
+    [1, 4, 'Thanks for making the time, everyone. Today is about the new shop: what moves over, who does what, and when we go live.'],
+    [2, 19, 'The main thing for us is stock. We keep about four thousand SKUs in Stocktrack, and the shop has to show what is really there.'],
+    [3, 38, 'Does Stocktrack send changes by itself, or do we have to ask for them?'],
+    [2, 45, 'It sends them every fifteen minutes. That is fine for us.'],
+    [2, 52, 'Good, then we plan for fifteen minutes. Malik, can you draw the product page first?'],
+    [3, 66, 'Yes. You will have a first version on Friday, with real SKUs from the export.'],
+    [2, 72, 'Please send it to Tobias Lindqvist as well. He looks after our warehouse in Harrow Street.'],
+    [1, 84, 'I will add him. Does he see the same numbers in Stocktrack as you do?'],
+    [2, 91, 'He does. Only the SKUs with a colour in the name are still a mess.'],
+    [3, 103, 'Then I will leave the colour out of the name and make it a choice on the page.'],
+    [2, 112, 'That would help the team in Harrow Street a lot.'],
+    [1, 120, 'Good. The next call is on Monday, and Stocktrack is the first point.'],
+  ];
+  const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  const EVERYDAY = ['stock', 'truck', 'track', 'order', 'street', 'colour', 'page', 'shop', 'team', 'export', 'number', 'numbers', 'name', 'call', 'point', 'point', 'send', 'help'];
+  const WRONG = [['Stocktrack', 'stock truck'], ['SKUs', 'skews'], ['Tobias Lindqvist', 'Tobias Lind quist'], ['Harrow Street', 'Harold Street']];
+  let text = [], cards = [], learned = [];
+  const reg = (w, f = 'gi') => new RegExp(`(?<![\\p{L}\\p{N}])${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\p{N}])`, `${f}u`);
+  const places = (w) => text.flatMap((t, i) => [...t.matchAll(reg(w))].map((m) => ({ i, at: m.index, n: m[0].length })));
+  const ps = () => $$('#talk p');
+  function paint() { ps().forEach((p, i) => { if (p.textContent !== text[i]) p.textContent = text[i]; }); lit(); }
+  function lit() {
+    if (!window.CSS?.highlights) return; const c = cards[0], h = new Highlight();
+    if (c) places(c.from).forEach(({ i, at, n }) => { const node = ps()[i]?.firstChild; if (!node || node.length < at + n) return; const r = new Range(); r.setStart(node, at); r.setEnd(node, at + n); h.add(r); });
+    CSS.highlights.set('places', h);
+  }
+  const around = ({ i, at, n }) => { const t = text[i], a = t.slice(0, at).split(' ').slice(-4).join(' '), b = t.slice(at + n).split(' ').slice(0, 4).join(' '); return `<li>${esc(a)}<mark>${esc(t.slice(at, at + n))}</mark>${esc(b)}</li>`; };
+  function side() {
+    const c = cards[0], box = $('#ask'); box.classList.toggle('is-on', !!c); $('#two').classList.toggle('has-card', !!c);
+    if (!c) box.innerHTML = learned.length ? '' : '<h2>Nothing learned yet</h2><p class="ui-muted" style="margin:0">Correct a word in the text. You can then change it everywhere, and in later recordings.</p>';
+    else {
+      const at = places(c.from), n = at.length, plain = EVERYDAY.includes(c.from.toLowerCase());
+      box.innerHTML = `<h2>You corrected</h2><div class="card"><p class="swap"><s>${esc(c.from)}</s>${icon('arrow-right', 'sm')}<b>${esc(c.to)}</b></p>
+        ${n ? `<ul class="spots">${at.slice(0, 3).map(around).join('')}${n > 3 ? `<li>and ${n - 3} more</li>` : ''}</ul>` : ''}
+        ${plain ? `<p class="ui-small">“${esc(c.from)}” is an everyday word, so it may be right elsewhere.</p>` : ''}
+        <label class="ui-choice"><input class="ui-check" type="checkbox" id="always"${plain ? '' : ' checked'}><span>Spell it like this in later recordings</span></label>
+        <div class="card__acts">${n ? `<button class="ui-btn${plain ? '' : ' ui-btn--primary'}" data-do="all">Change ${n} more</button><button class="ui-btn" data-do="one">Only here</button>` : '<button class="ui-btn ui-btn--primary" data-do="one">Done</button>'}</div></div>`;
+    }
+    $('#learned').innerHTML = learned.length ? `<h2>Learned from you</h2><ul class="got">${learned.map((l, i) => `<li><span class="ui-two"><span>${esc(l.to)}</span><small>instead of ${esc(l.from)}</small></span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-forget="${i}" aria-label="Forget ${esc(l.to)}">${icon('x')}</button></li>`).join('')}</ul>` : '';
+    lit();
+  }
+  const snap = () => JSON.stringify([text, cards, learned]), back = (s) => ({ action: 'Undo', ms: 10000, onAction() { [text, cards, learned] = JSON.parse(s); paint(); side(); } });
+  const bare = (w) => w.replace(/^[\p{P}]+|[\p{P}]+$/gu, '');
+  /* the words that differ between before and after: the middle, once the same start and end are taken off */
+  function compare(a, b) {
+    const x = a.split(/\s+/), y = b.split(/\s+/); let i = 0, j = 0;
+    while (i < x.length && i < y.length && x[i] === y[i]) i++;
+    while (j < x.length - i && j < y.length - i && x[x.length - 1 - j] === y[y.length - 1 - j]) j++;
+    const from = bare(x.slice(i, x.length - j).join(' ')), to = bare(y.slice(i, y.length - j).join(' '));
+    return from && to && from !== to && from.split(' ').length < 5 && to.split(' ').length < 5 ? { from, to } : null;
+  }
+  function done(p) {
+    const i = +p.dataset.i, now = p.textContent.replace(/\s+/g, ' ').trim(), old = text[i]; if (now === old) { p.textContent = old; return lit(); }
+    if (!now) { p.textContent = old; lit(); return ui.toast('A passage cannot be empty', { kind: 'warn', replace: true }); }
+    const d = compare(old, now); text[i] = now; p.textContent = now;
+    if (d) { cards = cards.filter((c) => c.from.toLowerCase() !== d.from.toLowerCase()); const known = learned.some((l) => l.from.toLowerCase() === d.from.toLowerCase() && l.to === d.to); if (!known || places(d.from).length) cards.unshift(d); }
+    side(); if (d && cards[0] === d) ui.settle($('.card'));
+  }
+  const talk = $('#talk');
+  talk.addEventListener('focusout', (e) => e.target.matches('p') && done(e.target));
+  talk.addEventListener('keydown', (e) => { if (!e.target.matches('p')) return; if (e.key === 'Enter') { e.preventDefault(); e.target.blur(); ($('#ask [data-do]') ?? document.body).focus?.(); } if (e.key === 'Escape') { e.target.textContent = text[+e.target.dataset.i]; e.target.blur(); } });
+  $('#ask').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-do]'); if (!b) return; const s = snap(), c = cards[0], n = places(c.from).length, keep = $('#always').checked, all = b.dataset.do === 'all';
+    if (all) text = text.map((t) => t.replace(reg(c.from), () => c.to));
+    if (keep) learned = [{ from: c.from, to: c.to }, ...learned.filter((l) => l.from.toLowerCase() !== c.from.toLowerCase())];
+    cards.shift(); paint(); side(); if (cards.length) ui.settle($('.card'));
+    if (all || keep) ui.toast(`${all ? `Changed in ${n} more place${n === 1 ? '' : 's'}` : 'Changed here'}${keep ? ' and learned' : ''}`, back(s));
+  });
+  $('#learned').addEventListener('click', (e) => { const b = e.target.closest('[data-forget]'); if (!b) return; const s = snap(), l = learned.splice(+b.dataset.forget, 1)[0]; side(); ($('[data-forget]') ?? ps()[0]).focus(); ui.toast(`${l.to} forgotten. The text stays as it is`, back(s)); });
+  document.addEventListener('ui:state', () => {
+    const s = ui.state, fix = (i, a, b) => { text[i] = text[i].replace(b, a); };
+    text = TALK.map((t) => WRONG.reduce((x, [a, b]) => x.replaceAll(a, b), t[2])); cards = []; learned = [];
+    if (s !== 'nothing-yet') { fix(1, 'SKUs', 'skews'); cards = [{ from: 'skews', to: 'SKUs' }]; }
+    if (s === 'learned') { [['Stocktrack', 'stock truck'], ['SKUs', 'skews'], ['Harrow Street', 'Harold Street']].forEach(([a, b]) => { text = text.map((t) => t.replaceAll(b, a)); learned.push({ from: b, to: a }); }); cards = []; }
+    if (s === 'everyday-word') { text[9] = text[9].replace('page', 'product page'); text[5] = text[5].replace('export', 'Bellbird export'); cards = [{ from: 'page', to: 'product page' }]; }
+    talk.innerHTML = TALK.map(([v, sec], i) => `<li class="turn"><time>${clock(sec)}</time><b>${[0, 'Imogen Kerr', 'Priya Raghunathan', 'Malik Osei'][i === 4 ? 1 : v]}</b><p contenteditable="plaintext-only" role="textbox" aria-multiline="true" tabindex="0" spellcheck="false" aria-label="Passage at ${clock(sec)}" data-i="${i}">${esc(text[i])}</p></li>`).join('');
+    side();
+  });
+})();
+</script>
+</body>
+</html>

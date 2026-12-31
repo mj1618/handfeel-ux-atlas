@@ -113,6 +113,8 @@ The bar goes under the name, and the difference takes the place of the number of
 - [Bar and share charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md): Let someone compare a handful of things, or see what makes up a whole.
 - [Expandable financial statement](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports/expandable-financial-statement.md) in Financial reports and ledgers: A profit and loss where every line opens in place, down to its entries and the document.
 - Alternative to [Category icon grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/expense-logs/category-icon-grid.md) in Mileage and transaction rules: Tap an icon, then say if it counts for this payment or for everything from that shop.
+- Alternative to [Leave a payment out of the totals](https://mj1618.github.io/handfeel-ux-atlas/index/types/correct-transactions/leave-one-payment-out.md) in Correcting booked transactions: A switch on the payment takes it out of budget and charts. It stays in the list with a tag.
+- Alternative to [Category that never counts](https://mj1618.github.io/handfeel-ux-atlas/index/types/correct-transactions/category-that-never-counts.md) in Correcting booked transactions: Some categories stand under “Never counted”. Whatever is moved there leaves the totals.
 
 ## Tested by agents, not by people
 

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shift handover note</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); padding: 24px; } .card { max-width: 800px; margin: 0 auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); } .card--wide { max-width: 1120px; }
+  .head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 20px 24px 16px; } .head > div:first-child { flex: 1 1 260px; min-width: 0; } .head h1 { font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); margin: 0 0 2px; } .head p, .foot p { margin: 0; }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 16px 24px; border-top: 1px solid var(--line); } .foot p { flex: 1 1 220px; min-width: 0; }
+  p:has(> .ui-icon) { display: flex; align-items: center; gap: 8px; } p > .ui-icon { flex: none; }
+  .due { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  @media (max-width: 859px) { body { padding: 0; background: var(--surface); } .card { border: 0; border-radius: 0; } .head { padding: 16px 16px 12px; } .foot { padding: 12px 16px; } }
+  .who { max-width: 800px; margin: 0 auto 12px; display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+  .points { list-style: none; margin: 0; padding: 0; } .points li { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: 4px 16px; padding: 14px 24px; border-top: 1px solid var(--line); align-items: start; } .points h2 { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); margin: 0; } .points p { margin: 2px 0 0; } .points .due { font-weight: var(--fw-strong); padding-top: 2px; } .acts { display: flex; gap: 4px; align-items: center; } .acts:empty { display: none; } .old { margin-left: 8px; font-weight: var(--fw-regular); vertical-align: 1px; }
+  .add { padding: 12px 24px 16px; border-top: 1px solid var(--line); } .add form { display: grid; grid-template-columns: minmax(0, 1fr) 140px; gap: 12px 16px; } .add .full { grid-column: 1 / -1; }
+  .more { padding: 16px 24px 20px; border-top: 1px solid var(--line); display: grid; gap: 8px; } .more h3 { font-size: var(--fs-14); line-height: var(--lh-14); font-weight: var(--fw-strong); margin: 0; } .more p { margin: 0; }
+  .signs { display: grid; gap: 4px; flex: 1 1 240px; } .signs span { display: flex; gap: 8px; align-items: center; } .signs .ui-icon { color: var(--good); flex: none; }
+  @media (max-width: 859px) { .who { padding: 12px 16px 0; margin: 0; justify-content: flex-start; } .points li { grid-template-columns: minmax(0, 1fr) auto; padding: 14px 16px; } .points .due { grid-column: 1; padding: 0; } .points .body { grid-column: 1 / -1; grid-row: 2; } .acts { grid-row: 1; grid-column: 2; min-height: 44px; } .old { display: inline-block; margin: 0; } .add, .more { padding-inline: 16px; } .add form { grid-template-columns: minmax(0, 1fr); } .foot .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<div class="who"><span class="ui-small ui-muted" id="seen">Seen by</span><span class="ui-segment" id="role" role="group" aria-labelledby="seen"><button type="button" data-value="old" aria-pressed="true">Imogen, leaving</button><button type="button" data-value="new" aria-pressed="false">Malik, arriving</button></span></div>
+<main class="card">
+  <header class="head"><div><h1 id="title" tabindex="-1"></h1><p class="ui-small ui-muted">Customer service, Monday 28 December. Early shift to late shift, 2 pm.</p></div></header>
+  <ul class="points" id="points" aria-label="Open points"></ul>
+  <div class="add" id="add"><button class="ui-btn" type="button" id="adding"><i data-ui-icon="plus"></i>Add an open point</button>
+    <form id="form" hidden><div class="ui-field"><label class="ui-label" for="what">What is open</label><input class="ui-input" id="what" autocomplete="off"></div><div class="ui-field"><label class="ui-label" for="when">By when <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="when" placeholder="4 pm" autocomplete="off"></div><div class="ui-field full"><label class="ui-label" for="why">What Malik should know <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="why" autocomplete="off"></div><div class="full ui-row"><button class="ui-btn ui-btn--primary" id="put">Add point</button><button class="ui-btn" type="button" id="no">Cancel</button></div></form></div>
+  <section class="more"><h3>Also good to know</h3><div id="also"></div></section>
+  <footer class="foot" id="foot"></footer>
+</main>
+<script>
+const $ = (s) => document.querySelector(s), esc = ui.escape;
+let points = [
+  { id: 1, at: 16, due: 'By 4 pm', what: 'Call Bellbird Primary School back', why: 'Two chairs arrived broken. I promised a call today: they want new ones by Thursday.' },
+  { id: 2, at: 17.5, due: '5:30 pm', what: 'Give the courier 6 return parcels', why: 'They stand at door B, labels are on.' },
+  { id: 3, at: 18, due: 'By 6 pm', what: 'Release order 2046 when the payment shows', why: '$1,377.60 by bank transfer, sent this morning.' },
+  { id: 4, at: 99, due: 'Tomorrow', what: 'Label printer 2 jams', why: 'The technician comes tomorrow at 9 am. Use printer 1.', old: 'Open since Saturday' }
+], also = 'Short of one person until 3 pm: Tom is at the dentist. 42 orders so far, a normal Monday.', stage = 'writing', role = 'old', next = 9;
+const order = () => points.sort((a, b) => a.at - b.at);
+function draw() {
+  order(); const n = points.length, me = role === 'new', write = !me && stage === 'writing', count = n === 1 ? '1 open point' : `${n} open points`;
+  $('#title').textContent = n ? `${count} for ${me ? 'you' : 'Malik'}` : 'Nothing open';
+  $('#points').innerHTML = me && stage === 'writing' ? '' : points.map((p) => `<li data-id="${p.id}"><span class="due">${esc(p.due)}</span><div class="body"><h2>${esc(p.what)}${p.old ? ` <span class="ui-badge old">${p.old}</span>` : ''}</h2>${p.why ? `<p>${esc(p.why)}</p>` : ''}</div><div class="acts">${write || (me && stage === 'taken') ? `<button class="ui-btn ui-btn--sm" type="button" data-done aria-label="Done: ${esc(p.what)}">Done</button>` : ''}</div></li>`).join('');
+  $('#add').hidden = !write; $('.more').hidden = me && stage === 'writing';
+  $('#also').innerHTML = write ? `<textarea class="ui-textarea" id="note" rows="2" aria-label="Also good to know">${esc(also)}</textarea>` : `<p>${esc(also) || 'Nothing to add.'}</p>`; const note = $('#note'); if (note) note.oninput = () => { also = note.value; };
+  const gave = `<span>${ui.icon('check', 'sm')}Handed over by Imogen Kerr, 1:52 pm</span>`, took = `<span>${ui.icon('check', 'sm')}Taken over by Malik Osei, 2:04 pm</span>`;
+  $('#foot').innerHTML = stage === 'taken' ? `<div class="signs">${gave}${took}</div>` : stage === 'given' ? (me ? `<div class="signs">${gave}</div><button class="ui-btn ui-btn--primary" type="button" id="take">Take over the shift</button>` : `<div class="signs">${gave}<span class="ui-muted">Malik has not taken over yet</span></div><button class="ui-btn" type="button" id="change">Change something</button>`) : me ? '' : `<p class="ui-small ui-muted">${n ? 'What is not done stays on the list for the shift after.' : 'Malik still has to take over, so you know he has seen it.'}</p><button class="ui-btn ui-btn--primary" type="button" id="give">Hand over to Malik</button>`;
+  $('#foot').hidden = me && stage === 'writing'; if (me && stage === 'writing') { $('#title').textContent = 'Imogen is still writing'; $('#points').innerHTML = '<li style="display:block"><p>You see the open points here as soon as she hands over, at 2 pm at the latest.</p></li>'; }
+  document.querySelectorAll('#role button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === role)));
+}
+$('#role').addEventListener('ui:change', (e) => { role = e.detail.value; draw(); });
+$('#points').addEventListener('click', (e) => { const b = e.target.closest('[data-done]'); if (!b) return; const id = +b.closest('li').dataset.id, p = points.find((x) => x.id === id), i = points.indexOf(p); points.splice(i, 1); draw(); (document.querySelectorAll('[data-done]')[Math.min(i, points.length - 1)] || $('#title')).focus(); ui.settle($('#points')); ui.toast(`Done: ${p.what}`, { action: 'Undo', onAction() { points.push(p); draw(); } }); });
+$('#foot').addEventListener('click', (e) => { const id = e.target.closest('button')?.id; if (!id) return; if (id === 'give') { stage = 'given'; close(); ui.toast.clear(); ui.say('Handed over'); } if (id === 'change') stage = 'writing'; if (id === 'take') { stage = 'taken'; ui.say('The shift is yours'); } draw(); $('#title').focus(); ui.settle($('#foot')); });
+const close = () => { $('#form').hidden = true; $('#adding').hidden = false; $('#form').reset(); };
+$('#adding').onclick = () => { $('#adding').hidden = true; $('#form').hidden = false; $('#what').focus(); }; $('#no').onclick = () => { close(); $('#adding').focus(); };
+/* 4, 4 pm, 16:30: a time puts the point in its place. Anything else goes last, as it was typed. */
+const clock = (t) => { const m = t.trim().match(/^(?:by |at )?(\d{1,2})(?:[:.](\d\d))?\s*(am|pm)?$/i); if (!m || +m[1] > 23) return null; let h = +m[1]; if (/pm/i.test(m[3] || '') && h < 12) h += 12; if (!m[3] && h < 8) h += 12; return { at: h + (+m[2] || 0) / 60, due: `By ${h % 12 || 12}${m[2] && +m[2] ? ':' + m[2] : ''} ${h < 12 ? 'am' : 'pm'}` }; };
+$('#form').onsubmit = (e) => { e.preventDefault(); const what = $('#what').value.trim(); if (!what) { $('#what').setAttribute('aria-invalid', 'true'); $('#what').focus(); ui.say('Write what is open'); return; } const t = $('#when').value.trim(), c = clock(t) || { at: 100, due: t || 'No time' }; points.push({ id: next++, what, why: $('#why').value.trim(), ...c }); close(); draw(); $('#adding').focus(); ui.say('Point added'); };
+$('#what').oninput = () => $('#what').removeAttribute('aria-invalid');
+if (ui.state === 'arriving') { stage = 'given'; role = 'new'; } if (ui.state === 'taken') { stage = 'taken'; role = 'new'; } if (ui.state === 'waiting') stage = 'given'; if (ui.state === 'nothing-open') { points = []; also = ''; }
+draw();
+</script>
+</body>
+</html>

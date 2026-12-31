@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Table designer form</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } .wrap { display: grid; grid-template-columns: 220px minmax(0, 1fr); min-height: 100dvh; } .list { border-right: 1px solid var(--line); padding: 20px 12px; min-width: 0; } .list .ui-btn { margin: 12px 0 0; } .list .ui-nav__item { width: 100%; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; } .list .ui-nav__item[aria-current] { background: var(--wash-2); font-weight: 600; }
+  .tbl { padding: 28px 32px 40px; min-width: 0; max-width: 1060px; } .tbl__name { display: flex; align-items: end; gap: 12px; margin-bottom: 28px; } .tbl__name .ui-field { flex: 0 1 320px; } h2 { margin: 0 0 8px; font-size: var(--fs-16); } .pick { display: none; }
+  .cols { display: grid; gap: 0; border-top: 1px solid var(--line); } .col, .colhead { display: grid; grid-template-columns: minmax(0, 1.3fr) 150px 76px minmax(0, 1fr) 36px; gap: 12px; align-items: center; } .colhead { padding: 8px 0; color: var(--text-muted); font-size: var(--fs-13); font-weight: 500; } .col { padding: 6px 0; border-top: 1px solid var(--line); } .col.is-new { background: var(--wash-accent); } .col .ui-error { grid-column: 1 / -1; margin: 0; } .col__key { color: var(--text-muted); } .col__need { display: flex; align-items: center; gap: 8px; } .col__need span, .col__l { display: none; } .gone { display: flex; align-items: center; gap: 12px; padding: 6px 0; min-height: 48px; border-top: 1px solid var(--line); color: var(--text-muted); } .gone s { flex: 1; min-width: 0; } .add { margin-top: 12px; } .tbl .ui-savebar { margin-top: 28px; } .fixed { padding: 0 12px; }
+  @media (max-width: 860px) { .wrap { grid-template-columns: minmax(0, 1fr); } .list { display: none; } .pick { display: flex; gap: 8px; align-items: end; margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--line); } .pick .ui-field { flex: 1; } .tbl { padding: 16px 16px 40px; } }
+  @media (max-width: 640px) { .colhead { display: none; } .cols { border-top: 0; } .col { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 44px; gap: 8px; padding: 16px 0; } .col__n { grid-column: 1 / 3; } .col__x { grid-column: 3; grid-row: 1; } .col > :nth-child(2) { grid-column: 1; grid-row: 2; } .col > :nth-child(4) { grid-column: 2 / 4; grid-row: 2; } .col__need { grid-column: 1 / -1; grid-row: 3; min-height: 44px; } .col__need span { display: inline; } .fixed { padding: 0; } .col.is-key { grid-template-columns: minmax(0, 1fr) auto; } .is-key .col__n { grid-column: 1; } .is-key > .col__key:nth-child(2) { grid-column: 2; grid-row: 1; } .is-key > :nth-child(n+3) { display: none; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <nav class="list" aria-label="Tables"><ul class="ui-nav" id="nav"></ul><button class="ui-btn ui-btn--ghost" data-newt><i data-ui-icon="plus"></i>New table</button></nav>
+  <form class="tbl" id="f" novalidate>
+    <div class="pick"><div class="ui-field"><label class="ui-label" for="pk">Table</label><span class="ui-select"><select id="pk"></select></span></div><button class="ui-btn ui-btn--lg" type="button" data-newt>New table</button></div>
+    <div class="tbl__name"><div class="ui-field"><label class="ui-label" for="tn">Table name</label><input class="ui-input" id="tn" autocomplete="off" spellcheck="false" aria-describedby="tn-e"><p class="ui-error" id="tn-e" hidden></p></div></div>
+    <h2>Columns</h2><div class="cols"><div class="colhead" aria-hidden="true"><span>Name</span><span>Type</span><span>Required</span><span>Links to</span><span></span></div><div id="cols"></div></div>
+    <button class="ui-btn add" type="button" id="add"><i data-ui-icon="plus"></i>Add column</button>
+    <div class="ui-savebar" id="bar" hidden><p id="sum"></p><button class="ui-btn" type="button" id="drop">Discard</button><button class="ui-btn ui-btn--primary" id="save"></button></div>
+  </form>
+</main>
+<script>
+/* ---- The database of an online shop. The same tables in every option. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+/* name type [key] [need] [unique] [> table]. need: a row cannot be saved without it */
+const SHOP = `customers
+id number key
+name text need
+email text need unique
+phone text
+created_at date need
+addresses
+id number key
+customer_id number need >customers
+street text need
+suburb text need
+postcode text need
+orders
+id number key
+customer_id number need >customers
+address_id number >addresses
+status choice need
+total money need
+placed_at date need
+note text
+order_items
+id number key
+order_id number need >orders
+product_id number need >products
+quantity number need
+price money need
+products
+id number key
+category_id number >categories
+name text need
+sku text need unique
+price money need
+stock number need
+categories
+id number key
+name text need unique
+payments
+id number key
+order_id number need >orders
+amount money need
+method choice need
+paid_at date`;
+const readShop = () => { const out = []; for (const l of SHOP.split('\n')) { const [name, type, ...rest] = l.split(' '); if (!type) { out.push({ name, fields: [] }); continue; } out.at(-1).fields.push({ name, type, key: rest.includes('key'), need: rest.includes('need') || rest.includes('key'), unique: rest.includes('unique'), to: rest.find((r) => r[0] === '>')?.slice(1) || '' }); } return out; };
+const one = (t) => ({ customers: 'customer', addresses: 'address', orders: 'order', order_items: 'order item', products: 'product', categories: 'category', payments: 'payment' }[t] || t.replace(/_/g, ' ').replace(/ies$/, 'y').replace(/s$/, '')), many = (t) => t.replace(/_/g, ' ');
+/* ---- This option ---- */
+const TYPES = [['text', 'Text'], ['number', 'Number'], ['money', 'Money'], ['date', 'Date and time'], ['choice', 'Choice'], ['yes/no', 'Yes or no']];
+let T, cur, W, uid = 1, tried = false;
+const copy = (t) => ({ name: t.name, old: t.name, fields: t.fields.map((f) => ({ ...f, id: uid++, was: JSON.stringify([f.name, f.type, f.need, f.to]) })) });
+const tidyName = (s) => s.trim().toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+function load(t, fresh) { cur = t; tried = false; W = t ? copy(t) : { name: '', old: '', isNew: true, fields: [{ id: uid++, name: 'id', type: 'number', key: true, need: true, to: '', was: '' }, { id: uid++, name: '', type: 'text', need: true, to: '', was: '' }] }; nav(); $('#tn').value = W.name; $('#cols').replaceChildren(...W.fields.map(colEl)); check(); if (fresh) $('#tn').focus(); }
+function nav() { const item = (n, on) => `<li><button class="ui-nav__item" type="button" data-t="${esc(n)}"${on ? ' aria-current="true"' : ''}><span>${esc(n) || 'New table'}</span></button></li>`; $('#nav').innerHTML = T.map((t) => item(t.name, t === cur)).join('') + (W.isNew ? item('', true) : ''); $('#pk').innerHTML = T.map((t) => `<option${t === cur ? ' selected' : ''}>${esc(t.name)}</option>`).join('') + (W.isNew ? '<option selected value="">New table</option>' : ''); }
+function colEl(f) {
+  const d = document.createElement('div'); d.dataset.id = f.id; const lab = () => f.name || 'new column';
+  if (f.key) { d.className = 'col is-key'; d.innerHTML = `<div class="col__n fixed"><b>${f.name}</b></div><div class="fixed col__key">Number</div><div class="col__key">Yes</div><div class="col__key fixed">Main key, counts up by itself</div><span></span>`; return d; }
+  if (f.gone) { d.className = 'gone'; d.innerHTML = `<s>${esc(f.name)}</s><span>Will be removed</span><button class="ui-btn ui-btn--sm" type="button" data-back>Keep it</button>`; return d; }
+  d.className = 'col'; d.setAttribute('role', 'group'); d.setAttribute('aria-label', 'Column ' + lab());
+  d.innerHTML = `<div class="col__n"><input class="ui-input" data-k="name" value="${esc(f.name)}" aria-label="Column name" placeholder="Column name" autocomplete="off" spellcheck="false" autocapitalize="off"></div><div><span class="ui-select"><select data-k="type" aria-label="Type"${f.to ? ' disabled' : ''}>${TYPES.map(([v, t]) => `<option value="${v}"${f.type === v ? ' selected' : ''}>${t}</option>`).join('')}</select></span></div><label class="col__need"><input class="ui-check" type="checkbox" data-k="need" aria-label="Required"${f.need ? ' checked' : ''}><span aria-hidden="true">Required</span></label><div><span class="ui-select"><select data-k="to" aria-label="Links to"><option value="">${innerWidth < 640 ? 'No link' : '\u2013'}</option>${T.map((t) => `<option value="${t.name}"${f.to === t.name ? ' selected' : ''}>${innerWidth < 640 ? 'Links to ' : ''}${t.name}</option>`).join('')}</select></span></div><div class="col__x"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-x aria-label="Remove ${esc(lab())}">${icon('x')}</button></div><p class="ui-error" id="e${f.id}" hidden></p>`;
+  return d;
+}
+const changes = () => W.fields.filter((f) => f.gone || JSON.stringify([f.name, f.type, f.need, f.to]) !== f.was).filter((f) => !f.key).length + (W.name !== W.old ? 1 : 0);
+function setErr(input, box, text) { if (!input) return; const had = !box.hidden; box.hidden = !text; if (text) { box.innerHTML = `${icon('alert', 'sm')}<span>${text}</span>`; input.setAttribute('aria-invalid', 'true'); input.setAttribute('aria-describedby', box.id); } else if (had) { input.removeAttribute('aria-invalid'); } }
+/* Errors appear when a field is left or on Save. While typing they only go away. */
+function check(only) {
+  let bad = 0; const live = W.fields.filter((f) => !f.gone), tn = !W.name ? (tried ? 'Give the table a name, such as suppliers' : '') : T.some((t) => t !== cur && t.name === W.name) ? `There already is a table called ${esc(W.name)}` : ''; if (tn) bad++; if (!only || tn === '') setErr($('#tn'), $('#tn-e'), tn);
+  live.filter((f) => !f.key).forEach((f) => { const row = $(`[data-id="${f.id}"]`), t = !f.name ? (tried ? 'Write a name, or remove this column' : '') : live.some((x) => x !== f && x.name === f.name) ? `There already is a column called ${esc(f.name)}` : ''; if (t) bad++; if (row && (!only || !t)) setErr($('input', row), $('.ui-error', row), t); });
+  const n = changes(); $('#bar').hidden = !n && !W.isNew; $('#sum').textContent = W.isNew ? 'This table is not made yet' : `${n} ${n === 1 ? 'change is' : 'changes are'} not saved`; const word = W.isNew ? 'Make table' : 'Save table'; if ($('#save').textContent !== word) $('#save').textContent = word; /* a new text under a pressed button would swallow the click */ return bad;
+}
+$('#cols').addEventListener('input', (e) => { const row = e.target.closest('[data-id]'), f = W.fields.find((x) => x.id === +row.dataset.id), k = e.target.dataset.k; if (k === 'need') f.need = e.target.checked; else if (k === 'name') f.name = tidyName(e.target.value); else if (k === 'type') f.type = e.target.value; else if (k === 'to') { f.to = e.target.value; const s = $('[data-k=type]', row); s.disabled = !!f.to; if (f.to) { f.type = 'number'; s.value = 'number'; if (!f.name) { f.name = one(f.to).replace(/ /g, '_') + '_id'; $('input', row).value = f.name; } } } check(true); });
+$('#cols').addEventListener('change', (e) => { if (e.target.dataset.k !== 'name') return; const f = W.fields.find((x) => x.id === +e.target.closest('[data-id]').dataset.id); if (e.target.value !== f.name) ui.write(e.target, f.name); check(); });
+$('#cols').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.dataset.k === 'name' && !e.isComposing) { e.preventDefault(); add(); } });
+$('#cols').addEventListener('click', (e) => {
+  const row = e.target.closest('[data-id]'); if (!row) return; const i = W.fields.findIndex((x) => x.id === +row.dataset.id), f = W.fields[i];
+  if (e.target.closest('[data-x]')) { if (f.was) { f.gone = true; const n = colEl(f); row.replaceWith(n); $('button', n).focus(); } else { const near = row.previousElementSibling || row.nextElementSibling; W.fields.splice(i, 1); row.remove(); ($('input, button', near) || $('#add')).focus(); } check(); }
+  if (e.target.closest('[data-back]')) { f.gone = false; const n = colEl(f); row.replaceWith(n); $('input', n).focus(); check(); }
+});
+function add() { const f = { id: uid++, name: '', type: 'text', need: false, to: '', was: '' }; W.fields.push(f); const el = colEl(f); $('#cols').append(el); $('input', el).focus(); check(true); }
+$('#add').addEventListener('click', add);
+$('#tn').addEventListener('input', (e) => { W.name = tidyName(e.target.value); check(true); }); $('#tn').addEventListener('change', (e) => { if (e.target.value !== W.name) ui.write(e.target, W.name); check(); });
+const leave = (then) => { if (!changes() || (W.isNew && !W.name && W.fields.length < 3)) return then(); const keep = W, was = cur; then(); ui.toast(`Changes to ${keep.old || 'the new table'} were not saved`, { action: 'Bring them back', ms: 10000, onAction() { load(was); W = keep; nav(); $('#tn').value = W.name; $('#cols').replaceChildren(...W.fields.map(colEl)); check(); } }); };
+document.addEventListener('click', (e) => { const t = e.target.closest('[data-t]'); if (t && t.dataset.t) { const n = T.find((x) => x.name === t.dataset.t); if (n !== cur) { leave(() => load(n)); $(`[data-t="${n.name}"]`).focus(); } } if (e.target.closest('[data-newt]') && !W.isNew) leave(() => load(null, true)); });
+$('#pk').addEventListener('change', (e) => leave(() => load(T.find((x) => x.name === e.target.value))));
+$('#drop').addEventListener('click', () => { load(cur || T[0]); $('#tn').focus(); });
+$('#f').addEventListener('submit', (e) => {
+  e.preventDefault(); tried = true; if (check()) return $('[aria-invalid=true]').focus();
+  const t = { name: W.name, fields: W.fields.filter((f) => !f.gone).map(({ name, type, key, need, unique, to }) => ({ name, type, key, need, unique, to })) }, fresh = W.isNew, n = changes();
+  if (fresh) T.push(t); else { T[T.indexOf(cur)] = t; if (W.old !== W.name) T.forEach((x) => x.fields.forEach((f) => { if (f.to === W.old) f.to = W.name; })); } load(t); $('#tn').focus(); ui.toast(fresh ? `Made ${t.name} with ${t.fields.length} columns` : `Saved ${n} ${n === 1 ? 'change' : 'changes'} to ${t.name}`, { kind: 'good' });
+});
+document.addEventListener('ui:state', () => {
+  T = readShop(); W = { isNew: false }; const s = ui.state; load(s === 'new-table' ? null : T[2]);
+  if (s === 'not-saved') { const f = { id: uid++, name: 'gift_note', type: 'text', need: false, to: '', was: '' }; W.fields.push(f); W.fields[3].need = !W.fields[3].need; W.fields.find((x) => x.name === 'note').gone = true; $('#cols').replaceChildren(...W.fields.map(colEl)); check(); }
+  if (s === 'name-taken') { W.fields.find((x) => x.name === 'note').name = 'status'; $('#cols').replaceChildren(...W.fields.map(colEl)); check(); }
+});
+</script>
+</body>
+</html>

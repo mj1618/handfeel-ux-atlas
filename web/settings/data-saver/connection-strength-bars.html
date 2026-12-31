@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connection strength bars</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h2, h3, p { text-wrap: pretty; } .ui-page > section { min-width: 0; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+.note { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); }
+.sig { display: inline-flex; align-items: flex-end; gap: 12%; width: 1em; height: 1em; font-size: 20px; flex: none; } .sig i { flex: 1; border-radius: .06em; background: var(--line-press); } .sig i:nth-child(1) { height: 28%; } .sig i:nth-child(2) { height: 52%; } .sig i:nth-child(3) { height: 76%; } .sig i:nth-child(4) { height: 100%; } .sig i.is-on { background: currentColor; }
+#big .sig { font-size: inherit; } .sig.is-none { position: relative; } .sig.is-none::after { content: ""; position: absolute; left: 50%; top: -6%; height: 118%; width: .09em; background: currentColor; rotate: 45deg; border-radius: 1px; }
+.look i { animation: look 1.2s infinite both; } .look i:nth-child(2) { animation-delay: .15s; } .look i:nth-child(3) { animation-delay: .3s; } .look i:nth-child(4) { animation-delay: .45s; } @keyframes look { 0%, 60%, 100% { background: var(--line-press); } 25% { background: currentColor; } } @media (prefers-reduced-motion: reduce) { .look i { animation: none; } }
+.live { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--sp-2) var(--sp-8); align-items: center; padding: var(--sp-6) 0; } #big { font-size: 112px; line-height: 0; } .live h1 { margin: 0; font-size: 32px; line-height: 40px; letter-spacing: -.02em; } .live p { margin: var(--sp-1) 0 0; } .is-warn { color: var(--warn); } .is-bad { color: var(--bad); }
+.all { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: var(--sp-5) var(--sp-4); margin: var(--sp-4) 0 0; padding: 0; list-style: none; } .all li { display: grid; gap: var(--sp-2); justify-items: start; } .all .sig { font-size: 36px; } .all span span { display: block; } .all b { font-weight: var(--fw-medium); }
+.use { display: flex; align-items: center; gap: var(--sp-3); margin-top: var(--sp-3); padding: var(--sp-2) var(--sp-3); border: 1px solid var(--line); border-radius: var(--r-lg); } .use > b { flex: 1; min-width: 0; }
+.does { margin: 0; padding: 0; list-style: none; } .does li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: var(--sp-2); padding: var(--sp-1) 0; } .ui-popover h3 { margin: 0 0 var(--sp-2); font-size: var(--fs-14); }
+@media (max-width: 640px) { .live { gap: var(--sp-5); } #big { font-size: 76px; } .live h1 { font-size: var(--fs-24); line-height: var(--lh-24); } .all { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--narrow">
+  <section aria-label="Connection now"><div class="live"><span id="big"></span><div role="status"><h1 id="lt"></h1><p class="ui-muted" id="lp"></p></div></div>
+    <div class="ui-row ui-row--wrap"><span class="ui-small ui-muted">Try it</span><span class="ui-segment" role="group" aria-label="Try a connection" id="net"><button data-value="4" aria-pressed="false">Strong</button><button data-value="3" aria-pressed="false">Good</button><button data-value="1" aria-pressed="true">Weak</button><button data-value="0" aria-pressed="false">None</button></span></div></section>
+  <section aria-labelledby="uh"><h2 class="h2" id="uh">In an app bar</h2><div class="use"><b class="ui-truncate">Marlow Supply</b><button class="ui-btn ui-btn--ghost" data-ui-popover="pop" data-ui-align="end" id="chip"></button></div><p class="note" style="margin-top:var(--sp-2)">Words appear only when something is wrong. Press the bars to see what still works.</p></section>
+  <section aria-labelledby="ah"><h2 class="h2" id="ah">All levels</h2><ul class="all" id="levels"></ul></section>
+  <p class="note">Times are for a 40 MB video. Example data.</p>
+</main>
+<div class="ui-popover" id="pop" popover aria-labelledby="ph" style="max-width:320px"></div>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape, today = ui.date.today(), at = (n) => ui.date.addDays(today, n);
+const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], day = (d) => `${d.getDate()} ${MON[d.getMonth()]}`, short = (d) => `${d.getDate()} ${MON[d.getMonth()].slice(0, 3)}`;
+/* Draw again and keep the focus on the same control */
+const put = (el, html) => { const a = document.activeElement, k = el.contains(a) && a.dataset.k; el.innerHTML = html; if (k) el.querySelector(`[data-k="${k}"]`)?.focus({ preventScroll: true }); };
+document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) e.preventDefault(); });
+/* The same phone in every option of this type, in the team app of Marlow Supply */
+const L = { 4: ['Strong', 'A video loads in 5 seconds', '', 'All levels work as normal.'], 3: ['Good', 'A video loads in 20 seconds', '', ''], 2: ['Fair', 'A video loads in 1 minute', '', ''], 1: ['Weak', 'A video takes about 6 minutes', 'is-warn', ''], 0: ['No connection', 'Trying again by itself', 'is-bad', ''], x: ['Checking', 'Takes a few seconds', '', ''] };
+const sig = (n) => `<span class="sig${n === 'x' ? ' look' : n ? '' : ' is-none'} ${L[n][2]}" role="img" aria-label="${n === 'x' ? 'Checking the connection' : n ? `${n} of 4 bars, ${L[n][0].toLowerCase()}` : 'No connection'}"><i${n >= 1 ? ' class="is-on"' : ''}></i><i${n >= 2 ? ' class="is-on"' : ''}></i><i${n >= 3 ? ' class="is-on"' : ''}></i><i${n >= 4 ? ' class="is-on"' : ''}></i></span>`;
+const DO = { ok: ['Everything works as normal'], 1: ['Messages and orders are sent', 'Videos play in 360p', '-3 photos wait for a better connection'], 0: ['You can read and write', '-2 messages and 3 photos are sent later'], x: ['Everything stays open'] };
+let n;
+function draw() { const [t, p] = L[n]; $('big').innerHTML = sig(n); $('lt').textContent = n === 0 || n === 'x' ? t : `${t} connection`; $('lp').textContent = p; $('chip').innerHTML = `${n === 1 || n === 0 ? `<span class="${L[n][2]}">${n ? 'Weak connection' : t}</span>` : ''}${sig(n)}`;
+  $('pop').innerHTML = `<h3 id="ph">${n === 0 || n === 'x' ? t : `${t} connection`}</h3><ul class="does">${(DO[n] ?? DO.ok).map((s) => { const w = s[0] === '-'; return `<li>${ui.icon(w ? 'clock' : 'check', 'sm')}<span>${w ? s.slice(1) : s}</span></li>`; }).join('')}</ul>${n === 0 ? '<button class="ui-btn ui-btn--sm" id="try" style="margin-top:var(--sp-2)">Try again now</button>' : ''}`; document.querySelectorAll('#net button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === String(n))); }
+$('levels').innerHTML = [4, 3, 2, 1, 0, 'x'].map((k) => `<li>${sig(k)}<span><b>${L[k][0]}</b><span class="ui-small ui-muted">${k === 'x' ? 'Bars run while it looks' : k === 0 ? 'Struck through, not empty' : L[k][1].replace('A video loads in ', '').replace('A video takes ', '').replace(/^./, (c) => c.toUpperCase())}</span></span></li>`).join('');
+$('net').addEventListener('ui:change', (e) => { n = +e.detail.value; draw(); });
+$('pop').addEventListener('click', (e) => { if (!e.target.closest('#try')) return; ui.hide($('pop')); n = 'x'; draw(); $('chip').focus(); setTimeout(() => { if (n === 'x') { n = 3; draw(); } }, 1600); });
+document.addEventListener('ui:state', () => { n = { strong: 4, 'no-connection': 0, checking: 'x' }[ui.state] ?? 1; draw(); });
+n = 1; draw();
+</script>
+</body>
+</html>

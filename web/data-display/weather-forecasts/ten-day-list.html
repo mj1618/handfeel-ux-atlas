@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ten-day forecast: low and high on one scale</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); font-size: var(--fs-14); line-height: var(--lh-14); }
+  .wi { display: inline-block; width: 28px; height: 28px; flex: none; vertical-align: middle; } .wi { --sun: var(--c4); } @supports (color: oklch(from red l c h)) { .wi { --sun: oklch(from var(--c4) calc(l + .13) calc(c + .04) h); } } .wi .s { fill: var(--sun); stroke: var(--sun); } .wi .m { fill: var(--text-muted); } .wi .c { fill: color-mix(in oklab, var(--text-muted) 45%, var(--surface)); } .wi .r { stroke: var(--c1); } .wi .b { fill: var(--sun); }
+  .rainy { color: var(--c1); font-weight: var(--fw-medium); } html[data-theme="plain"] .rainy { color: color-mix(in oklab, var(--c1) 80%, var(--text)); }
+  .example { margin: 0; color: var(--text-muted); font-size: var(--fs-13); }
+  h1, h2, h3, p { margin: 0; }
+  .box { max-width: 860px; margin: 0 auto; padding: 32px 24px 28px; } h1 { font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); }
+  .days { margin: 12px 0 16px; padding: 0; list-style: none; } .days > li { border-bottom: 1px solid var(--line); } .days > li.is-we { background: var(--bg); }
+  .day { display: grid; grid-template-columns: 112px 36px 56px 44px minmax(80px, 1fr) 44px 20px; gap: 14px; align-items: center; width: 100%; min-height: 58px; padding: 4px 12px; border: 0; background: none; text-align: left; cursor: pointer; font-variant-numeric: tabular-nums; font-size: var(--fs-16); } .day:hover { background: var(--wash-1); } .day:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .day b { font-weight: var(--fw-strong); } .day small { display: block; color: var(--text-muted); font-size: var(--fs-13); } .day .lo { text-align: right; color: var(--text-muted); } .day > .ui-icon { color: var(--text-muted); } .day[aria-expanded=true] > .ui-icon { rotate: 180deg; } .day .rainy { font-size: var(--fs-14); }
+  .trk { position: relative; height: 10px; border-radius: 5px; background: var(--surface-2); } .trk i { position: absolute; inset-block: 0; border-radius: 5px; } .trk u { position: absolute; top: 50%; width: 14px; height: 14px; translate: -50% -50%; border-radius: 50%; background: var(--surface); border: 3px solid var(--text); }
+  .more { display: grid; grid-template-columns: repeat(auto-fit, minmax(74px, 1fr)); gap: 4px; padding: 4px 12px 16px; } .more span { display: grid; justify-items: center; gap: 2px; font-variant-numeric: tabular-nums; } .more small { color: var(--text-muted); font-size: var(--fs-13); } .more .rainy { font-size: var(--fs-13); min-height: 18px; } .more p { grid-column: 1 / -1; color: var(--text-muted); padding-bottom: 6px; }
+  .none .day { cursor: default; } .none .trk { opacity: .55; }
+  @media (max-width: 640px) { .box { padding: 16px 0 24px; } h1, .example, .msg { padding-inline: 16px; } .day { grid-template-columns: 58px 30px 40px 30px minmax(40px, 1fr) 32px; gap: 8px; padding-inline: 16px; } .day > .ui-icon { display: none; } .day .lo, .day .hi { font-size: var(--fs-16); } .more { grid-template-columns: repeat(4, 1fr); row-gap: 12px; } }
+</style>
+</head>
+<body>
+<main class="box"><h1>Next ten days</h1><div id="msg" class="msg"></div><ul class="days" id="days"></ul><p class="example">Example data for an invented town, not a real forecast.</p></main>
+<script>
+/* Example weather for an invented town: ten days, worked out hour by hour */
+const today = ui.date.today(), NOW = 10; /* it is 10 am */
+const DAYS = [
+  { lo: 15, hi: 27, sky: 'partly', word: 'Rain in the late afternoon', wind: 22, dir: 200, uv: 9, rain: [[16, 1.2, 60], [17, 3.4, 80], [18, 1.6, 70]] },
+  { lo: 13, hi: 20, sky: 'rain', word: 'Showers until the evening', wind: 31, dir: 225, uv: 5, rain: [[4, .6, 50], [5, .8, 60], [8, 1, 70], [9, 1.8, 80], [10, .9, 70], [13, 1.5, 80], [14, 2.1, 90], [17, .5, 50]] },
+  { lo: 12, hi: 21, sky: 'cloud', word: 'Cloudy and dry', wind: 18, dir: 210, uv: 6, rain: [[6, .1, 20]] },
+  { lo: 14, hi: 26, sky: 'sun', word: 'Sunny', wind: 14, dir: 160, uv: 11, rain: [] },
+  { lo: 17, hi: 33, sky: 'sun', word: 'Sunny and hot', wind: 19, dir: 20, uv: 12, rain: [] },
+  { lo: 21, hi: 38, sky: 'sun', word: 'Very hot and windy', wind: 44, dir: 350, uv: 12, rain: [] },
+  { lo: 16, hi: 24, sky: 'storm', word: 'Thunderstorms in the afternoon', wind: 36, dir: 240, uv: 7, rain: [[13, 2.2, 50], [14, 6.4, 70], [15, 4.1, 70], [16, 1, 40]] },
+  { lo: 14, hi: 22, sky: 'partly', word: 'Some cloud', wind: 20, dir: 190, uv: 9, rain: [[7, .2, 20]] },
+  { lo: 15, hi: 25, sky: 'sun', word: 'Sunny', wind: 16, dir: 170, uv: 11, rain: [] },
+  { lo: 16, hi: 28, sky: 'partly', word: 'Some cloud', wind: 17, dir: 150, uv: 10, rain: [[19, .3, 30]] }];
+const RISE = 5.98, SET = 20.75;
+DAYS.forEach((d, i) => { d.i = i; d.date = ui.date.addDays(today, i); d.name = i ? ui.date.DAYS[d.date.getDay()] : 'Today'; d.short = i ? d.name.slice(0, 3) : 'Today'; d.md = d.date.getDate() + ' ' + ui.date.MONTHS[d.date.getMonth()].slice(0, 3); d.mm = Math.round(d.rain.reduce((s, r) => s + r[1], 0)); d.pc = Math.max(0, ...d.rain.map((r) => r[2])); });
+/* one hour: temperature runs from the low at 5 am to the high at 3 pm */
+function hour(h) {
+  const i = Math.floor(h / 24), d = DAYS[i], k = ((h % 24) + 24) % 24, next = DAYS[Math.min(9, i + 1)], prev = DAYS[Math.max(0, i - 1)], ease = (x) => (1 - Math.cos(Math.PI * x)) / 2;
+  let t = k < 5 ? prev.hi + (d.lo - prev.hi) * ease((k + 9) / 14) : k <= 15 ? d.lo + (d.hi - d.lo) * ease((k - 5) / 10) : d.hi + (next.lo - d.hi) * ease((k - 15) / 14); if (i === 0 && k < 5) t = d.lo + (5 - k) * .5;
+  const r = d.rain.find((x) => x[0] === k), day = k >= 6 && k < 21, wind = Math.round(d.wind * (.45 + .55 * Math.max(0, Math.sin(Math.PI * (k - 4) / 20)) ** 1.2)), sky = r && r[1] >= .3 ? (d.sky === 'storm' ? 'storm' : 'rain') : d.sky === 'rain' || d.sky === 'storm' ? (k % 5 ? 'cloud' : 'partly') : d.sky;
+  return { h, i, k, t: Math.round(t), exact: t, mm: r ? r[1] : 0, pc: r ? r[2] : (d.sky === 'rain' ? 20 : 0), wind, gust: Math.round(wind * 1.5), dir: d.dir + Math.round(12 * Math.sin(k)), uv: day ? Math.max(0, Math.round(d.uv * Math.sin(Math.PI * (k - 6) / 14.5) ** 1.6 || 0)) : 0, hum: Math.round(Math.max(24, Math.min(96, 118 - t * 2.4 + (r ? 20 : 0)))), day, sky: day ? sky : { sun: 'night', partly: 'nightpartly' }[sky] || sky };
+}
+const HOURS = Array.from({ length: 240 }, (_, h) => hour(h));
+const clock = (k) => { k = ((k % 24) + 24) % 24; const m = Math.round((k % 1) * 60), h = Math.floor(k); return `${h % 12 || 12}${m ? ':' + String(m).padStart(2, '0') : ''} ${h < 12 ? 'am' : 'pm'}`; };
+const WORD = { sun: 'Sunny', partly: 'Partly cloudy', cloud: 'Cloudy', rain: 'Rain', storm: 'Thunderstorm', night: 'Clear', nightpartly: 'Partly cloudy' };
+const FROM = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'], from = (d) => FROM[Math.round((((d % 360) + 360) % 360) / 45) % 8];
+/* pictures: a sun, a moon, a cloud, drops and a flash, put together */
+const SUN = (x, y, r) => `<g class="s" stroke-width="2" stroke-linecap="round"><circle cx="${x}" cy="${y}" r="${r}"/>${[0, 45, 90, 135, 180, 225, 270, 315].map((a) => { const c = Math.cos(a * Math.PI / 180), s = Math.sin(a * Math.PI / 180); return `<path d="M${(x + c * (r + 3)).toFixed(1)} ${(y + s * (r + 3)).toFixed(1)}L${(x + c * (r + 5)).toFixed(1)} ${(y + s * (r + 5)).toFixed(1)}"/>`; }).join('')}</g>`;
+const CLOUD = '<path class="c" d="M9 25a5.500 5.500 0 0 1 .6-11 7.500 7.500 0 0 1 14.200 1.800A4.700 4.700 0 0 1 23.500 25z"/>', LOW = '<path class="c" d="M9 21a5.500 5.500 0 0 1 .6-11 7.500 7.500 0 0 1 14.200 1.800A4.700 4.700 0 0 1 23.500 21z"/>', MOON = (x, y) => `<path class="m" transform="translate(${x} ${y})" d="M7 0a8 8 0 1 0 7 12A8 8 0 0 1 7 0z"/>`;
+const ART = { sun: SUN(16, 16, 6.5), partly: SUN(12, 11, 4.500) + CLOUD, cloud: CLOUD, rain: LOW + '<g class="r" stroke-width="2.200" stroke-linecap="round"><path d="M11 25l-1.500 3.500M17 25l-1.500 3.500M23 25l-1.500 3.500"/></g>', storm: LOW + '<path class="b" d="M17 20l-5 6.500h3.500L14 31l6-7h-3.700z"/>', night: MOON(8, 7), nightpartly: '<g transform="scale(.75) translate(2 -1)">' + MOON(8, 7) + '</g>' + CLOUD };
+const wi = (k, size = 28, label) => `<svg class="wi" viewBox="0 0 32 32" style="width:${size}px;height:${size}px" ${label === false ? 'aria-hidden="true"' : `role="img" aria-label="${WORD[k]}"`}>${ART[k]}</svg>`;
+/* a colour for a temperature, cold to hot, from the series colours */
+const warm = (t) => t <= 20 ? `color-mix(in oklab, var(--c4) ${Math.max(0, (t - 8) / 12 * 100)}%, var(--c1))` : `color-mix(in oklab, var(--c2) ${Math.min(100, (t - 20) / 14 * 100)}%, var(--c4))`;
+const list = document.getElementById('days'), msg = document.getElementById('msg'), small = matchMedia('(max-width: 640px)'); let open = null, unit = 'C';
+const f = (t) => unit === 'F' ? Math.round(t * 9 / 5 + 32) : t;
+function draw() {
+  const s = ui.state, n = s === 'seven-days' ? 7 : 10, use = DAYS.slice(0, n), lo = Math.min(...use.map((d) => d.lo)), hi = Math.max(...use.map((d) => d.hi)), pct = (t) => (t - lo) / (hi - lo) * 100;
+  unit = s === 'fahrenheit' ? 'F' : 'C'; msg.innerHTML = s === 'error' ? '<div class="ui-alert ui-alert--bad" style="margin-top:12px"><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">The forecast did not load</p><p>Check your connection and try again.</p></div><button class="ui-btn ui-btn--sm" type="button" data-again>Try again</button></div>' : ''; document.querySelector('h1').textContent = n === 7 ? 'Next seven days' : 'Next ten days';
+  if (s === 'loading') { list.innerHTML = '<li style="padding:20px 16px"><span class="ui-skel"></span></li>'.repeat(8); return; } if (s === 'error') { list.innerHTML = ''; return; }
+  list.innerHTML = use.map((d) => { const o = open === d.i, we = d.date.getDay() % 6 === 0; return `<li${we ? ' class="is-we"' : ''}><button class="day" type="button" data-d="${d.i}" aria-expanded="${o}"><span><b>${small.matches ? d.short : d.name}</b><small>${d.md}</small></span>${wi(d.sky, 34)}<span class="rainy">${d.pc >= 20 ? d.pc + '%' : ''}${d.pc >= 20 ? '<span class="ui-sr"> chance of rain</span>' : ''}</span><span class="lo"><span class="ui-sr">Low </span>${f(d.lo)}°</span><span class="trk"><i style="left:${pct(d.lo)}%;right:${100 - pct(d.hi)}%;background:linear-gradient(90deg, ${warm(d.lo)}, ${warm(d.hi)})"></i>${d.i ? '' : `<u style="left:${pct(HOURS[NOW].t)}%"></u><span class="ui-sr">Now ${f(HOURS[NOW].t)} degrees</span>`}</span><b class="hi"><span class="ui-sr">High </span>${f(d.hi)}°</b>${ui.icon('chevron-down', 'sm')}</button>${o ? `<div class="more"><p>${d.word}. Wind up to ${d.wind} km/h${d.mm ? `, about ${d.mm} mm of rain` : ''}.</p>${[6, 8, 10, 12, 14, 16, 18, 20].map((k) => { const x = HOURS[d.i * 24 + k], y = HOURS[d.i * 24 + k + 1], w = x.mm ? x : y.mm ? y : x; return `<span><small>${clock(k)}</small>${wi(w.sky, 30)}<b>${f(x.t)}°</b><i class="rainy" style="font-style:normal">${w.pc >= 20 ? w.pc + '%' : ''}</i></span>`; }).join('')}</div>` : ''}</li>`; }).join('');
+}
+list.addEventListener('click', (e) => { const b = e.target.closest('[data-d]'); if (!b) return; const i = +b.dataset.d; open = open === i ? null : i; draw(); const n = list.querySelector(`[data-d="${i}"]`); n.focus({ preventScroll: true }); n.parentNode.scrollIntoView({ block: 'nearest' }); });
+list.addEventListener('keydown', (e) => { const d = { ArrowUp: -1, ArrowDown: 1 }[e.key]; if (!d) return; const all = [...list.querySelectorAll('.day')], n = all[all.indexOf(e.target.closest('.day')) + d]; if (n) { e.preventDefault(); n.focus(); } });
+msg.addEventListener('click', (e) => { if (e.target.closest('[data-again]')) ui.setState('default'); });
+small.addEventListener('change', draw); document.addEventListener('ui:state', () => { open = ui.state === 'day-open' ? 1 : null; draw(); });
+</script>
+</body>
+</html>

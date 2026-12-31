@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI summary on top of a pull request</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } .page { max-width: 840px; margin: 0 auto; padding: 32px 32px 120px; } .page > h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; } .page > h1 span { color: var(--text-muted); font-weight: 400; } .page > p { margin: 4px 0 24px; color: var(--text-muted); }
+  .sum { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 20px 24px 12px; margin-bottom: 32px; } .sum__head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; color: var(--text-muted); font-size: var(--fs-13); } .sum__head .ui-btn { margin-left: auto; } .sum__say { margin: 8px 0 20px; font-size: 18px; line-height: 28px; text-wrap: pretty; } .sum h2 { margin: 0 0 4px; font-size: var(--fs-14); }
+  .spots { list-style: none; margin: 0 -12px; padding: 0; counter-reset: s; } .spots button { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 0 12px; align-items: center; width: 100%; padding: 10px 12px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .spots button:hover { background: var(--wash-1); } .spots b { font-weight: 600; } .spots small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; overflow-wrap: anywhere; } .spots .no { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--surface-2); font-size: var(--fs-13); font-weight: 600; } .spots .seen .no { background: none; color: var(--good); } .spots .ui-icon { color: var(--text-muted); }
+  .lines { margin: 0; font: 13px/20px var(--font-mono); } .lines > div { position: relative; padding: 1px 12px 1px 28px; white-space: pre-wrap; overflow-wrap: anywhere; min-height: 22px; } .lines > div::before { content: attr(data-s); position: absolute; left: 12px; color: var(--text-muted); }
+  .lines .add { background: color-mix(in oklab, var(--good) 13%, transparent); } .lines .del { background: color-mix(in oklab, var(--bad) 11%, transparent); }
+  .lines :is(.add, .del)::before, .lines :is(.add, .del) > i { color: var(--text); }
+  .file { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; } .file + .file { margin-top: 16px; } .file h3 { margin: 0; padding: 10px 16px; font: 500 13px/20px var(--font-mono); border-bottom: 1px solid var(--line); overflow-wrap: anywhere; } .file h3 span { color: var(--text-muted); }
+  .file .lines { padding: 6px 0; } .file .lines > [data-k] { padding-left: 68px; } .file .lines > [data-k]::before { left: 50px; } .lines i { color: var(--text-muted); position: absolute; left: 0; width: 38px; text-align: right; font-style: normal; font-size: 12px; user-select: none; }
+  @media (max-width: 640px) { .file .lines { font-size: 12px; } .file .lines > [data-k] { padding-left: 44px; padding-right: 8px; } .file .lines > [data-k]::before { left: 32px; } .lines i { width: 26px; } }
+  .lines > .lit { box-shadow: inset 0 0 0 2px var(--accent); } .lines > .lit + .lit { box-shadow: inset 2px 0 var(--accent), inset -2px 0 var(--accent), inset 0 -2px var(--accent); } .note { margin: 4px 12px 8px; padding: 10px 14px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); font: var(--fs-14)/20px var(--font-ui); } .lines > .note { padding: 10px 14px; } .lines > .note::before { content: none; }
+  .tour { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 16px; background: var(--surface-float); border: 1px solid var(--line-press); border-radius: var(--r-lg); box-shadow: var(--shadow); white-space: nowrap; } .files > h2 { font-size: var(--fs-16); margin: 0 0 12px; }
+  @media (max-width: 640px) { .page { padding: 20px 16px 120px; } .sum { padding: 16px 16px 8px; } .sum__say { font-size: 16px; line-height: 25px; } .tour { left: 0; right: 0; bottom: 0; transform: none; border-radius: 0; border-width: 1px 0 0; padding: 10px 16px; } .tour span { margin-right: auto; } .tour [data-t=done] { display: inline-flex; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <h1>Free shipping from $150 <span>#482</span></h1><p>By Priya Raghunathan, 4 files</p>
+  <section class="sum" id="sum" aria-label="Summary written by AI"></section>
+  <section class="files" aria-label="Files changed"><h2>Files changed</h2><div id="files"></div></section>
+</main>
+<div class="tour" id="tour" data-ui-foot hidden role="group" aria-label="Places to look at"><span class="ui-num" id="at" aria-live="polite"></span><button class="ui-btn" data-t="prev">Back</button><button class="ui-btn ui-btn--primary" data-t="next"></button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-t="close" aria-label="Close and go back to the summary"><i data-ui-icon="x"></i></button></div>
+<script>
+/* ---- The shop team's open changes. The same people and changes in every option. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+const ME = 'Imogen Katz', FACE = { 'Priya Raghunathan': 5, 'Malik Osei': 2, 'Imogen Katz': 1, 'Hana Field': 3, 'Tomasz Wierzbicki': 4 };
+const first = (who) => who.split(' ')[0], you = (who) => who === ME ? 'you' : first(who);
+const face = (who, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${FACE[who]}" aria-hidden="true">${who.split(' ').map((w) => w[0]).join('')}</span>`;
+/* First sign of a line: + added, - removed, space unchanged */
+const FILES = [
+  { path: 'src/cart/shipping.ts', text: ` import { shop } from "../settings/shop";
+
+-export function shippingFor(cart: Cart) {
++/** What shipping costs for this cart, in cents. */
++export function shippingFor(cart: Cart) {
++  if (cart.items.length === 0) return 0;
++  if (cart.total > shop.freeShippingFrom) return 0;
+   return shop.shippingFee;
+ }` },
+  { path: 'src/settings/shop.ts', text: ` export const shop = {
+   currency: "AUD",
+-  shippingFee: 1295,
++  shippingFee: 995,
++  freeShippingFrom: 15000,
+ };` },
+  { path: 'src/cart/CartSummary.tsx', text: ` export function CartSummary({ cart }: Props) {
++  const left = shop.freeShippingFrom - cart.total;
+   return (
+     <section className="summary">
++      {left > 0 && <p>{money(left)} to go until free shipping</p>}
++      <progress max={shop.freeShippingFrom} value={cart.total} />
+       <Row label="Shipping" value={money(shippingFor(cart))} />` },
+  { path: 'test/shipping.test.ts', text: ` test("an empty cart ships for nothing", () => { ... });
++test("shipping is free above the limit", () => {
++  expect(shippingFor(cartOf(15001))).toBe(0);
++});` },
+];
+const base = (p) => p.split('/').at(-1);
+function linesOf(f) { let o = 0, n = 0; return f.text.split('\n').map((raw) => { const s = raw[0] || ' ', t = raw.slice(1); if (s !== '+') o++; if (s !== '-') n++; return { s, t, no: s === '-' ? o : n, key: `${base(f.path)}:${s === '-' ? 'o' : ''}${s === '-' ? o : n}` }; }); }
+const lineHtml = (l) => `<div class="${l.s === '+' ? 'add' : l.s === '-' ? 'del' : ''}" data-s="${l.s === '-' ? '\u2212' : l.s.trim()}" data-k="${l.key}"><i>${l.no}</i>${esc(l.t) || ' '}</div>`;
+/* ---- This option ---- */
+const FIRST = { say: 'Orders above $150 ship free, and the normal shipping fee drops from $12.95 to $9.95. The cart shows how much is missing.', time: '10:40 am', spots: [
+  { t: 'An order of exactly $150 still pays shipping', at: ['shipping.ts:6'], why: 'The title says \u201Cfrom $150\u201D. This line only lets more than $150 through.' },
+  { t: 'The fee drops for everybody', at: ['shop.ts:3'], why: 'From $12.95 to $9.95. The title does not mention it. Ask if it belongs here.' },
+  { t: 'Nothing tests exactly $150', at: ['shipping.test.ts:2', 'shipping.test.ts:3', 'shipping.test.ts:4'], why: 'The only new test uses $150.01, so the mistake above is not caught.' }] };
+const NOW = { say: 'Orders from $150 ship free, and the normal shipping fee drops from $12.95 to $9.95. The cart shows how much is missing.', time: '2:15 pm', spots: [FIRST.spots[1]] };
+let S, cur, seen, mode;
+function draw() {
+  const el = $('#sum');
+  const head = (x, b = '') => `<div class="sum__head">${icon('sparkle', 'sm')}<span>${x}</span>${b}</div>`;
+  if (mode === 'working') el.innerHTML = `${head('AI is reading 4 files')}<div class="sum__say" role="status" aria-label="Writing the summary"><span class="ui-skel" style="width:96%"></span><br><span class="ui-skel" style="width:70%"></span></div><p class="ui-small ui-muted" style="margin:0 0 8px">Usually 20 seconds. You can start reading below.</p>`;
+  else if (mode === 'too-large') el.innerHTML = `${head('No AI summary')}<p class="sum__say">640 files changed, too many for a summary you could trust.</p><p style="margin:0 0 12px">612 of them only moved to another folder. Start with the 4 files below, which changed inside.</p>`;
+  else el.innerHTML = `${head(`Written by AI from the version of ${S.time}`, mode === 'outdated' ? '' : '')}${mode === 'outdated' ? `<div class="ui-alert ui-alert--warn" style="margin:12px 0 4px"><div class="ui-alert__body"><p class="ui-alert__title">2 commits came in after this</p></div><button class="ui-btn ui-btn--sm" id="again">Write it again</button></div>` : ''}<p class="sum__say">${S.say}</p><h2>${S.spots.length > 1 ? 'Look here first' : 'Still worth a look'}</h2><ol class="spots">${S.spots.map((p, i) => `<li><button data-i="${i}" class="${seen.has(i) ? 'seen' : ''}"><span class="no">${seen.has(i) ? icon('check', 'sm') + '<span class="ui-sr">Seen</span>' : i + 1}</span><span><b>${p.t}</b><small>${p.at[0].replace(/:(\d+)/, ', line $1')}</small></span>${icon('chevron-right', 'sm')}</button></li>`).join('')}</ol>`;
+}
+function files() {
+  const p = cur == null ? null : S.spots[cur];
+  $('#files').innerHTML = FILES.map((f) => `<section class="file"><h3><span>${f.path.slice(0, f.path.lastIndexOf('/') + 1)}</span>${base(f.path)}</h3><div class="lines">${linesOf(f).map((l) => { if (S === NOW) l.t = l.t.replace('cart.total > shop', 'cart.total >= shop').replace('above the limit', 'from the limit').replace('15001', '15000'); const h = lineHtml(l), lit = p && p.at.includes(l.key); return (lit ? h.replace('class="', 'class="lit ') : h) + (lit && p.at.at(-1) === l.key ? `<div class="note">${p.why}</div>` : ''); }).join('')}</div></section>`).join('');
+}
+function go(i) {
+  cur = i; if (i != null) seen.add(i); draw(); files(); $('#tour').hidden = i == null;
+  if (i == null) { $('#sum').scrollIntoView({ block: 'center' }); return; }
+  $('#at').textContent = `${i + 1} of ${S.spots.length}`; $('[data-t=prev]').disabled = i === 0; const last = i === S.spots.length - 1; $('[data-t=next]').textContent = last ? 'Done' : 'Next';
+  $('.lit').scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); ui.say(`${S.spots[i].t}. ${S.spots[i].why}`);
+}
+function close() { const i = cur; go(null); $(`[data-i="${i}"]`)?.focus({ preventScroll: true }); }
+document.addEventListener('click', (e) => {
+  const s = e.target.closest('[data-i]'), t = e.target.closest('[data-t]')?.dataset.t;
+  if (s) { go(+s.dataset.i); $('[data-t=next]').focus({ preventScroll: true }); }
+  if (t === 'close' || (t === 'next' && cur === S.spots.length - 1)) return close(); if (t === 'next') go(cur + 1); if (t === 'prev') { go(cur - 1); if (!cur) $('[data-t=next]').focus({ preventScroll: true }); }
+  if (e.target.closest('#again')) { mode = 'working'; go(null); setTimeout(() => { mode = 'default'; S = NOW; seen = new Set(); draw(); files(); ui.say('The summary is new'); $('[data-i="0"]').focus({ preventScroll: true }); }, 1800); }
+});
+document.addEventListener('keydown', (e) => { if (cur != null && e.key === 'Escape') close(); });
+document.addEventListener('ui:state', () => { mode = ui.state; S = FIRST; cur = null; seen = new Set(); draw(); files(); });
+</script>
+</body>
+</html>

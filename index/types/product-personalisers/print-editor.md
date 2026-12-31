@@ -82,3 +82,4 @@ The product with its tools on top, settings below. The handle takes a finger of 
 
 - [Custom text with live preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-personalisers/custom-text-preview.md): Type a name and see it on the product, in your letters and colour.
 - [Presentation editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors.md): Make slides, put them in order, and let others go through them.
+- Alternative to [Jewellery shop: design your own ring](https://mj1618.github.io/handfeel-ux-atlas/index/types/beauty-furniture-and-flower-shops/design-your-own-ring.md) in Beauty, furniture, flower and jewellery shops: Change stone, metal and band on one large ring. The price moves with it, and a drawing comes first.

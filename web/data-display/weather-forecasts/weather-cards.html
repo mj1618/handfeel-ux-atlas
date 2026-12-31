@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weather cards: one card for each thing you ask about</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); font-size: var(--fs-14); line-height: var(--lh-14); }
+  .wi { display: inline-block; width: 28px; height: 28px; flex: none; vertical-align: middle; } .wi { --sun: var(--c4); } @supports (color: oklch(from red l c h)) { .wi { --sun: oklch(from var(--c4) calc(l + .13) calc(c + .04) h); } } .wi .s { fill: var(--sun); stroke: var(--sun); } .wi .m { fill: var(--text-muted); } .wi .c { fill: color-mix(in oklab, var(--text-muted) 45%, var(--surface)); } .wi .r { stroke: var(--c1); } .wi .b { fill: var(--sun); }
+  .rainy { color: var(--c1); font-weight: var(--fw-medium); } html[data-theme="plain"] .rainy { color: color-mix(in oklab, var(--c1) 80%, var(--text)); }
+  .example { margin: 0; color: var(--text-muted); font-size: var(--fs-13); }
+  h1, h2, h3, p { margin: 0; }
+  .box { max-width: 1080px; margin: 0 auto; padding: 24px 32px 32px; } .head { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; } .head h1 { font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); } .head p { color: var(--text-muted); } .head__end { margin-left: auto; display: flex; gap: 8px; }
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0 0 16px; padding: 0; list-style: none; }
+  .wc { position: relative; min-width: 0; } .wc > button.face { display: flex; flex-direction: column; width: 100%; height: 100%; min-height: 196px; padding: 16px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); text-align: left; cursor: pointer; } .face:hover { border-color: var(--line-field); } .face:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .face .n { display: flex; align-items: center; gap: 6px; color: var(--text-muted); font-size: var(--fs-13); } .face b { margin-top: 6px; font-size: 26px; line-height: 32px; font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; } .face p { color: var(--text-muted); } .face .pic { margin-top: auto; padding-top: 12px; } .pic svg { display: block; width: 100%; height: 56px; overflow: visible; }
+  .pic text { font-size: 11px; fill: var(--text-muted); } .pic .base { stroke: var(--line-press); fill: none; } .pic .lit { stroke: var(--c4); stroke-width: 3; fill: none; stroke-linecap: round; } .pic .rain { fill: var(--c1); } .pic .soft { fill: var(--surface-2); } .pic .hot { fill: var(--c2); } .pic .dot { fill: var(--surface); stroke: var(--text); stroke-width: 3; } .pic .needle { stroke: var(--text); stroke-width: 2.500; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .tools { display: none; } .is-edit .tools { position: absolute; right: 6px; top: 6px; display: flex; gap: 0; background: var(--surface); border-radius: var(--r-md); } .is-edit .wc > .face { cursor: grab; border-style: dashed; border-color: var(--line-field); touch-action: none; } .wc.is-lifted { z-index: 3; } .wc.is-lifted > .face { box-shadow: var(--shadow); cursor: grabbing; }
+  .add { display: grid; place-items: center; min-height: 196px; border: 1px dashed var(--line-field); border-radius: var(--r-lg); }
+  .hours td, .hours th { font-variant-numeric: tabular-nums; }
+  @media (max-width: 859px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } } @media (max-width: 640px) { .box { padding: 12px 12px 28px; } .cards { gap: 8px; } .wc > button.face { padding: 12px; min-height: 176px; } .face b { font-size: 22px; line-height: 28px; } .head { gap: 10px; } .head > .wi { width: 36px !important; height: 36px !important; } .is-edit .tools { left: 4px; right: 4px; top: auto; bottom: 4px; justify-content: space-between; } .is-edit .pic { visibility: hidden; } .example { padding: 0 4px; } }
+</style>
+</head>
+<body>
+<main class="box"><div class="head" id="head"></div><ul class="cards" id="cards"></ul><p class="example">Example data for an invented town, not a real forecast.</p></main>
+<div class="ui-menu ui-menu--sheet" id="more" popover></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="dlg"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="db"></div></dialog>
+<script>
+/* Example weather for an invented town: ten days, worked out hour by hour */
+const today = ui.date.today(), NOW = 10; /* it is 10 am */
+const DAYS = [
+  { lo: 15, hi: 27, sky: 'partly', word: 'Rain in the late afternoon', wind: 22, dir: 200, uv: 9, rain: [[16, 1.2, 60], [17, 3.4, 80], [18, 1.6, 70]] },
+  { lo: 13, hi: 20, sky: 'rain', word: 'Showers until the evening', wind: 31, dir: 225, uv: 5, rain: [[4, .6, 50], [5, .8, 60], [8, 1, 70], [9, 1.8, 80], [10, .9, 70], [13, 1.5, 80], [14, 2.1, 90], [17, .5, 50]] },
+  { lo: 12, hi: 21, sky: 'cloud', word: 'Cloudy and dry', wind: 18, dir: 210, uv: 6, rain: [[6, .1, 20]] },
+  { lo: 14, hi: 26, sky: 'sun', word: 'Sunny', wind: 14, dir: 160, uv: 11, rain: [] },
+  { lo: 17, hi: 33, sky: 'sun', word: 'Sunny and hot', wind: 19, dir: 20, uv: 12, rain: [] },
+  { lo: 21, hi: 38, sky: 'sun', word: 'Very hot and windy', wind: 44, dir: 350, uv: 12, rain: [] },
+  { lo: 16, hi: 24, sky: 'storm', word: 'Thunderstorms in the afternoon', wind: 36, dir: 240, uv: 7, rain: [[13, 2.2, 50], [14, 6.4, 70], [15, 4.1, 70], [16, 1, 40]] },
+  { lo: 14, hi: 22, sky: 'partly', word: 'Some cloud', wind: 20, dir: 190, uv: 9, rain: [[7, .2, 20]] },
+  { lo: 15, hi: 25, sky: 'sun', word: 'Sunny', wind: 16, dir: 170, uv: 11, rain: [] },
+  { lo: 16, hi: 28, sky: 'partly', word: 'Some cloud', wind: 17, dir: 150, uv: 10, rain: [[19, .3, 30]] }];
+const RISE = 5.98, SET = 20.75;
+DAYS.forEach((d, i) => { d.i = i; d.date = ui.date.addDays(today, i); d.name = i ? ui.date.DAYS[d.date.getDay()] : 'Today'; d.short = i ? d.name.slice(0, 3) : 'Today'; d.md = d.date.getDate() + ' ' + ui.date.MONTHS[d.date.getMonth()].slice(0, 3); d.mm = Math.round(d.rain.reduce((s, r) => s + r[1], 0)); d.pc = Math.max(0, ...d.rain.map((r) => r[2])); });
+/* one hour: temperature runs from the low at 5 am to the high at 3 pm */
+function hour(h) {
+  const i = Math.floor(h / 24), d = DAYS[i], k = ((h % 24) + 24) % 24, next = DAYS[Math.min(9, i + 1)], prev = DAYS[Math.max(0, i - 1)], ease = (x) => (1 - Math.cos(Math.PI * x)) / 2;
+  let t = k < 5 ? prev.hi + (d.lo - prev.hi) * ease((k + 9) / 14) : k <= 15 ? d.lo + (d.hi - d.lo) * ease((k - 5) / 10) : d.hi + (next.lo - d.hi) * ease((k - 15) / 14); if (i === 0 && k < 5) t = d.lo + (5 - k) * .5;
+  const r = d.rain.find((x) => x[0] === k), day = k >= 6 && k < 21, wind = Math.round(d.wind * (.45 + .55 * Math.max(0, Math.sin(Math.PI * (k - 4) / 20)) ** 1.2)), sky = r && r[1] >= .3 ? (d.sky === 'storm' ? 'storm' : 'rain') : d.sky === 'rain' || d.sky === 'storm' ? (k % 5 ? 'cloud' : 'partly') : d.sky;
+  return { h, i, k, t: Math.round(t), exact: t, mm: r ? r[1] : 0, pc: r ? r[2] : (d.sky === 'rain' ? 20 : 0), wind, gust: Math.round(wind * 1.5), dir: d.dir + Math.round(12 * Math.sin(k)), uv: day ? Math.max(0, Math.round(d.uv * Math.sin(Math.PI * (k - 6) / 14.5) ** 1.6 || 0)) : 0, hum: Math.round(Math.max(24, Math.min(96, 118 - t * 2.4 + (r ? 20 : 0)))), day, sky: day ? sky : { sun: 'night', partly: 'nightpartly' }[sky] || sky };
+}
+const HOURS = Array.from({ length: 240 }, (_, h) => hour(h));
+const clock = (k) => { k = ((k % 24) + 24) % 24; const m = Math.round((k % 1) * 60), h = Math.floor(k); return `${h % 12 || 12}${m ? ':' + String(m).padStart(2, '0') : ''} ${h < 12 ? 'am' : 'pm'}`; };
+const WORD = { sun: 'Sunny', partly: 'Partly cloudy', cloud: 'Cloudy', rain: 'Rain', storm: 'Thunderstorm', night: 'Clear', nightpartly: 'Partly cloudy' };
+const FROM = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'], from = (d) => FROM[Math.round((((d % 360) + 360) % 360) / 45) % 8];
+/* pictures: a sun, a moon, a cloud, drops and a flash, put together */
+const SUN = (x, y, r) => `<g class="s" stroke-width="2" stroke-linecap="round"><circle cx="${x}" cy="${y}" r="${r}"/>${[0, 45, 90, 135, 180, 225, 270, 315].map((a) => { const c = Math.cos(a * Math.PI / 180), s = Math.sin(a * Math.PI / 180); return `<path d="M${(x + c * (r + 3)).toFixed(1)} ${(y + s * (r + 3)).toFixed(1)}L${(x + c * (r + 5)).toFixed(1)} ${(y + s * (r + 5)).toFixed(1)}"/>`; }).join('')}</g>`;
+const CLOUD = '<path class="c" d="M9 25a5.500 5.500 0 0 1 .6-11 7.500 7.500 0 0 1 14.200 1.800A4.700 4.700 0 0 1 23.500 25z"/>', LOW = '<path class="c" d="M9 21a5.500 5.500 0 0 1 .6-11 7.500 7.500 0 0 1 14.200 1.800A4.700 4.700 0 0 1 23.500 21z"/>', MOON = (x, y) => `<path class="m" transform="translate(${x} ${y})" d="M7 0a8 8 0 1 0 7 12A8 8 0 0 1 7 0z"/>`;
+const ART = { sun: SUN(16, 16, 6.5), partly: SUN(12, 11, 4.500) + CLOUD, cloud: CLOUD, rain: LOW + '<g class="r" stroke-width="2.200" stroke-linecap="round"><path d="M11 25l-1.500 3.500M17 25l-1.500 3.500M23 25l-1.500 3.500"/></g>', storm: LOW + '<path class="b" d="M17 20l-5 6.500h3.500L14 31l6-7h-3.700z"/>', night: MOON(8, 7), nightpartly: '<g transform="scale(.75) translate(2 -1)">' + MOON(8, 7) + '</g>' + CLOUD };
+const wi = (k, size = 28, label) => `<svg class="wi" viewBox="0 0 32 32" style="width:${size}px;height:${size}px" ${label === false ? 'aria-hidden="true"' : `role="img" aria-label="${WORD[k]}"`}>${ART[k]}</svg>`;
+/* a colour for a temperature, cold to hot, from the series colours */
+const warm = (t) => t <= 20 ? `color-mix(in oklab, var(--c4) ${Math.max(0, (t - 8) / 12 * 100)}%, var(--c1))` : `color-mix(in oklab, var(--c2) ${Math.min(100, (t - 20) / 14 * 100)}%, var(--c4))`;
+const n = HOURS[NOW], rest = HOURS.slice(NOW, 24), $ = (id) => document.getElementById(id), svg = (s) => `<svg viewBox="0 0 240 56" preserveAspectRatio="none" aria-hidden="true">${s}</svg>`, keep = (s) => `<svg viewBox="0 0 240 56" aria-hidden="true">${s}</svg>`;
+/* bars for the rest of today, the part that counts in colour */
+const bars = (v, max, cls) => { const w = 240 / rest.length; return svg(rest.map((h, i) => { const y = Math.max(2, v(h) / max * 50); return `<rect class="${cls(h) || 'soft'}" x="${i * w + 1}" y="${56 - y}" width="${w - 2}" height="${y}" rx="1"/>`; }).join('')); };
+const uvWord = (v) => v < 3 ? 'Low' : v < 6 ? 'Moderate' : v < 8 ? 'High' : v < 11 ? 'Very high' : 'Extreme';
+const uvMax = Math.max(...rest.map((h) => h.uv)), low = rest.find((h) => h.k > 13 && h.uv < 3);
+const ALL = {
+  rain: { name: 'Rain', big: '4 to 7 pm', text: '6 mm in all, most of it at 5 pm', pic: () => bars((h) => h.mm, 3.6, (h) => h.mm && 'rain'), row: (h) => h.mm ? h.mm + ' mm' : '–', unit: 'Rain in an hour' },
+  wind: { name: 'Wind', big: n.wind + ' km/h', text: `From the ${from(n.dir)}, gusts to ${Math.max(...rest.map((h) => h.gust))}. Calmer after 9 pm`, pic: () => `<svg viewBox="0 0 56 56" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><circle class="base" cx="28" cy="28" r="27"/><text x="28" y="12" text-anchor="middle">N</text><g transform="rotate(${n.dir + 180} 28 28)"><path class="needle" d="M28 44V18M22 24l6-7 6 7"/></g></svg>`, row: (h) => `${h.wind} km/h`, unit: 'Wind speed' },
+  uv: { name: 'UV index', big: `${uvMax} ${uvWord(uvMax).toLowerCase()}`, text: `At its height around 1 pm, low from ${clock(low.k)}`, pic: () => bars((h) => h.uv, 11, (h) => h.uv >= 8 && 'hot'), row: (h) => `${h.uv} ${uvWord(h.uv).toLowerCase()}`, unit: 'UV index' },
+  feels: { name: 'Feels like', big: n.t + 1 + '°', text: 'Damp air makes it a little warmer than 21°', pic: () => bars((h) => h.t - 8, 22, (h) => h.t >= 26 && 'hot'), row: (h) => `${h.t + (h.hum > 60 ? 1 : 0)}°`, unit: 'Feels like' },
+  sun: { name: 'Sunset', big: clock(SET), text: `Sunrise ${clock(RISE)}, 14 h 46 min of day`, pic: () => { const f = (NOW - RISE) / (SET - RISE), a = Math.PI * (1 - f), x = 120 + 104 * Math.cos(a), y = 50 - 44 * Math.sin(a); return keep(`<path class="base" d="M16 50A104 44 0 0 1 224 50M0 50H240"/><path class="lit" d="M16 50A104 44 0 0 1 ${x.toFixed(1)} ${y.toFixed(1)}"/><circle class="dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5"/>`); }, row: (h) => h.day ? 'Day' : 'Night', unit: 'Light' },
+  humidity: { name: 'Humidity', big: n.hum + '%', text: 'Dries out until the rain', pic: () => bars((h) => h.hum, 100, (h) => h.hum >= 75 && 'rain'), row: (h) => h.hum + '%', unit: 'Humidity' },
+  tonight: { name: 'Tonight', big: DAYS[0].lo - 2 + '°', text: 'Coldest at 5 am, cloudy', pic: () => { const t = HOURS.slice(18, 32), y = (v) => 50 - (v - 11) * 3; return svg(`<path class="base" d="M0 55H240"/><path class="lit" vector-effect="non-scaling-stroke" d="M${t.map((h, i) => `${(i * 240 / 13).toFixed(1)} ${y(h.exact).toFixed(1)}`).join('L')}"/>`); }, row: (h) => `${h.t}°`, unit: 'Temperature' },
+  tomorrow: { name: 'Tomorrow', big: `${DAYS[1].lo}° to ${DAYS[1].hi}°`, text: DAYS[1].word, pic: () => { const h = HOURS.slice(30, 45), w = 240 / h.length; return svg(h.map((x, i) => { const y = Math.max(2, x.mm / 3.600 * 50); return `<rect class="${x.mm ? 'rain' : 'soft'}" x="${i * w + 1}" y="${56 - y}" width="${w - 2}" height="${y}" rx="1"/>`; }).join('')); }, row: (h) => `${h.t}°`, unit: 'Temperature', from: 30 }
+};
+const FIRST = ['rain', 'uv', 'wind', 'feels', 'sun', 'tomorrow'], KEY = 'weather-forecasts/cards'; let on = FIRST.slice(), edit = false;
+const save = () => { if (ui.state === 'default' && !hf.preview) try { localStorage.setItem(KEY, JSON.stringify(on)); } catch { /* private window */ } };
+function draw() {
+  $('head').innerHTML = `${wi(n.sky, 48)}<div><h1>${n.t}° in Harrow Bay</h1><p>${edit ? 'Drag cards or use the arrows' : WORD[n.sky]}</p></div><div class="head__end">${edit ? '<button class="ui-btn ui-btn--primary" type="button" data-edit>Done</button>' : '<button class="ui-btn" type="button" data-edit>Edit cards</button>'}</div>`;
+  const off = Object.keys(ALL).filter((k) => !on.includes(k)); $('cards').className = 'cards' + (edit ? ' is-edit' : '');
+  $('cards').innerHTML = ui.state === 'loading' ? '<li class="wc"><span class="ui-skel" style="height:196px"></span></li>'.repeat(6) : on.map((k, i) => { const c = ALL[k], gone = ui.state === 'one-missing' && k === 'uv'; return `<li class="wc" data-k="${k}"><button class="face" type="button"${gone ? ' aria-disabled="true"' : ''}><span class="n">${c.name}</span><b>${gone ? 'Not known' : c.big}</b><p>${gone ? 'The station sent no value since 8 am.' : c.text}</p><span class="pic">${gone ? '' : c.pic()}</span></button><span class="tools"><button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" type="button" data-mv="-1" aria-label="Move ${c.name} forward"${i ? '' : ' disabled'}>${ui.icon('chevron-left', 'sm')}</button><button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" type="button" data-mv="1" aria-label="Move ${c.name} back"${i < on.length - 1 ? '' : ' disabled'}>${ui.icon('chevron-right', 'sm')}</button><button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" type="button" data-rm aria-label="Remove ${c.name}">${ui.icon('x', 'sm')}</button></span></li>`; }).join('') + (edit && off.length ? '<li class="add"><button class="ui-btn" type="button" data-ui-menu="more"><i data-ui-icon="plus"></i>Add a card</button></li>' : '');
+  $('more').innerHTML = off.map((k) => `<button class="ui-menu__item" type="button" data-add="${k}"><span>${ALL[k].name}</span></button>`).join('');
+}
+$('head').addEventListener('click', (e) => { if (!e.target.closest('[data-edit]')) return; edit = !edit; draw(); $('head').querySelector('[data-edit]').focus(); });
+$('cards').addEventListener('click', (e) => {
+  const li = e.target.closest('.wc'); if (!li) return; const k = li.dataset.k, i = on.indexOf(k), mv = e.target.closest('[data-mv]');
+  if (mv) { const d = +mv.dataset.mv; on.splice(i, 1); on.splice(i + d, 0, k); draw(); save(); const c = $('cards').querySelector(`[data-k="${k}"]`), b = c.querySelector(`[data-mv="${d}"]`); (b.disabled ? c.querySelector(`[data-mv="${-d}"]`) : b).focus(); ui.say(`${ALL[k].name}, place ${i + d + 1} of ${on.length}`); return; }
+  if (e.target.closest('[data-rm]')) { on.splice(i, 1); draw(); save(); ($('cards').querySelectorAll('[data-rm]')[Math.min(i, on.length - 1)] || $('head').querySelector('button')).focus(); ui.toast(`${ALL[k].name} removed`, { action: 'Undo', onAction: () => { on.splice(i, 0, k); draw(); save(); } }); return; }
+  if (edit || e.target.closest('[aria-disabled=true]')) return; const c = ALL[k], a = c.from ?? NOW, hs = HOURS.slice(a, k === 'tonight' ? 32 : c.from ? 46 : 24).slice(k === 'tonight' ? 8 : 0); $('dt').textContent = `${c.name}, hour by hour`; $('db').innerHTML = `<table class="ui-table hours"><thead><tr><th>Hour</th><th><span class="ui-sr">Sky</span></th><th class="is-num">${c.unit}</th></tr></thead><tbody>${hs.map((h) => `<tr><td>${h.h === NOW ? 'Now' : clock(h.k)}</td><td>${wi(h.sky, 26)}</td><td class="is-num">${c.row(h)}</td></tr>`).join('')}</tbody></table>`; ui.open('dlg', li.querySelector('.face'));
+});
+$('more').addEventListener('click', (e) => { const b = e.target.closest('[data-add]'); if (!b) return; ui.hide($('more')); on.push(b.dataset.add); draw(); save(); $('cards').querySelector(`[data-k="${b.dataset.add}"] [data-rm]`).focus(); });
+/* dragging a card: the others make room as it passes over them */
+$('cards').addEventListener('pointerdown', (e) => { const face = e.target.closest('.face'); if (!edit || !face || e.button) return; const k = face.parentNode.dataset.k, before = on.slice(); let li = face.parentNode, r = li.getBoundingClientRect(), ox = e.clientX - r.x, oy = e.clientY - r.y, moved = false; e.preventDefault();
+  const move = (m) => { if (!moved && Math.hypot(m.clientX - e.clientX, m.clientY - e.clientY) < 5) return; moved = true; li.classList.add('is-lifted'); li.style.translate = 'none'; const over = [...document.querySelectorAll('.wc')].find((n) => { if (n === li) return false; const q = n.getBoundingClientRect(); return m.clientX > q.x && m.clientX < q.right && m.clientY > q.y && m.clientY < q.bottom; }); if (over) { const to = on.indexOf(over.dataset.k), at = on.indexOf(k); on.splice(at, 1); on.splice(to, 0, k); if (to > at) over.after(li); else over.before(li); } const h = li.getBoundingClientRect(); li.style.translate = `${m.clientX - ox - h.x}px ${m.clientY - oy - h.y}px`; };
+  const end = (ok) => { removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', no); removeEventListener('keydown', key); if (!moved) return; if (!ok) on = before; draw(); save(); $('cards').querySelector(`[data-k="${k}"] .face`).focus(); }, up = () => end(true), no = () => end(false), key = (x) => { if (x.key === 'Escape') end(false); };
+  addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', no); addEventListener('keydown', key); });
+document.addEventListener('ui:state', () => { on = FIRST.slice(); if (ui.state === 'default' && !hf.preview) try { const v = JSON.parse(localStorage.getItem(KEY)); if (Array.isArray(v)) on = v.filter((k) => ALL[k]); } catch { /* nothing kept */ } edit = ui.state === 'editing'; if (ui.state === 'all-cards') on = Object.keys(ALL); draw(); if (ui.state === 'card-open') queueMicrotask(() => $('cards').querySelector('[data-k=rain] .face').click()); });
+</script>
+</body>
+</html>

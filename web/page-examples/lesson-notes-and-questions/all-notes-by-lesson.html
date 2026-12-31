@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All my notes by lesson</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.top { display: flex; align-items: center; gap: var(--sp-3); min-height: 52px; padding: 6px var(--sp-6); border-bottom: 1px solid var(--line); }
+.top b { font-weight: var(--fw-strong); } .top span { margin-left: auto; color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; }
+h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; text-wrap: balance; }
+h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+p { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; }
+.at { flex: none; display: inline-flex; align-items: center; justify-content: center; min-height: 28px; padding: 0 8px; border: 1px solid var(--line-press); border-radius: var(--r-sm); background: var(--surface); color: var(--accent); font: inherit; font-size: var(--fs-13); font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; cursor: pointer; } .at:hover { background: var(--wash-1); }
+@media (max-width: 640px) { .top { padding: 6px var(--sp-4); } .at { min-height: 44px; min-width: 52px; } }
+.page { max-width: 1080px; margin: 0 auto; padding: var(--sp-6) var(--sp-6) var(--sp-16); } .page > header { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); margin-bottom: var(--sp-5); } h1 { font-size: var(--fs-24); line-height: 32px; margin-right: auto; } .page > header .ui-control { width: 300px; }
+.cols { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: var(--sp-10); align-items: start; } .toc { position: sticky; top: var(--sp-5); } .toc ul { margin: 0; padding: 0; list-style: none; } .toc a { display: flex; justify-content: space-between; gap: var(--sp-3); padding: 8px 10px; border-radius: var(--r-md); color: var(--text); font-size: var(--fs-14); line-height: 20px; text-decoration: none; } .toc a:hover { background: var(--wash-1); } .toc a[aria-current] { background: var(--wash-2); font-weight: var(--fw-medium); } .toc a span:last-child { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.les { margin-bottom: var(--sp-8); scroll-margin-top: var(--sp-4); } .les > h2 { padding: 6px 0; } .n { display: grid; grid-template-columns: 60px minmax(0, 1fr) auto; gap: var(--sp-3); align-items: start; padding: var(--sp-3) 0; border-top: 1px solid var(--line); } .n p { margin: 3px 0 0; overflow-wrap: anywhere; white-space: pre-wrap; } .n form { display: grid; gap: var(--sp-2); } .n small { display: block; margin-top: 2px; color: var(--text-muted); font-size: var(--fs-13); } [hidden] { display: none !important; }
+a.at { text-decoration: none; }
+@media (max-width: 860px) { .page { padding: var(--sp-4) var(--sp-4) var(--sp-16); } .cols { display: block; } .toc { display: none; } .page > header .ui-control { width: 100%; order: 3; } .les > h2 { position: sticky; top: 0; z-index: 2; background: var(--surface); } .n p { margin-top: 11px; } }
+@media print { .n .ui-btn, .toc, .top { display: none !important; } .cols { display: block; } }
+</style>
+</head>
+<body>
+<header class="top"><b>Spreadsheets for work</b><span>9 of 24 lessons done</span></header>
+<main class="page">
+  <header><h1>My notes</h1><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="find" type="search" aria-label="Search my notes" placeholder="Search all lessons" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div><button class="ui-btn ui-btn--lg" id="copy">Copy all</button></header>
+  <div class="cols" id="cols"><nav class="toc" aria-label="Lessons with notes"><ul id="toc"></ul></nav><div id="list"></div></div>
+  <div class="ui-empty" id="none" hidden><h3></h3><p></p></div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, clamp = (n, a, b) => Math.min(b, Math.max(a, n));
+const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+const TITLE = 'Keep one cell fixed when you copy a formula';
+let book = [
+  [5, 'Add up a column', [[1, 42, 'SUM(B2:B6) adds everything between the two.'], [2, 95, 'Alt and = writes it for me.']]],
+  [6, 'Write your own formula', [[3, 18, 'Always start with ='], [4, 130, 'Click the cells, do not type their names.']]],
+  [7, 'Copy a formula', [[5, 64, 'Double-click the small square: fills to the end of the list.']]],
+  [8, 'Work with percentages', [[6, 77, '15% is 0.15. Type the percent sign and the sheet does the rest.'], [7, 201, 'Price without the discount: =B2*(1-C2)', 'For the trade price list']]],
+  [9, TITLE, [[8, 31, 'This is what happened in my freight sheet. All zeros.'], [9, 88, '=B2*$E$2'], [10, 124, 'My laptop: hold Fn, then F4.']]],
+];
+let edit = 0; const find = $('#find'), list = $('#list');
+const hits = () => { const s = find.value.trim(); return book.map(([n, name, ns]) => [n, name, s && !ui.matches(name, s) ? ns.filter((x) => ui.matches(`${x[2]} ${x[3] || ''}`, s)) : ns]).filter((l) => l[2].length); };
+function draw() { const l = hits(), s = find.value.trim();
+  $('#toc').innerHTML = l.map(([n, name, ns]) => `<li><a href="#l${n}"><span>${n}. ${esc(name)}</span><span>${ns.length}</span></a></li>`).join('');
+  list.innerHTML = l.map(([n, name, ns]) => `<section class="les" id="l${n}" tabindex="-1"><h2>${n}. ${ui.mark(name, s)}</h2>${ns.map(([id, t, text, more]) => `<div class="n" data-id="${id}"><button class="at" type="button" data-open aria-label="Open lesson ${n} at ${clock(t)}">${clock(t)}</button>${edit === id ? `<form><textarea class="ui-textarea" rows="2" aria-label="Change the note">${esc(text)}</textarea><div class="ui-row"><button class="ui-btn ui-btn--primary ui-btn--sm">Save</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-stop>Cancel</button></div></form>` : `<p>${ui.mark(text, s)}${more ? `<small>${ui.mark(more, s)}</small>` : ''}</p>`}<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-ui-menu="more" data-more aria-label="Edit or delete this note">${ui.icon('more')}</button></div>`).join('')}</section>`).join('');
+  $('#cols').hidden = !l.length; $('#copy').hidden = !book.some((b) => b[2].length); const no = $('#none'); no.hidden = !!l.length; $('h3', no).textContent = s ? `No note with “${s}”` : 'No notes yet'; $('p', no).textContent = s ? 'Try another word, or the name of a lesson.' : 'What you write beside a lesson is collected here, lesson by lesson.'; $('.page > header .ui-control').hidden = !s && !l.length; spy(); }
+const spy = () => { const a = $$('.les'), y = a.findLast((e) => e.getBoundingClientRect().top < 160) || a[0]; $$('#toc a').forEach((x) => x.toggleAttribute('aria-current', !!y && x.hash === `#${y.id}`)); }; addEventListener('scroll', spy, { passive: true });
+find.oninput = () => { edit = 0; draw(); };
+$('#toc').onclick = (e) => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); const x = $(a.hash); x.scrollIntoView(); x.focus({ preventScroll: true }); $$('#toc a').forEach((y) => y.toggleAttribute('aria-current', y === a)); };
+document.body.insertAdjacentHTML('beforeend', `<div class="ui-menu" id="more" popover><button class="ui-menu__item" data-do="edit">${ui.icon('edit')}<span>Edit</span></button><button class="ui-menu__item ui-menu__item--danger" data-do="del">${ui.icon('trash')}<span>Delete</span></button></div>
+<dialog class="ui-dialog" id="lesson" aria-labelledby="ls-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ls-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><p></p></div></dialog>`);
+let which = 0; const row = (id) => { for (const b of book) { const i = b[2].findIndex((x) => x[0] === id); if (i > -1) return [b, i]; } };
+list.onclick = (e) => { const n = e.target.closest('.n'); if (!n) return; which = +n.dataset.id; const [b, i] = row(which); if (e.target.closest('[data-open]')) { $('#ls-t').textContent = `${b[0]}. ${b[1]}`; $('#lesson p').textContent = `The lesson opens here and plays from ${clock(b[2][i][1])}.`; ui.open('lesson', e.target.closest('button')); } if (e.target.closest('[data-stop]')) { edit = 0; draw(); $(`[data-id="${which}"] [data-more]`).focus(); } };
+list.onsubmit = (e) => { e.preventDefault(); const [b, i] = row(edit), v = $('textarea', e.target).value.trim(); if (v) b[2][i][2] = v; const k = edit; edit = 0; draw(); $(`[data-id="${k}"] [data-more]`)?.focus(); };
+list.onkeydown = (e) => { if (!e.target.matches('textarea')) return; if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); e.target.form.requestSubmit(); } if (e.key === 'Escape') $('[data-stop]').click(); };
+$('#more').onclick = (e) => { const d = e.target.closest('[data-do]')?.dataset.do; if (!d) return; const [b, i] = row(which); if (d === 'del') { const [was] = b[2].splice(i, 1); draw(); ui.toast('Note deleted', { action: 'Undo', onAction() { b[2].splice(i, 0, was); draw(); } }); ($('.at', list) || find).focus({ preventScroll: true }); } else setTimeout(() => { edit = which; draw(); const f = $('form textarea', list); f.focus(); f.setSelectionRange(f.value.length, f.value.length); }, 30); };
+$('#copy').onclick = async () => { const text = book.filter((b) => b[2].length).map(([n, name, ns]) => `${n}. ${name}\n${ns.map((x) => `${clock(x[1])}  ${x[2]}`).join('\n')}`).join('\n\n'); try { await navigator.clipboard.writeText(text); ui.toast('All notes copied, with lessons and times'); } catch { ui.toast('The browser did not allow copying', { kind: 'bad' }); } };
+document.addEventListener('ui:state', () => { if (ui.state === 'empty') book = []; if (ui.state === 'searching') find.value = 'laptop'; if (ui.state === 'no-match') find.value = 'pivot table'; draw(); });
+</script>
+</body>
+</html>

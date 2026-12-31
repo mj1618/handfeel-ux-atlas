@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Passport photo crop with lines for head and chin</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); overflow-wrap: break-word; } h1, h2, h3, p, dl, dd, ul, ol, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } [hidden] { display: none !important; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); text-wrap: balance; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h1:focus, h2:focus { outline: 0; }
+.fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; } .acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 28px 32px 36px; display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px 40px; align-items: start; } .wrap > * { min-width: 0; } .side { display: grid; gap: 20px; } .side > * { min-width: 0; } .full { grid-column: 1 / -1; }
+.checks { display: grid; gap: 10px; } .checks li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; line-height: 20px; } .checks .ui-icon { color: var(--text-muted); } .checks .ok .ui-icon { color: var(--good); } .checks .no { font-weight: var(--fw-medium); } .checks .no .ui-icon { color: var(--bad); } .checks small { display: block; font-size: var(--fs-13); color: var(--text-muted); font-weight: var(--fw-regular); }
+.cam { position: relative; overflow: hidden; border-radius: var(--r-lg); background: oklch(.25 .01 240); touch-action: none; } .cam > svg { display: block; width: 100%; height: 100%; }
+.cam > svg.see { overflow: visible; } .cam svg { text-rendering: geometricPrecision; }
+.tell { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); width: max-content; max-width: calc(100% - 28px); padding: 8px 16px; border-radius: 20px; background: oklch(.18 0 0 / .92); color: oklch(1 0 0); font-size: var(--fs-16); font-weight: var(--fw-medium); line-height: 22px; text-align: center; }
+.shut { width: 64px; height: 64px; padding: 0; border: 4px solid var(--surface); border-radius: 50%; background: var(--primary); box-shadow: 0 0 0 2px var(--primary); cursor: pointer; } .shut:hover { background: color-mix(in oklab, var(--primary) 85%, var(--surface)); } .shut:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+@media (max-width: 860px) { .wrap { grid-template-columns: minmax(0, 1fr); padding: 16px 16px 28px; gap: 16px; } }
+@media (max-width: 640px) { h1 { font-size: 22px; line-height: 28px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+/* ---- this option ---- */
+.cam { aspect-ratio: 1 / 1; max-height: 620px; cursor: grab; } .cam:active { cursor: grabbing; } .cam:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; } .cam text { font: 500 2.6px var(--font-ui); fill: oklch(1 0 0); }
+.tune { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 6px 12px; align-items: center; } .done { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 32px; align-items: center; } .done .pic { width: 240px; border-radius: 2px; box-shadow: 0 0 0 1px var(--line-press); } .drop { min-height: 260px; }
+@media (max-width: 640px) { .done { grid-template-columns: minmax(0, 1fr); } .done .pic { width: 200px; } .cam { margin: 0 -16px; border-radius: 0; } }
+</style>
+</head>
+<body>
+<main>
+<section class="wrap" id="edit"><h1 class="full">Fit your photo</h1>
+  <div class="cam" id="cam" tabindex="0" role="group" aria-label="Photo. Drag it, or use the arrow keys. Plus and minus change the size."><svg id="stage" viewBox="-42 -42 84 84" aria-hidden="true"></svg></div>
+  <div class="side"><div class="ui-field"><label class="ui-label" for="size">For</label><span class="ui-select"><select id="size"></select></span></div>
+    <ul class="checks" id="checks" aria-live="polite"></ul>
+    <div class="tune"><label for="k">Size</label><input class="ui-range" type="range" id="k" min="18" max="62" step="0.2"><label for="r">Turn</label><input class="ui-range" type="range" id="r" min="-15" max="15" step="0.5"></div>
+    <div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="save">Save photo</button><button class="ui-btn ui-btn--lg" id="fit">Fit for me</button></div>
+    <label class="ui-btn ui-btn--link" style="justify-self:start"><input class="ui-sr" type="file" accept="image/*" id="other">Use another photo</label></div></section>
+<section class="wrap" id="start" hidden><h1 class="full">Passport photo</h1><div class="full"><label class="ui-drop drop"><i data-ui-icon="image"></i><b>Drop a photo here</b><span>or choose one. Head and shoulders, plain light wall, nobody else in it</span><input type="file" accept="image/*" id="first" aria-label="Choose a photo"></label></div><p class="fine full">Your photo stays on this device.</p><div class="full"><button class="ui-btn" id="sample">Try it with a sample photo</button></div></section>
+<section class="wrap" id="saved" hidden><h1 class="full" tabindex="-1">Your photo is ready</h1><div class="done full"><svg class="pic" id="pic" role="img" aria-label="The finished photo"></svg><div class="side"><p id="facts"></p><p class="fine">We measured the size, the middle and the tilt. Whether it is accepted is up to the passport office.</p><div class="acts"><button class="ui-btn ui-btn--primary" id="down"><i data-ui-icon="download"></i>Download</button><button class="ui-btn" id="back">Change it</button></div></div></div></section>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], icon = ui.icon, esc = ui.escape, wait = (ms) => new Promise((r) => setTimeout(r, ms));
+/* ---- this option ---- */
+/* a drawn portrait: the top of the head is at 0, the chin at 100, the middle of the face at x = 0 */
+const portrait = ({ glasses, shade, shirt = 'oklch(.42 .06 250)' } = {}) => `<rect x="-400" y="-300" width="800" height="1000" fill="oklch(.92 .004 240)"/><path d="M-120 262C-120 178-84 156-30 140H30C84 156 120 178 120 262V700H-120Z" fill="${shirt}"/><path d="M-30 140Q0 176 30 140L22 133H-22Z" fill="oklch(.36 .055 250)"/><path d="M-20 84V138Q0 160 20 138V84Z" fill="oklch(.66 .075 55)"/><path d="M-20 98Q2 124 20 96V112Q0 130-20 112Z" fill="oklch(.58 .075 50)"/>
+<ellipse cx="-35" cy="55" rx="6" ry="11" fill="oklch(.7 .08 55)"/><ellipse cx="35" cy="55" rx="6" ry="11" fill="oklch(.66 .08 52)"/><path d="M-35 44C-36 18-20 8 0 8S36 18 35 44C35 68 28 84 15 95 6 102-6 102-15 95-28 84-35 68-35 44Z" fill="oklch(.76 .075 60)"/><path d="M35 44C35 68 28 84 15 95 9 100 4 100 0 100 16 88 24 66 22 30L30 26Q35 34 35 44Z" fill="oklch(.68 .078 55 / .55)"/>
+<path d="M-38 54C-46 14-26 0 0 0S46 14 38 54C37 42 34 33 28 27 10 33-14 31-25 23-33 32-36 42-38 54Z" fill="oklch(.27 .03 50)"/><path d="M-24 14C-12 5 8 4 20 10 6 10-10 12-24 14Z" fill="oklch(.36 .035 50)"/>
+<g fill="none" stroke="oklch(.3 .03 50)" stroke-linecap="round"><path d="M-25 43Q-17 38-9 42M9 42Q17 38 25 43" stroke-width="2.8"/><path d="M-24 52Q-16 46.500-8.500 52M8.500 52Q16 46.500 24 52" stroke-width="1.600"/></g><path d="M-24 52Q-16 47-8.500 52-16 56.500-24 52ZM8.500 52Q16 47 24 52 16 56.500 8.500 52Z" fill="oklch(.97 .005 80)"/><g fill="oklch(.34 .05 60)"><circle cx="-16.200" cy="51.600" r="3.300"/><circle cx="16.200" cy="51.600" r="3.300"/></g><g fill="oklch(1 0 0)"><circle cx="-15.200" cy="50.600" r=".9"/><circle cx="17.200" cy="50.600" r=".9"/></g>
+<path d="M-2 54Q-4 64-6 68-3 71 0 71T6 68" fill="none" stroke="oklch(.58 .08 48)" stroke-width="1.700" stroke-linecap="round"/><path d="M-12 82Q-5 79 0 80.500 5 79 12 82 0 88-12 82Z" fill="oklch(.58 .1 28)"/><path d="M-12.500 82Q0 83.500 12.500 82" fill="none" stroke="oklch(.42 .08 28)" stroke-width="1"/>
+${glasses ? '<g fill="oklch(.95 .02 230 / .45)" stroke="oklch(.22 .01 250)" stroke-width="2.400"><rect x="-28" y="43" width="23" height="18" rx="7"/><rect x="5" y="43" width="23" height="18" rx="7"/><path d="M-5 50Q0 47 5 50M-28 49-37 47M28 49 37 47" fill="none"/></g><path d="M-24 58-14 45M9 58 19 45" stroke="oklch(1 0 0 / .9)" stroke-width="3"/>' : ''}${shade ? '<path d="M0-60H400V400H0Q10 140 2 60Z" fill="oklch(.2 .02 260 / .42)"/>' : ''}`;
+/* sizes in millimetres; lo and hi are the height of the head from chin to crown */
+const SIZES = [{ n: 'Australia, passport', w: 35, h: 45, lo: 32, hi: 36 }, { n: 'Canada, passport', w: 50, h: 70, lo: 31, hi: 36 }, { n: 'Netherlands, passport or ID card', w: 35, h: 45, lo: 26, hi: 30 }, { n: 'United Kingdom, printed photo', w: 35, h: 45, lo: 29, hi: 34 }, { n: 'United States, passport', w: 51, h: 51, lo: 25, hi: 35 }];
+let s = SIZES[0], x = 0, y = 0, k = 34, r = 0, own = null; const st = ui.state, mid = () => (s.lo + s.hi) / 2, chin = () => -s.h / 2 + (s.h - mid()) * .35 + mid();
+const photo = () => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${k / 100}) translate(0 -50)">${own ? `<image href="${own.url}" x="${-own.w / 2}" y="${50 - own.h / 2}" width="${own.w}" height="${own.h}"/>` : portrait()}</g>`;
+const state = () => { const a = r * Math.PI / 180, cx = x - Math.sin(a) * 50 * k / 100, cy = y + Math.cos(a) * 50 * k / 100; return { size: k >= s.lo && k <= s.hi, mid: Math.abs(x) <= 1.5, chin: Math.abs(cy - chin()) <= 2, cy, straight: Math.abs(r) <= 2 }; };
+const say = () => { const c = state(), up = c.cy - chin(); return [[c.size, c.size ? 'Head is the right size' : k < s.lo ? 'Head is too small' : 'Head is too big', `${Math.round(k)} mm. It must be ${s.lo} to ${s.hi} mm`], [c.mid && c.chin, c.mid && c.chin ? 'Head is in the right place' : !c.mid ? `Move the photo ${x > 0 ? 'left' : 'right'}` : `Move the photo ${up > 0 ? 'up' : 'down'}`, ''], [c.straight, c.straight ? 'Head is straight' : `Turn it a little to the ${r > 0 ? 'left' : 'right'}`, '']]; };
+let last = '';
+const draw = () => { const { w, h } = s, c = chin(); $('#stage').innerHTML = `<rect x="-60" y="-60" width="120" height="120" fill="oklch(.92 .004 240)"/>${photo()}<path fill="oklch(.2 .01 250 / .62)" fill-rule="evenodd" d="M-60-60H60V60H-60ZM${-w / 2} ${-h / 2}V${h / 2}H${w / 2}V${-h / 2}Z"/><rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" fill="none" stroke="oklch(1 0 0)" stroke-width=".5"/>
+  <g fill="oklch(.62 .15 250 / .3)" stroke="oklch(.45 .15 250)" stroke-width=".25"><rect x="${-w / 2}" y="${c - s.hi}" width="${w}" height="${s.hi - s.lo}"/><rect x="${-w / 2}" y="${c - 1}" width="${w}" height="2"/></g><path d="M0 ${-h / 2}V${h / 2}" stroke="oklch(.45 .15 250 / .6)" stroke-width=".2" stroke-dasharray="1 1"/><text x="${w / 2 + 1}" y="${c - mid() + .9}">Top of head</text><text x="${w / 2 + 1}" y="${c + .9}">Chin</text>`;
+  const l = own ? [] : say(), key = own ? 'own' : JSON.stringify(l.map((q) => q[0] + q[1] + q[2])); if (key !== last) { last = key; $('#checks').innerHTML = own ? `<li>${icon('info')}<span>Drag and size the photo until the top of the head and the chin touch the blue bands<small>We cannot measure a photo we do not know in this demo</small></span></li>` : l.map(([ok, t, d]) => `<li class="${ok ? 'ok' : 'no'}">${icon(ok ? 'check-circle' : 'x-circle')}<span>${t}${d ? `<small>${d}</small>` : ''}</span></li>`).join(''); }
+  $('#k').value = k; $('#r').value = r; $('#k').setAttribute('aria-valuetext', `Head ${Math.round(k)} mm`); $('#r').setAttribute('aria-valuetext', `${r} degrees`); };
+const fit = () => { k = Math.round(mid()); r = 0; x = 0; y = chin() - k / 2; draw(); }, show = (id) => { ['edit', 'start', 'saved'].forEach((v) => { $(`#${v}`).hidden = v !== id; }); };
+const move = (dx, dy) => { x = Math.max(-30, Math.min(30, x + dx)); y = Math.max(-35, Math.min(35, y + dy)); draw(); }, zoom = (d) => { k = Math.max(18, Math.min(62, k + d)); draw(); };
+$('#size').innerHTML = SIZES.map((z, i) => `<option value="${i}">${z.n}, ${z.w} × ${z.h} mm</option>`).join(''); $('#size').addEventListener('change', (e) => { s = SIZES[e.target.value]; own ? draw() : fit(); });
+$('#k').addEventListener('input', (e) => { k = +e.target.value; draw(); }); $('#r').addEventListener('input', (e) => { r = +e.target.value; draw(); }); $('#fit').addEventListener('click', fit);
+const cam = $('#cam'), pts = new Map(); let gap = 0; const far = () => { const [a, b] = [...pts.values()]; return b ? Math.hypot(a[0] - b[0], a[1] - b[1]) : 0; };
+cam.addEventListener('pointerdown', (e) => { cam.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); gap = far(); });
+cam.addEventListener('pointermove', (e) => { const p = pts.get(e.pointerId); if (!p) return; const u = 84 / cam.clientWidth; if (pts.size === 1) move((e.clientX - p[0]) * u, (e.clientY - p[1]) * u); pts.set(e.pointerId, [e.clientX, e.clientY]); const f = far(); if (f && gap) { zoom(k * (f / gap - 1)); gap = f; } });
+['pointerup', 'pointercancel'].forEach((t) => cam.addEventListener(t, (e) => { pts.delete(e.pointerId); gap = far(); }));
+cam.addEventListener('wheel', (e) => { e.preventDefault(); zoom(e.deltaY > 0 ? -1 : 1); }, { passive: false });
+cam.addEventListener('keydown', (e) => { const n = e.shiftKey ? 3 : .5, d = { ArrowLeft: [-n, 0], ArrowRight: [n, 0], ArrowUp: [0, -n], ArrowDown: [0, n] }[e.key]; if (d) { e.preventDefault(); move(...d); } else if (e.key === '+' || e.key === '=') zoom(.5); else if (e.key === '-') zoom(-.5); });
+const take = (file) => { if (!file) return; if (!file.type.startsWith('image/')) { ui.toast(`${file.name} is not a photo. Choose a JPG or PNG.`, { kind: 'bad' }); return; } const fr = new FileReader(); fr.onload = () => { const im = new Image(); im.onload = () => { const f = 300 / im.width; own = { url: fr.result, w: 300, h: im.height * f }; k = 34; x = y = r = 0; draw(); show('edit'); if (im.width < 600) ui.toast('This photo is small and may print unsharp.', { kind: 'warn' }); }; im.onerror = () => ui.toast('This photo cannot be opened. Choose a JPG or PNG.', { kind: 'bad' }); im.src = fr.result; }; fr.readAsDataURL(file); };
+$('#other').addEventListener('change', (e) => take(e.target.files[0])); $('.drop').addEventListener('ui:files', (e) => take(e.detail.files[0])); $('#sample').addEventListener('click', () => { own = null; fit(); show('edit'); });
+const px = (mm) => Math.round(mm / 25.4 * 600), finish = (quiet) => { const { w, h } = s; $('#pic').setAttribute('viewBox', `${-w / 2} ${-h / 2} ${w} ${h}`); $('#pic').innerHTML = photo(); $('#facts').innerHTML = `<b>${w} × ${h} mm</b><br>${px(w)} × ${px(h)} pixels, sharp enough to print. For ${esc(s.n.replace(', ', ': '))}.`; show('saved'); if (!quiet) $('#saved h1').focus(); };
+$('#save').addEventListener('click', () => { const bad = own ? [] : say().filter((l) => !l[0]); if (bad.length) { ui.toast(`Not saved yet: ${bad[0][1].charAt(0).toLowerCase()}${bad[0][1].slice(1)}`, { kind: 'warn', action: 'Fit for me', onAction: fit }); return; } finish(); }); $('#back').addEventListener('click', () => { show('edit'); $('#cam').focus(); });
+$('#down').addEventListener('click', () => { const { w, h } = s, im = new Image(); im.onload = () => { const c = document.createElement('canvas'); c.width = px(w); c.height = px(h); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); const a = document.createElement('a'); a.href = c.toDataURL('image/jpeg', .92); a.download = `passport-photo-${w}x${h}mm.jpg`; a.click(); ui.toast(`Saved as ${a.download}`); }; im.src = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${px(w)}" height="${px(h)}" viewBox="${-w / 2} ${-h / 2} ${w} ${h}">${photo()}</svg>`)}`; });
+fit(); if (st === 'needs-fixing') { k = 41; r = 6; x = 4; y = 3; draw(); } if (st === 'empty') show('start'); if (st === 'saved') finish(true);
+</script>
+</body>
+</html>

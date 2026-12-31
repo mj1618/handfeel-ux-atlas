@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video call with translated captions</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; } h1, h2, h3, p, ul, ol { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; } .muted { color: var(--text-muted); } .pic { display: block; width: 100%; height: 100%; }
+  html, body { height: 100%; } main { position: relative; height: max(100dvh, 560px); display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); background: #15191c; color: #ffffff; } main.log { grid-template-columns: minmax(0, 1fr) 360px; }
+  .stage { position: relative; min-height: 0; overflow: clip; } .self { position: absolute; right: 16px; top: 16px; width: 200px; aspect-ratio: 4 / 3; border-radius: var(--r-lg); overflow: clip; border: 2px solid #15191c; } .self p { position: absolute; left: 6px; bottom: 6px; background: #15191cdd; padding: 2px 8px; border-radius: 4px; font-size: 13px; line-height: 18px; } .self.off { background: #3c4247; } .self.off svg.pic { display: none; }
+  .cap { position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); width: min(900px, 100% - 32px); background: #15191cf2; border-radius: var(--r-lg); padding: 14px 20px; } .cap .who { font-size: 14px; line-height: 20px; color: #c3cbd1; } .cap .t { font-size: var(--cs, 28px); line-height: 1.3; font-weight: 550; min-height: 1.3em; overflow-wrap: anywhere; } .cap .t .soft { color: #aeb8bf; } .cap .o { font-size: 16px; line-height: 23px; color: #c3cbd1; margin-top: 4px; }
+  .bar { grid-column: 1; display: flex; justify-content: center; gap: 10px; padding: 12px 16px; } .dk { min-height: 48px; min-width: 48px; padding: 0 16px; border: 1px solid #5d686f; border-radius: 24px; background: #2c3338; color: #ffffff; font: var(--fw-medium) var(--fs-14)/1.2 var(--font-ui); display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; } .dk:hover { background: #3c4247; } .dk[aria-pressed="true"], .dk[aria-expanded="true"] { background: #ffffff; color: #15191c; } .dk:focus-visible { outline: 3px solid #ffd24d; outline-offset: 2px; } .dk.end { background: #b3261e; border-color: #b3261e; } .dk .ui-icon { flex: none; }
+  .side { grid-area: 1 / 2 / 3 / 3; background: var(--surface); color: var(--text); overflow: auto; padding: 16px; } .side .hd { display: flex; justify-content: space-between; align-items: center; } .side li { padding-block: 10px; border-bottom: 1px solid var(--line); } .side li small { display: block; font-size: 13px; line-height: 18px; }
+  .set { padding: 16px; width: 320px; display: grid; gap: 14px; } .ended { grid-row: 1 / 3; display: grid; place-content: center; justify-items: center; gap: 12px; text-align: center; background: var(--surface); color: var(--text); padding: 24px; }
+  @media (max-width: 760px) { main.log { grid-template-columns: minmax(0, 1fr); } .side { grid-area: 1 / 1 / 2 / 2; z-index: 4; } .self { width: 104px; right: 10px; top: 10px; } .self p { display: none; } .cap { bottom: 10px; width: calc(100% - 20px); padding: 12px 14px; } .cap .t { font-size: calc(var(--cs, 28px) * .82); } .bar { gap: 6px; padding-inline: 8px; } .dk { padding: 0 12px; } .dk.i span { display: none; } }
+</style>
+</head>
+<body>
+<main id="app">
+  <h1 class="ui-sr">Call with Mateus Carvalho</h1>
+  <div class="stage" id="stage"></div>
+  <div class="bar" id="bar"><button class="dk i" id="mute" aria-pressed="false" aria-label="Mute"><i data-ui-icon="mic"></i></button><button class="dk i" id="cam" aria-pressed="false" aria-label="Camera off"><i data-ui-icon="video"></i></button><button class="dk" id="lang" data-ui-menu="set">Captions: English</button><button class="dk" id="all" aria-pressed="false" aria-label="All that was said"><i data-ui-icon="list"></i></button><button class="dk end" id="end">Leave</button></div>
+  <aside class="side" id="side" aria-label="All that was said" hidden></aside>
+</main>
+<div class="ui-popover set" id="set" popover role="dialog" aria-label="Captions">
+  <div class="ui-field"><label class="ui-label" for="cl">Captions in</label><span class="ui-select"><select id="cl"><option value="en">English</option><option value="pt">Portuguese</option><option value="off">Off</option></select></span></div>
+  <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="both"><span>Also show the words as spoken</span></label>
+  <div><p class="ui-label" style="margin-bottom:6px">Size</p><span class="ui-segment" role="group" aria-label="Caption size" id="cs"><button aria-pressed="false" data-value="22">Small</button><button aria-pressed="true" data-value="28">Medium</button><button aria-pressed="false" data-value="38">Large</button></span></div>
+</div>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape;
+/* the same talk in every option: Nora receives 24 office chairs, Mateus delivers them. s: who speaks */
+const TALK = [
+  { s: 'en', en: 'Good morning. We received the 24 chairs, but two have a broken armrest.', pt: 'Bom dia. Recebemos as 24 cadeiras, mas duas têm o braço partido.' }, { s: 'pt', en: 'I am very sorry. Can you show me which ones?', pt: 'Lamento muito. Pode mostrar-me quais são?' },
+  { s: 'en', en: 'These two, from box 11.', pt: 'Estas duas, da caixa 11.' }, { s: 'pt', en: 'I will bring two new ones on Thursday the 7th at 10 o’clock.', pt: 'Trago duas novas na quinta-feira, dia 7, às 10 horas.' },
+  { s: 'en', en: 'Can you take the broken ones with you?', pt: 'Pode levar as partidas consigo?' }, { s: 'pt', en: 'Yes, of course. You pay nothing.', pt: 'Sim, claro. Não paga nada.' },
+  { s: 'en', en: 'Thank you. Please ring the bell at the back door.', pt: 'Obrigada. Toque à campainha da porta das traseiras, por favor.' }, { s: 'pt', en: 'Agreed. See you on Thursday.', pt: 'Combinado. Até quinta-feira.' }
+];
+const NAME = { en: 'Nora', pt: 'Mateus' }, other = (l) => l === 'en' ? 'pt' : 'en';
+/* days, times and numbers are what goes wrong most: they stand out */
+const facts = (t) => esc(t).replace(/(\d+(?:th)?(?: o’clock| horas)?|Thursday|quinta-feira|\btwo\b|\bduas\b)/gi, '<b>$1</b>');
+/* time that stands still while the page is paused */
+function clock() { let id = 0, left = 0, fn = null, at = 0; const run = () => { at = performance.now(); id = setTimeout(() => { fn = null; const f = go; go = null; f?.(); }, left); }; let go = null; hf.on?.('pause', (p) => { if (!fn) return; clearTimeout(id); if (p) left -= performance.now() - at; else run(); }); return { in(ms, f) { clearTimeout(id); left = ms; go = f; fn = f; if (!hf.paused) run(); }, stop() { clearTimeout(id); fn = go = null; } }; }
+/* words arrive one after the other, as from a microphone */
+function stream(c, text, word, end, ms = 170) { const w = text.split(' '); let i = 0; const next = () => { i++; word(w.slice(0, i).join(' '), i / w.length); i < w.length ? c.in(ms, next) : c.in(ms * 2, end); }; next(); }
+/* reads a text aloud with a voice of this computer, if it has one for the language. No network */
+function aloud(text, lang) { const s = window.speechSynthesis; if (!s) return; s.cancel(); const v = s.getVoices().find((x) => x.localService && x.lang.toLowerCase().startsWith(lang)); if (!v) return; const u = new SpeechSynthesisUtterance(text); u.voice = v; u.lang = v.lang; s.speak(u); }
+const R = (x, y, w, h, f, r = 0, m = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" rx="${r}" ${m}/>`, C = (x, y, r, f, m = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${m}/>`, P = (d, f, m = '') => `<path d="${d}" fill="${f}" ${m}/>`, L = (d, s, w = 2, m = '') => `<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${m}/>`;
+const svg = (w, h, b, name) => `<svg class="pic" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" ${name ? `role="img" aria-label="${name}"` : 'aria-hidden="true"'}>${b}</svg>`;
+/* head and shoulders, 300 wide, 340 high */
+const nora = P('M20 340q6-92 92-104h76q86 12 92 104z', '#46586f') + R(126, 190, 48, 62, '#c98f72', 18) + P('M126 214q24 20 48 0v14q-24 18-48 0z', '#b27a5e') + P('M82 210Q66 60 150 52t68 158q-18 14-30 6V120h-76v96q-12 8-30-6z', '#3a2a24') + C(150, 136, 56, '#d9a184') + P('M94 128q2-62 56-62t56 62q-22-6-38-34-24 32-74 34z', '#3a2a24') + C(130, 140, 5, '#2a2f33') + C(170, 140, 5, '#2a2f33') + L('M120 126q8-6 18-2M162 124q10-4 18 2', '#3a2a24', 3.5) + P('M134 164q16 14 32 0-6 14-16 14t-16-14z', '#ffffff') + L('M150 144l-3 10h6', '#b27a5e', 2.5) + P('M112 238l38 32 38-32-10-6-28 22-28-22z', '#f4f1ea');
+const mateus = P('M10 340q6-96 100-108h80q94 12 100 108z', '#b9694a') + R(124, 190, 52, 60, '#a96f4c', 18) + P('M124 212q26 22 52 0v14q-26 20-52 0z', '#8f5a3b') + C(150, 134, 60, '#bd8159') + P('M90 146q4 66 60 70 56-4 60-70-8 26-22 28-16-14-38-14t-38 14q-14-2-22-28z', '#2b2220') + P('M88 128q-6-70 62-72t62 72q-8-22-20-34-42 12-84 0-12 12-20 34z', '#2b2220') + C(129, 136, 5, '#1d2529') + C(171, 136, 5, '#1d2529') + L('M118 122q10-6 20-1M162 121q10-5 20 1', '#2b2220', 4.5) + P('M132 172q18 12 36 0-6 12-18 12t-18-12z', '#ffffff') + L('M150 142l-4 12h8', '#8f5a3b', 2.5) + R(60, 266, 34, 20, '#f4f1ea', 3);
+const c = clock(); let i = 1, part = 1, cap = 'en', both = ui.state !== 'only-translation', size = 28, muted = false, cam = true, log = ui.state === 'all-that-was-said', lag = ui.state === 'slow-line', over = false;
+if (ui.state === 'large') size = 38; if (ui.state === 'captions-off') cap = 'off'; if (['only-translation', 'large'].includes(ui.state)) i = 3;
+const LN = { en: 'English', pt: 'Portuguese', off: 'off' };
+$('#stage').innerHTML = `${svg(960, 640, R(0, 0, 960, 640, '#b9c6c4') + R(0, 460, 960, 180, '#9aa9a8') + R(90, 60, 230, 270, '#d5dedc', 4) + [0, 1, 2].map((k) => R(100, 80 + k * 84, 210, 60, ['#c99f6c', '#b88d5c', '#d9bd8f'][k], 3)).join('') + R(680, 90, 190, 250, '#dfe8ea', 4) + R(690, 100, 170, 230, '#c4dbe5') + `<g transform="translate(248 86) scale(1.64)">${mateus}</g>`, 'Mateus Carvalho')}<div class="self" id="self">${svg(400, 300, R(0, 0, 400, 300, '#d9d2c4') + `<g transform="translate(60 6) scale(.92)">${nora}</g>`)}<p>You</p></div><div class="cap" id="cap"></div>`;
+/* a caption appears word by word. The last two words are paler: they may still change */
+function drawCap() {
+  const b = $('#cap'), l = TALK[i]; b.hidden = cap === 'off'; if (b.hidden) return; if (!$('.t', b)) b.innerHTML = '<p class="who"></p><p class="t"></p><p class="o"></p>'; b.style.setProperty('--cs', `${size}px`);
+  const w = l[cap].split(' '), n = Math.max(1, Math.round(w.length * part)), solid = part >= 1 ? w : w.slice(0, Math.max(0, n - 2)), soft = part >= 1 ? [] : w.slice(solid.length, n), mine = l.s === 'en';
+  $('.who', b).textContent = lag ? 'The line is slow. Captions are 6 seconds late.' : mine ? muted ? 'You are muted' : 'You. Mateus reads this in Portuguese' : 'Mateus'; $('.t', b).innerHTML = `${facts(solid.join(' '))} <span class="soft">${esc(soft.join(' '))}</span>`; $('.o', b).hidden = !(both && l.s !== cap); $('.o', b).lang = l.s; $('.o', b).textContent = l[l.s].split(' ').slice(0, Math.ceil(l[l.s].split(' ').length * part)).join(' ');
+}
+function drawLog() { $('#app').classList.toggle('log', log); $('#side').hidden = !log; $('#all').setAttribute('aria-pressed', log); if (log) $('#side').innerHTML = `<div class="hd"><h2 class="ui-title">All that was said</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" id="shut" aria-label="Close">${ui.icon('x')}</button></div><ul>${TALK.slice(0, part >= 1 ? i + 1 : i).map((l) => `<li><small class="muted">${NAME[l.s]}</small>${facts(l[cap === 'off' ? 'en' : cap])}<small class="muted" lang="${l.s}">${l.s === cap ? '' : esc(l[l.s])}</small></li>`).join('')}</ul>`; }
+function run() { if (over || lag) return; if (i >= TALK.length - 1) return; c.in(3200, () => { i++; const n = TALK[i].en.split(' ').length; let k = 0; const step = () => { k++; part = k / n; drawCap(); if (k < n) c.in(230, step); else { drawLog(); ui.say(`${NAME[TALK[i].s]}: ${TALK[i][cap === 'off' ? 'en' : cap]}`); run(); } }; step(); }); }
+$('#mute').addEventListener('click', () => { muted = !muted; $('#mute').setAttribute('aria-pressed', muted); $('#mute').setAttribute('aria-label', muted ? 'Unmute' : 'Mute'); drawCap(); ui.say(muted ? 'You are muted' : 'Microphone on'); });
+$('#cam').addEventListener('click', () => { cam = !cam; $('#cam').setAttribute('aria-pressed', !cam); $('#cam').setAttribute('aria-label', cam ? 'Camera off' : 'Camera on'); $('#self').classList.toggle('off', !cam); });
+$('#all').addEventListener('click', () => { log = !log; drawLog(); if (log) $('#shut').focus(); }); $('#side').addEventListener('click', (e) => { if (e.target.closest('#shut')) { log = false; drawLog(); $('#all').focus(); } });
+$('#cl').addEventListener('change', (e) => { cap = e.target.value; $('#lang').textContent = `Captions: ${LN[cap]}`; drawCap(); drawLog(); }); $('#both').addEventListener('change', (e) => { both = e.target.checked; drawCap(); }); $('#cs').addEventListener('ui:change', (e) => { size = +e.detail.value; drawCap(); });
+$('#end').addEventListener('click', () => { over = true; c.stop(); $('#app').classList.remove('log'); $('#app').innerHTML = `<div class="ended"><h2 class="ui-title" tabindex="-1" id="eh">You left the call</h2><p class="muted">Mateus comes on Thursday 7 January at 10 o’clock.</p><button class="ui-btn ui-btn--primary" id="re">Join again</button></div>`; $('#eh').focus(); $('#re').onclick = () => location.reload(); ui.settle($('.ended')); });
+$('#both').checked = both; $('#cl').value = cap; $('#lang').textContent = `Captions: ${LN[cap]}`; $$('#cs button').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.value === size)); if (lag) { i = 3; part = .6; } drawCap(); drawLog(); run();
+</script>
+</body>
+</html>

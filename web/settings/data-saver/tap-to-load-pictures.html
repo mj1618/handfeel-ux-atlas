@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tap to load pictures</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h2, h3, p { text-wrap: pretty; } .ui-page > section { min-width: 0; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+.note { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); }
+.off { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-4); padding: var(--sp-3) 0; background: var(--surface); border-bottom: 1px solid var(--line); } .off p { margin: 0; min-width: 0; }
+.msgs { display: grid; gap: var(--sp-6); } .msg { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 0 var(--sp-3); } .msg > div { min-width: 0; } .msg p { margin: 2px 0 var(--sp-2); } .msg .by { display: flex; flex-wrap: wrap; gap: 0 var(--sp-2); align-items: baseline; }
+.pics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: var(--sp-2); max-width: 640px; } .pics.is-one { max-width: 480px; }
+.pic { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; padding: 0; border: 0; border-radius: var(--r-md); overflow: hidden; background: var(--surface-2); color: inherit; font: inherit; text-align: center; cursor: pointer; } .pic svg.art { position: absolute; inset: 0; width: 100%; height: 100%; } .pic:not(.is-in) svg.art { filter: blur(16px); scale: 1.15; }
+.pic__get { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: var(--sp-2); padding: var(--sp-3); background: color-mix(in oklab, var(--surface) 62%, transparent); } .pic__get b { display: inline-flex; align-items: center; gap: var(--sp-2); min-height: 36px; padding: 0 var(--sp-3); border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); font-weight: var(--fw-medium); } .pic:hover .pic__get b { background: var(--surface-float); border-color: var(--line-field); } .pic__get span { font-size: var(--fs-13); line-height: var(--lh-13); font-weight: var(--fw-medium); }
+.pic__load { position: absolute; inset: auto 12px 12px; width: calc(100% - 24px); }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--narrow" style="gap:var(--sp-4)">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Tarn Street delivery</h1></div></header>
+  <div class="off"><p><b id="ot"></b> <span class="ui-muted" id="os"></span></p><span class="ui-row"><button class="ui-btn ui-btn--sm" id="all"></button><button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" data-ui-menu="set" data-ui-align="end" aria-label="When to load pictures"><i data-ui-icon="settings"></i></button></span></div>
+  <div class="ui-menu" id="set" popover><div class="ui-menu__label">On mobile data</div><button class="ui-menu__item" role="menuitemradio" aria-checked="true" data-m="tap"><i data-ui-icon="check"></i><span>Load when I tap</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-m="all"><i data-ui-icon="check"></i><span>Load all pictures</span></button></div>
+  <div class="msgs" id="msgs"></div>
+  <p class="note">Example data.</p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape, today = ui.date.today(), at = (n) => ui.date.addDays(today, n);
+const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], day = (d) => `${d.getDate()} ${MON[d.getMonth()]}`, short = (d) => `${d.getDate()} ${MON[d.getMonth()].slice(0, 3)}`;
+/* Draw again and keep the focus on the same control */
+const put = (el, html) => { const a = document.activeElement, k = el.contains(a) && a.dataset.k; el.innerHTML = html; if (k) el.querySelector(`[data-k="${k}"]`)?.focus({ preventScroll: true }); };
+document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) e.preventDefault(); });
+/* The same phone in every option of this type: on mobile data with 1.9 GB left, and the team app of Marlow Supply */
+const s1 = (n) => `var(--c${n})`, mx = (n, p) => `color-mix(in oklab, var(--c${n}) ${p}%, var(--surface))`, box = (x, y, w, h, f) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`;
+const ART = {
+  truck: box(0, 0, 160, 120, mx(1, 22)) + box(0, 84, 160, 36, 'color-mix(in oklab, var(--text) 35%, var(--surface))') + box(26, 30, 78, 52, mx(2, 70)) + box(34, 38, 62, 36, mx(2, 30)) + box(106, 48, 28, 34, mx(2, 90)) + box(112, 53, 18, 13, mx(1, 25)) + '<circle cx="46" cy="86" r="9" fill="var(--text)"/><circle cx="114" cy="86" r="9" fill="var(--text)"/><circle cx="46" cy="86" r="4" fill="var(--surface)"/><circle cx="114" cy="86" r="4" fill="var(--surface)"/>',
+  dent: box(0, 0, 160, 120, mx(3, 18)) + box(30, 22, 100, 78, mx(3, 60)) + box(74, 22, 12, 78, mx(3, 30)) + '<path d="M104 100l26 0 0-34-14 10-4 12z" fill="var(--text)" opacity=".55"/><path d="M96 100l12-18 8-14 14-8" fill="none" stroke="var(--text)" stroke-width="2"/>' + box(40, 34, 26, 16, 'var(--surface)'),
+  shelf: box(0, 0, 160, 120, mx(1, 14)) + [30, 64, 98].map((y, r) => box(8, y, 144, 4, mx(1, 80)) + [0, 1, 2, 3, 4].map((i) => box(14 + i * 28, y - 14 - ((i + r) % 3) * 4, 22, 14 + ((i + r) % 3) * 4, mx(((i + r) % 4) + 1, 55))).join('')).join('') + box(8, 6, 4, 110, mx(1, 80)) + box(148, 6, 4, 110, mx(1, 80)),
+  door: box(0, 0, 160, 120, mx(4, 20)) + box(0, 98, 160, 22, 'color-mix(in oklab, var(--text) 25%, var(--surface))') + box(48, 26, 64, 72, mx(4, 75)) + [38, 50, 62, 74, 86].map((y) => box(48, y, 64, 2, mx(4, 40))).join('') + box(120, 44, 18, 14, 'var(--surface)') + '<circle cx="106" cy="66" r="2.5" fill="var(--text)"/>' };
+const M = [['Malik Osei', 'MO', 2, '1:52 pm', 'Truck is at the back door now.', [['t', 'truck', 'Truck at the loading door', 2.4], ['r', 'door', 'Roller door, still shut', 1.9]]], ['Hannah Park', 'HP', 4, '2:06 pm', 'One box has a dent. Can we still take it?', [['d', 'dent', 'Box with a crushed corner', 3.1]]], ['Malik Osei', 'MO', 2, '2:31 pm', 'All stacked in row 14.', [['s', 'shelf', 'Row 14, full shelves', 2.8]]]];
+const P = M.flatMap((m) => m[5]), sz = (n) => `${n.toFixed(1)} MB`; let got, mode;
+function strip() { const rest = P.filter((p) => got[p[0]] !== 'in' && got[p[0]] !== 'load'), n = rest.length, a = mode === 'all'; $('ot').textContent = a ? 'All pictures load' : n ? 'Pictures load when you tap' : 'All pictures are here'; $('os').textContent = a ? 'also on mobile data' : 'to save mobile data'; $('all').hidden = !n || a; $('all').textContent = `Load all ${n}, ${sz(rest.reduce((s, p) => s + p[3], 0))}`; document.querySelectorAll('#set [data-m]').forEach((b) => b.setAttribute('aria-checked', b.dataset.m === mode)); }
+const inner = ([k, art, alt, m]) => { const g = got[k]; return `<svg class="art" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${ART[art]}</svg>${g === 'in' ? '' : g === 'load' ? `<progress class="ui-progress pic__load" max="100" value="0" aria-label="Loading"></progress>` : `<span class="pic__get"><b>${ui.icon(g === 'bad' ? 'redo' : 'download', 'sm')}${g === 'bad' ? 'Try again' : `Load ${sz(m)}`}</b><span>${g === 'bad' ? 'It did not load' : alt}</span></span>`}`; };
+const label = ([k, , alt, m]) => ({ in: `Open picture: ${alt}`, load: `Loading: ${alt}`, bad: `Did not load, try again: ${alt}` }[got[k]] ?? `Load picture, ${sz(m)}: ${alt}`);
+function one(k) { const p = P.find((x) => x[0] === k), b = document.querySelector(`[data-p="${k}"]`); b.classList.toggle('is-in', got[k] === 'in'); b.setAttribute('aria-label', label(p)); b.innerHTML = inner(p); strip(); }
+function load(k, wait = 0) { if (got[k] === 'in' || got[k] === 'load') return; const fail = ui.state === 'failed' && got[k] !== 'bad' && k === 'd'; got[k] = 'load'; one(k); let v = 0; setTimeout(function go() { v += 14; const pr = document.querySelector(`[data-p="${k}"] progress`); if (got[k] !== 'load' || !pr) return; pr.value = v; if (v >= 100) { got[k] = fail ? 'bad' : 'in'; one(k); ui.say(fail ? 'The picture did not load' : 'Picture loaded'); } else setTimeout(go, 90); }, wait); }
+function draw() { $('msgs').innerHTML = M.map(([n, i, c, t, x, ps]) => `<article class="msg"><span class="ui-avatar ui-avatar--${c}">${i}</span><div><div class="by"><b>${n}</b><time class="ui-small ui-muted">${t}</time></div><p>${x}</p><div class="pics${ps.length === 1 ? ' is-one' : ''}">${ps.map((p) => `<button class="pic${got[p[0]] === 'in' ? ' is-in' : ''}" data-p="${p[0]}" aria-label="${label(p)}">${inner(p)}</button>`).join('')}</div></div></article>`).join(''); strip(); }
+$('msgs').onclick = (e) => { const b = e.target.closest('[data-p]'); if (!b) return; if (got[b.dataset.p] === 'in') ui.toast('The picture opens large here'); else load(b.dataset.p); };
+const every = () => P.forEach((p, i) => load(p[0], i * 180)); $('all').onclick = () => { every(); $('msgs').querySelector('.pic').focus({ preventScroll: true }); };
+$('set').addEventListener('click', (e) => { const m = e.target.closest('[data-m]')?.dataset.m; if (!m) return; mode = m; strip(); if (m === 'all') every(); });
+document.addEventListener('ui:state', () => { const s = ui.state; mode = 'tap'; got = {}; if (s === 'all-loaded') P.forEach((p) => { got[p[0]] = 'in'; }); if (s === 'default') got.t = 'in'; if (s === 'failed') got.d = 'bad'; draw(); });
+mode = 'tap'; got = { t: 'in' }; draw();
+</script>
+</body>
+</html>

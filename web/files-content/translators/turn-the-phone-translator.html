@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phrase to show: turn the phone</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; } h1, h2, h3, p, ul, ol { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; } .muted { color: var(--text-muted); } .pic { display: block; width: 100%; height: 100%; }
+  html, body { height: 100%; } main { display: grid; grid-template-columns: minmax(0, 460px) minmax(0, 1fr); min-height: 100dvh; } .me { padding: 28px 32px; display: flex; flex-direction: column; gap: 20px; min-width: 0; } h1 { font-size: 24px; line-height: 30px; font-weight: var(--fw-strong); }
+  .ask { display: grid; gap: 8px; } .ask .row { display: flex; gap: 8px; } .ask .ui-control { flex: 1; min-width: 0; } .groups { overflow-x: auto; } .phr li { border-bottom: 1px solid var(--line); } .phr button { width: 100%; min-height: 52px; padding: 10px 4px; border: 0; background: none; font: inherit; font-size: var(--fs-16); line-height: var(--lh-16); color: var(--text); text-align: left; cursor: pointer; } .phr button:hover { background: var(--wash-1); } .phr button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .phr [aria-current="true"] { font-weight: var(--fw-strong); background: var(--wash-accent); }
+  .ans { border: 2px solid var(--good); border-radius: var(--r-lg); padding: 14px 16px; } .ans b { display: block; font-size: 24px; line-height: 30px; }
+  .you { background: var(--strong); color: var(--on-strong); display: flex; flex-direction: column; min-width: 0; padding: 24px clamp(20px, 4vw, 56px) 32px; } .you.flip { rotate: 180deg; } .you .bar { display: flex; justify-content: space-between; gap: 8px; } .big { flex: 1; display: grid; align-content: center; gap: 12px; padding-block: 24px; font-weight: 650; font-size: clamp(34px, 5vw, 68px); line-height: 1.12; letter-spacing: -.02em; text-wrap: balance; overflow-wrap: anywhere; } .big b { font-weight: inherit; } .big .raw { text-decoration: underline dotted; }
+  .rep { display: flex; flex-wrap: wrap; gap: 10px; } .rep button, .bar button { font: var(--fw-strong) 22px/1.2 var(--font-ui); min-height: 64px; padding: 10px 24px; border-radius: var(--r-lg); border: 2px solid currentColor; background: none; color: inherit; cursor: pointer; } .rep .pri { background: var(--on-strong); color: var(--strong); border-color: var(--on-strong); } .rep button:hover, .bar button:hover { text-decoration: underline; } .rep button:focus-visible, .bar button:focus-visible { outline: 3px solid var(--on-strong); outline-offset: 3px; } .bar button { font: var(--fw-medium) var(--fs-14)/1.2 var(--font-ui); min-height: 44px; padding: 6px 14px; border-width: 1px; border-radius: 22px; }
+  .turn { display: none; }
+  @media (max-width: 860px) { main { grid-template-columns: minmax(0, 1fr); } .me { padding: 16px; } .you { position: fixed; inset: 0; z-index: 10; overflow: auto; padding: 14px 20px 24px; } main:not(.shown) .you { display: none; } main.shown .me { visibility: hidden; } .rep button { flex: 1 1 40%; padding-inline: 12px; } .turn { display: inline-flex; } }
+  @media (min-width: 861px) { .bar .hideme { display: none; } }
+</style>
+</head>
+<body>
+<main id="app">
+  <section class="me" aria-label="Your side">
+    <h1>What do you want to say?</h1>
+    <div class="ans" id="ans" role="status" hidden></div>
+    <form class="ask" id="ask" novalidate><label class="ui-sr" for="own">Your own words, in English</label><div class="row"><div class="ui-control"><input class="ui-input" id="own" placeholder="Type your own words" autocomplete="off"></div><button class="ui-btn ui-btn--primary ui-btn--lg">Show</button></div><p class="ui-help" id="warn" role="status" hidden></p></form>
+    <div class="groups"><span class="ui-segment" role="group" aria-label="Phrases" id="groups"></span></div>
+    <ul class="phr" id="phr"></ul>
+  </section>
+  <section class="you" id="you" lang="pt" aria-label="The other person’s side"></section>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape;
+/* the same talk in every option: Nora receives 24 office chairs, Mateus delivers them. s: who speaks */
+const TALK = [
+  { s: 'en', en: 'Good morning. We received the 24 chairs, but two have a broken armrest.', pt: 'Bom dia. Recebemos as 24 cadeiras, mas duas têm o braço partido.' }, { s: 'pt', en: 'I am very sorry. Can you show me which ones?', pt: 'Lamento muito. Pode mostrar-me quais são?' },
+  { s: 'en', en: 'These two, from box 11.', pt: 'Estas duas, da caixa 11.' }, { s: 'pt', en: 'I will bring two new ones on Thursday the 7th at 10 o’clock.', pt: 'Trago duas novas na quinta-feira, dia 7, às 10 horas.' },
+  { s: 'en', en: 'Can you take the broken ones with you?', pt: 'Pode levar as partidas consigo?' }, { s: 'pt', en: 'Yes, of course. You pay nothing.', pt: 'Sim, claro. Não paga nada.' },
+  { s: 'en', en: 'Thank you. Please ring the bell at the back door.', pt: 'Obrigada. Toque à campainha da porta das traseiras, por favor.' }, { s: 'pt', en: 'Agreed. See you on Thursday.', pt: 'Combinado. Até quinta-feira.' }
+];
+const NAME = { en: 'Nora', pt: 'Mateus' }, other = (l) => l === 'en' ? 'pt' : 'en';
+/* days, times and numbers are what goes wrong most: they stand out */
+const facts = (t) => esc(t).replace(/(\d+(?:th)?(?: o’clock| horas)?|Thursday|quinta-feira|\btwo\b|\bduas\b)/gi, '<b>$1</b>');
+/* time that stands still while the page is paused */
+function clock() { let id = 0, left = 0, fn = null, at = 0; const run = () => { at = performance.now(); id = setTimeout(() => { fn = null; const f = go; go = null; f?.(); }, left); }; let go = null; hf.on?.('pause', (p) => { if (!fn) return; clearTimeout(id); if (p) left -= performance.now() - at; else run(); }); return { in(ms, f) { clearTimeout(id); left = ms; go = f; fn = f; if (!hf.paused) run(); }, stop() { clearTimeout(id); fn = go = null; } }; }
+/* words arrive one after the other, as from a microphone */
+function stream(c, text, word, end, ms = 170) { const w = text.split(' '); let i = 0; const next = () => { i++; word(w.slice(0, i).join(' '), i / w.length); i < w.length ? c.in(ms, next) : c.in(ms * 2, end); }; next(); }
+/* reads a text aloud with a voice of this computer, if it has one for the language. No network */
+function aloud(text, lang) { const s = window.speechSynthesis; if (!s) return; s.cancel(); const v = s.getVoices().find((x) => x.localService && x.lang.toLowerCase().startsWith(lang)); if (!v) return; const u = new SpeechSynthesisUtterance(text); u.voice = v; u.lang = v.lang; s.speak(u); }
+/* a small dictionary, enough for this delivery: English | Portuguese | Spanish | other words. # is any number, ~ parts the formal from the informal form */
+const DICT = `good morning|bom dia|buenos días
+hello|olá|hola
+good afternoon|boa tarde|buenas tardes
+thank you|obrigada|gracias
+please|por favor|por favor
+yes|sim|sí
+no|não|no
+of course|claro|claro
+we received|recebemos|hemos recibido
+we ordered|encomendámos|hemos pedido
+the # chairs|as # cadeiras|las # sillas
+# chairs|# cadeiras|# sillas
+the chairs|as cadeiras|las sillas
+but two have|mas duas têm|pero dos tienen
+but one has|mas uma tem|pero una tiene
+two have|duas têm|dos tienen
+a broken armrest|o braço partido|el brazo roto|o braço quebrado, o braço danificado/el brazo dañado, el reposabrazos roto
+a broken leg|uma perna partida|una pata rota
+these two|estas duas|estas dos
+from box #|da caixa #|de la caja #
+in box #|na caixa #|en la caja #
+i am very sorry|lamento muito|lo siento mucho|peço desculpa, as minhas desculpas/le pido disculpas
+can you show me|pode mostrar-me~podes mostrar-me|puede mostrarme~puedes mostrarme
+which ones|quais são|cuáles son
+i will bring|trago|traigo|vou trazer/voy a traer
+two new ones|duas novas|dos nuevas
+on thursday|na quinta-feira|el jueves
+on friday|na sexta-feira|el viernes
+tomorrow|amanhã|mañana
+today|hoje|hoy
+at # o'clock|às # horas|a las #
+at #|às #|a las #
+can you take|pode levar~podes levar|puede llevarse~puedes llevarte
+can you come|pode vir~podes vir|puede venir~puedes venir
+can you help me|pode ajudar-me~podes ajudar-me|puede ayudarme~puedes ayudarme
+the broken ones|as partidas|las rotas|as danificadas/las dañadas
+with you|consigo~contigo|con usted~contigo
+you pay nothing|não paga nada~não pagas nada|no paga nada~no pagas nada
+who pays|quem paga|quién paga
+ring the bell|toque à campainha~toca à campainha|toque el timbre~toca el timbre
+at the back door|da porta das traseiras|de la puerta de atrás|da porta de trás, da porta do armazém/de la puerta trasera
+at the front door|da porta da frente|de la puerta principal
+agreed|combinado|de acuerdo
+see you|até|hasta
+thursday|quinta-feira|el jueves
+friday|sexta-feira|el viernes
+where is|onde está|dónde está
+the delivery|a entrega|la entrega|a encomenda, o envio/el envío, el pedido
+the invoice|a fatura|la factura
+when|quando|cuándo
+how much|quanto custa|cuánto cuesta
+where do i sign|onde assino|dónde firmo
+i need|preciso de|necesito
+a receipt|um recibo|un recibo
+how many|quantas|cuántas
+do we need|precisamos|necesitamos
+we need|precisamos de|necesitamos
+i have|tenho|tengo
+boxes|caixas|cajas
+chairs|cadeiras|sillas
+one|uma|una
+three|três|tres
+here|aqui|aquí
+open|aberto|abierto
+closed|fechado|cerrado
+free|grátis|gratis
+wait|espere~espera|espere~espera
+what time|a que horas|a qué hora
+is it|é|es
+and|e|y
+one moment|um momento|un momento
+i do not understand|não percebo|no entiendo
+is|é|es
+the|o|el
+a|um|un
+two|duas|dos
+box|caixa|caja
+door|porta|puerta
+new|novo|nuevo
+broken|partido|roto`.split('\n').map((l) => l.split('|'));
+const LCOL = { en: 0, pt: 1, es: 2 }, norm = (t) => t.toLowerCase().replace(/[’‘]/g, "'");
+/* longest phrase first; words it does not know stay as they are and are marked */
+function translate(text, from, to, informal) {
+  const table = new Map(); DICT.forEach((d) => d[LCOL[from]].split('~').forEach((f) => { if (!table.has(f)) table.set(f, d); })); const out = []; let unknown = 0;
+  for (const [, part, mark] of text.matchAll(/([^.!?,;:\n]+)([.!?,;:\n]*)/g)) {
+    const words = part.trim().split(/\s+/).filter(Boolean); let start = !out.length || /[.!?\n]/.test(out[out.length - 1].mark ?? ''); const ask = start && to === 'es' && mark.includes('?');
+    for (let i = 0; i < words.length;) { let hit = null, n = Math.min(8, words.length - i);
+      for (; n > 0; n--) { const raw = words.slice(i, i + n).map(norm), nums = raw.join(' ').match(/\d+/g) ?? [], d = table.get(raw.join(' ').replace(/\d+/g, '#')); if (d) { const put = (t) => { let k = 0; return t.replace(/#/g, () => nums[k++] ?? ''); }, f = d[LCOL[to]].split('~'); hit = { t: put(informal && f[1] ? f[1] : f[0]), alt: to === 'en' ? [] : (d[3]?.split('/')[to === 'pt' ? 0 : 1] ?? '').split(', ').filter(Boolean) }; break; } }
+      if (!hit) { n = 1; hit = { t: words[i], raw: !/^\d+$/.test(words[i]) }; if (hit.raw) unknown++; }
+      if (start) { hit.t = hit.t[0].toUpperCase() + hit.t.slice(1); if (ask) hit.t = `¿${hit.t}`; hit.cap = true; start = false; } out.push(hit); i += n; }
+    if (out.length) out[out.length - 1].mark = (out[out.length - 1].mark ?? '') + mark;
+  }
+  return { parts: out, unknown, text: out.map((p) => p.t + (p.mark ?? '')).join(' ') };
+}
+/* reply: what the other person can press. [Portuguese, English] */
+const REP = { yes: [['Sim', 'Yes'], ['Não', 'No'], ['Não sei', 'I don’t know']], day: [['Hoje', 'Today'], ['Amanhã', 'Tomorrow'], ['Quinta-feira, dia 7', 'Thursday the 7th'], ['Outro dia', 'Another day']], num: [['0', '0'], ['1', '1'], ['2', '2'], ['3', '3'], ['4', '4'], ['Mais', 'More than 4']], ok: [['Está bem', 'All right'], ['Não é possível', 'That is not possible']] };
+const SETS = { Delivery: [['Two chairs have a broken armrest.', 'Duas cadeiras têm o braço partido.', 'ok'], ['Can you take the broken ones with you?', 'Pode levar as partidas consigo?', 'yes'], ['How many boxes are still in the van?', 'Quantas caixas ainda estão na carrinha?', 'num'], ['Please ring the bell at the back door.', 'Toque à campainha da porta das traseiras, por favor.', 'ok']], Time: [['When can you bring new ones?', 'Quando pode trazer novas?', 'day'], ['Can you wait ten minutes?', 'Pode esperar dez minutos?', 'yes'], ['We are open until 5 o’clock.', 'Estamos abertos até às 17 horas.', 'ok']], Paper: [['Where do I sign?', 'Onde assino?', 'point'], ['Do I have to pay anything?', 'Tenho de pagar alguma coisa?', 'yes'], ['I need a receipt, please.', 'Preciso de um recibo, por favor.', 'ok']] };
+const c = clock(); let set = 'Delivery', cur = { en: SETS.Delivery[1][0], pt: SETS.Delivery[1][1], r: 'yes' }, flip = false, hearing = false, warned = '';
+const app = $('#app'), phone = () => innerWidth <= 860;
+function mine() { $('#groups').innerHTML = Object.keys(SETS).map((k) => `<button aria-pressed="${k === set}" data-value="${k}">${k}</button>`).join(''); list(); }
+const list = () => { $('#phr').innerHTML = SETS[set].map(([e], i) => `<li><button data-i="${i}" ${e === cur.en ? 'aria-current="true"' : ''}>${esc(e)}</button></li>`).join(''); };
+function theirs() {
+  const o = REP[cur.r] ?? []; $('#you').classList.toggle('flip', flip);
+  $('#you').innerHTML = `<div class="bar"><button class="hideme" id="hide" lang="en">Back</button><span></span><button id="flip" lang="en" aria-pressed="${flip}">${flip ? 'Turn text back' : 'Turn text round'}</button></div><p class="big" id="big" tabindex="-1"><span>${cur.html ?? facts(cur.pt)}</span></p><div class="rep" id="rep">${cur.r === 'point' ? '<button class="pri" data-a="Showed you where">Aqui: já mostrei</button>' : o.map(([p, e], i) => `<button class="${i ? '' : 'pri'}" data-a="${esc(e)}">${esc(p)}</button>`).join('')}<button data-a="?">Não percebi</button><button data-a="mic">Responder a falar</button></div>`;
+}
+function show(p) { cur = p; hearing = false; c.stop(); $('#ans').hidden = true; app.classList.add('shown'); list(); theirs(); ui.settle($('#rep')); if (phone()) { $('#big').focus(); } ui.say(`Showing in Portuguese: ${p.pt}`); }
+function answer(e, pt) { app.classList.remove('shown'); $('#ans').hidden = false; $('#ans').innerHTML = `<span class="muted">Mateus answers</span><b>${facts(e)}</b>${pt ? `<span class="muted" lang="pt">${esc(pt)}</span>` : ''}`; $('#big').innerHTML = `<span>Obrigada.</span>`; $('#rep').hidden = true; if (phone()) { scrollTo({ top: 0 }); $('#own').focus({ preventScroll: true }); $('#own').blur(); } ui.settle($('.me')); }
+$('#groups').addEventListener('ui:change', (e) => { set = e.detail.value; list(); });
+$('#phr').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { const [en, pt, r] = SETS[set][b.dataset.i]; show({ en, pt, r }); $(`#phr [data-i="${b.dataset.i}"]`)?.focus({ preventScroll: true }); if (phone()) $('#big').focus(); } });
+$('#ask').addEventListener('submit', (e) => { e.preventDefault(); const t = $('#own').value.trim(); if (!t) return $('#own').focus(); const x = translate(t, 'en', 'pt'), raw = x.parts.filter((p) => p.raw).map((p) => p.t); if (raw.length && warned !== t) { warned = t; $('#warn').hidden = false; $('#warn').textContent = `${raw.length === 1 ? 'This word stays' : 'These words stay'} in English: ${raw.join(', ')}. Change them, or press Show again.`; return; } $('#warn').hidden = true; warned = ''; show({ en: t, pt: x.text, r: /^when\b/i.test(t) ? 'day' : /^how many\b/i.test(t) ? 'num' : /\?$/.test(t) ? 'yes' : 'ok', html: x.unknown ? x.parts.map((p) => `<span ${p.raw ? 'class="raw"' : ''}>${esc(p.t)}</span>${esc(p.mark ?? '')}`).join(' ') : undefined }); });
+$('#you').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'flip') { flip = !flip; theirs(); $('#flip').focus(); return; } if (b.id === 'hide') { app.classList.remove('shown'); c.stop(); $(`#phr [aria-current]`)?.focus(); return; }
+  const a = b.dataset.a; if (a === '?') { cur.simple = true; $('#big').innerHTML = `<span>${cur.html ?? facts(cur.pt)}</span><span class="ui-small" style="font-size:22px;line-height:30px;letter-spacing:0">Pode apontar, mostrar ou responder a falar.</span>`; ui.say('Mateus did not understand. Try other words.'); answerHint(); return; }
+  if (a === 'mic') { if (hearing) return; hearing = true; b.textContent = 'A ouvir…'; const l = TALK[/when|bring/i.test(cur.en) ? 3 : 5]; stream(c, l.pt, (w) => { $('#big').innerHTML = `<span>${facts(w)}</span>`; }, () => { hearing = false; answer(l.en, l.pt); }, 240); return; } answer(a, b.textContent); });
+function answerHint() { if (phone()) return; $('#ans').hidden = false; $('#ans').innerHTML = '<span class="muted">Mateus</span><b>Did not understand</b><span class="muted">Try a shorter sentence, or point at it.</span>'; }
+if (ui.state === 'when') { set = 'Time'; const [en, pt, r] = SETS.Time[0]; cur = { en, pt, r }; } if (ui.state === 'turned-round') flip = true; mine(); theirs(); if (['shown', 'turned-round', 'when'].includes(ui.state)) app.classList.add('shown'); if (ui.state === 'answered') answer('Yes', 'Sim');
+</script>
+</body>
+</html>

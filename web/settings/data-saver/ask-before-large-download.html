@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask before a large download</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h2, h3, p { text-wrap: pretty; } .ui-page > section { min-width: 0; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+.note { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); }
+.net { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3); } .net p { margin: 0; }
+.files { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .files li { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: center; gap: var(--sp-1) var(--sp-3); min-height: 64px; padding: var(--sp-2) 0; border-bottom: 1px solid var(--line); } .files .ui-two > * { white-space: normal; overflow-wrap: anywhere; } .files progress { grid-column: 2 / -1; width: 100%; }
+.big { color: var(--text); margin: 0 0 var(--sp-4); } .big b { color: var(--text); font-size: 32px; line-height: 40px; letter-spacing: -.02em; }
+.ways { display: grid; gap: var(--sp-2); } .ways .ui-btn { justify-content: space-between; } .ways small { font-weight: var(--fw-regular); font-size: var(--fs-13); }
+.set { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-4); }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--narrow">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Training files</h1></div></header>
+  <div class="net"><p id="nt" role="status"></p><span class="ui-row ui-row--wrap"><span class="ui-small ui-muted">Try it on</span><span class="ui-segment" role="group" aria-label="Try it on" id="net"><button data-value="mob" aria-pressed="true">Mobile data</button><button data-value="wifi" aria-pressed="false">Wi-Fi</button></span></span></div>
+  <ul class="files" id="files"></ul>
+  <div class="set"><label for="lim">On mobile data, ask before files over</label><span class="ui-select"><select id="lim"><option value="0">Any size</option><option value="25">25 MB</option><option value="100" selected>100 MB</option><option value="500">500 MB</option><option value="99999">Never ask</option></select></span></div>
+  <p class="note">Example data.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="ask"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="at"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><p class="big"><b class="ui-num" id="as"></b> <span class="ui-muted">on mobile data</span><br><span id="al"></span></p><div class="ways" id="ways"></div></div></dialog>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape, today = ui.date.today(), at = (n) => ui.date.addDays(today, n);
+const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], day = (d) => `${d.getDate()} ${MON[d.getMonth()]}`, short = (d) => `${d.getDate()} ${MON[d.getMonth()].slice(0, 3)}`;
+/* Draw again and keep the focus on the same control */
+const put = (el, html) => { const a = document.activeElement, k = el.contains(a) && a.dataset.k; el.innerHTML = html; if (k) el.querySelector(`[data-k="${k}"]`)?.focus({ preventScroll: true }); };
+document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) e.preventDefault(); });
+/* The same phone in every option of this type: 12 GB a month, renews on 5 January, 1.9 GB left, and the team app of Marlow Supply */
+const F = [['a', 'Forklift safety, full course.mp4', 1200, 310, 'video'], ['b', 'Packing fragile orders.mp4', 420, 130, 'video'], ['c', 'Shelving range, all product photos.zip', 2300, 0, 'image'], ['d', 'Warehouse handbook 2027.pdf', 18, 0, 'file'], ['e', 'Site map, Tarn Street.pdf', 4, 0, 'file']];
+let st, net, left, limit = 100, cur; const renew = at(8), size = (m) => m >= 1000 ? `${(m / 1000).toFixed(1)} GB` : `${m} MB`, file = (k) => F.find((f) => f[0] === k);
+function draw() { $('nt').textContent = net === 'wifi' ? 'You are on Wi-Fi. Files download at once.' : `You are on mobile data: ${size(Math.max(0, Math.round(left)))} left until ${day(renew)}`;
+  put($('files'), F.map(([k, n, m, , ic]) => { const s = st[k], w = s.s, z = size(s.m ?? m), b = { none: `<button class="ui-btn ui-btn--sm" data-k="${k}" data-get="${k}" aria-label="Download ${n}">Download</button>`, wait: `<button class="ui-btn ui-btn--sm" data-k="${k}" data-get="${k}" aria-label="Download ${n} now">Download now</button>`, go: `<button class="ui-btn ui-btn--sm" data-k="${k}" data-stop="${k}" aria-label="Stop ${n}">Stop</button>`, done: `<button class="ui-btn ui-btn--sm" data-k="${k}" data-open="${k}" aria-label="Open ${n}">Open</button>` }[w];
+    return `<li>${ui.icon(ic)}<span class="ui-two"><span>${n}</span><small id="s-${k}">${{ none: z, wait: `${z}. ${s.p ? `Stopped at ${Math.round(s.p)}%, goes on with Wi-Fi` : 'Waits for Wi-Fi'}`, go: `${z}, ${Math.round(s.p)}%`, done: `${z}. On this phone` }[w]}</small></span>${b}${w === 'go' ? `<progress class="ui-progress" id="p-${k}" max="100" value="${s.p}" aria-label="Downloading ${n}"></progress>` : ''}</li>`; }).join('')); }
+function start(k, m) { st[k] = { ...st[k], s: 'go', p: st[k].p ?? 0, m: m ?? st[k].m, ok: net === 'mob' }; draw(); }
+function get(k) { const f = file(k), m = st[k].m ?? f[2], rest = m * (1 - (st[k].p ?? 0) / 100); if (net === 'mob' && m > limit) { ask(k, rest); return; } start(k); }
+function ask(k, m) { cur = k; const f = file(k), after = left - m, fits = after >= 0; $('at').textContent = `Download ${f[1]}?`; $('as').textContent = size(Math.round(m)); $('al').innerHTML = fits ? `Leaves ${size(Math.round(after))} until ${day(renew)}.` : `You have ${size(Math.round(left))} left until ${day(renew)}. It does not fit.`;
+  $('ways').innerHTML = `<button class="ui-btn ui-btn--primary ui-btn--lg" data-way="wait" autofocus>Wait for Wi-Fi<small>No mobile data</small></button>${f[3] && f[3] < left && !st[k].p ? `<button class="ui-btn ui-btn--lg" data-way="small">Smaller picture, 480p<small>${size(f[3])}</small></button>` : ''}${fits ? `<button class="ui-btn ui-btn--lg" data-way="now">Download now<small>${size(Math.round(m))}</small></button>` : ''}`; ui.open('ask', document.querySelector(`[data-get="${k}"]`)); }
+$('ways').onclick = (e) => { const w = e.target.closest('[data-way]')?.dataset.way; if (!w) return; const k = cur; ui.close('ask'); if (w === 'wait') { st[k].s = 'wait'; draw(); ui.toast('It downloads when you are on Wi-Fi', { action: 'Undo', onAction() { st[k] = { s: 'none' }; draw(); } }); } else start(k, w === 'small' ? file(k)[3] : undefined); ui.settle($('files')); };
+$('files').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const { get: g, stop, open } = b.dataset; if (g) get(g); if (stop) { st[stop] = { s: 'none' }; draw(); } if (open) ui.toast(`${file(open)[1]} opens here, without using data`); };
+$('net').addEventListener('ui:change', (e) => { net = e.detail.value; for (const [k] of F) { const s = st[k]; if (net === 'wifi' && s.s === 'wait') s.s = 'go', s.p ??= 0, s.ok = false; else if (net === 'mob' && s.s === 'go' && !s.ok && (s.m ?? file(k)[2]) > limit) s.s = 'wait'; } draw(); });
+$('lim').onchange = () => { limit = +$('lim').value; };
+setInterval(() => { if (window.hf?.paused) return; let whole = false; for (const [k, , m0] of F) { const s = st[k]; if (s.s !== 'go') continue; const m = s.m ?? m0, step = Math.min(100 - s.p, Math.max(1.2, 900 / m)); s.p += step; if (net === 'mob') left -= m * step / 100; if (s.p >= 99.99) { s.s = 'done'; whole = true; ui.say(`${file(k)[1]} is on this phone`); } else { $(`p-${k}`).value = s.p; $(`s-${k}`).textContent = `${size(m)}, ${Math.round(s.p)}%`; } } if (whole) draw(); else if (net === 'mob') { const t = `You are on mobile data: ${size(Math.max(0, Math.round(left)))} left until ${day(renew)}`; if ($('nt').textContent !== t) $('nt').textContent = t; } }, 200);
+document.addEventListener('ui:state', () => { const s = ui.state; st = Object.fromEntries(F.map((f) => [f[0], { s: 'none' }])); st.e.s = 'done'; net = 'mob'; left = s === 'not-enough' ? 700 : 1900; if (s === 'waiting') { st.a.s = 'wait'; st.c.s = 'wait'; } if (s === 'wifi-lost') { st.a = { s: 'wait', p: 62 }; } draw(); if (s === 'default' || s === 'not-enough') setTimeout(() => ask('a', 1200), 40); });
+st = Object.fromEntries(F.map((f) => [f[0], { s: 'none' }])); st.e.s = 'done'; net = 'mob'; left = 1900; draw();
+</script>
+</body>
+</html>

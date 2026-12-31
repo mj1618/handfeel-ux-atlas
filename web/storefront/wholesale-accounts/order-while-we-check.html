@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order first, checked after</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.pic { display: block; width: 100%; aspect-ratio: 120 / 110; border-radius: var(--r-md); background: color-mix(in oklab, var(--text) 5%, var(--surface)); }
+.pic .a { fill: color-mix(in oklab, var(--text) 26%, var(--surface)); } .pic .b { fill: color-mix(in oklab, var(--text) 48%, var(--surface)); } .pic .c { fill: color-mix(in oklab, var(--warn) 45%, var(--surface)); } .pic .d { fill: color-mix(in oklab, var(--text) 80%, var(--surface)); } .pic .h { fill: color-mix(in oklab, var(--text) 5%, var(--surface)); } .pic .l { fill: none; stroke: color-mix(in oklab, var(--text) 38%, var(--surface)); stroke-width: 6; }
+.page { max-width: 1040px; margin: 0 auto; padding: 32px 32px 72px; display: grid; gap: var(--sp-6); } h1 { margin: 0; font-size: 28px; line-height: 36px; letter-spacing: -.02em; } .lead { margin: 4px 0 0; color: var(--text-muted); max-width: 62ch; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--sp-6) var(--sp-12); align-items: start; }
+.rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .rows li { display: grid; grid-template-columns: 56px minmax(0, 1fr) 84px 124px; gap: var(--sp-4); align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); } .rows .price { text-align: right; font-weight: var(--fw-strong); }
+.sum { position: sticky; top: var(--sp-6); display: grid; gap: var(--sp-4); padding: var(--sp-6); border: 1px solid var(--line-press); border-radius: var(--r-lg); } .sum h2 { margin: 0; font-size: var(--fs-16); } .sum p { margin: 0; }
+.start { max-width: 440px; }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); } .sum { position: static; } }
+@media (max-width: 640px) { .page { padding: 24px 16px 56px; } .rows li { grid-template-columns: 48px minmax(0, 1fr) auto; gap: 4px var(--sp-3); } .rows .ui-stepper { grid-column: 2 / -1; max-width: 148px; } .rows .pic { grid-row: 1 / 3; align-self: start; }
+  html { --bar-bottom: 96px; } .page { padding-bottom: 24px; } .sum { position: sticky; top: auto; bottom: 0; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px var(--sp-4); margin: 0 -16px; padding: 12px 16px; border-width: 1px 0 0; border-radius: 0; background: var(--surface-float); }
+  .sum h2, .sum > .ui-small, .sum .ui-totals > :is(dt, dd) { display: none; } .sum .ui-totals__sum { border: 0; padding: 0; margin: 0; } .sum #need { grid-column: 1 / -1; grid-row: 1; font-size: var(--fs-13); } .sum .ui-btn { width: auto; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <header><h1 id="h" tabindex="-1"></h1><p class="lead" id="lead"></p></header>
+  <form class="ui-form start" id="start" novalidate hidden><div class="ui-fields">
+    <div class="ui-field"><label class="ui-label" for="shop">Shop or company</label><input class="ui-input" id="shop" autocomplete="organization" aria-describedby="shop-e"><p class="ui-error" id="shop-e" hidden><i data-ui-icon="alert sm"></i><span>Type the name of your shop</span></p></div>
+    <div class="ui-field"><label class="ui-label" for="web">Website, Instagram or address</label><input class="ui-input" id="web" aria-describedby="web-h web-e"><p class="ui-help" id="web-h">We look at this to see that you run a shop.</p><p class="ui-error" id="web-e" hidden><i data-ui-icon="alert sm"></i><span>Tell us where we can see your shop</span></p></div>
+    <div class="ui-field"><label class="ui-label" for="mail">Work email</label><input class="ui-input" id="mail" type="email" autocomplete="email" aria-describedby="mail-e"><p class="ui-error" id="mail-e" hidden><i data-ui-icon="alert sm"></i><span>Type an email address, such as you@yourshop.example</span></p></div>
+    </div><div class="ui-form__actions"><button class="ui-btn ui-btn--primary ui-btn--lg">See trade prices now</button></div></form>
+  <div class="cols" id="buy"><ul class="rows" id="rows" aria-label="Products"></ul>
+    <aside class="sum" aria-label="Your first order" data-ui-foot><h2>Your first order</h2><dl class="ui-totals" id="tot"></dl><p id="need" role="status"></p><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="place">Place order</button><p class="ui-small ui-muted">You are charged when it ships, after our check. Card ending 4471.</p></aside></div>
+  <section id="after" class="ui-stack" style="max-width:520px" hidden><ol class="ui-timeline" id="line"></ol><div class="ui-row" id="after-b"></div></section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+const whole = (n) => `$${Math.round(n).toLocaleString('en-AU')}`;
+const inDays = (n) => ui.date.addDays(ui.date.today(), n);
+const day = (d) => `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`;
+const PIC = {
+  mug: '<path class="a" d="M30 36h44v40a10 10 0 0 1-10 10H40a10 10 0 0 1-10-10z"/><path class="l" d="M74 46h8a10 10 0 0 1 0 24h-8"/>',
+  bowl: '<path class="a" d="M20 48h80c0 24-14 36-30 38H50C34 84 20 72 20 48z"/><path class="b" d="M20 48h80v6H20z"/>',
+  board: '<rect class="c" x="22" y="34" width="62" height="50" rx="8"/><path class="c" d="M84 52h18a7 7 0 0 1 0 14H84z"/><circle class="h" cx="101" cy="59" r="3"/>',
+  pan: '<path class="d" d="M16 48h58v20a12 12 0 0 1-12 12H28a12 12 0 0 1-12-12z"/><rect class="d" x="74" y="50" width="34" height="7" rx="3.5"/>',
+  jar: '<rect class="b" x="40" y="24" width="40" height="12" rx="3"/><path class="a" d="M36 40h48v38a8 8 0 0 1-8 8H44a8 8 0 0 1-8-8z"/><rect class="h" x="46" y="54" width="28" height="16" rx="2"/>',
+  towel: '<path class="a" d="M36 22h48v66H36z"/><path class="b" d="M36 34h48v4H36zM36 72h48v4H36zM36 80h48v2H36z"/>',
+  jug: '<path class="b" d="M40 28h34l6 10-6 6v34a8 8 0 0 1-8 8H48a8 8 0 0 1-8-8z"/><path class="l" d="M40 42h-6a8 8 0 0 0-8 8v8a8 8 0 0 0 8 8h6"/>',
+  plate: '<circle class="a" cx="60" cy="55" r="34"/><circle class="h" cx="60" cy="55" r="22"/>' };
+const pic = (k) => `<svg class="pic" viewBox="0 0 120 110" aria-hidden="true">${PIC[k]}</svg>`;
+// retail price, trade price, how many in a case
+const GOODS = [['mug', 'Stoneware mug', 28, 14, 6], ['bowl', 'Serving bowl, large', 64, 32, 2], ['board', 'Oak chopping board', 78, 39, 4], ['pan', 'Cast iron pan, 24 cm', 119, 62, 2], ['jar', 'Storage jar, 1 litre', 34, 17, 6], ['towel', 'Linen tea towel, set of 2', 32, 15, 10], ['jug', 'Water jug', 52, 26, 4], ['plate', 'Dinner plate', 30, 15, 8]]
+  .map(([id, name, retail, trade, box]) => ({ id, name, retail, trade, box }));
+const n = new Map([['mug', 2], ['bowl', 2], ['jar', 1]]), FIRST = 300; let shop = 'Fielding Home';
+const due = () => day(inDays(2));
+$('rows').innerHTML = GOODS.map((g) => `<li>${pic(g.id)}<span class="ui-two ui-two--wrap"><span>${esc(g.name)}</span><small>Case of ${g.box}. Sells for ${whole(g.retail)} each</small></span><span class="price ui-num">${ui.money(g.trade)}<br><span class="ui-small ui-muted" style="font-weight:400">each</span></span><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One case fewer">${ui.icon('minus', 'sm')}</button><input class="ui-input" type="number" min="0" max="99" value="${n.get(g.id) || 0}" data-id="${g.id}" aria-label="Cases of ${esc(g.name)}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One case more">${ui.icon('plus', 'sm')}</button></div></li>`).join('');
+const goods = () => GOODS.reduce((s, g) => s + (n.get(g.id) || 0) * g.box * g.trade, 0);
+function total() { const s = goods(), k = [...n.values()].reduce((a, b) => a + b, 0), ship = !s ? 0 : s >= 600 ? 0 : 18, left = FIRST - s;
+  $('tot').innerHTML = `<dt>${k} case${k === 1 ? '' : 's'}</dt><dd>${ui.money(s)}</dd><dt>Delivery</dt><dd>${s && !ship ? 'Free' : ui.money(ship)}</dd><div class="ui-totals__sum"><dt>Total</dt><dd>${ui.money(s + ship)}</dd></div>`;
+  $('need').hidden = left <= 0; $('need').textContent = `Add ${whole(left)} more. A first order starts at ${whole(FIRST)}.`; $('place').setAttribute('aria-disabled', left > 0); }
+const change = (e) => { const i = e.target.closest('[data-id]'); if (!i) return; const v = Math.max(0, Math.min(99, Math.floor(+i.value) || 0)); v ? n.set(i.dataset.id, v) : n.delete(i.dataset.id); total(); };
+$('rows').addEventListener('input', change); $('rows').addEventListener('change', change);
+function view(v, focus) {
+  $('start').hidden = v !== 'start'; $('buy').hidden = v !== 'shop'; $('after').hidden = !['placed', 'no', 'cancelled'].includes(v);
+  const s = goods(), sum = ui.money(s + (s >= 600 ? 0 : 18));
+  const T = { start: ['Buy for your shop at half price', 'Three answers, and you can order. We check your shop while you choose.'], shop: ['Order now, we check your shop meanwhile', `${shop} sees trade prices from today. You pay when the order ships, right after our check. That is done by ${due()}.`],
+    placed: [`Your order ships after our check, by ${day(inDays(3))}`, `Nothing is charged yet. We write to you when ${sum} is taken and the boxes leave.`], no: ['We could not confirm your shop', `Your order is cancelled and your card was not charged. The website you gave us did not open. Send another one and we look again.`], cancelled: ['Order cancelled', 'Your card was not charged. Your trade prices stay open while we check your shop.'] }[v];
+  $('h').textContent = T[0]; $('lead').textContent = T[1];
+  if (v === 'placed') { $('line').innerHTML = `<li class="is-done"><span>Order placed, ${sum}</span><time>Today</time></li><li class="is-now"><b>We check ${esc(shop)}</b><time>By ${due()}</time></li><li class="is-next"><span>Card charged and boxes sent</span><time>By ${day(inDays(3))}</time></li>`; $('after-b').innerHTML = '<button class="ui-btn" data-edit>Change the order</button><button class="ui-btn ui-btn--danger-quiet" data-cancel>Cancel it</button>'; }
+  if (v === 'no') { $('line').innerHTML = `<li class="is-done"><span>Order placed</span><time>${day(inDays(-2))}</time></li><li class="is-done"><b>Shop not confirmed</b><time>Today</time></li>`; $('after-b').innerHTML = '<button class="ui-btn ui-btn--primary" data-retry>Send another address</button>'; }
+  if (v === 'cancelled') { $('line').innerHTML = ''; $('after-b').innerHTML = '<button class="ui-btn" data-edit>Back to the products</button>'; }
+  if (focus) { scrollTo(0, 0); $('h').focus(); ui.settle($(v === 'shop' ? 'buy' : 'after')); }
+}
+const RULE = { shop: (v) => v, web: (v) => v, mail: (v) => /^\S+@\S+\.\S{2,}$/.test(v) };
+const test = (id) => { const ok = !!RULE[id]($(id).value.trim()); $(id + '-e').hidden = ok; ok ? $(id).removeAttribute('aria-invalid') : $(id).setAttribute('aria-invalid', 'true'); return ok; };
+Object.keys(RULE).forEach((id) => $(id).addEventListener('change', () => { if ($(id).value) test(id); }));
+$('start').addEventListener('submit', (e) => { e.preventDefault(); const wrong = Object.keys(RULE).filter((id) => !test(id)); if (wrong.length) { $(wrong[0]).focus(); return; } shop = $('shop').value.trim(); view('shop', true); });
+$('place').addEventListener('click', () => { if ($('place').getAttribute('aria-disabled') === 'true') { ui.toast($('need').textContent); return; } $('place').setAttribute('aria-busy', 'true'); setTimeout(() => { $('place').removeAttribute('aria-busy'); view('placed', true); }, 700); });
+$('after-b').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if ('edit' in b.dataset) view('shop', true);
+  if ('cancel' in b.dataset) { view('cancelled', true); ui.toast('Order cancelled', { action: 'Undo', ms: 10000, onAction() { view('placed', true); } }); }
+  if ('retry' in b.dataset) { $('shop').value = shop; $('mail').value = 'priya@fieldinghome.example'; $('web').value = ''; view('start'); $('web').focus(); } });
+total(); view({ start: 'start', placed: 'placed', 'not-confirmed': 'no' }[ui.state] || 'shop');
+if (ui.state === 'below-minimum') { n.clear(); n.set('mug', 1); document.querySelectorAll('[data-id]').forEach((i) => { i.value = n.get(i.dataset.id) || 0; }); total(); }
+</script>
+</body>
+</html>

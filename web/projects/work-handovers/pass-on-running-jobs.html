@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pass on running jobs</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); padding: 24px; } .card { max-width: 800px; margin: 0 auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); } .card--wide { max-width: 1120px; }
+  .head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 20px 24px 16px; } .head > div:first-child { flex: 1 1 260px; min-width: 0; } .head h1 { font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); margin: 0 0 2px; } .head p, .foot p { margin: 0; }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 16px 24px; border-top: 1px solid var(--line); } .foot p { flex: 1 1 220px; min-width: 0; }
+  p:has(> .ui-icon) { display: flex; align-items: center; gap: 8px; } p > .ui-icon { flex: none; }
+  .due { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  @media (max-width: 859px) { body { padding: 0; background: var(--surface); } .card { border: 0; border-radius: 0; } .head { padding: 16px 16px 12px; } .foot { padding: 12px 16px; } }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 280px; border-top: 1px solid var(--line); } .jobs { list-style: none; margin: 0; padding: 0; } .jobs li { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 8px 20px; padding: 14px 24px; border-bottom: 1px solid var(--line); align-items: center; } .jobs li:last-child { border-bottom: 0; } .jobs h2 { font-size: var(--fs-14); line-height: var(--lh-14); font-weight: var(--fw-strong); margin: 0; } .jobs p { margin: 2px 0 0; } .stop { display: block; width: 100%; } .jobs .ui-link { font-size: var(--fs-13); min-height: 24px; }
+  .crew { border-left: 1px solid var(--line); padding: 16px 24px; } .crew h2 { font-size: var(--fs-14); line-height: var(--lh-14); font-weight: var(--fw-strong); margin: 0 0 12px; } .crew ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; } .crew li { display: grid; gap: 6px; } .crew .bar { display: flex; gap: 3px; height: 10px; } .bar i { flex: 0 1 26px; background: var(--line-field); border-radius: 2px; } .bar .is-new { background: var(--primary); } .crew .line { display: flex; justify-content: space-between; gap: 8px; }
+  .miss { color: var(--bad); }
+  @media (max-width: 859px) { .two { grid-template-columns: minmax(0, 1fr); } .crew { border-left: 0; border-top: 1px solid var(--line); padding: 16px; } .jobs li { grid-template-columns: minmax(0, 1fr); padding: 14px 16px; } .foot { position: sticky; bottom: 0; background: var(--surface); } .foot .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="card card--wide">
+  <header class="head"><div><h1 id="title" tabindex="-1"></h1><p class="ui-small ui-muted">Your shift ends at 2 pm. Monday 28 December.</p></div><button class="ui-btn" type="button" id="all" data-ui-menu="allm">Give all to<i data-ui-icon="chevron-down sm"></i></button></header>
+  <div class="two"><ul class="jobs" id="jobs" aria-label="Running jobs"></ul>
+    <aside class="crew" aria-label="Late shift"><h2>Late shift, from 2 pm</h2><ul id="crew"></ul></aside></div>
+  <footer class="foot" id="foot" data-ui-foot></footer>
+</main>
+<div class="ui-menu ui-menu--sheet" id="allm" popover></div>
+<script>
+const $ = (s) => document.querySelector(s), esc = ui.escape;
+const CREW = [{ id: 'mo', n: 'Malik Osei', a: 'MO', c: 2, has: 2 }, { id: 'ad', n: 'Ana Duarte', a: 'AD', c: 3, has: 4 }, { id: 'te', n: 'Tom Ellery', a: 'TE', c: 4, has: 1, late: 'from 3 pm' }];
+let jobs = [
+  { id: 1, what: 'Pack order 2046', due: 'Leaves at 5:30 pm', stop: '9 of 14 boxes packed. The rest is on trolley 3.', to: 'mo' },
+  { id: 2, what: 'Exchange two chairs for Bellbird Primary School', due: 'Call by 4 pm', stop: 'New chairs are put aside in rack 14.', to: 'mo' },
+  { id: 3, what: 'Count the paper shelf', due: 'Today', stop: 'Rows A and B are counted, C and D are not.', to: 'te' },
+  { id: 4, what: 'Print the price labels for January', due: 'Wednesday', stop: '', to: '' },
+  { id: 5, what: 'Answer Harbour Legal about the invoice from November', due: 'Today', stop: 'Waiting for accounting. They answer this afternoon.', to: '' }
+], sent = false, tried = false, editing = 0;
+const who = (id) => CREW.find((c) => c.id === id), first = (n) => n.split(' ')[0];
+function draw() {
+  const live = jobs.filter((j) => j.to !== 'me'), none = jobs.filter((j) => !j.to).length, mine = jobs.filter((j) => j.to === 'me').length;
+  $('#title').textContent = sent ? `${live.length} ${live.length === 1 ? 'job' : 'jobs'} passed on` : jobs.length ? `Pass on your ${jobs.length} running jobs` : 'No running jobs';
+  $('#all').hidden = sent || !jobs.length; $('.two').hidden = !jobs.length;
+  $('#jobs').innerHTML = jobs.map((j) => `<li data-id="${j.id}"><div><h2>${j.what}</h2><p class="ui-small ui-muted">${j.due}</p>${editing === j.id ? `<input class="ui-input ui-input--sm stop" style="margin-top:6px" value="${esc(j.stop)}" aria-label="Where you stopped: ${esc(j.what)}" placeholder="Where did you stop?">` : j.stop ? `<p>${esc(j.stop)}${sent ? '' : ` <button class="ui-link" type="button" data-edit aria-label="Change where you stopped: ${esc(j.what)}">Change</button>`}</p>` : sent ? '' : `<p><button class="ui-link" type="button" data-edit aria-label="Say where you stopped: ${esc(j.what)}">Say where you stopped</button></p>`}</div><div>${sent ? `<span class="ui-person"><span class="ui-avatar ui-avatar--sm ui-avatar--${j.to === 'me' ? 5 : who(j.to).c}">${j.to === 'me' ? 'IK' : who(j.to).a}</span><span>${j.to === 'me' ? 'Stays with you' : who(j.to).n}</span></span>` : `<span class="ui-select"><select data-to aria-label="Who takes over: ${esc(j.what)}" ${tried && !j.to ? 'aria-invalid="true"' : ''}><option value="" ${j.to ? '' : 'selected'}>Who takes over?</option>${CREW.map((c) => `<option value="${c.id}" ${c.id === j.to ? 'selected' : ''}>${c.n}</option>`).join('')}<option value="me" ${j.to === 'me' ? 'selected' : ''}>I finish it before 2 pm</option></select></span>`}</div></li>`).join('');
+  $('#crew').innerHTML = CREW.map((c) => { const n = jobs.filter((j) => j.to === c.id).length; return `<li><span class="line"><span>${c.n}${c.late ? ` <span class="ui-small ui-muted">${c.late}</span>` : ''}</span><span class="ui-num">${c.has + n} jobs</span></span><span class="bar" role="img" aria-label="${c.has} own, ${n} from you">${'<i></i>'.repeat(c.has)}${'<i class="is-new"></i>'.repeat(n)}</span></li>`; }).join('');
+  $('#foot').innerHTML = !jobs.length ? '<p>You have finished everything. There is nothing to pass on.</p>' : sent ? `<p>${ui.icon('check', 'sm')} They stand in their lists at 2 pm.${mine ? ` ${mine} ${mine === 1 ? 'stays' : 'stay'} with you until then.` : ''}</p><button class="ui-btn" type="button" id="back">Take back</button>` : `<p id="left" class="${tried && none ? 'miss' : 'ui-muted'}">${none ? `${none} ${none === 1 ? 'job has' : 'jobs have'} nobody yet` : 'Every job has somebody.'}</p><button class="ui-btn ui-btn--primary" type="button" id="pass">Pass on ${live.length} ${live.length === 1 ? 'job' : 'jobs'}</button>`;
+}
+$('#allm').innerHTML = CREW.map((c) => `<button class="ui-menu__item" type="button" data-all="${c.id}"><span>${c.n}</span><span class="ui-menu__end">${c.has} jobs</span></button>`).join('') + '<div class="ui-menu__sep"></div><button class="ui-menu__item" type="button" data-all="share"><span>Share out evenly</span></button>';
+$('#allm').addEventListener('click', (e) => { const to = e.target.closest('[data-all]')?.dataset.all; if (!to) return; const was = jobs.map((j) => j.to); if (to === 'share') { const load = Object.fromEntries(CREW.map((c) => [c.id, c.has])); jobs.forEach((j) => { if (j.to === 'me') return; const c = CREW.slice().sort((a, b) => load[a.id] - load[b.id])[0]; j.to = c.id; load[c.id]++; }); } else jobs.forEach((j) => { if (j.to !== 'me') j.to = to; }); draw(); ui.toast(to === 'share' ? 'Shared out by how much each has' : `All given to ${who(to).n}`, { action: 'Undo', onAction() { jobs.forEach((j, i) => { j.to = was[i]; }); draw(); } }); });
+$('#jobs').addEventListener('change', (e) => { const s = e.target.closest('[data-to]'); if (!s) return; const id = +s.closest('li').dataset.id; jobs.find((j) => j.id === id).to = s.value; draw(); $(`li[data-id="${id}"] select`).focus(); });
+const stopEdit = (save) => { const i = $('.stop'); if (!i) return; const j = jobs.find((x) => x.id === editing); if (save) j.stop = i.value.trim(); const id = editing; editing = 0; draw(); return id; };
+$('#jobs').addEventListener('click', (e) => { if (!e.target.closest('[data-edit]')) return; editing = +e.target.closest('li').dataset.id; draw(); $('.stop').focus(); });
+$('#jobs').addEventListener('keydown', (e) => { if (!e.target.matches('.stop') || !['Enter', 'Escape'].includes(e.key)) return; const id = stopEdit(e.key === 'Enter'); $(`li[data-id="${id}"] [data-edit]`).focus(); });
+$('#jobs').addEventListener('focusout', (e) => { if (e.target.matches('.stop') && editing) setTimeout(() => { if (editing && document.activeElement !== $('.stop')) stopEdit(true); }); });
+$('#foot').addEventListener('click', (e) => { const id = e.target.closest('button')?.id; if (id === 'pass') { if (editing) stopEdit(true); const miss = jobs.find((j) => !j.to); if (miss) { tried = true; draw(); const s = $(`li[data-id="${miss.id}"] select`); s.focus(); s.scrollIntoView({ block: 'center' }); ui.say($('#left').textContent); return; } sent = true; draw(); $('#title').focus(); ui.settle($('#foot')); } if (id === 'back') { sent = false; draw(); $('#title').focus(); ui.settle($('#foot')); } });
+if (ui.state === 'nobody-missing' || ui.state === 'passed-on') jobs.forEach((j) => { j.to = j.to || 'ad'; }); if (ui.state === 'passed-on') sent = true; if (ui.state === 'missing') tried = true; if (ui.state === 'nothing-running') jobs = [];
+draw();
+</script>
+</body>
+</html>

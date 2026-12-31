@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choose a ready-made workout plan</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+[hidden] { display: none !important; }
+[tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+.page { max-width: 640px; margin-inline: auto; }
+h1, h2, h3, p { margin: 0; overflow-wrap: anywhere; }
+h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.lines { margin: 0; padding: 0; list-style: none; } .lines > li { display: flex; align-items: center; gap: var(--sp-3); min-height: 56px; padding-block: 8px; border-bottom: 1px solid var(--line); } .lines > li:last-child { border-bottom: 0; } .lines .grow { flex: 1; min-width: 0; } .lines .ui-num { text-align: right; }
+.end { font-size: var(--fs-13); color: var(--text-muted); }
+.page { max-width: 1080px; } .cols { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: var(--sp-10); align-items: start; } .cols > * { min-width: 0; }
+.list { display: grid; gap: 8px; } .t { display: grid; gap: 2px; width: 100%; padding: 14px 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: var(--text); font: inherit; text-align: left; cursor: pointer; } .t:hover { background: var(--wash-1); } .t[aria-current="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); } .t b { font-weight: var(--fw-strong); } .t span { color: var(--text-muted); font-size: var(--fs-13); }
+.det { display: grid; gap: var(--sp-6); } .week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; } .week button { min-height: 76px; display: grid; align-content: start; gap: 4px; padding: 8px 4px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text-muted); font: inherit; font-size: var(--fs-13); line-height: 16px; cursor: pointer; overflow-wrap: anywhere; } .week button[aria-pressed="true"] { background: var(--wash-accent); border-color: var(--accent); color: var(--text); } .week b { font-weight: var(--fw-strong); }
+.filt .ui-segment { justify-self: start; } .stages { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; } .stages li { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 12px; } .stages span { color: var(--text-muted); } #back { display: none; justify-self: start; } .when { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; } .when .ui-field { width: 190px; }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); } .page.is-open :is(.list, .filt, .ui-pagehead), .page:not(.is-open) .det { display: none; } #back { display: inline-flex; } .t[aria-current="true"] { border-color: var(--line-press); box-shadow: none; } .when > * { width: 100% !important; } .filt .ui-segment { justify-self: stretch; } .filt button { flex: 1; } .when .ui-btn { min-height: 48px; } }
+@media (max-width: 480px) { .week { gap: 4px; } .week button { font-size: 12px; padding-inline: 2px; } .week button span { display: none; } .week button { min-height: 48px; place-content: center; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="h" tabindex="-1">Choose a workout plan</h1></div></header>
+  <div class="ui-field filt"><span class="ui-label" id="fl">Days you can train each week</span><span class="ui-segment" role="group" aria-labelledby="fl" id="days"><button aria-pressed="true" data-value="0">Any</button><button aria-pressed="false" data-value="2">2</button><button aria-pressed="false" data-value="3">3</button><button aria-pressed="false" data-value="4">4</button><button aria-pressed="false" data-value="5">5</button><button aria-pressed="false" data-value="6">6</button></span></div>
+  <div class="cols" id="cols"><div class="list" id="list"></div><section class="det" id="det" aria-label="The plan"></section></div>
+  <section id="done" hidden></section>
+  <p class="end">Example data, not medical advice.</p>
+</main>
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], esc = ui.escape, m = n => ui.money(n), ic = (n, s) => ui.icon(n, s);
+const DN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const day = (n, long) => { const d = ui.date.addDays(ui.date.today(), n); return (long ? DN[d.getDay()] : DN[d.getDay()].slice(0, 3)) + ' ' + d.getDate() + ' ' + (long ? MN[d.getMonth()] : MN[d.getMonth()].slice(0, 3)); };
+const T = [
+  { n: 'Strength, three days', d: 3, w: 8, min: 50, who: 'You know the basic lifts', wo: ['Lower', 'Upper', 'Full'], st: [['Weeks 1 to 3', 'Same weights, clean form'], ['Weeks 4 to 7', 'A little heavier each week'], ['Week 8', 'Lighter, then test']] },
+  { n: 'First steps in the gym', d: 2, w: 6, min: 35, who: 'New to training', wo: ['Full A', 'Full B'], st: [['Weeks 1 to 2', 'Learn six movements'], ['Weeks 3 to 6', 'One more set each']] },
+  { n: 'Strong at home', d: 3, w: 6, min: 30, who: 'No machines needed', wo: ['Legs', 'Arms', 'Core'], st: [['Weeks 1 to 3', 'Body weight only'], ['Weeks 4 to 6', 'Slower and longer sets']] },
+  { n: '10 km in nine weeks', d: 3, w: 9, min: 40, who: 'You can run for 20 minutes', wo: ['Easy', 'Fast', 'Long'], st: [['Weeks 1 to 4', 'Longer runs at an easy pace'], ['Weeks 5 to 8', 'One faster run a week'], ['Week 9', 'Short runs, then 10 km']] },
+  { n: 'Upper and lower', d: 4, w: 8, min: 55, who: 'You have trained for a year', wo: ['Upper', 'Lower', 'Upper', 'Lower'], st: [['Weeks 1 to 4', 'More sets each week'], ['Weeks 5 to 8', 'Fewer sets, more weight']] },
+  { n: 'Push, pull, legs', d: 5, w: 8, min: 60, who: 'Training is your main hobby', wo: ['Push', 'Pull', 'Legs', 'Push', 'Pull'], st: [['Weeks 1 to 7', 'More weight when all sets work'], ['Week 8', 'Half of everything']] }];
+const DEF = { 2: [1, 4], 3: [0, 2, 4], 4: [0, 1, 3, 4], 5: [0, 1, 2, 4, 5] }, DD = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+let f = 0, at = 0, on = [...DEF[3]], from = '2027-01-04', open = false, done = false, run = false;
+const iso = s => ui.date.fromIso(s), off = s => Math.round((iso(s) - ui.date.today()) / 864e5);
+function list() { const l = T.map((t, i) => [t, i]).filter(x => !f || x[0].d === f); $('#list').innerHTML = l.map(([t, i]) => `<button class="t" data-i="${i}" aria-current="${i === at}"><b>${t.n}</b><span>${t.d} days a week, ${t.min} minutes, ${t.w} weeks</span><span>${t.who}</span></button>`).join('') || `<div class="ui-empty"><h3>No plan with ${f} days a week</h3><p>The nearest has 5. A day off is part of every plan here.</p><div class="ui-empty__actions"><button class="ui-btn" id="near">Show plans with 5 days</button></div></div>`; $('#det').hidden = !l.length; }
+function det() { const t = T[at]; $('#det').innerHTML = `<button class="ui-btn ui-btn--ghost" id="back">${ic('chevron-left')}All plans</button><div><h2 class="ui-title" id="dh" tabindex="-1">${t.n}</h2><p class="ui-muted">${t.w} weeks. ${t.d} workouts a week of about ${t.min} minutes.</p></div>
+  <ul class="stages">${t.st.map(s => `<li><span>${s[0]}</span>${s[1]}</li>`).join('')}</ul>
+  <div class="ui-stack ui-stack--sm"><h2 id="wl">Your training days</h2><div class="week" role="group" aria-labelledby="wl"></div><p class="ui-error" id="de" hidden>${ic('alert', 'sm')}<span></span></p></div>
+  <div class="when"><div class="ui-field"><label class="ui-label" for="from">Starts in the week of</label><div class="ui-control" data-ui-date><input class="ui-input" id="from" data-value="${from}" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar">${ic('calendar')}</button></div></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Start this plan</button></div>`; week(); }
+function week() { const t = T[at], s = [...on].sort(); $('.week').innerHTML = DD.map((d, i) => { const k = s.indexOf(i); return `<button aria-pressed="${k >= 0}" data-d="${i}" aria-label="${d}${k >= 0 ? ', ' + (t.wo[k] || 'extra') : ''}"><b>${d}</b><span>${k >= 0 ? t.wo[k] || '' : ''}</span></button>`; }).join(''); }
+const first = () => { const o = off(from), dow = (iso(from).getDay() + 6) % 7, mon = o - dow; let l = []; for (let w = 0; l.length < T[at].d; w++) for (const d of [...on].sort()) { const n = mon + w * 7 + d; if (n >= Math.max(0, o) && l.length < T[at].d) l.push(n); } return l; };
+function show() { $('.page').classList.toggle('is-open', open); $('#cols').hidden = $('.filt').hidden = done; $('#done').hidden = !done; $('#h').textContent = done ? `${T[at].n} is set` : 'Choose a workout plan'; if (done) { open = false; $('.page').classList.remove('is-open'); const l = first(); $('#done').innerHTML = `<p>First workout on ${day(l[0], 1)}. The last week begins ${day(l[0] + (T[at].w - 1) * 7, 1)}.</p><ul class="lines" style="margin:16px 0;max-width:520px">${l.map((n, i) => `<li><span class="ui-two grow"><span>${T[at].wo[i]}</span><small>${day(n, 1)}</small></span><span class="ui-num ui-muted">${T[at].min} min</span></li>`).join('')}</ul><button class="ui-btn" id="undo">Choose another plan</button>`; } }
+$('#days').addEventListener('ui:change', e => { f = +e.detail.value; const i = T.findIndex(t => !f || t.d === f); if (i >= 0 && f && T[at].d !== f) { at = i; on = [...DEF[T[at].d]]; det(); } list(); });
+$('#list').onclick = e => { if (e.target.closest('#near')) return $('#days [data-value="5"]').click(); const b = e.target.closest('.t'); if (!b) return; at = +b.dataset.i; on = [...DEF[T[at].d]]; open = true; list(); det(); show(); if (innerWidth <= 860) { $('#dh').focus(); scrollTo(0, 0); } else $(`.t[data-i="${at}"]`).focus(); };
+$('#det').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'back') { open = false; show(); $(`.t[data-i="${at}"]`)?.focus(); }
+  if (b.dataset.d) { const d = +b.dataset.d; on = on.includes(d) ? on.filter(x => x !== d) : [...on, d]; week(); $(`.week [data-d="${d}"]`).focus(); if (on.length === T[at].d) $('#de').hidden = true; }
+  if (b.id === 'go') { const n = T[at].d - on.length; if (n) { $('#de').hidden = false; $('#de span').textContent = n > 0 ? `Choose ${n} more ${n === 1 ? 'day' : 'days'}. This plan has ${T[at].d}.` : `Take ${-n} ${n === -1 ? 'day' : 'days'} away. This plan has ${T[at].d}.`; return $('.week button').focus(); } if ($('#from').getAttribute('aria-invalid') === 'true') return $('#from').focus(); if (run) return ui.open('swap', b); start(); } };
+const start = () => { done = true; show(); $('#h').focus(); scrollTo(0, 0); };
+$('#det').addEventListener('ui:change', e => { if (e.detail.value && /^\d{4}-/.test(e.detail.value)) from = e.detail.value; });
+document.body.insertAdjacentHTML('beforeend', `<dialog class="ui-dialog ui-dialog--sm" id="swap"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Stop “First steps in the gym”?</h2></div><div class="ui-dialog__body"><p>You are in week 4 of 6. What you have done stays in your history.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep it</button><button class="ui-btn ui-btn--primary" data-ui-close="yes">Stop it and start the new one</button></div></dialog>`);
+$('#swap').addEventListener('close', () => { if ($('#swap').returnValue === 'yes') start(); });
+$('#done').onclick = e => { if (e.target.closest('#undo')) { done = false; show(); list(); det(); $('#h').focus(); } };
+document.addEventListener('ui:state', () => { const s = ui.state; f = s === 'no-match' ? 6 : 0; $$('#days button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.value === f)); at = 0; on = [...DEF[3]]; done = s === 'started'; run = s === 'already-on-a-plan'; open = !['default', 'no-match', 'started'].includes(s); if (s === 'day-missing') on = [0, 2]; list(); det(); show(); if (s === 'day-missing') { $('#de').hidden = false; $('#de span').textContent = 'Choose 1 more day. This plan has 3.'; } if (run) queueMicrotask(() => ui.open('swap')); });
+</script>
+</body>
+</html>

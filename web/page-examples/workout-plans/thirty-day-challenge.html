@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>30-day challenge on your own</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+[hidden] { display: none !important; }
+[tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+.page { max-width: 640px; margin-inline: auto; }
+h1, h2, h3, p { margin: 0; overflow-wrap: anywhere; }
+h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.lines { margin: 0; padding: 0; list-style: none; } .lines > li { display: flex; align-items: center; gap: var(--sp-3); min-height: 56px; padding-block: 8px; border-bottom: 1px solid var(--line); } .lines > li:last-child { border-bottom: 0; } .lines .grow { flex: 1; min-width: 0; } .lines .ui-num { text-align: right; }
+.end { font-size: var(--fs-13); color: var(--text-muted); }
+.page { max-width: 860px; } .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: var(--sp-10); align-items: start; } .cols > * { min-width: 0; } .now { display: grid; gap: var(--sp-4); } .task { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.022em; }
+.grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; } .g { aspect-ratio: 1; min-height: 44px; width: 100%; display: grid; place-items: center; padding: 0; border: 1px solid var(--line-press); border-radius: 50%; background: var(--surface); color: var(--text-muted); font: inherit; font-variant-numeric: tabular-nums; cursor: pointer; } .g:hover { border-color: var(--text-muted); } .g.is-done { background: var(--primary); border-color: var(--primary); color: var(--on-primary); } .g.is-free { border-style: dashed; border-color: var(--text-muted); } .g.is-now { border: 2px solid var(--accent); color: var(--text); font-weight: var(--fw-strong); } .g.is-now.is-done { color: var(--on-primary); } .g[aria-pressed="true"] { outline: 2px solid var(--accent); outline-offset: 2px; }
+#info { min-height: 48px; margin-top: 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+@media (max-width: 760px) { .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .now .ui-btn { min-height: 52px; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header><h1 id="h" tabindex="-1">30 days of plank</h1><p class="ui-muted" id="lead"></p></header>
+  <div class="cols"><section class="now" id="now"></section><section><div class="grid" id="grid" role="group" aria-label="30 days"></div><div id="info" aria-live="polite"></div></section></div>
+  <p class="end">Example data, not medical advice.</p>
+</main>
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], esc = ui.escape, m = n => ui.money(n), ic = (n, s) => ui.icon(n, s);
+const DN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const day = (n, long) => { const d = ui.date.addDays(ui.date.today(), n); return (long ? DN[d.getDay()] : DN[d.getDay()].slice(0, 3)) + ' ' + d.getDate() + ' ' + (long ? MN[d.getMonth()] : MN[d.getMonth()].slice(0, 3)); };
+const task = d => d % 7 === 0 ? 'Rest day' : `Plank, ${20 + Math.floor((d - 1) / 2) * 5} seconds`; let done, today, sel, free; const count = () => done.size, used = () => [...Array(Math.max(0, today - 1)).keys()].filter(i => !done.has(i + 1)).length;
+const date = d => day(d - today), out = () => used() > 3;
+function draw(f) {
+  const n = count(), over = today > 30, t = done.has(today);
+  $('#lead').textContent = today < 1 ? `Starts ${day(1 - today, 1)}` : over ? 'Finished yesterday' : `Day ${today} of 30`;
+  $('#now').innerHTML = today < 1 ? `<p class="task">${task(1)}</p><p>That is day 1. It grows by 5 seconds every two days.</p><button class="ui-btn ui-btn--primary ui-btn--xl" id="start">Start today instead</button>` : over ? `<p class="task">You did ${n} of 30 days</p><p>You began with 20 seconds and ended with 90.</p><button class="ui-btn ui-btn--primary ui-btn--xl" id="again">Choose the next challenge</button>` : out() ? `<p class="task">Four days are missing</p><p>Three may be left out. Go on without a finish, or begin again with day 1.</p><button class="ui-btn ui-btn--primary ui-btn--xl" id="restart">Begin again today</button><button class="ui-btn ui-btn--xl" id="on">Go on anyway</button>` : `<p class="task">${t ? 'Done for today' : task(today)}</p><p>${t ? `Tomorrow: ${task(today + 1).toLowerCase()}.` : 'In one go, or in two halves.'}</p>${t ? `<button class="ui-btn ui-btn--xl" id="un">${ic('undo')}Not done after all</button>` : `<button class="ui-btn ui-btn--primary ui-btn--xl" id="do">${ic('check')}Done</button>`}<p class="ui-muted">${n} days done. ${3 - used() ? `You may still miss ${3 - used()}.` : 'No more days to miss.'}</p>`;
+  $('#grid').innerHTML = [...Array(30).keys()].map(i => { const d = i + 1, k = done.has(d), miss = d < today && !k; return `<button class="g ${k ? 'is-done' : ''} ${miss ? 'is-free' : ''} ${d === today ? 'is-now' : ''}" data-d="${d}" aria-pressed="${sel === d}" aria-label="Day ${d}, ${date(d)}, ${k ? 'done' : miss ? 'missed' : d === today ? 'today' : 'to come'}">${k ? ic('check') : d}</button>`; }).join('');
+  const s = sel, m1 = s && s < today && !done.has(s); $('#info').innerHTML = s ? `<span><b>Day ${s}</b>, ${date(s)}. ${task(s)}${m1 ? '. Missed' : done.has(s) ? '. Done' : ''}</span>${s < today && !over ? `<button class="ui-btn" id="fix">${m1 ? 'I did do it' : 'Not done'}</button>` : ''}` : '<span class="ui-muted">Press a day to see what it holds.</span>'; if (f) $(f)?.focus();
+}
+$('#grid').onclick = e => { const b = e.target.closest('.g'); if (!b) return; sel = sel === +b.dataset.d ? 0 : +b.dataset.d; draw(`[data-d="${b.dataset.d}"]`); };
+$('#grid').onkeydown = e => { const b = e.target.closest('.g'), o = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -6, ArrowDown: 6 }[e.key]; if (b && o) { e.preventDefault(); $(`[data-d="${+b.dataset.d + o}"]`)?.focus(); } };
+$('#info').onclick = e => { if (e.target.closest('#fix')) { done.has(sel) ? done.delete(sel) : done.add(sel); draw('#fix'); } };
+$('#now').onclick = e => { const id = e.target.closest('button')?.id; if (!id) return;
+  if (id === 'do') { done.add(today); draw('#un'); ui.settle($('#now')); ui.say(`Day ${today} done. ${count()} days in all`); ui.toast(`${count()} days done`, { kind: 'good', action: 'Undo', onAction() { done.delete(today); draw('#do'); } }); } if (id === 'un') { done.delete(today); draw('#do'); }
+  if (id === 'start' || id === 'restart') { const was = [new Set(done), today]; done = new Set(); today = 1; sel = 0; draw('#do'); ui.toast('Today is day 1', { action: 'Undo', onAction() { [done, today] = was; draw(); } }); } if (id === 'on') { [...Array(today - 1).keys()].filter(i => !done.has(i + 1)).slice(0, used() - 3).forEach(i => done.add(i + 1)); ui.toast('Going on. The finish badge is gone'); draw('#do'); } if (id === 'again') ui.toast('Next: pick from 30 days of squats, stretching or walking'); };
+document.addEventListener('ui:state', () => { const s = ui.state, to = n => new Set([...Array(n).keys()].map(i => i + 1)); today = 15; sel = 0; done = to(14); done.delete(9); if (s === 'done-today') done.add(15); if (s === 'day-missed') sel = 9; if (s === 'too-many-missed') [4, 11, 12].forEach(d => done.delete(d)); if (s === 'not-started') { today = -3; done = new Set(); } if (s === 'finished') { today = 31; done = to(30); done.delete(9); done.delete(22); } draw(); });
+</script>
+</body>
+</html>

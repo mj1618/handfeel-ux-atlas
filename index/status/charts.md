@@ -177,12 +177,12 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Search ranking dashboard `search-ranking-dashboard` | page | 30 | built | `seo-tools` | 1 of 3 | Where pages rank in search and what changed |
 | Security dashboard `security-dashboard` | page | 30 | mapped |  | 0 of 3 | Risks, alerts and open problems |
 | Set a goal for a figure `set-a-goal-for-a-figure` | flow | 30 | mapped |  | 0 of 3 | Say what number to reach, by when, and who owns it |
-| AI usage and cost page `ai-usage-and-cost-page` | page | 29 | mapped |  | 0 of 3 | Requests, tokens and cost by model and person |
+| AI usage and cost page `ai-usage-and-cost-page` | page | 29 | built | `usage-cost-reports` | 2 of 3 | Requests, tokens and cost by model and person |
 | Alert contact points `alert-contact-points` | section | 29 | mapped |  | 0 of 3 | Where alerts are sent, with a test button |
 | Bump chart `bump-chart` | component | 29 | mapped |  | 0 of 2 | How places in a ranking change over time |
 | Call centre dashboard `call-centre-dashboard` | page | 29 | mapped |  | 0 of 3 | Calls waiting, wait time and who is free, now |
-| Chart in a message `chart-in-a-message` | component | 29 | mapped |  | 0 of 3 | A small chart inside a chat or an email |
-| Comments on a chart `comments-on-a-chart` | component | 29 | mapped |  | 0 of 2 | Talk about a point or a chart where it is |
+| Chart in a message `chart-in-a-message` | component | 29 | built | `sharing-charts` | 2 of 4 | A small chart inside a chat or an email |
+| Comments on a chart `comments-on-a-chart` | component | 29 | built | `sharing-charts` | 2 of 2 | Talk about a point or a chart where it is |
 | Decision tree `decision-tree` | component | 29 | mapped |  | 0 of 3 | Yes and no splits that lead to an answer |
 | Dot plot `dot-plot` | component | 29 | mapped |  | 0 of 2 | Compare values by place of a dot on a shared line |
 | Infographic `infographic` | page | 29 | mapped |  | 0 of 3 | Facts told in pictures and few words |
@@ -191,7 +191,7 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Pareto chart `pareto-chart` | component | 29 | mapped |  | 0 of 2 | Ranked bars with a running share, to find the few that matter |
 | Payroll dashboard `payroll-dashboard` | page | 29 | mapped |  | 0 of 2 | Pay runs, totals and dates due |
 | Places by country list `places-by-country-list` | component | 29 | reviewed | `maps` | 1 of 3 | Countries or cities ranked beside a map |
-| Print version of a dashboard `print-version-of-a-dashboard` | page | 29 | mapped |  | 0 of 2 | A board laid out for paper or PDF |
+| Print version of a dashboard `print-version-of-a-dashboard` | page | 29 | built | `sharing-charts` | 2 of 2 | A board laid out for paper or PDF |
 | Property dashboard `property-dashboard` | page | 29 | reviewed | `property-screen` | 2 of 3 | Homes, rent, repairs and leases that end |
 | Trend line on a scatter `trend-line-on-a-scatter` | element | 29 | mapped |  | 0 of 3 | Fitted line that shows the overall direction |
 | Venn diagram `venn-diagram` | component | 29 | mapped |  | 0 of 4 | What groups share and where they differ |

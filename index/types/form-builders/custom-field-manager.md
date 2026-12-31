@@ -79,6 +79,7 @@ Each row becomes a block: name and kind, used in, filled in, who can change it. 
 - phone: The list with search; add and edit as full pages.
 - tablet: List at the left, the chosen field at the right.
 - terminal: Fields as a file under version control, with a check that lists what uses each one.
+- Equivalent to [Table designer form](https://mj1618.github.io/handfeel-ux-atlas/index/types/database-schema/table-designer.md) in Database tables and how they link: One table at a time: a row for each column with name, type, required and link.
 
 ## Also consider
 

@@ -89,6 +89,7 @@ The two menus stay side by side, what you use stands under them in two columns. 
 - [Upcoming changes by deadline](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages/upcoming-changes-by-deadline.md): Only changes you must act on, sorted by the day they stop working, with a checklist.
 - [How-to page (task recipe)](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages/task-recipe-page.md) in Documentation pages: One question per page: the working answer first, the explanation below it.
 - [Setup checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
+- Alternative to [Version list with downloads](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-package-pages/versions-list.md) in Code package and project pages: All versions by main number, each with its state, its downloads and its own Copy button.
 
 ## Tested by agents, not by people
 

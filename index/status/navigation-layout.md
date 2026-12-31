@@ -193,19 +193,19 @@ Generated from `map/navigation-layout.json` and the files. Mapped: we know it ex
 | Embedded page in a frame `embedded-page` | layout | 30 | mapped |  | 0 of 3 | Shows another app or page inside yours, with its own size and scroll |
 | Find a command in the menus `menu-search` | component | 30 | mapped |  | 1 of 3 | Type a command and see where in the menus it lives |
 | Bar shared by sister sites `network-bar` | section | 30 | mapped |  | 0 of 3 | The same thin bar on every site or service of one organisation |
-| Open in its own window `pop-out-window` | component | 30 | mapped |  | 0 of 4 | Takes a part of the page to a new window or second screen |
+| Open in its own window `pop-out-window` | component | 30 | built | `windows-and-panels` | 1 of 5 | Takes a part of the page to a new window or second screen |
 | Scroll hint `scroll-cue` | element | 30 | mapped |  | 0 of 3 | Says there is more below or beside |
 | Dialog from a dialog `stacked-dialogs` | component | 30 | reviewed | `drawers` | 1 of 4 | Opens a second question or picker without losing the first |
 | System bar with clock and signs `system-panel` | section | 30 | mapped |  | 0 of 2 | Clock, battery, net and quiet programs along a screen edge |
 | Leave this site quickly `quick-exit` | component | 29 | reviewed | `app-shells` | 1 of 6 | Get people in danger off a page at once |
 | Column browser `column-browser` | component | 28 | reviewed | `file-managers` | 1 of 4 | Each choice opens the next column, so the whole path stays in view |
-| Dockable panels `dockable-panels` | layout | 28 | mapped |  | 0 of 8 | Panels people move, stack, float and dock round their work |
+| Dockable panels `dockable-panels` | layout | 28 | built | `windows-and-panels` | 1 of 9 | Panels people move, stack, float and dock round their work |
 | Go to what needs me next `go-to-next-waiting` | element | 28 | mapped |  | 0 of 2 | One key or count that opens the next job waiting for my answer, at the exact spot, and steps back |
-| Saved work layouts `saved-layouts` | component | 28 | mapped |  | 0 of 6 | Keeps arrangements of panels under a name and brings them back |
+| Saved work layouts `saved-layouts` | component | 28 | built | `windows-and-panels` | 1 of 7 | Keeps arrangements of panels under a name and brings them back |
 | Side dots for page sections `section-dots` | component | 28 | mapped |  | 0 of 3 | Dots at the edge that jump between the bands of a long page |
-| Two tabs side by side `split-tabs` | layout | 28 | mapped |  | 0 of 3 | Shows two open items next to each other in one app |
+| Two tabs side by side `split-tabs` | layout | 28 | built | `windows-and-panels` | 1 of 4 | Shows two open items next to each other in one app |
 | Text in columns `text-columns` | layout | 28 | built | `content-sections` | 0 of 3 | Runs long text in newspaper columns |
-| Window `window` | component | 28 | mapped |  | 0 of 3 | Frame of a desktop app |
+| Window `window` | component | 28 | built | `windows-and-panels` | 1 of 4 | Frame of a desktop app |
 | Ribbon `ribbon` | component | 27 | reviewed | `toolbars` | 1 of 3 | Large named tools in groups, behind tabs |
 | Mode switch of a large tool `app-modes` | component | 26 | mapped |  | 0 of 3 | Moves between stages of work in one app, such as edit, colour and deliver |
 | Companion apps at the side `companion-apps-rail` | component | 26 | mapped |  | 1 of 2 | Icons at the edge that open calendar, tasks or notes |

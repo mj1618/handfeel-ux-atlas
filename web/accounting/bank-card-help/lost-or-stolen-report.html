@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report a lost or stolen card</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+[hidden] { display: none !important; }
+[tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+.page { max-width: 640px; margin-inline: auto; }
+h1, h2, h3, p { margin: 0; overflow-wrap: anywhere; }
+h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.plastic { display: grid; align-content: space-between; aspect-ratio: 1.586; width: 100%; max-width: 340px; padding: 18px 20px; border-radius: 14px; background: var(--strong); color: var(--on-strong); font-variant-numeric: tabular-nums; }
+.plastic > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; } .plastic b { font-weight: var(--fw-strong); } .plastic .no { font-size: 18px; letter-spacing: 1.2px; }
+.plastic.is-off { background: var(--surface-2); color: var(--text); box-shadow: inset 0 0 0 1px var(--line-press); }
+.lines { margin: 0; padding: 0; list-style: none; } .lines > li { display: flex; align-items: center; gap: var(--sp-3); min-height: 56px; padding-block: 8px; border-bottom: 1px solid var(--line); } .lines > li:last-child { border-bottom: 0; } .lines .grow { flex: 1; min-width: 0; } .lines .ui-num { text-align: right; }
+.end { font-size: var(--fs-13); color: var(--text-muted); }
+.page { max-width: 560px; gap: var(--sp-6); }
+.stop { display: flex; gap: var(--sp-3); align-items: center; padding: 12px 16px; border-radius: var(--r-lg); background: var(--surface-2); } .stop .ui-two { flex: 1; min-width: 0; }
+.mini { flex: none; width: 48px; aspect-ratio: 1.586; border-radius: 5px; background: var(--strong); color: var(--on-strong); display: grid; place-items: end; padding: 3px 5px; font-size: 12px; line-height: 14px; font-variant-numeric: tabular-nums; } .stop.is-off .mini { background: var(--surface); color: var(--text); box-shadow: inset 0 0 0 1px var(--line-press); }
+.ways { display: grid; gap: var(--sp-3); } .way { display: flex; align-items: center; gap: var(--sp-3); width: 100%; min-height: 72px; padding: 12px 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: var(--text); font: inherit; text-align: left; cursor: pointer; } .way:hover { background: var(--wash-1); border-color: var(--text-muted); } .way b { font-weight: var(--fw-strong); font-size: var(--fs-16); } .way .ui-two { flex: 1; min-width: 0; } .way > .ui-icon:last-child { color: var(--text-muted); }
+.part { display: grid; gap: var(--sp-5); } .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+@media (max-width: 640px) { .acts .ui-btn { width: 100%; min-height: 48px; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <h1 id="h" tabindex="-1">What happened to your card?</h1>
+  <div class="stop" id="card"></div>
+  <section class="part" id="part" aria-live="off"></section>
+  <p class="end">Example data. Times and phone numbers are invented.</p>
+</main>
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], esc = ui.escape, m = n => ui.money(n), ic = (n, s) => ui.icon(n, s);
+const DN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const day = (n, long) => { const d = ui.date.addDays(ui.date.today(), n); return (long ? DN[d.getDay()] : DN[d.getDay()].slice(0, 3)) + ' ' + d.getDate() + ' ' + (long ? MN[d.getMonth()] : MN[d.getMonth()].slice(0, 3)); };
+const pays = [['Kelso Petrol', 'Today 1:52 pm, tapped', 96.2], ['Brightside Electronics', 'Today 1:31 pm, tapped', 189], ['Corner Bean Cafe', 'Today 12:08 pm, tapped', 14.5], ['Freshfields Supermarket', 'Yesterday 6:40 pm, with PIN', 82.35]];
+let step = 'what', why = '', bad = new Set(), stopped = false;
+const heads = { what: 'What happened to your card?', failed: 'Your card is not stopped yet', kept: 'Your card is frozen', pays: 'Did you make these payments?', pick: 'Which ones were not you?', send: 'Where should the new card go?', done: 'Your new card is on its way' };
+function draw(move) {
+  $('#h').textContent = heads[step];
+  const off = stopped, gone = step === 'done';
+  $('#card').className = 'stop' + (off ? ' is-off' : '');
+  $('#card').innerHTML = `<span class="mini" aria-hidden="true">4471</span><span class="ui-two ui-two--wrap"><b>Everyday card ending 4471</b><small>${gone ? 'Cancelled for good. It cannot be used again.' : off ? 'Frozen today, 2:14 pm. Nobody can pay with it.' : step === 'failed' ? 'Still works. Payments can go through.' : 'Works now. We freeze it when you choose.'}</small></span>`;
+  $('#part').innerHTML = {
+    what: () => `<div class="ways">${[['lost', 'I lost it', 'I do not expect to find it'], ['stolen', 'It was stolen', 'Or somebody is paying with it'], ['kept', 'I may find it', 'Only freeze it for now']].map(w => `<button class="way" data-why="${w[0]}"><span class="ui-two ui-two--wrap"><b>${w[1]}</b><small>${w[2]}</small></span>${ic('chevron-right')}</button>`).join('')}</div>`,
+    failed: () => `<div class="ui-alert ui-alert--bad" role="alert">${ic('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">We could not reach the card network</p><p>Try again, or call us now on 1800 555 014. We answer day and night.</p></div></div><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" data-do="retry">Try again</button><button class="ui-btn ui-btn--lg" data-do="back">Back</button></div>`,
+    kept: () => `<p>Unfreeze it when it turns up. Rent and bills paid from your account go on as usual.</p><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" data-do="found">I found it, unfreeze</button><button class="ui-btn ui-btn--lg" data-do="gone">I cannot find it</button></div>`,
+    pays: () => `<ul class="lines">${pays.map(p => `<li><span class="ui-two grow"><span>${p[0]}</span><small>${p[1]}</small></span><b class="ui-num">${m(p[2])}</b></li>`).join('')}</ul><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" data-do="mine">Yes, all four</button><button class="ui-btn ui-btn--lg" data-do="notmine">No, not all</button></div>`,
+    pick: () => `<ul class="lines">${pays.map((p, i) => `<li><label class="ui-choice grow"><input class="ui-check ui-check--lg" type="checkbox" data-i="${i}" ${bad.has(i) ? 'checked' : ''}><span class="ui-choice__text"><span>${p[0]}</span><span class="ui-small ui-muted">${p[1]}</span></span></label><b class="ui-num">${m(p[2])}</b></li>`).join('')}</ul><p class="ui-error" id="none" hidden>${ic('alert', 'sm')}<span>Tick at least one, or go back and choose Yes.</span></p><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" data-do="ask"><span id="sum"></span></button><button class="ui-btn ui-btn--lg" data-do="topays">Back</button></div>`,
+    send: () => `<div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Address"><label class="ui-choice"><input class="ui-radio" type="radio" name="to" checked value="home"><span class="ui-choice__text"><span>Home</span><span class="ui-small ui-muted">18 Alder Street, Preston 3072</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="to" value="branch"><span class="ui-choice__text"><span>Pick up at a branch</span><span class="ui-small ui-muted">Preston, 240 High Street</span></span></label></div><p>The old card then stops for good, even if you find it.</p><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" data-do="order">Cancel old card, send a new one</button><button class="ui-btn ui-btn--lg" data-do="topays">Back</button></div>`,
+    done: () => `<ol class="ui-timeline"><li class="is-done"><b>Now</b><time>Your new card already works on this phone</time></li><li class="is-next"><b>By ${day(8, 1)}</b><time>${why2()}</time></li>${bad.size ? `<li class="is-next"><b>By ${day(14, 1)}</b><time>Our answer about ${m(total())} you did not pay</time></li>` : ''}</ol><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" data-do="wallet">${ic('mobile')}Pay with this phone</button></div><p class="ui-muted">Lumo Streaming and Harbour Gym need the new number. We remind you when the card arrives.</p>` }[step]();
+  if (step === 'pick') sum();
+  if (move) { ui.settle($('#part')); $('#h').focus(); ui.say($('#card small').textContent); }
+}
+let to = 'home'; const why2 = () => to === 'home' ? 'The plastic card reaches 18 Alder Street' : 'Ready at the Preston branch. Bring your ID';
+const total = () => [...bad].reduce((s, i) => s + pays[i][2], 0);
+const sum = () => $('#sum').textContent = bad.size ? `${bad.size} not me, ${m(total())}` : 'Go on';
+const go = s => { step = s; draw(1); };
+$('#part').addEventListener('change', e => { const i = e.target.dataset.i; if (i !== undefined) { e.target.checked ? bad.add(+i) : bad.delete(+i); $('#none').hidden = true; sum(); } if (e.target.name === 'to') to = e.target.value; });
+$('#part').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.why) { why = b.dataset.why; stopped = true; return go(why === 'kept' ? 'kept' : 'pays'); }
+  ({ retry() { b.setAttribute('aria-busy', 'true'); setTimeout(() => { stopped = true; go(why === 'kept' ? 'kept' : 'pays'); }, 700); }, back() { go('what'); }, found() { stopped = false; go('what'); ui.toast('Your card works again', { kind: 'good', action: 'Freeze', onAction() { stopped = true; go('kept'); } }); },
+    gone() { why = 'lost'; go('pays'); }, mine() { bad.clear(); go('send'); }, notmine() { go('pick'); }, topays() { go('pays'); }, ask() { if (!bad.size) { $('#none').hidden = false; return $('[data-i]').focus(); } go('send'); }, order() { b.setAttribute('aria-busy', 'true'); setTimeout(() => go('done'), 700); }, wallet() { b.outerHTML = `<button class="ui-btn ui-btn--done ui-btn--lg" aria-disabled="true">${ic('check')}Ready on this phone</button>`; ui.toast('Hold this phone to a card reader to pay', { kind: 'good' }); } })[b.dataset.do]?.(); });
+document.addEventListener('ui:state', () => { const s = ui.state; bad = new Set(s === 'not-mine' || s === 'done' ? [0, 1] : []); stopped = !['default', 'freeze-failed'].includes(s); why = 'stolen'; step = { default: 'what', 'freeze-failed': 'failed', 'only-frozen': 'kept', payments: 'pays', 'not-mine': 'pick', address: 'send', done: 'done' }[s] || 'what'; draw(); });
+</script>
+</body>
+</html>

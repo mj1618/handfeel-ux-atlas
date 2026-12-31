@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Replace card</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+[hidden] { display: none !important; }
+[tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+.page { max-width: 640px; margin-inline: auto; }
+h1, h2, h3, p { margin: 0; overflow-wrap: anywhere; }
+h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.plastic { display: grid; align-content: space-between; aspect-ratio: 1.586; width: 100%; max-width: 340px; padding: 18px 20px; border-radius: 14px; background: var(--strong); color: var(--on-strong); font-variant-numeric: tabular-nums; }
+.plastic > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; } .plastic b { font-weight: var(--fw-strong); } .plastic .no { font-size: 18px; letter-spacing: 1.2px; }
+.plastic.is-off { background: var(--surface-2); color: var(--text); box-shadow: inset 0 0 0 1px var(--line-press); }
+.lines { margin: 0; padding: 0; list-style: none; } .lines > li { display: flex; align-items: center; gap: var(--sp-3); min-height: 56px; padding-block: 8px; border-bottom: 1px solid var(--line); } .lines > li:last-child { border-bottom: 0; } .lines .grow { flex: 1; min-width: 0; } .lines .ui-num { text-align: right; }
+.end { font-size: var(--fs-13); color: var(--text-muted); }
+.page { max-width: 920px; } .cols { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: var(--sp-10); align-items: start; } .cols > * { min-width: 0; display: grid; gap: var(--sp-5); }
+.keep { color: var(--text-muted); font-size: var(--fs-13); } .ui-segment { display: flex; } .ui-segment > button { flex: 1; }
+@media (max-width: 760px) { .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .plastic { max-width: none; aspect-ratio: auto; min-height: 132px; } .go { width: 100%; min-height: 48px; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <h1 id="h" tabindex="-1">Replace your card</h1>
+  <div class="cols"><section><div id="card"></div></section><section id="part"></section></div>
+  <p class="end">Example data. Prices and times are invented.</p>
+</main>
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], esc = ui.escape, m = n => ui.money(n), ic = (n, s) => ui.icon(n, s);
+const DN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const day = (n, long) => { const d = ui.date.addDays(ui.date.today(), n); return (long ? DN[d.getDay()] : DN[d.getDay()].slice(0, 3)) + ' ' + d.getDate() + ' ' + (long ? MN[d.getMonth()] : MN[d.getMonth()].slice(0, 3)); };
+const subs = [['Harbour Gym', 34, 'Fri 1 Jan', 0], ['Citywide Phone', 45, 'Mon 4 Jan', 0], ['Lumo Streaming', 16.99, 'Mon 25 Jan', 1], ['Cloudbox storage', 4.49, 'Sat 9 Jan', 1]];
+let why = 'lost', fast = false, st = 'form', told = new Set();
+const whys = { lost: ['Lost', 'The old card stops now. It never works again, even if you find it.'], stolen: ['Stolen', 'The old card stops now. Next, we show you its last payments.'], damaged: ['Damaged', 'The old card and its number keep working until the new one arrives.'] };
+function card() { const old = st === 'form'; $('#card').innerHTML = `<div class="plastic ${old ? '' : ''}"><div><b>Everyday card</b><span>${old ? '' : 'New'}</span></div><div class="no">•••• ${old || why === 'damaged' ? '4471' : '8056'}</div><div><span>Hannah Cole</span><span>${old ? '09/29' : '12/31'}</span></div></div>`; }
+function draw(move) {
+  card(); const by = day(fast ? 1 : 8, 1);
+  $('#h').textContent = st === 'form' ? 'Replace your card' : st === 'here' ? 'Has your new card arrived?' : `Your new card arrives by ${by}`;
+  $('#part').innerHTML = st === 'form' ? `<div class="ui-field"><span class="ui-label" id="wl">What is wrong with it?</span><span class="ui-segment" role="group" aria-labelledby="wl">${Object.keys(whys).map(k => `<button aria-pressed="${k === why}" data-value="${k}">${whys[k][0]}</button>`).join('')}</span><p class="ui-help" id="whyt" aria-live="polite">${whys[why][1]}</p></div>
+    <div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Delivery"><label class="ui-choice"><input class="ui-radio" type="radio" name="d" value="post" ${fast ? '' : 'checked'}><span class="ui-choice__text"><span>By post, free</span><span class="ui-small ui-muted">By ${day(8, 1)}</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="d" value="fast" ${fast ? 'checked' : ''}><span class="ui-choice__text"><span>Courier, $12.00</span><span class="ui-small ui-muted">Tomorrow by 6 pm, needs a signature</span></span></label></div>
+    <div class="ui-field"><label class="ui-label" for="addr">Send it to</label><input class="ui-input" id="addr" value="18 Alder Street, Preston 3072" autocomplete="street-address" aria-describedby="addr-e"><p class="ui-error" id="addr-e" hidden>${ic('alert', 'sm')}<span>Write the street, number and postcode.</span></p></div>
+    <div><button class="ui-btn ui-btn--primary ui-btn--lg go" id="order"></button></div>`
+  : st === 'here' ? `<div class="ui-field" style="max-width:240px"><label class="ui-label" for="last">Last 4 digits on the new card</label><input class="ui-input ui-input--xl" id="last" inputmode="numeric" maxlength="4" autocomplete="off" aria-describedby="last-e"><p class="ui-error" id="last-e" hidden>${ic('alert', 'sm')}<span>That is not the card we sent. Look at the bottom of the front.</span></p></div><div><button class="ui-btn ui-btn--primary ui-btn--lg go" id="act">Switch it on</button></div>`
+  : `<div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary ui-btn--lg go" id="wallet">${ic('mobile')}Use it on this phone now</button></div>${why === 'damaged' ? '<p>The number stays the same, so nothing you pay by card has to change.</p>' : `<div><h2>Give these the new number</h2><ul class="lines" id="subs">${subs.map((s, i) => `<li><span class="ui-two grow"><span>${s[0]}</span><small>${m(s[1])} on ${s[2]}</small></span>${s[3] ? '<span class="ui-small ui-muted">Changes by itself</span>' : `<button class="ui-btn ui-btn--toggle" data-s="${i}" aria-pressed="${told.has(i)}" aria-label="${s[0]} has the new number">${told.has(i) ? ic('check', 'sm') + 'Done' : 'Mark done'}</button>`}</li>`).join('')}</ul></div>`}`;
+  if (st === 'form') label(); if (move) { ui.settle($('#part')); $('#h').focus(); }
+}
+const label = () => $('#order').textContent = why === 'damaged' ? (fast ? 'Send a new card, $12.00' : 'Send a new card') : 'Cancel old card, send a new one' + (fast ? ', $12.00' : '');
+$('#part').addEventListener('ui:change', e => { const v = e.detail.value; if (whys[v]) { why = v; $('#whyt').textContent = whys[v][1]; label(); } });
+$('#part').addEventListener('change', e => { if (e.target.name === 'd') { fast = e.target.value === 'fast'; label(); } if (e.target.id === 'addr') setTimeout(() => $('#addr') && bad(), 250); });
+const bad = () => { const no = !/\d.*[a-z].*\d{4}/i.test($('#addr').value); $('#addr-e').hidden = !no; $('#addr').setAttribute('aria-invalid', no); return no; };
+$('#part').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'last') $('#act').click(); });
+$('#part').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'order') { if (bad()) return $('#addr').focus(); b.setAttribute('aria-busy', 'true'); setTimeout(() => { st = 'sent'; draw(1); ui.say('New card ordered'); }, 600); }
+  if (b.id === 'wallet') { b.outerHTML = `<button class="ui-btn ui-btn--done ui-btn--lg go" aria-disabled="true">${ic('check')}Ready on this phone</button>`; ui.toast('Hold this phone to a card reader to pay', { kind: 'good' }); }
+  if (b.dataset.s) { const i = +b.dataset.s; told.has(i) ? told.delete(i) : told.add(i); b.setAttribute('aria-pressed', told.has(i)); b.innerHTML = told.has(i) ? ic('check', 'sm') + 'Done' : 'Mark done'; }
+  if (b.id === 'act') { const no = $('#last').value.trim() !== (why === 'damaged' ? '4471' : '8056'); $('#last-e').hidden = !no; $('#last').setAttribute('aria-invalid', no); if (no) return $('#last').focus(); st = 'sent'; $('#h').textContent = 'Your new card works'; $('#part').innerHTML = '<p>Cut the old one through the chip and throw it away.</p>'; card(); $('#h').focus(); } });
+document.addEventListener('ui:state', () => { const s = ui.state; why = s.startsWith('damaged') ? 'damaged' : 'lost'; fast = false; told = new Set(); st = { ordered: 'sent', arrived: 'here' }[s] || 'form'; draw(); if (s === 'address-error') { $('#addr').value = 'Alder Street'; bad(); } });
+</script>
+</body>
+</html>

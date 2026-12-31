@@ -81,3 +81,4 @@ Heading and button fill the first screen. Dates and papers follow, the buttons a
 - [Order detail pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-detail-pages.md): Look up one past order: where it is, what it cost, and what can still be done.
 - [Timeline with upcoming events](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines/next-above-past.md) in Activity and timelines: Planned events stand above a Now line and move below it when done.
 - [Candidates and job offers](https://mj1618.github.io/handfeel-ux-atlas/index/types/candidate-pages.md): Judge one applicant, meet them and make the offer
+- Alternative to [Status of the application](https://mj1618.github.io/handfeel-ux-atlas/index/types/wholesale-accounts/application-status.md) in Wholesale and trade accounts: The heading says when the answer comes, or the one thing you still have to send.

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Type a name to switch or create</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.top { display: flex; align-items: center; gap: var(--sp-2); min-height: 52px; padding: 6px var(--sp-6); border-bottom: 1px solid var(--line); } .top b { font-weight: var(--fw-strong); }
+h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; } h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } p { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; } [hidden] { display: none !important; }
+.by { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .by b { color: var(--text); font-weight: var(--fw-regular); }
+.hash { font-family: var(--font-mono); font-size: var(--fs-13); } .path { font-family: var(--font-mono); font-size: var(--fs-13); overflow-wrap: anywhere; }
+.red { display: inline-flex; align-items: center; gap: 4px; color: var(--bad); font-size: var(--fs-13); font-weight: var(--fw-medium); white-space: nowrap; }
+.diff { margin: 0; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-md); font-family: var(--font-mono); font-size: 13px; line-height: 22px; tab-size: 2; } .diff > div { width: max-content; min-width: 100%; padding: 6px 0; } .diff span { display: block; padding: 0 14px 0 28px; white-space: pre; position: relative; min-height: 22px; } .diff span::before { position: absolute; left: 12px; } .diff .is-add { background: color-mix(in oklab, var(--good) 13%, var(--surface)); } .diff .is-add::before { content: "+"; } .diff .is-del { background: color-mix(in oklab, var(--bad) 11%, var(--surface)); } .diff .is-del::before { content: "\2212"; } .diff .is-gap { color: var(--text-muted); }
+@media (max-width: 640px) { .top { padding: 6px var(--sp-4); } h1 { font-size: 22px; line-height: 28px; } }
+body { height: 100dvh; display: grid; grid-template-rows: minmax(0, 1fr) auto; } .ed { display: grid; grid-template-columns: 260px minmax(0, 1fr); min-height: 0; } .ed > * { min-width: 0; overflow: auto; } .ed aside { border-right: 1px solid var(--line); padding: var(--sp-4) 0; } .ed h2 { padding: 0 var(--sp-4) var(--sp-2); font-size: var(--fs-14); line-height: 20px; } .ed ul { margin: 0; padding: 0; list-style: none; } .ed li { display: flex; justify-content: space-between; gap: 8px; min-height: 32px; align-items: center; padding: 2px var(--sp-4); font-size: var(--fs-13); } .ed li b { color: var(--warn); font-weight: var(--fw-strong); } .ed aside p { margin: 0; padding: 0 var(--sp-4); color: var(--text-muted); font-size: var(--fs-13); }
+.code { padding: var(--sp-4) 0; font-family: var(--font-mono); font-size: 13px; line-height: 22px; } .code span { display: block; white-space: pre; } .code span::before { content: attr(data-n); display: inline-block; width: 44px; margin-right: 18px; text-align: right; color: var(--text-muted); }
+.foot { display: flex; align-items: center; gap: var(--sp-3); min-height: 40px; padding: 4px var(--sp-3); border-top: 1px solid var(--line); background: var(--surface-2); } .foot .ui-btn { min-width: 0; max-width: 100%; } .foot > span { margin-left: auto; color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; }
+.new { color: var(--accent); font-weight: var(--fw-medium); } .ui-option__text { overflow-wrap: anywhere; } .ask { padding: var(--sp-5); display: grid; gap: var(--sp-4); } .ask h2 { font-size: var(--fs-16); line-height: 24px; overflow-wrap: anywhere; } .ask .ui-choice__text { overflow-wrap: anywhere; min-width: 0; } #cmd { max-width: 600px; } @media (min-width: 641px) { #cmd { height: fit-content; } #cmd .ui-listbox { max-height: 340px; } } .from { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; } .note { margin: 0; padding: 8px var(--sp-4) var(--sp-3); font-size: var(--fs-13); color: var(--text-muted); } .note.is-bad { color: var(--bad); }
+@media (max-width: 860px) { .ed { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); } .ed aside { border-right: 0; border-bottom: 1px solid var(--line); } .foot { min-height: 56px; } .foot > span { display: none; } .code span::before { width: 26px; margin-right: 12px; } }
+</style>
+</head>
+<body>
+<div class="ed"><aside><h2>Not committed yet</h2><ul id="chg"></ul><p id="clean" hidden>Nothing. Everything is committed.</p></aside><main class="code" id="code" aria-label="total.ts" tabindex="0"></main></div>
+<footer class="foot" data-ui-foot><button class="ui-btn" id="btn" type="button" data-ui-key="mod+b"><span data-gi></span><span class="ui-truncate" id="cur"></span></button><span id="msg"></span></footer>
+<dialog class="ui-dialog ui-dialog--command" id="cmd" aria-label="Switch to a branch or make one"><div class="ui-command" id="one"><div class="ui-command__head"><i data-ui-icon="search"></i><input class="ui-command__input" id="in" type="text" role="combobox" aria-expanded="true" aria-controls="list" aria-label="Branch" placeholder="Branch name, old or new" autocomplete="off" autocapitalize="off" spellcheck="false" autofocus></div><div class="ui-listbox" id="list" role="listbox" aria-label="Branches"></div><p class="note" id="note" role="status"></p></div><form class="ask" id="two" hidden></form></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const PEOPLE = { Malik: ['Malik Osei', 'MO', 2], Priya: ['Priya Raghunathan', 'PR', 5], Ana: ['Ana Ferreira', 'AF', 3], Imogen: ['Imogen Kerr', 'IK', 1], Tomasz: ['Tomasz Lis', 'TL', 4] };
+const full = (w) => PEOPLE[w][0], face = (w, s = 'xs') => `<span class="ui-avatar ui-avatar--${s} ui-avatar--${PEOPLE[w][2]}" aria-hidden="true">${PEOPLE[w][1]}</span>`;
+/* one file through six versions, oldest first */
+const FILE = 'src/invoices/total.ts', V1 = `import { Line } from './types';
+
+export function invoiceTotals(lines: Line[]) {
+  let net = 0;
+  let taxed = 0;
+  for (const line of lines) {
+    net += line.quantity * line.price;
+    taxed += line.quantity * line.price * line.taxRate;
+  }
+  return { net, tax: taxed, total: net + taxed };
+}`;
+const V2 = `import { Line } from './types';
+import { toCents } from '../money';
+
+export type Totals = { net: number; tax: number; total: number };
+
+export function invoiceTotals(lines: Line[]): Totals {
+  let net = 0;
+  let taxed = 0;
+  for (const line of lines) {
+    const amount = lineAmount(line);
+    net += amount;
+    taxed += amount * line.taxRate;
+  }
+  const tax = Math.round(taxed);
+  return { net, tax, total: net + tax };
+}
+
+export function lineAmount(line: Line): number {
+  return line.quantity * toCents(line.price);
+}`;
+const V3 = V2.replace("{ Line }", "{ Line, Discount }").replace('(lines: Line[])', '(lines: Line[], discount?: Discount)').replace('= lineAmount(line)', '= lineAmount(line, discount)').replace('(line: Line): number {\n  return line.quantity * toCents(line.price);', '(line: Line, discount?: Discount): number {\n  const full = line.quantity * toCents(line.price);\n  if (!discount) return full;\n  return full - Math.round(full * discount.rate);');
+const V4 = V3.replace('if (!discount) return', 'if (!discount || line.isDelivery) return');
+const V5 = V4.replace('export function invoiceTotals', '// Tax is rounded on each line, as it is printed.\nexport function invoiceTotals').replace('let taxed = 0', 'let tax = 0').replace('taxed += amount * line.taxRate;', 'tax += Math.round(amount * line.taxRate);').replace('  const tax = Math.round(taxed);\n', '');
+const V6 = V5.replace('const full = line.quantity * toCents(line.price);', 'const full = Math.round(line.quantity * toCents(line.price));');
+/* hash, who, day, time, title, why, files [path, added, removed], patch, checks that went wrong, parents */
+const C = (id, who, day, time, title, why, files, patch, bad = '', parents) => ({ id, who, day, time, title, why, files, patch, bad, parents });
+const LOG = [
+  C('b41d9e7', 'Malik', '2026-12-28', '4:12 pm', 'Allow quantities with decimals', 'Two and a half hours of work came out as a fraction of a cent. The amount of a line is now rounded once.', [[FILE, 1, 1]], V6, 'tests'),
+  C('7c0a35f', 'Priya', '2026-12-28', '11:05 am', 'Show the due date in the invoice list', 'Support is asked for it several times a day.', [['src/invoices/list.tsx', 2, 0]], '   <td>{invoice.customer}</td>\n+  <td>{shortDate(invoice.dueDate)}</td>\n   <td>{money(invoice.total)}</td>', 'tests'),
+  C('e92b610', 'Ana', '2026-12-24', '2:30 pm', 'Merge bank-import', 'Brings in 2 commits: read bank files with a header line, and match payments by reference.', [['src/bank/read.ts', 64, 0], ['src/bank/match.ts', 41, 3]], '+import { matchPayments } from \'./bank/match\';\n+onUpload(readBankFile, matchPayments);', 'tests', ['30d5c8a', 'ab09c54']),
+  C('30d5c8a', 'Imogen', '2026-12-23', '5:46 pm', 'Keep the chosen currency after a reload', 'It went back to dollars each time.', [['src/settings/currency.ts', 3, 1]], '-const currency = \'AUD\';\n+const currency = saved.currency ?? \'AUD\';', 'tests'),
+  C('a6f71d2', 'Tomasz', '2026-12-22', '3:40 pm', 'Round tax on each line', 'Customers add up the printed lines and miss a cent. The tax is now rounded on every line, so the lines and the total agree.', [[FILE, 3, 3]], V5, 'tests'),
+  C('5be0943', 'Priya', '2026-12-22', '10:12 am', 'Send reminders at 9 am in the customer’s time zone', 'Reminders reached Perth at 6 in the morning.', [['src/reminders/send.ts', 4, 2]], '-const at = nineAm(company.timeZone);\n+const at = nineAm(customer.timeZone ?? company.timeZone);'),
+  C('f18c2a4', 'Malik', '2026-12-21', '4:55 pm', 'Add a filter for late invoices', '', [['src/invoices/list.tsx', 12, 1]], '+const late = (i) => !i.paid && i.dueDate < today();'),
+  C('09d7e3b', 'Ana', '2026-12-21', '9:20 am', 'Speed up the customer search', 'With 20,000 customers it took four seconds. It now looks in the index.', [['src/customers/search.ts', 9, 14]], '-return all.filter((c) => c.name.includes(text));\n+return index.search(text, { limit: 20 });'),
+  C('c3a8f56', 'Imogen', '2026-12-18', '1:15 pm', 'Update the PDF library', 'Letters with accents were missing in the printed invoice.', [['package.json', 1, 1]], '-"pdf-writer": "4.1.0"\n+"pdf-writer": "4.3.2"', 'build'),
+  C('d750b19', 'Tomasz', '2026-12-17', '2:08 pm', 'Say why a card was declined', '', [['src/payments/card.tsx', 7, 2]], '-<p>Payment failed</p>\n+<p>{reason(error.code)}</p>'),
+  C('8e2f4c0', 'Priya', '2026-12-16', '11:31 am', 'Rename client to customer everywhere, in the code, the texts, the exports and the addresses of the pages', 'Two words for one thing. Old addresses still lead to the new ones.', [['src/customers/page.tsx', 38, 38], ['src/routes.ts', 6, 4]], '-route(\'/clients/:id\', ClientPage);\n+route(\'/customers/:id\', CustomerPage);\n+redirect(\'/clients/:id\', \'/customers/:id\');'),
+  C('1f6b9da', 'Imogen', '2026-12-10', '3:05 pm', 'Leave delivery out of the discount', 'A discount is for goods. Delivery is always charged in full.', [[FILE, 1, 1]], V4),
+  C('6ad03e8', 'Ana', '2026-11-19', '10:47 am', 'Take the discount off before tax', '', [[FILE, 6, 4]], V3),
+  C('92c7b5e', 'Priya', '2026-11-03', '4:20 pm', 'Count in cents, not in dollars', 'Adding prices with decimals drifts. Everything is whole cents now, and the tax is rounded once at the end.', [[FILE, 14, 5]], V2),
+  C('47e1f0d', 'Imogen', '2026-10-12', '9:55 am', 'Add invoice totals', '', [[FILE, 11, 0]], V1),
+];
+/* work on other branches */
+const SIDE = [
+  C('d2e07b8', 'Imogen', '2026-12-28', '3:20 pm', 'Check that lines add up to the total', '', [['src/invoices/total.test.ts', 18, 0]], '+expect(sum(lines)).toBe(totals.total);', '', ['4fa6c13']),
+  C('4fa6c13', 'Imogen', '2026-12-28', '2:02 pm', 'Round once and share out the cent', 'Rounds the whole invoice, then gives the odd cent to the largest line.', [[FILE, 5, 2]], '-tax += Math.round(amount * line.taxRate);\n+taxed += amount * line.taxRate;', '', ['7c0a35f']),
+  C('0c93ea7', 'Priya', '2026-12-28', '9:40 am', 'Let customers download a receipt', '', [['src/portal/receipt.tsx', 31, 0]], '+<a href={receiptUrl(payment)}>Download receipt</a>', '', ['be5d218']),
+  C('be5d218', 'Priya', '2026-12-24', '11:15 am', 'Sign in with a link by email', 'No password to forget for people who come once a month.', [['src/portal/sign-in.tsx', 54, 0]], '+await sendSignInLink(customer.email);', '', ['7710fbc']),
+  C('ab09c54', 'Ana', '2026-12-23', '10:30 am', 'Match payments by reference', '', [['src/bank/match.ts', 41, 3]], '+return invoices.find((i) => payment.text.includes(i.number));', '', ['3e84d60']),
+  C('3e84d60', 'Ana', '2026-12-22', '5:10 pm', 'Read bank files with a header line', '', [['src/bank/read.ts', 64, 0]], '+const rows = hasHeader(file) ? file.slice(1) : file;', '', ['f18c2a4']),
+  C('7710fbc', 'Priya', '2026-12-21', '2:10 pm', 'Start the customer page', '', [['src/portal/page.tsx', 22, 0]], '+export function CustomerPage({ customer }) {', '', ['09d7e3b']),
+];
+LOG.forEach((c, i) => { c.parents ??= LOG[i + 1] ? [LOG[i + 1].id] : []; });
+const byId = (id) => LOG.find((c) => c.id === id) || SIDE.find((c) => c.id === id);
+const dayText = (iso) => { const d = ui.date.fromIso(iso), n = Math.round((ui.date.today() - d) / 864e5); return n === 0 ? 'Today' : n === 1 ? 'Yesterday' : d.toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'long' }); };
+const shortDay = (iso) => ui.date.fromIso(iso).toLocaleDateString('en-AU', { day: 'numeric', month: 'short' });
+/* lines of two texts: [' ' | '+' | '-', text, index in the new text] */
+function diff(a, b) { const A = a ? a.split('\n') : [], B = b.split('\n'), n = A.length, m = B.length, L = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0)); for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = A[i] === B[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  const out = []; let i = 0, j = 0; while (i < n || j < m) { if (i < n && j < m && A[i] === B[j]) out.push([' ', B[j], j++], i++) && 0; else if (i < n && (j >= m || L[i + 1][j] >= L[i][j + 1])) out.push(['-', A[i++]]); else out.push(['+', B[j], j++]); } return out.filter(Array.isArray); }
+const VERSIONS = LOG.filter((c) => c.files[0][0] === FILE), before = (c) => VERSIONS[VERSIONS.indexOf(c) + 1]?.patch || '';
+const rowsOf = (c) => VERSIONS.includes(c) ? diff(before(c), c.patch) : c.patch.split('\n').map((l) => [l[0], l.slice(1)]);
+/* the changed lines with two lines around them; whole: every line */
+function diffHtml(c, whole) { const r = rowsOf(c), keep = r.map((_, i) => whole || r.slice(Math.max(0, i - 2), i + 3).some((x) => x[0] !== ' ')); let out = '', gap = false; r.forEach((x, i) => { if (!keep[i]) { gap = true; return; } if (gap && out) out += '<span class="is-gap">…</span>'; gap = false; out += `<span class="${x[0] === '+' ? 'is-add' : x[0] === '-' ? 'is-del' : ''}">${esc(x[1])}</span>`; }); return `<div class="diff" tabindex="0" role="region" aria-label="What changed"><div>${out}</div></div>`; }
+const byline = (c, when = c.time) => `<span class="by">${face(c.who)}<b>${full(c.who)}</b> ${when}</span>`;
+const hashBtn = (c) => `<button class="ui-btn ui-btn--ghost ui-btn--sm hash" type="button" data-ui-copy="${c.id}" aria-label="Copy the commit id ${c.id}">${c.id}</button>`;
+$('[data-gi]').outerHTML = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6" cy="4.5" r="2"/><circle cx="6" cy="15.5" r="2"/><circle cx="14" cy="6.5" r="2"/><path d="M6 6.5v7M14 8.5c0 3-8 2-8 5"/></svg>';
+let B = [['main', 'Today'], ['fix-invoice-rounding', 'Imogen, today'], ['customer-portal', 'Priya, today'], ['bank-import', 'Ana, 23 Dec'], ['pdf-templates', 'Malik, 11 Dec'], ['release-3.8', '30 Nov']], here = 'main', changes = [FILE, 'src/invoices/list.tsx'], left = {}, from = 'main', plan = null; const input = $('#in'), list = $('#list');
+/* what git takes: no spaces, no ~^:?*[\, no two dots, no dot, slash or hyphen at the ends */
+const tidy = (s) => s.trim().normalize('NFD').replace(/\p{M}/gu, '').replace(/[\s~^:?*[\]\\@{}'"’“”,;!]+/g, '-').replace(/\.{2,}/g, '.').replace(/\/{2,}/g, '/').replace(/-{2,}/g, '-').replace(/^[-./]+|[-./]+$/g, '');
+const nav = ui.listbox(input, list, { first: true, pick(o) { if (o.dataset.base) { from = o.dataset.base; input.value = keep; mode = ''; input.placeholder = 'Branch name, old or new'; draw(); return; } if (o.dataset.from !== undefined) { keep = input.value; mode = 'from'; input.value = ''; input.placeholder = 'Start the new branch from'; draw(); return; } go(o.dataset.value, o.dataset.new !== undefined); } });
+let keep = '', mode = '';
+function draw() { const s = input.value.trim(), name = tidy(s), l = B.filter(([n]) => ui.matches(n, s) || ui.matches(n, name)), same = B.find(([n]) => n.toLowerCase() === name.toLowerCase()), note = $('#note'); note.className = 'note'; note.textContent = '';
+  const row = ([n, w], base) => `<div class="ui-option" role="option" ${base ? 'data-base' : 'data-value'}="${esc(n)}"><span class="ui-option__text">${ui.mark(n, s)}</span><span class="ui-option__end">${n === here ? 'You are here' : w}</span></div>`;
+  if (mode) { list.innerHTML = `<div class="ui-listbox__label">Start from</div>${l.map((b) => row(b, true)).join('')}`; nav.refresh(); return; }
+  const make = name && !same ? `<div class="ui-option" role="option" data-new data-value="${esc(name)}">${ui.icon('plus')}<span class="ui-option__text new">Create ${esc(name)}</span><span class="ui-option__end">from ${esc(from)}</span></div><div class="ui-option" role="option" data-from>${ui.icon('refresh')}<span class="ui-option__text">Start from another branch</span></div>` : '';
+  list.innerHTML = (l.length ? (s ? '' : '<div class="ui-listbox__label">Switch to</div>') + l.map((b) => row(b)).join('') : '') + make; if (make && name !== s) note.textContent = `Spaces and signs become hyphens: ${name}`; else if (!s) note.textContent = 'Type a new name to make a branch.'; if (s && !name) { note.className = 'note is-bad'; note.textContent = 'A name needs at least one letter or number.'; } nav.refresh(); }
+input.oninput = draw;
+function go(n, fresh) { if (n === here) { ui.close('cmd'); return; } if (ui.state === 'no-connection' && !fresh && n === 'customer-portal') { const t = $('#note'); t.className = 'note is-bad'; t.textContent = 'customer-portal is not on this computer yet, and there is no connection.'; return; }
+  plan = { n, fresh }; if (!changes.length || fresh) { move('bring'); return; } $('#one').hidden = true; const f = $('#two'), k = changes.length; f.hidden = false;
+  f.innerHTML = `<h2>What about your ${k} changed ${k === 1 ? 'file' : 'files'}?</h2><div class="ui-choices" role="radiogroup" aria-label="Changed files"><label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="leave" checked><span class="ui-choice__text"><span>Leave them on ${esc(here)}</span><span class="ui-small ui-muted">They wait there until you come back</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="bring"><span class="ui-choice__text"><span>Bring them to ${esc(n)}</span><span class="ui-small ui-muted">You go on with them there</span></span></label></div><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary ui-btn--wrap">Switch to ${esc(n)}</button><button class="ui-btn" type="button" data-back>Back</button></div>`; ui.settle(f); $('input', f).focus(); }
+function move(how) { const { n, fresh } = plan, was = here, had = changes; if (fresh) B.splice(1, 0, [n, 'You, just now']); if (how === 'leave') { left[here] = changes; changes = left[n] || []; } else if (left[n]) changes = [...new Set([...changes, ...left[n]])]; delete left[n]; here = n; ui.close('cmd'); page(); ui.toast(fresh ? `Made ${n} from ${from}. You are on it now.` : how === 'leave' ? `You are on ${n}. Your changes wait on ${was}.` : `You are on ${n}`, fresh ? { action: 'Undo', onAction() { B = B.filter((b) => b[0] !== n); here = was; changes = had; page(); } } : {}); }
+$('#two').onsubmit = (e) => { e.preventDefault(); move(new FormData(e.target).get('w')); }; $('#two').onclick = (e) => { if (e.target.closest('[data-back]')) { $('#two').hidden = true; $('#one').hidden = false; input.focus(); } };
+function page() { $('#cur').textContent = here; $('#btn').setAttribute('aria-label', `Branch ${here}, switch or create`); $('#chg').innerHTML = changes.map((f) => `<li><span class="ui-truncate">${f.split('/').pop()}</span><b title="Changed">M</b></li>`).join(''); $('#clean').hidden = !!changes.length; $('#msg').textContent = Object.entries(left).filter(([, f]) => f.length).map(([b, f]) => `${f.length} changed files wait on ${b}`).join(', '); $('#code').innerHTML = V6.split('\n').map((l, i) => `<span data-n="${i + 1}">${esc(l) || ' '}</span>`).join(''); }
+const show = (text = '') => { mode = ''; from = here; input.placeholder = 'Branch name, old or new'; $('#two').hidden = true; $('#one').hidden = false; input.value = text; draw(); if (!$('#cmd').open) ui.open('cmd', $('#btn')); };
+$('#btn').onclick = () => show(); $('#cmd').addEventListener('keydown', (e) => { if (e.key === 'Escape' && mode) { e.preventDefault(); mode = ''; input.value = keep; input.placeholder = 'Branch name, old or new'; draw(); } });
+document.addEventListener('ui:state', () => { if (ui.state === 'nothing-changed') changes = []; page(); queueMicrotask(() => setTimeout(() => { if (ui.state === 'changed-files') { show(); go('customer-portal'); } else if (ui.state === 'no-connection') { show(); go('customer-portal'); } else show(ui.state === 'default' ? 'fix rounding' : ''); }, 60)); });
+</script>
+</body>
+</html>

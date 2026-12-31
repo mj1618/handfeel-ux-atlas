@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Status of a trade account application</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+main { max-width: 960px; margin: 0 auto; padding: 48px 32px 72px; display: grid; gap: var(--sp-8); }
+h1 { margin: 0; font-size: 32px; line-height: 40px; letter-spacing: -.02em; text-wrap: balance; } .lead { margin: var(--sp-2) 0 0; font-size: var(--fs-16); line-height: 24px; max-width: 58ch; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: var(--sp-8) 72px; align-items: start; } h2 { margin: 0 0 var(--sp-3); font-size: var(--fs-16); }
+.act { display: grid; gap: var(--sp-4); max-width: 520px; justify-items: start; } .act:empty { display: none; } .act .ui-drop { width: 100%; }
+.offer { width: 100%; }
+@media (max-width: 860px) { main { padding: 28px 16px 56px; } h1 { font-size: 26px; line-height: 34px; } .cols { grid-template-columns: minmax(0, 1fr); } .act .ui-btn--lg { width: 100%; } }
+</style>
+</head>
+<body>
+<main>
+  <header aria-live="polite"><h1 id="t" tabindex="-1"></h1><p class="lead" id="p"></p></header>
+  <div class="act" id="act"></div>
+  <div class="cols"><section><h2>How far it is</h2><ol class="ui-timeline" id="line"></ol></section>
+    <section><h2>What you sent</h2><dl class="ui-dl ui-dl--rows"><div><dt>Business</dt><dd>Fielding Home</dd></div><div><dt>To pay</dt><dd>In 30 days</dd></div><div><dt>Reference</dt><dd class="ui-num">TA-1187</dd></div></dl><p style="margin:var(--sp-4) 0 0"><button class="ui-btn" id="ask">Ask a question</button></p></section></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="q" aria-labelledby="q-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="q-t">Ask Marlow Kitchenware</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="text">Your question</label><textarea class="ui-textarea" id="text" rows="4" autofocus aria-describedby="text-e"></textarea><p class="ui-error" id="text-e" hidden><i data-ui-icon="alert sm"></i><span>Type your question first</span></p></div></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" id="send">Send question</button></div></dialog>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+const whole = (n) => `$${Math.round(n).toLocaleString('en-AU')}`;
+const inDays = (n) => ui.date.addDays(ui.date.today(), n);
+const day = (d) => `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`;
+let at = ({ 'paper-missing': 'paper', open: 'open', 'card-only': 'card', declined: 'no' })[ui.state] || 'check';
+const V = {
+  check: { t: `You hear from us by ${day(inDays(2))}`, p: 'We are waiting for one of your two suppliers to answer. There is nothing you need to do.', a: '<button class="ui-btn" data-do="remind">Remind Calder Linen</button>',
+    l: [['Application sent', day(inDays(-1)), 1], ['Company checked', 'Today, 9:20 am', 1], ['Suppliers asked', 'Osei Imports answered. Calder Linen has not yet', 2], ['Our decision', `By ${day(inDays(2))}`, 0]] },
+  paper: { t: 'We need your resale certificate', p: `The photo you sent is cut off at the bottom, so we cannot read the date. Send it by ${day(inDays(11))}, or the application closes.`, a: `<label class="ui-drop"><i data-ui-icon="upload"></i><b>Add the certificate</b><span>PDF or photo, all four corners in the picture</span><input type="file" id="paper" accept=".pdf,image/*" aria-label="Add the certificate"></label>`,
+    l: [['Application sent', day(inDays(-1)), 1], ['Company checked', 'Today, 9:20 am', 1], ['Certificate', 'Waiting for you', 2], ['Suppliers asked', '', 0], ['Our decision', '2 working days after your certificate', 0]] },
+  open: { t: 'Your trade account is open', p: 'You see trade prices as soon as you sign in.', a: `<dl class="ui-dl ui-dl--rows offer"><div><dt>You pay</dt><dd><b>50% less than the shop price</b></dd></div><div><dt>You can owe up to</dt><dd class="ui-num"><b>$2,000</b></dd></div><div><dt>Time to pay</dt><dd><b>30 days after delivery</b></dd></div><div><dt>First order from</dt><dd class="ui-num"><b>$300</b></dd></div></dl><button class="ui-btn ui-btn--primary ui-btn--lg" data-do="shop">Shop at trade prices</button>`,
+    l: [['Application sent', day(inDays(-3)), 1], ['Company checked', day(inDays(-2)), 1], ['Suppliers asked', 'Both answered', 1], ['Account open', 'Today, 11:05 am', 1]] },
+  card: { t: 'Your account is open. Pay by card for now', p: 'One supplier did not answer, so we cannot offer 30 days yet. After three orders by card we look at it again, without a new application.', a: '<button class="ui-btn ui-btn--primary ui-btn--lg" data-do="shop">Shop at trade prices</button>',
+    l: [['Application sent', day(inDays(-6)), 1], ['Company checked', day(inDays(-5)), 1], ['Suppliers asked', 'One of two answered', 1], ['Account open, by card', 'Today, 11:05 am', 1]] },
+  no: { t: 'We cannot open a trade account for you', p: 'A shop 300 metres from you already sells Marlow, and we promised them the area until June 2027.', a: '<button class="ui-btn" data-do="later">Write to me in June 2027</button>',
+    l: [['Application sent', day(inDays(-3)), 1], ['Company checked', day(inDays(-2)), 1], ['Area checked', day(inDays(-1)), 1], ['Not possible now', 'Today, 11:05 am', 3]] } };
+function draw(focus) { const v = V[at]; $('t').textContent = v.t; $('p').textContent = v.p; $('act').innerHTML = v.a; ui.enhance($('act'));
+  $('act').querySelectorAll('[data-ui-icon]').forEach((i) => { i.outerHTML = ui.icon(i.dataset.uiIcon); });
+  $('line').innerHTML = v.l.map(([a, w, k]) => `<li class="${k === 1 ? 'is-done' : k ? 'is-now' : 'is-next'}">${k > 1 ? `<b>${a}</b>` : `<span>${a}</span>`}${w ? `<time>${w}</time>` : ''}</li>`).join(''); if (focus) { ui.settle($('act')); $('t').focus(); } }
+const doneBtn = (b, text) => { b.className = 'ui-btn ui-btn--done'; b.innerHTML = `${ui.icon('check')}${text}`; b.setAttribute('aria-disabled', 'true'); b.removeAttribute('data-do'); ui.say(text); };
+$('act').addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (!b) return; const d = b.dataset.do; if (d === 'remind') doneBtn(b, 'Reminder sent'); if (d === 'later') doneBtn(b, 'We will write to you'); if (d === 'shop') ui.toast('The shop opens with your prices'); });
+$('act').addEventListener('ui:files', (e) => { const n = e.detail.files[0]?.name; if (!n) return; at = 'check'; V.check.p = `We have your certificate, ${n}. There is nothing more you need to do.`; draw(true); });
+$('ask').addEventListener('click', () => { $('text-e').hidden = true; ui.open('q', $('ask')); });
+$('send').addEventListener('click', () => { if (!$('text').value.trim()) { $('text-e').hidden = false; $('text').focus(); return; } $('text').value = ''; ui.close('q'); ui.toast('Question sent. We answer by email.', { kind: 'good' }); });
+draw();
+</script>
+</body>
+</html>

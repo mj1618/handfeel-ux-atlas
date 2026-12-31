@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playable loading screen</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* The picture behind every screen of the game. All colours come from the tokens. */
+.gs { --w: var(--c6); --lift: 0px; --v: oklch(from var(--w) .68 .16 h); --sky: color-mix(in oklab, oklch(from var(--accent) .72 .13 h) 30%, var(--surface)); --ground: color-mix(in oklab, var(--v) 88%, var(--text)); position: relative; isolation: isolate; overflow: hidden; min-height: 100dvh; background: var(--sky); color: var(--text); }
+.gs-pic { position: absolute; inset: 0; width: 100%; height: calc(100% - var(--lift)); z-index: -1; }
+/* --lift keeps the ground above whatever stands at the bottom edge */
+.gs::before { content: ""; position: absolute; inset: auto 0 0; height: var(--lift); margin-top: -1px; background: var(--ground); z-index: -1; }
+.gs-pic .cloud { fill: color-mix(in oklab, var(--surface) 70%, var(--sky)); }
+.gs-pic .sun { fill: oklch(from var(--c4) .84 .14 h); }
+.gs-pic .h1 { fill: color-mix(in oklab, var(--v) 34%, var(--sky)); }
+.gs-pic .h2 { fill: color-mix(in oklab, var(--v) 64%, var(--sky)); }
+.gs-pic .h3 { fill: var(--ground); }
+.gs-pic .t1 { fill: color-mix(in oklab, var(--v) 80%, var(--text)); }
+.gs-pic .t2 { fill: color-mix(in oklab, var(--text) 45%, var(--sky)); }
+.gs-pic .t3 { fill: color-mix(in oklab, var(--surface) 75%, var(--sky)); }
+.gs-pic .t4 { fill: none; stroke: color-mix(in oklab, var(--text) 45%, var(--sky)); stroke-width: 6; }
+.pip-b { fill: var(--accent-2); } .pip-e { fill: var(--on-accent-2); } .pip-m { fill: none; stroke: var(--on-accent-2); stroke-width: 3; stroke-linecap: round; }
+.pip-l { fill: color-mix(in oklab, var(--c6) 80%, var(--text)); } .pip-s { fill: color-mix(in oklab, var(--text) 22%, transparent); }
+.gs h1, .gs h2 { margin: 0; letter-spacing: -.03em; line-height: 1.05; text-wrap: balance; }
+.gs-play { position: fixed; inset: 0; z-index: 20; display: grid; justify-items: center; align-content: start; gap: 16px; padding: max(12vh, 48px) 24px 24px; text-align: center; }
+.gs-play[hidden] { display: none; }
+.gs-play p { margin: 0; font-size: var(--fs-16); } .gs-play h2 { font-size: clamp(32px, 6vw, 56px); font-weight: 800; }
+@keyframes hop { 50% { transform: translateY(-34px); } }
+.pip--run { animation: hop .7s var(--ease-out) infinite; }
+@media (prefers-reduced-motion: reduce) { .pip--run { animation: none; } }
+/* This screen */
+.run { display: grid; grid-template-rows: auto 1fr auto; touch-action: manipulation; }
+.run__top { padding: clamp(32px, 8vh, 72px) 24px 0; text-align: center; }
+.run h1 { font-size: clamp(32px, 5.5vw, 60px); font-weight: 850; letter-spacing: -.04em; }
+.score { display: block; margin-top: 12px; font-size: 20px; }
+.track { position: relative; min-height: 260px; cursor: pointer; border: 0; padding: 0; width: 100%; background: none; }
+.track:focus-visible { outline-offset: -6px; }
+.track svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.log { fill: color-mix(in oklab, var(--c2) 55%, var(--text)); } .ring { fill: oklch(from var(--c4) .84 .1 h); }
+.ground { fill: var(--ground); }
+.run__foot { display: flex; align-items: center; gap: 16px; min-height: 88px; padding: 16px clamp(16px, 4vw, 48px); background: var(--surface); }
+.run__foot p { margin: 0; font-size: 18px; font-weight: 600; flex: 1; min-width: 0; }
+.run__foot .ui-progress { flex: 3; min-width: 0; height: 12px; border-radius: 6px; }
+.run__foot[data-mode="ready"] .ui-progress, .run__foot[data-mode="failed"] .ui-progress { display: none; }
+.run .gs-pic .h3 { display: none; }
+@media (max-width: 640px) { .run__foot { flex-wrap: wrap; gap: 10px 16px; padding: 16px; } .run__foot .ui-progress { flex: 1 0 100%; } }
+</style>
+</head>
+<body>
+<main class="gs run" id="screen">
+  <div class="run__top"><h1 id="head">Jump while you wait</h1><output class="score ui-num" id="score"></output></div>
+  <button class="track" id="track" aria-label="Jump"><svg aria-hidden="true"><rect class="ground" x="0" width="100%" height="80"/><g id="logs"></g><g id="pip"></g></svg></button>
+  <div class="run__foot" id="foot"><p id="msg" role="status"></p><progress class="ui-progress" id="prog" max="100" aria-label="Loading Meadow 8"></progress><button class="ui-btn ui-btn--primary ui-btn--xl" id="go" hidden></button></div>
+</main>
+<section class="gs gs-play" id="play" aria-label="Level" hidden></section>
+<script>
+/* ---- the invented game, the same in every option ---- */
+const NAMES = ['First Steps', 'Low Bridge', 'Duck Pond', 'Stone Wall', 'Old Windmill', 'Orchard', 'Mill Road', 'Windy Ridge', 'Rope Bridge', 'Owl Wood', 'Cliff Path', 'Lookout Tower'];
+const THINGS = ['trees', 'bridge', 'pond', 'wall', 'mill', 'trees', 'wall', 'mill', 'bridge', 'trees', 'pond', 'tower'];
+const BEST = ['0:41', '0:52', '1:08', '0:59', '1:31', '1:02', '1:17'];
+const THREE = ['0:45', '0:55', '1:00', '1:00', '1:10', '1:05', '1:10', '1:10', '1:15', '1:20', '1:20', '1:30'];
+const STARS = [3, 3, 2, 3, 1, 3, 2];
+const WORLDS = [{ name: 'Meadow', w: '--c6', need: 0 }, { name: 'Harbour', w: '--c1', need: 24 }, { name: 'Canyon', w: '--c2', need: 50 }, { name: 'Glacier', w: '--c3', need: 80 }];
+const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+
+/* ---- drawing ---- */
+const PIP = '<ellipse class="pip-s" rx="36" ry="6"/><g class="pip-g"><path class="pip-b" d="M-30-8v-34a30 30 0 0 1 60 0v34a8 8 0 0 1-8 8h-44a8 8 0 0 1-8-8z"/><path class="pip-l" d="M-2-70c0-16 12-24 28-22 0 14-12 24-28 22z"/><circle class="pip-e" cx="2" cy="-44" r="5"/><circle class="pip-e" cx="20" cy="-44" r="5"/><path class="pip-m" d="M5-29q6 6 12 0"/></g>';
+const hillY = (y, a, l, s) => (x) => y + a * Math.sin(x / l + s) + a * .4 * Math.sin(x / l * 2.3 + s * 2);
+function thing(kind, x, y) {
+  const tree = (dx, r) => `<path class="t2" d="M${x + dx - 4} ${y + 10}v-${r * 1.6}h8v${r * 1.6}z"/><circle class="t1" cx="${x + dx}" cy="${y - r * 1.7}" r="${r}"/>`;
+  if (kind === 'mill') return `<path class="t3" d="M${x - 26} ${y + 14}l9-104h34l9 104z"/><path class="t2" d="M${x - 20} ${y - 88}a20 20 0 0 1 40 0z"/><g transform="translate(${x} ${y - 88}) rotate(24)"><path class="t2" d="M-4-74h22v60h-22zM4 74h-22v-60h22zM74-4v22h-60v-22zM-74 4v-22h60v22z"/></g>`;
+  if (kind === 'tower') return `<path class="t3" d="M${x - 24} ${y + 14}v-140h48v140z"/><path class="t2" d="M${x - 34} ${y - 124}l34-44 34 44z"/><path class="t2" d="M${x - 8} ${y - 96}h16v26h-16z"/>`;
+  if (kind === 'bridge') return `<path class="t4" d="M${x - 110} ${y - 8}q110 60 220 0M${x - 110} ${y - 48}q110 60 220 0M${x - 110} ${y - 60}v70M${x + 110} ${y - 60}v70M${x - 40} ${y - 24}v40M${x + 40} ${y - 24}v40"/>`;
+  if (kind === 'pond') return `<ellipse class="t3" cx="${x}" cy="${y + 40}" rx="120" ry="20"/>${tree(130, 28)}`;
+  if (kind === 'wall') return `<path class="t2" d="M${x - 110} ${y + 16}v-46h44v-14h40v14h52v-14h40v14h44v46z"/>${tree(-150, 32)}`;
+  return tree(-70, 32) + tree(0, 44) + tree(66, 30);
+}
+const cloud = (x, y, k) => `<path class="cloud" transform="translate(${x} ${y}) scale(${k})" d="M-70 20a24 24 0 0 1 8-46 36 36 0 0 1 66-12 30 30 0 0 1 46 24 18 18 0 0 1 4 34z"/>`;
+function scene({ seed = 1, kind = 'mill', x = 880, pip = null, box = '0 0 1200 700', extra = '', sun = 760 + seed * 37 % 200, fit = 'xMidYMax' } = {}) {
+  const hill = (c, f) => { let d = 'M0 700'; for (let i = 0; i <= 1200; i += 20) d += `L${i} ${f(i).toFixed(1)}`; return `<path class="${c}" d="${d}V700z"/>`; };
+  const back = hillY(470, 34, 210, seed), mid = hillY(545, 26, 170, seed * 1.7);
+  return `<svg class="gs-pic" viewBox="${box}" preserveAspectRatio="${fit} slice" aria-hidden="true"><circle class="sun" cx="${sun}" cy="250" r="54"/>${cloud(sun - 330, 200, 1)}${cloud(sun + 190, 330, .7)}${hill('h1', back)}${hill('h2', mid)}${thing(kind, x, mid(x))}${hill('h3', hillY(628, 5, 240, seed))}${extra}${pip === null ? '' : `<g transform="translate(${pip} 634)">${PIP}</g>`}</svg>`;
+}
+
+/* ---- starting a level: the same small stand-in everywhere ---- */
+let cameFrom;
+function play(name, seed = 1, w = '--c6') {
+  cameFrom = document.activeElement;
+  const el = $('#play'); el.style.setProperty('--w', `var(${w})`);
+  el.innerHTML = `${scene({ seed, pip: 600, kind: THINGS[seed % 12] })}<p>You are playing</p><h2 tabindex="-1">${ui.escape(name)}</h2><button class="ui-btn ui-btn--xl" id="leave">Leave the level</button>`;
+  $('.pip-g', el).classList.add('pip--run');
+  el.hidden = false; $('main').inert = true; $('h2', el).focus(); ui.settle(el);
+  $('#leave').onclick = () => { el.hidden = true; $('main').inert = false; document.dispatchEvent(new Event('left')); cameFrom?.isConnected && cameFrom.focus(); };
+}
+
+/* ---- a real controller: the D-pad works as arrow keys, the lower button as Enter, the right one as Escape ---- */
+const PAD = { 0: 'Enter', 1: 'Escape', 12: 'ArrowUp', 13: 'ArrowDown', 14: 'ArrowLeft', 15: 'ArrowRight' };
+let padOn = false; const held = {};
+function readPad() {
+  for (const g of navigator.getGamepads()) if (g) g.buttons.forEach((b, i) => {
+    const k = `${g.index}/${i}`;
+    if (b.pressed !== !!held[k]) { held[k] = b.pressed; document.dispatchEvent(new CustomEvent('pad', { detail: { button: i, down: b.pressed, id: g.id } })); }
+    if (!b.pressed || held[k] === 'sent' || !PAD[i]) return;
+    held[k] = 'sent';
+    const el = document.activeElement || document.body, go = el.dispatchEvent(new KeyboardEvent('keydown', { key: PAD[i], bubbles: true, cancelable: true }));
+    if (go && PAD[i] === 'Enter' && el.matches('button, a')) el.click();
+  });
+  requestAnimationFrame(readPad);
+}
+addEventListener('gamepadconnected', () => { if (!padOn) { padOn = true; readPad(); } });
+/* ---- the small game ---- */
+const SECONDS = 20, SPEED = 300, track = $('#track');
+let done = 0, mode = 'loading', y = 0, vy = 0, logs = [], count = 0, best = 0, trip = 0, last = 0, wait = .8, moving = false, seen = false;
+$('#screen').insertAdjacentHTML('afterbegin', scene({ seed: 8, kind: 'mill' }));
+$('#pip').innerHTML = PIP;
+const size = () => ({ w: track.clientWidth, floor: track.clientHeight - 56, x: Math.min(track.clientWidth * .28, 320) });
+const jump = () => { if (y === 0 && mode !== 'still') { vy = 620; seen = true; } };
+track.addEventListener('pointerdown', (e) => { e.preventDefault(); track.focus({ preventScroll: true }); jump(); });
+/* Space, up and a controller's lower button jump wherever the focus is, except on Start and Try again. */
+addEventListener('keydown', (e) => {
+  if (!$('#play').hidden || e.repeat || e.target.closest('#go')) return;
+  if (e.key === ' ' || e.key === 'ArrowUp' || (e.key === 'Enter' && e.target === track)) { e.preventDefault(); jump(); }
+  else if (e.key === 'Enter' && mode === 'ready') $('#go').click();
+});
+track.addEventListener('click', (e) => { if (e.detail === 0) jump(); });
+function draw() {
+  const { floor, x } = size();
+  $('.ground').setAttribute('y', floor - 4);
+  $('#pip').setAttribute('transform', `translate(${x} ${floor})`);
+  $('.pip-g').setAttribute('transform', `translate(0 ${-y}) rotate(${trip > 0 ? 24 : 0})`);
+  $('#logs').innerHTML = logs.map((l) => `<g transform="translate(${l.x.toFixed(1)} ${floor})"><path class="log" d="M-20-${l.h}h40v${l.h}h-40z"/><ellipse class="ring" cx="0" cy="-${l.h}" rx="20" ry="7"/></g>`).join('');
+}
+function drawScore() { $('#score').textContent = !seen ? (matchMedia('(pointer: coarse)').matches ? 'Tap to jump' : 'Press Space to jump') : `${count} in a row${best > count ? `, best ${best}` : ''}`; }
+function step(dt) {
+  const { w, x } = size();
+  if (y > 0 || vy > 0) { y += vy * dt; vy -= 1750 * dt; if (y <= 0) { y = 0; vy = 0; } }
+  trip = Math.max(0, trip - dt);
+  /* The first log stops in front of the figure until somebody has jumped once. */
+  if (!seen && logs[0] && logs[0].x - x <= 130) return;
+  wait -= dt; if (seen && wait <= 0) { logs.push({ x: w + 30, h: 34 + Math.random() * 26 }); wait = 1.5 + Math.random() * 1.3; }
+  for (const l of logs) {
+    l.x -= SPEED * dt;
+    if (seen && !l.met && Math.abs(l.x - x) < 40 && y < l.h - 8) { l.met = true; count = 0; trip = .5; drawScore(); }
+    if (!l.met && l.x < x - 46) { l.met = true; count++; best = Math.max(best, count); drawScore(); }
+  }
+  logs = logs.filter((l) => l.x > -40);
+}
+function set(next) {
+  mode = next; $('#foot').dataset.mode = mode; const b = $('#go'); b.hidden = mode === 'loading' || mode === 'still';
+  $('#msg').textContent = { loading: 'Loading Meadow 8', still: 'Loading Meadow 8', ready: 'Meadow 8 is ready', failed: 'Meadow 8 did not load. Your game is saved.' }[mode];
+  b.textContent = mode === 'failed' ? 'Try again' : 'Start';
+}
+$('#go').onclick = () => { if (mode === 'failed') { set('loading'); track.focus(); } else play('Meadow 8', 8); };
+document.addEventListener('left', () => begin(0));
+function begin(from) { done = from; logs = []; y = vy = 0; count = 0; wait = .8; set(moving ? 'loading' : 'still'); drawScore(); draw(); }
+function tick(now) {
+  const dt = Math.min(40, now - (last || now)) / 1000; last = now;
+  if ($('#play').hidden && !hf.paused && !hf.preview) {
+    if (moving) { step(dt); draw(); }
+    if (mode === 'loading' || mode === 'still') { done = Math.min(100, done + dt * 100 / SECONDS); $('#prog').value = done; if (done >= 100) set('ready'); }
+  }
+  requestAnimationFrame(tick);
+}
+document.addEventListener('ui:state', () => {
+  /* With reduced motion there is no game: the same screen, standing still, with the bar. */
+  moving = !still.matches; $('#track').disabled = !moving; seen = false;
+  $('#head').textContent = moving ? 'Jump while you wait' : 'Meadow 8'; $('#score').hidden = !moving;
+  begin(30); $('#prog').value = done; logs = moving ? [{ x: size().x + Math.min(320, size().w * .5), h: 46 }] : [];
+  if (hf.preview) { y = 120; seen = true; count = 6; drawScore(); logs[0] && (logs[0].x = size().x + 20); }
+  if (ui.state === 'ready') { done = 100; set('ready'); }
+  if (ui.state === 'failed') set('failed');
+  draw();
+});
+addEventListener('resize', draw);
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>

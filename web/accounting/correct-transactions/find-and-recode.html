@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find and recode transactions</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.wrap { max-width: 1040px; margin: 0 auto; padding-bottom: 120px; }
+.find { display: grid; grid-template-columns: minmax(0, 1fr) 220px 200px; gap: 12px; }
+.found { margin: 0; outline: none; display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; min-height: 28px; }
+#all2 { display: none; margin-left: auto; }
+.lock { color: var(--text-muted); display: inline-flex; } .was { color: var(--text-muted); text-decoration: line-through; }
+.bar { position: fixed; z-index: 3; left: 0; right: 0; bottom: 0; background: var(--surface); border-top: 1px solid var(--line-press); padding: 12px 32px; }
+.bar__in { max-width: 976px; margin: 0 auto; display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr) auto; gap: 12px 16px; align-items: end; } .bar__n { align-self: center; } .bar__n b { display: block; }
+.effect td:last-child { white-space: nowrap; }
+.runs li { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); } .runs { list-style: none; margin: 0; padding: 0; } .runs .ui-two { flex: 1 1 300px; }
+@media (max-width: 700px) { #all2 { display: inline-flex; } .find { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .find > :first-child { grid-column: 1 / -1; } .bar { padding: 12px 16px; } .bar__in { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .bar__n { grid-column: 1 / -1; display: flex; justify-content: space-between; } .bar__in > .ui-btn { grid-column: 1 / -1; } .wrap { padding-bottom: 230px; } }
+</style>
+</head>
+<body>
+<main class="ui-page wrap">
+  <h1 class="ui-title" style="margin:0">Find and recode</h1>
+  <div class="ui-tabs" role="tablist" aria-label="Recode"><button class="ui-tab" role="tab" aria-controls="p-find" id="tab-find">Find</button><button class="ui-tab" role="tab" aria-controls="p-runs" id="tab-runs">Past changes</button></div>
+  <section id="p-find" class="ui-stack">
+    <div class="find"><div class="ui-field"><label class="ui-label" for="q">Supplier, text or amount</label><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></div>
+      <div class="ui-field"><label class="ui-label" for="acc">Now booked to</label><span class="ui-select"><select id="acc"><option value="">Any account</option></select></span></div>
+      <div class="ui-field"><label class="ui-label" for="since">Period</label><span class="ui-select"><select id="since"><option value="7">Since 1 July</option><option value="10">Since 1 October</option><option value="12">December</option></select></span></div></div>
+    <p class="found" id="found" role="status" tabindex="-1"></p>
+    <div id="table"></div>
+  </section>
+  <section id="p-runs"><ul class="runs" id="runs"></ul></section>
+</main>
+<form class="bar" id="bar" data-ui-foot hidden><div class="bar__in"><div class="bar__n"><b id="n"></b><span class="ui-num" id="s"></span></div>
+  <div class="ui-field"><label class="ui-label" for="to">New account</label><span class="ui-select"><select id="to"></select></span></div>
+  <div class="ui-field"><label class="ui-label" for="tax">Tax</label><span class="ui-select"><select id="tax"><option value="">Leave as it is</option><option>GST 10%</option><option>No GST</option></select></span></div>
+  <button class="ui-btn ui-btn--primary ui-btn--lg" id="review">Review</button></div></form>
+<dialog class="ui-dialog ui-dialog--sheet" id="check"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="check-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="check-b"></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="go" autofocus></button></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, usd = (n) => ui.money(n), sum = (a) => a.reduce((s, x) => s + x.sum, 0);
+const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`;
+const ACC = ['Advertising', 'Freight', 'Meals', 'Office supplies', 'Rent', 'Repairs', 'Software', 'Travel', 'Utilities'], MON = { 7: 'Jul', 8: 'Aug', 9: 'Sep', 10: 'Oct', 11: 'Nov', 12: 'Dec' }, LOCKED = 8;
+const START = () => { const out = []; let id = 0; for (let m = 12; m >= 7; m--) for (const [d, name, note, acc, tax, base, step] of [[27, 'Brightline Software', 'Monthly plan', 'Office supplies', 'GST 10%', 149, 0], [21, 'Harbour Freight', 'Deliveries', 'Freight', 'GST 10%', 720, 40], [18, 'Paperhouse Wholesale', 'Paper and envelopes', 'Office supplies', 'GST 10%', 210.4, 12], [15, 'City Power', 'Direct debit', 'Utilities', 'GST 10%', 398.2, 5], [12, 'Brightline Software', 'Extra users', 'Office supplies', 'GST 10%', 49, 0], [9, 'Metro Fuel', 'Card ending 4471', 'Travel', 'GST 10%', 88.6, 3], [2, 'Dock Street Property', 'Rent', 'Rent', 'GST 10%', 3250, 0]]) out.push({ id: ++id, m, d, name, note, acc, tax, sum: base + step * (m % 4), locked: m <= LOCKED }); return out; };
+let rows = START(), ticked = new Set(), fresh = new Set();
+const RUNS = () => [{ when: '12 December, 4:05 pm', who: 'Ruth Adeyemi', what: '6 transactions from Travel to Meals', ids: null }, { when: '30 August, 10:22 am', who: 'Imogen Kerr', what: '3 transactions from Repairs to Rent', shut: 'August is locked, so this can no longer be undone' }];
+let runs = RUNS();
+$('#acc').insertAdjacentHTML('beforeend', ACC.map((a) => `<option>${a}</option>`).join('')); $('#to').innerHTML = '<option value="">Choose an account</option>' + ACC.map((a) => `<option>${a}</option>`).join('');
+const hits = () => rows.filter((r) => ui.matches(`${r.name} ${r.note} ${r.sum.toFixed(2)}`, $('#q').value) && (!$('#acc').value || r.acc === $('#acc').value) && r.m >= +$('#since').value);
+const chosen = () => rows.filter((r) => ticked.has(r.id));
+function draw() {
+  const list = hits(), free = list.filter((r) => !r.locked), shut = list.length - free.length; ticked = new Set([...ticked].filter((id) => free.some((r) => r.id === id)));
+  $('#found').innerHTML = `<b>${list.length} found</b>${shut ? `<span class="ui-muted">${shut} in locked months ${shut === 1 ? 'is' : 'are'} left out</span>` : ''}${free.length ? `<button class="ui-btn ui-btn--sm" id="all2">${ticked.size === free.length ? 'Untick all' : `Tick all ${free.length}`}</button>` : ''}`;
+  if ($('#all2')) $('#all2').onclick = () => { ticked = new Set(ticked.size === free.length ? [] : free.map((r) => r.id)); draw(); $('#all2').focus(); };
+  $('#table').innerHTML = list.length ? `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th class="is-check"><input class="ui-check" type="checkbox" id="all" aria-label="Tick all that can be changed"></th><th>Date</th><th>Supplier</th><th>Account</th><th>Tax</th><th class="is-num">Amount</th></tr></thead><tbody>${list.map((r) => `<tr ${ticked.has(r.id) ? 'aria-selected="true"' : ''}><td class="is-check" data-m="check">${r.locked ? `<span class="lock" role="img" aria-label="Locked month" title="Locked month">${ui.icon('lock', 'sm')}</span>` : `<input class="ui-check" type="checkbox" data-id="${r.id}" ${ticked.has(r.id) ? 'checked' : ''} aria-label="${r.name}, ${r.d} ${MON[r.m]}, ${usd(r.sum)}">`}</td><td class="ui-num" data-m="meta">${r.d} ${MON[r.m]}</td><td data-m="title"><span class="ui-two"><span>${ui.mark(r.name, $('#q').value)}</span><small>${ui.mark(r.note, $('#q').value)}</small></span></td><td data-m="status">${r.was && r.was !== r.acc ? `<span class="was">${r.was}</span> ` : ''}${fresh.has(r.id) ? `<b>${r.acc}</b>` : r.acc}</td><td>${r.tax}</td><td class="is-num" data-m="end">${ui.money(r.sum, '')}</td></tr>`).join('')}</tbody></table></div>`
+    : `<div class="ui-empty"><h3>Nothing found</h3><p>No transaction fits “${esc($('#q').value)}” with this account and period.</p><div class="ui-empty__actions"><button class="ui-btn" id="wide">Search all accounts since 1 July</button></div></div>`;
+  if ($('#wide')) $('#wide').onclick = () => { $('#acc').value = ''; $('#since').value = '7'; if (!hits().length) $('#q').value = ''; draw(); $('#q').focus(); };
+  const all = $('#all'); if (all) { all.checked = free.length && ticked.size === free.length; all.indeterminate = ticked.size > 0 && ticked.size < free.length; all.disabled = !free.length; all.onchange = () => { ticked = new Set(all.checked ? free.map((r) => r.id) : []); draw(); $('#all').focus(); }; }
+  bar();
+}
+function bar() { const c = chosen(); $('#bar').hidden = !c.length || !$('#p-find').offsetParent; $('#n').textContent = `${c.length} ticked`; $('#s').textContent = usd(sum(c)); $('#review').textContent = `Review ${many(c.length, 'change')}`; }
+let last = null;
+$('#table').addEventListener('click', (e) => { const c = e.target.closest('[data-id]'); if (!c) return; const boxes = $$('#table [data-id]'), i = boxes.indexOf(c); if (e.shiftKey && last !== null) boxes.slice(Math.min(i, last), Math.max(i, last) + 1).forEach((b) => { b.checked = c.checked; }); last = i;
+  ticked = new Set(boxes.filter((b) => b.checked).map((b) => +b.dataset.id)); boxes.forEach((b) => b.closest('tr').toggleAttribute('aria-selected', false) || (b.checked && b.closest('tr').setAttribute('aria-selected', 'true'))); $('#all').checked = ticked.size === boxes.length; $('#all').indeterminate = ticked.size > 0 && ticked.size < boxes.length; $('#all2').textContent = ticked.size === boxes.length ? 'Untick all' : `Tick all ${boxes.length}`; bar(); });
+for (const id of ['#q', '#acc', '#since']) $(id).addEventListener('input', () => { fresh.clear(); last = null; draw(); });
+$('#bar').onsubmit = (e) => { e.preventDefault(); const to = $('#to').value, tax = $('#tax').value, c = chosen(); if (!to && !tax) { $('#to').setAttribute('aria-invalid', 'true'); $('#to').focus(); ui.toast('Choose the new account or tax first', { kind: 'warn' }); return; }
+  const move = c.filter((r) => to && r.acc !== to), from = {}; move.forEach((r) => { from[r.acc] = (from[r.acc] || 0) + r.sum; });
+  $('#check-t').textContent = `Recode ${many(c.length, 'transaction')}?`;
+  $('#check-b').innerHTML = (move.length ? `<table class="ui-table effect"><thead><tr><th>Account</th><th class="is-num">Changes by</th></tr></thead><tbody>${Object.entries(from).map(([a, s]) => `<tr><td>${a}</td><td class="is-num">${usd(-s)}</td></tr>`).join('')}<tr><td><b>${to}</b></td><td class="is-num"><b>+${usd(sum(move))}</b></td></tr></tbody></table>` : to && !tax ? `<p>They are all in ${to} already.</p>` : '')
+    + `<p>${tax ? `Tax becomes ${tax}. This changes your next GST return.` : 'Profit and GST stay the same.'} ${$('#found .ui-muted') ? $('#found .ui-muted').textContent + '.' : ''}</p>`;
+  $('#go').textContent = `Recode ${c.length}`; $('#go').disabled = !tax && !move.length; ui.open('check'); ui.settle($('#check')); };
+$('#to').onchange = () => $('#to').removeAttribute('aria-invalid');
+$('#go').onclick = () => { const to = $('#to').value, tax = $('#tax').value, c = chosen(), old = c.map((r) => ({ ...r })), froms = [...new Set(c.map((r) => r.acc))].join(', '); ui.close('check');
+  c.forEach((r) => { if (to) { r.was = r.acc; r.acc = to; } if (tax) r.tax = tax; }); fresh = new Set(c.map((r) => r.id)); const run = { when: 'Today, 9:12 am', who: 'Imogen Kerr', what: `${many(c.length, 'transaction')} ${to ? `from ${froms} to ${to}` : `to ${tax}`}`, old }; runs.unshift(run);
+  if ($('#acc').value && to) $('#acc').value = ''; ticked.clear(); $('#to').value = ''; $('#tax').value = ''; draw(); drawRuns(); ui.settle($('#table')); $('#found').focus({ preventScroll: true });
+  ui.toast(`${many(c.length, 'transaction')} recoded`, { action: 'Undo', onAction: () => back(run), ms: 10000 }); };
+function back(run) { run.old?.forEach((o) => { const r = rows.find((x) => x.id === o.id); r.acc = o.acc; r.tax = o.tax; delete r.was; }); run.undone = true; fresh.clear(); draw(); drawRuns(); ui.say('Recode undone'); }
+function drawRuns() { $('#runs').innerHTML = runs.map((r, i) => `<li><span class="ui-two ui-two--wrap"><span>${r.what}</span><small>${r.when}, ${r.who}${r.shut ? `. ${r.shut}` : ''}</small></span>${r.undone ? '<span class="ui-badge">Undone</span>' : r.shut ? ui.icon('lock') : `<button class="ui-btn ui-btn--sm" data-run="${i}">Undo</button>`}</li>`).join(''); }
+$('#runs').onclick = (e) => { const b = e.target.closest('[data-run]'); if (b) { const r = runs[+b.dataset.run]; back(r); ui.toast('Accounts are back as they were'); } };
+$('.ui-tabs').addEventListener('ui:change', () => setTimeout(bar));
+document.addEventListener('ui:state', (e) => queueMicrotask(() => { const s = e.detail?.value ?? ui.state; $('#q').value = s === 'nothing-found' ? 'Brightlime' : 'Brightline'; $('#acc').value = s === 'nothing-found' ? '' : 'Office supplies'; $('#q').dispatchEvent(new Event('input')); drawRuns();
+  if (s === 'nothing-found') return; ticked = new Set(hits().filter((r) => !r.locked).map((r) => r.id)); $('#to').value = 'Software'; draw(); if (s === 'review') setTimeout(() => $('#review').click(), 50); if (s === 'recoded') { $('#go').click(); } if (s === 'past-changes') setTimeout(() => $('#tab-runs').click(), 0); }));
+</script>
+</body>
+</html>

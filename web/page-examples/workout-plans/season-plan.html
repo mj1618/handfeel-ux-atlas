@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Season plan with phases</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+[hidden] { display: none !important; }
+[tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+.page { max-width: 640px; margin-inline: auto; }
+h1, h2, h3, p { margin: 0; overflow-wrap: anywhere; }
+h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.lines { margin: 0; padding: 0; list-style: none; } .lines > li { display: flex; align-items: center; gap: var(--sp-3); min-height: 56px; padding-block: 8px; border-bottom: 1px solid var(--line); } .lines > li:last-child { border-bottom: 0; } .lines .grow { flex: 1; min-width: 0; } .lines .ui-num { text-align: right; }
+.end { font-size: var(--fs-13); color: var(--text-muted); }
+.page { max-width: 1120px; } .plot { display: grid; gap: 6px; } .bars { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 3px; height: 210px; align-items: end; border-bottom: 1px solid var(--line-press); } .w { position: relative; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; display: flex; align-items: end; border-radius: 4px 4px 0 0; } .w i { display: block; width: 100%; border-radius: 4px 4px 0 0; background: color-mix(in oklab, var(--k) 55%, var(--surface)); } .w:hover { background: var(--wash-1); } .w[aria-pressed="true"] i { background: var(--k); } .w[aria-pressed="true"] { background: var(--wash-2); }
+.k0 { --k: var(--c1); } .k1 { --k: var(--c2); } .k2 { --k: var(--c3); } .k3 { --k: var(--c4); }
+.strip { --g: 3px; position: relative; display: grid; height: 44px; gap: var(--g); } .ph { min-width: 0; display: grid; align-content: center; padding: 0 8px; border-radius: var(--r-md); background: color-mix(in oklab, var(--k) 18%, var(--surface)); font-size: var(--fs-13); line-height: 16px; white-space: nowrap; overflow: hidden; } .ph + .ph { padding-left: 16px; } .ph b { font-weight: var(--fw-strong); overflow: hidden; text-overflow: ellipsis; }
+.h { position: absolute; top: 0; bottom: 0; width: 24px; margin-left: -12px; padding: 0; border: 0; background: none; cursor: ew-resize; touch-action: none; display: grid; place-items: center; } .h::after { content: ""; width: 6px; height: 28px; border-radius: 3px; background: var(--surface); box-shadow: 0 0 0 1px var(--text-muted); } .h:hover::after, .h:focus-visible::after { background: var(--accent); }
+.ends { display: flex; justify-content: space-between; gap: 12px; font-size: var(--fs-13); color: var(--text-muted); }
+.low { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-10); } .low .ui-stepper { width: 128px; } .low .dot { flex: none; width: 10px; height: 10px; border-radius: 3px; background: var(--k); } .wd { display: flex; align-items: center; justify-content: space-between; gap: 8px; } .race { display: flex; gap: 8px; align-items: center; } .race .ui-control { width: 170px; }
+@media (max-width: 760px) { .low { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .bars { gap: 2px; height: 170px; } .strip { --g: 2px; } .ph { padding: 0 0 0 5px; font-size: 12px; letter-spacing: -.02em; } .ph + .ph { padding-left: 5px; } .ph b { text-overflow: clip; } .h::after { width: 4px; } .ph span { display: none; } .race { width: 100%; } .race .ui-control { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="h"></h1></div><div class="ui-pagehead__actions"><div class="race"><label for="race">Race day</label><div class="ui-control" data-ui-date id="rb"><input class="ui-input" id="race" data-value="2027-05-02" data-min="2027-01-10"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div></div><p class="ui-pagehead__lead" id="lead"></p></header>
+  <div id="warn"></div>
+  <section class="plot" aria-label="Hours each week"><div class="bars" id="bars"></div><div class="strip" id="strip"></div><div class="ends"><span>Today, Mon 28 Dec</span><span id="end"></span></div></section>
+  <div class="low"><section id="week" aria-live="polite"></section><section><h2>Phases</h2><ul class="lines" id="phases"></ul></section></div>
+  <p class="end">Example data, not medical advice.</p>
+</main>
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], esc = ui.escape, m = n => ui.money(n), ic = (n, s) => ui.icon(n, s);
+const DN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const day = (n, long) => { const d = ui.date.addDays(ui.date.today(), n); return (long ? DN[d.getDay()] : DN[d.getDay()].slice(0, 3)) + ' ' + d.getDate() + ' ' + (long ? MN[d.getMonth()] : MN[d.getMonth()].slice(0, 3)); };
+const N = ['Base', 'Build', 'Peak', 'Taper'], WHY = ['Easy running, a little more each week', 'One fast run a week', 'Runs at race pace', 'Less running, fresh legs'];
+let L = [7, 6, 3, 2], race = '2027-05-02', at = 0, past = null; const sum = a => a.reduce((s, x) => s + x, 0), tot = () => sum(L), startOf = k => sum(L.slice(0, k));
+const phase = w => { let k = 0, r = w; while (r >= L[k]) r -= L[k++]; return [k, r]; };
+function hours(w) { const [k, r] = phase(w), l = L[k] > 1 ? r / (L[k] - 1) : 1; const h = k === 0 ? 3 + 2 * l : k === 1 ? 5 + 1.5 * l : k === 2 ? 6.5 : 4.5 - 2 * l; return Math.round(h * (k < 3 && w % 4 === 3 ? .7 : 1) * 2) / 2; }
+const easy = w => phase(w)[0] < 3 && w % 4 === 3, hh = h => `${Math.floor(h)} h${h % 1 ? ' 30' : ''}`;
+function bars() { const max = 7; $('#bars').innerHTML = [...Array(tot()).keys()].map(w => `<button class="w k${phase(w)[0]}" data-w="${w}" aria-pressed="${w === at}" tabindex="${w === at ? 0 : -1}" aria-label="Week ${w + 1}, ${N[phase(w)[0]]}, ${hh(hours(w))}"><i style="height:${hours(w) / max * 100}%"></i></button>`).join(''); }
+function strip() { $('#strip').style.gridTemplateColumns = `repeat(${tot()}, minmax(0, 1fr))`; $('#strip').innerHTML = L.map((n, k) => `<div class="ph k${k}" style="grid-column:span ${n}"><b>${N[k]}</b><span>${n} ${n === 1 ? 'week' : 'weeks'}</span></div>`).join('') + [1, 2, 3].map(k => `<button class="h" role="slider" data-h="${k}" style="left:calc((100% + var(--g)) * ${startOf(k) / tot()} - var(--g) / 2)" aria-label="${N[k]} starts in week" aria-valuemin="${startOf(k - 1) + 2}" aria-valuemax="${startOf(k + 1)}" aria-valuenow="${startOf(k) + 1}"></button>`).join(''); }
+function week() { const [k, r] = phase(at), h = hours(at), last = at === tot() - 1; const long = Math.round(h * .4 * 6) * 10; $('#week').innerHTML = `<div class="wd"><h2>Week ${at + 1}, ${day(at * 7)} to ${day(at * 7 + 6)}</h2><span class="ui-row"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-go="-1" aria-label="Week before" ${at ? '' : 'disabled'}>${ic('chevron-left')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-go="1" aria-label="Next week" ${last ? 'disabled' : ''}>${ic('chevron-right')}</button></span></div><p class="ui-muted">${N[k]}, ${easy(at) ? 'an easy week' : WHY[k].toLowerCase()}. ${hh(h)} in all.</p><ul class="lines">${(last ? [['Tuesday', 'Easy run', '30 min'], ['Thursday', 'Short run with four fast minutes', '20 min'], [DN[ui.date.fromIso(race).getDay()], '21 km race', '']] : [['Tuesday', k === 1 || k === 2 ? k === 1 ? 'Fast run' : 'Run at race pace' : 'Easy run', `${Math.round(h * .25 * 6) * 10} min`], ['Thursday', 'Easy run and strength', `${Math.round(h * .35 * 6) * 10} min`], ['Sunday', 'Long run', `${long} min`]]).map(x => `<li><span class="ui-two grow"><span>${x[1]}</span><small>${x[0]}</small></span><span class="ui-num ui-muted">${x[2]}</span></li>`).join('')}</ul>`; }
+function phases() { $('#phases').innerHTML = L.map((n, k) => `<li class="k${k}"><span class="dot"></span><span class="ui-two ui-two--wrap grow"><span>${N[k]}</span><small>${WHY[k]}</small></span><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-k="${k}" data-v="-1" aria-label="${N[k]} one week shorter" ${n > 1 ? '' : 'disabled'}>${ic('minus', 'sm')}</button><span class="ui-num" style="flex:1;align-self:center;text-align:center" aria-label="${n} weeks">${n} wk</span><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-k="${k}" data-v="1" aria-label="${N[k]} one week longer" ${L[k === 3 ? 2 : k + 1] > 1 ? '' : 'disabled'}>${ic('plus', 'sm')}</button></div></li>`).join(''); }
+function draw() { at = Math.min(at, tot() - 1); $('#h').textContent = '21 km in ' + tot() + ' weeks'; const pk = Math.max(...[...Array(tot()).keys()].map(hours)); $('#lead').textContent = `From ${hh(hours(0))} a week up to ${hh(pk)}, with an easy week every fourth.`; const d = ui.date.fromIso(race); $('#end').textContent = `Race, ${DN[d.getDay()].slice(0, 3)} ${d.getDate()} ${MN[d.getMonth()].slice(0, 3)}`; $('#warn').innerHTML = tot() < 8 ? `<div class="ui-alert ui-alert--warn">${ic('alert')}<div class="ui-alert__body"><p class="ui-alert__title">${tot()} weeks are short for 21 km</p><p>Base was cut first. Choose a later race, or plan 10 km instead.</p></div></div>` : ''; bars(); strip(); week(); phases(); }
+function border(k, w) { const lo = startOf(k - 1) + 1, hi = startOf(k + 1) - 1; w = Math.min(hi, Math.max(lo, w)); const d = w - startOf(k); if (!d) return; L[k - 1] += d; L[k] -= d; draw(); }
+function fit(n) { const t = n >= 8 ? 2 : 1, p = n >= 12 ? 3 : n >= 7 ? 2 : 1, b = Math.max(1, Math.min(6, Math.round((n - t - p) * .46))); return [Math.max(1, n - t - p - b), b, p, t]; }
+const pick = (w, f) => { at = Math.max(0, Math.min(tot() - 1, w)); bars(); week(); if (f) $(`[data-w="${at}"]`).focus(); };
+$('#bars').onclick = e => { const b = e.target.closest('.w'); if (b) pick(+b.dataset.w, 1); }; $('#bars').onkeydown = e => { const o = { ArrowLeft: -1, ArrowRight: 1, Home: -99, End: 99 }[e.key]; if (o) { e.preventDefault(); pick(at + o, 1); } };
+$('#week').onclick = e => { const g = e.target.closest('[data-go]')?.dataset.go; if (g) { pick(at + +g); ($(`[data-go="${g}"]:not(:disabled)`) || $('[data-go]:not(:disabled)')).focus(); } };
+$('#phases').onclick = e => { const b = e.target.closest('[data-v]'); if (!b) return; const k = +b.dataset.k, v = +b.dataset.v, o = k === 3 ? 2 : k + 1; L[k] += v; L[o] -= v; draw(); ($(`[data-k="${k}"][data-v="${v}"]:not(:disabled)`) || $(`[data-k="${k}"]:not(:disabled)`)).focus(); ui.say(`${N[k]} ${L[k]} weeks, ${N[o]} ${L[o]} weeks`); };
+let dr = null; const undo = was => { if (was !== JSON.stringify(L)) ui.toast(`${N.map((n, i) => `${n} ${L[i]}`).join(', ')} weeks`, { action: 'Undo', onAction() { L = JSON.parse(was); draw(); } }); };
+$('#strip').addEventListener('pointerdown', e => { const h = e.target.closest('.h'); if (h) { dr = { k: +h.dataset.h, was: JSON.stringify(L) }; e.preventDefault(); } });
+document.addEventListener('pointermove', e => { if (!dr) return; const r = $('#strip').getBoundingClientRect(); border(dr.k, Math.round((e.clientX - r.left) / r.width * tot())); });
+for (const t of ['pointerup', 'pointercancel']) document.addEventListener(t, () => { if (!dr) return; const { k, was } = dr; dr = null; $(`[data-h="${k}"]`).focus(); undo(was); });
+$('#strip').onkeydown = e => { const h = e.target.closest('.h'), o = { ArrowLeft: -1, ArrowRight: 1, ArrowDown: -1, ArrowUp: 1 }[e.key]; if (!h || !o) return; e.preventDefault(); const k = +h.dataset.h; border(k, startOf(k) + o); $(`[data-h="${k}"]`).focus(); };
+const weeksTo = v => Math.ceil((Math.round((ui.date.fromIso(v) - ui.date.today()) / 864e5) + 1) / 7);
+$('#rb').addEventListener('ui:change', e => { const v = e.detail.value; if (!v || v === race) return; const was = [race, L]; race = v; L = fit(weeksTo(v)); draw(); ui.toast(`Fitted to ${tot()} weeks`, { action: 'Undo', onAction() { [race, L] = was; $('#rb').uiSet(race); draw(); } }); });
+document.addEventListener('ui:state', () => { const s = ui.state; race = { 'race-earlier': '2027-04-04', 'too-short': '2027-02-07' }[s] || '2027-05-02'; L = s === 'default' || s === 'week-chosen' ? [7, 6, 3, 2] : fit(weeksTo(race)); if (s === 'longer-base') L = [9, 4, 3, 2]; at = s === 'week-chosen' ? 9 : 0; draw(); if (race !== '2027-05-02') queueMicrotask(() => $('#rb').uiSet(race)); });
+</script>
+</body>
+</html>

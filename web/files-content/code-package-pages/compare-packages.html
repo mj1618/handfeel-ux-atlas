@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare packages side by side</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); overflow-wrap: break-word; } h1, h2, h3, h4, p, dl, dd, ul, ol, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } [hidden] { display: none !important; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } h1:focus, h2:focus { outline: 0; }
+.fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 32px 32px 48px; display: grid; gap: 24px; } .wrap > *, .cols > * { min-width: 0; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 40px; align-items: start; }
+.cmd { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 6px 6px 6px 14px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface-2); } .cmd code { flex: 1; padding: 0; background: none; min-width: 0; font: var(--fs-14)/20px var(--font-mono); overflow-wrap: anywhere; }
+.read { display: grid; gap: 12px; line-height: 22px; max-width: 68ch; } .read h2 { margin-top: 12px; } .read pre { margin: 0; padding: 14px 16px; overflow-x: auto; border-radius: var(--r-md); background: var(--surface-2); font: var(--fs-13)/20px var(--font-mono); } .read ul { display: grid; gap: 4px; padding-left: 20px; list-style: disc; } .read code { font: var(--fs-13)/20px var(--font-mono); }
+.facts > div { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-top: 1px solid var(--line); } .facts > div:first-child { border-top: 0; } .facts dt { color: var(--text-muted); } .facts dd { text-align: right; min-width: 0; font-variant-numeric: tabular-nums; }
+a.ui-link, button.ui-link { display: inline-block; min-height: 24px; min-width: 24px; }
+@media (max-width: 860px) { .wrap { padding: 20px 16px 40px; } .cols { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
+@media (max-width: 640px) { h1 { font-size: 22px; line-height: 28px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+/* ---- this option ---- */
+.t { --n: 3; display: grid; } .r { display: grid; grid-template-columns: 200px repeat(var(--n), minmax(0, 1fr)); gap: 0 24px; padding: 12px 0; border-top: 1px solid var(--line); align-items: start; } .r > :first-child { color: var(--text-muted); } .r.hd { border-top: 0; padding-top: 0; }
+.hd h2 { overflow-wrap: anywhere; } .hd .who { display: grid; gap: 6px; justify-items: start; } .v { font-variant-numeric: tabular-nums; display: grid; gap: 2px; justify-items: start; } .v .warn, .v .bad { display: inline-flex; gap: 6px; align-items: start; font-weight: var(--fw-medium); } .v .bad { color: var(--bad); } .v .warn { color: var(--warn); } .v .ui-icon { flex: none; margin-top: 2px; }
+.bar { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; justify-content: space-between; } .bar .ui-field { flex: 0 1 320px; } .ends { border-top: 1px solid var(--line-press); }
+@media (max-width: 760px) { .r { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 4px 14px; } .r > :first-child { grid-column: 1 / -1; font-size: var(--fs-13); } .r.hd > :first-child { display: none; } .hd h2 { font-size: var(--fs-14); line-height: 20px; } .bar .ui-field { flex: 1 1 100%; } .hd .ui-btn { white-space: normal; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header><h1>Compare packages</h1><p class="ui-muted">Up to three that do the same job</p></header>
+  <div class="bar"><div class="ui-field" id="addbox"><label class="ui-label" for="add">Add a package</label><div class="ui-combo" data-ui-combo id="combo"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="add" placeholder="Name of a package"></div><div class="ui-listbox" role="listbox" aria-label="Packages"></div></div></div>
+    <label class="ui-choice" style="padding-bottom:8px"><input class="ui-switch" type="checkbox" role="switch" id="diff"><span>Only what differs</span></label></div>
+  <div id="out"></div>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], icon = ui.icon, esc = ui.escape, num = (n) => n.toLocaleString('en-AU');
+/* ---- this option ---- */
+const P = { 'invoice-pdf': { t: 'Invoices from plain data', w: 84120, y: '+64% in a year', last: ['12 days ago'], sec: ['None known'], open: ['14 open', 'Half answered in 2 days'], who: ['3 people'], kb: 212, dep: 2, lic: ['MIT'], ty: 'Included', cv: 'Yes' },
+  'bill-printer': { t: 'Bills and receipts', w: 131900, y: '-22% in a year', last: ['2 years ago', '', 'warn'], sec: ['1 known, not fixed', '', 'bad'], open: ['208 open', 'Half answered in 5 months', 'warn'], who: ['1 person'], kb: 1840, dep: 31, lic: ['MIT'], ty: 'Separate package', cv: 'Yes' },
+  'paper-layout': { t: 'Any document, you draw the invoice', w: 402600, y: '+8% in a year', last: ['5 weeks ago'], sec: ['None known'], open: ['96 open', 'Half answered in 6 days'], who: ['11 people'], kb: 690, dep: 6, lic: ['GPL-3.0', 'Your code may have to be open too', 'warn'], ty: 'Included', cv: 'Yes' },
+  'invoice-kit': { t: 'Invoices with templates', w: 9300, y: 'New this year', last: ['4 days ago'], sec: ['None known'], open: ['3 open', 'Half answered in 1 day'], who: ['2 people'], kb: 340, dep: 4, lic: ['MIT'], ty: 'Included', cv: 'No' } };
+const size = (n) => n >= 1000 ? `${(n / 1000).toFixed(1)} MB` : `${n} KB`, ROWS = [['Last version', (p) => p.last], ['Security problems', (p) => p.sec], ['Downloads last week', (p) => [num(p.w), p.y]], ['Problems people reported', (p) => p.open], ['Looked after by', (p) => p.who], ['Licence', (p) => p.lic], ['Size with all it needs', (p) => [size(p.kb), `${p.dep} other packages`]], ['Types', (p) => [p.ty]], ['Works in the browser', (p) => [p.cv]]];
+let on = { default: ['invoice-pdf', 'bill-printer', 'paper-layout'], two: ['invoice-pdf', 'invoice-kit'], empty: [], 'one-failed': ['invoice-pdf', 'bill-printer', 'paper-layout'] }[ui.state] || ['invoice-pdf', 'bill-printer', 'paper-layout'], broken = ui.state === 'one-failed' ? 'bill-printer' : '';
+const combo = $('#combo'), box = $('#addbox');
+const cell = ([a, b, k]) => `<div class="v"><span class="${k || ''}">${k ? icon('alert', 'sm') : ''}<span>${a}</span></span>${b ? `<span class="fine">${b}</span>` : ''}</div>`;
+const options = () => { $('.ui-listbox', combo).innerHTML = Object.keys(P).filter((n) => !on.includes(n)).map((n) => `<div class="ui-option" role="option" data-value="${n}" data-label="${n}"><span class="ui-two"><span>${n}</span><small>${P[n].t}</small></span></div>`).join(''); combo.uiRefresh?.(); };
+const draw = () => { box.hidden = on.length >= 3; options(); const good = on.filter((n) => n !== broken);
+  if (!on.length) { $('#out').innerHTML = '<div class="ui-empty"><h3>Nothing to compare yet</h3><p>Add two packages, or start with these.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" data-start>Three ways to make a PDF invoice</button></div></div>'; return; }
+  const rows = ROWS.filter(([, f]) => !$('#diff').checked || good.length < 2 || new Set(good.map((n) => f(P[n])[0])).size > 1);
+  $('#out').innerHTML = `<div class="t" style="--n:${on.length}"><div class="r hd"><span></span>${on.map((n) => `<div class="who"><h2>${n}</h2><span class="fine">${P[n].t}</span><button class="ui-btn ui-btn--sm" data-off="${n}" aria-label="Remove ${n}">Remove</button></div>`).join('')}</div>${rows.map(([h, f], i) => `<div class="r ${i ? '' : 'ends'}" role="group" aria-label="${h}"><span>${h}</span>${on.map((n) => n === broken ? (i ? '<div class="v ui-muted">Not loaded</div>' : `<div class="v"><span>Could not be loaded</span><button class="ui-btn ui-btn--sm" data-again>Try again</button></div>`) : cell(f(P[n]))).join('')}</div>`).join('')}</div>`; };
+combo.addEventListener('ui:change', (e) => { const n = e.detail.value; if (!P[n] || on.includes(n) || on.length > 2) return; on = [...on, n]; ui.say(`${n} added`); queueMicrotask(() => { combo.uiSet(''); $('#add').value = ''; draw(); }); });
+$('#diff').addEventListener('change', draw);
+$('#out').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if ('start' in b.dataset) on = ['invoice-pdf', 'bill-printer', 'paper-layout']; if ('again' in b.dataset) broken = ''; if (b.dataset.off) { const n = b.dataset.off, i = on.indexOf(n), was = on; on = on.filter((x) => x !== n); ui.toast(`${n} removed`, { action: 'Undo', onAction() { on = was; draw(); } }); draw(); ($$('[data-off]')[Math.max(0, i - 1)] || $('#add')).focus(); return; } draw(); });
+document.addEventListener('ui:state', draw, { once: true }); draw();
+</script>
+</body>
+</html>

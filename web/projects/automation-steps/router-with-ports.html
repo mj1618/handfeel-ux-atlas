@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Switch with outputs on a canvas</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .rule { width: 560px; max-width: calc(100vw - 16px); } .cond { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; } .cond > * { flex: 1 1 130px; min-width: 0; } .cond > .cond__join { flex: 0 0 72px; margin-right: 60%; } .cond > .ui-btn { flex: none; }
+  .rule__foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; } .rule__foot [data-ui-close] { margin-left: auto; }
+  .try { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; } .try .ui-select { min-width: 0; max-width: 100%; }
+  @media (max-width: 640px) { .rule { width: 100vw; max-width: none; } .cond > * { flex-basis: 100%; } .cond > .cond__join { margin-right: 0; } .try, .try .ui-select { width: 100%; } }
+  html, body { height: 100%; } .page { display: grid; grid-template-rows: auto minmax(0, 1fr); height: 100dvh; min-height: 560px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: space-between; padding: 12px 24px; border-bottom: 1px solid var(--line); background: var(--surface); } .bar .ui-help { margin: 0; }
+  .canvas { position: relative; overflow: auto; background: radial-gradient(circle, var(--line) 1px, transparent 1px) 0 0 / 24px 24px var(--bg); } .field { position: relative; width: max(100%, 1232px); height: max(100%, 640px); }
+  .wires { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; } .wires path { fill: none; stroke: var(--line-field); stroke-width: 1.5; } .wires path.is-on { stroke: var(--accent); stroke-width: 3; } .wires path.is-new { stroke: var(--accent); stroke-dasharray: 5 5; }
+  .node { position: absolute; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); } .node.is-on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); } .node.is-over { background: var(--wash-accent); border-color: var(--accent); }
+  .node__h { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 20px 8px 14px; cursor: grab; touch-action: none; user-select: none; border-radius: var(--r-lg); } .node__h > .ui-icon { flex: none; color: var(--text-muted); } .node__h span { flex: 1; min-width: 0; } .step { width: 232px; } .switch { width: 356px; } .switch .node__h { font-weight: var(--fw-strong); font-size: var(--fs-16); }
+  .out { position: relative; display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 4px 26px 4px 14px; border-top: 1px solid var(--line); } .out > span:first-child { flex: none; width: 14px; color: var(--text-muted); font-size: var(--fs-13); } .out .ui-btn[data-rule] { flex: 1; min-width: 0; justify-content: start; white-space: normal; height: auto; min-height: 36px; text-align: left; font-weight: var(--fw-regular); } .out em { flex: 1; font-style: normal; padding-left: 13px; } .out .is-bad { color: var(--bad); border-color: var(--bad); }
+  .port { position: absolute; right: -9px; top: calc(50% - 9px); width: 18px; height: 18px; padding: 0; border: 2px solid var(--text-muted); border-radius: 50%; background: var(--surface); cursor: crosshair; touch-action: none; z-index: 1; } .port::after { content: ""; position: absolute; inset: -14px; } .port:hover, .port.is-from { border-color: var(--accent); background: var(--wash-accent); } .port.has { background: var(--text-muted); } .is-on > .port.has, .out.is-hit > .port.has { background: var(--accent); border-color: var(--accent); }
+  .lost { position: absolute; left: calc(100% + 16px); top: calc(50% - 10px); width: max-content; font-size: var(--fs-13); line-height: 20px; color: var(--warn); background: var(--bg); padding: 0 6px; }
+  .foot { display: flex; gap: 8px; padding: 8px 14px; border-top: 1px solid var(--line); align-items: center; justify-content: space-between; } .list { display: none; }
+  @media (max-width: 760px) { html, body { height: auto; } .page { display: block; height: auto; } .bar { padding: 12px 16px; } .bar .ui-help, .canvas { display: none; } .list { display: grid; gap: 28px; padding: 20px 16px 64px; } .list h2 { margin: 0 0 8px; font-size: var(--fs-16); line-height: 24px; } .link { display: grid; gap: 8px; padding: 14px 0; border-top: 1px solid var(--line); } .link .ui-btn { min-height: 44px; justify-content: start; white-space: normal; text-align: left; height: auto; } .link .is-bad { color: var(--bad); border-color: var(--bad); } .link__to { display: grid; grid-template-columns: 64px minmax(0, 1fr); align-items: center; gap: 8px; } .link.is-hit { border-top: 2px solid var(--accent); } .link .ui-small { color: var(--accent); } .link__t { display: flex; align-items: center; gap: 8px; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="bar">
+<div class="try"><label class="ui-label" for="try">Try with</label><span class="ui-select"><select id="try"></select></span></div>
+    <p class="ui-help">Drag from a dot to a step, or press the dot</p></header>
+  <section class="canvas" aria-label="Canvas"><div class="field" id="field"><svg class="wires" id="wires" aria-hidden="true"></svg></div></section>
+  <section class="list" id="list" aria-label="Switch and steps"></section>
+</main>
+<div class="ui-menu" id="to" popover aria-label="Connect to"></div>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc } = ui;
+  const ORDERS = [
+    { no: '10482', who: 'Hannah Whitlock', total: 3480, items: 12, country: 'Australia', type: 'Trade' },
+    { no: '10481', who: 'Dev Anand', total: 212.5, items: 1, country: 'New Zealand', type: 'Retail' },
+    { no: '10479', who: 'Oluwaseun Adeyemi-Clarke', total: 1960, items: 4, country: 'Australia', type: 'Retail' },
+    { no: '10476', who: 'Mei Tanaka', total: 5120, items: 20, country: 'Japan', type: 'Trade' },
+  ];
+  const FORK = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v5M10 8c0 4-5 2-5 7M10 8c0 4 5 2 5 7M3 13l2 2.5 2-2.5M13 13l2 2.5 2-2.5"/></svg>';
+  const FIELD = { total: ['Order total', 'money'], items: ['Number of items', 'number'], country: ['Country', ['Australia', 'New Zealand', 'Japan', 'Singapore']], type: ['Customer type', ['Trade', 'Retail']] };
+  const OPS = { number: { gt: 'is more than', lt: 'is less than', eq: 'is exactly' }, list: { is: 'is', not: 'is not' } }, kindOf = (f) => (Array.isArray(FIELD[f][1]) ? 'list' : 'number');
+  const C = (f, op, v) => ({ f, op, v }), R = (...on) => ({ on, any: false });
+  const worth = (c) => (FIELD[c.f][1] === 'money' && c.v !== '' ? ui.money(+c.v).replace(/\.00$/, '') : c.v);
+  const lacks = (r) => !r.on.length || r.on.some((c) => c.v === '' || c.v === undefined);
+  const says = (r) => (lacks(r) ? 'Choose when' : r.on.map((c, i) => `${i ? FIELD[c.f][0].toLowerCase() : FIELD[c.f][0]} ${OPS[kindOf(c.f)][c.op]} ${worth(c)}`).join(r.any ? ' or ' : ' and '));
+  const test = (c, o) => ({ gt: o[c.f] > +c.v, lt: o[c.f] < +c.v, eq: o[c.f] === +c.v, is: o[c.f] === c.v, not: o[c.f] !== c.v })[c.op];
+  const holds = (r, o) => !lacks(r) && (r.any ? r.on.some((c) => test(c, o)) : r.on.every((c) => test(c, o)));
+  /* the rule editor: a small form beside the rule, a sheet on a phone. Every change counts at once. */
+  let ruleNow = null, ruleDone = () => {};
+  document.body.insertAdjacentHTML('beforeend', '<div class="ui-popover ui-popover--sheet rule" id="rule" popover aria-label="When this path is taken"><div id="rule-in"></div><div class="rule__foot"><button class="ui-btn ui-btn--ghost" id="rule-add"><i data-ui-icon="plus sm"></i>Add a condition</button><button class="ui-btn ui-btn--primary" data-ui-close>Done</button></div></div>');
+  const opt = (v, t, on) => `<option value="${esc(v)}"${v === on ? ' selected' : ''}>${esc(t)}</option>`;
+  function ruleDraw() {
+    const r = ruleNow;
+    $('#rule-in').innerHTML = r.on.map((c, i) => `<div class="cond" data-i="${i}">${i ? `<span class="ui-select ui-select--sm cond__join"><select data-k="any" aria-label="Both or one of them">${opt('and', 'and', r.any ? 'or' : 'and')}${opt('or', 'or', r.any ? 'or' : 'and')}</select></span>` : ''}
+      <span class="ui-select"><select data-k="f" aria-label="What to look at">${Object.keys(FIELD).map((f) => opt(f, FIELD[f][0], c.f)).join('')}</select></span><span class="ui-select"><select data-k="op" aria-label="How to compare">${Object.entries(OPS[kindOf(c.f)]).map(([k, t]) => opt(k, t, c.op)).join('')}</select></span>
+      ${kindOf(c.f) === 'list' ? `<span class="ui-select"><select data-k="v" aria-label="Value"><option value="">Choose</option>${FIELD[c.f][1].map((v) => opt(v, v, c.v)).join('')}</select></span>` : `<div class="ui-control">${FIELD[c.f][1] === 'money' ? '<span class="ui-control__affix">$</span>' : ''}<input class="ui-input" data-k="v" inputmode="decimal" aria-label="Value" value="${esc(String(c.v))}"></div>`}
+      ${r.on.length > 1 ? `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-off aria-label="Remove this condition">${icon('x', 'sm')}</button>` : ''}</div>`).join('');
+    $('#rule-add').hidden = r.on.length > 2;
+  }
+  function editRule(r, by, done) { ruleNow = r; ruleDone = done; ruleDraw(); ui.show($('#rule'), by); $('#rule [data-k=f]').focus(); }
+  $('#rule').addEventListener('input', (e) => {
+    const k = e.target.dataset.k, i = +e.target.closest('.cond').dataset.i, c = ruleNow.on[i];
+    if (k === 'any') { ruleNow.any = e.target.value === 'or'; ruleDraw(); $(`.cond[data-i="${i}"] [data-k=any]`).focus(); }
+    else if (k === 'f') { c.f = e.target.value; c.op = kindOf(c.f) === 'list' ? 'is' : 'gt'; c.v = ''; ruleDraw(); $(`.cond[data-i="${i}"] [data-k=f]`).focus(); }
+    else if (k === 'v' && kindOf(c.f) === 'number') { const n = e.target.value.replace(/[$,\s]/g, ''), ok = n === '' || !Number.isNaN(+n); e.target.toggleAttribute('aria-invalid', false); if (!ok) e.target.setAttribute('aria-invalid', 'true'); c.v = ok ? n : ''; }
+    else c[k] = e.target.value;
+    ruleDone();
+  });
+  $('#rule').addEventListener('click', (e) => { const b = e.target.closest('[data-off]'); if (b) { ruleNow.on.splice(+b.closest('.cond').dataset.i, 1); ruleDraw(); $('#rule-add').focus(); ruleDone(); } });
+  $('#rule').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('input')) ui.hide($('#rule')); });
+  $('#rule-add').onclick = () => { ruleNow.on.push(C('country', 'is', '')); ruleDraw(); $$('.cond:last-child [data-k=f]')[0].focus(); ruleDone(); };
+  let N, outs, every, order = 0, from = null, hit, path;
+  const byIdN = (id) => N.find((x) => x.id === id), portOf = (key) => (key[0] === 'o' ? outs[+key.slice(1)] : byIdN(key)), steps = () => N.filter((x) => x.id !== 'start' && x.id !== 'switch');
+  $('#try').innerHTML = `<option value="">No order</option>${ORDERS.map((o, i) => `<option value="${i}">#${o.no}, ${ui.money(o.total)}, ${o.country}</option>`).join('')}`;
+  function run() {
+    hit = new Set(); path = new Set(); const o = ORDERS[order]; if (!o) return; path.add('start').add('switch');
+    outs.forEach((p, i) => { if (p.rule && holds(p.rule, o) && (every || !hit.size)) hit.add(i); }); if (!hit.size) hit.add(outs.length - 1);
+    const go = (id) => { if (!id || path.has(id)) return; path.add(id); go(byIdN(id).to); }; hit.forEach((i) => go(outs[i].to));
+  }
+  const loops = (key, to) => { for (let x = to; x; x = byIdN(x)?.to) if (x === key) return true; return false; };
+  const port = (key, to, name) => `<button class="port${to ? ' has' : ''}" data-port="${key}" aria-label="${esc(name)}: ${to ? `goes to ${byIdN(to).name}` : 'goes nowhere'}. Connect"></button>`;
+  const outRow = (p, i) => `<div class="out${hit.has(i) ? ' is-hit' : ''}"><span>${i + 1}</span>${p.rule ? `<button class="ui-btn ui-btn--ghost${lacks(p.rule) ? ' is-bad' : ''}" data-rule="${i}">${esc(says(p.rule))}</button>${outs.length > 2 ? `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-off="${i}" aria-label="Remove output ${i + 1}">${icon('x', 'sm')}</button>` : ''}` : '<em>Everything else</em>'}${port(`o${i}`, p.to, `Output ${i + 1}`)}${p.to ? '' : '<span class="lost">Stops here</span>'}</div>`;
+  const modes = `<span class="ui-segment" role="group" aria-label="Which outputs an order takes"><button data-value="first" aria-pressed="PF">First match</button><button data-value="every" aria-pressed="PE">Every match</button></span>`;
+  const mode = () => modes.replace('PF', !every).replace('PE', every), addBtn = () => (outs.length < 6 ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-add>${icon('plus', 'sm')}Output</button>` : '');
+  const goes = (key, to) => `<span class="ui-select"><select data-goes="${key}" aria-label="Goes to"><option value="">Nowhere, stops here</option>${steps().filter((s) => s.id !== key).map((s) => `<option value="${s.id}"${s.id === to ? ' selected' : ''}${loops(key, s.id) ? ' disabled' : ''}>${s.name}</option>`).join('')}</select></span>`;
+  function draw(focus) {
+    run(); $$('.node').forEach((x) => x.remove());
+    $('#field').insertAdjacentHTML('beforeend', N.map((x) => `<div class="node ${x.id === 'switch' ? 'switch' : 'step'}${path.has(x.id) ? ' is-on' : ''}" data-id="${x.id}" style="left:${x.x}px;top:${x.y}px"><div class="node__h" tabindex="0" role="group" aria-label="${esc(x.name)}. Arrow keys move it">${x.id === 'switch' ? FORK : icon(x.icon)}<span>${esc(x.name)}</span></div>${x.id === 'switch' ? `${outs.map(outRow).join('')}<div class="foot">${mode()}${addBtn()}</div>` : port(x.id, x.to, x.name)}</div>`).join(''));
+    $('#list').innerHTML = `<div><h2>Switch</h2>${mode()}<div style="height:12px"></div>${outs.map((p, i) => `<div class="link${hit.has(i) ? ' is-hit' : ''}"><div class="link__t">${p.rule ? `<button class="ui-btn${lacks(p.rule) ? ' is-bad' : ''}" style="flex:1" data-rule="${i}">${esc(says(p.rule))}</button>${outs.length > 2 ? `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-off="${i}" aria-label="Remove output ${i + 1}">${icon('x', 'sm')}</button>` : ''}` : '<b>Everything else</b>'}</div><label class="link__to"><span>Goes to</span>${goes(`o${i}`, p.to)}</label>${hit.has(i) ? `<span class="ui-small">#${ORDERS[order].no} goes here</span>` : ''}</div>`).join('')}${addBtn()}</div><div><h2>Then</h2>${steps().map((s) => `<div class="link${path.has(s.id) ? ' is-hit' : ''}"><b>${s.name}</b><label class="link__to"><span>Goes to</span>${goes(s.id, s.to)}</label></div>`).join('')}</div>`;
+    wires(); if (focus) $$(focus).find((x) => x.checkVisibility())?.focus();
+  }
+  const mid = (el) => { const f = $('#field').getBoundingClientRect(), r = el.getBoundingClientRect(); return [r.left - f.left + r.width / 2, r.top - f.top + r.height / 2]; };
+  const curve = ([a, b], [c, d]) => { const k = Math.max(40, Math.abs(c - a) / 2); return `M${a} ${b}C${a + k} ${b} ${c - k} ${d} ${c} ${d}`; };
+  function wires(extra = '') {
+    if (innerWidth <= 760) return;
+    const all = [...outs.map((p, i) => [`o${i}`, p.to, hit.has(i)]), ...N.filter((x) => x.id !== 'switch').map((x) => [x.id, x.to, path.has(x.id)])].filter((x) => x[1]).sort((a, b) => a[2] - b[2]);
+    $('#wires').innerHTML = all.map(([k, to, on]) => { const n = $(`.node[data-id="${to}"]`), [x, y] = mid($('.node__h', n)); return `<path class="${on ? 'is-on' : ''}" d="${curve(mid($(`[data-port="${k}"]`)), [x - n.offsetWidth / 2, y])}"/>`; }).join('') + extra;
+  }
+  const light = () => { run(); $$('[data-rule]').forEach((b) => { const r = outs[+b.dataset.rule].rule; b.textContent = says(r); b.classList.toggle('is-bad', lacks(r)); }); $$('.out').forEach((x, i) => x.classList.toggle('is-hit', hit.has(i))); $$('.node').forEach((x) => x.classList.toggle('is-on', path.has(x.dataset.id))); wires(); };
+  const snap = () => JSON.stringify([N, outs, every]), undo = (t, s) => ui.toast(t, { action: 'Undo', onAction() { [N, outs, every] = JSON.parse(s); draw(); } });
+  function connect(key, to) {
+    if (to && loops(key, to)) return ui.toast('That would go round in a circle', { kind: 'warn', replace: true });
+    const s = snap(), p = portOf(key); if (p.to === to) return; p.to = to; draw(`[data-port="${key}"], [data-goes="${key}"]`); undo(to ? `Now goes to ${byIdN(to).name}` : 'Stops here now', s);
+  }
+  const page = $('.page');
+  page.addEventListener('click', (e) => {
+    const r = e.target.closest('[data-rule]'), x = e.target.closest('[data-off]'), p = e.target.closest('[data-port]');
+    if (r) editRule(outs[+r.dataset.rule].rule, r, light);
+    if (x) { const s = snap(); outs.splice(+x.dataset.off, 1); draw('[data-add]'); undo('Output removed', s); }
+    if (e.target.closest('[data-add]')) { outs.splice(-1, 0, { rule: R(C('type', 'is', '')), to: null }); const i = outs.length - 2; draw(); editRule(outs[i].rule, $$(`[data-rule="${i}"]`).find((b) => b.checkVisibility()), light); }
+    if (p && !dragged) { const key = p.dataset.port, to = portOf(key).to; from = key; $('#to').innerHTML = `<div class="ui-menu__label">Goes to</div>${steps().filter((s) => s.id !== key).map((s) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${s.id === to}" data-to="${s.id}"${loops(key, s.id) ? ' disabled' : ''}>${icon('check')}<span>${s.name}</span></button>`).join('')}<div class="ui-menu__sep"></div><button class="ui-menu__item" role="menuitemradio" aria-checked="${!to}" data-to="">${icon('check')}<span>Nowhere, stops here</span></button>`; ui.show($('#to'), p, { side: 'right' }); $('#to .ui-menu__item:not(:disabled)').focus(); }
+  });
+  $('#to').addEventListener('click', (e) => { const b = e.target.closest('[data-to]'); if (b) { ui.hide($('#to')); connect(from, b.dataset.to || null); } });
+  page.addEventListener('change', (e) => { if (e.target.dataset.goes) connect(e.target.dataset.goes, e.target.value || null); });
+  page.addEventListener('ui:change', (e) => { if (e.detail?.value === 'every' || e.detail?.value === 'first') { every = e.detail.value === 'every'; draw(`[data-value="${e.detail.value}"]`); } });
+  let pull = null, dragged = false;
+  page.addEventListener('pointerdown', (e) => {
+    const p = e.target.closest('[data-port]'), h = e.target.closest('.node__h'); dragged = false; if (e.button || !(p || h)) return;
+    pull = p ? { key: p.dataset.port, p, x: e.clientX, y: e.clientY } : { n: byIdN(h.parentElement.dataset.id), el: h.parentElement, x: e.clientX, y: e.clientY }; if (!p) Object.assign(pull, { x0: pull.n.x, y0: pull.n.y });
+  });
+  addEventListener('pointermove', (e) => {
+    if (!pull) return; const dx = e.clientX - pull.x, dy = e.clientY - pull.y; if (!dragged && Math.hypot(dx, dy) < 5) return; dragged = true;
+    if (pull.n) { pull.n.x = Math.max(0, pull.x0 + dx); pull.n.y = Math.max(0, pull.y0 + dy); pull.el.style.left = `${pull.n.x}px`; pull.el.style.top = `${pull.n.y}px`; return wires(); }
+    const f = $('#field').getBoundingClientRect(), over = document.elementFromPoint(e.clientX, e.clientY)?.closest('.step:not([data-id="start"])'); pull.over = over && over.dataset.id !== pull.key ? over.dataset.id : null;
+    $$('.node').forEach((n) => n.classList.toggle('is-over', n.dataset.id === pull.over)); pull.p.classList.add('is-from'); wires(`<path class="is-new" d="${curve(mid(pull.p), [e.clientX - f.left, e.clientY - f.top])}"/>`);
+  });
+  addEventListener('pointerup', () => { if (!pull) return; const q = pull; pull = null; if (q.key && dragged) { $$('.is-over, .is-from').forEach((x) => x.classList.remove('is-over', 'is-from')); wires(); if (q.over) connect(q.key, q.over); } setTimeout(() => { dragged = false; }); });
+  addEventListener('pointercancel', () => { pull = null; $$('.is-over, .is-from').forEach((x) => x.classList.remove('is-over', 'is-from')); wires(); });
+  page.addEventListener('keydown', (e) => { if (!e.target.matches('.node__h')) return; const d = { ArrowLeft: [-12, 0], ArrowRight: [12, 0], ArrowUp: [0, -12], ArrowDown: [0, 12] }[e.key]; if (!d) return; e.preventDefault(); const el = e.target.parentElement, n = byIdN(el.dataset.id); n.x = Math.max(0, n.x + d[0]); n.y = Math.max(0, n.y + d[1]); el.style.left = `${n.x}px`; el.style.top = `${n.y}px`; wires(); });
+  $('#try').onchange = (e) => { order = e.target.value === '' ? -1 : +e.target.value; draw(); }; addEventListener('resize', () => wires());
+  document.addEventListener('ui:state', () => {
+    const s = ui.state; order = s === 'no-test' ? -1 : 3; $('#try').value = order < 0 ? '' : order; every = s === 'every-match';
+    N = [{ id: 'start', name: 'An order is placed', icon: 'cart', x: 24, y: 250, to: 'switch' }, { id: 'switch', name: 'Switch', x: 276, y: 176 }, { id: 'ask', name: 'Ask Priya to approve', icon: 'shield', x: 690, y: 70, to: 'pack' }, { id: 'customs', name: 'Prepare customs papers', icon: 'truck', x: 690, y: 210, to: 'pack' }, { id: 'mail', name: 'Email the customer', icon: 'mail', x: 690, y: 350, to: 'pack' }, { id: 'pack', name: 'Pack the order', icon: 'box', x: 980, y: 210, to: null }];
+    N.forEach((n) => { if (n.id !== 'start' && n.id !== 'switch') n.to = n.id === 'pack' ? null : 'pack'; });
+    outs = [{ rule: R(C('total', 'gt', '2000')), to: 'ask' }, { rule: R(C('country', 'not', s === 'unfinished' ? '' : 'Australia')), to: s === 'unfinished' ? null : 'customs' }, { rule: null, to: 'mail' }];
+    draw();
+  });
+})();
+</script>
+</body>
+</html>

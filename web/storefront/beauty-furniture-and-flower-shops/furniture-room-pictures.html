@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alder & Finch: furniture by room</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  html { scroll-padding-top: 80px; } body { background: var(--surface); } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  h1, h2, h3, p, ul, ol, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } h1, h2, h3 { text-wrap: balance; } p { text-wrap: pretty; }
+  h1, h2 { font-family: var(--font-display); font-weight: var(--fw-strong); } h1 { font-size: 36px; line-height: 42px; letter-spacing: -.024em; } h2 { font-size: 24px; line-height: 30px; letter-spacing: -.015em; } h3 { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); } .ui-dialog__title { font-family: inherit; letter-spacing: 0; }
+  .wrap { width: min(1200px, 100% - 64px); margin-inline: auto; } .muted { color: var(--text-muted); } .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .site { position: sticky; top: 0; z-index: 5; background: var(--surface); border-bottom: 1px solid var(--line); } .site .wrap { display: flex; align-items: center; gap: var(--sp-6); min-height: 60px; } .brand { font-size: 18px; font-weight: var(--fw-strong); color: var(--text); text-decoration: none; margin-right: auto; padding-block: 10px; } .site nav { display: flex; gap: var(--sp-6); } .site nav a { color: var(--text); text-decoration: none; padding-block: 10px; } .site nav a:hover { text-decoration: underline; }
+  .site .ui-link, .foot .ui-link { padding-block: 4px; }
+  .pic { display: block; width: 100%; height: 100%; } main { padding-block: 28px 64px; }
+  .foot { border-top: 1px solid var(--line); padding-block: 16px 28px; } .foot .wrap { display: flex; flex-wrap: wrap; gap: 4px 32px; justify-content: space-between; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--text-muted); }
+  .picks { display: grid; gap: 8px; border: 0; padding: 0; margin: 0; min-width: 0; } .picks legend { padding: 0 0 8px; font-weight: var(--fw-medium); }
+  .pick { position: relative; display: grid; place-content: center; text-align: center; min-width: 0; min-height: 44px; padding: 6px; border: 1px solid var(--line-press); border-radius: var(--r-md); cursor: pointer; } .pick small { font-size: var(--fs-13); line-height: var(--lh-13); color: var(--text-muted); } .pick:hover { background: var(--wash-1); }
+  .pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .pick:has(:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); } .pick:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; } .pick:has(:disabled) { background: var(--surface-2); border-color: var(--line); color: var(--text-muted); } .pick input:disabled { cursor: default; }
+  .sw { position: relative; display: inline-grid; width: 44px; height: 44px; place-items: center; cursor: pointer; } .sw i { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line-field); } .sw input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .sw:has(:checked) i { outline: 2px solid var(--accent); outline-offset: 2px; } .sw:has(:focus-visible) i { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .lines li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-block: 8px; border-bottom: 1px solid var(--line); } .lines li > span:first-child { flex: 1; min-width: 0; } .total { display: flex; justify-content: space-between; gap: 16px; font-weight: var(--fw-strong); font-size: var(--fs-16); line-height: var(--lh-16); }
+  @media (max-width: 860px) { .wrap { width: calc(100% - 32px); } h1 { font-size: 26px; line-height: 32px; } h2 { font-size: 20px; line-height: 26px; } .site nav { display: none; } .site .wrap { min-height: 52px; } main { padding-block: 18px 40px; } }
+  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-bottom: 16px; }
+  .room { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 32px; align-items: start; }
+  .scene { position: relative; border-radius: var(--r-lg); overflow: clip; aspect-ratio: 1200 / 860; background: var(--surface-2); }
+  .dot { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; border: 0; padding: 0; background: none; cursor: pointer; display: grid; place-items: center; } .dot i { width: 18px; height: 18px; border-radius: 50%; background: var(--surface); border: 5px solid var(--text); box-sizing: border-box; box-shadow: 0 0 0 4px color-mix(in oklab, var(--surface) 75%, transparent); transition: transform var(--dur-1); } .dot:hover i { transform: scale(1.2); } .dot:focus-visible { outline: 0; } .dot:focus-visible i { outline: 3px solid var(--accent); outline-offset: 5px; } .dot[aria-pressed="true"] i { border-color: var(--accent); }
+  .tag { position: absolute; transform: translate(-50%, 20px); background: var(--surface); color: var(--text); border-radius: var(--r-md); padding: 6px 10px; box-shadow: var(--shadow); text-align: center; pointer-events: none; font-weight: var(--fw-medium); white-space: nowrap; } .tag b { display: block; }
+  .list > li { border-bottom: 1px solid var(--line); } .row { display: flex; width: 100%; justify-content: space-between; align-items: center; gap: 12px; min-height: 48px; padding: 8px 0; border: 0; background: none; font: inherit; color: var(--text); text-align: left; cursor: pointer; } .row:hover span:first-child { text-decoration: underline; } .row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .row[aria-expanded="true"] { font-weight: var(--fw-strong); }
+  .more { padding-bottom: 16px; display: grid; gap: 10px; } .sws { display: flex; margin-left: -6px; border: 0; padding: 0; } .more .ui-btn { justify-self: start; }
+  .sum { margin-top: 16px; display: grid; gap: 12px; }
+  @media (max-width: 980px) { .room { grid-template-columns: minmax(0, 1fr); gap: 12px; } }
+  @media (max-width: 640px) { .scene { margin-inline: -16px; border-radius: 0; } .top .ui-segment { width: 100%; } .top .ui-segment button { flex: 1; } }
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap"><a class="brand" href="#top">Alder &amp; Finch</a><button class="ui-btn ui-btn--ghost" id="bag"></button></div></header>
+<main id="top"><div class="wrap">
+  <div class="top"><h1 id="h"></h1><span class="ui-segment" role="group" aria-label="Room" id="rooms"></span></div>
+  <div class="room"><div class="scene" id="scene"></div>
+    <aside aria-label="In this room"><ul class="list" id="list"></ul><div class="sum"><p class="total"><span>The whole room</span><span class="num" id="sum"></span></p><button class="ui-btn ui-btn--lg" id="all">Add the whole room</button><p class="muted" id="when"></p></div></aside></div>
+</div></main>
+<footer class="foot"><div class="wrap"><span>Two people carry it into your room and take the packing with them. $89 for any number of pieces.</span><a class="ui-link" href="mailto:hello@alderfinch.example">hello@alderfinch.example</a></div></footer>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape, D = ui.date, TODAY = D.today();
+const WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MO = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const usd = (n) => `$${Math.round(n).toLocaleString('en-AU')}`, plus = (n) => D.addDays(TODAY, n), dm = (d) => `${WD[d.getDay()]} ${d.getDate()} ${MO[d.getMonth()]}`, nn = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+/* pictures, drawn for these demos */
+let _g = 0;
+const svg = (w, h, body, name, fit = 'slice') => `<svg class="pic" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid ${fit}" ${name ? `role="img" aria-label="${esc(name)}"` : 'aria-hidden="true"'}>${body}</svg>`;
+const R = (x, y, w, h, f, r = 0, m = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" rx="${r}" ${m}/>`, C = (x, y, r, f, m = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${m}/>`, E = (x, y, a, b, f, m = '') => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${m}/>`;
+const P = (d, f, m = '') => `<path d="${d}" fill="${f}" ${m}/>`, L = (d, s, w = 2, m = '') => `<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${m}/>`;
+const grad = (a, b, x2 = 0, y2 = 1) => { const id = `g${++_g}`; return [`<defs><linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>`, `url(#${id})`]; };
+/* the basket: a count in the header and a sheet with the lines */
+let basket = [];
+document.body.insertAdjacentHTML('beforeend', `<dialog class="ui-dialog ui-dialog--sheet" id="basket"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Basket</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="basket-in"></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Keep shopping</button></div></dialog>`);
+function drawBasket() {
+  const n = basket.length; $('#bag').innerHTML = `${ui.icon('cart')}Basket${n ? ` <span class="ui-count">${n}</span>` : ''}`;
+  $('#basket-in').innerHTML = n ? `<ul class="lines">${basket.map((b, i) => `<li><span class="ui-two ui-two--wrap"><span>${esc(b.name)}</span><small>${esc(b.note ?? '')}</small></span><span class="num">${usd(b.price)}</span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-out="${i}" aria-label="Take out ${esc(b.name)}">${ui.icon('x')}</button></li>`).join('')}</ul><p class="total" style="margin-top:12px"><span>Total</span><span class="num">${usd(basket.reduce((s, b) => s + b.price, 0))}</span></p>` : '<p class="muted">Nothing in it yet.</p>';
+}
+function toBasket(items, text) { const before = basket; basket = [...basket, ...items]; drawBasket(); ui.toast(text ?? `${items[0].name} is in your basket`, { action: 'Undo', onAction() { basket = before; drawBasket(); document.dispatchEvent(new Event('basket')); } }); document.dispatchEvent(new Event('basket')); }
+$('#bag').addEventListener('click', () => ui.open('basket'));
+$('#basket').addEventListener('click', (e) => { const b = e.target.closest('[data-out]'); if (!b) return; basket = basket.filter((_, i) => i !== +b.dataset.out); drawBasket(); $('#basket [data-ui-close]').focus(); document.dispatchEvent(new Event('basket')); });
+/* a sofa from the front; x and w in drawing units, y is the floor */
+const sofa = (x, y, w, h, seats, [c, d], legs = 16) => { const arm = Math.min(w * .13, 40), top = y - h, sw = (w - arm * 2) / seats, seatY = y - h * .5; return E(x + w / 2, y, w * .52, 7, '#1d2529', 'opacity=".16"') + [x + arm * .6, x + w - arm * .6 - 7].map((a) => R(a, y - legs, 7, legs, '#6b4c33', 2)).join('') + R(x + arm * .5, top, w - arm, h - legs - 6, d, 14) + Array.from({ length: seats }, (_, i) => R(x + arm + i * sw + 2, top + 6, sw - 4, h * .5, c, 12)).join('') + R(x + arm * .6, seatY + h * .2, w - arm * 1.2, h * .5 - legs - h * .2 + 2, d, 6) + Array.from({ length: seats }, (_, i) => R(x + arm + i * sw + 1, seatY, sw - 2, h * .22, c, 8, `stroke="${d}" stroke-width="1.5"`)).join('') + [x, x + w - arm].map((a) => R(a, y - h * .68, arm, h * .68 - legs, c, 12, `stroke="${d}" stroke-width="1.5"`)).join(''); };
+/* a colour is [name, light, dark] */
+const M = { sand: ['Sand', '#d9c8ad', '#bfa988'], moss: ['Moss', '#7f8f6d', '#637254'], rust: ['Rust', '#b9694a', '#955039'], ink: ['Navy', '#46586f', '#334256'], oak: ['Oak', '#c99f6c', '#a47c4d'], walnut: ['Walnut', '#85583a', '#64402a'], black: ['Black steel', '#3c4247', '#24292d'], brass: ['Brass', '#cda453', '#a27d35'], cream: ['Cream', '#efe6d6', '#d3c6b0'], grey: ['Grey', '#a9adad', '#878c8d'] };
+const SH = '#1d2529';
+/* each piece: name, size, price, delivery in days, colours, where its dot is (per cent), how it is drawn */
+const ROOMS = {
+  living: { name: 'Living room', wall: ['#e6ded0', '#d9cfbd'], floor: '#b98f63', items: [
+    { id: 'sofa', name: 'Hadley sofa, 3 seats', size: 'Linen, 216 cm wide, 92 deep, 82 high', price: 1890, days: 15, mats: ['sand', 'moss', 'rust', 'ink'], at: [47, 63], z: 3, draw: (m) => sofa(290, 646, 560, 210, 3, m, 22) },
+    { id: 'chair', name: 'Orla armchair', size: 'Wool, 78 cm wide, 80 deep, 86 high', price: 760, days: 9, mats: ['rust', 'sand', 'moss'], at: [85, 72], z: 5, draw: (m) => sofa(905, 740, 235, 225, 1, m, 26) },
+    { id: 'table', name: 'Tove coffee table', size: '110 cm across, 38 high', price: 420, days: 5, mats: ['oak', 'walnut'], at: [44, 84], z: 4, draw: ([c, d]) => E(530, 792, 170, 14, SH, 'opacity=".18"') + [425, 530, 630].map((x) => P(`M${x - 7} 706h14l-3 86h-8z`, d)).join('') + E(530, 712, 165, 34, d) + E(530, 704, 165, 34, c) + C(480, 694, 15, '#f3efe6') + C(480, 692, 11, '#6f4a30') + R(545, 688, 74, 10, '#46586f', 2) + R(551, 679, 64, 9, '#efe6d6', 2) },
+    { id: 'lamp', name: 'Lune floor lamp', size: '158 cm high', price: 240, days: 3, mats: ['black', 'brass'], at: [18, 33], z: 2, draw: ([c]) => E(210, 640, 48, 9, c) + R(207, 290, 6, 350, c) + P('M165 215h90l28 85H137z', '#f8ecd0') + E(210, 300, 73, 9, '#e8d6ab') },
+    { id: 'rug', name: 'Fell wool rug', size: '200 by 300 cm', price: 560, days: 3, mats: ['cream', 'grey', 'moss'], at: [18, 89], z: 1, draw: ([c, d]) => P('M230 660H930L1040 836H110z', c) + L('M232 678H934M214 700H948M138 800H1012M124 820H1024', d, 4) }] , extra: R(420, 90, 260, 190, '#fbf8f1', 4) + R(432, 102, 236, 166, '#cfd9cf', 2) + P('M432 230q60-70 118-30t118-26v94H432z', '#8fa58d') + C(610, 146, 20, '#efc27e') + R(850, 70, 220, 300, '#f7f3ea', 4) + R(862, 82, 94, 276, '#cfe2ea') + R(964, 82, 94, 276, '#cfe2ea') + P('M862 300q90-50 196-10v68H862z', '#a9c2a4') },
+  dining: { name: 'Dining room', wall: ['#dfe3dc', '#cdd4ca'], floor: '#c4a076', items: [
+    { id: 'dtable', name: 'Marle dining table', size: '200 by 95 cm, 74 high, seats 8', price: 1450, days: 15, mats: ['oak', 'walnut'], at: [50, 63], z: 4, draw: ([c, d]) => E(600, 752, 380, 14, SH, 'opacity=".16"') + P('M280 560h30l-12 190h-16zM890 560h30l-2 190h-16z', d) + R(230, 520, 740, 30, c, 8) + R(250, 550, 700, 16, d) + P('M560 470h80l-14 50h-52z', '#f3efe6') + [[-40, -60], [-14, -86], [16, -80], [40, -54]].map(([a, b]) => L(`M600 474q${a / 2} ${b / 2} ${a} ${b}`, '#637254', 4) + C(600 + a, 474 + b, 16, '#b9694a') + C(600 + a, 474 + b, 6, '#efc27e')).join('') },
+    { id: 'chairs', name: 'Pell chairs, set of 4', size: '46 cm wide, seat 45 high', price: 980, days: 9, mats: ['oak', 'black', 'walnut'], at: [70, 56.5], z: 5, draw: ([c, d]) => [[330, 0], [800, 0]].map(([x]) => E(x + 40, 796, 70, 9, SH, 'opacity=".18"') + L(`M${x - 8} 680L${x - 16} 794M${x + 88} 680L${x + 96} 794M${x - 4} 470V670M${x + 84} 470V670`, d, 10) + R(x - 14, 455, 108, 62, c, 20) + R(x - 20, 650, 120, 26, c, 10)).join('') },
+    { id: 'pendant', name: 'Bell pendant lamp', size: '46 cm across', price: 195, days: 3, mats: ['black', 'brass', 'cream'], at: [50, 23], z: 2, draw: ([c, d]) => R(598, 0, 4, 130, SH) + P('M560 130q40-20 80 0 60 40 70 110H490q10-70 70-110z', c) + E(600, 240, 110, 12, d) + E(600, 242, 84, 7, '#fbe9b5') },
+    { id: 'side', name: 'Marle sideboard', size: '160 cm wide, 42 deep, 78 high', price: 1120, days: 15, mats: ['walnut', 'oak'], at: [87, 47], z: 1, draw: ([c, d]) => E(985, 596, 165, 8, SH, 'opacity=".16"') + [850, 1100].map((x) => R(x, 550, 10, 44, d)).join('') + R(830, 380, 310, 172, c, 6) + [933, 1036].map((x) => R(x, 390, 3, 152, d)).join('') + [905, 960, 1062].map((x) => C(x, 466, 5, d)).join('') + R(1050, 300, 46, 80, '#f3efe6', 14) + R(860, 350, 90, 14, '#46586f', 2) + R(866, 364, 84, 16, '#b9694a', 2) }], extra: R(100, 120, 200, 330, '#f7f3ea', 4) + R(112, 132, 176, 306, '#d6e6ec') + P('M112 380q80-60 176-20v78H112z', '#a9c2a4') + R(196, 132, 6, 306, '#f7f3ea') },
+  bedroom: { name: 'Bedroom', wall: ['#e3dcd9', '#d2c8c4'], floor: '#a98760', items: [
+    { id: 'bed', name: 'Isla bed, queen', size: '163 cm wide, 215 long, 110 high', price: 1640, days: 15, mats: ['oak', 'walnut', 'black'], at: [50, 45], z: 3, draw: ([c, d]) => E(600, 752, 330, 14, SH, 'opacity=".16"') + R(300, 330, 600, 330, c, 18) + R(320, 350, 560, 200, d, 10) + R(318, 520, 564, 200, '#f5f0e6', 24) + [345, 610].map((x) => R(x, 452, 245, 104, '#ffffff', 26, 'stroke="#d9d2c4" stroke-width="2"')).join('') + R(300, 700, 600, 34, c, 6) + R(316, 734, 14, 18, d) + R(870, 734, 14, 18, d) },
+    { id: 'cover', name: 'Loft bed cover', size: '240 by 260 cm, washed cotton', price: 210, days: 3, mats: ['moss', 'rust', 'ink', 'cream'], at: [50, 74], z: 4, draw: ([c, d]) => P('M308 580q292-24 584 0l10 120H298z', c) + P('M308 580q292-24 584 0l2 26q-294-22-588 0z', d) + L('M440 606l-8 92M600 598v102M760 606l8 92', d, 2) },
+    { id: 'bedside', name: 'Tove bedside table', size: '45 cm wide, 52 high', price: 260, days: 5, mats: ['oak', 'walnut'], at: [83, 72], z: 2, draw: ([c, d]) => [170, 940].map((x) => [x + 6, x + 76].map((l) => R(l, 640, 8, 82, d)).join('') + R(x, 560, 90, 84, c, 6) + R(x + 8, 600, 74, 3, d) + C(x + 45, 622, 4, d)).join('') },
+    { id: 'blamp', name: 'Lune table lamp', size: '44 cm high', price: 130, days: 3, mats: ['brass', 'black'], at: [17.8, 51], z: 2, draw: ([c]) => [215, 985].map((x) => E(x, 558, 24, 6, c) + R(x - 3, 480, 6, 78, c) + P(`M${x - 26} 420h52l16 62h-84z`, '#f8ecd0')).join('') }], extra: R(470, 90, 260, 170, '#fbf8f1', 4) + R(484, 104, 232, 142, '#c9b8b1', 2) + C(560, 180, 44, '#b9694a') + C(630, 190, 36, '#efc27e') }
+};
+const ORDER = Object.keys(ROOMS), pickMat = {}; let room = 'living', open = 'sofa';
+const mat = (p) => M[pickMat[p.id] ?? p.mats[0]], pair = (p) => mat(p).slice(1), inIt = (p) => basket.some((b) => b.id === p.id);
+const day = (n) => { let d = plus(n); while ([0, 6].includes(d.getDay())) d = D.addDays(d, 1); return dm(d); };
+function drawScene() {
+  const r = ROOMS[room], [g, wall] = grad(...r.wall), sel = r.items.find((p) => p.id === open);
+  $('#scene').innerHTML = svg(1200, 860, g + R(0, 0, 1200, 560, wall) + R(0, 560, 1200, 300, r.floor) + [620, 690, 770].map((y) => L(`M0 ${y}H1200`, '#1d2529', 1.5, 'opacity=".12"')).join('') + R(0, 548, 1200, 14, '#f7f3ea') + r.extra + [...r.items].sort((a, b) => a.z - b.z).map((p) => p.draw(pair(p))).join(''), `${r.name} with ${r.items.map((p) => p.name).join(', ')}`)
+    + r.items.map((p) => `<button class="dot" data-p="${p.id}" style="left:${p.at[0]}%;top:${p.at[1]}%" aria-pressed="${p.id === open}" aria-label="${esc(p.name)}, ${usd(p.price)}"><i></i></button>`).join('')
+    + (sel ? `<span class="tag num" aria-hidden="true" style="left:${Math.min(Math.max(sel.at[0], 17), 83)}%;top:${Math.min(sel.at[1], 89)}%${sel.at[1] > 85 ? ';transform:translate(-50%,-80px)' : ''}">${esc(sel.name.split(',')[0])}<b>${usd(sel.price)}</b></span>` : '');
+}
+function drawList() {
+  const r = ROOMS[room]; $('#h').textContent = r.name;
+  $('#list').innerHTML = r.items.map((p) => { const o = p.id === open; return `<li><button class="row" data-r="${p.id}" aria-expanded="${o}"><span>${esc(p.name)}</span><span class="num">${usd(p.price)}</span></button>${o ? `<div class="more"><p class="muted">${esc(p.size)}</p><fieldset class="sws"><legend class="ui-sr">Colour</legend>${p.mats.map((m) => `<label class="sw"><input type="radio" name="mat" value="${m}" ${M[m] === mat(p) ? 'checked' : ''} aria-label="${M[m][0]}"><i style="background:${M[m][1]}"></i></label>`).join('')}</fieldset><p><span id="mname">${mat(p)[0]}</span>. <span class="muted">In your room ${day(p.days)}</span></p>${addBtn(p)}</div>` : ''}</li>`; }).join('');
+  $('#sum').textContent = usd(r.items.reduce((s, p) => s + p.price, 0)); $('#when').textContent = `All together ${day(Math.max(...r.items.map((p) => p.days)))}`;
+  $$('#rooms button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === room));
+}
+const addBtn = (p) => inIt(p) ? `<button class="ui-btn ui-btn--done" aria-disabled="true" id="add">${ui.icon('check')}In your basket</button>` : '<button class="ui-btn ui-btn--primary" id="add">Add to basket</button>';
+const show = () => { drawScene(); drawList(); };
+const line = (p) => ({ id: p.id, name: p.name, note: `${mat(p)[0]}, ${day(p.days)}`, price: p.price });
+$('#rooms').innerHTML = ORDER.map((k) => `<button aria-pressed="${k === room}" data-value="${k}">${ROOMS[k].name}</button>`).join('');
+$('#rooms').addEventListener('ui:change', (e) => { room = e.detail.value; open = ROOMS[room].items[0].id; show(); });
+$('#scene').addEventListener('click', (e) => { const b = e.target.closest('.dot'); if (!b) return; open = b.dataset.p; show(); $(`.dot[data-p="${open}"]`).focus(); ui.say(`${b.getAttribute('aria-label')}`); if (innerWidth < 980) $(`[data-r="${open}"]`).scrollIntoView({ block: 'nearest' }); });
+$('#list').addEventListener('click', (e) => { const b = e.target.closest('.row'); if (b) { open = open === b.dataset.r ? null : b.dataset.r; show(); $(`[data-r="${b.dataset.r}"]`).focus(); return; } if (e.target.closest('#add:not([aria-disabled])')) toBasket([line(ROOMS[room].items.find((p) => p.id === open))]); });
+$('#list').addEventListener('change', (e) => { pickMat[open] = e.target.value; const p = ROOMS[room].items.find((x) => x.id === open); drawScene(); $('#mname').textContent = mat(p)[0]; });
+$('#all').addEventListener('click', () => { const left = ROOMS[room].items.filter((p) => !inIt(p)); left.length ? toBasket(left.map(line), `${nn(left.length, 'piece')} added`) : ui.open('basket'); });
+document.addEventListener('basket', () => { const p = ROOMS[room].items.find((x) => x.id === open); const all = ROOMS[room].items.every(inIt), a = $('#add'); if (a) { const f = document.activeElement === a; a.outerHTML = addBtn(p); if (f) $('#add').focus(); } $('#all').textContent = all ? 'See your basket' : 'Add the whole room'; });
+if (ui.state === 'dining-room') { room = 'dining'; open = 'chairs'; } if (ui.state === 'bedroom') { room = 'bedroom'; open = 'cover'; pickMat.cover = 'rust'; }
+show(); drawBasket(); if (ui.state === 'room-in-basket') { basket = ROOMS.living.items.map(line); drawBasket(); document.dispatchEvent(new Event('basket')); addEventListener('load', () => ui.open('basket')); }
+</script>
+</body>
+</html>

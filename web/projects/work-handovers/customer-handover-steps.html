@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer handover in steps</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); padding: 24px; } .card { max-width: 800px; margin: 0 auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); } .card--wide { max-width: 1120px; }
+  .head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 20px 24px 16px; } .head > div:first-child { flex: 1 1 260px; min-width: 0; } .head h1 { font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); margin: 0 0 2px; } .head p, .foot p { margin: 0; }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 16px 24px; border-top: 1px solid var(--line); } .foot p { flex: 1 1 220px; min-width: 0; }
+  p:has(> .ui-icon) { display: flex; align-items: center; gap: 8px; } p > .ui-icon { flex: none; }
+  .due { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  @media (max-width: 859px) { body { padding: 0; background: var(--surface); } .card { border: 0; border-radius: 0; } .head { padding: 16px 16px 12px; } .foot { padding: 12px 16px; } }
+  .pair { display: flex; align-items: center; gap: 8px; } .steps { list-style: none; margin: 0; padding: 0 24px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; border-bottom: 1px solid var(--line); } .steps button { width: 100%; display: flex; align-items: center; gap: 8px; padding: 10px 0 14px; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; background: none; color: var(--text-muted); font: inherit; text-align: left; cursor: pointer; min-width: 0; } .steps button:hover { color: var(--text); } .steps [aria-current] { color: var(--text); font-weight: var(--fw-strong); border-bottom-color: var(--primary); } .steps i { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: var(--fs-13); font-weight: var(--fw-strong); box-shadow: inset 0 0 0 1.5px var(--line-field); } .steps .is-done i { background: var(--primary); color: var(--on-primary); box-shadow: none; }
+  .body { padding: 24px; display: grid; gap: 20px; } .body > h2 { font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); margin: 0; } .body p { margin: 0; } .qa { display: grid; gap: 16px; } .list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .list li { padding: 12px 0; border-bottom: 1px solid var(--line); display: flex; align-items: flex-start; gap: 12px; } .list li > .ui-choice { flex: 1; min-width: 0; } .list .end { margin-left: auto; white-space: nowrap; }
+  .mail { border: 1px solid var(--line); border-radius: var(--r-md); padding: 16px; display: grid; gap: 10px; white-space: pre-line; } .ask { display: flex; gap: 8px; align-items: end; } .ask .ui-field { flex: 1; } .when { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 160px); gap: 16px; } .read dt { font-size: var(--fs-13); color: var(--text-muted); } .read dd { margin: 0 0 14px; }
+  @media (max-width: 859px) { .steps { padding: 0 16px; } .steps button { flex-direction: column; align-items: flex-start; gap: 4px; font-size: var(--fs-13); } .body { padding: 20px 16px; } .foot { position: sticky; bottom: 0; background: var(--surface); } .foot .ui-btn { flex: 1 1 100%; } .when { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main class="card">
+  <header class="head"><div><h1>Bellbird Primary School</h1><p class="ui-small ui-muted">Gets a new contact on 11 January</p></div><div class="pair"><span class="ui-avatar ui-avatar--sm ui-avatar--5">IK</span><span>Imogen</span><i data-ui-icon="arrow-right sm"></i><span class="ui-avatar ui-avatar--sm ui-avatar--2">MO</span><span>Malik</span></div></header>
+  <nav aria-label="Steps"><ol class="steps" id="steps"></ol></nav>
+  <section class="body" id="body" tabindex="-1"></section>
+  <footer class="foot" id="foot" data-ui-foot></footer>
+</main>
+<script>
+const $ = (s) => document.querySelector(s), esc = ui.escape, NAMES = ['Brief', 'Talk', 'Meet', 'Switch'];
+const brief = [['Who we talk to', 'Jo Duffy in the office decides. Mr Lim signs above $2,000.'], ['What they buy, and how', 'Paper and toner every month, furniture in January. Pays in about 19 days.'], ['What I promised', '5% off furniture until the end of January.'], ['What to be careful about', '']];
+const asks = [{ q: 'Does the 5% go for the chairs too?', ok: false }, { q: 'Why did they leave us in 2024?', ok: false }];
+const work = [{ x: 'Quote for 24 classroom chairs', e: '$2,850.00', on: true }, { x: 'Order 2046, not paid yet', e: '$1,377.60', on: true }, { x: 'Complaint: two broken chairs', e: 'Open', on: true }];
+let at = 0, done = 0, invited = false, met = false, tried = false, mail = 'Hello Jo,\n\nfrom 11 January Malik Osei looks after you. He knows your orders and what we agreed.\n\nCan the three of us meet for 20 minutes on Thursday 7 January at 10 am?\n\nImogen';
+const lock = () => done < 3;
+const VIEWS = [
+  () => done > 0 ? `<h2>What Malik needs to know</h2><dl class="read" style="margin:0">${brief.map(([q, a]) => `<dt>${q}</dt><dd>${esc(a)}</dd>`).join('')}</dl>` : `<h2>What Malik needs to know</h2><div class="qa">${brief.map(([q, a], i) => `<div class="ui-field"><label class="ui-label" for="b${i}">${q}</label><textarea class="ui-textarea" id="b${i}" rows="2" ${tried && !a.trim() ? `aria-invalid="true" aria-describedby="e${i}"` : ''}>${esc(a)}</textarea><p class="ui-error" id="e${i}" ${tried && !a.trim() ? '' : 'hidden'}>${ui.icon('alert', 'sm')}<span>Write “Nothing” if there is nothing</span></p></div>`).join('')}</div>`,
+  () => `<h2>Imogen and Malik talk, without the customer</h2><p>Tuesday 5 January, 9:30 am, 30 minutes. Tick what you have talked about.</p><ul class="list">${asks.map((a, i) => `<li><label class="ui-choice"><input class="ui-check" type="checkbox" data-ask="${i}" ${a.ok ? 'checked' : ''} ${done > 1 ? 'disabled' : ''}><span>${esc(a.q)}</span></label></li>`).join('')}</ul>${done > 1 ? '' : '<form class="ask" id="askform"><div class="ui-field"><label class="ui-label" for="newask">Malik wants to know</label><input class="ui-input" id="newask" autocomplete="off"></div><button class="ui-btn ui-btn--lg">Add</button></form>'}`,
+  () => `<h2>${met ? 'All three have met' : invited ? 'Meeting on Thursday 7 January, 10 am' : 'Imogen introduces Malik to Jo Duffy'}</h2>${invited ? `<p>${met ? 'Jo Duffy knows that Malik is the new contact.' : 'Imogen opens the meeting and says who does what from now on. Then Malik leads.'}</p><div class="mail"><b>Sent to jo.duffy@bellbird.example</b><span>${esc(mail)}</span></div>` : `<div class="ui-field"><label class="ui-label" for="mail">Invitation to jo.duffy@bellbird.example</label><textarea class="ui-textarea" id="mail" rows="9">${esc(mail)}</textarea></div>`}`,
+  () => done > 3 ? `<h2>Malik is the contact from 11 January</h2><ul class="list">${work.map((w) => `<li>${ui.icon('check')}<span>${w.x}</span><span class="end ui-muted">${w.on ? 'Goes to Malik' : 'Stays with Imogen'}</span></li>`).join('')}</ul><p>Until then calls and emails still reach Imogen. For two weeks after, she sees them too.</p>` : `<h2>What goes to Malik on 11 January</h2><ul class="list">${work.map((w, i) => `<li><label class="ui-choice"><input class="ui-check" type="checkbox" data-work="${i}" ${w.on ? 'checked' : ''}><span>${w.x}</span></label><span class="end ui-num ui-muted">${w.e}</span></li>`).join('')}</ul><p>What you leave out stays with Imogen until it is finished.</p>`
+];
+const FEET = [
+  () => done > 0 ? '' : '<p class="ui-small ui-muted">Next, Malik reads it and writes down his questions.</p><button class="ui-btn ui-btn--primary" type="button" data-do="brief">Give brief to Malik</button>',
+  () => done > 1 ? '' : done < 1 ? '<p class="ui-small ui-muted">First Imogen writes the brief.</p>' : `<p class="ui-small ui-muted" id="leftask"></p><button class="ui-btn ui-btn--primary" type="button" data-do="talk">We have talked</button>`,
+  () => met ? '' : done < 2 ? '<p class="ui-small ui-muted">First the two of you talk.</p>' : invited ? '<p class="ui-small ui-muted">Jo Duffy has accepted.</p><button class="ui-btn ui-btn--primary" type="button" data-do="met">We have met</button>' : '<p class="ui-small ui-muted">Goes to Jo Duffy and Malik.</p><button class="ui-btn ui-btn--primary" type="button" data-do="invite">Send invitation</button>',
+  () => done > 3 ? `<p>${ui.icon('check', 'sm')} Handover finished</p><button class="ui-btn" type="button" data-do="unswitch">Undo</button>` : lock() ? '<p class="ui-small ui-muted">Possible once Jo Duffy has met Malik.</p><button class="ui-btn ui-btn--primary" type="button" disabled>Make Malik the contact</button>' : '<button class="ui-btn ui-btn--primary" type="button" data-do="switch" style="margin-left:auto">Make Malik the contact</button>'
+];
+const foot = () => { const f = FEET[at](); $('#foot').innerHTML = f; $('#foot').hidden = !f; const l = $('#leftask'), n = asks.filter((a) => !a.ok).length; if (l) l.textContent = n ? `${n} ${n === 1 ? 'question is' : 'questions are'} still open` : 'Everything has been talked about.'; };
+function draw(focus) {
+  $('#steps').innerHTML = NAMES.map((n, i) => `<li><button type="button" data-step="${i}" class="${i < done ? 'is-done' : ''}" ${i === at ? 'aria-current="step"' : ''}><i>${i < done ? ui.icon('check', 'sm') : i + 1}</i><span>${n}<span class="ui-sr">${i < done ? ', done' : ''}</span></span></button></li>`).join('');
+  $('#body').innerHTML = VIEWS[at](); foot(); if (focus) { $('#body').focus({ preventScroll: true }); scrollTo(0, 0); ui.settle($('#foot')); }
+}
+const next = (n) => { done = Math.max(done, n); at = Math.min(3, n); draw(true); };
+document.addEventListener('click', (e) => {
+  const s = e.target.closest('[data-step]'), d = e.target.closest('[data-do]')?.dataset.do; if (s) { at = +s.dataset.step; draw(); $(`[data-step="${at}"]`).focus(); return; }
+  if (d === 'brief') { const i = brief.findIndex((b) => !b[1].trim()); if (i >= 0) { tried = true; draw(); $(`#b${i}`).focus(); return; } next(1); ui.say('Malik has the brief'); }
+  if (d === 'talk') { next(2); } if (d === 'invite') { mail = $('#mail').value; invited = true; draw(true); ui.say('Invitation sent to Jo Duffy and Malik'); } if (d === 'met') { met = true; next(3); }
+  if (d === 'switch') { done = 4; draw(true); } if (d === 'unswitch') { done = 3; draw(true); }
+});
+$('#body').addEventListener('input', (e) => { const b = e.target.id.match(/^b(\d)$/); if (b) { brief[b[1]][1] = e.target.value; if (e.target.value.trim()) { e.target.removeAttribute('aria-invalid'); $(`#e${b[1]}`).hidden = true; } } if (e.target.id === 'mail') mail = e.target.value; });
+$('#body').addEventListener('change', (e) => { if (e.target.dataset.ask) { asks[e.target.dataset.ask].ok = e.target.checked; foot(); } if (e.target.dataset.work) work[e.target.dataset.work].on = e.target.checked; });
+$('#body').addEventListener('submit', (e) => { e.preventDefault(); const v = $('#newask').value.trim(); if (!v) return $('#newask').focus(); asks.push({ q: v, ok: false }); draw(); $('#newask').focus(); });
+const FILL = 'Deliver before 8 am. After that the gate is shut.'; const S = { talk: [1, 1], meet: [2, 2], switch: [3, 3], finished: [3, 4] }[ui.state]; if (S) { [at, done] = S; brief[3][1] = FILL; if (done > 1) asks.forEach((a) => { a.ok = true; }); if (done > 2) invited = met = true; } if (ui.state === 'locked') at = 3;
+draw();
+</script>
+</body>
+</html>

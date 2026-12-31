@@ -426,7 +426,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Text selection handles and loupe `text-selection-handles-and-loupe` | component | 30 | mapped |  | 0 of 0 | Enlarged view under your finger while placing the cursor |
 | Thesaurus `thesaurus` | component | 30 | mapped |  | 0 of 2 | Offer words of like meaning for the chosen word and swap it |
 | Print large across several sheets `tiled-print` | component | 30 | mapped |  | 0 of 2 | Splits a big drawing over small pages with marks to join them |
-| Custom vocabulary for speech to text `transcription-vocabulary` | component | 30 | mapped |  | 0 of 3 | Names and trade words the transcription should spell right |
+| Custom vocabulary for speech to text `transcription-vocabulary` | component | 30 | built | `transcription` | 3 of 3 | Names and trade words the transcription should spell right |
 | Voice channel `voice-channel` | component | 30 | mapped |  | 0 of 2 | A room you drop in and out of without calling anyone |
 | Voicemail list `voicemail` | page | 30 | mapped |  | 0 of 2 | Read or hear messages left on the phone |
 | Artist page `artist-page` | page | 29 | mapped |  | 0 of 2 | Work, dates and news of one artist |
@@ -437,28 +437,28 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Easy read or signed version `easy-read-version` | page | 29 | reviewed | `reading-level-slider` | 0 of 4 | The same content in plain words, large print or signs |
 | Embedded report `embedded-report` | section | 29 | built | `digests` | 1 of 4 | Ready-made charts of one product shown inside another |
 | Fill the gap `gap-fill` | component | 29 | mapped |  | 0 of 3 | Complete a sentence |
-| Questions under a lesson `lesson-discussion` | component | 29 | mapped |  | 0 of 2 | Ask where you got stuck, see what others asked |
-| My notes beside a lesson `lesson-notes` | component | 29 | mapped |  | 0 of 2 | Write while you learn and find it by lesson |
+| Questions under a lesson `lesson-discussion` | component | 29 | built | `lesson-notes-and-questions` | 2 of 2 | Ask where you got stuck, see what others asked |
+| My notes beside a lesson `lesson-notes` | component | 29 | built | `lesson-notes-and-questions` | 4 of 4 | Write while you learn and find it by lesson |
 | Line and paragraph spacing menu `line-spacing-menu` | component | 29 | mapped |  | 0 of 2 | Sets the space between lines and around paragraphs of a document |
 | Music library `music-library` | screen | 29 | mapped |  | 0 of 3 | Albums, artists and songs you own or follow |
 | Share with somebody nearby `nearby-share` | flow | 29 | mapped |  | 0 of 3 | Hand a file or card to the person next to you |
 | Notice board `notice-board` | page | 29 | built | `site-sections` | 1 of 1 | Notices for a group |
 | Page setup `page-setup` | screen | 29 | mapped, brief ready |  | 0 of 2 | Paper size, margins and direction |
 | Referral message `referral-invite-email` | page | 29 | mapped |  | 0 of 0 | Ask a friend to join with a gift for both |
-| Translator `translator` | screen | 29 | mapped |  | 0 of 3 | Translate words, a talk or what the camera sees |
-| Picture quality menu `video-quality-menu` | component | 29 | mapped |  | 0 of 2 | Choose sharper or saving data |
+| Translator `translator` | screen | 29 | built | `translators` | 3 of 3 | Translate words, a talk or what the camera sees |
+| Picture quality menu `video-quality-menu` | component | 29 | built | `data-saver` | 1 of 2 | Choose sharper or saving data |
 | Save from the web `web-clipper` | component | 29 | mapped |  | 0 of 2 | Keep a page or part of it in your collection |
 | Accepted answer mark `accepted-answer-mark` | element | 28 | reviewed | `discussion-pages` | 1 of 3 | The asker marks the reply that solved it, and it moves to the top |
 | Licence picker for own work `content-licence-picker` | component | 28 | mapped |  | 0 of 3 | Says how others may use a photo, text or file that you publish |
 | External sender banner `external-sender-banner` | component | 28 | mapped |  | 0 of 0 | Warning on top of a mail from outside |
 | Feed reader `feed-reader` | screen | 28 | mapped |  | 0 of 3 | Read many sites in one list |
 | Live chat moderation `live-chat-moderation` | component | 28 | reviewed | `drag-severity-moderation` | 0 of 3 | Keep a fast chat clean while it runs |
-| Live translation in a talk `live-translation-call` | component | 28 | mapped |  | 0 of 4 | Two people speak, each in their own language |
-| Meeting recording with transcript and slides `meeting-recording-with-transcript-and-slides` | screen | 28 | mapped |  | 0 of 0 | Records screen, voice and pen, then writes it out |
+| Live translation in a talk `live-translation-call` | component | 28 | built | `translators` | 4 of 4 | Two people speak, each in their own language |
+| Meeting recording with transcript and slides `meeting-recording-with-transcript-and-slides` | screen | 28 | built | `transcription` | 1 of 1 | Records screen, voice and pen, then writes it out |
 | Money sent in chat `money-in-chat` | component | 28 | mapped |  | 0 of 3 | Send or ask for a sum inside the talk |
 | Open a file from a web address `open-from-web-address` | component | 28 | mapped |  | 0 of 2 | Type an address and the program loads that file, without saving it by hand first |
 | Shareable result sticker `result-sticker` | element | 28 | mapped |  | 0 of 0 | Cut-out figures to lay over your own photo |
-| Transcription settings and speaker names `transcription-settings-and-speaker-names` | component | 28 | mapped |  | 0 of 1 | Language spoken, and who said what, to correct |
+| Transcription settings and speaker names `transcription-settings-and-speaker-names` | component | 28 | built | `transcription` | 3 of 3 | Language spoken, and who said what, to correct |
 | Online event venue `virtual-event-lobby` | screen | 28 | mapped |  | 0 of 5 | Find sessions, stands and people of an online event |
 | Apology message `apology-email` | page | 27 | mapped |  | 0 of 0 | Own a mistake and say what happens now |
 | Look and contents of a book `book-reader-controls` | component | 27 | reviewed | `settings-pages-on-eink` | 0 of 2 | Letters, colours, chapters and time left |

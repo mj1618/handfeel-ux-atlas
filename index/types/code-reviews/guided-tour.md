@@ -75,3 +75,4 @@ The stops become a thin row of lines on top. The button stays at the bottom. Sho
 - [All changed files on one page](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-reviews/all-files-diff.md): Every changed file below the other, with a file list and a tick for each one read.
 - [Commit by commit (stacked changes)](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-reviews/commit-by-commit.md): A big change as small steps in order; approve each, and merge the first ones early.
 - [Summary of changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions/summary-of-changes.md) in Versions and suggested changes: Changes as a short list by topic, old and new value side by side, money first.
+- Alternative to [AI summary on top of a pull request](https://mj1618.github.io/handfeel-ux-atlas/index/types/pull-requests/ai-summary.md) in Pull requests: Two plain sentences on what changes, then three places to look at first.

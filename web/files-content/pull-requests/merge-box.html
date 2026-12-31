@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merge box with a list of checks</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } .page { max-width: 760px; margin: 0 auto; padding: 48px 32px 96px; } .page > h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; } .page > h1 span { color: var(--text-muted); font-weight: 400; } .page > p { margin: 4px 0 24px; color: var(--text-muted); }
+  .mb { border: 1px solid var(--line-press); border-radius: var(--r-lg); } .mb__head { display: flex; gap: 12px; align-items: flex-start; padding: 20px 24px; } .mb__head h2 { margin: 0; font-size: 18px; line-height: 24px; } .mb__head p { margin: 2px 0 0; color: var(--text-muted); } .mb__head > .ui-icon { margin-top: 2px; flex: none; } .is-good > .ui-icon { color: var(--good); } .is-bad > .ui-icon { color: var(--bad); }
+  .mb__foot { padding: 16px 24px 20px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; } .mb__foot p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); flex: 1 1 200px; min-width: 0; }
+  .conds { list-style: none; margin: 0; padding: 0; } .conds > li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 0 12px; align-items: center; padding: 12px 24px; border-top: 1px solid var(--line); } .conds b { font-weight: 600; } .conds .ok b { font-weight: 400; } .conds small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .conds .ui-icon { color: var(--text-muted); } .conds .bad > .ui-icon { color: var(--bad); } .conds .ok > .ui-icon { color: var(--good); }
+  .all { grid-column: 2 / -1; list-style: none; margin: 12px 0 4px; padding: 0; display: grid; gap: 8px; font-size: var(--fs-13); } .all li { display: flex; gap: 8px; align-items: center; min-width: 0; } .all time { margin-left: auto; color: var(--text-muted); white-space: nowrap; }
+  .pickone { grid-column: 2 / -1; margin-top: 12px; display: grid; gap: 8px; } .pickone code { font: 13px/20px var(--font-mono); overflow-wrap: anywhere; } .msg { flex: 1 1 100%; display: grid; gap: 16px; } .ui-menu .ui-two small { white-space: normal; } #kinds { max-width: 340px; }
+  @media (max-width: 640px) { .page { padding: 20px 16px 96px; } .mb__head, .mb__foot { padding-inline: 16px; } .conds > li { padding-inline: 16px; } .conds li > .acts { grid-column: 2 / -1; justify-self: start; margin-top: 8px; } .mb__foot .ui-btn-group { width: 100%; } .mb__foot .ui-btn-group > :first-child { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <h1>Free shipping from $150 <span>#482</span></h1><p id="who">Priya Raghunathan wants to add 5 commits to main</p>
+  <section class="mb" aria-labelledby="mb-t"><div class="mb__head" id="head"></div><ul class="conds" id="conds"></ul><div class="mb__foot" id="foot"></div></section>
+</main>
+<div class="ui-menu ui-menu--sheet" id="kinds" popover aria-label="How to merge"></div>
+<script>
+/* ---- The shop team's open changes. The same people and changes in every option. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+const ME = 'Imogen Katz', FACE = { 'Priya Raghunathan': 5, 'Malik Osei': 2, 'Imogen Katz': 1, 'Hana Field': 3, 'Tomasz Wierzbicki': 4 };
+const first = (who) => who.split(' ')[0], you = (who) => who === ME ? 'you' : first(who);
+const face = (who, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${FACE[who]}" aria-hidden="true">${who.split(' ').map((w) => w[0]).join('')}</span>`;
+/* ---- This option ---- */
+const KIND = {
+  squash: { name: 'Squash and merge', what: 'One commit', note: 'The 5 commits become 1 in main.' },
+  merge: { name: 'Create a merge commit', what: 'All commits, plus one that joins them', note: 'Main gets all 5 commits and 1 that joins them.' },
+  rebase: { name: 'Rebase and merge', what: 'All commits in a row, nothing extra', note: 'Main gets the 5 commits one after the other.' } };
+const TESTS = [['Shipping costs', '14 s'], ['Cart', '22 s'], ['Checkout', '1 min 8 s'], ['Orders', '41 s'], ['Emails', '9 s'], ['Code style', '6 s'], ['Preview of the shop', '1 min 50 s']];
+let M, timers = [];
+const START = { default: { ok: false, fail: true }, ready: { ok: true }, running: { ok: true, run: 3 }, conflict: { ok: true, clash: true }, merged: { ok: true, merged: true } };
+const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+const testsOk = () => !M.fail && !M.run;
+const left = () => [!M.ok, !testsOk(), M.clash].filter(Boolean).length;
+function cond(cls, ic, title, small, acts = '', extra = '') { return `<li class="${cls}">${ic === 'spin' ? '<span class="ui-spinner ui-spinner--sm" role="img" aria-label="Running"></span>' : icon(ic)}<div><b>${title}</b><small>${small}</small></div>${acts ? `<span class="acts">${acts}</span>` : ''}${extra}</li>`; }
+function draw() {
+  const n = left();
+  $('#who').textContent = M.merged ? 'By Priya Raghunathan' : 'Priya Raghunathan wants to add 5 commits to main';
+  $('#head').className = 'mb__head ' + (M.merged || !n ? 'is-good' : M.fail || M.clash ? 'is-bad' : '');
+  $('#head').innerHTML = M.merged ? `${icon('check-circle')}<div><h2 id="mb-t" tabindex="-1">Merged into main</h2><p>Today, 2:41 pm by you. ${KIND[M.kind].note}</p></div>`
+    : n ? `${icon(M.fail || M.clash ? 'x-circle' : 'clock')}<div><h2 id="mb-t">${n === 1 && M.run ? 'Checks are running' : `${n} ${n > 1 ? 'things' : 'thing'} left before you can merge`}</h2></div>`
+    : `${icon('check-circle')}<div><h2 id="mb-t">Ready to merge</h2></div>`;
+  const tests = M.open ? `<ul class="all">${TESTS.map(([t, s], i) => { const bad = i === 0 && M.fail, run = i < (M.run || 0); return `<li>${run ? '<span class="ui-spinner ui-spinner--sm" role="img" aria-label="Running"></span>' : icon(bad ? 'x' : 'check', 'sm')}<span>${t}${bad ? ': $150.00 should ship free, got $9.95' : ''}</span><time>${run ? '' : s}</time></li>`; }).join('')}</ul>` : '';
+  const show = `<button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--fold" data-a="tests" aria-expanded="${!!M.open}">${M.open ? 'Hide' : 'Show all'}</button>`;
+  $('#conds').hidden = !!M.merged;
+  $('#conds').innerHTML = [
+    M.fail ? cond('bad', 'x-circle', '1 of 7 checks failed', 'Shipping costs', show + ' <button class="ui-btn ui-btn--sm" data-a="rerun">Run again</button>', tests) : M.run ? cond('', 'spin', `${7 - M.run} of 7 checks done`, 'About a minute left', show, tests) : cond('ok', 'check', 'All 7 checks passed', 'Two minutes ago', show, tests),
+    M.ok ? cond('ok', 'check', '2 of 2 approvals', 'Malik and Hana') : cond('', 'clock', '1 of 2 approvals', M.asked ? 'Hana was reminded just now' : 'Malik approved. Hana has not answered since yesterday.', M.asked ? '' : '<button class="ui-btn ui-btn--sm" data-a="remind">Remind Hana</button>'),
+    cond('ok', 'check', 'All 3 questions settled', 'The last one by Priya'),
+    M.clash ? cond('bad', 'x-circle', '1 conflict with main', 'src/settings/shop.ts was changed in both', '', `<div class="pickone" role="group" aria-label="Which line to keep"><div class="ui-choices ui-choices--list"><label class="ui-choice"><input class="ui-radio" type="radio" name="keep" value="this"><span class="ui-choice__text"><code>shippingFee: 995</code><span class="ui-small ui-muted">This change, by Priya</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="keep" value="main"><span class="ui-choice__text"><code>shippingFee: 1095</code><span class="ui-small ui-muted">In main, by Malik, yesterday</span></span></label></div><div><button class="ui-btn ui-btn--sm" data-a="keep">Keep the chosen line</button></div></div>`) : cond('ok', 'check', 'No conflicts with main', 'Compared just now'),
+  ].join('');
+  foot();
+}
+function foot() {
+  const n = left(), k = KIND[M.kind];
+  $('#foot').innerHTML = M.merged ? `${M.gone ? '<p>The branch free-shipping is deleted.</p>' : '<button class="ui-btn" data-a="branch">Delete the branch free-shipping</button>'}<button class="ui-btn ui-btn--ghost" data-a="revert">Undo with a new pull request</button>`
+    : M.writing ? `<form class="msg" id="form"><div class="ui-field"><label class="ui-label" for="t">Commit message</label><input class="ui-input" id="t" value="Free shipping from $150 (#482)" maxlength="72"></div><div class="ui-field"><label class="ui-label" for="d">Details <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="d">Orders from $150 ship free. The cart shows how much is missing.</textarea></div><div class="ui-row"><button class="ui-btn ui-btn--primary">Confirm: ${k.name.toLowerCase()}</button><button class="ui-btn" type="button" data-a="cancel">Cancel</button></div></form>`
+    : `<span class="ui-btn-group" id="split"><button class="ui-btn${n ? '' : ' ui-btn--primary'}" data-a="merge"${n ? ' aria-disabled="true" aria-describedby="mb-t"' : ''}>${k.name}</button><button class="ui-btn${n ? '' : ' ui-btn--primary'} ui-btn--icon" data-ui-menu="kinds" data-ui-anchor="split" aria-label="Other ways to merge">${icon('chevron-down', 'sm')}</button></span><p>${k.note}</p>`;
+}
+function kinds() { $('#kinds').innerHTML = Object.entries(KIND).map(([id, k]) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${id === M.kind}" data-kind="${id}">${icon('check')}<span class="ui-two ui-two--wrap"><span>${k.name}</span><small>${k.what}</small></span></button>`).join(''); }
+const tell = () => ui.say($('#mb-t').textContent);
+document.addEventListener('click', (e) => {
+  const k = e.target.closest('[data-kind]'); if (k) { M.kind = k.dataset.kind; kinds(); foot(); return; }
+  const b = e.target.closest('[data-a]'); if (!b) return; const a = b.dataset.a;
+  if (a === 'tests') { M.open = !M.open; draw(); $('[data-a=tests]').focus(); }
+  if (a === 'rerun') { M.fail = false; M.run = 1; draw(); tell(); $('[data-a=tests]').focus(); later(() => { M.run = 0; draw(); tell(); }, 3000); }
+  if (a === 'remind') { M.asked = true; draw(); ui.say('Hana was reminded'); later(() => { M.ok = true; draw(); tell(); }, 3500); }
+  if (a === 'keep') { const v = $('[name=keep]:checked'); if (!v) return ui.toast('Choose one of the two lines first'); M.clash = false; draw(); tell(); $('[data-a=merge]').focus(); }
+  if (a === 'merge') { if (left()) { const f = $('#conds li:not(.ok) button, #conds li:not(.ok) input'); if (f) f.focus(); return tell(); } M.writing = true; foot(); $('#t').focus(); ui.settle($('#foot')); }
+  if (a === 'cancel') { M.writing = false; foot(); $('[data-a=merge]').focus(); }
+  if (a === 'branch') { M.gone = true; foot(); ui.toast('Branch deleted', { action: 'Undo', onAction() { M.gone = false; foot(); } }); $('#mb-t').focus(); }
+  if (a === 'revert') { b.disabled = true; b.textContent = 'Pull request #489 opened'; ui.toast('Opened #489, which takes this change back out'); $('#mb-t').focus(); }
+});
+document.addEventListener('submit', (e) => { e.preventDefault(); if (!$('#t').value.trim()) { $('#t').setAttribute('aria-invalid', 'true'); return $('#t').focus(); } M.merged = true; M.writing = false; draw(); ui.settle($('#foot')); $('#mb-t').focus(); });
+document.addEventListener('ui:state', () => { timers.forEach(clearTimeout); timers = []; M = { kind: 'squash', ...START[ui.state] }; draw(); kinds(); if (M.run) [2, 1, 0].forEach((r, i) => later(() => { M.run = r; draw(); if (!r) tell(); }, 4000 * (i + 1))); });
+</script>
+</body>
+</html>

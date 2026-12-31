@@ -86,3 +86,4 @@ The bar stands above the faces, its buttons fill a second row and the cross stay
 - [Voice call screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens/voice-call-screen.md): One name, the time, six round buttons and a red one to hang up.
 - [Video call with control bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens/video-call-with-control-bar.md): Faces above, and one row of labelled buttons at the foot that never moves.
 - [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md): Tell everyone about something that concerns the whole product or account.
+- Alternative to [Connection strength bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-saver/connection-strength-bars.md) in Data saver: Four bars show how good the connection is. Words come only when it is weak or gone.

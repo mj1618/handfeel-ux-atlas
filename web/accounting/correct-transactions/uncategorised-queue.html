@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uncategorised queue</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.wrap { max-width: 960px; margin: 0 auto; }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 8px 24px; } .top h1, .top p { margin: 0; } .left b { display: block; font-size: 32px; line-height: 40px; font-variant-numeric: tabular-nums; }
+.grp { margin: 0 0 4px; font-size: 16px; line-height: 24px; display: flex; gap: 8px; align-items: center; }
+.q { list-style: none; margin: 0; padding: 0; } .q li { display: grid; grid-template-columns: minmax(0, 1fr) 100px 220px 72px; gap: 8px 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.q .ui-num { text-align: right; } .q p { margin: 0; } .ans { grid-column: 1 / 2; display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; }
+.ans a { padding-block: 4px; }
+.ask { width: 340px; max-width: 100%; display: grid; gap: 12px; } .ask h2 { margin: 0; font-size: 16px; line-height: 24px; }
+.wait { grid-column: 3 / -1; display: flex; gap: 8px 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+@media (max-width: 720px) { .ask { width: auto; } .q li { grid-template-columns: minmax(0, 1fr) auto; } .q li > .side { grid-column: 1; } .q li > .askb { grid-column: 2; } .ans, .wait { grid-column: 1 / -1; } .ans { order: 0; } }
+</style>
+</head>
+<body>
+<main class="ui-page wrap">
+  <header class="top"><div><h1 class="ui-title">Payments without a category</h1><p class="ui-muted" id="lead"></p></div><div class="left"><span class="ui-small ui-muted">Left to place</span><b id="sum" aria-live="polite"></b></div></header>
+  <div id="groups" class="ui-stack ui-stack--lg"></div>
+</main>
+<div class="ui-popover ui-popover--sheet" id="ask" popover aria-label="Ask Malik"><form class="ask" id="ask-f"></form></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, usd = (n) => ui.money(n), sum = (a) => a.reduce((s, x) => s + x.sum, 0);
+const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`;
+const ACC = ['Advertising', 'Freight', 'Meals', 'Office supplies', 'Owner’s private spending', 'Repairs', 'Software', 'Travel', 'Utilities'];
+const START = () => [
+  { id: 1, day: '18 Dec', name: 'SKYLINE FLIGHTS 8841', note: 'Card ending 4471', sum: 1284, kind: 'answer', answer: 'Private. My family flew to Perth.', guess: 'Owner’s private spending' },
+  { id: 2, day: '11 Dec', name: 'THE GREEN DOOR', note: 'Card ending 4471', sum: 236.8, kind: 'answer', answer: 'Dinner with Bellbird, new contract.', file: 'Receipt.jpg', guess: 'Meals' },
+  { id: 3, day: '22 Dec', name: 'SQ *K TRAN', note: 'Card ending 4471', sum: 318.4, kind: 'open' },
+  { id: 4, day: '19 Dec', name: 'CASH OUT DOCK ST', note: 'Business account', sum: 400, kind: 'open' },
+  { id: 5, day: '14 Dec', name: 'DOCK STREET HARDWARE', note: 'Card ending 4471', sum: 87.35, kind: 'open', guess: 'Repairs' },
+  { id: 6, day: '9 Dec', name: 'PAYMENT 00418852', note: 'Business account', sum: 1450, kind: 'open' },
+  { id: 7, day: '4 Dec', name: 'WPY*EVENTS AU', note: 'Card ending 4471', sum: 165, kind: 'wait', asked: '14 December', question: 'Which event was this for?', late: true }];
+let list = START(), total = 7, now = null;
+const pick = (x) => `<span class="ui-select side"><select data-acc="${x.id}" aria-label="Category for ${x.name}, ${usd(x.sum)}"><option value="">Choose a category</option>${ACC.map((a) => `<option>${a}</option>`).join('')}</select></span>`;
+const row = (x) => x.kind === 'wait' ? `<li data-row="${x.id}"><span class="ui-two ui-two--wrap"><span>${x.name}</span><small>${x.day}, ${x.note}</small></span><span class="ui-num">${usd(x.sum)}</span><div class="wait"><span class="ui-small ui-muted">Asked ${x.asked}</span><button class="ui-btn ui-btn--sm" data-again="${x.id}">${x.again ? 'Reminded today' : 'Remind Malik'}</button></div><p class="ans ui-small">“${esc(x.question)}”</p></li>`
+  : `<li data-row="${x.id}"><span class="ui-two ui-two--wrap"><span>${x.name}</span><small>${x.day}, ${x.note}</small></span><span class="ui-num">${usd(x.sum)}</span>${x.guess ? `<button class="ui-btn side" data-put="${x.id}">${ui.icon('check')}${x.guess}</button>` : pick(x)}${x.guess ? `<button class="ui-btn ui-btn--ghost askb" data-other="${x.id}" aria-label="Another category for ${x.name}">Other</button>` : `<button class="ui-btn askb" data-ask="${x.id}" aria-haspopup="dialog" aria-label="Ask Malik about ${x.name}">Ask</button>`}${x.answer ? `<p class="ans"><span>“${x.answer}”</span>${x.file ? `<a class="ui-link ui-small" href="#receipt" data-file>${x.file}</a>` : ''}</p>` : ''}</li>`;
+function draw() {
+  $('#sum').textContent = usd(sum(list)); const G = [['answer', 'Malik has answered'], ['open', 'To place'], ['wait', 'Waiting for Malik']];
+  $('#lead').textContent = list.length ? `${many(list.length, 'payment')} in the suspense account. At zero, December can be closed.` : 'The suspense account is at zero.';
+  $('#groups').innerHTML = list.length ? G.map(([k, name]) => { const g = list.filter((x) => x.kind === k); return g.length ? `<section><h2 class="grp">${name} <span class="ui-count ${k === 'answer' ? 'ui-count--accent' : ''}">${g.length}</span></h2><ul class="q">${g.map(row).join('')}</ul></section>` : ''; }).join('')
+    : `<div class="ui-empty">${ui.art('done')}<h3>Every payment has a place</h3><p>December can be closed.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="close">Close December</button></div></div>`;
+  if ($('#close')) $('#close').onclick = () => ui.toast('Opens the month-end page', { kind: 'info' });
+}
+function step(id) { const all = $$('[data-row]'), i = all.findIndex((r) => +r.dataset.row === id); return all[i + 1]?.dataset.row ?? all[i - 1]?.dataset.row; }
+function put(id, acc) { const x = list.find((y) => y.id === id), was = [...list], next = step(id); list = list.filter((y) => y !== x); draw(); const f = next && $(`[data-row="${next}"] :is(select, button)`); f?.focus({ preventScroll: true }); if (f) ui.settle($(`[data-row="${next}"]`)); ui.toast(`${usd(x.sum)} is now in ${acc}`, { action: 'Undo', onAction() { list = was; draw(); $(`[data-row="${id}"] :is(select, button)`)?.focus(); }, ms: 10000 }); }
+$('#groups').addEventListener('change', (e) => { const s = e.target.closest('[data-acc]'); if (s?.value) put(+s.dataset.acc, s.value); });
+$('#groups').addEventListener('click', (e) => { const b = e.target.closest('button, a'); if (!b) return; const d = b.dataset;
+  if (d.put) put(+d.put, list.find((x) => x.id === +d.put).guess);
+  if (d.other) { const x = list.find((y) => y.id === +d.other); x.guess = ''; draw(); $(`[data-acc="${x.id}"]`).focus(); }
+  if (d.again) { const x = list.find((y) => y.id === +d.again); if (!x.again) { x.again = true; draw(); $(`[data-again="${x.id}"]`).focus(); ui.toast('Malik gets the question again'); } }
+  if (d.file !== undefined) { e.preventDefault(); ui.toast('Opens the photo of the receipt', { kind: 'info' }); }
+  if (d.ask) ask(+d.ask, b); });
+function ask(id, by) { now = list.find((x) => x.id === id);
+  $('#ask-f').innerHTML = `<h2>Ask Malik about ${usd(now.sum)}</h2><textarea class="ui-textarea" id="text" aria-label="Question" autofocus>What was this payment for?</textarea><label class="ui-choice"><input class="ui-check" type="checkbox" checked id="rec"><span>Ask for the receipt too</span></label><p class="ui-small ui-muted" style="margin:0">He sees date, name and amount, and answers from his phone.</p><button class="ui-btn ui-btn--primary">Send question</button>`;
+  ui.show($('#ask'), by, { align: 'end' }); $('#text').select(); }
+$('#ask-f').onsubmit = (e) => { e.preventDefault(); const text = $('#text').value.trim(); if (!text) { $('#text').focus(); return; } const x = now, was = { ...x }, next = step(x.id); Object.assign(x, { kind: 'wait', asked: 'today', question: text + ($('#rec').checked && !/receipt/i.test(text) ? ' Please add the receipt.' : '') }); ui.hide($('#ask')); draw(); $(`[data-row="${next}"] :is(select, button)`)?.focus({ preventScroll: true });
+  ui.toast('Question sent to Malik', { action: 'Undo', onAction() { Object.assign(x, was); draw(); } }); };
+document.addEventListener('ui:state', (e) => queueMicrotask(() => { const s = e.detail?.value ?? ui.state; list = s === 'all-placed' ? [] : START(); if (s === 'only-waiting') list = list.filter((x) => x.kind === 'wait'); draw(); if (s === 'asking') setTimeout(() => ask(3, $('[data-ask="3"]')), 60); }));
+</script>
+</body>
+</html>

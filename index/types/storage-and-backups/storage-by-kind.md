@@ -80,4 +80,5 @@ Rows lose the number of files. Long names wrap. The foot bar stands above the th
 - [Segmented bar by kind](https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges/bar-in-parts.md) in Meters and gauges: One bar is split into what fills it, with free space at the end and a list below.
 - [Storage cleanup](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers/storage-cleanup.md) in File managers: What fills your storage, largest first. Tick files and see how much space you win.
 - [Suggested clean-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups/suggested-clean-up.md): Groups that are safe to remove, already ticked. One button frees the space.
+- Alternative to [Data usage by app and day](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-saver/data-usage-by-app.md) in Data saver: What is left this month, a bar for each day, and the apps that used the most, with a limit.
 - Alternative to [Folder size map (treemap)](https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups/folder-size-map.md): Folders as blocks: the larger, the more space. Press one to look inside.

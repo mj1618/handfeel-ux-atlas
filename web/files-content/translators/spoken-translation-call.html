@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Call with a spoken translation</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; } h1, h2, h3, p, ul, ol { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; } .muted { color: var(--text-muted); } .pic { display: block; width: 100%; height: 100%; }
+  html, body { height: 100%; } main { min-height: max(100dvh, 560px); display: grid; grid-template-rows: minmax(0, 1fr) auto; } .in { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 32px; padding: 24px 32px; width: min(980px, 100%); margin-inline: auto; box-sizing: border-box; }
+  #turn { font-size: 44px; line-height: 50px; letter-spacing: -.025em; font-weight: 650; text-align: center; min-height: 50px; text-wrap: balance; } #turn.wait { color: var(--warn); } 
+  .duo { display: grid; grid-template-columns: 170px minmax(80px, 360px) 170px; align-items: center; justify-content: center; gap: 24px; width: 100%; } .who { text-align: center; } .face { width: 150px; height: 150px; margin: 0 auto 10px; border-radius: 50%; overflow: clip; background: var(--surface-2); outline: 5px solid transparent; outline-offset: 5px; } .who.on .face { outline-color: var(--accent); } .who.gets.wait .face { outline-color: var(--warn); } .who b, .who small { display: block; }
+  .wave { height: 64px; display: flex; align-items: center; justify-content: space-between; } .wave i { width: 5px; border-radius: 3px; height: 6px; background: var(--line-field); transition: height var(--dur-2); } .wave.live i { background: var(--accent); }
+  .words { text-align: center; min-height: 108px; max-width: 820px; } #t { font-size: 26px; line-height: 34px; text-wrap: balance; } #o { margin-top: 6px; }
+  .mix { width: min(460px, 100%); display: grid; gap: 6px; } .mix div { display: flex; justify-content: space-between; } .mix .ui-range { width: 100%; }
+  .bar { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; padding: 14px 16px 20px; border-top: 1px solid var(--line); }
+  @media (max-width: 640px) { .in { padding: 16px; gap: 22px; } #turn { font-size: 30px; line-height: 36px; min-height: 72px; display: grid; align-content: center; } .duo { grid-template-columns: 104px minmax(20px, 1fr) 104px; gap: 10px; } .face { width: 88px; height: 88px; outline-width: 4px; } .who small { font-size: 13px; line-height: 18px; } .wave i:nth-child(3n) { display: none; } #t { font-size: 21px; line-height: 28px; } .bar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } .words { min-height: 128px; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="in"><h1 id="turn" role="status"></h1>
+    <div class="duo"><div class="who" id="w-en"><div class="face" id="f-en"></div><b>You</b><small class="muted">hear English</small></div><div class="wave" id="wave" aria-hidden="true"></div><div class="who" id="w-pt"><div class="face" id="f-pt"></div><b>Mateus</b><small class="muted">hears Portuguese</small></div></div>
+    <div class="words"><p id="t"></p><p id="o" class="muted" lang="pt"></p></div>
+    <div class="mix" id="mix"><label class="ui-sr" for="bal">Balance between his own voice and the translation</label><input class="ui-range" type="range" id="bal" min="0" max="100" step="5" value="80"><div class="ui-small muted"><span>His own voice</span><span>Translation</span></div></div>
+  </div>
+  <div class="bar"><button class="ui-btn ui-btn--xl" id="mute" aria-pressed="false"><i data-ui-icon="mic"></i>Mute</button><button class="ui-btn ui-btn--xl" id="again"><i data-ui-icon="undo"></i>Say again</button><button class="ui-btn ui-btn--xl" id="off" aria-pressed="false">Stop translating</button><button class="ui-btn ui-btn--xl ui-btn--danger" id="end">Hang up</button></div>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape;
+/* the same talk in every option: Nora receives 24 office chairs, Mateus delivers them. s: who speaks */
+const TALK = [
+  { s: 'en', en: 'Good morning. We received the 24 chairs, but two have a broken armrest.', pt: 'Bom dia. Recebemos as 24 cadeiras, mas duas têm o braço partido.' }, { s: 'pt', en: 'I am very sorry. Can you show me which ones?', pt: 'Lamento muito. Pode mostrar-me quais são?' },
+  { s: 'en', en: 'These two, from box 11.', pt: 'Estas duas, da caixa 11.' }, { s: 'pt', en: 'I will bring two new ones on Thursday the 7th at 10 o’clock.', pt: 'Trago duas novas na quinta-feira, dia 7, às 10 horas.' },
+  { s: 'en', en: 'Can you take the broken ones with you?', pt: 'Pode levar as partidas consigo?' }, { s: 'pt', en: 'Yes, of course. You pay nothing.', pt: 'Sim, claro. Não paga nada.' },
+  { s: 'en', en: 'Thank you. Please ring the bell at the back door.', pt: 'Obrigada. Toque à campainha da porta das traseiras, por favor.' }, { s: 'pt', en: 'Agreed. See you on Thursday.', pt: 'Combinado. Até quinta-feira.' }
+];
+const NAME = { en: 'Nora', pt: 'Mateus' }, other = (l) => l === 'en' ? 'pt' : 'en';
+/* days, times and numbers are what goes wrong most: they stand out */
+const facts = (t) => esc(t).replace(/(\d+(?:th)?(?: o’clock| horas)?|Thursday|quinta-feira|\btwo\b|\bduas\b)/gi, '<b>$1</b>');
+/* time that stands still while the page is paused */
+function clock() { let id = 0, left = 0, fn = null, at = 0; const run = () => { at = performance.now(); id = setTimeout(() => { fn = null; const f = go; go = null; f?.(); }, left); }; let go = null; hf.on?.('pause', (p) => { if (!fn) return; clearTimeout(id); if (p) left -= performance.now() - at; else run(); }); return { in(ms, f) { clearTimeout(id); left = ms; go = f; fn = f; if (!hf.paused) run(); }, stop() { clearTimeout(id); fn = go = null; } }; }
+/* words arrive one after the other, as from a microphone */
+function stream(c, text, word, end, ms = 170) { const w = text.split(' '); let i = 0; const next = () => { i++; word(w.slice(0, i).join(' '), i / w.length); i < w.length ? c.in(ms, next) : c.in(ms * 2, end); }; next(); }
+/* reads a text aloud with a voice of this computer, if it has one for the language. No network */
+function aloud(text, lang) { const s = window.speechSynthesis; if (!s) return; s.cancel(); const v = s.getVoices().find((x) => x.localService && x.lang.toLowerCase().startsWith(lang)); if (!v) return; const u = new SpeechSynthesisUtterance(text); u.voice = v; u.lang = v.lang; s.speak(u); }
+const R = (x, y, w, h, f, r = 0, m = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" rx="${r}" ${m}/>`, C = (x, y, r, f, m = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${m}/>`, P = (d, f, m = '') => `<path d="${d}" fill="${f}" ${m}/>`, L = (d, s, w = 2, m = '') => `<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${m}/>`;
+const svg = (w, h, b, name) => `<svg class="pic" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" ${name ? `role="img" aria-label="${name}"` : 'aria-hidden="true"'}>${b}</svg>`;
+/* head and shoulders, 300 wide, 340 high */
+const nora = P('M20 340q6-92 92-104h76q86 12 92 104z', '#46586f') + R(126, 190, 48, 62, '#c98f72', 18) + P('M126 214q24 20 48 0v14q-24 18-48 0z', '#b27a5e') + P('M82 210Q66 60 150 52t68 158q-18 14-30 6V120h-76v96q-12 8-30-6z', '#3a2a24') + C(150, 136, 56, '#d9a184') + P('M94 128q2-62 56-62t56 62q-22-6-38-34-24 32-74 34z', '#3a2a24') + C(130, 140, 5, '#2a2f33') + C(170, 140, 5, '#2a2f33') + L('M120 126q8-6 18-2M162 124q10-4 18 2', '#3a2a24', 3.5) + P('M134 164q16 14 32 0-6 14-16 14t-16-14z', '#ffffff') + L('M150 144l-3 10h6', '#b27a5e', 2.5) + P('M112 238l38 32 38-32-10-6-28 22-28-22z', '#f4f1ea');
+const mateus = P('M10 340q6-96 100-108h80q94 12 100 108z', '#b9694a') + R(124, 190, 52, 60, '#a96f4c', 18) + P('M124 212q26 22 52 0v14q-26 20-52 0z', '#8f5a3b') + C(150, 134, 60, '#bd8159') + P('M90 146q4 66 60 70 56-4 60-70-8 26-22 28-16-14-38-14t-38 14q-14-2-22-28z', '#2b2220') + P('M88 128q-6-70 62-72t62 72q-8-22-20-34-42 12-84 0-12 12-20 34z', '#2b2220') + C(129, 136, 5, '#1d2529') + C(171, 136, 5, '#1d2529') + L('M118 122q10-6 20-1M162 121q10-5 20 1', '#2b2220', 4.5) + P('M132 172q18 12 36 0-6 12-18 12t-18-12z', '#ffffff') + L('M150 142l-4 12h8', '#8f5a3b', 2.5) + R(60, 266, 34, 20, '#f4f1ea', 3);
+$('#f-en').innerHTML = svg(300, 300, `<g transform="translate(0 6)">${nora}</g>`); $('#f-pt').innerHTML = svg(300, 300, `<g transform="translate(0 6)">${mateus}</g>`); $('#wave').innerHTML = '<i></i>'.repeat(24);
+/* phase: say (words arrive), wait (the other is still hearing you), turn (somebody may speak) */
+const c = clock(); let i = 1, phase = 'say', part = .55, on = true, muted = false, over = false, frozen = ['still-hearing-you', 'your-turn'].includes(ui.state);
+if (ui.state === 'still-hearing-you') { i = 4; phase = 'wait'; part = 1; } if (ui.state === 'your-turn') { i = 3; phase = 'turn'; part = 1; } if (ui.state === 'not-translating') on = false;
+const cut = (t, p) => t.split(' ').slice(0, Math.max(1, Math.round(t.split(' ').length * p))).join(' ');
+function wave() { const live = phase !== 'turn' && !over, l = TALK[i].s; $('#wave').classList.toggle('live', live); $$('#wave i').forEach((b, k) => { b.style.height = live ? `${8 + Math.abs(Math.sin((l === 'pt' ? k : -k) * .9 + part * 14)) * (12 + 40 * Math.sin((k + 1) / 25 * Math.PI))}px` : '6px'; }); }
+function draw() {
+  const l = TALK[i], mine = l.s === 'en', h = $('#turn'), last = i === TALK.length - 1; const txt = over ? 'The call has ended' : !on ? 'You hear Mateus without translation' : phase === 'say' ? (mine ? (muted ? 'You are muted' : 'You are speaking') : 'Mateus is speaking') : phase === 'wait' ? 'Wait, Mateus is still hearing you' : mine ? 'Mateus can answer now' : last ? 'Your turn, or hang up' : 'Your turn';
+  if (h.textContent !== txt) h.textContent = txt; h.classList.toggle('wait', phase === 'wait' && !over && on);
+  $('#w-en').className = `who ${mine && phase === 'say' || !mine && phase === 'turn' ? 'on' : ''}`; $('#w-pt').className = `who ${!mine && phase === 'say' || mine && phase === 'turn' ? 'on' : ''} ${mine && phase === 'wait' ? 'gets wait' : ''}`; if (over) $$('.who').forEach((w) => { w.className = 'who'; });
+  $('#t').innerHTML = on ? facts(cut(l.en, part)) : `<span lang="${l.s}">${esc(cut(l[l.s], part))}</span>`; $('#o').textContent = on ? cut(l.pt, part) : ''; $('#mix').style.visibility = on && !over ? '' : 'hidden'; wave();
+}
+function say() { phase = 'say'; const n = TALK[i].en.split(' ').length; let k = 0; const step = () => { k++; part = k / n; draw(); if (k < n) c.in(260, step); else if (TALK[i].s === 'en' && on) { phase = 'wait'; let w = 0; const hear = () => { part = 1; draw(); $$('#wave i').forEach((b, x) => { b.style.height = `${8 + Math.abs(Math.sin(x * .9 - w * 1.4)) * 34}px`; }); ++w < 12 ? c.in(220, hear) : turn(); }; hear(); } else c.in(400, turn); }; step(); }
+function turn() { phase = 'turn'; part = 1; draw(); if (i < TALK.length - 1) c.in(muted && TALK[i + 1].s === 'en' ? 1e8 : 2200, () => { i++; say(); }); }
+$('#mute').addEventListener('click', () => { muted = !muted; $('#mute').setAttribute('aria-pressed', muted); $('#mute').lastChild.textContent = muted ? 'Unmute' : 'Mute'; $('#mute').classList.toggle('ui-btn--toggle', muted); if (phase === 'turn' && TALK[i].s === 'pt') turn(); ui.say(muted ? 'You are muted. Mateus does not hear you.' : 'Microphone on'); });
+$('#again').addEventListener('click', () => { frozen = false; c.stop(); while (TALK[i].s !== 'pt') i--; if (i < 1) i = 1; aloud(TALK[i].en, 'en'); say(); });
+const offText = () => { $('#off').textContent = on ? 'Stop translating' : 'Translate again'; $('#off').setAttribute('aria-pressed', !on); }; $('#off').addEventListener('click', () => { on = !on; offText(); if (!on && phase === 'wait') { turn(); } draw(); });
+$('#end').addEventListener('click', () => { if (over) return location.reload(); over = true; c.stop(); part = 1; draw(); $('#end').textContent = 'Call again'; $('#end').className = 'ui-btn ui-btn--xl ui-btn--primary'; ['mute', 'again', 'off'].forEach((x) => { $(`#${x}`).hidden = true; }); ui.settle($('.bar')); });
+$('#bal').addEventListener('input', (e) => e.target.setAttribute('aria-valuetext', `${100 - e.target.value} per cent his own voice, ${e.target.value} per cent translation`)); offText(); draw();
+if (!frozen) c.in(900, () => { const n = TALK[i].en.split(' ').length; let k = Math.round(part * n); const go = () => { k++; part = Math.min(1, k / n); draw(); k < n ? c.in(260, go) : c.in(400, turn); }; go(); });
+</script>
+</body>
+</html>

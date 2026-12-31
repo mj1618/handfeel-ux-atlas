@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nested fields beside an example</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } .page { max-width: 1160px; margin: 0 auto; padding: 28px 32px 80px; } .top { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-bottom: 16px; } h1 { margin: 0 auto 0 0; font-size: var(--fs-24); line-height: var(--lh-24); } .top .ui-segment { display: none; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 460px; gap: 40px; align-items: start; } .fs, .fs ul { list-style: none; margin: 0; padding: 0; } .fs > li:first-child { border-top: 1px solid var(--line); } .f { padding: 12px 12px 12px 12px; margin-inline: -12px; border-bottom: 1px solid var(--line); scroll-margin: 100px; } .f.is-lit { background: var(--wash-accent); }
+  .f__h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; } .f__n { padding: 0; border: 0; background: none; color: inherit; min-width: 24px; font: 600 14px/24px var(--font-mono); cursor: pointer; text-align: left; } .f__n:hover { text-decoration: underline; } .f__t { color: var(--text-muted); font-size: var(--fs-13); } .f__r { margin-left: auto; font-size: var(--fs-13); color: var(--text-muted); } .f__r.need { color: var(--text); font-weight: 600; } .f p { margin: 2px 0 0; color: var(--text-muted); } .f .ui-btn { margin: 8px 0 0 -8px; } .fs ul { margin: 0 0 12px 10px; padding-left: 24px; border-left: 2px solid var(--line-press); } .fs ul > li:last-child > .f { border-bottom: 0; }
+  .js { position: sticky; top: 20px; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; background: var(--bg); } .js h2 { margin: 0; padding: 10px 16px; font-size: var(--fs-13); font-weight: 600; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; min-height: 48px; } .js pre { margin: 0; padding: 8px 0; font: 13px/22px var(--font-mono); max-height: calc(100dvh - 110px); overflow-y: auto; } .js pre button { display: block; width: 100%; min-height: 24px; padding: 1px 16px; border: 0; background: none; color: inherit; font: inherit; text-align: left; white-space: pre-wrap; overflow-wrap: anywhere; cursor: pointer; } .js pre button.is-lit { background: color-mix(in oklab, var(--accent) 16%, var(--bg)); } .js b { font-weight: 400; color: var(--text-muted); }
+  .js pre button:focus-visible { outline-offset: -2px; }
+  @media (max-width: 860px) { .page { padding: 20px 16px 60px; } .two { grid-template-columns: minmax(0, 1fr); } .top .ui-segment { display: flex; flex: 1 1 100%; order: 3; } .top .ui-segment button { flex: 1; } .two[data-show=fields] .js, .two[data-show=example] .fs { display: none; } .js { position: static; } .js pre { max-height: none; } .js pre button { min-height: 32px; } .f__n { min-height: 44px; min-width: 44px; margin-block: -10px; } .fs ul { margin-left: 2px; padding-left: 16px; } }
+</style>
+</head>
+<body>
+<main class="page"><div class="top"><h1>Order</h1><button class="ui-btn" id="all" aria-expanded="false"></button><span class="ui-segment" role="group" aria-label="Show"><button aria-pressed="true" data-value="fields">Fields</button><button aria-pressed="false" data-value="example">Example</button></span></div>
+  <div class="two" id="two" data-show="fields"><ul class="fs" id="fs" aria-label="Fields of an order"></ul><section class="js" aria-label="Example"><h2>Example order<button class="ui-btn ui-btn--ghost ui-btn--sm" id="copy">Copy</button></h2><pre id="js"></pre></section></div></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc } = ui;
+/* name, type, always there?, what it holds, example or the fields inside. list: the example holds a list of them */
+const F = [
+  ['id', 'text', 1, 'Finds this order. Never changes.', 'ord_4182'],
+  ['status', 'one of 4', 1, '<code>open</code>, <code>paid</code>, <code>sent</code> or <code>cancelled</code>', 'paid'],
+  ['placed_at', 'date and time', 1, 'When the customer pressed Pay.', '2026-12-28T14:14:00+11:00'],
+  ['customer', 'object', 1, 'Who ordered.', [
+    ['id', 'text', 1, 'Finds this customer.', 'cus_2071'], ['name', 'text', 1, 'First and last name, or the company.', 'Margaux Oyelaran'], ['email', 'text', 1, 'Where the receipt goes.', 'margaux@oyelaran.example'], ['phone', 'text', 0, 'For the courier.', null]]],
+  ['delivery_address', 'object', 0, 'Empty when the order is picked up in the shop.', [
+    ['street', 'text', 1, 'Street and number, with the unit.', 'Unit 4, 18 Alder Lane'], ['suburb', 'text', 1, 'Suburb or town.', 'Fitzroy'], ['postcode', 'text', 1, 'Text, because some start with 0.', '3065']]],
+  ['items', 'list of objects', 1, 'What was bought. At least one.', [
+    ['product', 'object', 1, 'As it was on the day of the order.', [['id', 'text', 1, 'Finds the product.', 'prd_88'], ['name', 'text', 1, 'As shown to customers.', 'Stoneware bowl, blue'], ['sku', 'text', 1, 'Your own article number.', 'BWL-BLU-02']]], ['quantity', 'whole number', 1, 'At least 1.', 2], ['price', 'number', 1, 'For one, in cents, with GST.', 4800]]],
+  ['total', 'number', 1, 'In cents, with GST and shipping.', 10595],
+  ['note', 'text', 0, 'What the customer wrote for you.', null]];
+let open, lit = '', held = '';
+const parents = []; const walk = (l, at = '') => l.forEach(([n, , , , v]) => { const p = at + n; if (Array.isArray(v)) { parents.push(p); walk(v, p + '.'); } }); walk(F);
+const list = (l, at = '') => l.map(([n, t, need, what, v]) => { const p = at + n, kids = Array.isArray(v); return `<li><div class="f" data-p="${p}"><div class="f__h"><button class="f__n" aria-pressed="false" title="Show it in the example">${n}</button><span class="f__t">${t}</span><span class="f__r${need ? ' need' : ''}">${need ? 'Required' : 'Can be empty'}</span></div><p>${what}</p>${kids ? `<button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--fold" data-open="${p}" aria-expanded="${open.has(p)}">${icon(open.has(p) ? 'chevron-down' : 'chevron-right', 'sm')}${open.has(p) ? 'Hide' : 'Show'} ${v.length} fields</button>` : ''}</div>${kids && open.has(p) ? `<ul aria-label="Fields of ${n}">${list(v, p + '.')}</ul>` : ''}</li>`; }).join('');
+function json() { const L = []; const put = (p, s) => L.push([p, s]); const go = (l, at, d) => l.forEach(([n, t, , , v], i) => { const p = at + n, c = i < l.length - 1 ? ',' : '', pad = '  '.repeat(d); if (Array.isArray(v)) { const arr = t.startsWith('list'); put(p, `${pad}"${n}": ${arr ? '[{' : '{'}`); go(v, p + '.', d + 1); put(p, `${pad}${arr ? '}]' : '}'}${c}`); } else put(p, `${pad}"${n}": ${JSON.stringify(v)}${c}`); }); go(F, '', 1); return L; }
+const J = json();
+function draw() { $('#fs').innerHTML = list(F); const every = open.size === parents.length; $('#all').textContent = every ? 'Close all' : 'Open all'; $('#all').setAttribute('aria-expanded', every); light(); }
+function light() { const p = lit || held; $$('.f').forEach((e) => { const on = e.dataset.p === p; e.classList.toggle('is-lit', on); $('.f__n', e).setAttribute('aria-pressed', e.dataset.p === held); }); $$('#js button').forEach((e) => e.classList.toggle('is-lit', !!p && (e.dataset.p === p || e.dataset.p.startsWith(p + '.')))); }
+const near = (box, el) => { if (!el) return; const a = box.getBoundingClientRect(), b = el.getBoundingClientRect(); if (b.top < a.top || b.bottom > a.bottom) box.scrollTop += b.top - a.top - 60; };
+$('#js').innerHTML = `<div style="padding:1px 16px">{</div>${J.map(([p, s]) => `<button data-p="${p}" tabindex="-1">${esc(s).replace(/^(\s*)(&quot;\w+&quot;:)/, '$1<b>$2</b>')}</button>`).join('')}<div style="padding:1px 16px">}</div>`; $('#js button').tabIndex = 0;
+const segment = (v) => { $('#two').dataset.show = v; $$('.ui-segment button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v)); };
+$('.ui-segment').addEventListener('ui:change', (e) => { $('#two').dataset.show = e.detail.value; if (e.detail.value === 'example') $('#js .is-lit')?.scrollIntoView({ block: 'center' }); });
+$('#fs').addEventListener('pointerover', (e) => { if (e.pointerType !== 'mouse') return; lit = e.target.closest('.f')?.dataset.p || ''; light(); near($('#js'), $('#js .is-lit')); }); $('#fs').addEventListener('pointerleave', () => { lit = ''; light(); });
+$('#js').addEventListener('pointerover', (e) => { if (e.pointerType !== 'mouse') return; lit = e.target.closest('[data-p]')?.dataset.p || ''; light(); }); $('#js').addEventListener('pointerleave', () => { lit = ''; light(); });
+$('#fs').addEventListener('click', (e) => { const o = e.target.closest('[data-open]'), n = e.target.closest('.f__n'); if (o) { const p = o.dataset.open; open.has(p) ? open.delete(p) : open.add(p); draw(); $(`[data-open="${p}"]`).focus({ preventScroll: true }); } if (n) { const p = n.closest('.f').dataset.p; held = held === p ? '' : p; light(); if (held) { const l = $(`#js [data-p="${p}"]`); if (innerWidth <= 860) { segment('example'); l.scrollIntoView({ block: 'center' }); l.focus({ preventScroll: true }); } else near($('#js'), l); ui.say(`In the example: ${l.textContent.trim()}`); } } });
+function toField(p) { held = p; lit = ''; const parts = p.split('.'); parts.slice(0, -1).forEach((_, i) => open.add(parts.slice(0, i + 1).join('.'))); draw(); if (innerWidth <= 860) segment('fields'); const f = $(`.f[data-p="${p}"]`); f.scrollIntoView({ block: 'nearest' }); $('.f__n', f).focus({ preventScroll: true }); }
+$('#js').addEventListener('click', (e) => { const b = e.target.closest('[data-p]'); if (b) toField(b.dataset.p); });
+$('#js').addEventListener('keydown', (e) => { const all = $$('#js button'), i = all.indexOf(e.target), n = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: all.length - 1 }[e.key]; if (n === undefined || !all[n]) return; e.preventDefault(); all[i].tabIndex = -1; all[n].tabIndex = 0; all[n].focus(); lit = all[n].dataset.p; light(); });
+$('#js').addEventListener('focusout', () => { lit = ''; light(); });
+$('#all').addEventListener('click', () => { open = new Set(open.size === parents.length ? [] : parents); draw(); });
+$('#copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(`{\n${J.map((x) => x[1]).join('\n')}\n}`); ui.toast('Example copied'); } catch { ui.toast('The browser did not allow copying', { kind: 'bad' }); } });
+document.addEventListener('ui:state', () => { open = new Set(ui.state === 'all-open' ? parents : ui.state === 'all-closed' ? [] : ['customer']); held = ui.state === 'default' ? 'customer' : ''; draw(); segment(ui.state === 'example' ? 'example' : 'fields'); if (ui.state === 'example') { held = 'items'; light(); } });
+</script>
+</body>
+</html>

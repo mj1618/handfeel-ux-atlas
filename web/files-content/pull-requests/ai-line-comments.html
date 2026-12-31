@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI review comments on lines</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } .page { max-width: 840px; margin: 0 auto; padding: 32px 32px 120px; } h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; } h1 span { color: var(--text-muted); font-weight: 400; } .page > p { margin: 4px 0 8px; color: var(--text-muted); }
+  .top { position: sticky; top: 0; z-index: 3; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 0; margin-bottom: 12px; background: var(--surface); border-bottom: 1px solid var(--line); } .top b { font-size: var(--fs-16); margin-right: auto; }
+  .lines { margin: 0; font: 13px/20px var(--font-mono); } .lines > div { position: relative; padding: 1px 12px 1px 28px; white-space: pre-wrap; overflow-wrap: anywhere; min-height: 22px; } .lines > div::before { content: attr(data-s); position: absolute; left: 12px; color: var(--text-muted); }
+  .lines .add { background: color-mix(in oklab, var(--good) 13%, transparent); } .lines .del { background: color-mix(in oklab, var(--bad) 11%, transparent); }
+  .lines :is(.add, .del)::before, .lines :is(.add, .del) > i { color: var(--text); }
+  .file { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; } .file + .file { margin-top: 16px; } .file h3 { margin: 0; padding: 10px 16px; font: 500 13px/20px var(--font-mono); border-bottom: 1px solid var(--line); overflow-wrap: anywhere; } .file h3 span { color: var(--text-muted); }
+  .file .lines { padding: 6px 0; } .file .lines > [data-k] { padding-left: 68px; } .file .lines > [data-k]::before { left: 50px; } .lines i { color: var(--text-muted); position: absolute; left: 0; width: 38px; text-align: right; font-style: normal; font-size: 12px; user-select: none; }
+  @media (max-width: 640px) { .file .lines { font-size: 12px; } .file .lines > [data-k] { padding-left: 44px; padding-right: 8px; } .file .lines > [data-k]::before { left: 32px; } .lines i { width: 26px; } }
+  .lines > .rk { min-height: 0; margin: 6px 12px 10px; padding: 0; white-space: normal; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); font: var(--fs-14)/20px var(--font-ui); scroll-margin-top: 140px; } .lines > .rk::before { content: none; } .rk.is-cur { box-shadow: 0 0 0 2px var(--accent); } .rk:focus { outline: 0; }
+  .rk__b { padding: 14px 16px; } .rk__b > .ui-badge { margin-bottom: 6px; } .rk h4 { margin: 0; font-size: var(--fs-16); line-height: 22px; } .rk p { margin: 4px 0 12px; color: var(--text-muted); } .rk .fix { border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; margin-bottom: 12px; } .rk__do { display: flex; flex-wrap: wrap; gap: 8px; } .rk.is-done { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 6px 8px 6px 14px !important; color: var(--text-muted); } .rk.is-done > span { flex: 1 1 200px; min-width: 0; }
+  .end { margin: 24px 0 0; color: var(--text-muted); }
+  @media (max-width: 640px) { .page { padding: 20px 16px 120px; } .lines > .rk { margin-inline: 8px; } .top b { flex: 1 1 100%; } .top #nav { margin-left: auto; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <h1>Free shipping from $150 <span>#482</span></h1><p>By Priya Raghunathan, 4 files</p>
+  <div class="top" id="top"></div><div id="files"></div><p class="end">AI does not approve. Hana still has to look at this change.</p>
+</main>
+<script>
+/* ---- The shop team's open changes. The same people and changes in every option. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+const ME = 'Imogen Katz', FACE = { 'Priya Raghunathan': 5, 'Malik Osei': 2, 'Imogen Katz': 1, 'Hana Field': 3, 'Tomasz Wierzbicki': 4 };
+const first = (who) => who.split(' ')[0], you = (who) => who === ME ? 'you' : first(who);
+const face = (who, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${FACE[who]}" aria-hidden="true">${who.split(' ').map((w) => w[0]).join('')}</span>`;
+/* First sign of a line: + added, - removed, space unchanged */
+const FILES = [
+  { path: 'src/cart/shipping.ts', text: ` import { shop } from "../settings/shop";
+
+-export function shippingFor(cart: Cart) {
++/** What shipping costs for this cart, in cents. */
++export function shippingFor(cart: Cart) {
++  if (cart.items.length === 0) return 0;
++  if (cart.total > shop.freeShippingFrom) return 0;
+   return shop.shippingFee;
+ }` },
+  { path: 'src/settings/shop.ts', text: ` export const shop = {
+   currency: "AUD",
+-  shippingFee: 1295,
++  shippingFee: 995,
++  freeShippingFrom: 15000,
+ };` },
+  { path: 'src/cart/CartSummary.tsx', text: ` export function CartSummary({ cart }: Props) {
++  const left = shop.freeShippingFrom - cart.total;
+   return (
+     <section className="summary">
++      {left > 0 && <p>{money(left)} to go until free shipping</p>}
++      <progress max={shop.freeShippingFrom} value={cart.total} />
+       <Row label="Shipping" value={money(shippingFor(cart))} />` },
+  { path: 'test/shipping.test.ts', text: ` test("an empty cart ships for nothing", () => { ... });
++test("shipping is free above the limit", () => {
++  expect(shippingFor(cartOf(15001))).toBe(0);
++});` },
+];
+const base = (p) => p.split('/').at(-1);
+function linesOf(f) { let o = 0, n = 0; return f.text.split('\n').map((raw) => { const s = raw[0] || ' ', t = raw.slice(1); if (s !== '+') o++; if (s !== '-') n++; return { s, t, no: s === '-' ? o : n, key: `${base(f.path)}:${s === '-' ? 'o' : ''}${s === '-' ? o : n}` }; }); }
+const lineHtml = (l) => `<div class="${l.s === '+' ? 'add' : l.s === '-' ? 'del' : ''}" data-s="${l.s === '-' ? '\u2212' : l.s.trim()}" data-k="${l.key}"><i>${l.no}</i>${esc(l.t) || ' '}</div>`;
+/* ---- This option ---- */
+const REMARKS = () => [
+  { id: 'a', kind: 'Likely bug', at: 'shipping.ts:6', t: 'An order of exactly $150 still pays $9.95', why: 'The title says \u201Cfrom $150\u201D. This line needs more than $150.', del: '  if (cart.total > shop.freeShippingFrom) return 0;', add: ['  if (cart.total >= shop.freeShippingFrom) return 0;'] },
+  { id: 'b', kind: 'Suggestion', at: 'CartSummary.tsx:6', t: 'The bar has no name for screen readers', why: 'People who cannot see it hear only \u201C62 percent\u201D.', del: '      <progress max={shop.freeShippingFrom} value={cart.total} />', add: ['      <progress aria-label="Until free shipping"', '        max={shop.freeShippingFrom} value={cart.total} />'] },
+  { id: 'c', kind: 'Missing test', at: 'shipping.test.ts:4', t: 'Nothing tests exactly $150', why: 'The new test starts at $150.01, so the bug above slips through.', add: ['test("shipping is free at the limit", () => {', '  expect(shippingFor(cartOf(15000))).toBe(0);', '});'] },
+];
+let R, cur, bugs, mode;
+const open = () => R.filter((r) => !r.done), shown = () => R.filter((r) => !bugs || r.kind === 'Likely bug');
+const fixHtml = (r) => `${r.del ? `<div class="del" data-s="\u2212">${esc(r.del)}</div>` : ''}${r.add.map((l) => `<div class="add" data-s="+">${esc(l)}</div>`).join('')}`;
+function remark(r) {
+  if (r.done) return `<div class="rk is-done" data-r="${r.id}" tabindex="-1">${icon(r.done === 'used' ? 'check' : 'x', 'sm')}<span>${r.done === 'used' ? 'Changed' : 'Not a problem'}: ${r.t}</span>${r.done === 'no' && !r.reason ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-why="Meant this way">Meant this way</button><button class="ui-btn ui-btn--ghost ui-btn--sm" data-why="Wrong">AI is wrong</button>` : ''}${r.reason ? `<span class="ui-badge">${r.reason}</span>` : ''}${r.saved ? '<span class="ui-badge">In the commit</span>' : '<button class="ui-btn ui-btn--ghost ui-btn--sm" data-undo>Undo</button>'}</div>`;
+  return `<article class="rk${cur === r.id ? ' is-cur' : ''}" data-r="${r.id}" tabindex="-1" aria-label="${r.kind}: ${esc(r.t)}"><div class="rk__b"><span class="ui-badge${r.kind === 'Likely bug' ? ' ui-badge--bad' : ''}">${r.kind}</span><h4>${r.t}</h4><p>${r.why}</p><div class="fix lines">${fixHtml(r)}</div><div class="rk__do"><button class="ui-btn" data-use>Use this change</button><button class="ui-btn ui-btn--ghost" data-no>Not a problem</button></div></div></article>`;
+}
+function draw() {
+  const n = open().length, used = R.filter((r) => r.done === 'used' && !r.saved).length;
+  $('#top').innerHTML = mode === 'working' ? '<span class="ui-spinner ui-spinner--sm" role="img" aria-label="Loading"></span><b>AI is reading the change, 2 of 4 files</b>'
+    : !R.length ? '<b>AI found nothing to mention in 4 files</b>'
+    : `<b>${n ? `${n} ${n > 1 ? 'remarks' : 'remark'} from AI` : 'All remarks answered'}</b>${n ? `<button class="ui-btn ui-btn--toggle" id="bugs" aria-pressed="${bugs}">Only likely bugs</button><span class="ui-btn-group" id="nav"><button class="ui-btn ui-btn--icon" data-go="-1" aria-label="Remark before">${icon('chevron-up')}</button><button class="ui-btn ui-btn--icon" data-go="1" aria-label="Next remark">${icon('chevron-down')}</button></span>` : ''}${used ? `<button class="ui-btn ui-btn--primary" id="save">Commit ${used} ${used > 1 ? 'changes' : 'change'}</button>` : ''}`;
+  $('#files').innerHTML = FILES.map((f) => `<section class="file"><h3><span>${f.path.slice(0, f.path.lastIndexOf('/') + 1)}</span>${base(f.path)}</h3><div class="lines">${linesOf(f).map((l) => {
+    const r = R.find((x) => x.at === l.key), h = lineHtml(l); if (!r) return h; const add = r.add.map((t, i) => lineHtml({ s: '+', t, no: l.no + i + (r.del ? 0 : 1), key: l.key + '+' + i })).join('');
+    return (r.done === 'used' ? (r.del ? add : h + add) : h) + (shown().includes(r) ? remark(r) : '');
+  }).join('')}</div></section>`).join('');
+}
+function focusOn(id) { const el = $(`[data-r="${id}"]`); if (el) { el.scrollIntoView({ block: 'center' }); el.focus({ preventScroll: true }); } }
+function answer(id, how) { const r = R.find((x) => x.id === id); r.done = how; r.reason = ''; cur = null; draw(); focusOn(id); ui.settle($(`[data-r="${id}"]`)); ui.say(how === 'used' ? 'Changed' : 'Marked as not a problem'); }
+function go(d) { const l = shown().filter((r) => !r.done); if (!l.length) return; const i = l.findIndex((r) => r.id === cur); cur = l[i < 0 ? (d > 0 ? 0 : l.length - 1) : (i + d + l.length) % l.length].id; draw(); const f = $(`[data-r="${cur}"]`); f.scrollIntoView({ block: 'center' }); return f; }
+document.addEventListener('click', (e) => {
+  const id = e.target.closest('[data-r]')?.dataset.r, g = e.target.closest('[data-go]');
+  if (g) { const d = g.dataset.go; go(+d); $(`[data-go="${d}"]`).focus({ preventScroll: true }); const r = R.find((x) => x.id === cur); return ui.say(`${r.kind}: ${r.t}`); }
+  if (e.target.closest('#bugs')) { bugs = !bugs; draw(); return $('#bugs').focus(); }
+  if (e.target.closest('#save')) { const l = R.filter((r) => r.done === 'used' && !r.saved); l.forEach((r) => { r.saved = true; }); draw(); $('#files .rk')?.focus({ preventScroll: true }); return ui.toast(`${l.length} ${l.length > 1 ? 'changes' : 'change'} added as one commit by you`); }
+  if (!id) return;
+  if (e.target.closest('[data-use]')) answer(id, 'used'); else if (e.target.closest('[data-no]')) answer(id, 'no');
+  else if (e.target.closest('[data-undo]')) { R.find((r) => r.id === id).done = ''; draw(); focusOn(id); }
+  else if (e.target.closest('[data-why]')) { R.find((r) => r.id === id).reason = e.target.closest('[data-why]').dataset.why; draw(); focusOn(id); }
+});
+document.addEventListener('keydown', (e) => { if (e.metaKey || e.ctrlKey || e.altKey || e.target.closest('input,textarea')) return; if (e.key === 'n' || e.key === 'p') { e.preventDefault(); go(e.key === 'n' ? 1 : -1)?.focus({ preventScroll: true }); } });
+document.addEventListener('ui:state', () => { mode = ui.state; R = ui.state === 'nothing-found' || ui.state === 'working' ? [] : REMARKS(); bugs = false; cur = null; if (ui.state === 'answered') { R[0].done = 'used'; R[1].done = 'used'; R[2].done = 'no'; R[2].reason = 'Meant this way'; } draw(); });
+</script>
+</body>
+</html>

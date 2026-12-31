@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Title screen of a game</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* The picture behind every screen of the game. All colours come from the tokens. */
+.gs { --w: var(--c6); --lift: 0px; --v: oklch(from var(--w) .68 .16 h); --sky: color-mix(in oklab, oklch(from var(--accent) .72 .13 h) 30%, var(--surface)); --ground: color-mix(in oklab, var(--v) 88%, var(--text)); position: relative; isolation: isolate; overflow: hidden; min-height: 100dvh; background: var(--sky); color: var(--text); }
+.gs-pic { position: absolute; inset: 0; width: 100%; height: calc(100% - var(--lift)); z-index: -1; }
+/* --lift keeps the ground above whatever stands at the bottom edge */
+.gs::before { content: ""; position: absolute; inset: auto 0 0; height: var(--lift); margin-top: -1px; background: var(--ground); z-index: -1; }
+.gs-pic .cloud { fill: color-mix(in oklab, var(--surface) 70%, var(--sky)); }
+.gs-pic .sun { fill: oklch(from var(--c4) .84 .14 h); }
+.gs-pic .h1 { fill: color-mix(in oklab, var(--v) 34%, var(--sky)); }
+.gs-pic .h2 { fill: color-mix(in oklab, var(--v) 64%, var(--sky)); }
+.gs-pic .h3 { fill: var(--ground); }
+.gs-pic .t1 { fill: color-mix(in oklab, var(--v) 80%, var(--text)); }
+.gs-pic .t2 { fill: color-mix(in oklab, var(--text) 45%, var(--sky)); }
+.gs-pic .t3 { fill: color-mix(in oklab, var(--surface) 75%, var(--sky)); }
+.gs-pic .t4 { fill: none; stroke: color-mix(in oklab, var(--text) 45%, var(--sky)); stroke-width: 6; }
+.pip-b { fill: var(--accent-2); } .pip-e { fill: var(--on-accent-2); } .pip-m { fill: none; stroke: var(--on-accent-2); stroke-width: 3; stroke-linecap: round; }
+.pip-l { fill: color-mix(in oklab, var(--c6) 80%, var(--text)); } .pip-s { fill: color-mix(in oklab, var(--text) 22%, transparent); }
+.gs h1, .gs h2 { margin: 0; letter-spacing: -.03em; line-height: 1.05; text-wrap: balance; }
+.gs-play { position: fixed; inset: 0; z-index: 20; display: grid; justify-items: center; align-content: start; gap: 16px; padding: max(12vh, 48px) 24px 24px; text-align: center; }
+.gs-play[hidden] { display: none; }
+.gs-play p { margin: 0; font-size: var(--fs-16); } .gs-play h2 { font-size: clamp(32px, 6vw, 56px); font-weight: 800; }
+@keyframes hop { 50% { transform: translateY(-34px); } }
+.pip--run { animation: hop .7s var(--ease-out) infinite; }
+@media (prefers-reduced-motion: reduce) { .pip--run { animation: none; } }
+/* This screen */
+.title { display: grid; align-content: start; justify-items: start; gap: 40px; padding: clamp(56px, 13vh, 120px) clamp(24px, 8vw, 120px) 32px; }
+.title h1 { font-size: clamp(56px, 10.5vw, 128px); font-weight: 850; letter-spacing: -.055em; line-height: .88; }
+.start { font-size: 20px; min-height: 56px; padding: 0 28px; animation: breathe 2.4s ease-in-out infinite; }
+@keyframes breathe { 50% { transform: scale(1.035); } }
+.items { display: grid; gap: 8px; width: min(320px, 100%); margin: 0; padding: 0; list-style: none; }
+.items .ui-btn { justify-content: flex-start; min-height: 56px; height: auto; padding: 8px 20px; font-size: 20px; text-align: left; }
+.items small { display: block; font-size: 14px; font-weight: 400; }
+.sound { position: absolute; top: 16px; right: 16px; }
+.lines { display: grid; gap: 20px; }
+@media (max-width: 640px) { .title { justify-items: center; text-align: center; gap: 32px; } .title h1 { font-size: clamp(56px, 19vw, 84px); } }
+@media (prefers-reduced-motion: reduce) { .start { animation: none; } }
+</style>
+</head>
+<body>
+<main class="gs title" id="screen">
+  <h1>Hill<br>Hopper</h1>
+  <button class="ui-btn ui-btn--primary ui-btn--xl start" id="start">Press any key</button>
+  <ul class="items" id="items" aria-label="Main menu" hidden></ul>
+  <button class="ui-btn ui-btn--icon ui-btn--lg sound" id="sound" aria-label="Sound" aria-pressed="true"></button>
+</main>
+<dialog class="ui-dialog ui-dialog--sm" id="replace">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title">Replace your saved game?</h2></div>
+  <div class="ui-dialog__body"><p>You are at Meadow 8 with 17 stars. A new game starts at Meadow 1, and you cannot get this one back.</p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep my game</button><button class="ui-btn ui-btn--danger" data-ui-close="new">Replace it</button></div>
+</dialog>
+<dialog class="ui-dialog ui-dialog--sm" id="settings">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title">Settings</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body lines">
+    <div class="ui-field"><label class="ui-label" for="music">Music <output for="music" data-text="{}%" class="ui-label__hint"></output></label><input class="ui-range" type="range" id="music" value="70"></div>
+    <div class="ui-field"><label class="ui-label" for="fx">Effects <output for="fx" data-text="{}%" class="ui-label__hint"></output></label><input class="ui-range" type="range" id="fx" value="80"></div>
+    <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="calm"><span>Less movement</span></label>
+  </div>
+</dialog>
+<section class="gs gs-play" id="play" aria-label="Level" hidden></section>
+<script>
+/* ---- the invented game, the same in every option ---- */
+const NAMES = ['First Steps', 'Low Bridge', 'Duck Pond', 'Stone Wall', 'Old Windmill', 'Orchard', 'Mill Road', 'Windy Ridge', 'Rope Bridge', 'Owl Wood', 'Cliff Path', 'Lookout Tower'];
+const THINGS = ['trees', 'bridge', 'pond', 'wall', 'mill', 'trees', 'wall', 'mill', 'bridge', 'trees', 'pond', 'tower'];
+const BEST = ['0:41', '0:52', '1:08', '0:59', '1:31', '1:02', '1:17'];
+const THREE = ['0:45', '0:55', '1:00', '1:00', '1:10', '1:05', '1:10', '1:10', '1:15', '1:20', '1:20', '1:30'];
+const STARS = [3, 3, 2, 3, 1, 3, 2];
+const WORLDS = [{ name: 'Meadow', w: '--c6', need: 0 }, { name: 'Harbour', w: '--c1', need: 24 }, { name: 'Canyon', w: '--c2', need: 50 }, { name: 'Glacier', w: '--c3', need: 80 }];
+const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+
+/* ---- drawing ---- */
+const PIP = '<ellipse class="pip-s" rx="36" ry="6"/><g class="pip-g"><path class="pip-b" d="M-30-8v-34a30 30 0 0 1 60 0v34a8 8 0 0 1-8 8h-44a8 8 0 0 1-8-8z"/><path class="pip-l" d="M-2-70c0-16 12-24 28-22 0 14-12 24-28 22z"/><circle class="pip-e" cx="2" cy="-44" r="5"/><circle class="pip-e" cx="20" cy="-44" r="5"/><path class="pip-m" d="M5-29q6 6 12 0"/></g>';
+const hillY = (y, a, l, s) => (x) => y + a * Math.sin(x / l + s) + a * .4 * Math.sin(x / l * 2.3 + s * 2);
+function thing(kind, x, y) {
+  const tree = (dx, r) => `<path class="t2" d="M${x + dx - 4} ${y + 10}v-${r * 1.6}h8v${r * 1.6}z"/><circle class="t1" cx="${x + dx}" cy="${y - r * 1.7}" r="${r}"/>`;
+  if (kind === 'mill') return `<path class="t3" d="M${x - 26} ${y + 14}l9-104h34l9 104z"/><path class="t2" d="M${x - 20} ${y - 88}a20 20 0 0 1 40 0z"/><g transform="translate(${x} ${y - 88}) rotate(24)"><path class="t2" d="M-4-74h22v60h-22zM4 74h-22v-60h22zM74-4v22h-60v-22zM-74 4v-22h60v22z"/></g>`;
+  if (kind === 'tower') return `<path class="t3" d="M${x - 24} ${y + 14}v-140h48v140z"/><path class="t2" d="M${x - 34} ${y - 124}l34-44 34 44z"/><path class="t2" d="M${x - 8} ${y - 96}h16v26h-16z"/>`;
+  if (kind === 'bridge') return `<path class="t4" d="M${x - 110} ${y - 8}q110 60 220 0M${x - 110} ${y - 48}q110 60 220 0M${x - 110} ${y - 60}v70M${x + 110} ${y - 60}v70M${x - 40} ${y - 24}v40M${x + 40} ${y - 24}v40"/>`;
+  if (kind === 'pond') return `<ellipse class="t3" cx="${x}" cy="${y + 40}" rx="120" ry="20"/>${tree(130, 28)}`;
+  if (kind === 'wall') return `<path class="t2" d="M${x - 110} ${y + 16}v-46h44v-14h40v14h52v-14h40v14h44v46z"/>${tree(-150, 32)}`;
+  return tree(-70, 32) + tree(0, 44) + tree(66, 30);
+}
+const cloud = (x, y, k) => `<path class="cloud" transform="translate(${x} ${y}) scale(${k})" d="M-70 20a24 24 0 0 1 8-46 36 36 0 0 1 66-12 30 30 0 0 1 46 24 18 18 0 0 1 4 34z"/>`;
+function scene({ seed = 1, kind = 'mill', x = 880, pip = null, box = '0 0 1200 700', extra = '', sun = 760 + seed * 37 % 200, fit = 'xMidYMax' } = {}) {
+  const hill = (c, f) => { let d = 'M0 700'; for (let i = 0; i <= 1200; i += 20) d += `L${i} ${f(i).toFixed(1)}`; return `<path class="${c}" d="${d}V700z"/>`; };
+  const back = hillY(470, 34, 210, seed), mid = hillY(545, 26, 170, seed * 1.7);
+  return `<svg class="gs-pic" viewBox="${box}" preserveAspectRatio="${fit} slice" aria-hidden="true"><circle class="sun" cx="${sun}" cy="250" r="54"/>${cloud(sun - 330, 200, 1)}${cloud(sun + 190, 330, .7)}${hill('h1', back)}${hill('h2', mid)}${thing(kind, x, mid(x))}${hill('h3', hillY(628, 5, 240, seed))}${extra}${pip === null ? '' : `<g transform="translate(${pip} 634)">${PIP}</g>`}</svg>`;
+}
+
+/* ---- starting a level: the same small stand-in everywhere ---- */
+let cameFrom;
+function play(name, seed = 1, w = '--c6') {
+  cameFrom = document.activeElement;
+  const el = $('#play'); el.style.setProperty('--w', `var(${w})`);
+  el.innerHTML = `${scene({ seed, pip: 600, kind: THINGS[seed % 12] })}<p>You are playing</p><h2 tabindex="-1">${ui.escape(name)}</h2><button class="ui-btn ui-btn--xl" id="leave">Leave the level</button>`;
+  $('.pip-g', el).classList.add('pip--run');
+  el.hidden = false; $('main').inert = true; $('h2', el).focus(); ui.settle(el);
+  $('#leave').onclick = () => { el.hidden = true; $('main').inert = false; document.dispatchEvent(new Event('left')); cameFrom?.isConnected && cameFrom.focus(); };
+}
+
+/* ---- a real controller: the D-pad works as arrow keys, the lower button as Enter, the right one as Escape ---- */
+const PAD = { 0: 'Enter', 1: 'Escape', 12: 'ArrowUp', 13: 'ArrowDown', 14: 'ArrowLeft', 15: 'ArrowRight' };
+let padOn = false; const held = {};
+function readPad() {
+  for (const g of navigator.getGamepads()) if (g) g.buttons.forEach((b, i) => {
+    const k = `${g.index}/${i}`;
+    if (b.pressed !== !!held[k]) { held[k] = b.pressed; document.dispatchEvent(new CustomEvent('pad', { detail: { button: i, down: b.pressed, id: g.id } })); }
+    if (!b.pressed || held[k] === 'sent' || !PAD[i]) return;
+    held[k] = 'sent';
+    const el = document.activeElement || document.body, go = el.dispatchEvent(new KeyboardEvent('keydown', { key: PAD[i], bubbles: true, cancelable: true }));
+    if (go && PAD[i] === 'Enter' && el.matches('button, a')) el.click();
+  });
+  requestAnimationFrame(readPad);
+}
+addEventListener('gamepadconnected', () => { if (!padOn) { padOn = true; readPad(); } });
+/* ---- the title screen ---- */
+const start = $('#start'), items = $('#items'), sound = $('#sound');
+let saved = true, soundOn = true, audio;
+$('#screen').insertAdjacentHTML('afterbegin', scene({ seed: 1, pip: 700 }));
+start.textContent = matchMedia('(pointer: coarse)').matches ? 'Tap to start' : 'Press any key';
+
+/* A browser lets a page make sound only after a press. This press is that one. */
+function chirp(...notes) {
+  if (!soundOn) return;
+  audio ??= new AudioContext();
+  notes.forEach((f, i) => {
+    const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + i * .09;
+    o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(.0008 * $('#fx').value, t); g.gain.exponentialRampToValueAtTime(.0001, t + .16);
+    o.connect(g).connect(audio.destination); o.start(t); o.stop(t + .18);
+  });
+}
+function drawSound() { sound.setAttribute('aria-pressed', soundOn); sound.title = soundOn ? 'Sound is on' : 'Sound is off'; sound.innerHTML = `<svg class="ui-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8v4h3l4 3V5L6 8z"/>${soundOn ? '<path d="M13 7.5a4 4 0 0 1 0 5M15 5a7.5 7.5 0 0 1 0 10"/>' : '<path d="M13.5 8l4 4M17.5 8l-4 4"/>'}</svg>`; }
+sound.onclick = () => { soundOn = !soundOn; drawSound(); chirp(660); };
+drawSound();
+
+function showMenu(focus) {
+  items.innerHTML = (saved ? '<li><button class="ui-btn ui-btn--primary ui-btn--block" data-do="continue"><span>Continue<small>Meadow 8, 17 stars</small></span></button></li>' : '')
+    + `<li><button class="ui-btn ui-btn--block ${saved ? '' : 'ui-btn--primary'}" data-do="new">New game</button></li><li><button class="ui-btn ui-btn--block" data-do="settings">Settings</button></li>`;
+  start.hidden = true; items.hidden = false;
+  if (focus) { ui.settle(items); $('button', items).focus(); }
+}
+function showStart() { items.hidden = true; start.hidden = false; }
+const waiting = () => !start.hidden && $('#play').hidden;
+const go = () => { if (!waiting()) return; chirp(440, 554, 659); showMenu(true); };
+/* Any key but the ones that belong to the browser or to getting around the page. */
+addEventListener('keydown', (e) => {
+  if (!waiting() || e.repeat || e.metaKey || e.ctrlKey || e.altKey || /^(Tab|Shift|Control|Alt|Meta|Escape|CapsLock|F\d+)$/.test(e.key) || e.target === sound) return;
+  e.preventDefault(); go();
+});
+$('#screen').addEventListener('click', (e) => { if (!e.target.closest('#sound, #items')) go(); });
+document.addEventListener('pad', (e) => { if (e.detail.down) go(); });
+
+items.addEventListener('keydown', (e) => {
+  const all = $$('button', items), i = all.indexOf(document.activeElement), d = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+  if (e.key === 'Escape') { showStart(); start.focus(); return; }
+  if (d) { e.preventDefault(); all[(i + d + all.length) % all.length].focus(); chirp(520); }
+});
+items.addEventListener('click', (e) => {
+  const what = e.target.closest('button')?.dataset.do;
+  if (what === 'continue') play('Meadow 8', 8);
+  if (what === 'settings') ui.open('settings', e.target.closest('button'));
+  if (what === 'new') saved ? ui.open('replace', e.target.closest('button')) : play('Meadow 1', 1);
+});
+$('#replace').addEventListener('close', (e) => { if (e.target.returnValue === 'new') { saved = false; play('Meadow 1', 1); } });
+document.addEventListener('left', () => { saved = true; });
+$('#calm').onchange = (e) => { start.style.animation = e.target.checked ? 'none' : ''; };
+document.addEventListener('ui:state', () => { saved = ui.state !== 'new-player'; if (ui.state === 'default') showStart(); else showMenu(false); });
+</script>
+</body>
+</html>

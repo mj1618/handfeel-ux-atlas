@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Health bar: bar, hearts, parts and number</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* The picture behind every screen of the game. All colours come from the tokens. */
+.gs { --w: var(--c6); --lift: 0px; --v: oklch(from var(--w) .68 .16 h); --sky: color-mix(in oklab, oklch(from var(--accent) .72 .13 h) 30%, var(--surface)); --ground: color-mix(in oklab, var(--v) 88%, var(--text)); position: relative; isolation: isolate; overflow: hidden; min-height: 100dvh; background: var(--sky); color: var(--text); }
+.gs-pic { position: absolute; inset: 0; width: 100%; height: calc(100% - var(--lift)); z-index: -1; }
+/* --lift keeps the ground above whatever stands at the bottom edge */
+.gs::before { content: ""; position: absolute; inset: auto 0 0; height: var(--lift); margin-top: -1px; background: var(--ground); z-index: -1; }
+.gs-pic .cloud { fill: color-mix(in oklab, var(--surface) 70%, var(--sky)); }
+.gs-pic .sun { fill: oklch(from var(--c4) .84 .14 h); }
+.gs-pic .h1 { fill: color-mix(in oklab, var(--v) 34%, var(--sky)); }
+.gs-pic .h2 { fill: color-mix(in oklab, var(--v) 64%, var(--sky)); }
+.gs-pic .h3 { fill: var(--ground); }
+.gs-pic .t1 { fill: color-mix(in oklab, var(--v) 80%, var(--text)); }
+.gs-pic .t2 { fill: color-mix(in oklab, var(--text) 45%, var(--sky)); }
+.gs-pic .t3 { fill: color-mix(in oklab, var(--surface) 75%, var(--sky)); }
+.gs-pic .t4 { fill: none; stroke: color-mix(in oklab, var(--text) 45%, var(--sky)); stroke-width: 6; }
+.pip-b { fill: var(--accent-2); } .pip-e { fill: var(--on-accent-2); } .pip-m { fill: none; stroke: var(--on-accent-2); stroke-width: 3; stroke-linecap: round; }
+.pip-l { fill: color-mix(in oklab, var(--c6) 80%, var(--text)); } .pip-s { fill: color-mix(in oklab, var(--text) 22%, transparent); }
+.gs h1, .gs h2 { margin: 0; letter-spacing: -.03em; line-height: 1.05; text-wrap: balance; }
+.gs-play { position: fixed; inset: 0; z-index: 20; display: grid; justify-items: center; align-content: start; gap: 16px; padding: max(12vh, 48px) 24px 24px; text-align: center; }
+.gs-play[hidden] { display: none; }
+.gs-play p { margin: 0; font-size: var(--fs-16); } .gs-play h2 { font-size: clamp(32px, 6vw, 56px); font-weight: 800; }
+@keyframes hop { 50% { transform: translateY(-34px); } }
+.pip--run { animation: hop .7s var(--ease-out) infinite; }
+@media (prefers-reduced-motion: reduce) { .pip--run { animation: none; } }
+/* This screen */
+.hp { display: grid; grid-template-rows: minmax(330px, 1fr) auto; min-height: 100dvh; }
+.stage { min-height: 0; } .stage .hud { padding: clamp(20px, 4vw, 40px); }
+.hurt::after { content: ""; z-index: -1; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 90px 10px color-mix(in oklab, var(--bad) 60%, transparent); }
+.hud > .form { width: min(460px, 100%); min-height: 64px; }
+.word { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; margin: 10px 0 0; padding: 3px 10px; border-radius: 14px; background: var(--surface); font-size: 16px; font-weight: 600; color: var(--bad); } .word:empty { visibility: hidden; }
+.word.is-shield { color: var(--info); }
+.track { position: relative; display: flex; gap: 0; height: 30px; padding: 4px; border-radius: 10px; background: oklch(from var(--text) .27 .02 h); }
+.track > div { position: relative; flex: 1; min-width: 0; }
+.track i { position: absolute; inset: 0 auto 0 0; border-radius: 6px; width: var(--v); }
+.fill { background: oklch(from var(--c6) .78 .17 h); } .lost { background: oklch(from var(--surface) .97 .01 h); transition: width .5s .45s var(--ease-out); }
+.is-low .fill { background: oklch(from var(--bad) .68 .2 h); }
+.track .extra { flex: 0 0 calc(var(--s) * .5%); margin-left: 4px; border-radius: 6px; background: oklch(from var(--c1) .8 .12 h); }
+.track .extra[style*="--s:0"] { display: none; }
+.energy { height: 14px; width: 66%; margin-top: 6px; padding: 3px; border-radius: 7px; } .energy i { background: oklch(from var(--c4) .84 .14 h); border-radius: 4px; }
+.parts { gap: 4px; } .hearts { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.heart { position: relative; width: 44px; height: 40px; flex: none; } .heart svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.heart .o { fill: var(--surface); stroke: var(--text); stroke-width: 1.6; } .heart .f { fill: oklch(from var(--bad) .62 .22 h); stroke: var(--text); stroke-width: 1.6; } .heart.half .f { clip-path: inset(0 50% 0 0); }
+.heart.shielded .f { fill: color-mix(in oklab, var(--c1) 70%, var(--surface)); }
+.num { display: flex; align-items: baseline; gap: 10px; font-size: 56px; font-weight: 850; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; } .num .ui-icon { width: 34px; height: 34px; fill: currentColor; align-self: center; } .num small .ui-icon { display: inline-block; width: 18px; height: 18px; vertical-align: -3px; } .num small { white-space: nowrap; } .num small { font-size: 20px; font-weight: 600; letter-spacing: 0; }
+.is-low .num { color: var(--bad); }
+.acts { position: absolute; right: clamp(16px, 4vw, 40px); bottom: 20px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; max-width: calc(100% - 32px); }
+.forms { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; padding: 20px clamp(16px, 4vw, 40px) 24px; background: var(--surface); }
+.forms button { display: grid; grid-template-rows: 1fr auto; gap: 14px; min-width: 0; min-height: 128px; padding: 18px 16px 14px; border: 1px solid var(--line-press); border-radius: 14px; background: var(--surface); color: var(--text); text-align: left; cursor: pointer; align-items: center; }
+.forms button:hover { background: var(--wash-1); } .forms button[aria-pressed="true"] { outline: 3px solid var(--primary); outline-offset: -2px; } .forms button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.forms b { display: block; font-size: 18px; } .forms small { display: block; margin-top: 2px; font-size: 14px; color: var(--text-muted); }
+.forms .heart { width: 26px; height: 24px; } .forms .hearts { gap: 2px; } .forms .track { height: 22px; padding: 3px; } .forms .num { font-size: 32px; } .forms .num .ui-icon { width: 22px; height: 22px; } .forms .num small .ui-icon { width: 18px; height: 18px; vertical-align: -3px; } .num small { display: inline; margin: 0; font-size: 16px; color: inherit; } .forms .energy, .forms .lives { display: none; }
+.lives { margin-left: 8px; font-size: 22px; font-weight: 700; padding: 2px 10px; border-radius: 16px; background: var(--surface); }
+.down .pip-g { transform: rotate(84deg) translate(-8px, 26px); }
+.hit .pip-g { animation: hit .35s; } @keyframes hit { 30% { transform: translateX(-26px) rotate(-14deg); } }
+@media (max-width: 1160px) { .stage { --lift: 84px; } }
+@media (max-width: 760px) { .stage { --lift: 116px; } .forms { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .forms button { min-height: 104px; padding: 12px; gap: 8px; } .acts { left: 16px; right: 16px; } .acts .ui-btn { flex: 1 1 40%; } .heart { width: 40px; height: 36px; } }
+@media (prefers-reduced-motion: reduce) { .lost { transition: none; } .hit .pip-g { animation: none; } }
+</style>
+</head>
+<body>
+<main class="hp">
+  <h1 class="ui-sr">Health bar</h1>
+  <section class="gs stage" id="stage" style="min-height:0" aria-label="In the game">
+    <div class="hud"><div class="form" id="big" role="meter" aria-label="Health" aria-valuemin="0" aria-valuemax="100"></div><p class="word" id="word"></p></div>
+    <div class="acts" id="acts"></div>
+  </section>
+  <div class="forms" id="forms" role="group" aria-label="Ways to show health"></div>
+</main>
+<section class="gs gs-play" id="play" aria-label="Level" hidden></section>
+<script>
+/* ---- the invented game, the same in every option ---- */
+const NAMES = ['First Steps', 'Low Bridge', 'Duck Pond', 'Stone Wall', 'Old Windmill', 'Orchard', 'Mill Road', 'Windy Ridge', 'Rope Bridge', 'Owl Wood', 'Cliff Path', 'Lookout Tower'];
+const THINGS = ['trees', 'bridge', 'pond', 'wall', 'mill', 'trees', 'wall', 'mill', 'bridge', 'trees', 'pond', 'tower'];
+const BEST = ['0:41', '0:52', '1:08', '0:59', '1:31', '1:02', '1:17'];
+const THREE = ['0:45', '0:55', '1:00', '1:00', '1:10', '1:05', '1:10', '1:10', '1:15', '1:20', '1:20', '1:30'];
+const STARS = [3, 3, 2, 3, 1, 3, 2];
+const WORLDS = [{ name: 'Meadow', w: '--c6', need: 0 }, { name: 'Harbour', w: '--c1', need: 24 }, { name: 'Canyon', w: '--c2', need: 50 }, { name: 'Glacier', w: '--c3', need: 80 }];
+const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+
+/* ---- drawing ---- */
+const PIP = '<ellipse class="pip-s" rx="36" ry="6"/><g class="pip-g"><path class="pip-b" d="M-30-8v-34a30 30 0 0 1 60 0v34a8 8 0 0 1-8 8h-44a8 8 0 0 1-8-8z"/><path class="pip-l" d="M-2-70c0-16 12-24 28-22 0 14-12 24-28 22z"/><circle class="pip-e" cx="2" cy="-44" r="5"/><circle class="pip-e" cx="20" cy="-44" r="5"/><path class="pip-m" d="M5-29q6 6 12 0"/></g>';
+const hillY = (y, a, l, s) => (x) => y + a * Math.sin(x / l + s) + a * .4 * Math.sin(x / l * 2.3 + s * 2);
+function thing(kind, x, y) {
+  const tree = (dx, r) => `<path class="t2" d="M${x + dx - 4} ${y + 10}v-${r * 1.6}h8v${r * 1.6}z"/><circle class="t1" cx="${x + dx}" cy="${y - r * 1.7}" r="${r}"/>`;
+  if (kind === 'mill') return `<path class="t3" d="M${x - 26} ${y + 14}l9-104h34l9 104z"/><path class="t2" d="M${x - 20} ${y - 88}a20 20 0 0 1 40 0z"/><g transform="translate(${x} ${y - 88}) rotate(24)"><path class="t2" d="M-4-74h22v60h-22zM4 74h-22v-60h22zM74-4v22h-60v-22zM-74 4v-22h60v22z"/></g>`;
+  if (kind === 'tower') return `<path class="t3" d="M${x - 24} ${y + 14}v-140h48v140z"/><path class="t2" d="M${x - 34} ${y - 124}l34-44 34 44z"/><path class="t2" d="M${x - 8} ${y - 96}h16v26h-16z"/>`;
+  if (kind === 'bridge') return `<path class="t4" d="M${x - 110} ${y - 8}q110 60 220 0M${x - 110} ${y - 48}q110 60 220 0M${x - 110} ${y - 60}v70M${x + 110} ${y - 60}v70M${x - 40} ${y - 24}v40M${x + 40} ${y - 24}v40"/>`;
+  if (kind === 'pond') return `<ellipse class="t3" cx="${x}" cy="${y + 40}" rx="120" ry="20"/>${tree(130, 28)}`;
+  if (kind === 'wall') return `<path class="t2" d="M${x - 110} ${y + 16}v-46h44v-14h40v14h52v-14h40v14h44v46z"/>${tree(-150, 32)}`;
+  return tree(-70, 32) + tree(0, 44) + tree(66, 30);
+}
+const cloud = (x, y, k) => `<path class="cloud" transform="translate(${x} ${y}) scale(${k})" d="M-70 20a24 24 0 0 1 8-46 36 36 0 0 1 66-12 30 30 0 0 1 46 24 18 18 0 0 1 4 34z"/>`;
+function scene({ seed = 1, kind = 'mill', x = 880, pip = null, box = '0 0 1200 700', extra = '', sun = 760 + seed * 37 % 200, fit = 'xMidYMax' } = {}) {
+  const hill = (c, f) => { let d = 'M0 700'; for (let i = 0; i <= 1200; i += 20) d += `L${i} ${f(i).toFixed(1)}`; return `<path class="${c}" d="${d}V700z"/>`; };
+  const back = hillY(470, 34, 210, seed), mid = hillY(545, 26, 170, seed * 1.7);
+  return `<svg class="gs-pic" viewBox="${box}" preserveAspectRatio="${fit} slice" aria-hidden="true"><circle class="sun" cx="${sun}" cy="250" r="54"/>${cloud(sun - 330, 200, 1)}${cloud(sun + 190, 330, .7)}${hill('h1', back)}${hill('h2', mid)}${thing(kind, x, mid(x))}${hill('h3', hillY(628, 5, 240, seed))}${extra}${pip === null ? '' : `<g transform="translate(${pip} 634)">${PIP}</g>`}</svg>`;
+}
+
+/* ---- starting a level: the same small stand-in everywhere ---- */
+let cameFrom;
+function play(name, seed = 1, w = '--c6') {
+  cameFrom = document.activeElement;
+  const el = $('#play'); el.style.setProperty('--w', `var(${w})`);
+  el.innerHTML = `${scene({ seed, pip: 600, kind: THINGS[seed % 12] })}<p>You are playing</p><h2 tabindex="-1">${ui.escape(name)}</h2><button class="ui-btn ui-btn--xl" id="leave">Leave the level</button>`;
+  $('.pip-g', el).classList.add('pip--run');
+  el.hidden = false; $('main').inert = true; $('h2', el).focus(); ui.settle(el);
+  $('#leave').onclick = () => { el.hidden = true; $('main').inert = false; document.dispatchEvent(new Event('left')); cameFrom?.isConnected && cameFrom.focus(); };
+}
+
+/* ---- a real controller: the D-pad works as arrow keys, the lower button as Enter, the right one as Escape ---- */
+const PAD = { 0: 'Enter', 1: 'Escape', 12: 'ArrowUp', 13: 'ArrowDown', 14: 'ArrowLeft', 15: 'ArrowRight' };
+let padOn = false; const held = {};
+function readPad() {
+  for (const g of navigator.getGamepads()) if (g) g.buttons.forEach((b, i) => {
+    const k = `${g.index}/${i}`;
+    if (b.pressed !== !!held[k]) { held[k] = b.pressed; document.dispatchEvent(new CustomEvent('pad', { detail: { button: i, down: b.pressed, id: g.id } })); }
+    if (!b.pressed || held[k] === 'sent' || !PAD[i]) return;
+    held[k] = 'sent';
+    const el = document.activeElement || document.body, go = el.dispatchEvent(new KeyboardEvent('keydown', { key: PAD[i], bubbles: true, cancelable: true }));
+    if (go && PAD[i] === 'Enter' && el.matches('button, a')) el.click();
+  });
+  requestAnimationFrame(readPad);
+}
+addEventListener('gamepadconnected', () => { if (!padOn) { padOn = true; readPad(); } });
+/* ---- health ---- */
+const FORMS = [['bar', 'Bar', 'How much, roughly'], ['hearts', 'Hearts', 'How many hits are left'], ['parts', 'Parts', 'A started part refills'], ['number', 'Number', 'The exact figure']];
+const HITS = [20, 10, 30]; let form = 'bar', hp = 70, was = 70, shield = 0, energy = 100, lives = 3, hits = 0, heal, last = 0;
+const HEART = 'M12 21C5.5 16 2 12.6 2 8.3A5.3 5.3 0 0 1 12 5.8 5.3 5.3 0 0 1 22 8.3C22 12.6 18.5 16 12 21z';
+$('#stage').insertAdjacentHTML('afterbegin', scene({ seed: 4, pip: 600, kind: 'wall', x: 860 }));
+const heart = (n, cls = '') => `<span class="heart ${n === .5 ? 'half' : ''} ${cls}"><svg viewBox="0 0 24 22" aria-hidden="true"><path class="o" d="${HEART}"/>${n ? `<path class="f" d="${HEART}"/>` : ''}</svg></span>`;
+/* One value, four ways to show it. Each is made once, then only its numbers change, so the lost piece can shrink. */
+function make(kind) {
+  if (kind === 'bar') return '<div class="track"><div><i class="lost"></i><i class="fill"></i></div><span class="extra" style="--s:0"></span></div><div class="track energy"><div><i></i></div></div>';
+  if (kind === 'parts') return `<div class="track parts">${'<div><i class="lost"></i><i class="fill"></i></div>'.repeat(5)}<span class="extra" style="--s:0"></span></div>`;
+  return `<div class="${kind === 'hearts' ? 'hearts' : 'num'}"></div>`;
+}
+function show(el, kind) {
+  const set = (n, v) => n.style.setProperty('--v', `${v}%`);
+  if (kind === 'bar') { set($('.fill', el), hp); set($('.lost', el), hp); set($('.energy i', el), energy); }
+  if (kind === 'parts') $$('.parts > div', el).forEach((p, i) => { const v = Math.max(0, Math.min(100, (hp - i * 20) * 5)); set($('.fill', p), v); set($('.lost', p), v); });
+  if (kind === 'bar' || kind === 'parts') $('.extra', el).setAttribute('style', `--s:${shield}`);
+  if (kind === 'hearts') $('.hearts', el).innerHTML = [0, 1, 2, 3, 4].map((i) => heart(Math.max(0, Math.min(1, Math.ceil((hp - i * 20) / 10) / 2)))).join('') + heart(1, 'shielded').repeat(Math.ceil(shield / 20)) + `<span class="lives ui-num">${lives} ${lives === 1 ? 'life' : 'lives'}</span>`;
+  if (kind === 'number') $('.num', el).innerHTML = `${ui.icon('heart')}<span>${Math.ceil(hp)}</span><small>${shield ? `+${shield} ${ui.icon('shield')}<span class="ui-sr">shield</span>` : 'of 100'}</small>`;
+}
+function draw() {
+  const big = $('#big'), low = hp <= 25;
+  show(big, form); $$('#forms button').forEach((b) => show($('.form', b), b.dataset.form));
+  $$('.form').forEach((f) => f.classList.toggle('is-low', low));
+  big.setAttribute('aria-valuenow', Math.ceil(hp)); big.setAttribute('aria-valuetext', `${Math.ceil(hp)} of 100${shield ? `, shield ${shield}` : ''}${low ? ', low' : ''}`);
+  const w = $('#word'); w.classList.toggle('is-shield', !low && shield > 0); w.textContent = hp <= 0 ? 'Out of health' : low ? 'Low health' : shield ? 'Shield takes the next hit' : '';
+  $('#stage').classList.toggle('hurt', low); $('#stage').classList.toggle('down', hp <= 0);
+}
+function acts() {
+  $('#acts').innerHTML = hp <= 0 ? `<button class="ui-btn ui-btn--primary ui-btn--xl" data-do="again">${lives > 0 ? 'Try again' : 'Start over'}</button>`
+    : '<button class="ui-btn ui-btn--primary ui-btn--xl" data-do="hit">Take a hit</button><button class="ui-btn ui-btn--xl" data-do="heal">Eat an apple</button><button class="ui-btn ui-btn--xl" data-do="shield">Pick up a shield</button><button class="ui-btn ui-btn--xl" data-do="run">Dash</button>';
+}
+function pick(k) { form = k; $('#big').innerHTML = make(k); $$('#forms button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.form === k)); draw(); refill(); }
+/* Parts only: three quiet seconds after a hit, the part you are in fills up again. */
+function refill() { clearTimeout(heal); if (form === 'parts' && hp > 0 && hp % 20) heal = setTimeout(() => { hp = Math.ceil(hp / 20) * 20; draw(); }, 3000); }
+$('#acts').addEventListener('click', (e) => {
+  const what = e.target.closest('button')?.dataset.do; if (!what) return;
+  if (what === 'hit') {
+    let n = HITS[hits++ % 3]; const s = Math.min(shield, n); shield -= s; n -= s; hp = Math.max(0, hp - n);
+    const st = $('#stage'); st.classList.remove('hit'); void st.offsetWidth; st.classList.add('hit');
+    ui.say(hp <= 0 ? 'Out of health' : hp <= 25 ? `Low health, ${hp}` : `Health ${hp}`);
+    if (hp <= 0) { lives = Math.max(0, lives - 1); acts(); const b = $('#acts button'); ui.settle($('#acts')); b.focus({ preventScroll: true }); }
+  }
+  if (what === 'heal') { hp = Math.min(100, hp + 20); ui.say(`Health ${hp}`); }
+  if (what === 'shield') { shield = 40; ui.say('Shield 40'); }
+  if (what === 'run') { if (energy < 30) ui.say('Not enough energy'); else energy -= 30; }
+  if (what === 'again') { if (!lives) lives = 3; hp = 100; shield = 0; acts(); $('#acts button').focus({ preventScroll: true }); ui.settle($('#acts')); }
+  draw(); refill();
+});
+function tick(now) {
+  const dt = Math.min(100, now - (last || now)) / 1000; last = now;
+  if (energy < 100 && !hf.paused) { energy = Math.min(100, energy + dt * 22); $$('.energy i').forEach((i) => i.style.setProperty('--v', `${energy}%`)); }
+  requestAnimationFrame(tick);
+}
+$('#forms').innerHTML = FORMS.map(([k, n, t]) => `<button type="button" data-form="${k}"><span class="form">${make(k)}</span><span><b>${n}</b><small>${t}</small></span></button>`).join('');
+$('#forms').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) pick(b.dataset.form); });
+document.addEventListener('ui:state', () => {
+  const s = ui.state; hp = s === 'low' ? 20 : s === 'empty' ? 0 : 70; shield = s === 'shield' ? 40 : 0; lives = s === 'empty' ? 2 : 3; energy = 100;
+  acts(); pick(s === 'hearts' || s === 'parts' || s === 'number' ? s : 'bar');
+});
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>

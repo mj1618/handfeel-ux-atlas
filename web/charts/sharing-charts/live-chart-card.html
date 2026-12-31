@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live chart card in chat</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.chat { max-width: 720px; margin: 0 auto; min-height: 100dvh; display: grid; grid-template-rows: auto 1fr auto; }
+.chat__head { padding: 16px 24px; border-bottom: 1px solid var(--line); } .chat__head h1 { margin: 0; font-size: 16px; line-height: 24px; }
+.talk { list-style: none; margin: 0; padding: 20px 24px; display: grid; gap: 20px; align-content: end; }
+.msg { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 12px; } .msg > div { display: grid; gap: 6px; min-width: 0; justify-items: start; } .msg p { margin: 0; overflow-wrap: anywhere; }
+.card { width: 100%; max-width: 560px; border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 16px; display: grid; gap: 12px; }
+.card h2 { margin: 0; font-size: 14px; line-height: 20px; } .card__top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 8px 16px; }
+.now { font-size: 24px; line-height: 32px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.card__foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; }
+.live { display: inline-flex; align-items: center; gap: 8px; } .live::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--good); } .live.is-off::before { background: transparent; box-shadow: inset 0 0 0 2px var(--text-muted); }
+.locked { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; } .locked > div { flex: 1 1 220px; } .locked p { margin: 0; }
+.say { padding: 12px 24px 24px; display: grid; gap: 8px; } .say__row { display: flex; gap: 8px; align-items: flex-end; } .say__row .ui-input { flex: 1; min-width: 0; }
+.link { display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 12px; border: 1px solid var(--line); border-radius: var(--r-md); } .link .ui-two { flex: 1; min-width: 0; }
+@media (max-width: 640px) { .chat__head, .talk, .say { padding-inline: 16px; } .msg { grid-template-columns: minmax(0, 1fr); } .msg > .ui-avatar { display: none; } }
+</style>
+</head>
+<body>
+<main class="chat">
+  <header class="chat__head"><h1># sales</h1></header>
+  <ol class="talk" id="talk"></ol>
+  <form class="say" id="say"><div class="link" id="link" hidden></div>
+    <div class="say__row"><button class="ui-btn ui-btn--icon ui-btn--lg" type="button" data-ui-menu="charts" data-ui-tip="Add a chart"><i data-ui-icon="chart"></i></button><input class="ui-input" id="text" aria-label="Message to #sales" placeholder="Write, or paste a chart link" autocomplete="off"><button class="ui-btn ui-btn--primary ui-btn--lg">Send</button></div></form>
+</main>
+<div class="ui-menu ui-menu--sheet" id="charts" popover><div class="ui-menu__label">Your charts</div>
+  <button class="ui-menu__item" data-chart="sales-by-week"><i data-ui-icon="chart"></i><span>Sales by week</span></button>
+  <button class="ui-menu__item" data-chart="online-sales-by-week"><i data-ui-icon="chart"></i><span>Online sales by week</span></button>
+  <button class="ui-menu__item" data-chart="showroom-sales-by-week"><i data-ui-icon="chart"></i><span>Showroom sales by week</span></button></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const WEEKS = ['5 Oct', '12 Oct', '19 Oct', '26 Oct', '2 Nov', '9 Nov', '16 Nov', '23 Nov', '30 Nov', '7 Dec', '14 Dec', '21 Dec'];
+const SALES = [24100, 25300, 24800, 26200, 27400, 26900, 18400, 28700, 31900, 33600, 35200, 29800];
+const ONLINE = [13900, 14800, 14300, 15400, 16200, 15900, 8200, 17300, 20100, 21700, 22600, 19400];
+const SHOP = SALES.map((v, i) => v - ONLINE[i]);
+const usd = (n) => '$' + Math.round(n).toLocaleString('en-AU');
+const URL0 = 'https://reports.marlow.example/', CHARTS = { 'sales-by-week': ['Sales by week', SALES], 'online-sales-by-week': ['Online sales by week', ONLINE], 'showroom-sales-by-week': ['Showroom sales by week', SHOP] };
+let mode = 'default', chosen = null, clock = 9 * 60 + 12, count = 0;
+const time = () => `${Math.floor(clock / 60)}:${String(clock % 60).padStart(2, '0')} am`;
+const person = (code, who, at, html, colour) => `<li class="msg"><span class="ui-avatar ui-avatar--${colour}">${code}</span><div><p><b>${who}</b> <span class="ui-small ui-muted">${at}</span></p>${html}</div></li>`;
+function card(key, was, by) {
+  if (mode === 'no-access') return `<div class="card"><div class="locked">${ui.icon('lock')}<div><p class="ui-strong">You cannot see this chart yet</p><p class="ui-small ui-muted">It belongs to Management. Only its owner can let you in.</p></div><button class="ui-btn" data-ask>Ask Priya for access</button></div></div>`;
+  const dead = mode === 'not-updating';
+  return `<article class="card" data-key="${key}" data-n="12" aria-label="${CHARTS[key][0]}"><div class="card__top"><div><h2>${CHARTS[key][0]}</h2><div class="now"></div><div class="ui-small ui-muted">Week of 21 December${was ? `, ${was} when ${by} posted it` : ''}</div></div>
+    <span class="ui-segment" role="group" aria-label="Weeks shown, only for you"><button aria-pressed="false" data-value="4">4 weeks</button><button aria-pressed="true" data-value="12">12 weeks</button></span></div>
+    <figure class="ui-chart"></figure>
+    <div class="card__foot"><span class="ui-small ui-muted live ${dead ? 'is-off' : ''}">${dead ? 'Not updating. Figures from 8:40 am' : `Live, updated ${time()}`}</span>${dead ? '<button class="ui-btn ui-btn--sm" data-retry>Try again</button>' : '<button class="ui-btn ui-btn--sm" data-open>Open chart</button>'}</div></article>`;
+}
+function fill(el) {
+  const [name, all] = CHARTS[el.dataset.key], n = +el.dataset.n;
+  $('.now', el).textContent = usd(all.at(-1));
+  ui.chart($('figure', el), { type: 'line', title: name, format: 'money', height: 170, labels: WEEKS.slice(-n), series: [{ name: 'Sales', values: all.slice(-n) }] });
+}
+const refresh = () => $$('.card[data-key]').forEach(fill);
+function start() {
+  $('#talk').innerHTML = person('PR', 'Priya Raghunathan', '8:31 am', `<p>December is holding up. Best week was the one before Christmas.</p>${card('sales-by-week', '$28,100', 'Priya')}`, 5) + person('MO', 'Malik Osei', '8:44 am', '<p>Good. What was that dip in November?</p>', 1);
+  refresh();
+}
+function choose(key) {
+  chosen = key; const box = $('#link'); box.hidden = !key; if (!key) { box.innerHTML = ''; return; }
+  box.innerHTML = `${ui.icon('chart')}<span class="ui-two ui-two--wrap"><span>${CHARTS[key][0]}</span><small>Goes along as a live card. 11 of 12 people here can see it.</small></span><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="drop" aria-label="Send without the card">${ui.icon('x')}</button>`;
+  $('#drop').onclick = () => { choose(null); $('#text').focus(); };
+}
+$('#charts').onclick = (e) => { const b = e.target.closest('[data-chart]'); if (b) { choose(b.dataset.chart); ui.hide($('#charts')); $('#text').focus(); } };
+$('#text').addEventListener('input', () => { const m = $('#text').value.match(/reports\.marlow\.example\/([a-z-]+)/); if (m && CHARTS[m[1]] && $('#text').dataset.seen !== m[1]) { $('#text').dataset.seen = m[1]; choose(m[1]); } if (!m) delete $('#text').dataset.seen; });
+$('#say').onsubmit = (e) => {
+  e.preventDefault(); const text = $('#text').value.trim(); if (!text && !chosen) return;
+  const key = chosen, keep = mode; if (key) mode = 'default';
+  $('#talk').insertAdjacentHTML('beforeend', person('IK', 'Imogen Kerr', time(), (text ? `<p>${esc(text)}</p>` : '') + (key ? card(key) : ''), 2));
+  mode = keep; if (key) fill($$('.card[data-key]').at(-1)); $('#text').value = ''; delete $('#text').dataset.seen; choose(null); scrollTo(0, document.body.scrollHeight);
+};
+$('#talk').addEventListener('ui:change', (e) => { const c = e.target.closest('.card'); if (!c) return; c.dataset.n = e.detail.value; fill(c); });
+$('#talk').addEventListener('click', (e) => {
+  if (e.target.closest('[data-open]')) ui.toast('Opens the chart in reports, with the same weeks', { kind: 'info' });
+  const ask = e.target.closest('[data-ask]'); if (ask) { ask.outerHTML = '<span class="ui-badge">Asked Priya, 9:12 am</span>'; ui.say('Asked Priya for access'); }
+  if (e.target.closest('[data-retry]')) { mode = 'default'; start(); ui.toast('Live again'); }
+});
+// An order comes in now and then: the open card follows by itself.
+setInterval(() => {
+  if (mode !== 'default' || hf.paused || count > 5 || !$('.card[data-key]')) return; count++; clock++;
+  const more = [140, 0, 85, 310, 60, 220][count - 1] || 0; SALES[11] += more; ONLINE[11] += more;
+  $$('.card[data-key]').forEach((c) => { $('.live', c).textContent = `Live, updated ${time()}`; }); if (more) refresh();
+}, 9000);
+document.addEventListener('ui:state', (e) => queueMicrotask(() => { mode = e.detail?.value ?? ui.state; start(); if (mode === 'adding-a-chart') { mode = 'default'; start(); $('#text').value = 'It was the card outage. Online only: ' + URL0 + 'online-sales-by-week'; $('#text').dispatchEvent(new Event('input')); } }));
+</script>
+</body>
+</html>

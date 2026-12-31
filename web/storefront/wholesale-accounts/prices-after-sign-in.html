@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trade prices after sign-in</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.pic { display: block; width: 100%; aspect-ratio: 120 / 110; border-radius: var(--r-md); background: color-mix(in oklab, var(--text) 5%, var(--surface)); }
+.pic .a { fill: color-mix(in oklab, var(--text) 26%, var(--surface)); } .pic .b { fill: color-mix(in oklab, var(--text) 48%, var(--surface)); } .pic .c { fill: color-mix(in oklab, var(--warn) 45%, var(--surface)); } .pic .d { fill: color-mix(in oklab, var(--text) 80%, var(--surface)); } .pic .h { fill: color-mix(in oklab, var(--text) 5%, var(--surface)); } .pic .l { fill: none; stroke: color-mix(in oklab, var(--text) 38%, var(--surface)); stroke-width: 6; }
+@media (max-width: 860px) { .ui-navbar { display: flex; padding: 0 16px; } }
+.page { max-width: 1120px; margin: 0 auto; padding: 28px 32px 120px; display: grid; gap: var(--sp-6); }
+.strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .strip h1 { margin: 0; font-size: 24px; line-height: 32px; letter-spacing: -.015em; } .strip p { margin: 2px 0 0; color: var(--text-muted); }
+.goods { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-6) var(--sp-5); }
+.goods li { display: grid; align-content: start; gap: 2px; } .goods h2 { margin: var(--sp-3) 0 0; font-size: var(--fs-14); font-weight: var(--fw-regular); }
+.trade { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.lock { display: inline-flex; align-items: center; gap: 6px; justify-self: start; } .goods .ui-stepper { margin-top: var(--sp-2); max-width: 148px; }
+.order { position: fixed; inset: auto 0 0; background: var(--surface-float); border-top: 1px solid var(--line-press); } .order > div { max-width: 1120px; margin: 0 auto; padding: 14px 32px; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--sp-6); } .order b { font-size: var(--fs-20); font-variant-numeric: tabular-nums; } .order progress { width: 100%; } .order .bar { display: grid; gap: 6px; }
+@media (max-width: 860px) { .goods { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .page { padding: 20px 16px 140px; } .goods { gap: var(--sp-6) var(--sp-3); } .strip .ui-btn { flex: 1; } .strip > div:last-child { width: 100%; } .order > div { padding: 12px 16px; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-2) var(--sp-4); } .order .bar { grid-column: 1 / -1; grid-row: 1; } }
+</style>
+</head>
+<body>
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#top" id="brand">Marlow Kitchenware</a><div class="ui-navbar__end" id="who"></div></header>
+<main class="page">
+  <div class="strip"><div><h1 id="t"></h1><p id="p"></p></div><div class="ui-row" id="act"></div></div>
+  <ul class="goods" id="goods" aria-label="Products"></ul>
+</main>
+<div class="order" id="order" data-ui-foot hidden><div><span><b id="sum"></b> <span class="ui-small ui-muted" id="cases"></span></span><span class="bar"><progress class="ui-progress" id="bar" max="300" value="0" aria-labelledby="need"></progress><span class="ui-small" id="need" role="status"></span></span><button class="ui-btn ui-btn--primary ui-btn--lg" id="place">Place order</button></div></div>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="in" aria-labelledby="in-t">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="in-t">Trade sign-in</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <form id="in-f" novalidate><div class="ui-dialog__body ui-stack">
+    <div class="ui-field"><label class="ui-label" for="mail">Work email</label><input class="ui-input" id="mail" type="email" autocomplete="username" value="priya@fieldinghome.example" autofocus></div>
+    <div class="ui-field"><label class="ui-label" for="pw">Password</label><input class="ui-input" id="pw" type="password" autocomplete="current-password" aria-describedby="pw-e"><p class="ui-error" id="pw-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+    <p class="ui-small ui-muted" style="margin:0">In this demo any password works, except “wrong”.</p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn is-start ui-btn--ghost" type="button" id="forgot">Forgot password</button><button class="ui-btn ui-btn--primary" id="in-go">Sign in</button></div></form>
+</dialog>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+const whole = (n) => `$${Math.round(n).toLocaleString('en-AU')}`;
+const inDays = (n) => ui.date.addDays(ui.date.today(), n);
+const day = (d) => `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`;
+const PIC = {
+  mug: '<path class="a" d="M30 36h44v40a10 10 0 0 1-10 10H40a10 10 0 0 1-10-10z"/><path class="l" d="M74 46h8a10 10 0 0 1 0 24h-8"/>',
+  bowl: '<path class="a" d="M20 48h80c0 24-14 36-30 38H50C34 84 20 72 20 48z"/><path class="b" d="M20 48h80v6H20z"/>',
+  board: '<rect class="c" x="22" y="34" width="62" height="50" rx="8"/><path class="c" d="M84 52h18a7 7 0 0 1 0 14H84z"/><circle class="h" cx="101" cy="59" r="3"/>',
+  pan: '<path class="d" d="M16 48h58v20a12 12 0 0 1-12 12H28a12 12 0 0 1-12-12z"/><rect class="d" x="74" y="50" width="34" height="7" rx="3.5"/>',
+  jar: '<rect class="b" x="40" y="24" width="40" height="12" rx="3"/><path class="a" d="M36 40h48v38a8 8 0 0 1-8 8H44a8 8 0 0 1-8-8z"/><rect class="h" x="46" y="54" width="28" height="16" rx="2"/>',
+  towel: '<path class="a" d="M36 22h48v66H36z"/><path class="b" d="M36 34h48v4H36zM36 72h48v4H36zM36 80h48v2H36z"/>',
+  jug: '<path class="b" d="M40 28h34l6 10-6 6v34a8 8 0 0 1-8 8H48a8 8 0 0 1-8-8z"/><path class="l" d="M40 42h-6a8 8 0 0 0-8 8v8a8 8 0 0 0 8 8h6"/>',
+  plate: '<circle class="a" cx="60" cy="55" r="34"/><circle class="h" cx="60" cy="55" r="22"/>' };
+const pic = (k) => `<svg class="pic" viewBox="0 0 120 110" aria-hidden="true">${PIC[k]}</svg>`;
+// retail price, trade price, how many in a case
+const GOODS = [['mug', 'Stoneware mug', 28, 14, 6], ['bowl', 'Serving bowl, large', 64, 32, 2], ['board', 'Oak chopping board', 78, 39, 4], ['pan', 'Cast iron pan, 24 cm', 119, 62, 2], ['jar', 'Storage jar, 1 litre', 34, 17, 6], ['towel', 'Linen tea towel, set of 2', 32, 15, 10], ['jug', 'Water jug', 52, 26, 4], ['plate', 'Dinner plate', 30, 15, 8]]
+  .map(([id, name, retail, trade, box]) => ({ id, name, retail, trade, box }));
+let role = ui.state === 'signed-in' ? 'trade' : ui.state === 'waiting' ? 'wait' : 'guest'; const cases = new Map(); const FIRST = 300;
+function draw() {
+  const G = { guest: ['Shop range', 'Buying for a shop or cafe? Sign in and every price here turns into your trade price.', '<button class="ui-btn ui-btn--primary" data-in>See trade prices</button><button class="ui-btn" data-apply>Apply for an account</button>'],
+    wait: ['Your trade prices are nearly ready', `We are checking Fielding Home. Our answer comes by ${day(inDays(2))}, and then the prices change by themselves.`, '<button class="ui-btn" data-follow>See your application</button>'],
+    trade: ['Your trade prices', 'Fielding Home, 50% group. Prices without tax. You buy by the case.', ''] }[role];
+  $('t').textContent = G[0]; $('p').textContent = G[1]; $('act').innerHTML = G[2]; $('act').hidden = !G[2];
+  $('who').innerHTML = role === 'guest' ? '<button class="ui-btn ui-btn--ghost" data-in>Sign in</button>' : '<button class="ui-btn ui-btn--ghost" data-ui-menu="me">Fielding Home</button><div class="ui-menu" id="me" popover><button class="ui-menu__item" data-out><span>Sign out</span></button></div>';
+  $('goods').innerHTML = GOODS.map((g) => `<li>${pic(g.id)}<h2>${esc(g.name)}</h2>${role === 'trade'
+    ? `<span class="trade">${ui.money(g.trade)} <span class="ui-small ui-muted" style="font-weight:400">each</span></span><span class="ui-small ui-muted">Sells for ${whole(g.retail)}. Case of ${g.box}</span><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One case fewer">${ui.icon('minus', 'sm')}</button><input class="ui-input" type="number" min="0" max="99" value="${cases.get(g.id) || 0}" data-id="${g.id}" aria-label="Cases of ${esc(g.name)}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One case more">${ui.icon('plus', 'sm')}</button></div>`
+    : `<span>${whole(g.retail)}</span>${role === 'wait' ? '<span class="ui-small ui-muted">Trade price after our check</span>' : `<button class="ui-btn ui-btn--link lock" data-in aria-label="Sign in for the trade price of ${esc(g.name)}">${ui.icon('lock', 'sm')}Trade price</button>`}`}</li>`).join('');
+  $('order').hidden = role !== 'trade'; document.documentElement.style.setProperty('--bar-bottom', role === 'trade' ? '90px' : '0px'); total();
+}
+function total() {
+  const sum = GOODS.reduce((n, g) => n + (cases.get(g.id) || 0) * g.box * g.trade, 0), k = [...cases.values()].reduce((a, b) => a + b, 0), left = FIRST - sum;
+  $('sum').textContent = ui.money(sum); $('cases').textContent = k ? `${k} case${k === 1 ? '' : 's'}` : 'No cases yet'; $('bar').value = Math.min(FIRST, sum);
+  $('need').textContent = left > 0 ? `${whole(left)} to go. A first order starts at ${whole(FIRST)}` : 'You have reached the first order minimum'; $('place').setAttribute('aria-disabled', left > 0);
+}
+const change = (e) => { const i = e.target.closest('[data-id]'); if (!i) return; const n = Math.max(0, Math.min(99, Math.floor(+i.value) || 0)); n ? cases.set(i.dataset.id, n) : cases.delete(i.dataset.id); total(); };
+$('goods').addEventListener('input', change); $('goods').addEventListener('change', change);
+$('place').addEventListener('click', () => { if ($('place').getAttribute('aria-disabled') === 'true') { ui.toast($('need').textContent); return; } $('place').setAttribute('aria-busy', 'true'); setTimeout(() => { $('place').removeAttribute('aria-busy'); const was = new Map(cases); cases.clear(); draw(); ui.toast(`Order placed. It ships by ${day(inDays(7))}.`, { kind: 'good', action: 'Undo', ms: 10000, onAction() { was.forEach((v, k) => cases.set(k, v)); draw(); } }); $('brand').focus(); }, 700); });
+document.addEventListener('click', (e) => { const t = e.target.closest('[data-in],[data-out],[data-apply],[data-follow]'); if (!t) return;
+  if ('in' in t.dataset) { $('pw').value = ''; oops(''); ui.open('in', t); }
+  if ('out' in t.dataset) { ui.hide($('me')); role = 'guest'; draw(); $('who').firstElementChild.focus(); }
+  if ('apply' in t.dataset) ui.toast('The application opens here'); if ('follow' in t.dataset) ui.toast('Your application opens here'); });
+function oops(text) { $('pw-e').hidden = !text; $('pw-e').lastElementChild.textContent = text; text ? $('pw').setAttribute('aria-invalid', 'true') : $('pw').removeAttribute('aria-invalid'); if (text) $('pw').focus(); }
+$('in-f').addEventListener('submit', (e) => { e.preventDefault(); const v = $('pw').value; if (!v) return oops('Type your password'); $('in-go').setAttribute('aria-busy', 'true');
+  setTimeout(() => { $('in-go').removeAttribute('aria-busy'); if (v === 'wrong') return oops('Email and password do not match. Try again'); ui.close('in'); role = 'trade'; draw(); $('t').tabIndex = -1; $('t').focus(); }, 600); });
+$('forgot').addEventListener('click', () => ui.toast('We sent a link to your email'));
+if (ui.state === 'signed-in') { cases.set('mug', 2); cases.set('jar', 1); }
+draw();
+if (ui.state === 'wrong-password') { ui.open('in'); $('pw').value = 'wrong'; oops('Email and password do not match. Try again'); }
+</script>
+</body>
+</html>

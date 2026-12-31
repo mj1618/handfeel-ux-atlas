@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pen tool</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 24px; background: var(--bg); }
+  .ed { max-width: 1120px; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: clip; }
+  .ed__top, .ed__foot { display: flex; align-items: center; gap: 8px; padding: 10px 16px; min-width: 0; } .ed__top { border-bottom: 1px solid var(--line); } .ed__foot { border-top: 1px solid var(--line); min-height: 56px; flex-wrap: wrap; }
+  .ed__top h1 { flex: 1; min-width: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); margin: 0; }
+  .ed__foot p { flex: 1 1 240px; margin: 0; min-width: 0; }
+  .art { display: block; width: 100%; height: 508px; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; outline-offset: -3px; }
+  .art:focus-visible { outline: 3px solid var(--accent); }
+  @media (max-width: 859px) { body { padding: 0; background: var(--surface); } .ed { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; } .ed__top, .ed__foot { padding: 8px 16px; } .art { height: min(440px, 62vh); } }
+  .art { cursor: crosshair; }
+  .line-under { fill: none; stroke: var(--on-primary); } .line { fill: none; stroke: var(--primary); } .line--next { stroke-dasharray: 6 5; }
+  .arm { stroke: var(--primary); fill: none; } .frame { stroke: var(--primary); fill: none; stroke-dasharray: 3 4; }
+  .node { fill: var(--surface); stroke: var(--primary); } .node.is-on { fill: var(--primary); stroke: var(--surface); } .knob { fill: var(--primary); stroke: var(--surface); } .closer { fill: none; stroke: var(--primary); }
+  .cross { stroke: var(--primary); fill: none; }
+  html[data-theme$="dark"] .node, html[data-theme$="dark"] .line-under { --surface: var(--on-strong); }
+  .veil { fill: var(--on-primary); opacity: .3; pointer-events: none; }
+  .sq1 { fill: var(--surface); } .sq2 { fill: var(--surface-2); }
+</style>
+</head>
+<body>
+<main class="ed">
+  <header class="ed__top"><h1>Pen tool</h1>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" type="button" data-ui-tip="Undo" data-ui-tip-key="mod+z" data-ui-key="mod+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="undo"></i></button>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="redo" type="button" data-ui-tip="Redo" data-ui-key="mod+shift+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="redo"></i></button>
+    <button class="ui-btn ui-btn--ghost" id="clear" type="button">Clear</button>
+    <button class="ui-btn ui-btn--primary" id="cut" type="button" disabled>Cut out</button><button class="ui-btn" id="back" type="button" hidden>Edit outline</button>
+  </header>
+  <svg class="art" id="art" tabindex="0" role="application" aria-label="Photo of a vase to draw an outline on" aria-describedby="hint keys"></svg>
+  <footer class="ed__foot"><p class="ui-small" id="hint"></p><div class="ui-row" id="tools" hidden><span class="ui-segment" role="group" aria-label="This point"><button type="button" data-kind="smooth" aria-pressed="true">Smooth</button><button type="button" data-kind="corner" aria-pressed="false">Corner</button></span><button class="ui-btn ui-btn--icon" id="del" type="button" data-ui-tip="Delete point" data-ui-tip-key="delete"><i data-ui-icon="trash"></i></button></div>
+</footer>
+  <p class="ui-sr" id="keys">Arrow keys move a cross, with Shift faster. Space sets a point, or chooses the one under the cross. Enter closes the outline. Alt with the arrow keys bends the chosen point. C changes between corner and smooth. Delete removes it.</p>
+</main>
+<script>
+/* The sample picture: a vase on a table, drawn here. A photo keeps its colours in every theme, so they do not come from the theme. */
+const $ = (s) => document.querySelector(s), tone = (v) => `rgb(${v})`;
+const VASE = 'M272 72H368C368 104 346 120 350 150C355.3 190 432 210 432 290C432 350 400 388 384 412H256C240 388 208 350 208 290C208 210 284.7 190 290 150C294 120 272 104 272 72Z';
+/* The picture is laid out so that the vase fits, whatever shape the screen has. */
+const fit = (w, h) => { const k = Math.min(w / 380, h / 440); return { k, x: 320 - w / k / 2, y: 242 - h / k / 2, w: w / k, h: h / k }; };
+const NS = 'http://www.w3.org/2000/svg', art = $('#art');
+art.innerHTML = `<defs>
+<linearGradient id="wall" x2="1" y2="1"><stop offset="0" stop-color="${tone([236, 231, 222])}"/><stop offset="1" stop-color="${tone([206, 199, 187])}"/></linearGradient>
+<linearGradient id="clay" x2="1"><stop offset="0" stop-color="${tone([214, 146, 112])}"/><stop offset=".3" stop-color="${tone([224, 160, 126])}"/><stop offset="1" stop-color="${tone([148, 84, 60])}"/></linearGradient>
+<radialGradient id="shade"><stop offset="0" stop-color="${tone([60, 44, 34])}" stop-opacity=".5"/><stop offset="1" stop-color="${tone([60, 44, 34])}" stop-opacity="0"/></radialGradient>
+<pattern id="none" width="20" height="20" patternUnits="userSpaceOnUse"><rect class="sq1" width="20" height="20"/><path class="sq2" d="M0 0h10v10H0zM10 10h10v10H10z"/></pattern>
+<clipPath id="keep"><path id="keep-d"/></clipPath></defs>
+<rect id="blank" x="-2000" y="-2000" width="5000" height="5000" fill="url(#none)" hidden></rect>
+<g id="photo"><rect x="-2000" y="-2000" width="5000" height="2370" fill="url(#wall)"/><rect x="-2000" y="370" width="5000" height="2000" fill="${tone([186, 152, 116])}"/><rect x="-2000" y="370" width="5000" height="3" fill="${tone([160, 126, 92])}"/>
+<ellipse cx="352" cy="412" rx="150" ry="16" fill="url(#shade)"/><path d="${VASE}" fill="url(#clay)"/><ellipse cx="320" cy="72" rx="48" ry="6" fill="${tone([112, 62, 44])}"/><path d="M236 268c2-34 22-52 42-68" fill="none" stroke="${tone([250, 222, 204])}" stroke-width="9" stroke-linecap="round" opacity=".45"/><rect class="veil" x="-2000" y="-2000" width="5000" height="5000"/></g><g id="ink"></g>`;
+const ink = $('#ink'), n1 = (v) => Math.round(v * 10) / 10, dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+let view = fit(800, 508), cut = false;
+const at = (e) => { const r = art.getBoundingClientRect(); return { x: view.x + (e.clientX - r.left) / view.k, y: view.y + (e.clientY - r.top) / view.k }; };
+const reach = (e) => (e.pointerType === 'mouse' ? 9 : 20) / view.k;
+const dOf = (segs, closed) => segs.length ? `M${n1(segs[0][0].x)} ${n1(segs[0][0].y)}` + segs.map(([, a, b, c]) => `C${n1(a.x)} ${n1(a.y)} ${n1(b.x)} ${n1(b.y)} ${n1(c.x)} ${n1(c.y)}`).join('') + (closed ? 'Z' : '') : '';
+const on = ([a, b, c, d], t) => { const u = 1 - t, f = (k) => u * u * u * a[k] + 3 * u * u * t * b[k] + 3 * u * t * t * c[k] + t * t * t * d[k]; return { x: f('x'), y: f('y') }; };
+/* The nearest place on the outline: which piece, how far along, how far away. */
+const nearest = (segs, p) => { let best = { d: 1e9 }; segs.forEach((s, i) => { for (let j = 0; j <= 40; j++) { const q = on(s, j / 40), d = dist(p, q); if (d < best.d) best = { d, i, t: j / 40, q }; } }); return best; };
+function size0() { const r = art.getBoundingClientRect(); if (!r.width) return; view = fit(r.width, r.height); art.setAttribute('viewBox', `${view.x} ${view.y} ${view.w} ${view.h}`); draw(); }
+function showCut(yes, d) {
+  cut = yes; $('#keep-d').setAttribute('d', d); $('#blank').toggleAttribute('hidden', !yes); $('#blank').style.display = yes ? '' : 'none';
+  yes ? $('#photo').setAttribute('clip-path', 'url(#keep)') : $('#photo').removeAttribute('clip-path'); ink.style.display = yes ? 'none' : ''; $('.veil').style.display = yes ? 'none' : '';
+  $('#cut').hidden = yes; $('#back').hidden = !yes;
+}
+/* A point: x, y, and where its two handles stand, counted from the point. in or out is null when that side is straight. */
+const v = (x, y) => ({ x, y }), add = (p, h) => h ? v(p.x + h.x, p.y + h.y) : v(p.x, p.y);
+const WHOLE = [{ x: 272, y: 72, in: v(0, 32), out: null, corner: true }, { x: 368, y: 72, in: null, out: v(0, 32), corner: true }, { x: 350, y: 150, in: v(-4, -30), out: v(5.3, 40) }, { x: 432, y: 290, in: v(0, -80), out: v(0, 60) }, { x: 384, y: 412, in: v(16, -24), out: null, corner: true }, { x: 256, y: 412, in: null, out: v(-16, -24), corner: true }, { x: 208, y: 290, in: v(0, 60), out: v(0, -80) }, { x: 290, y: 150, in: v(-5.3, 40), out: v(4, -30) }], HALF = 4, PICK = 6;
+const seg = (a, b) => [v(a.x, a.y), add(a, a.out), add(b, b.in), v(b.x, b.y)];
+const toSegs = ({ pts, closed }) => { const s = pts.slice(1).map((p, i) => seg(pts[i], p)); if (closed) s.push(seg(pts.at(-1), pts[0])); return s; };
+const nextSeg = (g) => [seg(doc.pts.at(-1), { ...v(g.x, g.y), in: g.in || null })];
+const fresh = (p) => ({ x: p.x, y: p.y, in: null, out: null, corner: true });
+/* Handles are drawn for the chosen point and the ends next to it. */
+const shown = () => { const n = doc.pts.length, o = []; if (sel < 0) return o; [[sel, 'in'], [sel, 'out'], [sel - 1, 'out'], [sel + 1, 'in']].forEach(([i, k]) => { if (doc.closed) i = (i + n) % n; if (doc.pts[i]?.[k]) o.push({ i, k, p: add(doc.pts[i], doc.pts[i][k]) }); }); return o; };
+const extras = (u) => shown().map(({ i, p }) => `<path class="line-under" d="M${doc.pts[i].x} ${doc.pts[i].y}L${p.x} ${p.y}" stroke-width="${4 * u}"/><path class="arm" d="M${doc.pts[i].x} ${doc.pts[i].y}L${p.x} ${p.y}" stroke-width="${1.75 * u}"/><circle class="knob" cx="${p.x}" cy="${p.y}" r="${6 * u}" stroke-width="${1.5 * u}"/>`).join('');
+const grabKnob = (p, r) => { const h = shown().find((s) => dist(s.p, p) < r); return h && { knob: h }; };
+function pull(d, p, e) {
+  if ('pull' in d) { const q = doc.pts[d.pull], h = v(p.x - q.x, p.y - q.y); if (!d.on && Math.hypot(h.x, h.y) < 4 / view.k) return; d.on = true; q.corner = false; q.out = h; q.in = v(-h.x, -h.y); return; }
+  const { i, k } = d.knob, q = doc.pts[i], o = k === 'in' ? 'out' : 'in'; q[k] = v(p.x - q.x, p.y - q.y); if (e.altKey) q.corner = true;
+  if (!q.corner && q[o]) { const l = Math.hypot(q[o].x, q[o].y), m = Math.hypot(q[k].x, q[k].y) || 1; q[o] = v(-q[k].x / m * l, -q[k].y / m * l); }
+}
+const shift = (q, s, dx, dy) => { q.x = s.x + dx; q.y = s.y + dy; };
+function setKind(i, corner) {
+  const q = doc.pts[i]; q.corner = corner; if (corner) { q.in = q.out = null; return; }
+  const n = doc.pts.length, a = doc.pts[(i - 1 + n) % n], b = doc.pts[(i + 1) % n], l = dist(a, b) || 1, t = v((b.x - a.x) / l, (b.y - a.y) / l), la = dist(q, a) / 3, lb = dist(q, b) / 3; q.in = v(-t.x * la, -t.y * la); q.out = v(t.x * lb, t.y * lb);
+}
+function bend(i, dx, dy) { const q = doc.pts[i], o = q.out || v(0, 0); q.corner = false; q.out = v(o.x + dx, o.y + dy); q.in = v(-q.out.x, -q.out.y); }
+/* A new point on the line leaves its shape as it was. */
+function insert({ i, t }, segs) {
+  const [a, b, c, d] = segs[i], mix = (p, q) => v(p.x + (q.x - p.x) * t, p.y + (q.y - p.y) * t), ab = mix(a, b), bc = mix(b, c), cd = mix(c, d), l = mix(ab, bc), r = mix(bc, cd), m = mix(l, r), A = doc.pts[i], B = doc.pts[(i + 1) % doc.pts.length], straight = !A.out && !B.in;
+  if (!straight) { A.out = v(ab.x - a.x, ab.y - a.y); B.in = v(cd.x - d.x, cd.y - d.y); }
+  doc.pts.splice(i + 1, 0, { ...m, in: straight ? null : v(l.x - m.x, l.y - m.y), out: straight ? null : v(r.x - m.x, r.y - m.y), corner: straight }); return i + 1;
+}
+const hint = () => !doc.pts.length ? 'Click on the edge of the vase to set the first point.' : doc.closed ? (sel < 0 ? 'Press a point to change it, or press the line to add one.' : 'Drag the point, or drag the ends of its handles to bend the line.') : done ? 'Press a point to change it. Clear to start again.' : doc.pts.length < 3 ? 'Click for a corner. Press and drag for a curve.' : 'Click for a corner, drag for a curve. Press the first point to close.';
+/* Points that are set one by one: shared by the pen that has handles and the one that bends by itself. */
+let doc = { pts: [], closed: false }, sel = -1, ghost = null, drag = null, cross = null, done = false, hist = [], ahead = [];
+const copy = (v) => JSON.parse(JSON.stringify(v)), keep = () => { hist.push(copy({ doc, sel, done })); ahead = []; };
+const swap = (from, to) => { if (!from.length) return; to.push(copy({ doc, sel, done })); ({ doc, sel, done } = from.pop()); if (cut) showCut(false, ''); ghost = null; draw(); };
+const first = (p, r) => !doc.closed && doc.pts.length > 2 && dist(p, doc.pts[0]) < r;
+function closeUp() { keep(); doc.closed = true; done = true; sel = -1; ghost = null; ui.say('Outline closed'); }
+function drop(i) { keep(); doc.pts.splice(i, 1); if (doc.pts.length < 3) { doc.closed = false; done = false; } sel = done ? -1 : doc.pts.length - 1; ui.say('Point deleted'); draw(); }
+function draw() {
+  const u = 1 / view.k, segs = toSegs(doc), d = dOf(segs, doc.closed); let h = '';
+  if (d) h += `<path class="line-under" d="${d}" stroke-width="${6.5 * u}"/><path class="line" d="${d}" stroke-width="${3 * u}"/>`;
+  if (ghost && !doc.closed && !done && doc.pts.length && !drag) { const g = first(ghost, 12 * u) ? doc.pts[0] : ghost, s = nextSeg(g); h += `<path class="line line--next" d="${dOf(s)}" stroke-width="${2 * u}" style="stroke-dasharray:${6 * u} ${5 * u}"/>`; }
+  h += extras(u);
+  doc.pts.forEach((p, i) => { const r = (i === sel ? 7.5 : 6) * u, cls = `node${i === sel ? ' is-on' : ''}`; h += p.corner ? `<rect class="${cls}" x="${p.x - r}" y="${p.y - r}" width="${2 * r}" height="${2 * r}" stroke-width="${2 * u}"/>` : `<circle class="${cls}" cx="${p.x}" cy="${p.y}" r="${r}" stroke-width="${2 * u}"/>`; });
+  if (ghost && first(ghost, 12 * u) && !drag) h += `<circle class="closer" cx="${doc.pts[0].x}" cy="${doc.pts[0].y}" r="${11 * u}" stroke-width="${2 * u}"/>`;
+  if (cross) h += `<path class="cross" d="M${cross.x - 12 * u} ${cross.y}h${24 * u}M${cross.x} ${cross.y - 12 * u}v${24 * u}" stroke-width="${1.5 * u}"/>`;
+  ink.innerHTML = h;
+  $('#undo').disabled = !hist.length; $('#redo').disabled = !ahead.length; $('#cut').disabled = !doc.closed;
+  const p = doc.pts[sel], tools = $('#tools'); tools.hidden = !p || cut; if (p) tools.querySelectorAll('[data-kind]').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.kind === 'corner') === !!p.corner)));
+  $('#hint').textContent = cut ? 'The background is gone. The outline stays, so you can still change it.' : hint().replace(...(matchMedia('(pointer: coarse)').matches ? [/\bClick/g, 'Tap'] : ['', ''])).replace('Double-click', matchMedia('(pointer: coarse)').matches ? 'Double-tap' : 'Double-click');
+}
+art.addEventListener('pointerdown', (e) => {
+  if (e.button || cut) return; const p = at(e), r = reach(e); art.setPointerCapture(e.pointerId); cross = null;
+  const knob = grabKnob(p, r); if (knob) { keep(); drag = knob; return; }
+  if (first(p, r * 1.3)) { closeUp(); drag = { closing: true }; return draw(); }
+  const i = doc.pts.findIndex((q) => dist(p, q) < r);
+  if (i >= 0) { sel = i; drag = { move: i, from: p, start: copy(doc.pts[i]), before: copy({ doc, sel, done }) }; return draw(); }
+  const segs = toSegs(doc), n = nearest(segs, p);
+  if (n.d < r * .8) { keep(); sel = insert(n, segs); drag = { move: sel, from: p, start: copy(doc.pts[sel]) }; ui.say('Point added on the line'); return draw(); }
+  if (doc.closed || done) { sel = -1; return draw(); }
+  keep(); doc.pts.push(fresh(p, e.altKey)); sel = doc.pts.length - 1; drag = { pull: sel, from: p }; ui.say(`Point ${sel + 1}`); draw();
+});
+art.addEventListener('pointermove', (e) => {
+  const p = at(e); if (!drag) { ghost = e.pointerType === 'mouse' && !cut ? p : null; if (!cut) draw(); return; }
+  if (drag.closing) return;
+  if ('move' in drag) { if (!drag.moved && dist(p, drag.from) < 3 / view.k) return; if (!drag.moved && drag.before) { hist.push(drag.before); ahead = []; } drag.moved = true; shift(doc.pts[drag.move], drag.start, p.x - drag.from.x, p.y - drag.from.y); }
+  else pull(drag, p, e);
+  draw();
+});
+/* Two presses on the same point within 0.42 seconds change it between corner and smooth. */
+let tapped = { i: -1, t: 0 };
+const lift = (e) => { const d = drag; drag = null; if (e.type === 'pointerup' && d && 'move' in d && d.before && !d.moved) { const i = d.move; if (tapped.i === i && e.timeStamp - tapped.t < 420) { tapped = { i: -1, t: 0 }; return turn(i, !doc.pts[i].corner); } tapped = { i, t: e.timeStamp }; } draw(); };
+art.addEventListener('pointerup', lift); art.addEventListener('pointercancel', lift); art.addEventListener('pointerleave', () => { ghost = null; if (!cut) draw(); });
+function turn(i, corner) { if (!!doc.pts[i].corner === corner) return; keep(); sel = i; setKind(i, corner); ui.say(corner ? 'Corner' : 'Smooth'); draw(); }
+$('#tools').addEventListener('click', (e) => { const k = e.target.closest('[data-kind]'); if (k) turn(sel, k.dataset.kind === 'corner'); else if (e.target.closest('#del')) { drop(sel); art.focus({ preventScroll: true }); } });
+/* Everything without a mouse: the arrow keys move a cross, Space sets a point. */
+const MOVES = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+art.addEventListener('keydown', (e) => {
+  if (cut || e.metaKey || e.ctrlKey) return; const m = MOVES[e.key];
+  if (m) { e.preventDefault(); const step = e.shiftKey ? 24 : 4;
+    if (e.altKey && doc.pts[sel]) { keep(); bend(sel, m[0] * step * 2, m[1] * step * 2); return draw(); }
+    cross = cross || copy(doc.pts[sel] || { x: 272, y: 72 }); cross = { x: cross.x + m[0] * step, y: cross.y + m[1] * step }; ghost = cross; return draw(); }
+  if (e.key === ' ') { e.preventDefault(); cross = cross || { x: 272, y: 72 }; if (first(cross, 9)) { closeUp(); return draw(); } const i = doc.pts.findIndex((q) => dist(cross, q) < 9); if (i >= 0) { sel = i; ui.say(`Point ${i + 1} chosen`); } else if (!doc.closed) { keep(); done = false; doc.pts.push(fresh(cross, false)); sel = doc.pts.length - 1; ui.say(`Point ${sel + 1}`); } return draw(); }
+  if (e.key === 'Enter') { e.preventDefault(); if (doc.pts.length > 2 && !doc.closed) closeUp(); return draw(); }
+  if (e.key === 'Escape') { sel = -1; done = doc.pts.length > 0; ghost = cross = null; return draw(); }
+  if ((e.key === 'Delete' || e.key === 'Backspace') && doc.pts[sel]) { e.preventDefault(); drop(sel); }
+  if (e.key.toLowerCase() === 'c' && doc.pts[sel]) turn(sel, !doc.pts[sel].corner);
+});
+art.addEventListener('blur', () => { cross = null; if (!cut) draw(); });
+$('#undo').onclick = () => swap(hist, ahead); $('#redo').onclick = () => swap(ahead, hist);
+$('#cut').onclick = () => { sel = -1; showCut(true, dOf(toSegs(doc), true)); draw(); $('#back').focus({ preventScroll: true }); ui.say('Background removed'); };
+$('#back').onclick = () => { showCut(false, ''); draw(); art.focus({ preventScroll: true }); };
+$('#clear').onclick = () => { if (!doc.pts.length) return; keep(); doc = { pts: [], closed: false }; sel = -1; done = false; if (cut) showCut(false, ''); draw(); ui.toast('Outline cleared', { action: 'Undo', onAction: () => swap(hist, ahead) }); };
+const START = { default: () => { doc.pts = copy(WHOLE).slice(0, HALF); sel = HALF - 1; }, empty: () => {}, closed: () => { doc = { pts: copy(WHOLE), closed: true }; done = true; sel = PICK; }, cut: () => { doc = { pts: copy(WHOLE), closed: true }; done = true; showCut(true, dOf(toSegs(doc), true)); } };
+$('#blank').style.display = 'none'; (START[ui.state] || START.default)();
+new ResizeObserver(size0).observe(art);
+</script>
+</body>
+</html>

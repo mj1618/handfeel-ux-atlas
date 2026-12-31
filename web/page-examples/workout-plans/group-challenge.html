@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Group challenge with a ranking</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+[hidden] { display: none !important; }
+[tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+.page { max-width: 640px; margin-inline: auto; }
+h1, h2, h3, p { margin: 0; overflow-wrap: anywhere; }
+h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.lines { margin: 0; padding: 0; list-style: none; } .lines > li { display: flex; align-items: center; gap: var(--sp-3); min-height: 56px; padding-block: 8px; border-bottom: 1px solid var(--line); } .lines > li:last-child { border-bottom: 0; } .lines .grow { flex: 1; min-width: 0; } .lines .ui-num { text-align: right; }
+.end { font-size: var(--fs-13); color: var(--text-muted); }
+.page { max-width: 880px; } .cols { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: var(--sp-10); align-items: start; } .cols > * { min-width: 0; }
+.me { display: grid; gap: var(--sp-4); } .big { font-size: 48px; line-height: 52px; font-weight: var(--fw-strong); letter-spacing: -.03em; font-variant-numeric: tabular-nums; } .rank { margin: 0; padding: 0; list-style: none; }
+.r { display: grid; grid-template-columns: 28px auto minmax(0, 1fr) minmax(40px, 130px) 64px 84px; gap: 12px; align-items: center; min-height: 52px; padding: 4px 8px; border-bottom: 1px solid var(--line); } .r .no { text-align: right; font-variant-numeric: tabular-nums; color: var(--text-muted); } .r .ui-num { text-align: right; } .r.is-me { background: var(--wash-accent); border-radius: var(--r-md); } .r.is-me b { font-weight: var(--fw-strong); } .r .ui-progress { width: 100%; } .r .act { justify-self: end; } .gap { padding: 4px 48px; color: var(--text-muted); font-size: var(--fs-13); }
+@media (max-width: 760px) { .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .me .ui-btn { min-height: 48px; } .r { grid-template-columns: 22px auto minmax(0, 1fr) auto auto; gap: 8px; padding-inline: 4px; } .r .ui-progress { display: none; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="h" tabindex="-1">Move 30 minutes a day</h1></div><p class="ui-pagehead__lead" id="lead"></p></header>
+  <div class="cols"><section class="me" id="me"></section><section><ol class="rank" id="rank" aria-label="Ranking"></ol><div id="foot" style="margin-top:12px"></div></section></div>
+  <p class="end">Example data, not medical advice.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="log"><button class="ui-sheet__grip" type="button"></button><form id="lf" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title">What did you do today?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><span class="ui-segment" role="group" aria-label="Kind" id="kind"><button type="button" aria-pressed="true" data-value="Walk">Walk</button><button type="button" aria-pressed="false" data-value="Run">Run</button><button type="button" aria-pressed="false" data-value="Gym">Gym</button><button type="button" aria-pressed="false" data-value="Other">Other</button></span><div class="ui-field"><label class="ui-label" for="min">Minutes</label><input class="ui-input ui-input--xl ui-input--num" id="min" inputmode="numeric" value="30" autofocus aria-describedby="min-e"><p class="ui-error" id="min-e" hidden><i data-ui-icon="alert sm"></i><span>Write the minutes, 1 to 600.</span></p></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Save</button></div></form></dialog>
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], esc = ui.escape, m = n => ui.money(n), ic = (n, s) => ui.icon(n, s);
+const DN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const day = (n, long) => { const d = ui.date.addDays(ui.date.today(), n); return (long ? DN[d.getDay()] : DN[d.getDay()].slice(0, 3)) + ' ' + d.getDate() + ' ' + (long ? MN[d.getMonth()] : MN[d.getMonth()].slice(0, 3)); };
+const base = () => [['Priya Raghunathan', 'PR', 5, 15], ['Malik Osei', 'MO', 2, 14], ['Ailsa McKinnon', 'AM', 1, 14], ['Jonas Weber', 'JW', 3, 12], ['Tom Whitlock', 'TW', 4, 11], ['Rosa Delgado', 'RD', 6, 11], ['Hana Sato', 'HS', 1, 10], ['Daniel Cole', 'DC', 2, 9], ['Imogen Kerr', 'IK', 3, 9], ['Samuel Adeyemi', 'SA', 5, 7], ['Wen Li', 'WL', 6, 6, 4], ['Bartholomew Featherstone-Hughes', 'BF', 4, 3, 9]].map(p => ({ n: p[0], i: p[1], c: p[2], d: p[3], quiet: p[4] }));
+let P, mins, all, cheer, st; const ME = 'Tom Whitlock', me = () => P.find(p => p.n === ME), ord = n => n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
+const place = p => 1 + P.filter(x => x.d > p.d).length, sorted = () => [...P].sort((a, b) => b.d - a.d || (b.n === ME) - (a.n === ME) || a.n.localeCompare(b.n));
+const row = p => { const r = place(p), m1 = p.n === ME; return `<li class="r ${m1 ? 'is-me' : ''}" data-n="${p.n}"><span class="no">${r}</span><span class="ui-avatar ui-avatar--sm ui-avatar--${p.c}">${p.i}</span><span class="ui-two"><b style="font-weight:${m1 ? 600 : 400}">${m1 ? 'You' : p.n}</b>${p.quiet && st !== 'over' ? `<small>Quiet for ${p.quiet} days</small>` : ''}</span><progress class="ui-progress" max="${st === 'over' ? 30 : 15}" value="${p.d}" aria-hidden="true"></progress><span class="ui-num">${p.d} days</span><span class="act">${m1 || st === 'over' ? '' : `<button class="ui-btn ui-btn--sm ${cheer.has(p.n) ? 'ui-btn--ghost' : ''}" data-ch="${p.n}" aria-label="${p.quiet ? 'Nudge' : 'Cheer'} ${p.n}" ${cheer.has(p.n) ? 'aria-disabled="true"' : ''}>${cheer.has(p.n) ? ic('check', 'sm') + 'Sent' : p.quiet ? 'Nudge' : 'Cheer'}</button>`}</span></li>`; };
+function draw(f) {
+  $('#lead').textContent = P.length === 1 ? `Northside Gym. Starts on ${day(7, 1)}.` : st === 'out' ? `Northside Gym, ${P.length} people. Day 15 of 30, ends ${day(15, 1)}.` : st === 'over' ? `Northside Gym. Ended on Sunday 27 December.` : `Northside Gym. Day 15 of 30, ends ${day(15, 1)}.`;
+  const p = me(), l = sorted(); if (!p) $('#me').innerHTML = `<p>Everybody who moves 30 minutes scores a day. You start with today.</p><button class="ui-btn ui-btn--primary ui-btn--lg" id="join">Join the challenge</button><p class="ui-small ui-muted">The group sees your name and your days, not what you did.</p>`;
+  else if (P.length === 1) $('#me').innerHTML = `<p>Nobody has joined yet. Send the link to your group.</p><button class="ui-btn ui-btn--primary ui-btn--lg" data-ui-copy="https://gym.example/c/30days">${ic('link')}Copy invitation link</button>`;
+  else { const r = place(p), up = [...new Set(P.map(x => x.d))].filter(d => d > p.d).sort((a, b) => a - b)[0], who = up && l.find(x => x.d === up).n.split(' ')[0], tie = P.filter(x => x.d === p.d).length > 1; $('#me').innerHTML = `<div><p class="ui-muted">You are</p><p class="big">${ord(r)}</p><p>${tie ? 'Level with others, ' : ''}${p.d} days of ${st === 'over' ? 30 : 15}</p></div>${st === 'over' ? '' : mins >= 30 ? `<p>Today counts, ${mins} minutes.</p><button class="ui-btn ui-btn--lg" id="open">Add more</button>` : `<button class="ui-btn ui-btn--primary ui-btn--lg" id="open">${mins ? 'Add more minutes' : 'Log today'}</button>${mins ? `<p>${mins} minutes so far. ${30 - mins} more and today counts.</p>` : ''}`}<p class="ui-muted">${st === 'over' ? 'The next one starts on Monday 4 January.' : up ? `${up - p.d} more ${up - p.d === 1 ? 'day' : 'days'} and you draw level with ${who}.` : 'Nobody is ahead of you.'}</p>`; }
+  const k = l.indexOf(p), show = all || l.length <= 7 ? l.map((_, i) => i) : [...new Set([0, 1, 2, k - 1, k, k + 1, l.length - 2, l.length - 1])].filter(i => i >= 0 && i < l.length).sort((a, b) => a - b);
+  $('#rank').innerHTML = show.map((i, j) => (j && i - show[j - 1] > 1 ? `<li class="gap">${i - show[j - 1] - 1} more</li>` : '') + row(l[i])).join('');
+  $('#foot').innerHTML = l.length > 7 ? `<button class="ui-btn ui-btn--ghost" id="all" aria-expanded="${all}">${all ? 'Show fewer' : `Show all ${l.length}`}</button>` : ''; if (f) $(f)?.focus();
+}
+$('#me').addEventListener('click', e => { const b = e.target.closest('button'); if (b?.id === 'open') { $('#min').value = mins ? Math.max(10, 30 - mins) : 30; $('#min-e').hidden = true; $('#min').removeAttribute('aria-invalid'); ui.open('log', b); } if (b?.id === 'join') { P.push({ n: ME, i: 'TW', c: 4, d: 0 }); st = 'on'; draw('#open'); ui.toast('You are in. Log today to get your first day', { kind: 'good' }); } });
+$('#lf').onsubmit = e => { e.preventDefault(); const v = parseInt($('#min').value), bad = !(v >= 1 && v <= 600); $('#min-e').hidden = !bad; $('#min').setAttribute('aria-invalid', bad); if (bad) return $('#min').focus(); const was = [mins, me().d, place(me())]; mins += v; if (was[0] < 30 && mins >= 30) me().d++; ui.close('log'); draw('#open'); const r = place(me()); ui.toast(mins < 30 ? `${v} minutes saved` : was[0] >= 30 ? `${mins} minutes today` : r < was[2] ? `Today counts. You are ${ord(r)} now` : 'Today counts', { kind: mins >= 30 ? 'good' : undefined, action: 'Undo', onAction() { mins = was[0]; me().d = was[1]; draw(); } }); };
+$('#foot').onclick = e => { if (e.target.closest('#all')) { all = !all; draw('#all'); } };
+$('#rank').onclick = e => { const b = e.target.closest('[data-ch]'); if (!b || cheer.has(b.dataset.ch)) return; cheer.add(b.dataset.ch); draw(`[data-ch="${b.dataset.ch}"]`); ui.toast(`${b.dataset.ch.split(' ')[0]} gets a message from you`); };
+document.addEventListener('ui:state', () => { const s = ui.state; P = base(); mins = 0; all = s === 'everyone'; cheer = new Set(); st = 'on'; if (s === 'today-counts') { mins = 35; me().d++; } if (s === 'under-30-minutes') mins = 20; if (s === 'not-joined') { P = P.filter(p => p.n !== ME); st = 'out'; } if (s === 'nobody-yet') P = [me()], me().d = 0; if (s === 'ended') { st = 'over'; P.forEach((p, i) => p.d = [29, 27, 28, 24, 26, 21, 19, 18, 17, 12, 6, 3][i]); } draw(); });
+</script>
+</body>
+</html>

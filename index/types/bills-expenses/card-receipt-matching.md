@@ -82,6 +82,7 @@ Adding opens the camera, which can take several in a row. The question fills the
 - [Work queues and triage](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
 - Alternative to [Expense report](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses/expense-report.md): All costs of a trip in one table with one total, sent for approval together.
 - Alternative to [Expense list](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-cards/expense-list.md) in Company cards: Every cost as a row with kind, receipt and state. Figures on top filter what is missing.
+- Alternative to [Questions for the owner](https://mj1618.github.io/handfeel-ux-atlas/index/types/correct-transactions/questions-for-the-owner.md) in Correcting booked transactions: The owner gets a link and answers what each payment was for, one at a time, on the phone.
 
 ## Tested by agents, not by people
 

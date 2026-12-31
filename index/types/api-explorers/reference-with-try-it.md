@@ -74,6 +74,7 @@ The list of calls becomes a select at the top. Text and values come first, code 
 - phone: One column, with Send as a bar at the thumb.
 - terminal: A command with the same values, and --help that shows the explanation.
 - tablet: Text and panel side by side, the list of calls as a select on top.
+- Equivalent to [Nested fields beside an example](https://mj1618.github.io/handfeel-ux-atlas/index/types/database-schema/nested-fields.md) in Database tables and how they link: Fields that open to show the fields inside, with a real example lit up beside them.
 
 ## Also consider
 

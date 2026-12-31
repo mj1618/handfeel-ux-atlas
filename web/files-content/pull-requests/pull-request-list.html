@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pull request list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } .page { max-width: 1120px; margin: 0 auto; padding: 28px 32px 80px; } .page h1 { margin: 0 0 12px; font-size: var(--fs-24); line-height: var(--lh-24); }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 8px; } .bar .ui-control { flex: 1 1 220px; min-width: 0; max-width: 320px; }
+  .open { min-height: 24px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 600; text-align: left; cursor: pointer; } .open:hover { text-decoration: underline; }
+  td .open + small { display: block; color: var(--text-muted); font-size: var(--fs-13); } #rows td { padding-block: 10px; } #rows tr { cursor: pointer; } .you { font-weight: 600; } .bad { color: var(--bad); } .soft { color: var(--text-muted); }
+  .more { display: block; margin: 16px auto 0; } .why { margin: 0 0 20px; font-size: 15px; line-height: 24px; }
+  @media (max-width: 640px) { .page { padding: 20px 16px 96px; } .ui-tab { min-height: 44px; } .bar .ui-control { flex-basis: 100%; max-width: none; } .bar { flex-wrap: wrap; } .open { min-height: 44px; min-width: 44px; margin-block: -8px; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <h1>Pull requests</h1>
+  <div class="ui-tabs" role="tablist" aria-label="Which"><button class="ui-tab" role="tab" aria-controls="list" data-value="open">Open <span class="ui-tab__n" id="nopen"></span></button><button class="ui-tab" role="tab" aria-controls="list" data-value="merged">Merged</button></div>
+  <div id="list">
+    <div id="has">
+      <div class="bar" role="search">
+        <div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" aria-label="Find a pull request" placeholder="Title, name or number" data-ui-key="/"></div>
+        <button class="ui-btn ui-btn--toggle" id="me" aria-pressed="false">Waiting for me</button>
+        <button class="ui-btn" data-ui-menu="m-who"><span data-ui-label>Any author</span><i data-ui-icon="chevron-down sm"></i></button>
+        <button class="ui-btn" data-ui-menu="m-review"><span data-ui-label>Any review</span><i data-ui-icon="chevron-down sm"></i></button>
+        <button class="ui-btn" data-ui-menu="m-checks"><span data-ui-label>Any checks</span><i data-ui-icon="chevron-down sm"></i></button>
+        <button class="ui-btn ui-btn--ghost" id="clear" hidden>Clear filters</button>
+      </div>
+      <div class="ui-tablewrap" id="wrap"><table class="ui-table ui-table--reflow" data-ui-sort>
+        <thead><tr><th aria-sort="none"><button class="ui-sort">Change<i data-ui-icon="arrow-down"></i></button></th><th>Review</th><th>Checks</th><th aria-sort="none"><button class="ui-sort">Size<i data-ui-icon="arrow-down"></i></button></th><th class="is-num" aria-sort="descending" id="h-wait"><button class="ui-sort">Waiting<i data-ui-icon="arrow-down"></i></button></th></tr></thead>
+        <tbody id="rows"></tbody></table></div>
+      <button class="ui-btn more" id="more" hidden></button>
+    </div>
+    <div class="ui-empty" id="none" hidden></div>
+  </div>
+</main>
+<div class="ui-menu" id="m-who" popover></div><div class="ui-menu" id="m-review" popover></div><div class="ui-menu" id="m-checks" popover></div>
+<dialog class="ui-dialog ui-dialog--drawer" id="peek" aria-labelledby="pk-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="pk-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="pk-b"></div><div class="ui-dialog__foot" id="pk-f"></div></dialog>
+<script>
+/* ---- The shop team's open changes. The same people and changes in every option. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+const ME = 'Imogen Katz', FACE = { 'Priya Raghunathan': 5, 'Malik Osei': 2, 'Imogen Katz': 1, 'Hana Field': 3, 'Tomasz Wierzbicki': 4 };
+const first = (who) => who.split(' ')[0], you = (who) => who === ME ? 'you' : first(who);
+const face = (who, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${FACE[who]}" aria-hidden="true">${who.split(' ').map((w) => w[0]).join('')}</span>`;
+/* review: needed, approved, changes, draft. by: who has to answer. days: how long it has waited for that. checks: ok, fail, run */
+const PRS = () => [
+  { n: 470, title: 'Faster product search', who: 'Tomasz Wierzbicki', review: 'needed', by: [ME], days: 6, plus: 612, minus: 140, files: 18, checks: 'ok', why: 'Search took 4 seconds with more than 10,000 products. It now uses an index and answers in under half a second.', code: [' function findProducts(words) {', '-  return products.filter((p) => p.name.includes(words));', '+  if (words.length < 2) return [];', '+  return index.search(words, { limit: 50 });', ' }'] },
+  { n: 486, title: 'Show delivery dates in the cart', who: 'Malik Osei', review: 'needed', by: [ME], days: 3, plus: 42, minus: 8, files: 3, checks: 'ok', why: 'Customers ask when an order arrives before they pay. The cart now says the day.', code: [' <Row label="Shipping" value={money(fee)} />', '-<p>Delivered in 3 to 5 days</p>', '+<p>Arrives by {day(arrivalFor(cart))}</p>'] },
+  { n: 482, title: 'Free shipping from $150', who: 'Priya Raghunathan', review: 'needed', by: [ME, 'Hana Field'], days: 0, plus: 38, minus: 9, files: 6, checks: 'ok', why: 'Orders from $150 ship free. The cart shows how much is missing.', code: [' export function shippingFor(cart) {', '+  if (cart.total >= shop.freeShippingFrom) return 0;', '   return shop.shippingFee;', ' }'] },
+  { n: 471, title: 'Export orders with GST for the accountant', who: ME, review: 'changes', by: [ME], days: 1, plus: 96, minus: 12, files: 5, checks: 'ok', from: 'Priya Raghunathan', ask: 'Refunds are missing from the file. Can you add them as negative rows?', why: 'The accountant gets one file per month with GST in its own column.' },
+  { n: 475, title: 'Remember the last delivery address', who: ME, review: 'approved', by: [], days: 0, plus: 54, minus: 21, files: 4, checks: 'ok', from: 'Hana Field', why: 'Returning customers no longer type their address again.' },
+  { n: 479, title: 'Refund part of an order', who: 'Hana Field', review: 'needed', by: ['Malik Osei'], days: 5, plus: 188, minus: 34, files: 9, checks: 'fail', failed: '2 of 14 checks failed: refund totals, email text', why: 'Staff can refund single items instead of the whole order.' },
+  { n: 460, title: 'Send a receipt after a refund', who: ME, review: 'needed', by: ['Tomasz Wierzbicki'], days: 4, plus: 63, minus: 5, files: 4, checks: 'ok', why: 'Customers get an email with the refunded amount and the date.' },
+  { n: 468, title: 'Fix the wrong total when a gift card covers the whole order and the customer then removes one item', who: 'Priya Raghunathan', review: 'approved', by: [], days: 0, plus: 17, minus: 6, files: 2, checks: 'run', from: 'Malik Osei', why: 'The rest of the gift card was lost. It now goes back to the card.' },
+  { n: 465, title: 'Move product photos to the new storage', who: 'Malik Osei', review: 'changes', by: ['Malik Osei'], days: 9, plus: 240, minus: 310, files: 22, checks: 'fail', failed: '1 of 14 checks failed: old photo links', why: 'The old storage closes at the end of March.' },
+  { n: 463, title: 'Show stock per shop', who: 'Hana Field', review: 'draft', by: [], days: 7, plus: 130, minus: 18, files: 8, checks: 'ok', why: 'Not finished. The numbers are right, the page is not.' },
+];
+const age = (d) => d === 0 ? 'Today' : d === 1 ? '1 day' : d + ' days';
+const names = (l) => l.map(you).join(' and ');
+const size = (p) => { const n = p.plus + p.minus; return n < 100 ? 'Small' : n < 400 ? 'Medium' : 'Large'; };
+const mine = (p) => (p.review === 'needed' && p.by.includes(ME)) || (p.who === ME && p.review === 'changes');
+/* ---- This option ---- */
+let all = PRS(), tab = 'open', limit = 50, cur = null;
+const F = { who: '', review: '', checks: '', me: false, q: '' };
+const MERGED = [['Print packing slips two to a page', 'Hana Field', 474, 3], ['Correct the GST on gift wrapping', 'Priya Raghunathan', 473, 4], ['Sort customers by last order', ME, 469, 6]].map(([title, who, n, days]) => ({ n, title, who, days, review: 'merged', by: [], checks: 'ok', plus: 40, minus: 12, files: 3, why: 'Merged and live in the shop.' }));
+const REVIEW = { needed: 'Needs a review', approved: 'Approved', changes: 'Changes asked for', draft: 'Draft' }, CHECKS = { fail: 'Failed', run: 'Running', ok: 'Passed' };
+const reviewText = (p) => p.review === 'needed' ? (p.by.includes(ME) ? '<span class="you">Needs your review</span>' : `Waiting for ${esc(names(p.by))}`) : p.review === 'merged' ? 'Merged' : p.review === 'changes' && p.who === ME ? '<span class="you">Changes asked of you</span>' : `<span class="${p.review === 'draft' ? 'soft' : ''}">${REVIEW[p.review]}</span>`;
+const checkText = (p) => p.checks === 'fail' ? '<span class="ui-badge ui-badge--bad">Failed</span>' : `<span class="soft">${CHECKS[p.checks]}</span>`;
+const row = (p) => `<tr data-n="${p.n}"><td data-m="title" data-value="${esc(p.title)}"><button class="open">${esc(p.title)}</button><small>#${p.n} by ${esc(p.who === ME ? 'you' : p.who)}</small></td><td data-m="status">${reviewText(p)}</td><td data-m="status-end">${checkText(p)}</td><td data-value="${p.plus + p.minus}"><span class="soft ui-num">${size(p)}, ${p.files} files</span></td><td class="is-num" data-m="end" data-value="${p.days}">${tab === 'merged' ? age(p.days) + ' ago' : age(p.days)}</td></tr>`;
+const source = () => tab === 'open' ? all : MERGED;
+function draw() { $('#rows').innerHTML = source().slice().sort((a, b) => b.days - a.days).map(row).join(''); $$('.ui-table th[aria-sort]').forEach((h) => h.setAttribute('aria-sort', h.id === 'h-wait' ? 'descending' : 'none')); $('#h-wait button').firstChild.data = tab === 'open' ? 'Waiting' : 'Merged'; $('#nopen').textContent = all.length; apply(); }
+const fits = (p) => ui.matches(`${p.title} ${p.who} #${p.n}`, F.q) && (!F.who || p.who === F.who) && (!F.review || p.review === F.review) && (!F.checks || p.checks === F.checks) && (!F.me || mine(p));
+function apply() {
+  const list = source(); let hit = 0;
+  $$('#rows tr').forEach((tr) => { const ok = fits(list.find((p) => p.n === +tr.dataset.n)); if (ok) hit++; tr.hidden = !ok || hit > limit; });
+  const on = F.q || F.who || F.review || F.checks || F.me; $('#clear').hidden = !on;
+  $('#more').hidden = hit <= limit; $('#more').textContent = `Show the other ${hit - limit}`;
+  $('#has').hidden = !list.length; $('#wrap').hidden = !hit; $('#none').hidden = !!hit;
+  if (!hit) $('#none').innerHTML = on && list.length ? `<h3>No pull request fits</h3><p>${F.me && !F.q ? 'Nothing waits for you right now.' : 'Try fewer filters.'}</p><div class="ui-empty__actions"><button class="ui-btn" data-clear>Clear filters</button></div>` : `${ui.art('done')}<h3>No open pull requests</h3><p>When somebody asks to add a change, it is listed here.</p>`;
+  const h = new URLSearchParams(Object.entries(F).filter(([, v]) => v).map(([k, v]) => [k, String(v)])).toString(); try { history.replaceState(null, '', location.pathname + location.search + (h ? '#' + h : '')); } catch { /* a frame may refuse */ }
+}
+function menus() {
+  const menu = (id, key, any, items) => { $('#' + id).innerHTML = [['', any], ...items].map(([v, t]) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${F[key] === v}" data-key="${key}" data-v="${esc(v)}">${icon('check')}<span>${esc(t)}</span></button>`).join(''); $(`[data-ui-menu="${id}"] [data-ui-label]`).textContent = ([['', any], ...items].find(([v]) => v === F[key]) || ['', any])[1]; };
+  menu('m-who', 'who', 'Any author', Object.keys(FACE).map((w) => [w, w === ME ? 'You' : w])); menu('m-review', 'review', 'Any review', Object.entries(REVIEW)); menu('m-checks', 'checks', 'Any checks', Object.entries(CHECKS)); $('#me').setAttribute('aria-pressed', F.me); if ($('#q').value !== F.q) $('#q').value = F.q;
+}
+const clear = () => { Object.assign(F, { who: '', review: '', checks: '', me: false, q: '' }); limit = 50; menus(); apply(); };
+document.addEventListener('click', (e) => {
+  const it = e.target.closest('[data-key]'); if (it) { F[it.dataset.key] = it.dataset.v; limit = 50; menus(); return apply(); }
+  if (e.target.closest('[data-clear], #clear')) { clear(); return $('#q').focus(); }
+  if (e.target.closest('.ui-sort')) return setTimeout(apply);
+  const tr = e.target.closest('#rows tr'); if (tr && !getSelection().toString()) peek(+tr.dataset.n, $('.open', tr));
+  const a = e.target.closest('[data-act]'); if (a) act(a.dataset.act);
+});
+$('#q').addEventListener('input', (e) => { F.q = e.target.value; apply(); });
+$('#me').addEventListener('click', () => { F.me = !F.me; menus(); apply(); });
+$('#more').addEventListener('click', () => { limit += 50; apply(); });
+$('.ui-tabs').addEventListener('ui:change', (e) => { if (tab === e.detail.value) return; tab = e.detail.value; Object.assign(F, { who: '', review: '', checks: '', me: false, q: '' }); limit = 50; menus(); draw(); });
+function peek(n, by) {
+  const p = cur = source().find((x) => x.n === n); $('#pk-t').textContent = p.title;
+  $('#pk-b').innerHTML = `<p class="why">${esc(p.why)}</p>${p.ask ? `<div class="ui-comment" style="margin-bottom:20px">${face(p.from)}<div class="ui-comment__head"><b>${esc(p.from)}</b></div><p class="ui-comment__body">${esc(p.ask)}</p></div>` : ''}<dl class="ui-dl ui-dl--rows"><div><dt>Review</dt><dd>${reviewText(p)}</dd></div><div><dt>Checks</dt><dd>${p.failed ? `<span class="bad">${esc(p.failed)}</span>` : CHECKS[p.checks]}</dd></div><div><dt>Size</dt><dd class="ui-num">${p.files} files, +${p.plus} \u2212${p.minus}</dd></div><div><dt>Author</dt><dd>${esc(p.who === ME ? 'You' : p.who)}</dd></div></dl>`;
+  const b = [];
+  if (p.review === 'needed' && p.by.includes(ME)) b.push(['changes', 'Ask for changes'], ['approve', 'Approve', 1]);
+  else if (p.review === 'needed') b.push(['remind', p.reminded ? 'Reminded' : `Remind ${names(p.by)}`]);
+  else if (p.review === 'changes' && p.who === ME) b.push(['again', `Ask ${first(p.from)} to look again`, 1]);
+  else if (p.review === 'approved' && p.checks === 'ok') b.push(['merge', 'Merge', 1]);
+  $('#pk-f').innerHTML = b.map(([a, t, main]) => `<button class="ui-btn${main ? ' ui-btn--primary' : ''}" data-act="${a}"${p.reminded && a === 'remind' ? ' disabled' : ''}>${esc(t)}</button>`).join(''); $('#pk-f').hidden = !b.length;
+  if (!$('#peek').open) ui.open('peek', by);
+}
+function act(a) {
+  const p = cur, old = { ...p }, at = all.indexOf(p), undo = () => { if (a === 'merge') { MERGED.shift(); all.splice(at, 0, p); } Object.keys(p).forEach((k) => delete p[k]); Object.assign(p, old); draw(); };
+  if (a === 'approve') { p.by = p.by.filter((w) => w !== ME); if (!p.by.length) Object.assign(p, { review: 'approved', days: 0 }); }
+  if (a === 'changes') Object.assign(p, { review: 'changes', by: [p.who], days: 0 });
+  if (a === 'again') Object.assign(p, { review: 'needed', by: [p.from], days: 0, ask: '' });
+  if (a === 'remind') p.reminded = true;
+  if (a === 'merge') { all.splice(at, 1); MERGED.unshift(Object.assign(p, { review: 'merged' })); }
+  ui.close('peek'); draw(); ui.toast({ approve: `Approved #${p.n}`, changes: `${first(p.who)} was asked for changes`, again: `${first(p.by[0] || p.who)} was asked to look again`, remind: `Reminded ${names(p.by)}`, merge: `Merged #${p.n}` }[a], { action: 'Undo', onAction: undo });
+}
+document.addEventListener('ui:state', () => {
+  all = ui.state === 'empty' ? [] : PRS();
+  if (ui.state === 'many') { const what = ['Shorter', 'Clearer', 'Faster', 'Safer', 'Tidier'], thing = ['order emails', 'stock import', 'customer search', 'price list', 'packing slips', 'refund form', 'sales report', 'shop settings', 'tax lines', 'voucher codes', 'returns page'], who = Object.keys(FACE); for (let i = 0; i < 110; i++) { const w = who[i % 5]; all.push({ n: 455 - i, title: `${what[i % 5]} ${thing[i % 11]}`, who: w, review: i % 9 === 4 ? 'draft' : i % 7 === 3 ? 'approved' : 'needed', by: i % 7 === 3 || i % 9 === 4 ? [] : [who[(i + 1 + i % 3) % 5]], days: 3 + (i * 7) % 40, plus: 5 + (i * 37) % 300, minus: (i * 13) % 90, files: 1 + i % 12, checks: i % 11 === 5 ? 'fail' : 'ok', failed: i % 11 === 5 ? '1 of 14 checks failed: spelling' : '', why: 'A small change to how this part reads and works.' }); } }
+  for (const [k, v] of new URLSearchParams(location.hash.slice(1))) if (k in F) F[k] = k === 'me' ? v === 'true' : v;
+  if (ui.state === 'no-match') F.q = 'invoices'; menus(); draw();
+});
+</script>
+</body>
+</html>

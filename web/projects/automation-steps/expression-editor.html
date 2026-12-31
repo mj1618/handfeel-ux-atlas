@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expression editor with the result beside it</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .page { max-width: 720px; margin: 0 auto; padding: 32px 24px 64px; display: grid; gap: 20px; } .page h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); } .fx { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; } .fx code { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .exp { justify-content: start; gap: 10px; width: 100%; height: auto; min-height: var(--h-lg); font-family: var(--font-mono); font-size: var(--fs-13); font-weight: var(--fw-regular); text-align: left; white-space: normal; overflow-wrap: anywhere; } .is { margin: 6px 0 0; color: var(--text-muted); font-size: var(--fs-13); overflow-wrap: anywhere; } .is b { color: var(--text); font-weight: var(--fw-medium); }
+  #ed { width: min(1120px, calc(100vw - 48px)); max-width: none; } #ed .ui-dialog__body { padding: 0; } .ed { display: grid; grid-template-columns: 260px minmax(0, 1fr) 320px; min-height: 420px; border-block: 1px solid var(--line); } .ed > section { min-width: 0; padding: 16px 20px; } .ed > section + section { border-left: 1px solid var(--line); } .ed h3 { margin: 0 0 8px; font-size: var(--fs-13); line-height: 32px; font-weight: var(--fw-medium); color: var(--text-muted); }
+  .vals { overflow: auto; } .val { display: grid; gap: 0; width: calc(100% + 16px); margin: 0 -8px; padding: 6px 8px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .val:hover { background: var(--wash-1); } .val code, #sug code { padding: 0; background: none; } .val code { font-size: var(--fs-13); line-height: 20px; } .val small { color: var(--text-muted); font-size: var(--fs-12); line-height: 18px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .code { position: relative; } .code pre, .code textarea { margin: 0; padding: 12px; font: 400 15px/26px var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 2; letter-spacing: 0; } .code pre { min-height: 200px; border: 1px solid transparent; pointer-events: none; color: var(--text); } .code textarea { position: absolute; inset: 0; width: 100%; height: 100%; resize: none; border: 1px solid var(--line-field); border-radius: var(--r-md); background: transparent; color: transparent; caret-color: var(--text); overflow: hidden; outline-offset: -1px; } .code textarea:focus { border-color: var(--accent); outline: 1px solid var(--accent); }
+  .code .x { background: var(--wash-accent); border-radius: 3px; } .code .f { color: var(--accent); } .code .e { text-decoration: underline wavy var(--bad); text-underline-offset: 4px; }
+  .res { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); overflow-wrap: anywhere; white-space: pre-wrap; margin: 0; } .res.is-bad { font-size: var(--fs-14); line-height: 20px; color: var(--bad); font-weight: var(--fw-regular); } .of { display: flex; align-items: center; gap: 4px; } .of h3 { flex: 1; margin: 0; } .of + .res { margin-top: 8px; } .kindof { margin: 4px 0 0; color: var(--text-muted); font-size: var(--fs-13); } .fmt { margin: 12px 0 0; }
+  #sug { width: 380px; max-width: calc(100vw - 16px); } #sug .ui-option { align-items: baseline; } #sug small { color: var(--text-muted); font-size: var(--fs-12); }
+  @media (max-width: 860px) { #ed { width: 100vw; } .ed { display: flex; flex-direction: column; min-height: 0; } .ed > section + section { border-left: 0; border-top: 1px solid var(--line); } .ed .vals { order: 3; border-top: 1px solid var(--line); } .ed > .mid { border-top: 0 !important; } .ed > section { padding: 12px 16px; } .code pre { min-height: 104px; } .code pre, .code textarea { font-size: 16px; } .val { min-height: 48px; } .page { padding: 20px 16px; } }
+</style>
+</head>
+<body>
+<main class="page"><h1>Email the customer</h1>
+  <div class="ui-field"><label class="ui-label" for="to">To</label><input class="ui-input" id="to" value="hannah@whitlockrowe.example" readonly></div>
+  <div class="ui-field"><span class="ui-label" id="sl">Subject</span><button class="ui-btn exp" id="open" aria-describedby="is"><span id="short"></span></button><p class="is" id="is"></p></div>
+</main>
+<dialog class="ui-dialog ui-dialog--full" id="ed" data-ui-strict aria-labelledby="ed-t">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ed-t">Subject</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="ed">
+    <section class="vals" aria-label="Values"><h3>Values you can use</h3><div id="vals"></div></section>
+    <section class="mid"><h3>Text and {{ expressions }}</h3><div class="code"><pre id="paint" aria-hidden="true"></pre><textarea id="src" aria-label="Subject, with expressions in double braces" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="res" autofocus></textarea></div></section>
+    <section class="out"><div class="of"><h3 id="of"></h3><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" id="back" aria-label="Order before"><i data-ui-icon="chevron-left"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" id="next" aria-label="Next order"><i data-ui-icon="chevron-right"></i></button></div><p class="res" id="res" role="status"></p><p class="kindof" id="kindof"></p><button class="ui-btn ui-btn--sm" id="fix" hidden></button></section>
+  </div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="save">Use this</button></div>
+</dialog>
+<div class="ui-listbox" id="sug" popover="manual" role="listbox" aria-label="Suggestions" style="margin:0;position:fixed;inset:auto"></div>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc } = ui;
+  const ORDERS = [
+    { no: '10482', who: 'Hannah Whitlock', total: 3480, items: 12, country: 'Australia', type: 'Trade' },
+    { no: '10481', who: 'Dev Anand', total: 212.5, items: 1, country: 'New Zealand', type: 'Retail' },
+    { no: '10479', who: 'Oluwaseun Adeyemi-Clarke', total: 1960, items: 4, country: 'Australia', type: 'Retail' },
+    { no: '10476', who: 'Mei Tanaka', total: 5120, items: 20, country: 'Japan', type: 'Trade' },
+  ];
+  const FORK = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v5M10 8c0 4-5 2-5 7M10 8c0 4 5 2 5 7M3 13l2 2.5 2-2.5M13 13l2 2.5 2-2.5"/></svg>';
+  const VALS = ORDERS.map((o, i) => ({ 'order.number': `#${o.no}`, 'order.total': o.total, 'order.items': o.items, 'order.placed': ui.date.addDays(ui.date.today(), -i), 'order.delivery': ui.date.addDays(ui.date.today(), 14 - i), 'order.phone': i === 2 ? '' : `0491 570 ${156 + i}`, 'customer.name': o.who, 'customer.country': o.country, 'customer.type': o.type }));
+  const oops = (msg, t, fix) => Object.assign(new Error(msg), { at: t?.at, end: t?.end, fix }), need = (v, kind, name, t) => { if (v === '' || (kind === 'date' ? !(v instanceof Date) : typeof v !== kind)) throw oops(`${name} needs a ${kind}, not ${v === '' ? 'an empty value' : `“${show(v)}”`}`, t); return v; };
+  const DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const say = (d, f) => f.replace(/dddd|ddd|MMMM|MMM|MM|DD|D|YYYY/g, (k) => ({ dddd: DAY[d.getDay()], ddd: DAY[d.getDay()].slice(0, 3), MMMM: ui.date.MONTHS[d.getMonth()], MMM: ui.date.MONTHS[d.getMonth()].slice(0, 3), MM: String(d.getMonth() + 1).padStart(2, '0'), DD: String(d.getDate()).padStart(2, '0'), D: d.getDate(), YYYY: d.getFullYear() })[k]);
+  function show(v) { return v instanceof Date ? say(v, 'D MMM YYYY') : v === undefined || v === null ? '' : String(v); }
+  const FN = {
+    formatDate: { n: [2, 2], help: 'date, "D MMMM"', run: (t, d, f) => say(need(d, 'date', 'formatDate', t), String(f)) }, addDays: { n: [2, 2], help: 'date, days', run: (t, d, n) => ui.date.addDays(need(d, 'date', 'addDays', t), need(n, 'number', 'addDays', t)) },
+    round: { n: [1, 2], help: 'number, places', run: (t, a, n = 0) => +need(a, 'number', 'round', t).toFixed(Math.min(8, Math.max(0, n))) }, money: { n: [1, 1], help: 'number', run: (t, a) => ui.money(need(a, 'number', 'money', t)) },
+    upper: { n: [1, 1], help: 'text', run: (t, a) => show(a).toUpperCase() }, lower: { n: [1, 1], help: 'text', run: (t, a) => show(a).toLowerCase() }, firstWord: { n: [1, 1], help: 'text', run: (t, a) => show(a).split(' ')[0] },
+    if: { n: [3, 3], help: 'question, then, otherwise', run: (t, a, b, c) => (a ? b : c) }, ifEmpty: { n: [2, 2], help: 'value, instead', run: (t, a, b) => (show(a) === '' ? b : a) },
+  };
+  const near = (w, list) => { const d = (a, b) => { const m = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { let p = m[0]; m[0] = i; for (let j = 1; j <= b.length; j++) { const x = m[j]; m[j] = Math.min(m[j] + 1, m[j - 1] + 1, p + (a[i - 1] !== b[j - 1])); p = x; } } return m[b.length]; }; const [b] = list.map((x) => [d(w.toLowerCase(), x.toLowerCase()), x]).sort((a, c) => a[0] - c[0]); return b[0] <= Math.max(2, w.length / 4) ? b[1] : undefined; };
+  /* a small calculator of our own: values, functions, + - * / & and comparisons. Nothing else can run. */
+  function calc(s, vals) {
+    const T = []; let i = 0; for (const m of s.matchAll(/\s*(?:(\d+(?:\.\d+)?)|"([^"]*)"|'([^']*)'|([a-zA-Z_][\w.]*)|(>=|<=|==|!=|[-+*/&(),<>=])|(\S))/gy)) { const at = m.index + m[0].search(/\S/), end = m.index + m[0].length, t = { at, end }; if (m[1] !== undefined) t.num = +m[1]; else if (m[2] !== undefined || m[3] !== undefined) t.str = m[2] ?? m[3]; else if (m[4]) t.id = m[4]; else if (m[5]) t.op = m[5]; else throw oops('"\''.includes(m[6]) ? 'Close the text with a quote mark' : `“${m[6]}” cannot be used here`, t); T.push(t); }
+    const last = { at: s.length, end: s.length + 1 }, eat = (op) => (T[i]?.op === op ? T[i++] : null);
+    const num = (v, t) => { if (typeof v !== 'number') throw oops(`${v === '' ? 'An empty value' : `“${show(v)}”`} is not a number`, t); return v; };
+    function atom() {
+      const t = T[i++]; if (!t) throw oops('Something is missing here', last); if ('num' in t) return t.num; if ('str' in t) return t.str; if (t.op === '-') return -num(atom(), t); if (t.op === '(') { const v = cmp(); if (!eat(')')) throw oops('Close the bracket with )', T[i] ?? last); return v; }
+      if (!t.id) throw oops(`Something is missing before “${t.op}”`, t);
+      if (eat('(')) { const f = Object.hasOwn(FN, t.id) ? FN[t.id] : null; if (!f) { const g = near(t.id, Object.keys(FN)); throw oops(`There is no function called ${t.id}`, t, g); } const a = []; if (!eat(')')) { do a.push(cmp()); while (eat(',')); if (!eat(')')) throw oops('Close the bracket with )', T[i] ?? last); } if (a.length < f.n[0] || a.length > f.n[1]) throw oops(`${t.id} needs ${f.help}`, t); return f.run(t, ...a); }
+      if (t.id === 'true' || t.id === 'false') return t.id === 'true'; if (!Object.hasOwn(vals, t.id)) throw oops(`There is no value called ${t.id}`, t, near(t.id, Object.keys(vals))); return vals[t.id];
+    }
+    const mul = () => { let v = atom(), t; while ((t = eat('*') ?? eat('/'))) { const b = num(atom(), t); num(v, t); if (t.op === '/' && !b) throw oops('Cannot divide by 0', t); v = t.op === '*' ? v * b : v / b; } return v; };
+    const add = () => { let v = mul(), t; while ((t = eat('+') ?? eat('-') ?? eat('&'))) { const b = mul(); v = t.op === '&' || (t.op === '+' && (typeof v === 'string' || typeof b === 'string')) ? show(v) + show(b) : t.op === '+' ? num(v, t) + num(b, t) : num(v, t) - num(b, t); } return v; };
+    function cmp() { const v = add(), t = T[i]; if (!['>', '<', '>=', '<=', '==', '=', '!='].includes(t?.op)) return v; i++; const b = add(), x = +v || v, y = +b || b; return { '>': x > y, '<': x < y, '>=': x >= y, '<=': x <= y, '==': show(v) === show(b), '=': show(v) === show(b), '!=': show(v) !== show(b) }[t.op]; }
+    if (!T.length) throw oops('Put a value between the braces', { at: 0, end: Math.max(1, s.length) }); const v = cmp(); if (T[i]) throw oops('Something is missing between these two', T[i]); return v;
+  }
+  let saved, i = 0; const src = $('#src'), sug = $('#sug');
+  $('#vals').innerHTML = Object.keys(VALS[0]).map((k) => `<button class="val" data-val="${k}"><code>${k}</code><small></small></button>`).join('');
+  /* each {{ }} is worked out alone; the rest is plain text */
+  function work(text, o) {
+    const parts = []; let bad = null, last; let at = 0;
+    while (at < text.length) {
+      const a = text.indexOf('{{', at); if (a < 0) { parts.push({ t: text.slice(at) }); break; } if (a > at) parts.push({ t: text.slice(at, a) });
+      const b = text.indexOf('}}', a + 2); if (b < 0) { bad ??= { msg: 'Close it with }}', from: a, to: text.length }; parts.push({ x: text.slice(a), bad: true }); break; }
+      try { last = calc(text.slice(a + 2, b), o); parts.push({ x: text.slice(a, b + 2), v: last }); } catch (e) { const from = a + 2 + (e.at ?? 0); bad ??= { msg: e.message, from, to: Math.max(from + 1, a + 2 + (e.end ?? e.at + 1 ?? 1)), fix: e.fix }; parts.push({ x: text.slice(a, b + 2), bad: true }); }
+      at = b + 2;
+    }
+    const only = parts.length === 1 && 'v' in parts[0]; return { bad, only, value: only ? last : parts.map((p) => (p.t ?? show(p.v))).join('') };
+  }
+  function paint() {
+    const text = src.value, r = work(text, VALS[i]), mark = (s, off) => { let h = '', j = 0; for (const m of s.matchAll(/[a-zA-Z_.]+(?=\()/g)) { h += esc(s.slice(j, m.index)) + `<span class="f">${m[0]}</span>`; j = m.index + m[0].length; } return h + esc(s.slice(j)); };
+    let html = '', at = 0; const cut = (a, b) => { const s = text.slice(a, b); if (!r.bad || r.bad.from >= b || r.bad.to <= a) return mark(s); const x = Math.max(a, r.bad.from), y = Math.min(b, r.bad.to); return mark(text.slice(a, x)) + `<span class="e">${esc(text.slice(x, y))}</span>` + mark(text.slice(y, b)); };
+    for (const m of text.matchAll(/\{\{.*?(\}\}|$)/gs)) { html += esc(text.slice(at, m.index)) + `<span class="x">${cut(m.index, m.index + m[0].length)}</span>`; at = m.index + m[0].length; }
+    $('#paint').innerHTML = `${html}${esc(text.slice(at))}\n`;
+    $('#of').textContent = `Result for #${ORDERS[i].no}`; $('#res').className = `res${r.bad ? ' is-bad' : ''}`; $('#res').textContent = r.bad ? r.bad.msg : show(r.value) || 'Empty'; $('#kindof').textContent = r.bad ? '' : !r.only ? `Text, ${show(r.value).length} characters` : r.value instanceof Date ? 'Date' : typeof r.value === 'number' ? 'Number' : typeof r.value === 'boolean' ? 'True or false' : show(r.value) ? 'Text' : 'This order has no value here';
+    $('#fix').hidden = !r.bad?.fix; $('#fix').textContent = r.bad?.fix ? `Change to ${r.bad.fix}` : ''; $('#fix').onclick = () => { put(r.bad.from, r.bad.to, r.bad.fix); }; $('#save').disabled = !!r.bad;
+    $$('.val').forEach((b) => { $('small', b).textContent = show(VALS[i][b.dataset.val]) || 'empty'; });
+  }
+  const put = (a, b, text, back = 0) => { src.focus(); src.setSelectionRange(a, b); if (!document.execCommand('insertText', false, text)) src.setRangeText(text, a, b, 'end'); if (back) src.setSelectionRange(src.selectionStart - back, src.selectionStart - back); paint(); };
+  const inside = (p = src.selectionStart) => src.value.lastIndexOf('{{', p - 1) > src.value.lastIndexOf('}}', p - 1) - 0 && src.value.lastIndexOf('{{', p - 1) >= 0;
+  function offer() {
+    const p = src.selectionStart, w = src.value.slice(0, p).match(/[a-zA-Z_][\w.]*$/)?.[0]; if (!w || !inside(p) || src.selectionEnd !== p) return ui.hide(sug);
+    const all = [...Object.keys(VALS[0]).map((k) => [k, show(VALS[i][k]) || 'empty', k, 0]), ...Object.entries(FN).map(([k, f]) => [k, f.help, `${k}()`, 1])], l = w.toLowerCase(), hit = all.filter(([k]) => k.toLowerCase() !== l && k.toLowerCase().includes(l)).sort((a, b) => b[0].toLowerCase().startsWith(l) - a[0].toLowerCase().startsWith(l)).slice(0, 6);
+    if (!hit.length) return ui.hide(sug);
+    sug.innerHTML = hit.map(([k, h, t, back], j) => `<div class="ui-option" role="option" data-t="${esc(t)}" data-back="${back}" id="s${j}"><code class="ui-option__text">${esc(k)}</code><small>${esc(h)}</small></div>`).join('');
+    /* where the cursor is: measured in the painted copy */
+    const r = new Range(), walk = document.createTreeWalker($('#paint'), NodeFilter.SHOW_TEXT); let left = p - w.length, n; while ((n = walk.nextNode()) && left > n.length) left -= n.length; r.setStart(n, left); r.setEnd(n, left); const q = r.getBoundingClientRect();
+    ui.hide(sug); ui.show(sug, src, { manual: true, at: { x: q.left, y: q.bottom } }); nav.refresh();
+  }
+  const nav = ui.listbox(src, sug, { first: true, pick(o) { const p = src.selectionStart, w = src.value.slice(0, p).match(/[a-zA-Z_][\w.]*$/)?.[0] ?? ''; put(p - w.length, p, o.dataset.t, +o.dataset.back); ui.hide(sug); } });
+  src.addEventListener('keydown', (e) => { const q = src.selectionStart; if (e.key === ')' && q === src.selectionEnd && src.value[q] === ')' && inside(q)) { e.preventDefault(); return src.setSelectionRange(q + 1, q + 1); } if (!sug.matches(':popover-open')) { if (['ArrowDown', 'ArrowUp', 'Enter', 'Home', 'End'].includes(e.key)) e.stopImmediatePropagation(); if (ui.isKey(e, 'mod+enter') && !$('#save').disabled) { e.preventDefault(); $('#save').click(); } return; } if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); ui.hide(sug); } if (e.key === 'Tab') { e.preventDefault(); nav.active?.click(); } }, true);
+  src.addEventListener('input', () => { paint(); offer(); }); src.addEventListener('blur', () => setTimeout(() => ui.hide(sug), 120)); src.addEventListener('click', () => ui.hide(sug));
+  $('#vals').addEventListener('pointerdown', (e) => e.preventDefault()); $('#vals').addEventListener('click', (e) => { const b = e.target.closest('[data-val]'); if (b) put(src.selectionStart, src.selectionEnd, inside() ? b.dataset.val : `{{ ${b.dataset.val} }}`); });
+  const step = (d) => { i = (i + d + ORDERS.length) % ORDERS.length; paint(); }; $('#back').onclick = () => step(-1); $('#next').onclick = () => step(1);
+  const shut = () => { const r = work(saved, VALS[0]); $('#short').textContent = saved || 'Empty'; $('#is').innerHTML = `For order #10482: <b>${esc(show(r.value))}</b>`; };
+  const edit = () => { src.value = saved; i = 0; ui.open('ed', $('#open')); paint(); src.setSelectionRange(saved.length, saved.length); }; $('#open').onclick = edit; $('#save').onclick = () => { saved = src.value; shut(); ui.close('ed'); };
+  $('#ed').addEventListener('close', () => ui.hide(sug));
+  document.addEventListener('ui:state', () => { const s = ui.state; saved = 'Your order {{ order.number }} arrives {{ formatDate(order.delivery, "dddd D MMMM") }}'; shut(); if (s === 'closed') return;
+    queueMicrotask(() => { edit(); const t = { error: 'Your order {{ order.nmber }} is on its way', 'empty-value': '{{ order.phone }}', number: '{{ round(order.total * 0.1, 2) }}' }[s]; if (t) { src.value = t; if (s === 'empty-value') i = 2; paint(); } if (s === 'suggestions') { src.value = 'Hello {{ customer'; src.setSelectionRange(17, 17); paint(); requestAnimationFrame(offer); } }); });
+})();
+</script>
+</body>
+</html>

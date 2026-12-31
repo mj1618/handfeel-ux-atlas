@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data saver switch</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h2, h3, p { text-wrap: pretty; } .ui-page > section { min-width: 0; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+.note { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); }
+.main { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-1) var(--sp-6); align-items: center; cursor: pointer; } .main b { font-size: var(--fs-20); line-height: var(--lh-20); } .main > span:last-of-type { grid-column: 1 / -1; color: var(--text-muted); }
+.cmp { margin-top: var(--sp-5); display: grid; gap: var(--sp-2); } .cmp__bar { position: relative; height: 12px; border-radius: 6px; background: var(--surface-2); overflow: hidden; } .cmp__bar i { position: absolute; inset: 0 auto 0 0; border-radius: 6px; background: var(--primary); transition: width var(--dur-3) var(--ease-out); } .cmp p { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 2px var(--sp-4); margin: 0; } .cmp p b { font-size: var(--fs-24); line-height: var(--lh-24); }
+.when { margin-top: var(--sp-5); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-4); }
+.rows { margin: var(--sp-3) 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .rows li { border-bottom: 1px solid var(--line); }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: var(--sp-1) var(--sp-5); align-items: center; min-height: 60px; padding: var(--sp-2) 0; } label.row { cursor: pointer; } .row .ui-two span { font-weight: var(--fw-medium); } .row .ui-two > * { white-space: normal; } .row > .ui-num { color: var(--text-muted); font-size: var(--fs-13); }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--narrow">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">Settings</a></li><li aria-current="page">Data use</li></ol></nav><div class="ui-pagehead__title"><h1>Data use</h1></div></header>
+  <div class="ui-alert" id="why" hidden><i data-ui-icon="info" id="whyi"></i><div class="ui-alert__body"><p class="ui-alert__title" id="whyt"></p><p id="whyp"></p></div><button class="ui-btn ui-btn--sm" id="whyb"></button></div>
+  <section aria-label="Data saver">
+    <label class="main"><b>Data saver</b><input class="ui-switch ui-switch--lg" type="checkbox" role="switch" id="sw" aria-describedby="say"><span id="say"></span></label>
+    <div class="cmp"><p><span><b class="ui-num" id="now"></b> <span class="ui-muted">a month on mobile data</span></span><span class="ui-muted" id="saved" role="status"></span></p><div class="cmp__bar" aria-hidden="true"><i id="bar"></i></div></div>
+    <div class="when" id="when"><span>Save data</span><span class="ui-segment" role="group" aria-label="Save data"><button aria-pressed="true" data-value="m">On mobile data</button><button aria-pressed="false" data-value="w">On Wi-Fi too</button></span></div>
+  </section>
+  <section aria-labelledby="ch"><h2 class="h2" id="ch"></h2><ul class="rows" id="rows"></ul></section>
+  <section aria-labelledby="dh"><h2 class="h2" id="dh">Downloads</h2><ul class="rows"><li><label class="row"><span class="ui-two"><span>Download files on Wi-Fi only</span><small id="wl"></small></span><span></span><input class="ui-switch" type="checkbox" role="switch" id="wifi" checked></label></li></ul>
+    <p style="margin:var(--sp-3) 0 0" id="wait"><button class="ui-btn ui-btn--sm" id="get">Download 2 files now, 340 MB</button></p></section>
+  <p class="note">Amounts are estimates from the last 3 months. Example data.</p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape, today = ui.date.today(), at = (n) => ui.date.addDays(today, n);
+const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], day = (d) => `${d.getDate()} ${MON[d.getMonth()]}`, short = (d) => `${d.getDate()} ${MON[d.getMonth()].slice(0, 3)}`;
+/* Draw again and keep the focus on the same control */
+const put = (el, html) => { const a = document.activeElement, k = el.contains(a) && a.dataset.k; el.innerHTML = html; if (k) el.querySelector(`[data-k="${k}"]`)?.focus({ preventScroll: true }); };
+document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) e.preventDefault(); });
+/* The same phone in every option of this type: 12 GB a month, renews on 5 January, and the team app of Marlow Supply */
+const R = [['v', 'Videos', 'Play in 480p instead of 1080p', 1.9, 0.6], ['p', 'Photos', 'Small until you open one', 0.7, 0.2], ['a', 'Autoplay', 'Videos wait until you press play', 0.4, 0], ['b', 'Background updates', 'Only while the app is open', 0.3, 0.1]], REST = 0.1;
+let on = true, off = new Set(), wifi = false, waiting = 2;
+const g = (n) => `${n.toFixed(1)} GB`, all = R.reduce((s, r) => s + r[3], REST);
+function draw() { const n = R.reduce((s, r) => s + (on && !off.has(r[0]) ? r[4] : r[3]), REST);
+  $('sw').checked = on; $('now').textContent = `About ${g(n)}`; $('bar').style.width = `${n / all * 100}%`; $('saved').textContent = on ? `${g(all - n)} less than without` : `${g(all - R.reduce((s, r) => s + r[4], REST))} less if you turn it on`;
+  $('say').textContent = on ? (wifi ? 'Uses less data everywhere. Good for a hotspot.' : 'Uses less mobile data. On Wi-Fi nothing changes.') : 'Uses less mobile data. Messages and maps keep working.'; $('when').hidden = !on;
+  $('ch').textContent = on ? 'What it changes' : 'What it would change';
+  put($('rows'), R.map(([k, t, w, a, b]) => on ? `<li><label class="row"><span class="ui-two"><span>${t}</span><small>${off.has(k) ? 'As normal' : w}</small></span><span class="ui-num">${off.has(k) ? '' : `saves ${g(a - b)}`}</span><input class="ui-switch" type="checkbox" role="switch" data-k="${k}"${off.has(k) ? '' : ' checked'} aria-label="Save data on ${t.toLowerCase()}"></label></li>` : `<li><div class="row"><span class="ui-two"><span>${t}</span><small>${w}</small></span><span class="ui-num">saves ${g(a - b)}</span></div></li>`).join(''));
+  $('wl').textContent = !$('wifi').checked ? 'Files download on any connection' : waiting ? '2 files wait for Wi-Fi' : 'Nothing is waiting'; $('wait').hidden = !waiting || !$('wifi').checked; }
+$('sw').onchange = () => { on = $('sw').checked; $('why').hidden = true; draw(); };
+$('rows').onchange = (e) => { const k = e.target.dataset.k; e.target.checked ? off.delete(k) : off.add(k); draw(); };
+$('when').addEventListener('ui:change', (e) => { wifi = e.detail.value === 'w'; draw(); });
+$('wifi').onchange = () => { if (!$('wifi').checked && waiting) { waiting = 0; ui.toast('2 files are downloading, 340 MB'); } draw(); };
+$('get').onclick = () => { waiting = 0; draw(); $('wifi').focus(); ui.toast('2 files are downloading, 340 MB', { action: 'Stop', onAction() { waiting = 2; draw(); } }); };
+$('whyb').onclick = () => { on = false; $('why').hidden = true; draw(); $('sw').focus(); ui.toast('Data saver is off in this app'); };
+document.addEventListener('ui:state', () => { const s = ui.state; on = s !== 'off'; off.clear(); waiting = 2; const n = { 'phone-saver': ['Your phone is saving data', 'Data saver is on in the phone’s settings, so it is on here too.', 'Turn off in this app'], 'low-battery': ['Battery at 14%', 'Data saver is on until you charge. It saves power too.', 'Turn off'] }[s]; $('why').hidden = !n; if (n) [$('whyt').textContent, $('whyp').textContent, $('whyb').textContent] = n; draw(); });
+draw();
+</script>
+</body>
+</html>

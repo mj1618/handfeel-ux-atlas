@@ -89,6 +89,7 @@ No handles: moving goes through More. The words and, or stand between the condit
 - [Query language filter](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/typed-query.md) in Filters: Type field:value in one line, with suggestions and errors at the exact word.
 - Alternative to [Campaign, ad set and ad tree](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-builders/campaign-ad-set-ad-tree.md) in Customer journey builders: Campaigns hold ad sets, ad sets hold ads; choose one in the tree and edit it beside.
 - Alternative to [Workflow canvas](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders/free-canvas.md) in Automation builders: Boxes and lines on a large map; drag from a box to link it, even where paths meet again.
+- Alternative to [If, otherwise if, otherwise as a list](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-steps/nested-if-list.md) in Steps inside an automation: Rules and steps in one list; what belongs to a rule is indented under it.
 
 ## Tested by agents, not by people
 

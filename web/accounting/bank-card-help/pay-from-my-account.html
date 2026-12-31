@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No card: pay from my account, ask above a limit</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+[hidden] { display: none !important; }
+[tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+.page { max-width: 640px; margin-inline: auto; }
+h1, h2, h3, p { margin: 0; overflow-wrap: anywhere; }
+h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.plastic { display: grid; align-content: space-between; aspect-ratio: 1.586; width: 100%; max-width: 340px; padding: 18px 20px; border-radius: 14px; background: var(--strong); color: var(--on-strong); font-variant-numeric: tabular-nums; }
+.plastic > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; } .plastic b { font-weight: var(--fw-strong); } .plastic .no { font-size: 18px; letter-spacing: 1.2px; }
+.plastic.is-off { background: var(--surface-2); color: var(--text); box-shadow: inset 0 0 0 1px var(--line-press); }
+.lines { margin: 0; padding: 0; list-style: none; } .lines > li { display: flex; align-items: center; gap: var(--sp-3); min-height: 56px; padding-block: 8px; border-bottom: 1px solid var(--line); } .lines > li:last-child { border-bottom: 0; } .lines .grow { flex: 1; min-width: 0; } .lines .ui-num { text-align: right; }
+.end { font-size: var(--fs-13); color: var(--text-muted); }
+.page { max-width: 960px; } .cols { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: var(--sp-12); align-items: start; } .cols > * { min-width: 0; } .mine { display: grid; gap: var(--sp-6); }
+.ask { display: grid; gap: var(--sp-4); padding: var(--sp-5); border: 1px solid var(--line-press); border-radius: var(--r-lg); } .ask .big { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.022em; font-variant-numeric: tabular-nums; } .acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.rules { display: grid; gap: var(--sp-4); } .rules .ui-stepper { width: 150px; } .rule { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.phone { display: grid; gap: var(--sp-4); align-content: start; min-height: 420px; padding: 24px 20px; border: 1px solid var(--line-press); border-radius: 28px; background: var(--bg); } .phone h2 { font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); } .phone .ui-control { background: var(--surface); } .phone .say { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.tabs { display: none; } @media (max-width: 760px) { .cols { grid-template-columns: minmax(0, 1fr); } .tabs { display: flex; } .tabs button { flex: 1; } .is-me .phone, .is-her .mine { display: none; } .acts .ui-btn { min-height: 48px; } .phone { min-height: 0; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header><h1 id="h" tabindex="-1">Ruth pays from your account</h1><p class="ui-muted">No card. She scans to pay with her phone, and larger amounts ask you first.</p></header>
+  <span class="ui-segment tabs" role="group" aria-label="Whose phone"><button aria-pressed="true" data-value="me">Your phone</button><button aria-pressed="false" data-value="her">Ruth’s phone</button></span>
+  <div class="cols is-me" id="cols"><div class="mine"><div id="ask" aria-live="polite"></div>
+    <section class="rules" id="rules"><div class="ui-heading"><h2>What she can pay without asking</h2></div>
+      <div class="rule"><label for="one">Each payment, up to</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="$10 less"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="one" type="number" min="0" max="500" step="10" value="60"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="$10 more"><i data-ui-icon="plus sm"></i></button></div></div>
+      <div class="rule"><label for="mon">All month, up to</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="$50 less"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="mon" type="number" min="0" max="2000" step="50" value="300"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="$50 more"><i data-ui-icon="plus sm"></i></button></div></div>
+      <p class="ui-small ui-muted" id="left"></p></section>
+    <section id="hist"><h2>December</h2><ul class="lines" id="buys"></ul></section>
+    <div><button class="ui-btn ui-btn--danger-quiet" id="stop">Stop Ruth paying from my account</button></div></div>
+  <aside class="phone" aria-label="Ruth’s phone"><h2>Ruth’s phone</h2><div id="her" class="ui-stack"></div></aside></div>
+  <p class="end">Example data. Limits are invented.</p>
+</main>
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], esc = ui.escape, m = n => ui.money(n), ic = (n, s) => ui.icon(n, s);
+const DN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const day = (n, long) => { const d = ui.date.addDays(ui.date.today(), n); return (long ? DN[d.getDay()] : DN[d.getDay()].slice(0, 3)) + ' ' + d.getDate() + ' ' + (long ? MN[d.getMonth()] : MN[d.getMonth()].slice(0, 3)); };
+let buys, req, her, on, left, timer; const cash = n => '$' + n.toLocaleString('en-AU'), one = () => +$('#one').value || 0, mon = () => +$('#mon').value || 0, used = () => buys.filter(b => /within/.test(b[1])).reduce((s, b) => s + b[2], 0);
+function mine() {
+  $('#ask').innerHTML = !on ? `<div class="ask"><h2>Ruth can no longer pay from your account</h2><div><button class="ui-btn" id="again">Let her pay again</button></div></div>` : req ? `<div class="ask"><div><p>Ruth wants to pay</p><p class="big">${m(req.v)}</p><p>${esc(req.n)}, today</p></div><p class="ui-small ui-muted">${req.v > one() ? `More than the ${cash(one())} she can pay alone.` : 'It would pass her limit for the month.'} She waits at the till. <span id="tick">${clock()}</span></p><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="yes">Pay ${m(req.v)}</button><button class="ui-btn ui-btn--lg" id="no">Not this one</button></div></div>` : `<p>${{ yes: `You paid ${m(her.v || 0)} for Ruth.`, no: `You said no to ${m(her.v || 0)}. Nothing was paid.`, out: `Ruth asked about ${m(her.v || 0)}. It ran out after 10 minutes, and nothing was paid.` }[her.asked && her.s] || 'Nothing is waiting for you.'}</p>`;
+  $('#rules').hidden = $('#stop').parentNode.hidden = !on;
+  $('#left').textContent = `${m(Math.max(0, mon() - used()))} left in December. Above either amount you get asked, and what you say yes to is extra.`;
+  $('#buys').innerHTML = buys.length ? buys.map(b => `<li><span class="ui-two grow"><span>${esc(b[0])}</span><small>${b[1]}</small></span><span class="ui-num">${m(b[2])}</span></li>`).join('') : '<li class="ui-muted">Nothing yet</li>';
+}
+const clock = () => `Runs out in ${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}.`;
+const views = {
+  off: () => `<p class="say">You can no longer pay from Hannah’s account.</p>`,
+  form: () => `<p class="say">Pay from Hannah’s account</p><div class="ui-field"><label class="ui-label" for="shop">Shop</label><span class="ui-select"><select id="shop"><option>Freshfields Supermarket</option><option>Northgate Pharmacy</option><option>Tully Hardware</option></select></span></div><div class="ui-field"><label class="ui-label" for="v">Amount</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="v" inputmode="decimal" value="25.00" aria-describedby="v-h"></div><p class="ui-help" id="v-h"></p></div><button class="ui-btn ui-btn--lg" id="pay">Pay</button>`,
+  wait: () => `<p class="say">Asking Hannah about ${m(req.v)}</p><p>${req.n}. Keep your phone open.</p><button class="ui-btn ui-btn--lg" id="cancel">Do not pay</button>`,
+  yes: () => `<p class="say">Paid ${m(her.v)}</p><p>${her.n}, from Hannah’s account</p><button class="ui-btn ui-btn--lg" id="new">Pay something else</button>`,
+  no: () => `<p class="say">Hannah said no to ${m(her.v)}</p><p>Nothing was paid. Call her, or pay another way.</p><button class="ui-btn ui-btn--lg" id="new">Pay something else</button>`,
+  out: () => `<p class="say">Hannah did not answer</p><p>Nothing was paid.</p><button class="ui-btn ui-btn--lg" id="redo">Ask again</button><button class="ui-btn ui-btn--lg" id="new">Pay something else</button>` };
+const phone = () => { $('#her').innerHTML = views[on ? her.s : 'off'](); hint(); };
+const amt = () => parseFloat($('#v').value.replace(/[$,\s]/g, '')) || 0, asks = v => v > one() || used() + v > mon();
+function hint() { if (!$('#v')) return; const v = amt(); $('#v-h').textContent = !v ? 'Write an amount.' : asks(v) ? 'Hannah is asked first.' : 'Goes through at once.'; $('#pay').textContent = !v ? 'Pay' : asks(v) ? `Ask to pay ${m(v)}` : `Pay ${m(v)}`; }
+function run() { clearInterval(timer); if (req) timer = setInterval(() => { if (window.hf?.paused) return; left--; if ($('#tick')) $('#tick').textContent = clock(); if (left <= 0) end('out'); }, 1000); }
+function end(s) { clearInterval(timer); her = { s, v: req.v, n: req.n, asked: 1 }; if (s === 'yes') buys.unshift([req.n, 'Today, you said yes', req.v]); req = null; mine(); phone(); }
+function want(n, v) { req = { n, v }; left = 600; her = { s: 'wait' }; mine(); phone(); run(); }
+$('#her').addEventListener('input', hint);
+$('#her').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'v') $('#pay').click(); });
+$('#her').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'pay') { const v = amt(), n = $('#shop').value; if (!v) return $('#v').focus(); if (asks(v)) { want(n, v); ui.toast('Ruth asks you about ' + m(v)); } else { buys.unshift([n, 'Today, within her limit', v]); her = { s: 'yes', v, n }; mine(); phone(); } }
+  if (b.id === 'cancel') { req = null; clearInterval(timer); her = { s: 'form' }; mine(); phone(); }
+  if (b.id === 'new') { her = { s: 'form' }; phone(); } if (b.id === 'redo') want(her.n, her.v);
+  ui.settle($('#her')); $('#her button, #her select')?.focus(); });
+$('#ask').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const r = req;
+  if (b.id === 'yes') { end('yes'); ui.toast(`Paid ${m(r.v)} for Ruth`, { kind: 'good' }); } if (b.id === 'no') { end('no'); ui.toast('Ruth sees that you said no'); }
+  if (b.id === 'again') { on = true; mine(); phone(); } $('#h').focus(); });
+for (const i of ['one', 'mon']) $('#' + i).addEventListener('change', () => { mine(); hint(); });
+$('#rules').addEventListener('ui:change', () => { mine(); hint(); });
+$('#stop').onclick = () => { const was = [req, her]; on = false; req = null; clearInterval(timer); her = { s: 'form' }; mine(); phone(); $('#h').focus(); ui.toast('Ruth can no longer pay from your account', { action: 'Undo', onAction() { on = true; [req, her] = was; mine(); phone(); run(); } }); };
+$('.tabs').addEventListener('ui:change', e => { $('#cols').className = 'cols is-' + e.detail.value; });
+document.addEventListener('ui:state', () => { const s = ui.state; buys = [['Northgate Pharmacy', 'Wed 23 Dec, within her limit', 46.1], ['Freshfields Supermarket', 'Sat 19 Dec, within her limit', 58.75], ['Tully Hardware', 'Thu 10 Dec, you said yes', 129]]; on = s !== 'stopped'; left = 600; req = null; her = { s: 'form' };
+  if (s === 'default' || s === 'answered-yes' || s === 'said-no' || s === 'no-answer') req = { n: 'Northgate Pharmacy', v: 84.5 }, her = { s: 'wait' };
+  if (s === 'month-used-up') { buys.unshift(['Freshfields Supermarket', 'Sun 27 Dec, within her limit', 171.3]); req = { n: 'Freshfields Supermarket', v: 31.2 }; her = { s: 'wait' }; }
+  if (s === 'answered-yes') end('yes'); else if (s === 'said-no') end('no'); else if (s === 'no-answer') end('out'); else { mine(); phone(); run(); } });
+</script>
+</body>
+</html>

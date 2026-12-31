@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comments panel beside a chart</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 360px; min-height: 100dvh; }
+.left { padding: 24px 32px; display: grid; gap: 20px; align-content: start; min-width: 0; } .left h1 { margin: 0; }
+.tools { display: flex; flex-wrap: wrap; gap: 8px; }
+.side { border-left: 1px solid var(--line); display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: 100dvh; position: sticky; top: 0; min-width: 0; }
+.side__head { padding: 16px 20px 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; } .side__head h2 { margin: 0; font-size: 16px; line-height: 24px; }
+.list { overflow-y: auto; padding: 4px 20px 16px; display: grid; gap: 24px; align-content: start; }
+.one { display: grid; gap: 6px; justify-items: start; } .one .ui-comment { width: 100%; } .one__acts { display: flex; flex-wrap: wrap; gap: 4px 8px; padding-left: 36px; }
+.one .ui-chip, .one .view { max-width: 100%; }
+.view.is-now { color: var(--text-muted); }
+.new { padding: 12px 20px 20px; border-top: 1px solid var(--line); display: grid; gap: 8px; position: relative; background: var(--surface); } .new .ui-textarea { min-height: 72px; }
+.new__foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+#who { width: 300px; max-width: 100%; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } .left { padding: 16px; } .side { border: 0; border-top: 1px solid var(--line); height: auto; position: static; } .side__head, .list, .new { padding-inline: 16px; } .list { overflow: visible; } .new { position: sticky; bottom: 0; } }
+</style>
+</head>
+<body>
+<main class="two">
+  <section class="left"><h1 class="ui-title">Sales by week</h1>
+    <div class="tools"><span class="ui-segment" role="group" aria-label="Weeks" id="weeks"><button data-value="4">4 weeks</button><button data-value="12">12 weeks</button></span><span class="ui-select"><select id="where" aria-label="Where sold"><option value="all">All sales</option><option value="online">Online</option><option value="showroom">Showroom</option></select></span></div>
+    <figure class="ui-chart" id="fig"></figure></section>
+  <aside class="side" aria-label="Comments"><div class="side__head"><h2>Comments</h2><span class="ui-segment" role="group" aria-label="Which comments" id="which"><button aria-pressed="true" data-value="open">Open</button><button aria-pressed="false" data-value="done">Resolved</button></span></div>
+    <div class="list" id="list"></div>
+    <form class="new" id="new"><textarea class="ui-textarea" id="say" aria-label="Comment on this chart" placeholder="Comment, or @ to ask somebody" role="combobox" aria-expanded="false" aria-controls="names" aria-autocomplete="list"></textarea>
+      <div class="new__foot"><span class="ui-small ui-muted" id="with"></span><button class="ui-btn ui-btn--primary">Comment</button></div></form></aside>
+</main>
+<div class="ui-popover ui-popover--flush" id="who" popover="manual"><div class="ui-listbox" id="names" role="listbox" aria-label="People"></div></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const WEEKS = ['5 Oct', '12 Oct', '19 Oct', '26 Oct', '2 Nov', '9 Nov', '16 Nov', '23 Nov', '30 Nov', '7 Dec', '14 Dec', '21 Dec'];
+const SALES = [24100, 25300, 24800, 26200, 27400, 26900, 18400, 28700, 31900, 33600, 35200, 29800];
+const ONLINE = [13900, 14800, 14300, 15400, 16200, 15900, 8200, 17300, 20100, 21700, 22600, 19400];
+const SHOP = SALES.map((v, i) => v - ONLINE[i]);
+const usd = (n) => '$' + Math.round(n).toLocaleString('en-AU');
+const P = { priya: ['PR', 'Priya Raghunathan', 5], malik: ['MO', 'Malik Osei', 1], me: ['IK', 'Imogen Kerr', 2], ruth: ['RA', 'Ruth Adeyemi', 3] };
+const SETS = { all: ['All sales', SALES], online: ['Online', ONLINE], showroom: ['Showroom', SHOP] };
+const FIRST = () => [
+  { who: 'priya', at: '23 Nov, 9:10 am', text: 'Only online dropped. The showroom kept its level, so it was the card outage and not the weather.', n: 12, set: 'online' },
+  { who: 'malik', at: '14 Dec, 4:32 pm', text: '@Imogen Kerr can we get the showroom above $13,000 in January?', n: 4, set: 'showroom' },
+  { who: 'ruth', at: '21 Dec, 8:15 am', text: 'Three good weeks in a row. I will use this for the yearly report.', n: 12, set: 'all' },
+  { who: 'malik', at: '26 Oct, 9:20 am', text: 'Is this with or without GST?', n: 12, set: 'all', done: true }];
+let notes = FIRST(), n = 12, set = 'all', which = 'open';
+const viewName = (c) => `${c.n} weeks, ${SETS[c.set][0].toLowerCase()}`;
+function chart() {
+  $$('#weeks button').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.value === n)); $('#where').value = set;
+  ui.chart($('#fig'), { type: 'bar', title: 'Sales by week', format: 'money', height: innerWidth < 860 ? 220 : 380, labels: WEEKS.slice(-n), series: [{ name: SETS[set][0], values: SETS[set][1].slice(-n) }] });
+  $('#with').textContent = `Remembers: ${viewName({ n, set })}`;
+}
+const say = (t) => Object.values(P).reduce((s, p) => s.replaceAll('@' + p[1], `<span class="ui-mention">@${p[1]}</span>`), esc(t));
+function list() {
+  const all = notes.filter((c) => !!c.done === (which === 'done'));
+  $('#list').innerHTML = all.length ? all.map((c) => { const same = c.n === n && c.set === set, k = notes.indexOf(c); return `<div class="one"><div class="ui-comment"><span class="ui-avatar ui-avatar--sm ui-avatar--${P[c.who][2]}">${P[c.who][0]}</span><div class="ui-comment__head"><b>${P[c.who][1]}</b><time>${c.at}</time></div><p class="ui-comment__body">${say(c.text)}</p></div>
+    <div class="one__acts"><button class="ui-btn ui-btn--sm" data-view="${k}" aria-pressed="${same}" ${same ? `aria-label="Shown now: ${viewName(c)}"` : ''}>${ui.icon(same ? 'eye' : 'chart', 'sm')}${same ? '' : 'Show '}${viewName(c)}</button><button class="ui-btn ui-btn--ghost ui-btn--sm" data-done="${k}">${c.done ? 'Open again' : 'Resolve'}</button></div></div>`; }).join('')
+    : `<div class="ui-empty"><h3>${which === 'done' ? 'Nothing resolved yet' : 'No open comments'}</h3><p>${which === 'done' ? 'Resolved comments are kept here.' : 'Write the first one below. It remembers what the chart shows.'}</p></div>`;
+}
+const draw = () => { chart(); list(); };
+$('#weeks').addEventListener('ui:change', (e) => { n = +e.detail.value; draw(); });
+$('#where').onchange = (e) => { set = e.target.value; draw(); };
+$('#which').addEventListener('ui:change', (e) => { which = e.detail.value; list(); });
+$('#list').onclick = (e) => {
+  const v = e.target.closest('[data-view]'), d = e.target.closest('[data-done]');
+  if (v) { const c = notes[+v.dataset.view], back = [n, set]; if (c.n === n && c.set === set) return; n = c.n; set = c.set; draw(); $(`[data-view="${v.dataset.view}"]`).focus({ preventScroll: true });
+    if (innerWidth < 860) $('.left').scrollIntoView({ behavior: 'smooth' });
+    ui.toast(`Chart shows ${viewName(c)}`, { kind: 'info', action: 'Back to my view', onAction() { [n, set] = back; draw(); } }); }
+  if (d) { const c = notes[+d.dataset.done]; c.done = !c.done; list(); ($('#list button') || $('#say')).focus({ preventScroll: true }); ui.toast(c.done ? 'Resolved' : 'Open again', { action: 'Undo', onAction() { c.done = !c.done; list(); } }); }
+};
+$('#new').onsubmit = (e) => { e.preventDefault(); const text = $('#say').value.trim(); if (!text) { $('#say').focus(); return; }
+  notes.push({ who: 'me', at: 'Today, 9:12 am', text, n, set }); $('#say').value = ''; closeNames(); which = 'open'; $$('#which button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === 'open')); list(); $('#list').lastElementChild.scrollIntoView({ block: 'nearest' }); $('#say').focus();
+  const asked = Object.values(P).find((p) => text.includes('@' + p[1]) && p[0] !== 'IK'); ui.say('Comment added'); if (asked) ui.toast(`${asked[1]} gets an email with this chart`); };
+// @ and a name
+const box = $('#say'), names = $('#names'), closeNames = () => { ui.hide($('#who')); box.setAttribute('aria-expanded', 'false'); };
+const word = () => box.value.slice(0, box.selectionStart).match(/(?:^|\s)@([\p{L} ]{0,20})$/u);
+const nav = ui.listbox(box, names, { first: true, pick(o) { const m = word(); if (!m) return; const end = box.selectionStart, start = end - m[1].length; box.setRangeText(o.dataset.name + ' ', start, end, 'end'); closeNames(); box.focus(); } });
+box.addEventListener('input', () => { const m = word(), hits = m ? Object.values(P).filter((p) => p[0] !== 'IK' && ui.matches(p[1], m[1])) : [];
+  if (!hits.length) return closeNames(); names.innerHTML = hits.map((p) => `<div class="ui-option" role="option" data-name="${p[1]}"><span class="ui-avatar ui-avatar--xs ui-avatar--${p[2]}">${p[0]}</span><span class="ui-option__text">${p[1]}</span></div>`).join(''); nav.refresh();
+  if (!$('#who').matches(':popover-open')) ui.show($('#who'), box, { manual: true, side: 'top' }); box.setAttribute('aria-expanded', 'true'); });
+box.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeNames(); if (ui.isKey(e, 'mod+enter')) { e.preventDefault(); $('#new').requestSubmit(); } });
+box.addEventListener('blur', () => setTimeout(closeNames, 150));
+document.addEventListener('ui:state', (e) => queueMicrotask(() => { const s = e.detail?.value ?? ui.state; notes = s === 'no-comments' ? [] : FIRST(); which = s === 'resolved' ? 'done' : 'open'; $$('#which button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === which)); [n, set] = s === 'their-view' ? [12, 'online'] : [12, 'all']; draw(); }));
+</script>
+</body>
+</html>

@@ -97,6 +97,7 @@ This is its home. The button is fixed at the bottom, under the thumb, and the wa
 - [Express wallet checkout](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts/express-wallet-checkout.md) in Checkouts: A wallet button on top fills in address and card, so there is no form.
 - [Share checkout with the payer](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers/share-checkout-with-payer.md) in Pricing and plan pickers: Pick the plan, then send a link so the person with the company card can pay.
 - Alternative to [Send or request money](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money/send-or-request.md) in Sending and asking for money: Amount, person, then two buttons: Send or Request. Open requests stand beside it.
+- Alternative to [Patient statement](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing/patient-statement.md) in Medical bills and insurance claims: What you owe on top, then charge, discount, insurer and copay as steps down to it.
 
 ## Tested by agents, not by people
 

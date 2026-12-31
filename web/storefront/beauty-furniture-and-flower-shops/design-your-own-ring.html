@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hale & Orr: design your own ring</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  html { scroll-padding-top: 80px; } body { background: var(--surface); } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  h1, h2, h3, p, ul, ol, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } h1, h2, h3 { text-wrap: balance; } p { text-wrap: pretty; }
+  h1, h2 { font-family: var(--font-display); font-weight: var(--fw-strong); } h1 { font-size: 36px; line-height: 42px; letter-spacing: -.024em; } h2 { font-size: 24px; line-height: 30px; letter-spacing: -.015em; } h3 { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); } .ui-dialog__title { font-family: inherit; letter-spacing: 0; }
+  .wrap { width: min(1200px, 100% - 64px); margin-inline: auto; } .muted { color: var(--text-muted); } .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .site { position: sticky; top: 0; z-index: 5; background: var(--surface); border-bottom: 1px solid var(--line); } .site .wrap { display: flex; align-items: center; gap: var(--sp-6); min-height: 60px; } .brand { font-size: 18px; font-weight: var(--fw-strong); color: var(--text); text-decoration: none; margin-right: auto; padding-block: 10px; } .site nav { display: flex; gap: var(--sp-6); } .site nav a { color: var(--text); text-decoration: none; padding-block: 10px; } .site nav a:hover { text-decoration: underline; }
+  .site .ui-link, .foot .ui-link { padding-block: 4px; }
+  .pic { display: block; width: 100%; height: 100%; } main { padding-block: 28px 64px; }
+  .foot { border-top: 1px solid var(--line); padding-block: 16px 28px; } .foot .wrap { display: flex; flex-wrap: wrap; gap: 4px 32px; justify-content: space-between; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--text-muted); }
+  .picks { display: grid; gap: 8px; border: 0; padding: 0; margin: 0; min-width: 0; } .picks legend { padding: 0 0 8px; font-weight: var(--fw-medium); }
+  .pick { position: relative; display: grid; place-content: center; text-align: center; min-width: 0; min-height: 44px; padding: 6px; border: 1px solid var(--line-press); border-radius: var(--r-md); cursor: pointer; } .pick small { font-size: var(--fs-13); line-height: var(--lh-13); color: var(--text-muted); } .pick:hover { background: var(--wash-1); }
+  .pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .pick:has(:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); } .pick:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; } .pick:has(:disabled) { background: var(--surface-2); border-color: var(--line); color: var(--text-muted); } .pick input:disabled { cursor: default; }
+  .sw { position: relative; display: inline-grid; width: 44px; height: 44px; place-items: center; cursor: pointer; } .sw i { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line-field); } .sw input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .sw:has(:checked) i { outline: 2px solid var(--accent); outline-offset: 2px; } .sw:has(:focus-visible) i { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .lines li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-block: 8px; border-bottom: 1px solid var(--line); } .lines li > span:first-child { flex: 1; min-width: 0; } .total { display: flex; justify-content: space-between; gap: 16px; font-weight: var(--fw-strong); font-size: var(--fs-16); line-height: var(--lh-16); }
+  @media (max-width: 860px) { .wrap { width: calc(100% - 32px); } h1 { font-size: 26px; line-height: 32px; } h2 { font-size: 20px; line-height: 26px; } .site nav { display: none; } .site .wrap { min-height: 52px; } main { padding-block: 18px 40px; } }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 56px; align-items: start; } .big { height: 500px; border-radius: var(--r-lg); overflow: clip; background: #ece9e2; } .stick { position: sticky; top: 80px; }
+  .from { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 12px; } .from .pick { width: 84px; height: 72px; padding: 2px; display: block; background: #ece9e2; } .from .pick:has(:checked) { background: #ece9e2; } .from legend { float: left; padding: 0 12px 0 0; }
+  .opts { display: grid; gap: 18px; margin-top: 16px; } .four { grid-template-columns: repeat(4, minmax(0, 1fr)); } .three { grid-template-columns: repeat(3, minmax(0, 1fr)); } .four .pick svg { width: 30px; height: 30px; margin: 0 auto 2px; } .sws { display: flex; gap: 2px; align-items: center; margin-left: -6px; } .pair { display: flex; gap: 12px; align-items: end; flex-wrap: wrap; } .pair .ui-field { width: 150px; }
+  .end { border-top: 1px solid var(--line); padding-top: 16px; display: grid; gap: 12px; } .end b.num { font-size: 24px; line-height: 30px; } .end .row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+  .sizer { display: grid; justify-items: center; gap: 16px; text-align: center; } .plate { width: 100%; height: 260px; display: grid; place-items: center; overflow: clip; background: var(--surface-2); border-radius: var(--r-md); } .cardbox { border: 2px solid var(--text); border-radius: 10px; background: var(--surface); height: 230px; } .hole { border-radius: 50%; background: var(--accent); } .sizer .ui-range { width: 100%; }
+  @media (max-width: 980px) { .two { grid-template-columns: minmax(0, 1fr); gap: 16px; } .stick { position: static; } .big { height: 280px; margin-inline: -16px; border-radius: 0; } } @media (max-width: 640px) { .from .pick { width: 62px; height: 58px; } .from legend { padding-right: 4px; } .plate { height: 380px; } .cardbox { height: 370px; } .end .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap"><a class="brand" href="#top">Hale &amp; Orr</a><a class="ui-link" href="tel:+61355500164">(03) 5550 0164</a></div></header>
+<main id="top"><div class="wrap two">
+  <div class="stick"><div class="big" id="big"></div><fieldset class="picks from" id="from"><legend>Start from</legend></fieldset></div>
+  <div><h1>Design your own ring</h1><form class="opts" id="opts" novalidate>
+    <fieldset class="picks four" id="shape"><legend>Stone</legend></fieldset>
+    <fieldset class="picks" id="kind"><legend id="kl"></legend><div class="sws"></div></fieldset>
+    <fieldset class="picks" id="metal"><legend id="ml"></legend><div class="sws"></div></fieldset>
+    <fieldset class="picks three" id="band"><legend>Band</legend></fieldset>
+    <div class="pair"><div class="ui-field"><label class="ui-label" for="size">Ring size</label><span class="ui-select"><select id="size"></select></span></div><button class="ui-btn ui-btn--lg" type="button" id="find">Find my size</button></div>
+    <div class="end"><div class="row"><b class="num" id="price" aria-live="polite"></b><span class="muted" id="ready"></span></div><button class="ui-btn ui-btn--primary ui-btn--xl">Get a drawing first, $150</button><p class="muted">We make it only after you say yes to the drawing. The $150 count towards the ring.</p></div>
+  </form></div>
+</div></main>
+<footer class="foot"><div class="wrap"><span>Made at 6 Quay Lane, Eastbank. One new size is free in the first year.</span><a class="ui-link" href="mailto:bench@haleorr.example">bench@haleorr.example</a></div></footer>
+<dialog class="ui-dialog ui-dialog--sheet" id="sizer"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="st" tabindex="-1"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="sizer" id="sb"></div></div><div class="ui-dialog__foot" id="sf"></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="ask"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="at" tabindex="-1"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><form id="af" novalidate style="display:contents"></form></dialog>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape, D = ui.date, TODAY = D.today();
+const WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MO = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const usd = (n) => `$${Math.round(n).toLocaleString('en-AU')}`, plus = (n) => D.addDays(TODAY, n), dm = (d) => `${WD[d.getDay()]} ${d.getDate()} ${MO[d.getMonth()]}`, nn = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+/* pictures, drawn for these demos */
+let _g = 0;
+const svg = (w, h, body, name, fit = 'slice') => `<svg class="pic" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid ${fit}" ${name ? `role="img" aria-label="${esc(name)}"` : 'aria-hidden="true"'}>${body}</svg>`;
+const R = (x, y, w, h, f, r = 0, m = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" rx="${r}" ${m}/>`, C = (x, y, r, f, m = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${m}/>`, E = (x, y, a, b, f, m = '') => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${m}/>`;
+const P = (d, f, m = '') => `<path d="${d}" fill="${f}" ${m}/>`, L = (d, s, w = 2, m = '') => `<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${m}/>`;
+const grad = (a, b, x2 = 0, y2 = 1) => { const id = `g${++_g}`; return [`<defs><linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>`, `url(#${id})`]; };
+const METAL = { yellow: ['Yellow gold', '#e2bd62', '#a97f2c', '#f6e3a8', 980], rose: ['Rose gold', '#dfa58d', '#a86d55', '#f5d3c4', 980], white: ['White gold', '#d9d8d2', '#98978f', '#f8f7f3', 1040], platinum: ['Platinum', '#c6cbd0', '#80878e', '#eff2f5', 1380] };
+const KIND = { diamond: ['Laboratory diamond', '#e4eef3', '#a9c1cd', '#fbfdfe', 1200], sapphire: ['Sapphire', '#3f62a8', '#263f75', '#7d9bd4', 640], emerald: ['Emerald', '#3f8f6b', '#25634a', '#7dc0a0', 780] };
+const SHAPE = { round: 'Round', oval: 'Oval', emerald: 'Emerald cut', none: 'No stone' }, BAND = { plain: ['Plain', 0], fine: ['Fine', -120], set: ['Small stones', 420] };
+const START = [{ shape: 'oval', kind: 'sapphire', metal: 'yellow', band: 'plain' }, { shape: 'round', kind: 'diamond', metal: 'platinum', band: 'set' }, { shape: 'emerald', kind: 'emerald', metal: 'yellow', band: 'fine' }, { shape: 'none', kind: 'diamond', metal: 'rose', band: 'plain' }];
+let r = { ...START[0] }, size = 54; if (ui.state === 'white-diamond') r = { ...START[1] }; if (ui.state === 'no-stone') r = { ...START[3] };
+const pts = (x, y, a, b, n, o = 0) => Array.from({ length: n }, (_, i) => { const t = (i + o) / n * 2 * Math.PI; return [x + a * Math.cos(t), y + b * Math.sin(t)].map((v) => +v.toFixed(1)); }), poly = (p) => `M${p.map((q) => q.join(' ')).join('L')}z`;
+/* the stone from above, a by b half-sizes */
+function stone(x, y, s, shape, [, c, d, l]) {
+  const a = s * (shape === 'emerald' ? .84 : shape === 'oval' ? .84 : 1), b = s * (shape === 'round' ? 1 : 1.16);
+  if (shape === 'emerald') { const o = (k) => { const A = a * k, B = b * k, q = 16 * s / 60 * k; return poly([[x - A + q, y - B], [x + A - q, y - B], [x + A, y - B + q], [x + A, y + B - q], [x + A - q, y + B], [x - A + q, y + B], [x - A, y + B - q], [x - A, y - B + q]]); }; return P(o(1), d) + P(o(.86), c) + P(o(.62), l, 'opacity=".55"') + P(o(.42), c) + L(`M${x - a * .8} ${y - b * .8}L${x - a * .4} ${y - b * .4}M${x + a * .8} ${y - b * .8}L${x + a * .4} ${y - b * .4}M${x - a * .8} ${y + b * .8}L${x - a * .4} ${y + b * .4}M${x + a * .8} ${y + b * .8}L${x + a * .4} ${y + b * .4}`, l, s / 40) + P(`M${x - a * .34} ${y - b * .34}h${a * .3}l${-a * .3} ${b * .4}z`, '#ffffff', 'opacity=".5"'); }
+  const out = pts(x, y, a, b, 16), mid = pts(x, y, a * .74, b * .74, 8, .5), tab = pts(x, y, a * .5, b * .5, 8);
+  return E(x, y, a, b, d) + mid.map((m, i) => P(poly([out[i * 2], out[(i * 2 + 2) % 16], m]), i % 2 ? c : l, 'opacity=".85"') + P(poly([m, tab[i], tab[(i + 1) % 8]]), i % 3 ? c : l) + P(poly([out[i * 2], m, tab[i], mid[(i + 7) % 8]]), i % 2 ? l : c, 'opacity=".7"')).join('') + P(poly(tab), c) + P(poly([tab[4], tab[5], tab[6], [x, y]]), '#ffffff', 'opacity=".55"') + E(x, y, a, b, 'none', `stroke="${d}" stroke-width="${s / 40}"`);
+}
+function ring(o, w, h) {
+  const [, c, d, l] = METAL[o.metal], t = { plain: 26, fine: 14, set: 20 }[o.band], cx = 300, cy = 340, a = 150, b = 156, [g, f] = grad(l, d, 1, 1);
+  let s = g + E(cx, cy + b + 24, 130, 10, '#1d2529', 'opacity=".12"') + `<ellipse cx="${cx + 9}" cy="${cy - 5}" rx="${a - 3}" ry="${b - 3}" fill="none" stroke="${d}" stroke-width="${t}"/><ellipse cx="${cx}" cy="${cy}" rx="${a}" ry="${b}" fill="none" stroke="${f}" stroke-width="${t}"/><ellipse cx="${cx}" cy="${cy}" rx="${a + t / 2 - 3}" ry="${b + t / 2 - 3}" fill="none" stroke="${l}" stroke-width="2" opacity=".8"/>`;
+  if (o.band === 'set') s += Array.from({ length: 17 }, (_, i) => { const q = (-165 + i * 9.4) / 57.3; return C(cx + a * Math.cos(q), cy + b * Math.sin(q), 8.5, d) + C(cx + a * Math.cos(q), cy + b * Math.sin(q), 7, '#e4eef3') + C(cx + a * Math.cos(q) - 2, cy + b * Math.sin(q) - 2, 2.6, '#ffffff'); }).join('');
+  if (o.shape !== 'none') { const y = cy - b - 26, k = o.shape === 'round' ? [44, 44] : o.shape === 'oval' ? [40, 52] : [48, 58]; s += P(`M${cx - 30} ${y + 84}q30-20 60 0l-12-50h-36z`, d) + stone(cx, y, 62, o.shape, KIND[o.kind]) + [[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([i, j]) => C(cx + i * k[0], y + j * k[1], 7, c, `stroke="${d}" stroke-width="1.5"`)).join(''); }
+  return svg(600, 560, s, w, 'meet');
+}
+const icon = (k) => svg(40, 40, k === 'none' ? `<ellipse cx="20" cy="20" rx="13" ry="14" fill="none" stroke="#7a8086" stroke-width="4"/>` : stone(20, 20, 15, k, KIND.diamond));
+$('#shape').insertAdjacentHTML('beforeend', Object.entries(SHAPE).map(([k, n]) => `<label class="pick"><input type="radio" name="shape" value="${k}">${icon(k)}<small>${n}</small></label>`).join(''));
+const sws = (n, o) => Object.entries(o).map(([k, v]) => `<label class="sw"><input type="radio" name="${n}" value="${k}" aria-label="${v[0]}"><i style="background:linear-gradient(135deg, ${v[3]}, ${v[1]} 50%, ${v[2]})"></i></label>`).join('');
+$('#kind .sws').innerHTML = sws('kind', KIND); $('#metal .sws').innerHTML = sws('metal', METAL);
+$('#band').insertAdjacentHTML('beforeend', Object.entries(BAND).map(([k, [n]]) => `<label class="pick"><input type="radio" name="band" value="${k}">${n}</label>`).join(''));
+$('#from').insertAdjacentHTML('beforeend', START.map((s, i) => `<label class="pick"><input type="radio" name="from" value="${i}" aria-label="${words(s)}">${ring(s)}</label>`).join(''));
+$('#size').innerHTML = Array.from({ length: 21 }, (_, i) => `<option value="${44 + i}">${44 + i}</option>`).join('');
+function words(o) { return `${METAL[o.metal][0]}, ${o.shape === 'none' ? 'no stone' : `${SHAPE[o.shape].toLowerCase()} ${KIND[o.kind][0].toLowerCase()}`}, ${BAND[o.band][0].toLowerCase()} band`; }
+const cost = () => METAL[r.metal][4] + (r.shape === 'none' ? 0 : KIND[r.kind][4]) + BAND[r.band][1];
+function draw() {
+  $('#big').innerHTML = ring(r, words(r)); ['shape', 'kind', 'metal', 'band'].forEach((k) => { $(`[name="${k}"][value="${r[k]}"]`).checked = true; }); const i = START.findIndex((s) => Object.keys(s).every((k) => s[k] === r[k] || (k === 'kind' && r.shape === 'none'))); $$('[name="from"]').forEach((x, n) => { x.checked = n === i; });
+  $('#kind').hidden = r.shape === 'none'; $('#kl').textContent = KIND[r.kind][0]; $('#ml').textContent = METAL[r.metal][0]; $('#size').value = size; $('#price').textContent = usd(cost()); $('#ready').textContent = `Ready ${dm(plus(r.band === 'set' ? 56 : 42))}`;
+}
+$('#opts').addEventListener('change', (e) => { if (e.target.id === 'size') size = +e.target.value; else r[e.target.name] = e.target.value; draw(); });
+$('#from').addEventListener('change', (e) => { r = { ...START[e.target.value] }; draw(); });
+/* the sizer. A bank card is 53.98 mm on its short side: that gives the scale of this screen. A size is the way round the inside in mm */
+let ppm = innerWidth < 640 ? 6 : 3.9, step = 1, trial = 54;
+function sizer() {
+  $('#st').textContent = step === 1 ? 'Hold a bank card against the screen' : 'Lay a ring that fits on the circle';
+  $('#sb').innerHTML = step === 1 ? '<div class="plate"><div class="cardbox" id="cb"></div></div><p>Move the slider until the box is as wide as the short side of the card.</p><input class="ui-range" type="range" id="cal" min="3" max="7" step="0.02" aria-label="Width of the box">' : '<div class="plate"><div class="hole" id="ho"></div></div><p>Move the slider until the circle just fills the inside of the ring.</p><input class="ui-range" type="range" id="cir" min="44" max="64" step="1" aria-label="Ring size"><p class="total" id="sz" aria-live="polite"></p>';
+  $('#sf').innerHTML = step === 1 ? '<button class="ui-btn ui-btn--primary" id="nx">Same width</button>' : '<button class="ui-btn is-start" id="bk">Back</button><button class="ui-btn ui-btn--primary" id="us"></button>'; const i = $('#sb input'); i.value = step === 1 ? ppm : trial; look();
+}
+function look() { if (step === 1) $('#cb').style.width = `${53.98 * ppm}px`; else { const d = trial / Math.PI * ppm; $('#ho').style.cssText = `width:${d}px;height:${d}px`; $('#sz').textContent = `Size ${trial}, ${(trial / Math.PI).toFixed(1)} mm across`; $('#us').textContent = `Use size ${trial}`; } }
+$('#find').addEventListener('click', () => { step = 1; trial = size; sizer(); ui.open('sizer'); });
+$('#sb').addEventListener('input', (e) => { if (e.target.id === 'cal') ppm = +e.target.value; else trial = +e.target.value; look(); });
+$('#sf').addEventListener('click', (e) => { const id = e.target.closest('button')?.id; if (id === 'us') { size = trial; draw(); ui.close('sizer'); ui.toast(`Ring size ${size}`); return; } step = id === 'nx' ? 2 : 1; sizer(); $('#sb input').focus(); ui.settle($('#sf')); });
+function askFor() { $('#at').textContent = 'Where should the drawing go?'; $('#af').innerHTML = `<div class="ui-dialog__body"><p style="margin-bottom:16px">${words(r)}, size ${size}. ${usd(cost())}.</p><div class="ui-field"><label class="ui-label" for="em">Email</label><input class="ui-input" id="em" type="email" autocomplete="email" aria-describedby="ee"><p class="ui-error" id="ee" hidden>Write the whole address, such as name@mail.example</p></div></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary ui-btn--lg">Pay $150</button></div>`; }
+function sent(m) { $('#at').textContent = `Your drawing comes by ${dm(plus(7))}`; $('#af').innerHTML = `<div class="ui-dialog__body"><p>It goes to ${esc(m)}. Say yes and we make the ring, or tell us what to change. If you say no, you get $100 back.</p></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Done</button></div>`; $('#at').focus(); ui.settle($('#af')); }
+$('#opts').addEventListener('submit', (e) => { e.preventDefault(); askFor(); ui.open('ask'); $('#em').focus(); });
+$('#af').addEventListener('submit', (e) => { e.preventDefault(); const m = $('#em'); if (!m) return; const ok = /^\S+@\S+\.\S+$/.test(m.value.trim()); $('#ee').hidden = ok; if (!ok) { m.setAttribute('aria-invalid', 'true'); m.focus(); return; } sent(m.value.trim()); });
+draw(); if (ui.state === 'find-my-size') addEventListener('load', () => { step = 2; sizer(); ui.open('sizer'); }); if (ui.state === 'drawing-ordered') addEventListener('load', () => { askFor(); ui.open('ask'); sent('noor@mail.example'); });
+</script>
+</body>
+</html>

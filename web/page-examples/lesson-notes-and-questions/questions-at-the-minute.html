@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Questions at the minute</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.top { display: flex; align-items: center; gap: var(--sp-3); min-height: 52px; padding: 6px var(--sp-6); border-bottom: 1px solid var(--line); }
+.top b { font-weight: var(--fw-strong); } .top span { margin-left: auto; color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; }
+h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; text-wrap: balance; }
+h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+p { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; }
+.at { flex: none; display: inline-flex; align-items: center; justify-content: center; min-height: 28px; padding: 0 8px; border: 1px solid var(--line-press); border-radius: var(--r-sm); background: var(--surface); color: var(--accent); font: inherit; font-size: var(--fs-13); font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; cursor: pointer; } .at:hover { background: var(--wash-1); }
+@media (max-width: 640px) { .top { padding: 6px var(--sp-4); } .at { min-height: 44px; min-width: 52px; } }
+/* the video: a shared screen drawn from the time */
+.film { min-width: 0; } .film__pic { position: relative; container-type: inline-size; overflow: hidden; border-radius: var(--r-lg); background: color-mix(in oklab, var(--text) 9%, var(--bg)); }
+.film__in { height: 56.25cqw; padding: 2.4cqw 5cqw 0; font-size: 2.15cqw; }
+.sheet { overflow: hidden; border: 1px solid var(--line); border-radius: .5em; background: var(--surface); color: var(--text); } .sheet p { margin: 0; padding: .5em 1em; border-bottom: 1px solid var(--line); font-family: var(--font-mono); font-size: 1.15em; } .sheet p span { margin-right: 1em; color: var(--text-muted); }
+.sheet table { width: 100%; border-collapse: collapse; table-layout: fixed; font-variant-numeric: tabular-nums; } .sheet td { height: 2.5em; padding: 0 .7em; border: 1px solid var(--line); text-align: right; white-space: nowrap; } .sheet td:first-child { text-align: left; } .sheet tr:first-child td { font-weight: var(--fw-strong); } .sheet td.is-bad { background: color-mix(in oklab, var(--bad) 11%, var(--surface)); } .sheet td.is-on { box-shadow: inset 0 0 0 .16em var(--accent); } .sheet td.is-empty { box-shadow: inset 0 0 0 .16em var(--warn); }
+.film__key { display: grid; place-content: center; justify-items: center; gap: .5em; height: 44cqw; font-size: 2.6cqw; } .film__key b { padding: .35em .8em; border: 1px solid var(--line-press); border-bottom-width: .16em; border-radius: .25em; background: var(--surface); font-family: var(--font-mono); font-size: 2.3em; line-height: 1.2; } .film__key span { font-family: var(--font-mono); font-size: 1.3em; }
+.film__words { position: absolute; left: 50%; bottom: 1.6cqw; width: max-content; max-width: 90%; margin: 0; padding: 5px 12px; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); font-size: clamp(13px, 2cqw, 18px); line-height: 1.4; text-align: center; transform: translateX(-50%); }
+.film__bar { display: flex; align-items: center; gap: var(--sp-2); min-height: 48px; } .film__bar time { font-size: var(--fs-13); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.film__line { position: relative; flex: 1; min-width: 0; display: grid; align-items: center; } .film__line .ui-range { width: 100%; } .film__marks { position: absolute; inset: 0 8px; pointer-events: none; }
+.film__marks button { position: absolute; top: 50%; width: 24px; height: 24px; margin: -29px 0 0 -12px; padding: 0; border: 0; background: none; pointer-events: auto; cursor: pointer; } .film__marks button::after { content: ""; position: absolute; left: 7px; bottom: 2px; width: 10px; height: 10px; border-radius: 50% 50% 50% 0; background: var(--text-muted); transform: rotate(-45deg); } .film__marks button.is-on::after, .film__marks button:hover::after { background: var(--accent); }
+@media (max-width: 640px) { .film__pic { border-radius: 0; } .film__in { height: 68cqw; font-size: 2.5cqw; padding-inline: 3cqw; } .film__key { height: 54cqw; } .film__bar { padding: 0 var(--sp-3) 0 var(--sp-1); } .film__marks button { pointer-events: none; } }
+.q { padding: var(--sp-4) 0; border-top: 1px solid var(--line); } .q__row { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: var(--sp-3); align-items: start; }
+.vote { display: grid; justify-items: center; align-content: center; gap: 0; width: 52px; min-height: 48px; padding: 4px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; line-height: 18px; cursor: pointer; } .vote:hover { background: var(--wash-1); } .vote[aria-pressed="true"] { border-color: var(--accent); background: var(--wash-accent); color: var(--accent); }
+.q__open { display: block; width: 100%; padding: 2px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .q__open b { display: block; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .q__open:hover b { text-decoration: underline; text-underline-offset: 3px; } .q__open small { color: var(--text-muted); font-size: var(--fs-13); } .q__open .is-ok { color: var(--good); font-weight: var(--fw-medium); }
+.q__in { margin: var(--sp-2) 0 0 64px; } .q__in > p { margin: 0 0 var(--sp-3); overflow-wrap: anywhere; } .re { margin: var(--sp-3) 0; } .re p { margin: 2px 0 0; overflow-wrap: anywhere; } .re header { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: var(--fs-13); } .re--best { padding: var(--sp-3) var(--sp-4); border-radius: var(--r-md); background: var(--surface-2); }
+.q__in form { display: flex; align-items: flex-end; gap: var(--sp-2); margin-top: var(--sp-3); } .q__in textarea { flex: 1; min-width: 0; min-height: 40px; height: 40px; padding-top: 8px; field-sizing: content; }
+@media (max-width: 640px) { .q__in { margin-left: 0; margin-top: var(--sp-3); } }
+.page { display: grid; grid-template-columns: minmax(0, 1fr) 420px; min-height: calc(100dvh - 53px); } .page > * { min-width: 0; } main { padding: var(--sp-5) var(--sp-6); } h1 { margin-bottom: var(--sp-3); }
+.side { display: flex; flex-direction: column; height: calc(100dvh - 53px); position: sticky; top: 0; border-left: 1px solid var(--line); } .side__head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); min-height: 60px; padding: 8px var(--sp-5); } #list { position: relative; flex: 1; overflow: auto; padding: 0 var(--sp-3) var(--sp-10); }
+.m { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: var(--sp-2); padding: var(--sp-3) var(--sp-2); border-radius: var(--r-lg); } .m.is-now { background: var(--wash-accent); } .m .q__open b { font-size: var(--fs-14); line-height: 20px; } .m .q__in { grid-column: 2; margin: 0; } .m .re--best { padding: 0; background: none; } .m .q__in .vote { display: inline-flex; align-items: center; width: auto; min-height: 32px; gap: 6px; padding: 0 10px; font-size: var(--fs-13); }
+.askbar { margin-top: var(--sp-2); } #ask { min-width: 160px; } #form { display: grid; gap: var(--sp-3); padding: var(--sp-4); border: 1px solid var(--accent); border-radius: var(--r-lg); } #form blockquote { margin: 0; padding: var(--sp-2) var(--sp-3); border-radius: var(--r-md); background: var(--surface-2); } #form p { margin: 0; } [hidden] { display: none !important; }
+@media (max-width: 860px) { .page { display: block; } main { position: sticky; top: 0; z-index: 3; padding: 0 0 var(--sp-3); background: var(--surface); border-bottom: 1px solid var(--line); } main:has(#form:not([hidden])) { position: static; } h1 { display: none; } .askbar { margin: 0 var(--sp-4); } #ask { width: 100%; } .side { position: static; height: auto; border: 0; } #list { overflow: visible; padding-bottom: 60dvh; } .m .q__in .vote { min-height: 44px; } }
+</style>
+</head>
+<body>
+<header class="top"><b>Spreadsheets for work</b><span>Lesson 9 of 24</span></header>
+<div class="page">
+  <main><h1>Keep one cell fixed when you copy a formula</h1><div id="film"></div>
+    <div class="askbar"><button class="ui-btn ui-btn--primary ui-btn--lg" id="ask" type="button"></button>
+      <form id="form" hidden><h2 id="at-t"></h2><blockquote id="said"></blockquote><textarea class="ui-textarea" id="text" rows="2" aria-labelledby="at-t" placeholder="What do you not understand here?"></textarea><p class="ui-error" id="fail" hidden><i data-ui-icon="alert sm"></i><span>Not posted: no connection. Your question is still here.</span></p><div class="ui-row"><button class="ui-btn ui-btn--primary">Post question</button><button class="ui-btn ui-btn--ghost" type="button" id="stop">Cancel</button></div></form></div></main>
+  <aside class="side" aria-labelledby="qt"><div class="side__head"><h2 id="qt">Questions by minute</h2></div><div id="list"></div><div class="ui-empty" id="none" hidden><h3>No questions in this video yet</h3><p>Ask at the moment you get lost. Jana sees the same picture you do.</p></div></aside>
+</div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, clamp = (n, a, b) => Math.min(b, Math.max(a, n));
+const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+const TITLE = 'Keep one cell fixed when you copy a formula';
+const END = 172;
+const WORDS = [
+  [0, 'Priya sold 42,500 this month, and her commission is 8 per cent.'], [7, 'The rate sits in one place, in cell E2.'], [14, 'So in C2 we write B2 times E2, and the answer is right.'],
+  [24, 'Now copy that formula down to everybody else.'], [31, 'And every other commission comes out as nothing.'],
+  [40, 'Look at what C3 holds now: B3 times E3.'], [48, 'B2 has become B3, and that is what we wanted.'], [56, 'But E2 has become E3, and E3 is empty.'], [65, 'A copied formula moves every cell in it by the same step.'],
+  [76, 'To keep a cell where it is, put a dollar sign before the letter and before the number.'], [88, 'So write B2 times dollar E dollar 2, and copy it down again.'], [98, 'Now every row finds the rate, and all five answers are right.'],
+  [110, 'You do not have to type the dollar signs.'], [116, 'Click the cell in the formula and press F4.'], [124, 'On some laptops you hold Fn and press F4.'],
+  [134, 'One dollar sign locks one half.'], [141, 'Before the letter it locks the column, before the number it locks the row.'], [153, 'You need that when you copy to the side as well as down.'], [162, 'Now try it yourself, with five prices and one discount.'],
+];
+const PEOPLE = [['Priya', 42500], ['Malik', 38200], ['Imogen', 51900], ['Tomasz', 27400], ['Ana', 33750]];
+function picture(t) {
+  if (t >= 110 && t < 134) return '<div class="film__key"><b>F4</b><span>E2 &rarr; $E$2</span></div>';
+  if (t >= 134) return '<div class="film__key"><span>$E2 locks the column</span><span>E$2 locks the row</span><span>$E$2 locks both</span></div>';
+  const copied = t >= 24, fixed = t >= 98, wrong = t >= 31 && !fixed, bar = fixed ? ['C3', '=B3*$E$2'] : t >= 88 ? ['C2', '=B2*$E$2'] : t >= 40 ? ['C3', '=B3*E3'] : ['C2', '=B2*E2'];
+  const n = (v, d = 0) => v.toLocaleString('en-AU', { minimumFractionDigits: d });
+  return `<div class="sheet"><p><span>${bar[0]}</span>${bar[1]}</p><table><tr><td>Name</td><td>Sales</td><td>Commission</td><td>Rate</td></tr>${PEOPLE.map(([who, v], i) =>
+    `<tr><td>${who}</td><td>${n(v)}</td><td class="${wrong && i ? 'is-bad ' : ''}${bar[0] === `C${i + 2}` ? 'is-on' : ''}">${!i || fixed ? n(v * .08, 2) : copied && t >= 31 ? '0.00' : ''}</td><td class="${i === 1 && t >= 56 && t < 88 ? 'is-empty' : ''}">${i ? '' : '8%'}</td></tr>`).join('')}</table></div>`;
+}
+const wordAt = (t) => WORDS.findLast(([a]) => a <= t);
+/* film(place, { at, marks, time }): marks() gives [{ t, id, label }], time(t) runs when the second changes */
+function film(place, { at = 0, marks = () => [], time = () => {}, pick = () => {} } = {}) {
+  place.classList.add('film');
+  place.innerHTML = `<div class="film__pic"><div class="film__in" role="img" aria-label="A spreadsheet with sales and commission"></div><p class="film__words"></p></div>
+    <div class="film__bar"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-play aria-label="Play">${ui.icon('play')}</button><div class="film__line"><input class="ui-range" type="range" min="0" max="${END}" value="${at}" aria-label="Place in the video"><div class="film__marks"></div></div><time></time></div>`;
+  const pic = $('.film__in', place), cap = $('.film__words', place), line = $('input', place), btn = $('[data-play]', place), pins = $('.film__marks', place);
+  let shown = -1, drawn = '', last = 0;
+  const f = { t: at, playing: false,
+    draw() { const s = Math.floor(f.t); if (s === shown) return; shown = s; const p = picture(s); if (p !== drawn) pic.innerHTML = drawn = p; cap.textContent = wordAt(s)[1]; line.value = s; line.setAttribute('aria-valuetext', clock(s)); $('time', place).textContent = `${clock(s)} / ${clock(END)}`; f.lit(); time(s); },
+    set(on) { if (on && f.t >= END) f.t = 0; f.playing = on; btn.innerHTML = ui.icon(on ? 'pause' : 'play'); btn.setAttribute('aria-label', on ? 'Pause' : 'Play'); last = 0; if (on) requestAnimationFrame(step); },
+    play() { f.set(true); }, pause() { f.set(false); }, seek(t) { f.t = clamp(t, 0, END); f.draw(); },
+    marks() { pins.innerHTML = marks().map((m) => `<button type="button" tabindex="-1" data-t="${m.t}" data-id="${m.id}" aria-label="${esc(m.label)}, ${clock(m.t)}" style="left:${m.t / END * 100}%"></button>`).join(''); f.lit(); },
+    lit() { const now = $$('button', pins).findLast((b) => +b.dataset.t <= f.t + .5 && f.t - b.dataset.t < 12); $$('button', pins).forEach((b) => b.classList.toggle('is-on', b === now)); } };
+  const step = (n) => { if (!f.playing) return; if (last && !hf.paused) f.t += Math.min(.25, (n - last) / 1000); last = n; if (f.t >= END) { f.t = END; f.set(false); } f.draw(); requestAnimationFrame(step); };
+  btn.onclick = () => f.set(!f.playing); line.oninput = () => f.seek(+line.value);
+  pins.onclick = (e) => { const b = e.target.closest('button'); if (b) { f.seek(+b.dataset.t); pick(b.dataset.id); } };
+  f.marks(); queueMicrotask(() => f.draw()); return f;
+}
+const TEACHER = 'Jana Novak';
+let asks = [
+  { id: 1, t: 116, who: 'Amira Haddad', when: '9 days ago', votes: 14, title: 'F4 turns down the volume on my laptop', text: 'I click E2 in the formula and press F4, and only the sound changes.', re: [{ who: TEACHER, when: '8 days ago', text: 'Then your keys do other jobs first. Hold Fn and press F4.', best: true }, { who: 'Leo Brandt', when: '8 days ago', text: 'On mine, Fn and Esc switches it for good.' }] },
+  { id: 2, t: 98, who: 'Leo Brandt', when: '3 weeks ago', votes: 9, title: 'Does it also work when I copy to the right?', text: 'My months are next to each other, not below.', re: [{ who: TEACHER, when: '3 weeks ago', text: 'Yes. To the right the letter moves instead of the number, so B2 becomes C2. $E$2 stays where it is either way.', best: true }] },
+  { id: 3, t: 76, who: 'Sanne de Wit', when: 'Yesterday', votes: 6, title: 'What if the rate is on another sheet?', text: 'We keep all rates on a sheet called Rates. Where do the dollar signs go then?', re: [] },
+  { id: 4, t: 141, who: 'Tomasz Lis', when: '12 days ago', votes: 4, title: 'When would I lock only the row?', text: 'I understand both signs, but not one of them.', re: [{ who: 'Priya Raghunathan', when: '12 days ago', text: 'A price table: quantities down the side, discounts across the top. The discount needs its row locked, the quantity its column.' }] },
+  { id: 5, t: 31, who: 'Ana Ferreira', when: '5 days ago', votes: 2, title: 'Mine shows an error sign and not 0.00', text: 'There is a word in E3 in my sheet. Is that why?', re: [{ who: TEACHER, when: '4 days ago', text: 'Exactly. A number times a word gives an error, a number times an empty cell gives 0.', best: true }] },
+];
+const voted = new Set(), solved = (q) => q.re.some((r) => r.best);
+const state = (q) => solved(q) ? `<span class="is-ok">Answered</span>` : q.re.length ? `${q.re.length} ${q.re.length === 1 ? 'reply' : 'replies'}` : 'No answer yet';
+const voteBtn = (q) => `<button class="vote" type="button" data-vote="${q.id}" aria-pressed="${voted.has(q.id)}" aria-label="I have this question too, ${q.votes}" title="I have this too">${ui.icon('chevron-up', 'sm')}<span>${q.votes}</span></button>`;
+const replies = (q) => q.re.map((r) => `<div class="re ${r.best ? 're--best' : ''}"><header><b>${esc(r.who)}</b>${r.who === TEACHER ? '<span class="ui-badge">Teacher</span>' : ''}<span class="ui-muted">${r.when}</span></header><p>${esc(r.text)}</p></div>`).join('');
+const vote = (id) => { const q = asks.find((x) => x.id === id); if (q.mine) { ui.toast('This is your own question'); return; } voted.has(id) ? (voted.delete(id), q.votes--) : (voted.add(id), q.votes++); $$(`[data-vote="${id}"]`).forEach((b) => { b.setAttribute('aria-pressed', voted.has(id)); b.setAttribute('aria-label', `I have this question too, ${q.votes}`); $('span', b).textContent = q.votes; }); };
+let open = 0, asked = null, resume = false, now = 0; const list = $('#list'), form = $('#form'), text = $('#text');
+const card = (q) => `<article class="m" data-id="${q.id}"><button class="at" type="button" data-go aria-label="Play from ${clock(q.t)}">${clock(q.t)}</button><button class="q__open" type="button" aria-expanded="${open === q.id}"><b>${esc(q.title)}</b><small>${state(q)}</small></button>${open === q.id ? `<div class="q__in">${q.text ? `<p>${esc(q.text)}</p>` : ''}${replies(q)}${q.mine ? '<p class="ui-small ui-muted">Jana usually answers within a day. You get an email.</p>' : `<button class="vote" type="button" data-vote="${q.id}" aria-pressed="${voted.has(q.id)}" aria-label="I have this question too, ${q.votes}">I have this too <span>${q.votes}</span></button>`}</div>` : ''}</article>`;
+/* the list follows the video: the question last passed is open until the next one comes */
+function follow(t) { if (asked === null) $('#ask').textContent = `Ask at ${clock(t)}`; const q = asks.toSorted((a, b) => a.t - b.t).findLast((x) => x.t <= t + .5); const i = q?.id || 0; if (i === now) return; now = i; if (video.playing || !open) open = i; draw(); if (video.playing) toNow(); }
+const toNow = () => { const c = $('.is-now', list); if (!c) return; if (matchMedia('(max-width:860px)').matches) scrollTo({ top: scrollY + c.getBoundingClientRect().top - $('main').offsetHeight - 8, behavior: 'smooth' }); else list.scrollTo({ top: c.offsetTop - 60, behavior: 'smooth' }); };
+function draw() { asks.sort((a, b) => a.t - b.t); list.innerHTML = asks.map(card).join(''); $(`[data-id="${now}"]`, list)?.classList.add('is-now'); list.hidden = !asks.length; $('#none').hidden = !!asks.length; }
+const video = film($('#film'), { at: 108, marks: () => asks.map((q) => ({ ...q, label: q.title })), time: (t) => follow(t), pick: (i) => { open = +i; draw(); toNow(); } });
+$('#ask').onclick = () => { asked = Math.floor(video.t); resume = video.playing; video.pause(); $('#at-t').textContent = `Your question at ${clock(asked)}`; $('#said').textContent = `“${wordAt(asked)[1]}”`; form.hidden = false; $('#ask').hidden = true; text.focus(); };
+const shut = () => { asked = null; form.hidden = true; $('#fail').hidden = true; $('#ask').hidden = false; $('#ask').textContent = `Ask at ${clock(video.t)}`; };
+$('#stop').onclick = () => { shut(); $('#ask').focus(); if (resume) video.play(); }; text.onkeydown = (e) => { if (e.key === 'Escape') $('#stop').click(); if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) form.requestSubmit(); };
+form.onsubmit = (e) => { e.preventDefault(); const v = text.value.trim(); if (!v) { text.focus(); return; } if (ui.state === 'error') { $('#fail').hidden = false; return; }
+  const q = { id: 50 + asks.length, t: asked, who: 'You', mine: true, when: 'Just now', votes: 1, title: v, text: '', re: [] }; asks.push(q); text.value = ''; open = now = q.id; shut(); draw(); video.marks(); toNow(); $('#ask').focus(); ui.toast(`Question posted at ${clock(q.t)}`, resume ? {} : { action: 'Play on', onAction: () => video.play() }); if (resume) video.play(); };
+list.onclick = (e) => { const c = e.target.closest('.m'), v = e.target.closest('[data-vote]'); if (v) { vote(+v.dataset.vote); return; } if (!c) return; const q = asks.find((x) => x.id === +c.dataset.id); if (e.target.closest('[data-go]')) { open = q.id; video.seek(q.t); draw(); video.play(); $(`[data-id="${q.id}"] [data-go]`).focus({ preventScroll: true }); } else if (e.target.closest('.q__open')) { open = open === q.id ? 0 : q.id; draw(); $(`[data-id="${q.id}"] .q__open`).focus({ preventScroll: true }); } };
+document.addEventListener('ui:state', () => { if (ui.state === 'empty') { asks = []; now = open = 0; } draw(); video.marks(); if (ui.state === 'ask' || ui.state === 'error') queueMicrotask(() => { video.seek(60); $('#ask').click(); text.value = 'Why is E3 used at all? I never typed it.'; if (ui.state === 'error') $('#fail').hidden = false; }); });
+</script>
+</body>
+</html>

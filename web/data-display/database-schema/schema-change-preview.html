@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schema change preview (migration review)</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } .page { max-width: 800px; margin: 0 auto; padding: 36px 32px 96px; } h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); } .lead { margin: 4px 0 24px; color: var(--text-muted); }
+  .ch { padding: 20px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 0 12px; } .ch h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .ch > .ui-icon, .ch > .ui-spinner { margin-top: 2px; color: var(--text-muted); } .ch.warn > .ui-icon { color: var(--warn); } .ch.bad > .ui-icon { color: var(--bad); } .ch.ok > .ui-icon { color: var(--good); } .ch p { margin: 2px 0 0; } .ch p.soft { color: var(--text-muted); }
+  .df { margin: 12px 0 0; border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; font: 13px/20px var(--font-mono); } .df div { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 8px; padding: 5px 12px; overflow-wrap: anywhere; } .df .t { background: var(--bg); color: var(--text-muted); display: block; } .df .add { background: color-mix(in oklab, var(--good) 13%, transparent); } .df .del { background: color-mix(in oklab, var(--bad) 11%, transparent); }
+  .ch .ui-choices { margin-top: 16px; } .fill { display: flex; align-items: center; gap: 8px; margin: 4px 0 0 28px; max-width: 280px; } details { border-top: 1px solid var(--line); padding: 12px 0; } summary { cursor: pointer; font-weight: 500; min-height: 28px; } details .ui-code { margin-top: 8px; } .foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; border-top: 1px solid var(--line); padding-top: 20px; } .foot p { margin: 0; color: var(--text-muted); }
+  @media (max-width: 640px) { .page { padding: 20px 16px 60px; } .ch { gap: 0 8px; } .foot > .ui-btn { flex: 1 1 100%; } summary { min-height: 44px; padding-top: 10px; } .fill { max-width: none; } }
+</style>
+</head>
+<body>
+<main class="page"><h1 id="h" tabindex="-1"></h1><p class="lead" id="lead"></p><div id="top"></div><div id="list"></div><details id="sqlbox"><summary>Show the SQL</summary><div class="ui-code"><div class="ui-code__head">In this order<button class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-copy="#sql">Copy</button></div><pre id="sql" tabindex="0"></pre></div></details><div class="foot" id="foot"></div></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), { icon, escape: esc } = ui;
+let S, timers = [];
+/* The worst comes first: what cannot run, then what loses data, then the rest */
+const list = () => [
+  { id: 'phone', cls: 'bad', title: S.how === 'skip' ? 'Leave phone optional in customers' : 'Make phone required in customers', note: S.how === 'fill' ? `312 customers get \u201C${esc(S.fill || '...')}\u201D as their phone.` : S.how === 'skip' ? 'Nothing changes. This step is left out.' : '312 of 8,940 customers have no phone, so this cannot run yet.', table: 'customers', diff: S.how === 'skip' ? [] : [['\u2212', 'phone  text, can be empty'], ['+', 'phone  text, required']], sql: S.how === 'skip' ? '' : `update customers set phone = '${(S.fill || '').replace(/'/g, "''")}' where phone is null;\nalter table customers alter column phone set not null;` },
+  { id: 'fax', cls: 'warn', title: 'Remove fax from customers', note: `1,904 fax numbers are deleted. ${S.copy ? 'A copy is kept for 30 days.' : 'They cannot be brought back.'}`, table: 'customers', diff: [['\u2212', 'fax  text, can be empty']], sql: `${S.copy ? 'create table customers_fax_copy as select id, fax from customers where fax is not null;\n' : ''}alter table customers drop column fax;` },
+  { id: 'gift', cls: 'ok', title: 'Add gift_note to orders', note: 'Nothing is lost. The 48,210 orders so far have an empty note.', table: 'orders', diff: [['+', 'gift_note  text, can be empty']], sql: 'alter table orders add column gift_note text;' }];
+const ready = () => S.how === 'skip' || (S.how === 'fill' && S.fill.trim());
+function draw() {
+  const l = list(), run = l.filter((c) => c.sql), n = run.length, m = S.mode;
+  $('#h').textContent = m === 'done' ? `${n} changes are live` : m === 'running' ? `Running ${n} changes` : m === 'stopped' ? 'Stopped. Nothing was changed' : `${n} changes to the live database`;
+  $('#lead').textContent = m === 'done' ? 'Finished at 2:41 pm, after 4 seconds. The shop kept working.' : m === 'stopped' ? 'The first step had worked and was taken back.' : 'By Malik Osei. Tried on a copy this morning.';
+  $('#top').innerHTML = m === 'stopped' ? `<div class="ui-alert ui-alert--bad" style="margin-bottom:24px">${icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">customers was in use for more than 30 seconds</p><p>The nightly export was reading it. It ends at about 3:00 pm.</p></div></div>` : '';
+  $('#list').innerHTML = l.map((c) => { const k = run.indexOf(c), busy = m === 'running' && k === S.at, over = m === 'done' || (m === 'running' && k >= 0 && k < S.at), cls = !c.sql || over ? 'ok' : c.id === 'phone' && ready() ? '' : c.cls; return `<section class="ch ${over ? 'ok' : cls}">${busy ? '<span class="ui-spinner ui-spinner--sm" role="img" aria-label="Running"></span>' : icon(over ? 'check' : !c.sql ? 'minus' : cls === 'bad' ? 'x-circle' : cls === 'warn' ? 'alert' : 'check')}<div><h2>${c.title}</h2><p class="${cls === 'bad' ? '' : 'soft'}" id="n-${c.id}">${c.note}</p>${c.diff.length && m !== 'done' ? `<div class="df"><div class="t">${c.table}</div>${c.diff.map(([s, t]) => `<div class="${s === '+' ? 'add' : 'del'}"><span>${s}</span><span>${t}</span></div>`).join('')}</div>` : ''}${m ? '' : c.id === 'phone' ? `<div class="ui-choices" role="radiogroup" aria-label="What about the 312 customers without a phone?"><label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="fill"${S.how === 'fill' ? ' checked' : ''}><span>Fill the empty ones with</span></label><div class="fill"><input class="ui-input" id="fill" aria-label="Fill with" value="${esc(S.fill)}" autocomplete="off"></div><label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="skip"${S.how === 'skip' ? ' checked' : ''}><span>Leave phone optional</span></label></div>` : c.id === 'fax' ? `<div class="ui-choices"><label class="ui-choice"><input class="ui-check" type="checkbox" id="copy"${S.copy ? ' checked' : ''}><span>Keep a copy for 30 days</span></label></div>` : ''}</div></section>`; }).join('');
+  rest();
+}
+function rest() {
+  const run = list().filter((c) => c.sql), n = run.length, m = S.mode; $('#sql').textContent = run.map((c) => c.sql).join('\n\n');
+  $('#foot').innerHTML = m === 'running' ? '<p>You can close this page. All of it works, or none of it.</p>' : m === 'done' ? '<button class="ui-btn" data-a="undo">Undo all changes</button><p>Possible until 3:11 pm. What was entered since then is lost.</p>' : m === 'stopped' ? '<button class="ui-btn ui-btn--primary" data-a="run">Try again</button><button class="ui-btn" data-a="back">Look at the changes</button>' : `<button class="ui-btn${ready() ? ' ui-btn--primary' : ''}" data-a="run"${ready() ? '' : ' aria-disabled="true" aria-describedby="why"'}>Run ${n} changes</button><p id="why">${ready() ? 'About 4 seconds. You can undo it for 30 minutes.' : 'First decide about the 312 customers without a phone.'}</p>`;
+}
+function update() { const l = list(); l.forEach((c) => { $(`#n-${c.id}`).innerHTML = c.note; }); rest(); }
+document.addEventListener('input', (e) => { if (e.target.id === 'fill') { S.fill = e.target.value; S.how = 'fill'; $('[value=fill]').checked = true; update(); } });
+document.addEventListener('change', (e) => { const t = e.target; if (t.name === 'how') { S.how = t.value; draw(); $(`[value="${t.value}"]`).focus(); } if (t.id === 'copy') { S.copy = t.checked; draw(); $('#copy').focus(); } });
+function run() { S.mode = 'running'; S.at = 0; draw(); $('#h').focus(); scrollTo(0, 0); const n = list().filter((c) => c.sql).length; for (let i = 1; i <= n; i++) timers.push(setTimeout(() => { if (i === n) { S.mode = 'done'; draw(); $('#h').focus(); ui.settle($('#foot')); } else { S.at = i; draw(); } }, i * 1400)); }
+document.addEventListener('click', (e) => { const a = e.target.closest('[data-a]')?.dataset.a; if (a === 'run') { if (!ready()) { $('[name=how]').focus(); return ui.say('First decide about the 312 customers without a phone.'); } run(); } if (a === 'back' || a === 'undo') { S.mode = ''; draw(); $('#h').focus(); scrollTo(0, 0); if (a === 'undo') ui.toast('Everything is as it was at 2:40 pm'); } });
+document.addEventListener('ui:state', () => { timers.forEach(clearTimeout); timers = []; const s = ui.state; S = { how: s === 'default' ? '' : 'fill', fill: s === 'default' ? 'not given' : 'not given', copy: true, mode: { done: 'done', stopped: 'stopped' }[s] || '', at: 0 }; draw(); });
+</script>
+</body>
+</html>

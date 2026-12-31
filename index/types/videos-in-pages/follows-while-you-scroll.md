@@ -75,3 +75,4 @@ A bar at the bottom, 8 px from the edges: picture 124 px wide, title and time, t
 
 - [Video with still picture and play button](https://mj1618.github.io/handfeel-ux-atlas/index/types/videos-in-pages/still-with-play-button.md): A chosen picture with a play button and the length; press it and it plays right there.
 - [Player with transcript](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages/player-with-transcript.md) in Video and audio pages: Everything that is said stands beside the video. Search it, press a sentence, hear it.
+- Alternative to [Open in its own window (pop-out)](https://mj1618.github.io/handfeel-ux-atlas/index/types/windows-and-panels/pop-out-window.md) in Windows and movable panels: Press Pop out and one part of the page moves to its own window, for example on a second screen.

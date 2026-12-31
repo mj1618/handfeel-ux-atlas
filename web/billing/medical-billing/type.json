@@ -1,0 +1,861 @@
+{
+  "id": "medical-billing",
+  "name": "Medical bills and insurance claims",
+  "section": "billing",
+  "job": "Find out what the insurer covers, claim it, and show the patient what is left to pay.",
+  "summary": "Eligibility check for one patient or a whole day, claim editor and form, claim by photo, patient statement.",
+  "usefulness": 29,
+  "aka": [
+    "eligibility check",
+    "insurance verification",
+    "benefits check",
+    "batch eligibility",
+    "insurance claim form",
+    "claim editor",
+    "claim form look-alike",
+    "CMS-1500",
+    "HCFA 1500",
+    "UB04",
+    "health claim",
+    "medical claim",
+    "file a claim",
+    "make a claim",
+    "claims",
+    "superbill",
+    "medical bill",
+    "patient statement",
+    "explanation of benefits"
+  ],
+  "tags": [
+    "health",
+    "insurance",
+    "clinic",
+    "copay",
+    "deductible",
+    "claim",
+    "statement"
+  ],
+  "decide": [
+    {
+      "if": "The patient stands at the desk and you must say what they pay today",
+      "use": "insurance-eligibility-check",
+      "because": "The amount to take is the largest thing, and the reason stands below it."
+    },
+    {
+      "if": "You see more than about ten insured patients a day",
+      "use": "batch-eligibility-check",
+      "because": "The computer asks overnight. People only see those with a problem, a day before the visit."
+    },
+    {
+      "if": "Staff write claims and few of them know the codes by heart",
+      "use": "medical-claim-editor",
+      "because": "Each mistake is a sentence that leads to the place, before the insurer finds it."
+    },
+    {
+      "if": "Trained billers type from paper, or an insurer still wants the printed form",
+      "use": "claim-form-look-alike",
+      "because": "They know the boxes by number and type without looking."
+    },
+    {
+      "if": "The patient paid and wants the money back",
+      "use": "claim-from-a-receipt-photo",
+      "because": "They have a bill and a phone, no codes."
+    },
+    {
+      "if": "The insurer has paid and the patient owes the rest",
+      "use": "patient-statement",
+      "because": "One amount, and four steps that show where it comes from."
+    }
+  ],
+  "compare": {
+    "criteria": [
+      "Who uses it",
+      "What you see first",
+      "Work for the person",
+      "Finds mistakes",
+      "On a phone"
+    ],
+    "rows": {
+      "insurance-eligibility-check": [
+        "Front desk",
+        "What to take today",
+        "One press per patient",
+        "Before the visit",
+        "Good"
+      ],
+      "batch-eligibility-check": [
+        "Front desk, the day before",
+        "Who has a problem",
+        "Only the few exceptions",
+        "A day before the visit",
+        "Good"
+      ],
+      "medical-claim-editor": [
+        "Any clinic staff",
+        "What is still wrong",
+        "Correct what is listed",
+        "Before it is sent",
+        "Works, slower"
+      ],
+      "claim-form-look-alike": [
+        "Trained billers",
+        "The form they know",
+        "Type about 40 boxes",
+        "Empty boxes, few rules",
+        "Only for one box"
+      ],
+      "claim-from-a-receipt-photo": [
+        "The patient",
+        "Their bill, read out",
+        "One photo, check three fields",
+        "A bill without codes",
+        "Best place for it"
+      ],
+      "patient-statement": [
+        "The patient",
+        "What they owe",
+        "Read one figure, pay",
+        "Compare with the insurer’s letter",
+        "Good"
+      ]
+    }
+  },
+  "smallVariations": [
+    "Two insurers for one patient: a second answer under the first",
+    "Teeth, eyes or hospital instead of therapy: other codes and an extra column for the tooth",
+    "A family on one statement, one block for each person",
+    "Pay on the phone, by post or at the desk",
+    "Logo and address of the clinic on the printed statement",
+    "Dates as month first or day first"
+  ],
+  "pitfalls": [
+    "\"Active\" shown as if it meant paid. An active plan can still exclude this treatment, so ask for the treatment.",
+    "A table of forty benefits before the one amount the desk needs.",
+    "Letting an old answer stand after the member ID was changed.",
+    "\"Rejected: AAA 72\". Say it in words: the insurer knows another birth date.",
+    "Sending the bill before the insurer has answered. People pay too much, or panic.",
+    "The full charge as the largest number on the statement. Nobody with insurance pays it.",
+    "Treating the estimate as a promise. The insurer decides after the claim.",
+    "Codes that have been retired. Offer the ones that replaced them."
+  ],
+  "usedIn": [
+    "health-screen",
+    "patient-records"
+  ],
+  "goesWith": [
+    "patient-forms",
+    "patient-lists",
+    "diagnosis-lists",
+    "pay-invoice-pages",
+    "claims-and-incidents"
+  ],
+  "sources": [
+    {
+      "title": "Review patient benefits",
+      "url": "https://www.stedi.com/docs/providers/providers-review-patient-benefits",
+      "publisher": "Stedi",
+      "howUsed": "Result banner Active, Inactive, Investigate or Failed. Network is often not answered, and active is no guarantee of payment.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "How to estimate patient responsibility using a 271 eligibility response",
+      "url": "https://www.stedi.com/blog/how-to-estimate-patient-responsibility-using-a-271-eligibility-response",
+      "publisher": "Stedi",
+      "howUsed": "What copay, deductible, coinsurance and out-of-pocket maximum mean, and that limits hide in messages.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Run Batch Eligibility Check",
+      "url": "https://helpme.tebra.com/01_Kareo_PM/07_Appointments/Batch_Eligibility_Check/Run_Batch_Eligibility_Check",
+      "publisher": "Tebra (Kareo)",
+      "howUsed": "One check for a whole day: eligible, ineligible, unknown and self-pay, and who is skipped. Basis for batch-eligibility-check.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Insurance eligibility checks",
+      "url": "https://help.gethealthie.com/article/1161-change-healthcare-eligibility-checks",
+      "publisher": "Healthie",
+      "howUsed": "A Check Eligibility button on the client, a green or red banner, and missing information.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Claim Edit Window",
+      "url": "https://www.opendental.com/manual243/claimedit.html",
+      "publisher": "Open Dental",
+      "howUsed": "Statuses of a claim, the grid of procedures with fee, deductible, estimate and write-off. Basis for medical-claim-editor.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Troubleshooting insurance claim errors",
+      "url": "https://help.gethealthie.com/article/1066-troubleshooting-insurance-claim-errors",
+      "publisher": "Healthie",
+      "howUsed": "The usual mistakes: no diagnosis, no pointer to it, box 27 left open.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "CMS-1500 claim form guide",
+      "url": "https://www.sharphealthplan.com/for-providers/submitting-claims/clean-claims/cms-1500-claim-form-guide",
+      "publisher": "Sharp Health Plan",
+      "howUsed": "Numbers and names of the boxes. Basis for claim-form-look-alike.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Diagnoses on a CMS-1500 claim form vs. diagnosis pointers",
+      "url": "https://www.modmed.com/resources/blog/diagnoses-on-a-cms-1500-claim-form-vs-diagnosis-pointers",
+      "publisher": "ModMed",
+      "howUsed": "Up to 12 diagnoses on a claim, up to 4 and at least 1 for each service line.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "ICD-10 codes for low back pain",
+      "url": "https://www.webpt.com/blog/icd-10-code-for-low-back-pain",
+      "publisher": "WebPT",
+      "howUsed": "M54.5 is no longer valid and was replaced by M54.50, M54.51 and M54.59.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Physical therapy CPT codes",
+      "url": "https://www.webpt.com/cpt-codes/",
+      "publisher": "WebPT",
+      "howUsed": "97161, 97110 and 97140, and which of them count in units of 15 minutes.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Place of service code set",
+      "url": "https://www.cms.gov/medicare/coding-billing/place-of-service-codes/code-sets",
+      "publisher": "CMS",
+      "howUsed": "11 is Office.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "File claims with ease",
+      "url": "https://reimbursify.com/individual-page/",
+      "publisher": "Reimbursify",
+      "howUsed": "A photo of the bill and a few details make a claim, then its status. Basis for claim-from-a-receipt-photo.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Statement",
+      "url": "https://www.opendental.com/manual243/statement.html",
+      "publisher": "Open Dental",
+      "howUsed": "Statements for a patient or a family, printed, emailed or sent from a list, and kept as PDF.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "How to read your medical bill",
+      "url": "https://www.cms.gov/medical-bill-rights/help/guides/how-to-read-bill",
+      "publisher": "CMS",
+      "howUsed": "Parts of a bill: charges, adjustments, insurer payment, patient payment, balance. Compare with the insurer’s letter and wait with paying until both agree.",
+      "accessed": "2026-12-31",
+      "verified": true
+    }
+  ],
+  "variants": [
+    {
+      "id": "insurance-eligibility-check",
+      "name": "Insurance eligibility check",
+      "usefulness": 34,
+      "idea": "Ask the insurer live and read what to take from the patient today.",
+      "bestFor": "Front desks of clinics, for one patient at a time",
+      "avoidWhen": "Most patients are booked days ahead: check the whole day in one go",
+      "tradeoffs": {
+        "gains": [
+          "The amount to take is readable from a step away",
+          "Answers for the treatment, not only for the plan",
+          "Each kind of no has its own next step"
+        ],
+        "costs": [
+          "One press and about ten seconds per patient",
+          "Insurers often do not say if you are in their network"
+        ]
+      },
+      "seenIn": [
+        "Stedi (status banner and benefits)",
+        "Healthie (Check Eligibility on the client)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Patient name, time and therapist",
+          "Left, 300 px: insurer, member ID, birth date, what for, button Ask again",
+          "Right: verdict badge, the amount to take in 40 px, what follows by bill, two buttons",
+          "Below as rows: yearly deductible with a bar, visits left, approval needed, network, plan and its end",
+          "Last line: who answered, when, and that it is no promise to pay"
+        ],
+        "flow": [
+          "The form is filled from the record. Press Ask the insurer.",
+          "After one to ten seconds the answer stands on the right.",
+          "Take $30 marks the copay as paid, with Undo.",
+          "Change any field and the old answer goes away until you ask again."
+        ],
+        "behaviour": [
+          "Badge first: Covered, This treatment is not covered, Not covered, No match, No answer.",
+          "Amount today = copay of this treatment. Later by bill = deductible that is left, at most the agreed price.",
+          "What the insurer did not answer is written as \"did not say\", never as no.",
+          "Demo: member ID ending in 7 has ended, another birth date does not match, Calder Mutual does not answer, Massage is not covered.",
+          "An answer is good for the day of the visit. Older ones say their date."
+        ],
+        "states": [
+          "Default: covered, take $30",
+          "not-asked: no answer yet, the button is filled",
+          "asking: spinner and grey lines",
+          "plan-ended: the end date, new card or pay without insurance",
+          "wrong-birth-date: what differs, cursor goes there",
+          "no-answer: go on with the copay on the card, we keep asking",
+          "service-not-covered: what the patient pays instead"
+        ],
+        "keyboard": [
+          "Enter in any field: ask",
+          "Tab: fields, then the buttons of the answer"
+        ],
+        "phone": "The answer comes first, the fields below it. Before the first question the fields come first.",
+        "a11y": [
+          "The answer is a live region",
+          "Verdict is words plus colour",
+          "Errors are tied to their field"
+        ],
+        "copy": [
+          "\"Take $30 today\", not \"Copay: 30.00 USD\"",
+          "\"The plan ended on 30 November\", not \"Inactive\"",
+          "Always: \"Not a promise to pay\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Photo of the card fills insurer and number, then the same answer."
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "Same two columns, at the desk or in the waiting room."
+        },
+        {
+          "formFactor": "kiosk",
+          "ref": "",
+          "how": "The patient scans the card at check-in and pays the copay there."
+        }
+      ],
+      "alternatives": [
+        "batch-eligibility-check",
+        "patient-forms/front-desk-registration"
+      ],
+      "states": [
+        "default",
+        "not-asked",
+        "asking",
+        "plan-ended",
+        "wrong-birth-date",
+        "no-answer",
+        "service-not-covered"
+      ],
+      "height": 720,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "batch-eligibility-check",
+      "name": "Batch eligibility check",
+      "usefulness": 28,
+      "idea": "All of tomorrow’s patients are checked overnight. The few with a problem stand on top.",
+      "bestFor": "Clinics with many booked visits, worked through the afternoon before",
+      "avoidWhen": "Mostly walk-in patients",
+      "tradeoffs": {
+        "gains": [
+          "Problems are solved before the patient travels",
+          "Nothing to press for those who are fine"
+        ],
+        "costs": [
+          "Needs appointments and insurance data in one system",
+          "An answer from last night can be old by the visit"
+        ]
+      },
+      "seenIn": [
+        "Tebra, before that Kareo (Run Batch Eligibility Check)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Heading with the count: \"3 of 12 patients need you today\"",
+          "Day and when the insurers were asked; button Ask for everybody again",
+          "Group Needs you: time, name, insurer, reason in bold with one fact, one button",
+          "Group Ready: time, name, Covered, what to take"
+        ],
+        "flow": [
+          "Read the heading. Zero means done.",
+          "Press the one button of each problem row: Text for a new card, Correct it, Ask for approval.",
+          "Correct it opens a field in the row. Ask again: when it matches, the row moves to Ready with its copay.",
+          "The heading counts down."
+        ],
+        "behaviour": [
+          "Runs at 2:00 am for the next working day, and again for visits booked later.",
+          "Order in both groups: time of the visit.",
+          "A row that waits for somebody else stays on top but no longer counts.",
+          "Patients who pay themselves are listed in Ready with the price.",
+          "Every step has Undo."
+        ],
+        "states": [
+          "Default: three need you",
+          "nobody-needs-you: heading says everybody is ready",
+          "correct-a-birth-date: the field is open in the row",
+          "asked-and-waiting: two rows wait for an answer",
+          "asking: progress with number, work can go on"
+        ],
+        "keyboard": [
+          "Tab: from button to button down the problem rows",
+          "Enter in the date: ask again"
+        ],
+        "phone": "Each row becomes a block: name and time, reason, button. Ready rows stay two lines.",
+        "a11y": [
+          "Two lists with headings and counts",
+          "After a fix the focus goes to the heading, which has the new count"
+        ],
+        "copy": [
+          "The heading is the answer",
+          "\"Birth date does not match\", then \"We sent 3 August 1991\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Only the problem rows, as a list with one button each."
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "Same list."
+        },
+        {
+          "formFactor": "widget",
+          "ref": "",
+          "how": "\"3 need you before tomorrow\"."
+        }
+      ],
+      "alternatives": [
+        "insurance-eligibility-check",
+        "triage-queues/why-its-here",
+        "patient-lists/patient-table"
+      ],
+      "states": [
+        "default",
+        "nobody-needs-you",
+        "correct-a-birth-date",
+        "asked-and-waiting",
+        "asking"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "medical-claim-editor",
+      "name": "Medical claim editor with checks",
+      "usefulness": 31,
+      "idea": "Diagnoses, treatments and charges in plain rows, with a list of what is still wrong.",
+      "bestFor": "Clinics that write their own claims with staff who are not trained billers",
+      "avoidWhen": "Somebody types hundreds of paper claims a day",
+      "tradeoffs": {
+        "gains": [
+          "Mistakes are found before the insurer finds them",
+          "Linking a treatment to a diagnosis is one press"
+        ],
+        "costs": [
+          "Trained billers miss the box numbers",
+          "The rules must be kept up to date"
+        ]
+      },
+      "seenIn": [
+        "Open Dental (claim edit window)",
+        "Healthie (claims with error messages)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Name, visit date, insurer, status",
+          "One row of facts from the record: member ID, birth date, therapist, place",
+          "Why she came: diagnoses with letter, code, name, and a field to add one",
+          "What was done: code, treatment, units, diagnosis letters to press, charge; total below",
+          "Side, 288 px: \"2 things to fix\" as a list, or \"Ready to send\" with the button"
+        ],
+        "flow": [
+          "The claim is filled from the visit.",
+          "Press a line under things to fix: the page goes there and the focus lands on what to change.",
+          "Fix it: the line goes away at once.",
+          "No lines left: the button Send claim for $350.00 appears."
+        ],
+        "behaviour": [
+          "Checked at every change: a diagnosis exists, each code is valid, each treatment has 1 to 4 diagnoses.",
+          "A retired code offers its replacement with one press, and all links follow.",
+          "At most 12 diagnoses. Letters follow the order.",
+          "Units from 1 to 8, charge = units times price. An evaluation is always 1.",
+          "Removing a diagnosis also takes its letter off the treatments, with Undo.",
+          "Sent claims are locked. They can be taken back until 5:00 pm."
+        ],
+        "states": [
+          "Default: draft with two mistakes",
+          "ready-to-send: no mistakes, filled button",
+          "nothing-entered: no diagnosis",
+          "sent: when an answer is likely, Take it back",
+          "sent-back: the insurer’s reason in words, with the correction ready"
+        ],
+        "keyboard": [
+          "Tab: through fields and letters",
+          "Space: letter on or off",
+          "Arrows and Enter in the diagnosis list"
+        ],
+        "phone": "Things to fix come first, then one column. Each treatment is a block with units left and letters right.",
+        "a11y": [
+          "Letters are toggle buttons named with their diagnosis",
+          "The list of mistakes is a live region"
+        ],
+        "copy": [
+          "\"Manual therapy has no diagnosis\", not \"24E missing\"",
+          "The button carries the amount"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Good for one correction, not for a day of claims."
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "Same as desktop, with the list on top."
+        }
+      ],
+      "alternatives": [
+        "claim-form-look-alike",
+        "line-items/keyboard-grid",
+        "diagnosis-lists/code-search"
+      ],
+      "states": [
+        "default",
+        "ready-to-send",
+        "nothing-entered",
+        "sent",
+        "sent-back"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "claim-form-look-alike",
+      "name": "Claim form look-alike with numbered boxes",
+      "usefulness": 25,
+      "idea": "The paper form on the screen. Type into the numbered boxes and jump to the empty ones.",
+      "bestFor": "Billing services and offices that work from paper or print the form",
+      "avoidWhen": "Staff who have never seen the paper form",
+      "tradeoffs": {
+        "gains": [
+          "Trained people type without looking",
+          "Matches the print and the letters of the insurer, which name box numbers"
+        ],
+        "costs": [
+          "Dense and hard to learn",
+          "Finds empty boxes, not wrong sense"
+        ]
+      },
+      "seenIn": [
+        "Sharp Health Plan (guide to the form, box by box)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Bar that stays: name, \"2 boxes to fill in\", Next empty box, Print, Send claim",
+          "A light sheet of paper with bordered boxes: small number and name, value in a fixed-width font",
+          "Boxes 1a, 3, 11, 2, 4, 5, 6, 10, 17, 23, 21 A to D, three lines of 24, 25 to 28, 31, 33"
+        ],
+        "flow": [
+          "Type; Enter or Tab goes to the next box.",
+          "Next empty box jumps to the next tinted box and goes round.",
+          "At zero the button Send claim works."
+        ],
+        "behaviour": [
+          "Needed and empty: box tinted red with one short line of what belongs there.",
+          "24E must be a letter that is filled in box 21.",
+          "An unused line of 24 is not missing anything. The first line always counts.",
+          "Box 28 adds up column F by itself.",
+          "Codes are written without the point, as on paper.",
+          "Print leaves out the bar."
+        ],
+        "states": [
+          "Default: two boxes open",
+          "ready-to-send: all filled in",
+          "blank-form: nothing filled in",
+          "sent: locked, with Undo in a message"
+        ],
+        "keyboard": [
+          "Enter: next box",
+          "Tab and Shift Tab: next and previous",
+          "Arrows: within Yes and No"
+        ],
+        "phone": "Two columns of boxes in the same order, lines of 24 as blocks. Good for one correction.",
+        "a11y": [
+          "Each box is a labelled field with its number",
+          "What is missing is tied to the box"
+        ],
+        "copy": [
+          "Names of boxes in a few words, the official number in front"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "print",
+          "ref": "",
+          "how": "The same sheet on paper, aligned to the official form."
+        },
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Two columns, only to correct a box."
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "Full form, with a keyboard."
+        }
+      ],
+      "alternatives": [
+        "medical-claim-editor",
+        "form-layouts"
+      ],
+      "states": [
+        "default",
+        "ready-to-send",
+        "blank-form",
+        "sent"
+      ],
+      "height": 800,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "claim-from-a-receipt-photo",
+      "name": "File a claim with a photo of the bill",
+      "usefulness": 30,
+      "idea": "Photograph the bill, check what was read, and see about how much comes back.",
+      "bestFor": "Patients who paid themselves and claim from their insurer",
+      "avoidWhen": "The clinic sends claims directly",
+      "tradeoffs": {
+        "gains": [
+          "No codes to type",
+          "Says what comes back before sending"
+        ],
+        "costs": [
+          "Bills without codes need another round with the clinic",
+          "The estimate can be off"
+        ]
+      },
+      "seenIn": [
+        "Reimbursify (photo and a few details)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Start: one large field for the photo, two lines on what a good photo shows",
+          "Check: the photo with the read parts marked, beside clinic, date, amount and where the money goes",
+          "Amount you get back about, in 40 px, with how it is worked out",
+          "Send claim",
+          "Sent: amount, date, three steps"
+        ],
+        "flow": [
+          "Take or choose a photo.",
+          "It is read in one to three seconds.",
+          "Compare and correct.",
+          "Send claim. The next page says how much and by when."
+        ],
+        "behaviour": [
+          "Back = (paid minus deductible left) times the plan’s share, never below zero. It changes while you type the amount.",
+          "A date in the future is refused.",
+          "A bill without treatment codes leads to a ready message to the clinic; the photo is kept.",
+          "Can be taken back until the insurer has started."
+        ],
+        "states": [
+          "Default: the bill has been read, to check",
+          "no-photo-yet: field for the photo",
+          "reading: the photo and grey lines",
+          "bill-without-codes: message to the clinic",
+          "sent: amount, date, steps"
+        ],
+        "keyboard": [
+          "Enter: send",
+          "Space on the photo field: choose a file"
+        ],
+        "phone": "The camera opens at once. Photo above, fields below, wide button.",
+        "a11y": [
+          "The photo has a description",
+          "What was read is in normal fields",
+          "Each step moves the focus to its heading"
+        ],
+        "copy": [
+          "\"Is this right?\"",
+          "\"You get back about $57.60\"",
+          "Never \"adjudicated\" or \"reimbursement\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The main place: camera, check, send."
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "Same."
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "Drop a PDF of the bill."
+        }
+      ],
+      "alternatives": [
+        "claims-and-incidents/insurance-claim-step-by-step",
+        "camera-capture"
+      ],
+      "states": [
+        "default",
+        "no-photo-yet",
+        "reading",
+        "bill-without-codes",
+        "sent"
+      ],
+      "height": 720,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "patient-statement",
+      "name": "Patient statement",
+      "usefulness": 36,
+      "idea": "What you owe on top, then charge, discount, insurer and copay as steps down to it.",
+      "bestFor": "Every bill that goes to a patient after the insurer has paid",
+      "avoidWhen": "No insurer is involved: use a normal invoice",
+      "tradeoffs": {
+        "gains": [
+          "The one amount is seen first",
+          "The steps explain it without a phone call",
+          "Can be compared with the insurer’s letter"
+        ],
+        "costs": [
+          "Several visits need one block each",
+          "Needs the insurer’s answer first"
+        ]
+      },
+      "seenIn": [
+        "Hospital and clinic bills as CMS explains them",
+        "Open Dental (statements by print, email or in a list)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Clinic, statement number, patient",
+          "You owe, 56 px, with the pay button beside it; date and reason below",
+          "Your visit: five rows with a bar and an amount: charge, discount, insurer paid, you paid at the visit, you owe",
+          "Show each treatment: a small table",
+          "Does it match your insurer’s letter: one field and Compare",
+          "Phone number and hours"
+        ],
+        "flow": [
+          "Read the amount, press Pay.",
+          "Choose all or three parts, pay from the saved card.",
+          "Unsure: press a row and read one sentence about it.",
+          "Type the amount from the letter: it matches, or it says not to pay yet."
+        ],
+        "behaviour": [
+          "Bars share one scale: the charge is the full width, each step takes its part away from the right.",
+          "Charge minus discount minus insurer minus copay = what you owe. It always adds up on the page.",
+          "The comparison also accepts the amount with the copay in it.",
+          "Our bill higher than the letter: do not pay, the clinic checks it.",
+          "Parts are monthly, without extra cost.",
+          "Before the insurer has answered the amount is $0.00 and there is no pay button.",
+          "Once paid, the last row is called Your part, because nothing is owed any more."
+        ],
+        "states": [
+          "Default: $84.00 due",
+          "waiting-for-insurer: nothing to pay yet",
+          "does-not-match: the bill is higher than the letter",
+          "in-three-parts: what is paid and the next dates",
+          "paid: $0.00 and the receipt"
+        ],
+        "keyboard": [
+          "Enter or Space on a row: open its sentence",
+          "Enter in the field: compare"
+        ],
+        "phone": "Amount and a full-width button on the first screen. Bars stand under their row.",
+        "a11y": [
+          "Rows are buttons with the open state",
+          "Bars are hidden from screen readers, the amounts are text"
+        ],
+        "copy": [
+          "\"You owe $84.00\", not \"Patient responsibility\"",
+          "\"Discount\", not \"Contractual adjustment\"",
+          "Say what a letter is called: Explanation of Benefits"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Same page from a text message, paid with the phone."
+        },
+        {
+          "formFactor": "print",
+          "ref": "",
+          "how": "One sheet: amount and date on top, steps as a table, payment slip below."
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "\"You owe 84 dollars by 18 January\", then pay or ask."
+        }
+      ],
+      "alternatives": [
+        "pay-invoice-pages/amount-first-payment-link",
+        "pay-invoice-pages/dispute-line-pay-rest"
+      ],
+      "states": [
+        "default",
+        "waiting-for-insurer",
+        "does-not-match",
+        "in-three-parts",
+        "paid"
+      ],
+      "height": 820,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    }
+  ],
+  "created": "2026-12-31"
+}

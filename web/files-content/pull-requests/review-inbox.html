@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review inbox</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } .page { max-width: 840px; margin: 0 auto; padding: 32px 32px 96px; } h1 { margin: 0 0 24px; font-size: var(--fs-24); line-height: var(--lh-24); }
+  section { margin-top: 32px; } section h2 { margin: 0 0 4px; font-size: var(--fs-14); font-weight: 600; color: var(--text-muted); } .turn h2 { display: none; } section.turn { margin-top: 0; }
+  .rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .rows li { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); } .turn .rows li { padding: 16px 0; }
+  .rows h3 { margin: 0; font-size: var(--fs-14); font-weight: 500; line-height: 20px; } .turn h3 { font-size: var(--fs-16); font-weight: 600; line-height: 24px; } .rows p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .rows q { color: var(--text); quotes: "\201C" "\201D"; } .late { color: var(--text); font-weight: 600; } .bad { color: var(--bad); }
+  .why { margin: 0 0 16px; font-size: 15px; line-height: 24px; } .box { border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; margin-bottom: 16px; } details summary { cursor: pointer; padding: 8px 0; color: var(--text-muted); font-weight: 600; }
+  .lines { margin: 0; font: 13px/20px var(--font-mono); } .lines > div { position: relative; padding: 1px 12px 1px 28px; white-space: pre-wrap; overflow-wrap: anywhere; min-height: 22px; } .lines > div::before { content: attr(data-s); position: absolute; left: 12px; color: var(--text-muted); }
+  .lines .add { background: color-mix(in oklab, var(--good) 13%, transparent); } .lines .del { background: color-mix(in oklab, var(--bad) 11%, transparent); }
+  .lines :is(.add, .del)::before, .lines :is(.add, .del) > i { color: var(--text); }
+  @media (max-width: 640px) { .page { padding: 20px 16px 96px; } .rows li { grid-template-columns: 32px minmax(0, 1fr); } .rows li > .ui-btn { grid-column: 2; justify-self: start; margin-top: 4px; } details summary { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="page"><h1 id="h" tabindex="-1"></h1><div id="in"></div></main>
+<dialog class="ui-dialog ui-dialog--lg ui-dialog--full" id="rev" aria-labelledby="rv-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="rv-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><p class="why" id="rv-w"></p><div class="box lines" id="rv-c"></div><div class="ui-field"><label class="ui-label" for="say">Comment <span class="ui-label__hint" id="say-h">Optional when you approve</span></label><textarea class="ui-textarea" id="say" aria-describedby="say-e"></textarea><p class="ui-error" id="say-e" hidden></p></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" id="ask">Ask for changes</button><button class="ui-btn ui-btn--primary" id="yes">Approve</button></div></dialog>
+<script>
+/* ---- The shop team's open changes. The same people and changes in every option. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+const ME = 'Imogen Katz', FACE = { 'Priya Raghunathan': 5, 'Malik Osei': 2, 'Imogen Katz': 1, 'Hana Field': 3, 'Tomasz Wierzbicki': 4 };
+const first = (who) => who.split(' ')[0], you = (who) => who === ME ? 'you' : first(who);
+const face = (who, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${FACE[who]}" aria-hidden="true">${who.split(' ').map((w) => w[0]).join('')}</span>`;
+/* review: needed, approved, changes, draft. by: who has to answer. days: how long it has waited for that. checks: ok, fail, run */
+const PRS = () => [
+  { n: 470, title: 'Faster product search', who: 'Tomasz Wierzbicki', review: 'needed', by: [ME], days: 6, plus: 612, minus: 140, files: 18, checks: 'ok', why: 'Search took 4 seconds with more than 10,000 products. It now uses an index and answers in under half a second.', code: [' function findProducts(words) {', '-  return products.filter((p) => p.name.includes(words));', '+  if (words.length < 2) return [];', '+  return index.search(words, { limit: 50 });', ' }'] },
+  { n: 486, title: 'Show delivery dates in the cart', who: 'Malik Osei', review: 'needed', by: [ME], days: 3, plus: 42, minus: 8, files: 3, checks: 'ok', why: 'Customers ask when an order arrives before they pay. The cart now says the day.', code: [' <Row label="Shipping" value={money(fee)} />', '-<p>Delivered in 3 to 5 days</p>', '+<p>Arrives by {day(arrivalFor(cart))}</p>'] },
+  { n: 482, title: 'Free shipping from $150', who: 'Priya Raghunathan', review: 'needed', by: [ME, 'Hana Field'], days: 0, plus: 38, minus: 9, files: 6, checks: 'ok', why: 'Orders from $150 ship free. The cart shows how much is missing.', code: [' export function shippingFor(cart) {', '+  if (cart.total >= shop.freeShippingFrom) return 0;', '   return shop.shippingFee;', ' }'] },
+  { n: 471, title: 'Export orders with GST for the accountant', who: ME, review: 'changes', by: [ME], days: 1, plus: 96, minus: 12, files: 5, checks: 'ok', from: 'Priya Raghunathan', ask: 'Refunds are missing from the file. Can you add them as negative rows?', why: 'The accountant gets one file per month with GST in its own column.' },
+  { n: 475, title: 'Remember the last delivery address', who: ME, review: 'approved', by: [], days: 0, plus: 54, minus: 21, files: 4, checks: 'ok', from: 'Hana Field', why: 'Returning customers no longer type their address again.' },
+  { n: 479, title: 'Refund part of an order', who: 'Hana Field', review: 'needed', by: ['Malik Osei'], days: 5, plus: 188, minus: 34, files: 9, checks: 'fail', failed: '2 of 14 checks failed: refund totals, email text', why: 'Staff can refund single items instead of the whole order.' },
+  { n: 460, title: 'Send a receipt after a refund', who: ME, review: 'needed', by: ['Tomasz Wierzbicki'], days: 4, plus: 63, minus: 5, files: 4, checks: 'ok', why: 'Customers get an email with the refunded amount and the date.' },
+  { n: 468, title: 'Fix the wrong total when a gift card covers the whole order and the customer then removes one item', who: 'Priya Raghunathan', review: 'approved', by: [], days: 0, plus: 17, minus: 6, files: 2, checks: 'run', from: 'Malik Osei', why: 'The rest of the gift card was lost. It now goes back to the card.' },
+  { n: 465, title: 'Move product photos to the new storage', who: 'Malik Osei', review: 'changes', by: ['Malik Osei'], days: 9, plus: 240, minus: 310, files: 22, checks: 'fail', failed: '1 of 14 checks failed: old photo links', why: 'The old storage closes at the end of March.' },
+  { n: 463, title: 'Show stock per shop', who: 'Hana Field', review: 'draft', by: [], days: 7, plus: 130, minus: 18, files: 8, checks: 'ok', why: 'Not finished. The numbers are right, the page is not.' },
+];
+const age = (d) => d === 0 ? 'Today' : d === 1 ? '1 day' : d + ' days';
+const names = (l) => l.map(you).join(' and ');
+const size = (p) => { const n = p.plus + p.minus; return n < 100 ? 'Small' : n < 400 ? 'Medium' : 'Large'; };
+const mine = (p) => (p.review === 'needed' && p.by.includes(ME)) || (p.who === ME && p.review === 'changes');
+/* ---- This option ---- */
+let all = PRS(), cur = null;
+const minutes = (p) => Math.max(2, Math.round((p.plus + p.minus) / 12 / 5) * 5) ;
+const SECTIONS = [
+  ['turn', 'Your turn', mine], ['merge', 'Ready to merge', (p) => p.review === 'approved' && p.who === ME && p.checks === 'ok'],
+  ['others', 'Waiting for others', (p) => p.review !== 'draft' && !mine(p) && !(p.review === 'approved' && p.who === ME && p.checks === 'ok')], ['drafts', 'Drafts', (p) => p.review === 'draft']];
+function reason(p) {
+  if (mine(p) && p.review === 'needed') return `${esc(first(p.who))} asked ${p.days ? `<span class="${p.days > 4 ? 'late' : ''}">${age(p.days)} ago</span>` : 'today'}. About ${minutes(p)} min to read.`;
+  if (mine(p)) return `${esc(first(p.from))}: <q>${esc(p.ask)}</q>`;
+  if (p.review === 'approved') return p.who === ME ? `${esc(first(p.from))} approved it, all checks passed` : `${esc(first(p.who))} can merge it${p.checks === 'run' ? ' when the checks are done' : ''}`;
+  if (p.review === 'changes') return `${esc(first(p.who))} is changing it${p.days ? `, for ${age(p.days)} now` : ''}`;
+  if (p.review === 'draft') return `${esc(first(p.who))} is still working on it`;
+  return `${esc(names(p.by))} ${p.by.length > 1 ? 'have' : 'has'} not answered${p.days ? ` for ${age(p.days)}` : ' yet'}${p.failed ? `. <span class="bad">${esc(p.failed.split(':')[0])}</span>` : ''}`;
+}
+function button(p, sec) {
+  if (sec === 'turn') return p.review === 'needed' ? ['open', 'Review'] : ['again', 'I have changed it'];
+  if (sec === 'merge') return ['merge', 'Merge'];
+  if (sec === 'others' && p.review === 'needed' && p.days > 1) return p.reminded ? null : ['remind', 'Remind'];
+  return null;
+}
+function draw() {
+  const turn = all.filter(mine).sort((a, b) => b.days - a.days);
+  $('#h').textContent = !all.length ? 'Nothing is open' : turn.length ? `${turn.length} ${turn.length > 1 ? 'changes wait' : 'change waits'} for you` : 'Nothing waits for you';
+  $('#in').innerHTML = !all.length ? `<div class="ui-empty">${ui.art('done')}<h3>No open pull requests</h3><p>When somebody asks you to look at a change, it is at the top of this page.</p></div>` : SECTIONS.map(([id, name, test]) => {
+    const l = all.filter(test).sort((a, b) => b.days - a.days); if (!l.length) return '';
+    const list = `<ul class="rows">${l.map((p, i) => { const b = button(p, id); return `<li data-n="${p.n}">${face(p.who === ME && p.from ? p.from : p.who)}<div><h3>${esc(p.title)}</h3><p>${reason(p)}</p></div>${b ? `<button class="ui-btn${id === 'turn' && i === 0 ? ' ui-btn--primary' : ''}${id === 'others' ? ' ui-btn--sm' : ''}" data-act="${b[0]}" aria-label="${b[1]}: ${esc(p.title)}">${b[1]}</button>` : p.reminded && id === 'others' ? '<span class="ui-small ui-muted">Reminded</span>' : ''}</li>`; }).join('')}</ul>`;
+    return id === 'drafts' ? `<section><details><summary>${name} (${l.length})</summary>${list}</details></section>` : `<section class="${id}"><h2>${name}</h2>${list}</section>`;
+  }).join('');
+}
+function change(p, to, text) {
+  const old = { ...p }, i = all.indexOf(p); if (to) Object.assign(p, to); else all.splice(i, 1);
+  draw(); if (!to?.reminded) ui.settle($('#in')); $('#h').focus({ preventScroll: true });
+  ui.toast(text, { action: 'Undo', onAction() { if (!to) all.splice(i, 0, p); Object.keys(p).forEach((k) => delete p[k]); Object.assign(p, old); draw(); } });
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-act]'); if (!b) return; const p = all.find((x) => x.n === +b.closest('li').dataset.n), a = b.dataset.act;
+  if (a === 'open') { cur = p; $('#rv-t').textContent = p.title; $('#rv-w').textContent = p.why; $('#rv-c').innerHTML = p.code.map((l) => `<div class="${l[0] === '+' ? 'add' : l[0] === '-' ? 'del' : ''}" data-s="${l[0] === '-' ? '\u2212' : l[0]}">${esc(l.slice(1))}</div>`).join(''); $('#say').value = ''; err(''); ui.open('rev', b); }
+  if (a === 'again') change(p, { review: 'needed', by: [p.from], days: 0 }, `${first(p.from)} was asked to look again`);
+  if (a === 'merge') change(p, null, `Merged \u201C${p.title}\u201D`);
+  if (a === 'remind') change(p, { reminded: true }, `Reminded ${names(p.by)}`);
+});
+function err(t) { $('#say-e').hidden = !t; $('#say-e').innerHTML = t ? `${icon('alert', 'sm')}<span>${t}</span>` : ''; if (t) $('#say').setAttribute('aria-invalid', 'true'); else $('#say').removeAttribute('aria-invalid'); }
+$('#yes').addEventListener('click', () => { ui.close('rev'); const rest = cur.by.filter((w) => w !== ME); change(cur, rest.length ? { by: rest } : { review: 'approved', by: [], days: 0 }, rest.length ? `Approved. ${names(rest)} still ${rest.length > 1 ? 'have' : 'has'} to look.` : `Approved. ${first(cur.who)} can merge it.`); });
+$('#ask').addEventListener('click', () => { if (!$('#say').value.trim()) { err('Write what should change'); return $('#say').focus(); } ui.close('rev'); change(cur, { review: 'changes', by: [cur.who], days: 0 }, `Sent to ${first(cur.who)}`); });
+$('#say').addEventListener('input', () => err(''));
+document.addEventListener('ui:state', () => { all = ui.state === 'empty' ? [] : PRS(); if (ui.state === 'all-done') all = all.filter((p) => !mine(p)); draw(); });
+</script>
+</body>
+</html>

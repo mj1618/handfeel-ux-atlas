@@ -76,6 +76,7 @@ Number keys open for the field. Field and button share one row, the list takes t
 - phone: Offer "Use my location" beside the field, and ask for permission only then.
 - voice: Asks for the postcode once and reads out the cheapest and the fastest day.
 - kiosk: Large number keys, and the two nearest shops besides.
+- Equivalent to [Florist website with delivery day first](https://mj1618.github.io/handfeel-ux-atlas/index/types/beauty-furniture-and-flower-shops/florist-delivery-day-first.md) in Beauty, furniture, flower and jewellery shops: Postcode and day come first. You see only the bunches that can arrive on that day.
 
 ## Also consider
 

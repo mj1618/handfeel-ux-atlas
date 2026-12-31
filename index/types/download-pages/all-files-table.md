@@ -76,3 +76,4 @@ Each row becomes a card: system, file name, size, Download. Kind and checksum ar
 - [Install command to copy](https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages/install-command.md): One line for your terminal with a Copy button, for each system and package tool.
 - [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
 - Alternative to [File details, then the button](https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages/file-details.md): A page for one document: cover, kind, size, pages and date, with a look inside before you take it.
+- Alternative to [Release page](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-package-pages/release-page.md) in Code package and project pages: One version: what it brings in plain words, and the right file for your computer.

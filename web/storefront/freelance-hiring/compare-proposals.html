@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare proposals side by side</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.cmp { display: grid; grid-template-columns: 168px repeat(var(--n), minmax(0, 1fr)); }
+.cmp > * { padding: 12px 16px; border-bottom: 1px solid var(--line); min-width: 0; }
+.cmp [role=row] { display: contents; }
+.cmp [role=row] > * { padding: 12px 16px; border-bottom: 1px solid var(--line); min-width: 0; overflow-wrap: anywhere; }
+.cmp [role=rowheader] { padding-left: 0; color: var(--text-muted); }
+.cmp .is-same { color: var(--text-muted); }
+.cmp .is-best { font-weight: var(--fw-strong); }
+.head > * { border-bottom-color: var(--line-press) !important; padding-bottom: 20px !important; }
+.top { display: grid; gap: 2px; justify-items: start; }
+.top .ui-btn--ghost { margin: 0 0 var(--sp-2) -8px; max-width: calc(100% + 8px); } .top .ui-btn--ghost > span { overflow: hidden; text-overflow: ellipsis; } .top .ui-btn--ghost { font-size: var(--fs-16); font-weight: var(--fw-strong); }
+.top .ui-btn--ghost { height: auto; min-height: var(--h-md); padding-block: 4px; white-space: normal; text-align: left; } .top .ui-btn--ghost > span { min-width: 0; overflow-wrap: anywhere; }
+.top b { font-size: var(--fs-24); line-height: 32px; font-variant-numeric: tabular-nums; }
+.top .hire { margin-top: var(--sp-3); }
+.miss { display: grid; justify-items: start; gap: 2px; }
+.sum > * { border-bottom: 0 !important; }
+.sum b { font-size: var(--fs-20); font-variant-numeric: tabular-nums; }
+@media (max-width: 720px) {
+  .cmp { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
+  .cmp [role=rowheader] { grid-column: 1 / -1; padding: 12px 0 0; border: 0; font-size: var(--fs-13); }
+  .cmp [role=row] > :not([role=rowheader]) { padding: 2px 8px 12px 0; }
+  .head [role=columnheader]:first-child { display: none; }
+}
+@media (min-width: 641px) { .ui-dl--rows dd { text-align: right; } }
+</style>
+</head>
+<body>
+<main class="ui-page" style="max-width:1080px;margin-inline:auto">
+  <header class="ui-pagehead">
+    <div class="ui-pagehead__title"><h1>Compare proposals</h1></div>
+    <p class="ui-pagehead__lead" id="lead">Product page redesign. Your budget is $3,000 to $4,000.</p>
+  </header>
+  <div class="ui-toolbar" id="bar"><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="diff"><span>Only what differs</span></label></div>
+  <div class="cmp" id="cmp" role="table" aria-label="Proposals side by side"></div>
+  <div class="ui-empty" id="one" hidden><h3>Pick a second proposal</h3><p>With one there is nothing to compare.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="second">Add Tomasz Wieczorek</button></div></div>
+  <div class="ui-alert ui-alert--good" id="ok" hidden><i data-ui-icon="check-circle"></i><div class="ui-alert__body"><p class="ui-alert__title" id="ok-t"></p><p id="ok-p"></p></div><button class="ui-btn ui-btn--sm" id="undo">Undo</button></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="swap" popover></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="sure" data-ui-strict aria-labelledby="sure-t">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="sure-t"></h2></div>
+  <div class="ui-dialog__body" id="sure-b"></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Go back</button><button class="ui-btn ui-btn--primary" id="yes"></button></div>
+</dialog>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+const whole = (n) => `$${Math.round(n).toLocaleString('en-AU')}`;
+const inDays = (n) => ui.date.addDays(ui.date.today(), n);
+const day = (d) => `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`;
+const BIDS = [
+  { id: 'ines', name: 'Ines Duarte', ini: 'ID', c: 5, price: 3400, days: 18, rate: 4.9, jobs: 38, like: 9, isNew: true,
+    msg: ['I redesigned product pages for three kitchen and homeware shops last year. Yours has great photos that sit too low on the page, so I would start there.', 'I draw phone first, build it in your shop myself, and stay on for two weeks after it goes live. Is your size guide a page of its own, or part of each product?'],
+    parts: [['Plan and wireframes', 900], ['First designs', 1200], ['Build in your shop', 1300]] },
+  { id: 'tomasz', name: 'Tomasz Wieczorek', ini: 'TW', c: 2, price: 2600, days: 12, rate: 4.8, jobs: 112, like: 4, isNew: true,
+    msg: ['I can start on Monday and send first designs within five days. The price is for the designs only.', 'Your developer gets clean files with every size and colour marked. I can build it too, for $700 more.'],
+    parts: [['Designs for phone and desktop', 1800], ['Files for your developer', 800]] },
+  { id: 'hana', name: 'Hana Okafor', ini: 'HO', c: 1, price: 3950, days: 25, rate: 5, jobs: 14, like: 6,
+    msg: ['Good product pages are mostly good words. My price includes rewriting the texts of your 20 best sellers.', 'I work with one client at a time, so you always know what I am doing. I would need your sales figures by product to choose the 20.'],
+    parts: [['Plan and texts', 1450], ['Designs', 1300], ['Build and handover', 1200]] },
+  { id: 'ravi', name: 'Ravi Menon', ini: 'RM', c: 3, price: 3100, days: 21, rate: 4.6, jobs: 51, like: 2,
+    msg: ['I have built more than fifty shops and will keep your pages fast.', 'I use your current theme and change only the product template, so nothing else can break.'],
+    parts: [['Design', 1500], ['Build', 1600]] },
+  { id: 'aleks', name: 'Aleksandra Konstantinopoulou-Whitfield', ini: 'AK', c: 4, price: 3650, days: 20, rate: 4.7, jobs: 9, like: 3,
+    msg: ['I would test your page with five of your customers before I draw anything, and again before we build.', 'That way we argue about what they did, not about taste.'],
+    parts: [['Customer tests and plan', 1250], ['Designs', 1200], ['Build', 1200]] },
+  { id: 'pell', name: 'Pell Street Studio', ini: 'PS', c: 6, price: 4900, days: 30, rate: 4.9, jobs: 73, like: 21,
+    msg: ['We are a team of six. You get a designer, a developer and one person to call.', 'The price includes a year of small changes, up to two hours a month.'],
+    parts: [['Workshop and plan', 1400], ['Designs', 1700], ['Build and launch', 1800]] },
+  { id: 'chloe', name: 'Chloe Bexley', ini: 'CB', c: 2, price: 2200, days: 14, rate: 0, jobs: 0, like: 0,
+    msg: ['I have worked in a shop team for four years and am new to working for myself, so my price is low for the first jobs.', 'I can show you two product pages I designed there, and my former manager will take your call.'],
+    parts: [['Designs', 1200], ['Build', 1000]] }];
+const rating = (b) => (b.jobs ? `${b.rate.toFixed(1)} from ${b.jobs} jobs` : 'No reviews yet');
+// what the job asked for, and what each proposal says about it: true, or the price to add it, or null when it says nothing
+const ASKED = [['Phone and desktop design', 'design'], ['Built in your shop', 'build'], ['Two rounds of changes', 'rounds'], ['Help after launch', 'after']];
+const HAS = { ines: { design: 1, build: 1, rounds: 1, after: 1 }, tomasz: { design: 1, build: 700, rounds: 1, after: 250 }, hana: { design: 1, build: 1, rounds: 1, after: 200 }, ravi: { design: 1, build: 1, rounds: 150, after: null }, aleks: { design: 1, build: 1, rounds: 1, after: 1 }, pell: { design: 1, build: 1, rounds: 1, after: 1 }, chloe: { design: 1, build: 1, rounds: 1, after: null } };
+const EXTRA = { ines: 'Two weeks of fixes', tomasz: 'Files for a developer', hana: 'Texts for 20 products', ravi: 'None', aleks: 'Tests with 5 customers', pell: 'A year of small changes', chloe: 'None' };
+const narrow = matchMedia('(max-width: 720px)');
+let cols = ui.state === 'one' ? ['ines'] : ['ines', 'tomasz', 'hana'], asked = new Set(), pick = null, slot = 0;
+const bid = (id) => BIDS.find((b) => b.id === id);
+const total = (b) => ASKED.reduce((n, [, k]) => n + (HAS[b.id][k] > 1 ? HAS[b.id][k] : 0), b.price);
+
+function draw() {
+  const list = cols.slice(0, narrow.matches ? 2 : 3).map(bid), one = list.length < 2, only = $('diff').checked;
+  $('one').hidden = !one; $('cmp').hidden = one; $('bar').hidden = one; if (one) return;
+  $('cmp').style.setProperty('--n', list.length);
+  const gap = (b) => ASKED.some(([, k]) => HAS[b.id][k] === null), low = list.some(gap) ? 0 : Math.min(...list.map(total)), fast = Math.min(...list.map((b) => b.days));
+  const row = (name, cells, cls = '') => { const same = cells.every((c) => c.key === cells[0].key); if (only && same) return '';
+    return `<div role="row" class="${cls}"><div role="rowheader">${name}</div>${cells.map((c) => `<div role="cell" class="${same ? 'is-same' : c.best ? 'is-best' : ''}">${c.html}</div>`).join('')}</div>`; };
+  const cell = (html, best) => ({ html, key: html, best });
+  $('cmp').innerHTML = `<div role="row" class="head"><div role="columnheader"><span class="ui-sr">What</span></div>${list.map((b, i) => `<div role="columnheader"><div class="top">
+      <button class="ui-btn ui-btn--ghost" data-swap="${i}" aria-label="${esc(b.name)}, change"><span>${esc(b.name)}</span>${ui.icon('chevron-down', 'sm')}</button>
+      <b>${whole(b.price)}</b><span class="ui-small ui-muted">${rating(b)}</span><button class="ui-btn hire" data-hire="${b.id}">Hire ${esc(b.name.split(' ')[0])}</button></div></div>`).join('')}</div>`
+    + row('Ready', list.map((b) => cell(`${day(inDays(b.days))}<br><span class="ui-small ui-muted">${b.days} days</span>`, b.days === fast)))
+    + ASKED.map(([name, k]) => row(name, list.map((b) => { const v = HAS[b.id][k];
+      if (v === 1) return { key: 'yes', html: 'Included' };
+      if (v) return { key: v, html: `<span class="miss"><b>${whole(v)} extra</b></span>` };
+      const id = `${b.id}-${k}`; return { key: 'none' + b.id, html: `<span class="miss"><span>Not mentioned</span>${asked.has(id) ? '<span class="ui-small ui-muted">You asked today</span>' : `<button class="ui-btn ui-btn--link" data-ask="${id}">Ask ${esc(b.name.split(' ')[0])}</button>`}</span>` }; }))).join('')
+    + row('Also in the price', list.map((b) => cell(EXTRA[b.id])))
+    + row('Similar jobs', list.map((b) => cell(b.like ? `${b.like} product pages` : 'None yet')))
+    + `<div role="row" class="sum"><div role="rowheader"><span style="color:var(--text)"><strong>With all you asked for</strong></span></div>${list.map((b) => `<div role="cell"><b>${whole(total(b))}</b>${total(b) === low ? '<br><span class="ui-badge ui-badge--good">Lowest</span>' : ''}${gap(b) ? '<br><span class="ui-small ui-muted">plus what is not mentioned</span>' : ''}</div>`).join('')}</div>`;
+}
+$('cmp').addEventListener('click', (e) => {
+  const s = e.target.closest('[data-swap]'), h = e.target.closest('[data-hire]'), a = e.target.closest('[data-ask]');
+  if (s) { slot = +s.dataset.swap; const free = BIDS.filter((b) => !cols.slice(0, narrow.matches ? 2 : 3).includes(b.id));
+    $('swap').innerHTML = `<div class="ui-menu__label">Show instead</div>${free.map((b) => `<button class="ui-menu__item" data-to="${b.id}"><span>${esc(b.name)}</span><span class="ui-menu__end">${whole(b.price)}</span></button>`).join('')}<div class="ui-menu__sep"></div><button class="ui-menu__item" data-to="">${ui.icon('x')}<span>Take out</span></button>`; ui.show($('swap'), s); }
+  if (a) { asked.add(a.dataset.ask); const [who, k] = a.dataset.ask.split('-'); draw(); ui.toast(`Asked ${bid(who).name}: “Is ${ASKED.find((x) => x[1] === k)[0].toLowerCase()} in your price?”`); document.querySelector(`[data-hire="${who}"]`)?.focus(); }
+  if (h) { pick = bid(h.dataset.hire); const p = pick.parts[0]; $('sure-t').textContent = `Hire ${pick.name} for ${whole(pick.price)}?`;
+    const miss = ASKED.filter(([, k]) => HAS[pick.id][k] !== 1);
+    $('sure-b').innerHTML = `<dl class="ui-dl ui-dl--rows"><div><dt>Set aside today</dt><dd class="ui-num"><b>${whole(p[1])}</b></dd></div><div><dt>For</dt><dd>${esc(p[0])}</dd></div></dl>${miss.length ? `<p style="margin:var(--sp-4) 0 0"><b>Not in this price:</b> ${miss.map((m) => m[0].toLowerCase()).join(', ')}.</p>` : ''}`;
+    $('yes').textContent = `Hire and set aside ${whole(p[1])}`; ui.open('sure', h); }
+});
+$('swap').addEventListener('click', (e) => { const b = e.target.closest('[data-to]'); if (!b) return; ui.hide($('swap'));
+  if (b.dataset.to) { const at = cols.indexOf(b.dataset.to); if (at >= 0) cols[at] = cols[slot]; cols[slot] = b.dataset.to; } else cols.splice(slot, 1);
+  draw(); (document.querySelector(`[data-swap="${slot}"]`) || document.querySelector('[data-swap]') || $('second')).focus(); });
+$('second').addEventListener('click', () => { cols = [cols[0] || 'ines', cols[0] === 'tomasz' ? 'ines' : 'tomasz']; draw(); document.querySelector('[data-swap="1"]').focus(); });
+$('diff').addEventListener('change', draw); narrow.addEventListener('change', draw);
+function done(b) { $('ok-t').textContent = `You hired ${b.name}`; $('ok-p').textContent = `${whole(b.parts[0][1])} is set aside for “${b.parts[0][0]}”.`; $('ok').hidden = false; $('cmp').hidden = $('bar').hidden = true; }
+$('yes').addEventListener('click', () => { $('yes').setAttribute('aria-busy', 'true'); setTimeout(() => { $('yes').removeAttribute('aria-busy'); ui.close('sure'); done(pick); ui.settle($('ok')); $('undo').focus(); }, 700); });
+$('undo').addEventListener('click', () => { $('ok').hidden = true; draw(); document.querySelector('[data-hire]')?.focus(); ui.toast('Hiring undone. The money goes back to your card.'); });
+if (ui.state === 'differences') $('diff').checked = true;
+if (ui.state === 'not-mentioned') cols = ['ines', 'ravi', 'chloe'];
+draw();
+</script>
+</body>
+</html>

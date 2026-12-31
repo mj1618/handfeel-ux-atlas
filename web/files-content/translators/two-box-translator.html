@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Translator</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; } h1, h2, h3, p, ul, ol { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; } .muted { color: var(--text-muted); } .pic { display: block; width: 100%; height: 100%; }
+  main { width: min(1200px, 100% - 64px); margin: 28px auto 40px; } .langs { display: grid; grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr); gap: 12px; align-items: center; margin-bottom: 12px; } .langs .ui-select select { font-size: var(--fs-16); font-weight: var(--fw-strong); }
+  .boxes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 1px solid var(--line-field); border-radius: var(--r-lg); overflow: clip; } .box { display: flex; flex-direction: column; min-height: 380px; min-width: 0; } .box + .box { background: var(--surface-2); } .box:first-child:focus-within { box-shadow: inset 0 0 0 2px var(--accent); }
+  textarea, .out { font: 400 26px/36px var(--font-ui); color: var(--text); padding: 24px; margin: 0; flex: 1; min-width: 0; overflow-wrap: anywhere; } textarea { border: 0; outline: 0; background: none; resize: none; width: 100%; field-sizing: content; min-height: 200px; } textarea::placeholder { color: var(--text-muted); }
+  .out button { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; border-radius: 4px; } .out button:hover { background: var(--wash-3); } .out button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .out .more { text-decoration: underline dotted; text-decoration-thickness: 2px; text-underline-offset: 6px; } .out .raw { color: var(--warn); } .out .now { background: var(--wash-accent); border-radius: 4px; }
+  .tools { display: flex; align-items: center; gap: 4px; padding: 8px 12px; min-height: 60px; } .tools .sp { margin-left: auto; } .back { padding: 0 24px 8px; } .back p + p { margin-top: 2px; }
+  .saved { margin-top: 28px; } .saved h2 { font-size: var(--fs-16); line-height: var(--lh-16); margin-bottom: 4px; } .saved li { display: flex; align-items: center; border-bottom: 1px solid var(--line); } .saved .line { flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; border: 0; background: none; font: inherit; color: var(--text); text-align: left; padding: 12px 0; min-height: 44px; cursor: pointer; } .saved .line:hover { background: var(--wash-1); } .saved .line:focus-visible { outline: 2px solid var(--accent); }
+  #alts { min-width: 220px; }
+  @media (max-width: 760px) { .langs { gap: 4px; } main { width: calc(100% - 32px); margin-top: 12px; } .boxes { grid-template-columns: minmax(0, 1fr); } .box { min-height: 0; } textarea, .out { font-size: 22px; line-height: 30px; padding: 16px; } textarea { min-height: 124px; } .out { min-height: 110px; } .back { padding: 0 16px 8px; } .saved .line { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1 class="ui-sr">Translator</h1>
+  <div class="langs"><span class="ui-select"><select id="from" aria-label="Translate from"></select></span><button class="ui-btn ui-btn--ghost ui-btn--icon" id="swap" data-ui-tip="Swap languages"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h13M12.500 3.500 16 7l-3.500 3.500M17 13H4M7.500 9.500 4 13l3.500 3.500"/></svg></button><span class="ui-select"><select id="to" aria-label="Translate to"></select></span></div>
+  <div class="boxes">
+    <div class="box"><textarea id="in" aria-label="Text to translate" placeholder="Type, paste or speak" maxlength="2000" spellcheck="false"></textarea><div class="tools"><button class="ui-btn" id="mic"><i data-ui-icon="mic"></i><span>Speak</span></button><button class="ui-btn ui-btn--ghost" id="clear">Clear</button></div></div>
+    <div class="box"><div class="out" id="out" aria-live="polite"></div><div class="back" id="back"></div><div class="tools" id="tools"><button class="ui-btn" id="say"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.500 8v4h3l4 3.500v-11L6.500 8zM13.500 7.500a3.500 3.500 0 0 1 0 5M15.800 5a7 7 0 0 1 0 10"/></svg>Listen</button><button class="ui-btn" id="copy">Copy</button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="keep" data-ui-tip="Save this phrase"><i data-ui-icon="star"></i></button><span class="ui-segment sp" role="group" aria-label="Tone" id="tone"><button aria-pressed="true" data-value="formal">Formal</button><button aria-pressed="false" data-value="informal">Informal</button></span></div></div>
+  </div>
+  <section class="saved" id="saved"><h2>Saved phrases</h2><ul id="list"></ul></section>
+</main>
+<div class="ui-menu" id="alts" popover role="menu" aria-label="Other words"></div>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape;
+/* the same talk in every option: Nora receives 24 office chairs, Mateus delivers them. s: who speaks */
+const TALK = [
+  { s: 'en', en: 'Good morning. We received the 24 chairs, but two have a broken armrest.', pt: 'Bom dia. Recebemos as 24 cadeiras, mas duas têm o braço partido.' }, { s: 'pt', en: 'I am very sorry. Can you show me which ones?', pt: 'Lamento muito. Pode mostrar-me quais são?' },
+  { s: 'en', en: 'These two, from box 11.', pt: 'Estas duas, da caixa 11.' }, { s: 'pt', en: 'I will bring two new ones on Thursday the 7th at 10 o’clock.', pt: 'Trago duas novas na quinta-feira, dia 7, às 10 horas.' },
+  { s: 'en', en: 'Can you take the broken ones with you?', pt: 'Pode levar as partidas consigo?' }, { s: 'pt', en: 'Yes, of course. You pay nothing.', pt: 'Sim, claro. Não paga nada.' },
+  { s: 'en', en: 'Thank you. Please ring the bell at the back door.', pt: 'Obrigada. Toque à campainha da porta das traseiras, por favor.' }, { s: 'pt', en: 'Agreed. See you on Thursday.', pt: 'Combinado. Até quinta-feira.' }
+];
+const NAME = { en: 'Nora', pt: 'Mateus' }, other = (l) => l === 'en' ? 'pt' : 'en';
+/* days, times and numbers are what goes wrong most: they stand out */
+const facts = (t) => esc(t).replace(/(\d+(?:th)?(?: o’clock| horas)?|Thursday|quinta-feira|\btwo\b|\bduas\b)/gi, '<b>$1</b>');
+/* time that stands still while the page is paused */
+function clock() { let id = 0, left = 0, fn = null, at = 0; const run = () => { at = performance.now(); id = setTimeout(() => { fn = null; const f = go; go = null; f?.(); }, left); }; let go = null; hf.on?.('pause', (p) => { if (!fn) return; clearTimeout(id); if (p) left -= performance.now() - at; else run(); }); return { in(ms, f) { clearTimeout(id); left = ms; go = f; fn = f; if (!hf.paused) run(); }, stop() { clearTimeout(id); fn = go = null; } }; }
+/* words arrive one after the other, as from a microphone */
+function stream(c, text, word, end, ms = 170) { const w = text.split(' '); let i = 0; const next = () => { i++; word(w.slice(0, i).join(' '), i / w.length); i < w.length ? c.in(ms, next) : c.in(ms * 2, end); }; next(); }
+/* reads a text aloud with a voice of this computer, if it has one for the language. No network */
+function aloud(text, lang) { const s = window.speechSynthesis; if (!s) return; s.cancel(); const v = s.getVoices().find((x) => x.localService && x.lang.toLowerCase().startsWith(lang)); if (!v) return; const u = new SpeechSynthesisUtterance(text); u.voice = v; u.lang = v.lang; s.speak(u); }
+/* a small dictionary, enough for this delivery: English | Portuguese | Spanish | other words. # is any number, ~ parts the formal from the informal form */
+const DICT = `good morning|bom dia|buenos días
+hello|olá|hola
+good afternoon|boa tarde|buenas tardes
+thank you|obrigada|gracias
+please|por favor|por favor
+yes|sim|sí
+no|não|no
+of course|claro|claro
+we received|recebemos|hemos recibido
+we ordered|encomendámos|hemos pedido
+the # chairs|as # cadeiras|las # sillas
+# chairs|# cadeiras|# sillas
+the chairs|as cadeiras|las sillas
+but two have|mas duas têm|pero dos tienen
+but one has|mas uma tem|pero una tiene
+two have|duas têm|dos tienen
+a broken armrest|o braço partido|el brazo roto|o braço quebrado, o braço danificado/el brazo dañado, el reposabrazos roto
+a broken leg|uma perna partida|una pata rota
+these two|estas duas|estas dos
+from box #|da caixa #|de la caja #
+in box #|na caixa #|en la caja #
+i am very sorry|lamento muito|lo siento mucho|peço desculpa, as minhas desculpas/le pido disculpas
+can you show me|pode mostrar-me~podes mostrar-me|puede mostrarme~puedes mostrarme
+which ones|quais são|cuáles son
+i will bring|trago|traigo|vou trazer/voy a traer
+two new ones|duas novas|dos nuevas
+on thursday|na quinta-feira|el jueves
+on friday|na sexta-feira|el viernes
+tomorrow|amanhã|mañana
+today|hoje|hoy
+at # o'clock|às # horas|a las #
+at #|às #|a las #
+can you take|pode levar~podes levar|puede llevarse~puedes llevarte
+can you come|pode vir~podes vir|puede venir~puedes venir
+can you help me|pode ajudar-me~podes ajudar-me|puede ayudarme~puedes ayudarme
+the broken ones|as partidas|las rotas|as danificadas/las dañadas
+with you|consigo~contigo|con usted~contigo
+you pay nothing|não paga nada~não pagas nada|no paga nada~no pagas nada
+who pays|quem paga|quién paga
+ring the bell|toque à campainha~toca à campainha|toque el timbre~toca el timbre
+at the back door|da porta das traseiras|de la puerta de atrás|da porta de trás, da porta do armazém/de la puerta trasera
+at the front door|da porta da frente|de la puerta principal
+agreed|combinado|de acuerdo
+see you|até|hasta
+thursday|quinta-feira|el jueves
+friday|sexta-feira|el viernes
+where is|onde está|dónde está
+the delivery|a entrega|la entrega|a encomenda, o envio/el envío, el pedido
+the invoice|a fatura|la factura
+when|quando|cuándo
+how much|quanto custa|cuánto cuesta
+where do i sign|onde assino|dónde firmo
+i need|preciso de|necesito
+a receipt|um recibo|un recibo
+how many|quantas|cuántas
+do we need|precisamos|necesitamos
+we need|precisamos de|necesitamos
+i have|tenho|tengo
+boxes|caixas|cajas
+chairs|cadeiras|sillas
+one|uma|una
+three|três|tres
+here|aqui|aquí
+open|aberto|abierto
+closed|fechado|cerrado
+free|grátis|gratis
+wait|espere~espera|espere~espera
+what time|a que horas|a qué hora
+is it|é|es
+and|e|y
+one moment|um momento|un momento
+i do not understand|não percebo|no entiendo
+is|é|es
+the|o|el
+a|um|un
+two|duas|dos
+box|caixa|caja
+door|porta|puerta
+new|novo|nuevo
+broken|partido|roto`.split('\n').map((l) => l.split('|'));
+const LCOL = { en: 0, pt: 1, es: 2 }, norm = (t) => t.toLowerCase().replace(/[’‘]/g, "'");
+/* longest phrase first; words it does not know stay as they are and are marked */
+function translate(text, from, to, informal) {
+  const table = new Map(); DICT.forEach((d) => d[LCOL[from]].split('~').forEach((f) => { if (!table.has(f)) table.set(f, d); })); const out = []; let unknown = 0;
+  for (const [, part, mark] of text.matchAll(/([^.!?,;:\n]+)([.!?,;:\n]*)/g)) {
+    const words = part.trim().split(/\s+/).filter(Boolean); let start = !out.length || /[.!?\n]/.test(out[out.length - 1].mark ?? ''); const ask = start && to === 'es' && mark.includes('?');
+    for (let i = 0; i < words.length;) { let hit = null, n = Math.min(8, words.length - i);
+      for (; n > 0; n--) { const raw = words.slice(i, i + n).map(norm), nums = raw.join(' ').match(/\d+/g) ?? [], d = table.get(raw.join(' ').replace(/\d+/g, '#')); if (d) { const put = (t) => { let k = 0; return t.replace(/#/g, () => nums[k++] ?? ''); }, f = d[LCOL[to]].split('~'); hit = { t: put(informal && f[1] ? f[1] : f[0]), alt: to === 'en' ? [] : (d[3]?.split('/')[to === 'pt' ? 0 : 1] ?? '').split(', ').filter(Boolean) }; break; } }
+      if (!hit) { n = 1; hit = { t: words[i], raw: !/^\d+$/.test(words[i]) }; if (hit.raw) unknown++; }
+      if (start) { hit.t = hit.t[0].toUpperCase() + hit.t.slice(1); if (ask) hit.t = `¿${hit.t}`; hit.cap = true; start = false; } out.push(hit); i += n; }
+    if (out.length) out[out.length - 1].mark = (out[out.length - 1].mark ?? '') + mark;
+  }
+  return { parts: out, unknown, text: out.map((p) => p.t + (p.mark ?? '')).join(' ') };
+}
+const LANG = { en: 'English', pt: 'Portuguese', es: 'Spanish' }, c = clock(); let from = 'auto', to = 'pt', tone = 'formal', cur = null, swapAlt = {}, at = null;
+let saved = [['Where do I sign?', 'en'], ['Can you help me, please?', 'en'], ['One moment, please.', 'en']];
+const guess = (t) => { const s = Object.keys(LCOL).map((l) => [translate(t, l, l === 'en' ? 'pt' : 'en').unknown, l]).sort((a, b) => a[0] - b[0]); return s[0][1]; };
+const src = () => from === 'auto' ? (($('#in').value.trim() && guess($('#in').value)) || 'en') : from;
+function langs() { const s = src(); $('#from').innerHTML = `<option value="auto">${from === 'auto' && $('#in').value.trim() ? `${LANG[s]} (found)` : 'Find the language'}</option>${Object.entries(LANG).map(([k, n]) => `<option value="${k}">${n}</option>`).join('')}`; $('#from').value = from; $('#to').innerHTML = Object.entries(LANG).map(([k, n]) => `<option value="${k}">${n}</option>`).join(''); $('#to').value = to; }
+function draw() {
+  const t = $('#in').value; if (src() === to) to = src() === 'en' ? 'pt' : 'en'; langs(); const has = !!t.trim(), s = src(); cur = has ? translate(t, s, to, tone === 'informal') : null;
+  if (cur) cur.parts.forEach((p, i) => { if (swapAlt[i]) p.t = swapAlt[i]; });
+  $('#out').lang = to; $('#out').innerHTML = !has ? '<span class="muted">Translation</span>' : cur.parts.map((p, i) => `${p.alt?.length ? `<button type="button" class="more" data-i="${i}" aria-haspopup="menu">${esc(p.t)}</button>` : `<span class="${p.raw ? 'raw' : ''}" data-i="${i}">${esc(p.t)}</span>`}${esc(p.mark ?? '')}`).join(' ');
+  $('#tools').hidden = !has; $('#clear').hidden = !has; $('#tone').hidden = to === 'en'; const b = $('#back'); if (!has) { b.innerHTML = ''; return; }
+  const full = cur.parts.map((p) => p.t + (p.mark ?? '')).join(' '), back = translate(full, to, s); cur.text = full;
+  b.innerHTML = cur.unknown ? `<p class="ui-small">${cur.unknown === 1 ? 'One word is' : `${cur.unknown} words are`} not in the dictionary and stay as you wrote them.</p>` : `<p class="ui-small muted">Reads back as: ${esc(Object.keys(swapAlt).length ? 'the same, in other words' : back.text)}</p>`;
+  const on = saved.some(([x]) => x === t.trim()); $('#keep').setAttribute('aria-pressed', on); $('#keep').classList.toggle('ui-btn--toggle', on);
+}
+const list = () => { $('#saved').hidden = !saved.length; $('#list').innerHTML = saved.map(([t, l], i) => { const o = to === l ? (l === 'en' ? 'pt' : 'en') : to; return `<li><button class="line" data-l="${i}"><span>${esc(t)}</span><span class="muted" lang="${o}">${esc(translate(t, l, o).text)}</span></button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-x="${i}" aria-label="Remove ${esc(t)}">${ui.icon('x')}</button></li>`; }).join(''); };
+const fill = (t) => { swapAlt = {}; $('#in').value = t; draw(); };
+$('#in').addEventListener('input', () => { swapAlt = {}; draw(); }); $('#from').addEventListener('change', (e) => { from = e.target.value; swapAlt = {}; draw(); }); $('#to').addEventListener('change', (e) => { const s = src(); to = e.target.value; if (to === s) from = s === 'en' ? 'pt' : 'en'; swapAlt = {}; draw(); list(); });
+$('#swap').addEventListener('click', () => { const s = src(), t = cur?.text ?? ''; from = to; to = s; fill(t); list(); });
+$('#tone').addEventListener('ui:change', (e) => { tone = e.detail.value; swapAlt = {}; draw(); });
+$('#clear').addEventListener('click', () => { stop(); const t = $('#in').value; fill(''); $('#in').focus(); ui.toast('Cleared', { action: 'Undo', onAction() { fill(t); } }); });
+let mic = false; const stop = () => { mic = false; c.stop(); $('#mic span').textContent = 'Speak'; $('#mic').classList.remove('ui-btn--primary'); };
+$('#mic').addEventListener('click', () => { if (mic) return stop(); mic = true; from = 'en'; if (to === 'en') to = 'pt'; $('#mic span').textContent = 'Listening. Stop'; $('#mic').classList.add('ui-btn--primary'); fill(''); stream(c, TALK[0].en.replace('’', "'"), fill, stop, 230); });
+$('#say').addEventListener('click', () => { aloud(cur.text, to); let i = 0; const el = $$('#out [data-i]'), next = () => { el.forEach((x, k) => x.classList.toggle('now', k === i)); if (i++ < el.length) c.in(420, next); }; stop(); next(); });
+$('#copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(cur.text); } catch { /* not allowed in a frame */ } ui.toast('Translation copied'); });
+$('#keep').addEventListener('click', () => { const t = $('#in').value.trim(), was = saved; saved = saved.some(([x]) => x === t) ? saved.filter(([x]) => x !== t) : [[t, src()], ...saved]; draw(); list(); ui.toast(saved.length > was.length ? 'Phrase saved' : 'Phrase removed'); });
+$('#list').addEventListener('click', (e) => { const l = e.target.closest('[data-l]'), x = e.target.closest('[data-x]'); if (l) { const [t, g] = saved[l.dataset.l]; stop(); from = g; if (to === g) to = g === 'en' ? 'pt' : 'en'; fill(t); scrollTo({ top: 0 }); $('#in').focus(); } if (x) { const was = saved; saved = saved.filter((_, i) => i !== +x.dataset.x); list(); draw(); ui.toast('Phrase removed', { action: 'Undo', onAction() { saved = was; list(); draw(); } }); } });
+/* other words for a part of the sentence */
+$('#out').addEventListener('click', (e) => { const b = e.target.closest('.more'); if (!b) return; at = +b.dataset.i; const p = cur.parts[at], base = translate($('#in').value, src(), to, tone === 'informal').parts[at], up = (t) => base.cap ? t[0].toUpperCase() + t.slice(1) : t; $('#alts').innerHTML = [base.t, ...base.alt.map(up)].map((t) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${t === p.t}" lang="${to}"><span>${esc(t)}</span></button>`).join(''); ui.show($('#alts'), b, { align: 'start' }); $('#alts button').focus(); });
+$('#alts').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; swapAlt[at] = b.textContent; ui.hide($('#alts')); draw(); $(`#out [data-i="${at}"]`).focus(); });
+if (ui.state !== 'empty') $('#in').value = { 'unknown-words': 'Hello. We received the 24 chairs, but two have a wobbly castor.', 'from-portuguese': TALK[3].pt }[ui.state] ?? `${TALK[0].en}`; if (ui.state === 'from-portuguese') to = 'en'; if (ui.state === 'informal') { tone = 'informal'; $('#in').value = 'Can you take the broken ones with you?'; $$('#tone button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === tone)); }
+draw(); list(); if (ui.state === 'other-words') addEventListener('load', () => $('#out .more').click());
+</script>
+</body>
+</html>

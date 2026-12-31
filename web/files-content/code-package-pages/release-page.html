@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Release page: notes and files of one version</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); overflow-wrap: break-word; } h1, h2, h3, h4, p, dl, dd, ul, ol, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } [hidden] { display: none !important; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } h1:focus, h2:focus { outline: 0; }
+.fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 32px 32px 48px; display: grid; gap: 24px; } .wrap > *, .cols > * { min-width: 0; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 40px; align-items: start; }
+.cmd { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 6px 6px 6px 14px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface-2); } .cmd code { flex: 1; padding: 0; background: none; min-width: 0; font: var(--fs-14)/20px var(--font-mono); overflow-wrap: anywhere; }
+.read { display: grid; gap: 12px; line-height: 22px; max-width: 68ch; } .read h2 { margin-top: 12px; } .read pre { margin: 0; padding: 14px 16px; overflow-x: auto; border-radius: var(--r-md); background: var(--surface-2); font: var(--fs-13)/20px var(--font-mono); } .read ul { display: grid; gap: 4px; padding-left: 20px; list-style: disc; } .read code { font: var(--fs-13)/20px var(--font-mono); }
+.facts > div { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-top: 1px solid var(--line); } .facts > div:first-child { border-top: 0; } .facts dt { color: var(--text-muted); } .facts dd { text-align: right; min-width: 0; font-variant-numeric: tabular-nums; }
+a.ui-link, button.ui-link { display: inline-block; min-height: 24px; min-width: 24px; }
+@media (max-width: 860px) { .wrap { padding: 20px 16px 40px; } .cols { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
+@media (max-width: 640px) { h1 { font-size: 22px; line-height: 28px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+/* ---- this option ---- */
+.top { display: grid; gap: 8px; } .top .ui-row { flex-wrap: wrap; gap: 6px 12px; } h1 { font-size: var(--fs-32); line-height: 40px; } .go { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; } .lead { font-size: var(--fs-16); line-height: 24px; max-width: 60ch; }
+.notes { display: grid; gap: 24px; } .notes section { display: grid; gap: 8px; } .notes li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; padding: 8px 0; border-top: 1px solid var(--line); line-height: 22px; max-width: 72ch; } .notes li a { font-variant-numeric: tabular-nums; }
+.dl { display: grid; gap: 12px; } .dl .ui-btn--primary { width: 100%; } .dl summary { min-height: 32px; padding: 4px 0; font-weight: var(--fw-medium); cursor: pointer; } .fl { display: grid; } .fl li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 12px; padding: 8px 0; border-top: 1px solid var(--line); } .fl .ui-two { min-width: 0; }
+.acts { display: flex; } @media (max-width: 860px) { .dlc { order: -1; } h1 { font-size: 28px; line-height: 36px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <nav class="go" aria-label="Versions"><span class="ui-row"><a class="ui-link" href="#x">invoice-pdf</a> <span class="ui-muted">/ Versions</span></span><span class="ui-row"><button class="ui-btn ui-btn--sm" id="older"><i data-ui-icon="chevron-left sm"></i><span></span></button><button class="ui-btn ui-btn--sm" id="newer"><span></span><i data-ui-icon="chevron-right sm"></i></button></span></nav>
+  <header class="top"><div class="ui-row"><h1 id="v" tabindex="-1"></h1><span id="badge"></span></div><p class="lead" id="lead"></p><p class="fine" id="when"></p></header>
+  <div id="note" hidden></div>
+  <div class="cols"><div class="notes" id="notes"></div><aside class="dlc" aria-label="Files"><div class="dl" id="dl"></div></aside></div>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], icon = ui.icon, esc = ui.escape, num = (n) => n.toLocaleString('en-AU');
+/* ---- this option ---- */
+const SYS = [['mac', 'Mac with Apple chip', 'macos-arm64.zip', 24.1], ['macx', 'Mac with Intel chip', 'macos-x64.zip', 25.8], ['win', 'Windows', 'windows-x64.zip', 27.3], ['linux', 'Linux', 'linux-x64.tar.gz', 23.6]];
+const R = [{ v: '4.1.2', b: 'Older', lead: 'Closes a security problem and gets totals right again.', when: '11 November 2026 by Priya Raghunathan', sec: [['Fixed', [['A prepared logo file could read other files on the server', 402], ['Totals were wrong with a discount on every line', 399]]]] },
+  { v: '4.2.0', b: 'Newest', k: 'good', lead: 'Two currencies on one invoice, and files a third of the size.', when: '16 December 2026 by Malik Osei. 38 changes since 4.1.2', sec: [['Do this first', [['Set a currency on each line if you use more than one. Lines without one take the currency of the invoice', 418]]], ['New', [['Two currencies on one invoice, each with its own total', 411], ['Credit notes that name the invoice they belong to', 409], ['Letterhead on the first page only', 406]]], ['Fixed', [['Files are a third of the size, because only used letters are kept', 415], ['The table head repeats on page three and after', 413], ['A very long product name no longer pushes the price off the page', 408]]]] },
+  { v: '5.0.0-beta.2', b: 'Test version', k: 'warn', lead: 'Invoices as electronic files for tax offices. Please try it, and not on real invoices.', when: '20 December 2026 by Malik Osei', test: 1, sec: [['Will break', [['Dates must be real dates. Text such as “28/12/26” is refused', 430]]], ['New', [['Electronic invoice file next to the PDF', 426]]]] }];
+const st = ui.state; let i = st === 'older' ? 0 : st === 'test-version' ? 2 : 1;
+const mine = () => { const u = navigator.userAgent; return /Windows/.test(u) ? 'win' : /Mac/.test(u) && !/Mobile/.test(u) ? 'mac' : /Linux/.test(u) && !/Android/.test(u) ? 'linux' : ''; };
+const sum = (n, k) => { let h = 2166136261, s = ''; for (let r = 0; r < 8; r++) { for (const c of n + k + r) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0; s += h.toString(16).padStart(8, '0'); } return s; };
+const draw = (focus) => { const r = R[i], me = SYS.find((s) => s[0] === (st === 'phone-visitor' ? '' : mine())), pulled = st === 'taken-back'; const name = (s) => `invoice-pdf-${r.v}-${s[2]}`;
+  $('#v').textContent = r.v; $('#badge').innerHTML = pulled ? '<span class="ui-badge ui-badge--bad">Taken back</span>' : `<span class="ui-badge ${r.k ? `ui-badge--${r.k}` : ''}">${r.b}</span>`; $('#lead').textContent = r.lead; $('#when').textContent = r.when;
+  const o = $('#older'), n = $('#newer'); o.disabled = !i; n.disabled = i === R.length - 1; $('span', o).textContent = i ? R[i - 1].v : 'Older'; $('span', n).textContent = R[i + 1] ? R[i + 1].v : 'Newer';
+  const note = $('#note'); note.hidden = !(pulled || !i); note.innerHTML = pulled ? `<div class="ui-alert ui-alert--bad">${icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">Taken back on 17 December: some files would not open</p><p>If you have it, go back to 4.1.2. A repaired version comes this week.</p></div><button class="ui-btn ui-btn--sm" data-i="0">Go to 4.1.2</button></div>` : !i ? `<div class="ui-alert">${icon('info')}<div class="ui-alert__body"><p>The newest version is 4.2.0.</p></div><button class="ui-btn ui-btn--sm" data-i="1">Go to 4.2.0</button></div>` : '';
+  $('#notes').innerHTML = r.sec.map(([h, l]) => `<section><h2>${h}</h2><ul>${l.map(([t, id]) => `<li><span>${t}</span><a class="ui-link ui-link--quiet ui-muted" href="#x" aria-label="Change ${id}">#${id}</a></li>`).join('')}</ul></section>`).join('');
+  $('#dl').innerHTML = pulled ? '<h2>Files</h2><p class="ui-muted">Removed, so nobody gets the broken ones.</p>' : st === 'code-only' ? '<h2>Files</h2><p class="ui-muted">This version has no ready-made files. Install it as a package, or build it from the code.</p><button class="ui-btn" data-d="invoice-pdf-4.2.0.zip">Download the code, 1.4 MB</button>' : `<h2>Command line tool</h2>${me ? `<button class="ui-btn ui-btn--lg ${r.test ? '' : 'ui-btn--primary'}" data-d="${name(me)}">${icon('download')}Download for ${me[1].split(' ')[0]}</button><p class="fine">${me[1]}, ${me[3]} MB</p>` : '<p class="ui-muted">It runs on a computer. Pick the file for yours.</p>'}<details ${innerWidth > 860 ? 'open' : ''}><summary>All files</summary><ul class="fl">${SYS.map((s) => `<li><span class="ui-two ui-two--wrap"><a class="ui-link" href="#x" data-d="${name(s)}">${s[1]}</a><small>${s[3]} MB</small></span><button class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-copy="${sum(r.v, s[0])}" aria-label="Copy the checksum for ${s[1]}">Checksum</button></li>`).join('')}<li><span class="ui-two"><a class="ui-link" href="#x" data-d="invoice-pdf-${r.v}.zip">The code</a><small>1.4 MB</small></span></li></ul></details>`;
+  if (focus) { $('#v').focus(); scrollTo(0, 0); ui.settle($('.wrap')); } };
+$('#older').addEventListener('click', () => { i--; draw(true); }); $('#newer').addEventListener('click', () => { i++; draw(true); });
+document.addEventListener('click', (e) => { const x = e.target.closest('[data-i], [data-d], a'); if (!x) return; if (x.matches('a')) e.preventDefault(); if (x.dataset.i) { i = +x.dataset.i; draw(true); } if (x.dataset.d) ui.toast(`Downloading ${x.dataset.d}`); }); draw();
+</script>
+</body>
+</html>
