@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A relative can end a scam call</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- Shared by every option of this type ---- */
+body { background: var(--surface); } h1, h2, h3, p, ul, ol { margin: 0; } p { text-wrap: pretty; } ul, ol { padding: 0; list-style: none; } [tabindex="-1"]:focus { outline: 0; }
+.shell { max-width: 720px; margin: 0 auto; padding: 48px 32px 96px; display: grid; gap: 32px; } .shell > * { min-width: 0; }
+.head { display: grid; gap: 6px; } .head h1 { font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); text-wrap: balance; } .head p { color: var(--text-muted); font-size: var(--fs-16); line-height: 24px; }
+.main-switch { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 20px 0; border-block: 1px solid var(--line); cursor: pointer; } .main-switch > span { display: grid; gap: 2px; min-width: 0; } .main-switch b { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); } .main-switch small { font-size: var(--fs-14); line-height: 20px; color: var(--text-muted); } .main-switch input { flex: none; }
+.disc { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--surface-2); color: var(--text); }
+@media (max-width: 640px) { .shell { padding: 24px 16px 96px; gap: 24px; } .head h1 { font-size: 24px; line-height: 32px; } .main-switch b { font-size: var(--fs-16); line-height: 24px; } }
+/* ---- This option ---- */
+.shell { max-width: 1000px; } .two { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 32px 72px; align-items: start; } .mine { display: grid; gap: 32px; }
+.now { display: grid; gap: 20px; padding: 28px; border-radius: var(--r-lg); border: 1px solid var(--line-press); } .now h1 { font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); text-wrap: balance; } .now p { font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); margin-top: 6px; } .now__do { display: flex; flex-wrap: wrap; gap: 12px; } .now .flag { display: flex; align-items: center; gap: 8px; color: var(--bad); font-weight: var(--fw-medium); margin-bottom: 8px; }
+.people li { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); } .people .ui-two { flex: 1; } .people { border-top: 1px solid var(--line); margin-top: 12px; }
+.theirs { display: grid; gap: 12px; } .theirs > h2 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); color: var(--text-muted); text-align: center; } .phone { display: grid; align-content: space-between; gap: 24px; min-height: 420px; padding: 40px 20px 24px; border: 6px solid var(--surface-2); outline: 1px solid var(--line-press); border-radius: 36px; text-align: center; } .phone .disc { width: 64px; height: 64px; margin: 0 auto 16px; } .phone b { display: block; font-size: var(--fs-20); line-height: 28px; } .phone p { color: var(--text-muted); margin-top: 4px; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } .phone { min-height: 300px; width: min(300px, 100%); margin: 0 auto; box-sizing: border-box; } .now { padding: 20px 16px; } .now h1 { font-size: 24px; line-height: 32px; } .now__do .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="shell"><div class="two">
+  <div class="mine"><section class="now" id="now" aria-live="polite"></section>
+    <section><h2 class="ui-title">People you look after</h2><ul class="people" id="people"></ul><p class="ui-small ui-muted" style="margin-top:12px">You see only calls from reported numbers. Never other calls, messages or places.</p></section></div>
+  <section class="theirs"><h2>On June's phone</h2><div class="phone" id="phone"></div></section>
+</div></main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+/* ---- Shared by every option of this type ---- */
+const { icon, escape: esc } = ui, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const MINE = '0491570006', state = ui.state || 'default';
+const PEOPLE = { '0491570156': 'Malik Osei', '0255501200': 'Front desk', '0491570157': 'Home', '0491570158': 'Dr Hannah Lindqvist' };
+const digits = (t) => t.replace(/^\s*\+61\s*/, '0').replace(/\D/g, '');
+const pretty = (d) => (/^04/.test(d) ? d.replace(/^(\d{4})(\d{3})(\d{3})$/, '$1 $2 $3') : d.replace(/^(\d{2})(\d{4})(\d{4})$/, '($1) $2 $3'));
+const called = (d) => PEOPLE[d] || pretty(d);
+/* What is wrong with a number to forward to, or nothing */
+const wrong = (d) => (!d ? 'Type the number the calls should go to.' : d === MINE ? 'That is this phone. Use another number.' : !/^0[2-478]\d{8}$/.test(d) ? `A number has 10 digits, such as 0491 570 156. This has ${d.length}.` : '');
+/* ---- This option ---- */
+let at = { default: 'scam', quiet: 'quiet', ended: 'ended', 'waiting-for-yes': 'invited', 'she-hung-up': 'gone', 'cannot-end': 'stuck' }[state] || 'scam', blocked = false, secs = 134, clock;
+const NUM = '0491 570 737', time = () => `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`;
+const show = () => { const n = $('#now'), p = $('#phone');
+  n.innerHTML = {
+    scam: `<div><p class="flag" style="color:var(--bad)">${icon('alert')}Happening now</p><h1>June is talking to a scam number</h1><p>${NUM}, for <span class="ui-num" id="t">${time()}</span>. 214 people reported it.</p></div><div class="now__do"><button class="ui-btn ui-btn--danger ui-btn--xl" type="button" data-do="end">End June's call</button><button class="ui-btn ui-btn--xl" type="button" data-do="ring">Ring June first</button></div>`,
+    ended: `<div><h1>You ended June's call</h1><p>She was told why. Ring her: people often call back.</p></div><div class="now__do"><button class="ui-btn ui-btn--primary ui-btn--xl" type="button" data-do="ring">Ring June</button><button class="ui-btn ui-btn--xl" type="button" data-do="block"${blocked ? ' aria-disabled="true"' : ''}>${blocked ? `${icon('check')}Blocked for June` : 'Block the number for June'}</button></div>`,
+    gone: `<div><h1>June hung up herself</h1><p>She talked to ${NUM} for 2:20.</p></div><div class="now__do"><button class="ui-btn ui-btn--primary ui-btn--xl" type="button" data-do="ring">Ring June</button><button class="ui-btn ui-btn--xl" type="button" data-do="block"${blocked ? ' aria-disabled="true"' : ''}>${blocked ? `${icon('check')}Blocked for June` : 'Block the number for June'}</button></div>`,
+    stuck: `<div><p class="flag" style="color:var(--bad)">${icon('alert')}Happening now</p><h1>The call could not be ended</h1><p>June's phone did not answer. She is still talking to ${NUM}.</p></div><div class="now__do"><button class="ui-btn ui-btn--danger ui-btn--xl" type="button" data-do="end">Try again</button><button class="ui-btn ui-btn--xl" type="button" data-do="ring">Ring June now</button></div>`,
+    quiet: `<div><h1>No scam calls right now</h1><p>You are told as soon as June picks up a reported number.</p></div>`,
+    invited: `<div><h1>June has not said yes yet</h1><p>Nothing is watched until she agrees on her own phone. Asked at 10:05 am.</p></div><div class="now__do"><button class="ui-btn ui-btn--lg" type="button" data-do="remind">Ask again</button></div>`,
+    ringing: `<div><h1>Ringing June</h1><p>${blocked ? `${NUM} is blocked for her.` : 'Her other call waits.'}</p></div><div class="now__do"><button class="ui-btn ui-btn--xl" type="button" data-do="stop">Hang up</button></div>` }[at];
+  $('#people').innerHTML = `<li><span class="ui-avatar ui-avatar--lg ui-avatar--2">JR</span><span class="ui-two"><span>June Raghunathan</span><small>${{ scam: 'On a call now', stuck: 'On a call now', invited: 'Waiting for her yes' }[at] || 'Agreed on 3 December'}</small></span>${at === 'invited' ? '' : `<label class="ui-row"><span class="ui-small ui-muted">Tell me</span><input class="ui-switch" type="checkbox" role="switch" aria-label="Tell me about June's scam calls" checked></label>`}</li>`;
+  p.innerHTML = {
+    scam: `<div><span class="disc">${icon('phone')}</span><b>${NUM}</b><p>On a call</p></div><button class="ui-btn ui-btn--danger-quiet ui-btn--block" type="button" data-do="gone">Hang up</button>`,
+    stuck: `<div><span class="disc">${icon('phone')}</span><b>${NUM}</b><p>On a call</p></div><button class="ui-btn ui-btn--danger-quiet ui-btn--block" type="button" data-do="gone">Hang up</button>`,
+    ended: `<div><span class="disc">${icon('shield')}</span><b>Priya ended this call</b><p>Many people reported this number as a scam. You did nothing wrong.</p></div><button class="ui-btn ui-btn--block" type="button" data-do="ring">Ring Priya</button>`,
+    ringing: `<div><span class="disc">${icon('phone')}</span><b>Priya</b><p>is ringing you</p></div><button class="ui-btn ui-btn--block" type="button" data-do="stop">Answer</button>`,
+    invited: `<div><span class="disc">${icon('shield')}</span><b>Let Priya end scam calls?</b><p>She sees only calls from reported numbers. You can stop this at any time.</p></div><div class="ui-stack ui-stack--sm"><button class="ui-btn ui-btn--block" type="button" data-do="yes">Yes, let her</button><button class="ui-btn ui-btn--ghost ui-btn--block" type="button" data-do="no">No</button></div>` }[at] || `<div><span class="disc">${icon('shield')}</span><b>Priya looks out for you</b><p>She can end calls from reported scam numbers.</p></div><button class="ui-btn ui-btn--block" type="button" data-do="leave">Stop this</button>`; };
+const go = (to, sel) => { at = to; show(); const f = sel && $(sel); if (f) { f.focus(); ui.settle(f.closest('.now, .phone')); } };
+clock = setInterval(() => { if (at !== 'scam' || document.hidden || (window.hf && hf.paused)) return; secs++; const t = $('#t'); if (t) t.textContent = time(); }, 1000);
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (!b || b.getAttribute('aria-disabled')) return; const mine = b.closest('.now') ? '#now' : '#phone';
+  ({ end() { b.setAttribute('aria-busy', 'true'); setTimeout(() => go('ended', '#now [data-do]'), 600); }, ring() { go('ringing', `${mine} [data-do]`); }, stop() { go('quiet', '#phone [data-do]'); }, gone() { go('gone', '#now [data-do]'); }, yes() { go('quiet', '#phone [data-do]'); ui.toast('June said yes'); }, no() { ui.toast('Nothing is watched'); go('invited', '#phone [data-do="yes"]'); }, leave() { go('invited', '#phone [data-do]'); ui.toast('June stopped it. You were told.'); }, remind() { b.innerHTML = `${icon('check')}Asked again`; b.setAttribute('aria-disabled', 'true'); },
+    block() { blocked = true; show(); $('#now [data-do="block"]').focus(); ui.toast(`${NUM} is blocked for June`, { action: 'Undo', onAction() { blocked = false; show(); } }); } })[b.dataset.do](); });
+show();
+});
+</script>
+</body>
+</html>

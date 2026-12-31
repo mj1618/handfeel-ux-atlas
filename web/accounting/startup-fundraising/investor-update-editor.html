@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Investor update editor</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.pg { max-width: 1080px; margin-inline: auto; padding: var(--sp-8); display: grid; gap: var(--sp-6); align-content: start; }
+.pg > * { min-width: 0; }
+h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; text-wrap: balance; }
+h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; }
+h3 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+p, fieldset, dl, dd { margin: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+@media (max-width: 640px) { .pg { padding: var(--sp-5) var(--sp-4) var(--sp-16); gap: var(--sp-5); } h1 { font-size: 22px; line-height: 28px; } }
+.pg { max-width: 760px; padding-bottom: 96px; } .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+.sec { display: grid; gap: var(--sp-3); } .sec > * { min-width: 0; } .sec > p { color: var(--text-muted); margin-top: -8px; }
+.fig { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-block: 1px solid var(--line-press); } .fig > div { padding: 14px 16px; display: grid; gap: 2px; align-content: start; } .fig > div + div { border-left: 1px solid var(--line); } .fig > div:first-child { padding-left: 0; } .fig dt { font-size: var(--fs-13); color: var(--text-muted); } .fig dd { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .fig small { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+textarea.ui-textarea#why { min-height: var(--h-lg); }
+.said { list-style: none; margin: 0; padding: 0; } .said li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 10px 0; border-bottom: 1px solid var(--line); } .said li > span:first-child { flex: 1 1 260px; min-width: 0; }
+textarea.ui-textarea { min-height: 84px; field-sizing: content; }
+.foot { position: fixed; inset: auto 0 0; z-index: 5; background: var(--surface); border-top: 1px solid var(--line-press); } .foot > div { max-width: 760px; margin-inline: auto; padding: 10px var(--sp-8); display: flex; align-items: center; gap: 8px; } .foot p { flex: 1; min-width: 0; }
+.mail { max-width: 600px; margin-inline: auto; display: grid; gap: var(--sp-5); font-size: var(--fs-16); line-height: 26px; } .mail h2 { font-size: var(--fs-24); line-height: 32px; } .mail ul { margin: 4px 0 0; padding-left: 20px; } .mail li + li { margin-top: 4px; } .mail li, .mail p { overflow-wrap: anywhere; } .mail .fig dd { font-size: var(--fs-20); line-height: 28px; }
+.to { max-height: 220px; overflow: auto; margin: 12px 0 0; padding: 0; list-style: none; } .to li { padding: 8px 0; border-bottom: 1px solid var(--line); }
+.done { max-width: 480px; margin-inline: auto; }
+@media (max-width: 640px) { .pg { padding-bottom: 130px; } .fig { grid-template-columns: 1fr 1fr; } .fig > div:nth-child(3) { padding-left: 0; border-left: 0; } .fig > div:nth-child(n+3) { border-top: 1px solid var(--line); } .foot > div { padding: 10px var(--sp-4); flex-wrap: wrap; } .foot p { flex: 1 1 100%; font-size: var(--fs-13); } .foot .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="pg" id="write"><div class="head"><h1>December update</h1></div>
+  <section class="sec"><h2>Numbers</h2><p>From your books, up to 28 December.</p><dl class="fig" id="fig"></dl><div class="ui-field"><label class="ui-label" for="why">Why sales moved</label><textarea class="ui-textarea" id="why" rows="1"></textarea></div></section>
+  <section class="sec"><h2>What you said last month</h2><ul class="said" id="said"></ul></section>
+  <section class="sec"><h2 id="l1">What went well</h2><textarea class="ui-textarea" id="good" aria-labelledby="l1" placeholder="One line each"></textarea></section>
+  <section class="sec"><h2 id="l2">What did not</h2><textarea class="ui-textarea" id="hard" aria-labelledby="l2" placeholder="What happened, and what you do about it"></textarea></section>
+  <section class="sec"><h2 id="l3">Where they can help</h2><textarea class="ui-textarea" id="ask" aria-labelledby="l3" placeholder="An introduction to Dana at Westfield Clinics"></textarea></section>
+</main>
+<main class="pg" id="read" hidden tabindex="-1"><h1 class="ui-sr">Preview</h1><article class="mail" id="mail"></article></main>
+<main class="pg" id="sent" hidden tabindex="-1"><div class="ui-empty done"><i data-ui-art="done"></i><h1>Sent to 14 investors</h1><p>Replies come to mara@fernway.example. The next one is due on 29 January.</p><div class="ui-empty__actions"><button class="ui-btn" id="again">Read what you sent</button></div></div></main>
+<div class="foot" id="foot"><div data-ui-foot><p id="left" role="status"></p><button class="ui-btn" id="see">Preview</button><button class="ui-btn ui-btn--primary" id="send">Send</button></div></div>
+<dialog class="ui-dialog" id="ok"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Send to 14 investors?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><p>Each gets an own email. You cannot take it back.</p><ul class="to" id="to" tabindex="0" aria-label="Investors"></ul></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep writing</button><button class="ui-btn ui-btn--primary" data-ui-close="send">Send to 14</button></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, copy = (x) => JSON.parse(JSON.stringify(x));
+const many = (n, a, b = a + 's') => `${n} ${n === 1 ? a : b}`, and = (l) => l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} and ${l.at(-1)}`;
+const pct = (x) => `${(Math.round(x * 1000) / 10).toFixed(1)}%`, big = (n) => n >= 1e6 ? `$${+(n / 1e6).toFixed(2)}M` : n >= 1e3 ? `$${Math.round(n / 1e3)}K` : `$${Math.round(n)}`;
+/* "2.5m", "800k" and "2,500,000" are all read. Anything else is null. */
+const readMoney = (s) => { const m = /^\$?\s*([\d.,]+)\s*(k|m)?$/i.exec(String(s).trim()); if (!m) return null; const n = parseFloat(m[1].replace(/,/g, '')) * ({ k: 1e3, m: 1e6 }[(m[2] || '').toLowerCase()] || 1); return isFinite(n) ? n : null; };
+const commas = (n) => Math.round(n).toLocaleString('en-AU');
+/* The company today: a small software firm with two founders, an option pool and one early investor on a SAFE */
+const NOWCAP = { mara: 4000000, daniel: 3200000, pool: 800000 }, SAFE = { money: 400000, cap: 5000000 };
+/* One round. pre = value before the money, pool = share of options after the round. Gives shares after it, or why it cannot work. */
+function round(cap, { raise, pre, pool }, safe) {
+  const post = pre + raise, i = raise / post, others = Object.entries(cap).filter(([k]) => k !== 'pool').reduce((n, [, v]) => n + v, 0), base = others + cap.pool;
+  if (i + pool >= .95) return { bad: true };
+  const solve = (fixed, share) => { let n = (others + fixed) / (1 - i - pool - share), p = pool * n; if (p < cap.pool) { p = cap.pool; n = (base + fixed) / (1 - i - share); } return { n, p }; };
+  let s = 0, r, capped = null;
+  if (safe) { const c = base / (1 - safe.money / safe.cap); s = c - base; r = solve(s, 0); capped = safe.cap / c < raise / (i * r.n); if (!capped) { r = solve(0, safe.money / post); s = safe.money / post * r.n; } } else r = solve(0, 0);
+  return { post, n: r.n, price: post / r.n, capped, shares: { ...cap, ...(safe ? { safe: s } : {}), pool: r.p, fresh: i * r.n } };
+}
+const FIG = [['Sales a month', '$48,200', '$43,100 in Nov'], ['Customers', '212', '196 in Nov'], ['Spent, net', '$85,000', '$79,400 in Nov'], ['Money lasts until', 'Mar 2027', '$240,000 in the bank']];
+const SAID = [['Hire two engineers', 'no'], ['Sign the first clinic group', 'yes'], ['Close the seed round by January', '']], WORD = { yes: 'Done', no: 'Not yet', off: 'Dropped' };
+const TXT = { why: 'Bayside Clinics moved 14 locations to us in one go.', good: 'Bayside Clinics signed for a year, our largest customer so far\nBooking reminders are live, and missed visits fell by a third in the first three weeks', hard: 'We hired one engineer, not two. The second starts in February, so the reporting screens move to March', ask: 'An introduction to somebody who runs operations at a dental group with more than 20 locations' };
+const TO = ['Alma Reyes, Reyes Angels', 'Ben Whitlock', 'Farah Aziz, Tidewater Fund', 'Grace Adeyemi', 'Hugo Lind', 'Ingrid Solheim, Solheim Family Office', 'Jon Petit', 'Leo Marchetti', 'Mei Kato, Kato Ventures', 'Nadia Costa', 'Owen Pritchard', 'Rosa Delgado', 'Samuel Oduya', 'Yuki Tanaka'];
+const F = ['why', 'good', 'hard', 'ask'], val = (k) => $('#' + k).value.trim(); let done = false;
+if (ui.state === 'just-started') SAID.forEach((s) => { s[1] = ''; }); else F.forEach((k) => { $('#' + k).value = TXT[k]; }); if (ui.state === 'preview' || ui.state === 'sent') SAID[2][1] = 'no';
+const fig = () => FIG.map(([a, b, c]) => `<div><dt>${a}</dt><dd>${b}</dd><small>${c}</small></div>`).join('');
+$('#fig').innerHTML = fig(); $('#to').innerHTML = TO.map((n) => `<li>${n}</li>`).join('');
+$('#said').innerHTML = SAID.map(([t, s], i) => `<li><span>${t}</span><span class="ui-segment" role="group" aria-label="${t}" data-s="${i}">${Object.entries(WORD).map(([k, w]) => `<button type="button" data-value="${k}" aria-pressed="${k === s}">${w}</button>`).join('')}</span></li>`).join('');
+/* What is still open, in the order of the page. The first one is where Send leads. */
+function open() { const l = []; if (!val('why')) l.push(['why sales moved', $('#why')]); const s = SAID.findIndex((x) => !x[1]); if (s >= 0) l.push([`“${SAID[s][0]}”`, $(`[data-s="${s}"] button`)]); if (!val('good')) l.push(['what went well', $('#good')]); if (!val('hard')) l.push(['what did not', $('#hard')]); if (!val('ask')) l.push(['where they can help', $('#ask')]); return l; }
+function state() { const l = open(), t = done ? 'Sent today to 14 investors' : l.length ? `Still open: ${l[0][0]}${l.length > 1 ? ` and ${l.length - 1} more` : ''}` : 'Ready for 14 investors'; if ($('#left').textContent !== t) $('#left').textContent = t; }
+const lines = (k) => val(k).split('\n').map((x) => x.trim()).filter(Boolean).map((x) => `<li>${esc(x)}</li>`).join('');
+function mail() { const kept = SAID.filter((s) => s[1]), part = (h, k) => val(k) ? `<section><h3>${h}</h3><ul>${lines(k)}</ul></section>` : ''; $('#mail').innerHTML = `<h2>Fernway in December: sales up 12%</h2><dl class="fig">${fig()}</dl>${val('why') ? `<p>${esc(val('why'))}</p>` : ''}${kept.length ? `<section><h3>What we said last month</h3><ul>${kept.map((s) => `<li>${s[0]}: ${WORD[s[1]].toLowerCase()}</li>`).join('')}</ul></section>` : ''}${part('What went well', 'good')}${part('What did not', 'hard')}${part('Where you can help', 'ask')}<p>Just reply to this email.<br>Mara and Daniel</p>`; }
+function view(v) { for (const x of ['write', 'read', 'sent']) $('#' + x).hidden = x !== v; $('#foot').hidden = v === 'sent'; $('#send').hidden = done; $('#see').textContent = done ? 'Close' : v === 'read' ? 'Keep writing' : 'Preview'; if (v === 'read') mail(); state(); scrollTo(0, 0); }
+document.addEventListener('input', (e) => { if (F.includes(e.target.id)) state(); });
+$('#said').addEventListener('ui:change', (e) => { SAID[e.target.closest('[data-s]').dataset.s][1] = e.detail.value; state(); });
+$('#see').onclick = () => { if (done) return view('sent'); const r = $('#read').hidden; view(r ? 'read' : 'write'); };
+$('#send').onclick = () => { const l = open(); if (l.length) { view('write'); l[0][1].scrollIntoView({ block: 'center' }); l[0][1].focus(); ui.toast(`Fill in ${l[0][0]} first`, { kind: 'warn', replace: true }); return; } ui.open('ok', $('#send')); };
+$('#ok').addEventListener('close', () => { if ($('#ok').returnValue !== 'send') return; done = true; view('sent'); $('#sent').focus(); });
+$('#again').onclick = () => { view('read'); $('#read').focus(); };
+if (ui.state === 'sent') done = true; view({ preview: 'read', sent: 'sent' }[ui.state] || 'write');
+</script>
+</body>
+</html>

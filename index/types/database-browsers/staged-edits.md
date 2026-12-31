@@ -88,3 +88,4 @@ The key column is hidden and names are cut shorter, so the first changed columns
 - [Saving changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md): Save what someone changed, and show that it is saved.
 - [Undo an import or bulk change](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/undo-bulk-change.md) in Change history and audit logs: Choose a past import, see what each record goes back to, and put hundreds back at once.
 - Alternative to [Bulk update with preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/database-browsers/bulk-update.md): Say where and what to set. See every row with old and new value, then run it.
+- Alternative to [Dry run first](https://mj1618.github.io/handfeel-ux-atlas/index/types/dangerous-command-warnings/dry-run-first.md) in Warnings before a risky command: Run shows how many rows would change, with old and new values. A second press does it.

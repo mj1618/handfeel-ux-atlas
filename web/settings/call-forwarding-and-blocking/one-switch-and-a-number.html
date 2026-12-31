@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forward all calls with one switch</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- Shared by every option of this type ---- */
+body { background: var(--surface); } h1, h2, h3, p, ul, ol { margin: 0; } p { text-wrap: pretty; } ul, ol { padding: 0; list-style: none; } [tabindex="-1"]:focus { outline: 0; }
+.shell { max-width: 720px; margin: 0 auto; padding: 48px 32px 96px; display: grid; gap: 32px; } .shell > * { min-width: 0; }
+.head { display: grid; gap: 6px; } .head h1 { font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); text-wrap: balance; } .head p { color: var(--text-muted); font-size: var(--fs-16); line-height: 24px; }
+.main-switch { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 20px 0; border-block: 1px solid var(--line); cursor: pointer; } .main-switch > span { display: grid; gap: 2px; min-width: 0; } .main-switch b { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); } .main-switch small { font-size: var(--fs-14); line-height: 20px; color: var(--text-muted); } .main-switch input { flex: none; }
+.disc { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--surface-2); color: var(--text); }
+@media (max-width: 640px) { .shell { padding: 24px 16px 96px; gap: 24px; } .head h1 { font-size: 24px; line-height: 32px; } .main-switch b { font-size: var(--fs-16); line-height: 24px; } }
+/* ---- This option ---- */
+.shell { max-width: 600px; }
+.route { display: grid; grid-template-columns: auto minmax(16px, 1fr) auto minmax(16px, 1fr) auto; align-items: start; padding: 8px 0; } .route > div { display: grid; gap: 8px; justify-items: center; text-align: center; width: 112px; font-weight: var(--fw-medium); overflow-wrap: anywhere; } .route small { display: block; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); }
+.route .disc { width: 64px; height: 64px; } .route i.line { height: 0; margin-top: 32px; border-top: 2px solid var(--line-press); } .route .off { color: var(--text-muted); } .route .to .disc { background: var(--primary); color: var(--on-primary); } .route i.line.none { border-top: 2px dashed var(--line); }
+.recent { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.fields { display: grid; gap: 20px; }
+@media (max-width: 640px) { .route > div { width: 84px; } .route .disc { width: 56px; height: 56px; } .route i.line { margin-top: 28px; } }
+</style>
+</head>
+<body>
+<main class="shell">
+  <header class="head" aria-live="polite"><h1 id="now"></h1><p id="how"></p></header>
+  <div class="route" id="route" aria-hidden="true"></div>
+  <div id="bad"></div>
+  <div>
+    <label class="main-switch"><span><b>Forward all calls</b></span><input class="ui-switch ui-switch--lg" type="checkbox" role="switch" id="on"></label>
+  </div>
+  <div class="fields">
+    <div class="ui-field"><label class="ui-label" for="num">Forward to</label>
+      <input class="ui-input ui-input--xl" id="num" type="tel" autocomplete="off" aria-describedby="num-h num-e">
+      <p class="ui-help" id="num-h"></p><p class="ui-error" id="num-e" hidden></p>
+      <div class="recent" role="group" aria-label="Used before"></div></div>
+    <div class="ui-field"><label class="ui-label" for="until">Until</label><span class="ui-select"><select id="until"><option>I turn it off</option><option>6 pm today</option><option>9 am tomorrow</option><option>9 am on Monday 4 January</option></select></span></div>
+  </div>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+/* ---- Shared by every option of this type ---- */
+const { icon, escape: esc } = ui, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const MINE = '0491570006', state = ui.state || 'default';
+const PEOPLE = { '0491570156': 'Malik Osei', '0255501200': 'Front desk', '0491570157': 'Home', '0491570158': 'Dr Hannah Lindqvist' };
+const digits = (t) => t.replace(/^\s*\+61\s*/, '0').replace(/\D/g, '');
+const pretty = (d) => (/^04/.test(d) ? d.replace(/^(\d{4})(\d{3})(\d{3})$/, '$1 $2 $3') : d.replace(/^(\d{2})(\d{4})(\d{4})$/, '($1) $2 $3'));
+const called = (d) => PEOPLE[d] || pretty(d);
+/* What is wrong with a number to forward to, or nothing */
+const wrong = (d) => (!d ? 'Type the number the calls should go to.' : d === MINE ? 'That is this phone. Use another number.' : !/^0[2-478]\d{8}$/.test(d) ? `A number has 10 digits, such as 0491 570 156. This has ${d.length}.` : '');
+/* ---- This option ---- */
+const on = $('#on'), num = $('#num'), until = $('#until');
+let live = { to: '0491570156', until: '6 pm today' }, run = 0, timer;
+if (state !== 'default') live = null;
+num.value = state === 'default' || state === 'not-accepted' ? '0491 570 156' : state === 'wrong-number' ? '0491 570 006' : '';
+until.value = '6 pm today';
+$('.recent').innerHTML = ['0491570156', '0255501200', '0491570157'].map((d) => `<button class="ui-btn ui-btn--sm" type="button" data-num="${d}">${esc(PEOPLE[d])}</button>`).join('');
+const problem = (t) => { $('#num-e').hidden = !t; $('#num-e').innerHTML = t ? `${icon('alert', 'sm')}<span>${esc(t)}</span>` : ''; t ? num.setAttribute('aria-invalid', 'true') : num.removeAttribute('aria-invalid'); hint(); };
+const hint = () => { const d = digits(num.value); $('#num-h').textContent = num.hasAttribute('aria-invalid') ? '' : PEOPLE[d] ? PEOPLE[d] : wrong(d) ? 'Mobile or landline' : 'Not in your contacts. Read it once more.'; };
+const word = (u) => (u === 'I turn it off' ? 'Until you turn it off.' : `Until ${u}.`);
+const show = (busy) => {
+  on.checked = !!live || !!busy; on.setAttribute('aria-busy', !!busy);
+  $('#now').textContent = busy ? 'Turning on forwarding' : live ? `All calls go to ${called(live.to)}` : 'Your calls ring here';
+  $('#how').textContent = busy ? 'Waiting for the phone network to confirm.' : live ? `${word(live.until)} This phone stays silent.` : 'Nothing is forwarded.';
+  $('#route').innerHTML = `<div><span class="disc">${icon('user')}</span><span>Caller</span></div><i class="line"></i>` + (live
+    ? `<div class="off"><span class="disc">${icon('bell-off')}</span><span>This phone<small>silent</small></span></div><i class="line"></i><div class="to"><span class="disc">${icon('phone')}</span><span>${esc(called(live.to))}<small>rings</small></span></div>`
+    : `<div class="to"><span class="disc">${icon('phone')}</span><span>This phone<small>rings</small></span></div><i class="line none"></i><div class="off"><span class="disc">${icon('phone')}</span><span>${wrong(digits(num.value)) ? 'Other phone' : esc(called(digits(num.value)))}</span></div>`);
+};
+const fail = () => { live = null; show(); $('#bad').innerHTML = `<div class="ui-alert ui-alert--bad" role="alert">${icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">Forwarding did not turn on</p><p>The phone network did not answer. Your calls still ring here.</p></div><button class="ui-btn ui-btn--sm" type="button" id="again">Try again</button></div>`; };
+const turnOn = () => { const d = digits(num.value), w = wrong(d); problem(w); if (w) { on.checked = false; num.focus(); return; } $('#bad').innerHTML = ''; const me = ++run; show(true); clearTimeout(timer); timer = setTimeout(() => { if (me !== run) return; live = { to: d, until: until.value }; show(); }, 700); };
+const turnOff = () => { run++; const was = live; live = null; show(); if (was) ui.toast('Calls ring here again', { action: 'Undo', onAction() { live = was; num.value = pretty(was.to); until.value = was.until; problem(''); show(); } }); };
+on.addEventListener('change', () => (on.checked ? turnOn() : turnOff()));
+const change = () => { const d = digits(num.value), w = wrong(d); if (!w) ui.write(num, pretty(d)); setTimeout(() => { if (!d && !live) { problem(''); return; } problem(w && live ? `${w} Calls still go to ${called(live.to)}.` : w); if (w) return; if (live && live.to !== d) { const was = live; live = { ...live, to: d }; ui.toast(`Calls now go to ${called(d)}`, { action: 'Undo', onAction() { live = was; num.value = pretty(was.to); problem(''); show(); } }); } show(); }, 200); };
+num.addEventListener('change', change); num.addEventListener('input', () => { if (num.hasAttribute('aria-invalid')) problem(''); else hint(); });
+until.addEventListener('change', () => { if (live) { live = { ...live, until: until.value }; show(); } });
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-num]'); if (b) { num.value = pretty(b.dataset.num); change(); } if (e.target.closest('#again')) { turnOn(); on.focus(); } });
+show(); hint(); if (state === 'wrong-number') problem(wrong(MINE)); if (state === 'not-accepted') fail();
+});
+</script>
+</body>
+</html>

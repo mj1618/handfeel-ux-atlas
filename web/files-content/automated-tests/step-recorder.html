@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test recorder with steps in words</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* the page of somebody else, in a window */
+.site { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; background: var(--surface); min-width: 0; }
+.site__bar { display: flex; align-items: center; gap: var(--sp-2); padding: var(--sp-2) var(--sp-3); background: var(--surface-2); border-bottom: 1px solid var(--line); min-height: 44px; }
+.site__url { flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--sp-2); padding: 4px 12px; border-radius: 999px; background: var(--surface); font-size: var(--fs-13); color: var(--text-muted); }
+.site__url span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.shop { padding: var(--sp-6) clamp(16px, 5%, 48px) var(--sp-8); display: grid; gap: var(--sp-5); max-width: 620px; margin: 0 auto; }
+.shop__sum { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px var(--sp-4); margin: 0; padding: var(--sp-4) 0; border-block: 1px solid var(--line); }
+.shop__sum dt, .shop__sum dd { margin: 0; }
+.shop__sum dd { text-align: right; }
+.shop__sum [data-total] { font-weight: 600; font-size: var(--fs-16); }
+.shop__code { display: flex; gap: var(--sp-2); }
+.shop__code .ui-input { flex: 1; min-width: 0; }
+.shop .is-target { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.shop.is-picking [data-el] { cursor: crosshair; }
+.shop.is-picking [data-el]:hover, .shop.is-picking [data-el]:focus { outline: 2px dashed var(--accent); outline-offset: 3px; border-radius: 4px; }
+.shop__go { background: var(--strong); color: var(--on-strong); border-color: transparent; }
+.lab { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: var(--sp-6); padding: var(--sp-5) var(--sp-6); height: 100dvh; box-sizing: border-box; }
+.lab__page { min-height: 0; display: flex; flex-direction: column; }
+.lab__page .site { display: flex; flex-direction: column; min-height: 0; }
+.site.is-rec { border-color: var(--bad); box-shadow: 0 0 0 1px var(--bad); }
+.site__page { overflow: auto; min-height: 0; }
+.steps { min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+.steps__state { display: flex; align-items: center; gap: var(--sp-2); min-height: 24px; margin: 4px 0 var(--sp-4); color: var(--text-muted); }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--bad); flex: none; }
+.steps ol { list-style: none; margin: 0; padding: 0; overflow: auto; flex: 0 1 auto; min-height: 0; border-top: 1px solid var(--line); }
+.step { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 0 var(--sp-2); align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line); min-height: 44px; box-sizing: border-box; }
+.step__n { color: var(--text-muted); font-size: var(--fs-13); display: grid; place-items: center; }
+.step__t { overflow-wrap: anywhere; }
+.step__t b { font-weight: 600; }
+.step__why { grid-column: 2 / -1; padding: 2px 0 var(--sp-2); color: var(--bad); }
+.step__why p { margin: 0 0 var(--sp-2); }
+.step.is-ok .step__n { color: var(--good); }
+.step.is-bad .step__n { color: var(--bad); }
+.step.is-now { background: var(--wash-accent); }
+.steps__foot { padding-top: var(--sp-4); }
+.btns { display: flex; gap: var(--sp-2); flex-wrap: wrap; }
+.last { display: none; }
+.steps__hint { margin: var(--sp-4) 0 0; color: var(--text-muted); }
+.steps__foot .ui-btn { flex: 1 1 auto; }
+#name { font-size: var(--fs-20); font-weight: 600; border-color: transparent; padding-inline: 8px; margin-inline: -8px; background: transparent; width: calc(100% + 16px); box-sizing: border-box; }
+#name:hover { border-color: var(--line-press); }
+#name:focus { border-color: var(--accent); }
+@media (max-width: 859px) {
+  .lab { display: block; height: auto; padding: var(--sp-4) var(--sp-4) 130px; }
+  .steps { margin-top: var(--sp-6); }
+  .steps ol { overflow: visible; }
+  .steps__foot { position: fixed; inset: auto 0 0; padding: var(--sp-3) var(--sp-4); background: var(--surface); border-top: 1px solid var(--line); z-index: 5; }
+  .last { display: block; margin: 0 0 var(--sp-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .last:empty { display: none; }
+}
+</style>
+</head>
+<body>
+<main class="lab">
+  <div class="lab__page"><div class="site" id="site"><div class="site__bar"><div class="site__url"><i data-ui-icon="globe sm"></i><span>test.harrowstreet.example/checkout</span></div></div>
+  <div class="site__page">
+<div class="shop" id="shop">
+  <h2 class="ui-title" data-el="title">Checkout</h2>
+  <dl class="shop__sum">
+    <dt>Stoneware bowl, large</dt><dd class="ui-num">$68.00</dd>
+    <dt>Linen tea towel, 2</dt><dd class="ui-num">$36.00</dd>
+    <dt>Delivery</dt><dd class="ui-num">$9.50</dd>
+    <dt id="s-giftl" hidden>Gift wrap</dt><dd class="ui-num" id="s-gift" hidden>$4.00</dd>
+    <dt id="s-offl" hidden><span data-el="off">SPRING10, 10% off</span></dt><dd class="ui-num" id="s-off" hidden>&minus;$10.40</dd>
+    <dt data-total>Total</dt><dd class="ui-num" data-total><span data-el="total" id="s-total">$113.50</span></dd>
+  </dl>
+  <div class="ui-field"><label class="ui-label" for="s-email">Email</label><input class="ui-input" id="s-email" data-el="email" type="email" autocomplete="off"></div>
+  <div class="ui-field"><label class="ui-label" for="s-code">Discount code</label>
+    <div class="shop__code"><input class="ui-input" id="s-code" data-el="code" autocomplete="off" spellcheck="false"><button class="ui-btn ui-btn--lg" type="button" data-el="apply">Apply</button><button class="ui-btn ui-btn--lg" type="button" data-el="remove" hidden>Remove code</button></div>
+    <p class="ui-help" id="s-msg" data-el="message" hidden></p></div>
+  <label class="ui-choice"><input class="ui-check" type="checkbox" data-el="gift"><span>Gift wrap, $4.00</span></label>
+  <fieldset class="ui-choices"><legend>Pay with</legend>
+    <label class="ui-choice"><input class="ui-radio" type="radio" name="s-pay" data-el="card" checked><span>Card</span></label>
+    <label class="ui-choice"><input class="ui-radio" type="radio" name="s-pay" data-el="bank"><span>Bank transfer</span></label></fieldset>
+  <button class="ui-btn shop__go ui-btn--lg" type="button" data-el="place">Place order</button>
+  <div class="ui-alert ui-alert--good" id="s-done" hidden><i data-ui-icon="check-circle"></i><div class="ui-alert__body"><p class="ui-alert__title" data-el="done">Order placed</p><p>We have sent a receipt to <span id="s-to"></span>.</p></div></div>
+</div>
+  </div></div></div>
+  <section class="steps" aria-label="Test">
+    <input class="ui-input" id="name" aria-label="Name of the test" value="Buy with a discount code">
+    <div class="steps__state" id="state" role="status"></div>
+    <ol id="list" aria-label="Steps"></ol>
+    <p class="steps__hint" id="hint"></p>
+    <div class="steps__foot" data-ui-foot><p class="last" id="last"></p><div class="btns" id="foot"></div></div>
+  </section>
+</main>
+<div class="ui-menu ui-menu--sheet" id="more" popover>
+  <button class="ui-menu__item" data-m="edit"><i data-ui-icon="edit"></i><span>Change the text</span></button>
+  <button class="ui-menu__item" data-m="up"><i data-ui-icon="arrow-up"></i><span>Move up</span></button>
+  <button class="ui-menu__item" data-m="down"><i data-ui-icon="arrow-down"></i><span>Move down</span></button>
+  <div class="ui-menu__sep"></div>
+  <button class="ui-menu__item ui-menu__item--danger" data-m="del"><i data-ui-icon="trash"></i><span>Delete step</span></button>
+</div>
+<dialog class="ui-dialog ui-dialog--sm" id="edit"><form method="dialog">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="edit-t">Change the text</h2></div>
+  <div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="edit-v" id="edit-l">Text</label><input class="ui-input" id="edit-v" autofocus></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" value="ok">Change</button></div></form></dialog>
+<script>
+/* the page under test: a small checkout that really works */
+const $ = (id) => document.getElementById(id);
+const shop = (() => {
+  const root = $('shop'), el = (k) => root.querySelector(`[data-el="${k}"]`);
+  const NAMES = { email: 'Email', code: 'Discount code', gift: 'Gift wrap', card: 'Card', bank: 'Bank transfer' };
+  const ROLE = { email: 'field', code: 'field', apply: 'button', remove: 'button', place: 'button', gift: 'checkbox', card: 'radio', bank: 'radio' };
+  let s = {}, button = 'Place order';
+  const total = () => 113.5 + (s.gift ? 4 : 0) - (s.off ? 10.4 : 0);
+  const say = (t) => { $('s-msg').hidden = !t; $('s-msg').textContent = t || ''; };
+  function draw() {
+    $('s-gift').hidden = $('s-giftl').hidden = !s.gift;
+    $('s-off').hidden = $('s-offl').hidden = !s.off;
+    el('apply').hidden = !!s.off; el('remove').hidden = !s.off;
+    $('s-total').textContent = ui.money(total());
+    $('s-done').hidden = !s.placed; el('place').hidden = !!s.placed; el('place').textContent = button;
+  }
+  function reset() {
+    s = {}; el('email').value = ''; el('code').value = ''; el('gift').checked = false; el('card').checked = true; say(''); draw();
+  }
+  function act(k) {
+    if (k === 'apply') {
+      const c = el('code').value.trim().toUpperCase();
+      s.off = c === 'SPRING10';
+      say(!c ? 'Type a code first' : s.off ? '' : c === 'AUTUMN5' ? 'AUTUMN5 ended on 31 May' : `We do not know the code ${c}`);
+    }
+    if (k === 'remove') { s.off = false; el('code').value = ''; say(''); }
+    if (k === 'gift') s.gift = el('gift').checked;
+    if (k === 'place') {
+      const ok = /^\S+@\S+\.\S+$/.test(el('email').value);
+      if (ok) { s.placed = true; $('s-to').textContent = el('email').value; } else say('');
+      el('email').setAttribute('aria-invalid', String(!ok));
+      if (!ok) ui.toast('Type your email address first', { kind: 'bad' });
+    } else if (k === 'email') el('email').removeAttribute('aria-invalid');
+    draw();
+  }
+  const listeners = [];
+  const tell = (e) => listeners.forEach((f) => f(e));
+  root.addEventListener('input', (e) => { const k = e.target.dataset.el; if (k === 'email' || k === 'code') { act(k); tell({ do: 'type', el: k, name: NAMES[k], value: e.target.value }); } });
+  root.addEventListener('change', (e) => { const k = e.target.dataset.el; if (k === 'gift' || k === 'card' || k === 'bank') { act(k); tell({ do: 'choose', el: k, name: NAMES[k], off: k === 'gift' && !e.target.checked }); } });
+  root.addEventListener('click', (e) => { const b = e.target.closest('button[data-el]'); if (!b || pick) return; const name = b.textContent; act(b.dataset.el); tell({ do: 'press', el: b.dataset.el, name }); });
+  /* pointing at something instead of using it */
+  let pick = null;
+  const stopPick = () => { if (!pick) return; pick = null; root.classList.remove('is-picking'); root.querySelectorAll('[data-tab]').forEach((n) => { n.removeAttribute('tabindex'); n.removeAttribute('data-tab'); }); };
+  function startPick(fn) {
+    stopPick(); pick = fn; root.classList.add('is-picking');
+    root.querySelectorAll('[data-el]:not(button, input)').forEach((n) => { n.tabIndex = 0; n.dataset.tab = ''; });
+  }
+  const text = (k) => { const n = el(k); return n.matches('input[type=checkbox], input[type=radio]') ? NAMES[k] : n.matches('input') ? n.value : n.textContent.trim(); };
+  const shown = (k) => !!el(k) && el(k).getClientRects().length > 0;
+  function take(e) {
+    if (!pick) return;
+    if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
+    e.preventDefault(); e.stopPropagation();
+    if (e.type !== 'click' && e.type !== 'keydown') return;
+    const n = e.target.closest('[data-el]') || e.target.closest('label')?.querySelector('[data-el]');
+    if (!n) return;
+    const fn = pick; stopPick(); fn(n.dataset.el);
+  }
+  for (const t of ['pointerdown', 'mousedown', 'click', 'keydown']) root.addEventListener(t, take, true);
+  const target = (k) => { root.querySelectorAll('.is-target').forEach((n) => n.classList.remove('is-target')); if (k && el(k)) el(k).classList.add('is-target'); };
+  /* do one step of a test; gives '' or what went wrong */
+  function perform(st) {
+    if (st.do === 'open') { reset(); return null; }
+    target(st.el);
+    if (st.do === 'check') {
+      const now = shown(st.el) ? text(st.el) : '';
+      return now === st.value ? null : { text: now ? `The page shows \u201c${now}\u201d` : `\u201c${st.value}\u201d is not on the page`, now };
+    }
+    if (!shown(st.el)) return { text: `\u201c${st.name}\u201d is not on the page` };
+    if (st.do === 'press' && el(st.el).textContent !== st.name) return { text: `There is no button \u201c${st.name}\u201d. The closest is \u201c${el(st.el).textContent}\u201d`, name: el(st.el).textContent };
+    if (st.do === 'type') el(st.el).value = st.value;
+    if (st.do === 'choose') el(st.el).checked = !st.off;
+    act(st.el); return null;
+  }
+  reset();
+  return { root, el, reset, perform, target, text, shown, startPick, stopPick, get picking() { return !!pick; }, NAMES, ROLE, on: (f) => listeners.push(f), rename(t) { button = t; draw(); } };
+})();
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+/* what was done so far joins into steps: typing in one field is one step */
+function addStep(steps, st, at = steps.length) {
+  const last = steps[at - 1];
+  if (st.do === 'type' && last && last.do === 'type' && last.el === st.el) { last.value = st.value; if (!st.value) { steps.splice(at - 1, 1); return at - 1; } return at; }
+  if (st.do === 'type' && !st.value) return at;
+  steps.splice(at, 0, { ...st }); return at + 1;
+}
+const SEED = [{ do: 'open', value: '/checkout' }, { do: 'type', el: 'email', name: 'Email', value: 'mara@oldfield.example' }, { do: 'type', el: 'code', name: 'Discount code', value: 'SPRING10' }];
+const REST = [{ do: 'press', el: 'apply', name: 'Apply' }, { do: 'check', el: 'total', value: '$103.10' }, { do: 'press', el: 'place', name: 'Place order' }, { do: 'check', el: 'done', value: 'Order placed' }];
+let steps = [], mode = 'recording', marks = {}, now = -1, bad = null, menuFor = 0, drawn = 0;
+const q = (t) => `<b>${ui.escape(t)}</b>`;
+const words = (s) => ({ open: () => `Open ${q(s.value)}`, type: () => `Type ${q(s.value)} into ${s.name}`, press: () => `Press ${q(s.name)}`, choose: () => `${s.off ? 'Untick' : s.el === 'gift' ? 'Tick' : 'Choose'} ${q(s.name)}`, check: () => `Check that ${q(s.value)} is shown` })[s.do]();
+const plain = (s) => words(s).replace(/<[^>]+>/g, '');
+const count = (n) => `${n} step${n === 1 ? '' : 's'}`;
+function draw() {
+  const list = $('list');
+  list.innerHTML = steps.map((s, i) => {
+    const m = marks[i], cls = i === now ? 'is-now' : m === 'ok' ? 'is-ok' : m === 'bad' ? 'is-bad' : '';
+    const n = i === now ? '<span class="ui-spinner ui-spinner--sm" role="img" aria-label="Running"></span>' : m === 'ok' ? ui.icon('check', 'sm') + '<span class="ui-sr">Passed</span>' : m === 'bad' ? ui.icon('x', 'sm') + '<span class="ui-sr">Failed</span>' : i + 1;
+    const menu = mode === 'running' || !i ? '<span></span>' : `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-ui-menu="more" data-ui-align="end" data-i="${i}" aria-label="Change step ${i + 1}">${ui.icon('more', 'sm')}</button>`;
+    const fix = m === 'bad' && bad ? `<div class="step__why"><p>${ui.escape(bad.text)}</p>${bad.name || bad.now ? `<button class="ui-btn ui-btn--sm ui-btn--wrap" data-fix>${bad.name ? `Press \u201c${ui.escape(bad.name)}\u201d instead` : `Expect \u201c${ui.escape(bad.now)}\u201d instead`}</button>` : ''}</div>` : '';
+    return `<li class="step ${cls}"><span class="step__n ui-num">${n}</span><span class="step__t">${words(s)}</span>${menu}${fix}</li>`;
+  }).join('');
+  $('list').hidden = !steps.length;
+  if (steps.length > drawn) list.scrollTop = list.scrollHeight;
+  drawn = steps.length;
+  $('last').innerHTML = { start: 'Press Record, then use the page', recording: steps.length ? `${steps.length}. ${words(steps.at(-1))}` : '', ready: `${count(steps.length)}, not run yet`, running: now >= 0 ? `${now + 1}. ${words(steps[now])}` : '', passed: '<b>Passed</b>', failed: `<b>Failed</b> at step ${now0() + 1} of ${steps.length}` }[mode];
+  const noCheck = steps.length > 1 && !steps.some((s) => s.do === 'check');
+  $('site').classList.toggle('is-rec', mode === 'recording');
+  $('state').innerHTML = {
+    start: 'Nothing recorded yet',
+    recording: `<span class="dot"></span>${shop.picking ? 'Press what the test must find on the page' : 'Recording. Use the page as a customer would.'}`,
+    ready: `${count(steps.length)}, not run yet`, running: 'Running', passed: `<span class="ui-badge ui-badge--good">Passed</span>${count(steps.length)}, just now`,
+    failed: `<span class="ui-badge ui-badge--bad">Failed</span>at step ${now0() + 1} of ${steps.length}` }[mode];
+  const h = mode === 'start' ? 'Press Record, then buy something on the page. Each thing you do becomes a step.' : mode !== 'recording' && noCheck ? 'This test presses things but checks nothing. Record more and add a check at the end.' : '';
+  $('hint').textContent = h; $('hint').hidden = !h;
+  const B = (id, t, k = '', icon = '') => `<button class="ui-btn ui-btn--lg ${k}" id="${id}">${icon ? ui.icon(icon) : ''}${t}</button>`;
+  const P = 'ui-btn--primary';
+  const html = { start: B('rec', 'Record', P), recording: (shop.picking ? B('nocheck', 'Cancel check') : B('check', 'Add a check', '', 'eye')) + B('stop', 'Stop recording', P),
+    ready: B('rec', 'Record more') + B('run', 'Run test', P, 'play'), running: B('halt', 'Stop'),
+    passed: B('run', 'Run again') + B('save', 'Save test', P), failed: B('rec', 'Record again from here') + B('run', 'Run again', P, 'play') }[mode];
+  if ($('foot').dataset.h !== html) { const had = $('foot').contains(document.activeElement); $('foot').innerHTML = html; $('foot').dataset.h = html; if (had) $('foot').querySelector('.ui-btn--primary, button').focus(); }
+}
+const now0 = () => Math.max(0, +Object.keys(marks).find((k) => marks[k] === 'bad') || 0);
+const set = (m) => { mode = m; draw(); };
+shop.on((e) => { if (mode !== 'recording') return; const n = steps.length; addStep(steps, e); draw(); if (steps.length > n) ui.say(`Step ${steps.length}: ${plain(steps.at(-1))}`); });
+let halted = false;
+async function run() {
+  if (innerWidth < 860) $('site').scrollIntoView({ block: 'start' });
+  shop.stopPick(); halted = false; marks = {}; bad = null; mode = 'running';
+  for (let i = 0; i < steps.length; i++) {
+    now = i; draw(); if (innerWidth > 859) $('list').children[i].scrollIntoView({ block: 'nearest' });
+    await wait(450);
+    if (halted) { now = -1; marks = {}; shop.target(); return set('ready'); }
+    const r = shop.perform(steps[i]);
+    if (r) { marks[i] = 'bad'; bad = r; now = -1; set('failed'); if (innerWidth < 860) $('list').children[i].scrollIntoView({ block: 'center' }); ui.say(`Failed at step ${i + 1}. ${r.text}`); return; }
+    marks[i] = 'ok';
+  }
+  now = -1; shop.target(); set('passed'); ui.say('Test passed');
+}
+function record() {
+  if (mode === 'start') { shop.reset(); steps = [{ do: 'open', value: '/checkout' }]; }
+  if (mode === 'failed') { const cut = now0(); steps = steps.slice(0, cut); }
+  marks = {}; bad = null; shop.target(); set('recording');
+}
+$('foot').addEventListener('click', (e) => {
+  const id = e.target.closest('button')?.id; if (!id) return;
+  if (id === 'rec') record();
+  if (id === 'stop') { shop.stopPick(); set('ready'); }
+  if (id === 'run') run();
+  if (id === 'halt') halted = true;
+  if (id === 'check') { shop.startPick((k) => { const v = shop.text(k); if (v) steps.push({ do: 'check', el: k, value: v }); draw(); $('check')?.focus(); ui.say(v ? plain(steps.at(-1)) : 'Nothing written there'); }); draw(); shop.root.querySelector('[data-el]').focus({ preventScroll: true }); }
+  if (id === 'nocheck') { shop.stopPick(); draw(); }
+  if (id === 'save') ui.toast(`\u201c${$('name').value}\u201d saved. It runs every night at 2 am.`);
+});
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && shop.picking) { shop.stopPick(); draw(); $('check').focus(); } });
+$('list').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.i) { menuFor = +b.dataset.i; const s = steps[menuFor]; const M = (m) => $('more').querySelector(`[data-m=${m}]`); M('edit').hidden = !['type', 'check'].includes(s.do); M('up').disabled = menuFor < 2; M('down').disabled = menuFor === steps.length - 1; }
+  if ('fix' in b.dataset) { const i = now0(); if (bad.name) steps[i].name = bad.name; else steps[i].value = bad.now; run(); }
+});
+const touched = () => { marks = {}; bad = null; if (mode !== 'recording') mode = 'ready'; draw(); };
+$('more').addEventListener('click', (e) => {
+  const m = e.target.closest('button')?.dataset.m, i = menuFor; if (!m) return; ui.hide($('more'));
+  if (m === 'edit') { $('edit-l').textContent = steps[i].do === 'type' ? steps[i].name : 'Must be shown'; $('edit-v').value = steps[i].value; ui.open('edit'); return; }
+  if (m === 'del') { const old = [...steps]; const [gone] = steps.splice(i, 1); touched(); ui.toast(`Deleted: ${plain(gone)}`, { action: 'Undo', onAction() { steps = old; touched(); } }); return; }
+  const j = i + (m === 'up' ? -1 : 1); [steps[i], steps[j]] = [steps[j], steps[i]]; touched(); $('list').querySelector(`[data-i="${j}"]`)?.focus();
+});
+$('edit').addEventListener('close', () => { if ($('edit').returnValue === 'ok' && $('edit-v').value) { steps[menuFor].value = $('edit-v').value; touched(); } $('edit').returnValue = ''; });
+function start(s) {
+  const full = () => [...SEED, ...REST].map((x) => ({ ...x }));
+  marks = {}; bad = null; now = -1; shop.rename('Place order'); shop.reset(); shop.target();
+  const play = (list) => { for (const x of list) { const r = shop.perform(x); if (r) return r; } return null; };
+  if (s === 'start') { steps = []; mode = 'start'; }
+  else if (s === 'recorded') { steps = full(); play(steps); mode = 'ready'; shop.target(); }
+  else if (s === 'failed') { shop.rename('Pay now'); steps = full(); bad = play(steps); [0, 1, 2, 3, 4].forEach((i) => { marks[i] = 'ok'; }); marks[5] = 'bad'; mode = 'failed'; }
+  else if (s === 'passed') { steps = full(); play(steps); steps.forEach((_, i) => { marks[i] = 'ok'; }); mode = 'passed'; shop.target(); }
+  else { steps = SEED.map((x) => ({ ...x })); play(steps); shop.target(); mode = 'recording'; }
+  draw();
+}
+document.addEventListener('ui:state', () => start(ui.state));
+</script>
+</body>
+</html>

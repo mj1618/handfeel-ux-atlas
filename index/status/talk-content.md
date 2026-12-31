@@ -616,14 +616,14 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Cook with what I have `recipe-finder` | flow | 21 | built | `meal-planners` | 1 of 4 | Find a recipe from what is in the house |
 | Screen playlist planner `signage-scheduler` | screen | 21 | built | `broadcast-schedules` | 3 of 3 | Decide what public screens show and when |
 | Audio description track switch `audio-description-track-switch` | element | 20 | built | `media-players` | 1 of 1 | Turns on a spoken description of scenes |
-| Numbered captions `automatic-captions-with-numbers` | component | 20 | mapped |  | 0 of 2 | Gives figures and tables a caption whose number stays right when things move |
+| Numbered captions `automatic-captions-with-numbers` | component | 20 | built | `heading-and-figure-numbering` | 4 of 4 | Gives figures and tables a caption whose number stays right when things move |
 | Radio or show schedule `broadcast-schedule` | page | 20 | built | `broadcast-schedules` | 2 of 2 | When each show is on |
-| Call forwarding settings `call-forwarding` | component | 20 | mapped |  | 0 of 3 | Send incoming calls to another number: always, when busy or when nobody answers |
+| Call forwarding settings `call-forwarding` | component | 20 | built | `call-forwarding-and-blocking` | 3 of 3 | Send incoming calls to another number: always, when busy or when nobody answers |
 | Embedded chat community `embedded-community` | component | 20 | mapped |  | 0 of 0 | Show who is online in a room elsewhere and join |
 | Embedded design file `embedded-design-file` | component | 20 | built | `embeds` | 1 of 1 | A live design file in the page |
 | Drive or camera connected `external-drives` | component | 20 | built | `photo-libraries` | 1 of 1 | Open, import from or eject a device |
 | File check report `file-validation-report` | component | 20 | built | `free-tool-pages` | 1 of 3 | Checks one file against its format and lists what is broken, to read or save |
-| Heading numbering `heading-numbering` | component | 20 | mapped |  | 0 of 2 | Give each heading level its own number pattern that counts by itself through the document |
+| Heading numbering `heading-numbering` | component | 20 | built | `heading-and-figure-numbering` | 2 of 2 | Give each heading level its own number pattern that counts by itself through the document |
 | Help page fault finder `help-page-fault-finder` | page | 20 | built | `content-screen` | 1 of 3 | Lists help pages that are outdated, wrong or incomplete, worst first, with the proof |
 | My teams `live-sport-feed` | page | 20 | built | `sports-fixtures` | 1 of 1 | Scores and news of teams you follow |
 | Highlights reel `match-highlights` | screen | 20 | mapped |  | 0 of 0 | Go through the key moments of a match |
@@ -638,7 +638,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Text encoding picker `text-encoding-picker` | component | 20 | built | `imports-exports` | 1 of 3 | Choose the character set when text shows wrong signs |
 | Translation word count and cost `translation-cost-report` | screen | 20 | built | `translation-memory` | 1 of 2 | Counts new, similar and repeated words of a job and what they cost |
 | Two-pane file transfer `two-pane-file-transfer` | screen | 20 | built | `file-managers` | 1 of 1 | Local and far files side by side |
-| Calls from unknown numbers `unknown-caller-settings` | component | 20 | mapped |  | 0 of 3 | Decide what happens when a number is not in the contacts: ring, stay silent or be asked first |
+| Calls from unknown numbers `unknown-caller-settings` | component | 20 | built | `call-forwarding-and-blocking` | 4 of 4 | Decide what happens when a number is not in the contacts: ring, stay silent or be asked first |
 | Virtual office map `virtual-office` | screen | 20 | reviewed | `proximity-audio-floor` | 0 of 0 | Walk up to somebody to start talking |
 | Certificate and key manager `certificate-manager` | screen | 19 | built | `password-vaults` | 1 of 1 | Own and other people's keys for signed and secret mail, with trust and expiry |
 | Tracing letters `handwriting-practice` | component | 19 | built | `practice-exercises` | 1 of 1 | Learn to write a sign, stroke by stroke |

@@ -79,3 +79,4 @@ The kinds go over the full width, Screenshot and Add under them. In the notes th
 - [Test case runner](https://mj1618.github.io/handfeel-ux-atlas/index/types/software-testing/test-case-runner.md): One step at a time: what to do, what you should see, then Pass or Fail.
 - [Notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps.md): Write a thought down fast and find it again.
 - [Step-by-step guide recorder](https://mj1618.github.io/handfeel-ux-atlas/index/types/screenshot-tools/step-guide-recorder.md) in Screenshots and drawing on the screen: Do the task once. Each press becomes a numbered step with a picture and a sentence.
+- Alternative to [Untested buttons shown on the page](https://mj1618.github.io/handfeel-ux-atlas/index/types/automated-tests/untested-parts-of-the-page.md) in Automated tests: record and find gaps: The page itself, with a red mark on every button and field no test has used.

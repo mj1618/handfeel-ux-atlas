@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grading scale table</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.wrap { max-width: 820px; margin: 0 auto; padding: 32px; }
+.top { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; justify-content: space-between; margin-bottom: 20px; }
+.top h1 { font-size: var(--fs-20); line-height: var(--lh-20); margin: 0; }
+.line { display: grid; grid-template-columns: 96px 128px minmax(0, 1fr) 132px 40px; gap: 16px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.line.head { color: var(--text-muted); font-size: var(--fs-13); border-bottom-color: var(--line-press); padding: 6px 0; }
+.line .ui-error { grid-column: 1 / -1; margin: 0; }
+.letter { font-weight: var(--fw-strong); font-size: var(--fs-16); }
+.range { font-variant-numeric: tabular-nums; min-width: 0; }
+.n { font-variant-numeric: tabular-nums; text-align: right; }
+.zero { color: var(--text-muted); text-align: right; padding-right: 12px; font-variant-numeric: tabular-nums; }
+.below { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; align-items: center; margin: 12px 0 24px; }
+.move { margin: 0 0 24px; padding: 0; list-style: none; }
+.move li { padding: 2px 0; }
+.foot { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; }
+.try { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.try .ui-control { width: 104px; }
+.try output { font-weight: var(--fw-strong); font-size: var(--fs-16); }
+@media (max-width: 639px) {
+  .wrap { padding: 20px 16px 40px; }
+  .line { grid-template-columns: 64px 104px minmax(0, 1fr) 44px; gap: 2px 10px; }
+  .line.head > :nth-child(3), .line.head > :nth-child(4) { display: none; }
+  .letter, .from, .zero { grid-row: span 2; }
+  .range { grid-column: 3; font-size: var(--fs-13); } .n { grid-column: 3; text-align: left; font-size: var(--fs-13); color: var(--text-muted); }
+  .line > .ui-btn, .line > .nob { grid-column: 4; grid-row: 1 / span 2; }
+  .foot > .ui-btn { width: 100%; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top"><h1>Grading scale for maths</h1>
+    <div class="ui-field"><label class="ui-label" for="tpl">Start from</label><span class="ui-select"><select id="tpl"><option value="five">A to F</option><option value="plus">A to F with plus and minus</option><option value="four">4 to 1</option><option value="pass">Pass or not yet</option><option value="own" hidden>My own</option></select></span></div></header>
+  <div class="line head"><span>Grade</span><span>From</span><span>Marks</span><span class="n">Your class now</span><span></span></div>
+  <div id="rows"></div>
+  <div class="below"><button class="ui-btn" id="add" type="button"><i data-ui-icon="plus"></i>Add a grade</button>
+    <label class="ui-choice"><input class="ui-check" type="checkbox" id="round"><span>Round up from .5 first</span></label></div>
+  <div id="moved" aria-live="polite"></div>
+  <div class="foot"><div class="try"><label for="try">Try a mark</label><span class="ui-control"><input class="ui-input ui-input--num" id="try" inputmode="decimal" value="79.5"><span class="ui-control__affix">%</span></span><output id="out" for="try"></output></div>
+    <button class="ui-btn ui-btn--primary" id="save" type="button">Save scale</button></div>
+</main>
+<script>
+const CLASS = [['Amara Bell', 92], ['Benedikt Vogel', 83], ['Carla Nunes', 76], ['Daniel Okoro', 88], ['Elif Demir', 98], ['Femi Adeyemi', 72], ['Grace Whitlock', 83], ['Hugo Martens', 54], ['Ines Duarte', 78], ['Jonas Falk', 86], ['Kavita Subramaniam-Fotheringham', 92], ['Liam O’Rourke', 63], ['Mei Tan', 95], ['Noah Petersen', 73], ['Oskar Lind', 66], ['Priya Nair', 84], ['Quentin Moreau', 58], ['Rosa Keller', 79], ['Samir Haddad', 74], ['Tilda Berg', 93], ['Umar Sheikh', 68], ['Vera Novak', 85], ['William Achterberg', 44], ['Yara Costa', 78]];
+const T = { five: [['A', 90], ['B', 80], ['C', 70], ['D', 60], ['F', 0]], plus: [['A', 93], ['A−', 90], ['B+', 87], ['B', 83], ['B−', 80], ['C+', 77], ['C', 73], ['C−', 70], ['D', 60], ['F', 0]], four: [['4', 85], ['3', 70], ['2', 50], ['1', 0]], pass: [['Pass', 60], ['Not yet', 0]] };
+const $ = (id) => document.getElementById(id);
+const num = (n) => String(Math.round(n * 100) / 100);
+let rows, saved, id = 0;
+const make = (t) => t.map(([name, from]) => ({ id: ++id, name, from, text: num(from) }));
+const parse = (t) => { const s = String(t).trim().replace('%', '').replace(',', '.'); return /^\d+(\.\d+)?$/.test(s) ? +s : NaN; };
+const grade = (scale, pct, round) => { const p = round ? Math.floor(pct + .5) : pct; return scale.find((r) => p >= r.from)?.name ?? ''; };
+function problems() {
+  const out = new Map();
+  rows.forEach((r, i) => {
+    if (!r.name.trim()) out.set(r.id, 'Give this grade a name');
+    else if (rows.findIndex((x) => x.name.trim().toLowerCase() === r.name.trim().toLowerCase()) < i) out.set(r.id, `${r.name} is there twice. Rename one`);
+    else if (i < rows.length - 1 && (!Number.isFinite(r.from) || r.from <= 0 || r.from > 100)) out.set(r.id, 'Type a mark above 0, up to 100');
+    else if (i < rows.length - 1 && rows.findIndex((x) => x.from === r.from) < i) out.set(r.id, `Two grades start at ${num(r.from)}%. Change one`);
+  });
+  return out;
+}
+function draw(focus) {
+  $('rows').innerHTML = rows.map((r, i) => { const end = i === rows.length - 1; return `<div class="line" data-id="${r.id}">
+    <input class="ui-input letter" id="n${r.id}" aria-label="Name of grade ${i + 1}" value="${ui.escape(r.name)}" autocomplete="off">
+    ${end ? '<span class="zero">0%</span>' : `<span class="ui-control from"><input class="ui-input ui-input--num" id="f${r.id}" aria-label="${ui.escape(r.name || 'New grade')} from" inputmode="decimal" autocomplete="off" value="${ui.escape(r.text)}"><span class="ui-control__affix">%</span></span>`}
+    <span class="range"></span><span class="n"></span>${end || rows.length < 3 ? '<span class="nob"></span>' : `<button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-del aria-label="Remove ${ui.escape(r.name || 'this grade')}">${ui.icon('x')}</button>`}</div>`; }).join('');
+  ui.enhance($('rows')); update();
+  if (focus) { $(focus)?.focus(); }
+}
+function update() {
+  const bad = problems(), ok = !bad.size, round = $('round').checked;
+  rows.forEach((r, i) => {
+    const el = document.querySelector(`[data-id="${r.id}"]`), up = i ? rows[i - 1].from : 100, msg = bad.get(r.id);
+    el.querySelector('.range').textContent = !Number.isFinite(r.from) || !Number.isFinite(up) ? '' : i ? `${num(r.from)} to under ${num(up)}` : `${num(r.from)} to 100`;
+    const n = ok ? CLASS.filter((c) => grade(rows, c[1], round) === r.name).length : null;
+    el.querySelector('.n').textContent = n === null ? '' : n === 1 ? '1 student' : `${n} students`;
+    let e = el.querySelector('.ui-error');
+    const wrong = msg && (/name|twice/.test(msg) ? $('n' + r.id) : $('f' + r.id));
+    [$('n' + r.id), $('f' + r.id)].forEach((x) => { if (x) { if (x === wrong) { x.setAttribute('aria-invalid', 'true'); x.setAttribute('aria-describedby', 'e' + r.id); } else { x.removeAttribute('aria-invalid'); x.removeAttribute('aria-describedby'); } } });
+    if (msg) { if (!e) { e = document.createElement('p'); e.className = 'ui-error'; e.id = 'e' + r.id; el.append(e); } e.innerHTML = `${ui.icon('alert', 'sm')}<span>${ui.escape(msg)}</span>`; } else e?.remove();
+  });
+  const same = JSON.stringify(rows.map((r) => [r.name, r.from])) === JSON.stringify(saved.rows.map((r) => [r.name, r.from])) && round === saved.round;
+  const kept = rows.every((r) => saved.rows.some((s) => s.name === r.name));
+  const moves = ok && !same && kept ? CLASS.map(([n, p]) => [n, p, grade(saved.rows, p, saved.round), grade(rows, p, round)]).filter((m) => m[2] !== m[3]) : [];
+  $('moved').innerHTML = same || !ok || !kept ? '' : `<p class="ui-strong" style="margin:0 0 4px">${moves.length ? `${moves.length} ${moves.length === 1 ? 'student gets' : 'students get'} another grade` : 'Nobody’s grade changes'}</p><ul class="move">${moves.slice(0, 4).map((m) => `<li>${ui.escape(m[0])}, ${num(m[1])}%: ${ui.escape(m[2])} becomes <b>${ui.escape(m[3])}</b></li>`).join('')}${moves.length > 4 ? `<li class="ui-muted">and ${moves.length - 4} more</li>` : ''}</ul>`;
+  const t = parse($('try').value);
+  $('out').textContent = !ok ? '' : t >= 0 && t <= 100 ? `is ${grade(rows, t, round)}` : 'Type 0 to 100';
+  $('save').disabled = same;
+}
+$('rows').addEventListener('input', (e) => {
+  const r = rows.find((x) => x.id === +e.target.closest('.line').dataset.id);
+  if (e.target.id[0] === 'n') r.name = e.target.value; else { r.text = e.target.value; r.from = parse(r.text); }
+  $('tpl').value = 'own';
+  if (!problems().size) update();
+});
+$('rows').addEventListener('change', () => {
+  // sort after leaving the field, never while typing
+  setTimeout(() => {
+    const last = rows[rows.length - 1], rest = rows.slice(0, -1), order = [...rest].sort((a, b) => (Number.isFinite(b.from) ? b.from : -1) - (Number.isFinite(a.from) ? a.from : -1));
+    if (rest.every((r) => Number.isFinite(r.from)) && order.some((r, i) => r !== rest[i])) { const a = document.activeElement?.id; rows = [...order, last]; draw(a); } else update();
+  }, 200);
+});
+$('rows').addEventListener('keydown', (e) => {
+  if (e.target.id?.[0] === 'f' && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) { e.preventDefault(); const v = parse(e.target.value); if (Number.isFinite(v)) { ui.write(e.target, num(Math.max(1, Math.min(100, v + (e.key === 'ArrowUp' ? 1 : -1))))); const r = rows.find((x) => x.id === +e.target.closest('.line').dataset.id); r.text = e.target.value; r.from = parse(r.text); $('tpl').value = 'own'; update(); } }
+  if (e.key === 'Enter') { const all = [...$('rows').querySelectorAll('input')].filter((x) => x.id[0] === e.target.id[0]); (all[all.indexOf(e.target) + 1] || $('add')).focus(); }
+});
+$('rows').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-del]'); if (!b) return;
+  const i = rows.findIndex((x) => x.id === +b.closest('.line').dataset.id), before = rows, was = $('tpl').value, gone = rows[i];
+  rows = rows.filter((_, k) => k !== i); $('tpl').value = 'own'; draw('n' + rows[Math.min(i, rows.length - 1)].id);
+  ui.toast(`${gone.name || 'Grade'} removed`, { action: 'Undo', onAction() { rows = before; $('tpl').value = was; draw(); } });
+});
+$('add').onclick = () => {
+  const a = rows[rows.length - 2], r = { id: ++id, name: '', from: Math.round((a.from || 50) / 2), text: '' }; r.text = num(r.from);
+  rows = [...rows.slice(0, -1), r, rows[rows.length - 1]]; $('tpl').value = 'own'; draw('n' + r.id);
+};
+$('tpl').onchange = () => { if (T[$('tpl').value]) { rows = make(T[$('tpl').value]); draw(); } };
+$('round').onchange = update; $('try').oninput = update;
+$('save').onclick = () => {
+  const bad = problems(); update();
+  if (bad.size) { document.querySelector('#rows [aria-invalid="true"]')?.focus(); return; }
+  const before = saved; saved = { rows: rows.map((r) => ({ ...r })), round: $('round').checked }; update();
+  ui.toast('Scale saved. Grades are worked out again', { kind: 'good', action: 'Undo', onAction() { saved = before; rows = before.rows.map((r) => ({ ...r })); $('round').checked = before.round; draw(); } });
+};
+function start() {
+  rows = make(T.five); saved = { rows: rows.map((r) => ({ ...r })), round: false }; $('round').checked = false; $('tpl').value = 'five';
+  if (ui.state === 'changed') { rows[1].from = 78; rows[1].text = '78'; $('tpl').value = 'own'; }
+  if (ui.state === 'error') { rows[2].from = 80; rows[2].text = '80'; $('tpl').value = 'own'; }
+  if (ui.state === 'plus-minus') { rows = make(T.plus); $('tpl').value = 'plus'; saved = { rows: rows.map((r) => ({ ...r })), round: false }; }
+  draw();
+}
+document.addEventListener('ui:state', start);
+if (!rows) start();
+</script>
+</body>
+</html>

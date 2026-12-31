@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test recorder that writes code</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* the page of somebody else, in a window */
+.site { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; background: var(--surface); min-width: 0; }
+.site__bar { display: flex; align-items: center; gap: var(--sp-2); padding: var(--sp-2) var(--sp-3); background: var(--surface-2); border-bottom: 1px solid var(--line); min-height: 44px; }
+.site__url { flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--sp-2); padding: 4px 12px; border-radius: 999px; background: var(--surface); font-size: var(--fs-13); color: var(--text-muted); }
+.site__url span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.shop { padding: var(--sp-6) clamp(16px, 5%, 48px) var(--sp-8); display: grid; gap: var(--sp-5); max-width: 620px; margin: 0 auto; }
+.shop__sum { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px var(--sp-4); margin: 0; padding: var(--sp-4) 0; border-block: 1px solid var(--line); }
+.shop__sum dt, .shop__sum dd { margin: 0; }
+.shop__sum dd { text-align: right; }
+.shop__sum [data-total] { font-weight: 600; font-size: var(--fs-16); }
+.shop__code { display: flex; gap: var(--sp-2); }
+.shop__code .ui-input { flex: 1; min-width: 0; }
+.shop .is-target { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.shop.is-picking [data-el] { cursor: crosshair; }
+.shop.is-picking [data-el]:hover, .shop.is-picking [data-el]:focus { outline: 2px dashed var(--accent); outline-offset: 3px; border-radius: 4px; }
+.shop__go { background: var(--strong); color: var(--on-strong); border-color: transparent; }
+.lab { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); height: 100dvh; }
+.lab__page { min-height: 0; padding: var(--sp-4); overflow: auto; background: var(--surface-2); }
+.side { min-width: 0; min-height: 0; display: flex; flex-direction: column; border-left: 1px solid var(--line); }
+.side__bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); padding: var(--sp-3) var(--sp-4); border-bottom: 1px solid var(--line); }
+.side__bar .ui-segment { margin-left: auto; }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--bad); flex: none; }
+.src { flex: 1; min-height: 0; overflow: auto; margin: 0; padding: var(--sp-3) 0; list-style: none; font-family: var(--font-mono); font-size: 13px; line-height: 1.5; }
+.src li { display: grid; grid-template-columns: 44px minmax(0, 1fr) 36px; align-items: center; min-height: 28px; }
+.src li.is-ins { box-shadow: 0 2px 0 var(--accent); }
+.src__n { text-align: right; padding-right: var(--sp-3); color: var(--text-muted); }
+.src__c { white-space: pre-wrap; overflow-wrap: anywhere; text-indent: -2ch; padding: 3px 4px 3px 2ch; border: 0; background: none; font: inherit; color: inherit; text-align: left; }
+button.src__c { cursor: pointer; border-radius: 4px; }
+button.src__c:hover { background: var(--wash-1); }
+button.src__c:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.src li.is-new { background: var(--wash-accent); }
+.src li.is-ok .src__n { color: var(--good); }
+.src li.is-bad { background: color-mix(in oklab, var(--bad) 10%, var(--surface)); }
+.src li.is-bad .src__n { color: var(--bad); }
+.src__why { grid-column: 2 / -1; margin: 0; padding: 0 4px 6px; color: var(--bad); font-family: var(--font-ui); }
+.str { color: var(--accent); }
+.src .ui-btn { visibility: hidden; }
+.src li:hover .ui-btn, .src li:focus-within .ui-btn { visibility: visible; }
+.loc { border-top: 1px solid var(--line); padding: var(--sp-4); display: grid; gap: var(--sp-3); }
+.loc .ui-input { font-family: var(--font-mono); font-size: 13px; }
+.loc__row { display: flex; gap: var(--sp-2); flex-wrap: wrap; }
+.loc__row .ui-input { flex: 1 1 260px; min-width: 0; }
+.foot { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-3) var(--sp-4); border-top: 1px solid var(--line); flex-wrap: wrap; }
+.foot p { margin: 0; flex: 1 1 180px; color: var(--text-muted); }
+@media (max-width: 859px) {
+  .lab { display: block; height: auto; padding-bottom: 80px; }
+  .lab__page { overflow: visible; }
+  .side { border-left: 0; border-top: 1px solid var(--line); }
+  .src .ui-btn { visibility: visible; }
+  .src li { min-height: 44px; }
+  .side__bar .ui-segment { margin-left: 0; }
+  .foot { position: fixed; inset: auto 0 0; background: var(--surface); z-index: 5; flex-wrap: nowrap; }
+  .foot p { flex: 1; min-width: 0; }
+}
+</style>
+</head>
+<body>
+<main class="lab">
+  <div class="lab__page"><div class="site" id="site"><div class="site__bar"><div class="site__url"><i data-ui-icon="globe sm"></i><span>test.harrowstreet.example/checkout</span></div></div>
+<div class="shop" id="shop">
+  <h2 class="ui-title" data-el="title">Checkout</h2>
+  <dl class="shop__sum">
+    <dt>Stoneware bowl, large</dt><dd class="ui-num">$68.00</dd>
+    <dt>Linen tea towel, 2</dt><dd class="ui-num">$36.00</dd>
+    <dt>Delivery</dt><dd class="ui-num">$9.50</dd>
+    <dt id="s-giftl" hidden>Gift wrap</dt><dd class="ui-num" id="s-gift" hidden>$4.00</dd>
+    <dt id="s-offl" hidden><span data-el="off">SPRING10, 10% off</span></dt><dd class="ui-num" id="s-off" hidden>&minus;$10.40</dd>
+    <dt data-total>Total</dt><dd class="ui-num" data-total><span data-el="total" id="s-total">$113.50</span></dd>
+  </dl>
+  <div class="ui-field"><label class="ui-label" for="s-email">Email</label><input class="ui-input" id="s-email" data-el="email" type="email" autocomplete="off"></div>
+  <div class="ui-field"><label class="ui-label" for="s-code">Discount code</label>
+    <div class="shop__code"><input class="ui-input" id="s-code" data-el="code" autocomplete="off" spellcheck="false"><button class="ui-btn ui-btn--lg" type="button" data-el="apply">Apply</button><button class="ui-btn ui-btn--lg" type="button" data-el="remove" hidden>Remove code</button></div>
+    <p class="ui-help" id="s-msg" data-el="message" hidden></p></div>
+  <label class="ui-choice"><input class="ui-check" type="checkbox" data-el="gift"><span>Gift wrap, $4.00</span></label>
+  <fieldset class="ui-choices"><legend>Pay with</legend>
+    <label class="ui-choice"><input class="ui-radio" type="radio" name="s-pay" data-el="card" checked><span>Card</span></label>
+    <label class="ui-choice"><input class="ui-radio" type="radio" name="s-pay" data-el="bank"><span>Bank transfer</span></label></fieldset>
+  <button class="ui-btn shop__go ui-btn--lg" type="button" data-el="place">Place order</button>
+  <div class="ui-alert ui-alert--good" id="s-done" hidden><i data-ui-icon="check-circle"></i><div class="ui-alert__body"><p class="ui-alert__title" data-el="done">Order placed</p><p>We have sent a receipt to <span id="s-to"></span>.</p></div></div>
+</div>
+  </div></div>
+  <section class="side" aria-label="Test as code">
+    <div class="side__bar">
+      <button class="ui-btn ui-btn--toggle" id="rec" aria-pressed="true"><span class="dot"></span><span>Recording</span></button>
+      <span class="ui-btn-group" role="group" aria-label="Checks"><button class="ui-btn" id="seen" aria-pressed="false">Check it is there</button><button class="ui-btn" id="says" aria-pressed="false">Check its text</button></span>
+      <button class="ui-btn" id="point" aria-pressed="false">Find element</button>
+      <span class="ui-segment" id="lang" role="group" aria-label="Language"><button aria-pressed="true" data-value="ts">TypeScript</button><button aria-pressed="false" data-value="py">Python</button></span>
+    </div>
+    <ol class="src" id="src" aria-label="Code"></ol>
+    <div class="loc" id="loc" hidden>
+      <div class="ui-spread"><label class="ui-label" for="loc-v">How the test finds it</label><span id="loc-n" role="status"></span></div>
+      <div class="loc__row"><input class="ui-input" id="loc-v" readonly><button class="ui-btn ui-btn--lg" id="loc-copy">Copy</button></div>
+      <div class="ui-row ui-row--wrap" id="loc-alt" role="group" aria-label="Other ways to find it"></div>
+    </div>
+    <div class="foot" data-ui-foot><p id="note" role="status"></p><button class="ui-btn" id="run"><i data-ui-icon="play"></i>Run</button><button class="ui-btn ui-btn--primary" id="copy">Copy code</button></div>
+  </section>
+</main>
+<script>
+/* the page under test: a small checkout that really works */
+const $ = (id) => document.getElementById(id);
+const shop = (() => {
+  const root = $('shop'), el = (k) => root.querySelector(`[data-el="${k}"]`);
+  const NAMES = { email: 'Email', code: 'Discount code', gift: 'Gift wrap', card: 'Card', bank: 'Bank transfer' };
+  const ROLE = { email: 'field', code: 'field', apply: 'button', remove: 'button', place: 'button', gift: 'checkbox', card: 'radio', bank: 'radio' };
+  let s = {}, button = 'Place order';
+  const total = () => 113.5 + (s.gift ? 4 : 0) - (s.off ? 10.4 : 0);
+  const say = (t) => { $('s-msg').hidden = !t; $('s-msg').textContent = t || ''; };
+  function draw() {
+    $('s-gift').hidden = $('s-giftl').hidden = !s.gift;
+    $('s-off').hidden = $('s-offl').hidden = !s.off;
+    el('apply').hidden = !!s.off; el('remove').hidden = !s.off;
+    $('s-total').textContent = ui.money(total());
+    $('s-done').hidden = !s.placed; el('place').hidden = !!s.placed; el('place').textContent = button;
+  }
+  function reset() {
+    s = {}; el('email').value = ''; el('code').value = ''; el('gift').checked = false; el('card').checked = true; say(''); draw();
+  }
+  function act(k) {
+    if (k === 'apply') {
+      const c = el('code').value.trim().toUpperCase();
+      s.off = c === 'SPRING10';
+      say(!c ? 'Type a code first' : s.off ? '' : c === 'AUTUMN5' ? 'AUTUMN5 ended on 31 May' : `We do not know the code ${c}`);
+    }
+    if (k === 'remove') { s.off = false; el('code').value = ''; say(''); }
+    if (k === 'gift') s.gift = el('gift').checked;
+    if (k === 'place') {
+      const ok = /^\S+@\S+\.\S+$/.test(el('email').value);
+      if (ok) { s.placed = true; $('s-to').textContent = el('email').value; } else say('');
+      el('email').setAttribute('aria-invalid', String(!ok));
+      if (!ok) ui.toast('Type your email address first', { kind: 'bad' });
+    } else if (k === 'email') el('email').removeAttribute('aria-invalid');
+    draw();
+  }
+  const listeners = [];
+  const tell = (e) => listeners.forEach((f) => f(e));
+  root.addEventListener('input', (e) => { const k = e.target.dataset.el; if (k === 'email' || k === 'code') { act(k); tell({ do: 'type', el: k, name: NAMES[k], value: e.target.value }); } });
+  root.addEventListener('change', (e) => { const k = e.target.dataset.el; if (k === 'gift' || k === 'card' || k === 'bank') { act(k); tell({ do: 'choose', el: k, name: NAMES[k], off: k === 'gift' && !e.target.checked }); } });
+  root.addEventListener('click', (e) => { const b = e.target.closest('button[data-el]'); if (!b || pick) return; const name = b.textContent; act(b.dataset.el); tell({ do: 'press', el: b.dataset.el, name }); });
+  /* pointing at something instead of using it */
+  let pick = null;
+  const stopPick = () => { if (!pick) return; pick = null; root.classList.remove('is-picking'); root.querySelectorAll('[data-tab]').forEach((n) => { n.removeAttribute('tabindex'); n.removeAttribute('data-tab'); }); };
+  function startPick(fn) {
+    stopPick(); pick = fn; root.classList.add('is-picking');
+    root.querySelectorAll('[data-el]:not(button, input)').forEach((n) => { n.tabIndex = 0; n.dataset.tab = ''; });
+  }
+  const text = (k) => { const n = el(k); return n.matches('input[type=checkbox], input[type=radio]') ? NAMES[k] : n.matches('input') ? n.value : n.textContent.trim(); };
+  const shown = (k) => !!el(k) && el(k).getClientRects().length > 0;
+  function take(e) {
+    if (!pick) return;
+    if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
+    e.preventDefault(); e.stopPropagation();
+    if (e.type !== 'click' && e.type !== 'keydown') return;
+    const n = e.target.closest('[data-el]') || e.target.closest('label')?.querySelector('[data-el]');
+    if (!n) return;
+    const fn = pick; stopPick(); fn(n.dataset.el);
+  }
+  for (const t of ['pointerdown', 'mousedown', 'click', 'keydown']) root.addEventListener(t, take, true);
+  const target = (k) => { root.querySelectorAll('.is-target').forEach((n) => n.classList.remove('is-target')); if (k && el(k)) el(k).classList.add('is-target'); };
+  /* do one step of a test; gives '' or what went wrong */
+  function perform(st) {
+    if (st.do === 'open') { reset(); return null; }
+    target(st.el);
+    if (st.do === 'check') {
+      const now = shown(st.el) ? text(st.el) : '';
+      return now === st.value ? null : { text: now ? `The page shows \u201c${now}\u201d` : `\u201c${st.value}\u201d is not on the page`, now };
+    }
+    if (!shown(st.el)) return { text: `\u201c${st.name}\u201d is not on the page` };
+    if (st.do === 'press' && el(st.el).textContent !== st.name) return { text: `There is no button \u201c${st.name}\u201d. The closest is \u201c${el(st.el).textContent}\u201d`, name: el(st.el).textContent };
+    if (st.do === 'type') el(st.el).value = st.value;
+    if (st.do === 'choose') el(st.el).checked = !st.off;
+    act(st.el); return null;
+  }
+  reset();
+  return { root, el, reset, perform, target, text, shown, startPick, stopPick, get picking() { return !!pick; }, NAMES, ROLE, on: (f) => listeners.push(f), rename(t) { button = t; draw(); } };
+})();
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+/* what was done so far joins into steps: typing in one field is one step */
+function addStep(steps, st, at = steps.length) {
+  const last = steps[at - 1];
+  if (st.do === 'type' && last && last.do === 'type' && last.el === st.el) { last.value = st.value; if (!st.value) { steps.splice(at - 1, 1); return at - 1; } return at; }
+  if (st.do === 'type' && !st.value) return at;
+  steps.splice(at, 0, { ...st }); return at + 1;
+}
+const SEED = [{ do: 'open', value: '/checkout' }, { do: 'type', el: 'email', name: 'Email', value: 'mara@oldfield.example' }, { do: 'type', el: 'code', name: 'Discount code', value: 'SPRING10' }];
+const REST = [{ do: 'press', el: 'apply', name: 'Apply' }, { do: 'check', el: 'total', value: '$103.10' }, { do: 'press', el: 'place', name: 'Place order' }, { do: 'check', el: 'done', value: 'Order placed' }];
+let steps = [], added = false, at = 0, rec = true, lang = 'ts', marks = {}, bad = null, fresh = -1, picking = '', running = false;
+const S = (t) => `'${String(t).replace(/'/g, "\\'")}'`;
+const roleOf = { button: 'button', radio: 'radio', checkbox: 'checkbox' };
+function locators(k, name) {
+  const r = shop.ROLE[k], nm = name || (shop.NAMES[k] ?? shop.text(k)), py = lang === 'py';
+  const byRole = (role) => py ? `get_by_role("${role}", name="${nm}")` : `getByRole('${role}', { name: ${S(nm)} })`;
+  const byText = py ? `get_by_text("${nm}")` : `getByText(${S(nm)})`, id = py ? `get_by_test_id("${k}")` : `getByTestId('${k}')`;
+  const label = py ? `get_by_label("${nm}")` : `getByLabel(${S(nm)})`;
+  return r === 'field' ? [['By label', label], ['By test id', id], ['By place in the page', `locator(${py ? `"#s-${k}"` : `'#s-${k}'`})`]] : r ? [['By role and name', byRole(roleOf[r])], ['By text', byText], ['By test id', id]] : [k === 'title' ? ['By role and name', byRole('heading')] : ['By test id', id], ['By text', byText]];
+}
+function code(s) {
+  const py = lang === 'py', L = () => 'page.' + locators(s.el, s.name)[0][1], end = py ? '' : ';', a = py ? '' : 'await ', Q = (t) => py ? `"${t}"` : S(t);
+  if (s.do === 'open') return `${a}page.goto(${Q(s.value)})${end}`;
+  if (s.do === 'type') return `${a}${L()}.fill(${Q(s.value)})${end}`;
+  if (s.do === 'press') return `${a}${L()}.click()${end}`;
+  if (s.do === 'choose') return `${a}${L()}.${s.off ? 'uncheck' : 'check'}()${end}`;
+  if (s.seen) return `${a}expect(${L()}).${py ? 'to_be_visible' : 'toBeVisible'}()${end}`;
+  return `${a}expect(${L()}).${py ? 'to_have_text' : 'toHaveText'}(${Q(s.value)})${end}`;
+}
+const top_ = () => lang === 'py' ? ['def test_discount_code(page):'] : ["test('Buy with a discount code', async ({ page }) => {"];
+const tail = () => lang === 'py' ? [] : ['});'];
+const all = () => [...top_(), ...steps.map((s) => (lang === 'py' ? '    ' : '  ') + code(s)), ...tail()].join('\n');
+const colour = (t) => ui.escape(t).replace(/(&quot;.*?&quot;|&#39;.*?&#39;|'[^']*'|"[^"]*")/g, '<span class="str">$1</span>');
+function draw() {
+  const line = (t, n) => `<li><span class="src__n">${n}</span><span class="src__c">${colour(t)}</span></li>`, h = top_().length;
+  $('src').innerHTML = top_().map((t, i) => line(t, i + 1)).join('') + steps.map((s, i) => {
+    const m = marks[i], cls = [m === 'ok' && 'is-ok', m === 'bad' && 'is-bad', i === fresh && 'is-new', rec && at === i + 1 && 'is-ins'].filter(Boolean).join(' ');
+    return `<li class="${cls}"><span class="src__n">${m === 'ok' ? ui.icon('check', 'sm') + '<span class="ui-sr">Passed</span>' : m === 'bad' ? ui.icon('x', 'sm') + '<span class="ui-sr">Failed</span>' : i + 1 + h}</span><button class="src__c" data-i="${i}">&nbsp; ${colour(code(s))}</button>${i ? `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-del="${i}" aria-label="Delete line ${i + 1 + h}">${ui.icon('x', 'sm')}</button>` : '<span></span>'}${m === 'bad' ? `<p class="src__why">${ui.escape(bad.text)}</p>` : ''}</li>`;
+  }).join('') + tail().map((t, i) => line(t, h + steps.length + i + 1)).join('');
+  $('rec').setAttribute('aria-pressed', String(rec)); $('rec').lastElementChild.textContent = rec ? 'Recording' : 'Record'; $('rec').firstElementChild.hidden = !rec;
+  for (const id of ['seen', 'says', 'point']) $(id).setAttribute('aria-pressed', String(picking === id));
+  const pass = steps.length && steps.every((_, i) => marks[i] === 'ok');
+  $('note').textContent = picking ? 'Press something on the page. Escape cancels.' : running ? 'Running' : bad ? 'Stopped at the red line' : pass ? `Passed, ${steps.length} lines` : rec ? (at < steps.length ? `New lines go in after line ${at + h}` : added ? `Line ${at + h} added` : 'Use the page. Each action adds a line.') : 'Not recording';
+}
+shop.on((e) => { if (!rec || running) return; marks = {}; bad = null; at = addStep(steps, e, at); fresh = at - 1; added = true; draw(); $('src').querySelector('.is-new')?.scrollIntoView({ block: 'nearest' }); });
+$('rec').onclick = () => { rec = !rec; if (rec) at = steps.length; fresh = -1; draw(); };
+let locK = '';
+function showLoc(k) {
+  locK = k; $('loc').hidden = false; const L = locators(k);
+  $('loc-v').value = L[0][1]; $('loc-n').innerHTML = '<span class="ui-badge ui-badge--good">Finds 1 element</span>';
+  $('loc-alt').innerHTML = L.map(([n, v], i) => `<button class="ui-btn ui-btn--sm ui-btn--toggle" aria-pressed="${!i}" data-v="${ui.escape(v)}">${n}</button>`).join('');
+}
+$('loc-alt').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; $('loc-v').value = b.dataset.v; $('loc-alt').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); };
+$('loc-copy').onclick = () => { navigator.clipboard?.writeText($('loc-v').value).catch(() => {}); ui.toast('Copied', { kind: 'good' }); };
+for (const id of ['seen', 'says', 'point']) $(id).onclick = () => {
+  if (picking === id) { shop.stopPick(); picking = ''; return draw(); }
+  picking = id; shop.target(); $('loc').hidden = true;
+  shop.startPick((k) => {
+    picking = '';
+    if (id === 'point') { shop.target(k); showLoc(k); }
+    else { steps.splice(at, 0, { do: 'check', el: k, value: shop.text(k), seen: id === 'seen' }); fresh = at; at++; marks = {}; bad = null; }
+    draw(); $(id).focus();
+  });
+  draw(); shop.root.querySelector('[data-el]').focus({ preventScroll: true });
+};
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && picking) { const id = picking; shop.stopPick(); picking = ''; draw(); $(id).focus(); } });
+$('src').addEventListener('click', (e) => {
+  const d = e.target.closest('[data-del]'), b = e.target.closest('[data-i]');
+  if (d) { const i = +d.dataset.del, old = [...steps]; steps.splice(i, 1); at = Math.min(at > i ? at - 1 : at, steps.length); marks = {}; bad = null; fresh = -1; draw(); ui.toast('Line deleted', { action: 'Undo', onAction() { steps = old; at = steps.length; draw(); } }); return; }
+  if (b) { const i = +b.dataset.i; at = i + 1; fresh = -1; shop.target(steps[i].el); draw(); $('src').querySelector(`[data-i="${i}"]`).focus(); }
+});
+$('lang').addEventListener('ui:change', (e) => { lang = e.detail.value; if (!$('loc').hidden) showLoc(locK); draw(); });
+$('copy').onclick = () => { navigator.clipboard?.writeText(all()).catch(() => {}); ui.toast(`Copied ${all().split('\n').length} lines`, { kind: 'good' }); };
+$('run').onclick = async () => {
+  if (running) return; shop.stopPick(); picking = ''; running = true; rec = false; marks = {}; bad = null; fresh = -1; $('run').setAttribute('aria-busy', 'true');
+  for (let i = 0; i < steps.length; i++) { fresh = i; draw(); await wait(350); const r = shop.perform(steps[i]); if (r) { marks[i] = 'bad'; bad = r; break; } marks[i] = 'ok'; }
+  fresh = -1; running = false; $('run').removeAttribute('aria-busy'); if (!bad) shop.target(); draw();
+};
+function start(s) {
+  shop.rename('Place order'); shop.reset(); marks = {}; bad = null; fresh = -1; rec = true; added = false; $('loc').hidden = true;
+  steps = (s === 'default' ? [...SEED, REST[0]] : [...SEED, ...REST]).map((x) => ({ ...x }));
+  if (s === 'failed') shop.rename('Pay now');
+  for (const x of steps) { bad = shop.perform(x); if (bad) break; marks[steps.indexOf(x)] = 'ok'; }
+  shop.target(); at = steps.length;
+  if (s === 'default') { marks = {}; fresh = steps.length - 1; }
+  if (s === 'failed') { marks[5] = 'bad'; rec = false; shop.target('place'); }
+  if (s === 'passed') rec = false;
+  if (s === 'find-element') { marks = {}; rec = false; shop.target('total'); showLoc('total'); }
+  draw();
+}
+document.addEventListener('ui:state', () => start(ui.state));
+</script>
+</body>
+</html>

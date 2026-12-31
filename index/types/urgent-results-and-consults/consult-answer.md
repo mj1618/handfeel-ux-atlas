@@ -81,3 +81,4 @@ Buttons of a step stand under it, side by side. The main buttons at full width a
 - [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
 - [Consult inbox for the doctor on call](https://mj1618.github.io/handfeel-ux-atlas/index/types/urgent-results-and-consults/consult-inbox.md): Requests by deadline, each with its question on top, a time to come, and the note to write.
 - [Medical notes and discharge letters](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-notes.md): Write down what was found and done, sign it, and pass it on.
+- Alternative to [Report with linked key images](https://mj1618.github.io/handfeel-ux-atlas/index/types/radiology-reports/report-with-linked-images.md) in Radiology reports and scan findings: What the other doctor gets: the answer first, and each finding opens its place on the picture.

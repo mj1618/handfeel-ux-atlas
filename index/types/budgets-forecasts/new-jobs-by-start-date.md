@@ -79,3 +79,4 @@ Job and cost in one line, the bar over the full width below. The pay column is l
 
 - [Monthly budget grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts/monthly-budget-grid.md): Type the budget month by month like a spreadsheet; totals and profit follow at once.
 - [Driver-based model](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts/results-from-drivers.md): Change a few causes, such as visitors or price, and every result follows. Press one to see its chain.
+- Alternative to [Cash runway with cases](https://mj1618.github.io/handfeel-ux-atlas/index/types/business-plans/runway-with-cases.md) in Business plans, break-even and cash runway: Compare cases such as "Slow sales" as lines, each with the date its money runs out.

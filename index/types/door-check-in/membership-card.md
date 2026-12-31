@@ -72,6 +72,7 @@ The card fills the width, everything else below. This is the main form of it.
 - phone: This is the phone version; also in the wallet.
 - watch: The code alone, full screen. See [Watch complication](https://mj1618.github.io/handfeel-ux-atlas/components/watch/watch-complication/component.json): A small live value from an app on the watch face: read it at a glance, tap it to open the app. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/watch-complication/)
 - print: A plastic card with a code that does not change.
+- Equivalent to [Door rule with a payment block](https://mj1618.github.io/handfeel-ux-atlas/index/types/door-access-control/late-payment-block.md) in Door access control: Set the hours of a membership and after how many late days the door stays shut.
 
 ## Also consider
 

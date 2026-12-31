@@ -267,17 +267,17 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Performance against a benchmark `performance-against-a-benchmark` | component | 21 | built | `bank-overview-pages` | 1 of 4 | Your result against an index, by period |
 | Trend recorder `trend-recorder` | component | 21 | reviewed | `trend-charts-on-panel` | 0 of 2 | Many live values on one time axis, with lines you add |
 | Animated infographic `animated-infographic` | component | 20 | built | `article-pages` | 1 of 1 | Facts shown as drawings that build up |
-| Break-even chart `break-even-chart` | component | 20 | mapped |  | 0 of 2 | When income passes cost |
+| Break-even chart `break-even-chart` | component | 20 | built | `business-plans` | 2 of 2 | When income passes cost |
 | Broken axis `broken-axis` | element | 20 | built | `chart-parts` | 1 of 3 | Keeps small bars readable beside a giant one |
-| Budget explorer `budget-explorer` | screen | 20 | mapped |  | 0 of 3 | Where public or company money goes, down to each line |
-| Business canvas `business-canvas` | layout | 20 | mapped |  | 0 of 2 | A plan on one page in fixed boxes |
+| Budget explorer `budget-explorer` | screen | 20 | built | `official-statistics` | 3 of 3 | Where public or company money goes, down to each line |
+| Business canvas `business-canvas` | layout | 20 | built | `business-plans` | 2 of 2 | A plan on one page in fixed boxes |
 | Carbon footprint page `carbon-footprint-page` | screen | 20 | mapped |  | 0 of 2 | Emissions by habit or activity, and ways to cut |
-| Cash runway chart `cash-runway-chart` | component | 20 | mapped |  | 0 of 2 | How many months the money lasts at this pace |
+| Cash runway chart `cash-runway-chart` | component | 20 | built | `business-plans` | 2 of 2 | How many months the money lasts at this pace |
 | Change point marker `change-point-marker` | element | 20 | built | `chart-tools` | 1 of 1 | Marks where a trend became another one |
 | Draggable chart point `draggable-chart-point` | element | 20 | built | `chart-controls` | 1 of 3 | Change a plan by moving the marks |
 | Driver scorecard `driver-scorecard` | component | 20 | built | `fleet-vehicles` | 1 of 4 | A driver's score with braking, speed and phone use |
-| Endpoint performance table `endpoint-performance-table` | screen | 20 | mapped |  | 0 of 2 | Speed, errors and calls per page or endpoint |
-| Error budget `error-budget` | component | 20 | mapped |  | 0 of 4 | Trouble still allowed before the promise is broken |
+| Endpoint performance table `endpoint-performance-table` | screen | 20 | built | `reliability-reports` | 2 of 2 | Speed, errors and calls per page or endpoint |
+| Error budget `error-budget` | component | 20 | built | `reliability-reports` | 4 of 5 | Trouble still allowed before the promise is broken |
 | Exchange rate chart `exchange-rate-chart` | component | 20 | built | `send-money` | 1 of 3 | Rate over time with high, low and today |
 | Family tree `family-tree` | component | 20 | built | `hierarchy-charts` | 1 of 5 | Generations and how people relate |
 | Goods and waste report `goods-and-waste-report` | page | 20 | built | `stock-dashboards` | 1 of 3 | What was thrown away or lost, and why |
@@ -286,7 +286,7 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Lasso selection on a chart `lasso-selection-on-a-chart` | element | 20 | built | `chart-legends-tooltips` | 1 of 4 | Draw round points to pick them |
 | Live values on a drawing `live-values-on-a-drawing` | component | 20 | reviewed | `dashboards-on-panel` | 0 of 3 | Numbers and states placed on a picture of the site or machine |
 | Loan overpayment simulator `loan-overpayment-simulator` | component | 20 | built | `loans-and-credit-scores` | 1 of 2 | What paying more each month saves in time and cost |
-| Local area profile `local-area-profile` | page | 20 | mapped |  | 0 of 2 | Key figures of one place against others |
+| Local area profile `local-area-profile` | page | 20 | built | `official-statistics` | 2 of 2 | Key figures of one place against others |
 | Log volume histogram `log-volume-histogram` | component | 20 | reviewed | `log-explorers` `log-histogram-time-hop` | 1 of 2 | Bars of log counts above the list of logs |
 | Mood calendar `mood-calendar` | component | 20 | built | `health-diaries` | 1 of 3 | Each day coloured by mood |
 | Packed bubble chart `packed-bubble-chart` | component | 20 | built | `bar-share-charts` | 1 of 2 | Loose circles sized by value |
@@ -299,7 +299,7 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Run chart `run-chart` | component | 20 | built | `chart-tools` | 1 of 1 | A measure in time order around its median |
 | Sample size calculator `sample-size-calculator` | component | 20 | built | `experiments-rollouts` | 1 of 2 | How many people a test needs and how long it takes |
 | Series search `series-search` | element | 20 | built | `trend-charts` | 1 of 3 | Find one line among many |
-| Statistics release page `statistics-release-page` | page | 20 | mapped |  | 0 of 2 | Main findings, charts and data for an official release |
+| Statistics release page `statistics-release-page` | page | 20 | built | `official-statistics` | 2 of 2 | Main findings, charts and data for an official release |
 | Table relations editor `table-relations-editor` | screen | 20 | built | `database-schema` | 1 of 3 | Say how tables join before you report on them |
 | Trusted report mark `trusted-report-mark` | element | 20 | built | `content-freshness` | 1 of 1 | Shows that a figure or report was checked, and by whom |
 | User growth accounting chart `user-growth-accounting-chart` | component | 20 | built | `product-usage-reports` | 1 of 1 | New, returning, revived and lost users per period |

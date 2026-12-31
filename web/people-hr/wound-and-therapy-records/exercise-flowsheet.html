@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercise flowsheet</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus { outline: 0; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 260px; min-width: 0; display: grid; gap: 4px; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+.with-icon { display: flex; align-items: flex-start; gap: 8px; } .with-icon .ui-icon { flex: none; margin-top: 1px; } .h1.with-icon .ui-icon { margin-top: 6px; }
+.is-good .ui-icon, .is-good.ui-icon { color: var(--good); } .is-warn .ui-icon { color: var(--warn); } .is-bad .ui-icon { color: var(--bad); }
+.foot { margin: 0; color: var(--text-muted); font-size: var(--fs-12); }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* ---- this option ---- */
+.wrap { max-width: 1120px; }
+.sheet { width: 100%; border-collapse: collapse; }
+.sheet th, .sheet td { padding: 10px var(--sp-3); text-align: left; vertical-align: middle; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.sheet thead th { font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); }
+.sheet tbody th { font-weight: var(--fw-medium); white-space: normal; padding-left: 0; }
+.sheet .now { background: var(--wash-accent); width: 270px; } .sheet thead .now { color: var(--text); font-weight: var(--fw-strong); }
+.sheet .up { font-weight: var(--fw-strong); }
+.in { display: flex; gap: 6px; align-items: center; } .in .ui-input { flex: 1; min-width: 0; width: 100%; }
+.in + .ui-error { margin-top: 4px; white-space: normal; }
+@media (max-width: 860px) {
+  html:has(#save) { --bar-bottom: 72px; } #acts:has(#save) { position: fixed; z-index: 5; inset: auto 0 0; padding: var(--sp-3) var(--sp-4); background: var(--surface); border-top: 1px solid var(--line); } #acts:has(#save) .ui-btn { flex: 1; }
+  .sheet, .sheet tbody { display: block; } .sheet thead, .sheet td.old { display: none; }
+  .sheet tr { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; padding: var(--sp-4) 0; border-bottom: 1px solid var(--line); }
+  .sheet th, .sheet td, .sheet td.prev { display: block; border: 0; padding: 0; white-space: normal; width: auto; } .sheet .now { background: none; width: auto; }
+  .sheet td.prev { color: var(--text-muted); font-size: var(--fs-13); } .sheet td.prev::before { content: 'Last time '; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><div><p class="quiet" id="sub">George Tran, new left knee on 2 November</p><h1 class="h1" id="h" tabindex="-1">Knee exercises, visit 6</h1><p class="quiet" id="help">Type 3x10 2kg for sets, repeats and weight, or “no” if it was not done.</p></div><div class="acts" id="acts"><button class="ui-btn" id="all">Same as last time</button><button class="ui-btn ui-btn--primary" id="save">Save visit</button></div></header>
+  <p class="p with-icon is-bad" id="err" hidden role="alert"><i data-ui-icon="alert"></i><span></span></p>
+  <table class="sheet" id="t"></table>
+  <p class="foot">Example data, not medical advice.</p>
+</main>
+<script>
+/* ---- the same people and dates in every option of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date, icon = ui.icon, TODAY = D.iso(D.today());
+const MON = (d) => D.MONTHS[d.getMonth()].slice(0, 3);
+const short = (s) => { const d = D.fromIso(s); return `${d.getDate()} ${MON(d)}`; };
+const say = (s) => `${short(s)} ${s.slice(0, 4)}`;
+const day = (s) => `${D.DAYS[D.fromIso(s).getDay()].slice(0, 3)} ${short(s)}`;
+const plus = (s, n) => D.iso(D.addDays(D.fromIso(s), n));
+const days = (a, b) => Math.round((D.fromIso(b) - D.fromIso(a)) / 864e5) + 1;
+const count = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const S = ui.state;
+/* Draw a part again and keep the focus where it was; when that control is gone, go to the heading. */
+const paint = (el, html, to) => {
+  const had = document.activeElement, inside = el.contains(had), id = to || had?.id;
+  el.innerHTML = html;
+  if (inside || to) (id && $(id) || el.querySelector('h1, h2'))?.focus({ preventScroll: !to });
+};
+/* George had a new knee on 2 November. In hospital the bed left a pressure wound on his left heel; at home he trains the knee. */
+const P = { name: 'George Tran', born: '1955-04-19', nurse: 'Tomas Reyes', physio: 'Ines Carvalho' };
+/* date, length and width in cm, depth in mm, worst tissue 0 to 4, fluid 0 to 3 */
+const CHECKS = [['2026-11-09', 4.2, 3.1, 4, 3, 2], ['2026-11-16', 4.1, 3.0, 4, 3, 2], ['2026-11-23', 3.8, 2.8, 3, 3, 2], ['2026-11-30', 3.6, 2.6, 3, 3, 1], ['2026-12-07', 3.3, 2.4, 3, 2, 1], ['2026-12-14', 3.0, 2.1, 2, 2, 1], ['2026-12-21', 2.7, 1.9, 2, 2, 1]].map(([d, l, w, deep, tissue, fluid]) => ({ d, l, w, deep, tissue, fluid }));
+const TISSUE = ['Closed', 'New skin', 'Granulation', 'Slough', 'Dead tissue'], FLUID = ['None', 'Light', 'Moderate', 'Heavy'];
+const area = (c) => c.l * c.w, one = (n) => n.toFixed(1);
+/* PUSH 3.0: size 0 to 10, fluid 0 to 3, tissue 0 to 4. Lower is better. */
+const push = (c) => { const a = Math.round(area(c) * 10) / 10; return (a === 0 ? 0 : 1 + [0.3, 0.7, 1.1, 2.1, 3.1, 4.1, 8.1, 12.1, 24.1].filter((x) => a >= x).length) + c.fluid + c.tissue; };
+
+/* ---- this option ---- */
+const VISITS = ['2026-12-08', '2026-12-14', '2026-12-17', '2026-12-21'], FIRST = S === 'first-visit';
+const ROWS = [['Bike', '5 min', '5 min', '8 min', '10 min'], ['Heel slides', '2 × 10', '3 × 10', '3 × 10', '3 × 12'], ['Straight leg raise', '2 × 8', '3 × 8', '3 × 10', '3 × 10, 1 kg'], ['Sit to stand', '1 × 8', '2 × 8', '2 × 10', '3 × 10'], ['Step-ups, 10 cm', '', '2 × 6', '2 × 8', '3 × 8'], ['Pain, before and after', '5, 6', '5, 5', '4, 5', '4, 3']];
+const PAIN = 5, now = ROWS.map(() => ''), msg = (i) => i === PAIN ? 'Write two numbers from 0 to 10, such as 4, 3' : i === 0 ? 'Write the minutes, such as 10 min, or “no”' : 'Write sets and repeats, such as 3 × 10, or “no”';
+/* 3x10 2kg, 3*10@2, 10 and no are all understood; the box then shows the tidy form */
+const read = (text, i) => {
+  const t = text.trim().toLowerCase().replace(',', i === PAIN ? ' ' : '.'); if (!t) return ''; let m;
+  if (i === PAIN) return (m = t.match(/^(\d+)[\s/>-]+(\d+)$/)) && +m[1] <= 10 && +m[2] <= 10 ? `${+m[1]}, ${+m[2]}` : null;
+  if (/^(no|not done|skip|skipped|-)$/.test(t)) return 'Not done';
+  if (i === 0) return (m = t.match(/^(\d{1,2})\s*(min|m|minutes)?$/)) ? `${+m[1]} min` : null;
+  return (m = t.match(/^(\d{1,2})\s*[x×*]\s*(\d{1,3})(?:[\s@.]+(\d+(?:\.\d+)?)\s*(?:kg)?)?$/)) ? `${+m[1]} × ${+m[2]}${m[3] ? `, ${+m[3]} kg` : ''}` : null;
+};
+const load = (s) => { const m = s.match(/^(\d+)(?: × (\d+))?(?:.*?, ([\d.]+) kg)?/); return m ? [(+m[1]) * (+m[2] || 1), +m[3] || 0] : [0, 0]; };
+const more = (a, b) => { const x = load(a), y = load(b); return !b || a === 'Not done' ? '' : x[1] > y[1] || (x[1] === y[1] && x[0] > y[0]) ? 'more' : x[1] < y[1] || x[0] < y[0] ? 'less' : ''; };
+let saved = false;
+const hint = (i) => { const h = $('n' + i); if (!h) return; const w = now[i] && !FIRST && i !== PAIN ? more(now[i], ROWS[i][4]) : ''; h.innerHTML = w ? `${icon(w === 'more' ? 'arrow-up' : 'arrow-down', 'sm')}<span class="ui-sr">${w} than last time</span>` : ''; };
+const draw = () => {
+  $('t').innerHTML = `<thead><tr><th scope="col" style="padding-left:0">Exercise</th>${FIRST ? '' : VISITS.map((v) => `<th scope="col">${short(v)}</th>`).join('')}<th scope="col" class="now">Today, ${short(TODAY)}</th></tr></thead><tbody>${ROWS.map((r, i) => `<tr><th scope="row" id="x${i}">${r[0]}</th>
+    ${FIRST ? '' : r.slice(1).map((v, k) => `<td class="ui-num ${k === 3 ? 'prev' : 'old'}">${v || '<span class="ui-muted">Not yet</span>'}</td>`).join('')}
+    <td class="now">${saved ? `<b class="ui-num">${now[i] || 'Not done'}</b>` : `<div class="in"><input class="ui-input ui-num" id="i${i}" data-i="${i}" autocomplete="off" enterkeyhint="next" aria-labelledby="x${i}" value="${now[i]}"><span id="n${i}" style="flex:none;width:16px;display:flex"></span>${FIRST ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-same="${i}" aria-label="${r[0]}: same as last time" ${i === PAIN ? 'style="visibility:hidden"' : ''}>Same</button>`}</div><p class="ui-error" id="e${i}" hidden>${icon('alert', 'sm')}<span>${msg(i)}</span></p>`}</td></tr>`).join('')}</tbody>`;
+  if (!saved) ROWS.forEach((_, i) => hint(i));
+};
+const set = (i, text) => { const v = read(text, i), el = $('i' + i), bad = v === null; now[i] = bad ? '' : v; if (!bad && el.value !== v) ui.write(el, v); hint(i); $('e' + i).hidden = !bad; bad ? el.setAttribute('aria-invalid', 'true') : el.removeAttribute('aria-invalid'); return !bad; };
+$('t').addEventListener('change', (e) => { if (e.target.dataset.i) set(+e.target.dataset.i, e.target.value); });
+$('t').addEventListener('keydown', (e) => { const i = +e.target.dataset?.i; if (!e.target.matches('.ui-input') || !['Enter', 'ArrowDown', 'ArrowUp'].includes(e.key)) return; e.preventDefault(); if (!set(i, e.target.value)) return; const next = $('i' + (i + (e.key === 'ArrowUp' ? -1 : 1))); if (next) { next.focus(); next.select(); } else if (e.key === 'Enter') $('save').focus(); });
+$('t').addEventListener('click', (e) => { const b = e.target.closest('[data-same]'); if (b) { const i = +b.dataset.same; set(i, ROWS[i][4]); $('i' + i).focus(); } });
+const wire = () => {
+  $('all').hidden = FIRST;
+  $('all').onclick = () => { const old = [...now]; let n = 0; ROWS.forEach((r, i) => { if (i !== PAIN && !now[i]) { set(i, r[4]); n++; } }); $('i5').focus(); ui.toast(n ? `${count(n, 'exercise')} filled in. Change what was different.` : 'Every exercise already has an entry', n ? { action: 'Undo', onAction() { old.forEach((v, i) => { now[i] = v; $('i' + i).value = v; hint(i); }); } } : {}); };
+  $('save').onclick = () => {
+    const ok = ROWS.map((_, i) => set(i, $('i' + i).value)), bad = ok.indexOf(false), empty = ROWS.findIndex((_, i) => !now[i]);
+    const text = bad >= 0 ? `${ROWS[bad][0]}: ${msg(bad).toLowerCase()}` : empty >= 0 ? `${ROWS[empty][0]} is empty. ${empty === PAIN ? 'Ask for a number before and after' : 'Write “no” if it was not done'}` : '';
+    $('err').hidden = !text; $('err').querySelector('span').textContent = text; if (text) return $('i' + (bad >= 0 ? bad : empty)).focus();
+    finish();
+  };
+};
+const finish = () => {
+  saved = true; draw(); const done = now.filter((v, i) => i !== PAIN && v !== 'Not done').length;
+  $('h').textContent = 'Visit 6 is saved'; $('help').hidden = true; $('sub').textContent = `${done} of 5 exercises. Pain ${now[PAIN].replace(', ', ' before, ')} after.`;
+  $('acts').innerHTML = '<button class="ui-btn" id="fix">Correct it</button>'; $('h').focus(); scrollTo(0, 0); ui.settle($('acts'));
+  $('fix').onclick = () => { saved = false; $('help').hidden = false; $('h').textContent = 'Knee exercises, visit 6'; $('sub').textContent = 'George Tran, new left knee on 2 November'; $('acts').innerHTML = '<button class="ui-btn" id="all">Same as last time</button><button class="ui-btn ui-btn--primary" id="save">Save visit</button>'; draw(); wire(); $('i0').focus(); };
+};
+if (FIRST) { $('h').textContent = 'Knee exercises, first visit'; }
+if (S === 'filled-in' || S === 'saved') ['10 min', '3 × 12', '3 × 10, 2 kg', '3 × 10', 'Not done', '4, 3'].forEach((v, i) => { now[i] = v; });
+draw(); wire();
+if (S === 'cannot-read-it') { $('i1').value = 'three tens'; set(1, 'three tens'); }
+if (S === 'saved') finish();
+</script>
+</body>
+</html>

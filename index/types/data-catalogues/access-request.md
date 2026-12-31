@@ -83,3 +83,5 @@ One column. Who has to say yes stands below the form, and the button has full wi
 
 - [Approve, reject or ask](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/yes-no-or-ask.md) in Approvals: One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
 - [Approvals one after another](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/in-a-set-order.md) in Approvals: Numbered steps, one person each. The next one can answer only when the one before has said yes.
+- Alternative to [Rights statement on a record](https://mj1618.github.io/handfeel-ux-atlas/index/types/research-repositories/rights-statement.md) in Research repositories and rights statements: The record says "In copyright" and lists what you may do, what to ask for, and whom.
+- Alternative to [Rights table by act](https://mj1618.github.io/handfeel-ux-atlas/index/types/research-repositories/rights-table-by-act.md) in Research repositories and rights statements: One row per act, such as show or print: allowed or not, until when, and because of which rule.

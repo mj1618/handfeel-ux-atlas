@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sick note form</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus { outline: 0; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 260px; min-width: 0; display: grid; gap: 4px; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+.with-icon { display: flex; align-items: flex-start; gap: 8px; } .with-icon .ui-icon { flex: none; margin-top: 1px; } .h1.with-icon .ui-icon { margin-top: 6px; }
+.is-good .ui-icon, .is-good.ui-icon { color: var(--good); } .is-warn .ui-icon { color: var(--warn); } .is-bad .ui-icon { color: var(--bad); }
+.foot { margin: 0; color: var(--text-muted); font-size: var(--fs-12); }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+.paper { display: grid; width: 100%; max-width: none; margin: 0; gap: var(--sp-5); align-content: start; min-width: 0; padding: var(--sp-8); overflow-wrap: anywhere; }
+.paper h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); }
+.paper .top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px var(--sp-4); }
+.paper dl { margin: 0; display: grid; gap: var(--sp-3); }
+.paper dl > div { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 2px var(--sp-3); }
+.paper dt { color: var(--text-muted); font-size: var(--fs-13); line-height: 21px; } .paper dd { margin: 0; line-height: 21px; }
+.paper .big { font-size: var(--fs-16); font-weight: var(--fw-strong); line-height: 24px; }
+.paper ul { margin: 0; padding-left: 18px; }
+.paper .sign { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--sp-3); padding-top: var(--sp-4); border-top: 1px solid var(--line); min-height: 84px; }
+.ink { display: block; width: 132px; height: 40px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 640px) { .paper { padding: var(--sp-5) var(--sp-4); } .paper dl > div { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---- this option ---- */
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: var(--sp-6) var(--sp-12); align-items: start; }
+.form { display: grid; gap: var(--sp-6); min-width: 0; }
+.form fieldset { min-width: 0; }
+.kinds { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2); }
+.dates { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); }
+.len { justify-self: start; }
+.lens { display: grid; gap: var(--sp-3); }
+.side { position: sticky; top: var(--sp-6); }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } .side { position: static; } }
+@media (max-width: 400px) { .kinds, .dates { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><div><h1 class="h1" tabindex="-1" id="title">Sick note for Hannah Lindqvist</h1><p class="quiet" id="sub">Born 14 Mar 1991. Picker, Coastline Homewares</p></div></header>
+  <div class="two">
+    <form class="form" id="form" novalidate>
+      <fieldset class="ui-choices"><legend>Can she work?</legend><div class="kinds">
+        <label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="fit" value="no" checked><span class="ui-choice__text"><b>Not fit</b><span class="ui-small ui-muted">No work at all</span></span></label>
+        <label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="fit" value="yes"><span class="ui-choice__text"><b>Fit with changes</b><span class="ui-small ui-muted">If work can adapt</span></span></label></div></fieldset>
+      <div id="with" hidden class="form">
+        <fieldset class="ui-choices" id="changes"><legend>What has to change</legend></fieldset>
+        <div class="ui-field"><label class="ui-label" for="words">What work should know <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="words" rows="2" aria-describedby="words-h"></textarea><p class="ui-help" id="words-h">Work reads this. Leave the illness out.</p></div>
+      </div>
+      <div class="lens">
+        <div class="ui-field"><span class="ui-label" id="len-l">For how long</span><span class="ui-segment len" role="group" aria-labelledby="len-l" id="len"><button type="button" data-value="3" aria-pressed="false">3 days</button><button type="button" data-value="7" aria-pressed="false">1 week</button><button type="button" data-value="14" aria-pressed="true">2 weeks</button></span></div>
+        <div class="dates">
+          <div class="ui-field"><label class="ui-label" for="from">First day</label><div class="ui-control" data-ui-date id="from-box"><input class="ui-input" id="from" data-value="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar, first day"><i data-ui-icon="calendar"></i></button></div></div>
+          <div class="ui-field"><label class="ui-label" for="to">Last day</label><div class="ui-control" data-ui-date id="to-box"><input class="ui-input" id="to" data-value="2027-01-10"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar, last day"><i data-ui-icon="calendar"></i></button></div></div></div>
+        <p class="ui-error" id="date-e" hidden><i data-ui-icon="alert sm"></i><span></span></p>
+        <p class="quiet" id="back" aria-live="polite"></p>
+        <p class="quiet with-icon is-warn" id="gap" hidden><i data-ui-icon="alert sm"></i><span><span id="gap-t"></span> <button class="ui-link" type="button" id="close-gap"></button></span></p>
+      </div>
+      <div class="ui-field"><label class="ui-label" for="why">Illness</label><input class="ui-input" id="why" value="Lower back strain" aria-describedby="why-h"><p class="ui-help" id="why-h">On her copy only. The copy for work leaves it out.</p><p class="ui-error" id="why-e" hidden><i data-ui-icon="alert sm"></i><span>Write what she is ill with, or “Not stated”</span></p></div>
+      <label class="ui-choice"><input class="ui-check" type="checkbox" id="again"><span>See her again before it ends</span></label>
+      <div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg">Sign the note</button></div>
+    </form>
+    <div class="side"><article class="ui-paper paper" id="paper" aria-label="The note"></article></div>
+  </div>
+  <p class="foot">Example data, not medical advice.</p>
+</main>
+<script>
+/* ---- the same people and dates in every option of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date, icon = ui.icon, TODAY = D.iso(D.today());
+const MON = (d) => D.MONTHS[d.getMonth()].slice(0, 3);
+const short = (s) => { const d = D.fromIso(s); return `${d.getDate()} ${MON(d)}`; };
+const say = (s) => `${short(s)} ${s.slice(0, 4)}`;
+const day = (s) => `${D.DAYS[D.fromIso(s).getDay()].slice(0, 3)} ${short(s)}`;
+const plus = (s, n) => D.iso(D.addDays(D.fromIso(s), n));
+const days = (a, b) => Math.round((D.fromIso(b) - D.fromIso(a)) / 864e5) + 1;
+const count = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const S = ui.state;
+/* Draw a part again and keep the focus where it was; when that control is gone, go to the heading. */
+const paint = (el, html, to) => {
+  const had = document.activeElement, inside = el.contains(had), id = to || had?.id;
+  el.innerHTML = html;
+  if (inside || to) (id && $(id) || el.querySelector('h1, h2'))?.focus({ preventScroll: !to });
+};
+const PERSON = { name: 'Hannah Lindqvist', first: 'Hannah', born: '1991-03-14', job: 'Picker, Coastline Homewares' };
+const DOCTOR = 'Dr Amara Nwosu', PRACTICE = 'Harbour Family Practice, 18 Quay Street', ILLNESS = 'Lower back strain';
+const NOTE = { from: '2026-12-28', to: '2027-01-10', no: 'SN-48213' };
+const CHANGES = [['phased', 'Phased return', 'More hours week by week'], ['hours', 'Other hours', 'Start later, or work shorter days'], ['duties', 'Lighter duties', 'Leave out some of the work'], ['place', 'Changes to the workplace', 'A chair, a tool, or work from home']];
+const ink = '<svg class="ink" viewBox="0 0 132 40" aria-hidden="true"><path d="M4 30C14 8 22 4 21 16S12 35 17 31 31 14 34 19s-6 14 0 11 9-12 13-9-4 11 2 9 8-9 13-8-1 9 4 7 7-12 14-14 2 14 8 12 12-10 18-7 12 5 21-5"/></svg>';
+/* The note on paper. "work" leaves out the illness: it is not there at all, not blacked out. */
+const paper = (n, work) => `<div class="top"><h2>Sick note</h2><span class="quiet">${work ? 'Copy for work' : 'Patient’s copy'}</span></div>
+  <dl><div><dt>Name</dt><dd>${PERSON.name}</dd></div>${work ? '' : `<div><dt>Born</dt><dd>${say(PERSON.born)}</dd></div>`}
+  <div><dt>Result</dt><dd class="big">${n.fit ? 'Fit for work with changes' : 'Not fit for work'}</dd></div>
+  <div><dt>From, to</dt><dd class="big">${n.to ? `${say(n.from)} to ${say(n.to)}` : say(n.from)}</dd></div>
+  ${n.fit ? `<div><dt>Changes</dt><dd>${n.changes?.length ? `<ul>${n.changes.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>` : 'None chosen yet'}</dd></div>` : ''}
+  ${n.words ? `<div><dt>For work</dt><dd>${esc(n.words)}</dd></div>` : ''}
+  ${work ? '' : `<div><dt>Illness</dt><dd>${n.why ? esc(n.why) : 'Not written yet'}</dd></div>`}
+  <div><dt>Afterwards</dt><dd>${n.again ? 'See the doctor again before going back' : 'Back to work without another visit'}</dd></div></dl>
+  <div class="sign"><div>${n.signed ? ink : ''}<b>${DOCTOR}</b><div class="quiet">${PRACTICE}</div></div><span class="quiet">${n.signed ? `Seen and signed ${say(n.from < TODAY ? n.from : TODAY)}<br>${n.no || NOTE.no}` : 'Not signed yet'}</span></div>`;
+
+/* ---- this option ---- */
+const LAST = '2026-12-27';                       // the note before this one ended here
+const n = { from: NOTE.from, to: NOTE.to, fit: false, why: ILLNESS, changes: [], words: '', again: false, signed: false };
+$('changes').insertAdjacentHTML('beforeend', CHANGES.map(([id, name, what]) => `<label class="ui-choice"><input class="ui-check" type="checkbox" value="${id}"><span class="ui-choice__text"><span>${name}</span><span class="ui-small ui-muted">${what}</span></span></label>`).join(''));
+const show = () => {
+  $('with').hidden = !n.fit;
+  $('paper').innerHTML = paper(n);
+  const bad = n.from && n.to && n.to < n.from;
+  $('back').textContent = n.from && n.to && !bad ? `${count(days(n.from, n.to), 'day')}. ${n.fit ? 'Usual work again' : 'Back at work'} on ${day(plus(n.to, 1))}.` : '';
+  const lost = n.from ? days(LAST, n.from) - 2 : 0;
+  $('gap').hidden = lost < 1;
+  if (lost > 0) { $('gap-t').textContent = `The last note ended on ${short(LAST)}. ${count(lost, 'day')} would have no note.`; $('close-gap').textContent = `Start on ${short(plus(LAST, 1))}`; }
+  document.querySelectorAll('#len button').forEach((b) => b.setAttribute('aria-pressed', !bad && !!n.to && days(n.from, n.to) === +b.dataset.value));
+};
+const error = (id, text) => { const e = $(id); e.hidden = !text; if (text && text !== true) e.querySelector('span').textContent = text; };
+const checkDates = () => { const t = !n.from || !n.to ? 'Write both days, such as 28 Dec' : n.to < n.from ? 'The last day is before the first day' : ''; error('date-e', t); $('to').setAttribute('aria-invalid', !!t); return !t; };
+const setTo = (v) => { n.to = v; $('to-box').uiSet(v); error('date-e', ''); $('to').removeAttribute('aria-invalid'); };
+$('len').addEventListener('ui:change', (e) => { setTo(plus(n.from || TODAY, e.detail.value - 1)); show(); });
+$('from-box').addEventListener('ui:change', (e) => {
+  const v = e.detail.value, long = n.from && n.to && n.to >= n.from ? days(n.from, n.to) : 14;
+  n.from = v; if (v) setTo(plus(v, long - 1)); show();   // the length stays, the end moves along
+});
+$('to-box').addEventListener('ui:change', (e) => { n.to = e.detail.value; show(); if (n.to) checkDates(); });
+$('close-gap').onclick = () => { n.from = plus(LAST, 1); $('from-box').uiSet(n.from); show(); $('from').focus(); };
+document.querySelectorAll('[name=fit]').forEach((r) => r.onchange = () => { n.fit = r.value === 'yes'; show(); });
+$('changes').onchange = () => { n.changes = [...document.querySelectorAll('#changes :checked')].map((c) => CHANGES.find((x) => x[0] === c.value)[1]); error('ch-e', ''); show(); };
+$('changes').insertAdjacentHTML('beforeend', `<p class="ui-error" id="ch-e" hidden>${icon('alert', 'sm')}<span>Choose at least one, or work does not know what to do</span></p>`);
+$('words').oninput = () => { n.words = $('words').value.trim(); show(); };
+$('why').oninput = () => { n.why = $('why').value.trim(); if (n.why) { error('why-e', ''); $('why').removeAttribute('aria-invalid'); } show(); };
+$('again').onchange = () => { n.again = $('again').checked; show(); };
+const signed = () => {
+  n.signed = true;
+  paint(document.querySelector('.two'), `<div class="form"><div class="with-icon is-good">${icon('check-circle')}<div><h2 class="h2" id="done" tabindex="-1">Signed ${say(TODAY)}</h2><p class="quiet">It can no longer be changed. ${PERSON.first} has both copies in her app.</p></div></div>
+    <div class="acts"><button class="ui-btn ui-btn--primary" id="print">${icon('printer')}Print both copies</button><button class="ui-btn" id="fix">Withdraw and correct</button></div></div>
+    <div class="side"><article class="ui-paper paper" id="paper" aria-label="The signed note">${paper(n)}</article></div>`, 'done');
+  ui.settle(document.querySelector('.acts'));
+  $('print').onclick = () => ui.toast('Sent to the printer: 2 pages');
+  $('fix').onclick = () => { ui.toast(`${NOTE.no} was withdrawn. Write the new one.`); history.replaceState(null, '', location.pathname); restore(); };
+};
+const original = document.querySelector('.two'), kept = [...original.childNodes];
+const restore = () => { n.signed = false; original.replaceChildren(...kept); show(); $('title').focus(); };
+$('form').onsubmit = (e) => {
+  e.preventDefault();
+  const a = checkDates(), b = !!n.why, c = !n.fit || n.changes.length > 0;
+  error('why-e', !b); $('why').setAttribute('aria-invalid', !b); error('ch-e', c ? '' : 'Choose at least one, or work does not know what to do');
+  if (a && b && c) return signed();
+  (c ? a ? $('why') : $('to') : document.querySelector('#changes input')).focus();
+};
+const start = () => {
+  if (S === 'fit-with-changes') { document.querySelector('[value=yes]').checked = true; n.fit = true; document.querySelectorAll('#changes input').forEach((c) => { c.checked = ['phased', 'duties'].includes(c.value); }); $('changes').onchange(); $('words').value = 'No lifting over 5 kg. Short breaks to walk around.'; $('words').oninput(); }
+  if (S === 'gap-after-last-note') { n.from = '2026-12-30'; n.to = '2027-01-12'; $('from-box').uiSet(n.from); $('to-box').uiSet(n.to); }
+  if (S === 'something-missing') { $('why').value = ''; n.why = ''; n.to = '2026-12-24'; $('to-box').uiSet(n.to); show(); $('form').requestSubmit(); return; }
+  show();
+  if (S === 'signed') signed();
+};
+show(); addEventListener('load', () => queueMicrotask(start));
+</script>
+</body>
+</html>

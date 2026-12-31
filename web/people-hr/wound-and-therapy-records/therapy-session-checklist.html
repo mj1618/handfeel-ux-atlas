@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Therapy session checklist with sets and pain</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus { outline: 0; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 260px; min-width: 0; display: grid; gap: 4px; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+.with-icon { display: flex; align-items: flex-start; gap: 8px; } .with-icon .ui-icon { flex: none; margin-top: 1px; } .h1.with-icon .ui-icon { margin-top: 6px; }
+.is-good .ui-icon, .is-good.ui-icon { color: var(--good); } .is-warn .ui-icon { color: var(--warn); } .is-bad .ui-icon { color: var(--bad); }
+.foot { margin: 0; color: var(--text-muted); font-size: var(--fs-12); }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* ---- this option ---- */
+.wrap { max-width: 720px; }
+.ex { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.ex > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-3) var(--sp-4); align-items: center; padding: var(--sp-4) 0; border-bottom: 1px solid var(--line); }
+.sets { display: flex; gap: var(--sp-2); }
+.set { width: 52px; height: 52px; border-radius: 50%; border: 1.5px solid var(--line-field); background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-16); font-variant-numeric: tabular-nums; cursor: pointer; }
+.set:hover { background: var(--wash-1); } .set[aria-pressed=true] { background: var(--primary); border-color: var(--primary); color: var(--on-primary); font-weight: var(--fw-strong); }
+.less { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--sp-2) var(--sp-3); } .less .ui-stepper { flex: none; width: 132px; }
+.pain { display: grid; gap: var(--sp-3); min-width: 0; margin: 0; padding: 0; border: 0; } .pain legend { padding: 0; margin-bottom: var(--sp-3); }
+.nums { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 4px; }
+.nums label { position: relative; display: grid; place-items: center; height: 44px; border: 1px solid var(--line-press); border-radius: var(--r-md); cursor: pointer; font-variant-numeric: tabular-nums; }
+.nums input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .nums label:hover { background: var(--wash-1); }
+.nums label:has(:checked) { background: var(--primary); border-color: var(--primary); color: var(--on-primary); font-weight: var(--fw-strong); } .nums label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ends { display: flex; justify-content: space-between; }
+@media (max-width: 480px) { .nums { grid-template-columns: repeat(6, minmax(0, 1fr)); } .ex > li { grid-template-columns: minmax(0, 1fr); } .set { width: 56px; height: 56px; } .less { justify-content: flex-start; } .ends { display: none; } #end { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap" id="view"></main>
+<script>
+/* ---- the same people and dates in every option of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date, icon = ui.icon, TODAY = D.iso(D.today());
+const MON = (d) => D.MONTHS[d.getMonth()].slice(0, 3);
+const short = (s) => { const d = D.fromIso(s); return `${d.getDate()} ${MON(d)}`; };
+const say = (s) => `${short(s)} ${s.slice(0, 4)}`;
+const day = (s) => `${D.DAYS[D.fromIso(s).getDay()].slice(0, 3)} ${short(s)}`;
+const plus = (s, n) => D.iso(D.addDays(D.fromIso(s), n));
+const days = (a, b) => Math.round((D.fromIso(b) - D.fromIso(a)) / 864e5) + 1;
+const count = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const S = ui.state;
+/* Draw a part again and keep the focus where it was; when that control is gone, go to the heading. */
+const paint = (el, html, to) => {
+  const had = document.activeElement, inside = el.contains(had), id = to || had?.id;
+  el.innerHTML = html;
+  if (inside || to) (id && $(id) || el.querySelector('h1, h2'))?.focus({ preventScroll: !to });
+};
+/* George had a new knee on 2 November. In hospital the bed left a pressure wound on his left heel; at home he trains the knee. */
+const P = { name: 'George Tran', born: '1955-04-19', nurse: 'Tomas Reyes', physio: 'Ines Carvalho' };
+/* date, length and width in cm, depth in mm, worst tissue 0 to 4, fluid 0 to 3 */
+const CHECKS = [['2026-11-09', 4.2, 3.1, 4, 3, 2], ['2026-11-16', 4.1, 3.0, 4, 3, 2], ['2026-11-23', 3.8, 2.8, 3, 3, 2], ['2026-11-30', 3.6, 2.6, 3, 3, 1], ['2026-12-07', 3.3, 2.4, 3, 2, 1], ['2026-12-14', 3.0, 2.1, 2, 2, 1], ['2026-12-21', 2.7, 1.9, 2, 2, 1]].map(([d, l, w, deep, tissue, fluid]) => ({ d, l, w, deep, tissue, fluid }));
+const TISSUE = ['Closed', 'New skin', 'Granulation', 'Slough', 'Dead tissue'], FLUID = ['None', 'Light', 'Moderate', 'Heavy'];
+const area = (c) => c.l * c.w, one = (n) => n.toFixed(1);
+/* PUSH 3.0: size 0 to 10, fluid 0 to 3, tissue 0 to 4. Lower is better. */
+const push = (c) => { const a = Math.round(area(c) * 10) / 10; return (a === 0 ? 0 : 1 + [0.3, 0.7, 1.1, 2.1, 3.1, 4.1, 8.1, 12.1, 24.1].filter((x) => a >= x).length) + c.fluid + c.tissue; };
+
+/* ---- this option ---- */
+const EX = [['Heel slides', 3, 12, ''], ['Straight leg raise', 3, 10, '1 kg'], ['Sit to stand', 3, 10, ''], ['Step-ups, 10 cm', 2, 8, '']].map(([name, sets, reps, kg]) => ({ name, sets, reps, kg, done: Array(sets).fill(null), last: -1 }));
+let before = null, after = null, over = false;
+const fill = (n) => { let k = 0; EX.forEach((x) => x.done.forEach((_, i) => { if (k++ < n) x.done[i] = x.reps; })); };
+if (S !== 'default') before = 4; if (S === 'half-way') { fill(5); EX[1].done[1] = 8; EX[1].last = 1; } if (['pain-went-up', 'finished'].includes(S)) { fill(11); after = S === 'finished' ? 3 : 7; } if (S === 'finished') over = true;
+const all = () => EX.flatMap((x) => x.done), made = () => all().filter((v) => v !== null).length;
+const pain = (id, title, v) => `<fieldset class="pain"><legend class="h2">${title}</legend><div class="nums" id="${id}">${Array.from({ length: 11 }, (_, i) => `<label><input type="radio" name="${id}" value="${i}" id="${id}${i}" ${v === i ? 'checked' : ''} aria-label="${i}${i === 0 ? ', no pain' : i === 10 ? ', worst pain' : ''}">${i}</label>`).join('')}</div><div class="ends quiet"><span>No pain</span><span>Worst pain</span></div></fieldset>`;
+const row = (x, k) => `<div><h2 class="h2">${x.name}</h2><p class="quiet">${x.sets} sets of ${x.reps}${x.kg ? `, ${x.kg}` : ''}</p></div><div class="sets">${x.done.map((v, i) => `<button class="set" id="s${k}-${i}" data-k="${k}" data-i="${i}" aria-pressed="${v !== null}" aria-label="${x.name}, set ${i + 1}, ${v ?? x.reps} repeats">${v ?? x.reps}</button>`).join('')}</div>
+  ${x.last >= 0 && x.done[x.last] !== null ? `<div class="less"><span class="quiet">Set ${x.last + 1}, repeats done</span><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="m${k}" data-by="-1" data-k="${k}" aria-label="One fewer">${icon('minus', 'sm')}</button><output class="ui-num" style="flex:1;text-align:center;align-self:center">${x.done[x.last]}</output><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="p${k}" data-by="1" data-k="${k}" aria-label="One more">${icon('plus', 'sm')}</button></div></div>` : ''}`;
+const tally = () => { $('n').textContent = `${made()} of ${all().length} sets`; $('bar').value = made(); };
+const worse = () => { const up = after !== null && before !== null && after - before; $('worse').hidden = !(up >= 2); if (up >= 2) $('worse').querySelector('span').textContent = `Pain went up by ${up}. The next plan starts with fewer sets.`; };
+const draw = (to) => {
+  if (over) {
+    const up = after - before, short1 = EX.filter((x) => x.done.some((v) => v === null || v < x.reps));
+    const next = (x) => up >= 2 ? `${Math.max(1, x.sets - 1)} sets of ${x.reps}` : short1.includes(x) ? `Same, ${x.sets} sets of ${x.reps}` : `${x.sets} sets of ${x.reps + 2}`;
+    return paint($('view'), `<header><p class="quiet">${P.name}, session 6, ${say(TODAY)}</p><h1 class="h1" id="h" tabindex="-1">${made()} of ${all().length} sets, pain ${before} to ${after}</h1><p class="p ui-muted">${up >= 2 ? 'Too much today. Next time starts lower.' : up <= 0 ? 'He can do a little more next time.' : 'Pain rose a little, that is all right.'}</p></header>
+      <table class="ui-table"><thead><tr><th>Exercise</th><th>Done</th><th>Next time</th></tr></thead><tbody>${EX.map((x) => `<tr><td>${x.name}</td><td class="ui-num">${x.done.map((v) => v ?? '–').join(', ')}</td><td style="white-space:normal">${next(x)}</td></tr>`).join('')}</tbody></table>
+      <div class="acts"><button class="ui-btn ui-btn--primary" id="sign">Sign session</button><button class="ui-btn" id="back">Go back</button></div><p class="foot">Example data, not medical advice.</p>`, to), $('back').onclick = () => { over = false; draw('h'); }, $('sign').onclick = () => { document.querySelector('.acts').innerHTML = `<span class="with-icon is-good" id="ok" tabindex="-1">${icon('check-circle')}<span>Signed by ${P.physio}, 10:42 am</span></span>`; $('ok').focus(); };
+  }
+  paint($('view'), `<header><p class="quiet">${P.name}, session 6</p><h1 class="h1" id="h" tabindex="-1">Tick each set as he does it</h1></header>
+    ${pain('b', 'Pain before', before)}
+    <section class="ui-stack ui-stack--sm"><div class="ui-spread"><span class="quiet" id="n"></span></div><progress class="ui-progress" id="bar" max="${all().length}" aria-label="Sets done"></progress><ul class="ex" id="ex">${EX.map((x, k) => `<li id="r${k}">${row(x, k)}</li>`).join('')}</ul></section>
+    ${pain('a', 'Pain after', after)}
+    <p class="p with-icon is-warn" id="worse" hidden role="status">${icon('alert')}<span></span></p>
+    <p class="ui-error" id="e" hidden role="alert">${icon('alert', 'sm')}<span></span></p>
+    <div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="end">Finish session</button></div><p class="foot">Example data, not medical advice.</p>`, to);
+  tally(); worse();
+  $('b').onchange = (e) => { before = +e.target.value; $('e').hidden = true; worse(); }; $('a').onchange = (e) => { after = +e.target.value; $('e').hidden = true; worse(); };
+  $('end').onclick = () => { const miss = before === null ? ['How strong was the pain before?', 'b0'] : after === null ? ['How strong is the pain now?', 'a0'] : null; if (miss) { $('e').hidden = false; $('e').querySelector('span').textContent = miss[0]; return $(miss[1]).focus(); } over = true; draw('h'); scrollTo(0, 0); ui.settle($('view')); };
+};
+$('view').addEventListener('click', (e) => {
+  const s = e.target.closest('.set'), b = e.target.closest('[data-by]'); if (!s && !b) return;
+  const k = +(s || b).dataset.k, x = EX[k];
+  if (s) { const i = +s.dataset.i; if (x.done[i] === null) { x.done[i] = x.reps; EX.forEach((y, j) => { if (j !== k && y.last >= 0) { y.last = -1; $('r' + j).innerHTML = row(y, j); } }); x.last = i; } else { x.done[i] = null; x.last = -1; } }
+  else x.done[x.last] = Math.max(0, Math.min(99, x.done[x.last] + +b.dataset.by));
+  const id = (s || b).id; $('r' + k).innerHTML = row(x, k); $(id)?.focus({ preventScroll: true }); tally();
+});
+draw();
+</script>
+</body>
+</html>

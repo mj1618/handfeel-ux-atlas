@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instalment plan with early end and refund</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, dl, dd, ul, ol, fieldset { margin: 0; }
+fieldset { border: 0; padding: 0; min-width: 0; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.page { max-width: 760px; margin-inline: auto; }
+.big { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+[tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+@media (max-width: 640px) { .big { font-size: 28px; line-height: 36px; } }
+.page { max-width: 640px; }
+.sum { display: grid; gap: var(--sp-3); }
+.sched { list-style: none; padding: 0; border-top: 1px solid var(--line); }
+.sched li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; min-height: 48px; border-bottom: 1px solid var(--line); }
+.sched .paid { color: var(--text-muted); } .sched .next { font-weight: var(--fw-strong); }
+.sched small { display: block; font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); } .sched .late small { color: var(--bad); }
+.news { display: grid; gap: var(--sp-3); padding-block: var(--sp-5); border-block: 1px solid var(--line-press); }
+.ui-dialog__body { padding-top: var(--sp-3); }
+.ui-dl { margin-top: var(--sp-4); }
+</style>
+</head>
+<body>
+<main class="ui-page page" id="pg" tabindex="-1"></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="end"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">End this plan now</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body" id="eb"></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Keep the plan</button><button class="ui-btn ui-btn--primary" data-ui-close="end" id="eg"></button></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date, today = D.today();
+const m = n => ui.money(n), m0 = n => m(n).replace(/\.00$/, ''), r2 = n => Math.round(n * 100) / 100;
+const day = d => `${d.getDate()} ${D.MONTHS[d.getMonth()]}`, dayY = d => `${day(d)} ${d.getFullYear()}`;
+const num = t => { const s = t.replace(/[$,\s]/g, ''); return s && !isNaN(s) ? r2(+s) : NaN; };
+// A plan: equal parts of the price, plus the same fee each month. The last part takes the odd cents.
+const FIRST = D.fromIso('2027-01-21'), APR = .1999;
+function plan(sum, n) {
+  const fee = r2(sum * Math.min(.0064 + .0002 * n, .0085)), part = Math.floor(sum / n * 100) / 100;
+  return { n, sum, fee, monthly: r2(part + fee), fees: r2(fee * n), total: r2(sum + fee * n), last: r2(sum - part * (n - 1) + fee), end: D.addMonths(FIRST, n - 1) };
+}
+const choices = (sum, name, on) => [3, 6, 12].map(n => { const p = plan(sum, n); return `<label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="${name}" value="${n}"${n === on ? ' checked' : ''}><span class="ui-choice__text"><span>${n} months</span><b class="amt">${m(p.monthly)}<span> a month</span></b><span class="ui-small ui-muted">${m(p.fees)} fee in all</span><span class="ui-small ui-muted">Ends ${dayY(p.end)}</span></span></label>`; }).join('');
+const SUM = 1249, q = plan(SUM, 6), part = r2(q.monthly - q.fee), START = D.fromIso('2026-11-21');
+let paid = 2, mode = 'default', how = 'pay', was;
+const left = () => r2(SUM - part * paid), fees = () => r2(q.fee * (6 - paid));
+function draw(focus) {
+  const pg = $('#pg'), head = `<header><h1 class="ui-title">Northgate Computers, laptop</h1><p class="ui-muted">${m(SUM)} in 6 payments of ${m(q.monthly)}</p></header>`;
+  if (mode === 'ended') { pg.innerHTML = head + `<section class="sum"><p class="big">This plan has ended</p><p>${{ pay: `You paid ${m(left())} from your bank account. No more fees: ${m(fees())} saved.`, card: `${m(left())} is back on your card balance and costs 19.99% a year from today. No more plan fees.`, refund: `The refund paid the last ${m(left())}. The other ${m(r2(SUM - left()))} went to your card balance.` }[how]}</p></section>${how === 'refund' ? '' : '<div><button class="ui-btn ui-btn--lg" id="undo">Undo</button></div>'}${foot}`; if ($('#undo')) $('#undo').onclick = () => { mode = was; draw(true); ui.toast('The plan goes on as before'); }; if (focus) { pg.focus(); scrollTo(0, 0); ui.settle(pg); } return; }
+  const late = mode === 'late', rows = Array.from({ length: 6 }, (_, i) => { const d = D.addMonths(START, i), ok = i < paid, nx = i === paid, amt = i === 5 ? r2(SUM - part * 5 + q.fee) : q.monthly; return `<li class="${ok ? 'paid' : nx ? 'next' : ''}${nx && late ? ' late' : ''}"><span>${ok ? ui.icon('check', 'sm') : ''}</span><span>${dayY(d)}${ok ? '<span class="ui-sr">, paid</span>' : nx ? `<small>${late ? 'Late. Pay by 4 January, or the plan ends' : 'Next, with your card bill'}</small>` : ''}</span><span class="ui-num">${m(amt)}</span></li>`; }).join('');
+  pg.innerHTML = head + (mode === 'refund' ? `<section class="news"><div><h2>The shop refunded ${m(SUM)}</h2><p>The refund is on your card, but this plan and its fees go on until you end it.</p></div><div><button class="ui-btn ui-btn--primary ui-btn--lg" id="ref">End the plan with the refund</button></div></section>` : '')
+    + `<section class="sum"><p class="big">${m(left())} left</p><progress class="ui-progress ui-progress--thick" max="6" value="${paid}" aria-label="Payments made"></progress><p>${paid} of 6 payments made. The last is on ${dayY(D.addMonths(START, 5))}.</p></section>`
+    + `<ol class="sched" aria-label="Payments">${rows}</ol><div class="ui-row ui-row--wrap">${late ? `<button class="ui-btn ui-btn--primary ui-btn--lg" id="now">Pay ${m(q.monthly)} now</button>` : ''}<button class="ui-btn ui-btn--lg" id="stop">End the plan early</button></div>${foot}`;
+  $('#stop').onclick = () => ask('pay'); if ($('#ref')) $('#ref').onclick = () => ask('refund');
+  if ($('#now')) $('#now').onclick = e => { const b = e.currentTarget; b.setAttribute('aria-busy', 'true'); setTimeout(() => { if (mode !== 'late') return; paid++; mode = 'default'; draw(true); ui.toast(`${m(q.monthly)} paid. The plan goes on`); }, 700); };
+  if (focus) { pg.focus(); ui.settle(pg); }
+}
+const foot = '<p class="ui-small ui-muted">Example data, not financial advice.</p>';
+function ask(k) { how = k;
+  $('#eb').innerHTML = k === 'refund' ? `<p>${m(SUM)} refund</p><dl class="ui-totals"><dt>Pays the rest of the plan</dt><dd>${m(left())}</dd><dt>Goes to your card balance</dt><dd>${m(r2(SUM - left()))}</dd></dl><p class="ui-muted" style="margin-top:var(--sp-4)">You save ${m(fees())} in fees. The ${m(r2(q.fee * paid))} you have paid in fees does not come back.</p>`
+    : `<div class="ui-choices ui-choices--list" role="radiogroup" aria-label="How to end it"><label class="ui-choice"><input class="ui-radio" type="radio" name="h" value="pay" checked><span class="ui-choice__text"><span>Pay the last ${m(left())} now</span><span class="ui-small ui-muted">From your bank account. Saves ${m(fees())} in fees</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="h" value="card"><span class="ui-choice__text"><span>Move ${m(left())} to my card balance</span><span class="ui-small ui-muted">Costs 19.99% a year until you pay it</span></span></label></div><p class="ui-muted" style="margin-top:var(--sp-4)">This purchase cannot go into a plan again.</p>`;
+  const lab = () => $('#eg').textContent = how === 'pay' ? `Pay ${m(left())}` : how === 'card' ? 'Move to card balance' : 'End the plan'; lab(); $$('[name=h]').forEach(r => r.onchange = () => { how = r.value; lab(); }); ui.open('end', k === 'refund' ? $('#ref') : $('#stop')); }
+$('#end').addEventListener('close', () => { if ($('#end').returnValue !== 'end') return; was = mode; mode = 'ended'; draw(); setTimeout(() => { $('#pg').focus(); scrollTo(0, 0); ui.settle($('#pg')); }); });
+document.addEventListener('ui:state', () => { const s = ui.state; how = 'pay'; was = 'default'; mode = ['refund', 'late', 'ended'].includes(s) ? s : 'default'; paid = s === 'late' ? 1 : 2; draw(); if (s === 'end-early') setTimeout(() => ask('pay'), 50); });
+</script>
+</body>
+</html>

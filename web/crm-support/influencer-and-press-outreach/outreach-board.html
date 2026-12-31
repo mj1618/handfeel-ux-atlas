@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Influencer outreach board</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h2, h3 { margin: 0; }
+.board { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--sp-3); align-items: start; }
+.col { background: var(--surface-2); border-radius: var(--r-lg); padding: var(--sp-3); display: grid; gap: var(--sp-2); min-height: 380px; align-content: start; min-width: 0; }
+.col.is-over { outline: 2px solid var(--accent); outline-offset: -2px; }
+.col h2 { font-size: var(--fs-14); display: flex; justify-content: space-between; gap: var(--sp-2); padding: 0 var(--sp-1) var(--sp-1); }
+.col h2 span { color: var(--text-muted); font-weight: var(--fw-regular); }
+.item { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--sp-3); display: grid; gap: var(--sp-2); min-width: 0; cursor: grab; }
+.item.is-drag { opacity: .5; }
+.item__top { display: flex; align-items: start; gap: var(--sp-2); justify-content: space-between; }
+.item h3 { font-size: var(--fs-14); font-weight: var(--fw-strong); overflow-wrap: anywhere; min-width: 0; padding-top: 4px; }
+.item p { margin: 0; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--text-muted); }
+.item p.is-now { color: var(--text); font-weight: var(--fw-strong); } .item p.is-late { color: var(--bad); font-weight: var(--fw-strong); }
+.item .res { font-size: var(--fs-16); color: var(--text); font-weight: var(--fw-strong); }
+.none { color: var(--text-muted); font-size: var(--fs-13); padding: var(--sp-2) var(--sp-1); margin: 0; }
+.which { display: none; }
+@media (max-width: 1020px) {
+  .which { display: block; margin-inline: calc(var(--sp-4) * -1); padding-inline: var(--sp-4); min-width: 0; }
+  .board { grid-template-columns: minmax(0, 1fr); } .col { display: none; min-height: 0; padding: 0; background: none; } .col.is-shown { display: grid; } .col h2 { display: none; } .item { cursor: auto; padding: var(--sp-4); }
+}
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Recycled-steel pan: influencers</h1></div><div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary" data-ui-dialog="add">Add influencer</button></div><p class="ui-pagehead__lead" id="lead" aria-live="polite"></p></header>
+  <div class="which"><div class="ui-tabs" role="tablist" aria-label="Stage" id="tabs"></div></div>
+  <div class="board" id="board"></div>
+  <div class="ui-empty" id="empty" hidden><i data-ui-art="people"></i><h3>Nobody here yet</h3><p>Add the influencers you want to write to. They move from left to right until their post is out.</p><div class="ui-empty__actions"><button class="ui-btn" data-ui-dialog="add">Add influencer</button></div></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="move" popover></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="add" aria-labelledby="add-t"><form method="dialog" id="add-f" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="add-t">Add influencer</h2></div><div class="ui-dialog__body ui-stack">
+  <div class="ui-field"><label class="ui-label" for="a-n">Name</label><input class="ui-input" id="a-n" autocomplete="off" autofocus aria-describedby="a-e"><p class="ui-error" id="a-e" hidden><i data-ui-icon="alert sm"></i><span>Write a name</span></p></div>
+  <div class="ui-field"><label class="ui-label" for="a-f">What they get <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="a-f" placeholder="Free pan, $400"></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Add influencer</button></div></form></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="ask" aria-labelledby="ask-t" data-ui-strict><form id="ask-f" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ask-t"></h2></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="ask-i" id="ask-l"></label><input class="ui-input" id="ask-i" autofocus autocomplete="off" aria-describedby="ask-e"><div class="ui-control" data-ui-date id="ask-d"><input class="ui-input" id="ask-di" data-min="2026-12-28" aria-label="Post goes out on"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div><p class="ui-error" id="ask-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="ask-b"></button></div></form></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const plural = (n, one, many = one + 's') => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+const stages = [['write', 'To write to'], ['wait', 'Waiting for answer'], ['talk', 'Talking'], ['sent', 'Pan sent'], ['post', 'Posted']];
+const D = ui.date, today = D.today(), day = (s) => { const d = D.fromIso(s), k = Math.round((d - today) / 864e5); return k === 0 ? 'today' : k === 1 ? 'tomorrow' : k === -1 ? 'yesterday' : D.text(d).replace(/,? \d{4}$/, ''); };
+const ago = (s) => Math.round((today - D.fromIso(s)) / 864e5);
+let items = [
+  ['Ruth Abelard', 'Free pan', 'write'], ['Noor Haddad', 'Free pan, $420', 'write'], ['Fern Adeyemi', 'Free pan', 'write'],
+  ['Lewis Okafor', 'Free pan, $220', 'wait', { on: '2026-12-19' }], ['Mei-Lin Cho', 'Free pan, $820', 'wait', { on: '2026-12-26' }],
+  ['Hamish Dell', 'Free pan, $1,100', 'talk', { ask: 'Asks for $1,300' }], ['The Sunday Table (Annika and Bartholomew Wetherington)', 'Free pan', 'talk', { ask: 'Asks if it works on induction' }],
+  ['Cooper Vance', 'Free pan, $400', 'sent', { due: '2026-12-24' }], ['Priya Raghunathan', 'Free pan, $380', 'sent', { due: '2027-01-08' }],
+  ['Tessa Marchetti', 'Free pan, $450', 'post', { views: 88400, orders: 214 }], ['Jack Tremaine', 'Free pan', 'post', { views: 155000, orders: 180 }],
+].map(([name, gets, stage, more], id) => ({ id, name, gets, stage, ...more }));
+if (ui.state === 'empty') items = [];
+if (ui.state === 'all-posted') items = items.map((p, i) => ({ ...p, stage: 'post', views: p.views || 21000 + i * 8300, orders: p.orders || 12 + i * 9 }));
+let shown = ui.state === 'all-posted' ? 'post' : 'talk', next = 100;
+// what a card says: [text, class, button, needs]
+const line = (p) => p.stage === 'write' ? ['Not written to yet', '', 'Write'] : p.stage === 'wait' ? (ago(p.on) >= 7 ? [`No answer for ${ago(p.on)} days`, 'is-now', 'Remind', 1] : [`Written to ${ago(p.on) ? plural(ago(p.on), 'day') + ' ago' : 'today'}`, ''])
+  : p.stage === 'talk' ? [p.ask || 'You answered. Their turn', p.ask ? 'is-now' : '', p.ask ? 'Answer' : 'Send the pan', p.ask ? 1 : 0] : p.stage === 'sent' ? (D.fromIso(p.due) < today ? [`Post was due ${day(p.due)}`, 'is-late', 'Remind', 1] : [`Post due ${day(p.due)}`, ''])
+  : [`${p.orders.toLocaleString('en-AU')} orders`, 'res'];
+function draw(focus) {
+  $('#board').innerHTML = stages.map(([k, t]) => { const l = items.filter((p) => p.stage === k).sort((a, b) => (line(b)[3] || 0) - (line(a)[3] || 0) || (b.orders || 0) - (a.orders || 0));
+    return `<section class="col ${k === shown ? 'is-shown' : ''}" data-stage="${k}" aria-labelledby="c-${k}"><h2 id="c-${k}">${t}<span class="ui-num">${l.length}</span></h2>${l.map((p) => { const [text, cls, act] = line(p);
+      return `<article class="item" draggable="true" data-id="${p.id}"><div class="item__top"><h3>${esc(p.name)}</h3><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-ui-menu="move" data-move="${p.id}" aria-label="Move ${esc(p.name)}">${ui.icon('more')}</button></div><p class="${cls}">${esc(text)}</p><p>${p.stage === 'post' ? p.views.toLocaleString('en-AU') + ' views' : esc(p.gets || 'Nothing agreed')}</p>${act ? `<button class="ui-btn ui-btn--sm" type="button" data-act="${p.id}" aria-label="${act}: ${esc(p.name)}">${act}</button>` : ''}</article>`; }).join('') || '<p class="none">Nobody</p>'}</section>`; }).join('');
+  if (!$('#tabs').children.length) { $('#tabs').innerHTML = stages.map(([k, t]) => `<button class="ui-tab" role="tab" data-value="${k}" aria-selected="${k === shown}">${t} <span class="ui-tab__n"></span></button>`).join(''); }
+  stages.forEach(([k]) => { $(`#tabs [data-value=${k}] .ui-tab__n`).textContent = items.filter((p) => p.stage === k).length; });
+  const need = items.filter((p) => line(p)[3]).length, orders = items.reduce((a, p) => a + (p.orders || 0), 0);
+  $('#lead').textContent = !items.length ? '' : (need ? `${need} need you. ` : 'Nobody is waiting for you. ') + (orders ? `Posts brought ${orders.toLocaleString('en-AU')} orders so far.` : '');
+  $('#empty').hidden = !!items.length; $('#board').hidden = $('.which').hidden = !items.length; if (!items.length) $('.which').style.display = 'none'; else $('.which').style.display = '';
+  $('.ui-pagehead__actions').hidden = !items.length;
+  if (focus !== undefined) $(`[data-move="${focus}"]`)?.focus();
+}
+const show = (k) => { shown = k; $$('.col').forEach((c) => c.classList.toggle('is-shown', c.dataset.stage === k)); };
+let job;
+function to(p, k) {
+  if (k === p.stage) return;
+  if (k === 'sent') return ask(p, k, `Pan sent to ${p.name}`, 'Their post goes out on', '', 'Move to Pan sent');
+  if (k === 'post') return ask(p, k, `${p.name} has posted`, 'Link to the post', 'https://', 'Move to Posted');
+  const old = { ...p }; p.stage = k; if (k === 'wait') p.on = D.iso(today); if (k === 'talk') p.ask = ''; done(p, old, `${p.name} moved to ${stages.find((s) => s[0] === k)[1]}`);
+}
+function done(p, old, text) { draw(p.id); ui.settle($('#board')); ui.toast(text, { action: 'Undo', onAction() { Object.assign(p, old); draw(p.id); } }); }
+function ask(p, k, t, l, v, b) { job = { p, k }; $('#ask-t').textContent = t; $('#ask-l').textContent = l; $('#ask-i').value = v; $('#ask-b').textContent = b; $('#ask-e').hidden = true; $('#ask-i').hidden = k === 'sent'; $('#ask-d').hidden = k !== 'sent'; $('#ask-l').htmlFor = k === 'sent' ? 'ask-di' : 'ask-i'; if (k === 'sent') $('#ask-d').uiSet('2027-01-15'); ui.open('ask'); $(k === 'sent' ? '#ask-di' : '#ask-i').focus(); }
+$('#ask-f').addEventListener('submit', (e) => {
+  e.preventDefault(); const { p, k } = job, bad = (t) => { $('#ask-e').hidden = false; $('#ask-e span').textContent = t; };
+  if (k === 'sent' && !$('#ask-d').uiValue) return bad('Choose a day'); if (k === 'post' && !/^https?:\/\/\S+\.\S+/.test($('#ask-i').value)) return bad('Paste the whole link, starting with https://');
+  const old = { ...p }; p.stage = k; if (k === 'sent') p.due = $('#ask-d').uiValue; else { p.views = 0; p.orders = 0; p.link = $('#ask-i').value; }
+  ui.close('ask'); done(p, old, k === 'post' ? `${p.name} has posted. Views and orders appear within a day` : `${p.name}: post due ${day(p.due)}`);
+});
+$('#add-f').addEventListener('submit', (e) => { const name = $('#a-n').value.trim(); if (!name) { e.preventDefault(); $('#a-e').hidden = false; $('#a-n').setAttribute('aria-invalid', 'true'); $('#a-n').focus(); return; }
+  items.push({ id: next, name, gets: $('#a-f').value.trim(), stage: 'write' }); $('#a-n').value = $('#a-f').value = ''; if ($('#tabs').children.length) $('#tabs [data-value=write]').click(); show('write'); draw(next++); });
+$('#add').addEventListener('ui:open', () => { $('#a-e').hidden = true; $('#a-n').removeAttribute('aria-invalid'); });
+document.addEventListener('click', (e) => {
+  const m = e.target.closest('[data-to]'), a = e.target.closest('[data-act]');
+  if (m) { const p = items.find((x) => x.id === +m.dataset.who); ui.hide($('#move')); m.dataset.to === 'off' ? off(p) : to(p, m.dataset.to); }
+  if (a) { const p = items.find((x) => x.id === +a.dataset.act), old = { ...p };
+    if (p.stage === 'write') return to(p, 'wait');
+    if (p.stage === 'talk' && !p.ask) return to(p, 'sent');
+    if (p.stage === 'wait') p.on = D.iso(today); if (p.stage === 'talk') p.ask = ''; if (p.stage === 'sent') p.due = D.iso(D.addDays(today, 3));
+    done(p, old, old.stage === 'talk' ? `Answer sent to ${p.name}` : `Reminder sent to ${p.name}`); }
+});
+function off(p) { const i = items.indexOf(p); items.splice(i, 1); draw(); ui.toast(`${p.name} said no and is off the board`, { action: 'Undo', onAction() { items.splice(i, 0, p); draw(p.id); } }); }
+document.addEventListener('pointerdown', menuFor, true); document.addEventListener('keydown', menuFor, true);
+function menuFor(e) { const b = e.target.closest?.('[data-move]'); if (!b) return; const p = items.find((x) => x.id === +b.dataset.move);
+  $('#move').innerHTML = `<div class="ui-menu__label">Move to</div>${stages.map(([k, t]) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${p.stage === k}" data-to="${k}" data-who="${p.id}">${ui.icon('check')}<span>${t}</span></button>`).join('')}<div class="ui-menu__sep"></div><button class="ui-menu__item" data-to="off" data-who="${p.id}">${ui.icon('x')}<span>Said no</span></button>`; }
+$('#tabs').addEventListener('ui:change', (e) => show(e.detail.value));
+let drag; const board = $('#board');
+board.addEventListener('dragstart', (e) => { drag = e.target.closest?.('.item'); if (!drag) return; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', drag.dataset.id); drag.classList.add('is-drag'); });
+board.addEventListener('dragover', (e) => { const c = e.target.closest('.col'); if (!drag || !c) return; e.preventDefault(); $$('.col').forEach((x) => x.classList.toggle('is-over', x === c)); });
+board.addEventListener('drop', (e) => { const c = e.target.closest('.col'); if (!drag || !c) return; e.preventDefault(); const p = items.find((x) => x.id === +drag.dataset.id); to(p, c.dataset.stage); });
+board.addEventListener('dragend', () => { drag?.classList.remove('is-drag'); drag = null; $$('.col').forEach((x) => x.classList.remove('is-over')); });
+draw();
+</script>
+</body>
+</html>

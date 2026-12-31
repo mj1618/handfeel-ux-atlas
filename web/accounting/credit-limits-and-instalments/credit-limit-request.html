@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Credit limit increase request</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, dl, dd, ul, ol, fieldset { margin: 0; }
+fieldset { border: 0; padding: 0; min-width: 0; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.page { max-width: 760px; margin-inline: auto; }
+.big { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+[tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+@media (max-width: 640px) { .big { font-size: 28px; line-height: 36px; } }
+.page { max-width: 520px; }
+.now { display: flex; gap: var(--sp-6); }
+.now dt { color: var(--text-muted); font-size: var(--fs-13); } .now dd { font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.wish .ui-control { height: 64px; } .wish .ui-control__affix { font-size: 24px; }
+.wish .ui-control .ui-input { font-size: 32px; font-weight: var(--fw-strong); height: 60px; font-variant-numeric: tabular-nums; }
+.more { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-2); }
+.send { display: grid; gap: var(--sp-3); }
+.res { display: grid; gap: var(--sp-5); } .res > div { display: grid; gap: var(--sp-1); }
+.res ul { padding-left: 20px; display: grid; gap: var(--sp-2); }
+@media (max-width: 640px) { .more .ui-btn { flex: 1; } .res .ui-row .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <form class="ui-stack ui-stack--lg" id="f" novalidate>
+    <header class="ui-stack ui-stack--sm"><h1 class="ui-title">Ask for a higher credit limit</h1><p class="ui-muted">Your limit is <b class="ui-num" style="color:var(--text)">$6,000</b>. You use $1,840 of it.</p></header>
+    <div class="ui-field wish"><label class="ui-label" for="w">New limit</label>
+      <div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input" id="w" inputmode="numeric" autocomplete="off" aria-describedby="w-e"></div>
+      <div class="more" role="group" aria-label="Add to today's limit"><button class="ui-btn" type="button" data-add="1000">+ $1,000</button><button class="ui-btn" type="button" data-add="2000">+ $2,000</button><button class="ui-btn" type="button" data-add="4000">+ $4,000</button></div>
+      <p class="ui-error" id="w-e" hidden></p></div>
+    <div class="ui-fields">
+      <div class="ui-field is-half"><label class="ui-label" for="i">Income a year, before tax</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="i" inputmode="decimal" autocomplete="off" aria-describedby="i-h i-e"></div><p class="ui-help" id="i-h">You told us this in March</p><p class="ui-error" id="i-e" hidden></p></div>
+      <div class="ui-field is-half"><label class="ui-label" for="h">Rent or mortgage a month</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="h" inputmode="decimal" autocomplete="off" aria-describedby="h-h h-e"></div><p class="ui-help" id="h-h">Your share of it. 0 if none</p><p class="ui-error" id="h-e" hidden></p></div>
+    </div>
+    <div class="send"><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="go">Ask for a higher limit</button><p class="ui-small ui-muted">You get an answer in seconds. Asking does not change your credit score.</p></div>
+  </form>
+  <section class="res" id="res" tabindex="-1" hidden></section>
+  <p class="ui-small ui-muted">Example data, not financial advice.</p>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date, today = D.today();
+const m = n => ui.money(n), m0 = n => m(n).replace(/\.00$/, ''), r2 = n => Math.round(n * 100) / 100;
+const day = d => `${d.getDate()} ${D.MONTHS[d.getMonth()]}`, dayY = d => `${day(d)} ${d.getFullYear()}`;
+const num = t => { const s = t.replace(/[$,\s]/g, ''); return s && !isNaN(s) ? r2(+s) : NaN; };
+const NOW = 6000, MAX = 25000; let limit = NOW, timer;
+const w = $('#w'), inc = $('#i'), hou = $('#h');
+const err = (f, t) => { const e = $(`#${f.id}-e`); e.hidden = !t; e.textContent = t || ''; if (t) f.setAttribute('aria-invalid', 'true'); else f.removeAttribute('aria-invalid'); return !t; };
+const label = () => { const v = num(w.value), t = v > NOW && v <= MAX ? `Ask for ${m0(v)}` : 'Ask for a higher limit'; if ($('#go').textContent !== t) $('#go').textContent = t; $$('[data-add]').forEach(b => b.setAttribute('aria-pressed', NOW + +b.dataset.add === v)); };
+const tests = {
+  w: () => { const v = num(w.value); return err(w, !w.value.trim() ? 'Type the limit you would like' : isNaN(v) ? 'Type an amount, like 8000' : v <= NOW ? 'Your limit is $6,000 already. Type more than that' : v > MAX ? 'The highest limit on this card is $25,000' : ''); },
+  i: () => err(inc, num(inc.value) > 0 ? '' : 'Type what you earn in a year before tax'),
+  h: () => err(hou, num(hou.value) >= 0 ? '' : 'Type what you pay a month, or 0') };
+const tidy = f => { const v = num(f.value); if (v >= 0) { const t = m0(v).slice(1); if (t !== f.value) ui.write(f, t); } };
+[w, inc, hou].forEach(f => { f.oninput = () => { err(f, ''); if (f === w) label(); }; f.onchange = () => { tidy(f); if (f.value.trim()) setTimeout(tests[f.id], 250); }; });
+$$('[data-add]').forEach(b => b.onclick = () => { ui.write(w, m0(NOW + +b.dataset.add).slice(1)); err(w, ''); label(); });
+
+// The demo's own rule. A real bank uses its credit check here.
+function decide(v, income, housing) {
+  const cap = Math.max(0, Math.floor((income * .16 - housing * 1.8) / 500) * 500);
+  return v <= cap ? ['yes', v] : cap <= NOW ? ['no', 0] : v > 12000 ? ['person', v] : ['less', cap];
+}
+const RES = {
+  yes: v => `<div><p>Approved</p><p class="big">Your limit is now ${m0(v)}</p><p class="ui-muted">It was $6,000. You can use it at once, and the monthly minimum still depends on what you spend.</p></div><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--lg" data-do="back">Go back to $6,000</button></div>`,
+  less: v => `<div><p>Not ${m0(num(w.value))}, but</p><p class="big">You can have ${m0(v)}</p><p class="ui-muted">That is what fits your income after rent. Nothing changes until you say yes. The offer stays open until 27 January.</p></div><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary ui-btn--lg" data-do="take" data-v="${v}">Raise to ${m0(v)}</button><button class="ui-btn ui-btn--lg" data-do="keep">Stay at $6,000</button></div>`,
+  no: () => `<div><p>Not this time</p><p class="big">Your limit stays $6,000</p></div><div><h2>Why</h2><ul><li>Rent and debts take a large part of the income you gave</li></ul></div><div><h2>What helps</h2><ul><li>Tell us if your income goes up</li><li>Pay more than the minimum for a few months</li></ul></div><p class="ui-muted">You can ask again from 28 June 2027. Your credit score has not changed.</p><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--lg" data-do="fix">Correct my figures</button></div>`,
+  person: v => `<div><p>Request sent</p><p class="big">Answer by 5 January</p><p class="ui-muted">Somebody looks at ${m0(v)} by hand, because it is more than twice your limit. We write to you, and may ask for a payslip. Until then your limit is $6,000.</p></div><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--lg" data-do="undo">Take back the request</button></div>`,
+  kept: () => `<div><p class="big">Your limit stays $6,000</p><p class="ui-muted">You can still take the offer until 27 January.</p></div><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--lg" data-do="again">See the offer again</button></div>`,
+  soon: () => `<div><h1 class="ui-title">Ask for a higher credit limit</h1><p class="big" style="margin-top:var(--sp-4)">You can ask again on 14 March</p><p class="ui-muted">Your last answer was on 14 September, and we look at it once every six months. Your limit is $6,000 and you use $1,840 of it.</p></div><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--lg" data-do="remind">Remind me on 14 March</button></div>` };
+let last = 0;
+function show(k, v, focus) { $('#f').hidden = true; const r = $('#res'); r.hidden = false; r.innerHTML = RES[k](v); if (k === 'less') last = v; if (focus) { r.focus(); ui.settle(r); } }
+function form(focus) { $('#res').hidden = true; $('#f').hidden = false; $('#go').removeAttribute('aria-busy'); label(); if (focus) w.focus(); }
+$('#f').onsubmit = e => { e.preventDefault(); const go = $('#go'); if (go.getAttribute('aria-busy')) return;
+  const bad = [w, inc, hou].filter(f => !tests[f.id]()); if (bad.length) return bad[0].focus();
+  go.setAttribute('aria-busy', 'true'); timer = setTimeout(() => show(...decide(num(w.value), num(inc.value), num(hou.value)), true), 900); };
+$('#res').onclick = e => { const b = e.target.closest('[data-do]'); if (!b) return; const k = b.dataset.do;
+  if (k === 'take') show('yes', +b.dataset.v, true); if (k === 'keep') show('kept', 0, true); if (k === 'again') show('less', last, true);
+  if (k === 'back' || k === 'undo' || k === 'fix') { form(true); if (k !== 'fix') ui.toast(k === 'back' ? 'Your limit is $6,000 again' : 'Request taken back'); }
+  if (k === 'remind') { b.outerHTML = `<p role="status" tabindex="-1" id="rm">${ui.icon('check', 'sm')} We will write to you on 14 March</p>`; $('#rm').focus(); } };
+document.addEventListener('ui:state', () => { clearTimeout(timer); const s = ui.state, set = (a, b, c) => { w.value = a; inc.value = b; hou.value = c; }; [w, inc, hou].forEach(f => err(f, ''));
+  set('', '78,000', '1,950'); form();
+  if (s === 'filled') { set('8,000', '78,000', '1,950'); label(); }
+  if (s === 'error') { set('5,000', '', '1,950'); tests.w(); tests.i(); label(); }
+  if (s === 'approved') { w.value = '8,000'; show('yes', 8000); } if (s === 'less-offered') { w.value = '10,000'; show('less', 8500); }
+  if (s === 'refused') { set('9,000', '52,000', '2,400'); show('no'); } if (s === 'person-decides') { w.value = '20,000'; show('person', 20000); } if (s === 'too-soon') show('soon'); });
+</script>
+</body>
+</html>

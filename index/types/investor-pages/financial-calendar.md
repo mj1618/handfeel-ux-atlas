@@ -77,3 +77,4 @@ Main button full width. In rows the date stays at the left, “Add” goes under
 
 - [Investor relations page](https://mj1618.github.io/handfeel-ux-atlas/index/types/investor-pages/investor-page.md): The latest results as one headline with three figures, and the next date and share price beside it.
 - [Month calendar of events](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-discovery-pages/month-calendar-of-events.md) in Event listing pages: A whole month with event names in each day, and the chosen day in full beside it.
+- Alternative to [Release calendar with next release dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/official-statistics/release-calendar.md) in Official statistics and public spending pages: The next release in large type, then all coming ones by date, with email and calendar.

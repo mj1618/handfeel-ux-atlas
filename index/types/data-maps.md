@@ -67,6 +67,6 @@ Size shows how many, colour shows the share that went wrong. Both in one hexagon
 
 ## Often used with it
 
-[Logistics and delivery pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/logistics-screen.md), [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md), [Chart legends, tooltips and goal lines](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-legends-tooltips.md), [Map layers and map styles](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-layers.md), [Markers, pop-ups and map controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-parts.md)
+[Logistics and delivery pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/logistics-screen.md), [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md), [Chart legends, tooltips and goal lines](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-legends-tooltips.md), [Map layers and map styles](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-layers.md), [Markers, pop-ups and map controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-parts.md), [Official statistics and public spending pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/official-statistics.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=data-maps. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-maps.json

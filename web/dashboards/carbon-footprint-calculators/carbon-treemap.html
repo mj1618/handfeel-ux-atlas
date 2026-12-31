@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carbon treemap</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+[hidden] { display: none !important; }
+h1:focus, h2:focus { outline: 0; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-12); display: grid; gap: var(--sp-6); }
+.wrap > *, .stack > * { min-width: 0; }
+.stack { display: grid; gap: var(--sp-4); align-content: start; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 31px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.big { margin: 0; font-size: 44px; line-height: 50px; font-weight: var(--fw-strong); letter-spacing: -.025em; font-variant-numeric: tabular-nums; }
+.big small { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-regular); letter-spacing: 0; color: var(--text-muted); }
+.fine { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-3); }
+.s1 { --k: var(--c2); } .s2 { --k: var(--c4); } .s3 { --k: var(--c1); }
+.key { width: 12px; height: 12px; border-radius: 3px; background: var(--k); display: inline-block; flex: none; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-10); gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 28px; } .big { font-size: 38px; line-height: 44px; } }
+/* ---- this option ---- */
+.wrap { max-width: 1160px; gap: var(--sp-4); }
+.top { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-6); justify-content: space-between; align-items: end; }
+.map { position: relative; height: 560px; }
+.tl { position: absolute; border: 0; margin: 0; padding: var(--sp-3); border-radius: 4px; background: color-mix(in oklab, var(--k) 24%, var(--surface)); color: var(--text); font: inherit; text-align: left; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; overflow: hidden; line-height: 19px; }
+button.tl { cursor: pointer; } button.tl:hover { background: color-mix(in oklab, var(--k) 34%, var(--surface)); } .tl:focus-visible { outline-offset: -3px; z-index: 1; }
+.tl b { font-weight: var(--fw-strong); overflow-wrap: anywhere; } .tl .v { font-variant-numeric: tabular-nums; }
+.tl.is-l b { font-size: var(--fs-20); line-height: 27px; } .tl.is-l .v { font-size: var(--fs-16); line-height: 24px; } .tl.is-s { padding: 5px; font-size: var(--fs-12); line-height: 16px; } .tl.is-s b { overflow-wrap: normal; }
+.more { --k: var(--bad); } .less { --k: var(--good); } .same { --k: var(--line-field); }
+.lg { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); margin: 0; padding: 0; list-style: none; } .lg li { display: flex; align-items: center; gap: var(--sp-2); }
+.head { min-width: 0; } .crumb { min-height: 36px; display: flex; align-items: center; }
+@media (max-width: 640px) { .map { height: 520px; } .top .ui-segment { width: 100%; } .top .ui-segment button { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top"><div class="head"><div class="crumb"><button class="ui-btn ui-btn--sm" id="up" hidden><i data-ui-icon="arrow-left"></i>All sources</button><p class="p ui-muted" id="yr">Harrow Goods, 2026</p></div><h1 class="h1" id="ttl" tabindex="-1"></h1><p class="p ui-muted" id="sub" style="margin-top:4px"></p></div>
+    <span class="ui-segment" role="group" aria-label="Colour shows" id="seg"><button aria-pressed="true" data-value="scope">Scope</button><button aria-pressed="false" data-value="change">Change since 2025</button></span></div>
+  <div class="map" id="map" role="group" aria-label="Sources, larger area means more carbon"></div>
+  <ul class="lg" id="lg"></ul>
+  <p class="fine">Example data, in tonnes of CO2e. The larger the area, the more carbon.</p>
+</main>
+<script>
+/* ---- the same in every option for a company: Harrow Goods, 24 people, an online shop and one store, 2026 ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+const D = [
+  { k: 'goods', n: 'Goods we buy', s: 3, t: 168, was: 172, est: 1, parts: [['Ceramics and glass', 71], ['Textiles', 46], ['Furniture', 33], ['Packaging', 18]], by: [118, 50, 0] },
+  { k: 'freight', n: 'Freight', s: 3, t: 74, was: 61, parts: [['By air', 48], ['By sea', 17], ['By road', 9]], by: [55, 19, 0] },
+  { k: 'vans', n: 'Our vans', s: 1, t: 36.4, was: 41, parts: [['Deliveries to customers', 26.4], ['Between the store and the warehouse', 10]], by: [26.4, 10, 0] },
+  { k: 'power', n: 'Electricity', s: 2, t: 32, was: 44.2, parts: [['Warehouse', 19], ['Store', 8], ['Office', 5]], by: [19, 8, 5] },
+  { k: 'flights', n: 'Business flights', s: 3, t: 22, was: 26, parts: [['Long flights', 15], ['Short flights', 7]], by: [9, 2, 11] },
+  { k: 'gas', n: 'Gas heating', s: 1, t: 19.8, was: 21.8, parts: [['Warehouse', 14.8], ['Office', 5]], by: [14.8, 0, 5] },
+  { k: 'commute', n: 'Getting to work', s: 3, t: 14.4, was: 18.6, est: 1, parts: [['By car', 12.6], ['By bus and train', 1.8]], by: [6.4, 4, 4] },
+  { k: 'waste', n: 'Waste', s: 3, t: 5.4, was: 6.4, est: 1, parts: [], by: [3.4, 1.5, .5] }];
+const SCOPE = { 1: ['Scope 1', 'Burned by us'], 2: ['Scope 2', 'Electricity we buy'], 3: ['Scope 3', 'Everything else we cause'] };
+const ALL = 372;
+const t1 = (v) => v.toLocaleString('en-AU', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const pc = (v, of = ALL) => { const x = v / of * 100; return x < 1 ? 'under 1%' : Math.round(x) + '%'; };
+const change = (d) => { const x = d.t - d.was; return Math.abs(x) < .05 ? 'same as 2025' : `${t1(Math.abs(x))} t ${x > 0 ? 'more' : 'less'} than 2025`; };
+/* ---- this option ---- */
+const map = $('map'), S = ui.state; let at = { 'inside-goods': 'goods', 'inside-freight': 'freight' }[S] || null, colour = S === 'change' ? 'change' : 'scope';
+/* squarified: rows are filled along the short side while the tiles get closer to a square */
+function tiles(items, x, y, w, h) {
+  const out = [], sum = items.reduce((a, i) => a + i.t, 0), a = items.map((i) => ({ ...i, a: i.t / sum * w * h })).sort((p, q) => q.a - p.a); let row = [];
+  const worst = (r, s) => { const t = r.reduce((p, i) => p + i.a, 0); return Math.max(...r.map((i) => Math.max(s * s * i.a / (t * t), t * t / (s * s * i.a)))); };
+  const lay = () => { const t = row.reduce((p, i) => p + i.a, 0); if (w >= h) { const rw = t / h; let yy = y; for (const i of row) { out.push({ ...i, x, y: yy, w: rw, h: i.a / rw }); yy += i.a / rw; } x += rw; w -= rw; } else { const rh = t / w; let xx = x; for (const i of row) { out.push({ ...i, x: xx, y, w: i.a / rh, h: rh }); xx += i.a / rh; } y += rh; h -= rh; } row = []; };
+  for (const i of a) { const s = Math.min(w, h); if (row.length && worst([...row, i], s) > worst(row, s)) lay(); row.push(i); } if (row.length) lay(); return out;
+}
+const dir = (d) => { const c = (d.t - d.was) / d.was; return c > .03 ? 'more' : c < -.03 ? 'less' : 'same'; };
+const delta = (d) => { const c = Math.round((d.t - d.was) / d.was * 100); return c ? `${c > 0 ? '+' : '−'}${Math.abs(c)}%` : 'same'; };
+function draw(focus) {
+  const d = at && D.find((q) => q.k === at), W = map.clientWidth, H = map.clientHeight; if (!W) return;
+  const items = d ? d.parts.map(([n, t]) => ({ n, t, s: d.s })) : D;
+  map.innerHTML = tiles(items, 0, 0, W + 4, H + 4).map((i) => { const w = i.w - 4, h = i.h - 4, small = w < 110 || h < 74, large = w > 260 && h > 200, tag = i.k && i.parts.length ? 'button' : 'div', cls = !d && colour === 'change' ? dir(i) : 's' + i.s;
+    const val = !d && colour === 'change' ? `${delta(i)}${small ? '' : `, ${t1(i.t)} t`}` : `${t1(i.t)}${small ? '' : ` t, ${pc(i.t, d ? d.t : ALL)}`}`;
+    return `<${tag} class="tl ${cls} ${small ? 'is-s' : large ? 'is-l' : ''}" ${tag === 'button' ? `type="button" data-k="${i.k}"` : 'tabindex="0" role="img"'} aria-label="${esc(i.n)}, ${t1(i.t)} tonnes, ${pc(i.t, d ? d.t : ALL)}${i.was ? ', ' + change(i) : ''}" title="${esc(i.n)}, ${t1(i.t)} t" style="left:${i.x}px;top:${i.y}px;width:${w}px;height:${h}px"><b>${esc(i.n)}</b><span class="v">${val}</span></${tag}>`; }).join('');
+  $('up').hidden = !d; $('yr').hidden = !!d; $('seg').hidden = !!d;
+  $('ttl').textContent = d ? `${d.n}: ${t1(d.t)} tonnes` : colour === 'change' ? 'Only freight went up, by 13 tonnes' : `Goods we buy are 45% of our ${ALL} tonnes`;
+  $('sub').textContent = d ? `${pc(d.t)} of everything, ${change(d)}. ${d.parts[0][0]} is the largest part.` : colour === 'change' ? 'All sources together: 19.0 tonnes less than in 2025.' : 'Press an area to see what is in it.';
+  $('lg').innerHTML = (d ? [] : colour === 'change' ? [['more', 'More than in 2025'], ['less', 'Less'], ['same', 'About the same']] : [3, 1, 2].map((s) => ['s' + s, `${SCOPE[s][0]}, ${SCOPE[s][1].toLowerCase()}`])).map(([c, t]) => `<li class="${c}"><span class="key"></span>${t}</li>`).join('');
+  if (focus) (focus === true ? $('ttl') : map.querySelector(`[data-k="${focus}"]`))?.focus({ preventScroll: true });
+}
+map.addEventListener('click', (e) => { const b = e.target.closest('button.tl'); if (!b) return; at = b.dataset.k; draw(true); ui.settle(map); });
+$('up').onclick = () => { const k = at; at = null; draw(k); }; document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && at) $('up').click(); });
+$('seg').addEventListener('ui:change', (e) => { colour = e.detail.value; draw(); });
+if (colour === 'change') { $('seg').children[0].setAttribute('aria-pressed', 'false'); $('seg').children[1].setAttribute('aria-pressed', 'true'); }
+let w0 = 0; new ResizeObserver(() => { if (map.clientWidth !== w0) { w0 = map.clientWidth; draw(); } }).observe(map);
+</script>
+</body>
+</html>

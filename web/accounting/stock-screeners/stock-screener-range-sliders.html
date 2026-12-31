@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stock screener with histograms and range sliders</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { margin: 0; background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+main { max-width: 1120px; margin: 0 auto; padding: var(--sp-8) var(--sp-6) var(--sp-10); box-sizing: border-box; } main > * { min-width: 0; }
+.h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; overflow-wrap: anywhere; }
+.h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.lead { color: var(--text-muted); margin-top: 4px; max-width: 62ch; text-wrap: pretty; }
+.foot { margin-top: var(--sp-8); } .num { font-variant-numeric: tabular-nums; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; }
+[tabindex="-1"]:focus { outline: 0; }
+@media (max-width: 760px) { main { padding: var(--sp-5) var(--sp-4) var(--sp-8); } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+.hs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-6) var(--sp-8); margin-top: var(--sp-6); }
+.hd { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); min-height: 28px; } .hd h2 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); } .hd > span { display: flex; align-items: center; gap: 2px; white-space: nowrap; }
+.bars { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 1px; align-items: end; height: 72px; margin: var(--sp-2) 9px 0; border-bottom: 1px solid var(--line); } .bars i { display: block; height: var(--h); min-height: 1px; background: color-mix(in oklab, var(--text-muted) 34%, var(--surface)); } .bars i.in { background: var(--c1); }
+.hs .ui-range2 { margin-top: -12px; } .en { display: flex; justify-content: space-between; margin: -2px 4px 0; }
+.cnt { display: flex; align-items: center; flex-wrap: wrap; gap: 0 var(--sp-3); margin: var(--sp-8) 0 var(--sp-3); } .cnt b { font-size: var(--fs-32); line-height: 40px; letter-spacing: -.02em; }
+#go { display: none; }
+@media (max-width: 860px) { .hs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .hs { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .bars { height: 56px; margin-inline: 12px; } .hs .ui-range2 { margin-top: -22px; } .en { margin-top: -8px; } #go { display: flex; position: sticky; bottom: 0; z-index: 2; margin: var(--sp-5) calc(-1 * var(--sp-4)) 0; padding: var(--sp-3) var(--sp-4); background: var(--surface); border-top: 1px solid var(--line); } }
+</style>
+</head>
+<body>
+<main><h1 class="h1">Find shares by their figures</h1><p class="lead">The bars show how many companies there are. Drag both ends to keep the ones you want.</p>
+  <div class="hs" id="hs"></div>
+  <div id="go"><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="gob"></button></div>
+  <p class="cnt" id="cnt" tabindex="-1"><b class="num" id="n" aria-live="polite"></b><span class="quiet">of 2,400</span><button class="ui-btn ui-btn--sm" id="clr" hidden>Reset all</button></p>
+  <p id="zero" hidden>No company is inside all your ranges. The charts show all 2,400 again: widen a range, or reset one.</p>
+  <div id="res"></div>
+  <p class="quiet foot">Invented companies, not financial advice.</p></main>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), st = ui.state, esc = ui.escape;
+const set = (id, text) => { const e = $(id); if (e.textContent !== text) e.textContent = text; };
+/* 2,400 invented companies, the same ones every time */
+const FIRST = 'Bellwick Norrland Tamsbury Orvane Kelmoor Ardelle Brackwin Caldwen Dunmarrow Elverton Fennick Garrowby Hollinde Inglewyn Jarrowin Kirravale Lindmoor Marchwell Nethercot Oakhollow Pellrowe Quenby Ravensholt Selwick Thornaby Ullesby Varrick Wexcombe Yarralin Zellmere Ashcombe Birrawee Corrigal Daventree Eastmoor Farrowdale Glenorrin Haverwick Islemere Jindawarra Kingsmoor Larkholm Merrindale Nortonby Ormley Penhallow Quorrobin Rookhaven Stanmere Tallowin Upwell Vennacher Wattleby Yandoit Zanthor Alderine Broomhall Cresswyn Dorrigal Emberlee'.split(' ');
+const KINDS = [['Food', ['Foods', 'Dairy', 'Farms', 'Drinks', 'Bakeries'], 6, 18], ['Energy', ['Energy', 'Power', 'Gas', 'Solar', 'Fuels'], 9, 13], ['Banks and insurance', ['Bank', 'Insurance', 'Finance', 'Trustees', 'Credit'], 18, 12], ['Health', ['Health', 'Pharma', 'Devices', 'Clinics', 'Labs'], 10, 26], ['Technology', ['Software', 'Systems', 'Data', 'Chips', 'Networks'], 13, 30], ['Building', ['Homes', 'Cement', 'Steel', 'Timber', 'Engineering'], 6, 14], ['Shops', ['Stores', 'Apparel', 'Furniture', 'Hardware', 'Online'], 4, 19], ['Transport', ['Freight', 'Air', 'Rail', 'Shipping', 'Logistics'], 5, 15]];
+let seed = 7; const rnd = () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }, bell = () => (rnd() + rnd() + rnd() + rnd() - 2) * 1.7;
+const rd = (n, d) => Number(n.toFixed(d)), CO = [], codes = new Set();
+KINDS.forEach(([kind, ends, mg, pe]) => ends.forEach((end) => FIRST.forEach((first) => { const q = bell(), margin = rd(mg + q * 7 + bell() * 3, 1), growth = rd(5 + q * 5 + bell() * 7, 1), pays = margin > 0 && rnd() < .68; let code = (first.slice(0, 2) + end.slice(0, 2)).toUpperCase(), n = 0; while (codes.has(code)) code = (first.slice(0, 2) + end[0] + 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[n++]).toUpperCase(); codes.add(code);
+  CO.push({ name: `${first} ${end}`, code, kind, price: rd(Math.exp(2.9 + bell() * 1.1), 2), cap: Math.round(Math.exp(6.7 + bell() * 1.7 + q * .5)), pe: margin > .4 ? rd(Math.max(3.2, pe * Math.exp(bell() * .42 + growth * .012)), 1) : null, yield: pays ? rd(Math.max(.3, 3.4 + bell() * 1.7 - growth * .08), 1) : 0, growth, margin, debt: rd(Math.max(0, .75 + bell() * .5 - q * .12), 2), year: rd(6 + q * 9 + bell() * 20, 0) }); })));
+Object.assign(CO[0], { price: 42.6, cap: 4260, pe: 14.6, yield: 4.1, growth: 8.7, margin: 9.7, debt: .31, year: 11 });
+const F = {
+  kind: { name: 'Industry' },
+  cap: { name: 'Size', long: 'Size (market value)', say: 'What all its shares cost together', list: [['Over $10b', 10000, null], ['Over $2b', 2000, null], ['$300m to $2b', 300, 2000], ['Under $300m', null, 300]], unit: '$ million' },
+  pe: { name: 'P/E', long: 'Price to earnings (P/E)', say: 'Years of today’s profit you pay for. Lower is cheaper.', list: [['Under 10', null, 10], ['Under 15', null, 15], ['Under 20', null, 20], ['Over 30', 30, null]] },
+  yield: { name: 'Dividend', long: 'Dividend yield', say: 'Paid out in a year, as part of the price', list: [['Over 2%', 2, null], ['Over 3%', 3, null], ['Over 4%', 4, null], ['Over 5%', 5, null]], unit: '%' },
+  growth: { name: 'Sales growth', long: 'Sales growth, 5 years', say: 'How much sales rose a year, on average', list: [['Over 5%', 5, null], ['Over 10%', 10, null], ['Over 15%', 15, null], ['Shrinking', null, 0]], unit: '%' },
+  margin: { name: 'Profit margin', long: 'Profit margin', say: 'What is left of each $100 of sales', list: [['Over 5%', 5, null], ['Over 10%', 10, null], ['Over 20%', 20, null], ['Loss', null, 0]], unit: '%' },
+  debt: { name: 'Debt to equity', long: 'Debt to equity', say: '1 means it owes as much as it owns itself', list: [['Under 0.3', null, .3], ['Under 0.5', null, .5], ['Under 1', null, 1], ['Over 1', 1, null]] },
+  year: { name: 'Price, 1 year', long: 'Price change, 1 year', say: 'How the share price moved in 12 months', list: [['Up', 0, null], ['Up over 20%', 20, null], ['Down', null, 0], ['Down over 20%', null, -20]], unit: '%' } };
+const big = (m) => m >= 1000 ? `$${(m / 1000).toFixed(m < 99950 ? 1 : 0)}b` : `$${m}m`;
+const fmt = (k, v) => v === null || v === undefined ? '–' : k === 'cap' ? big(v) : k === 'price' ? ui.money(v) : k === 'pe' ? v.toFixed(1) : k === 'debt' ? v.toFixed(2) : k === 'yield' ? (v ? `${v.toFixed(1)}%` : 'None') : `${k !== 'margin' && v > 0 ? '+' : ''}${v.toFixed(k === 'year' ? 0 : 1)}%`.replace('-', '−');
+/* a condition: { k, min, max } with null for an open end, or { k: 'kind', of: [names] }. A company without the figure never fits. */
+const fits = (c, r) => r.k === 'kind' ? !r.of.length || r.of.includes(c.kind) : (r.min === null && r.max === null) || (c[r.k] !== null && (r.min === null || c[r.k] >= r.min) && (r.max === null || c[r.k] <= r.max));
+const pass = (rules, but) => CO.filter((c) => rules.every((r) => r === but || fits(c, r)));
+const edge = (k, v) => k === 'cap' ? big(v).replace('.0', '') : `${v}${F[k].unit === '%' ? '%' : ''}`.replace('-', '−');
+const says = (r) => r.k === 'kind' ? (r.of.length > 1 ? `${r.of[0]} +${r.of.length - 1}` : r.of[0] || 'any') : r.min !== null && r.max !== null ? `${edge(r.k, r.min)} to ${edge(r.k, r.max)}` : r.min !== null ? `over ${edge(r.k, r.min)}` : r.max !== null ? `under ${edge(r.k, r.max)}` : 'any';
+const nf = (n) => n.toLocaleString('en-AU'), many = (n) => `${nf(n)} ${n === 1 ? 'company' : 'companies'}`;
+/* the result: a table that sorts, 25 rows at a time, and a drawer with one company against its industry */
+let sortBy = { k: 'cap', d: -1 }, shown = 25, now = [], cols = ['price', 'cap', 'pe', 'yield']; const watch = new Set();
+$('res').innerHTML = '<div id="so"><label class="quiet" for="so-s">Sort by</label><span class="ui-select ui-select--sm"><select id="so-s"></select></span></div><div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr id="hd"></tr></thead><tbody id="bd"></tbody></table></div><p style="margin-top:12px" id="mw"><button class="ui-btn" id="mr"></button></p>';
+document.body.insertAdjacentHTML('beforeend', '<dialog class="ui-dialog ui-dialog--drawer" id="one" aria-labelledby="o-n"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="o-n"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="o-b"></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" id="o-w"></button></div></dialog><style>#so { display: none; align-items: center; gap: var(--sp-2); margin-bottom: var(--sp-2); } #so .ui-select { width: 170px; } .res-m { display: none; } #bd tr { cursor: pointer; } .nm { font: inherit; font-weight: var(--fw-medium); color: inherit; background: none; border: 0; text-align: left; cursor: pointer; padding: 3px 0; margin: -3px 0; min-height: 24px; overflow: hidden; text-overflow: ellipsis; } #res .ui-tablewrap { overflow-x: auto; } .nm:hover { text-decoration: underline; } #res .ui-sort { white-space: nowrap; } @media (max-width: 680px) { #so { display: flex; } #res .ui-table td { padding-inline: 0; } .res-m { display: block; } .nm { min-height: 28px; } }</style>');
+function list(rows, c) { now = rows; cols = c; shown = 25; const has = document.activeElement?.dataset?.s, was = $('hd').dataset.c; if (was !== c.join()) { $('hd').dataset.c = c.join(); $('hd').innerHTML = [['name', 'Company'], ...c.map((k) => [k, k === 'price' ? 'Price' : F[k].name])].map(([k, n]) => `<th class="${k === 'name' ? '' : 'is-num'}"><button class="ui-sort" data-s="${k}">${n}${ui.icon('arrow-down')}</button></th>`).join(''); if (has) $('hd').querySelector(`[data-s="${has}"]`)?.focus(); } body(); }
+function body() { const { k, d } = sortBy, v = (c) => c[k] === null ? -Infinity * d : c[k], rows = [...now].sort((a, b) => (k === 'name' ? a.name.localeCompare(b.name) : v(a) === v(b) ? 0 : v(a) - v(b)) * d || b.cap - a.cap);
+  $('hd').querySelectorAll('[data-s]').forEach((b) => b.parentElement.setAttribute('aria-sort', b.dataset.s !== k ? 'none' : d > 0 ? 'ascending' : 'descending'));
+  $('bd').innerHTML = rows.slice(0, shown).map((c) => `<tr data-code="${c.code}"><td data-m="title"><span class="ui-two"><button class="nm">${c.name}</button><small>${c.kind}${watch.has(c.code) ? ', on your watchlist' : ''}</small></span></td>${cols.map((x) => `<td class="is-num"${x === (k === 'name' ? 'price' : k) || (!cols.includes(k) && k !== 'name' && x === cols[0]) ? ' data-m="end"' : ''}>${fmt(x, c[x])}</td>`).join('')}<td class="res-m quiet num" data-m="meta">${cols.filter((x) => x !== 'price' && x !== k).slice(0, 3).map((x) => `${F[x].name} ${fmt(x, c[x])}`).join(', ')}</td></tr>`).join('');
+  $('res').hidden = !rows.length; $('mw').hidden = rows.length <= shown; set('mr', rows.length - shown > 25 ? 'Show 25 more' : `Show the other ${rows.length - shown}`); const o = $('so').querySelector('select'), w = ['name', ...cols].map((x) => `<option value="${x}">${x === 'name' ? 'Name' : x === 'price' ? 'Price' : F[x].name}</option>`).join(''); if (o.dataset.w !== w) { o.dataset.w = w; o.innerHTML = w; } o.value = k; if (o.selectedIndex < 0) o.selectedIndex = 1; }
+$('hd').addEventListener('click', (e) => { const b = e.target.closest('[data-s]'); if (!b) return; const k = b.dataset.s; sortBy = sortBy.k === k ? { k, d: -sortBy.d } : { k, d: ['name', 'pe', 'debt'].includes(k) ? 1 : -1 }; body(); ui.say(`Sorted by ${b.textContent}`); });
+$('so-s').addEventListener('change', (e) => { const k = e.target.value; sortBy = { k, d: ['name', 'pe', 'debt'].includes(k) ? 1 : -1 }; shown = 25; body(); });
+$('mr').addEventListener('click', () => { const at = shown; shown += 25; body(); $('bd').children[at].querySelector('button').focus(); });
+let one; const middle = (k, kind) => { const a = CO.filter((c) => c.kind === kind && c[k] !== null).map((c) => c[k]).sort((x, y) => x - y); return a[a.length >> 1]; };
+$('bd').addEventListener('click', (e) => { const r = e.target.closest('tr'); if (!r) return; one = CO.find((c) => c.code === r.dataset.code); set('o-n', one.name); set('o-w', watch.has(one.code) ? 'Take off watchlist' : 'Add to watchlist');
+  $('o-b').innerHTML = `<p class="quiet">${one.code}, ${one.kind}</p><p style="font-size:32px;line-height:40px;font-weight:600;color:var(--text)" class="num">${ui.money(one.price)}</p><table class="ui-table ui-table--compact" style="margin-top:16px"><thead><tr><th></th><th class="is-num">Company</th><th class="is-num">Industry middle</th></tr></thead><tbody>${Object.keys(F).slice(1).map((k) => `<tr><td>${F[k].name}</td><td class="is-num"><b>${fmt(k, one[k])}</b></td><td class="is-num">${fmt(k, middle(k, one.kind))}</td></tr>`).join('')}</tbody></table>`; ui.open('one', r.querySelector('button')); });
+$('o-w').addEventListener('click', () => { const c = one, on = !watch.has(c.code); on ? watch.add(c.code) : watch.delete(c.code); body(); ui.close('one'); $('bd').querySelector(`[data-code="${c.code}"] button`)?.focus(); ui.toast(`${c.name} ${on ? 'is on' : 'is off'} your watchlist`, { kind: on ? 'good' : 'info' }); });
+/* ---- this option ---- */
+/* the ends of the bars; the first and last bar hold everything beyond */
+const lin = (a, b, n) => Array.from({ length: n + 1 }, (_, i) => rd(a + (b - a) * i / n, 3));
+const CUT = { pe: lin(0, 50, 25), yield: lin(0, 8, 16), growth: lin(-15, 30, 18), margin: lin(-15, 45, 20), debt: lin(0, 2, 20), cap: [20, 50, 100, 200, 300, 500, 750, 1000, 1500, 2000, 3000, 5000, 7500, 10000, 15000, 25000, 50000, 100000] };
+const KEYS = Object.keys(CUT), at = Object.fromEntries(KEYS.map((k) => [k, [0, CUT[k].length - 1]]));
+if (st === 'narrow') { at.pe = [0, 7]; at.yield = [8, 16]; at.growth = [8, 18]; at.cap = [9, 17]; } else if (st === 'empty') { at.pe = [0, 3]; at.growth = [17, 18]; at.yield = [14, 16]; } else { at.pe = [2, 9]; at.yield = [6, 16]; }
+const rule = (k) => { const c = CUT[k], [a, b] = at[k]; return { k, min: a === 0 ? null : c[a], max: b === c.length - 1 ? null : c[b] }; }, isOn = (k) => at[k][0] > 0 || at[k][1] < CUT[k].length - 1;
+$('hs').innerHTML = KEYS.map((k) => { const c = CUT[k], m = c.length - 1; return `<section data-k="${k}"><div class="hd"><h2 data-ui-tip="${F[k].say}">${F[k].long}</h2><span><b class="num" data-say></b><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-x aria-label="Reset ${F[k].name}">${ui.icon('x', 'sm')}</button></span></div><div class="bars" aria-hidden="true">${'<i></i>'.repeat(m)}</div><div class="ui-range2" data-ui-range2><input class="ui-range" type="range" min="0" max="${m}" value="${at[k][0]}" aria-label="${F[k].name}, lowest"><input class="ui-range" type="range" min="0" max="${m}" value="${at[k][1]}" aria-label="${F[k].name}, highest"></div><div class="en quiet num" aria-hidden="true"><span>${edge(k, c[0])}</span><span>${edge(k, c[m])}+</span></div></section>`; }).join('');
+const sec = (k) => $('hs').querySelector(`[data-k="${k}"]`);
+function draw() { const rules = KEYS.map(rule), rows = pass(rules);
+  KEYS.forEach((k, i) => { const c = CUT[k], n = new Array(c.length - 1).fill(0), el = sec(k), [a, b] = at[k]; for (const x of rows.length ? pass(rules, rules[i]) : CO) { if (x[k] === null) continue; let j = c.findIndex((v) => x[k] < v) - 1; if (j === -2) j = n.length - 1; n[Math.max(0, j)]++; }
+    const top = Math.max(1, ...n); el.querySelectorAll('.bars i').forEach((bar, j) => { bar.style.setProperty('--h', `${n[j] / top * 100}%`); bar.classList.toggle('in', j >= a && j < b); });
+    const t = isOn(k) ? says(rules[i]) : 'Any'; el.querySelector('[data-say]').textContent = t[0].toUpperCase() + t.slice(1); el.querySelector('[data-say]').style.fontWeight = isOn(k) ? 600 : 400; el.querySelector('[data-x]').style.visibility = isOn(k) ? '' : 'hidden'; el.querySelectorAll('input').forEach((x, j) => x.setAttribute('aria-valuetext', at[k][j] === (j ? c.length - 1 : 0) ? 'any' : edge(k, c[at[k][j]]))); });
+  set('n', many(rows.length)); set('gob', rows.length ? `Show ${many(rows.length)}` : 'No company fits'); $('zero').hidden = rows.length > 0; $('clr').hidden = !KEYS.some(isOn); list(rows, ['price', 'cap', 'pe', 'yield', 'growth', 'margin', 'debt']); }
+$('hs').addEventListener('input', (e) => { const s = e.target.closest('section'), k = s.dataset.k, [lo, hi] = s.querySelectorAll('input'); let a = Number(lo.value), b = Number(hi.value); if (a >= b) { if (e.target === lo) { a = b - 1; lo.value = a; } else { b = a + 1; hi.value = b; } } at[k] = [a, b]; draw(); });
+const reset = (k) => { at[k] = [0, CUT[k].length - 1]; const [lo, hi] = sec(k).querySelectorAll('input'); lo.value = 0; hi.value = at[k][1]; };
+$('hs').addEventListener('click', (e) => { const b = e.target.closest('[data-x]'); if (!b) return; const k = b.closest('section').dataset.k; reset(k); draw(); sec(k).querySelector('input').focus(); });
+$('clr').addEventListener('click', () => { KEYS.forEach(reset); draw(); $('cnt').focus(); });
+$('gob').addEventListener('click', () => { $('cnt').scrollIntoView({ block: 'start' }); $('cnt').focus(); });
+draw();
+</script>
+</body>
+</html>

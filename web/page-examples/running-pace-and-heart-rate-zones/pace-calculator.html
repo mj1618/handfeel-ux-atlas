@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pace calculator</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.wrap { max-width: 880px; margin: 0 auto; padding: 32px; }
+.top { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+.top h1 { font-size: var(--fs-20); line-height: var(--lh-20); margin: 0; }
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.part { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 16px; background: var(--surface); min-width: 0; }
+.part.is-answer { background: var(--wash-accent); border-color: var(--accent); }
+.part label { display: flex; justify-content: space-between; gap: 8px; font-weight: var(--fw-medium); margin-bottom: 8px; }
+.part label span { font-weight: var(--fw-regular); font-size: var(--fs-13); color: var(--text-muted); }
+.part.is-answer label span { color: var(--text); }
+.box { display: flex; align-items: baseline; gap: 6px; border-bottom: 2px solid var(--line-field); }
+.box:focus-within { border-color: var(--accent); }
+.box input { flex: 1 1 0; width: 100%; min-width: 0; border: 0; background: none; color: var(--text); font: inherit; font-size: 40px; line-height: 52px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; letter-spacing: -.02em; padding: 0; outline: none; }
+.box span { color: var(--text-muted); white-space: nowrap; }
+.part .ui-error, .part .ui-help { margin: 8px 0 0; min-height: 20px; }
+.presets { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 8px; }
+.hint { margin: 0 0 28px; }
+.sp { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.sp h2 { font-size: var(--fs-16); margin: 0; }
+.splits { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+.splits li { padding: 10px 8px 10px 0; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; min-width: 0; }
+.splits span { display: block; font-size: var(--fs-13); color: var(--text-muted); }
+.splits b { font-size: var(--fs-16); }
+@media (max-width: 639px) {
+  .wrap { padding: 20px 16px 40px; }
+  .three { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .part { padding: 10px 14px; display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 0 12px; align-items: center; }
+  .part label { display: block; margin: 0; } .part label span { display: block; }
+  .box input { font-size: 32px; line-height: 48px; }
+  .part .ui-error, .part .ui-help { grid-column: 1 / -1; min-height: 0; margin: 6px 0 0; } .part .ui-help:empty { display: none; }
+  .splits { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top"><h1>Pace calculator</h1><span class="ui-segment" role="group" aria-label="Unit" id="unit"><button type="button" aria-pressed="true" data-value="km">Kilometres</button><button type="button" aria-pressed="false" data-value="mi">Miles</button></span></header>
+  <div class="three">
+    <div class="part" data-p="d"><label for="d">Distance <span></span></label><div class="box"><input id="d" inputmode="decimal" autocomplete="off" aria-describedby="hd"><span data-u></span></div><p class="ui-help" id="hd"></p></div>
+    <div class="part" data-p="t"><label for="t">Time <span></span></label><div class="box"><input id="t" inputmode="text" autocomplete="off" aria-describedby="ht"></div><p class="ui-help" id="ht"></p></div>
+    <div class="part" data-p="p"><label for="p">Pace <span></span></label><div class="box"><input id="p" inputmode="text" autocomplete="off" aria-describedby="hp"><span data-u="/"></span></div><p class="ui-help" id="hp"></p></div>
+  </div>
+  <div class="presets" id="presets" role="group" aria-label="Usual race distances"></div>
+  <p class="ui-small ui-muted hint">Type any two. Empty a field to have it worked out.</p>
+  <section id="plan"><div class="sp"><h2>Clock when you pass</h2><span class="ui-segment" role="group" aria-label="How to run it" id="how"><button type="button" aria-pressed="true" data-value="even">Same pace</button><button type="button" aria-pressed="false" data-value="neg">Faster second half</button></span></div><ol class="splits" id="splits"></ol><p class="ui-small ui-muted" id="note"></p></section>
+</main>
+<script>
+const MI = 1.609344, RACES = [['5 km', 5], ['10 km', 10], ['Half marathon', 21.0975], ['Marathon', 42.195]];
+const $ = (id) => document.getElementById(id), ID = ['d', 't', 'p'];
+let unit = 'km', how = 'even', v, ans; // v in km, seconds, seconds per km; ans = the part that is worked out
+const per = () => unit === 'km' ? 1 : MI;
+const two = (n) => String(n).padStart(2, '0');
+const clock = (s) => { s = Math.round(s); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return h ? `${h}:${two(m)}:${two(s % 60)}` : `${m}:${two(s % 60)}`; };
+const dist = (km) => String(Math.round(km / per() * 1000) / 1000);
+const write = { d: () => dist(v.d), t: () => clock(v.t), p: () => clock(v.p * per()) };
+// 52:30, 52.30, 5230 and 1:55:50 are times; one or two figures alone are minutes
+function time(text) {
+  let t = text.trim().replace(/[.'’h ]+/g, ':').replace(/["”:]+$/, '');
+  if (/^\d{3,6}$/.test(t)) t = t.replace(/(\d{2})$/, ':$1').replace(/(\d)(\d{2}):/, '$1:$2:').replace(/^(\d{2}):$/, '$1');
+  if (/^\d{1,3}$/.test(t)) return t * 60;
+  const m = t.match(/^(?:(\d{1,2}):)?(\d{1,2}):(\d{2})$/); if (!m || m[3] > 59 || (m[1] && m[2] > 59)) return NaN;
+  return (m[1] || 0) * 3600 + m[2] * 60 + +m[3];
+}
+const read = { d: (s) => { const t = s.trim().replace(',', '.').replace(/ *(km|mi)$/i, ''); return /^\d*\.?\d+$/.test(t) && +t > 0 ? t * per() : NaN; }, t: (s) => time(s) || NaN, p: (s) => time(s) / per() || NaN };
+const BAD = { d: 'Type a distance, such as 10 or 21.1', t: 'Write it like 52:30 or 1:55:50', p: 'Write it like 5:15' };
+// A new distance keeps the pace, a new time gives the pace, a new pace gives the time. An emptied part is worked out from then on.
+function solve(k) {
+  const open = ID.filter((q) => !Number.isFinite(v[q]));
+  if (open.length > 1) { ans = ''; return; }
+  if (open.length) ans = open[0]; else if (k === 'd') ans = 't'; else if (ans !== 'd') ans = k === 't' ? 'p' : 't';
+  const a = ans; if (a === 'd') v.d = v.t / v.p; else if (a === 't') v.t = v.d * v.p; else v.p = v.t / v.d; }
+function paint(skip) {
+  const a = ans, empty = ID.some((k) => !Number.isFinite(v[k]));
+  ID.forEach((k) => {
+    const part = document.querySelector(`[data-p="${k}"]`), known = Number.isFinite(v[k]);
+    part.classList.toggle('is-answer', k === a && known); part.querySelector('label span').textContent = k === a && known ? 'Worked out' : '';
+    if (k !== skip) { const w = known ? write[k]() : ''; if ($(k).value !== w) $(k).value = w; $(k).removeAttribute('aria-invalid'); $('h' + k).className = 'ui-help'; $('h' + k).textContent = ''; }
+  });
+  const fast = !empty && v.p < 140, slow = !empty && v.p > 1200;
+  if (!empty && skip !== 'p') $('hp').textContent = fast ? 'Faster than anybody runs. Check the time' : slow ? 'Slower than walking. Check the time' : `${(3600 / v.p / per()).toFixed(1)} ${unit} an hour`;
+  document.querySelectorAll('[data-u]').forEach((u) => { u.textContent = u.dataset.u + unit; });
+  $('presets').innerHTML ||= RACES.map((r) => `<button class="ui-btn ui-btn--toggle" type="button" data-km="${r[1]}">${r[0]}</button>`).join('');
+  document.querySelectorAll('[data-km]').forEach((b) => b.setAttribute('aria-pressed', String(Math.abs(b.dataset.km - v.d) < .006)));
+  $('plan').hidden = empty || fast; if (!$('plan').hidden) splits();
+}
+function splits() {
+  const whole = v.d / per(), step = whole > 16 ? 5 : whole > 2 ? 1 : .5, at = [];
+  for (let k = step; k < whole - .01 && at.length < 60; k += step) at.push([k, `${Math.round(k * 10) / 10} ${unit}`]);
+  if (whole > 16) at.push([whole / 2, 'Halfway']);
+  at.push([whole, 'Finish']); at.sort((a, b) => a[0] - b[0]);
+  // the second half takes 2% less time than the first; the finish stays the same
+  const first = how === 'neg' ? v.t / 1.98 : v.t / 2;
+  const when = (k) => { const f = k / whole; return f <= .5 ? first * f * 2 : first + (v.t - first) * (f - .5) * 2; };
+  $('splits').innerHTML = at.map(([k, n]) => `<li><span>${n}</span><b>${clock(when(k))}</b></li>`).join('');
+  $('note').textContent = how === 'neg' ? `Start at ${clock(first / (whole / 2))}, then ${clock((v.t - first) / (whole / 2))} per ${unit} from halfway.` : '';
+}
+function typed(k) {
+  const n = read[k]($(k).value);
+  if (!Number.isFinite(n)) return false;
+  v[k] = n; solve(k);
+  $(k).removeAttribute('aria-invalid'); $('h' + k).className = 'ui-help'; $('h' + k).textContent = '';
+  paint(k); return true;
+}
+ID.forEach((k) => {
+  let dirty = false;
+  $(k).addEventListener('focus', () => { dirty = false; setTimeout(() => $(k).select()); });
+  $(k).addEventListener('input', () => { dirty = true; typed(k); });
+  $(k).addEventListener('blur', () => {
+    if (!dirty) return;
+    dirty = false;
+    if (typed(k)) { const w = write[k](); if ($(k).value !== w) ui.write($(k), w); if (k === 'p') paint(); return; }
+    if (!$(k).value.trim()) { if (ID.every((q) => q === k || Number.isFinite(v[q]))) { ans = k; v[k] = NaN; solve(k); } else v[k] = NaN; paint(); return; }
+    $(k).setAttribute('aria-invalid', 'true'); $('h' + k).className = 'ui-error'; $('h' + k).textContent = BAD[k];
+  });
+  $(k).addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { $(k).blur(); $(k).focus(); }
+    const d = { ArrowUp: 1, ArrowDown: -1 }[e.key]; if (!d || !Number.isFinite(v[k])) return;
+    e.preventDefault(); const n = k === 'd' ? v.d / per() + d : k === 't' ? v.t + d * 30 : v.p * per() + d; if (n <= 0) return;
+    ui.write($(k), k === 'd' ? String(Math.round(n * 1000) / 1000) : clock(n)); typed(k); 
+  });
+});
+$('presets').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-km]'); if (!b) return;
+  v.d = +b.dataset.km; solve('d'); paint();
+});
+$('unit').addEventListener('ui:change', (e) => { unit = e.detail.value; paint(); });
+$('how').addEventListener('ui:change', (e) => { how = e.detail.value; splits(); });
+function start() {
+  v = { d: 10, t: 3150, p: 315 }; ans = 'p';
+  if (ui.state === 'marathon') { v = { d: 42.195, t: 0, p: 341 }; ans = 't'; solve('p'); }
+  if (ui.state === 'empty') { v = { d: NaN, t: NaN, p: NaN }; ans = ''; }
+  paint();
+  if (ui.state === 'error') { $('t').value = '52:75'; $('t').setAttribute('aria-invalid', 'true'); $('ht').className = 'ui-error'; $('ht').textContent = BAD.t; $('plan').hidden = true; }
+}
+document.addEventListener('ui:state', start);
+if (!v) start();
+</script>
+</body>
+</html>

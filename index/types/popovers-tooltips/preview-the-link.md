@@ -87,6 +87,7 @@ A tap on the link opens the card as a bottom sheet with two buttons, Close and O
 - [Wizard dialog with live preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs/preview-then-act.md) in Dialogs: A large window with a few steps on the left and the result on the right.
 - Alternative to [Inline text link](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-links/link-in-a-sentence.md) in Links: Underlined words inside a sentence that say where they lead.
 - Alternative to [External link](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-links/external-link.md) in Links: A small arrow and the words "opens in new tab" say that you leave this site.
+- Alternative to [Extension card at the selected text](https://mj1618.github.io/handfeel-ux-atlas/index/types/extension-and-add-on-panels/card-at-the-selection.md) in Extensions and add-ons inside another app: Select words on any page and a small button offers a card about them.
 
 ## Tested by agents, not by people
 

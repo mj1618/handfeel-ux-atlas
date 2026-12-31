@@ -83,3 +83,4 @@ Nothing floats. The same five settings stand in a panel at the bottom edge, and 
 - [Properties panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/side-panels/properties-panel.md): A panel at the side shows the settings of whatever you select.
 - [Auto-hide panel at the edge](https://mj1618.github.io/handfeel-ux-atlas/index/types/side-panels/comes-out-at-the-edge.md): Hidden until the pointer touches the edge of the window. Back on the page, it goes away.
 - [Adjust the last action](https://mj1618.github.io/handfeel-ux-atlas/index/types/side-panels/adjust-the-last-step.md): After you duplicate or move something, a small panel lets you change its numbers without undoing.
+- Alternative to [Floating plug-in window](https://mj1618.github.io/handfeel-ux-atlas/index/types/extension-and-add-on-panels/floating-window.md) in Extensions and add-ons inside another app: A small window over the work. Drag it aside, and it acts on what you select.

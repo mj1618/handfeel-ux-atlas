@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review only the failed checks</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } [hidden] { display: none !important; }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, blockquote { margin: 0; } p { text-wrap: pretty; }
+h1 { font-family: var(--font-display); font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); letter-spacing: -.02em; text-wrap: balance; } h1:focus, h2:focus { outline: 0; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); min-height: 56px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); } .top b { font-size: var(--fs-16); letter-spacing: -.01em; }
+.wrap { max-width: 1120px; margin-inline: auto; padding: var(--sp-8) var(--sp-8) var(--sp-16); } .lead { margin-top: 6px; color: var(--text-muted); }
+.got { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--sp-8) var(--sp-12); align-items: start; margin-top: var(--sp-8); grid-template-rows: auto 1fr; } .got > * { grid-column: 1; } .got > aside { grid-column: 2; grid-row: 1 / span 2; }
+.panel { position: sticky; top: 24px; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); padding: var(--sp-6); border: 1px solid var(--line-press); border-radius: var(--r-lg); }
+.big { font-family: var(--font-display); font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .big small { font-size: var(--fs-14); font-weight: var(--fw-regular); letter-spacing: 0; color: var(--text-muted); }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; } .stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } .foot { margin-top: var(--sp-10); }
+.wrap { max-width: 760px; }
+.q { margin-top: var(--sp-8); padding-top: var(--sp-6); border-top: 1px solid var(--line-press); } .q h2 { font-size: var(--fs-20); line-height: 28px; } .q > p { margin-top: 4px; color: var(--text-muted); }
+.ev { width: 100%; margin: var(--sp-4) 0; border-collapse: collapse; background: var(--surface-2); border-radius: var(--r-md); } .ev :is(th, td) { padding: 10px 14px; text-align: left; font-weight: var(--fw-regular); vertical-align: top; } .ev td { text-align: right; font-variant-numeric: tabular-nums; } .ev tr + tr :is(th, td) { border-top: 1px solid var(--line); } .ev .is-key :is(th, td) { font-weight: var(--fw-strong); }
+.pass summary { cursor: pointer; padding: 14px 0; font-weight: var(--fw-medium); } .pass { margin-top: var(--sp-8); border-block: 1px solid var(--line); } .pass li { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; } .pass ul { padding: 0 0 12px; list-style: none; } .pass li > :last-child { color: var(--text-muted); text-align: right; }
+.end { position: sticky; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; margin-top: var(--sp-8); padding: var(--sp-4) 0; border-top: 1px solid var(--line-press); background: var(--surface); } .end p { min-width: 0; } .end b { display: block; }
+.sent { display: grid; gap: 16px; justify-items: start; } .sent .ui-dl { width: 100%; }
+@media (max-width: 860px) { .top { padding: 0 var(--sp-4); } .wrap { padding: var(--sp-6) var(--sp-4) var(--sp-12); } .got { grid-template-columns: minmax(0, 1fr); margin-top: var(--sp-6); } .got > aside { grid-column: 1; grid-row: auto; } .panel { position: static; padding: var(--sp-4); } }
+@media (max-width: 640px) { h1 { font-size: 24px; line-height: 32px; } .sent .ui-dl { display: block; } .sent .ui-dl dd { margin-bottom: 12px; font-weight: var(--fw-medium); } .end { flex-direction: column; align-items: stretch; } }
+</style>
+</head>
+<body>
+<header class="top"><b>Kerrigan Loans</b><span class="ui-small ui-muted">Request L-20418</span></header>
+<main class="wrap">
+  <div id="work"><h1 id="h" tabindex="-1"></h1><p class="lead" id="lead"></p>
+  <div id="qs"></div>
+  <details class="pass"><summary id="pass-h"></summary><ul id="pass"></ul></details>
+  <div class="end" data-ui-foot><p aria-live="polite"><b id="out"></b><span class="ui-small ui-muted" id="out-s"></span></p><button class="ui-btn ui-btn--primary ui-btn--xl" type="button" id="go"></button></div></div>
+  <section class="sent" id="sent" hidden></section>
+  <p class="ui-small ui-muted foot">Example data. The rules are those of an invented lender.</p>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], W = (n) => `${n < 0 ? '−' : ''}$${Math.round(Math.abs(n)).toLocaleString('en-AU')}`;
+const QS = [{ id: 'share', h: 'Too much of his income would go to loans', p: 'The rule: all loan payments together take at most 20% of income.', ev: [['Income after tax', '$5,400'], ['Car loan and card', '$500'], ['This loan', '$671'], ['Together', '$1,171, that is 21.7%', 1]],
+  a: [['less', 'Lend $27,500 instead', 'The most that stays under 20%. $576 a month.'], ['fine', 'Accept 21.7%', 'He keeps $680 a month after everything.'], ['bad', 'It counts against him', '']] },
+{ id: 'pay', h: 'November pay does not match', p: 'The rule: the bank statement shows the same pay as the payslip.', ev: [['Payslip, November', '$5,400'], ['Came into his bank', '$5,150'], ['Missing', '$250', 1], ['His note', 'Two days of unpaid leave']],
+  a: [['fine', 'Explained by the unpaid leave', '$250 is two days of his pay.'], ['ask', 'Ask for the December payslip', 'The request waits until he sends it.'], ['bad', 'It counts against him', '']] }];
+const OK = [['Identity', 'Passport and face match'], ['Age', '34'], ['Address', '4 years, same as on his bill'], ['Time in the job', '3 years 2 months'], ['Credit score', '684, at least 640'], ['Late payments', 'None in 2 years'], ['Left each month', '$680, at least $600'], ['Other requests', 'None in 90 days'], ['Fraud lists', 'Not on any']];
+let ans, list;
+function outcome() {
+  const v = list.map((q) => ans[q.id]), open = v.filter((x) => !x).length, bad = list.filter((q) => ans[q.id] === 'bad');
+  if (bad.length) return ['Decline', `Reason: ${bad.map((q) => q.h.toLowerCase()).join(', ')}.`, 'Decline and send', 'no'];
+  if (open) return [`${open} answer${open > 1 ? 's' : ''} to go`, 'Your answers decide what is offered.', 'Answer to decide', ''];
+  if (v.includes('ask')) return ['Wait for the December payslip', 'He gets an upload link. The due date stops.', 'Ask him', 'ask'];
+  if (v.includes('less')) return ['Offer $27,500 over 5 years', '$576.21 a month, 9.4% a year.', 'Offer $27,500', 'yes'];
+  return list.length ? ['Approve $32,000 over 5 years', '$670.50 a month, 9.4% a year.', 'Approve $32,000', 'yes'] : ['Approve $32,000 over 7 years', '$521.37 a month, 9.4% a year.', 'Approve $32,000', 'yes'];
+}
+function foot() { const [t, s, b, k] = outcome(); $('#out').textContent = t; $('#out-s').textContent = s; const g = $('#go'); g.textContent = b; g.hidden = !k; g.classList.toggle('ui-btn--danger', k === 'no'); g.classList.toggle('ui-btn--primary', k !== 'no'); }
+function draw() {
+  const n = list.length; $('#h').textContent = n ? `${n} of 11 checks need you` : 'All 11 checks passed';
+  $('#lead').textContent = `Tomasz Wieczorek, $32,000 over ${n ? 5 : 7} years for a new kitchen.`;
+  $('#qs').innerHTML = list.map((q) => `<section class="q" aria-labelledby="${q.id}-h"><h2 id="${q.id}-h">${q.h}</h2><p>${q.p}</p><table class="ev"><tbody>${q.ev.map(([k, v, key]) => `<tr${key ? ' class="is-key"' : ''}><th scope="row">${k}</th><td>${v}</td></tr>`).join('')}</tbody></table><div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="${q.id}-h">${q.a.map(([k, t, s]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="${q.id}" value="${k}"${ans[q.id] === k ? ' checked' : ''}><span class="ui-choice__text"><span>${t}</span>${s ? `<span class="ui-small ui-muted">${s}</span>` : ''}</span></label>`).join('')}</div></section>`).join('');
+  const more = n ? [] : [['Loan payments', '18.9% of income, at most 20%'], ['Pay on the bank statement', 'Same as the payslip']];
+  $('#pass-h').textContent = `${OK.length + more.length} checks passed`; $('#pass').innerHTML = [...OK.map((r) => !n && r[0] === 'Left each month' ? [r[0], '$829, at least $600'] : r), ...more].map(([k, v]) => `<li><span>${k}</span><span>${v}</span></li>`).join(''); foot();
+}
+$('#qs').addEventListener('change', (e) => { ans[e.target.name] = e.target.value; foot(); });
+function send(quiet) {
+  const [t, s, , k] = outcome(); $('#work').hidden = true; const d = $('#sent'); d.hidden = false;
+  d.innerHTML = `<h1 tabindex="-1">${k === 'no' ? 'Declined' : k === 'ask' ? 'Waiting for Tomasz' : t.startsWith('Offer') ? 'Offer sent: $27,500 over 5 years' : t.replace('Approve', 'Approved:')}</h1><p class="ui-muted">${k === 'no' ? 'He gets the reason by email, and how to have it looked at again.' : k === 'ask' ? 'When the payslip is here, only that question comes back to you.' : 'He has it by email and can sign until 11 January.'}</p>${list.length ? `<dl class="ui-dl ui-dl--start">${list.filter((q) => ans[q.id]).map((q) => `<dt>${q.h}</dt><dd>${q.a.find((a) => a[0] === ans[q.id])[1]}</dd>`).join('')}</dl>` : ''}<div class="acts"><button class="ui-btn" type="button" id="undo">Undo</button></div>`;
+  $('#undo').onclick = () => { d.hidden = true; $('#work').hidden = false; $('#go').focus(); }; if (!quiet) { ui.settle(d); scrollTo(0, 0); $('h1', d).focus({ preventScroll: true }); }
+}
+$('#go').onclick = () => send();
+document.addEventListener('ui:state', () => { const s = ui.state; list = s === 'nothing-failed' ? [] : QS; ans = { 'both-answered': { share: 'less', pay: 'fine' }, 'counts-against': { share: 'bad' }, 'offer-sent': { share: 'less', pay: 'fine' } }[s] ?? {}; ans = { ...ans }; $('#work').hidden = false; $('#sent').hidden = true; draw(); if (s === 'offer-sent') send(1); });
+</script>
+</body>
+</html>

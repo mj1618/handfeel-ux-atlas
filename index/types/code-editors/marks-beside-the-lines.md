@@ -80,3 +80,4 @@ The marks stay beside the numbers. The row at the foot has the same three action
 - [Code editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors/code-editor.md): A script in your product, with suggestions, marked problems and a safe test run beside it.
 - [Code hints and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-hints-and-errors.md): See what is wrong in your code, and what could come next, while you type.
 - Alternative to [Small map of the file (minimap)](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-navigation/small-map-of-the-file.md) in Find your way in code: The whole file stands tiny at the right edge, with hits, changes and mistakes marked on it.
+- Alternative to [Coverage colours in the code](https://mj1618.github.io/handfeel-ux-atlas/index/types/automated-tests/coverage-in-the-code.md) in Automated tests: record and find gaps: Beside each line: how often tests ran it. Lines no test ran are red.

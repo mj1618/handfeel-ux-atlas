@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business carbon calculator on one page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+[hidden] { display: none !important; }
+h1:focus, h2:focus { outline: 0; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-12); display: grid; gap: var(--sp-6); }
+.wrap > *, .stack > * { min-width: 0; }
+.stack { display: grid; gap: var(--sp-4); align-content: start; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 31px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.big { margin: 0; font-size: 44px; line-height: 50px; font-weight: var(--fw-strong); letter-spacing: -.025em; font-variant-numeric: tabular-nums; }
+.big small { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-regular); letter-spacing: 0; color: var(--text-muted); }
+.fine { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-3); }
+.s1 { --k: var(--c2); } .s2 { --k: var(--c4); } .s3 { --k: var(--c1); }
+.key { width: 12px; height: 12px; border-radius: 3px; background: var(--k); display: inline-block; flex: none; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-10); gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 28px; } .big { font-size: 38px; line-height: 44px; } }
+/* ---- this option ---- */
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: var(--sp-10); align-items: start; } .cols > * { min-width: 0; }
+.res { position: sticky; top: var(--sp-6); display: grid; gap: var(--sp-4); background: var(--surface-2); border-radius: var(--r-lg); padding: var(--sp-6); }
+.res .big { font-size: 52px; line-height: 56px; }
+.grp { display: flex; gap: var(--sp-2); align-items: baseline; padding-top: var(--sp-5); margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .grp:first-child { padding-top: 0; } .grp small { font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); }
+.ln { display: grid; grid-template-columns: minmax(0, 1fr) 190px 84px; gap: var(--sp-1) var(--sp-4); align-items: center; padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); }
+.ln label { font-weight: var(--fw-medium); } .ln .was { grid-column: 1; margin-top: -2px; } .ln .ui-control { grid-column: 2; grid-row: 1 / span 2; } .ln .out { grid-column: 3; grid-row: 1 / span 2; text-align: right; font-weight: var(--fw-strong); }
+.ln .odd { grid-column: 1 / -1; } .ln .how { border: 0; background: none; padding: 0; font: inherit; color: inherit; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 3px; min-height: 24px; }
+.mini { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-2); } .mini li { display: flex; align-items: center; gap: var(--sp-2); } .mini .n { margin-left: auto; }
+.shares { display: flex; height: 14px; border-radius: 4px; overflow: hidden; gap: 2px; } .shares i { background: var(--k); }
+.bar { display: none; }
+@media (max-width: 900px) { .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .res { position: static; }
+  .bar { display: flex; position: sticky; bottom: 0; margin: 0 calc(var(--sp-4) * -1); padding: var(--sp-3) var(--sp-4); background: var(--surface); border-top: 1px solid var(--line-press); justify-content: space-between; align-items: center; gap: var(--sp-3); } .bar b { font-size: var(--fs-20); } }
+@media (max-width: 640px) { .ln { grid-template-columns: minmax(0, 1fr) auto; } .ln label { grid-column: 1; grid-row: 1; } .ln .out { grid-column: 2; grid-row: 1; } .ln .was { grid-column: 1 / -1; grid-row: 2; } .ln .ui-control { grid-column: 1 / -1; grid-row: 3; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div><h1 class="h1">Carbon footprint of Harrow Goods, 2026</h1><p class="p ui-muted" style="margin-top:4px">Copy the yearly totals from your bills. The result changes as you type.</p></div>
+  <div class="cols"><form id="form" autocomplete="off"></form>
+    <aside class="res" id="res" aria-label="Result"><div><p class="big" id="tot"></p><p class="p">tonnes a year</p></div><div class="shares" id="sh" role="img"></div><ul class="mini" id="mini"></ul><p class="p" id="most"></p><p class="fine" id="miss" role="status"></p><button class="ui-btn ui-btn--primary ui-btn--lg" id="save">Save this year</button></aside></div>
+  <div class="bar" data-ui-foot><span><b class="n" id="tot2"></b> tonnes a year</span><button class="ui-btn" id="see">See parts</button></div>
+  <p class="fine">Example factors, not for reporting. All gases, counted as carbon dioxide (CO2e).</p>
+</main>
+<script>
+/* ---- the same in every option for a company: Harrow Goods, 24 people, an online shop and one store, 2026 ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+const D = [
+  { k: 'goods', n: 'Goods we buy', s: 3, t: 168, was: 172, est: 1, parts: [['Ceramics and glass', 71], ['Textiles', 46], ['Furniture', 33], ['Packaging', 18]], by: [118, 50, 0] },
+  { k: 'freight', n: 'Freight', s: 3, t: 74, was: 61, parts: [['By air', 48], ['By sea', 17], ['By road', 9]], by: [55, 19, 0] },
+  { k: 'vans', n: 'Our vans', s: 1, t: 36.4, was: 41, parts: [['Deliveries to customers', 26.4], ['Between the store and the warehouse', 10]], by: [26.4, 10, 0] },
+  { k: 'power', n: 'Electricity', s: 2, t: 32, was: 44.2, parts: [['Warehouse', 19], ['Store', 8], ['Office', 5]], by: [19, 8, 5] },
+  { k: 'flights', n: 'Business flights', s: 3, t: 22, was: 26, parts: [['Long flights', 15], ['Short flights', 7]], by: [9, 2, 11] },
+  { k: 'gas', n: 'Gas heating', s: 1, t: 19.8, was: 21.8, parts: [['Warehouse', 14.8], ['Office', 5]], by: [14.8, 0, 5] },
+  { k: 'commute', n: 'Getting to work', s: 3, t: 14.4, was: 18.6, est: 1, parts: [['By car', 12.6], ['By bus and train', 1.8]], by: [6.4, 4, 4] },
+  { k: 'waste', n: 'Waste', s: 3, t: 5.4, was: 6.4, est: 1, parts: [], by: [3.4, 1.5, .5] }];
+const SCOPE = { 1: ['Scope 1', 'Burned by us'], 2: ['Scope 2', 'Electricity we buy'], 3: ['Scope 3', 'Everything else we cause'] };
+const ALL = 372;
+const t1 = (v) => v.toLocaleString('en-AU', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const pc = (v, of = ALL) => { const x = v / of * 100; return x < 1 ? 'under 1%' : Math.round(x) + '%'; };
+const change = (d) => { const x = d.t - d.was; return Math.abs(x) < .05 ? 'same as 2025' : `${t1(Math.abs(x))} t ${x > 0 ? 'more' : 'less'} than 2025`; };
+/* ---- this option ---- */
+const R = [
+  { k: 'gas', s: 1, n: 'Gas', u: 'kWh', f: .18, v: 110000, was: 121000, g: 95000 }, { k: 'fuel', s: 1, n: 'Fuel for our vans', u: 'litres', f: 2.6, v: 14000, was: 15800, g: 9000 },
+  { k: 'power', s: 2, n: 'Electricity', u: 'kWh', f: .2, v: 160000, was: 221000, g: 150000 },
+  { k: 'goods', s: 3, n: 'Goods we buy', u: '$', f: .2, v: 840000, was: 860000, g: 700000 }, { k: 'freight', s: 3, n: 'Freight', u: 'tonne-km', f: .2, v: 370000, was: 305000, g: 260000, h: 'Weight times distance, on every freight bill' },
+  { k: 'fly', s: 3, n: 'Business flights', u: 'km', f: .2, v: 110000, was: 130000, g: 60000 }, { k: 'commute', s: 3, n: 'Getting to work', u: 'km', f: .16, v: null, was: 116000, g: 90000 }, { k: 'waste', s: 3, n: 'Waste', u: 'tonnes', f: 450, v: null, was: 14, g: 12 }];
+const num = (v) => v.toLocaleString('en-AU', { maximumFractionDigits: 1 });
+const read = (t) => { const s = t.replace(/[\s,$]/g, ''); return s === '' ? null : /^\d*\.?\d+$/.test(s) ? +s : NaN; };
+const S = ui.state;
+if (S === 'empty') R.forEach((r) => { r.v = null; }); if (S === 'complete') { R[6].v = 90000; R[7].v = 12; } if (S === 'unusual-number') R[2].v = 1600000;
+$('form').innerHTML = [1, 2, 3].map((s) => `<h2 class="grp">${SCOPE[s][0]} <small>${SCOPE[s][1]}</small></h2>` + R.filter((r) => r.s === s).map((r) => `<div class="ln" data-k="${r.k}"><label for="i-${r.k}">${r.n}</label><div class="was fine">Last year ${r.u === '$' ? '$' : ''}${num(r.was)}</div><div class="ui-control">${r.u === '$' ? '<span class="ui-control__affix">$</span>' : ''}<input class="ui-input ui-input--num" id="i-${r.k}" inputmode="decimal" value="${r.v === null ? '' : num(r.v)}" aria-describedby="o-${r.k}">${r.u === '$' ? '' : `<span class="ui-control__affix">${r.u}</span>`}</div><div class="out n" id="o-${r.k}"></div><div class="odd" id="d-${r.k}" hidden></div></div>`).join('')).join('');
+const ton = (r) => r.v ? r.v * r.f / 1000 : 0, isOdd = (r) => r.v && !r.sure && (r.v > r.was * 4 || r.v < r.was / 4);
+/* only the figures change, never the field you type in */
+function draw() {
+  let total = 0; const by = { 1: 0, 2: 0, 3: 0 };
+  for (const r of R) { const o = $('o-' + r.k), d = $('d-' + r.k), x = Number.isNaN(r.v) ? 0 : ton(r); total += x; by[r.s] += x;
+    const h = Number.isNaN(r.v) ? '–' : r.v === null ? `<button type="button" class="ui-btn ui-btn--sm" data-g="${r.k}">Estimate</button>` : `<button type="button" class="how" data-h="${r.k}" aria-label="${t1(x)} tonnes. How it is worked out">${t1(x)} t</button>`; if (o.dataset.was !== h) { o.innerHTML = h; o.dataset.was = h; }
+    let m = ''; if (r.bad) m = `<p class="ui-error">${ui.icon('alert', 'sm')}<span>Write a number, such as ${num(r.was)}</span></p>`; else if (r.left !== false && isOdd(r)) m = `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p>That is ${r.v > r.was ? Math.round(r.v / r.was) + ' times' : pc(r.v, r.was) + ' of'} last year. Is it right?</p></div><button type="button" class="ui-btn ui-btn--sm" data-ok="${r.k}">Yes, it is</button></div>`; else if (r.show && r.v) m = `<p class="fine">${r.u === '$' ? '$' : ''}${num(r.v)}${r.u === '$' ? '' : ' ' + r.u} × ${r.f} kg = ${num(r.v * r.f)} kg = ${t1(x)} tonnes</p>`; else if (r.est) m = '<p class="fine">Estimated for a shop with 24 people. Replace it when you have the figure.</p>'; else if (r.h && document.activeElement === $('i-' + r.k)) m = `<p class="fine">${r.h}</p>`;
+    if (d.dataset.was !== m) { d.innerHTML = m; d.dataset.was = m; } d.hidden = !m; $('i-' + r.k).toggleAttribute('aria-invalid', !!r.bad); if (r.bad) $('i-' + r.k).setAttribute('aria-invalid', 'true'); }
+  $('tot').textContent = $('tot2').textContent = t1(total); $('sh').innerHTML = [1, 2, 3].map((s) => `<i class="s${s}" style="flex:${by[s]} 0 0"></i>`).join(''); $('sh').hidden = !total; $('sh').setAttribute('aria-label', [1, 2, 3].map((s) => `${SCOPE[s][0]} ${pc(by[s], total || 1)}`).join(', '));
+  $('mini').innerHTML = [1, 2, 3].map((s) => `<li class="s${s}"><span class="key"></span>${SCOPE[s][0]}<span class="n">${t1(by[s])} t</span></li>`).join('');
+  const top = [...R].sort((a, b) => (ton(b) || 0) - (ton(a) || 0))[0]; $('most').textContent = total ? `${top.n}: ${pc(ton(top), total)} of it.` : 'Start with any row.';
+  const no = R.filter((r) => r.v === null), e = R.filter((r) => r.est); $('miss').textContent = no.length === R.length ? '' : no.length ? `Not counted yet: ${no.map((r) => r.n.toLowerCase()).join(', ')}` : e.length ? `${e.length} of ${R.length} rows are estimates` : 'All rows filled in'; $('save').disabled = !total;
+}
+const of = (e) => R.find((r) => r.k === e.target.closest('.ln')?.dataset.k);
+$('form').addEventListener('input', (e) => { const r = of(e); r.v = read(e.target.value); r.sure = r.est = r.bad = false; r.left = false; draw(); });
+$('form').addEventListener('change', (e) => { const r = of(e); r.left = true; r.bad = Number.isNaN(r.v); if (!r.bad && r.v !== null) ui.write(e.target, num(r.v)); setTimeout(draw, 250); });
+$('form').addEventListener('focusin', () => setTimeout(draw)); $('form').onsubmit = (e) => e.preventDefault();
+$('form').addEventListener('click', (e) => { const r = of(e); if (!r) return; const i = $('i-' + r.k); if (e.target.closest('[data-g]')) { r.v = r.g; r.est = true; ui.write(i, num(r.g)); draw(); i.focus(); } else if (e.target.closest('[data-h]')) { r.show = !r.show; draw(); $('o-' + r.k).firstChild.focus(); } else if (e.target.closest('[data-ok]')) { r.sure = true; draw(); i.focus(); } });
+$('form').addEventListener('keydown', (e) => { if (e.key !== 'Enter' || !e.target.matches('input')) return; const a = [...$('form').querySelectorAll('input')]; a[a.indexOf(e.target) + 1]?.focus(); });
+$('save').onclick = () => { const bad = R.find((r) => Number.isNaN(r.v)), odd = R.find(isOdd); const go = bad || odd; if (go) { go.bad = !!bad; go.left = true; draw(); $('i-' + go.k).focus(); return; } const no = R.filter((r) => r.v === null).length; ui.toast(no ? `Saved as a draft, ${no} rows still open` : '2026 saved', { kind: 'good' }); };
+$('see').onclick = () => $('res').scrollIntoView({ behavior: 'smooth', block: 'start' });
+if (S === 'complete') R[6].est = R[7].est = true; draw();
+</script>
+</body>
+</html>

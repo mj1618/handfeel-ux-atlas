@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garden map with watering zones</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h2, h3 { margin: 0; }
+.two { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(280px, 1fr); gap: var(--sp-8); align-items: start; }
+.map { position: relative; border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--line); background: color-mix(in oklab, var(--good) 7%, var(--surface-2)); }
+.map svg.plot { display: block; width: 100%; height: auto; }
+.lawn { fill: color-mix(in oklab, var(--good) 30%, var(--surface)); } .bed { fill: color-mix(in oklab, var(--c2) 34%, var(--surface)); } .plant { fill: color-mix(in oklab, var(--good) 58%, var(--surface)); } .tree { fill: color-mix(in oklab, var(--good) 48%, var(--surface)); stroke: color-mix(in oklab, var(--good) 65%, var(--surface)); stroke-width: 2; } .ground { fill: color-mix(in oklab, var(--good) 16%, var(--surface)); }
+.house { fill: var(--surface); stroke: var(--line-press); stroke-width: 2; } .roof { stroke: var(--line-press); stroke-width: 1.5; fill: none; } .pave { fill: color-mix(in oklab, var(--text-muted) 16%, var(--surface)); } .bloom { fill: color-mix(in oklab, var(--c4) 60%, var(--surface)); }
+.zone { cursor: pointer; outline: none; } .zone .edge { fill: transparent; stroke: transparent; stroke-width: 4; } .zone:hover .edge { stroke: var(--line-field); } .zone[aria-pressed=true] .edge { stroke: var(--accent); stroke-width: 5; } .zone:focus-visible .edge { stroke: var(--accent); stroke-dasharray: 9 5; stroke-width: 6; }
+.zone.is-on .edge { fill: color-mix(in oklab, var(--c1) 35%, transparent); }
+.drop { fill: none; stroke: var(--c1); stroke-width: 3; opacity: 0; } .is-on .drop { opacity: 1; animation: ring 1.8s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes ring { from { transform: scale(.2); opacity: 1; } to { transform: scale(1); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .is-on .drop { animation: none; } }
+.tag { position: absolute; transform: translate(-50%, -50%); pointer-events: none; background: var(--surface-float); border-radius: var(--r-md); padding: 4px 9px; text-align: center; line-height: 1.25; font-size: var(--fs-13); white-space: nowrap; box-shadow: 0 0 0 1px var(--line); }
+.tag b { display: block; font-weight: var(--fw-strong); font-size: var(--fs-14); } .tag.is-on { background: var(--primary); color: var(--on-primary); } .tag.is-bad { color: var(--bad); }
+.side { display: grid; gap: var(--sp-5); } .side h2 { font-size: var(--fs-20); line-height: var(--lh-20); } .side p { margin: 0; }
+.left { font-size: 44px; line-height: 1; font-weight: var(--fw-strong); }
+.side .ui-segment { justify-self: start; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .tag { font-size: var(--fs-12); padding: 2px 6px; } .tag b { font-size: var(--fs-12); } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Garden</h1></div></header>
+  <div class="two"><div class="map" id="map"><svg class="plot" viewBox="0 0 600 590" role="group" aria-label="Plan of the garden">
+      <g class="zone" data-z="back"><path class="lawn" d="M20 40Q20 20 40 20H350Q366 20 364 40Q352 96 366 150Q372 206 350 210H40Q20 210 20 190Z"/><circle class="drop" cx="105" cy="80" r="52"/><circle class="drop" cx="255" cy="80" r="52"/><circle class="drop" cx="185" cy="155" r="48"/><path class="edge" d="M20 40Q20 20 40 20H350Q366 20 364 40Q352 96 366 150Q372 206 350 210H40Q20 210 20 190Z"/></g>
+      <g class="zone" data-z="fruit"><rect class="ground" x="384" y="20" width="196" height="190" rx="16"/><circle class="tree" cx="430" cy="62" r="32"/><circle class="tree" cx="528" cy="70" r="36"/><circle class="tree" cx="436" cy="162" r="35"/><circle class="tree" cx="532" cy="164" r="31"/><circle class="drop" cx="430" cy="62" r="40"/><circle class="drop" cx="528" cy="70" r="44"/><circle class="drop" cx="436" cy="162" r="42"/><circle class="drop" cx="532" cy="164" r="40"/><rect class="edge" x="384" y="20" width="196" height="190" rx="16"/></g>
+      <g class="zone" data-z="veg"><g id="beds"></g><circle class="drop" cx="110" cy="275" r="40"/><circle class="drop" cx="110" cy="345" r="40"/><circle class="drop" cx="110" cy="415" r="40"/><rect class="edge" x="18" y="232" width="184" height="218" rx="12"/></g>
+      <rect class="pave" x="466" y="232" width="114" height="196" rx="4"/>
+      <rect class="house" x="222" y="246" width="244" height="170" rx="4"/><path class="roof" d="M222 246L292 331H396L466 246M222 416L292 331M396 331L466 416"/>
+      <g class="zone" data-z="pots"><rect x="472" y="238" width="102" height="184" fill="transparent"/><g id="pots"></g><rect class="edge" x="472" y="238" width="102" height="184" rx="8"/></g>
+      <g class="zone" data-z="rose"><rect class="bed" x="222" y="428" width="196" height="44" rx="22"/><g id="roses"></g><circle class="drop" cx="260" cy="450" r="30"/><circle class="drop" cx="322" cy="450" r="30"/><circle class="drop" cx="384" cy="450" r="30"/><rect class="edge" x="220" y="426" width="200" height="48" rx="24"/></g>
+      <rect class="pave" x="432" y="428" width="92" height="162"/>
+      <g class="zone" data-z="front"><rect class="lawn" x="20" y="486" width="398" height="88" rx="16"/><circle class="drop" cx="80" cy="530" r="42"/><circle class="drop" cx="220" cy="530" r="42"/><circle class="drop" cx="350" cy="530" r="42"/><rect class="edge" x="20" y="486" width="398" height="88" rx="16"/></g>
+    </svg><div id="tags" aria-hidden="true"></div></div>
+    <section class="side" id="side" aria-live="polite"></section></div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const plural = (n, one, many = one + 's') => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+// Monday 28 December, 2:10 pm. Watering starts at 5:30 am, one zone after the other.
+const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+const zones = [
+  { id: 'front', name: 'Front lawn', min: 18, days: [1, 4] }, { id: 'back', name: 'Back lawn', min: 22, days: [2, 5] }, { id: 'veg', name: 'Vegetable beds', min: 12, days: [0, 1, 2, 3, 4, 5, 6] },
+  { id: 'rose', name: 'Roses', min: 15, days: [1, 3, 5] }, { id: 'fruit', name: 'Fruit trees', min: 30, days: [6] }, { id: 'pots', name: 'Terrace pots', min: 4, days: [0, 1, 2, 3, 4, 5, 6], roof: true }];
+const weather = [[27, 0], [31, 0], [22, 14], [21, 3], [26, 0], [29, 0], [33, 0]].map(([t, mm]) => ({ t, mm }));
+const pos = { back: [190, 116], fruit: [482, 114], veg: [110, 341], rose: [320, 450], pots: [523, 330], front: [219, 530] }, heads = { back: 6, fruit: 4, veg: 3, rose: 3, pots: 5, front: 4 };
+$('#beds').innerHTML = [246, 316, 386].map((y) => `<rect class="bed" x="30" y="${y}" width="160" height="56" rx="6"/>` + [0, 1, 2, 3, 4, 5].map((i) => `<circle class="plant" cx="${46 + i * 25.5}" cy="${y + 17}" r="8"/><circle class="plant" cx="${46 + i * 25.5}" cy="${y + 40}" r="8"/>`).join('')).join('');
+$('#pots').innerHTML = [[498, 262], [545, 270], [500, 394], [544, 388], [523, 295]].map(([x, y]) => `<circle class="bed" cx="${x}" cy="${y}" r="15"/><circle class="plant" cx="${x}" cy="${y}" r="10"/>`).join('');
+$('#roses').innerHTML = [0, 1, 2, 3, 4, 5].map((i) => `<circle class="plant" cx="${246 + i * 30}" cy="450" r="14"/><circle class="bloom" cx="${243 + i * 30}" cy="446" r="4.5"/><circle class="bloom" cx="${251 + i * 30}" cy="454" r="4"/>`).join('');
+let sel = ui.state === 'blocked' ? 'rose' : 'veg', run = ui.state === 'watering' ? { id: 'veg', left: 463 } : null, blocked = ui.state === 'blocked', mins = 10, timer;
+const skip = (z, i) => !z.roof && weather[i].mm + (weather[i - 1]?.mm || 0) >= 6;
+const next = (z) => { let s = null; for (let i = 1; i < 14; i++) { if (!z.days.includes(i % 7)) continue; if (i < 7 && skip(z, i)) { s ??= i; continue; } return { i, s }; } };
+const starts = (z, i) => { const m = 330 + zones.slice(0, zones.indexOf(z)).filter((x) => x.days.includes(i % 7) && !(i < 7 && skip(x, i))).reduce((a, x) => a + x.min, 0); return `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')} am`; };
+const when = (i) => i === 1 ? 'Tomorrow' : DAYS[i % 7], clock = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`, Z = (id) => zones.find((z) => z.id === id);
+$$('.zone').forEach((g) => { g.setAttribute('role', 'button'); g.setAttribute('tabindex', 0); });
+function marks() {
+  $$('.zone').forEach((g) => { const z = Z(g.dataset.z), on = run?.id === z.id; g.classList.toggle('is-on', on); g.setAttribute('aria-pressed', z.id === sel); g.setAttribute('aria-label', `${z.name}, ${on ? 'water is on' : 'next ' + when(next(z).i)}${blocked && z.id === 'rose' ? ', a sprinkler gives no water' : ''}`); });
+  $('#tags').innerHTML = zones.map((z) => { const on = run?.id === z.id, bad = blocked && z.id === 'rose'; return `<span class="tag ${on ? 'is-on' : bad ? 'is-bad' : ''}" style="left:${pos[z.id][0] / 6}%;top:${pos[z.id][1] / 5.9}%"><b>${z.name}</b>${on ? `<span class="ui-num" data-left>${clock(run.left)}</span>` : bad ? 'No water' : when(next(z).i)}</span>`; }).join('');
+}
+function side() {
+  const z = Z(sel), on = run?.id === sel, n = next(z), bad = blocked && sel === 'rose';
+  $('#side').innerHTML = `<div><h2>${z.name}</h2><p class="ui-muted">${on ? 'Water is on' : `Next ${when(n.i).toLowerCase() === 'tomorrow' ? 'tomorrow' : when(n.i)}, ${starts(z, n.i)}, ${z.min} min`}</p></div>
+    ${bad ? `<div class="ui-alert ui-alert--bad">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">Sprinkler 2 gives no water</p><p>It is the middle one. Often the nozzle is blocked: unscrew it and rinse it.</p></div><button class="ui-btn ui-btn--sm" id="test">Test it</button></div>` : ''}
+    ${on ? `<div class="left ui-num" data-left aria-live="off">${clock(run.left)}</div><button class="ui-btn ui-btn--primary ui-btn--lg" id="stop">Stop water</button>` : `<span class="ui-segment" role="group" aria-label="Minutes" id="mins">${[5, 10, 20].map((m) => `<button type="button" data-value="${m}" aria-pressed="${m === mins}">${m} min</button>`).join('')}</span><button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Water ${z.name.toLowerCase()} now</button>`}
+    <dl class="ui-dl ui-dl--rows">${n.s ? `<div><dt>${DAYS[n.s]}</dt><dd>Skipped for rain</dd></div>` : z.roof ? '<div><dt>Rain</dt><dd>Does not reach it</dd></div>' : ''}<div><dt>Waters on</dt><dd>${z.days.length === 7 ? 'Every day' : z.days.map((d) => DAYS[d].slice(0, 3)).join(', ')}</dd></div><div><dt>Sprinklers</dt><dd>${heads[sel]}${bad ? ', 1 blocked' : ', all work'}</dd></div></dl>`;
+}
+const draw = () => { marks(); side(); };
+function tick() { if (hf.paused || !run) return; run.left--; if (run.left <= 0) return stop(true); $$('[data-left]').forEach((e) => { e.textContent = clock(run.left); }); }
+function stop(done) { const z = Z(run.id); run = null; clearInterval(timer); draw(); ui.settle($('#side')); $('#go')?.focus({ preventScroll: true }); ui.toast(done ? `${z.name} is watered` : `Water off: ${z.name}`); }
+if (run) timer = setInterval(tick, 1000);
+const pick = (g) => { sel = g.dataset.z; draw(); g.focus({ preventScroll: true }); };
+$('#map').addEventListener('click', (e) => { const g = e.target.closest('.zone'); if (g) pick(g); });
+$('#map').addEventListener('keydown', (e) => { const g = e.target.closest('.zone'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick(g); } });
+$('#side').addEventListener('ui:change', (e) => { mins = +e.detail.value; });
+$('#side').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'go') { const old = run && Z(run.id).name; run = { id: sel, left: mins * 60 }; clearInterval(timer); timer = setInterval(tick, 1000); draw(); ui.settle($('#side')); $('#stop').focus({ preventScroll: true }); if (old) ui.toast(`${old} is off, ${Z(sel).name} is on`); }
+  if (b.id === 'stop') stop(false);
+  if (b.id === 'test') { b.setAttribute('aria-busy', 'true'); setTimeout(() => { blocked = false; draw(); $('#go').focus({ preventScroll: true }); ui.toast('Sprinkler 2 works again', { kind: 'good' }); }, 1500); }
+});
+draw();
+</script>
+</body>
+</html>

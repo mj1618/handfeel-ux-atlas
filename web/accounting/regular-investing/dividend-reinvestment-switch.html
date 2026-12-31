@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dividend reinvestment switch</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { margin: 0; background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+main { max-width: 960px; margin: 0 auto; padding: var(--sp-8) var(--sp-6) var(--sp-10); box-sizing: border-box; }
+main > *, .two > * { min-width: 0; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-6) var(--sp-12); align-items: start; margin-top: var(--sp-6); }
+.h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; overflow-wrap: anywhere; }
+.h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.big { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.lead { color: var(--text-muted); margin-top: 4px; max-width: 62ch; text-wrap: pretty; }
+.foot { margin-top: var(--sp-8); }
+.gap { display: grid; gap: var(--sp-5); align-content: start; } .gap > * { min-width: 0; }
+.tight { display: grid; gap: 4px; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; }
+.num { font-variant-numeric: tabular-nums; }
+.rows > li { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); padding: var(--sp-3) 0; border-top: 1px solid var(--line); min-width: 0; } .rows > li:last-child { border-bottom: 1px solid var(--line); } .rows > li > :first-child { min-width: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+@media (max-width: 760px) { main { padding: var(--sp-5) var(--sp-4) var(--sp-8); } .two { grid-template-columns: minmax(0, 1fr); margin-top: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } .wide-m { width: 100%; } }
+/* ---- this option ---- */
+main { max-width: 680px; }
+.sw { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-5); padding: var(--sp-5); border: 1px solid var(--line-press); border-radius: var(--r-lg); margin-top: var(--sp-5); cursor: pointer; } .sw b { display: block; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); } .sw > span { min-width: 0; }
+.sec { margin-top: var(--sp-8); } .sec .h2 { margin-bottom: var(--sp-2); }
+.rows small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .rows b { font-weight: var(--fw-medium); } .rows .e { text-align: right; flex: none; max-width: 50%; }
+@media (max-width: 760px) { .sw { padding: var(--sp-4); } .sw b { font-size: 18px; line-height: 25px; } }
+</style>
+</head>
+<body>
+<main><h1 class="h1">Dividends</h1>
+  <label class="sw"><span><b id="ti"></b><span class="quiet" id="tx"></span></span><input class="ui-switch ui-switch--lg" type="checkbox" role="switch" id="all" aria-label="Reinvest all dividends" aria-describedby="tx"></label>
+  <section class="sec" id="next"><h2 class="h2">Next payments</h2><ul class="rows" id="ls"></ul><p style="margin-top:8px"><button class="ui-btn ui-btn--link" id="more"></button></p></section>
+  <section class="sec" id="year"><h2 class="h2">In 2026 you were paid <span id="sum"></span></h2><p class="quiet" id="yt"></p></section>
+  <section class="sec ui-empty" id="no" hidden><h3>No dividends yet</h3><p>None of your holdings pays one. The switch counts from the first payment.</p></section>
+  <p class="quiet foot">Example data, not financial advice.</p>
+</main>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), D = ui.date, st = ui.state, esc = ui.escape, NOW = D.today();
+const M = (n) => ui.money(Math.round(n * 100) / 100).replace('.00', ''), M0 = (n) => ui.money(Math.round(n)).replace('.00', '');
+const set = (id, text) => { const e = $(id); if (e.textContent !== text) e.textContent = text; };
+const FUNDS = [['world', 'World Shares Fund', 61.2], ['local', 'Local Shares Fund', 38.45], ['bonds', 'Government Bonds Fund', 24.1], ['property', 'Harbour Property Trust', 412], ['bellwick', 'Bellwick Foods', 42.6], ['norrland', 'Norrland Energy', 8.72]].map(([id, name, price]) => ({ id, name, price }));
+const fund = (id) => FUNDS.find((f) => f.id === id);
+const units = (n) => n.toFixed(n < 10 ? 3 : 2);
+/* have: units owned. per: next dividend for one unit. pay: the day it is paid. until midnight before that day the choice can change. whole: only whole units can be bought */
+const HOLD = [
+  { id: 'world', have: 100, per: .842, pay: '2026-12-29', last: 312.4 }, { id: 'bellwick', have: 180, per: .31, pay: '2027-01-08', last: 104.4 }, { id: 'local', have: 60.08, per: .905, pay: '2027-01-15', last: 198.2 },
+  { id: 'norrland', have: 540, per: .055, pay: '2027-02-03', last: 56.1 }, { id: 'bonds', have: 78.42, per: .21, pay: '2027-02-12', last: 63.8 }, { id: 'property', have: 2, per: 9.4, pay: '2027-02-26', last: 71.2, whole: true }]
+  .map((h) => ({ ...h, ...fund(h.id), sum: Math.round(h.have * h.per * 100) / 100, on: !h.whole }));
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], dm = (iso) => { const d = D.fromIso(iso); return `${d.getDate()} ${MON[d.getMonth()]}`; };
+const buys = (h) => `buys ${units(h.sum / h.price)} more units`;
+/* ---- this option ---- */
+let on = st !== 'off', open = false, list = HOLD;
+$('ls').innerHTML = HOLD.map((h, i) => `<li data-i="${i}"><span><b>${h.name}</b><small>${i ? dm(h.pay) : 'Tomorrow. Change it before midnight.'}</small></span><span class="e"><b class="num">${ui.money(h.sum)}</b><small class="num" data-to></small></span></li>`).join('');
+const paid = HOLD.reduce((a, h) => a + h.last, 0); set('sum', ui.money(paid));
+function draw() { $('all').checked = on; set('ti', on ? 'Dividends buy more of the same' : 'Dividends go to your cash'); set('tx', on ? 'Each payment buys more of the share or fund it came from. No fee.' : 'Each payment is added to your cash account, ready to spend or invest.');
+  HOLD.forEach((h, i) => { const li = $('ls').children[i]; li.hidden = !open && i > 2; li.querySelector('[data-to]').textContent = !on ? 'to cash' : h.whole ? 'to cash, less than one unit' : buys(h); });
+  set('more', open ? 'Show fewer' : `Show all ${HOLD.length}`); $('more').setAttribute('aria-expanded', String(open)); set('yt', on ? 'It bought more units, and those now pay dividends too.' : 'It went to your cash account.'); }
+$('all').addEventListener('change', (e) => { on = e.target.checked; draw(); ui.toast(on ? 'Dividends now buy more of the same' : 'Dividends now go to your cash', { action: 'Undo', onAction() { on = !on; draw(); } }); });
+$('more').addEventListener('click', () => { open = !open; draw(); });
+if (st === 'none') { $('next').hidden = $('year').hidden = true; $('no').hidden = false; }
+draw();
+</script>
+</body>
+</html>

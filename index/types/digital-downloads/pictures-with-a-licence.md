@@ -80,3 +80,4 @@ Smaller rows, two or three pictures each. The picture opens over the full screen
 - [Digital product page with licence choice](https://mj1618.github.io/handfeel-ux-atlas/index/types/digital-downloads/digital-product-page.md): Preview on the left; on the right say who will use it, pay, and download on the spot.
 - [Free sample first](https://mj1618.github.io/handfeel-ux-atlas/index/types/digital-downloads/free-sample-first.md): Take a small part free, with no account, and buy the rest once it works for you.
 - [Media library pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages.md): Find the right picture, see if it may be used, and put it to work.
+- Alternative to [Rights statement on a record](https://mj1618.github.io/handfeel-ux-atlas/index/types/research-repositories/rights-statement.md) in Research repositories and rights statements: The record says "In copyright" and lists what you may do, what to ask for, and whom.

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Budget in boxes</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+[hidden] { display: none !important; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; } h1, h2 { text-wrap: balance; }
+h1 { font-size: 24px; line-height: 32px; letter-spacing: -.015em; font-weight: var(--fw-strong); } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.wrap { width: min(var(--w, 1120px), 100% - 64px); margin-inline: auto; } main.wrap { padding-block: 32px 64px; }
+.answer { font-size: 32px; line-height: 40px; letter-spacing: -.02em; font-weight: var(--fw-strong); text-wrap: balance; } .sub { font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); margin-top: 6px; max-width: 64ch; }
+@media (max-width: 640px) { .wrap { width: calc(100% - 32px); } main.wrap { padding-block: 20px 48px; } h1 { font-size: 22px; line-height: 28px; } .answer { font-size: 26px; line-height: 32px; } }
+.site { border-bottom: 1px solid var(--line); } .site .wrap { display: flex; align-items: center; min-height: 56px; } .brand { display: flex; align-items: center; gap: 10px; font-size: var(--fs-16); font-weight: var(--fw-strong); color: var(--text); text-decoration: none; } .brand svg { width: 24px; height: 24px; color: var(--accent); flex: none; }
+h1 { font-size: 32px; line-height: 40px; letter-spacing: -.02em; } @media (max-width: 640px) { h1 { font-size: 26px; line-height: 32px; } }
+.made { margin-top: 48px; color: var(--text-muted); font-size: var(--fs-13); }
+.top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; } .top .ui-crumbs { min-height: 28px; } .sum { margin-top: 2px; font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); } .sum b { color: var(--text); font-variant-numeric: tabular-nums; }
+main.wrap { padding-top: 16px; } .map { position: relative; height: 480px; margin-top: 20px; overflow: clip; border-radius: var(--r-lg); } .b { all: unset; box-sizing: border-box; position: absolute; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; hyphens: auto; padding: 12px 14px; background: color-mix(in oklab, var(--c1) 22%, var(--surface)); color: var(--text); overflow: hidden; border-radius: 4px; } button.b { cursor: pointer; } button.b:hover { background: color-mix(in oklab, var(--c1) 34%, var(--surface)); } .b:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; } .b b, .b span { display: block; } .b b { font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-medium); } .b .n { font-size: var(--fs); line-height: 1.2; letter-spacing: -.02em; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; margin-bottom: 4px; } .b small { display: block; font-size: var(--fs-13); line-height: 18px; margin-top: 4px; }
+.crumb { all: unset; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; color: var(--accent); padding-block: 6px; } .crumb:focus-visible { outline: 2px solid var(--accent); }
+@media (max-width: 640px) { .map { margin-top: 16px; } .b { padding: 8px 10px; } .b b { font-size: 14px; line-height: 18px; } .b small { display: none; } }
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap"><a class="brand" href="#top"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 2 8v2h20V8L12 2ZM4 12h3v7H4zM10.5 12h3v7h-3zM17 12h3v7h-3zM2 20.5h20V23H2z"/></svg>Westbrook Council</a></div></header>
+<main class="wrap" id="top">
+  <div class="top"><div><nav aria-label="Where you are"><ol class="ui-crumbs" id="crumbs"></ol></nav><h1 id="title" tabindex="-1" style="outline:0"></h1><p class="sum" id="sum"></p></div>
+    <span class="ui-segment" role="group" aria-label="Amounts" id="per"><button aria-pressed="true" data-value="all">Whole council</button><button aria-pressed="false" data-value="each">Per resident</button></span></div>
+  <div class="map" id="map"></div>
+  <p class="made">Press a box to look inside. Budget for July 2026 to June 2027. Example data for an invented council.</p>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+/* million dollars in 2026-27, and the change on the year before in percent. Totals are added up from the lines */
+const L = (name, v, ch) => ({ name, v, last: Math.round(v / (1 + ch / 100) * 10) / 10 }), G = (name, ...kids) => { const sum = k => Math.round(kids.reduce((s, x) => s + x[k], 0) * 10) / 10; return { name, kids, v: sum('v'), last: sum('last') }; };
+const SPENDING = G('All spending',
+  G('Care and support', G('Older people', L('Home care', 28.4, 6.1), L('Residential care', 24.1, 4.2), L('Day centres', 8.7, -2.4)), G('Children and families', L('Foster care', 19.8, 9.3), L('Social workers', 15.2, 3.5), L('Family centres', 8.5, 0)), G('Disability support', L('Supported living', 14.9, 7.2), L('Equipment and home changes', 5.6, 1.9), L('Respite care', 3.2, 0))),
+  G('Schools and learning', G('Primary schools', L('Teachers and staff', 36.2, 3.1), L('School buildings', 8.4, -6.5), L('School meals', 4.3, 5.8)), G('Secondary schools', L('Teachers and staff', 31.7, 2.9), L('School buildings', 7.1, 4.6), L('Exams and materials', 3.4, 0)), G('Early years', L('Kindergarten places', 9.6, 8.4), L('Playgroups', 3.9, 0))),
+  G('Roads and transport', G('Road repairs', L('Resurfacing', 18.9, 12.5), L('Potholes', 9.7, 5.1), L('Bridges', 6.2, -14.8)), G('Buses', L('Route subsidies', 16.5, 2.6), L('Free travel passes', 7.6, 1.4)), G('Street lighting', L('Electricity', 7.3, -8.9), L('Lamp repairs', 5.1, 0))),
+  G('Waste and streets', G('Bin collection', L('Household waste', 17.2, 2.1), L('Recycling', 10.1, 6.8), L('Garden waste', 4.3, 0)), G('Street cleaning', L('Cleaning crews', 9.1, 2.7), L('Machines', 3.8, -4.1)), G('Recycling centres', L('Centre staff', 4.7, 2.3), L('Transport', 3.6, 1.2))),
+  G('Parks, sport and culture', G('Parks', L('Gardeners', 10.4, 2.8), L('Playgrounds', 4.9, 22.5), L('Trees', 2.9, 11.6)), G('Libraries', L('Library staff', 9.3, 1.8), L('Books and digital', 3.1, 0), L('Library buildings', 2.2, -9.4)), G('Pools and sports centres', L('Running costs', 7.8, 4.9), L('Grants to clubs', 3.1, 0))),
+  G('Housing', G('Repairs to council homes', L('Planned repairs', 13.2, 3.9), L('Urgent repairs', 7.6, 8.2)), G('Homelessness', L('Temporary housing', 12.6, 15.7), L('Advice and prevention', 4.8, 6.4))),
+  G('Planning and safety', G('Planning', L('Planning applications', 7.4, 1.5), L('Local plan', 3.9, 0)), G('Community safety', L('Wardens', 4.9, 2.4), L('Street cameras', 2.3, 0)), G('Food and trading checks', L('Inspectors', 4.6, 2.6), L('Laboratory tests', 1.8, 0))),
+  G('Running the council', G('Offices and IT', L('IT systems', 8.1, 5.2), L('Office buildings', 5.5, -11.3)), G('Interest on loans', L('Interest on loans', 4.6, -3.7)), G('Elections and meetings', L('Elections', 2.4, 0), L('Councillors', 1.5, 0))));
+const INCOME = G('All income', G('Property rates', L('Homes', 151.3, 3.9), L('Businesses', 63.3, 2.8)), G('National grants', L('Schools grant', 84.2, 3.1), L('Care grant', 47.5, 5.6), L('Roads grant', 27.2, 0)), G('Fees and charges', L('Care contributions', 27.8, 4.4), L('Parking', 19.6, 1.8), L('Pools and halls', 16.1, 3.2), L('Planning fees', 8.9, 0)), G('Rent from council homes', L('Rent from council homes', 31.7, 2.5)), G('Savings used', L('Savings used', 8.4, 40)));
+const RESIDENTS = 214300, mil = v => '$' + v.toFixed(1) + 'm', each = v => '$' + Math.round(v * 1e6 / RESIDENTS).toLocaleString('en-AU');
+const change = x => (x.v / x.last - 1) * 100, share = (v, of) => { const p = v / of * 100; return (p < 10 ? p.toFixed(1) : Math.round(p)) + '%'; };
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+let path = [SPENDING], per = mil;
+/* squarified treemap: fill the shorter side, start a new row when the boxes would get longer and thinner */
+function squares(items, x, y, w, h) {
+  const out = [], total = items.reduce((s, i) => s + i.v, 0), k = w * h / total; let rest = [...items].sort((a, b) => b.v - a.v);
+  const worst = (row, side) => { const s = row.reduce((t, i) => t + i.v * k, 0); return Math.max(...row.map(i => { const a = i.v * k; return Math.max(side * side * a / (s * s), s * s / (side * side * a)); })); };
+  while (rest.length) { const side = Math.min(w, h), row = [rest.shift()]; while (rest.length && worst([...row, rest[0]], side) <= worst(row, side)) row.push(rest.shift());
+    const thick = row.reduce((t, i) => t + i.v * k, 0) / side; let at = 0; for (const i of row) { const len = i.v * k / thick; out.push(w >= h ? { i, x, y: y + at, w: thick, h: len } : { i, x: x + at, y, w: len, h: thick }); at += len; }
+    if (w >= h) { x += thick; w -= thick; } else { y += thick; h -= thick; } }
+  return out;
+}
+/* a phone is narrow: take the height at which the smallest box still holds its words */
+function fit(kids, W) { if (W > 600) return 480; let best = 0, H = 480; for (let h = 440; h <= 780; h += 20) { const s = Math.min(1, ...squares(kids, 0, 0, W + 4, h + 4).map(r => Math.min(r.w / 96, r.h / 108))); if (s > best + .01) { best = s; H = h; } } return H; }
+function draw(from) {
+  const at = path[path.length - 1], W = $('map').clientWidth, H = fit(at.kids, W), whole = path.length === 1;
+  $('crumbs').innerHTML = path.slice(0, -1).map((p, i) => `<li><button class="crumb" data-up="${i}">${p.name}</button></li>`).join('') + (whole ? '' : `<li aria-current="page">${at.name}</li>`);
+  $('title').textContent = whole ? 'Where the council\u2019s money goes' : at.name; const ch = change(at);
+  $('sum').innerHTML = `<b>${per(at.v)}</b> ${per === each ? 'for each resident ' : ''}in 2026\u201327, ${Math.abs(ch) < .5 ? 'about the same as' : `${Math.abs(ch).toFixed(0)}% ${ch > 0 ? 'more' : 'less'} than`} last year`;
+  $('map').style.height = H + 'px'; $('map').innerHTML = squares(at.kids, 0, 0, W + 4, H + 4).map(r => { const tag = r.i.kids ? 'button' : 'div', c = change(r.i), fs = Math.max(16, Math.min(40, Math.sqrt(r.w * r.h) / 7, (r.w - 26) / (per(r.i.v).length * .58))); return `<${tag} class="b" ${r.i.kids ? `data-to="${at.kids.indexOf(r.i)}"` : ''} style="left:${r.x}px;top:${r.y}px;width:${r.w - 4}px;height:${r.h - 4}px;--fs:${fs}px"><span class="n">${per(r.i.v)}</span><b>${r.i.name}</b>${r.h > 96 ? `<small>${r.i.kids ? share(r.i.v, at.v) : Math.abs(c) < .5 ? 'Same as last year' : `${Math.abs(c).toFixed(0)}% ${c > 0 ? 'more' : 'less'} than last year`}</small>` : ''}</${tag}>`; }).join('');
+  if (from && !calm.matches) $('map').animate([{ clipPath: `inset(${from.y}px ${W - from.x - from.w}px ${H - from.y - from.h}px ${from.x}px round 4px)`, opacity: .4 }, { clipPath: 'inset(0 0 0 0 round 0px)', opacity: 1 }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' });
+}
+$('map').addEventListener('click', e => { const b = e.target.closest('[data-to]'); if (!b) return; const from = { x: b.offsetLeft, y: b.offsetTop, w: b.offsetWidth, h: b.offsetHeight }; path = [...path, path[path.length - 1].kids[+b.dataset.to]]; draw(from); ui.settle($('map')); $('title').focus({ preventScroll: true }); });
+const up = i => { const was = path[i + 1]; path = path.slice(0, i + 1); draw(); $('map').querySelector(`[data-to="${path[i].kids.indexOf(was)}"]`)?.focus({ preventScroll: true }); };
+$('crumbs').addEventListener('click', e => { const b = e.target.closest('[data-up]'); if (b) up(+b.dataset.up); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && path.length > 1) up(path.length - 2); });
+$('per').addEventListener('ui:change', e => { per = e.detail.value === 'each' ? each : mil; draw(); });
+new ResizeObserver(() => draw()).observe($('map').parentElement);
+document.addEventListener('ui:state', () => { if (ui.state === 'inside') path = [SPENDING, SPENDING.kids[2]]; if (ui.state === 'last-level') path = [SPENDING, SPENDING.kids[2], SPENDING.kids[2].kids[0]]; if (ui.state === 'per-resident') { per = each; for (const b of $('per').children) b.setAttribute('aria-pressed', b.dataset.value === 'each'); } draw(); });
+</script>
+</body>
+</html>

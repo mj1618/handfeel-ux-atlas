@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wound photo timeline</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus { outline: 0; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 260px; min-width: 0; display: grid; gap: 4px; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+.with-icon { display: flex; align-items: flex-start; gap: 8px; } .with-icon .ui-icon { flex: none; margin-top: 1px; } .h1.with-icon .ui-icon { margin-top: 6px; }
+.is-good .ui-icon, .is-good.ui-icon { color: var(--good); } .is-warn .ui-icon { color: var(--warn); } .is-bad .ui-icon { color: var(--bad); }
+.foot { margin: 0; color: var(--text-muted); font-size: var(--fs-12); }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+.pic { display: block; width: 100%; height: auto; border-radius: var(--r-lg); background: var(--surface-2); }
+
+/* ---- this option ---- */
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-4); }
+.pair figure { margin: 0; display: grid; gap: var(--sp-2); min-width: 0; }
+.pair figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--sp-3); }
+.strip { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(84px, 1fr); gap: var(--sp-2); overflow-x: auto; padding: 3px; margin: -3px; }
+.strip button { display: grid; gap: 4px; padding: 4px 4px 6px; border: 1px solid transparent; border-radius: var(--r-lg); background: none; color: inherit; font: inherit; font-size: var(--fs-13); line-height: 18px; text-align: center; cursor: pointer; min-width: 0; }
+.strip button:hover { background: var(--wash-1); } .strip button[aria-pressed=true] { border-color: var(--accent); background: var(--wash-accent); }
+.strip .pic { border-radius: var(--r-md); } .strip b { font-weight: var(--fw-strong); } .strip small { font-size: var(--fs-12); color: var(--text-muted); }
+.size { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-4); }
+#chart:not([hidden]) { margin: 0; }
+@media (max-width: 640px) { .pair { gap: var(--sp-2); } .pair .quiet { flex-basis: 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap"><div id="view" style="display:contents"></div><figure class="ui-chart" id="chart" hidden><figcaption>Size, length × width in cm²</figcaption></figure><p class="foot">Example data and drawn pictures, not medical advice.</p></main>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="add" aria-labelledby="a-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="a-t">Today’s check</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <form id="f" novalidate><div class="ui-dialog__body ui-stack"><div id="shot"></div>
+  <div class="size"><div class="ui-field"><label class="ui-label" for="l">Length</label><div class="ui-control"><input class="ui-input ui-input--num" id="l" inputmode="decimal" autocomplete="off"><span class="ui-control__affix">cm</span></div><p class="ui-help">Last time 2.7</p></div>
+  <div class="ui-field"><label class="ui-label" for="w">Width</label><div class="ui-control"><input class="ui-input ui-input--num" id="w" inputmode="decimal" autocomplete="off"><span class="ui-control__affix">cm</span></div><p class="ui-help">Last time 1.9</p></div></div><p class="ui-error" id="f-e" hidden><i data-ui-icon="alert sm"></i><span>Write both sizes in cm, from 0 to 30. Closed is 0 and 0.</span></p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Save check</button></div></form></dialog>
+<script>
+/* ---- the same people and dates in every option of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date, icon = ui.icon, TODAY = D.iso(D.today());
+const MON = (d) => D.MONTHS[d.getMonth()].slice(0, 3);
+const short = (s) => { const d = D.fromIso(s); return `${d.getDate()} ${MON(d)}`; };
+const say = (s) => `${short(s)} ${s.slice(0, 4)}`;
+const day = (s) => `${D.DAYS[D.fromIso(s).getDay()].slice(0, 3)} ${short(s)}`;
+const plus = (s, n) => D.iso(D.addDays(D.fromIso(s), n));
+const days = (a, b) => Math.round((D.fromIso(b) - D.fromIso(a)) / 864e5) + 1;
+const count = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const S = ui.state;
+/* Draw a part again and keep the focus where it was; when that control is gone, go to the heading. */
+const paint = (el, html, to) => {
+  const had = document.activeElement, inside = el.contains(had), id = to || had?.id;
+  el.innerHTML = html;
+  if (inside || to) (id && $(id) || el.querySelector('h1, h2'))?.focus({ preventScroll: !to });
+};
+/* George had a new knee on 2 November. In hospital the bed left a pressure wound on his left heel; at home he trains the knee. */
+const P = { name: 'George Tran', born: '1955-04-19', nurse: 'Tomas Reyes', physio: 'Ines Carvalho' };
+/* date, length and width in cm, depth in mm, worst tissue 0 to 4, fluid 0 to 3 */
+const CHECKS = [['2026-11-09', 4.2, 3.1, 4, 3, 2], ['2026-11-16', 4.1, 3.0, 4, 3, 2], ['2026-11-23', 3.8, 2.8, 3, 3, 2], ['2026-11-30', 3.6, 2.6, 3, 3, 1], ['2026-12-07', 3.3, 2.4, 3, 2, 1], ['2026-12-14', 3.0, 2.1, 2, 2, 1], ['2026-12-21', 2.7, 1.9, 2, 2, 1]].map(([d, l, w, deep, tissue, fluid]) => ({ d, l, w, deep, tissue, fluid }));
+const TISSUE = ['Closed', 'New skin', 'Granulation', 'Slough', 'Dead tissue'], FLUID = ['None', 'Light', 'Moderate', 'Heavy'];
+const area = (c) => c.l * c.w, one = (n) => n.toFixed(1);
+/* PUSH 3.0: size 0 to 10, fluid 0 to 3, tissue 0 to 4. Lower is better. */
+const push = (c) => { const a = Math.round(area(c) * 10) / 10; return (a === 0 ? 0 : 1 + [0.3, 0.7, 1.1, 2.1, 3.1, 4.1, 8.1, 12.1, 24.1].filter((x) => a >= x).length) + c.fluid + c.tissue; };
+/* A drawn wound, true to size: one unit is one millimetre. "view" is x, y, width, height of what the camera sees. */
+const WOB = [1, 1.03, .97, .93, 1.0, 1.05, 1, .95, 1.04, 1.03, .95, .98];
+const edge = (c, k = 1, cx = 50, cy = 34) => WOB.map((r, i) => { const t = i / WOB.length * 2 * Math.PI - Math.PI / 2; return [cx + Math.cos(t) * c.w * 5 * k * (i % 6 ? r : 1), cy + Math.sin(t) * c.l * 5 * k * (i % 6 ? r : 1)]; });
+/* a closed curve that goes through every point */
+const curve = (p) => { const n = p.length, f = (v) => v.toFixed(2); return `M${f(p[0][0])} ${f(p[0][1])}` + p.map((b, i) => { const a = p[(i + n - 1) % n], c = p[(i + 1) % n], d = p[(i + 2) % n]; return `C${f(b[0] + (c[0] - a[0]) / 6)} ${f(b[1] + (c[1] - a[1]) / 6)} ${f(c[0] - (d[0] - b[0]) / 6)} ${f(c[1] - (d[1] - b[1]) / 6)} ${f(c[0])} ${f(c[1])}`; }).join('') + 'Z'; };
+let pics = 0;
+const photo = (c, { view = [10, 0, 80, 72], ruler = true, alt } = {}) => {
+  const u = 'w' + ++pics, closed = !c.l, e = closed ? { l: 1.6, w: 1 } : c, sl = c.tissue === 3;
+  const ticks = Array.from({ length: 61 }, (_, i) => `M${20 + i} 62v${i % 10 ? i % 5 ? 1.6 : 2.4 : 3.6}`).join('');
+  return `<svg class="pic" viewBox="${view.join(' ')}" role="img" aria-label="${alt || `Drawn photo of the wound, ${say(c.d)}`}"><defs>
+    <radialGradient id="${u}s" cx=".46" cy=".4" r=".8"><stop offset="0" stop-color="oklch(.83 .055 58)"/><stop offset=".6" stop-color="oklch(.76 .068 53)"/><stop offset="1" stop-color="oklch(.6 .07 48)"/></radialGradient>
+    <radialGradient id="${u}b" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="oklch(${sl ? '.5 .15 27' : '.58 .17 24'})"/><stop offset="1" stop-color="oklch(${sl ? '.4 .12 25' : '.47 .16 24'})"/></radialGradient>
+    <filter id="${u}f" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2.4"/></filter><filter id="${u}g"><feGaussianBlur stdDeviation=".7"/></filter></defs>
+    <rect x="-20" y="-20" width="150" height="120" fill="url(#${u}s)"/>
+    <path d="M-10 58C20 70 74 72 112 52M-6 8C24-2 78-2 108 12" fill="none" stroke="oklch(.62 .07 45)" stroke-width=".5" opacity=".5"/>
+    <path d="${curve(edge(e, closed ? 1.6 : 1.28))}" fill="oklch(.66 .13 28)" opacity="${closed ? .35 : .6}" filter="url(#${u}f)"/>
+    ${closed ? `<path d="${curve(edge(e))}" fill="oklch(.8 .06 30)"/>` : `<path d="${curve(edge(e, 1.07))}" fill="oklch(.78 .08 30)"/><path d="${curve(edge(e))}" fill="url(#${u}b)" stroke="oklch(.62 .12 27)" stroke-width=".5"/>
+    ${sl ? `<path d="${curve(edge({ l: e.l * .5, w: e.w * .42 }, 1, 50 - e.w * 1.5, 34 + e.l * 1.4))}" fill="oklch(.82 .1 92)" opacity=".85" filter="url(#${u}g)"/>` : ''}
+    <path d="${curve(edge({ l: e.l * .3, w: e.w * .16 }, 1, 50 + e.w * 2.4, 34 - e.l * 1.2))}" fill="oklch(.82 .08 25)" opacity=".32" filter="url(#${u}g)"/>`}
+    ${ruler ? `<g><rect x="16" y="62" width="68" height="9" rx=".6" fill="oklch(.98 0 0)"/><path d="${ticks}" stroke="oklch(.25 0 0)" stroke-width=".22"/>${[0, 1, 2, 3, 4, 5, 6].map((i) => `<text x="${20 + i * 10}" y="69.2" font-size="2.8" text-anchor="middle" fill="oklch(.25 0 0)" aria-hidden="true">${i}</text>`).join('')}</g>` : ''}</svg>`;
+};
+
+/* ---- this option ---- */
+let list = S === 'first-check' ? CHECKS.slice(0, 1) : [...CHECKS], left = 0;
+const today = (l, w) => ({ d: TODAY, l, w, deep: 2, tissue: l ? 2 : 0, fluid: l ? 1 : 0 });
+if (S === 'growing') list.push(today(3.1, 2.3)); if (S === 'today-saved') list.push(today(2.4, 1.6)); if (S === 'closed') list.push(today(0, 0));
+const size = (c) => c.l ? `${one(c.l)} × ${one(c.w)} cm` : 'Closed';
+const draw = (to) => {
+  const a = list[0], z = list.at(-1), before = list.at(-2), pc = Math.round((1 - area(z) / area(a)) * 100), due = z.d !== TODAY && S !== 'first-check', up = before && area(z) > area(before);
+  const h = list.length < 2 ? 'First check of the heel wound' : !z.l ? 'The heel wound has closed' : up ? 'Heel wound is larger than last week' : `Heel wound is ${pc}% smaller`;
+  const sub = list.length < 2 ? 'The next check shows whether it is healing.' : !z.l ? `It took ${Math.round((days(a.d, z.d) - 1) / 7)} weeks.` : up ? `${one(area(before))} cm² on ${short(before.d)}, now ${one(area(z))} cm². Tell the wound nurse today.` : `Since ${short(a.d)}. It was ${one(area(a))} cm², now ${one(area(z))} cm².`;
+  const fig = (c, t) => `<figure>${photo(c)}<figcaption><b>${t}</b><span class="quiet">${size(c)}</span></figcaption></figure>`;
+  paint($('view'), `<header class="head"><div><p class="quiet">${P.name}, left heel</p><h1 class="h1 with-icon ${up ? 'is-bad' : ''}" id="h" tabindex="-1">${up ? icon('alert') : ''}<span>${h}</span></h1><p class="p ui-muted">${sub}</p></div>${due ? '<div class="acts"><button class="ui-btn ui-btn--primary" id="new">Add today’s check</button></div>' : ''}</header>
+    <div class="pair" ${list.length < 2 ? 'style="grid-template-columns:minmax(0,520px)"' : ''}>${list.length > 1 ? fig(list[left], short(list[left].d)) : ''}${fig(z, z.d === TODAY ? 'Today' : short(z.d))}</div>
+    ${list.length > 1 ? `<section><h2 class="ui-sr">Every check</h2><div class="strip" role="group" aria-label="Compare with">${list.slice(0, -1).map((c, i) => `<button data-i="${i}" id="t${i}" aria-pressed="${i === left}">${photo(c, { ruler: false, view: [20, 6, 60, 56], alt: ' ' })}<b>${short(c.d)}</b><small>${one(area(c))} cm²</small></button>`).join('')}</div></section>` : ''}`, to);
+  $('chart').hidden = list.length < 2;
+  if (list.length > 1) ui.chart($('chart'), { type: 'line', height: 170, labels: list.map((c) => short(c.d)), series: [{ name: 'cm²', values: list.map((c) => +one(area(c))) }] });
+  document.querySelectorAll('.strip button').forEach((b) => b.onclick = () => { left = +b.dataset.i; const x = document.querySelector('.strip').scrollLeft; draw(); document.querySelector('.strip').scrollLeft = x; ui.say(`Compared with ${short(list[left].d)}`); });
+  if ($('new')) $('new').onclick = (e) => { open(e.currentTarget); };
+};
+const open = (by) => { $('shot').innerHTML = photo(today(2.4, 1.6), { view: [10, 4, 80, 68], alt: 'Photo just taken, with a ruler beside the wound' }); $('l').value = $('w').value = ''; $('f-e').hidden = true; ui.open('add', by); setTimeout(() => $('l').focus(), 60); };
+const num = (id) => { const t = $(id).value.trim().replace(',', '.'), v = parseFloat(t); return /^\d+(\.\d+)?$/.test(t) && v <= 30 ? v : null; };
+$('f').onsubmit = (e) => {
+  e.preventDefault(); const l = num('l'), w = num('w');
+  if (l === null || w === null || !l !== !w) { $('f-e').hidden = false; return $(l === null || (!l && w) ? 'l' : 'w').focus(); }
+  const c = today(l, w); list.push(c); ui.close('add');
+  setTimeout(() => { draw('h'); scrollTo(0, 0); ui.toast('Today’s check is saved', { action: 'Undo', onAction() { list = list.filter((x) => x !== c); draw('h'); } }); }, 30);
+};
+draw();
+if (S === 'adding') addEventListener('load', () => open($('new')));
+</script>
+</body>
+</html>

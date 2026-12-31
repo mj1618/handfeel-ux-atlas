@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unused code report</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* the page of somebody else, in a window */
+.site { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; background: var(--surface); min-width: 0; }
+.site__bar { display: flex; align-items: center; gap: var(--sp-2); padding: var(--sp-2) var(--sp-3); background: var(--surface-2); border-bottom: 1px solid var(--line); min-height: 44px; }
+.site__url { flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--sp-2); padding: 4px 12px; border-radius: 999px; background: var(--surface); font-size: var(--fs-13); color: var(--text-muted); }
+.site__url span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.shop { padding: var(--sp-6) clamp(16px, 5%, 48px) var(--sp-8); display: grid; gap: var(--sp-5); max-width: 620px; margin: 0 auto; }
+.shop__sum { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px var(--sp-4); margin: 0; padding: var(--sp-4) 0; border-block: 1px solid var(--line); }
+.shop__sum dt, .shop__sum dd { margin: 0; }
+.shop__sum dd { text-align: right; }
+.shop__sum [data-total] { font-weight: 600; font-size: var(--fs-16); }
+.shop__code { display: flex; gap: var(--sp-2); }
+.shop__code .ui-input { flex: 1; min-width: 0; }
+.shop .is-target { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.shop.is-picking [data-el] { cursor: crosshair; }
+.shop.is-picking [data-el]:hover, .shop.is-picking [data-el]:focus { outline: 2px dashed var(--accent); outline-offset: 3px; border-radius: 4px; }
+.shop__go { background: var(--strong); color: var(--on-strong); border-color: transparent; }
+.lab { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: var(--sp-6); padding: var(--sp-5) var(--sp-6); align-items: start; }
+.shop { padding: var(--sp-4) var(--sp-5) var(--sp-5); gap: var(--sp-4); }
+.rep { min-width: 0; }
+.rep__head { display: flex; justify-content: space-between; gap: var(--sp-3); align-items: start; }
+.rep__head .ui-btn { flex: none; }
+.big { margin: 0; font-size: var(--fs-24); line-height: 1.25; font-weight: 600; }
+.sub { margin: 4px 0 var(--sp-4); color: var(--text-muted); }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--bad); display: inline-block; margin-right: 6px; }
+.bar { height: 10px; background: color-mix(in oklab, var(--bad) 62%, var(--surface)); border-radius: 3px; overflow: hidden; min-width: 24px; }
+.bar span { display: block; height: 100%; background: color-mix(in oklab, var(--good) 75%, var(--surface)); transition: width var(--dur-3) var(--ease-out); }
+.track { min-width: 90px; }
+.fname { border: 0; background: none; font: inherit; font-weight: 500; color: inherit; padding: 4px 0; min-height: 32px; text-align: left; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; overflow-wrap: anywhere; }
+.fname:hover > span { text-decoration: underline; }
+.fname:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.fname .ui-icon { flex: none; color: var(--text-muted); }
+.fname[aria-expanded=true] .ui-icon { transform: rotate(90deg); }
+.funs { list-style: none; margin: 0; padding: 2px 0 8px 22px; }
+.funs li { display: flex; justify-content: space-between; gap: var(--sp-3); padding: 4px 0; }
+.funs code { font-family: var(--font-mono); font-size: 13px; }
+.funs p { margin: 6px 0 0; color: var(--text-muted); }
+.sum td { border-bottom: 0; }
+@media (max-width: 859px) { .lab { display: flex; flex-direction: column-reverse; align-items: stretch; padding: var(--sp-4); } }
+@media (max-width: 639px) { .fname { min-height: 44px; } }
+@media (prefers-reduced-motion: reduce) { .bar span { transition: none; } }
+</style>
+</head>
+<body>
+<main class="lab">
+  <div class="site"><div class="site__bar"><div class="site__url"><i data-ui-icon="globe sm"></i><span>test.harrowstreet.example/checkout</span></div></div>
+<div class="shop" id="shop">
+  <h2 class="ui-title" data-el="title">Checkout</h2>
+  <dl class="shop__sum">
+    <dt>Stoneware bowl, large</dt><dd class="ui-num">$68.00</dd>
+    <dt>Linen tea towel, 2</dt><dd class="ui-num">$36.00</dd>
+    <dt>Delivery</dt><dd class="ui-num">$9.50</dd>
+    <dt id="s-giftl" hidden>Gift wrap</dt><dd class="ui-num" id="s-gift" hidden>$4.00</dd>
+    <dt id="s-offl" hidden><span data-el="off">SPRING10, 10% off</span></dt><dd class="ui-num" id="s-off" hidden>&minus;$10.40</dd>
+    <dt data-total>Total</dt><dd class="ui-num" data-total><span data-el="total" id="s-total">$113.50</span></dd>
+  </dl>
+  <div class="ui-field"><label class="ui-label" for="s-email">Email</label><input class="ui-input" id="s-email" data-el="email" type="email" autocomplete="off"></div>
+  <div class="ui-field"><label class="ui-label" for="s-code">Discount code</label>
+    <div class="shop__code"><input class="ui-input" id="s-code" data-el="code" autocomplete="off" spellcheck="false"><button class="ui-btn ui-btn--lg" type="button" data-el="apply">Apply</button><button class="ui-btn ui-btn--lg" type="button" data-el="remove" hidden>Remove code</button></div>
+    <p class="ui-help" id="s-msg" data-el="message" hidden></p></div>
+  <label class="ui-choice"><input class="ui-check" type="checkbox" data-el="gift"><span>Gift wrap, $4.00</span></label>
+  <fieldset class="ui-choices"><legend>Pay with</legend>
+    <label class="ui-choice"><input class="ui-radio" type="radio" name="s-pay" data-el="card" checked><span>Card</span></label>
+    <label class="ui-choice"><input class="ui-radio" type="radio" name="s-pay" data-el="bank"><span>Bank transfer</span></label></fieldset>
+  <button class="ui-btn shop__go ui-btn--lg" type="button" data-el="place">Place order</button>
+  <div class="ui-alert ui-alert--good" id="s-done" hidden><i data-ui-icon="check-circle"></i><div class="ui-alert__body"><p class="ui-alert__title" data-el="done">Order placed</p><p>We have sent a receipt to <span id="s-to"></span>.</p></div></div>
+</div>
+  </div>
+  <section class="rep" aria-label="Unused code">
+    <div class="rep__head"><div><h1 class="big" id="big"></h1><p class="sub" id="sub" role="status"></p></div><button class="ui-btn" id="go"></button></div>
+    <div id="body"><div class="ui-toolbar"><span class="ui-segment" id="kind" role="group" aria-label="Kind"><button aria-pressed="true" data-value="all">All</button><button aria-pressed="false" data-value="js">Scripts</button><button aria-pressed="false" data-value="css">Styles</button></span>
+      <div class="ui-toolbar__end"><button class="ui-btn ui-btn--ghost" id="save"><i data-ui-icon="download"></i>Export</button></div></div>
+    <div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>File</th><th>Used so far</th><th class="is-num">Size</th><th class="is-num">Not used</th></tr></thead><tbody id="rows"></tbody></table></div></div>
+    <div class="ui-empty" id="empty" hidden><h3>Which code does this page really need?</h3><p>Start, then use the page the way customers do. Whatever they never touch stays red.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="first">Start and reload the page</button></div></div>
+  </section>
+</main>
+<script>
+/* the page under test: a small checkout that really works */
+const $ = (id) => document.getElementById(id);
+const shop = (() => {
+  const root = $('shop'), el = (k) => root.querySelector(`[data-el="${k}"]`);
+  const NAMES = { email: 'Email', code: 'Discount code', gift: 'Gift wrap', card: 'Card', bank: 'Bank transfer' };
+  const ROLE = { email: 'field', code: 'field', apply: 'button', remove: 'button', place: 'button', gift: 'checkbox', card: 'radio', bank: 'radio' };
+  let s = {}, button = 'Place order';
+  const total = () => 113.5 + (s.gift ? 4 : 0) - (s.off ? 10.4 : 0);
+  const say = (t) => { $('s-msg').hidden = !t; $('s-msg').textContent = t || ''; };
+  function draw() {
+    $('s-gift').hidden = $('s-giftl').hidden = !s.gift;
+    $('s-off').hidden = $('s-offl').hidden = !s.off;
+    el('apply').hidden = !!s.off; el('remove').hidden = !s.off;
+    $('s-total').textContent = ui.money(total());
+    $('s-done').hidden = !s.placed; el('place').hidden = !!s.placed; el('place').textContent = button;
+  }
+  function reset() {
+    s = {}; el('email').value = ''; el('code').value = ''; el('gift').checked = false; el('card').checked = true; say(''); draw();
+  }
+  function act(k) {
+    if (k === 'apply') {
+      const c = el('code').value.trim().toUpperCase();
+      s.off = c === 'SPRING10';
+      say(!c ? 'Type a code first' : s.off ? '' : c === 'AUTUMN5' ? 'AUTUMN5 ended on 31 May' : `We do not know the code ${c}`);
+    }
+    if (k === 'remove') { s.off = false; el('code').value = ''; say(''); }
+    if (k === 'gift') s.gift = el('gift').checked;
+    if (k === 'place') {
+      const ok = /^\S+@\S+\.\S+$/.test(el('email').value);
+      if (ok) { s.placed = true; $('s-to').textContent = el('email').value; } else say('');
+      el('email').setAttribute('aria-invalid', String(!ok));
+      if (!ok) ui.toast('Type your email address first', { kind: 'bad' });
+    } else if (k === 'email') el('email').removeAttribute('aria-invalid');
+    draw();
+  }
+  const listeners = [];
+  const tell = (e) => listeners.forEach((f) => f(e));
+  root.addEventListener('input', (e) => { const k = e.target.dataset.el; if (k === 'email' || k === 'code') { act(k); tell({ do: 'type', el: k, name: NAMES[k], value: e.target.value }); } });
+  root.addEventListener('change', (e) => { const k = e.target.dataset.el; if (k === 'gift' || k === 'card' || k === 'bank') { act(k); tell({ do: 'choose', el: k, name: NAMES[k], off: k === 'gift' && !e.target.checked }); } });
+  root.addEventListener('click', (e) => { const b = e.target.closest('button[data-el]'); if (!b || pick) return; const name = b.textContent; act(b.dataset.el); tell({ do: 'press', el: b.dataset.el, name }); });
+  /* pointing at something instead of using it */
+  let pick = null;
+  const stopPick = () => { if (!pick) return; pick = null; root.classList.remove('is-picking'); root.querySelectorAll('[data-tab]').forEach((n) => { n.removeAttribute('tabindex'); n.removeAttribute('data-tab'); }); };
+  function startPick(fn) {
+    stopPick(); pick = fn; root.classList.add('is-picking');
+    root.querySelectorAll('[data-el]:not(button, input)').forEach((n) => { n.tabIndex = 0; n.dataset.tab = ''; });
+  }
+  const text = (k) => { const n = el(k); return n.matches('input[type=checkbox], input[type=radio]') ? NAMES[k] : n.matches('input') ? n.value : n.textContent.trim(); };
+  const shown = (k) => !!el(k) && el(k).getClientRects().length > 0;
+  function take(e) {
+    if (!pick) return;
+    if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
+    e.preventDefault(); e.stopPropagation();
+    if (e.type !== 'click' && e.type !== 'keydown') return;
+    const n = e.target.closest('[data-el]') || e.target.closest('label')?.querySelector('[data-el]');
+    if (!n) return;
+    const fn = pick; stopPick(); fn(n.dataset.el);
+  }
+  for (const t of ['pointerdown', 'mousedown', 'click', 'keydown']) root.addEventListener(t, take, true);
+  const target = (k) => { root.querySelectorAll('.is-target').forEach((n) => n.classList.remove('is-target')); if (k && el(k)) el(k).classList.add('is-target'); };
+  /* do one step of a test; gives '' or what went wrong */
+  function perform(st) {
+    if (st.do === 'open') { reset(); return null; }
+    target(st.el);
+    if (st.do === 'check') {
+      const now = shown(st.el) ? text(st.el) : '';
+      return now === st.value ? null : { text: now ? `The page shows \u201c${now}\u201d` : `\u201c${st.value}\u201d is not on the page`, now };
+    }
+    if (!shown(st.el)) return { text: `\u201c${st.name}\u201d is not on the page` };
+    if (st.do === 'press' && el(st.el).textContent !== st.name) return { text: `There is no button \u201c${st.name}\u201d. The closest is \u201c${el(st.el).textContent}\u201d`, name: el(st.el).textContent };
+    if (st.do === 'type') el(st.el).value = st.value;
+    if (st.do === 'choose') el(st.el).checked = !st.off;
+    act(st.el); return null;
+  }
+  reset();
+  return { root, el, reset, perform, target, text, shown, startPick, stopPick, get picking() { return !!pick; }, NAMES, ROLE, on: (f) => listeners.push(f), rename(t) { button = t; draw(); } };
+})();
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+/* what was done so far joins into steps: typing in one field is one step */
+function addStep(steps, st, at = steps.length) {
+  const last = steps[at - 1];
+  if (st.do === 'type' && last && last.do === 'type' && last.el === st.el) { last.value = st.value; if (!st.value) { steps.splice(at - 1, 1); return at - 1; } return at; }
+  if (st.do === 'type' && !st.value) return at;
+  steps.splice(at, 0, { ...st }); return at + 1;
+}
+const SEED = [{ do: 'open', value: '/checkout' }, { do: 'type', el: 'email', name: 'Email', value: 'mara@oldfield.example' }, { do: 'type', el: 'code', name: 'Discount code', value: 'SPRING10' }];
+const REST = [{ do: 'press', el: 'apply', name: 'Apply' }, { do: 'check', el: 'total', value: '$103.10' }, { do: 'press', el: 'place', name: 'Place order' }, { do: 'check', el: 'done', value: 'Order placed' }];
+/* file, kind, functions [name, KB, used when] : 'load' runs at once, '' needs something this page does not have */
+const FILES = [
+  ['charts.js', 'js', [['drawAxis()', 96, ''], ['drawLines()', 124, ''], ['drawTooltip()', 98, '']]],
+  ['checkout.js', 'js', [['start()', 118, 'load'], ['checkEmail()', 22, 'email'], ['applyCode()', 34, 'apply'], ['removeCode()', 12, 'remove'], ['addGiftWrap()', 18, 'gift'], ['placeOrder()', 86, 'place'], ['editAddress()', 74, '']]],
+  ['payments.js', 'js', [['start()', 58, 'load'], ['cardForm()', 72, 'load'], ['bankDetails()', 64, 'bank'], ['payLater()', 92, '']]],
+  ['site.css', 'css', [['Buttons, fields, page', 42, 'load'], ['Messages', 9, 'message'], ['Product pages', 58, ''], ['Blog', 39, '']]],
+  ['fonts.css', 'css', [['Letters', 6, 'load']]],
+];
+let used, mode = 'on', open = new Set(), kind = 'all';
+const kb = (n) => `${n} KB`;
+const mb = (n) => n >= 1000 ? `${(n / 1000).toFixed(1)} MB` : kb(n);
+const tot = (f, un) => f[2].reduce((n, x) => n + (!un || !used.has(x[2]) ? x[1] : 0), 0);
+function draw() {
+  const list = FILES.filter((f) => kind === 'all' || f[1] === kind).map((f) => [f, tot(f), tot(f, true)]).sort((a, b) => b[2] - a[2]);
+  const all = list.reduce((n, x) => n + x[1], 0), un = list.reduce((n, x) => n + x[2], 0), idle = mode === 'idle';
+  $('body').hidden = idle; $('empty').hidden = !idle; $('go').hidden = idle; $('sub').parentElement.hidden = idle;
+  $('big').textContent = `${mb(un)} of ${mb(all)} not used`;
+  $('sub').innerHTML = mode === 'on' ? '<span class="dot"></span>Recording. Use the page and watch the red shrink.' : 'In this one visit. Other customers may need it.';
+  $('go').textContent = mode === 'on' ? 'Stop' : 'Start again';
+  $('rows').innerHTML = list.map(([f, a, u]) => { const o = open.has(f[0]); return `<tr><td data-m="title"><button class="fname" data-f="${f[0]}" aria-expanded="${o}">${ui.icon('chevron-right', 'sm')}<span>${f[0]}</span></button></td><td class="track" data-m="meta"><div class="bar" role="img" aria-label="${Math.round((a - u) / a * 100)}% used" style="width:${Math.max(6, a / 364 * 100)}%"><span style="width:${(a - u) / a * 100}%"></span></div></td><td class="is-num" data-m="meta-end">${kb(a)}</td><td class="is-num" data-m="end">${u ? `<b>${kb(u)}</b>` : '<span class="ui-muted">0 KB</span>'}</td></tr>${o ? `<tr class="ui-table__expand"><td colspan="4" data-m="check"><ul class="funs">${f[2].filter((x) => !used.has(x[2])).map((x) => `<li><code>${x[0]}</code><span class="ui-num">${kb(x[1])}</span></li>`).join('') || '<li>All of it was used</li>'}${u === a ? '<li><p>Nothing in this file ran. Load it only on the pages that need it.</p></li>' : ''}</ul></td></tr>` : ''}`; }).join('');
+}
+const mark = (...k) => { const n = used.size; k.forEach((x) => used.add(x)); if (used.size > n) draw(); };
+shop.on((e) => { if (mode !== 'on') return; mark(e.el); if (e.el === 'apply' && !$('s-msg').hidden) mark('message'); });
+$('rows').addEventListener('click', (e) => { const f = e.target.closest('[data-f]')?.dataset.f; if (!f) return; open.has(f) ? open.delete(f) : open.add(f); draw(); $('rows').querySelector(`[data-f="${f}"]`).focus(); });
+$('kind').addEventListener('ui:change', (e) => { kind = e.detail.value; draw(); });
+const begin = () => { shop.reset(); used = new Set(['load']); open.clear(); mode = 'on'; draw(); $('go').focus(); };
+$('first').onclick = begin;
+$('go').onclick = () => { if (mode === 'on') { mode = 'off'; draw(); } else begin(); };
+$('save').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(FILES.map((f) => ({ file: f[0], kb: tot(f), unusedKb: tot(f, true) })), null, 2)], { type: 'application/json' })); a.download = 'unused-code.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); ui.toast('Saved as unused-code.json'); };
+document.addEventListener('ui:state', () => {
+  const s = ui.state; shop.reset(); used = new Set(['load']); open = new Set(); mode = s === 'start' ? 'idle' : 'on';
+  if (s !== 'start') { for (const x of SEED.slice(1)) shop.perform(x); shop.target(); used.add('email'); }
+  if (s === 'stopped' || s === 'file-open') { REST.forEach((x) => shop.perform(x)); shop.target(); ['apply', 'place'].forEach((x) => used.add(x)); mode = 'off'; }
+  if (s === 'file-open') open.add('checkout.js');
+  draw();
+});
+</script>
+</body>
+</html>

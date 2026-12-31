@@ -1,0 +1,893 @@
+{
+  "id": "automated-tests",
+  "name": "Automated tests: record and find gaps",
+  "section": "files-content",
+  "job": "Make tests that run by themselves, and see what they never touch.",
+  "summary": "Record clicks as a test, in words or code, and see which lines, files, changes and buttons no test reaches.",
+  "usefulness": 21,
+  "aka": [
+    "test recorder",
+    "record a test",
+    "record and play",
+    "record and replay",
+    "user flow recorder",
+    "synthetic test recorder",
+    "browser check",
+    "no-code test",
+    "codegen",
+    "end-to-end test",
+    "code coverage",
+    "coverage report",
+    "tested lines",
+    "untested lines",
+    "line coverage",
+    "branch coverage",
+    "patch coverage",
+    "diff coverage",
+    "unused code",
+    "dead code",
+    "UI coverage"
+  ],
+  "tags": [
+    "testing",
+    "code",
+    "developer",
+    "quality",
+    "coverage"
+  ],
+  "decide": [
+    {
+      "if": "People who do not write code should make tests",
+      "use": "step-recorder",
+      "because": "Each click becomes a sentence they can read, change and repair."
+    },
+    {
+      "if": "Tests live in the repository with the code",
+      "use": "code-recorder",
+      "because": "It writes the lines you would have typed, and you copy them."
+    },
+    {
+      "if": "Somebody is about to write the missing tests",
+      "use": "coverage-in-the-code",
+      "because": "The untested line stands in its place, with the case that reaches it."
+    },
+    {
+      "if": "You choose where to start in a whole project",
+      "use": "coverage-by-file",
+      "because": "The file with the most untested lines is on top."
+    },
+    {
+      "if": "You want to stop new code going in without tests",
+      "use": "coverage-of-a-change",
+      "because": "It judges only the lines of this change, not old sins."
+    },
+    {
+      "if": "A page loads slowly and you look for ballast",
+      "use": "unused-code-report",
+      "because": "It weighs what was loaded for nothing, in KB."
+    },
+    {
+      "if": "Testers think in buttons and pages, not in lines",
+      "use": "untested-parts-of-the-page",
+      "because": "The gap is marked on the button itself, with Record a test beside it."
+    }
+  ],
+  "compare": {
+    "criteria": [
+      "Answers",
+      "For whom",
+      "Shown as",
+      "Needs",
+      "Next step"
+    ],
+    "rows": {
+      "step-recorder": [
+        "Does this path still work?",
+        "Anybody",
+        "Steps in words",
+        "A page to click through",
+        "Run and save"
+      ],
+      "code-recorder": [
+        "How do I write this test?",
+        "Developers",
+        "Lines of code",
+        "A page to click through",
+        "Copy into the project"
+      ],
+      "coverage-in-the-code": [
+        "Which lines are untested?",
+        "Developers",
+        "Coloured lines",
+        "One test run",
+        "Write that case"
+      ],
+      "coverage-by-file": [
+        "Which files are worst?",
+        "Developers, team leads",
+        "List with bars",
+        "One test run",
+        "Open the worst file"
+      ],
+      "coverage-of-a-change": [
+        "Is this change tested?",
+        "Reviewers",
+        "Only the untested lines",
+        "Run before and after",
+        "Test, or give a reason"
+      ],
+      "unused-code-report": [
+        "What was loaded for nothing?",
+        "Web developers",
+        "Files by wasted KB",
+        "One visit to the page",
+        "Load it later"
+      ],
+      "untested-parts-of-the-page": [
+        "Which buttons are untested?",
+        "Testers, product people",
+        "Marks on the page",
+        "Tests that use the page",
+        "Record the missing test"
+      ]
+    }
+  },
+  "smallVariations": [
+    "Steps at the right, at the left or in a window of their own",
+    "A small picture beside each step",
+    "Slow, normal or fast replay, and a stop mark at a step",
+    "Coverage counted by line, by branch or by function",
+    "Bars alone or with a mark for the goal",
+    "Red and green, or blue and orange for people who mix them up; the count stays either way",
+    "The language of the code: any that your test tool speaks",
+    "Export as CSV, JSON or a file of the test tool"
+  ],
+  "pitfalls": [
+    "A recording with no check at the end. It passes as long as nothing crashes, so say that a check is missing.",
+    "Finding buttons by their place in the page. After the next redesign every test breaks. Use the name people see, then a test id.",
+    "One step for each letter typed. Join typing in one field into one step.",
+    "Only a red cross when a step fails. Say what was looked for, what is there instead, and offer the repair.",
+    "A single percentage as the main thing. It hides which part is missing: show the number of untested lines.",
+    "Calling a line tested because it ran. It ran, that is all: write “ran 9 times”, and mark conditions that only went one way.",
+    "Colours left on lines that changed since the run. Take them away and say so.",
+    "Showing unused code as dead code. It was not needed in this one visit.",
+    "Secrets in recordings: passwords and card numbers must become variables.",
+    "A strict coverage goal with no way out. People then write empty tests. Let them leave lines out with a reason everybody can read."
+  ],
+  "usedIn": [
+    "browser-ide",
+    "pull-requests"
+  ],
+  "goesWith": [
+    "software-testing",
+    "browser-dev-tools",
+    "browser-ide",
+    "code-reviews",
+    "code-editors"
+  ],
+  "sources": [
+    {
+      "title": "Record, replay, and measure user flows",
+      "url": "https://developer.chrome.com/docs/devtools/recorder",
+      "publisher": "Chrome for Developers",
+      "howUsed": "Recording into steps, several ways to find an element, replay that waits for the element. Basis for step-recorder.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Recorder features reference",
+      "url": "https://developer.chrome.com/docs/devtools/recorder/reference",
+      "publisher": "Chrome for Developers",
+      "howUsed": "Checks during recording, editing steps, replay speeds, steps and code side by side.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Browser test steps",
+      "url": "https://docs.datadoghq.com/synthetics/browser_tests/test_steps/",
+      "publisher": "Datadog",
+      "howUsed": "Recording in a second view, new steps at a cursor, and the rule that a test ends with a check.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Test generator",
+      "url": "https://playwright.dev/docs/codegen",
+      "publisher": "Playwright",
+      "howUsed": "Code written live, check by pointing (is there, text, value), pick locator, several languages. Basis for code-recorder.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Coverage: find unused JavaScript and CSS",
+      "url": "https://developer.chrome.com/docs/devtools/coverage",
+      "publisher": "Chrome for Developers",
+      "howUsed": "Files with total and unused bytes, a bar, a type filter, export. Basis for unused-code-report.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Code coverage results",
+      "url": "https://www.jetbrains.com/help/idea/viewing-code-coverage-results.html",
+      "publisher": "JetBrains",
+      "howUsed": "Green, yellow and red beside the lines, hits on press, shares by folder and class. Basis for coverage-in-the-code and coverage-by-file.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Pull request comments",
+      "url": "https://docs.codecov.com/docs/pull-request-comments",
+      "publisher": "Codecov",
+      "howUsed": "Coverage of the change alone, missing lines, list of files touched. Basis for coverage-of-a-change.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "UI Coverage introduction",
+      "url": "https://docs.cypress.io/ui-coverage/get-started/introduction",
+      "publisher": "Cypress",
+      "howUsed": "Tested and untested elements marked on a picture of the page, with a score for each page. Basis for untested-parts-of-the-page.",
+      "accessed": "2026-12-31",
+      "verified": true
+    }
+  ],
+  "created": "2026-12-31",
+  "variants": [
+    {
+      "id": "step-recorder",
+      "name": "Test recorder with steps in words",
+      "usefulness": 21,
+      "idea": "Use the page once. Each click becomes a sentence, and the list runs again by itself.",
+      "bestFor": "Shops, forms and sign-ups that must keep working, tested by people who know the business",
+      "avoidWhen": "Tests that need loops, set-up data or many variants of the same path",
+      "tradeoffs": {
+        "gains": [
+          "Nobody has to write code",
+          "A failed step says what changed and offers the repair",
+          "Steps can be read aloud in a meeting"
+        ],
+        "costs": [
+          "Long paths become long lists",
+          "Anything clever needs code after all"
+        ]
+      },
+      "seenIn": [
+        "Chrome DevTools (Recorder panel)",
+        "Datadog (browser test recorder)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "The page under test in a window with its address; a red frame while recording",
+          "Name of the test, to type over",
+          "State: Recording, not run yet, Running, Passed, Failed at step 6 of 7",
+          "Numbered steps: verb, then the thing in bold",
+          "A menu at each step: Change the text, Move up, Move down, Delete",
+          "Two buttons at the end: the next thing to do is filled"
+        ],
+        "flow": [
+          "Press Record. The page starts fresh and “Open /checkout” is step 1",
+          "Use the page. Each press, choice or typed field adds a step at the end",
+          "Press Add a check, then press what must be there: “Check that $103.10 is shown”",
+          "Press Stop recording, then Run test",
+          "The page plays by itself: the step at work is marked, the element it uses gets a frame, done steps get a tick",
+          "All passed: Save test. One failed: the run stops there and says why under the step"
+        ],
+        "behaviour": [
+          "Typing in one field is one step, however many keys; an emptied field takes its step away",
+          "A button is found by the name people see",
+          "While pointing for a check the page does nothing; the element under the pointer gets a dashed frame",
+          "On replay each step takes at least 0.45 s, so it can be followed. In a real product, wait up to 60 s for an element, and let people set it",
+          "A button with a new name: “There is no button “Place order”. The closest is “Pay now””, with “Press “Pay now” instead”. That changes the step and runs the test again",
+          "A check with another value: “Expect “$113.50” instead”",
+          "“Record again from here” cuts the list before the failed step and goes on recording",
+          "Changing, moving or deleting a step takes the result away: “7 steps, not run yet”. Delete can be undone",
+          "No check in the test: one line says so"
+        ],
+        "states": [
+          "default: recording, three steps so far",
+          "start: empty, one sentence and Record",
+          "recorded: seven steps, Run test",
+          "passed: ticks and Save test",
+          "failed: step 6 with reason and repair"
+        ],
+        "keyboard": [
+          "Tab through the page as usual; it is recorded the same way",
+          "While pointing: Tab to an element, Enter takes it, Escape cancels",
+          "Arrow keys inside the step menu"
+        ],
+        "phone": "The page comes first and the steps below it. The bar at the bottom shows the last step or the result above the two buttons. After a failure it scrolls to the failed step.",
+        "a11y": [
+          "The state is announced: “Step 4: Press Apply”, “Failed at step 6”",
+          "Ticks and crosses have words for screen readers",
+          "After a step moves, the focus goes with it"
+        ],
+        "copy": [
+          "Verb first: Open, Type, Press, Choose, Check that",
+          "Name things as the page does, never by code"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Record on the phone itself, with the steps in a sheet that shows the last one"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "Page and steps side by side when held wide"
+        }
+      ],
+      "alternatives": [
+        "code-recorder",
+        "software-testing/test-case-runner",
+        "untested-parts-of-the-page"
+      ],
+      "states": [
+        "default",
+        "start",
+        "recorded",
+        "passed",
+        "failed"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "coverage-in-the-code",
+      "name": "Coverage colours in the code",
+      "usefulness": 20,
+      "idea": "Beside each line: how often tests ran it. Lines no test ran are red.",
+      "bestFor": "Writing the missing tests for one file",
+      "avoidWhen": "Deciding where to start in a large project",
+      "tradeoffs": {
+        "gains": [
+          "The gap is where the code is",
+          "Says which case is missing, not only which line"
+        ],
+        "costs": [
+          "One file at a time",
+          "Colour on every line is loud when you are not looking for gaps"
+        ]
+      },
+      "seenIn": [
+        "JetBrains IDEs (green, yellow and red beside the lines, hits on press)",
+        "Chrome DevTools (marks unused lines beside the line numbers)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "File name and “5 of 13 lines have no test”",
+          "Switch “Only untested parts” and button “Next gap”",
+          "Code with a column in front: count and colour. Then line numbers",
+          "Key with three colours below"
+        ],
+        "flow": [
+          "Open a file. Red lines stand out",
+          "Press Next gap: it scrolls to the gap, marks the line and says when the line would run",
+          "Press any count to see the tests that ran it",
+          "Switch on “Only untested parts”: covered code folds into “Lines 1 to 7”, press to unfold"
+        ],
+        "behaviour": [
+          "Green: ran. Amber: a condition that only ever went one way. Red: never ran",
+          "Lines that cannot run (blank, brackets, imports) have no colour and do not count",
+          "Red lines are washed over their whole width, green and amber only in front, so red wins",
+          "Neighbouring red lines are one gap. Next gap goes round and shows “Gap 2 of 4”",
+          "The reason comes from the nearest condition above, in words and as code",
+          "Two lines of context stay around each gap when folded",
+          "Lines changed after the run lose their colour, with a notice and Run tests"
+        ],
+        "states": [
+          "default: four gaps",
+          "gap-explained: the card for line 10",
+          "only-gaps: the rest folded",
+          "code-changed: four lines without a result",
+          "all-tested: “All 13 lines have a test”, no button"
+        ],
+        "keyboard": [
+          "N: next gap",
+          "Tab: from count to count, Enter opens the card, Escape closes it"
+        ],
+        "phone": "The count column stays while the code scrolls sideways. The card comes up as a sheet.",
+        "a11y": [
+          "Each count is a button: “Line 10, no test”",
+          "Count and 0× carry the meaning without colour",
+          "Focus goes to the line of the gap"
+        ],
+        "copy": [
+          "“No test runs line 10. It runs when the code has ended”",
+          "Never “bad code” or “error”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Reading only: gaps folded by default, the reason in a sheet"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The same page, the card stays beside the line"
+        }
+      ],
+      "alternatives": [
+        "coverage-by-file",
+        "coverage-of-a-change",
+        "code-editors/marks-beside-the-lines"
+      ],
+      "states": [
+        "default",
+        "gap-explained",
+        "only-gaps",
+        "code-changed",
+        "all-tested"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "coverage-by-file",
+      "name": "Files with coverage bars",
+      "usefulness": 19,
+      "idea": "All files with a bar for the tested part. The one with most untested lines is on top.",
+      "bestFor": "Choosing where the next hour of testing helps most",
+      "avoidWhen": "Checking one change before it goes in",
+      "tradeoffs": {
+        "gains": [
+          "The worst file is seen at once",
+          "Search, folders and goal in one page"
+        ],
+        "costs": [
+          "A number per file does not say whether the gap matters",
+          "Invites chasing 100%"
+        ]
+      },
+      "seenIn": [
+        "JetBrains IDEs (coverage window by folder and class)",
+        "Codecov (list of files with their share)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Big figure: 76% tested, and “222 of 928 lines have no test”",
+          "Search, “Under the goal of 80%”, Files or Folders",
+          "Rows: file, bar with a mark at the goal, share, lines without a test"
+        ],
+        "flow": [
+          "Read the top row: that file has the most to gain",
+          "Press a file: its gaps open below, with line numbers and what is there",
+          "Switch to Folders to see areas; press a folder to open it",
+          "Press a column head to sort another way"
+        ],
+        "behaviour": [
+          "Sorted by the number of untested lines, not by share: a small file at 60% can wait",
+          "A share is never rounded up to 100% while a line is missing",
+          "A file without gaps cannot be opened",
+          "The goal filter keeps files below 80%; search and filter work together",
+          "In folders the figures are sums, and a search opens the folders with hits"
+        ],
+        "states": [
+          "default: files, worst first",
+          "folders: checkout open",
+          "below-goal: only files under 80%",
+          "all-good: all at 100%",
+          "no-report: Run tests, and no invented 0%"
+        ],
+        "keyboard": [
+          "Tab to a file, Enter opens its gaps",
+          "Enter on a column head sorts, again turns it round"
+        ],
+        "phone": "Each row becomes two lines: name and missing lines, then bar and share.",
+        "a11y": [
+          "The bar has a text: “61% tested”",
+          "Open files are announced as expanded"
+        ],
+        "copy": [
+          "“Lines without a test” instead of “missed statements”",
+          "Name the gap by what happens there: “when the card has expired”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "A list to look at: figure on top, worst files below"
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "Only the big figure and the three worst files on the team screen"
+        }
+      ],
+      "alternatives": [
+        "coverage-in-the-code",
+        "coverage-of-a-change",
+        "unused-code-report"
+      ],
+      "states": [
+        "default",
+        "folders",
+        "below-goal",
+        "all-good",
+        "no-report"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "coverage-of-a-change",
+      "name": "Coverage of a change",
+      "usefulness": 18,
+      "idea": "Before merging: only the lines you changed that no test runs.",
+      "bestFor": "Teams that review changes and want new code tested from now on",
+      "avoidWhen": "Projects without reviews, or a first look at an old code base",
+      "tradeoffs": {
+        "gains": [
+          "Fair: nobody pays for old gaps",
+          "Short: three places instead of a whole report",
+          "Leaves a reason where a test makes no sense"
+        ],
+        "costs": [
+          "Needs a test run for every change",
+          "Moving old code counts as new"
+        ]
+      },
+      "seenIn": [
+        "Codecov (share of the changed lines, missing lines, files touched)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title of the change",
+          "Verdict: 61%, “5 of 13 changed lines have no test”, “Merging needs 80%”, bar with a mark at the goal, Merge",
+          "“3 places without a test” and a switch “Show tested lines too”",
+          "One box per file. Each place: what it is, Leave out, and the lines"
+        ],
+        "flow": [
+          "Read the verdict",
+          "Go through the places. Write a test, and the place goes away with the next run",
+          "Or press Leave out and write why. The share is counted again at once",
+          "At 80% Merge becomes the filled button"
+        ],
+        "behaviour": [
+          "Only added and changed lines count, and only those that can run",
+          "Tested lines are hidden until asked for",
+          "Left-out lines stay visible with their reason and can be counted again",
+          "A reason has at least three letters, and everybody who reviews sees it",
+          "Merge before the goal says what is missing instead of doing nothing",
+          "While tests run there is no figure, not 0%",
+          "After merging the page stays as a record"
+        ],
+        "states": [
+          "default: 61%, merging waits",
+          "left-out: two places with reasons, above the goal",
+          "tests-running: about 2 minutes left",
+          "all-tested: 100%, all changed lines shown"
+        ],
+        "keyboard": [
+          "Tab from place to place",
+          "Enter in the reason field leaves the lines out"
+        ],
+        "phone": "The verdict stacks, with Merge across the whole width. Code scrolls sideways inside its box.",
+        "a11y": [
+          "The new share is announced after each answer",
+          "Focus goes to “Count it again” after leaving out",
+          "“No test” is written, not only red"
+        ],
+        "copy": [
+          "“Merging needs 80%”, not “Quality gate failed”",
+          "“Leave out”, with a reason, not “Ignore”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The verdict as a message, with the places to look at"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The same page"
+        }
+      ],
+      "alternatives": [
+        "coverage-in-the-code",
+        "pull-requests/merge-box",
+        "code-reviews/all-files-diff"
+      ],
+      "states": [
+        "default",
+        "left-out",
+        "tests-running",
+        "all-tested"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "code-recorder",
+      "name": "Test recorder that writes code",
+      "usefulness": 17,
+      "idea": "Use the page and watch the test appear as code, line by line, ready to copy.",
+      "bestFor": "Developers who keep tests with the code and want a quick first draft",
+      "avoidWhen": "People who do not read code",
+      "tradeoffs": {
+        "gains": [
+          "The result is an ordinary test file",
+          "You learn the test language by watching",
+          "No lock-in to a recorder"
+        ],
+        "costs": [
+          "Needs somebody who can read it",
+          "The draft wants tidying by hand"
+        ]
+      },
+      "seenIn": [
+        "Playwright (test generator)",
+        "Chrome DevTools (code beside the steps)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "The page at the left",
+          "Bar: Recording on or off, Check it is there, Check its text, Find element, the language",
+          "Code with line numbers; the new line is washed, a line in the accent shows where the next one goes",
+          "Bottom: what happens now, Run, Copy code"
+        ],
+        "flow": [
+          "Use the page: each action adds a line",
+          "Press a check, then the element: the line is written for you",
+          "Press a line to add the next ones after it; its element gets a frame on the page",
+          "Press Find element and point: you get the way the test finds it, with others to choose, and “Finds 1 element”",
+          "Choose the language: the same steps are written again",
+          "Copy code"
+        ],
+        "behaviour": [
+          "Elements are found by role and name first, then label, text, test id, and place in the page last",
+          "Typing in one field changes the same line",
+          "Pressing a line does not change the page",
+          "Run stops recording, goes line by line and stops at the first red one, with the reason below it",
+          "Deleting a line can be undone",
+          "Buttons of the bar stay pressed while they wait for a press on the page"
+        ],
+        "states": [
+          "default: recording, five lines",
+          "find-element: ways to find the total",
+          "passed: all lines ticked",
+          "failed: stopped at line 7 with the reason"
+        ],
+        "keyboard": [
+          "Escape: stop pointing",
+          "Tab and Enter pick an element while pointing",
+          "Enter on a line: go on after it"
+        ],
+        "phone": "Page, then code, which wraps instead of scrolling. Run and Copy stay at the bottom, with “Line 6 added”.",
+        "a11y": [
+          "Lines are buttons with their code as the name",
+          "What happens is announced in the bar at the bottom"
+        ],
+        "copy": [
+          "“Check it is there” and “Check its text”, not “assertVisible”",
+          "“Finds 1 element” before anything is copied"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Record there, send the code to the computer"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "Page above, code below"
+        }
+      ],
+      "alternatives": [
+        "step-recorder",
+        "browser-dev-tools/element-inspector",
+        "browser-ide/test-explorer-with-watch"
+      ],
+      "states": [
+        "default",
+        "find-element",
+        "passed",
+        "failed"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "unused-code-report",
+      "name": "Unused code report",
+      "usefulness": 15,
+      "idea": "Which files the page loaded for nothing, and how many KB. It counts while you use the page.",
+      "bestFor": "Pages that load slowly and carry code from other pages",
+      "avoidWhen": "Finding missing tests: used is not the same as tested",
+      "tradeoffs": {
+        "gains": [
+          "Shows ballast in KB, so the gain is clear",
+          "No test needed, one visit is enough"
+        ],
+        "costs": [
+          "One visit is not all visitors",
+          "Tempts people to delete code that is needed elsewhere"
+        ]
+      },
+      "seenIn": [
+        "Chrome DevTools (Coverage panel: total and unused bytes, bar, type filter, export)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "The page in use at the left",
+          "“804 KB of 1.1 MB not used”, Recording, Stop",
+          "All, Scripts or Styles; Export",
+          "Rows: file, bar as long as the file is large, size, not used"
+        ],
+        "flow": [
+          "Start: the page loads again and counting begins",
+          "Use the page as customers do. The figure falls and the bars turn green",
+          "Stop, then open the file on top: its unused parts with their size",
+          "A file that was never used gets the advice to load it only where it is needed"
+        ],
+        "behaviour": [
+          "Sorted by unused KB; the order follows while you use the page",
+          "A part once used stays used until you start again",
+          "The filter changes the figure too",
+          "After Stop: “In this one visit. Other customers may need it.”",
+          "Export saves file, size and unused size"
+        ],
+        "states": [
+          "default: recording, email typed",
+          "start: what it is for, one button",
+          "stopped: after a whole order",
+          "file-open: three unused parts of checkout.js"
+        ],
+        "keyboard": [
+          "Tab to a file, Enter opens it",
+          "The page keeps its own keys"
+        ],
+        "phone": "The report comes first and the page below it. Each file is two lines: name and unused KB, bar and size.",
+        "a11y": [
+          "Bars have a text: “38% used”",
+          "The figure is not announced at every press, only when recording stops"
+        ],
+        "copy": [
+          "“Not used”, never “dead”",
+          "KB and MB, rounded"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Measure on the computer with the phone page; the phone only shows the result"
+        }
+      ],
+      "alternatives": [
+        "coverage-by-file",
+        "browser-dev-tools/network-requests-list"
+      ],
+      "states": [
+        "default",
+        "start",
+        "stopped",
+        "file-open"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "untested-parts-of-the-page",
+      "name": "Untested buttons shown on the page",
+      "usefulness": 14,
+      "idea": "The page itself, with a red mark on every button and field no test has used.",
+      "bestFor": "Testers and product people who plan which paths need a test",
+      "avoidWhen": "Code without a screen, such as calculations and imports",
+      "tradeoffs": {
+        "gains": [
+          "Understood without knowing the code",
+          "From the gap to a recording in one press"
+        ],
+        "costs": [
+          "A button that was pressed may still do the wrong thing",
+          "Marks cover the page and need room"
+        ]
+      },
+      "seenIn": [
+        "Cypress (UI Coverage: tested and untested elements on a picture of the page)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "The page with a frame round every part people can use: green with “6 tests”, red and dashed with “No test”",
+          "At the side: “3 of 7 parts have no test”, then each one with “Record a test”",
+          "A group “Left out” with the reason"
+        ],
+        "flow": [
+          "See the red marks, or read the list",
+          "Press a mark: which tests use it, or “No test has ever used it”",
+          "Press Record a test: marks go away, the page stands ready, and the first steps are already there",
+          "Use the part, then Save test. Its mark turns green"
+        ],
+        "behaviour": [
+          "Counts parts that can be used: buttons, links, fields, choices",
+          "A part counts as tested when a test pressed or filled it",
+          "Save works only once the part itself was used",
+          "Leaving out can be undone and changes the total: “2 of 6”",
+          "List and page mark the same part",
+          "Parts that only show up later, such as Remove code, are shown in the state where they exist"
+        ],
+        "states": [
+          "default: three of seven missing",
+          "recording: a test for Bank transfer",
+          "left-out: Gift wrap with its reason",
+          "all-tested: all green, no list"
+        ],
+        "keyboard": [
+          "Tab goes through the marks and the list, Enter opens",
+          "Escape closes the card"
+        ],
+        "phone": "The list comes first, the marked page below. While recording, the page is on top and the steps stay at the bottom.",
+        "a11y": [
+          "Each mark is a button: “Bank transfer: no test”",
+          "Dashed and solid frames differ without colour"
+        ],
+        "copy": [
+          "“No test” and “6 tests” on the page itself",
+          "“3 of 7 parts have no test”, not “57%”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The list alone, with a picture of each part"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The same page with pen or finger"
+        }
+      ],
+      "alternatives": [
+        "step-recorder",
+        "software-testing/exploratory-session",
+        "coverage-in-the-code"
+      ],
+      "states": [
+        "default",
+        "recording",
+        "left-out",
+        "all-tested"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    }
+  ]
+}

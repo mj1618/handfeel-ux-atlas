@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deposit a data set in a repository</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, dl, dd, ul, ol, fieldset { margin: 0; }
+fieldset { border: 0; padding: 0; min-width: 0; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.page { max-width: 1040px; margin-inline: auto; }
+.big { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+[tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+@media (max-width: 640px) { .big { font-size: 28px; line-height: 36px; } }
+.page { max-width: 1000px; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: var(--sp-12); align-items: start; }
+.form { display: grid; gap: var(--sp-8); } .form > section, .form > fieldset { display: grid; gap: var(--sp-4); }
+.form legend { font-size: var(--fs-16); font-weight: var(--fw-strong); margin-bottom: var(--sp-4); padding: 0; }
+.lines { list-style: none; padding: 0; border-top: 1px solid var(--line); }
+.lines li { display: flex; align-items: center; gap: var(--sp-2); min-height: 52px; border-bottom: 1px solid var(--line); } .lines .ui-two { flex: 1; min-width: 0; }
+.side { position: sticky; top: var(--sp-6); display: grid; gap: var(--sp-4); border-top: 1px solid var(--line-press); padding-top: var(--sp-4); }
+.miss { list-style: none; padding: 0; display: grid; gap: var(--sp-1); }
+.doi { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; overflow-wrap: anywhere; }
+.under { margin: calc(var(--sp-2) * -1) 0 0 28px; max-width: 240px; }
+@media (max-width: 860px) { .split { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } .side { position: static; } .doi { font-size: 26px; line-height: 34px; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <div id="edit" class="ui-stack ui-stack--lg">
+    <header><h1 class="ui-title">Deposit your work</h1><p class="ui-muted">Tarrant University Repository. <span id="saved" role="status">Draft saved</span></p></header>
+    <form class="split" id="f" novalidate>
+      <div class="form">
+        <section aria-labelledby="h1"><h2 id="h1">Files</h2><ul class="lines" id="files" aria-label="Files"></ul>
+          <label class="ui-drop ui-drop--sm" id="drop"><i data-ui-icon="upload"></i><b>Drop files here</b><span>or choose them, up to 50 GB</span><input type="file" id="up" multiple aria-label="Choose files" aria-describedby="up-e"></label><p class="ui-error" id="up-e" hidden></p></section>
+        <section aria-labelledby="h2"><h2 id="h2">What it is</h2>
+          <div class="ui-fields"><div class="ui-field is-half"><label class="ui-label" for="kind">Kind of work</label><span class="ui-select"><select id="kind"><option>Data set</option><option>Thesis</option><option>Article</option><option>Report</option><option>Software</option></select></span></div>
+          <div class="ui-field"><label class="ui-label" for="ti">Title</label><input class="ui-input" id="ti" aria-describedby="ti-e"><p class="ui-error" id="ti-e" hidden></p></div>
+          <div class="ui-field"><label class="ui-label" for="de">Description</label><textarea class="ui-textarea" id="de" rows="4" aria-describedby="de-h de-e"></textarea><p class="ui-help" id="de-h">What was collected, where, when and how</p><p class="ui-error" id="de-e" hidden></p></div></div></section>
+        <section aria-labelledby="h3"><h2 id="h3">Authors</h2><ol class="lines" id="aus" aria-label="Authors, in the order they are cited"></ol>
+          <div class="ui-field"><label class="ui-label" for="au">Add an author</label><div class="ui-row"><input class="ui-input" id="au" placeholder="Family name, given name" autocomplete="off" aria-describedby="au-e" style="flex:1"><button class="ui-btn ui-btn--lg" type="button" id="addau">Add</button></div><p class="ui-error" id="au-e" hidden></p></div></section>
+        <fieldset><legend>What may others do with it?</legend><div class="ui-choices ui-choices--list" id="lic"></div><p class="ui-error" id="lic-e" hidden></p></fieldset>
+        <fieldset><legend>When do the files open?</legend><div class="ui-choices ui-choices--list" id="acc"></div>
+          <div class="ui-field under" id="emb" hidden><label class="ui-label" for="until">Open on</label><div class="ui-control" data-ui-date id="ud"><input class="ui-input" id="until" data-value="2027-06-28" data-min="2026-12-29"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+          <p class="ui-small ui-muted">Title, authors and description can be read by everybody from the first day.</p></fieldset>
+      </div>
+      <aside class="side" aria-label="Publish"><div><h2 id="st"></h2><ul class="miss" id="miss"></ul></div>
+        <button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="go">Publish</button>
+        <p class="ui-small ui-muted">You get a lasting address (DOI). After that the files stay as they are; a change needs a new version.</p></aside>
+    </form>
+  </div>
+  <section id="done" class="ui-stack ui-stack--lg" tabindex="-1" hidden></section>
+</main>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="sure"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Publish for good?</h2></div><div class="ui-dialog__body" id="sb"></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Not yet</button><button class="ui-btn ui-btn--primary" data-ui-close="yes">Publish</button></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date, today = D.today();
+const day = d => `${d.getDate()} ${D.MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+const fieldErr = (id, t) => { const f = document.getElementById(id), e = document.getElementById(id + '-e'); e.hidden = !t; e.textContent = t || ''; if (t) f.setAttribute('aria-invalid', 'true'); else f.removeAttribute('aria-invalid'); return !t; };
+const LIC = [['by', 'Use it freely, and name you', 'Licence CC BY 4.0. Best for most research'], ['nc', 'Use it freely, name you, but not to earn money', 'Licence CC BY-NC 4.0'], ['cc0', 'Use it with no conditions at all', 'CC0. Common for plain data']], ACC = [['now', 'As soon as I publish'], ['date', 'On a later day (embargo)'], ['ask', 'Only when I say yes to somebody who asks']];
+const FILES = [['counts-2024-2026.csv', '18.4 MB'], ['counter-positions.geojson', '312 KB'], ['read-me.txt', '6 KB']], AUS = [['Okonkwo, Adaeze', 'School of Planning, Tarrant University'], ['Lindqvist, Per', 'Tarrant City Council'], ['Marchetti-Oyelaran, Francesca', 'School of Planning, Tarrant University']];
+const TI = 'Station Street traffic counts, 2024 to 2026', DE = 'People, bicycles and cars passing six points on Station Street, counted every 15 minutes from March 2024 to November 2026.';
+let files, aus, tried;
+const ic = (n, l, d, x = '') => `<button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" ${d} aria-label="${esc(l)}" ${x}>${ui.icon(n, 'sm')}</button>`;
+const radios = (el, list, name) => el.innerHTML = list.map(([v, a, b]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="${name}" value="${v}"><span class="ui-choice__text"><span>${a}</span>${b ? `<span class="ui-small ui-muted">${b}</span>` : ''}</span></label>`).join('');
+radios($('#lic'), LIC, 'lic'); radios($('#acc'), ACC, 'acc');
+const val = n => $(`[name=${n}]:checked`)?.value;
+function drawFiles() { $('#files').hidden = !files.length; $('#files').innerHTML = files.map(([n, s], i) => `<li>${ui.icon('file')}<span class="ui-two"><span>${esc(n)}</span><small>${s}</small></span>${ic('x', `Remove ${n}`, `data-rm="${i}"`)}</li>`).join(''); }
+function drawAus() { $('#aus').hidden = !aus.length; $('#aus').innerHTML = aus.map(([n, w], i) => `<li><span class="ui-two"><span>${esc(n)}</span><small>${esc(w)}</small></span>${ic('arrow-up', `Move ${n} up`, `data-up="${i}"`, i ? '' : 'disabled')}${ic('arrow-down', `Move ${n} down`, `data-down="${i}"`, i < aus.length - 1 ? '' : 'disabled')}${ic('x', `Remove ${n}`, `data-out="${i}"`)}</li>`).join(''); }
+const NEED = [['up', 'Files', () => files.length, 'Add at least one file'], ['ti', 'Title', () => $('#ti').value.trim(), 'Write a title'], ['de', 'Description', () => $('#de').value.trim().length >= 20, 'Write a sentence or two about the work'], ['au', 'An author', () => aus.length, 'Add at least one author'], ['lic', 'What others may do', () => val('lic'), 'Choose what others may do with it']];
+function check() { const miss = NEED.filter(n => !n[2]()); $('#st').textContent = miss.length ? 'Still needed' : 'Ready to publish'; $('#miss').innerHTML = miss.map(n => `<li><button class="ui-btn ui-btn--link" type="button" data-goto="${n[0]}">${n[1]}</button></li>`).join('');
+  NEED.forEach(([id, , ok, t]) => { if (tried || ok()) fieldErr(id, tried && !ok() ? t : ''); }); return miss; }
+let sv; const save = () => { $('#saved').textContent = 'Saving'; clearTimeout(sv); sv = setTimeout(() => $('#saved').textContent = 'Draft saved', 500); check(); };
+const to = id => (id === 'lic' ? $('#lic input') : document.getElementById(id)).focus();
+$('#f').addEventListener('input', save); $('#miss').onclick = e => { const b = e.target.closest('[data-goto]'); if (b) to(b.dataset.goto); };
+$('#acc').onchange = () => $('#emb').hidden = val('acc') !== 'date';
+$('#files').onclick = e => { const b = e.target.closest('[data-rm]'); if (!b) return; const i = +b.dataset.rm, [x] = files.splice(i, 1); drawFiles(); save(); ($(`[data-rm="${Math.min(i, files.length - 1)}"]`) || $('#up')).focus(); ui.toast(`${x[0]} removed`, { action: 'Undo', onAction() { files.splice(i, 0, x); drawFiles(); save(); } }); };
+const size = n => n > 1e6 ? (n / 1e6).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1e3)) + ' KB';
+$('#drop').addEventListener('ui:files', e => { const add = [...e.detail.files].map(f => [f.name, 'Uploading', size(f.size)]); files.push(...add); drawFiles(); save(); setTimeout(() => { add.forEach(a => a[1] = a[2]); drawFiles(); }, 900); });
+$('#aus').onclick = e => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset, i = +(d.up ?? d.down ?? d.out);
+  if (d.out) { const [x] = aus.splice(i, 1); drawAus(); $('#au').focus(); ui.toast(`${x[0]} removed`, { action: 'Undo', onAction() { aus.splice(i, 0, x); drawAus(); save(); } }); }
+  else { const j = d.up ? i - 1 : i + 1; [aus[i], aus[j]] = [aus[j], aus[i]]; drawAus(); const k = d.up ? 'up' : 'down'; ($(`[data-${k}="${j}"]:not(:disabled)`) || $(`[data-${k === 'up' ? 'down' : 'up'}="${j}"]`)).focus(); ui.say(`${aus[j][0]} is now number ${j + 1}`); } save(); };
+const addAu = () => { const v = $('#au').value.trim(); if (!v) return fieldErr('au', 'Type a name first'), $('#au').focus(); aus.push([v, 'No workplace given']); $('#au').value = ''; fieldErr('au', ''); drawAus(); save(); $('#au').focus(); };
+$('#addau').onclick = addAu; $('#au').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); addAu(); } };
+const when = () => ({ now: 'open at once', date: `open on ${day(D.fromIso($('#ud').uiValue || '2027-06-28'))}`, ask: 'open only when you say yes' })[val('acc')];
+$('#f').onsubmit = e => { e.preventDefault(); tried = true; const miss = check(); if (miss.length) return to(miss[0][0]); if (val('acc') === 'date' && $('#until').getAttribute('aria-invalid')) return $('#until').focus();
+  $('#sb').innerHTML = `<p>${files.length} file${files.length > 1 ? 's' : ''}, ${when()}. You cannot change or delete the files afterwards. You can still correct the title, authors and description.</p>`; ui.open('sure', $('#go')); };
+$('#sure').addEventListener('close', () => { if ($('#sure').returnValue === 'yes') { finish(); setTimeout(() => { $('#done').focus(); scrollTo(0, 0); ui.settle($('#done')); }); } });
+function finish() { const cite = `${aus.map(a => a[0].replace(/, (\S).*/, ', $1.')).join(', ')} (2026). ${$('#ti').value}. Version 1. Tarrant University Repository. https://doi.example/10.5555/tur.4821`;
+  $('#edit').hidden = true; const d = $('#done'); d.hidden = false;
+  d.innerHTML = `<div><p>Published. Its lasting address:</p><p class="doi">doi.example/10.5555/tur.4821</p></div><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary ui-btn--lg" data-ui-copy="https://doi.example/10.5555/tur.4821">Copy the address</button><a class="ui-btn ui-btn--lg" href="#record">See the page</a></div>
+    <section class="ui-stack ui-stack--sm"><h2>How to cite it</h2><p id="cite">${esc(cite)}</p><div><button class="ui-btn" data-ui-copy="#cite">Copy the citation</button></div></section>
+    <dl class="ui-dl ui-dl--rows ui-dl--start"><div><dt>Files</dt><dd>${files.length}, ${when()}</dd></div><div><dt>Others may</dt><dd>${LIC.find(l => l[0] === val('lic'))[1].toLowerCase()}</dd></div></dl>`; }
+document.addEventListener('ui:state', () => { const s = ui.state, none = s === 'empty'; tried = false; $('#edit').hidden = false; $('#done').hidden = true;
+  files = none ? [] : FILES.map(f => [...f]); aus = none ? [] : AUS.map(a => [...a]); $('#ti').value = none ? '' : TI; $('#de').value = none || s === 'default' || s === 'missing' ? '' : DE;
+  $$('[name=lic]').forEach(r => r.checked = r.value === 'by' && s !== 'missing'); $$('[name=acc]').forEach(r => r.checked = r.value === (s === 'embargo' ? 'date' : 'now')); $('#emb').hidden = s !== 'embargo';
+  drawFiles(); drawAus(); tried = s === 'missing'; check(); if (s === 'embargo') setTimeout(() => $('#emb').scrollIntoView({ block: 'center' }), 60); if (s === 'published') finish(); });
+</script>
+</body>
+</html>

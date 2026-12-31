@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Points calculator for one route</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+body { background: var(--surface); } .ui-page > * { min-width: 0; }
+.ui-page { max-width: 640px; margin-inline: auto; gap: 28px; }
+.set { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 12px; align-items: end; } .row { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; justify-content: space-between; }
+.res { text-align: center; padding: 28px 0; border-block: 1px solid var(--line); } .res b { display: block; font-size: 56px; line-height: 64px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .res p { font-size: var(--fs-16); }
+.res .rng { font-size: var(--fs-14); color: var(--text-muted); margin-top: 4px; } .way { display: grid; gap: 12px; } .way h2 { font-size: var(--fs-16); }
+#swap .ui-icon { transform: rotate(90deg); }
+@media (max-width: 520px) { #swap .ui-icon { transform: none; } .set { grid-template-columns: minmax(0, 1fr) auto; } .set .ui-field:last-child { grid-column: 1; } .set #swap { grid-row: 1 / 3; grid-column: 2; align-self: center; } .res b { font-size: 44px; line-height: 52px; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>How many points do I need?</h1></div></header>
+  <div class="ui-stack">
+    <div class="set"><div class="ui-field"><label class="ui-label" for="from">From</label><span class="ui-select"><select id="from"></select></span></div><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--lg" id="swap" aria-label="Swap from and to"><i data-ui-icon="up-down"></i></button><div class="ui-field"><label class="ui-label" for="to">To</label><span class="ui-select"><select id="to"></select></span></div></div>
+    <div class="row"><span class="ui-segment" role="group" aria-label="Class" id="cls"><button aria-pressed="true" data-value="0">Economy</button><button aria-pressed="false" data-value="1">Premium</button><button aria-pressed="false" data-value="2">Business</button></span>
+      <label class="ui-choice"><input class="ui-check" type="checkbox" id="ret"><span>There and back</span></label>
+      <div class="ui-field"><label class="ui-label" for="n">People</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One person fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="n" type="number" min="1" max="9" value="1"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One person more"><i data-ui-icon="plus sm"></i></button></div></div></div>
+  </div>
+  <div class="res" aria-live="polite" id="res"></div>
+  <section class="way" id="way"></section>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const pts = n => Math.round(n).toLocaleString('en-AU');
+// Airports with their place on the globe, so the distances are real
+const A = { MEL: ['Melbourne', -37.67, 144.84], SYD: ['Sydney', -33.95, 151.18], ADL: ['Adelaide', -34.95, 138.53], PER: ['Perth', -31.94, 115.97], ZQN: ['Queenstown', -45.02, 168.74], AKL: ['Auckland', -37.01, 174.79], NAN: ['Nadi', -17.76, 177.44], DPS: ['Denpasar', -8.75, 115.17], SIN: ['Singapore', 1.36, 103.99], HND: ['Tokyo', 35.55, 139.78], LAX: ['Los Angeles', 33.94, -118.41], LHR: ['London', 51.47, -.45] };
+const km = (a, b) => { const r = Math.PI / 180, [, p, l] = A[a], [, q, m] = A[b], h = Math.sin((q - p) * r / 2) ** 2 + Math.cos(p * r) * Math.cos(q * r) * Math.sin((m - l) * r / 2) ** 2; return Math.round(12742 * Math.asin(Math.sqrt(h))); };
+const B = [[1000, 8], [2000, 12], [3500, 18], [5500, 25], [7500, 30], [10000, 36], [13000, 45], [20000, 55]], r5 = n => Math.round(n * 2) * 500;
+const CL = [['Economy', 1], ['Premium economy', 1.5], ['Business', 2.2]], band = d => B.findIndex(b => d <= b[0]);
+const cities = skip => Object.keys(A).filter(k => !skip.includes(k)).sort((a, b) => A[a][0].localeCompare(A[b][0]));
+const BAL = 46400, EARN = 4100;
+let from = 'MEL', to = 'HND', cls = 0, ret = false, n = 1;
+const need = c => r5(B[band(km(from, to))][1] * CL[c][1]) * n * (ret ? 2 : 1), tax = () => Math.round((40 + km(from, to) / 180) / 2) * 2 * n * (ret ? 2 : 1);
+const NAME = ['economy', 'premium economy', 'business'];
+function draw() {
+  const o = s => cities([s]).map(k => `<option value="${k}">${A[k][0]}</option>`).join(''); $('#from').innerHTML = o(to); $('#from').value = from; $('#to').innerHTML = o(from); $('#to').value = to;
+  const p = need(cls), short = p - BAL;
+  $('#res').innerHTML = `<b>${pts(p)}</b><p>points and about $${tax()} taxes</p><p class="rng">${pts(p * .8)} on quiet days, ${pts(p * 1.25)} in school holidays</p>`;
+  const mon = Math.ceil(short / EARN), t = ui.date.addMonths(ui.date.today(), mon);
+  $('#way').innerHTML = short <= 0 ? `<h2>You have enough</h2><p class="ui-muted">You have ${pts(BAL)} points, so ${pts(-short)} stay.${cls < 2 && need(cls + 1) <= BAL ? ` That is enough for ${NAME[cls + 1]} too.` : ''}</p><button class="ui-btn ui-btn--primary ui-btn--lg" data-go="Next: days with reward seats">See days with seats</button>`
+    : `<h2>You are ${pts(short)} points short</h2><progress class="ui-progress ui-progress--thick" max="${p}" value="${BAL}" aria-label="${pts(BAL)} of ${pts(p)} points"></progress><p class="ui-muted">You have ${pts(BAL)}. At the ${pts(EARN)} a month you collect now, ${mon > 24 ? 'this takes more than two years' : `you have enough in ${ui.date.MONTHS[t.getMonth()]} ${t.getFullYear()}`}.</p><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary ui-btn--lg" data-go="Next: points and money together">Pay the rest with money</button>${cls && need(0) <= BAL ? `<button class="ui-btn ui-btn--lg" data-eco>Economy: ${pts(need(0))} points</button>` : ''}</div>`;
+}
+const setCls = v => { cls = v; $$('#cls button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.value === cls)); };
+$('#from').onchange = e => { from = e.target.value; draw(); }; $('#to').onchange = e => { to = e.target.value; draw(); }; $('#swap').onclick = () => { [from, to] = [to, from]; draw(); };
+$('#cls').addEventListener('ui:change', e => { cls = +e.detail.value; draw(); }); $('#ret').onchange = e => { ret = e.target.checked; draw(); }; $('#n').addEventListener('input', e => { n = Math.max(1, Math.min(9, +e.target.value || 1)); draw(); });
+$('#way').onclick = e => { const b = e.target.closest('button'); if (!b) return; if ('eco' in b.dataset) { setCls(0); draw(); $('#cls button').focus(); } else ui.toast(b.dataset.go); };
+document.addEventListener('ui:state', () => { const s = ui.state; from = 'MEL'; to = 'HND'; ret = s === 'family-there-and-back'; n = ret ? 4 : 1; $('#n').value = n; $('#ret').checked = ret; setCls(s === 'points-short' ? 2 : 0); draw(); });
+</script>
+</body>
+</html>

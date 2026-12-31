@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connection colour label: a colour and a word say live or test all the time</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the same in every option ---- */
+  body { min-height: 100dvh; display: flex; flex-direction: column; gap: 12px; padding: 14px 20px 20px; background: var(--bg); }
+  .scene { display: flex; align-items: center; gap: 8px 16px; flex-wrap: wrap; width: min(960px, 100%); min-height: 28px; margin: 0 auto; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .scene p { flex: 1 1 240px; min-width: 0; margin: 0; }
+  .win { position: relative; flex: 1; display: flex; flex-direction: column; width: min(960px, 100%); min-height: 460px; margin: 0 auto; border: 1px solid var(--line-press); border-radius: 14px; background: var(--surface); overflow: clip; }
+  .title { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; flex: none; min-height: 48px; padding: 6px 12px 6px 20px; border-bottom: 1px solid var(--line); background: var(--surface-2); font-weight: var(--fw-strong); } .title > span:first-of-type { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .term { flex: 1; min-width: 0; padding: 20px 24px; font: var(--fs-14)/22px var(--font-mono); overflow-wrap: anywhere; } .term p { margin: 0; white-space: pre-wrap; } .term .is-out { color: var(--text-muted); } .term .is-bad { color: var(--bad); }
+  .line { display: flex; align-items: flex-start; gap: 10px; } .line[hidden] { display: none; } .line > span { flex: none; padding-top: 7px; } .line textarea { flex: 1; min-width: 0; min-height: 36px; padding: 7px 8px; border: 0; border-radius: var(--r-md); background: var(--wash-1); color: inherit; font: inherit; resize: none; field-sizing: content; } .line textarea:focus { outline: 2px solid var(--accent); outline-offset: 0; }
+  .bad { color: var(--bad); } .why { font-family: var(--font-ui); font-size: var(--fs-13); line-height: 18px; }
+  @media (max-width: 860px) { body { padding: 0; gap: 0; background: var(--surface); } .win { order: -1; border: 0; border-radius: 0; overflow: visible; } .scene { padding: 12px 16px; border-top: 1px solid var(--line); background: var(--bg); } .title { padding: 6px 8px 6px 16px; } .term { padding: 16px; } .line textarea { font-size: 16px; min-height: 44px; padding: 11px 8px; } .line > span { padding-top: 11px; } }
+  /* ---- this option ---- */
+  .strip { --_c: var(--text-muted); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; flex: none; min-height: 56px; padding: 8px 20px; border-bottom: 1px solid var(--line); background: color-mix(in oklab, var(--_c) 14%, var(--surface)); } .strip b { font-size: var(--fs-20); line-height: var(--lh-20); } .strip span { flex: 1 1 200px; min-width: 0; } .strip .ui-btn { flex: none; }
+  .is-live { --_c: var(--bad); } .is-staging { --_c: var(--warn); } .is-test { --_c: var(--info); } .strip.is-live, .strip.is-none { background: var(--_c); color: var(--surface); } .strip.is-none { --_c: var(--strong); color: var(--on-strong); }
+  .duo { flex: 1; display: grid; grid-template-columns: 250px minmax(0, 1fr); } .duo > aside { padding: 12px; border-right: 1px solid var(--line); background: var(--bg); min-width: 0; } .duo > section { padding: 20px; min-width: 0; } .duo h2 { margin: 0 0 12px; font-size: var(--fs-16); line-height: var(--lh-16); } aside h2 { padding: 6px 8px 0; font-size: var(--fs-13) !important; font-weight: var(--fw-medium); color: var(--text-muted); }
+  .conns { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; } .conns button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 4px 10px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .conns button:hover { background: var(--wash-1); } .conns button[aria-current] { background: var(--wash-2); font-weight: var(--fw-strong); } .conns button > span:first-child { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .tag { --_c: var(--text-muted); flex: none; padding: 1px 8px; border: 1px solid var(--_c); border-radius: 6px; font-size: var(--fs-12); line-height: 18px; font-weight: var(--fw-medium); color: var(--text); background: color-mix(in oklab, var(--_c) 14%, var(--surface)); } .tag.is-live { --_c: var(--bad); background: var(--_c); color: var(--surface); } .tag.is-staging { --_c: var(--warn); } .tag.is-test { --_c: var(--info); } .tag.is-none { border-style: dashed; background: none; }
+  .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; } .edit { display: grid; gap: 16px; width: 100%; } .edit fieldset { display: grid; gap: 2px; margin: 0; padding: 0; border: 0; } .edit legend { padding: 0; font-weight: var(--fw-medium); } .edit label.pickc { display: flex; align-items: center; gap: 10px; min-height: 40px; }
+  @media (max-width: 860px) { .duo { grid-template-columns: minmax(0, 1fr); } .duo > aside { border-right: 0; border-bottom: 1px solid var(--line); } .duo > section { padding: 16px; } .strip { position: sticky; top: 0; z-index: 4; padding: 8px 16px; } .strip span { flex-basis: 140px; } .strip small { display: none; } }
+</style>
+</head>
+<body>
+<div class="scene"><p id="scene"></p></div>
+<div class="win"><div class="strip" id="strip"><b id="word"></b><span id="what"></span><button class="ui-btn ui-btn--sm" id="change" data-ui-popover="edit" data-ui-align="end">Change label</button></div>
+  <div class="duo"><aside><h2 id="conn-h">Connections</h2><ul class="conns" id="conns" aria-labelledby="conn-h"></ul></aside>
+    <section><h2 id="tname">orders</h2><div class="acts"><button class="ui-btn" id="run"></button><button class="ui-btn ui-btn--danger-quiet" id="wipe"></button></div><div class="ui-tablewrap ui-tablewrap--scroll" tabindex="0" role="region" aria-label="Orders"><table class="ui-table ui-table--compact"><thead><tr><th>Order</th><th>Customer</th><th class="is-num">Total</th></tr></thead><tbody id="rows"></tbody></table></div></section></div></div>
+<div class="ui-popover ui-popover--sheet" id="edit" popover aria-label="Label of this connection"><form class="edit" id="eform"><fieldset><legend id="elegend"></legend><label class="pickc"><input class="ui-radio" type="radio" name="kind" value="live"><span class="tag is-live">Live</span>Customers use it</label><label class="pickc"><input class="ui-radio" type="radio" name="kind" value="staging"><span class="tag is-staging">Staging</span>Last check</label><label class="pickc"><input class="ui-radio" type="radio" name="kind" value="test"><span class="tag is-test">Test</span>Safe to break</label><label class="pickc"><input class="ui-radio" type="radio" name="kind" value="local"><span class="tag is-local">Local</span>This computer only</label></fieldset><button class="ui-btn ui-btn--primary">Save label</button></form></div>
+<dialog class="ui-dialog ui-dialog--sm" id="sure" aria-labelledby="sure-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="sure-t"></h2></div><div class="ui-dialog__body"><p style="margin:0" id="sure-p"></p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep the orders</button><button class="ui-btn ui-btn--danger" data-ui-close="go" id="sure-go"></button></div></dialog>
+<script>
+  // ---- the same in every option ----
+  // Nothing here runs a command, opens a file or reaches a database: every answer is written by this page.
+  const by = (id) => document.getElementById(id), esc = ui.escape, icon = ui.icon;
+  const scene = (t) => { by('scene').textContent = t; };
+
+  // ---- this option ----
+  const KIND = { live: ['Live', 'Customers see every change at once'], staging: ['Staging', 'The last check before live'], test: ['Test', 'Safe to break. No real customers'], local: ['Local', 'Only on this computer'], none: ['No label', 'Treat it as live until you know'] };
+  const REAL = [['4182', 'Margaux Oyelaran', 412.5], ['4181', 'Bellbird Primary School', 4290], ['4180', 'Okafor and Daughters', 186], ['4179', 'Tomasz Wierzbicki', 74.9], ['4178', 'Harbour Dental', 1320]], FAKE = [['T-3', 'Test customer 3', 10], ['T-2', 'Test customer 2', 0.01], ['T-1', 'Test customer 1', 99999]];
+  let conns, on;
+  const cur = () => conns.find((c) => c.id === on), shy = (k) => k === 'live' || k === 'none';
+  function list() { by('conns').innerHTML = conns.map((c) => `<li><button data-id="${c.id}" ${c.id === on ? 'aria-current="true"' : ''}><span>${c.id}</span><span class="tag is-${c.kind}">${KIND[c.kind][0]}</span></button></li>`).join(''); }
+  function show() {
+    const c = cur(), [w, t] = KIND[c.kind]; list(); by('strip').className = 'strip is-' + c.kind; by('word').textContent = w; by('what').innerHTML = `${esc(c.id)}<small>. ${esc(t)}</small>`; by('change').textContent = c.kind === 'none' ? 'Add a label' : 'Change label'; document.title = `${w}: ${c.id}`;
+    const on1 = c.kind === 'none' ? c.id : w.toLowerCase(); by('run').textContent = `Run query on ${on1}`; by('wipe').textContent = `Empty orders on ${on1}`;
+    by('rows').innerHTML = c.rows.map((r) => `<tr><td>${r[0]}</td><td>${esc(r[1])}</td><td class="is-num">${ui.money(r[2])}</td></tr>`).join('') || '<tr><td colspan="3">No orders</td></tr>'; by('wipe').disabled = !c.rows.length;
+    by('elegend').textContent = `What is ${c.id}?`; by('eform').querySelectorAll('input').forEach((i) => { i.checked = i.value === c.kind; });
+  }
+  by('conns').addEventListener('click', (e) => { const b = e.target.closest('[data-id]'); if (!b) return; on = b.dataset.id; show(); by('conns').querySelector('[aria-current]').focus(); ui.say(`${KIND[cur().kind][0]}, ${on}`); scene('The strip, the list and the buttons all say where you are.'); });
+  by('run').onclick = () => ui.toast(`Query ran on ${on}. ${cur().rows.length} orders found`);
+  function empty() { const c = cur(), was = c.rows; c.rows = []; show(); by('run').focus(); ui.toast(`Orders emptied on ${c.id}`, { action: 'Undo', onAction() { c.rows = was; show(); } }); }
+  by('wipe').onclick = () => { const c = cur(); if (!shy(c.kind)) { empty(); return; } by('sure-t').textContent = `Empty orders on ${c.id}?`; by('sure-p').textContent = `${KIND[c.kind][1]}. ${c.rows.length} orders are deleted.`; by('sure-go').textContent = c.kind === 'live' ? 'Empty on live' : `Empty on ${c.id}`; ui.open('sure', by('wipe')); ui.settle(by('sure')); };
+  by('sure').addEventListener('close', () => { if (by('sure').returnValue === 'go') empty(); by('sure').returnValue = ''; });
+  by('eform').addEventListener('submit', (e) => { e.preventDefault(); const v = new FormData(by('eform')).get('kind'); if (!v) return; cur().kind = v; ui.hide(by('edit')); show(); by('change').focus(); scene('Everybody who uses this connection sees the new label.'); });
+  document.addEventListener('ui:state', () => {
+    const s = ui.state; conns = [{ id: 'shop-live', kind: 'live', rows: REAL }, { id: 'shop-staging', kind: 'staging', rows: REAL.slice(1, 4) }, { id: 'shop-test', kind: 'test', rows: FAKE }, { id: 'my-laptop', kind: 'local', rows: FAKE.slice(1) }, { id: 'db-2019-copy', kind: 'none', rows: REAL.slice(2) }];
+    on = { staging: 'shop-staging', test: 'shop-test', local: 'my-laptop', 'no-label': 'db-2019-copy' }[s] || 'shop-live'; show(); scene('Press another connection and watch the colour.');
+    if (s === 'change-label') { const go = () => setTimeout(() => ui.show(by('edit'), by('change'), { align: 'end' }), 60); if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true }); }
+  });
+</script>
+</body>
+</html>

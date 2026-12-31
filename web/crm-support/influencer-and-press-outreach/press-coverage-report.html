@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Press coverage report</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h2, h3 { margin: 0; }
+.top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-8); align-items: end; }
+.top .n { font-size: 56px; line-height: 1; font-weight: var(--fw-strong); letter-spacing: -.02em; display: block; }
+.top h2 { font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-regular); }
+.wk { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 3px; align-items: end; height: 72px; margin: 0; }
+.wk i { background: var(--c1); border-radius: 2px 2px 0 0; height: calc(var(--v) * 22px); min-height: 2px; } .wk i[data-v="0"] { background: var(--line); }
+.wk-l { display: flex; justify-content: space-between; }
+.log { display: grid; gap: var(--sp-2); } .log form { display: flex; gap: var(--sp-2); } .log .ui-control { flex: 1; min-width: 0; }
+.clips { list-style: none; margin: 0; padding: 0; }
+.clip { display: grid; grid-template-columns: minmax(0, 1fr) 150px 44px; gap: var(--sp-1) var(--sp-4); align-items: center; padding: var(--sp-4) 0; border-top: 1px solid var(--line); }
+.clip h3 { font-size: var(--fs-16); line-height: var(--lh-16); overflow-wrap: anywhere; }
+.clip .r { text-align: end; }
+.clip.is-top { grid-template-columns: 168px minmax(0, 1fr) 150px 44px; }
+.pic { width: 168px; height: 105px; border-radius: var(--r-md); border: 1px solid var(--line); display: block; background: var(--surface); }
+.maybe { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-4); align-items: center; padding: var(--sp-4); border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); }
+.maybe[hidden] { display: none; }
+.maybe > div:first-child { flex: 1 1 320px; min-width: 0; }
+@media (max-width: 640px) {
+  .top { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); }
+  .clip, .clip.is-top { grid-template-columns: minmax(0, 1fr) 44px; } .clip .r { text-align: start; grid-row: 2; grid-column: 1; } .clip .ui-btn--icon { grid-column: 2; grid-row: 1; } .clip.is-top .pic { display: none; }
+  .log form { flex-direction: column; } .log .ui-control { flex: none; } #print { display: none; } .maybe .ui-row, .maybe .ui-btn { flex: 1; }
+}
+@media print { .log, .maybe, .clip .ui-btn, .ui-pagehead__actions { display: none; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Press coverage</h1></div><div class="ui-pagehead__actions"><button class="ui-btn" id="copy" data-ui-copy="https://marlow.example/coverage/recycled-steel-pan"><i data-ui-icon="link"></i>Copy link to report</button><button class="ui-btn" id="print"><i data-ui-icon="printer"></i>Print</button></div><p class="ui-pagehead__lead">Recycled-steel pan, sent to 24 journalists on 1 December</p></header>
+  <section class="top" id="top"><h2 aria-live="polite"><span class="n ui-num" id="n"></span><span id="n-t"></span></h2>
+    <div><div class="wk" id="wk" role="img"></div><div class="wk-l ui-small ui-muted"><span>1 Dec</span><span>Articles per day</span><span>28 Dec</span></div></div></section>
+  <section class="maybe" id="maybe" aria-label="Found today"></section>
+  <section class="log" id="log"><label class="ui-label" for="url">Add an article</label><form id="f" novalidate><div class="ui-control"><i data-ui-icon="link"></i><input class="ui-input" id="url" type="url" placeholder="Paste the link" aria-describedby="url-e" autocomplete="off"></div><button class="ui-btn" id="add">Add article</button></form><p class="ui-error" id="url-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></section>
+  <section aria-label="Articles"><ul class="clips" id="clips"></ul>
+    <div class="ui-empty" id="empty" hidden><i data-ui-art="search"></i><h3>Nothing printed yet</h3><p>We look for “Marlow Cookware” every morning. You can also paste a link above.</p></div></section>
+</main>
+<div class="ui-menu ui-menu--sheet" id="m" popover></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const plural = (n, one, many = one + 's') => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+const pic = `<svg class="pic" viewBox="0 0 168 105" aria-hidden="true"><rect width="168" height="105" fill="var(--surface-2)"/><path d="M0 74h168v31H0z" fill="color-mix(in oklab, var(--c2) 22%, var(--surface))"/><ellipse cx="70" cy="66" rx="44" ry="13" fill="var(--text-muted)"/><ellipse cx="70" cy="62" rx="44" ry="13" fill="color-mix(in oklab, var(--text) 82%, var(--surface))"/><ellipse cx="70" cy="62" rx="35" ry="9" fill="color-mix(in oklab, var(--text) 62%, var(--surface))"/><path d="M112 58l44-14" stroke="color-mix(in oklab, var(--text) 82%, var(--surface))" stroke-width="7" stroke-linecap="round"/><path d="M56 40c-5-7 5-10 0-18M72 38c-5-7 5-10 0-18M88 41c-5-7 5-10 0-18" fill="none" stroke="var(--border)" stroke-width="3" stroke-linecap="round"/></svg>`;
+let clips = [
+  ['A pan made from old washing machines, and it works', 'Morning Ledger', 'Marcus Thiele', 15, 186000, 412, 1], ['Eleven pans, one stove: which to keep', 'Kitchen & Table', 'Yasmin Farrow', 18, 94000, 655, 1],
+  ['Geelong workshop turns scrap into cookware', 'The Bay Courier', 'Karen Oduya', 2, 61000, 138, 1], ['Steel yourself: gifts for people who cook', 'Weekend Edition', 'Colin Mabry', 12, 240000, 0, 0],
+  ['Local maker hires nine', 'The Bay Courier', 'Karen Oduya', 9, 61000, 22, 1], ['Five makers who use what others throw away', 'Trade and Retail Weekly', 'Sunniva Reed', 3, 18500, 41, 1],
+  ['Saturday Repairs: the pan that lasts', 'Radio Corio', 'Theodora Lambrou-Whitfield', 5, 33000, 0, 0], ['New in kitchens this month', 'Homes Quarterly', '', 2, 47000, 19, 1],
+].map(([title, paper, by, day, readers, visits, link], id) => ({ id, title, paper, by, day, readers, visits, link }));
+let found = { id: 50, title: 'The gifts our readers kept', paper: 'National Post-Record', by: 'Ingrid Solano', day: 27, readers: 310000, visits: 0, link: 0, quote: '“… and the heavy pan from Marlow in Geelong, which three of you swear by.”' };
+if (ui.state === 'nothing-yet') { clips = []; found = null; }
+if (ui.state === 'nothing-new') found = null;
+let next = 100; const n = (x) => x.toLocaleString('en-AU');
+function draw() {
+  clips.sort((a, b) => b.visits - a.visits || b.readers - a.readers);
+  const visits = clips.reduce((a, c) => a + c.visits, 0), wrote = new Set(clips.map((c) => c.by).filter(Boolean)).size;
+  $('#n').textContent = clips.length; $('#n-t').textContent = clips.length ? `${clips.length === 1 ? 'article' : 'articles'} by ${plural(wrote, 'journalist')} brought ${n(visits)} visitors` : 'articles so far';
+  const days = Array.from({ length: 28 }, (_, i) => clips.filter((c) => c.day === i + 1).length);
+  $('#wk').innerHTML = days.map((v, i) => `<i style="--v:${v}" data-v="${v}" title="${i + 1} Dec: ${v}"></i>`).join(''); $('#wk').setAttribute('aria-label', 'Articles per day: ' + days.map((v, i) => v ? `${i + 1} December ${v}` : '').filter(Boolean).join(', '));
+  $('#maybe').hidden = !found; if (found) $('#maybe').innerHTML = `<div><b>Is this about you?</b> <span class="ui-muted">${esc(found.paper)}, ${found.day} Dec</span><br>${esc(found.quote)}</div><div class="ui-row"><button class="ui-btn ui-btn--primary" type="button" id="yes">Yes, add it</button><button class="ui-btn" type="button" id="no">No</button></div>`;
+  $('#clips').innerHTML = clips.map((c, i) => `<li class="clip ${i === 0 ? 'is-top' : ''}" data-id="${c.id}">${i === 0 ? pic : ''}<div><h3>${esc(c.title)}</h3><span class="ui-small ui-muted">${esc(c.paper)}${c.by ? ', ' + esc(c.by) : ''}, ${c.day} Dec</span></div>
+    <div class="r">${c.visits ? `<b class="ui-num">${n(c.visits)} visitors</b>` : `<span class="ui-muted">${c.link ? 'No visitors yet' : 'No link to you'}</span>`}<br><span class="ui-small ui-muted ui-num">about ${n(c.readers)} readers</span></div>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-menu="m" data-ui-align="end" data-c="${c.id}" aria-label="More for ${esc(c.title)}">${ui.icon('more')}</button></li>`).join('');
+  $('#empty').hidden = !!clips.length; $('#copy').disabled = $('#print').disabled = !clips.length;
+}
+const err = (t) => { $('#url-e').hidden = !t; $('#url-e span').textContent = t || ''; t ? $('#url').setAttribute('aria-invalid', 'true') : $('#url').removeAttribute('aria-invalid'); };
+$('#url').addEventListener('input', () => err());
+$('#f').addEventListener('submit', (e) => {
+  e.preventDefault(); const v = $('#url').value.trim(); let u; try { u = new URL(v); } catch { }
+  if (!u || !/^https?:$/.test(u.protocol) || !u.hostname.includes('.')) { err('Paste the whole link, starting with https://'); return $('#url').focus(); }
+  if (clips.some((c) => c.url === v)) { err('This article is already in the report'); return $('#url').focus(); }
+  const b = $('#add'); b.setAttribute('aria-busy', 'true');
+  setTimeout(() => {
+    b.removeAttribute('aria-busy'); const slug = u.pathname.split('/').filter(Boolean).pop() || '', words = decodeURIComponent(slug).replace(/\.\w+$/, '').replace(/[-_]+/g, ' ').trim();
+    if (words.length < 4) { err('This link leads to a front page. Open the article and copy its link'); return $('#url').focus(); }
+    const paper = u.hostname.replace(/^www\./, '').split('.')[0].replace(/-/g, ' ').replace(/\b\w/g, (m) => m.toUpperCase());
+    const c = { id: next++, title: words[0].toUpperCase() + words.slice(1), paper, by: '', day: 28, readers: 12000, visits: 0, link: 1, url: v }; clips.push(c); $('#url').value = ''; draw(); $('#url').focus();
+    ui.toast(`Added “${c.title}”`, { action: 'Undo', onAction() { clips = clips.filter((x) => x !== c); draw(); } });
+  }, 700);
+});
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'yes' || b.id === 'no') { const f = found, yes = b.id === 'yes'; found = null; if (yes) clips.push(f); draw(); $('#url').focus({ preventScroll: true }); ui.toast(yes ? `Added “${f.title}”` : 'Left out', { action: 'Undo', onAction() { found = f; clips = clips.filter((c) => c !== f); draw(); } }); }
+  if (b.id === 'print') window.print();
+  if (b.dataset.off) { const c = clips.find((x) => x.id === +b.dataset.off); ui.hide($('#m')); clips = clips.filter((x) => x !== c); draw(); $('#url').focus({ preventScroll: true }); ui.toast('Article taken out', { action: 'Undo', onAction() { clips.push(c); draw(); } }); }
+  if (b.dataset.thank) { const c = clips.find((x) => x.id === +b.dataset.thank); ui.hide($('#m')); ui.toast(c.link ? `Thank-you sent to ${c.by}` : `Asked ${c.by} for a link`); }
+});
+const fill = (e) => { const b = e.target.closest?.('[data-c]'); if (!b) return; const c = clips.find((x) => x.id === +b.dataset.c);
+  $('#m').innerHTML = `${c.by ? `<button class="ui-menu__item" data-thank="${c.id}">${ui.icon('mail')}<span>${c.link ? `Thank ${esc(c.by)}` : `Ask ${esc(c.by)} for a link`}</span></button>` : ''}<button class="ui-menu__item ui-menu__item--danger" data-off="${c.id}">${ui.icon('trash')}<span>Take out of the report</span></button>`; };
+document.addEventListener('pointerdown', fill, true); document.addEventListener('keydown', fill, true);
+draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Group and door grid</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.pg { max-width: 1080px; margin-inline: auto; padding: var(--sp-8); display: grid; gap: var(--sp-6); align-content: start; }
+.pg > * { min-width: 0; }
+h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; text-wrap: balance; }
+h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; }
+h3 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+p, fieldset { margin: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+@media (max-width: 640px) { .pg { padding: var(--sp-5) var(--sp-4) var(--sp-16); gap: var(--sp-5); } h1 { font-size: 22px; line-height: 28px; } }
+@media (max-width: 800px), (pointer: coarse) { main .ui-choice, .ui-popover .ui-choice { padding-block: 10px; } }
+.pg { max-width: 1160px; }
+.wrap { overflow-x: auto; } table { width: 100%; border-collapse: separate; border-spacing: 4px; table-layout: fixed; } .c0 { width: 190px; }
+th { text-align: left; font-weight: var(--fw-medium); padding: 8px; } tbody th { padding-left: 0; } th small { display: block; font-size: var(--fs-13); font-weight: 400; color: var(--text-muted); }
+td { padding: 0; } td button { width: 100%; min-height: 60px; padding: 8px 10px; border: 1px solid transparent; border-radius: var(--r-md); font: inherit; font-size: var(--fs-13); line-height: 18px; text-align: left; cursor: pointer; color: var(--text); background: var(--surface-2); } td button b { display: block; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); }
+td button.is-some { background: color-mix(in oklab, var(--accent) 12%, var(--surface)); } td button.is-any { background: var(--primary); color: var(--on-primary); } td button.is-no { background: none; border-color: var(--line); color: var(--text-muted); } td button:hover, td button[aria-expanded="true"] { border-color: var(--line-field); }
+td button.is-new { outline: 2px solid var(--accent); outline-offset: 1px; }
+.by { display: none; } .menu-w { min-width: 280px; }
+@media (max-width: 760px) { .by { display: grid; } .wrap { overflow: visible; } thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } table, tbody { display: block; } tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--line); } tbody th { padding: 0; } td:not(.is-on) { display: none; } }
+</style>
+</head>
+<body>
+<main class="pg"><h1>Who opens which door</h1>
+  <div class="ui-field by" id="by"><label class="ui-label" for="door">Door</label><span class="ui-select"><select id="door"></select></span></div>
+  <div class="wrap" id="wrap"><table><colgroup><col class="c0"><col span="5"></colgroup><thead><tr><th scope="col"><span class="ui-sr">Group</span></th></tr></thead><tbody></tbody></table></div>
+  <div class="ui-empty" id="none" hidden><i data-ui-art="people"></i><h2>No groups yet</h2><p>Make one, then choose its doors here.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="mk">Add “Our team”</button></div></div>
+</main>
+<div class="ui-menu ui-menu--sheet menu-w" id="pick" popover><div class="ui-menu__label" id="lbl"></div><div id="opts"></div></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const many = (n, a, b = a + 's') => `${n} ${n === 1 ? a : b}`, copy = (x) => JSON.parse(JSON.stringify(x)), and = (l) => l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} and ${l.at(-1)}`;
+/* A shared office: five doors, five groups. Times are minutes after midnight, day 0 is Monday. An end before the start is on the next day. */
+const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], WEEK = [0, 1, 2, 3, 4];
+const DOORS = [['front', 'Front door'], ['studio', 'Studio floor'], ['rooms', 'Meeting rooms'], ['storage', 'Storage'], ['server', 'Server room']], doorName = (id) => DOORS.find((d) => d[0] === id)[1];
+const clock = (m) => { const h = Math.floor(m / 60) % 24; return m === 1440 ? 'midnight' : `${h % 12 || 12}${m % 60 ? ':' + String(m % 60).padStart(2, '0') : ''}\u00a0${h < 12 ? 'am' : 'pm'}`; };
+const dayText = (l) => { const s = [...l].sort(), n = s.map((d) => DAYS[d].slice(0, 3)); return s.length === 7 ? 'Every day' : s.length > 2 && s.at(-1) - s[0] === s.length - 1 ? `${n[0]}–${n.at(-1)}` : s.length === 1 ? DAYS[s[0]] : and(n); };
+const hoursText = (h) => !h ? 'No access' : h === 'any' ? 'Any time' : h.d.length ? `${dayText(h.d)}, ${clock(h.a)}–${clock(h.b)}` : 'Never: no day is chosen';
+const isIn = (h, d, m) => h === 'any' || !!h && (h.b > h.a ? h.d.includes(d) && m >= h.a && m < h.b : h.d.includes(d) && m >= h.a || h.d.includes((d + 6) % 7) && m < h.b);
+const OFFICE = { d: WEEK, a: 480, b: 1080 }, EVENING = { d: WEEK, a: 1080, b: 1320 }, CLASS = { d: [1, 3], a: 1020, b: 1260 };
+const GROUPS = [
+  { id: 'flex', name: 'Flex members', n: 126, doors: ['front', 'studio', 'rooms'], hours: OFFICE, who: ['Priya Raman', 'Tom Baker', 'Wilhelmina van der Straaten-Okonkwo', 'Leo Marchetti'] },
+  { id: 'resident', name: 'Resident members', n: 84, doors: ['front', 'studio', 'rooms', 'storage'], hours: 'any', who: ['Omar Haddad', 'Sofia Marino', 'Ingrid Solheim', 'Samuel Oduya'] },
+  { id: 'class', name: 'Evening class', n: 31, doors: ['front', 'rooms'], hours: CLASS, who: ['Farah Aziz', 'Ben Whitlock', 'Nadia Costa', 'Owen Pritchard'] },
+  { id: 'team', name: 'Our team', n: 9, doors: ['front', 'studio', 'rooms', 'storage', 'server'], hours: 'any', who: ['Mara Lindqvist', 'Daniel Osei', 'Yuki Tanaka', 'Rosa Delgado'] },
+  { id: 'clean', name: 'Cleaners', n: 4, doors: ['front', 'studio', 'rooms'], hours: EVENING, who: ['Grace Adeyemi', 'Kieran Doyle', 'Alma Reyes', 'Jon Petit'] }];
+const initials = (n) => { const p = n.split(' '); return (p[0][0] + p.at(-1)[0]).toUpperCase(); }, face = (n, k = '') => `<span class="ui-avatar ${k} ui-avatar--${[...n].reduce((a, c) => a + c.charCodeAt(0), 0) % 6 + 1}">${initials(n)}</span>`;
+const times = (v) => Array.from({ length: 48 }, (_, i) => i * 30).map((m) => `<option value="${m}" ${m === v % 1440 ? 'selected' : ''}>${clock(m)}</option>`).join('');
+const TIMES = [['', 'No access', null], ['any', 'Any time', 'any'], ['office', 'Office hours', OFFICE], ['evening', 'Evenings', EVENING], ['class', 'Class nights', CLASS]], T = (k) => TIMES.find((t) => t[0] === k), keyOf = (h) => TIMES.find((t) => t[2] && JSON.stringify(t[2]) === JSON.stringify(h))[0];
+const MORE = [['Suite 4, Brightwater Accounting', 12, 'front studio', 'any'], ['Suite 7, Osei and Daughters', 6, 'front studio storage', 'any'], ['Podcast room bookings', 18, 'front rooms', 'office'], ['Yoga on Tuesdays', 22, 'front rooms', 'class'], ['Lift and fire service', 3, 'front server', 'office'], ['Couriers', 14, 'front', 'office'], ['Weekend caretakers', 2, 'front studio rooms storage', 'any'], ['IT contractor', 1, 'front server', 'evening'], ['Interns', 5, 'front studio', 'office']];
+let rows = GROUPS.map((g) => ({ name: g.name, n: g.n, c: Object.fromEntries(DOORS.map(([d]) => [d, g.doors.includes(d) ? keyOf(g.hours) : ''])) }));
+rows.find((r) => r.name === 'Resident members').c.storage = 'office';
+if (ui.state === 'many-groups') rows.push(...MORE.map(([name, n, l, k]) => ({ name, n, c: Object.fromEntries(DOORS.map(([d]) => [d, l.split(' ').includes(d) ? k : ''])) })));
+if (ui.state === 'no-groups') rows = [];
+let door = 'front', sel = null;
+$('#door').innerHTML = DOORS.map(([id, n]) => `<option value="${id}">${n}</option>`).join(''); $('thead tr').insertAdjacentHTML('beforeend', DOORS.map(([, n]) => `<th scope="col">${n}</th>`).join(''));
+const inner = (k) => !k ? 'No access' : k === 'any' ? '<b>Any time</b>' : `<b>${T(k)[1]}</b>${hoursText(T(k)[2])}`;
+const cls = (k) => !k ? 'is-no' : k === 'any' ? 'is-any' : 'is-some';
+function draw() {
+  $('#none').hidden = !!rows.length; $('#wrap').hidden = $('#by').hidden = !rows.length;
+  $('tbody').innerHTML = rows.map((r, i) => `<tr><th scope="row">${esc(r.name)}<small>${many(r.n, 'person', 'people')}</small></th>${DOORS.map(([d, n]) => `<td class="${d === door ? 'is-on' : ''}"><button type="button" class="${cls(r.c[d])}" data-ui-menu="pick" data-r="${i}" data-d="${d}" id="c-${i}-${d}" aria-label="${esc(r.name)}, ${n}: ${r.c[d] ? T(r.c[d])[1] : 'no access'}">${inner(r.c[d])}</button></td>`).join('')}</tr>`).join('');
+}
+function put(i, d, k) { const b = $(`#c-${i}-${d}`); rows[i].c[d] = k; b.className = cls(k) + ' is-new'; b.innerHTML = inner(k); b.setAttribute('aria-label', `${rows[i].name}, ${doorName(d)}: ${k ? T(k)[1] : 'no access'}`); setTimeout(() => b.classList.remove('is-new'), 1600); }
+$('#wrap').addEventListener('click', (e) => { const b = e.target.closest('[data-r]'); if (!b) return; sel = [+b.dataset.r, b.dataset.d]; menu(); }, true);
+const menu = () => { const [i, d] = sel; $('#lbl').textContent = `${rows[i].name}, ${doorName(d)}`; $('#opts').innerHTML = TIMES.map(([k, n, h]) => `<button class="ui-menu__item" role="menuitemradio" data-k="${k}" aria-checked="${rows[i].c[d] === k}">${ui.icon('check')}<span>${n}</span>${h && h !== 'any' ? `<span class="ui-menu__end">${hoursText(h)}</span>` : ''}</button>`).join(''); };
+$('#opts').onclick = (e) => { const b = e.target.closest('[data-k]'); if (!b) return; const [i, d] = sel, was = rows[i].c[d], k = b.dataset.k; ui.hide($('#pick')); if (was === k) return; put(i, d, k);
+  ui.toast(k ? `${rows[i].name} open ${doorName(d)}: ${hoursText(T(k)[2]).toLowerCase().replace(/\b(mon|tue|wed|thu|fri|sat|sun)\b/g, (x) => x[0].toUpperCase() + x.slice(1))}` : `${many(rows[i].n, 'person', 'people')} can no longer open ${doorName(d)}`, { action: 'Undo', onAction() { put(i, d, was); } }); };
+$('tbody').addEventListener('keydown', (e) => { const b = e.target.closest('[data-r]'), m = { ArrowRight: [0, 1], ArrowLeft: [0, -1], ArrowUp: [-1, 0], ArrowDown: [1, 0] }[e.key]; if (!b || !m || $('#pick').matches(':popover-open')) return; e.preventDefault(); e.stopPropagation(); const x = DOORS.findIndex((d) => d[0] === b.dataset.d) + m[1]; $(`#c-${+b.dataset.r + m[0]}-${DOORS[x]?.[0]}`)?.focus(); }, true);
+$('#door').onchange = (e) => { door = e.target.value; $$('td').forEach((t) => t.classList.toggle('is-on', $('button', t).dataset.d === door)); };
+$('#mk').onclick = () => { rows = [{ name: 'Our team', n: 9, c: { front: 'any', studio: 'any', rooms: 'any', storage: 'any', server: '' } }]; draw(); $('#c-0-front').focus(); };
+draw();
+</script>
+</body>
+</html>

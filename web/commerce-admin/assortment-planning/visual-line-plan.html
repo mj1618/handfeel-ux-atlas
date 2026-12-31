@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual line plan</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+body { background: var(--surface); } .ui-page > * { min-width: 0; }
+.ui-page { max-width: 1200px; margin-inline: auto; padding-bottom: 72px; }
+.pic { width: 64px; height: 64px; display: block; } .pic path { fill: color-mix(in oklab, var(--k) 55%, var(--surface)); stroke: var(--text); stroke-width: 1.2; stroke-linejoin: round; fill-rule: evenodd; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 32px; align-items: start; }
+.b { display: grid; grid-template-columns: 96px repeat(3, minmax(0, 1fr)); } .b > * { min-width: 0; } .b .h { padding: 0 8px 10px; } .b .h b, .b .k b { font-weight: var(--fw-strong); display: block; } .b .h span, .b .k span { font-size: var(--fs-13); color: var(--text-muted); } .b .k { padding: 14px 8px 14px 0; border-top: 1px solid var(--line); }
+.cell { border-top: 1px solid var(--line); border-left: 1px solid var(--line); padding: 10px 8px; display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 8px; align-content: start; } .cell h3 { display: none; } .cell > p { grid-column: 1 / -1; font-size: var(--fs-13); color: var(--text-muted); }
+.s { position: relative; display: grid; justify-items: center; text-align: center; font-size: var(--fs-13); line-height: 17px; padding: 8px 4px; border-radius: var(--r-md); background: var(--surface-2); cursor: grab; } .s b { font-weight: var(--fw-medium); margin-top: 4px; } .s span { color: var(--text-muted); font-variant-numeric: tabular-nums; } .s .ui-btn { position: absolute; top: 0; right: 0; }
+.gap { font: inherit; font-size: var(--fs-13); min-height: 124px; border: 1px dashed var(--line-field); border-radius: var(--r-md); background: none; color: var(--text); cursor: pointer; padding: 6px; } .gap:hover, .gap[aria-pressed=true] { border-color: var(--accent); background: var(--wash-accent); } .drop { background: var(--wash-accent); }
+.tray { position: sticky; top: 24px; } .tray ul { display: grid; } .tray li { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); cursor: grab; } .tray .pic { width: 48px; height: 48px; } .tray small { display: block; color: var(--text-muted); font-size: var(--fs-13); }
+@media (max-width: 900px) { .cols { grid-template-columns: minmax(0, 1fr); } .tray { position: static; } }
+@media (max-width: 700px) { .b { grid-template-columns: minmax(0, 1fr); } .b .h { display: none; } .b .k { padding: 18px 0 4px; } .b .k b { font-size: var(--fs-16); display: inline; margin-right: 8px; } .cell { border: 0; padding: 8px 0; grid-template-columns: repeat(3, minmax(0, 1fr)); } .cell h3 { display: block; grid-column: 1 / -1; font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); } .cell.nil { display: none; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Autumn range</h1></div><p class="ui-pagehead__lead" id="lead" aria-live="polite"></p></header>
+  <div class="cols"><section class="b" id="b" aria-label="Styles in the range, by kind and price"></section>
+    <section class="tray" id="tray"><div class="ui-heading"><h2 id="tt" tabindex="-1"></h2><button class="ui-btn ui-btn--sm" id="all" hidden>Show all</button></div><ul id="tl" style="margin-top:8px"></ul></section></div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const num = n => Math.round(n).toLocaleString('en-AU'), usd = n => (n < 0 ? '\u2212$' : '$') + num(Math.abs(n));
+// Simple drawings of products, coloured from the tokens
+const SHAPE = { knit: 'M16 12 22 8h12l6 4 8 26-7 3-4-12v19H19V29l-4 12-7-3z', tee: 'M18 10h7c1 4 5 4 6 0h7l10 8-6 9-4-3v24H18V24l-4 3-6-9z', shirt: 'M18 9h6l4 4 4-4h6l9 27-6 2-4-10v21H19V28l-4 10-6-2z', trousers: 'M18 8h20l4 40h-10l-4-26-4 26H14z', skirt: 'M20 10h16l10 36H10z', coat: 'M20 6h5l3 5 3-5h5l11 32-6 3-5-12v23H20V29l-5 12-6-3z', bag: 'M12 20h32l3 28H9zM20 20v-4a8 8 0 0 1 16 0v4h-3v-4a5 5 0 0 0-10 0v4z', mug: 'M12 16h26v5h4a6 6 0 0 1 0 18h-4v5H12zM38 25v10h3a3 3 0 0 0 0-10z', socks: 'M20 8h14v22l10 8a6 6 0 0 1-8 9L20 36z', cap: 'M10 34a18 18 0 0 1 36-2l6 5-8 1z', candle: 'M16 24h24v22H16zM27 10h2v14h-2z', scarf: 'M17 9q11 6 22 0l3 8q-4 4-9 5l5 25h-10l-3-24q-6-1-10-7z' };
+const pic = (k, c = 1) => `<svg class="pic" viewBox="0 0 56 56" aria-hidden="true" style="--k:var(--c${c})"><path d="${SHAPE[k]}"/></svg>`;
+const T = [['Entry', 'Under $60', 0, 60], ['Middle', '$60 to $120', 60, 120], ['Top', 'Over $120', 120, 1e9]], K = ['Knitwear', 'Tops', 'Trousers', 'Coats'];
+const PLAN = [[1, 2, 1], [2, 2, 1], [1, 2, 1], [0, 1, 2]], BUD = 80000;
+// name, kind, price, what the buy costs, drawing, colour, in the range
+const S = [['Cotton-blend jumper', 0, 49, 2600, 'knit', 3, 1], ['Merino crew neck', 0, 99, 9800, 'knit', 1, 1], ['Lambswool roll neck', 0, 110, 6200, 'knit', 5, 0], ['Cable cardigan', 0, 145, 5400, 'knit', 2, 1], ['Everyday T-shirt', 1, 29, 5200, 'tee', 4, 1], ['Striped top', 1, 45, 4300, 'tee', 1, 1], ['Linen shirt', 1, 79, 6100, 'shirt', 6, 1], ['Oxford shirt', 1, 85, 3900, 'shirt', 1, 1], ['Silk tie-collar blouse', 1, 139, 2700, 'shirt', 5, 0], ['Jersey trousers', 2, 55, 2500, 'trousers', 4, 1], ['Straight jeans', 2, 95, 5600, 'trousers', 1, 1], ['Pleated midi skirt', 2, 89, 3800, 'skirt', 5, 1], ['Wool trousers', 2, 129, 3300, 'trousers', 3, 0], ['Quilted jacket', 3, 119, 4900, 'coat', 2, 1], ['Double-breasted coat', 3, 289, 5900, 'coat', 3, 1], ['Waxed rain coat', 3, 249, 5100, 'coat', 2, 0], ['Boxy pocket T-shirt', 1, 39, 2200, 'tee', 2, 0], ['Corduroy skirt', 2, 79, 2600, 'skirt', 2, 0]].map(([n, k, p, c, d, col, on], id) => ({ id, n, k, p, c, d, col, on0: !!on, on: !!on }));
+const tier = s => T.findIndex(t => s.p >= t[2] && s.p < t[3]); let only = null;
+function draw() {
+  const inn = S.filter(s => s.on), want = PLAN.flat().reduce((a, b) => a + b, 0), left = BUD - inn.reduce((a, s) => a + s.c, 0), miss = want - inn.length;
+  $('#lead').innerHTML = `<b>${inn.length} of ${want} styles chosen</b>, ${left < 0 ? `<b style="color:var(--bad)">${usd(-left)} over the budget</b>` : `${usd(left)} left to spend`}`;
+  $('#b').innerHTML = `<div class="h"></div>${T.map(t => `<div class="h"><b>${t[0]}</b><span>${t[1]}</span></div>`).join('')}` + K.map((k, i) => { const have = inn.filter(s => s.k === i).length, w = PLAN[i].reduce((a, b) => a + b, 0); return `<div class="k"><b>${k}</b><span>${have} of ${w}</span></div>` + T.map((t, j) => { const l = inn.filter(s => s.k === i && tier(s) === j), g = PLAN[i][j] - l.length, key = i + ',' + j; return `<div class="cell ${!l.length && g <= 0 ? 'nil' : ''}" data-cell="${key}"><h3>${t[0]}, ${t[1].toLowerCase()}</h3>${l.map(s => `<div class="s" draggable="true" data-id="${s.id}">${pic(s.d, s.col)}<b>${s.n}</b><span>$${s.p}</span><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-out="${s.id}" aria-label="Take out ${s.n}"><i data-ui-icon="x sm"></i></button></div>`).join('')}${g > 0 ? `<button class="gap" data-gap="${key}" aria-pressed="${only === key}">${g} more<br>planned</button>` : g < 0 ? `<p>${-g} more than planned</p>` : ''}</div>`; }).join(''); }).join('');
+  let l = S.filter(s => !s.on); const n = l.length; if (only) l = l.filter(s => s.k + ',' + tier(s) === only);
+  const [i, j] = (only || '0,0').split(',').map(Number);
+  $('#tt').textContent = only ? `${K[i]}, ${T[j][1].toLowerCase()}` : `Not chosen (${n})`; $('#all').hidden = !only;
+  $('#tl').innerHTML = l.map(s => `<li draggable="true" data-id="${s.id}">${pic(s.d, s.col)}<span>${s.n}<small>$${s.p}, buy for ${usd(s.c)}</small></span><button class="ui-btn ui-btn--sm" data-in="${s.id}" aria-label="Add ${s.n}">Add</button></li>`).join('') || `<li style="display:block;cursor:auto" class="ui-muted">${only ? 'Nothing fits this price. Show all, or ask a supplier.' : 'Every style is in the range.'}</li>`;
+}
+function put(id, on, quiet) { const s = S[id], was = only; s.on = on; if (on) { const k = s.k + ',' + tier(s); if (only === k && S.filter(x => x.on && x.k + ',' + tier(x) === k).length >= PLAN[s.k][tier(s)]) only = null; } draw(); if (!quiet) ui.toast(on ? `${s.n} is in the range` : `${s.n} is taken out`, { action: 'Undo', onAction() { s.on = !on; only = was; draw(); } }); }
+document.addEventListener('click', e => { const b = e.target.closest('[data-out],[data-in],[data-gap],#all'); if (!b) return; if (b.dataset.out) { put(+b.dataset.out, false); $('#tt').focus({ preventScroll: true }); } else if (b.dataset.in) { put(+b.dataset.in, true); const n = $('#tl button'); (n || $('#tt')).focus({ preventScroll: true }); ui.settle($('#tl')); } else if (b.dataset.gap) { only = only === b.dataset.gap ? null : b.dataset.gap; draw(); $('#tt').focus({ preventScroll: true }); if (innerWidth <= 900) $('#tray').scrollIntoView({ block: 'start' }); } else { only = null; draw(); $('#tt').focus(); } });
+let drag = null; const clear = () => $$('.drop').forEach(x => x.classList.remove('drop'));
+document.addEventListener('dragstart', e => { const c = e.target.closest?.('[data-id]'); if (!c) return; drag = +c.dataset.id; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', S[drag].n); const s = S[drag]; if (!s.on) setTimeout(() => $(`[data-cell="${s.k},${tier(s)}"]`)?.classList.add('drop')); });
+document.addEventListener('dragover', e => { if (drag !== null && e.target.closest?.(S[drag].on ? '#tray' : '#b')) e.preventDefault(); });
+document.addEventListener('drop', e => { if (drag === null) return; const on = S[drag].on; if (e.target.closest(on ? '#tray' : '#b')) { e.preventDefault(); put(drag, !on); } });
+document.addEventListener('dragend', () => { drag = null; clear(); });
+document.addEventListener('ui:state', () => { const s = ui.state; S.forEach(x => x.on = s === 'empty' ? false : s === 'range-complete' ? x.id < 16 : s === 'over-budget' ? true : x.on0); only = s === 'filling-a-gap' ? '2,2' : null; draw(); });
+</script>
+</body>
+</html>

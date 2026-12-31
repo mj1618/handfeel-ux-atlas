@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Extension bar on top of the page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.pl { background: var(--accent); color: var(--on-accent); font-weight: 600; flex: none; }
+/* the page of somebody else, in a window */
+.site { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; background: var(--surface); min-width: 0; }
+.site__bar { display: flex; align-items: center; gap: var(--sp-2); padding: var(--sp-2) var(--sp-3); background: var(--surface-2); border-bottom: 1px solid var(--line); min-height: 44px; }
+.site__url { flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--sp-2); padding: 4px 12px; border-radius: 999px; background: var(--surface); font-size: var(--fs-13); color: var(--text-muted); }
+.site__url span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.win { height: 100dvh; display: flex; flex-direction: column; box-sizing: border-box; }
+.win .site { flex: 1; min-height: 0; border: 0; border-radius: 0; display: flex; flex-direction: column; }
+.site__page { flex: 1; min-height: 0; overflow: auto; position: relative; }
+.ext { width: 36px; height: 36px; border: 0; border-radius: var(--r-md); background: none; display: grid; place-items: center; cursor: pointer; flex: none; position: relative; }
+.ext:hover { background: var(--wash-2); }
+.ext:focus-visible { outline: 2px solid var(--accent); }
+.ext.is-off .pl { background: var(--surface); color: var(--text-muted); box-shadow: inset 0 0 0 1px var(--line-field); }
+@media (max-width: 639px) { .ext { width: 44px; height: 44px; } }
+@media (max-width: 639px) { #ext-pop { width: auto !important; max-width: none; } }
+.xbar { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-3) var(--sp-4); background: var(--strong); color: var(--on-strong); }
+.xbar[hidden] { display: none; }
+.xbar p { margin: 0; flex: 1; min-width: 0; font-size: var(--fs-16); }
+.xbar .ui-btn { flex: none; }
+.xbar .ui-btn--ghost { color: inherit; }
+.xbar .ui-btn--ghost:hover { background: color-mix(in oklab, var(--on-strong) 18%, transparent); }
+.fr { max-width: 640px; margin: 0 auto; padding: var(--sp-8) var(--sp-5); }
+.fr__name { border-bottom: 1px solid var(--line); padding: var(--sp-4) var(--sp-5); font-weight: 600; }
+.fr h1 { font-size: var(--fs-24); margin: 0 0 var(--sp-5); }
+.fr__sum { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--line); padding: var(--sp-4) 0; margin-top: var(--sp-5); }
+.fr__sum b { font-size: var(--fs-24); }
+.fr s { color: var(--text-muted); margin-right: var(--sp-2); }
+.go { background: var(--surface-2); }
+@media (max-width: 639px) { .xbar { flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); } .xbar p { flex: 1 1 calc(100% - 150px); order: 0; } .xbar .do { order: 3; flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="win"><div class="site"><div class="site__bar"><div class="site__url"><i data-ui-icon="lock sm"></i><span>northgate-freight.example/book</span></div><button class="ext" id="ext" data-ui-popover="ext-pop" data-ui-align="end" aria-label="Postlane extension"><span class="ui-avatar ui-avatar--square ui-avatar--sm pl">P</span></button></div>
+<aside class="xbar" id="bar" aria-label="Postlane" hidden><span class="ui-avatar ui-avatar--square ui-avatar--sm pl" aria-hidden="true">P</span><p id="say" role="status"></p><button class="ui-btn do" id="do"></button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="xm" data-ui-align="end" aria-label="More about this bar"><i data-ui-icon="more"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="shut" aria-label="Close"><i data-ui-icon="x"></i></button></aside>
+<div class="site__page"><div class="fr__name">Northgate Freight</div><div class="fr"><h1>Book a parcel</h1>
+  <dl class="ui-dl ui-dl--rows"><div><dt>From</dt><dd>Harrow Street, Fitzroy VIC 3065</dd></div><div><dt>To</dt><dd>14 Kestrel Street, Brunswick VIC 3056</dd></div><div><dt>Weight</dt><dd>1.2 kg</dd></div><div><dt>Arrives</dt><dd>Thu 31 Dec</dd></div></dl>
+  <div class="ui-field" style="margin-top:20px"><label class="ui-label" for="ct">Contract number <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="ct" autocomplete="off"></div>
+  <div class="fr__sum"><span>Price</span><span><s id="was" hidden>$16.90</s><b class="ui-num" id="now">$16.90</b></span></div>
+  <button class="ui-btn ui-btn--lg ui-btn--block" id="book">Book for $16.90</button></div></div></div></main>
+<div class="ui-menu ui-menu--sheet" id="xm" popover><button class="ui-menu__item" id="why"><i data-ui-icon="help"></i><span>Why do I see this?</span></button><button class="ui-menu__item" id="never"><i data-ui-icon="eye-off"></i><span>Never on this site</span></button></div>
+<dialog class="ui-dialog ui-dialog--sm" id="about"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Why you see this bar</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><p>You added the Postlane extension to your browser. Your shop has a contract with Northgate Freight, and this page shows the higher price without it.</p><p>The bar comes from Postlane, not from Northgate Freight.</p></div></dialog>
+<div class="ui-popover ui-popover--sheet" id="ext-pop" popover aria-label="Postlane in this browser" style="width:300px"><div class="ui-row" style="margin-bottom:12px"><span class="ui-avatar ui-avatar--square ui-avatar--sm pl" aria-hidden="true">P</span><b>Postlane</b></div><label class="ui-choice" style="justify-content:space-between;flex-direction:row-reverse"><input class="ui-switch" type="checkbox" role="switch" id="ext-on" checked><span id="ext-l">Works on this site</span></label></div>
+<script>
+/* Postlane, an invented shipping tool, and three orders of an invented shop */
+const $ = (id) => document.getElementById(id);
+const ORDERS = [
+  { no: 4182, who: 'Margaux Oyelaran', street: '14 Kestrel Street', town: 'Brunswick VIC 3056', kg: 1.2, total: 104, items: [['Stoneware bowl, large', 1, 68], ['Linen tea towel', 2, 36]] },
+  { no: 4181, who: 'Okafor and Daughters', street: 'Unit 3, 208 Wharf Road', town: 'Newstead QLD 4006', kg: 6.8, total: 312, items: [['Serving platter', 4, 312]] },
+  { no: 4179, who: 'Christopher Vandermeulen-Fitzgerald', street: 'Level 11, 90 Old Exchange Lane', town: 'Hobart TAS 7000', kg: 0.4, total: 36, items: [['Linen tea towel', 2, 36]] },
+];
+const rates = (o) => [['Standard', 9.4 + o.kg * 1.25 + (o.kg > 5 ? 3 : 0), 'Thu 31 Dec'], ['Express', 15.9 + o.kg * 2.5, 'Tue 29 Dec']].map(([n, p, d]) => ({ name: n, price: Math.round(p * 10) / 10, day: d }));
+const track = (o) => `PL${o.no}7093AU`;
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const LOGO = '<span class="ui-avatar ui-avatar--square ui-avatar--sm pl" aria-hidden="true">P</span>';
+let mode = 'offer', on = true;
+const CT = 'HS-20418';
+const price = (p) => { $('now').textContent = ui.money(p); $('was').hidden = p === 16.9; $('book').textContent = `Book for ${ui.money(p)}`; };
+$('ct').addEventListener('input', () => { const mine = $('ct').value.trim() === CT; price(mine && mode !== 'broken' ? 11.4 : 16.9); if (!mine && mode === 'used') { mode = 'offer'; draw(); } });
+function draw() {
+  $('bar').hidden = !on || mode === 'closed';
+  const [t, b] = { offer: ['Your contract price here is <b>$11.40</b>, not $16.90', 'Use my price'], used: ['Contract price used. You save <b>$5.50</b>', 'Undo'], broken: [`We could not fill in your contract number. It is <b>${CT}</b>`, 'Copy number'], closed: ['', ''] }[mode];
+  if ($('say').innerHTML !== t) $('say').innerHTML = t; $('do').textContent = b; $('ext').classList.toggle('is-off', !on); $('ext-on').checked = on;
+}
+$('do').onclick = async () => {
+  if (mode === 'offer') { $('do').setAttribute('aria-busy', 'true'); await wait(600); $('do').removeAttribute('aria-busy'); mode = window.breaks ? 'broken' : 'used'; if (mode === 'used') { ui.write($('ct'), CT); price(11.4); } draw(); ui.settle($('bar')); }
+  else if (mode === 'used') { mode = 'offer'; ui.write($('ct'), ''); price(16.9); draw(); ui.settle($('bar')); }
+  else { navigator.clipboard?.writeText(CT).catch(() => {}); $('do').textContent = 'Copied'; ui.say('Copied'); }
+};
+$('shut').onclick = () => { mode = $('ct').value === CT ? 'closed' : 'closed'; draw(); $('ext').focus(); };
+$('why').onclick = () => { ui.hide($('xm')); ui.open('about', $('shut')); };
+$('never').onclick = () => { ui.hide($('xm')); on = false; draw(); ui.toast('Never again on this site. The icon in the browser bar brings it back.', { action: 'Undo', onAction() { on = true; draw(); } }); $('ext').focus(); };
+$('ext-on').onchange = () => { on = $('ext-on').checked; if (on && mode === 'closed') mode = $('ct').value.trim() === CT ? 'used' : 'offer'; draw(); };
+$('book').onclick = () => ui.toast(`Booked for ${$('now').textContent}`, { kind: 'good' });
+$('ext-pop').addEventListener('beforetoggle', (e) => { if (e.newState === 'open' && on && mode === 'closed') { mode = $('ct').value.trim() === CT ? 'used' : 'offer'; draw(); } });
+document.addEventListener('ui:state', () => { const s = ui.state; on = s !== 'never-here'; window.breaks = s === 'could-not-fill'; mode = { 'price-used': 'used', 'could-not-fill': 'broken', closed: 'closed' }[s] || 'offer'; $('ct').value = mode === 'used' ? CT : ''; price(mode === 'used' ? 11.4 : 16.9); draw(); });
+</script>
+</body>
+</html>

@@ -80,3 +80,4 @@ The bar stays on top. Each request is a block with the three answers in one row 
 - [Approval thresholds](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/limits-decide-who.md) in Approvals: Set who must approve up to which amount, and try the limits on an example.
 - [Budgets and cash forecasts](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts.md): Know whether the money will last, and change course while there is time.
 - Alternative to [Shop at the supplier, basket comes back](https://mj1618.github.io/handfeel-ux-atlas/index/types/purchase-requests/shop-at-the-supplier.md): Open the supplier’s shop with your prices. The basket comes back as a request, not an order.
+- Alternative to [Open-to-buy by month](https://mj1618.github.io/handfeel-ux-atlas/index/types/assortment-planning/open-to-buy-by-month.md) in Assortment and buying plan: What you may still order for each month, after sales, stock and orders already placed.

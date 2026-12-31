@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book hours ahead or start now</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 32px; } .wrap h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); margin: 0; } .wrap p { margin: 0; } h2 { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); margin: 0; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; align-items: start; }
+  @media (max-width: 859px) { .wrap { padding: 20px 16px 32px; } .two { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+  .now { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); padding: 16px 20px; margin: 24px 0 32px; } .now .ui-two { flex: 1 1 200px; } .now b { font-weight: var(--fw-strong); }
+  .week { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin: 12px 0 8px; } .d { border: 1px solid var(--line-press); background: var(--surface); border-radius: var(--r-md); font: inherit; color: var(--text); padding: 8px 2px; cursor: pointer; display: grid; justify-items: center; min-width: 0; } .d:hover { background: var(--wash-1); } .d b { font-size: var(--fs-20); line-height: 26px; font-weight: var(--fw-strong); } .d span { font-size: var(--fs-13); } .d i { width: 6px; height: 6px; border-radius: 50%; margin-top: 4px; } .d.has i { background: var(--accent); } .d[aria-pressed="true"] { border-color: var(--accent); background: var(--wash-accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .rows { list-style: none; margin: 0; padding: 0; } .rows li { display: flex; align-items: center; gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); min-height: 72px; } .rows li:first-child { border-top: 0; } .rows .ui-two { flex: 1; min-width: 0; } .rows .ui-two > span { font-weight: var(--fw-strong); } .rows .ui-btn { min-width: 92px; } .rows .pay { white-space: nowrap; } .rows .is-off .ui-two > span, .rows .is-off .pay { font-weight: var(--fw-regular); color: var(--text-muted); }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; } .mine { list-style: none; margin: 8px 0 0; padding: 0; } .mine li { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 0; border-top: 1px solid var(--line); } .mine li:first-child { border-top: 0; }
+  @media (max-width: 859px) { .week { gap: 4px; } .rows li { gap: 12px; } .now .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>When do you want to work?</h1>
+  <section class="now" id="now" aria-label="Start now"></section>
+  <div class="two"><section aria-label="Book hours">
+      <div class="top"><h2>Book hours</h2><span class="ui-select ui-select--sm"><select id="zone" aria-label="Zone"><option value="">All zones</option><option>Harbour</option><option>Old Town</option><option>Station</option><option>University</option></select></span></div>
+      <div class="week" id="week" role="group" aria-label="Day"></div><ul class="rows" id="rows"></ul></section>
+    <section aria-label="Your hours"><h2>Your hours</h2><ul class="mine" id="mine"></ul><p class="ui-small ui-muted" id="total" style="margin-top:8px"></p></section></div>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], money = (n) => ui.money(n);
+/* day 0 is today. from and to in hours; pay is the usual range; state: '' free, 'full', 'late' somebody else is quicker */
+const B = [[0, 14, 17, 'Station', 54, 66], [0, 16.5, 20.5, 'Old Town', 88, 104], [0, 17, 20, 'Harbour', 60, 72, 'full'], [0, 18, 22, 'University', 80, 96], [1, 8, 11, 'Station', 51, 63], [1, 11, 14, 'Old Town', 69, 81], [1, 11.5, 14.5, 'Harbour', 60, 72], [1, 17, 21, 'Old Town', 88, 104, 'full'], [2, 11, 14, 'University', 57, 69], [2, 17, 21, 'Old Town', 88, 108], [2, 17.5, 21.5, 'Harbour', 82, 98], [3, 16, 20, 'Harbour', 96, 116], [3, 18, 23, 'Old Town', 135, 165, 'late'], [3, 20, 24, 'University', 108, 132], [4, 11, 15, 'Station', 84, 100, 'full'], [4, 12, 16, 'Old Town', 92, 112, 'full']].map(([day, a, b, zone, lo, hi, st = ''], id) => ({ id, day, a, b, zone, lo, hi, st, mine: false, tell: false }));
+B[9].mine = true; let day = 0, zone = '', working = false, last = false;
+const T0 = ui.date.today(), date = (i) => ui.date.addDays(T0, i), DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], hour = (h) => { const m = Math.round(h % 1 * 60), x = Math.floor(h) % 24; return `${x % 12 || 12}${m ? ':' + String(m).padStart(2, '0') : ''} ${x >= 12 ? 'pm' : 'am'}`; }, span = (x) => `${hour(x.a).replace(x.a >= 12 === (x.b >= 12 && x.b < 24) ? / [ap]m/ : /$^/, '')} to ${hour(x.b)}`.replace('12 am', 'midnight'), name = (i) => i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : DAY[date(i).getDay()], range = (x) => `$${x.lo} to $${x.hi}`;
+const clash = (x) => B.find((y) => y.mine && y !== x && y.day === x.day && y.a < x.b && x.a < y.b);
+function draw() { $('#now').innerHTML = working ? `<span class="ui-two ui-two--wrap"><b>You are online in Station</b><small>Until you stop, or until 5:00 pm at the latest</small></span><button class="ui-btn ui-btn--lg" type="button" data-now>Stop</button>` : last ? `<span class="ui-two ui-two--wrap"><b>Enough drivers right now</b><small>Station needs more again at about 2:00 pm</small></span><button class="ui-btn ui-btn--lg" type="button" data-tellnow>Tell me when I can start</button>` : `<span class="ui-two ui-two--wrap"><b>Station needs drivers now</b><small>No booking needed. Stop whenever you like.</small></span><button class="ui-btn ui-btn--lg ui-btn--primary" type="button" data-now>Start now</button>`;
+  $('#week').innerHTML = [0, 1, 2, 3, 4, 5].map((i) => { const d = date(i), has = B.some((x) => x.mine && x.day === i); return `<button class="d ${has ? 'has' : ''}" type="button" data-day="${i}" aria-pressed="${i === day}" aria-label="${name(i)} ${d.getDate()}${has ? ', hours booked' : ''}"><span>${DAY[d.getDay()].slice(0, 3)}</span><b>${d.getDate()}</b><i></i></button>`; }).join('');
+  const L = B.filter((x) => x.day === day && (!zone || x.zone === zone)); $('#rows').innerHTML = L.map((x) => { const c = !x.mine && clash(x), off = !x.mine && (x.st === 'full' || c); return `<li class="${off ? 'is-off' : ''}"><span class="ui-two ui-two--wrap"><span>${span(x)}</span><small>${x.zone}${x.mine ? ', booked' : c ? `. Overlaps your ${hour(c.a)} hours` : x.st === 'full' ? ', full' : ''}</small></span><span class="pay ui-num">${range(x)}</span>${x.mine ? `<button class="ui-btn" type="button" data-cancel="${x.id}">Cancel</button>` : c ? `<button class="ui-btn" type="button" data-swap="${x.id}">Swap</button>` : x.st === 'full' ? `<button class="ui-btn ui-btn--toggle" type="button" data-tell="${x.id}" aria-pressed="${x.tell}">${x.tell ? 'We tell you' : 'Tell me'}</button>` : `<button class="ui-btn" type="button" data-book="${x.id}">Book</button>`}</li>`; }).join('') || `<li><span class="ui-two ui-two--wrap"><span>${zone ? `No hours in ${zone} on this day` : 'Not open yet'}</span><small>${zone ? 'Other zones may have some.' : `Hours for ${name(day)} open tomorrow at 9 am.`}</small></span>${zone ? '<button class="ui-btn" type="button" data-all>All zones</button>' : ''}</li>`;
+  const M = B.filter((x) => x.mine), h = M.reduce((t, x) => t + x.b - x.a, 0); $('#mine').innerHTML = M.sort((p, q) => p.day - q.day || p.a - q.a).map((x) => `<li><span class="ui-two ui-two--wrap"><span>${name(x.day)}, ${span(x)}</span><small>${x.zone}, ${range(x)}</small></span></li>`).join('') || '<li class="ui-muted">Nothing booked yet</li>'; B.sort((p, q) => p.id - q.id);
+  $('#total').textContent = h ? `${h} hours, usually $${M.reduce((t, x) => t + x.lo, 0)} to $${M.reduce((t, x) => t + x.hi, 0)}. Cancel free until 1 hour before.` : 'Book, or just start when a zone needs drivers.'; }
+const at = (k, v) => { draw(); ($(`[data-${k}="${v}"]`) ?? $(`[data-day="${day}"]`)).focus(); };
+document.addEventListener('click', (e) => { const b = e.target.closest('button'), d = b?.dataset; if (!d) return; const x = B[+(d.book ?? d.cancel ?? d.tell ?? d.swap)];
+  if ('day' in d) { day = +d.day; at('day', day); } else if ('all' in d) { zone = ''; $('#zone').value = ''; at('day', day); } else if ('now' in d) { working = !working; draw(); $('[data-now]').focus(); ui.toast(working ? 'You are online. Jobs come from Station.' : 'You are offline'); } else if ('tellnow' in d) { b.textContent = 'We will tell you'; b.classList.add('ui-btn--done'); b.setAttribute('aria-disabled', 'true'); }
+  else if ('book' in d) { if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { if (x.st === 'late') { x.st = 'full'; at('tell', x.id); return ui.toast(`Somebody was quicker. ${span(x)} in ${x.zone} is full now.`, { kind: 'warn' }); } x.mine = true; at('cancel', x.id); ui.toast(`${name(x.day)}, ${span(x)} is yours`, { kind: 'good', action: 'Undo', onAction: () => { x.mine = false; draw(); } }); }, 450); }
+  else if ('cancel' in d) { x.mine = false; at('book', x.id); ui.toast(`${name(x.day)}, ${span(x)} cancelled`, { action: 'Undo', onAction: () => { x.mine = true; draw(); } }); }
+  else if ('swap' in d) { const c = clash(x); if (x.st) { x.st = 'full'; draw(); return ui.toast(`${span(x)} is full. You keep your ${hour(c.a)} hours.`, { kind: 'warn' }); } const all = B.filter((y) => y.mine && y.day === x.day && y.a < x.b && x.a < y.b); all.forEach((y) => y.mine = false); x.mine = true; at('cancel', x.id); ui.toast(`Swapped for ${span(x)} in ${x.zone}`, { action: 'Undo', onAction: () => { all.forEach((y) => y.mine = true); x.mine = false; draw(); } }); }
+  else if ('tell' in d) { x.tell = !x.tell; at('tell', x.id); } });
+$('#zone').onchange = (e) => { zone = e.target.value; draw(); };
+({ 'overlapping-hours': () => { day = 2; }, 'day-is-full': () => { day = 4; }, 'not-open-yet': () => { day = 5; }, 'working-now': () => { working = true; }, 'enough-drivers': () => { last = true; } })[ui.state]?.(); draw();
+</script>
+</body>
+</html>

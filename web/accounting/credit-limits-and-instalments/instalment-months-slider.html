@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choose the months of an instalment plan</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, dl, dd, ul, ol, fieldset { margin: 0; }
+fieldset { border: 0; padding: 0; min-width: 0; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.page { max-width: 760px; margin-inline: auto; }
+.big { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+[tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+@media (max-width: 640px) { .big { font-size: 28px; line-height: 36px; } }
+.page { max-width: 640px; }
+.figs { display: flex; justify-content: space-between; align-items: end; gap: var(--sp-4); }
+.figs > :last-child { text-align: right; }
+.hero { font-size: 44px; line-height: 52px; font-weight: var(--fw-strong); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.bars { display: flex; align-items: end; gap: 3px; height: 100px; border-bottom: 1px solid var(--line-press); }
+.bars span { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; }
+.bars i { display: block; background: var(--k); } .bars i:first-child { background: var(--c2); border-radius: 2px 2px 0 0; }
+.ends { display: flex; justify-content: space-between; gap: var(--sp-3); font-size: var(--fs-13); color: var(--text-muted); margin-top: var(--sp-1); }
+.bars, .key { --k: color-mix(in oklab, var(--primary) 45%, var(--surface)); }
+.key { display: flex; gap: var(--sp-4); font-size: var(--fs-13); color: var(--text-muted); } .key span::before { content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; background: var(--k); }
+.set { display: grid; grid-template-columns: minmax(0, 1fr) 170px; gap: var(--sp-6); align-items: start; }
+.set .ui-range { margin-top: 6px; }
+@media (max-width: 640px) { .hero { font-size: 36px; line-height: 44px; } .bars { height: 90px; } .set { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header><h1 class="ui-title">How do you want to pay off $1,249.00?</h1><p class="ui-muted">Northgate Computers, 26 December</p></header>
+  <form class="ui-stack ui-stack--lg" id="f" novalidate>
+    <div class="figs"><div aria-live="polite"><p class="hero" id="mo"></p><p id="mn"></p></div><div><p class="ui-num"><b id="fee"></b></p><p class="ui-muted ui-num" id="tot"></p></div></div>
+    <div><div class="bars" id="bars" role="img"></div><div class="ends"><span>21 January 2027</span><span id="end"></span></div></div>
+    <div class="key"><span>The laptop</span><span style="--k:var(--c2)">Fee</span></div>
+    <div class="set">
+      <div><label class="ui-label" for="r">Months</label><input class="ui-range" type="range" id="r" min="3" max="24"><div class="ends"><span>3, least fee</span><span>24, least a month</span></div></div>
+      <div class="ui-field"><label class="ui-label" for="a">Or: I can pay a month</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="a" inputmode="decimal" autocomplete="off" aria-describedby="a-e"></div><p class="ui-help" id="a-e" role="status"></p></div>
+    </div>
+    <button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="go"></button>
+  </form>
+  <section class="ui-stack" id="done" tabindex="-1" hidden></section>
+  <p class="ui-small ui-muted">The fee takes the place of interest. Your card's interest is 19.99% a year. Example data, not financial advice.</p>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date, today = D.today();
+const m = n => ui.money(n), m0 = n => m(n).replace(/\.00$/, ''), r2 = n => Math.round(n * 100) / 100;
+const day = d => `${d.getDate()} ${D.MONTHS[d.getMonth()]}`, dayY = d => `${day(d)} ${d.getFullYear()}`;
+const num = t => { const s = t.replace(/[$,\s]/g, ''); return s && !isNaN(s) ? r2(+s) : NaN; };
+// A plan: equal parts of the price, plus the same fee each month. The last part takes the odd cents.
+const FIRST = D.fromIso('2027-01-21'), APR = .1999;
+function plan(sum, n) {
+  const fee = r2(sum * Math.min(.0064 + .0002 * n, .0085)), part = Math.floor(sum / n * 100) / 100;
+  return { n, sum, fee, monthly: r2(part + fee), fees: r2(fee * n), total: r2(sum + fee * n), last: r2(sum - part * (n - 1) + fee), end: D.addMonths(FIRST, n - 1) };
+}
+const choices = (sum, name, on) => [3, 6, 12].map(n => { const p = plan(sum, n); return `<label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="${name}" value="${n}"${n === on ? ' checked' : ''}><span class="ui-choice__text"><span>${n} months</span><b class="amt">${m(p.monthly)}<span> a month</span></b><span class="ui-small ui-muted">${m(p.fees)} fee in all</span><span class="ui-small ui-muted">Ends ${dayY(p.end)}</span></span></label>`; }).join('');
+const SUM = 1249; let n = 6, timer;
+const least = plan(SUM, 24).monthly;
+const note = (t, bad) => { $('#a-e').textContent = t; $('#a-e').className = bad ? 'ui-error' : 'ui-help'; if (bad) $('#a').setAttribute('aria-invalid', 'true'); else $('#a').removeAttribute('aria-invalid'); };
+function draw() {
+  const q = plan(SUM, n), hi = plan(SUM, 3).monthly;
+  $('#mo').textContent = m(q.monthly); $('#mn').textContent = `a month for ${n} months`; $('#fee').textContent = `${m(q.fees)} fee`; $('#tot').textContent = `${m(q.total)} in all`; $('#end').textContent = dayY(q.end);
+  $('#bars').innerHTML = Array.from({ length: n }, () => `<span style="height:${q.monthly / hi * 100}%"><i style="flex:0 0 ${Math.max(3, q.fee / q.monthly * 100)}%"></i><i style="flex:1"></i></span>`).join('');
+  $('#bars').setAttribute('aria-label', `${n} equal payments of ${m(q.monthly)}, of which ${m(q.fee)} is the fee`);
+  $('#r').value = n; $('#r').setAttribute('aria-valuetext', `${n} months, ${m(q.monthly)} a month, ${m(q.fees)} fee`); const t = `Pay ${m(q.monthly)} a month`; if ($('#go').textContent !== t) $('#go').textContent = t;
+}
+$('#r').oninput = e => { n = +e.target.value; $('#a').value = ''; note(''); draw(); };
+function fit(leave) { const v = num($('#a').value); if (!$('#a').value.trim()) return note(''), true;
+  if (!(v >= least)) { if (leave) note(`The least is ${m(least)} a month, for 24 months`, true); return false; }
+  for (n = 3; n < 24 && plan(SUM, n).monthly > v; n++); draw(); note(`${n} months is the shortest plan for that`); return true; }
+$('#a').oninput = () => { note(''); fit(); }; $('#a').onchange = () => setTimeout(() => { if ($('#f').hidden || $('#go').getAttribute('aria-busy')) return; if (!(num($('#a').value) >= least)) fit(true); }, 250);
+$('#f').onsubmit = e => { e.preventDefault(); const b = $('#go'); if (b.getAttribute('aria-busy')) return; if (!fit(true)) return $('#a').focus(); b.setAttribute('aria-busy', 'true'); timer = setTimeout(() => finish(true), 800); };
+function finish(focus) { const q = plan(SUM, n), d = $('#done'); $('#f').hidden = $('header').hidden = true; d.hidden = false;
+  d.innerHTML = `<div><p>Your plan is set up</p><p class="big">${m(q.monthly)} a month until ${dayY(q.end)}</p><p class="ui-muted">For $1,249.00 at Northgate Computers. First on 21 January with your card bill, ${m(q.total)} in all.</p></div><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--lg" id="undo">Undo the plan</button><span class="ui-small ui-muted">Free until 5 January</span></div>`;
+  $('#undo').onclick = () => { form(); $('#r').focus(); ui.toast('$1,249.00 is back on your card bill'); }; if (focus) { d.focus(); ui.settle(d); } }
+function form() { $('#f').hidden = $('header').hidden = false; $('#done').hidden = true; $('#go').removeAttribute('aria-busy'); draw(); }
+document.addEventListener('ui:state', () => { clearTimeout(timer); const s = ui.state; n = { longest: 24, 'by-amount': 8 }[s] || 6; $('#a').value = ''; note(''); form(); if (s === 'by-amount') { $('#a').value = '170'; fit(); } if (s === 'too-little') { $('#a').value = '40'; fit(true); } if (s === 'started') finish(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heart rate zones setup</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+:root { --z1: color-mix(in oklab, var(--text) 38%, var(--surface)); --z2: var(--info); --z3: var(--good); --z4: var(--warn); --z5: var(--bad); }
+.wrap { max-width: 860px; margin: 0 auto; padding: 32px; }
+h1 { font-size: var(--fs-20); line-height: var(--lh-20); margin: 0 0 20px; }
+.ask { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: start; margin-bottom: 24px; }
+.ask .ui-control { width: 132px; } .ask .ui-field { min-width: 0; }
+.line { display: grid; grid-template-columns: 14px 120px 230px minmax(0, 1fr); gap: 16px; align-items: center; min-height: 60px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.line:first-child { border-top: 1px solid var(--line-press); }
+.line > i { width: 14px; height: 36px; border-radius: var(--r-sm); }
+.line b { font-size: var(--fs-16); }
+.lim { display: grid; grid-template-columns: 88px auto 60px; gap: 10px; align-items: center; font-variant-numeric: tabular-nums; }
+.lim .ui-input { font-weight: var(--fw-strong); } .lim .fix { text-align: right; padding-right: 12px; } .to { font-weight: var(--fw-strong); }
+.line .ui-error { grid-column: 2 / -1; margin: 0; }
+.res { margin: 24px 0 20px; } .res p { margin: 0 0 8px; } .res .ui-muted { margin: 0; }
+.mini { display: flex; height: 20px; border-radius: var(--r-sm); overflow: hidden; gap: 2px; } .mini i { min-width: 0; }
+.foot { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+@media (max-width: 639px) {
+  .wrap { padding: 20px 16px 40px; }
+  .ask { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } .ask .ui-control { width: 100%; } .ask .how { grid-column: 1 / -1; } .how .ui-segment { width: 100%; } .how .ui-segment button { flex: 1; }
+  .line { grid-template-columns: 10px minmax(0, 1fr) auto; gap: 2px 12px; padding: 10px 0; } .line > i { width: 10px; height: 40px; grid-row: 1 / span 2; }
+  .lim { grid-column: 3; grid-row: 1 / span 2; grid-template-columns: 76px auto 34px; gap: 8px; } .feel { grid-column: 2; font-size: var(--fs-13); }
+  .foot .ui-btn { flex: 1 1 100%; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Your heart rate zones</h1>
+  <div class="ask">
+    <div class="ui-field how"><span class="ui-label" id="hl">Work them out from</span><span class="ui-segment" role="group" aria-labelledby="hl" id="how"><button type="button" data-value="max" aria-pressed="true">Highest</button><button type="button" data-value="reserve" aria-pressed="false">Highest and resting</button><button type="button" data-value="own" aria-pressed="false">My own</button></span></div>
+    <div class="ui-field"><label class="ui-label" for="max">Highest</label><span class="ui-control"><input class="ui-input ui-input--num" id="max" inputmode="numeric" autocomplete="off" aria-describedby="maxh"><span class="ui-control__affix">bpm</span></span><p class="ui-help" id="maxh"><button class="ui-btn ui-btn--link ui-btn--sm" type="button" data-ui-popover="agep" style="padding-inline:0">I don’t know it</button></p></div>
+    <div class="ui-field" id="restf" hidden><label class="ui-label" for="rest">Resting</label><span class="ui-control"><input class="ui-input ui-input--num" id="rest" inputmode="numeric" autocomplete="off"><span class="ui-control__affix">bpm</span></span><p class="ui-help">In bed, after waking</p></div>
+  </div>
+  <div class="ui-popover ui-popover--sheet" id="agep" popover><div class="ui-field"><label class="ui-label" for="age">Your age</label><input class="ui-input ui-input--num" id="age" inputmode="numeric" value="36" autocomplete="off"><p class="ui-help" id="ageh"></p></div><button class="ui-btn ui-btn--primary" id="useage" type="button">Use this</button></div>
+  <div id="rows"></div>
+  <section class="res" aria-live="polite"><p id="say"></p><div class="mini" id="mini" aria-hidden="true"></div></section>
+  <div class="foot"><button class="ui-btn ui-btn--primary" id="save" type="button">Save zones</button><button class="ui-btn ui-btn--ghost" id="undo" type="button" hidden>Back to worked out</button></div>
+  <p class="ui-small ui-muted" style="margin:20px 0 0">Example data, not medical advice.</p>
+</main>
+<script>
+// one easy run: a heart rate every 12 seconds, 48:12 in all
+const ANCHOR = [[0, 86], [2, 103], [4, 112], [12, 120], [18, 124], [21, 129], [23, 141], [25, 151], [28, 155], [30, 150], [32, 137], [34, 127], [40, 123], [44, 126], [45.4, 131], [47, 126], [48.2, 119]], STEP = 12, LONG = 2892;
+const HR = Array.from({ length: LONG / STEP + 1 }, (_, k) => { const s = k * STEP, m = s / 60, i = Math.max(1, ANCHOR.findIndex((a, j) => j && a[0] >= m)), [a, b] = ANCHOR[i - 1], [c, d] = ANCHOR[i]; return Math.round(b + (d - b) * Math.min(1, (m - a) / (c - a)) + 1.6 * Math.sin(s / 41) + 1.1 * Math.sin(s / 17)); });
+const NAME = ['Very easy', 'Easy', 'Steady', 'Hard', 'All out'], FEEL = ['Relaxed, calm breathing', 'You can still talk', 'Talking gets harder', 'Forceful breathing', 'Cannot be held for long'], SHARE = [.5, .6, .7, .8, .9];
+const $ = (id) => document.getElementById(id);
+let how, max, rest, low, own, saved, basis;
+const whole = (s) => /^\s*\d{2,3}\s*$/.test(s) ? +s : NaN;
+const auto = () => SHARE.map((p) => Math.round(how === 'reserve' || (how === 'own' && basis === 'reserve') ? rest + (max - rest) * p : max * p));
+const mins = (l) => { const o = [0, 0, 0, 0, 0]; HR.slice(1).forEach((h) => { o[Math.max(0, l.findLastIndex((x) => h >= x))] += STEP; }); return o; };
+$('rows').innerHTML = NAME.map((n, i) => `<div class="line"><i style="background:var(--z${i + 1})"></i><b>${i + 1} ${n}</b><span class="lim">${`<input class="ui-input ui-input--num" id="l${i}" data-i="${i}" inputmode="numeric" autocomplete="off" aria-label="${n} from">`}<span>to</span><span class="to"></span></span><span class="feel ui-muted">${FEEL[i]}</span></div>`).join('');
+const lines = [...$('rows').children];
+const wrong = () => low.map((v, i) => !Number.isFinite(v) || v < 40 ? 'Type a whole number, such as 110' : i && Number.isFinite(low[i - 1]) && v <= low[i - 1] ? `Must be more than ${low[i - 1]}, where ${NAME[i - 1].toLowerCase()} starts` : v >= max ? `Must be under your highest, ${max}` : '');
+const topBad = () => !(max >= 120 && max <= 230) ? 'Type a number from 120 to 230' : '';
+const restBad = () => how === 'reserve' && !(rest >= 30 && rest < 110) ? 'Type a number from 30 to 110' : '';
+function mark(input, msg, host) { let e = host.querySelector('.ui-error'); if (msg) { input.setAttribute('aria-invalid', 'true'); if (!e) { e = document.createElement('p'); e.className = 'ui-error'; host.append(e); } if (e.textContent !== msg) e.textContent = msg; } else { input.removeAttribute('aria-invalid'); e?.remove(); } }
+function draw(typing) {
+  const t = topBad(), r = restBad(), hold = !!(t || r);
+  if (how !== 'own' && !hold) low = auto();
+  const bad = wrong();
+  low.forEach((v, i) => {
+    const box = $('l' + i); if (typing !== box.id) { const w = Number.isFinite(v) ? String(v) : box.value; if (box.value !== w) box.value = w; }
+    const up = i < 4 ? low[i + 1] - 1 : max; lines[i].querySelector('.to').textContent = Number.isFinite(up) ? up : '';
+    if (typing !== box.id || !bad[i]) mark(box, bad[i], lines[i]);
+  });
+  if (typing !== 'max' || !t) mark($('max'), t, $('max').closest('.ui-field')); if (typing !== 'rest' || !r) mark($('rest'), r, $('rest').closest('.ui-field'));
+  $('restf').hidden = how === 'max' || (how === 'own' && basis === 'max');
+  $('how').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === how)));
+  $('undo').hidden = how !== 'own';
+  const ok = !hold && !bad.some(Boolean);
+  document.querySelector('.res').hidden = !ok;
+  if (ok) { const m = mins(low), was = mins(saved.low), e = Math.round(m[1] / 60), w = Math.round(was[1] / 60);
+    $('say').innerHTML = `Your last run: <b>${e} minutes easy</b>${e !== w ? `, ${w} with the zones you have now` : ''}`;
+    if (!$('mini').children.length) $('mini').innerHTML = m.map((_, i) => `<i style="background:var(--z${i + 1})"></i>`).join('');
+    m.forEach((s, i) => { $('mini').children[i].style.flex = `${s} 0 0`; $('mini').children[i].hidden = !s; }); }
+  $('save').disabled = low.join() === saved.low.join() && max === saved.max;
+}
+const age = () => { const a = whole($('age').value.padStart(2, '0')); return a >= 10 && a <= 100 ? 220 - a : NaN; };
+const ageText = () => { $('ageh').textContent = Number.isFinite(age()) ? `220 minus your age is ${age()}. It can be off by 10 to 12 beats.` : 'Type an age from 10 to 100'; $('useage').disabled = !Number.isFinite(age()); };
+$('max').addEventListener('input', () => { max = whole($('max').value); draw('max'); }); $('rest').addEventListener('input', () => { rest = whole($('rest').value); draw('rest'); });
+['max', 'rest'].forEach((k) => $(k).addEventListener('blur', () => setTimeout(draw, 200)));
+$('rows').addEventListener('input', (e) => { const i = +e.target.dataset.i; if (how !== 'own') { basis = how; how = 'own'; } low = low.map((v, k) => k === i ? whole(e.target.value) : v); own = low; draw(e.target.id); });
+$('rows').addEventListener('focusout', () => setTimeout(() => { const a = document.activeElement?.dataset?.i; draw(a === undefined ? '' : 'l' + a); }, 200));
+$('rows').addEventListener('keydown', (e) => { const i = +e.target.dataset.i, d = { ArrowUp: 1, ArrowDown: -1 }[e.key]; if (e.key === 'Enter') ($('l' + (i + 1)) || $('save')).focus(); if (d && Number.isFinite(low[i])) { e.preventDefault(); ui.write(e.target, String(low[i] + d)); if (low[i] !== whole(e.target.value)) e.target.dispatchEvent(new Event('input', { bubbles: true })); } });
+$('how').addEventListener('ui:change', (e) => { const n = e.detail.value; if (n === 'own') { basis = how === 'own' ? basis : how; how = n; if (own) low = own; } else { how = n; basis = n; } draw(); });
+$('undo').onclick = () => { how = basis; draw(); $('max').focus(); };
+$('age').addEventListener('input', ageText);
+$('age').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('useage').click(); });
+$('useage').onclick = () => { max = age(); $('max').value = max; ui.hide($('agep')); draw(); $('max').focus(); };
+$('save').onclick = () => {
+  draw(); const bad = document.querySelector('[aria-invalid="true"]'); if (bad) { bad.focus(); return; }
+  const before = saved, view = { how, max, rest, low, own, basis }; saved = { low: [...low], max }; draw();
+  ui.toast('Zones saved. Earlier runs are counted again', { kind: 'good', action: 'Undo', onAction() { saved = before; ({ how, max, rest, low, own, basis } = view); draw(); } });
+};
+function start() {
+  how = basis = 'max'; max = 184; rest = 58; own = null; low = auto(); saved = { low: [...low], max };
+  if (ui.state === 'resting') { how = basis = 'reserve'; }
+  if (ui.state === 'own') { how = 'own'; own = low = [92, 114, 134, 150, 168]; }
+  if (ui.state === 'error') { how = 'own'; own = low = [92, 110, 105, 147, 166]; }
+  $('max').value = max; $('rest').value = rest; ageText(); draw();
+}
+document.addEventListener('ui:state', start);
+if (!how) start();
+</script>
+</body>
+</html>

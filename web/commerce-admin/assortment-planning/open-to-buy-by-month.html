@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open-to-buy by month</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+body { background: var(--surface); } .ui-page > * { min-width: 0; }
+.ui-page { max-width: 1120px; margin-inline: auto; padding-bottom: 72px; }
+.o { width: 100%; border-collapse: collapse; table-layout: fixed; } .o col:first-child { width: 23%; } .o th, .o td { padding: 4px 6px; text-align: right; font-weight: var(--fw-regular); font-variant-numeric: tabular-nums; } .o th[scope=row] { text-align: left; padding-left: 0; }
+.o tbody tr { height: 44px; border-top: 1px solid var(--line); } .o .sum { height: 72px; border-top: 2px solid var(--text); border-bottom: 1px solid var(--line-press); } .o .sum td { font-size: var(--fs-20); font-weight: var(--fw-strong); } .o .sum th { font-weight: var(--fw-strong); font-size: var(--fs-16); } .o .sum td.bad { color: var(--bad); } .o .sum small { display: block; font-size: var(--fs-12); font-weight: var(--fw-medium); }
+.o .on { background: var(--wash-accent); } .o thead button { font: inherit; color: inherit; font-weight: var(--fw-medium); background: none; border: 0; border-radius: var(--r-md); min-height: 36px; width: 100%; text-align: right; padding: 0 6px; cursor: pointer; } .o thead button:hover { background: var(--wash-1); }
+.o input { width: 100%; text-align: right; height: 34px; padding: 0 8px; } .o td > span { padding-right: 8px; } .o small.h { color: var(--text-muted); font-size: var(--fs-13); margin-right: 6px; }
+.ms { display: none; } .pos { max-width: 720px; }
+.pos li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px 16px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); } .pos li:last-child { border-bottom: 1px solid var(--line); }
+@media (max-width: 760px) { .ms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .ms button { font: inherit; color: inherit; text-align: left; background: none; border: 1px solid var(--line-press); border-radius: var(--r-md); padding: 8px 10px; min-height: 56px; } .ms button b { display: block; font-variant-numeric: tabular-nums; } .ms .bad b { color: var(--bad); } .ms [aria-pressed=true] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); background: var(--wash-accent); }
+  .o thead, .o .off { display: none; } .o col { width: auto; } .o col:first-child { width: 58%; } .o .on { background: none; } .o input { height: 44px; } .pos li { grid-template-columns: minmax(0, 1fr) auto; } .pos li .ui-row { grid-column: 1 / -1; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Open to buy, knitwear</h1></div><div class="ui-pagehead__actions"><span class="ui-segment" role="group" aria-label="Show amounts" id="basis"><button aria-pressed="true" data-value="sell">At selling price</button><button aria-pressed="false" data-value="cost">At cost</button></span></div><p class="ui-pagehead__lead" id="lead" aria-live="polite"></p></header>
+  <div class="ms" id="ms" role="group" aria-label="Month"></div>
+  <table class="o" id="o"></table>
+  <section class="pos"><div class="ui-heading"><h2 id="pt"></h2></div><ul id="pos"></ul></section>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const num = n => Math.round(n).toLocaleString('en-AU'), usd = n => (n < 0 ? '\u2212$' : '$') + num(Math.abs(n));
+const M = ['February', 'March', 'April', 'May', 'June', 'July'], RATE = .45;
+const P0 = { sales: [18000, 26000, 38000, 44000, 41000, 30000], down: [1200, 1500, 2000, 2500, 5200, 8600], end: [42000, 58000, 66000, 62000, 46000, 30000] }, START = 34000;
+const O0 = [['Merino crew neck', 'Tasman Knit Mill', 0, 16800], ['Everyday socks', 'Pell Street Hosiery', 0, 5400], ['Chunky cable cardigan', 'Tasman Knit Mill', 1, 21600], ['Roll neck in lambswool', 'Northern Fleece Company', 1, 14400], ['Fine-gauge vest', 'Tasman Knit Mill', 1, 13200], ['Merino crew neck, second delivery', 'Tasman Knit Mill', 2, 24000], ['Wool scarves', 'Northern Fleece Company', 3, 9600]];
+let P, O, m = 1, basis = 1;
+const start = i => i ? P.end[i - 1] : START, ord = i => O.filter(o => o.m === i).reduce((a, o) => a + o.v, 0), left = i => P.sales[i] + P.down[i] + P.end[i] - start(i) - ord(i), $v = n => usd(n * basis);
+const ROWS = [['Planned sales', 'sales', ''], ['Planned markdowns', 'down', 'plus'], ['Stock wanted at the end', 'end', 'plus'], ['Stock at the start', null, 'minus', start], ['Already ordered', null, 'minus', ord]];
+function draw() {
+  const cls = i => i === m ? 'on' : 'off';
+  $('#o').innerHTML = `<caption class="ui-sr">What is left to buy for each month</caption><colgroup><col>${M.map((x, i) => `<col class="${cls(i)}">`).join('')}</colgroup><thead><tr><td></td>${M.map((x, i) => `<th scope="col" class="${cls(i)}"><button data-m="${i}" aria-pressed="${i === m}">${x}</button></th>`).join('')}</tr></thead><tbody>${ROWS.map(([n, k, s, f]) => `<tr><th scope="row">${s ? `<small class="h">${s}</small>` : ''}${n}</th>${M.map((x, i) => `<td class="${cls(i)}">${k && basis === 1 ? `<input class="ui-input ui-input--num" inputmode="numeric" data-k="${k}" data-i="${i}" value="${usd(P[k][i])}" aria-label="${n}, ${x}">` : `<span data-f="${n}" data-i="${i}"></span>`}</td>`).join('')}</tr>`).join('')}<tr class="sum"><th scope="row">Left to buy</th>${M.map((x, i) => `<td class="${cls(i)}" data-l="${i}"></td>`).join('')}</tr></tbody>`;
+  figs(); orders();
+}
+function figs() {
+  $$('[data-f]').forEach(s => { const r = ROWS.find(r => r[0] === s.dataset.f), i = +s.dataset.i; s.textContent = $v(r[3] ? r[3](i) : P[r[1]][i]); });
+  $$('[data-l]').forEach(c => { const v = left(+c.dataset.l); c.classList.toggle('bad', v < 0); c.innerHTML = `<span>${$v(v)}</span>${v < 0 ? '<small>Too much ordered</small>' : ''}`; });
+  $('#ms').innerHTML = M.map((x, i) => `<button data-m="${i}" aria-pressed="${i === m}" class="${left(i) < 0 ? 'bad' : ''}">${x}<b>${$v(left(i))}</b></button>`).join('');
+  const b = M.map((x, i) => i).filter(i => left(i) < 0), all = M.reduce((a, x, i) => a + left(i), 0);
+  $('#lead').textContent = `${$v(all)} left to buy until July.${b.length ? ` ${b.map(i => M[i]).join(' and ')} ${b.length > 1 ? 'are' : 'is'} over.` : ' Every month is within plan.'}`;
+}
+function orders() {
+  const l = O.filter(o => o.m === m); $('#pt').textContent = `Arriving in ${M[m]}`;
+  $('#pos').innerHTML = l.length ? l.map(o => `<li><span class="ui-two ui-two--wrap"><span>${o.n}</span><small>${o.s}</small></span><b class="ui-num">${$v(o.v)}</b><span class="ui-row">${m < 5 ? `<button class="ui-btn ui-btn--sm" data-mv="${o.id}">Move to ${M[m + 1]}</button>` : ''}</span></li>`).join('') : `<li><span class="ui-muted">Nothing is ordered for ${M[m]}.</span></li>`;
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-m],[data-mv]'); if (!b) return; if (b.dataset.m) { m = +b.dataset.m; const ms = b.closest('#ms'); draw(); $(`${ms ? '#ms' : '#o'} [data-m="${m}"]`).focus({ preventScroll: true }); } else { const o = O.find(o => o.id === +b.dataset.mv), was = o.m; o.m++; figs(); orders(); $('#pos').tabIndex = -1; ui.settle($('#pos')); ui.toast(`${o.n} now arrives in ${M[o.m]}`, { action: 'Undo', onAction() { o.m = was; figs(); orders(); } }); } });
+$('#o').addEventListener('change', e => { const { k, i } = e.target.dataset; if (!k) return; const t = e.target.value.replace(/[^\d.]/g, ''); if (t === '') { ui.write(e.target, usd(P[k][i])); return; } P[k][i] = Math.round(+t); ui.write(e.target, usd(P[k][i])); figs(); });
+$('#o').addEventListener('keydown', e => { const d = { Enter: 1, ArrowDown: 1, ArrowUp: -1 }[e.key], { k, i } = e.target.dataset; if (!d || !k) return; e.preventDefault(); const ks = ['sales', 'down', 'end'], t = $(`[data-k="${ks[ks.indexOf(k) + d]}"][data-i="${i}"]`); if (t) { t.focus(); t.select(); } else e.target.blur(); });
+$('#basis').addEventListener('ui:change', e => { basis = e.detail.value === 'cost' ? RATE : 1; draw(); });
+document.addEventListener('ui:state', () => { const s = ui.state; P = structuredClone(P0); O = O0.map(([n, sp, mo, v], id) => ({ id, n, s: sp, m: mo, v })); m = s === 'nothing-ordered' ? 5 : 1; basis = s === 'at-cost' ? RATE : 1; $$('#basis button').forEach(b => b.setAttribute('aria-pressed', (b.dataset.value === 'cost') === (basis !== 1))); if (s === 'within-plan') O[4].m = 2; draw(); });
+</script>
+</body>
+</html>

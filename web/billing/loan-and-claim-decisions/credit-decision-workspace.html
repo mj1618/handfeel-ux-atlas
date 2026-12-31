@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Credit decision workspace</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } [hidden] { display: none !important; }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, blockquote { margin: 0; } p { text-wrap: pretty; }
+h1 { font-family: var(--font-display); font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); letter-spacing: -.02em; text-wrap: balance; } h1:focus, h2:focus { outline: 0; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); min-height: 56px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); } .top b { font-size: var(--fs-16); letter-spacing: -.01em; }
+.wrap { max-width: 1120px; margin-inline: auto; padding: var(--sp-8) var(--sp-8) var(--sp-16); } .lead { margin-top: 6px; color: var(--text-muted); }
+.got { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--sp-8) var(--sp-12); align-items: start; margin-top: var(--sp-8); grid-template-rows: auto 1fr; } .got > * { grid-column: 1; } .got > aside { grid-column: 2; grid-row: 1 / span 2; }
+.panel { position: sticky; top: 24px; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); padding: var(--sp-6); border: 1px solid var(--line-press); border-radius: var(--r-lg); }
+.big { font-family: var(--font-display); font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .big small { font-size: var(--fs-14); font-weight: var(--fw-regular); letter-spacing: 0; color: var(--text-muted); }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; } .stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } .foot { margin-top: var(--sp-10); }
+.rule { display: grid; grid-template-columns: 180px minmax(0, 1fr) 150px; gap: 4px var(--sp-6); align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); } .rules { margin-top: 8px; }
+.rule > :last-child { text-align: right; } .rule b { font-variant-numeric: tabular-nums; font-weight: var(--fw-strong); } .rule small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+.bar { position: relative; height: 8px; border-radius: 4px; background: var(--surface-2); } .bar i { position: absolute; inset: 0 auto 0 0; border-radius: 4px; background: color-mix(in oklab, var(--text) 38%, var(--surface)); } .bar em { position: absolute; top: -5px; bottom: -5px; width: 2px; margin-left: -1px; background: var(--text); }
+.rule.is-bad b { color: var(--bad); } .rule.is-bad .bar i { background: var(--bad); }
+.month { width: 100%; border-collapse: collapse; margin-top: 8px; } .month :is(th, td) { padding: 10px 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: var(--fw-regular); vertical-align: top; } .month td { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; padding-left: 16px; } .month small { display: block; color: var(--text-muted); font-size: var(--fs-13); } .month tr:last-child :is(th, td) { font-weight: var(--fw-strong); border-bottom: 0; border-top: 1px solid var(--line-press); }
+.say { padding-top: var(--sp-4); border-top: 1px solid var(--line); display: grid; gap: 8px; justify-items: start; } .say.is-bad p { color: var(--bad); }
+.ui-segment { justify-self: start; } .paper { padding: 20px; }
+@media (max-width: 860px) { .top { padding: 0 var(--sp-4); } .wrap { padding: var(--sp-6) var(--sp-4) var(--sp-12); } .got { grid-template-columns: minmax(0, 1fr); margin-top: var(--sp-6); } .got > aside { grid-column: 1; grid-row: auto; } .panel { position: static; padding: var(--sp-4); } }
+@media (max-width: 640px) { h1 { font-size: 24px; line-height: 32px; } .rule { grid-template-columns: minmax(0, 1fr) auto; } .rule .bar { grid-row: 2; grid-column: 1 / -1; margin: 6px 0; } }
+</style>
+</head>
+<body>
+<header class="top"><b>Kerrigan Loans</b><span class="ui-small ui-muted">Request L-20418</span></header>
+<main class="wrap">
+  <h1 id="h" tabindex="-1"></h1><p class="lead" id="lead"></p>
+  <div class="got">
+    <section><h2 id="rules-h" aria-live="polite"></h2><div class="rules" id="rules"></div></section>
+    <aside class="panel" id="panel" aria-label="Decision">
+      <div class="ui-field"><label class="ui-label" for="amt">Lend</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="amt" inputmode="numeric" autocomplete="off"></div><input class="ui-range" type="range" id="rng" min="5000" max="60000" step="500" aria-label="Amount to lend"></div>
+      <div class="ui-field"><span class="ui-label" id="yl">Years</span><span class="ui-segment" role="group" aria-labelledby="yl" id="yrs"><button aria-pressed="false" data-value="3">3</button><button aria-pressed="false" data-value="4">4</button><button aria-pressed="true" data-value="5">5</button><button aria-pressed="false" data-value="6">6</button><button aria-pressed="false" data-value="7">7</button></span></div>
+      <div><p class="big"><span id="pm"></span> <small>a month</small></p><p class="ui-small ui-muted" id="cost"></p></div>
+      <div class="say" id="say"><p id="say-t"></p><button class="ui-btn ui-btn--primary" type="button" id="fit"></button></div>
+      <button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" type="button" id="go"></button>
+      <div class="acts"><button class="ui-btn" type="button" data-ui-dialog="ask">Ask for a paper</button><button class="ui-btn ui-btn--danger-quiet" type="button" data-ui-dialog="no">Decline</button></div>
+    </aside>
+    <aside class="panel" id="done" aria-label="Decision" hidden></aside>
+    <div class="stack">
+      <section id="file"><h2>His money each month</h2><table class="month"><tbody id="month"></tbody></table></section>
+      <section><h2>Papers</h2><ul class="ui-list ui-list--flush" id="papers" style="margin-top:4px"></ul></section>
+    </div>
+  </div>
+  <p class="ui-small ui-muted foot">Example data. The rules are those of an invented lender.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="why" aria-labelledby="why-t"><button class="ui-sheet__grip" type="button" aria-label="Close"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="why-t">Approve against a rule?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><p id="why-r"></p><div class="ui-field"><label class="ui-label" for="why-i">Why is it fine this time?</label><textarea class="ui-textarea" id="why-i" autofocus aria-describedby="why-e"></textarea><p class="ui-error" id="why-e" hidden><i data-ui-icon="alert sm"></i><span>Write one sentence. It stays in the file.</span></p></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close type="button">Back</button><button class="ui-btn ui-btn--primary" type="button" id="why-go"></button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="no" aria-labelledby="no-t"><button class="ui-sheet__grip" type="button" aria-label="Close"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="no-t">Decline this loan?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><fieldset class="ui-choices" id="no-l"><legend>Main reasons. Tomasz reads these words.</legend></fieldset><p class="ui-error" id="no-e" hidden><i data-ui-icon="alert sm"></i><span>Choose at least one reason.</span></p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close type="button" autofocus>Back</button><button class="ui-btn ui-btn--danger" type="button" id="no-go">Decline and send</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="ask" aria-labelledby="ask-t"><button class="ui-sheet__grip" type="button" aria-label="Close"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ask-t">What do you need from Tomasz?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-choices" role="radiogroup" aria-labelledby="ask-t"><label class="ui-choice"><input class="ui-radio" type="radio" name="ask" value="December payslip" checked><span>December payslip</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="ask" value="Quote for the kitchen"><span>Quote for the kitchen</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="ask" value="Car loan statement"><span>Car loan statement</span></label></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close type="button">Back</button><button class="ui-btn ui-btn--primary" type="button" id="ask-go">Ask for it</button></div></dialog>
+<dialog class="ui-dialog" id="doc" aria-labelledby="doc-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="doc-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><article class="ui-paper paper" id="doc-b"></article></div></dialog>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], W = (n) => `${n < 0 ? '−' : ''}$${Math.round(Math.abs(n)).toLocaleString('en-AU')}`;
+/* An invented lender: at most 20% of income goes to loans, $600 stays, score 640, one year in the job */
+const IN = 5400, RENT = 1650, LIVE = 1900, OLD = 500, MINE = 40000, RATE = .094;
+const pay = (p, y) => { const r = RATE / 12; return p * r / (1 - (1 + r) ** (-12 * y)); };
+let asked, amt, yrs, miss;
+const share = () => (OLD + pay(amt, yrs)) / IN * 100, left = () => IN - RENT - LIVE - OLD - pay(amt, yrs);
+const okAt = (p) => (OLD + pay(p, yrs)) / IN <= .2 && IN - RENT - LIVE - OLD - pay(p, yrs) >= 600;
+const most = () => { let p = 60000; while (p > 0 && !okAt(p)) p -= 500; return p; };
+const rules = () => { const s = share(), l = left(); return [
+  ['All loan payments', `${s.toFixed(1)}% of income`, 'At most 20%', s / 40 * 100, 50, s <= 20, 'Too much of his income would go to loans'],
+  ['Left at the end of the month', W(l), 'At least $600', Math.max(0, l) / 1500 * 100, 40, l >= 600, 'Too little would be left each month'],
+  ['Credit score', '684', 'At least 640', 684 / 900 * 100, 640 / 900 * 100, true, 'The credit score is too low'],
+  ['Time in the job', '3 years 2 months', 'At least 1 year', 63, 20, true, 'The job is too new']]; };
+function draw() {
+  const R = rules(), bad = R.filter((r) => !r[5]), m = most(), over = amt > MINE;
+  $('#rules-h').textContent = bad.length ? `${bad.length} of 4 rules ${bad.length > 1 ? 'are' : 'is'} broken` : 'All 4 rules are met';
+  $('#rules').innerHTML = R.map(([n, v, l, p, t, ok]) => `<div class="rule${ok ? '' : ' is-bad'}"><span>${n}</span><span class="bar" aria-hidden="true"><i style="width:${Math.min(100, p)}%"></i><em style="left:${t}%"></em></span><span><b>${v}</b><small>${l}</small></span></div>`).join('');
+  $('#month').innerHTML = [['Pay after tax', IN, 'Brightwater Council, permanent'], ['Rent', -RENT], ['Living', -LIVE, 'Average of 3 months of bank statements'], ['Car loan and card', -OLD, '$410 and $90'], ['This loan', -pay(amt, yrs)], ['Left', left()]].map(([k, v, s]) => `<tr><th scope="row">${k}${s ? `<small>${s}</small>` : ''}</th><td>${W(v)}</td></tr>`).join('');
+  $('#pm').textContent = ui.money(pay(amt, yrs)); $('#cost').textContent = `9.4% a year. ${W(pay(amt, yrs) * 12 * yrs - amt)} interest in all.`;
+  $$('#yrs button').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.value === yrs)); $('#rng').value = amt; $('#rng').setAttribute('aria-valuetext', W(amt));
+  $('#say').classList.toggle('is-bad', !!bad.length && !miss); $('#fit').hidden = !bad.length || !m || miss; $('#fit').textContent = `Set to ${W(m)}`;
+  $('#say-t').textContent = miss ? 'The payslip is missing, so his income is only what he wrote.' : bad.length ? (m ? `Over the rules. Up to ${W(m)} fits.` : 'No amount fits over this time.') : over ? 'Above your limit of $40,000. Malik Osei decides.' : amt < asked ? `Fits. ${W(asked - amt)} less than he asked for.` : 'Fits all rules.';
+  $('#go').textContent = miss ? 'Ask for the payslip' : over ? 'Send to Malik Osei' : bad.length ? `Approve ${W(amt)} anyway` : amt < asked || yrs !== 5 ? `Offer ${W(amt)}` : `Approve ${W(amt)}`; $('#go').classList.toggle('ui-btn--primary', !bad.length || miss || over); $('#fit').classList.toggle('ui-btn--primary', !over);
+}
+const setAmt = (n, write) => { amt = Math.min(60000, Math.max(1000, n)); if (write) ui.write($('#amt'), amt.toLocaleString('en-AU')); draw(); };
+$('#amt').addEventListener('input', () => { const n = +$('#amt').value.replace(/[^\d.]/g, ''); if (n >= 1000) { amt = Math.min(60000, n); draw(); } });
+$('#amt').addEventListener('change', () => setAmt(+$('#amt').value.replace(/[^\d.]/g, '') || asked, 1));
+$('#rng').oninput = () => setAmt(+$('#rng').value, 1); $('#yrs').addEventListener('ui:change', (e) => { yrs = +e.detail.value; draw(); });
+$('#fit').onclick = () => { setAmt(most(), 1); ui.settle($('#go')); $('#go').focus(); };
+function end(title, text, rows, quiet) {
+  $('#panel').hidden = true; const d = $('#done'); d.hidden = false;
+  d.innerHTML = `<h2 tabindex="-1">${title}</h2><p>${text}</p><dl class="ui-dl ui-dl--start">${rows.map(([k, v]) => `<dt>${k}</dt><dd>${ui.escape(v)}</dd>`).join('')}</dl><button class="ui-btn" type="button" id="undo">Undo</button>`;
+  $('#undo').onclick = () => { d.hidden = true; $('#panel').hidden = false; $('#go').focus(); };
+  if (!quiet) { ui.settle(d); $('h2', d).focus(); }
+}
+const terms = () => [['Loan', `${W(amt)} over ${yrs} years`], ['Each month', ui.money(pay(amt, yrs))]];
+const yes = (q, reason) => end(amt < asked || yrs !== 5 ? `Offered ${W(amt)}` : `Approved ${W(amt)}`, 'Tomasz has it by email and can sign until 11 January.', [...terms(), ...(reason ? [['Exception', reason]] : [])], q);
+const decline = (list, q) => end('Declined', 'Tomasz gets these reasons by email, and how to have it looked at again.', [['Reasons', list.join('. ')]], q);
+$('#go').onclick = () => { if (miss) return ui.open('ask', $('#go')); if (amt > MINE) return end('With Malik Osei now', 'He sees the same page and your figures. You hear when he has decided.', terms()); if (rules().some((r) => !r[5])) { $('#why-r').textContent = rules().filter((r) => !r[5]).map((r) => `${r[0]}: ${r[1]}. ${r[2]}.`).join(' '); $('#why-go').textContent = `Approve ${W(amt)}`; $('#why-e').hidden = true; $('#why-i').removeAttribute('aria-invalid'); return ui.open('why', $('#go')); } yes(); };
+$('#why-go').onclick = () => { const t = $('#why-i').value.trim(); if (t.length < 5) { $('#why-e').hidden = false; $('#why-i').setAttribute('aria-invalid', 'true'); return $('#why-i').focus(); } ui.close('why'); yes(0, t); };
+$('#no').addEventListener('ui:open', () => { $('#no-e').hidden = true; const all = rules().map((r) => [r[6], !r[5]]); $('#no-l').innerHTML = `<legend>${$('#no-l legend').textContent}</legend>` + [...all.sort((a, b) => b[1] - a[1]), ['We could not confirm the income', false]].map(([t, on]) => `<label class="ui-choice"><input class="ui-check" type="checkbox" value="${t}"${on ? ' checked' : ''}><span>${t}</span></label>`).join(''); });
+$('#no-go').onclick = () => { const l = $$('#no-l input:checked').map((i) => i.value); if (!l.length) { $('#no-e').hidden = false; return $('#no-l input').focus(); } ui.close('no'); decline(l); };
+$('#ask-go').onclick = () => { const v = $('#ask input:checked').value; ui.close('ask'); end('Waiting for Tomasz', 'He got an email with an upload link. The 2 days to answer stop until it is here.', [['Asked for', v], ['Reminder', 'Thursday 31 December']]); };
+const DOCS = [['Payslip, November', 'Pay after tax $5,400', '<b>Brightwater Council</b><p>Payslip for November 2026</p><dl class="ui-dl"><dt>Tomasz Wieczorek</dt><dd>Permanent</dd><dt>Pay before tax</dt><dd>$7,083.33</dd><dt>Tax</dt><dd>−$1,683.33</dd><dt><b>Paid out</b></dt><dd><b>$5,400.00</b></dd></dl>'], ['Bank statements, 3 months', 'Rent and living add up', '<b>Everyday account</b><p>October to December 2026</p><dl class="ui-dl"><dt>Pay in, 3 times</dt><dd>$16,200.00</dd><dt>Rent, 3 times</dt><dd>−$4,950.00</dd><dt>Living</dt><dd>−$5,700.00</dd><dt>Car loan and card</dt><dd>−$1,500.00</dd></dl>'], ['Credit report', 'Score 684, nothing late', '<b>Credit report, 22 December 2026</b><dl class="ui-dl"><dt>Score</dt><dd>684 of 900</dd><dt>Open loans</dt><dd>1 car loan, $11,300 left</dd><dt>Credit cards</dt><dd>1, limit $4,000</dd><dt>Late payments, 2 years</dt><dd>None</dd></dl>']];
+$('#papers').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = DOCS[b.dataset.i]; $('#doc-t').textContent = d[0]; $('#doc-b').innerHTML = d[2]; ui.open('doc', b); });
+document.addEventListener('ui:state', () => { const s = ui.state; asked = s === 'fits' ? 24000 : s === 'above-your-limit' ? 58000 : 32000; miss = s === 'payslip-missing'; yrs = s === 'above-your-limit' ? 7 : 5; amt = s === 'offered' ? 27500 : asked; $('#amt').value = amt.toLocaleString('en-AU');
+  $('#h').textContent = `Tomasz Wieczorek asks for ${W(asked)}`; $('#lead').textContent = `For a new kitchen, over ${yrs} years. Answer due Wednesday 30 December.`;
+  $('#papers').innerHTML = DOCS.map((d, i) => miss && !i ? `<li><div class="ui-list__row"><i data-ui-icon="alert"></i><span class="ui-two"><span>${d[0]}</span><small>Not here yet</small></span></div></li>` : `<li><button class="ui-list__row" type="button" data-i="${i}"><i data-ui-icon="file"></i><span class="ui-two"><span>${d[0]}</span><small>${d[1]}</small></span><span class="ui-list__end"><i data-ui-icon="chevron-right sm"></i></span></button></li>`).join('');
+  $('#panel').hidden = false; $('#done').hidden = true; draw(); if (s === 'offered') yes(1); if (s === 'declined') decline(['Too much of his income would go to loans'], 1); });
+</script>
+</body>
+</html>

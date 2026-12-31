@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Several card payments in one plan</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, dl, dd, ul, ol, fieldset { margin: 0; }
+fieldset { border: 0; padding: 0; min-width: 0; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.page { max-width: 760px; margin-inline: auto; }
+.big { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+[tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+@media (max-width: 640px) { .big { font-size: 28px; line-height: 36px; } }
+.page { max-width: 1040px; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: var(--sp-10); align-items: start; }
+.rows { list-style: none; padding: 0; border-top: 1px solid var(--line); }
+.rows label { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; min-height: 60px; padding: var(--sp-2) var(--sp-3); border-bottom: 1px solid var(--line); cursor: pointer; }
+.rows label:hover { background: var(--wash-1); } .rows label:has(:checked) { background: var(--wash-accent); } .rows label:has(:disabled) { cursor: default; background: none; }
+.rows label:has(:disabled) :is(.ui-num, .ui-two) { color: var(--text-muted); }
+.side { border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-5); display: grid; gap: var(--sp-5); }
+.side .ui-cards { grid-template-columns: minmax(0, 1fr); gap: var(--sp-2); }
+.amt { font-size: var(--fs-16); font-variant-numeric: tabular-nums; } .amt span { font-weight: var(--fw-regular); }
+.bar { display: none; }
+@media (max-width: 860px) {
+  .split { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+  .bar { position: sticky; bottom: 0; z-index: 2; display: flex; gap: var(--sp-3); align-items: center; justify-content: space-between; margin-inline: calc(var(--sp-4) * -1); padding: var(--sp-3) var(--sp-4); background: var(--surface); border-top: 1px solid var(--line-press); }
+}
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header id="head"><h1 class="ui-title">Put payments into one plan</h1><p class="ui-muted">Tick up to 5 payments on the card ending 4471.</p></header>
+  <div class="split" id="work">
+    <ul class="rows" id="list" aria-label="Payments"></ul>
+    <section class="side" id="side" aria-label="Your plan" tabindex="-1">
+      <div aria-live="polite"><p id="cnt"></p><p class="big" id="sum"></p></div>
+      <fieldset id="mon"><legend class="ui-label" style="margin-bottom:var(--sp-2)">Pay it off in</legend><div class="ui-cards" id="ch"></div></fieldset>
+      <button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="go"></button>
+      <p class="ui-error" id="err" hidden></p>
+    </section>
+  </div>
+  <section class="ui-stack" id="done" tabindex="-1" hidden></section>
+  <p class="ui-small ui-muted">The fee takes the place of interest. Your card's interest is 19.99% a year. Example data, not financial advice.</p>
+  <div class="bar" id="bar" data-ui-foot><span class="ui-two"><b class="ui-num" id="bs"></b><small id="bc"></small></span><button class="ui-btn ui-btn--lg" id="bgo">Choose the months</button></div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date, today = D.today();
+const m = n => ui.money(n), m0 = n => m(n).replace(/\.00$/, ''), r2 = n => Math.round(n * 100) / 100;
+const day = d => `${d.getDate()} ${D.MONTHS[d.getMonth()]}`, dayY = d => `${day(d)} ${d.getFullYear()}`;
+const num = t => { const s = t.replace(/[$,\s]/g, ''); return s && !isNaN(s) ? r2(+s) : NaN; };
+// A plan: equal parts of the price, plus the same fee each month. The last part takes the odd cents.
+const FIRST = D.fromIso('2027-01-21'), APR = .1999;
+function plan(sum, n) {
+  const fee = r2(sum * Math.min(.0064 + .0002 * n, .0085)), part = Math.floor(sum / n * 100) / 100;
+  return { n, sum, fee, monthly: r2(part + fee), fees: r2(fee * n), total: r2(sum + fee * n), last: r2(sum - part * (n - 1) + fee), end: D.addMonths(FIRST, n - 1) };
+}
+const choices = (sum, name, on) => [3, 6, 12].map(n => { const p = plan(sum, n); return `<label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="${name}" value="${n}"${n === on ? ' checked' : ''}><span class="ui-choice__text"><span>${n} months</span><b class="amt">${m(p.monthly)}<span> a month</span></b><span class="ui-small ui-muted">${m(p.fees)} fee in all</span><span class="ui-small ui-muted">Ends ${dayY(p.end)}</span></span></label>`; }).join('');
+const P = [['Northgate Computers', '2026-12-26', 1249], ['Harbour Dental Care', '2026-12-23', 486], ['King Street Greengrocer', '2026-12-22', 64.2], ['Cash machine, Mill Road', '2026-12-19', 200, 'Cash cannot go into a plan'], ['Millbrook Furniture and Homewares Outlet', '2026-12-17', 627.4], ['Ridgeway Car Service', '2026-12-14', 318.9], ['City Water', '2026-12-09', 148.35], ['Fernlea School Uniforms', '2026-12-08', 92.5]].map(([name, d, sum, no], id) => ({ id, name, d: D.fromIso(d), sum, no }));
+const MAX = 5; let on = new Set(), n = 0, timer;
+$('#list').innerHTML = P.map(p => `<li><label><input class="ui-check" type="checkbox" value="${p.id}" ${p.no ? 'disabled' : ''}><span class="ui-two ui-two--wrap"><span>${esc(p.name)}</span><small>${p.no || day(p.d)}</small></span><b class="ui-num">${m(p.sum)}</b></label></li>`).join('');
+const total = () => r2([...on].reduce((a, i) => a + P[i].sum, 0));
+function draw() {
+  const t = total(), k = on.size, few = t < 100;
+  $$('#list input').forEach(b => { const p = P[b.value]; b.checked = on.has(p.id); if (!p.no) { b.disabled = k >= MAX && !b.checked; $('small', b.parentNode).textContent = b.disabled ? 'A plan holds 5 payments' : day(p.d); } });
+  $('#cnt').textContent = k ? `${k} payment${k > 1 ? 's' : ''} chosen` : 'No payments chosen'; $('#sum').textContent = m(t);
+  $('#mon').hidden = few; if (!few) $('#ch').innerHTML = choices(t, 'n', n);
+  $('#go').hidden = few; paint();
+  $('#err').hidden = true; if (k && few) say('Together they must come to $100 or more');
+  $('#bar').hidden = !k; $('#bs').textContent = m(t); $('#bc').textContent = `${k} payment${k > 1 ? 's' : ''}`; $('#bgo').disabled = few;
+}
+const paint = () => $('#go').textContent = n ? `Pay ${m(plan(total(), n).monthly)} a month` : 'Choose the months';
+const say = t => { $('#err').hidden = false; $('#err').textContent = t; };
+$('#list').onchange = e => { const i = +e.target.value; e.target.checked ? on.add(i) : on.delete(i); draw(); };
+$('#ch').onchange = e => { n = +e.target.value; paint(); };
+$('#bgo').onclick = () => { $('#side').scrollIntoView({ block: 'start', behavior: 'smooth' }); $('#ch input:checked, #ch input').focus({ preventScroll: true }); };
+new IntersectionObserver(([x]) => $('#bar').style.visibility = x.isIntersecting ? 'hidden' : '', { rootMargin: '0px 0px -200px 0px' }).observe($('#side'));
+$('#go').onclick = e => { const b = e.currentTarget; if (b.getAttribute('aria-busy')) return; if (!n) return $('#ch input').focus(); b.setAttribute('aria-busy', 'true'); timer = setTimeout(() => { b.removeAttribute('aria-busy'); finish(true); }, 800); };
+function finish(focus) {
+  const q = plan(total(), n), names = [...on].map(i => P[i]); $('#work').hidden = $('#bar').hidden = $('#head').hidden = true; const d = $('#done'); d.hidden = false;
+  d.innerHTML = `<div><p>Your plan is set up</p><p class="big">${m(q.monthly)} a month until ${dayY(q.end)}</p><p class="ui-muted">First on 21 January with your card bill. ${m(q.total)} in all, with ${m(q.fees)} in fees.</p></div>
+    <ul class="ui-list ui-list--flush">${names.map(p => `<li class="ui-list__row"><span class="ui-list__main">${esc(p.name)}</span><span class="ui-list__end ui-num">${m(p.sum)}</span></li>`).join('')}</ul><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--lg" id="undo">Undo the plan</button><span class="ui-small ui-muted">Free until 5 January</span></div>`;
+  $('#undo').onclick = () => { back(); $('#list input:checked').focus(); ui.toast('The payments are back on your card bill'); };
+  if (focus) { d.focus(); scrollTo(0, 0); ui.settle(d); }
+}
+function back() { $('#done').hidden = true; $('#work').hidden = $('#head').hidden = false; draw(); }
+document.addEventListener('ui:state', () => { clearTimeout(timer); const s = ui.state; $('#go').removeAttribute('aria-busy'); on = new Set({ none: [], 'too-little': [2], full: [0, 1, 4, 5, 6], started: [0, 1, 5] }[s] || [0, 1]); n = { full: 6, started: 6 }[s] || 0; back(); if (s === 'started') finish(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Silence unknown callers</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- Shared by every option of this type ---- */
+body { background: var(--surface); } h1, h2, h3, p, ul, ol { margin: 0; } p { text-wrap: pretty; } ul, ol { padding: 0; list-style: none; } [tabindex="-1"]:focus { outline: 0; }
+.shell { max-width: 720px; margin: 0 auto; padding: 48px 32px 96px; display: grid; gap: 32px; } .shell > * { min-width: 0; }
+.head { display: grid; gap: 6px; } .head h1 { font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); text-wrap: balance; } .head p { color: var(--text-muted); font-size: var(--fs-16); line-height: 24px; }
+.main-switch { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 20px 0; border-block: 1px solid var(--line); cursor: pointer; } .main-switch > span { display: grid; gap: 2px; min-width: 0; } .main-switch b { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); } .main-switch small { font-size: var(--fs-14); line-height: 20px; color: var(--text-muted); } .main-switch input { flex: none; }
+.disc { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--surface-2); color: var(--text); }
+@media (max-width: 640px) { .shell { padding: 24px 16px 96px; gap: 24px; } .head h1 { font-size: 24px; line-height: 32px; } .main-switch b { font-size: var(--fs-16); line-height: 24px; } }
+/* ---- This option ---- */
+.shell { max-width: 640px; } .main-switch { padding: 0 0 24px; border-top: 0; align-items: start; } .main-switch b { font-size: 28px; line-height: 36px; } .main-switch small { font-size: var(--fs-16); line-height: 24px; margin-top: 4px; } @media (max-width: 640px) { .main-switch b { font-size: 22px; line-height: 30px; } }
+.pause { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; } .pause p { min-width: 0; flex: 1 1 240px; }
+.calls { border-top: 1px solid var(--line); margin-top: 8px; } .calls li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); } .calls b { font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; } .calls small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .calls .acts { display: flex; gap: 8px; align-items: center; }
+.said { grid-column: 1 / -1; padding: 4px 0 6px; } @media (max-width: 640px) { .calls .acts { display: contents; } .calls .acts > :last-child { grid-area: 1 / 2; } .calls [data-msg] { grid-column: 1 / -1; justify-self: start; margin-left: -12px; } }
+</style>
+</head>
+<body>
+<main class="shell">
+  <div><label class="main-switch"><span><b role="heading" aria-level="1">Silence unknown callers</b><small id="what"></small></span><input class="ui-switch ui-switch--lg" type="checkbox" role="switch" id="on"></label>
+  <div class="pause" id="pause" style="padding-top:16px"></div></div>
+  <section id="log"><h2 class="ui-title">Silenced this week</h2><ul class="calls" id="calls"></ul></section>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+/* ---- Shared by every option of this type ---- */
+const { icon, escape: esc } = ui, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const MINE = '0491570006', state = ui.state || 'default';
+const PEOPLE = { '0491570156': 'Malik Osei', '0255501200': 'Front desk', '0491570157': 'Home', '0491570158': 'Dr Hannah Lindqvist' };
+const digits = (t) => t.replace(/^\s*\+61\s*/, '0').replace(/\D/g, '');
+const pretty = (d) => (/^04/.test(d) ? d.replace(/^(\d{4})(\d{3})(\d{3})$/, '$1 $2 $3') : d.replace(/^(\d{2})(\d{4})(\d{4})$/, '($1) $2 $3'));
+const called = (d) => PEOPLE[d] || pretty(d);
+/* What is wrong with a number to forward to, or nothing */
+const wrong = (d) => (!d ? 'Type the number the calls should go to.' : d === MINE ? 'That is this phone. Use another number.' : !/^0[2-478]\d{8}$/.test(d) ? `A number has 10 digits, such as 0491 570 156. This has ${d.length}.` : '');
+/* ---- This option ---- */
+const CALLS = [['0491570313', 'Today, 9:42 am', '0:24', 'Hello, it is Joanna from Bellbird Primary School. Could you ring me about the invoice for January? Thank you.'], ['0370100184', 'Today, 8:15 am', '', ''], ['0255501933', 'Yesterday, 4:03 pm', '0:11', 'Your parcel is at the post office on Station Street until Friday.'], ['0491570737', 'Saturday, 11:20 am, 2 calls', '', '']];
+let on = state !== 'off', paused = state === 'paused', known = new Set(), open = -1;
+const rows = state === 'nothing-silenced' ? [] : CALLS;
+const show = () => {
+  $('#on').checked = on;
+  $('#what').textContent = on ? 'Numbers you do not know go to voicemail. Contacts and people you have called still ring.' : 'Every call rings, also from numbers you do not know.';
+  $('#pause').hidden = !on;
+  $('#pause').innerHTML = paused ? `<p><b class="ui-strong">Everyone can reach you until ${state === 'paused' ? '11:00 am' : '11:30 am'}</b></p><button class="ui-btn" type="button" id="p">Silence again now</button>` : `<p class="ui-muted">Waiting for a courier or a clinic?</p><button class="ui-btn" type="button" id="p">Let everyone ring for 1 hour</button>`;
+  $('#calls').innerHTML = rows.length ? rows.map(([n, t, len, said], i) => `<li><div><b>${pretty(n)}</b><small>${t}${len ? '' : ', no message'}</small></div><div class="acts">${len ? `<button class="ui-btn ui-btn--ghost ui-btn--fold" type="button" data-msg="${i}" aria-expanded="${open === i}">${icon(open === i ? 'chevron-up' : 'chat')}Message ${len}</button>` : ''}${known.has(n) ? `<span class="ui-muted">${icon('check', 'sm')} Will ring</span>` : `<button class="ui-btn" type="button" data-let="${n}" aria-label="Let ${pretty(n)} ring next time">Let ring</button>`}</div>${open === i ? `<p class="said">${esc(said)}</p>` : ''}</li>`).join('') : `<li><p class="ui-muted">No calls were silenced.</p></li>`;
+};
+document.addEventListener('change', (e) => { if (e.target.id === 'on') { on = e.target.checked; paused = false; show(); } });
+document.addEventListener('click', (e) => { const p = e.target.closest('#p'), m = e.target.closest('[data-msg]'), l = e.target.closest('[data-let]');
+  if (p) { paused = !paused; show(); $('#p').focus(); ui.say(paused ? 'Everyone can reach you for one hour' : 'Unknown callers are silenced again'); }
+  if (m) { const i = +m.dataset.msg; open = open === i ? -1 : i; show(); $(`[data-msg="${i}"]`).focus(); }
+  if (l) { const n = l.dataset.let; known.add(n); show(); ui.toast(`${pretty(n)} will ring next time`, { action: 'Undo', onAction() { known.delete(n); show(); } }); } });
+show();
+});
+</script>
+</body>
+</html>

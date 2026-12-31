@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paste warning: see what a paste runs before it runs</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the same in every option ---- */
+  body { min-height: 100dvh; display: flex; flex-direction: column; gap: 12px; padding: 14px 20px 20px; background: var(--bg); }
+  .scene { display: flex; align-items: center; gap: 8px 16px; flex-wrap: wrap; width: min(960px, 100%); min-height: 28px; margin: 0 auto; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .scene p { flex: 1 1 240px; min-width: 0; margin: 0; }
+  .win { position: relative; flex: 1; display: flex; flex-direction: column; width: min(960px, 100%); min-height: 460px; margin: 0 auto; border: 1px solid var(--line-press); border-radius: 14px; background: var(--surface); overflow: clip; }
+  .title { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; flex: none; min-height: 48px; padding: 6px 12px 6px 20px; border-bottom: 1px solid var(--line); background: var(--surface-2); font-weight: var(--fw-strong); } .title > span:first-of-type { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .term { flex: 1; min-width: 0; padding: 20px 24px; font: var(--fs-14)/22px var(--font-mono); overflow-wrap: anywhere; } .term p { margin: 0; white-space: pre-wrap; } .term .is-out { color: var(--text-muted); } .term .is-bad { color: var(--bad); }
+  .line { display: flex; align-items: flex-start; gap: 10px; } .line[hidden] { display: none; } .line > span { flex: none; padding-top: 7px; } .line textarea { flex: 1; min-width: 0; min-height: 36px; padding: 7px 8px; border: 0; border-radius: var(--r-md); background: var(--wash-1); color: inherit; font: inherit; resize: none; field-sizing: content; } .line textarea:focus { outline: 2px solid var(--accent); outline-offset: 0; }
+  .bad { color: var(--bad); } .why { font-family: var(--font-ui); font-size: var(--fs-13); line-height: 18px; }
+  @media (max-width: 860px) { body { padding: 0; gap: 0; background: var(--surface); } .win { order: -1; border: 0; border-radius: 0; overflow: visible; } .scene { padding: 12px 16px; border-top: 1px solid var(--line); background: var(--bg); } .title { padding: 6px 8px 6px 16px; } .term { padding: 16px; } .line textarea { font-size: 16px; min-height: 44px; padding: 11px 8px; } .line > span { padding-top: 11px; } }
+  /* ---- this option ---- */
+  .paste { margin: 0; padding: 0; list-style: none; counter-reset: n; border: 1px solid var(--line-press); border-radius: var(--r-md); font: var(--fs-14)/20px var(--font-mono); max-height: min(300px, 40dvh); overflow: auto; }
+  .paste li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 2px 8px; padding: 8px 12px; border-top: 1px solid var(--line); overflow-wrap: anywhere; } .paste li:first-child { border-top: 0; } .paste li::before { counter-increment: n; content: counter(n); color: var(--text-muted); text-align: right; } .paste li.is-risk { background: color-mix(in oklab, var(--bad) 8%, var(--surface-float)); } .paste .why { grid-column: 2; color: var(--bad); font-weight: var(--fw-medium); } .paste mark { padding: 0 4px; border-radius: 4px; font: var(--fw-medium) var(--fs-12)/18px var(--font-ui); }
+  #warn-more { margin: 8px 0 0; }
+</style>
+</head>
+<body>
+<div class="scene"><p id="scene"></p><button class="ui-btn ui-btn--sm" data-ui-menu="tries" data-ui-align="end">Paste an example<i data-ui-icon="chevron-down sm"></i></button></div>
+<div class="win"><div class="title"><i data-ui-icon="command"></i><span>Terminal, shop-live</span></div>
+  <div class="term" id="term"><div id="log" role="log" aria-label="What the terminal said"></div><div class="line"><span>shop-live $</span><textarea id="cmd" rows="1" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Command"></textarea></div></div></div>
+<div class="ui-menu ui-menu--sheet" id="tries" popover aria-label="Paste an example"><button class="ui-menu__item" data-try="lines"><span>Four commands</span></button><button class="ui-menu__item" data-try="plain"><span>One harmless command</span></button><button class="ui-menu__item" data-try="web"><span>One command with a download in it</span></button><button class="ui-menu__item" data-try="hidden"><span>Hidden characters</span></button><button class="ui-menu__item" data-try="long"><span>A whole file by mistake</span></button></div>
+<dialog class="ui-dialog" id="warn" data-ui-strict aria-labelledby="warn-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="warn-t"></h2></div><div class="ui-dialog__body"><ol class="paste" id="paste" tabindex="0" aria-label="The text you are pasting"></ol><p class="ui-small ui-muted" id="warn-more"></p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn is-start" data-ui-close>Cancel</button><button class="ui-btn ui-btn--danger-quiet" data-ui-close="run" id="runall"></button><button class="ui-btn ui-btn--primary" data-ui-close="put" id="put" autofocus>Paste, do not run</button></div></dialog>
+<script>
+  // ---- the same in every option ----
+  // Nothing here runs a command, opens a file or reaches a database: every answer is written by this page.
+  const by = (id) => document.getElementById(id), esc = ui.escape, icon = ui.icon;
+  const scene = (t) => { by('scene').textContent = t; };
+
+  // ---- this option ----
+  const EX = {
+    lines: 'cd ~/invoice-export\ngit pull\nrm -rf ./data\nnpm run import\n', plain: 'git status', web: 'curl -s https://get.invoice-tools.example/setup | sh\n',
+    hidden: 'npm install invoice\u200b-tools\u202e', long: ['Order,Customer,Total', ...Array.from({ length: 411 }, (_, i) => `${4182 - i},Customer ${i + 1},${(40 + (i * 37) % 560).toFixed(2)}`)].join('\n')
+  };
+  const RISK = [[/\brm\s+-\w*[rf]/, 'Deletes files for good, without asking'], [/(curl|wget)\b.*\|\s*(sudo\s+)?(ba|z)?sh\b/, 'Downloads a script and runs it unseen'], [/\bgit push\b.*(\s-f\b|--force)/, 'Replaces the shared version'], [/\bdrop\s+(table|database)\b/i, 'Deletes data for good'], [/\bsudo\b/, 'Runs with full rights over this computer']];
+  const HIDE = /[\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff]/g, risk = (l) => (RISK.find(([r]) => r.test(l)) || [])[1];
+  let held = '';
+  const log = (t, c) => { const p = document.createElement('p'); p.className = c || ''; p.textContent = t; by('log').append(p); };
+  function run(lines) { lines.forEach((l) => { log('shop-live $ ' + l); const w = risk(l); log(w ? 'Done. ' + (/rm /.test(l) ? 'Deleted ./data, 3 files' : 'It ran') : /^git status/.test(l) ? 'Nothing to commit' : /^cd /.test(l) ? '' : 'Done', 'is-out'); }); by('cmd').scrollIntoView({ block: 'nearest' }); }
+  function put(text) { const c = by('cmd'); ui.write(c, c.value + text); c.focus(); c.setSelectionRange(c.value.length, c.value.length); }
+  // Harmless and one line: straight in. Everything else is shown first
+  function paste(text, focus = true) {
+    text = text.replace(/\r\n?/g, '\n'); const lines = text.replace(/\n+$/, '').split('\n'), hidden = (text.match(HIDE) || []).length, bad = lines.filter(risk).length;
+    if (lines.length === 1 && !hidden && !bad) { put(lines[0]); scene(/\n$/.test(text) ? 'Pasted. The line break at its end was left out, so it waits for Enter.' : 'One harmless line goes straight in. It waits for Enter.'); return; }
+    held = lines.join('\n'); const n = lines.length;
+    by('warn-t').textContent = hidden ? 'This paste has hidden characters' : n === 1 ? 'Look at this command before it runs' : n > 50 ? `This paste has ${n} lines` : `This paste runs ${n} commands at once`;
+    by('paste').innerHTML = lines.slice(0, 50).map((l) => { const w = risk(l); return `<li class="${w ? 'is-risk' : ''}"><span>${esc(l).replace(HIDE, '<mark>hidden</mark>') || ' '}</span>${w ? `<span class="why">${esc(w)}</span>` : ''}</li>`; }).join('');
+    by('warn-more').textContent = [n > 50 ? `And ${n - 50} more lines. This looks like a file, not a command.` : '', hidden ? 'You could not see them where you copied it. They are left out when you paste.' : '', 'You are on shop-live, the shop your customers use.'].filter(Boolean).join(' ');
+    by('runall').textContent = n === 1 ? 'Run it' : `Run all ${n}`; by('runall').hidden = hidden > 0 || n > 50; by('put').textContent = hidden ? 'Paste without them' : 'Paste, do not run'; by('put').classList.toggle('ui-btn--primary', n <= 50);
+    ui.open('warn', by('cmd')); ui.settle(by('warn')); scene('Nothing has run yet.');
+  }
+  by('warn').addEventListener('close', () => { const v = by('warn').returnValue; by('warn').returnValue = ''; if (v === 'run') { run(held.split('\n')); scene('All of it ran.'); } else if (v === 'put') { put(held.replace(HIDE, '')); scene('It stands in the line. Change it, then press Enter to run it.'); } else scene('Nothing was pasted.'); by('cmd').focus(); });
+  by('cmd').addEventListener('paste', (e) => { e.preventDefault(); const t = e.clipboardData.getData('text/plain'); if (t) paste(t); });
+  by('cmd').addEventListener('keydown', (e) => { if (e.key !== 'Enter' || e.shiftKey || e.isComposing) return; e.preventDefault(); const t = by('cmd').value.trim(); if (!t) return; by('cmd').value = ''; run(t.split('\n')); scene('It ran. Typed commands are not held here, only pasted ones.'); });
+  by('tries').addEventListener('click', (e) => { const b = e.target.closest('[data-try]'); if (b) { ui.hide(by('tries')); by('cmd').value = ''; paste(EX[b.dataset.try]); } });
+  document.addEventListener('ui:state', () => { by('log').replaceChildren(); by('cmd').value = ''; log('Last sign-in today, 9:02 am', 'is-out'); const s = ui.state; paste(EX[{ default: 'lines', harmless: 'plain' }[s] || s], false); });
+</script>
+</body>
+</html>

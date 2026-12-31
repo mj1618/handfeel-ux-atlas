@@ -82,3 +82,4 @@ The same, one column. The email form is a sheet from the bottom.
 - [Digital ID card](https://mj1618.github.io/handfeel-ux-atlas/index/types/digital-id-cards/whole-id-card.md): The whole card on the screen: photo, name, birth date, and a clock that proves it is live.
 - [Student card with a barcode](https://mj1618.github.io/handfeel-ux-atlas/index/types/digital-id-cards/student-card-with-barcode.md): One card, three uses: status for discounts, a barcode for the library, a code to pay for meals.
 - [Insurance quotes and loan applications](https://mj1618.github.io/handfeel-ux-atlas/index/types/insurance-and-loans.md): Say what matters, see the price and know what happens next.
+- Alternative to [Insurance card on the phone](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-insurance-policy/insurance-card.md) in Your insurance policy: change it, prove it: One card with plate, name and "Covered today". Show it full screen, put it in the wallet or send it.

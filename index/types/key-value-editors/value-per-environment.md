@@ -79,3 +79,4 @@ A switch at the top chooses Default, Test or Live, and each name has one box. A 
 - [Editable tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
 - [Comparisons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md): Let someone see how two or more things differ, and pick one.
 - Alternative to [Test and live mode switch](https://mj1618.github.io/handfeel-ux-atlas/index/types/test-and-live-mode/test-live-switch.md) in Sample data and going live: A switch in the top bar shows the same screens with test data or with real data.
+- Alternative to [Live or test colour label](https://mj1618.github.io/handfeel-ux-atlas/index/types/dangerous-command-warnings/connection-colour-label.md) in Warnings before a risky command: A coloured strip with a word says Live or Test the whole time, and the buttons say it too.

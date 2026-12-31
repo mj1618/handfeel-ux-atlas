@@ -86,3 +86,4 @@ The same menu as a sheet from the bottom, with rows of 44 px. In a native app th
 - [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md): Sign in and get to today’s work, or back to what you had open.
 - [Command palette](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/command-palette.md) in Launchers and command menus: Press Cmd+K, type a few letters, and open a page or start an action.
 - Alternative to [Tab overview grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-tabs/tab-overview.md) in Many open tabs: All open pages as small pictures. Press one to open it, or close it on the spot.
+- Alternative to [Recent files with access again](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-file-access/recent-files.md) in Open and save files on your own computer: A list of files you opened before. Press one, allow it again, and carry on.

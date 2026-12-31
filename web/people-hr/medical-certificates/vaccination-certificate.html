@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vaccination certificate</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus { outline: 0; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 260px; min-width: 0; display: grid; gap: 4px; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+.with-icon { display: flex; align-items: flex-start; gap: 8px; } .with-icon .ui-icon { flex: none; margin-top: 1px; } .h1.with-icon .ui-icon { margin-top: 6px; }
+.is-good .ui-icon, .is-good.ui-icon { color: var(--good); } .is-warn .ui-icon { color: var(--warn); } .is-bad .ui-icon { color: var(--bad); }
+.foot { margin: 0; color: var(--text-muted); font-size: var(--fs-12); }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+.paper { display: grid; width: 100%; max-width: none; margin: 0; gap: var(--sp-5); align-content: start; min-width: 0; padding: var(--sp-8); overflow-wrap: anywhere; }
+.paper h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); }
+.paper .top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px var(--sp-4); }
+.paper dl { margin: 0; display: grid; gap: var(--sp-3); }
+.paper dl > div { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 2px var(--sp-3); }
+.paper dt { color: var(--text-muted); font-size: var(--fs-13); line-height: 21px; } .paper dd { margin: 0; line-height: 21px; }
+.paper .big { font-size: var(--fs-16); font-weight: var(--fw-strong); line-height: 24px; }
+.paper ul { margin: 0; padding-left: 18px; }
+.paper .sign { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--sp-3); padding-top: var(--sp-4); border-top: 1px solid var(--line); min-height: 84px; }
+.ink { display: block; width: 132px; height: 40px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 640px) { .paper { padding: var(--sp-5) var(--sp-4); } .paper dl > div { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---- this option ---- */
+.two { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: var(--sp-6) var(--sp-10); align-items: start; }
+.side { display: grid; gap: var(--sp-5); min-width: 0; }
+.cert .name { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); margin: 0; }
+.cert .facts { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-4) var(--sp-6); }
+.vac { display: grid; gap: var(--sp-3); padding-top: var(--sp-4); border-top: 1px solid var(--line); }
+.vac h3 { margin: 0; font-size: var(--fs-16); line-height: 24px; }
+.vac dl { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-3) var(--sp-4); }
+.paper .vac dl > div { grid-template-columns: minmax(0, 1fr); gap: 0; align-content: start; } .vac dd { font-weight: var(--fw-medium); }
+.none { color: var(--bad); }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .vac dl { grid-template-columns: 1fr 1fr; } .cert .facts { grid-template-columns: minmax(0, 1fr); } }
+@media print { .wrap { padding: 0; } .two { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head ui-noprint"><div><h1 class="h1" tabindex="-1" id="h">Vaccination certificate for Biscuit</h1><p class="quiet">Dog, owner Hannah Lindqvist</p></div><div class="acts" id="acts"></div></header>
+  <div id="miss" class="ui-noprint"></div>
+  <div class="two">
+    <aside class="side ui-noprint"><fieldset class="ui-choices" id="pick"><legend>What it shows</legend></fieldset></aside>
+    <article class="ui-paper paper cert" id="paper" aria-label="Certificate"></article>
+  </div>
+  <p class="foot ui-noprint">Example data, not medical advice.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="mail" aria-labelledby="m-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="m-t">Email the certificate</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="to">To</label><input class="ui-input" id="to" type="email" autofocus value="hannah@lindqvist.example"><p class="ui-error" id="to-e" hidden><i data-ui-icon="alert sm"></i><span>Write a full address, such as name@home.example</span></p></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="go">Send PDF</button></div></dialog>
+<script>
+/* ---- the same people and dates in every option of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date, icon = ui.icon, TODAY = D.iso(D.today());
+const MON = (d) => D.MONTHS[d.getMonth()].slice(0, 3);
+const short = (s) => { const d = D.fromIso(s); return `${d.getDate()} ${MON(d)}`; };
+const say = (s) => `${short(s)} ${s.slice(0, 4)}`;
+const day = (s) => `${D.DAYS[D.fromIso(s).getDay()].slice(0, 3)} ${short(s)}`;
+const plus = (s, n) => D.iso(D.addDays(D.fromIso(s), n));
+const days = (a, b) => Math.round((D.fromIso(b) - D.fromIso(a)) / 864e5) + 1;
+const count = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const S = ui.state;
+/* Draw a part again and keep the focus where it was; when that control is gone, go to the heading. */
+const paint = (el, html, to) => {
+  const had = document.activeElement, inside = el.contains(had), id = to || had?.id;
+  el.innerHTML = html;
+  if (inside || to) (id && $(id) || el.querySelector('h1, h2'))?.focus({ preventScroll: !to });
+};
+const PERSON = { name: 'Hannah Lindqvist', first: 'Hannah', born: '1991-03-14', job: 'Picker, Coastline Homewares' };
+const DOCTOR = 'Dr Amara Nwosu', PRACTICE = 'Harbour Family Practice, 18 Quay Street', ILLNESS = 'Lower back strain';
+const NOTE = { from: '2026-12-28', to: '2027-01-10', no: 'SN-48213' };
+const CHANGES = [['phased', 'Phased return', 'More hours week by week'], ['hours', 'Other hours', 'Start later, or work shorter days'], ['duties', 'Lighter duties', 'Leave out some of the work'], ['place', 'Changes to the workplace', 'A chair, a tool, or work from home']];
+const ink = '<svg class="ink" viewBox="0 0 132 40" aria-hidden="true"><path d="M4 30C14 8 22 4 21 16S12 35 17 31 31 14 34 19s-6 14 0 11 9-12 13-9-4 11 2 9 8-9 13-8-1 9 4 7 7-12 14-14 2 14 8 12 12-10 18-7 12 5 21-5"/></svg>';
+/* The note on paper. "work" leaves out the illness: it is not there at all, not blacked out. */
+const paper = (n, work) => `<div class="top"><h2>Sick note</h2><span class="quiet">${work ? 'Copy for work' : 'Patient’s copy'}</span></div>
+  <dl><div><dt>Name</dt><dd>${PERSON.name}</dd></div>${work ? '' : `<div><dt>Born</dt><dd>${say(PERSON.born)}</dd></div>`}
+  <div><dt>Result</dt><dd class="big">${n.fit ? 'Fit for work with changes' : 'Not fit for work'}</dd></div>
+  <div><dt>From, to</dt><dd class="big">${n.to ? `${say(n.from)} to ${say(n.to)}` : say(n.from)}</dd></div>
+  ${n.fit ? `<div><dt>Changes</dt><dd>${n.changes?.length ? `<ul>${n.changes.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>` : 'None chosen yet'}</dd></div>` : ''}
+  ${n.words ? `<div><dt>For work</dt><dd>${esc(n.words)}</dd></div>` : ''}
+  ${work ? '' : `<div><dt>Illness</dt><dd>${n.why ? esc(n.why) : 'Not written yet'}</dd></div>`}
+  <div><dt>Afterwards</dt><dd>${n.again ? 'See the doctor again before going back' : 'Back to work without another visit'}</dd></div></dl>
+  <div class="sign"><div>${n.signed ? ink : ''}<b>${DOCTOR}</b><div class="quiet">${PRACTICE}</div></div><span class="quiet">${n.signed ? `Seen and signed ${say(n.from < TODAY ? n.from : TODAY)}<br>${n.no || NOTE.no}` : 'Not signed yet'}</span></div>`;
+
+/* ---- this option ---- */
+const VACS = [
+  { id: 'rab', name: 'Rabies', product: 'Rabivet 3', maker: 'Norvale', batch: S === 'batch-missing' ? '' : 'RV61204', given: S === 'run-out' ? '2023-12-04' : '2026-12-28', until: S === 'run-out' ? '2026-12-04' : '2029-12-28', on: true },
+  { id: 'dhp', name: 'Distemper, hepatitis, parvo', product: 'Canivax DHP', maker: 'Norvale', batch: 'CD38817', given: '2026-02-16', until: '2029-02-16', on: S === 'several-vaccines' },
+  { id: 'ken', name: 'Kennel cough', product: 'Tracheal B', maker: 'Ostrava Bio', batch: 'KC20951', given: '2026-02-16', until: '2027-02-16', on: S === 'several-vaccines' }];
+let sent = S === 'emailed' ? 'hannah@lindqvist.example' : '';
+$('pick').insertAdjacentHTML('beforeend', VACS.map((v) => `<label class="ui-choice"><input class="ui-check" type="checkbox" value="${v.id}" ${v.on ? 'checked' : ''}><span class="ui-choice__text"><span>${v.name}</span><span class="ui-small ${v.until < TODAY ? 'none' : 'ui-muted'}">${v.until < TODAY ? `Ran out on ${say(v.until)}` : `Valid until ${say(v.until)}`}</span></span></label>`).join(''));
+const draw = () => {
+  const on = VACS.filter((v) => v.on), old = on.find((v) => v.until < TODAY), gap = on.find((v) => !v.batch), stop = !on.length || old || gap;
+  $('paper').innerHTML = `<div class="top"><h2>Vaccination certificate</h2><span class="quiet">VC-30977</span></div>
+    <div class="facts"><div><p class="name">Biscuit</p><p class="p">Beagle cross, male, neutered<br>Brown and white, born May 2022</p></div><div><p class="quiet">Owner</p><p class="p">Hannah Lindqvist<br>7 Ferry Lane, Harbourside</p></div></div>
+    <dl><div><dt>Tag</dt><dd class="big">26-0417</dd></div><div><dt>Microchip</dt><dd class="ui-num">900 000 512 048 337</dd></div></dl>
+    ${on.map((v) => `<section class="vac"><h3>${v.name}</h3><dl><div><dt>Given</dt><dd>${say(v.given)}</dd></div><div><dt>Valid until</dt><dd class="${v.until < TODAY ? 'none' : ''}">${say(v.until)}</dd></div><div><dt>Vaccine</dt><dd>${v.product}, ${v.maker}</dd></div><div><dt>Batch</dt><dd class="${v.batch ? '' : 'none'}">${v.batch ? esc(v.batch) : 'Missing'}</dd></div></dl></section>`).join('') || '<p class="p">Tick at least one vaccine.</p>'}
+    <div class="sign"><div>${stop ? '' : ink}<b>Dr Lena Moreau, vet</b><div class="quiet">Licence V-20418. Harbour Vet Clinic, 4 Mill Road</div></div><span class="quiet">${stop ? 'Not signed yet' : `Signed ${say(TODAY)}`}</span></div>`;
+  paint($('acts'), old ? '<button class="ui-btn ui-btn--primary" id="book">Book the booster</button>' : `<button class="ui-btn" id="mail-b" ${stop ? 'disabled' : ''}>${icon('mail')}${sent ? 'Send again' : 'Email'}</button><button class="ui-btn ui-btn--primary" id="print" ${stop ? 'disabled' : ''}>${icon('printer')}Print</button>`);
+  const m = $('miss'), kind = old ? 'old' : gap ? 'gap' : sent ? 'sent' + sent : '';
+  if (m.dataset.kind !== kind) {
+    m.dataset.kind = kind; m.hidden = !kind;
+    m.innerHTML = old ? `<div class="with-icon is-bad">${icon('alert')}<div><h2 class="h2">${old.name} ran out on ${say(old.until)}</h2><p class="quiet">A new certificate needs a new injection.</p></div></div>`
+      : gap ? `<form id="batch-f" class="ui-field" style="max-width:380px"><label class="ui-label" for="batch">Batch number for ${gap.name}</label><div class="ui-row"><input class="ui-input" id="batch" autocomplete="off" style="flex:1;min-width:0" aria-describedby="batch-h"><button class="ui-btn ui-btn--lg ui-btn--primary">Add</button></div><p class="ui-help" id="batch-h">It is on the vial label, such as RV61204. Without it nobody accepts the paper.</p></form>`
+      : sent ? `<div class="with-icon is-good">${icon('check-circle')}<div><h2 class="h2" id="was" tabindex="-1">Emailed to Hannah</h2><p class="quiet">${esc(sent)}, today 10:42 am</p></div></div>` : '';
+    if ($('batch-f')) $('batch-f').onsubmit = (e) => { e.preventDefault(); const v = $('batch').value.trim().toUpperCase(); if (!v) return $('batch').focus(); gap.batch = v; draw(); $('h').focus(); ui.toast(`Batch ${v} added to ${gap.name}`); };
+  }
+  if ($('book')) $('book').onclick = (e) => { e.currentTarget.outerHTML = `<span class="with-icon is-good" tabindex="-1" id="bk">${icon('check')}<span>Booked: Tue 5 Jan, 9:20 am</span></span>`; $('bk').focus(); };
+  if ($('print')) $('print').onclick = () => print();
+  if ($('mail-b')) $('mail-b').onclick = (e) => ui.open('mail', e.currentTarget);
+  if (gap && $('print')) $('print').classList.remove('ui-btn--primary');
+};
+$('pick').onchange = (e) => { VACS.find((v) => v.id === e.target.value).on = e.target.checked; draw(); };
+const ok = () => /^\S+@\S+\.\S+$/.test($('to').value.trim());
+$('to').oninput = () => { if (ok()) { $('to-e').hidden = true; $('to').removeAttribute('aria-invalid'); } };
+$('go').onclick = () => { if (!ok()) { $('to-e').hidden = false; $('to').setAttribute('aria-invalid', 'true'); return $('to').focus(); } sent = $('to').value.trim(); ui.close('mail'); setTimeout(() => { draw(); $('was')?.focus(); }, 30); };
+draw();
+</script>
+</body>
+</html>

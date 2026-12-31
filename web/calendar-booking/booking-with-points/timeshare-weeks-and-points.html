@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timeshare weeks and points</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+body { background: var(--surface); } .ui-page > * { min-width: 0; }
+.ui-page { max-width: 1120px; margin-inline: auto; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 40px; align-items: start; }
+.yr { display: grid; gap: 4px; } .yr > div { display: grid; grid-template-columns: 40px repeat(5, minmax(0, 1fr)); gap: 4px; align-items: center; } .yr h3 { font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); }
+.w { font: inherit; color: inherit; min-height: 40px; border: 1px solid var(--line); border-radius: var(--r-md); background: none; padding: 2px 8px; display: flex; flex-wrap: wrap; gap: 0 6px; justify-content: space-between; align-items: baseline; align-content: center; cursor: pointer; font-variant-numeric: tabular-nums; }
+.w small { font-size: var(--fs-13); color: var(--text-muted); } .w b { font-weight: var(--fw-regular); } .w.low { background: color-mix(in oklab, var(--accent) 16%, var(--surface)); border-color: transparent; } .w.low small { color: var(--text); } .w:hover { border-color: var(--line-field); }
+.w.mine { border: 2px solid var(--accent); } .w.mine b { font-weight: var(--fw-strong); } .w[aria-pressed=true] { background: var(--primary); color: var(--on-primary); } .w[aria-pressed=true] small { color: inherit; } .w[aria-disabled=true] { border-color: transparent; color: var(--text-muted); cursor: default; }
+.big { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .side { display: grid; gap: 16px; position: sticky; top: 24px; }
+.from { display: grid; gap: 12px; } .from li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; } .from small { font-size: var(--fs-13); color: var(--text-muted); } .from progress, .from small { grid-column: 1 / -1; }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: 24px; } .side { position: static; order: -1; } .yr > div { grid-template-columns: 30px repeat(5, minmax(0, 1fr)); } .w { flex-direction: column; align-items: center; justify-content: center; min-height: 48px; padding: 2px; gap: 0; flex-wrap: nowrap; } .w b { font-size: var(--fs-13); } .big { font-size: var(--fs-24); line-height: 32px; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Lakeside Club, Queenstown</h1></div><p class="ui-pagehead__lead">You own week 28 in a one-bedroom apartment. Stay in it, or give it back for 5,000 points and choose another week.</p></header>
+  <span class="ui-segment" role="group" aria-label="Apartment" id="size" style="justify-self:start"><button aria-pressed="false" data-value="0">Studio</button><button aria-pressed="true" data-value="1">1 bedroom</button><button aria-pressed="false" data-value="2">2 bedrooms</button></span>
+  <div class="cols"><section aria-label="Weeks of 2027, from Saturday to Saturday"><div class="yr" id="yr"></div><p class="ui-small ui-muted" style="margin-top:12px">Weeks start on Saturday. Quiet weeks are shaded and cost the fewest points.</p></section><section class="side" id="side" aria-live="polite" tabindex="-1"></section></div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const pts = n => Math.round(n).toLocaleString('en-AU');
+const D = ui.date, COST = [[1200, 2000, 3200], [2000, 3200, 5000], [2900, 4600, 7200]], SIZE = ['studio', 'one bedroom', 'two bedrooms'], MINE = 28, WORTH = 5000, NEXT = 5000, TAKEN = [2, 6, 13, 27, 30, 33, 51];
+let size = 1, wk = MINE, saved = 1400, reserved = null;
+const start = w => D.addDays(new Date(2027, 0, 2), (w - 1) * 7), season = w => w < 5 || (w > 25 && w < 32) || w > 50 ? 2 : w < 15 || (w > 31 && w < 40) ? 1 : 0, sh = d => `${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`;
+const own = w => w === MINE && size === 1, taken = w => TAKEN.includes((w + size * 3) % 53) && w !== MINE;
+function grid(keep) {
+  $('#yr').innerHTML = D.MONTHS.map((m, i) => `<div><h3>${m.slice(0, 3)}</h3>${Array.from({ length: 52 }, (_, x) => x + 1).filter(w => start(w).getMonth() === i).map(w => { const t = taken(w), c = COST[size][season(w)]; return `<button class="w ${own(w) ? 'mine' : ''} ${!t && !season(w) ? 'low' : ''}" data-w="${w}" tabindex="${w === wk ? 0 : -1}" aria-pressed="${w === wk}" ${t ? 'aria-disabled="true"' : ''} aria-label="Week ${w}, ${sh(start(w))}, ${own(w) ? 'your week' : t ? 'taken' : pts(c) + ' points'}"><small>${start(w).getDate()}</small><b>${own(w) ? 'Yours' : t ? 'Taken' : pts(c)}</b></button>`; }).join('')}</div>`).join('');
+  if (keep) $(`.w[data-w="${wk}"]`).focus({ preventScroll: true });
+}
+// points that end first are spent first; then the own week; then next year's
+function plan(c) { const a = Math.min(saved, c), b = Math.min(WORTH, c - a), d = c - a - b; return { a, b, d, keeps: !b, ok: d <= NEXT, rest: b ? WORTH - b : 0 }; }
+const line = (n, used, of, t) => `<li><span>${n}</span><span class="ui-num">${pts(used)}</span><progress class="ui-progress" max="${of}" value="${used}" aria-label="${pts(used)} of ${pts(of)}"></progress><small>${t}</small></li>`;
+function side() {
+  const s = start(wk), dates = `${sh(s)} to ${sh(D.addDays(s, 7))} 2027`, el = $('#side');
+  if (reserved) { el.innerHTML = `<div><p class="ui-title">Reserved: ${reserved.dates}</p><p class="ui-muted">Lakeside Club, ${SIZE[reserved.size]}. ${reserved.t}</p></div><button class="ui-btn" data-a="undo">Undo</button>`; return; }
+  if (own(wk)) { el.innerHTML = `<div><p class="ui-muted">Week ${wk}, ${dates}</p><p class="big">Your week</p><p>No points needed.</p></div><button class="ui-btn ui-btn--primary ui-btn--lg" data-a="stay">Stay in my week</button><p class="ui-muted">Rather go another time? Press any other week to see what it costs.</p>`; return; }
+  const c = COST[size][season(wk)], p = plan(c);
+  el.innerHTML = `<div><p class="ui-muted">Week ${wk}, ${dates}, ${SIZE[size]}</p><p class="big">${pts(c)} points</p><p>${p.keeps ? 'You keep week 28 as well.' : 'You give back week 28.'}</p></div><ul class="from">${p.a ? line('Saved from 2026', p.a, saved, `Used first: they end on 31 December 2027`) : ''}${p.b ? line('Your week 28 as points', p.b, WORTH, p.rest ? `${pts(p.rest)} stay, to use by 31 December 2028` : 'All of it') : ''}${p.d ? line('Borrowed from 2028', p.d, NEXT, `Leaves ${pts(NEXT - p.d)} for 2028`) : ''}</ul><button class="ui-btn ui-btn--primary ui-btn--lg" data-a="book">${p.keeps ? 'Reserve this week' : 'Swap to this week'}</button>`;
+}
+$('#yr').onclick = e => { const b = e.target.closest('.w'); if (!b || b.getAttribute('aria-disabled')) return; wk = +b.dataset.w; reserved = null; grid(true); side(); };
+$('#yr').onkeydown = e => { const b = e.target.closest('.w'), s = { ArrowRight: 1, ArrowLeft: -1 }[e.key], v = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!b || !(s || v)) return; e.preventDefault(); let t; if (s) t = $(`.w[data-w="${+b.dataset.w + s}"]`); else { const r = b.parentElement[v > 0 ? 'nextElementSibling' : 'previousElementSibling']; t = r && ($$('.w', r)[$$('.w', b.parentElement).indexOf(b)] || $$('.w', r).at(-1)); } if (t) { b.tabIndex = -1; t.tabIndex = 0; t.focus(); } };
+$('#size').addEventListener('ui:change', e => { size = +e.detail.value; reserved = null; if (taken(wk)) wk = MINE; grid(); side(); });
+$('#side').onclick = e => { const a = e.target.closest('button')?.dataset.a; if (!a) return; if (a === 'undo') { saved = reserved.before; reserved = null; side(); $('#side').focus(); return; } const s = start(wk), dates = `${sh(s)} to ${sh(D.addDays(s, 7))}`; if (a === 'stay') reserved = { dates, size, before: saved, t: 'Your own week. Week 28 is no longer offered to others.' }; else { const p = plan(COST[size][season(wk)]); reserved = { dates, size, before: saved, t: p.keeps ? 'Week 28 is still yours.' : 'Week 28 is given back.' }; saved -= p.a; } side(); ui.settle($('#side')); $('#side').focus({ preventScroll: true }); };
+document.addEventListener('ui:state', () => { const s = ui.state; size = s === 'borrows-points' ? 2 : s === 'keeps-own-week' ? 0 : 1; $$('#size button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.value === size)); wk = s === 'your-own-week' ? MINE : s === 'borrows-points' ? 4 : s === 'keeps-own-week' ? 20 : 36; saved = 1400; reserved = null; grid(); side(); });
+</script>
+</body>
+</html>

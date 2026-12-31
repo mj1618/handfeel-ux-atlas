@@ -87,6 +87,7 @@ There is no dragging. A full-width "Upload files" button sticks to the bottom, a
 - [Folder tree with file table](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers/folders-and-table.md) in File managers: Folders on the left, the files of the open folder in a table on the right.
 - [Background upload queue](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/background-upload-queue.md): Uploads run in a small corner panel while you keep working on other pages.
 - Alternative to [Prompt with attached context](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes/choose-what-it-reads.md) in Prompt boxes: Type @ to add customers, reports or files to the question, and see how much still fits.
+- Alternative to [Open a folder](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-file-access/open-a-folder.md) in Open and save files on your own computer: Allow one folder, see all its files at the left, and save every changed file at once.
 
 ## Tested by agents, not by people
 

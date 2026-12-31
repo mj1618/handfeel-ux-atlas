@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Files with coverage bars</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.sum { display: flex; align-items: baseline; gap: var(--sp-3); flex-wrap: wrap; }
+.sum b { font-size: var(--fs-32); line-height: 1.2; }
+.bar { position: relative; display: flex; height: 10px; min-width: 120px; border-radius: 3px; overflow: hidden; background: color-mix(in oklab, var(--bad) 62%, var(--surface)); }
+.bar span { background: color-mix(in oklab, var(--good) 75%, var(--surface)); border-right: 2px solid var(--surface); }
+.bar.is-full span { border: 0; }
+.goal { position: absolute; inset: 0 auto 0 80%; width: 2px; background: var(--text); }
+.fname { font-weight: 500; border: 0; background: none; font: inherit; color: inherit; padding: 4px 0; cursor: pointer; text-align: left; display: inline-flex; align-items: center; gap: 6px; overflow-wrap: anywhere; min-height: 32px; }
+.fname:hover > span { text-decoration: underline; }
+.fname:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.fname .ui-icon { flex: none; color: var(--text-muted); transition: transform var(--dur-1); }
+.fname[aria-expanded=true] .ui-icon { transform: rotate(90deg); }
+.gaps { list-style: none; margin: 0; padding: 4px 0 8px 26px; }
+.gaps li { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: var(--sp-3); padding: 5px 0; }
+.gaps code { font-family: var(--font-mono); font-size: 13px; overflow-wrap: anywhere; }
+td.w-bar { width: 34%; }
+.is-child .fname { padding-left: 22px; }
+@media (prefers-reduced-motion: reduce) { .fname .ui-icon { transition: none; } }
+@media (max-width: 639px) { .gaps { padding-left: 0; } .gaps li { grid-template-columns: 90px minmax(0, 1fr); } .fname { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="ui-page" style="max-width:1040px;margin-inline:auto">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Code coverage</h1></div><div class="ui-pagehead__actions"><button class="ui-btn" id="run"><i data-ui-icon="play"></i>Run tests</button></div></header>
+  <div data-ui-when="default folders below-goal all-good" class="ui-stack">
+    <div class="sum"><b class="ui-num" id="pc"></b><span id="lines"></span></div>
+    <div class="ui-toolbar"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="find" aria-label="Find a file" placeholder="Find a file"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
+      <button class="ui-btn ui-btn--toggle" id="under" aria-pressed="false">Under the goal of 80%</button>
+      <div class="ui-toolbar__end"><span class="ui-segment" id="view" role="group" aria-label="Show"><button aria-pressed="true" data-value="files">Files</button><button aria-pressed="false" data-value="folders">Folders</button></span></div></div>
+    <div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr id="heads">
+      <th aria-sort="none"><button class="ui-sort" data-s="name">File<i data-ui-icon="arrow-down"></i></button></th><th>Tested</th>
+      <th class="is-num" aria-sort="none"><button class="ui-sort" data-s="pct">Share<i data-ui-icon="arrow-down"></i></button></th>
+      <th class="is-num" aria-sort="descending"><button class="ui-sort" data-s="gap">Lines without a test<i data-ui-icon="arrow-down"></i></button></th></tr></thead><tbody id="rows"></tbody></table></div>
+    <div class="ui-empty" id="none" hidden><h3 id="none-t"></h3><div class="ui-empty__actions"><button class="ui-btn" id="clear">Show all files</button></div></div>
+  </div>
+  <div data-ui-when="no-report" hidden><div class="ui-empty"><i data-ui-art="search"></i><h3>No report yet</h3><p>Run the tests once and every file shows how much of it they reach.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="first">Run tests</button></div></div></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+/* file, lines that can run, lines that ran, gaps [lines, what is there] */
+const DATA = [
+  ['checkout/bank-transfer.ts', 84, 0, [['1 to 84', 'whole file: no test pays by bank transfer']]],
+  ['orders/refund.ts', 142, 87, [['31 to 58', 'refundPart()'], ['90 to 112', 'refundAfterPayout()'], ['130 to 133', 'when the card has expired']]],
+  ['customers/merge-two-customers.ts', 96, 58, [['40 to 71', 'keepNewestAddress()'], ['88 to 93', 'undoMerge()']]],
+  ['stock/import-from-spreadsheet.ts', 118, 94, [['22 to 39', 'when a column is missing'], ['101 to 106', 'when the file is empty']]],
+  ['checkout/delivery.ts', 76, 66, [['50 to 59', 'when we do not deliver there']]],
+  ['checkout/discount.ts', 13, 8, [['10', 'when the code has ended'], ['14 to 15', 'when the order is too small'], ['20', 'when it takes off a fixed amount'], ['26', 'removeCode()']]],
+  ['orders/order-list.ts', 164, 160, [['77 to 80', 'when a filter finds nothing']]],
+  ['stock/count.ts', 58, 56, [['31 to 32', 'when a count is below zero']]],
+  ['checkout/total.ts', 47, 47, []], ['customers/address.ts', 39, 39, []], ['orders/receipt.ts', 63, 63, []], ['shared/money.ts', 28, 28, []],
+];
+let sort = 'gap', dir = -1, rows = DATA, opened = new Set();
+const pct = (l, r) => r === l ? 100 : Math.min(99, Math.round(r / l * 100));
+const bar = (l, r) => `<div class="bar${r === l ? ' is-full' : ''}" role="img" aria-label="${pct(l, r)}% tested"><span style="width:${r / l * 100}%"></span><i class="goal"></i></div>`;
+const tr = (name, l, r, extra) => `<tr class="${extra.child ? 'is-child' : ''}"><td data-m="title">${extra.has ? `<button class="fname" aria-expanded="${extra.open}" data-f="${name}">${ui.icon('chevron-right', 'sm')}<span>${extra.show}</span></button>` : `<span class="fname" style="cursor:default;padding-left:${extra.child ? 44 : 22}px">${extra.show}</span>`}</td><td class="w-bar" data-m="meta">${bar(l, r)}</td><td class="is-num" data-m="meta-end">${pct(l, r)}%</td><td class="is-num" data-m="end">${l - r ? `<b>${l - r}</b>` : '<span class="ui-muted">0</span>'}</td></tr>`;
+const detail = (g) => `<tr class="ui-table__expand"><td colspan="4" data-m="check"><ul class="gaps">${g.map(([a, b]) => `<li><span class="ui-num">Line${/to/.test(a) ? 's' : ''} ${a}</span><code>${b}</code></li>`).join('')}</ul></td></tr>`;
+function draw() {
+  const q = $('find').value, under = $('under').getAttribute('aria-pressed') === 'true', folders = $('view').querySelector('[aria-pressed=true]').dataset.value === 'folders';
+  const cmp = (a, b) => dir * (sort === 'name' ? a[0].localeCompare(b[0]) : sort === 'pct' ? a[2] / a[1] - b[2] / b[1] : (a[1] - a[2]) - (b[1] - b[2])) || a[0].localeCompare(b[0]);
+  const list = rows.filter((f) => ui.matches(f[0].replace(/[/-]/g, ' ') + ' ' + f[0], q) && (!under || f[2] / f[1] < .8)).sort(cmp);
+  const file = (f, child) => { const o = opened.has(f[0]); return tr(f[0], f[1], f[2], { show: ui.mark(child ? f[0].split('/')[1] : f[0], q), has: f[3].length, open: o, child }) + (o && f[3].length ? detail(f[3]) : ''); };
+  if (folders) {
+    const by = {}; list.forEach((f) => (by[f[0].split('/')[0]] ||= []).push(f));
+    $('rows').innerHTML = Object.entries(by).map(([k, fs]) => [k, fs.reduce((n, f) => n + f[1], 0), fs.reduce((n, f) => n + f[2], 0), fs]).sort(cmp).map((d) => { const o = opened.has(d[0]) || !!q; return tr(d[0], d[1], d[2], { show: `${d[0]}/ <span class="ui-muted ui-num" style="font-weight:400">${d[3].length} file${d[3].length > 1 ? 's' : ''}</span>`, has: 1, open: o }) + (o ? d[3].map((f) => file(f, true)).join('') : ''); }).join('');
+  } else $('rows').innerHTML = list.map((f) => file(f)).join('');
+  $('rows').closest('table').hidden = !list.length; $('none').hidden = !!list.length;
+  $('none-t').textContent = q ? `No file called \u201c${q}\u201d${under ? ' under the goal' : ''}` : 'Every file has reached the goal';
+  const L = rows.reduce((n, f) => n + f[1], 0), R = rows.reduce((n, f) => n + f[2], 0);
+  $('pc').textContent = `${pct(L, R)}% tested`; $('lines').innerHTML = L - R ? `<b style="font-size:inherit" class="ui-num">${L - R} of ${L}</b> lines have no test` : `All ${L} lines have a test`;
+  document.querySelectorAll('#heads th[aria-sort]').forEach((th) => th.setAttribute('aria-sort', th.firstElementChild.dataset.s === sort ? (dir < 0 ? 'descending' : 'ascending') : 'none'));
+}
+$('rows').addEventListener('click', (e) => { const b = e.target.closest('[data-f]'); if (!b) return; const f = b.dataset.f; opened.has(f) ? opened.delete(f) : opened.add(f); draw(); $('rows').querySelector(`[data-f="${f}"]`).focus(); });
+$('heads').addEventListener('click', (e) => { const s = e.target.closest('button')?.dataset.s; if (!s) return; if (s === sort) dir *= -1; else { sort = s; dir = s === 'gap' ? -1 : 1; } draw(); });
+$('find').oninput = draw;
+$('under').onclick = () => { $('under').setAttribute('aria-pressed', String($('under').getAttribute('aria-pressed') !== 'true')); draw(); };
+$('view').addEventListener('ui:change', () => { opened.clear(); if ($('view').querySelector('[aria-pressed=true]').dataset.value === 'folders') opened.add('checkout'); draw(); });
+$('clear').onclick = () => { $('find').value = ''; $('under').setAttribute('aria-pressed', 'false'); draw(); $('find').focus(); };
+const run = async (b, then) => { b.setAttribute('aria-busy', 'true'); await new Promise((r) => setTimeout(r, 1000)); b.removeAttribute('aria-busy'); then(); };
+$('run').onclick = () => run($('run'), () => { if (ui.state === 'no-report') return ui.setState('default'); ui.toast('212 tests passed. Nothing changed in the coverage.', { kind: 'good' }); });
+$('first').onclick = () => run($('first'), () => { ui.setState('default'); $('find').focus(); });
+document.addEventListener('ui:state', () => {
+  const s = ui.state; rows = s === 'all-good' ? DATA.map((f) => [f[0], f[1], f[1], []]) : DATA; opened = new Set(s === 'folders' ? ['checkout'] : []);
+  $('run').hidden = s === 'no-report'; $('under').setAttribute('aria-pressed', String(s === 'below-goal'));
+  $('view').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === (s === 'folders' ? 'folders' : 'files')))); draw();
+});
+</script>
+</body>
+</html>

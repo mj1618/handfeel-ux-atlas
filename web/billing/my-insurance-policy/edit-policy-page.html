@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edit your policy on one page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } [hidden] { display: none !important; }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, blockquote { margin: 0; } p { text-wrap: pretty; }
+h1 { font-family: var(--font-display); font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); letter-spacing: -.02em; text-wrap: balance; } h1:focus, h2:focus { outline: 0; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); min-height: 56px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); } .top b { font-size: var(--fs-16); letter-spacing: -.01em; }
+.wrap { max-width: 1120px; margin-inline: auto; padding: var(--sp-8) var(--sp-8) var(--sp-16); } .lead { margin-top: 6px; color: var(--text-muted); }
+.got { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--sp-8) var(--sp-12); align-items: start; margin-top: var(--sp-8); grid-template-rows: auto 1fr; } .got > * { grid-column: 1; } .got > aside { grid-column: 2; grid-row: 1 / span 2; }
+.panel { position: sticky; top: 24px; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); padding: var(--sp-6); border: 1px solid var(--line-press); border-radius: var(--r-lg); }
+.big { font-family: var(--font-display); font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .big small { font-size: var(--fs-14); font-weight: var(--fw-regular); letter-spacing: 0; color: var(--text-muted); }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; } .stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } .foot { margin-top: var(--sp-10); }
+.wrap { max-width: 820px; padding-bottom: 0; } .rows { margin-top: var(--sp-8); border-top: 1px solid var(--line); } .row { border-bottom: 1px solid var(--line); }
+.rh { display: grid; grid-template-columns: 200px minmax(0, 1fr) auto; gap: 4px var(--sp-6); align-items: center; width: 100%; min-height: 60px; padding: 10px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .rh:hover { background: var(--wash-1); } .rh .k { color: var(--text-muted); } .rh .v { font-weight: var(--fw-medium); } .rh s { color: var(--text-muted); font-weight: var(--fw-regular); margin-right: 8px; } .rh .e { font-variant-numeric: tabular-nums; display: inline-flex; align-items: center; gap: 12px; }
+.rb { padding: 0 0 var(--sp-5, 20px) calc(200px + var(--sp-6)); } .opt { display: flex; justify-content: space-between; gap: 16px; flex: 1; min-width: 0; } .opt span:last-child { color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bar { position: sticky; bottom: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 24px; align-items: center; margin-top: var(--sp-8); padding: var(--sp-4) 0; border-top: 1px solid var(--line-press); background: var(--surface); } .bar .acts { flex-wrap: nowrap; }
+.done { display: grid; gap: 16px; justify-items: start; padding-bottom: 48px; } .done .ui-dl { width: 100%; }
+@media (max-width: 860px) { .top { padding: 0 var(--sp-4); } .wrap { padding: var(--sp-6) var(--sp-4) var(--sp-12); } .got { grid-template-columns: minmax(0, 1fr); margin-top: var(--sp-6); } .got > aside { grid-column: 1; grid-row: auto; } .panel { position: static; padding: var(--sp-4); } }
+@media (max-width: 640px) { h1 { font-size: 24px; line-height: 32px; } .rh { grid-template-columns: minmax(0, 1fr) auto; } .rh .v { grid-row: 2; grid-column: 1 / -1; } .rb { padding-left: 0; } .bar { grid-template-columns: minmax(0, 1fr); } .bar .acts > * { flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<header class="top"><b>Kerrigan</b><span class="ui-small ui-muted">Policy K-88213</span></header>
+<main class="wrap">
+  <div id="work"><h1 id="h" tabindex="-1">Your car insurance</h1><p class="lead">2021 Arden Corra, 1KD-7QX. Covered until 14 September 2027. Press a line to change it.</p>
+  <div class="rows" id="rows"></div>
+  <div class="bar" data-ui-foot><div aria-live="polite"><p class="big" id="pr"></p><p class="ui-small ui-muted" id="pd"></p></div><div class="acts" id="acts"><button class="ui-btn ui-btn--xl" type="button" id="all">Undo all</button><button class="ui-btn ui-btn--primary ui-btn--xl" type="button" id="go"></button></div></div></div>
+  <section class="done" id="done" hidden></section>
+  <p class="ui-small ui-muted" style="padding:16px 0">Example data.</p>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], W = (n) => `${n < 0 ? '−' : ''}$${Math.round(Math.abs(n)).toLocaleString('en-AU')}`;
+const R = [['drive', 'Who drives', [['Only you', 0], ['You and your partner', 86], ['Anybody over 25', 148]], 0], ['km', 'Kilometres a year', [['Under 10,000', -62], ['10,000 to 20,000', 0], ['Over 20,000', 74]], 1], ['night', 'Where it stands at night', [['On the street', 0], ['In your driveway', -38], ['In a locked garage', -51]], 0], ['ex', 'What you pay of a claim', [['$400', 171], ['$800', 0], ['$1,200', -97], ['$2,000', -180]], 1], ['hire', 'Hire car after a crash', [['No', 0], ['Yes, for 14 days', 54]], 0], ['glass', 'Windscreen without paying', [['No', 0], ['Yes, twice a year', 36]], 0]];
+const DAYS = 253; let v, open;
+const sign = (n) => n ? `${n > 0 ? '+' : '−'}$${Math.abs(n)}` : 'Same price', add = () => R.reduce((a, r) => a + r[2][v[r[0]]][1], 0), changed = () => R.filter((r) => v[r[0]] !== r[3]);
+function draw() {
+  $('#rows').innerHTML = R.map(([id, k, o, was]) => { const on = open === id, c = v[id] !== was; return `<div class="row"><button class="rh" type="button" id="r-${id}" aria-expanded="${on}" aria-controls="b-${id}"><span class="k">${k}</span><span class="v">${c ? `<s>${o[was][0]}</s>` : ''}${o[v[id]][0]}</span><span class="e">${c ? `<span>${sign(o[v[id]][1])}</span>` : ''}${ui.icon(on ? 'chevron-up' : 'chevron-down', 'sm')}</span></button><div class="rb" id="b-${id}"${on ? '' : ' hidden'}><div class="ui-choices" role="radiogroup" aria-label="${k}">${o.map(([t, n], i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="${id}" value="${i}"${v[id] === i ? ' checked' : ''}><span class="opt"><span>${t}${i === was ? ' (now)' : ''}</span><span>${i === was ? '' : `${sign(n)} a year`}</span></span></label>`).join('')}</div></div></div>`; }).join(''); foot();
+}
+function foot() {
+  const n = changed().length, d = add(), pay = d * DAYS / 365; $('#pr').innerHTML = `${W(1104 + d)} <small>a year${n && d ? `, was $1,104` : ''}</small>`;
+  $('#pd').textContent = n ? `From 4 January. ${!d ? 'Nothing to pay.' : d > 0 ? `${ui.money(pay)} to pay today.` : `You get ${ui.money(-pay)} back.`}` : 'Nothing changed yet.'; $('#acts').hidden = !n; $('#go').textContent = n > 1 ? `Save ${n} changes` : 'Save change';
+}
+$('#rows').addEventListener('click', (e) => { const b = e.target.closest('.rh'); if (!b) return; const id = b.id.slice(2); open = open === id ? '' : id; draw(); $(`#r-${id}`).focus(); });
+$('#rows').addEventListener('change', (e) => { const id = e.target.name; v[id] = +e.target.value; const r = R.find((x) => x[0] === id), c = v[id] !== r[3], h = $(`#r-${id}`); $('.v', h).innerHTML = `${c ? `<s>${r[2][r[3]][0]}</s>` : ''}${r[2][v[id]][0]}`; $('.e', h).innerHTML = `${c ? `<span>${sign(r[2][v[id]][1])}</span>` : ''}${ui.icon('chevron-up', 'sm')}`; foot(); });
+const clean = () => { v = Object.fromEntries(R.map((r) => [r[0], r[3]])); };
+$('#all').onclick = () => { const old = { ...v }; clean(); draw(); $('#h').focus(); ui.toast('Changes taken back', { action: 'Undo', onAction() { v = old; draw(); } }); };
+function end(quiet) { const d = add(), pay = d * DAYS / 365; $('#work').hidden = true; const e = $('#done'); e.hidden = false; e.innerHTML = `<h1 tabindex="-1">Changed from 4 January</h1><dl class="ui-dl ui-dl--start">${changed().map((r) => `<dt>${r[1]}</dt><dd>${r[2][v[r[0]]][0]}</dd>`).join('')}<dt>Price a year</dt><dd>${W(1104 + d)}</dd>${d ? `<dt>${d > 0 ? 'Paid today' : 'You get back'}</dt><dd>${ui.money(Math.abs(pay))}, card ending 4471</dd>` : ''}</dl><button class="ui-btn" type="button" id="undo">Undo until 4 January</button>`; $('#undo').onclick = () => { e.hidden = true; $('#work').hidden = false; $('#go').focus(); }; if (!quiet) { ui.settle(e); scrollTo(0, 0); $('h1', e).focus({ preventScroll: true }); } }
+$('#go').onclick = () => end();
+document.addEventListener('ui:state', () => { const s = ui.state; clean(); open = ''; if (s === 'one-open') open = 'ex'; if (s === 'default') { v.night = 1; open = 'night'; } if (s === 'costs-more') { v.drive = 1; v.hire = 1; } if (['costs-less', 'saved'].includes(s)) { v.km = 0; v.night = 1; v.drive = 1; } $('#work').hidden = false; $('#done').hidden = true; draw(); if (s === 'saved') end(1); });
+</script>
+</body>
+</html>

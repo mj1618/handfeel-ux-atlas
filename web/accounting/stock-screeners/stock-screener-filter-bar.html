@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stock screener with a filter bar</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { margin: 0; background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+main { max-width: 1120px; margin: 0 auto; padding: var(--sp-8) var(--sp-6) var(--sp-10); box-sizing: border-box; } main > * { min-width: 0; }
+.h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; overflow-wrap: anywhere; }
+.h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.lead { color: var(--text-muted); margin-top: 4px; max-width: 62ch; text-wrap: pretty; }
+.foot { margin-top: var(--sp-8); } .num { font-variant-numeric: tabular-nums; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; }
+[tabindex="-1"]:focus { outline: 0; }
+@media (max-width: 760px) { main { padding: var(--sp-5) var(--sp-4) var(--sp-8); } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+.bar { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin: var(--sp-5) 0 var(--sp-6); align-items: center; } .top { display: flex; justify-content: space-between; align-items: start; gap: var(--sp-4); }
+.cnt { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 var(--sp-3); margin-bottom: var(--sp-3); } .cnt b { font-size: var(--fs-32); line-height: 40px; letter-spacing: -.02em; }
+@media (min-width: 641px) { #pop { width: 320px; box-sizing: border-box; } } .pre { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin: var(--sp-3) 0; } .ft { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); } .pf { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-3); margin-top: var(--sp-4); }
+.kinds { display: grid; gap: 2px; margin-top: var(--sp-2); } #pop .ui-choice { padding: 4px 0; }
+.near { max-width: 620px; } .near li { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-4); padding: var(--sp-3) 0; border-top: 1px solid var(--line); } .near li > span { min-width: 0; } .near ul { margin-top: var(--sp-4); border-bottom: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<main><div class="top"><h1 class="h1">Stock screener</h1><button class="ui-btn" id="save">Save screen</button></div>
+  <div class="bar" id="bar" role="group" aria-label="Conditions"></div>
+  <p class="cnt" aria-live="polite"><b class="num" id="n"></b><span class="quiet" id="of"></span></p>
+  <section class="near" id="near" hidden><h2 class="h2">No company meets all of these</h2><p class="lead">Change one, and you have some.</p><ul id="nl"></ul></section>
+  <div id="res"></div>
+  <p class="quiet foot">Invented companies, not financial advice.</p></main>
+<div class="ui-popover ui-popover--sheet" id="pop" popover></div>
+<div class="ui-menu ui-menu--sheet" id="add" popover></div>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), st = ui.state, esc = ui.escape;
+const set = (id, text) => { const e = $(id); if (e.textContent !== text) e.textContent = text; };
+/* 2,400 invented companies, the same ones every time */
+const FIRST = 'Bellwick Norrland Tamsbury Orvane Kelmoor Ardelle Brackwin Caldwen Dunmarrow Elverton Fennick Garrowby Hollinde Inglewyn Jarrowin Kirravale Lindmoor Marchwell Nethercot Oakhollow Pellrowe Quenby Ravensholt Selwick Thornaby Ullesby Varrick Wexcombe Yarralin Zellmere Ashcombe Birrawee Corrigal Daventree Eastmoor Farrowdale Glenorrin Haverwick Islemere Jindawarra Kingsmoor Larkholm Merrindale Nortonby Ormley Penhallow Quorrobin Rookhaven Stanmere Tallowin Upwell Vennacher Wattleby Yandoit Zanthor Alderine Broomhall Cresswyn Dorrigal Emberlee'.split(' ');
+const KINDS = [['Food', ['Foods', 'Dairy', 'Farms', 'Drinks', 'Bakeries'], 6, 18], ['Energy', ['Energy', 'Power', 'Gas', 'Solar', 'Fuels'], 9, 13], ['Banks and insurance', ['Bank', 'Insurance', 'Finance', 'Trustees', 'Credit'], 18, 12], ['Health', ['Health', 'Pharma', 'Devices', 'Clinics', 'Labs'], 10, 26], ['Technology', ['Software', 'Systems', 'Data', 'Chips', 'Networks'], 13, 30], ['Building', ['Homes', 'Cement', 'Steel', 'Timber', 'Engineering'], 6, 14], ['Shops', ['Stores', 'Apparel', 'Furniture', 'Hardware', 'Online'], 4, 19], ['Transport', ['Freight', 'Air', 'Rail', 'Shipping', 'Logistics'], 5, 15]];
+let seed = 7; const rnd = () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }, bell = () => (rnd() + rnd() + rnd() + rnd() - 2) * 1.7;
+const rd = (n, d) => Number(n.toFixed(d)), CO = [], codes = new Set();
+KINDS.forEach(([kind, ends, mg, pe]) => ends.forEach((end) => FIRST.forEach((first) => { const q = bell(), margin = rd(mg + q * 7 + bell() * 3, 1), growth = rd(5 + q * 5 + bell() * 7, 1), pays = margin > 0 && rnd() < .68; let code = (first.slice(0, 2) + end.slice(0, 2)).toUpperCase(), n = 0; while (codes.has(code)) code = (first.slice(0, 2) + end[0] + 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[n++]).toUpperCase(); codes.add(code);
+  CO.push({ name: `${first} ${end}`, code, kind, price: rd(Math.exp(2.9 + bell() * 1.1), 2), cap: Math.round(Math.exp(6.7 + bell() * 1.7 + q * .5)), pe: margin > .4 ? rd(Math.max(3.2, pe * Math.exp(bell() * .42 + growth * .012)), 1) : null, yield: pays ? rd(Math.max(.3, 3.4 + bell() * 1.7 - growth * .08), 1) : 0, growth, margin, debt: rd(Math.max(0, .75 + bell() * .5 - q * .12), 2), year: rd(6 + q * 9 + bell() * 20, 0) }); })));
+Object.assign(CO[0], { price: 42.6, cap: 4260, pe: 14.6, yield: 4.1, growth: 8.7, margin: 9.7, debt: .31, year: 11 });
+const F = {
+  kind: { name: 'Industry' },
+  cap: { name: 'Size', long: 'Size (market value)', say: 'What all its shares cost together', list: [['Over $10b', 10000, null], ['Over $2b', 2000, null], ['$300m to $2b', 300, 2000], ['Under $300m', null, 300]], unit: '$ million' },
+  pe: { name: 'P/E', long: 'Price to earnings (P/E)', say: 'Years of today’s profit you pay for. Lower is cheaper.', list: [['Under 10', null, 10], ['Under 15', null, 15], ['Under 20', null, 20], ['Over 30', 30, null]] },
+  yield: { name: 'Dividend', long: 'Dividend yield', say: 'Paid out in a year, as part of the price', list: [['Over 2%', 2, null], ['Over 3%', 3, null], ['Over 4%', 4, null], ['Over 5%', 5, null]], unit: '%' },
+  growth: { name: 'Sales growth', long: 'Sales growth, 5 years', say: 'How much sales rose a year, on average', list: [['Over 5%', 5, null], ['Over 10%', 10, null], ['Over 15%', 15, null], ['Shrinking', null, 0]], unit: '%' },
+  margin: { name: 'Profit margin', long: 'Profit margin', say: 'What is left of each $100 of sales', list: [['Over 5%', 5, null], ['Over 10%', 10, null], ['Over 20%', 20, null], ['Loss', null, 0]], unit: '%' },
+  debt: { name: 'Debt to equity', long: 'Debt to equity', say: '1 means it owes as much as it owns itself', list: [['Under 0.3', null, .3], ['Under 0.5', null, .5], ['Under 1', null, 1], ['Over 1', 1, null]] },
+  year: { name: 'Price, 1 year', long: 'Price change, 1 year', say: 'How the share price moved in 12 months', list: [['Up', 0, null], ['Up over 20%', 20, null], ['Down', null, 0], ['Down over 20%', null, -20]], unit: '%' } };
+const big = (m) => m >= 1000 ? `$${(m / 1000).toFixed(m < 99950 ? 1 : 0)}b` : `$${m}m`;
+const fmt = (k, v) => v === null || v === undefined ? '–' : k === 'cap' ? big(v) : k === 'price' ? ui.money(v) : k === 'pe' ? v.toFixed(1) : k === 'debt' ? v.toFixed(2) : k === 'yield' ? (v ? `${v.toFixed(1)}%` : 'None') : `${k !== 'margin' && v > 0 ? '+' : ''}${v.toFixed(k === 'year' ? 0 : 1)}%`.replace('-', '−');
+/* a condition: { k, min, max } with null for an open end, or { k: 'kind', of: [names] }. A company without the figure never fits. */
+const fits = (c, r) => r.k === 'kind' ? !r.of.length || r.of.includes(c.kind) : (r.min === null && r.max === null) || (c[r.k] !== null && (r.min === null || c[r.k] >= r.min) && (r.max === null || c[r.k] <= r.max));
+const pass = (rules, but) => CO.filter((c) => rules.every((r) => r === but || fits(c, r)));
+const edge = (k, v) => k === 'cap' ? big(v).replace('.0', '') : `${v}${F[k].unit === '%' ? '%' : ''}`.replace('-', '−');
+const says = (r) => r.k === 'kind' ? (r.of.length > 1 ? `${r.of[0]} +${r.of.length - 1}` : r.of[0] || 'any') : r.min !== null && r.max !== null ? `${edge(r.k, r.min)} to ${edge(r.k, r.max)}` : r.min !== null ? `over ${edge(r.k, r.min)}` : r.max !== null ? `under ${edge(r.k, r.max)}` : 'any';
+const nf = (n) => n.toLocaleString('en-AU'), many = (n) => `${nf(n)} ${n === 1 ? 'company' : 'companies'}`;
+/* the result: a table that sorts, 25 rows at a time, and a drawer with one company against its industry */
+let sortBy = { k: 'cap', d: -1 }, shown = 25, now = [], cols = ['price', 'cap', 'pe', 'yield']; const watch = new Set();
+$('res').innerHTML = '<div id="so"><label class="quiet" for="so-s">Sort by</label><span class="ui-select ui-select--sm"><select id="so-s"></select></span></div><div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr id="hd"></tr></thead><tbody id="bd"></tbody></table></div><p style="margin-top:12px" id="mw"><button class="ui-btn" id="mr"></button></p>';
+document.body.insertAdjacentHTML('beforeend', '<dialog class="ui-dialog ui-dialog--drawer" id="one" aria-labelledby="o-n"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="o-n"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="o-b"></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" id="o-w"></button></div></dialog><style>#so { display: none; align-items: center; gap: var(--sp-2); margin-bottom: var(--sp-2); } #so .ui-select { width: 170px; } .res-m { display: none; } #bd tr { cursor: pointer; } .nm { font: inherit; font-weight: var(--fw-medium); color: inherit; background: none; border: 0; text-align: left; cursor: pointer; padding: 3px 0; margin: -3px 0; min-height: 24px; overflow: hidden; text-overflow: ellipsis; } #res .ui-tablewrap { overflow-x: auto; } .nm:hover { text-decoration: underline; } #res .ui-sort { white-space: nowrap; } @media (max-width: 680px) { #so { display: flex; } #res .ui-table td { padding-inline: 0; } .res-m { display: block; } .nm { min-height: 28px; } }</style>');
+function list(rows, c) { now = rows; cols = c; shown = 25; const has = document.activeElement?.dataset?.s, was = $('hd').dataset.c; if (was !== c.join()) { $('hd').dataset.c = c.join(); $('hd').innerHTML = [['name', 'Company'], ...c.map((k) => [k, k === 'price' ? 'Price' : F[k].name])].map(([k, n]) => `<th class="${k === 'name' ? '' : 'is-num'}"><button class="ui-sort" data-s="${k}">${n}${ui.icon('arrow-down')}</button></th>`).join(''); if (has) $('hd').querySelector(`[data-s="${has}"]`)?.focus(); } body(); }
+function body() { const { k, d } = sortBy, v = (c) => c[k] === null ? -Infinity * d : c[k], rows = [...now].sort((a, b) => (k === 'name' ? a.name.localeCompare(b.name) : v(a) === v(b) ? 0 : v(a) - v(b)) * d || b.cap - a.cap);
+  $('hd').querySelectorAll('[data-s]').forEach((b) => b.parentElement.setAttribute('aria-sort', b.dataset.s !== k ? 'none' : d > 0 ? 'ascending' : 'descending'));
+  $('bd').innerHTML = rows.slice(0, shown).map((c) => `<tr data-code="${c.code}"><td data-m="title"><span class="ui-two"><button class="nm">${c.name}</button><small>${c.kind}${watch.has(c.code) ? ', on your watchlist' : ''}</small></span></td>${cols.map((x) => `<td class="is-num"${x === (k === 'name' ? 'price' : k) || (!cols.includes(k) && k !== 'name' && x === cols[0]) ? ' data-m="end"' : ''}>${fmt(x, c[x])}</td>`).join('')}<td class="res-m quiet num" data-m="meta">${cols.filter((x) => x !== 'price' && x !== k).slice(0, 3).map((x) => `${F[x].name} ${fmt(x, c[x])}`).join(', ')}</td></tr>`).join('');
+  $('res').hidden = !rows.length; $('mw').hidden = rows.length <= shown; set('mr', rows.length - shown > 25 ? 'Show 25 more' : `Show the other ${rows.length - shown}`); const o = $('so').querySelector('select'), w = ['name', ...cols].map((x) => `<option value="${x}">${x === 'name' ? 'Name' : x === 'price' ? 'Price' : F[x].name}</option>`).join(''); if (o.dataset.w !== w) { o.dataset.w = w; o.innerHTML = w; } o.value = k; if (o.selectedIndex < 0) o.selectedIndex = 1; }
+$('hd').addEventListener('click', (e) => { const b = e.target.closest('[data-s]'); if (!b) return; const k = b.dataset.s; sortBy = sortBy.k === k ? { k, d: -sortBy.d } : { k, d: ['name', 'pe', 'debt'].includes(k) ? 1 : -1 }; body(); ui.say(`Sorted by ${b.textContent}`); });
+$('so-s').addEventListener('change', (e) => { const k = e.target.value; sortBy = { k, d: ['name', 'pe', 'debt'].includes(k) ? 1 : -1 }; shown = 25; body(); });
+$('mr').addEventListener('click', () => { const at = shown; shown += 25; body(); $('bd').children[at].querySelector('button').focus(); });
+let one; const middle = (k, kind) => { const a = CO.filter((c) => c.kind === kind && c[k] !== null).map((c) => c[k]).sort((x, y) => x - y); return a[a.length >> 1]; };
+$('bd').addEventListener('click', (e) => { const r = e.target.closest('tr'); if (!r) return; one = CO.find((c) => c.code === r.dataset.code); set('o-n', one.name); set('o-w', watch.has(one.code) ? 'Take off watchlist' : 'Add to watchlist');
+  $('o-b').innerHTML = `<p class="quiet">${one.code}, ${one.kind}</p><p style="font-size:32px;line-height:40px;font-weight:600;color:var(--text)" class="num">${ui.money(one.price)}</p><table class="ui-table ui-table--compact" style="margin-top:16px"><thead><tr><th></th><th class="is-num">Company</th><th class="is-num">Industry middle</th></tr></thead><tbody>${Object.keys(F).slice(1).map((k) => `<tr><td>${F[k].name}</td><td class="is-num"><b>${fmt(k, one[k])}</b></td><td class="is-num">${fmt(k, middle(k, one.kind))}</td></tr>`).join('')}</tbody></table>`; ui.open('one', r.querySelector('button')); });
+$('o-w').addEventListener('click', () => { const c = one, on = !watch.has(c.code); on ? watch.add(c.code) : watch.delete(c.code); body(); ui.close('one'); $('bd').querySelector(`[data-code="${c.code}"] button`)?.focus(); ui.toast(`${c.name} ${on ? 'is on' : 'is off'} your watchlist`, { kind: on ? 'good' : 'info' }); });
+/* ---- this option ---- */
+const R = (k, min, max) => k === 'kind' ? { k, of: [] } : { k, min: min ?? null, max: max ?? null };
+let rules = { empty: [R('cap', 5000), R('pe', null, 10), R('yield', 5), R('growth', 10)], none: [] }[st] || [R('cap', 2000), R('pe', null, 15), R('yield', 4)], cur = null;
+const active = (r) => r.k === 'kind' ? r.of.length : r.min !== null || r.max !== null;
+function chips() { $('bar').innerHTML = rules.map((r) => `<span class="ui-chip" data-k="${r.k}"><button type="button" data-ui-popover="pop" data-edit="${r.k}">${F[r.k].name} <b>${says(r)}</b></button><button type="button" data-off="${r.k}" aria-label="Remove ${F[r.k].name}">${ui.icon('x', 'sm')}</button></span>`).join('') + `<button class="ui-btn ui-btn--sm" id="addb" data-ui-menu="add">${ui.icon('plus', 'sm')}Add condition</button>` + (rules.length > 1 ? '<button class="ui-btn ui-btn--ghost ui-btn--sm" id="clr">Clear all</button>' : '');
+  const left = Object.keys(F).filter((k) => !rules.some((r) => r.k === k)); $('add').innerHTML = left.map((k) => `<button class="ui-menu__item" data-new="${k}"><span>${F[k].long || F[k].name}</span></button>`).join(''); $('addb').hidden = !left.length; }
+function run() { const rows = pass(rules); set('n', many(rows.length)); set('of', rules.some(active) ? `of ${nf(CO.length)}` : 'on the exchange. Add a condition to narrow them down.');
+  list(rows, ['price', 'cap', 'pe', 'yield', ...rules.map((r) => r.k)].filter((k, i, a) => k !== 'kind' && a.indexOf(k) === i));
+  $('near').hidden = rows.length > 0; if (!rows.length) $('nl').innerHTML = rules.filter(active).map((r) => { const a = pass(rules, r).filter((c) => c[r.k] !== null); return { r, a }; }).sort((x, y) => y.a.length - x.a.length).map(({ r, a }) => { if (!a.length) return `<li><span>${F[r.k].name} ${says(r)}<br><small class="quiet">Dropping only this one does not help</small></span></li>`; const best = r.k === 'kind' ? null : r.max !== null ? Math.min(...a.map((c) => c[r.k])) : Math.max(...a.map((c) => c[r.k])); return `<li><span>${F[r.k].name} ${says(r)}<br><small class="quiet">${best === null ? '' : `The closest has ${fmt(r.k, best)}`}</small></span><button class="ui-btn ui-btn--sm" data-drop="${r.k}">Drop it: ${many(a.length)}</button></li>`; }).join(''); }
+function drop(k) { const was = rules.map((r) => ({ ...r })); rules = rules.filter((r) => r.k !== k); chips(); run(); $('addb').focus(); ui.toast(`${F[k].name} taken out`, { action: 'Undo', onAction() { rules = was; chips(); run(); } }); }
+/* the popover is filled once when it opens; typing changes only the chip, the count and the table */
+function fill(k) { cur = rules.find((r) => r.k === k); const f = F[k], num = (v) => v === null ? '' : v; $('pop').setAttribute('aria-label', f.long || f.name);
+  $('pop').innerHTML = `<h2 class="h2">${f.long || f.name}</h2>` + (k === 'kind' ? `<div class="kinds">${KINDS.map(([n]) => `<label class="ui-choice"><input class="ui-check" type="checkbox" value="${n}"${cur.of.includes(n) ? ' checked' : ''}><span>${n}</span></label>`).join('')}</div>` : `<p class="quiet">${f.say}</p><div class="pre">${f.list.map((p, i) => `<button type="button" class="ui-btn ui-btn--sm" data-pre="${i}" aria-pressed="${cur.min === p[1] && cur.max === p[2]}">${p[0]}</button>`).join('')}</div><div class="ft"><div class="ui-field"><label class="ui-label" for="lo">From</label><input class="ui-input ui-input--num" id="lo" inputmode="decimal" value="${num(cur.min)}" placeholder="Any"></div><div class="ui-field"><label class="ui-label" for="hi">To</label><input class="ui-input ui-input--num" id="hi" inputmode="decimal" value="${num(cur.max)}" placeholder="Any"></div></div><p class="quiet" id="pe" style="margin-top:4px">${f.unit === '$ million' ? 'In millions of dollars' : f.unit === '%' ? 'In percent' : ''}</p>`) + `<div class="pf"><b class="num" id="pn"></b><button class="ui-btn" data-ui-close>Done</button></div>`; live(false); }
+function live(redo = true) { if (redo) { const c = $('bar').querySelector(`[data-edit="${cur.k}"] b`); if (c) c.textContent = says(cur); run(); } set('pn', many(pass(rules).length)); $('pop').querySelectorAll('[data-pre]').forEach((b) => { const p = F[cur.k].list[b.dataset.pre]; b.setAttribute('aria-pressed', String(cur.min === p[1] && cur.max === p[2])); }); }
+$('bar').addEventListener('click', (e) => { const ed = e.target.closest('[data-edit]'), off = e.target.closest('[data-off]'); if (ed) fill(ed.dataset.edit); else if (off) drop(off.dataset.off); else if (e.target.closest('#clr')) { const was = rules; rules = []; chips(); run(); $('addb').focus(); ui.toast('All conditions taken out', { action: 'Undo', onAction() { rules = was; chips(); run(); } }); } }, true);
+$('add').addEventListener('click', (e) => { const b = e.target.closest('[data-new]'); if (!b) return; const k = b.dataset.new; ui.hide($('add')); rules.push(R(k)); chips(); run(); const by = $('bar').querySelector(`[data-edit="${k}"]`); setTimeout(() => { by.focus(); by.click(); }, 60); });
+$('pop').addEventListener('click', (e) => { const b = e.target.closest('[data-pre]'); if (!b) return; const p = F[cur.k].list[b.dataset.pre], same = cur.min === p[1] && cur.max === p[2]; cur.min = same ? null : p[1]; cur.max = same ? null : p[2]; $('lo').value = cur.min ?? ''; $('hi').value = cur.max ?? ''; live(); });
+$('pop').addEventListener('input', (e) => { if (e.target.type === 'checkbox') { cur.of = [...$('pop').querySelectorAll(':checked')].map((x) => x.value); live(); return; } const v = (x) => { const t = x.value.trim().replace(/[%$,]/g, '').replace('−', '-'); return t === '' || isNaN(t) ? null : Number(t); }; for (const x of [$('lo'), $('hi')]) { const bad = x.value.trim() && v(x) === null && x.value.trim() !== '-'; bad ? x.setAttribute('aria-invalid', 'true') : x.removeAttribute('aria-invalid'); } cur.min = v($('lo')); cur.max = v($('hi')); live(); });
+$('pop').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('.ui-input')) { e.preventDefault(); ui.hide($('pop')); } });
+$('nl').addEventListener('click', (e) => { const b = e.target.closest('[data-drop]'); if (b) drop(b.dataset.drop); });
+$('save').addEventListener('click', () => { if (!rules.some(active)) { ui.toast('Add a condition first'); return; } ui.toast(`Saved as “${rules.filter(active).slice(0, 2).map((r) => `${F[r.k].name} ${says(r)}`).join(', ')}”`, { kind: 'good' }); });
+chips(); run();
+</script>
+</body>
+</html>

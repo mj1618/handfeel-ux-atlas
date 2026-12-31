@@ -87,4 +87,5 @@ The photo stays on top and is dragged with one finger. Starting points scroll si
 
 - [Filters and adjustments](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/filters-adjustments.md): Press a ready-made look, or move sliders for brightness, contrast, colour and warmth.
 - [Select one thing in a photo](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/select-one-thing-in-a-photo.md): Click a thing, scribble over it or name it. Its outline is found and only that part changes.
+- Alternative to [White balance with sliders and an eyedropper](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-light-and-colour/white-balance.md) in Photo light, colour and focus: Press something white or grey and the colour cast goes. Two sliders do the rest.
 - Alternative to [Histogram while you edit](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/histogram-while-you-edit.md): A graph of all dark and light parts that follows every change and can be dragged itself.

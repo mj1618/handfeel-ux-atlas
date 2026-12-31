@@ -80,6 +80,7 @@ There are no other windows. The part becomes a small window over the app that st
 - tv: Small picture in a corner while the menu is open.
 - car: One narrow part beside the map that stays.
 - spatial: The part is pulled out and placed in the room beside the main window.
+- Equivalent to [Floating plug-in window](https://mj1618.github.io/handfeel-ux-atlas/index/types/extension-and-add-on-panels/floating-window.md) in Extensions and add-ons inside another app: A small window over the work. Drag it aside, and it acts on what you select.
 
 ## Also consider
 

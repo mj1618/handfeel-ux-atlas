@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask the caller first</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- Shared by every option of this type ---- */
+body { background: var(--surface); } h1, h2, h3, p, ul, ol { margin: 0; } p { text-wrap: pretty; } ul, ol { padding: 0; list-style: none; } [tabindex="-1"]:focus { outline: 0; }
+.shell { max-width: 720px; margin: 0 auto; padding: 48px 32px 96px; display: grid; gap: 32px; } .shell > * { min-width: 0; }
+.head { display: grid; gap: 6px; } .head h1 { font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); text-wrap: balance; } .head p { color: var(--text-muted); font-size: var(--fs-16); line-height: 24px; }
+.main-switch { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 20px 0; border-block: 1px solid var(--line); cursor: pointer; } .main-switch > span { display: grid; gap: 2px; min-width: 0; } .main-switch b { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); } .main-switch small { font-size: var(--fs-14); line-height: 20px; color: var(--text-muted); } .main-switch input { flex: none; }
+.disc { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--surface-2); color: var(--text); }
+@media (max-width: 640px) { .shell { padding: 24px 16px 96px; gap: 24px; } .head h1 { font-size: 24px; line-height: 32px; } .main-switch b { font-size: var(--fs-16); line-height: 24px; } }
+/* ---- This option ---- */
+.shell { max-width: 960px; } .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 32px 64px; align-items: start; } .set { display: grid; gap: 24px; }
+.call { display: grid; gap: 20px; padding: 24px; border-radius: 20px; background: var(--surface-float); box-shadow: var(--shadow); border: 1px solid var(--line); } .call__who { display: flex; gap: 14px; align-items: center; } .call__who b { font-size: var(--fs-20); line-height: 28px; display: block; font-variant-numeric: tabular-nums; } .call__who small { color: var(--text-muted); font-size: var(--fs-14); }
+.talk { min-height: 168px; align-content: end; } .call__do { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .call__do .wide { grid-column: 1 / -1; }
+.again { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 16px; } .again span { width: 100%; color: var(--text-muted); font-size: var(--fs-13); }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } .right { order: -1; } }
+</style>
+</head>
+<body>
+<main class="shell">
+  <header class="head"><h1>Unknown callers say who they are first</h1><p>Your phone rings once they have answered. Contacts ring at once.</p></header>
+  <div class="two"><div class="set">
+    <div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Calls from unknown numbers">
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="m" value="ring"><span class="ui-choice__text"><span>Ring at once</span></span></label>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="m" value="ask" checked><span class="ui-choice__text"><span>Ask who it is first</span></span></label>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="m" value="mail"><span class="ui-choice__text"><span>Send to voicemail</span></span></label></div>
+    <div class="ui-field" id="f-hi"><label class="ui-label" for="hi">What the caller hears</label><textarea class="ui-textarea" id="hi" rows="3" maxlength="140">Hello, Priya will be told you are calling. Who is it, and what is it about?</textarea><p class="ui-help">A computer voice reads this out.</p></div>
+  </div>
+  <div class="right"><section class="call" id="call" aria-label="Incoming call"></section>
+    <div class="again" id="again"><span>See another call</span><button class="ui-btn ui-btn--sm" type="button" data-play="courier">Courier</button><button class="ui-btn ui-btn--sm" type="button" data-play="seller">Recorded sales call</button><button class="ui-btn ui-btn--sm" type="button" data-play="silent">Says nothing</button></div></div></div>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+/* ---- Shared by every option of this type ---- */
+const { icon, escape: esc } = ui, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const MINE = '0491570006', state = ui.state || 'default';
+const PEOPLE = { '0491570156': 'Malik Osei', '0255501200': 'Front desk', '0491570157': 'Home', '0491570158': 'Dr Hannah Lindqvist' };
+const digits = (t) => t.replace(/^\s*\+61\s*/, '0').replace(/\D/g, '');
+const pretty = (d) => (/^04/.test(d) ? d.replace(/^(\d{4})(\d{3})(\d{3})$/, '$1 $2 $3') : d.replace(/^(\d{2})(\d{4})(\d{4})$/, '($1) $2 $3'));
+const called = (d) => PEOPLE[d] || pretty(d);
+/* What is wrong with a number to forward to, or nothing */
+const wrong = (d) => (!d ? 'Type the number the calls should go to.' : d === MINE ? 'That is this phone. Use another number.' : !/^0[2-478]\d{8}$/.test(d) ? `A number has 10 digits, such as 0491 570 156. This has ${d.length}.` : '');
+/* ---- This option ---- */
+const WHO = { courier: ['0370100184', 'Hi, it is Dan with a parcel. I am at your front door.'], seller: ['0491570737', 'Congratulations. You have been chosen for a free energy check. Press 1.'], silent: ['', ''] };
+let now = 'courier', step = 3, log = [], timers = [], end = '', mode = 'ask';
+const REPLY = { back: ['I will call back', 'She will call you back. Goodbye.'], more: ['Ask for more', 'Can you say a little more?'], leave: ['Leave it there', 'Please leave it at the door. Thank you.'] };
+const hello = () => $('#hi').value.trim() || 'Who is calling, please?';
+const show = () => { const [n] = WHO[now], live = step === 3 && !end;
+  const title = n ? pretty(n) : 'Hidden number', sub = end || (step < 2 ? 'Being asked. Your phone is still silent.' : step === 2 ? 'Answering' : now === 'courier' ? 'Wants to talk to you' : '');
+  if (mode === 'ring') { $('#call').innerHTML = `<div class="call__who"><span class="disc">${icon('phone')}</span><div><b>${title}</b><small>Unknown number. Rings at once.</small></div></div><p class="ui-muted">You do not see who it is until you answer.</p>`; return; }
+  if (mode === 'mail') { $('#call').innerHTML = `<div class="call__who"><span class="disc">${icon('bell-off')}</span><div><b>${title}</b><small>Unknown number. Went to voicemail.</small></div></div><p class="ui-muted">Your phone does not ring. The call is in your list.</p>`; return; }
+  $('#call').innerHTML = `<div class="call__who"><span class="disc">${icon('phone')}</span><div><b>${title}</b><small>${esc(sub)}</small></div></div><div class="ui-chat talk" role="log" aria-label="What was said">${log.map(([me, t]) => `<div class="ui-bubble${me ? ' ui-bubble--me' : ''}">${esc(t)}</div>`).join('')}</div>` +
+    (live ? `<div class="call__do"><button class="ui-btn ui-btn--primary ui-btn--xl wide" type="button" data-end="Answered. You are talking now.">${icon('phone')}Answer</button><button class="ui-btn ui-btn--lg" type="button" data-say="${now === 'courier' ? 'leave' : 'back'}">${REPLY[now === 'courier' ? 'leave' : 'back'][0]}</button><button class="ui-btn ui-btn--lg" type="button" data-say="more">Ask for more</button><button class="ui-btn ui-btn--lg ui-btn--danger-quiet wide" type="button" data-end="You hung up.">Hang up</button></div>` : end ? '' : `<div class="call__do"><button class="ui-btn ui-btn--lg" type="button" data-end="Answered. You are talking now.">Answer now</button><button class="ui-btn ui-btn--lg ui-btn--danger-quiet" type="button" data-end="You hung up.">Hang up</button></div>`); };
+const later = (ms, fn) => timers.push(setTimeout(fn, ms)), stop = () => { timers.forEach(clearTimeout); timers = []; };
+const play = (k) => { stop(); now = k; end = ''; step = 1; log = [[1, hello()]]; show();
+  later(1500, () => { step = 2; show(); });
+  later(2800, () => { if (k === 'courier') { log.push([0, WHO[k][1]]); step = 3; } else if (k === 'seller') { log.push([0, WHO[k][1]]); end = 'Ended for you. This was a recording.'; } else end = 'Ended for you. Nobody spoke.'; show(); }); };
+document.addEventListener('click', (e) => { const p = e.target.closest('[data-play]'), s = e.target.closest('[data-say]'), x = e.target.closest('[data-end]');
+  if (p) play(p.dataset.play);
+  if (x) { stop(); end = x.dataset.end; show(); $('[data-play]').focus({ preventScroll: true }); ui.say(end); }
+  if (s) { const k = s.dataset.say; log.push([1, REPLY[k][1]]); if (k === 'more') { step = 2; show(); later(1600, () => { log.push([0, 'It is a box from Kestrel Office Supplies. It needs a signature.']); step = 3; show(); }); } else { end = 'Told the caller, then ended the call.'; show(); } $('[data-play]').focus({ preventScroll: true }); } });
+document.addEventListener('change', (e) => { if (e.target.name === 'm') { mode = e.target.value; stop(); end = ''; step = 3; now = 'courier'; log = [[1, hello()], [0, WHO.courier[1]]]; $('#f-hi').hidden = $('#again').hidden = mode !== 'ask'; $('h1').textContent = { ring: 'Unknown callers ring at once', ask: 'Unknown callers say who they are first', mail: 'Unknown callers go to voicemail' }[mode]; $('.head p').textContent = { ring: 'Like any other call.', ask: 'Your phone rings once they have answered. Contacts ring at once.', mail: 'Contacts still ring at once.' }[mode]; show(); } });
+$('#hi').addEventListener('change', () => { if (log.length && log[0][0]) { log[0][1] = hello(); show(); } });
+log = [[1, hello()], [0, WHO[now][1]]];
+if (state === 'being-asked') { log.pop(); step = 1; }
+if (state === 'recorded-call') { now = 'seller'; log[1][1] = WHO.seller[1]; end = 'Ended for you. This was a recording.'; }
+if (state === 'says-nothing') { now = 'silent'; log.pop(); end = 'Ended for you. Nobody spoke.'; }
+show();
+});
+</script>
+</body>
+</html>

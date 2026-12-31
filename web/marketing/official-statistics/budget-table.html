@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Budget table that opens line by line</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+[hidden] { display: none !important; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; } h1, h2 { text-wrap: balance; }
+h1 { font-size: 24px; line-height: 32px; letter-spacing: -.015em; font-weight: var(--fw-strong); } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.wrap { width: min(var(--w, 1120px), 100% - 64px); margin-inline: auto; } main.wrap { padding-block: 32px 64px; }
+.answer { font-size: 32px; line-height: 40px; letter-spacing: -.02em; font-weight: var(--fw-strong); text-wrap: balance; } .sub { font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); margin-top: 6px; max-width: 64ch; }
+@media (max-width: 640px) { .wrap { width: calc(100% - 32px); } main.wrap { padding-block: 20px 48px; } h1 { font-size: 22px; line-height: 28px; } .answer { font-size: 26px; line-height: 32px; } }
+.site { border-bottom: 1px solid var(--line); } .site .wrap { display: flex; align-items: center; min-height: 56px; } .brand { display: flex; align-items: center; gap: 10px; font-size: var(--fs-16); font-weight: var(--fw-strong); color: var(--text); text-decoration: none; } .brand svg { width: 24px; height: 24px; color: var(--accent); flex: none; }
+h1 { font-size: 32px; line-height: 40px; letter-spacing: -.02em; } @media (max-width: 640px) { h1 { font-size: 26px; line-height: 32px; } }
+.made { margin-top: 48px; color: var(--text-muted); font-size: var(--fs-13); }
+.wrap { --w: 960px; } .tools { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0 12px; } .tools .ui-control { flex: 0 1 320px; } .tools .end { margin-left: auto; display: flex; gap: 8px; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } th { text-align: right; font-weight: var(--fw-medium); font-size: var(--fs-13); color: var(--text-muted); padding: 8px 0 8px 16px; border-bottom: 1px solid var(--line-field); } th:first-child, td:first-child { text-align: left; padding-left: 0; } td { padding: 0 0 0 16px; height: 44px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; } td:first-child { white-space: normal; } td.up { color: var(--text); } td.zero { color: var(--text-muted); }
+.l0 td { font-weight: var(--fw-strong); } .l0 td:nth-child(n+3) { font-weight: var(--fw-regular); } .l2 td { height: 38px; } .nm { display: flex; align-items: center; gap: 8px; padding-left: calc(var(--l) * 28px); } .open { all: unset; display: flex; align-items: center; gap: 8px; cursor: pointer; min-height: 40px; flex: 1; } .open:hover { text-decoration: underline; text-underline-offset: 3px; } .open:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; } .open .ui-icon { flex: none; transition: rotate var(--dur-2); } .open[aria-expanded=true] .ui-icon { rotate: 90deg; } .l2 .nm { padding-left: 84px; }
+tfoot td { font-weight: var(--fw-strong); border-bottom: 0; border-top: 1px solid var(--line-field); } .none { padding: 32px 0; } .none .ui-btn { margin-top: 12px; }
+@media (max-width: 640px) { .tools .ui-control { flex: 1 1 100%; } .tools .end { margin: 0; } th:nth-child(3), td:nth-child(3) { display: none; } td, th { padding-left: 10px; } .nm { padding-left: calc(var(--l) * 16px); } .l2 .nm { padding-left: 56px; } .open { min-height: 44px; } }
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap"><a class="brand" href="#top"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 2 8v2h20V8L12 2ZM4 12h3v7H4zM10.5 12h3v7h-3zM17 12h3v7h-3zM2 20.5h20V23H2z"/></svg>Westbrook Council</a></div></header>
+<main class="wrap" id="top">
+  <h1>Council spending, 2026–27</h1>
+  <p class="sub">$486.0 million, <span id="more"></span> than last year. Open a row to see what is in it.</p>
+  <div class="tools"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" aria-label="Find a line" placeholder="Playgrounds, buses, IT"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div><div class="end"><button class="ui-btn" id="all">Open all</button><button class="ui-btn" id="csv"><i data-ui-icon="download"></i>Download CSV</button></div></div>
+  <table id="t"><thead><tr><th scope="col">Spent on</th><th scope="col">2026–27</th><th scope="col">2025–26</th><th scope="col">Change</th></tr></thead><tbody id="rows"></tbody><tfoot id="foot"></tfoot></table>
+  <div class="none" id="none" hidden><p id="none-t"></p><button class="ui-btn" id="clear">Show everything</button></div>
+  <p class="made">Example data for an invented council.</p>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+/* million dollars in 2026-27, and the change on the year before in percent. Totals are added up from the lines */
+const L = (name, v, ch) => ({ name, v, last: Math.round(v / (1 + ch / 100) * 10) / 10 }), G = (name, ...kids) => { const sum = k => Math.round(kids.reduce((s, x) => s + x[k], 0) * 10) / 10; return { name, kids, v: sum('v'), last: sum('last') }; };
+const SPENDING = G('All spending',
+  G('Care and support', G('Older people', L('Home care', 28.4, 6.1), L('Residential care', 24.1, 4.2), L('Day centres', 8.7, -2.4)), G('Children and families', L('Foster care', 19.8, 9.3), L('Social workers', 15.2, 3.5), L('Family centres', 8.5, 0)), G('Disability support', L('Supported living', 14.9, 7.2), L('Equipment and home changes', 5.6, 1.9), L('Respite care', 3.2, 0))),
+  G('Schools and learning', G('Primary schools', L('Teachers and staff', 36.2, 3.1), L('School buildings', 8.4, -6.5), L('School meals', 4.3, 5.8)), G('Secondary schools', L('Teachers and staff', 31.7, 2.9), L('School buildings', 7.1, 4.6), L('Exams and materials', 3.4, 0)), G('Early years', L('Kindergarten places', 9.6, 8.4), L('Playgroups', 3.9, 0))),
+  G('Roads and transport', G('Road repairs', L('Resurfacing', 18.9, 12.5), L('Potholes', 9.7, 5.1), L('Bridges', 6.2, -14.8)), G('Buses', L('Route subsidies', 16.5, 2.6), L('Free travel passes', 7.6, 1.4)), G('Street lighting', L('Electricity', 7.3, -8.9), L('Lamp repairs', 5.1, 0))),
+  G('Waste and streets', G('Bin collection', L('Household waste', 17.2, 2.1), L('Recycling', 10.1, 6.8), L('Garden waste', 4.3, 0)), G('Street cleaning', L('Cleaning crews', 9.1, 2.7), L('Machines', 3.8, -4.1)), G('Recycling centres', L('Centre staff', 4.7, 2.3), L('Transport', 3.6, 1.2))),
+  G('Parks, sport and culture', G('Parks', L('Gardeners', 10.4, 2.8), L('Playgrounds', 4.9, 22.5), L('Trees', 2.9, 11.6)), G('Libraries', L('Library staff', 9.3, 1.8), L('Books and digital', 3.1, 0), L('Library buildings', 2.2, -9.4)), G('Pools and sports centres', L('Running costs', 7.8, 4.9), L('Grants to clubs', 3.1, 0))),
+  G('Housing', G('Repairs to council homes', L('Planned repairs', 13.2, 3.9), L('Urgent repairs', 7.6, 8.2)), G('Homelessness', L('Temporary housing', 12.6, 15.7), L('Advice and prevention', 4.8, 6.4))),
+  G('Planning and safety', G('Planning', L('Planning applications', 7.4, 1.5), L('Local plan', 3.9, 0)), G('Community safety', L('Wardens', 4.9, 2.4), L('Street cameras', 2.3, 0)), G('Food and trading checks', L('Inspectors', 4.6, 2.6), L('Laboratory tests', 1.8, 0))),
+  G('Running the council', G('Offices and IT', L('IT systems', 8.1, 5.2), L('Office buildings', 5.5, -11.3)), G('Interest on loans', L('Interest on loans', 4.6, -3.7)), G('Elections and meetings', L('Elections', 2.4, 0), L('Councillors', 1.5, 0))));
+const INCOME = G('All income', G('Property rates', L('Homes', 151.3, 3.9), L('Businesses', 63.3, 2.8)), G('National grants', L('Schools grant', 84.2, 3.1), L('Care grant', 47.5, 5.6), L('Roads grant', 27.2, 0)), G('Fees and charges', L('Care contributions', 27.8, 4.4), L('Parking', 19.6, 1.8), L('Pools and halls', 16.1, 3.2), L('Planning fees', 8.9, 0)), G('Rent from council homes', L('Rent from council homes', 31.7, 2.5)), G('Savings used', L('Savings used', 8.4, 40)));
+const RESIDENTS = 214300, mil = v => '$' + v.toFixed(1) + 'm', each = v => '$' + Math.round(v * 1e6 / RESIDENTS).toLocaleString('en-AU');
+const change = x => (x.v / x.last - 1) * 100, share = (v, of) => { const p = v / of * 100; return (p < 10 ? p.toFixed(1) : Math.round(p)) + '%'; };
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const opened = new Set(), rows = [], add = (x, l, key, up) => { rows.push({ x, l, key, up }); (x.kids || []).forEach((k, i) => { if (!(l === 1 && x.kids.length === 1)) add(k, l + 1, key + '.' + i, key); }); };
+SPENDING.kids.forEach((k, i) => add(k, 0, String(i), null));
+const big = v => '$' + v.toFixed(1) + 'm', ch = x => { const c = change(x); return Math.abs(c) < .05 ? '0%' : (c > 0 ? '+' : '\u2212') + Math.abs(c).toFixed(1) + '%'; }, parent = r => rows.find(p => p.key === r.up), hasKids = r => rows.some(k => k.up === r.key);
+const c0 = change(SPENDING); $('more').textContent = `${Math.abs(c0).toFixed(1)}% ${c0 > 0 ? 'more' : 'less'}`;
+let shut = new Set();   /* rows closed by hand during a search */
+function draw(focus) {
+  const q = $('q').value.trim(), hits = new Set(), ways = new Set();
+  if (q) for (const r of rows) if (ui.matches(r.x.name, q)) { hits.add(r.key); for (let p = parent(r); p; p = parent(p)) ways.add(p.key); }
+  const inHit = r => { for (let p = parent(r); p; p = parent(p)) if (hits.has(p.key)) return true; return false; }, isOpen = r => q ? ways.has(r.key) && !shut.has(r.key) || opened.has(r.key) && !shut.has(r.key) : opened.has(r.key);
+  const seen = r => { if (q && !hits.has(r.key) && !ways.has(r.key) && !inHit(r)) return false; for (let p = parent(r); p; p = parent(p)) if (!isOpen(p)) return false; return true; }, list = rows.filter(seen);
+  $('rows').innerHTML = list.map(r => `<tr class="l${r.l}"><td><div class="nm" style="--l:${r.l}">${hasKids(r) ? `<button class="open" data-k="${r.key}" aria-expanded="${isOpen(r)}"><i data-ui-icon="chevron-right sm"></i><span>${ui.mark(r.x.name, q)}</span></button>` : `<span style="${r.l === 1 ? 'padding-left:24px' : ''}">${ui.mark(r.x.name, q)}</span>`}</div></td><td>${big(r.x.v)}</td><td>${big(r.x.last)}</td><td class="${ch(r.x) === '0%' ? 'zero' : ''}">${ch(r.x)}</td></tr>`).join('');
+  $('foot').innerHTML = q ? '' : `<tr><td>Total</td><td>${big(SPENDING.v)}</td><td>${big(SPENDING.last)}</td><td>${ch(SPENDING)}</td></tr>`;
+  $('t').hidden = !list.length; $('none').hidden = !!list.length; $('none-t').textContent = `Nothing in the budget is called \u201c${q}\u201d.`;
+  $('all').textContent = opened.size ? 'Close all' : 'Open all'; $('all').hidden = !!q; if (focus) $('rows').querySelector(`[data-k="${focus}"]`)?.focus();
+}
+const flip = (k, to) => { const r = rows.find(x => x.key === k), now = document.querySelector(`[data-k="${k}"]`).getAttribute('aria-expanded') === 'true', next = to ?? !now; if (next === now) return; if (next) { opened.add(k); shut.delete(k); } else { opened.delete(k); shut.add(k); } draw(r.key); };
+$('rows').addEventListener('click', e => { const b = e.target.closest('.open'); if (b) flip(b.dataset.k); });
+$('rows').addEventListener('keydown', e => { const b = e.target.closest('.open'); if (!b) return; if (e.key === 'ArrowRight') { e.preventDefault(); flip(b.dataset.k, true); } if (e.key === 'ArrowLeft') { e.preventDefault(); if (b.getAttribute('aria-expanded') === 'true') flip(b.dataset.k, false); else { const up = rows.find(r => r.key === b.dataset.k).up; if (up) $('rows').querySelector(`[data-k="${up}"]`).focus(); } } if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); const l = [...$('rows').querySelectorAll('.open')]; l[l.indexOf(b) + (e.key === 'ArrowDown' ? 1 : -1)]?.focus(); } });
+$('q').addEventListener('input', () => { shut = new Set(); draw(); });
+$('all').addEventListener('click', () => { if (opened.size) opened.clear(); else rows.filter(hasKids).forEach(r => opened.add(r.key)); draw(); });
+$('clear').addEventListener('click', () => { $('q').value = ''; $('q').dispatchEvent(new Event('input', { bubbles: true })); $('q').focus(); });
+$('csv').addEventListener('click', () => { const out = ['Area,Service,Line,2026-27 ($m),2025-26 ($m)']; for (const a of SPENDING.kids) for (const g of a.kids) for (const l of g.kids) out.push([a.name, g.name, l.name].map(t => `"${t}"`).join(',') + `,${l.v.toFixed(1)},${l.last.toFixed(1)}`); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([out.join('\n')], { type: 'text/csv' })); a.download = 'council-spending-2026-27.csv'; a.click(); ui.toast('CSV downloaded'); });
+document.addEventListener('ui:state', () => { if (ui.state === 'opened') ['2', '2.0'].forEach(k => opened.add(k)); if (ui.state === 'search') $('q').value = 'buildings'; if (ui.state === 'none') $('q').value = 'airport'; draw(); });
+</script>
+</body>
+</html>

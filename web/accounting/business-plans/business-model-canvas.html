@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business model canvas</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+[hidden] { display: none !important; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; } h1, h2 { text-wrap: balance; }
+h1 { font-size: 24px; line-height: 32px; letter-spacing: -.015em; font-weight: var(--fw-strong); } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.wrap { width: min(var(--w, 1120px), 100% - 64px); margin-inline: auto; } main.wrap { padding-block: 32px 64px; }
+.answer { font-size: 32px; line-height: 40px; letter-spacing: -.02em; font-weight: var(--fw-strong); text-wrap: balance; } .sub { font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); margin-top: 6px; max-width: 64ch; }
+@media (max-width: 640px) { .wrap { width: calc(100% - 32px); } main.wrap { padding-block: 20px 48px; } h1 { font-size: 22px; line-height: 28px; } .answer { font-size: 26px; line-height: 32px; } }
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-bottom: 20px; } .top .end { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+.sheet { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); grid-template-rows: minmax(190px, auto) minmax(190px, auto) minmax(150px, auto); border: 1px solid var(--line-field); border-radius: var(--r-lg); overflow: clip; } .box { min-width: 0; padding: 14px 14px 12px; box-shadow: 0 0 0 .5px var(--line-field); display: flex; flex-direction: column; gap: 8px; scroll-margin-top: 80px; } .box h2 { font-size: var(--fs-14); line-height: 20px; }
+.partners { grid-area: 1 / 1 / 3 / 3; } .activities { grid-area: 1 / 3 / 2 / 5; } .resources { grid-area: 2 / 3 / 3 / 5; } .value { grid-area: 1 / 5 / 3 / 7; } .relations { grid-area: 1 / 7 / 2 / 9; } .channels { grid-area: 2 / 7 / 3 / 9; } .customers { grid-area: 1 / 9 / 3 / 11; } .costs { grid-area: 3 / 1 / 4 / 6; } .income { grid-area: 3 / 6 / 4 / 11; }
+@media (max-width: 860px) { .sheet { display: flex; flex-direction: column; } .box { order: var(--o); min-height: 88px; padding: 16px; } }
+.wrap { --w: 1240px; } main.wrap { padding-top: 24px; }
+.box:focus-within { background: var(--wash-accent); } .text { flex: 1; outline: 0; cursor: text; position: relative; overflow-wrap: anywhere; } .text ul { list-style: disc; padding-left: 16px; } .text li { padding-block: 2px; line-height: 20px; } .text li::marker { color: var(--text-muted); }
+.ask { position: absolute; inset: 2px 0 auto; color: var(--text-muted); pointer-events: none; display: none; } .box.is-empty .ask { display: block; } .box.is-empty .text ul { list-style: none; padding-left: 0; } .box.is-empty .text:focus + .ask, .box.is-empty .field:focus-within .ask { display: none; } .field { position: relative; flex: 1; display: flex; flex-direction: column; }
+.map { display: none; }
+@media (max-width: 860px) { .top { gap: 12px; } .top h1 { flex: 1; } .top .end { margin: 0; } .map { position: sticky; top: 0; z-index: 2; display: grid; grid-template-columns: repeat(10, 1fr); grid-template-rows: 26px 26px 26px; gap: 3px; background: var(--surface); padding: 8px 0; margin-bottom: 8px; } .map button { min-width: 0; padding: 0; background: var(--surface); border: 1px solid var(--line-field); border-radius: 3px; cursor: pointer; } .map button.is-full { background: var(--wash-3); } .map button[aria-current] { background: var(--accent); border-color: var(--accent); } .map button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; } .box { scroll-margin-top: 108px; } .text { min-height: 44px; font-size: 16px; } .text li { line-height: 24px; } .ask { font-size: 16px; line-height: 24px; } }
+@media print { @page { size: A4 landscape; margin: 10mm; } .top .end, .ask, .map { display: none !important; } .wrap { width: 100%; } main.wrap { padding: 0; } .sheet { display: grid; } .box { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top"><h1>Linden Lunch</h1>
+    <span class="ui-segment" role="group" aria-label="Kind of canvas" id="kind"><button aria-pressed="true" data-value="business">Business model</button><button aria-pressed="false" data-value="lean">Lean</button></span>
+    <div class="end"><button class="ui-btn ui-btn--primary" id="print"><i data-ui-icon="printer"></i>Print</button></div></div>
+  <nav class="map" aria-label="Boxes" id="map"></nav>
+  <div class="sheet" id="sheet"></div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+/* the nine boxes: place on the sheet, order to fill in, the question each one answers */
+const BUSINESS = [
+  ['partners', 'Key partners', 8, 'Who do you rely on?'], ['activities', 'Key activities', 7, 'What do you have to do well?'], ['resources', 'Key resources', 6, 'What do you need to have?'],
+  ['value', 'Value proposition', 2, 'Why do they choose you?'], ['relations', 'Customer relationships', 4, 'How do you win and keep them?'], ['channels', 'Channels', 3, 'How do you reach them?'],
+  ['customers', 'Customer segments', 1, 'Who pays you?'], ['costs', 'Cost structure', 9, 'What costs the most?'], ['income', 'Revenue streams', 5, 'What do they pay for, and how?']];
+const LEAN = { partners: ['problem', 'Problem', 2, 'What bothers them today?'], activities: ['solution', 'Solution', 4, 'What do you do about it?'], resources: ['metrics', 'Key metrics', 8, 'Which figures show it works?'], value: ['value', 'Value proposition', 3, 'Why do they choose you?'], relations: ['edge', 'Unfair advantage', 9, 'What can others not copy?'], channels: ['channels', 'Channels', 5, 'How do you reach them?'], customers: ['customers', 'Customer segments', 1, 'Who pays you?'], costs: ['costs', 'Cost structure', 7, 'What costs the most?'], income: ['income', 'Revenue streams', 6, 'What do they pay for, and how?'] };
+let text = {
+  partners: ['Harbour Bakery for bread', 'Two vegetable growers', 'Courier for the outer suburbs'], activities: ['Cook 72 lunches by 10:30', 'Deliver before noon', 'Plan the menu each week'], resources: ['Rented kitchen, mornings', 'One cook, two drivers', 'Delivery van'],
+  value: ['Fresh lunch at the desk by noon', 'One order and one bill for the whole office', 'Diets kept apart: vegan, halal, no nuts'], relations: ['First week free for ten people', 'One contact for each office'], channels: ['Visits to office managers', 'Order page', 'Word of mouth in shared buildings'],
+  customers: ['Offices with 10 to 60 people and no canteen', 'Shared office buildings', 'Training days and meetings'], costs: ['Kitchen rent and wages: $9,600 a month', 'Food and boxes: $6.00 a lunch'], income: ['$14.00 a lunch, billed monthly', 'Meeting platters from $90'],
+  problem: ['No canteen, and shops are 15 minutes away', 'Collecting orders takes someone an hour a day', 'Diets are often forgotten'], solution: ['Order until 9:00, lunch by noon', 'Everyone picks their own', 'Labels with name and diet'], metrics: ['Lunches a day', 'Offices still ordering after 3 months'], edge: ['Kitchen five minutes from the business park'] };
+let kind = 'business';
+const slot = b => kind === 'lean' ? LEAN[b[0]] : b, wide = matchMedia('(min-width: 861px)');
+const lines = el => [...el.querySelectorAll('li')].map(l => l.textContent.trim()).filter(Boolean);
+function draw() {
+  $('sheet').innerHTML = BUSINESS.map(b => { const [id, name, n, ask] = slot(b), v = text[id] || []; return `<section class="box ${b[0]} ${v.length ? '' : 'is-empty'}" id="b-${b[0]}" style="--o:${n}" aria-labelledby="h-${b[0]}"><h2 id="h-${b[0]}">${name}</h2><div class="field"><div class="text" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="h-${b[0]}" aria-describedby="a-${b[0]}" data-id="${id}" data-slot="${b[0]}"><ul>${(v.length ? v : ['']).map(t => `<li>${ui.escape(t) || '<br>'}</li>`).join('')}</ul></div><p class="ask" id="a-${b[0]}">${n}. ${ask}</p></div></section>`; }).join('');
+  $('map').innerHTML = BUSINESS.map(b => `<button class="${b[0]}" data-to="${b[0]}" aria-label="${slot(b)[1]}"></button>`).join(''); marks();
+}
+function marks(now) { for (const b of BUSINESS) { const m = $('map').querySelector(`[data-to="${b[0]}"]`); m.classList.toggle('is-full', !!(text[slot(b)[0]] || []).length); if (now) m.toggleAttribute('aria-current', b[0] === now); } }
+$('sheet').addEventListener('input', e => { const el = e.target.closest('.text'); if (!el) return;
+  if (!el.querySelector('li')) { const t = el.textContent; el.innerHTML = `<ul><li>${ui.escape(t) || '<br>'}</li></ul>`; const r = document.createRange(); r.selectNodeContents(el.querySelector('li')); r.collapse(false); getSelection().removeAllRanges(); getSelection().addRange(r); }
+  text[el.dataset.id] = lines(el); el.closest('.box').classList.toggle('is-empty', !el.textContent.trim() && el.querySelectorAll('li').length < 2); marks(el.dataset.slot); });
+$('sheet').addEventListener('focusin', e => { const el = e.target.closest('.text'); if (el) marks(el.dataset.slot); });
+$('sheet').addEventListener('click', e => { if (e.target.closest('.text')) return; const f = e.target.closest('.box')?.querySelector('.text'); if (f) { f.focus(); const s = getSelection(); s.selectAllChildren(f.querySelector('li:last-child')); s.collapseToEnd(); } });
+$('sheet').addEventListener('keydown', e => { if (e.key === 'Escape') e.target.blur(); if ((e.metaKey || e.ctrlKey) && 'biu'.includes(e.key.toLowerCase())) e.preventDefault(); });
+/* pasted text loses its look; each line becomes a point */
+$('sheet').addEventListener('paste', e => { const el = e.target.closest('.text'); if (!el) return; e.preventDefault(); e.clipboardData.getData('text/plain').split(/\r?\n/).map(l => l.replace(/^\s*[-*\u2022]\s*/, '').trim()).filter(Boolean).forEach((l, i) => { if (i) document.execCommand('insertParagraph'); document.execCommand('insertText', false, l); }); });
+$('map').addEventListener('click', e => { const to = e.target.dataset.to; if (to) { marks(to); $('b-' + to).scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } });
+$('kind').addEventListener('ui:change', e => { kind = e.detail.value; draw(); });
+$('print').addEventListener('click', () => print());
+document.addEventListener('ui:state', () => { if (ui.state === 'empty') text = {}; if (ui.state === 'lean') { kind = 'lean'; for (const b of $('kind').children) b.setAttribute('aria-pressed', b.dataset.value === 'lean'); } draw(); });
+</script>
+</body>
+</html>

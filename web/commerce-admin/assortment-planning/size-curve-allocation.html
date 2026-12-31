@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Size curve allocation</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+body { background: var(--surface); } .ui-page > * { min-width: 0; }
+.ui-page { max-width: 1000px; margin-inline: auto; padding-bottom: 72px; }
+.set { display: flex; flex-wrap: wrap; gap: 16px 20px; align-items: end; } .set .q { width: 130px; }
+.t { width: 100%; border-collapse: collapse; table-layout: fixed; } .t col:first-child { width: 30%; } .t th, .t td { padding: 4px; text-align: center; font-weight: var(--fw-regular); font-variant-numeric: tabular-nums; } .t th[scope=row] { text-align: left; padding-left: 0; } .t thead th { padding-bottom: 8px; vertical-align: bottom; } .t thead b { font-size: var(--fs-16); }
+.t tbody tr, .t tfoot tr { border-top: 1px solid var(--line); height: 48px; } .t tfoot { font-weight: var(--fw-strong); } .t tfoot tr { border-top: 2px solid var(--text); } .t tfoot th, .t tfoot td { font-weight: inherit; }
+.t .cell { background: color-mix(in oklab, var(--accent) var(--p), var(--surface)); border-radius: var(--r-md); display: block; } .t input { width: 100%; height: 38px; text-align: center; background: none; border: 1px solid transparent; font: inherit; color: inherit; border-radius: var(--r-md); font-variant-numeric: tabular-nums; font-size: var(--fs-16); } .t input:hover { border-color: var(--line-field); } .t input.fix { border-color: var(--text); font-weight: var(--fw-strong); } .t .tot { text-align: right; padding-right: 0; font-weight: var(--fw-strong); }
+.bars { display: flex; gap: 4px; align-items: flex-end; justify-content: center; height: 40px; } .bars i { width: 60%; background: var(--c1); border-radius: 3px 3px 0 0; min-height: 2px; }
+.t thead small { display: block; color: var(--text-muted); font-size: var(--fs-13); }
+@media (max-width: 700px) { .t, .t tbody, .t thead, .t tfoot { display: block; } .t colgroup { display: none; } .t tr { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0 4px; height: auto !important; padding: 10px 0; } .t th, .t td { padding: 0; } .t th[scope=row] { grid-column: 1 / 6; grid-row: 1; padding-bottom: 6px; } .t .tot { grid-column: 6; grid-row: 1; } .t td { grid-row: 2; } .t thead td:first-child { display: none; } .t thead tr { grid-template-rows: auto; padding: 0 0 6px; } .t thead th { grid-row: 1; } .t thead .tot { display: none; } .t input { height: 44px; } .t thead { position: sticky; top: 0; background: var(--surface); z-index: 2; } .set .ui-field { flex: 1 1 140px; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Linen shirt, sizes by shop</h1></div><div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary" id="ok">Save the split</button></div><p class="ui-pagehead__lead" id="lead"></p></header>
+  <div class="set"><div class="ui-field q"><label class="ui-label" for="q">Pieces to buy</label><input class="ui-input ui-input--num" id="q" inputmode="numeric"></div>
+    <div class="ui-field"><label class="ui-label" for="by">Share by</label><span class="ui-select"><select id="by"><option value="shop">What each shop sold</option><option value="group">Average of its group</option><option value="all">Average of all shops</option></select></span></div>
+    <label class="ui-choice" style="min-height:36px"><input class="ui-check" type="checkbox" id="one"><span>At least one of each size in every shop</span></label></div>
+  <div id="msg"></div>
+  <table class="t" id="t"></table>
+  <p class="ui-small ui-muted" id="note"></p>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const num = n => Math.round(n).toLocaleString('en-AU'), usd = n => (n < 0 ? '\u2212$' : '$') + num(Math.abs(n));
+const Z = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
+// share of sales, and how the sizes sold there (per cent)
+const SH = [['Melbourne Central', 'City', 17, [14, 27, 28, 18, 9, 4]], ['Fitzroy', 'City', 13, [16, 29, 27, 17, 8, 3]], ['South Yarra', 'City', 11, [18, 30, 26, 16, 7, 3]], ['Doncaster', 'Suburb', 11, [8, 20, 28, 24, 14, 6]], ['Chadstone', 'Suburb', 14, [9, 21, 28, 23, 13, 6]], ['Geelong', 'Suburb', 8, [5, 15, 26, 28, 17, 9], 'L was sold out for 5 weeks in Geelong, so its share was raised.'], ['Ballarat', 'Country', 6, [4, 13, 25, 28, 19, 11]], ['Warrnambool', 'Country', 4, [4, 12, 24, 28, 20, 12]], ['Online', 'Online', 16, [12, 22, 26, 21, 12, 7]]];
+const W = SH.reduce((a, s) => a + s[2], 0);
+let q = 480, by = 'shop', one = false, fix = {}, G = [];
+const avg = l => { const w = l.reduce((a, s) => a + s[2], 0); return Z.map((_, i) => l.reduce((a, s) => a + s[2] * s[3][i], 0) / w); };
+const curve = s => by === 'shop' ? s[3] : avg(by === 'all' ? SH : SH.filter(x => x[1] === s[1]));
+// largest remainder: whole pieces that add up exactly
+function share(total, w) { const s = w.reduce((a, b) => a + b, 0); if (!s) return w.map(() => 0); const r = w.map(x => total * x / s), f = r.map(Math.floor); let left = total - f.reduce((a, b) => a + b, 0); r.map((x, i) => [x - f[i], i]).sort((a, b) => b[0] - a[0]).slice(0, left).forEach(([, i]) => f[i]++); return f; }
+function calc() {
+  const keys = SH.flatMap((s, r) => Z.map((_, c) => r + ',' + c)), fixed = keys.reduce((a, k) => a + (fix[k] ?? 0), 0), free = keys.filter(k => fix[k] === undefined), min = one && q - fixed >= free.length ? 1 : 0;
+  const weight = k => { const [r, c] = k.split(',').map(Number); return SH[r][2] * curve(SH[r])[c]; }, got = share(Math.max(0, q - fixed - min * free.length), free.map(weight));
+  G = SH.map((s, r) => Z.map((_, c) => fix[r + ',' + c] ?? 0)); free.forEach((k, i) => { const [r, c] = k.split(',').map(Number); G[r][c] = got[i] + min; });
+  return { over: fixed - q, short: one && !min ? free.length - Math.max(0, q - fixed) : 0 };
+}
+function draw() {
+  $('#t').innerHTML = `<caption class="ui-sr">Pieces for each shop and size</caption><colgroup><col>${Z.map(() => '<col>').join('')}<col></colgroup><thead><tr><td></td>${Z.map((z, i) => `<th scope="col"><span class="bars"><i data-b="${i}"></i></span><b>${z}</b><small data-s="${i}"></small></th>`).join('')}<th scope="col" class="tot"><small>Total</small></th></tr></thead><tbody>${SH.map((s, r) => `<tr><th scope="row"><span class="ui-two"><span>${s[0]}${s[4] ? '<span class="star"> *</span>' : ''}</span><small>${s[1] === s[0] ? 'Web shop' : s[1]}</small></span></th>${Z.map((z, c) => `<td><span class="cell"><input inputmode="numeric" data-k="${r},${c}" aria-label="${s[0]}, ${z}"></span></td>`).join('')}<td class="tot" data-r="${r}"></td></tr>`).join('')}</tbody><tfoot><tr><th scope="row">All shops</th>${Z.map((z, c) => `<td data-c="${c}"></td>`).join('')}<td class="tot" data-all></td></tr></tfoot>`;
+  $('#note').textContent = '* ' + SH.find(s => s[4])[4]; fill();
+}
+function fill() {
+  $('#lead').textContent = { shop: 'Shared out by the sizes each shop sold in the last two years.', group: 'Every shop gets the usual sizes of its group.', all: 'Every shop gets the same mix of sizes.' }[by]; $('#note').hidden = by !== 'shop'; $$('.star').forEach(x => x.hidden = by !== 'shop');
+  const { over, short } = calc(), tot = Z.map((_, c) => G.reduce((a, r) => a + r[c], 0)), all = tot.reduce((a, b) => a + b, 0), top = Math.max(...tot, 1), nf = Object.keys(fix).length;
+  if (document.activeElement !== $('#q')) $('#q').value = num(q);
+  G.forEach((row, r) => { const m = Math.max(...row, 1); row.forEach((v, c) => { const i = $(`[data-k="${r},${c}"]`); if (i !== document.activeElement || i.value !== String(v)) i.value = v; i.classList.toggle('fix', fix[r + ',' + c] !== undefined); i.parentElement.style.setProperty('--p', Math.round(v / m * 26) + '%'); }); $(`[data-r="${r}"]`).textContent = num(row.reduce((a, b) => a + b, 0)); });
+  tot.forEach((v, c) => { $(`[data-c="${c}"]`).textContent = num(v); $(`[data-b="${c}"]`).style.height = v / top * 100 + '%'; $(`[data-s="${c}"]`).textContent = all ? Math.round(v / all * 100) + '%' : '0%'; }); $('[data-all]').textContent = num(all);
+  $('#msg').innerHTML = over > 0 ? `<div class="ui-alert ui-alert--bad"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p>The numbers you typed add up to ${num(all)}. That is ${num(over)} more than you buy.</p></div><button class="ui-btn ui-btn--sm" data-a="raise">Buy ${num(all)}</button><button class="ui-btn ui-btn--sm" data-a="clear">Clear mine</button></div>` : short ? `<div class="ui-alert ui-alert--warn"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p>${num(q)} pieces are too few for one of each size everywhere. You need ${num(q + short)}.</p></div><button class="ui-btn ui-btn--sm" data-a="need" data-n="${q + short}">Buy ${num(q + short)}</button></div>` : nf ? `<div class="ui-row ui-row--wrap"><span>${nf === 1 ? 'One number is' : nf + ' numbers are'} yours. The rest follows.</span><button class="ui-btn ui-btn--sm" data-a="clear">Clear mine</button></div>` : '';
+}
+$('#t').addEventListener('change', e => { const k = e.target.dataset.k; if (!k) return; const t = e.target.value.replace(/\D/g, ''); if (t === '') delete fix[k]; else if (+t !== G[k.split(',')[0]][k.split(',')[1]]) fix[k] = +t; fill(); });
+$('#t').addEventListener('focusin', e => e.target.select?.());
+$('#t').addEventListener('keydown', e => { const m = { ArrowDown: [1, 0], Enter: [1, 0], ArrowUp: [-1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[e.key], k = e.target.dataset.k; if (!m || !k) return; e.preventDefault(); const [r, c] = k.split(',').map(Number); ($(`[data-k="${r + m[0]},${c + m[1]}"]`) || e.target).focus(); if (e.key === 'Enter' && r === SH.length - 1) e.target.blur(); });
+$('#q').onchange = e => { q = Math.min(9999, +e.target.value.replace(/\D/g, '') || 0); e.target.blur(); fill(); $('#q').value = num(q); }; $('#by').onchange = e => { by = e.target.value; fill(); }; $('#one').onchange = e => { one = e.target.checked; fill(); };
+$('#msg').onclick = e => { const b = e.target.closest('[data-a]'); if (!b) return; if (b.dataset.a === 'clear') { const was = fix; fix = {}; fill(); ui.toast('Your numbers are cleared', { action: 'Undo', onAction() { fix = was; fill(); } }); } else { q = b.dataset.n ? +b.dataset.n : Object.values(fix).reduce((a, x) => a + x, 0); fill(); } $('#q').focus(); $('#q').value = num(q); };
+$('#ok').onclick = () => { const { over } = calc(); ui.toast(over > 0 ? `Take out ${num(over)} pieces first` : `${num(q)} pieces shared between 9 shops`, { kind: over > 0 ? 'bad' : 'good' }); };
+document.addEventListener('ui:state', () => { const s = ui.state; q = s === 'too-few-pieces' ? 40 : 480; one = s === 'too-few-pieces'; $('#one').checked = one; by = s === 'same-for-all-shops' ? 'all' : 'shop'; $('#by').value = by; fix = s === 'numbers-typed' ? { '0,1': 30, '3,0': 0 } : s === 'typed-too-many' ? { '0,1': 260, '0,2': 240 } : {}; draw(); });
+</script>
+</body>
+</html>

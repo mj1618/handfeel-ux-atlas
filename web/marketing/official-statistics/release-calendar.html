@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Release calendar</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+[hidden] { display: none !important; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; } h1, h2 { text-wrap: balance; }
+h1 { font-size: 24px; line-height: 32px; letter-spacing: -.015em; font-weight: var(--fw-strong); } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.wrap { width: min(var(--w, 1120px), 100% - 64px); margin-inline: auto; } main.wrap { padding-block: 32px 64px; }
+.answer { font-size: 32px; line-height: 40px; letter-spacing: -.02em; font-weight: var(--fw-strong); text-wrap: balance; } .sub { font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); margin-top: 6px; max-width: 64ch; }
+@media (max-width: 640px) { .wrap { width: calc(100% - 32px); } main.wrap { padding-block: 20px 48px; } h1 { font-size: 22px; line-height: 28px; } .answer { font-size: 26px; line-height: 32px; } }
+.site { border-bottom: 1px solid var(--line); } .site .wrap { display: flex; align-items: center; min-height: 56px; } .brand { display: flex; align-items: center; gap: 10px; font-size: var(--fs-16); font-weight: var(--fw-strong); color: var(--text); text-decoration: none; } .brand svg { width: 24px; height: 24px; color: var(--accent); flex: none; }
+h1 { font-size: 32px; line-height: 40px; letter-spacing: -.02em; } @media (max-width: 640px) { h1 { font-size: 26px; line-height: 32px; } }
+.made { margin-top: 48px; color: var(--text-muted); font-size: var(--fs-13); }
+.wrap { --w: 880px; } .next { margin-top: 24px; padding: 24px; border-radius: var(--r-lg); background: var(--surface-2); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 24px; align-items: end; } .next p { color: var(--text-muted); } .next .answer { margin: 2px 0 4px; color: var(--text); } .next .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.find { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; justify-content: space-between; } .find .ui-control { flex: 0 1 280px; } .month { margin-top: 28px; padding-bottom: 8px; }
+.list li { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: 4px 20px; padding: 14px 0; border-top: 1px solid var(--line); align-items: start; } .list time { font-variant-numeric: tabular-nums; } .list time small { display: block; color: var(--text-muted); font-size: var(--fs-13); } .list b { font-weight: var(--fw-medium); font-size: var(--fs-16); line-height: 24px; } .list p { color: var(--text-muted); margin-top: 2px; } .list .acts { display: flex; gap: 4px; margin-top: -4px; } .list .ui-badge { margin-left: 8px; } .is-off b { text-decoration: line-through; font-weight: 400; } .none { padding: 32px 0; } .none .ui-btn { margin-top: 12px; }
+@media (max-width: 640px) { .next { grid-template-columns: minmax(0, 1fr); padding: 16px; } .find .ui-control { flex: 1 1 100%; } .list li { grid-template-columns: 76px minmax(0, 1fr) auto; gap: 4px 10px; } .list time { white-space: nowrap; } .list .ui-badge { margin: 4px 0 0; display: table; } }
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap"><a class="brand" href="#top"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="2" y="13" width="5" height="9" rx="1"/><rect x="9.5" y="8" width="5" height="14" rx="1"/><rect x="17" y="2" width="5" height="20" rx="1"/></svg>Statistics Arden</a></div></header>
+<main class="wrap" id="top">
+  <h1>Release calendar</h1>
+  <section class="next" id="next" aria-label="Next release"></section>
+  <div class="find"><span class="ui-segment" role="group" aria-label="Show" id="tab"><button aria-pressed="true" data-value="coming">Coming</button><button aria-pressed="false" data-value="out">Published</button></span>
+    <div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" aria-label="Find a release" placeholder="Rents, prices, wages"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></div>
+  <div id="list" aria-live="polite"></div>
+  <p class="made">Example data for an invented country.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="mail" aria-labelledby="mail-t"><button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="mail-t">Email me</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <form class="ui-dialog__body ui-stack" id="form" novalidate><p id="mail-p"></p><div class="ui-field"><label class="ui-label" for="addr">Email</label><input class="ui-input" id="addr" type="email" autocomplete="email" aria-describedby="addr-e"><p class="ui-error" id="addr-e" hidden><i data-ui-icon="alert sm"></i><span>Write it like name@company.example</span></p></div></form>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" form="form" type="submit">Email me</button></div></dialog>
+<script>
+const $ = id => document.getElementById(id), D = ui.date, today = D.today(), NEW = '9:30 am';
+const COMING = [
+  { id: 'jobs', name: 'Unemployment, December 2026', on: '2027-01-06', text: 'People out of work, by age and district' }, { id: 'shops', name: 'Retail sales, November 2026', on: '2027-01-13', text: 'What shops sold, in store and online' },
+  { id: 'rents', name: 'Private rents, December 2026', on: '2027-01-21', text: 'Median rents and how fast they rise' }, { id: 'houses', name: 'House prices, October to December 2026', on: '2027-01-21', text: 'Sales prices by district and type of home' },
+  { id: 'prices', name: 'Consumer prices, December 2026', on: '2027-01-27', was: '2027-01-20', why: 'More time is needed to check energy prices.' }, { id: 'stays', name: 'Hotel stays, December 2026', on: '2027-01-28', off: 'Will not be published. The figures are now part of Travel and visitors, in March.' },
+  { id: 'wages', name: 'Wages, October to December 2026', on: '2027-02-10', text: 'Median pay by industry and district' }, { id: 'people', name: 'Population by district, 2026', month: '2027-02-01', text: 'How many people live where, by age' }, { id: 'travel', name: 'Travel and visitors, 2026', month: '2027-03-01', text: 'Trips, nights and spending' }];
+const OUT = [['Private rents, November 2026', '2026-12-17', 'Rents rose 4.8% in a year'], ['Consumer prices, November 2026', '2026-12-16', 'Prices rose 2.9% in a year'], ['Unemployment, November 2026', '2026-12-09', '4.7% of people were out of work'], ['Retail sales, October 2026', '2026-12-02', 'Sales rose 0.6% in a month']];
+const follow = new Set(); let tab = 'coming', address = '', want = null;
+const day = iso => { const d = D.fromIso(iso); return [`${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`, d]; }, long = iso => { const d = D.fromIso(iso); return `${D.DAYS[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}`; };
+const bell = (r, big) => `<button class="ui-btn ${big ? '' : 'ui-btn--ghost ui-btn--icon'}" data-mail="${r.id}" aria-pressed="${follow.has(r.id)}" ${big ? '' : `data-ui-tip="${follow.has(r.id) ? 'Stop emails' : 'Email me when it is out'}"`} ${big ? '' : `aria-label="Email me: ${r.name}"`}><i data-ui-icon="${follow.has(r.id) ? 'check' : 'mail'}"></i>${big ? (follow.has(r.id) ? 'You get an email' : 'Email me') : ''}</button>`;
+const cal = (r, big) => `<button class="ui-btn ${big ? '' : 'ui-btn--ghost ui-btn--icon'}" data-cal="${r.id}" ${big ? '' : `data-ui-tip="Add to calendar" aria-label="Add to calendar: ${r.name}"`}><i data-ui-icon="calendar"></i>${big ? 'Add to calendar' : ''}</button>`;
+function draw() {
+  const n = COMING[0], days = Math.round((D.fromIso(n.on) - today) / 864e5);
+  $('next').innerHTML = `<div><p>Next, in ${days} days</p><p class="answer">${n.name}</p><p>${long(n.on)} 2027, ${NEW}</p></div><div class="acts">${bell(n, true)}${cal(n, true)}</div>`;
+  const q = $('q').value.trim(), items = tab === 'coming' ? COMING : OUT.map(([name, on, text]) => ({ name, on, text, out: true })), hit = items.filter(r => ui.matches(`${r.name} ${r.text || ''}`, q));
+  let last = ''; $('list').innerHTML = hit.map(r => {
+    const d = D.fromIso(r.on || r.month), head = `${D.MONTHS[d.getMonth()]} ${d.getFullYear()}`, open = head === last ? '' : `${last ? '</ul>' : ''}<h2 class="month">${head}</h2><ul class="list">`; last = head;
+    return `${open}<li class="${r.off ? 'is-off' : ''}"><time>${r.on ? day(r.on)[0] : 'Day not set'}<small>${r.on && !r.off && !r.out ? NEW : ''}</small></time><div>${r.out ? `<a class="ui-link" href="#x" data-go><b>${ui.mark(r.name, q)}</b></a>` : `<b>${ui.mark(r.name, q)}</b>`}${r.was ? '<span class="ui-badge ui-badge--warn">New date</span>' : r.off ? '<span class="ui-badge">Cancelled</span>' : r.month ? '<span class="ui-badge">Provisional</span>' : ''}<p>${r.was ? `Was ${long(r.was)}. ${r.why}` : r.off || r.text}</p></div>${r.out || r.off ? '<span></span>' : `<div class="acts">${bell(r)}${r.on ? cal(r) : ''}</div>`}</li>`; }).join('') + (last ? '</ul>' : '');
+  if (!hit.length) { $('list').innerHTML = `<div class="none"><p>No ${tab === 'coming' ? 'coming' : 'published'} release matches \u201c${ui.escape(q)}\u201d.</p><button class="ui-btn" id="all">Show all</button></div>`; $('all').onclick = () => { $('q').value = ''; $('q').dispatchEvent(new Event('input', { bubbles: true })); $('q').focus(); }; }
+}
+document.addEventListener('click', e => { if (e.target.closest('[data-go]')) { e.preventDefault(); ui.toast('Opens the release page'); } const m = e.target.closest('[data-mail]'), c = e.target.closest('[data-cal]');
+  if (m) { const r = COMING.find(x => x.id === m.dataset.mail), inNext = !!m.closest('.next'), focus = () => (inNext ? $('next').querySelector('[data-mail]') : $('list').querySelector(`[data-mail="${r.id}"]`))?.focus();
+    if (follow.has(r.id)) { follow.delete(r.id); draw(); focus(); ui.toast(`No more emails about ${r.name}`, { action: 'Undo', onAction() { follow.add(r.id); draw(); } }); } else if (address) { follow.add(r.id); draw(); focus(); ui.toast(`We will email ${address}`); } else { want = r; $('mail-p').textContent = `${r.name}: when it is out, and if the date changes.`; ui.open('mail', m); } }
+  if (c) { const r = COMING.find(x => x.id === c.dataset.cal), d = r.on.replace(/-/g, ''), a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Statistics Arden//EN\r\nBEGIN:VEVENT\r\nUID:${r.id}-${d}@stats.example\r\nDTSTAMP:20261228T000000Z\r\nDTSTART:${d}T093000\r\nDTEND:${d}T094500\r\nSUMMARY:${r.name}\r\nEND:VEVENT\r\nEND:VCALENDAR`], { type: 'text/calendar' })); a.download = `${r.id}-${r.on}.ics`; a.click(); ui.toast('Calendar file downloaded'); } });
+$('form').addEventListener('submit', e => { e.preventDefault(); const v = $('addr').value.trim(), ok = /^\S+@\S+\.\S+$/.test(v); $('addr-e').hidden = ok; $('addr').setAttribute('aria-invalid', !ok); if (!ok) return $('addr').focus(); address = v; follow.add(want.id); ui.close('mail'); draw(); ui.toast(`We will email ${address}`); });
+$('q').addEventListener('input', draw); $('tab').addEventListener('ui:change', e => { tab = e.detail.value; draw(); });
+document.addEventListener('ui:state', () => { if (ui.state === 'published') { tab = 'out'; for (const b of $('tab').children) b.setAttribute('aria-pressed', b.dataset.value === 'out'); } if (ui.state === 'none') $('q').value = 'farming'; if (ui.state === 'following') { address = 'imogen@harrow.example'; follow.add('jobs').add('rents'); } draw(); });
+</script>
+</body>
+</html>

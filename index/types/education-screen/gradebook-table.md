@@ -85,6 +85,7 @@ One assignment at a time. Pick it at the top, then a list of students, each with
 - phone: One assignment, all students, a number field each. See [Column picker table](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-screen-tables/pick-the-column.md) in Tables on small screens: Shows names and one figure. A menu switches which figure.
 - tablet: The table with a number pad at the side, for marking on paper while walking around. See [Counting with a number pad on a tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/number-fields-on-tablet/component.json): Tap a line, type what arrived on the pad beside it, and Next takes you to the next one. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/number-fields-on-tablet/)
 - desktop: A spreadsheet file as export and import, for schools that keep their marks elsewhere.
+- Equivalent to [Grade cell with codes](https://mj1618.github.io/handfeel-ux-atlas/index/types/grade-entry-and-scales/grade-cell-with-codes.md) in Grade entry and grading scales: Type a number, or M for missing, E for excused, L for late. Enter goes to the next student.
 
 ## Also consider
 
@@ -94,4 +95,3 @@ One assignment at a time. Pick it at the top, then a list of students, each with
 - [Bulk action bar with select all](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar: the count, Select all 230, and the actions.
 - Alternative to [Results chart by subject and over time](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-reports/results-over-time.md) in School and class reports: A bar per subject against the class. Press one for the line of all its tests.
 - Alternative to [Class progress grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-reports/class-progress-grid.md) in School and class reports: Students down, goals across, a sign for each level. Press one to see the work.
-- Alternative to [AI marking of a class to check](https://mj1618.github.io/handfeel-ux-atlas/index/types/marking-with-rubrics/ai-class-review.md) in Rubrics and marking: All students in one table: the unsure ones first, the rest confirmed together after 3 samples.

@@ -79,3 +79,4 @@ The three answers stand under the statement over the full width. The bar stays a
 
 - [Reasons point by point](https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents/reasons-point-by-point.md) in Claims, disputes and incident reports: Write one reason at a time, each with its own proof, then order the list and send it.
 - [Accept or contest a claim or fine](https://mj1618.github.io/handfeel-ux-atlas/index/types/appeals-and-court-claims/accept-or-contest-claim.md): Pay all of it, accept a part, or contest it. Each answer says what happens then.
+- Alternative to [Cover check: policy beside the facts](https://mj1618.github.io/handfeel-ux-atlas/index/types/loan-and-claim-decisions/cover-check.md) in Loan and insurance claim decisions: One question at a time, with the policy clause left and the known facts right. The letter grows beside it.

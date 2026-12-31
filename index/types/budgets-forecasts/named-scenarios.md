@@ -78,6 +78,7 @@ Scenarios stand in a row that scrolls sideways, then sentence, chart and guesses
 - phone: One scenario at a time, swiped sideways, with the lowest day on top.
 - voice: "What if Bellbird pays a month late?" says the new lowest day.
 - desktop: A spreadsheet with one column per scenario.
+- Equivalent to [Cash runway with cases](https://mj1618.github.io/handfeel-ux-atlas/index/types/business-plans/runway-with-cases.md) in Business plans, break-even and cash runway: Compare cases such as "Slow sales" as lines, each with the date its money runs out.
 
 ## Also consider
 

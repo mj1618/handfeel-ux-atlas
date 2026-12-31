@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare funding offers</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.pg { max-width: 1080px; margin-inline: auto; padding: var(--sp-8); display: grid; gap: var(--sp-6); align-content: start; }
+.pg > * { min-width: 0; }
+h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; text-wrap: balance; }
+h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; }
+h3 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+p, fieldset, dl, dd { margin: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+@media (max-width: 640px) { .pg { padding: var(--sp-5) var(--sp-4) var(--sp-16); gap: var(--sp-5); } h1 { font-size: 22px; line-height: 28px; } }
+.head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+.g { width: 100%; border-collapse: collapse; table-layout: fixed; } .g .lab { width: 190px; } .g th, .g td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: middle; font-variant-numeric: tabular-nums; } .g tbody th { padding-left: 0; font-weight: 400; color: var(--text-muted); }
+.g thead th { vertical-align: top; border-bottom: 1px solid var(--line-press); } .g thead .n { display: flex; justify-content: space-between; gap: 8px; align-items: start; font-size: var(--fs-16); line-height: 24px; } .n > span { overflow-wrap: anywhere; } .g thead .ui-btn { margin: -4px -8px 0 0; }
+.g .keep td { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; padding-block: 18px; vertical-align: baseline; } .g .keep small { display: block; font-size: var(--fs-13); line-height: 18px; font-weight: 400; letter-spacing: 0; color: var(--text-muted); } .g .keep th { color: var(--text); font-weight: var(--fw-strong); }
+.g td.is-best { background: color-mix(in oklab, var(--accent) 9%, var(--surface)); } .g td b { font-weight: var(--fw-strong); } .g td .tag { display: inline-block; margin-left: 8px; font-size: var(--fs-12); color: var(--accent); font-weight: var(--fw-medium); }
+.g .ui-control { max-width: 160px; } .grp th { padding-top: 28px !important; color: var(--text) !important; font-weight: var(--fw-strong) !important; font-size: var(--fs-16); }
+.none { max-width: 480px; margin-inline: auto; } .pick { display: none; }
+@media (max-width: 700px) { .g, .g tbody, .g thead { display: block; } .g tr { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 0 10px; padding: 10px 0; border-bottom: 1px solid var(--line); } .g th, .g td { padding: 0; border: 0 !important; } .g tbody th { grid-column: 1 / -1; font-size: var(--fs-13); margin-bottom: 4px; } .g thead tr { position: sticky; top: 0; } .g thead .lab { display: none; } .g thead .n { font-size: var(--fs-14); line-height: 20px; flex-direction: column; } .g thead .n { height: 100%; justify-content: space-between; } .g thead .ui-btn { margin: 0 0 0 -8px; } .g .keep td { font-size: 22px; line-height: 28px; padding: 4px 6px; border-radius: var(--r-sm); } .g .keep small { font-size: var(--fs-12); } .g td.is-best { border-radius: var(--r-sm); } .g td { padding: 2px 6px; overflow-wrap: anywhere; } .g td .tag { display: block; margin: 0; } .g .ui-control { padding-inline: 6px; } .g .ui-control .ui-control__affix { padding: 0; } .grp th { padding-top: 12px !important; } .g thead tr { position: static; } }
+</style>
+</head>
+<body>
+<main class="pg"><div class="head"><h1>Compare offers</h1><button class="ui-btn" id="add"><i data-ui-icon="plus"></i>Add an offer</button></div>
+  <table class="g" id="g"><thead><tr id="hd"></tr></thead><tbody id="bd"></tbody></table>
+  <div class="ui-empty none" id="none" hidden><i data-ui-art="money"></i><h2>No offers yet</h2><p>Add the first one, and it is set beside today.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="first">Add an offer</button></div></div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, copy = (x) => JSON.parse(JSON.stringify(x));
+const many = (n, a, b = a + 's') => `${n} ${n === 1 ? a : b}`, and = (l) => l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} and ${l.at(-1)}`;
+const pct = (x) => `${(Math.round(x * 1000) / 10).toFixed(1)}%`, big = (n) => n >= 1e6 ? `$${+(n / 1e6).toFixed(2)}M` : n >= 1e3 ? `$${Math.round(n / 1e3)}K` : `$${Math.round(n)}`;
+/* "2.5m", "800k" and "2,500,000" are all read. Anything else is null. */
+const readMoney = (s) => { const m = /^\$?\s*([\d.,]+)\s*(k|m)?$/i.exec(String(s).trim()); if (!m) return null; const n = parseFloat(m[1].replace(/,/g, '')) * ({ k: 1e3, m: 1e6 }[(m[2] || '').toLowerCase()] || 1); return isFinite(n) ? n : null; };
+const commas = (n) => Math.round(n).toLocaleString('en-AU');
+/* The company today: a small software firm with two founders, an option pool and one early investor on a SAFE */
+const NOWCAP = { mara: 4000000, daniel: 3200000, pool: 800000 }, SAFE = { money: 400000, cap: 5000000 };
+/* One round. pre = value before the money, pool = share of options after the round. Gives shares after it, or why it cannot work. */
+function round(cap, { raise, pre, pool }, safe) {
+  const post = pre + raise, i = raise / post, others = Object.entries(cap).filter(([k]) => k !== 'pool').reduce((n, [, v]) => n + v, 0), base = others + cap.pool;
+  if (i + pool >= .95) return { bad: true };
+  const solve = (fixed, share) => { let n = (others + fixed) / (1 - i - pool - share), p = pool * n; if (p < cap.pool) { p = cap.pool; n = (base + fixed) / (1 - i - share); } return { n, p }; };
+  let s = 0, r, capped = null;
+  if (safe) { const c = base / (1 - safe.money / safe.cap); s = c - base; r = solve(s, 0); capped = safe.cap / c < raise / (i * r.n); if (!capped) { r = solve(0, safe.money / post); s = safe.money / post * r.n; } } else r = solve(0, 0);
+  return { post, n: r.n, price: post / r.n, capped, shares: { ...cap, ...(safe ? { safe: s } : {}), pool: r.p, fresh: i * r.n } };
+}
+const BURN = 85000, CASH = 240000;
+let L = [{ n: 'Northwind Partners', raise: 2000000, pre: 8000000, pool: .1, seat: 'Yes', back: '1× first' }, { n: 'Larkspur Capital', raise: 3000000, pre: 10000000, pool: .15, seat: 'Yes, and a veto', back: '1× first' }, { n: 'Five angels', raise: 900000, pre: 7000000, pool: .1, seat: 'No', back: '1× first' }];
+if (ui.state === 'one-offer') L = L.slice(0, 1); if (ui.state === 'no-offers') L = []; if (ui.state === 'four-offers') L.push({ n: 'Harrington & Vale Growth Fund II', raise: 4000000, pre: 9000000, pool: .12, seat: 'Two seats', back: '2× first' });
+const D = ui.date, res = (o) => { const r = round(NOWCAP, o, SAFE); if (r.bad) return { ...o, bad: true, keep: 0, until: 0, worth: 0 }; const keep = (r.shares.mara + r.shares.daniel) / r.n; return { ...o, keep, worth: keep * r.post, until: Math.floor((CASH + o.raise) / BURN), sold: o.raise / r.post }; };
+const month = (n) => { const x = D.addMonths(D.fromIso('2026-12-01'), n); return `${D.MONTHS[x.getMonth()].slice(0, 3)} ${x.getFullYear()}`; };
+const best = (r, k) => { const m = Math.max(...r.map((x) => x[k])); return r.length > 1 && r.filter((x) => x[k] === m).length === 1 ? r.findIndex((x) => x[k] === m) : -1; };
+function body() {
+  const r = L.map(res), k = best(r, 'keep'), u = best(r, 'until'), w = best(r, 'worth'), tag = (y, i, t) => y === i ? `<span class="tag">${t}</span>` : '';
+  const set = (id, h) => { $(`#${id}`).innerHTML = h; };
+  r.forEach((x, i) => { const c = (id, j, h) => { set(`${id}-${i}`, h); $(`#${id}-${i}`).classList.toggle('is-best', j === i); };
+    c('keep', k, x.bad ? '0%<small>Nothing is left</small>' : `${pct(x.keep)}${tag(k, i, 'Most')}`); c('until', u, x.bad ? '–' : `${month(x.until)}${tag(u, i, 'Longest')}`); c('worth', w, x.bad ? '–' : `${big(x.worth)}${tag(w, i, 'Highest')}`); c('sold', -1, x.bad ? '–' : pct(x.sold)); });
+}
+function draw() {
+  $('#g').hidden = !L.length; $('#none').hidden = !!L.length; $('#add').hidden = !L.length || L.length > 3; $('#g').style.setProperty('--n', L.length);
+  $('#hd').innerHTML = `<th class="lab"><span class="ui-sr">Term</span></th>${L.map((o, i) => `<th scope="col"><span class="n"><span>${esc(o.n)}</span><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-x="${i}" aria-label="Remove ${esc(o.n)}">${ui.icon('x', 'sm')}</button></span></th>`).join('')}`;
+  const row = (id, t, c = '') => `<tr class="${c}"><th scope="row">${t}</th>${L.map((_, i) => `<td id="${id}-${i}"></td>`).join('')}</tr>`;
+  const field = (k, t, f) => `<tr><th scope="row">${t}</th>${L.map((o, i) => `<td><div class="ui-control ui-control--sm">${k === 'pool' ? '' : '<span class="ui-control__affix">$</span>'}<input class="ui-input" data-k="${k}" data-i="${i}" inputmode="decimal" autocomplete="off" value="${f(o[k])}" aria-label="${t}, ${esc(o.n)}">${k === 'pool' ? '<span class="ui-control__affix">%</span>' : ''}</div></td>`).join('')}</tr>`;
+  $('#bd').innerHTML = row('keep', 'You two keep', 'keep') + row('until', 'Money lasts until') + row('worth', 'Your part is worth') + row('sold', 'They get') + `<tr class="grp"><th scope="colgroup" colspan="${L.length + 1}">What they offer</th></tr>` + field('raise', 'Money', short) + field('pre', 'Value before it', short) + field('pool', 'Options for staff', (x) => +(x * 100).toFixed(1)) + `<tr><th scope="row">Board seat</th>${L.map((o) => `<td>${o.seat}</td>`).join('')}</tr><tr><th scope="row">Paid back first in a sale</th>${L.map((o) => `<td>${o.back}</td>`).join('')}</tr>`; if (L.length) body();
+}
+const short = (n) => n >= 1e6 ? `${+(n / 1e6).toFixed(3)}M` : `${+(n / 1e3).toFixed(1)}K`;
+const read = (k, s) => { if (k === 'pool') { const n = parseFloat(s); return isFinite(n) && n >= 0 && n <= 60 ? n / 100 : null; } const n = readMoney(s); return n && n >= 1000 ? n : null; };
+$('#bd').addEventListener('input', (e) => { const x = e.target, n = read(x.dataset.k, x.value); x.setAttribute('aria-invalid', false); if (n !== null) { L[x.dataset.i][x.dataset.k] = n; body(); } });
+$('#bd').addEventListener('change', (e) => { const x = e.target, k = x.dataset.k, o = L[x.dataset.i], t = String(k === 'pool' ? +(o.pool * 100).toFixed(1) : short(o[k])); if (read(k, x.value) === null) { x.setAttribute('aria-invalid', true); ui.toast(k === 'pool' ? 'Write a share from 0 to 60' : 'Write an amount, such as 2.5m', { kind: 'bad', replace: true }); } else if (x.value !== t) ui.write(x, t); });
+$('#hd').onclick = (e) => { const b = e.target.closest('[data-x]'); if (!b) return; const i = +b.dataset.x, o = L[i]; L.splice(i, 1); draw(); ($(`[data-x="${Math.min(i, L.length - 1)}"]`) || $('#first')).focus(); ui.toast(`${o.n} removed`, { action: 'Undo', onAction() { L.splice(i, 0, o); draw(); } }); };
+$('#add').onclick = $('#first').onclick = () => { const n = L.filter((o) => /^Offer/.test(o.n)).length; L.push({ n: `Offer ${L.length + 1}`, raise: 2000000, pre: 8000000, pool: .1, seat: 'Not said', back: 'Not said' }); draw(); const f = $(`[data-k="raise"][data-i="${L.length - 1}"]`); f.focus(); f.select(); };
+draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Budget as bands from income to spending</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+[hidden] { display: none !important; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; } h1, h2 { text-wrap: balance; }
+h1 { font-size: 24px; line-height: 32px; letter-spacing: -.015em; font-weight: var(--fw-strong); } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.wrap { width: min(var(--w, 1120px), 100% - 64px); margin-inline: auto; } main.wrap { padding-block: 32px 64px; }
+.answer { font-size: 32px; line-height: 40px; letter-spacing: -.02em; font-weight: var(--fw-strong); text-wrap: balance; } .sub { font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); margin-top: 6px; max-width: 64ch; }
+@media (max-width: 640px) { .wrap { width: calc(100% - 32px); } main.wrap { padding-block: 20px 48px; } h1 { font-size: 22px; line-height: 28px; } .answer { font-size: 26px; line-height: 32px; } }
+.site { border-bottom: 1px solid var(--line); } .site .wrap { display: flex; align-items: center; min-height: 56px; } .brand { display: flex; align-items: center; gap: 10px; font-size: var(--fs-16); font-weight: var(--fw-strong); color: var(--text); text-decoration: none; } .brand svg { width: 24px; height: 24px; color: var(--accent); flex: none; }
+h1 { font-size: 32px; line-height: 40px; letter-spacing: -.02em; } @media (max-width: 640px) { h1 { font-size: 26px; line-height: 32px; } }
+.made { margin-top: 48px; color: var(--text-muted); font-size: var(--fs-13); }
+.bar { display: flex; align-items: center; gap: 12px; min-height: 40px; margin-top: 12px; } .heads { display: flex; justify-content: space-between; font-weight: var(--fw-strong); font-size: var(--fs-16); margin-top: 8px; }
+.flow { margin-top: 8px; } .flow svg { display: block; width: 100%; height: auto; overflow: visible; } .band { fill: var(--k); opacity: .22; } .node { fill: var(--k); } .nm { font: 500 14px/1 var(--font-ui); fill: var(--text); } .am { font: 14px/1 var(--font-ui); fill: var(--text); font-variant-numeric: tabular-nums; } .in { --k: var(--c1); } .out { --k: var(--c2); } .mid { --k: var(--text); }
+.hit { cursor: pointer; outline: 0; } .zone { fill: transparent; } .hit:hover .band { opacity: .4; } .hit:focus-visible .zone { stroke: var(--accent); stroke-width: 2; } .hit .nm { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; text-decoration-color: var(--text-muted); }
+@media (max-width: 640px) { .nm, .am { font-size: 13px; } }
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap"><a class="brand" href="#top"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 2 8v2h20V8L12 2ZM4 12h3v7H4zM10.5 12h3v7h-3zM17 12h3v7h-3zM2 20.5h20V23H2z"/></svg>Westbrook Council</a></div></header>
+<main class="wrap" id="top">
+  <h1 id="title" tabindex="-1" style="outline:0"></h1>
+  <p class="sub" id="sub"></p>
+  <div class="bar" id="bar" hidden><button class="ui-btn" id="back"><i data-ui-icon="arrow-left"></i>The whole budget</button></div>
+  <div class="heads" id="heads"><span>Where it comes from</span><span>Where it goes</span></div>
+  <div class="flow" id="flow"></div>
+  <p class="made">Press a name to see its parts. Budget for July 2026 to June 2027. Example data for an invented council.</p>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+/* million dollars in 2026-27, and the change on the year before in percent. Totals are added up from the lines */
+const L = (name, v, ch) => ({ name, v, last: Math.round(v / (1 + ch / 100) * 10) / 10 }), G = (name, ...kids) => { const sum = k => Math.round(kids.reduce((s, x) => s + x[k], 0) * 10) / 10; return { name, kids, v: sum('v'), last: sum('last') }; };
+const SPENDING = G('All spending',
+  G('Care and support', G('Older people', L('Home care', 28.4, 6.1), L('Residential care', 24.1, 4.2), L('Day centres', 8.7, -2.4)), G('Children and families', L('Foster care', 19.8, 9.3), L('Social workers', 15.2, 3.5), L('Family centres', 8.5, 0)), G('Disability support', L('Supported living', 14.9, 7.2), L('Equipment and home changes', 5.6, 1.9), L('Respite care', 3.2, 0))),
+  G('Schools and learning', G('Primary schools', L('Teachers and staff', 36.2, 3.1), L('School buildings', 8.4, -6.5), L('School meals', 4.3, 5.8)), G('Secondary schools', L('Teachers and staff', 31.7, 2.9), L('School buildings', 7.1, 4.6), L('Exams and materials', 3.4, 0)), G('Early years', L('Kindergarten places', 9.6, 8.4), L('Playgroups', 3.9, 0))),
+  G('Roads and transport', G('Road repairs', L('Resurfacing', 18.9, 12.5), L('Potholes', 9.7, 5.1), L('Bridges', 6.2, -14.8)), G('Buses', L('Route subsidies', 16.5, 2.6), L('Free travel passes', 7.6, 1.4)), G('Street lighting', L('Electricity', 7.3, -8.9), L('Lamp repairs', 5.1, 0))),
+  G('Waste and streets', G('Bin collection', L('Household waste', 17.2, 2.1), L('Recycling', 10.1, 6.8), L('Garden waste', 4.3, 0)), G('Street cleaning', L('Cleaning crews', 9.1, 2.7), L('Machines', 3.8, -4.1)), G('Recycling centres', L('Centre staff', 4.7, 2.3), L('Transport', 3.6, 1.2))),
+  G('Parks, sport and culture', G('Parks', L('Gardeners', 10.4, 2.8), L('Playgrounds', 4.9, 22.5), L('Trees', 2.9, 11.6)), G('Libraries', L('Library staff', 9.3, 1.8), L('Books and digital', 3.1, 0), L('Library buildings', 2.2, -9.4)), G('Pools and sports centres', L('Running costs', 7.8, 4.9), L('Grants to clubs', 3.1, 0))),
+  G('Housing', G('Repairs to council homes', L('Planned repairs', 13.2, 3.9), L('Urgent repairs', 7.6, 8.2)), G('Homelessness', L('Temporary housing', 12.6, 15.7), L('Advice and prevention', 4.8, 6.4))),
+  G('Planning and safety', G('Planning', L('Planning applications', 7.4, 1.5), L('Local plan', 3.9, 0)), G('Community safety', L('Wardens', 4.9, 2.4), L('Street cameras', 2.3, 0)), G('Food and trading checks', L('Inspectors', 4.6, 2.6), L('Laboratory tests', 1.8, 0))),
+  G('Running the council', G('Offices and IT', L('IT systems', 8.1, 5.2), L('Office buildings', 5.5, -11.3)), G('Interest on loans', L('Interest on loans', 4.6, -3.7)), G('Elections and meetings', L('Elections', 2.4, 0), L('Councillors', 1.5, 0))));
+const INCOME = G('All income', G('Property rates', L('Homes', 151.3, 3.9), L('Businesses', 63.3, 2.8)), G('National grants', L('Schools grant', 84.2, 3.1), L('Care grant', 47.5, 5.6), L('Roads grant', 27.2, 0)), G('Fees and charges', L('Care contributions', 27.8, 4.4), L('Parking', 19.6, 1.8), L('Pools and halls', 16.1, 3.2), L('Planning fees', 8.9, 0)), G('Rent from council homes', L('Rent from council homes', 31.7, 2.5)), G('Savings used', L('Savings used', 8.4, 40)));
+const RESIDENTS = 214300, mil = v => '$' + v.toFixed(1) + 'm', each = v => '$' + Math.round(v * 1e6 / RESIDENTS).toLocaleString('en-AU');
+const change = x => (x.v / x.last - 1) * 100, share = (v, of) => { const p = v / of * 100; return (p < 10 ? p.toFixed(1) : Math.round(p)) + '%'; };
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+let open = null;   /* { side: 'in' | 'out', item } */
+function draw() {
+  const W = Math.max($('flow').clientWidth, 280), small = W < 640, kids = open ? open.item.kids : null;
+  const left = open ? (open.side === 'in' ? kids : [open.item]) : INCOME.kids, right = open ? (open.side === 'in' ? [open.item] : kids.flatMap(g => g.kids.length > 1 ? g.kids.map(l => ({ ...l, group: g.name })) : [g])) : SPENDING.kids;
+  const n = Math.max(left.length, right.length), H = Math.max(small ? 460 : 440, n * (small ? 58 : 54)), total = (open ? open.item : SPENDING).v, slot = small ? 40 : 38;
+  /* every name gets at least one slot of height; the bands keep their true size */
+  const lay = list => { const scale = (H * .62) / total, hs = list.map(i => Math.max(2, i.v * scale)), rooms = hs.map(h => Math.max(h, slot)), free = H - rooms.reduce((a, b) => a + b, 0), gap = list.length > 1 ? free / (list.length - 1) : 0; let y = list.length > 1 ? 0 : (H - rooms[0]) / 2; return list.map((i, k) => { const o = { i, h: hs[k], room: rooms[k], top: y, y: y + (rooms[k] - hs[k]) / 2 }; y += rooms[k] + gap; return o; }); };
+  const scale = H * .62 / total, A = lay(left), B = lay(right), nw = small ? 6 : 10, cx = open ? (open.side === 'in' ? W - nw : 0) : W * (small ? .5 : .46), midH = total * scale, midY = (H - midH) / 2, two = !open;
+  const curve = (x0, y0, x1, y1, h) => { const m = (x0 + x1) / 2; return `M${x0} ${y0}C${m} ${y0} ${m} ${y1} ${x1} ${y1}V${y1 + h}C${m} ${y1 + h} ${m} ${y0 + h} ${x0} ${y0 + h}Z`; };
+  const label = (o, side, x) => { const words = o.i.name, max = Math.floor((W / 2 - 20) / (small ? 6.9 : 7.6)), cut = small && words.length > max ? words.lastIndexOf(' ', max) : -1, lines = cut > 0 ? [words.slice(0, cut), words.slice(cut + 1)] : [words], mid = o.top + o.room / 2, anchor = side === 'l' ? 'start' : 'end', lh = 17, y0 = mid - (lines.length) * lh / 2 + 5; return lines.map((t, k) => `<text class="nm" x="${x}" y="${y0 + k * lh}" text-anchor="${anchor}">${ui.escape(t)}</text>`).join('') + `<text class="am" x="${x}" y="${y0 + lines.length * lh}" text-anchor="${anchor}">${mil(o.i.v)}</text>`; };
+  const part = (o, side, d, sideName) => { const can = two && o.i.kids.some(k => k.name !== o.i.name), x0 = side === 'l' ? 0 : cx + nw, w = side === 'l' ? cx : W - cx - nw, last = side === 'l' ? 0 : W - nw; return `<g class="${sideName} ${can ? 'hit' : ''}" ${can ? `tabindex="0" role="button" data-side="${sideName}" data-name="${ui.escape(o.i.name)}" aria-label="${ui.escape(o.i.name)}, ${mil(o.i.v)}, ${share(o.i.v, total)}"` : ''}><path class="band" d="${d}"/><rect class="node" x="${last}" y="${o.y}" width="${nw}" height="${o.h}" rx="1"/>${label(o, side, side === 'l' ? nw + 8 : W - nw - 8)}<rect class="zone" x="${x0}" y="${o.top - 2}" width="${w}" height="${o.room + 4}" rx="4"/></g>`; };
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="${open ? open.item.name : 'Income on the left, spending on the right'}">`, y = midY;
+  if (open?.side !== 'out') for (const o of A) { s += part(o, 'l', curve(nw, o.y, cx, y, o.h), 'in'); y += o.i.v * scale; }
+  y = midY; if (open?.side !== 'in') for (const o of B) { s += part(o, 'r', curve(cx + nw, y, W - nw, o.y, o.h), 'out'); y += o.i.v * scale; }
+  s += `<g class="mid"><rect class="node" x="${cx}" y="${midY}" width="${nw}" height="${midH}" rx="1"/></g></svg>`;
+  $('flow').innerHTML = s; $('heads').hidden = !two; $('bar').hidden = two;
+  $('title').textContent = two ? `$486 million in, $486 million out` : open.item.name;
+  $('sub').textContent = two ? (() => { const a = [...INCOME.kids].sort((x, z) => z.v - x.v)[0], b = SPENDING.kids[0]; return `${a.name} are the largest income. ${b.name} costs the most.`; })() : `${mil(total)}, ${share(total, SPENDING.v)} of ${open.side === 'in' ? 'all income' : 'all spending'}`;
+}
+const press = g => { const src = g.dataset.side === 'in' ? INCOME : SPENDING; open = { side: g.dataset.side, item: src.kids.find(k => k.name === g.dataset.name) }; draw(); $('back').focus({ preventScroll: true }); ui.settle($('bar')); };
+const back = () => { const was = open; open = null; draw(); $('flow').querySelector(`[data-side="${was.side}"][data-name="${was.item.name}"]`)?.focus({ preventScroll: true }); };
+$('flow').addEventListener('click', e => { const g = e.target.closest('.hit'); if (g) press(g); });
+$('flow').addEventListener('keydown', e => { const g = e.target.closest('.hit'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); press(g); } });
+$('back').addEventListener('click', back); document.addEventListener('keydown', e => { if (e.key === 'Escape' && open) back(); });
+new ResizeObserver(() => draw()).observe($('flow'));
+document.addEventListener('ui:state', () => { if (ui.state === 'one-area') open = { side: 'out', item: SPENDING.kids[0] }; if (ui.state === 'one-income') open = { side: 'in', item: INCOME.kids[2] }; draw(); });
+</script>
+</body>
+</html>

@@ -80,3 +80,4 @@ Page above, panel below, each scrolls alone. Pick with a tap. Rows are 40 px hig
 
 - [Design token inspector](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-system-sites/design-token-inspector.md) in Design system sites: Point at any part of a real page and see which tokens it uses.
 - [Device toolbar with screen sizes and slow line](https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-dev-tools/device-toolbar.md): See the page at any screen size and on a slow line; drag the edge or pick a device.
+- Alternative to [Test recorder that writes code](https://mj1618.github.io/handfeel-ux-atlas/index/types/automated-tests/code-recorder.md) in Automated tests: record and find gaps: Use the page and watch the test appear as code, line by line, ready to copy.

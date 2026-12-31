@@ -16,7 +16,7 @@ For somebody starting a product. These types have options made for that kind of 
 ## CRM: contacts, deals, quotes
 
 - Screens: customer-profiles, support-inboxes, quotes, crm-screen, template-gallery-pages, automation-runs, case-files, insurance-agent-tools
-- Parts: pipelines, lead-handling, sales-targets, automation-steps, call-centre, target-accounts, tenders, turnaround-reports
+- Parts: pipelines, lead-handling, sales-targets, automation-steps, call-centre, target-accounts, tenders, influencer-and-press-outreach
 
 ## Help desk: inbox, tickets, help centre
 
@@ -35,8 +35,8 @@ For somebody starting a product. These types have options made for that kind of 
 
 ## Banking: accounts, payments, cards
 
-- Screens: faq-pages, contact-pages, accounting-screen, transaction-history-pages, banking-screen, bank-overview-pages, rewards-referrals, selling-forms
-- Parts: send-money, savings-goals, scheduled-payments, bank-card-help, start-investing, loans-and-credit-scores, payday-setup, trading-orders
+- Screens: faq-pages, accounting-screen, transaction-history-pages, banking-screen, bank-overview-pages, rewards-referrals, selling-forms, stock-screeners
+- Parts: send-money, savings-goals, scheduled-payments, bank-card-help, start-investing, loans-and-credit-scores, credit-limits-and-instalments, regular-investing
 
 ## HR: staff, leave, rosters, pay
 
@@ -71,4 +71,4 @@ For somebody starting a product. These types have options made for that kind of 
 ## Logistics: shipments, routes, warehouse
 
 - Screens: order-handling, availability-results-pages, stock-dashboards, logistics-screen, working-with-suppliers, production-orders, expiring-and-blocked-stock, equipment-status
-- Parts: stock-control, rosters, purchase-requests, inspections, parcel-tracking, sending-parcels, freight-shipping, driving-trip-history
+- Parts: stock-control, purchase-requests, inspections, parcel-tracking, sending-parcels, freight-shipping, driver-and-courier-work, driving-trip-history

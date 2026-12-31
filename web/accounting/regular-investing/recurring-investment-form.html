@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recurring investment form</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { margin: 0; background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+main { max-width: 960px; margin: 0 auto; padding: var(--sp-8) var(--sp-6) var(--sp-10); box-sizing: border-box; }
+main > *, .two > * { min-width: 0; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-6) var(--sp-12); align-items: start; margin-top: var(--sp-6); }
+.h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; overflow-wrap: anywhere; }
+.h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.big { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.lead { color: var(--text-muted); margin-top: 4px; max-width: 62ch; text-wrap: pretty; }
+.foot { margin-top: var(--sp-8); }
+.gap { display: grid; gap: var(--sp-5); align-content: start; } .gap > * { min-width: 0; }
+.tight { display: grid; gap: 4px; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; }
+.num { font-variant-numeric: tabular-nums; }
+.rows > li { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); padding: var(--sp-3) 0; border-top: 1px solid var(--line); min-width: 0; } .rows > li:last-child { border-bottom: 1px solid var(--line); } .rows > li > :first-child { min-width: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+@media (max-width: 760px) { main { padding: var(--sp-5) var(--sp-4) var(--sp-8); } .two { grid-template-columns: minmax(0, 1fr); margin-top: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } .wide-m { width: 100%; } }
+/* ---- this option ---- */
+.chips { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-2); }
+.when { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--sp-4); }
+.sum { padding: var(--sp-6); border: 1px solid var(--line); border-radius: var(--r-lg); }
+.off { color: var(--text-muted); } .off b { text-decoration: line-through; font-weight: var(--fw-regular); }
+#list b { font-weight: var(--fw-medium); }
+@media (max-width: 760px) { .sum { padding: var(--sp-5) var(--sp-4); } .when { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .when .ui-segment { width: 100%; } .when .ui-segment button { flex: 1; } }
+</style>
+</head>
+<body>
+<main>
+  <form id="form" novalidate>
+    <h1 class="h1">Set up a recurring investment</h1>
+    <div class="two"><div class="gap">
+      <div class="ui-field"><label class="ui-label" for="what">Buy</label><span class="ui-select"><select id="what"></select></span></div>
+      <div class="ui-field"><label class="ui-label" for="amt">Amount each time</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" style="text-align:left" id="amt" inputmode="decimal" value="200" aria-describedby="amt-e"></div>
+        <p class="ui-error" id="amt-e" hidden><i data-ui-icon="alert sm"></i><span id="amt-t"></span></p>
+        <div class="chips" role="group" aria-label="Usual amounts"><button type="button" class="ui-btn ui-btn--sm" aria-pressed="false" data-a="50">$50</button><button type="button" class="ui-btn ui-btn--sm" aria-pressed="false" data-a="100">$100</button><button type="button" class="ui-btn ui-btn--sm" aria-pressed="false" data-a="200">$200</button><button type="button" class="ui-btn ui-btn--sm" aria-pressed="false" data-a="500">$500</button></div></div>
+      <div class="when"><div class="ui-field"><span class="ui-label" id="fq-l">How often</span><span class="ui-segment" role="group" aria-labelledby="fq-l" id="freq"><button type="button" aria-pressed="false" data-value="week">Weekly</button><button type="button" aria-pressed="false" data-value="two">Fortnightly</button><button type="button" aria-pressed="true" data-value="month">Monthly</button></span></div>
+        <div class="ui-field"><label class="ui-label" for="on">On</label><span class="ui-select"><select id="on"></select></span></div></div>
+      <div class="ui-field"><label class="ui-label" for="from">Pay from</label><span class="ui-select"><select id="from"><option value="3180">Everyday account, $3,180</option><option value="140">Bills account, $140</option></select></span></div>
+    </div>
+    <section class="sum gap" aria-label="Your plan">
+      <div class="tight"><p class="quiet">First buy</p><p class="big" id="first"></p><p class="quiet" id="moved" hidden></p></div>
+      <dl class="ui-dl ui-dl--rows"><div><dt>Buys about</dt><dd class="num" id="un"></dd></div><div><dt>In a year</dt><dd class="num" id="yr"></dd></div></dl>
+      <p id="low" class="quiet" hidden></p>
+      <button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="go">Start investing</button>
+      <p class="quiet">Skip, pause or end it at any time.</p>
+    </section></div>
+  </form>
+  <section id="plan" hidden>
+    <h1 class="h1" id="p-t" tabindex="-1"></h1><p class="lead" id="p-l"></p>
+    <div id="miss" class="ui-alert ui-alert--warn" style="margin-top:20px" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">The buy on Tue 15 Dec did not go through</p><p>There was $140 in the account. Nothing was charged.</p></div><button class="ui-btn ui-btn--sm" id="retry">Buy $200 now</button></div>
+    <div class="two"><div class="gap"><div class="tight"><p class="quiet" id="n-l">Next buy</p><p class="big" id="next"></p></div>
+      <div><h2 class="h2" style="margin-bottom:8px">Coming up</h2><ul class="rows" id="list"></ul></div>
+      <div class="acts"><button class="ui-btn ui-btn--primary" id="resume" hidden>Start again</button><button class="ui-btn" id="edit">Change</button><button class="ui-btn" id="pause" data-ui-menu="pz">Pause<i data-ui-icon="chevron-down sm"></i></button><button class="ui-btn ui-btn--danger-quiet" data-ui-dialog="end">End plan</button></div></div>
+      <div><h2 class="h2" style="margin-bottom:8px">Bought so far</h2><div id="past"></div></div></div>
+  </section>
+  <section id="none" hidden><div class="ui-empty"><h3 tabindex="-1" id="none-t">The plan has ended</h3><p>No more money will be taken. What you bought stays yours.</p><div class="ui-empty__actions"><button class="ui-btn" id="again">Set up a new one</button></div></div></section>
+  <p class="quiet foot">Example data, not financial advice.</p>
+</main>
+<div class="ui-menu ui-menu--sheet" id="pz" popover><div class="ui-menu__label">Pause for</div><button class="ui-menu__item" data-n="1"><span>1 month</span></button><button class="ui-menu__item" data-n="3"><span>3 months</span></button><button class="ui-menu__item" data-n="0"><span>Until I start it again</span></button></div>
+<dialog class="ui-dialog ui-dialog--sm" id="end"><div class="ui-dialog__head"><h2 class="ui-dialog__title">End this plan?</h2></div><div class="ui-dialog__body"><p>No more money will be taken. What you bought stays yours.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep it</button><button class="ui-btn ui-btn--danger" data-ui-close="end">End plan</button></div></dialog>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), D = ui.date, st = ui.state, esc = ui.escape, NOW = D.today();
+const M = (n) => ui.money(Math.round(n * 100) / 100).replace('.00', ''), M0 = (n) => ui.money(Math.round(n)).replace('.00', '');
+const set = (id, text) => { const e = $(id); if (e.textContent !== text) e.textContent = text; };
+const FUNDS = [['world', 'World Shares Fund', 61.2], ['local', 'Local Shares Fund', 38.45], ['bonds', 'Government Bonds Fund', 24.1], ['property', 'Harbour Property Trust', 412], ['bellwick', 'Bellwick Foods', 42.6], ['norrland', 'Norrland Energy', 8.72]].map(([id, name, price]) => ({ id, name, price }));
+const fund = (id) => FUNDS.find((f) => f.id === id);
+const units = (n) => n.toFixed(n < 10 ? 3 : 2);
+/* the exchange is shut on weekends and holidays: the buy goes to the next open day */
+const SHUT = ['2027-01-01', '2027-01-26', '2027-03-26', '2027-03-29'];
+const open = (d) => { while (d.getDay() % 6 === 0 || SHUT.includes(D.iso(d))) d = D.addDays(d, 1); return d; };
+const nth = (n) => n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
+const WEEK = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const day = (d) => `${WEEK[d.getDay()].slice(0, 3)} ${d.getDate()} ${MON[d.getMonth()]}${d.getFullYear() === NOW.getFullYear() ? '' : ' ' + d.getFullYear()}`;
+/* freq: week, two, month. on: weekday 1 to 5, or day of the month, 31 = last day. Gives { plan, buy } */
+function coming(freq, on, count) { const out = []; let d;
+  if (freq === 'month') for (let m = 0; out.length < count; m++) { const last = new Date(NOW.getFullYear(), NOW.getMonth() + m + 1, 0).getDate(); d = new Date(NOW.getFullYear(), NOW.getMonth() + m, Math.min(on, last)); if (d > NOW) out.push({ plan: d, buy: open(d) }); }
+  else { d = D.addDays(NOW, 1); while (d.getDay() !== on) d = D.addDays(d, 1); for (; out.length < count; d = D.addDays(d, freq === 'two' ? 14 : 7)) out.push({ plan: d, buy: open(d) }); }
+  return out; }
+/* ---- this option ---- */
+const plan = { id: 'world', amt: 200, freq: 'month', on: 15, bal: 3180, paused: null, skip: new Set(), past: [] };
+const EVERY = { week: 'week', two: 'two weeks', month: 'month' }, TIMES = { week: 52, two: 26, month: 12 };
+$('what').innerHTML = FUNDS.map((f) => `<option value="${f.id}">${f.name}, ${ui.money(f.price)} a unit</option>`).join('');
+const days = () => { $('on').innerHTML = plan.freq === 'month' ? Array.from({ length: 28 }, (_, i) => `<option value="${i + 1}">The ${nth(i + 1)}</option>`).join('') + '<option value="31">The last day</option>' : WEEK.slice(1, 6).map((d, i) => `<option value="${i + 1}">${d}</option>`).join(''); $('on').value = plan.on; };
+const read = () => Number($('amt').value.replace(/[$,\s]/g, ''));
+const wrong = (n) => !$('amt').value.trim() ? 'Type an amount' : !(n >= 0) ? 'Use numbers only, such as 200' : n < 5 ? 'The smallest amount is $5' : n > 20000 ? 'The most for one buy is $20,000' : '';
+function showErr(text) { $('amt-e').hidden = !text; set('amt-t', text); if (text) $('amt').setAttribute('aria-invalid', 'true'); else $('amt').removeAttribute('aria-invalid'); }
+function preview() { const n = read(), ok = !wrong(n), c = coming(plan.freq, plan.on, 1)[0], f = fund(plan.id);
+  set('first', day(c.buy)); $('moved').hidden = +c.plan === +c.buy; set('moved', `The exchange is shut on ${day(c.plan)}, so it buys the next open day.`);
+  set('un', ok ? `${units(n / f.price)} units` : '–'); set('yr', ok ? M(n * TIMES[plan.freq]) : '–'); set('go', ok ? `Invest ${M(n)} every ${EVERY[plan.freq]}` : 'Start investing');
+  $('low').hidden = !ok || n <= plan.bal; set('low', `This account has ${M(plan.bal)}. If there is too little on the day, that buy is left out and we tell you.`);
+  document.querySelectorAll('[data-a]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.a) === n))); }
+$('what').addEventListener('change', (e) => { plan.id = e.target.value; preview(); });
+$('amt').addEventListener('input', () => { if (!$('amt-e').hidden && !wrong(read())) showErr(''); preview(); });
+$('amt').addEventListener('change', () => { const w = wrong(read()); if (!w) ui.write($('amt'), String(Math.round(read() * 100) / 100)); setTimeout(() => showErr(wrong(read())), 200); });
+document.querySelectorAll('[data-a]').forEach((b) => b.addEventListener('click', () => { ui.write($('amt'), b.dataset.a); showErr(''); preview(); }));
+$('freq').addEventListener('ui:change', (e) => { const was = plan.freq; plan.freq = e.detail.value; if ((was === 'month') !== (plan.freq === 'month')) { plan.on = plan.freq === 'month' ? 15 : 1; days(); } preview(); });
+$('on').addEventListener('change', (e) => { plan.on = Number(e.target.value); preview(); });
+$('from').addEventListener('change', (e) => { plan.bal = Number(e.target.value); preview(); });
+$('form').addEventListener('submit', (e) => { e.preventDefault(); const w = wrong(read()); if (w) { showErr(w); $('amt').focus(); return; } plan.amt = read(); plan.paused = null; plan.skip.clear(); show('plan'); ui.settle($('plan')); $('p-t').focus(); ui.toast('Your plan is running', { kind: 'good' }); });
+function show(id) { for (const x of ['form', 'plan', 'none']) $(x).hidden = x !== id; if (id === 'plan') draw(); else if (id === 'form') preview(); scrollTo(0, 0); }
+/* the running plan */
+function draw() { const f = fund(plan.id), on = plan.freq === 'month' ? (plan.on === 31 ? 'the last day' : `the ${nth(plan.on)}`) : WEEK[plan.on], from = plan.bal === 140 ? 'Bills account' : 'Everyday account';
+  set('p-t', `${M(plan.amt)} into ${f.name} every ${EVERY[plan.freq]}`); set('p-l', `On ${on}, from ${from}`);
+  const all = coming(plan.freq, plan.on, 60), left = plan.paused === null ? all : plan.paused === 0 ? [] : all.filter((c) => c.plan >= D.addMonths(NOW, plan.paused)), next = left.find((c) => !plan.skip.has(D.iso(c.plan)));
+  set('n-l', plan.paused === null ? 'Next buy' : 'Paused. Next buy'); set('next', next ? day(next.buy) : 'When you start it again');
+  $('resume').hidden = plan.paused === null; $('pause').hidden = plan.paused !== null; $('list').parentElement.hidden = plan.paused !== null;
+  $('list').innerHTML = all.slice(0, 4).map((c) => { const k = D.iso(c.plan), off = plan.skip.has(k); return `<li class="${off ? 'off' : ''}"><span class="num"><b>${day(c.buy)}</b>${off ? ' Skipped' : ''}</span><button class="ui-btn ui-btn--sm" data-skip="${k}" aria-label="${off ? 'Buy again on' : 'Skip'} ${day(c.buy)}">${off ? 'Put back' : 'Skip'}</button></li>`; }).join('');
+  const p = plan.past, u = p.reduce((a, b) => a + b[1] / b[2], 0), s = p.reduce((a, b) => a + b[1], 0);
+  $('past').innerHTML = p.length ? `<dl class="ui-dl ui-dl--rows" style="margin-bottom:20px"><div><dt>Paid in</dt><dd class="num">${M(s)}</dd></div><div><dt>Units</dt><dd class="num">${units(u)}</dd></div><div><dt>Average price paid</dt><dd class="num">${ui.money(s / u)}</dd></div></dl><div class="ui-tablewrap"><table class="ui-table ui-table--compact"><thead><tr><th>Date</th><th class="is-num">Price</th><th class="is-num">Units</th></tr></thead><tbody>${p.map((r) => `<tr><td>${r[0]}</td><td class="is-num">${ui.money(r[2])}</td><td class="is-num">${units(r[1] / r[2])}</td></tr>`).join('')}</tbody></table></div>` : `<p class="quiet">Nothing yet. Each buy is listed here with its price.</p>`; }
+$('list').addEventListener('click', (e) => { const b = e.target.closest('[data-skip]'); if (!b) return; const k = b.dataset.skip, off = plan.skip.has(k); off ? plan.skip.delete(k) : plan.skip.add(k); draw(); $('list').querySelector(`[data-skip="${k}"]`).focus(); ui.say(off ? 'Put back' : 'Skipped. The plan goes on after it.'); });
+$('pz').addEventListener('click', (e) => { const b = e.target.closest('[data-n]'); if (!b) return; plan.paused = Number(b.dataset.n); ui.toast.clear(); ui.hide($('pz')); draw(); $('resume').focus(); ui.settle($('resume')); ui.toast('Paused. No money is taken.', { action: 'Undo', onAction() { plan.paused = null; draw(); $('pause').focus(); } }); });
+$('resume').addEventListener('click', () => { plan.paused = null; draw(); $('pause').focus(); ui.toast('Your plan is running again', { kind: 'good' }); });
+$('edit').addEventListener('click', () => { $('what').value = plan.id; $('amt').value = plan.amt; $('from').value = plan.bal; document.querySelectorAll('#freq button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === plan.freq))); days(); show('form'); $('amt').focus(); });
+$('end').addEventListener('close', () => { if ($('end').returnValue === 'end') { show('none'); $('none-t').focus(); } });
+$('again').addEventListener('click', () => { plan.past = []; show('form'); $('what').focus(); });
+$('retry').addEventListener('click', () => { $('miss').hidden = true; plan.past.unshift(['28 Dec 2026', 200, 61.2]); draw(); $('p-t').focus(); ui.toast('Bought 3.268 units for $200', { kind: 'good' }); });
+$('what').value = plan.id; days();
+const PAST = [['15 Dec 2026', 200, 60.9], ['16 Nov 2026', 200, 57.4], ['15 Oct 2026', 200, 58.85], ['15 Sep 2026', 200, 55.1], ['17 Aug 2026', 200, 59.3]];
+if (st === 'running' || st === 'paused' || st === 'missed') { plan.past = st === 'missed' ? PAST.slice(1) : PAST; if (st === 'paused') plan.paused = 3; if (st === 'missed') { $('miss').hidden = false; } show('plan'); } else { if (st === 'error') { $('amt').value = '2'; showErr(wrong(2)); } preview(); }
+</script>
+</body>
+</html>

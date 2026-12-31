@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add a driver for a few days</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } [hidden] { display: none !important; }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, blockquote { margin: 0; } p { text-wrap: pretty; }
+h1 { font-family: var(--font-display); font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); letter-spacing: -.02em; text-wrap: balance; } h1:focus, h2:focus { outline: 0; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); min-height: 56px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); } .top b { font-size: var(--fs-16); letter-spacing: -.01em; }
+.wrap { max-width: 1120px; margin-inline: auto; padding: var(--sp-8) var(--sp-8) var(--sp-16); } .lead { margin-top: 6px; color: var(--text-muted); }
+.got { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--sp-8) var(--sp-12); align-items: start; margin-top: var(--sp-8); grid-template-rows: auto 1fr; } .got > * { grid-column: 1; } .got > aside { grid-column: 2; grid-row: 1 / span 2; }
+.panel { position: sticky; top: 24px; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); padding: var(--sp-6); border: 1px solid var(--line-press); border-radius: var(--r-lg); }
+.big { font-family: var(--font-display); font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .big small { font-size: var(--fs-14); font-weight: var(--fw-regular); letter-spacing: 0; color: var(--text-muted); }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; } .stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } .foot { margin-top: var(--sp-10); }
+.form { display: grid; gap: var(--sp-8); } .who { display: flex; flex-wrap: wrap; gap: 16px; align-items: end; } .who .ui-field { flex: 1 1 200px; } .who .ui-field:last-child { flex: 0 0 auto; } .form h2 { margin-bottom: 8px; }
+.strip { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 3px; margin-top: 12px; } .strip span { height: 12px; border-radius: 3px; background: var(--surface-2); } .strip .on { background: var(--primary); } .ends { display: flex; justify-content: space-between; gap: 12px; margin-top: 8px; font-size: var(--fs-13); color: var(--text-muted); } .ends b { color: var(--text); font-weight: var(--fw-medium); text-align: center; } .ends span:last-child { text-align: right; }
+.got > #done { grid-column: 1; max-width: 480px; }
+.tip { padding: 12px 14px; border-radius: var(--r-md); background: var(--surface-2); display: grid; gap: 8px; justify-items: start; }
+@media (max-width: 860px) { .top { padding: 0 var(--sp-4); } .wrap { padding: var(--sp-6) var(--sp-4) var(--sp-12); } .got { grid-template-columns: minmax(0, 1fr); margin-top: var(--sp-6); } .got > aside { grid-column: 1; grid-row: auto; } .panel { position: static; padding: var(--sp-4); } }
+@media (max-width: 640px) { h1 { font-size: 24px; line-height: 32px; } .ui-cal { width: 100%; } }
+</style>
+</head>
+<body>
+<header class="top"><b>Kerrigan</b><span class="ui-small ui-muted">2021 Arden Corra, 1KD-7QX</span></header>
+<main class="wrap">
+  <h1 id="h" tabindex="-1"></h1><p class="lead" id="lead"></p>
+  <div class="got">
+    <form class="form" id="form" onsubmit="return false">
+      <section class="who"><div class="ui-field"><label class="ui-label" for="nm">Who drives?</label><input class="ui-input" id="nm" autocomplete="off" aria-describedby="nm-e"><p class="ui-error" id="nm-e" hidden><i data-ui-icon="alert sm"></i><span>Write the name on the driving licence.</span></p></div><div class="ui-field"><span class="ui-label" id="al">Age</span><span class="ui-segment" role="group" aria-labelledby="al" id="age"><button type="button" aria-pressed="true" data-value="25">25 or over</button><button type="button" aria-pressed="false" data-value="18">Under 25</button></span></div></section>
+      <section><h2>First and last day</h2><div class="ui-cal" id="cal" data-ui-calendar data-mode="range" data-value="2027-01-02/2027-01-04" data-min="2026-12-28"></div></section>
+    </form>
+    <aside class="panel" id="panel" aria-label="Price"><div aria-live="polite"><p class="ui-muted" id="p-d"></p><p class="big" id="p-n"></p></div><div><div class="strip" id="strip" aria-hidden="true"></div><p class="ends" id="ends"></p></div><div class="tip" id="tip" hidden><p></p><button class="ui-btn ui-btn--sm" type="button" id="year">Add for the whole year</button></div><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" type="button" id="go"></button><p class="ui-small ui-muted">Same cover as you. $800 excess, or $1,600 under 25.</p></aside>
+    <aside class="panel" id="done" aria-label="Cover" hidden></aside>
+  </div>
+  <p class="ui-small ui-muted foot">Example data.</p>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], W = (n) => `${n < 0 ? '−' : ''}$${Math.round(Math.abs(n)).toLocaleString('en-AU')}`;
+const D = ui.date, YEAR = { 25: 86, 18: 310 }, DAY = { 25: 6.9, 18: 14.5 }; let a, b, age, run;
+const nice = (d) => `${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`, long = (d) => `${D.DAYS[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}`, n = () => Math.round((b - a) / 864e5) + 1, first = () => $('#nm').value.trim().split(' ')[0] || 'Another driver', price = () => n() * DAY[age];
+const nowToday = () => D.iso(a) === '2026-12-28';
+function draw() {
+  $('#h').textContent = 'Let somebody else drive for a few days'; $('#lead').textContent = 'It ends by itself. Your own cover and price stay as they are.';
+  const from = D.addDays(a, -3), tot = Math.min(n() + 6, 40); $('#strip').innerHTML = Array.from({ length: tot }, (_, i) => `<span${i >= 3 && i < 3 + n() ? ' class="on"' : ''}></span>`).join('');
+  $('#ends').innerHTML = `<span>Only you</span><b>You and ${ui.escape(first())}</b><span>Only you</span>`;
+  $('#p-d').textContent = n() === 1 ? `1 day, ${long(a)}` : `${n()} days, ${nice(a)} to ${nice(b)}`; $('#p-n').textContent = ui.money(price());
+  const dear = price() > YEAR[age]; $('#tip').hidden = !dear; $('#tip p').textContent = `The whole year costs less: ${W(YEAR[age])} until 14 September.`; $('#go').textContent = nowToday() ? 'Pay and start now' : `Pay ${ui.money(price())}`;
+}
+function end(kind, quiet) {
+  $('#panel').hidden = $('#form').hidden = true; const d = $('#done'); d.hidden = false; const nm = ui.escape(first()), act = kind === 'now' || nowToday();
+  $('#h').textContent = kind === 'year' ? `${first()} can drive until 14 September` : act ? `${first()} can drive now, until ${long(b)}` : `${first()} can drive from ${long(a)}`; $('#lead').textContent = kind === 'year' ? 'Added to your policy for the whole year.' : `The last day is ${long(b)}, up to midnight. After that only you are covered.`;
+  d.innerHTML = `<dl class="ui-dl ui-dl--start"><dt>Paid</dt><dd>${kind === 'year' ? ui.money(YEAR[age]) : ui.money(price())}, card ending 4471</dd><dt>Reminder</dt><dd>${kind === 'year' ? 'With your renewal' : `Message to both of you on ${nice(b)}, 6 pm`}</dd></dl><div class="acts"><button class="ui-btn ui-btn--primary" type="button" id="snd">Send ${nm} the proof</button><button class="ui-btn" type="button" id="stop">${act && kind !== 'year' ? 'End today' : 'Cancel'}</button></div>`;
+  $('#snd').onclick = () => { const x = $('#snd'); x.className = 'ui-btn ui-btn--done'; x.setAttribute('aria-disabled', 'true'); x.innerHTML = `${ui.icon('check')}Proof sent`; ui.say('Proof sent'); };
+  $('#stop').onclick = () => { d.hidden = true; $('#panel').hidden = $('#form').hidden = false; draw(); $('#h').focus(); ui.toast(act && kind !== 'year' ? `Ended. ${first()} is covered until midnight, the rest is paid back.` : 'Cancelled. The money goes back to your card.'); };
+  if (!quiet) { ui.settle(d); scrollTo(0, 0); $('#h').focus({ preventScroll: true }); }
+}
+const ok = () => { const bad = !$('#nm').value.trim(); $('#nm-e').hidden = !bad; $('#nm').toggleAttribute('aria-invalid', false); if (bad) { $('#nm').setAttribute('aria-invalid', 'true'); $('#nm').focus(); } return !bad; };
+$('#go').onclick = () => ok() && end('days'); $('#year').onclick = () => ok() && end('year');
+$('#nm').oninput = () => { if ($('#nm').value.trim()) { $('#nm-e').hidden = true; $('#nm').removeAttribute('aria-invalid'); } draw(); };
+$('#age').addEventListener('ui:change', (e) => { age = +e.detail.value; draw(); }); $('#cal').addEventListener('ui:change', (e) => { const { from, to, value } = e.detail; const [x, y] = String(value).split('/'); if (!x) return; a = D.fromIso(x); b = D.fromIso(y || x); draw(); });
+document.addEventListener('ui:state', () => { const s = ui.state, [x, y] = { 'whole-year-costs-less': ['2027-01-02', '2027-01-20'], 'driving-now': ['2026-12-28', '2026-12-31'] }[s] ?? ['2027-01-02', '2027-01-04']; a = D.fromIso(x); b = D.fromIso(y); age = s === 'under-25' ? 18 : 25; $$('#age button').forEach((q) => q.setAttribute('aria-pressed', +q.dataset.value === age)); $('#nm').value = 'Jonas Karlsson'; queueMicrotask(() => $('#cal').uiSet?.(`${x}/${y}`)); addEventListener('load', () => $('#cal').uiSet?.(`${x}/${y}`), { once: true }); $('#panel').hidden = $('#form').hidden = false; $('#done').hidden = true; draw(); if (s === 'driving-now') end('now', 1); if (s === 'added') end('days', 1); });
+</script>
+</body>
+</html>

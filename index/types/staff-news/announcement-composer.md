@@ -77,3 +77,4 @@ One column with the preview below the form. Send and Send later stand at the bot
 - [Post and broadcast composers](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers.md): Write once for many readers, see how it will look, and send it at the right time.
 - [Email campaigns and sequences](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md): Write to many people at once, or in steps over time, without a mistake that cannot be taken back.
 - [Company news feed](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-news/company-news-feed.md): Posts to all staff, newest first, with likes and comments. Must-reads wait on top.
+- Alternative to [Investor update editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/startup-fundraising/investor-update-editor.md) in Start-up fundraising and investor updates: Numbers are filled in from the books. You add good news, bad news and requests, then send.

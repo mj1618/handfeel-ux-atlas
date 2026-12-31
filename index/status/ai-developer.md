@@ -361,7 +361,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Branches and tags list `branch-list` | screen | 21 | built | `code-history-and-branches` | 1 of 3 | Which branches live, which can go |
 | Cloud workspace launcher `cloud-workspace-launcher` | screen | 21 | built | `cloud-workspaces` | 3 of 3 | Start, stop and size a ready work machine |
 | Code that changes step by step `code-step-story` | component | 21 | reviewed | `code-blocks` `docs-pages` | 2 of 2 | Explain code by showing how it grows |
-| Code coverage `coverage-view` | screen | 21 | mapped |  | 0 of 3 | Which lines no test touched |
+| Code coverage `coverage-view` | screen | 21 | built | `automated-tests` | 5 of 5 | Which lines no test touched |
 | Data quality monitor `data-freshness-monitor` | screen | 21 | built | `data-catalogues` | 1 of 4 | Late, missing or odd data before people notice |
 | Dependencies list `dependency-list` | screen | 21 | built | `security-vulnerabilities` | 1 of 3 | Parts a project uses, how old and how safe |
 | Dependency update `dependency-update` | component | 21 | built | `code-package-pages` | 1 of 2 | What a newer part brings and what may break |
@@ -369,14 +369,14 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Document database browser `document-database-browser` | screen | 21 | mapped |  | 0 of 0 | Records as folding trees with filter |
 | Page inspector `element-inspector` | screen | 21 | built | `browser-dev-tools` | 1 of 4 | The page as a tree, with styles and sizes |
 | Trail before an error `event-breadcrumbs` | component | 21 | built | `error-tracking` | 1 of 3 | What someone did just before it broke |
-| Extension on a page `extension-page-overlay` | component | 21 | mapped |  | 0 of 3 | What an add-on shows inside another site |
+| Extension on a page `extension-page-overlay` | component | 21 | built | `extension-and-add-on-panels` | 3 of 3 | What an add-on shows inside another site |
 | Firewall rules `firewall-rules` | screen | 21 | built | `firewall-and-bot-rules` | 4 of 4 | Who may reach what, in order |
 | Function editor in the browser `function-editor` | screen | 21 | built | `code-editors` | 1 of 3 | Small code that runs on an event, with a test |
 | Labelling queue `labelling-queue` | screen | 21 | built | `image-labelling` | 1 of 1 | Next task with keys, guide and progress |
 | AI model on this device `local-model-download` | component | 21 | mapped |  | 0 of 2 | Fetch a model, see its size, and ask it offline |
 | Migration list `migration-list` | screen | 21 | mapped |  | 0 of 0 | Applied and waiting changes in order |
 | New project form `new-repository` | flow | 21 | built | `repository-settings` | 3 of 3 | Name, who can see it and what it starts with |
-| Risky command guard `paste-guard` | component | 21 | mapped |  | 0 of 2 | Stop a harmful or many-line paste before it runs |
+| Risky command guard `paste-guard` | component | 21 | built | `dangerous-command-warnings` | 3 of 3 | Stop a harmful or many-line paste before it runs |
 | Go to and peek at a definition `peek-definition` | component | 21 | built | `code-navigation` | 1 of 3 | Look at the source of a name without losing your place |
 | Quality score list `quality-score-list` | component | 21 | built | `data-catalogues` | 1 of 1 | Check rows one by one |
 | Query fields `query-parameters` | component | 21 | built | `code-editors` | 1 of 3 | Values readers can change without touching the query |
@@ -398,7 +398,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Code owners and reviewers `code-owners` | component | 20 | built | `repository-settings` | 2 of 2 | Who must look at which files |
 | Column masking rules `column-masking-rules` | component | 20 | built | `permissions` | 1 of 1 | Who sees full, part or none |
 | Commit page `commit-page` | page | 20 | built | `code-history-and-branches` | 1 of 2 | One change with its message and files |
-| Connection colour label `connection-colour-label` | element | 20 | mapped |  | 0 of 0 | Colour that says live or test |
+| Connection colour label `connection-colour-label` | element | 20 | built | `dangerous-command-warnings` | 1 of 1 | Colour that says live or test |
 | Containers and pods `container-list` | screen | 20 | mapped |  | 0 of 5 | What runs, how loaded and how often it restarted |
 | Accepted exceptions with a reason `excluded-violations` | component | 20 | built | `security-vulnerabilities` | 1 of 4 | Mark a found fault as accepted, say why, and still see it in its own list |
 | Fact check marks `fact-check-marks` | component | 20 | built | `writing-help` | 1 of 1 | Marks lines the data does not back |
@@ -447,7 +447,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Shared coding room `pair-coding-room` | screen | 19 | mapped |  | 0 of 2 | Two people in one editor, with talk and a run button |
 | Performance recording `performance-recording` | screen | 19 | mapped |  | 0 of 2 | Lanes of work over time, to find the slow part |
 | Pipeline editor `pipeline-editor` | screen | 19 | mapped |  | 0 of 2 | Write build steps and see if they are right |
-| Plug-in panel `plugin-panel` | component | 19 | mapped |  | 0 of 3 | An outside tool in a frame of the host |
+| Plug-in panel `plugin-panel` | component | 19 | built | `extension-and-add-on-panels` | 4 of 4 | An outside tool in a frame of the host |
 | Remote machine picker `remote-connection-picker` | component | 19 | built | `cloud-workspaces` | 2 of 2 | Choose which machine to work on |
 | Start a run with values `run-pipeline-form` | flow | 19 | mapped |  | 0 of 2 | Choose branch and values, then run |
 | Schema compare `schema-compare` | screen | 19 | mapped |  | 0 of 0 | Differences of two databases with a script |
@@ -457,10 +457,10 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Code colour theme picker `syntax-theme-picker` | component | 19 | reviewed | `colour-pickers` | 1 of 3 | Try colour sets on real code |
 | Made-up data generator `synthetic-data` | screen | 19 | mapped |  | 0 of 3 | Fill a table with believable test rows |
 | Test data panel `test-cards-panel` | component | 19 | mapped |  | 0 of 2 | Ready test cards, people and dates to try a flow |
-| Test recorder `test-recorder` | screen | 19 | mapped |  | 0 of 2 | Click through once and get a repeatable test |
+| Test recorder `test-recorder` | screen | 19 | built | `automated-tests` | 2 of 2 | Click through once and get a repeatable test |
 | Voice cloning set-up `voice-cloning` | flow | 19 | built | `sound-and-voice-settings` | 1 of 4 | Read some lines so a machine can speak in that voice |
 | Web scraper set-up `web-scraper-setup` | flow | 19 | built | `imports-exports` | 1 of 3 | Point at a page and say what to collect |
-| Trust this project `workspace-trust-prompt` | component | 19 | mapped |  | 0 of 2 | Open strange files safely until trusted |
+| Trust this project `workspace-trust-prompt` | component | 19 | built | `dangerous-command-warnings` | 2 of 2 | Open strange files safely until trusted |
 | Talking avatar video maker `avatar-video-maker` | screen | 18 | mapped |  | 0 of 2 | A made-up speaker reads a script |
 | Certificate details `certificate-viewer` | component | 18 | mapped |  | 0 of 2 | Who signed, for whom and until when |
 | Needed command tools and their state `command-tools-status` | component | 18 | mapped |  | 0 of 2 | Which outside command programs are found on this machine, their version, and how to install or update |

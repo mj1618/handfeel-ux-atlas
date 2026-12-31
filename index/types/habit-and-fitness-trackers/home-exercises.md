@@ -73,6 +73,7 @@ Picture on top over the full width, then name, amount, steps, sets and the butto
 - tv: The movement large, next with the remote.
 - tablet: Stands on the floor, picture and button side by side.
 - print: A sheet with drawings and boxes.
+- Equivalent to [Session checklist with sets and pain](https://mj1618.github.io/handfeel-ux-atlas/index/types/wound-and-therapy-records/therapy-session-checklist.md) in Wound photos and therapy progress: Tick a circle for each set while he trains; ask the pain before and after.
 
 ## Also consider
 
@@ -81,4 +82,3 @@ Picture on top over the full width, then name, amount, steps, sets and the butto
 - [Faces scale](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries/faces-scale.md) in Food, mood and health diaries: Five faces from awful to great with a word below each; press the one that fits.
 - Alternative to [Breathing exercise with a moving shape](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/breathe-with-the-shape.md): Breathe in while the shape grows and out while it shrinks, for the minutes you set.
 - Alternative to [Rate the effort, then the summary](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-tracking/rate-effort-first.md) in Start, follow and finish a workout: “How hard was it?” with five answers comes first. Then what went well and what is next.
-- Alternative to [Your camera beside the trainer](https://mj1618.github.io/handfeel-ux-atlas/index/types/follow-along-sessions/camera-beside-the-trainer.md) in Follow-along workouts and meditation: See yourself next to the trainer; a line shows how low to go and only clean reps count.

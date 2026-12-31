@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Change the car on your policy</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } [hidden] { display: none !important; }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, blockquote { margin: 0; } p { text-wrap: pretty; }
+h1 { font-family: var(--font-display); font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); letter-spacing: -.02em; text-wrap: balance; } h1:focus, h2:focus { outline: 0; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); min-height: 56px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); } .top b { font-size: var(--fs-16); letter-spacing: -.01em; }
+.wrap { max-width: 1120px; margin-inline: auto; padding: var(--sp-8) var(--sp-8) var(--sp-16); } .lead { margin-top: 6px; color: var(--text-muted); }
+.got { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--sp-8) var(--sp-12); align-items: start; margin-top: var(--sp-8); grid-template-rows: auto 1fr; } .got > * { grid-column: 1; } .got > aside { grid-column: 2; grid-row: 1 / span 2; }
+.panel { position: sticky; top: 24px; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); padding: var(--sp-6); border: 1px solid var(--line-press); border-radius: var(--r-lg); }
+.big { font-family: var(--font-display); font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .big small { font-size: var(--fs-14); font-weight: var(--fw-regular); letter-spacing: 0; color: var(--text-muted); }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; } .stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } .foot { margin-top: var(--sp-10); }
+.form { display: grid; gap: var(--sp-8); } .form h2 { margin-bottom: 12px; } .find { display: flex; gap: 8px; max-width: 420px; } .find .ui-input { text-transform: uppercase; font-variant-numeric: tabular-nums; } .car { display: flex; gap: 12px; align-items: flex-start; margin-top: 12px; } .car .ui-icon { flex: none; margin-top: 2px; } .car small { display: block; color: var(--text-muted); font-size: var(--fs-13); } .date { max-width: 420px; } .more { margin-top: 12px; }
+.old { color: var(--text-muted); text-decoration: line-through; } .done { max-width: 560px; display: grid; gap: 16px; justify-items: start; } .done .ui-dl { width: 100%; }
+@media (max-width: 860px) { .top { padding: 0 var(--sp-4); } .wrap { padding: var(--sp-6) var(--sp-4) var(--sp-12); } .got { grid-template-columns: minmax(0, 1fr); margin-top: var(--sp-6); } .got > aside { grid-column: 1; grid-row: auto; } .panel { position: static; padding: var(--sp-4); } }
+@media (max-width: 640px) { h1 { font-size: 24px; line-height: 32px; }  }
+</style>
+</head>
+<body>
+<header class="top"><b>Kerrigan</b><span class="ui-small ui-muted">Your car insurance</span></header>
+<main class="wrap">
+  <div id="work"><h1 id="h" tabindex="-1" aria-live="polite"></h1><p class="lead">Now insured: 2021 Arden Corra, 1KD-7QX.</p>
+  <div class="got">
+    <form class="form" id="form" novalidate>
+      <section><h2><label for="plate">New car’s number plate</label></h2><div class="find"><input class="ui-input" id="plate" autocomplete="off" aria-describedby="car"><button class="ui-btn ui-btn--lg" id="look">Find car</button></div><div class="car" id="car" aria-live="polite"></div></section>
+      <section class="rest"><h2><label for="from">From which day?</label></h2><div class="date"><div class="ui-control" data-ui-date id="dbox"><input class="ui-input" id="from" data-value="2027-01-04" data-min="2026-12-28" data-max="2027-09-13" aria-describedby="from-h"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div><p class="ui-help" id="from-h" style="margin-top:6px"></p></div></section>
+      <fieldset class="ui-choices rest" id="oldc"><legend><h2>And the old car?</h2></legend><label class="ui-choice"><input class="ui-radio" type="radio" name="old" value="0" checked><span class="ui-choice__text"><span>It goes the same day</span><span class="ui-small ui-muted" id="o0"></span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="old" value="14"><span class="ui-choice__text"><span>I still need it for 14 days</span><span class="ui-small ui-muted" id="o1"></span></span></label></fieldset>
+    </form>
+    <aside class="panel" id="panel" aria-label="Price"></aside>
+  </div></div>
+  <section class="done" id="done" hidden></section>
+  <p class="ui-small ui-muted foot">Example data. Try 1VP-3HN, 2CC-8LM (costs less) or 1ZZ-9ZZ (needs a call).</p>
+</main>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="card" aria-labelledby="card-t"><button class="ui-sheet__grip" type="button" aria-label="Close"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="card-t">Proof of insurance</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack" id="c-in"></div></dialog>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], W = (n) => `${n < 0 ? '−' : ''}$${Math.round(Math.abs(n)).toLocaleString('en-AU')}`;
+const CARS = { '1VP3HN': ['2024 Belmar Tova', 'Electric, 5 doors, white', 1392], '2CC8LM': ['2019 Nettle Mini', '1.2 petrol, 3 doors, green', 984], '1ZZ9ZZ': ['2025 Vantor GT', '4.0 petrol, 2 doors, black', 0] };
+const OLD = 1104, D = ui.date, END = D.fromIso('2027-09-14'), key = (t) => t.toUpperCase().replace(/[^A-Z0-9]/g, '');
+let plate, from, keep, bad;
+const days = () => Math.round((END - from) / 864e5), nice = (d) => `${d.getDate()} ${D.MONTHS[d.getMonth()]}`, car = () => CARS[plate];
+const due = () => (car()[2] - OLD) * days() / 365 + (keep ? 3.2 * keep : 0);
+function draw() {
+  const c = car(), ok = c && c[2], diff = ok ? c[2] - OLD : 0, today = D.iso(from) === '2026-12-28';
+  $('#h').textContent = ok ? `The new car costs ${W(Math.abs(diff))} ${diff > 0 ? 'more' : 'less'} a year` : c ? 'We need to talk about this car' : 'Change the car on your policy';
+  $('#car').innerHTML = c ? `${ui.icon(ok ? 'check-circle' : 'phone')}<span><b>${c[0]}</b><small>${ok ? c[1] : 'We cannot price it online. Your policy has not changed.'}</small></span>` : bad ? `${ui.icon('alert')}<span><b>No car with this plate</b><small>Look at the plate again, or call 1800 555 014 if the car is not registered yet.</small></span>` : '';
+  $$('.rest').forEach((x) => { x.hidden = !ok; }); $('#look').classList.toggle('ui-btn--primary', !c);
+  if (!ok) { $('#panel').innerHTML = c ? '<p class="big">1800 555 014</p><p class="ui-muted">Every day, 8 am to 8 pm. Do not drive the new car before we have said yes.</p><a class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" href="tel:1800555014">Call now</a>' : '<p class="ui-muted">You pay now, for the Arden Corra</p><p class="big">$1,104 <small>a year</small></p><p class="ui-small ui-muted">You see the new price before anything changes.</p>'; return; }
+  $('#from-h').textContent = today ? 'Covered from the moment you press the button.' : `Covered from midnight. Until then the new car is not covered.`;
+  $('#o0').textContent = `Its cover ends when the new one starts, on ${nice(from)}.`; $('#o1').textContent = `Both cars are covered until ${nice(D.addDays(from, 14))}. $44.80 in all.`;
+  const d = due(); $('#panel').innerHTML = `<div aria-live="polite"><p class="ui-muted">${d < 0 ? 'You get back' : 'To pay today'}</p><p class="big">${ui.money(Math.abs(d))}</p><p class="ui-small ui-muted">For the ${days()} days until 14 September. ${d < 0 ? 'Back on' : 'With'} card ending 4471.</p></div><dl class="ui-dl"><dt>Price a year</dt><dd class="ui-num"><span class="old">${W(OLD)}</span> ${W(c[2])}</dd><dt>Excess</dt><dd>$800, the same</dd><dt>Change fee</dt><dd>None</dd></dl><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block ui-btn--wrap" type="button" id="go">Change car ${today ? 'now' : `from ${nice(from)}`}</button>`;
+  $('#go').onclick = () => { if ($('#from').getAttribute('aria-invalid') === 'true') return $('#from').focus(); $('#go').setAttribute('aria-busy', 'true'); setTimeout(() => end(), 600); };
+}
+function end(quiet) {
+  const c = car(), today = D.iso(from) === '2026-12-28', d = due(); $('#work').hidden = true; const e = $('#done'); e.hidden = false;
+  e.innerHTML = `<h1 tabindex="-1">Your ${c[0].slice(5)} is covered ${today ? 'now' : `from ${nice(from)}`}</h1><dl class="ui-dl ui-dl--start"><dt>${d < 0 ? 'You get back' : 'Paid'}</dt><dd>${ui.money(Math.abs(d))}, card ending 4471</dd><dt>Arden Corra</dt><dd>Covered until ${nice(D.addDays(from, keep))}${today && !keep ? ', this evening at midnight' : ''}</dd><dt>New insurance card</dt><dd>${today ? 'Ready' : `Ready now, valid from ${nice(from)}`}</dd></dl><div class="acts"><button class="ui-btn ui-btn--primary" type="button" data-ui-dialog="card">Show the new card</button><button class="ui-btn" type="button" id="undo">Undo the change</button></div>`;
+  $('#c-in').innerHTML = `<p class="big">${plate.slice(0, 3)}-${plate.slice(3)}</p><p>${c[0]}</p><p class="ui-muted">Imogen Karlsson, policy K-88213<br>Valid ${nice(from)} ${from.getFullYear()} to 14 September 2027</p>`;
+  $('#undo').onclick = () => { e.hidden = true; $('#work').hidden = false; draw(); $('#h').focus(); ui.toast('Undone. The Arden Corra stays insured.'); };
+  if (!quiet) { ui.settle(e); scrollTo(0, 0); $('h1', e).focus({ preventScroll: true }); }
+}
+$('#form').onsubmit = (e) => { e.preventDefault(); plate = key($('#plate').value); bad = !CARS[plate]; draw(); if (bad) { $('#plate').setAttribute('aria-invalid', 'true'); $('#plate').focus(); } else $('#plate').removeAttribute('aria-invalid'); };
+$('#plate').addEventListener('input', () => { if (key($('#plate').value) !== plate) { plate = ''; bad = false; $('#plate').removeAttribute('aria-invalid'); draw(); } });
+$('#dbox').addEventListener('ui:change', (e) => { if (e.detail.value) { from = D.fromIso(e.detail.value); draw(); } }); $('#oldc').addEventListener('change', (e) => { keep = +e.target.value; draw(); });
+document.addEventListener('ui:state', () => { const s = ui.state; plate = { empty: '', 'costs-less': '2CC8LM', 'needs-a-call': '1ZZ9ZZ', 'not-found': '' }[s] ?? '1VP3HN'; bad = s === 'not-found'; keep = s === 'keep-both-cars' ? 14 : 0; from = D.fromIso('2027-01-04'); $('#plate').value = bad ? '1VP-3HM' : plate && `${plate.slice(0, 3)}-${plate.slice(3)}`; $('#plate').toggleAttribute('aria-invalid', false); $(`#oldc input[value="${keep}"]`).checked = true; $('#work').hidden = false; $('#done').hidden = true; draw(); if (s === 'changed') end(1); });
+</script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Influencer search with filters</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h2, h3 { margin: 0; }
+.filters { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)); gap: var(--sp-3); align-items: end; }
+.filters[hidden] { display: none; }
+.count { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); align-items: center; justify-content: space-between; }
+.count h2 { font-size: var(--fs-16); line-height: var(--lh-16); }
+.big { font-size: var(--fs-16); font-weight: var(--fw-strong); }
+.who { display: flex; gap: var(--sp-3); align-items: center; min-width: 0; }
+.who > div { min-width: 0; }
+.who button { text-align: start; min-height: 24px; overflow-wrap: anywhere; font-weight: var(--fw-strong); }
+.flag { display: flex; gap: var(--sp-1); align-items: center; color: var(--warn); font-size: var(--fs-13); }
+.cell2 { display: grid; justify-items: end; }
+.pick { min-width: 116px; }
+.bar { position: sticky; bottom: 0; z-index: 3; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); padding: var(--sp-3) var(--sp-4); background: var(--surface-float); border: 1px solid var(--line); border-radius: var(--r-lg) var(--r-lg) 0 0; box-shadow: var(--shadow); }
+.bar p { flex: 1 1 260px; margin: 0; }
+.share { display: grid; grid-template-columns: 112px minmax(0, 1fr) 44px; gap: var(--sp-2); align-items: center; }
+.share i { display: block; height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
+.share i::before { content: ""; display: block; height: 100%; width: calc(var(--v) * 1%); background: var(--c1); }
+.share b { text-align: end; }
+.preview { white-space: pre-wrap; border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--sp-3); margin: 0; }
+@media (max-width: 860px) { .filters { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+@media (max-width: 640px) {
+  .filters > :first-child, .filters > :last-child { grid-column: 1 / -1; }
+  #rows td[data-m=title] { grid-column: 1 / -1; padding-bottom: var(--sp-2); }
+  .cell2 { justify-items: start; } .cell2.is-end { justify-items: end; }
+  .bar { margin-inline: calc(var(--sp-4) * -1); border-radius: 0; border-inline: 0; } .bar p { flex-basis: 100%; }
+  .bar .ui-btn { flex: 1; }
+}
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Find influencers</h1></div></header>
+  <form class="filters" id="filters" role="search">
+    <div class="ui-field"><label class="ui-label" for="q">Topic or name</label>
+      <div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" value="cooking" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></div>
+    <div class="ui-field"><label class="ui-label" for="size">Followers</label><span class="ui-select"><select id="size"><option value="0-9e9">Any number</option><option value="0-10000">Under 10,000</option><option value="10000-100000">10,000 to 100,000</option><option value="100000-9e9">Over 100,000</option></select></span></div>
+    <div class="ui-field"><label class="ui-label" for="home">Audience in Australia</label><span class="ui-select"><select id="home"><option value="0">Any share</option><option value="25">A quarter or more</option><option value="50" selected>Half or more</option><option value="75">Three quarters or more</option></select></span></div>
+    <div class="ui-field"><label class="ui-label" for="eng">Engagement</label><span class="ui-select"><select id="eng"><option value="0">Any</option><option value="1">Usual or better</option><option value="1.5">Far better than usual</option></select></span></div>
+  </form>
+  <section class="ui-stack" aria-labelledby="n">
+    <div class="count"><h2 id="n" aria-live="polite"></h2>
+      <label class="ui-row"><span class="ui-small ui-muted">Sort by</span><span class="ui-select ui-select--sm"><select id="sort"><option value="reach">Reach in Australia</option><option value="lift">Engagement</option><option value="fee">Lowest price</option></select></span></label></div>
+    <div class="ui-tablewrap" id="wrap"><table class="ui-table ui-table--roomy ui-table--reflow">
+      <thead><tr><th>Influencer</th><th class="is-num">Reach in Australia</th><th class="is-num">Engagement</th><th class="is-num">One post</th><th><span class="ui-sr">Shortlist</span></th></tr></thead><tbody id="rows"></tbody></table></div>
+    <div class="ui-empty" id="none" hidden><i data-ui-icon="search"></i><h3 id="none-t"></h3><p id="none-p"></p><div class="ui-empty__actions" id="none-a"></div></div>
+  </section>
+  <div class="bar" id="bar" data-ui-foot hidden><p id="bar-t"></p><button class="ui-btn" id="see">See shortlist</button><button class="ui-btn ui-btn--primary" id="write"></button></div>
+</main>
+
+<dialog class="ui-dialog ui-dialog--drawer" id="card" aria-labelledby="card-n">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="card-n"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack ui-stack--lg" id="card-b"></div>
+  <div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" id="card-pick"></button></div>
+</dialog>
+
+<dialog class="ui-dialog ui-dialog--lg ui-dialog--sheet" id="mail" data-ui-strict aria-labelledby="mail-t">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="mail-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack">
+    <div class="ui-field"><label class="ui-label" for="msg">Message</label><textarea class="ui-textarea" id="msg" rows="9" autofocus aria-describedby="msg-h"></textarea><p class="ui-help" id="msg-h">{name} and {topic} are filled in for each person.</p></div>
+    <p class="preview" id="pre" aria-live="polite"></p>
+  </div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Not yet</button><button class="ui-btn ui-btn--primary" id="send"></button></div>
+</dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const plural = (n, one, many = one + 's') => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+const initials = (n) => n.split(' ').map((w) => w[0]).slice(0, 2).join('');
+const avatar = (n, size = '') => `<span class="ui-avatar ${size} ui-avatar--${[...n].reduce((a, c) => a + c.charCodeAt(0), 0) % 6 + 1}" aria-hidden="true">${initials(n)}</span>`;
+// name, handle, followers, engagement %, usual % for that size, % in Australia, % of followers that are real, topics, price, last posts, warning
+const people = [
+  ['Tessa Marchetti', 'tessacooksdinner', 64200, 6.1, 3, 78, 94, ['weeknight cooking', 'one-pan meals'], 450, [['Six dinners, one pan', 88400], ['What I cook when nobody is hungry', 41200], ['Is a cheap pan worth it?', 73900]]],
+  ['Hamish Dell', 'hamishonthegrill', 118000, 3.9, 2.2, 66, 91, ['barbecue', 'outdoor cooking'], 1100, [['Lamb shoulder, four hours', 162000], ['Steak in a steel pan', 98100], ['Cleaning a grill properly', 57300]]],
+  ['Priya Raghunathan', 'priyas.small.kitchen', 38700, 7.4, 3, 71, 96, ['Indian cooking', 'small kitchens'], 380, [['Dosa without a special pan', 52900], ['My eight kitchen tools', 61800], ['Dal for a whole week', 30500]]],
+  ['The Sunday Table (Annika and Bartholomew Wetherington)', 'thesundaytable', 204500, 2.4, 1.8, 58, 88, ['family cooking', 'baking'], 1900, [['Roast for eleven people', 231000], ['Our Christmas table', 187000], ['Bread for beginners', 120400]]],
+  ['Lewis Okafor', 'lewis.eats.well', 21300, 5.2, 4, 83, 93, ['student cooking', 'budget meals'], 220, [['Dinner for $4', 47800], ['Eggs, five ways', 22100], ['First flat, first pan', 35600]]],
+  ['Mei-Lin Cho', 'meilinwoks', 91800, 4.6, 2.6, 54, 95, ['wok cooking', 'Chinese home cooking'], 820, [['Seasoning a steel wok', 140200], ['Fried rice, no sticking', 118700], ['Greens in two minutes', 66100]]],
+  ['Dario Fenn', 'dariofenn', 156000, 0.9, 2, 61, 47, ['cooking', 'travel'], 1400, [['Kitchen tour', 21900], ['Pasta in Puglia', 26400], ['New apron', 9800]], 'Gained 58,000 followers in one week in October'],
+  ['Ruth Abelard', 'ruthbakesbread', 8900, 9.1, 5, 88, 97, ['bread', 'baking', 'slow cooking'], 120, [['Loaf in a frying pan', 19400], ['Starter questions', 7200], ['Rye, again', 6900]]],
+  ['Cooper Vance', 'campfirecooper', 47100, 5.8, 3, 74, 92, ['camp cooking', 'outdoors'], 400, [['One pan, three days', 69000], ['Damper that works', 38800], ['What I pack', 44700]]],
+  ['Sofia Lindqvist', 'nordickitchennotes', 73400, 5.0, 2.8, 12, 95, ['Nordic cooking', 'baking'], 690, [['Pancakes, thin ones', 91000], ['Cardamom buns', 70200], ['Pickles', 28100]]],
+  ['Jack Tremaine', 'jackfixesthings', 132000, 4.1, 2.1, 69, 93, ['repairs', 'home'], 980, [['Fix it or bin it?', 203000], ['Loose pan handle', 155000], ['Sharpen a knife', 131000]]],
+  ['Noor Haddad', 'noorathome', 55600, 4.4, 3, 72, 90, ['home', 'small spaces'], 420, [['Under-sink order', 60100], ['Kitchen in 4 square metres', 83000], ['Renting well', 37700]]],
+].map(([name, handle, followers, eng, usual, home, real, topics, fee, posts, flag]) => ({ name, handle, followers, eng, usual, home, real, topics, fee, posts, flag, lift: eng / usual, reach: Math.round(followers * home * real / 1e6) * 100, first: name.startsWith('The ') ? 'Annika and Bartholomew' : name.split(' ')[0] }));
+const list = new Set(ui.state === 'shortlist' ? ['tessacooksdinner', 'priyas.small.kitchen', 'campfirecooper'] : []), written = new Set();
+const q = $('#q'), size = $('#size'), home = $('#home'), eng = $('#eng'), sort = $('#sort');
+if (ui.state === 'no-match') { q.value = 'cooking'; size.value = '0-10000'; home.value = '75'; eng.value = '1.5'; q.value = 'baking for restaurants'; }
+const n = (x) => x.toLocaleString('en-AU'), dollars = (x) => '$' + n(x);
+const by = (h) => people.find((p) => p.handle === h);
+const found = (o = {}) => {
+  const v = { q: q.value.trim(), size: size.value, home: +home.value, eng: +eng.value, ...o }, [lo, hi] = v.size.split('-').map(Number);
+  return people.filter((p) => ui.matches([p.name, p.handle, ...p.topics].join(' '), v.q) && p.followers >= lo && p.followers <= hi && p.home >= v.home && p.lift >= v.eng);
+};
+const pickLabel = (p) => written.has(p.handle) ? '<button class="ui-btn ui-btn--sm ui-btn--done pick" aria-disabled="true">Written to</button>'
+  : `<button class="ui-btn ui-btn--sm ui-btn--toggle pick" data-pick="${p.handle}" aria-pressed="${list.has(p.handle)}" aria-label="Shortlist ${esc(p.name)}">${ui.icon(list.has(p.handle) ? 'check' : 'plus', 'sm')}${list.has(p.handle) ? 'Shortlisted' : 'Shortlist'}</button>`;
+const engText = (p) => p.lift >= 1.5 ? `${p.usual}% is usual` : p.lift < .7 ? `Low: ${p.usual}% is usual` : `${p.usual}% is usual`;
+let mine = false;
+function draw() {
+  if (!list.size) mine = false;
+  const hits = (mine ? [...list].map(by) : found()).sort({ reach: (a, b) => b.reach - a.reach, lift: (a, b) => b.lift - a.lift, fee: (a, b) => a.fee - b.fee }[sort.value]);
+  $('#filters').hidden = mine; $('#see').textContent = mine ? 'Back to search' : 'See shortlist';
+  $('#n').textContent = mine ? 'Your shortlist' : hits.length ? plural(hits.length, 'influencer') + (q.value.trim() ? ` for “${q.value.trim()}”` : '') : 'Nobody fits';
+  $('#rows').innerHTML = hits.map((p) => `<tr><td data-m="title"><div class="who">${avatar(p.name.replace('The ', ''))}<div><button class="ui-link ui-link--quiet" type="button" data-open="${p.handle}">${ui.mark(p.name, q.value)}</button><div class="ui-small ui-muted">${esc(p.topics.join(', '))}</div>${p.flag ? `<div class="flag">${ui.icon('alert', 'sm')}${p.flag}</div>` : ''}</div></div></td>
+    <td class="is-num" data-m="meta"><div class="cell2"><span class="big ui-num">${n(p.reach)}</span><span class="ui-small ui-muted">of ${n(p.followers)} followers</span></div></td>
+    <td class="is-num" data-m="meta-end"><div class="cell2 is-end"><span class="ui-num">${p.eng}%</span><span class="ui-small ui-muted">${engText(p)}</span></div></td>
+    <td class="is-num" data-m="status"><span class="ui-num">about ${dollars(p.fee)}</span></td>
+    <td class="is-num" data-m="status-end">${pickLabel(p)}</td></tr>`).join('');
+  $('#wrap').hidden = !hits.length; $('#none').hidden = !!hits.length; sort.closest('label').hidden = hits.length < 2;
+  if (!hits.length) nobody();
+  bar();
+}
+function nobody() {
+  $('#none-t').textContent = q.value.trim() ? `Nobody for “${q.value.trim()}” with these filters` : 'Nobody with these filters';
+  const ways = [['size', '0-9e9', 'Any number of followers'], ['home', '0', 'Audience anywhere'], ['eng', '0', 'Any engagement']].filter(([id, v]) => $('#' + id).value !== v)
+    .map(([id, v, t]) => [id, v, t, found({ [id]: id === 'size' ? v : +v }).length]).filter((w) => w[3]);
+  $('#none-p').textContent = ways.length ? 'Let one filter go:' : 'Try a wider topic, such as cooking or baking.';
+  $('#none-a').innerHTML = ways.map(([id, v, t, c]) => `<button class="ui-btn" type="button" data-loose="${id}" data-v="${v}">${t} (${c})</button>`).join('') || '<button class="ui-btn" type="button" data-loose="all">Clear search and filters</button>';
+}
+function bar() {
+  const l = [...list].map(by); $('#bar').hidden = !l.length;
+  $('#bar-t').innerHTML = `<b>${l.length} shortlisted</b> <span class="ui-muted">reach about ${n(l.reduce((a, p) => a + p.reach, 0))} people, ${dollars(l.reduce((a, p) => a + p.fee, 0))} for a post each</span>`;
+  $('#write').textContent = `Write to ${l.length === 1 ? l[0].first : l.length}`;
+}
+function toggle(h) {
+  list.has(h) ? list.delete(h) : list.add(h); const back = document.activeElement?.dataset?.pick === h; draw();
+  if (back) $(`#rows [data-pick="${h}"]`)?.focus();
+}
+let open;
+function card(p) {
+  open = p; $('#card-n').textContent = p.name;
+  const ages = p.topics.some((t) => /student|camp/.test(t)) ? [52, 33, 15] : [21, 48, 31];
+  const row = (t, v) => `<div class="share"><span class="ui-small">${t}</span><i style="--v:${v}"></i><b class="ui-num ui-small">${v}%</b></div>`;
+  $('#card-b').innerHTML = `${p.flag ? `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">${p.flag}</p><p>Only ${p.real}% look like real people. Reach counts those alone.</p></div></div>` : ''}
+    <dl class="ui-dl ui-dl--rows"><div><dt>Account</dt><dd>@${p.handle}</dd></div><div><dt>Followers</dt><dd class="ui-num">${n(p.followers)}</dd></div><div><dt>Look like real people</dt><dd class="ui-num">${p.real}%</dd></div><div><dt>Reach in Australia</dt><dd class="ui-num"><b>${n(p.reach)}</b></dd></div><div><dt>One post</dt><dd class="ui-num">about ${dollars(p.fee)}</dd></div></dl>
+    <section class="ui-stack ui-stack--sm"><h3 class="ui-strong">Who follows</h3>${row('In Australia', p.home)}${row('18 to 29', ages[0])}${row('30 to 49', ages[1])}${row('50 and over', ages[2])}</section>
+    <section><h3 class="ui-strong">Last posts</h3><ul class="ui-list ui-list--flush">${p.posts.map(([t, v]) => `<li class="ui-list__row"><span class="ui-list__main">${t}</span><span class="ui-list__end ui-num ui-small ui-muted">${n(v)} views</span></li>`).join('')}</ul></section>`;
+  cardButton(); ui.open('card');
+}
+function cardButton() { const b = $('#card-pick'), w = written.has(open.handle), on = list.has(open.handle); b.hidden = w; b.textContent = on ? 'Take off the shortlist' : 'Add to shortlist'; b.classList.toggle('ui-btn--primary', !on); }
+const fill = (t, p) => t.replaceAll('{name}', p.first).replaceAll('{topic}', p.topics[0]);
+$('#msg').value = 'Hi {name},\n\nWe make frying pans from recycled steel in Geelong, and your posts about {topic} are why I am writing. May I send you one to try?\n\nIf you like it, we would love a post in January.\n\nImogen, Marlow Cookware';
+function mail(only) {
+  const l = only || [...list].map(by); $('#mail-t').textContent = l.length === 1 ? `Write to ${l[0].name}` : `Write to ${l.length} influencers`;
+  $('#send').textContent = l.length === 1 ? 'Send message' : `Send ${l.length} messages`; preview(); ui.open('mail');
+}
+function preview() { const p = by([...list][0]); if (p) $('#pre').innerHTML = `<span class="ui-small ui-muted">${esc(p.name)} reads:</span>\n${esc(fill($('#msg').value, p))}`; }
+$('#msg').addEventListener('input', preview);
+$('#send').addEventListener('click', () => {
+  const sent = [...list]; sent.forEach((h) => written.add(h)); list.clear(); ui.close('mail'); draw();
+  ui.toast(`${plural(sent.length, 'message')} sent`, { kind: 'good', action: 'Undo', ms: 10000, onAction() { sent.forEach((h) => { written.delete(h); list.add(h); }); draw(); } });
+});
+$('#filters').addEventListener('submit', (e) => e.preventDefault());
+$('#filters').addEventListener('input', draw); sort.addEventListener('change', draw);
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.pick) toggle(b.dataset.pick);
+  if (b.dataset.open) card(by(b.dataset.open));
+  if (b.dataset.loose) { if (b.dataset.loose === 'all') { q.value = ''; size.value = '0-9e9'; home.value = eng.value = '0'; } else $('#' + b.dataset.loose).value = b.dataset.v; draw(); q.focus(); }
+});
+$('#card-pick').addEventListener('click', () => { toggle(open.handle); ui.close('card'); });
+$('#write').addEventListener('click', () => mail());
+$('#see').addEventListener('click', () => { mine = !mine; draw(); });
+draw();
+</script>
+</body>
+</html>

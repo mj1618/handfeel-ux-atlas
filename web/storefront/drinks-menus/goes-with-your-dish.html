@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wine that goes with your dish</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- Shared by every option of this type ---- */
+:root { --d-white: #ecd98a; --d-rose: #eda694; --d-red: #7c1f36; --d-sparkling: #f0dfa0; --d-sweet: #d99a35; --d-line: #8b918f; --b1: #f1d263; --b2: #e2a93a; --b3: #c97b2b; --b4: #8f4a20; --b5: #33201a; --b6: #dd7280; --d-foam: #fbf3dd; }
+body { background: var(--surface); } h1, h2, h3, p, ul, ol { margin: 0; } p { text-wrap: pretty; } ul, ol { padding: 0; list-style: none; } [tabindex="-1"]:focus { outline: 0; }
+.shell { max-width: 1040px; margin: 0 auto; padding: 32px 32px 120px; } .top { display: grid; gap: 2px; } .top h1 { font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); } .top p { color: var(--text-muted); }
+.plain { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; min-width: 0; } .num { font-variant-numeric: tabular-nums; white-space: nowrap; } .glass { display: block; flex: none; }
+.orderbar { position: fixed; z-index: 5; inset: auto 0 0; display: flex; justify-content: center; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--line); } .orderbar[hidden] { display: none; } .orderbar .ui-btn { width: min(480px, 100%); justify-content: space-between; }
+.lines li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 4px 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); } .lines small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .lines .qty { display: flex; align-items: center; gap: 4px; } .lines .qty b { min-width: 24px; text-align: center; }
+@media (max-width: 640px) { .shell { padding: 16px 16px 112px; } .top h1 { font-size: 24px; line-height: 32px; } }
+/* ---- This option ---- */
+.dishes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; } 
+.picks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin-top: 16px; } .picks li { display: grid; gap: 4px; align-content: start; grid-template-rows: auto auto auto 1fr auto; } .picks .glass { margin-bottom: 12px; } .picks .why { color: var(--text-muted); font-size: var(--fs-14); } .picks h3 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); } .picks .do { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.res { margin-top: 40px; } .res h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); } .res > p { color: var(--text-muted); }
+.zero { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); }
+@media (max-width: 760px) { .picks { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 8px; } .picks li { grid-template-columns: 40px minmax(0, 1fr); grid-template-rows: none; gap: 0 14px; padding: 16px 0; border-top: 1px solid var(--line); } .picks li:first-child { border: 0; } .picks .glass { grid-row: 1 / 6; margin: 0; } .picks li > :not(.glass) { grid-column: 2; } .picks .do .ui-btn { flex: 1; } .res { margin-top: 24px; } .zero { margin-top: 8px; } }
+</style>
+</head>
+<body>
+<main class="shell"><header class="top"><h1>What are you eating?</h1></header><div class="dishes" role="group" aria-label="Dishes" id="dishes"></div><section class="res" id="res" aria-live="polite"></section></main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+/* ---- Shared by every option of this type ---- */
+const { icon, escape: esc } = ui, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], state = ui.state || 'default';
+const cash = (n) => `$${n}`, many = (n, a, b = `${a}s`) => `${n} ${n === 1 ? a : b}`;
+/* bin, name, maker, kind, grape, country, region, year, bottle, glass (0: bottle only), body, sweetness, freshness, grip (1 to 5), style, in words */
+const WINES = [
+  [101, 'Brut Réserve', 'Maison Verlaine', 'sparkling', 'Chardonnay, Pinot noir', 'France', 'Champagne', '', 135, 24, 2, 1, 5, 1, 'sparkling', 'Toast, lemon and fine bubbles'],
+  [102, 'Prosecco', 'Ca’ Lunetta', 'sparkling', 'Glera', 'Italy', 'Veneto', '', 58, 13, 1, 2, 4, 1, 'sparkling', 'Pear, soft bubbles'],
+  [103, 'Blanc de Blancs', 'Stillwater', 'sparkling', 'Chardonnay', 'Australia', 'Tasmania', '2020', 89, 0, 2, 1, 5, 1, 'sparkling', 'Green apple and oyster shell'],
+  [110, 'Sauvignon Blanc', 'Tern Bay', 'white', 'Sauvignon blanc', 'New Zealand', 'Marlborough', '2025', 62, 14, 2, 1, 5, 1, 'crisp', 'Passionfruit and cut grass'],
+  [111, 'Sancerre', 'Domaine Aubriot', 'white', 'Sauvignon blanc', 'France', 'Loire', '2024', 98, 0, 2, 1, 5, 1, 'crisp', 'Lemon, flint, very fresh'],
+  [112, 'Albariño', 'Pazo do Mar', 'white', 'Albariño', 'Spain', 'Rías Baixas', '2024', 69, 15, 2, 1, 5, 1, 'crisp', 'Peach and a pinch of salt'],
+  [113, 'Riesling', 'Polly Hill', 'white', 'Riesling', 'Australia', 'Clare Valley', '2025', 64, 14, 2, 1, 5, 1, 'crisp', 'Lime juice, bone dry'],
+  [114, 'Riesling Kabinett', 'Weingut Thelen', 'white', 'Riesling', 'Germany', 'Mosel', '2023', 78, 16, 1, 3, 5, 1, 'offdry', 'Peach, a little sweet, light'],
+  [115, 'Pinot Grigio', 'Colle Arsa', 'white', 'Pinot grigio', 'Italy', 'Alto Adige', '2024', 59, 13, 2, 1, 4, 1, 'crisp', 'Pear and almond, easy to drink'],
+  [116, 'Grüner Veltliner', 'Hof am Stein', 'white', 'Grüner veltliner', 'Austria', 'Kamptal', '2023', 74, 0, 2, 1, 4, 1, 'crisp', 'White pepper and apple'],
+  [117, 'Chenin Blanc', 'Old Bush Vines', 'white', 'Chenin blanc', 'South Africa', 'Swartland', '2023', 72, 0, 3, 1, 4, 1, 'rich', 'Quince, honey, dry at the end'],
+  [118, 'Chardonnay', 'Two Rivers', 'white', 'Chardonnay', 'Australia', 'Yarra Valley', '2023', 79, 17, 4, 1, 3, 1, 'rich', 'White peach, a touch of oak'],
+  [119, 'Meursault', 'Domaine Perrachon', 'white', 'Chardonnay', 'France', 'Burgundy', '2021', 185, 0, 5, 1, 3, 1, 'rich', 'Butter, hazelnut, long'],
+  [120, 'Viognier', 'Six Paddocks', 'white', 'Viognier', 'Australia', 'Eden Valley', '2024', 68, 0, 4, 2, 2, 1, 'rich', 'Apricot, soft and round'],
+  [130, 'Provence Rosé', 'Mas des Cigales', 'rose', 'Grenache, Cinsault', 'France', 'Provence', '2025', 72, 15, 2, 1, 4, 1, 'rose', 'Pale, dry, wild strawberry'],
+  [131, 'Rosado', 'Bodega Luzón Alta', 'rose', 'Garnacha', 'Spain', 'Navarra', '2024', 54, 0, 3, 2, 3, 2, 'rose', 'Cherry, a fuller rosé'],
+  [140, 'Pinot Noir', 'Low Tide', 'red', 'Pinot noir', 'Australia', 'Mornington Peninsula', '2023', 84, 18, 2, 1, 4, 2, 'light', 'Cherry and forest floor, light'],
+  [141, 'Bourgogne Rouge', 'Domaine Perrachon', 'red', 'Pinot noir', 'France', 'Burgundy', '2022', 118, 0, 2, 1, 4, 2, 'light', 'Red berries, earthy'],
+  [142, 'Gamay', 'Clos des Hirondelles', 'red', 'Gamay', 'France', 'Beaujolais', '2024', 66, 15, 2, 1, 4, 1, 'light', 'Juicy raspberry, good a little cold'],
+  [143, 'Grenache', 'Red Gate', 'red', 'Grenache', 'Australia', 'McLaren Vale', '2023', 69, 15, 3, 2, 3, 2, 'mid', 'Strawberry jam and spice, soft'],
+  [144, 'Merlot', 'Vigna Bassa', 'red', 'Merlot', 'Italy', 'Friuli', '2022', 61, 0, 3, 1, 3, 2, 'mid', 'Plum, smooth, no rough edges'],
+  [145, 'Chianti Classico', 'Podere Il Fosso', 'red', 'Sangiovese', 'Italy', 'Tuscany', '2021', 82, 17, 3, 1, 4, 4, 'mid', 'Sour cherry, herbs, dry'],
+  [146, 'Rioja Reserva', 'Bodegas Arrieta', 'red', 'Tempranillo', 'Spain', 'Rioja', '2019', 88, 0, 4, 1, 3, 3, 'mid', 'Vanilla, dried fruit, mellow'],
+  [147, 'Malbec', 'Finca Los Álamos', 'red', 'Malbec', 'Argentina', 'Mendoza', '2023', 64, 14, 4, 2, 3, 3, 'bold', 'Blackberry and cocoa, velvety'],
+  [148, 'Shiraz', 'Ironbark Ridge', 'red', 'Shiraz', 'Australia', 'Barossa Valley', '2021', 86, 18, 5, 2, 2, 3, 'bold', 'Dark plum, pepper, rich'],
+  [149, 'Syrah', 'Cave Saint-Clair', 'red', 'Shiraz', 'France', 'Rhône', '2021', 94, 0, 4, 1, 3, 4, 'bold', 'Black olive, violets, smoke'],
+  [150, 'Cabernet Sauvignon', 'Terrace Nine', 'red', 'Cabernet sauvignon', 'Australia', 'Coonawarra', '2020', 92, 19, 5, 1, 3, 5, 'bold', 'Blackcurrant, mint, firm'],
+  [151, 'Médoc', 'Château Belrive', 'red', 'Cabernet sauvignon', 'France', 'Bordeaux', '2018', 128, 0, 4, 1, 3, 5, 'bold', 'Cassis, cedar, needs food'],
+  [152, 'Barolo', 'Fratelli Cerrato', 'red', 'Nebbiolo', 'Italy', 'Piedmont', '2019', 165, 0, 5, 1, 4, 5, 'bold', 'Rose, tar, very dry'],
+  [160, 'Moscato d’Asti', 'Ca’ Lunetta', 'sweet', 'Moscato', 'Italy', 'Piedmont', '2025', 56, 12, 1, 5, 3, 1, 'sweet', 'Grapes and orange blossom, a few bubbles'],
+  [161, 'Botrytis Semillon', 'Six Paddocks', 'sweet', 'Semillon', 'Australia', 'Riverina', '2021', 68, 16, 5, 5, 3, 1, 'sweet', 'Marmalade and honey, small bottle'],
+  [170, 'Alcohol-free Sparkling', 'Noon', 'sparkling', 'Chardonnay', 'Germany', 'Rheingau', '', 42, 10, 1, 3, 4, 1, 'zero', 'Apple and elderflower, 0.0%'],
+].map(([bin, name, maker, kind, grape, country, region, year, bottle, glass, body, sweet, fresh, grip, style, words]) => ({ bin, name, maker, kind, grape, country, region, year, bottle, glass, body, sweet, fresh, grip, style, words }));
+const wine = (bin) => WINES.find((w) => w.bin === bin), full = (w) => `${w.name}${w.year ? ` ${w.year}` : ''}`;
+const KIND = { sparkling: 'Sparkling', white: 'White', rose: 'Rosé', red: 'Red', sweet: 'Sweet' };
+/* tap, name, brewer, town, style, group, strength, colour, how full (0 to 1), price for 285, 425 and 570 ml (0: not poured), in words */
+const TAPS = [
+  [1, 'House Lager', 'Harbour Street', 'Fremantle', 'Lager', 'lager', 4.5, 'b1', .82, [7, 10, 13], 'Clean, cold and a little malty'],
+  [2, 'Pilsner', 'Kolk & Sons', 'Hobart', 'Pilsner', 'lager', 4.8, 'b1', .55, [7, 10.5, 14], 'Crisp, with a bitter end'],
+  [3, 'Pacific Ale', 'Long Jetty', 'Newcastle', 'Pacific ale', 'pale', 4.4, 'b1', .67, [7.5, 11, 14.5], 'Passionfruit, light and easy'],
+  [4, 'Low Sun', 'Six Mile', 'Ballarat', 'Mid-strength ale', 'low', 3.5, 'b2', .91, [6.5, 9.5, 12.5], 'Citrus, half the weight'],
+  [5, 'Hazy Morning', 'Paper Crane', 'Melbourne', 'Hazy IPA', 'pale', 6.2, 'b2', .08, [9, 13, 17], 'Mango and orange, hardly bitter'],
+  [6, 'Track Side XPA', 'Railway Lane', 'Geelong', 'Extra pale ale', 'pale', 5, 'b2', .43, [8, 11.5, 15], 'Grapefruit and pine'],
+  [7, 'Red Brick', 'Old Kiln', 'Adelaide', 'Red ale', 'dark', 5.4, 'b4', .38, [8, 11.5, 15], 'Caramel and toast'],
+  [8, 'West Coast IPA', 'Paper Crane', 'Melbourne', 'IPA', 'pale', 6.8, 'b3', .74, [9.5, 13.5, 18], 'Pine and orange peel, bitter'],
+  [9, 'Oat Stout', 'Night Ferry', 'Sydney', 'Stout', 'dark', 5.6, 'b5', .6, [8.5, 12, 16], 'Coffee and chocolate, smooth'],
+  [10, 'Raspberry Sour', 'Tall Grass', 'Bendigo', 'Fruit sour', 'sour', 4.2, 'b6', .29, [9, 13, 0], 'Sharp raspberry, pink, refreshing'],
+  [11, 'Barrel Porter', 'Night Ferry', 'Sydney', 'Imperial porter', 'dark', 9.8, 'b5', .5, [14, 0, 0], 'Bourbon, vanilla, slow to drink'],
+  [12, 'Apple Cider', 'Hillside Orchard', 'Huon Valley', 'Cider', 'sour', 4.7, 'b1', .7, [7.5, 11, 14.5], 'Dry, from whole apples'],
+].map(([tap, name, brewer, town, style, group, abv, colour, keg, price, words]) => ({ tap, name, brewer, town, style, group, abv, colour, keg, price, words }));
+const SIZES = [['Pot', 285], ['Schooner', 425], ['Pint', 570]], dollars = (n) => (Number.isInteger(n) ? `$${n}` : `$${n.toFixed(2)}`);
+/* A 50 litre keg holds about 88 pints */
+const pints = (k) => Math.round(k * 88);
+const wineGlass = (kind, fill = .5, h = 56) => { const top = 34 - 26 * fill, w = (y) => 9 + 5 * Math.sin(Math.min(1, (34 - y) / 26) * 1.9); return `<svg class="glass" width="${h * .64}" height="${h}" viewBox="0 0 36 56" aria-hidden="true"><path d="M${18 - w(top)} ${top}C${18 - w(top) - 1} ${top + 12} 10 34 18 34S${18 + w(top) + 1} ${top + 12} ${18 + w(top)} ${top}Z" fill="var(--d-${kind})"/><path d="M8 5C3 20 5 34 18 34S33 20 28 5ZM18 34V51M9 52H27" fill="none" stroke="var(--d-line)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`; };
+const beerGlass = (colour, h = 48) => `<svg class="glass" width="${h * .67}" height="${h}" viewBox="0 0 32 48" aria-hidden="true"><path d="M5 6H27L24.500 45H7.500Z" fill="var(--${colour})"/><path d="M4.700 3H27.300L26.600 12H5.400Z" fill="var(--d-foam)"/><path d="M4.500 3H27.500L24.700 45H7.300Z" fill="none" stroke="var(--d-line)" stroke-width="1.400" stroke-linejoin="round"/></svg>`;
+/* The order at the table */
+let order = []; document.body.insertAdjacentHTML('beforeend', `<div class="orderbar" id="orderbar" hidden><button class="ui-btn ui-btn--primary ui-btn--xl" type="button" data-ui-dialog="order"><span id="ob-n"></span><span class="num" id="ob-t"></span></button></div><dialog class="ui-dialog ui-dialog--sheet" id="order"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Your order</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><ul class="lines" id="lines"></ul></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" type="button" id="send"></button></div></dialog>`);
+const total = () => order.reduce((s, l) => s + l.n * l.price, 0), onOrder = [];
+const paintOrder = () => { const n = order.reduce((s, l) => s + l.n, 0); $('#orderbar').hidden = !n; document.documentElement.style.setProperty('--bar-bottom', n ? '76px' : '0px'); $('#ob-n').textContent = `See order, ${many(n, 'drink')}`; $('#ob-t').textContent = dollars(total()); $('#send').textContent = `Send to the bar ${dollars(total())}`;
+  $('#lines').innerHTML = order.map((l, i) => `<li><div>${esc(l.name)}<small>${esc(l.size)}</small></div><div class="qty"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-less="${i}" aria-label="One ${esc(l.name)} fewer">${icon('minus', 'sm')}</button><b class="num">${l.n}</b><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-plus="${i}" aria-label="One ${esc(l.name)} more">${icon('plus', 'sm')}</button></div><span class="num">${dollars(l.n * l.price)}</span></li>`).join('') || '<li>Nothing yet.</li>'; if (!n && $('#order').open) ui.close('order'); onOrder.forEach((f) => f()); };
+const add = (name, size, price, quiet) => { const l = order.find((x) => x.name === name && x.size === size); l ? l.n++ : order.push({ name, size, price, n: 1 }); paintOrder(); if (!quiet) ui.toast(`Added ${name}, ${size.toLowerCase()}`, { action: 'Undo', onAction() { const k = order.find((x) => x.name === name && x.size === size); if (k && !--k.n) order = order.filter((x) => x !== k); paintOrder(); } }); };
+document.addEventListener('click', (e) => { const a = e.target.closest('[data-add]'), m = e.target.closest('[data-less]'), p = e.target.closest('[data-plus]');
+  if (a) { const [name, size, price] = JSON.parse(a.dataset.add); add(name, size, price); }
+  if (m || p) { const i = +(m || p).dataset[m ? 'less' : 'plus'], l = order[i]; l.n += p ? 1 : -1; if (!l.n) order.splice(i, 1); paintOrder(); ($(`[data-${m ? 'less' : 'plus'}="${i}"]`) || $('#lines button') || document.body).focus(); }
+  if (e.target.closest('#send')) { const n = order.reduce((s, l) => s + l.n, 0); order = []; ui.close('order'); paintOrder(); ui.toast(`Sent to the bar: ${many(n, 'drink')} for table 14`, { kind: 'good' }); } });
+const adds = (name, size, price) => `data-add="${esc(JSON.stringify([name, size, price]))}"`;
+/* ---- This option ---- */
+/* For each dish the styles that suit it, best first, and why */
+const DISH = {
+  oysters: ['Oysters', { sparkling: 'the bubbles lift the salt', crisp: 'as sharp as a squeeze of lemon' }],
+  squid: ['Crispy squid', { crisp: 'the freshness cuts through the batter', sparkling: 'the bubbles clean away the oil', rose: 'dry and light enough for the lime' }],
+  salmon: ['Grilled salmon', { light: 'a light red without much grip suits oily fish', rich: 'round enough for the fish', rose: 'dry, with enough fruit' }],
+  chicken: ['Roast chicken', { rich: 'as round as the gravy', light: 'light enough not to cover the chicken', mid: 'soft, with herbs', rose: 'dry and easy' }],
+  risotto: ['Mushroom risotto', { light: 'its earthiness meets the mushrooms', rich: 'as creamy as the rice', mid: 'fresh enough for the cheese' }],
+  curry: ['Green curry', { offdry: 'a little sweetness calms the chilli', crisp: 'cold and fresh against the heat', rose: 'fruit against the spice' }],
+  lamb: ['Slow lamb shoulder', { bold: 'strong enough for the lamb', mid: 'its freshness cuts the fat', light: 'a gentler choice, with earth and berries' }],
+  steak: ['Sirloin steak', { bold: 'the meat softens its grip', mid: 'fresh, with enough bite' }],
+  cheese: ['Blue cheese', { sweet: 'sweet against salty', bold: 'rich enough for the blue' }],
+  tart: ['Chocolate tart', { sweet: 'at least as sweet as the tart' }] };
+let on = new Set({ default: ['chicken', 'risotto'], 'nothing-chosen': [], 'no-single-wine': ['oysters', 'steak'], 'one-dish': ['curry'] }[state] || ['chicken', 'risotto']);
+const and = (l) => (l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} and ${l.at(-1)}`), cap = (t) => t[0].toUpperCase() + t.slice(1);
+$('#dishes').innerHTML = Object.entries(DISH).map(([k, [t]]) => `<button class="ui-btn ui-btn--lg ui-btn--toggle" type="button" data-dish="${k}" aria-pressed="${on.has(k)}">${t}</button>`).join('');
+const buy = (w) => `<div class="do">${w.glass ? `<button class="ui-btn" type="button" ${adds(full(w), 'Glass', w.glass)} aria-label="Add a glass of ${esc(full(w))}, ${cash(w.glass)}">Glass ${cash(w.glass)}</button>` : ''}<button class="ui-btn" type="button" ${adds(full(w), 'Bottle', w.bottle)} aria-label="Add a bottle of ${esc(full(w))}, ${cash(w.bottle)}">Bottle ${cash(w.bottle)}</button></div>`;
+const card = (label, w, why) => `<li>${wineGlass(w.kind, .5, 72)}<span class="why">${label}</span><h3>${esc(full(w))}</h3><p>${why}</p>${buy(w)}</li>`;
+const reason = (d, s) => (d.length === 1 ? `${cap(DISH[d[0]][1][s])}.` : d.map((k) => `${DISH[k][0]}: ${DISH[k][1][s]}.`).join('<br>'));
+const show = () => { const d = [...on].slice(), box = $('#res'); if (!d.length) { box.innerHTML = '<p>Choose one dish, or all the dishes at your table.</p>'; return; }
+  const names = and(d.map((k) => DISH[k][0].toLowerCase())), styles = Object.keys(DISH[d[0]][1]).filter((s) => d.every((k) => DISH[k][1][s])).sort((a, b) => d.reduce((n, k) => n + Object.keys(DISH[k][1]).indexOf(a) - Object.keys(DISH[k][1]).indexOf(b), 0));
+  const zero = `<div class="zero"><span><b class="ui-strong">Without alcohol:</b> ${esc(wine(170).name)}, apple and elderflower</span><button class="ui-btn" type="button" ${adds(wine(170).name, 'Glass', 10)}>Glass $10</button></div>`;
+  if (!styles.length) { box.innerHTML = `<h2>No single wine suits all of it</h2><p>Take a glass each instead.</p><ol class="picks">${d.map((k) => { const s = Object.keys(DISH[k][1])[0], w = WINES.filter((x) => x.style === s && x.glass).sort((a, b) => a.glass - b.glass)[0]; return card(`For the ${DISH[k][0].toLowerCase()}`, w, `${cap(DISH[k][1][s])}.`); }).join('')}</ol>${zero}`; return; }
+  const of = (s) => WINES.filter((w) => w.style === s), usual = of(styles[0]).find((w) => w.glass) || of(styles[0])[0], rest = styles.slice(1).flatMap(of), other = rest.find((w) => w.glass) || rest[0], cheap = styles.flatMap(of).filter((w) => w !== usual && w !== other).sort((a, b) => a.bottle - b.bottle)[0], picks = [['The usual match', usual]]; if (other) picks.push(['Something different', other]); if (cheap && cheap.bottle < Math.min(usual.bottle, other?.bottle ?? 1e4)) picks.push(['Costs less', cheap]); else if (cheap) picks.push(['Also good', cheap]);
+  box.innerHTML = `<h2>With ${esc(names)}</h2><ol class="picks">${picks.map(([l, w]) => card(l, w, reason(d, w.style))).join('')}</ol>${zero}`; };
+$('#dishes').addEventListener('click', (e) => { const b = e.target.closest('[data-dish]'); if (!b) return; const k = b.dataset.dish; on.has(k) ? on.delete(k) : on.add(k); b.setAttribute('aria-pressed', on.has(k)); show(); });
+show();
+});
+</script>
+</body>
+</html>

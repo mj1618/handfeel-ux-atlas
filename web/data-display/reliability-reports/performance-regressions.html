@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What got slower</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); } h1, h2, h3, p { margin: 0; } h1:focus, h2:focus { outline: 0; }
+.ui-page { max-width: 1080px; margin-inline: auto; width: 100%; box-sizing: border-box; }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.bad { color: var(--bad); } .warn { color: var(--warn); } .good { color: var(--good); }
+.big { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; text-wrap: balance; overflow-wrap: anywhere; }
+.plot { position: relative; min-width: 0; border-radius: var(--r-md); } .plot svg { display: block; width: 100%; overflow: visible; } .plot text { font-family: var(--font-ui); }
+.plot .goal { stroke: var(--text-muted); stroke-dasharray: 4 4; fill: none; } .plot .mark { stroke: var(--text-muted); stroke-width: 1; } .plot .lab { fill: var(--text); font-size: 12px; } .plot .lab.q { fill: var(--text-muted); } .plot .cur { stroke: var(--line-field); }
+.plot .is-bad { stroke: var(--bad); } .plot .f-bad { fill: var(--bad); } .plot .ahead { stroke-dasharray: 2 6; }
+.fail { min-height: 220px; }
+@media (max-width: 640px) { .ui-page { padding: var(--sp-5) var(--sp-4) var(--sp-10); } .big { font-size: 26px; line-height: 32px; } }
+/* ---- this option ---- */
+.ui-page { max-width: 880px; }
+.items { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .item { border-bottom: 1px solid var(--line); }
+.top { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; display: grid; grid-template-columns: 148px minmax(0, 1fr) auto 20px; gap: 4px var(--sp-5); align-items: center; padding: var(--sp-4) var(--sp-2); } .top:hover { background: var(--wash-1); } .top:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: var(--r-md); }
+.x { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; font-variant-numeric: tabular-nums; } .x small { font-size: var(--fs-14); font-weight: var(--fw-regular); letter-spacing: 0; }
+.ba { white-space: nowrap; font-variant-numeric: tabular-nums; } .ba s { text-decoration: none; color: var(--text-muted); }
+.top .ui-icon { transition: transform var(--dur-1); color: var(--text-muted); } .top[aria-expanded="true"] .ui-icon { transform: rotate(180deg); }
+.more { padding: 0 var(--sp-2) var(--sp-6); display: grid; gap: var(--sp-5); } .inside { width: 100%; border-collapse: collapse; } .inside :is(th, td) { text-align: left; padding: 6px 0; font-weight: 400; vertical-align: top; } .inside :is(th, td):not(:first-child) { text-align: right; white-space: nowrap; padding-left: var(--sp-4); font-variant-numeric: tabular-nums; } .inside thead th { color: var(--text-muted); font-size: var(--fs-13); }
+@media (max-width: 640px) { .top { grid-template-columns: minmax(0, 1fr) auto 20px; } .top .ui-two { grid-column: 1 / -1; order: 3; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>What changed this week</h1></div><div class="ui-pagehead__actions"><span class="ui-segment" role="group" aria-label="Direction" id="dir"><button aria-pressed="true" data-value="worse">Worse</button><button aria-pressed="false" data-value="better">Better</button></span></div><p class="ui-pagehead__lead">The last 7 days against the 7 days before.</p></header>
+  <div id="out"></div>
+</main>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, nf = new Intl.NumberFormat('en-AU');
+const TODAY = ui.date.today(), day = (n) => ui.date.addDays(TODAY, n), WD = ui.date.DAYS.map((d) => d.slice(0, 3)), MO = ui.date.MONTHS.map((m) => m.slice(0, 3)), dm = (d) => `${d.getDate()} ${MO[d.getMonth()]}`, wdm = (d) => `${WD[d.getDay()]} ${dm(d)}`;
+const ms = (v) => (v < 1000 ? `${Math.round(v)} ms` : `${(v / 1000).toFixed(v < 9950 ? 2 : 1)} s`), pct = (v) => `${v.toFixed(2)}%`;
+const rnd = (seed) => { let a = [...seed].reduce((s, c) => (s * 31 + c.charCodeAt(0)) | 0, 7); return () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+/* the pages and calls of a shop system: name, address, calls in 7 days, speed p50 p95 p99 now, p95 the week before, failed % now and before, goal for p95 */
+const CALLS = [['pay', 'Pay for an order', 'POST /checkout/pay', 48210, 540, 1840, 3900, 620, .15, .06, 1000], ['stock', 'Check stock', 'GET /stock', 2410000, 18, 45, 120, 44, .01, .01, 100], ['product', 'Product page', 'GET /products/:id', 1204800, 140, 310, 740, 305, .02, .02, 500], ['search', 'Search products', 'GET /search', 612400, 260, 940, 1700, 910, .08, .07, 1000], ['cart', 'Add to cart', 'POST /cart/items', 186300, 95, 280, 610, 290, .04, .05, 400], ['signin', 'Sign in', 'POST /sign-in', 71250, 190, 460, 980, 610, .56, .52, 800], ['orders', 'Order list', 'GET /admin/orders', 38900, 720, 2350, 4100, 3990, .11, .12, 2500], ['people', 'Find a customer', 'GET /admin/customers', 22780, 410, 1120, 2200, 690, .05, .05, 1500], ['mail', 'Send invoice by email', 'POST /admin/invoices/:id/send', 9310, 330, 780, 1500, 760, .22, .24, 2000], ['photo', 'Upload a product photo', 'POST /admin/products/:id/photos', 5940, 1300, 3800, 7600, 3600, 1.9, .8, 4000], ['export', 'Export orders', 'POST /admin/orders/export', 412, 6100, 14200, 26000, 10900, .97, 1.02, 10000], ['zones', 'Work out shipping prices again for all delivery zones', 'PUT /admin/shipping/zones/recalculate', 38, 3900, 7300, 9900, 5200, 0, 0, 8000]]
+  .map(([id, name, path, calls, p50, p95, p99, was, fail, failWas, goal]) => ({ id, name, path, calls, p50, p95, p99, was, fail, failWas, goal }));
+const RELEASE = { name: 'Release 4.18', i: 10.6, when: 'Thu 24 Dec, 2:20 pm' }; /* i: days after 14 Dec */
+/* what the shop has promised for 7 Dec to 3 Jan (28 days), and what went wrong on each day since the 7th */
+const P0 = -21, DAYS = 28, GONE = 21.6; /* today is day 22, a little after half past two */
+const spread = (seed, total, spikes = {}) => { const r = rnd(seed), a = Array.from({ length: 22 }, (_, i) => (i === 21 ? .5 : 1) * (.7 + .6 * r())), s = Object.values(spikes).reduce((x, y) => x + y, 0), sum = a.reduce((x, y) => x + y, 0); const o = a.map((v, i) => Math.round((v / sum) * (total - s)) + (spikes[i] || 0)); o[20] += total - o.reduce((x, y) => x + y, 0); return o; };
+const SLO = [
+  { id: 'signin', name: 'Sign-in works', promise: '99.5% of sign-ins succeed', part: .005, calls: 285000, thing: 'failed sign-ins', days: spread('signin', 1590, { 6: 610, 11: 240 }), why: [[6, 610, 'Codes by text message did not arrive', '1 h 50 min'], [11, 240, 'Sign-in with a company account was down', '35 min']] },
+  { id: 'pay', name: 'Paying works', promise: '99.9% of payments go through', part: .001, calls: 192840, thing: 'failed payments', days: [4, 5, 3, 4, 4, 3, 5, 4, 4, 4, 42, 4, 3, 5, 4, 4, 4, 12, 16, 15, 17, 4], why: [[10, 38, 'Payment provider did not answer', '42 min'], [17, 44, 'More failures since Release 4.18', 'still going on']] },
+  { id: 'search', name: 'Search is fast', promise: '99% of searches answer within 1 second', part: .01, calls: 2449600, thing: 'slow searches', days: spread('search', 8820, { 15: 2100 }), why: [[15, 2100, 'Search index was built again', '3 h 10 min']] },
+  { id: 'mail', name: 'Invoices arrive', promise: '99% of invoice emails leave within 5 minutes', part: .01, calls: 37240, thing: 'late emails', days: spread('mail', 88, { 3: 31 }), why: [[3, 31, 'Queue for emails stood still', '18 min']] },
+  { id: 'product', name: 'Product pages open', promise: '99.9% of product pages open', part: .001, calls: 4819200, thing: 'failed page views', days: spread('product', 612), why: [] }
+].map((s) => measure(s));
+function measure(s) { const all = Math.floor(s.calls * s.part), used = s.days.reduce((a, b) => a + b, 0), left = all - used, pace = s.pace ?? (s.days[18] + s.days[19] + s.days[20]) / 3, end = left > 0 ? GONE + left / pace : null; let sum = 0, broke = null; s.days.forEach((d, i) => { sum += d; if (broke === null && sum > all) broke = i; }); return { ...s, all, used, left, share: left / all, pace, end, broke, early: end !== null && end < DAYS }; }
+const pday = (i) => day(P0 + i), near = (i) => { const d = Math.floor(i) - 21; return d <= 0 ? 'today' : d === 1 ? 'tomorrow' : `on ${wdm(pday(Math.floor(i)))}`; };
+const share = (x) => (x > 0 && x < .01 ? 'Less than 1%' : `${Math.round(x * 100)}%`);
+/* one chart: lines over a row of points, with a goal line, marks, and a value under the pointer or the arrow keys */
+function plot(el, o) {
+  el.o = o = o || el.o; if (!o || !el.clientWidth) return; el.classList.add('plot');
+  const W = el.clientWidth, H = o.h || 220, L = o.left ?? 56, R = 10, T = o.marks ? 30 : 12, B = 26, lo = o.min || 0, X = (i) => L + ((W - L - R) * i) / (o.n - 1), Y = (v) => T + (H - T - B) * (1 - (Math.max(lo, Math.min(o.max, v)) - lo) / (o.max - lo));
+  const path = (a, i0 = 0) => a.map((v, i) => (v === null ? '' : `${i && a[i - 1] !== null ? 'L' : 'M'}${X(i + i0).toFixed(1)} ${Y(v).toFixed(1)}`)).join('');
+  let s = `<svg viewBox="0 0 ${W} ${H}" height="${H}" aria-hidden="true">`;
+  for (const [v, t] of o.ticks) s += `<line class="${v === lo ? 'ui-chart__base' : 'ui-chart__grid'}" x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}"/><text class="ui-chart__tick" x="${L - 8}" y="${Y(v) + 4}" text-anchor="end">${t}</text>`;
+  let last = -99; for (const [i, t] of o.xt) { const x = X(i); if (x - last < 64) continue; last = x; s += `<text class="ui-chart__tick" x="${x}" y="${H - 6}" text-anchor="${x > W - 40 ? 'end' : x < L + 16 ? 'start' : 'middle'}">${t}</text>`; }
+  for (const b of o.back || []) s += b(X, Y, W - R);
+  if (o.goal) s += `<line class="goal" x1="${L}" x2="${W - R}" y1="${Y(o.goal[0])}" y2="${Y(o.goal[0])}"/><text class="ui-chart__tick" x="${W - R}" y="${Y(o.goal[0]) - 6}" text-anchor="end">${o.goal[1]}</text>`;
+  for (const l of o.lines) { if (l.area) s += `<path class="ui-chart__area ${l.cls || 'ui-s1'}" d="${path(l.v)}L${X(l.v.length - 1)} ${Y(lo)}L${X(0)} ${Y(lo)}Z"/>`; s += `<path class="ui-chart__line ${l.cls || 'ui-s1'}" d="${path(l.v, l.from || 0)}"/>`; }
+  for (const m of o.marks || []) { const x = X(m.i), end = x > W - 130; s += `<line class="mark" x1="${x}" x2="${x}" y1="${m.y !== undefined ? Y(m.y) : 20}" y2="${H - B}"/><text class="lab" x="${x}" y="13" text-anchor="${end ? 'end' : 'middle'}">${esc(m.t)}</text>`; }
+  s += `<g class="at" hidden><line class="cur" y1="${T}" y2="${H - B}"/></g></svg>`;
+  const tip = '<div class="ui-chart__tip" hidden></div>'; el.innerHTML = s + tip;
+  el.tabIndex = 0; el.setAttribute('role', 'slider'); el.setAttribute('aria-label', o.label); el.setAttribute('aria-valuemin', 0); el.setAttribute('aria-valuemax', o.n - 1);
+  const show = (i) => { el.at = i; const g = el.querySelector('.at'), t = el.querySelector('.ui-chart__tip'), off = i === null; g.toggleAttribute('hidden', off); g.style.display = off ? 'none' : ''; t.hidden = off; if (off) return; g.firstChild.setAttribute('x1', X(i)); g.firstChild.setAttribute('x2', X(i)); const [a, b] = o.tip(i); t.innerHTML = `<b>${esc(a)}</b><span>${esc(b)}</span>`; t.style.top = `${T}px`; const w = t.offsetWidth; t.style.left = `${Math.max(0, Math.min(W - w, X(i) + (X(i) > W / 2 ? -w - 10 : 10)))}px`; el.setAttribute('aria-valuenow', i); el.setAttribute('aria-valuetext', `${a}, ${b}`); };
+  const n = o.last ?? o.n - 1; el.setAttribute('aria-valuenow', n); el.setAttribute('aria-valuetext', o.tip(n).join(', ')); show(null);
+  el.onpointermove = (e) => { const r = el.getBoundingClientRect(); show(Math.max(0, Math.min(n, Math.round(((e.clientX - r.left - L) / (W - L - R)) * (o.n - 1))))); }; el.onpointerleave = () => show(null); el.onblur = () => show(null);
+  el.onkeydown = (e) => { const c = el.at ?? n, k = { ArrowLeft: c - 1, ArrowRight: c + 1, Home: 0, End: n }[e.key]; if (e.key === 'Escape' && el.at !== null) { show(null); e.stopPropagation(); } if (k === undefined) return; e.preventDefault(); show(el.at === null ? n : Math.max(0, Math.min(n, k))); };
+}
+let wide = 0; addEventListener('resize', () => { if (innerWidth !== wide) { wide = innerWidth; document.querySelectorAll('.plot').forEach((p) => plot(p)); } });
+const failed = (what) => `<div class="ui-empty fail"><i data-ui-icon="offline"></i><h3>${what} could not be loaded</h3><p>Nothing has changed. The figures are still being recorded.</p><div class="ui-empty__actions"><button class="ui-btn" onclick="ui.setState('default')">Try again</button></div></div>`;
+/* ---- this option ---- */
+const LIMIT = 1.2, CAUSE = { pay: ['since Release 4.18, Thu 24 Dec, 2:20 pm', [['Payment provider', 410, 1214], ['Fraud check', 0, 405], ['Database', 140, 147]]], people: ['since Tue 22 Dec, no release that day', [['Database: find by phone number', 380, 805], ['Our own code', 220, 225]]], export: ['slowly, since about 18 Dec', [['Database: read all orders', 8200, 11300], ['Write the file', 2100, 2300]]], photo: ['since Release 4.18, Thu 24 Dec, 2:20 pm', [['“File too large”', 21, 24], ['“Format not known”: HEIC', 26, 89]]], orders: ['since Release 4.18, Thu 24 Dec, 2:20 pm', [['Database: count all orders', 1900, 260], ['Our own code', 1700, 1710]]], signin: ['since Mon 21 Dec', [['Check the password', 430, 290], ['Database', 120, 118]]] };
+const AT = { pay: 10.6, photo: 10.6, orders: 10.6, people: 8.4, export: 4, signin: 7.4 };
+let list = [], dirn = 'worse', expected = new Set(), open = new Set();
+const fails = (c) => c.fail / (c.failWas || 1) > LIMIT * (c.p95 / c.was) && c.id === 'photo';
+const change = (c) => { const f = fails(c), now = f ? c.fail : c.p95, was = f ? c.failWas : c.was, k = now / was; return { c, f, now, was, k, worse: k > 1, by: k > 1 ? k : 1 / k, word: f ? 'as many failures' : k > 1 ? 'slower' : 'faster' }; };
+function draw(focus) {
+  const enough = list.filter((c) => c.calls >= 100), all = enough.map(change).filter((x) => x.by >= LIMIT), few = list.length - enough.length, mine = all.filter((x) => x.worse === (dirn === 'worse') && !expected.has(x.c.id)).sort((a, b) => b.by - a.by), same = enough.length - all.length, exp = all.filter((x) => expected.has(x.c.id));
+  const rest = `<p class="quiet" style="margin-top:var(--sp-4)">${same} others changed by less than 20%.${few ? ` ${few} has fewer than 100 calls, too few to tell.` : ''}${exp.length ? ` ${exp.length} marked as expected: ${exp.map((x) => esc(x.c.name)).join(', ')}. <button class="ui-link" type="button" id="again">Show again</button>` : ''}</p>`;
+  $('out').innerHTML = (mine.length ? `<ul class="items">${mine.map(item).join('')}</ul>` : `<div class="ui-empty"><i data-ui-icon="${dirn === 'worse' ? 'check-circle' : 'minus'}"></i><h3>${dirn === 'worse' ? 'Nothing got slower' : 'Nothing got faster'}</h3><p>No page or call changed by 20% or more${dirn === 'worse' ? ' for the worse' : ''}.</p></div>`) + rest;
+  if ($('again')) $('again').onclick = () => { expected.clear(); draw(); $('out').querySelector('.top')?.focus(); }; mine.filter((x) => open.has(x.c.id)).forEach(chart); if (focus) $('out').querySelector(focus)?.focus();
+}
+const val = (x, v) => (x.f ? `${v.toFixed(1)}%` : ms(v));
+const item = (x) => { const c = x.c, on = open.has(c.id), [when, parts] = CAUSE[c.id]; return `<li class="item" data-id="${c.id}"><button class="top" type="button" aria-expanded="${on}" aria-controls="m-${c.id}"><span class="x ${x.worse ? 'bad' : 'good'}">${x.by.toFixed(1)} ×<small> ${x.word}</small></span><span class="ui-two ui-two--wrap"><span class="ui-strong">${esc(c.name)}</span><small>${when[0].toUpperCase() + when.slice(1)}</small></span><span class="ba"><s><span class="ui-sr">before </span>${val(x, x.was)}</s> → <span class="ui-sr">now </span><b>${val(x, x.now)}</b></span>${ui.icon('chevron-down')}</button><div class="more" id="m-${c.id}"${on ? '' : ' hidden'}><div data-c></div><table class="inside"><thead><tr><th>${x.f ? 'Failures by reason' : 'What takes the time'}</th><th>Before</th><th>Now</th></tr></thead><tbody>${parts.map(([n, a, b]) => `<tr><td>${esc(n)}</td><td>${a ? (x.f ? a : ms(a)) : 'not there'}</td><td${Math.max(a, 1) * 1.5 < b && x.worse ? ' class="bad ui-strong"' : ''}>${x.f ? b : ms(b)}</td></tr>`).join('')}</tbody></table>${x.worse ? `<div class="ui-row ui-row--wrap"><button class="ui-btn" type="button" data-ok="${c.id}">Mark as expected</button><span class="quiet">The new ${x.f ? 'rate' : 'speed'} then counts as normal.</span></div>` : ''}</div></li>`; };
+function chart(x) {
+  const c = x.c, r = rnd(c.id + 'w'), slow = c.id === 'export', v = Array.from({ length: 56 }, (_, i) => { const d = i / 4, t = slow ? Math.max(0, Math.min(1, (d - 4) / 7)) : d < AT[c.id] ? 0 : 1; return (x.was + (x.now - x.was) * t) * (.95 + .1 * r()); }), top = Math.max(...v) * 1.15, unit = x.f ? [.5, 1, 2].find((s) => top / s <= 5) : [100, 200, 500, 1000, 2000, 5000].find((s) => top / s <= 5), ticks = []; for (let t = 0; t <= top; t += unit) ticks.push([t, x.f ? `${t}%` : t < 1000 ? `${t}` : `${t / 1000} s`]);
+  plot($('out').querySelector(`[data-id="${c.id}"] [data-c]`), { label: `${c.name}, two weeks`, h: 200, n: 56, max: top, ticks, xt: [0, 12, 28, 44].map((i) => [i, dm(day(-14 + i / 4))]), marks: slow ? null : [{ i: AT[c.id] * 4, t: AT[c.id] === 10.6 ? RELEASE.name : `Began ${dm(day(-14 + Math.floor(AT[c.id])))}` }], lines: [{ v, cls: x.worse ? 'is-bad' : 'ui-s1' }], tip: (i) => [`${wdm(day(-14 + Math.floor(i / 4)))}, ${['night', 'morning', 'afternoon', 'evening'][i % 4]}`, x.f ? `${v[i].toFixed(1)}% failed` : ms(v[i])] });
+}
+$('out').addEventListener('click', (e) => { const t = e.target.closest('.top'), ok = e.target.closest('[data-ok]'); if (t) { const id = t.closest('.item').dataset.id, on = !open.has(id); on ? open.add(id) : open.delete(id); t.setAttribute('aria-expanded', on); $(`m-${id}`).hidden = !on; if (on) chart(change(list.find((c) => c.id === id))); } if (ok) { const id = ok.dataset.ok, c = list.find((x) => x.id === id); expected.add(id); draw('.top'); ui.settle($('out')); ui.toast(`${c.name} marked as expected`, { action: 'Undo', onAction() { expected.delete(id); draw(`[data-id="${id}"] .top`); } }); } });
+$('dir').addEventListener('ui:change', (e) => { dirn = e.detail.value; draw(); });
+document.addEventListener('ui:state', () => { const s = ui.state; expected = new Set(s === 'one-marked-as-expected' ? ['pay'] : []); open = new Set(s === 'default' ? ['pay'] : s === 'better' ? ['orders'] : []); dirn = s === 'better' ? 'better' : 'worse'; $('dir').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === dirn)); $('dir').hidden = s === 'error' || s === 'too-early';
+  list = s === 'nothing-worse' ? CALLS.map((c) => (change(c).worse ? { ...c, was: c.p95 * .97, failWas: c.fail } : c)) : CALLS;
+  if (s === 'error') $('out').innerHTML = failed('The comparison'); else if (s === 'too-early') $('out').innerHTML = '<div class="ui-empty"><i data-ui-icon="clock"></i><h3>Too early to compare</h3><p>There are 3 days of figures. After 14 days, on Fri 8 Jan, this page compares one week with the next.</p></div>'; else draw(); });
+</script>
+</body>
+</html>

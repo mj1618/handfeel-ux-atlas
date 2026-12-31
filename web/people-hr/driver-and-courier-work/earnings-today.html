@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Driver earnings: today, week and cash out</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 32px; } .wrap h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); margin: 0; } .wrap p { margin: 0; } h2 { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); margin: 0; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; align-items: start; }
+  @media (max-width: 859px) { .wrap { padding: 20px 16px 32px; } .two { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 32px; } .on { display: flex; align-items: center; gap: 12px; }
+  .big { font-size: 56px; line-height: 64px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; letter-spacing: -.01em; } .goal { margin: 20px 0 32px; max-width: 420px; } .goal .ui-progress { width: 100%; } .goal p { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 4px; }
+  .jobs { margin: 8px -12px 0; } .jobs summary { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: var(--r-md); cursor: pointer; list-style: none; } .jobs summary::-webkit-details-marker { display: none; } .jobs summary:hover { background: var(--wash-1); } .jobs details + details { border-top: 1px solid var(--line); } .jobs summary .ui-two { flex: 1; min-width: 0; } .jobs summary svg { transition: transform var(--dur-2); } .jobs details[open] summary svg { transform: rotate(180deg); } .jobs dl { margin: 0; padding: 0 40px 16px 12px; }
+  .bank { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); padding: 20px; display: grid; gap: 4px; } .bank b { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); } .bank .ui-btn { margin-top: 12px; }
+  .days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; height: 200px; margin: 24px 0 8px; } .day { display: grid; grid-template-rows: 1fr auto auto; justify-items: center; align-items: end; gap: 4px; border: 0; background: none; font: inherit; font-size: var(--fs-13); color: var(--text); padding: 4px 0; border-radius: var(--r-md); cursor: pointer; min-width: 0; } .day:hover { background: var(--wash-1); } .day i { width: min(44px, 80%); border-radius: 4px 4px 0 0; background: color-mix(in oklab, var(--accent) 34%, var(--surface-2)); min-height: 2px; } .day[aria-pressed="true"] i { background: var(--accent); } .day[aria-pressed="true"] { font-weight: var(--fw-strong); } .day:disabled { color: var(--text-muted); cursor: default; background: none; }
+  .sumrow { margin-top: 24px; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="bar"><div class="on"><input class="ui-switch ui-switch--lg" type="checkbox" role="switch" id="on" checked aria-label="Online"><span class="ui-two"><b id="ont">Online</b><small id="ons">Since 9:20 am</small></span></div>
+    <span class="ui-segment" role="group" aria-label="Period" id="span"><button type="button" aria-pressed="true" data-value="today">Today</button><button type="button" aria-pressed="false" data-value="week">7 days</button></span></header>
+  <div class="two"><section id="main" aria-live="polite"></section>
+    <aside class="bank" aria-label="Your balance"><p class="ui-muted">Not paid out yet</p><b class="ui-num" id="bal"></b><p class="ui-small ui-muted" id="when"></p><button class="ui-btn ui-btn--lg" type="button" id="cash">Cash out now</button></aside></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="out"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Cash out</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><dl class="ui-totals"><dt>Balance</dt><dd id="o1"></dd><dt>Fee for paying at once</dt><dd>−$0.50</dd><div class="ui-totals__sum"><dt>You get</dt><dd id="o2"></dd></div></dl><p class="ui-small ui-muted" style="margin-top:16px">To your account ending 4471, within 30 minutes. Or wait until Thursday, 31 December: then it is free.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Wait until Thursday</button><button class="ui-btn ui-btn--primary" id="yes" type="button">Cash out</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="aim"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Your goal for a day</h2></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="g">Amount</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="g" inputmode="numeric" value="120" autofocus></div><p class="ui-error" id="ge" hidden></p></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" id="nog">No goal</button><button class="ui-btn ui-btn--primary" type="button" id="setg">Set goal</button></div></dialog>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], money = (n) => ui.money(n);
+/* time, from, to, pay for the way, extra for a busy zone, tip */
+const JOBS = [['11:46 am', 'Old Town Deli', 'Slip Street', 10.4, 3, 5], ['11:12 am', 'Station Pharmacy', 'Meadow Road', 11.6, 3, 0], ['10:31 am', 'Dunmore Print Shop', 'Chapel Place', 9.1, 0, 1.5], ['9:58 am', 'Harbour Grocers', 'Quay Street', 10.2, 0, 0], ['9:34 am', 'Copper Kettle Bakery', 'Linden Road', 8.4, 0, 2]];
+/* The week from Tuesday to Monday: day, sum, jobs, minutes online, tips, extra */
+const WEEK = [['Tue', 'Tuesday 22 December', 88.6, 7, 225, 11.5, 6], ['Wed', 'Wednesday 23 December', 121.4, 9, 290, 18, 12], ['Thu', 'Thursday 24 December', 0, 0, 0, 0, 0], ['Fri', 'Friday 25 December', 0, 0, 0, 0, 0], ['Sat', 'Saturday 26 December', 104.3, 8, 255, 13.5, 9], ['Sun', 'Sunday 27 December', 62.1, 5, 160, 7, 0]];
+let span = 'today', goal = 120, day = 6, paid = false, none = false, tipped = false;
+const jobs = () => none ? [] : JOBS.map((j, i) => tipped && i === 3 ? [...j.slice(0, 5), 4] : j), sum = (j) => j[3] + j[4] + j[5], add = (k) => jobs().reduce((t, j) => t + (k ? j[k] : sum(j)), 0), dur = (m) => m >= 60 ? `${Math.floor(m / 60)} h ${m % 60 ? m % 60 + ' min' : ''}`.trim() : `${m} min`;
+const today = () => ['Mon', 'Today, Monday 28 December', add(), jobs().length, none ? 12 : 160, add(5), add(4)], week = () => [...WEEK, today()], balance = () => paid ? 0 : WEEK.reduce((t, d) => t + d[2], 0) + add();
+const parts = (way, extra, tips) => `<dl class="ui-dl"><dt>For the jobs</dt><dd class="ui-num">${money(way)}</dd><dt>Extra in busy zones</dt><dd class="ui-num">${money(extra)}</dd><dt>Tips, all yours</dt><dd class="ui-num">${money(tips)}</dd></dl>`;
+function draw() { const t = today(), m = $('#main');
+  if (span === 'today') { m.innerHTML = `<h1 class="ui-sr">Earned today</h1><p class="big">${money(t[2])}</p>` + (none ? `<p class="ui-muted">Online for 12 minutes. Your first job will show here.</p>` : `<p class="ui-muted">${t[3]} jobs in ${dur(t[4])}. That is ${money(t[2] / t[4] * 60)} an hour.</p>`) +
+      `<div class="goal">${goal ? `<progress class="ui-progress ui-progress--thick" max="${goal}" value="${Math.min(goal, t[2])}" aria-label="Goal for today"></progress><p class="ui-small"><span>${t[2] >= goal ? `Goal of ${money(goal).replace('.00', '')} reached` : `${money(goal - t[2])} to your goal of ${money(goal).replace('.00', '')}`}</span><button class="ui-btn ui-btn--link" type="button" data-goal>Change goal</button></p>` : `<button class="ui-btn ui-btn--sm" type="button" data-goal>Set a goal for a day</button>`}</div>` +
+      (none ? '' : `<h2>Jobs</h2><div class="jobs">${jobs().map((j, i) => `<details><summary><span class="ui-two"><span>${j[1]} to ${j[2]}</span><small>${j[0]}${j[5] ? `, ${tipped && i === 3 ? 'new tip' : 'tip'} ${money(j[5])}` : ''}</small></span><b class="ui-num">${money(sum(j))}</b>${ui.icon('chevron-down', 'sm')}</summary>${parts(j[3], j[4], j[5])}</details>`).join('')}</div>`); }
+  else { const W = week(), total = W.reduce((s, d) => s + d[2], 0), top = Math.max(...W.map((d) => d[2])), mins = W.reduce((s, d) => s + d[4], 0), d = W[day]; m.innerHTML = `<h1 class="ui-sr">Earned in the last 7 days</h1><p class="big">${money(total)}</p><p class="ui-muted">${W.reduce((s, d) => s + d[3], 0)} jobs in ${dur(mins)}. That is ${money(total / mins * 60)} an hour.</p><div class="days" role="group" aria-label="Days">${W.map((x, i) => `<button class="day" type="button" data-day="${i}" aria-pressed="${i === day}" ${x[2] ? '' : 'disabled'} aria-label="${x[1]}, ${money(x[2])}"><i style="height:${x[2] / top * 100}%"></i><span class="ui-num">${x[2] ? '$' + Math.round(x[2]) : '–'}</span><span>${x[0]}</span></button>`).join('')}</div><div class="sumrow"><h2 style="margin-bottom:4px">${d[1]}</h2><p class="ui-muted" style="margin-bottom:12px">${d[3]} jobs in ${dur(d[4])}, ${money(d[2] / d[4] * 60)} an hour</p>${parts(d[2] - d[5] - d[6], d[6], d[5])}</div>`; }
+  $('#bal').textContent = money(balance()); $('#cash').hidden = !balance(); $('#when').textContent = paid ? `${money(PAID)} is on its way to your account ending 4471.` : 'Goes to your bank on Thursday, 31 December, free.'; }
+let PAID = 0;
+$('#main').addEventListener('click', (e) => { if (e.target.closest('[data-goal]')) { $('#g').value = goal || 120; $('#ge').hidden = true; $('#g').removeAttribute('aria-invalid'); ui.open('aim', e.target); } const d = e.target.closest('[data-day]'); if (d) { day = +d.dataset.day; draw(); $(`[data-day="${day}"]`).focus(); } });
+const setGoal = () => { const v = +$('#g').value.replace(/[$,\s]/g, ''); if (!(v >= 1 && v <= 2000)) { $('#ge').hidden = false; $('#ge').innerHTML = ui.icon('alert', 'sm') + '<span>Write an amount from 1 to 2,000</span>'; $('#g').setAttribute('aria-invalid', 'true'); return $('#g').focus(); } goal = Math.round(v); ui.close('aim'); draw(); $('[data-goal]')?.focus(); };
+$('#setg').onclick = setGoal; $('#g').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); setGoal(); } }); $('#nog').onclick = () => { goal = 0; ui.close('aim'); draw(); $('[data-goal]')?.focus(); };
+$('#span').addEventListener('ui:change', (e) => { span = e.detail.value; draw(); });
+const fill = () => { $('#o1').textContent = money(balance()); $('#o2').textContent = money(balance() - .5); }; $('#cash').onclick = (e) => { fill(); ui.open('out', e.currentTarget); };
+$('#yes').onclick = (e) => { const b = e.currentTarget; if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); PAID = balance() - .5; paid = true; ui.close('out'); draw(); ui.toast(`${money(PAID)} is on its way to your bank`, { kind: 'good' }); }, 800); };
+$('#on').onchange = (e) => { const on = e.target.checked; $('#ont').textContent = on ? 'Online' : 'Offline'; $('#ons').textContent = on ? 'Since 12:00 pm' : 'You get no jobs'; };
+({ week: () => { span = 'week'; $$('#span button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === 'week')); }, 'no-jobs-yet': () => { none = true; $('#ons').textContent = 'Since 11:48 am'; }, 'new-tip': () => { tipped = true; addEventListener('load', () => ui.toast('$4.00 tip from Quay Street, 9:58 am', { kind: 'good', ms: 0 })); }, 'cash-out': () => addEventListener('load', () => { fill(); ui.open('out'); }), 'paid-out': () => { PAID = balance() - .5; paid = true; } })[ui.state]?.(); draw();
+</script>
+</body>
+</html>

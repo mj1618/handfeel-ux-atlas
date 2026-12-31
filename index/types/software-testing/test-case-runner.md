@@ -86,3 +86,4 @@ The list of tests folds into the one that is on, with “All tests”. Pass and 
 - [Side-by-side screenshot diff](https://mj1618.github.io/handfeel-ux-atlas/index/types/software-testing/side-by-side-diff.md): The page before and after next to each other, with a frame around what changed.
 - [Inspections and safety checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections.md): Go through the same checks on the spot, record what is wrong with proof, and get it put right.
 - [Feedback widgets and forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/feedback-forms.md): Let people tell the makers what is good, wrong or missing, in a few seconds.
+- Alternative to [Test recorder with steps in words](https://mj1618.github.io/handfeel-ux-atlas/index/types/automated-tests/step-recorder.md) in Automated tests: record and find gaps: Use the page once. Each click becomes a sentence, and the list runs again by itself.

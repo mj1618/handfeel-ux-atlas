@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time in heart rate zones</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+:root { --z1: color-mix(in oklab, var(--text) 38%, var(--surface)); --z2: var(--info); --z3: var(--good); --z4: var(--warn); --z5: var(--bad); }
+.wrap { max-width: 860px; margin: 0 auto; padding: 32px; }
+.top { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: start; justify-content: space-between; margin-bottom: 28px; }
+.top > div:first-child { flex: 1 1 360px; min-width: 0; }
+h1 { font-size: var(--fs-32); line-height: 40px; margin: 0; letter-spacing: -.01em; text-wrap: balance; }
+.top p { margin: 6px 0 0; }
+.zones { list-style: none; margin: 0; padding: 0; }
+.zones li { border-top: 1px solid var(--line); } .zones li:last-child { border-bottom: 1px solid var(--line); }
+.z { display: grid; grid-template-columns: 150px minmax(0, 1fr) 96px; gap: 20px; align-items: center; width: 100%; min-height: 68px; padding: 8px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.z:hover { background: var(--wash-1); }
+.z .n b { display: block; font-size: var(--fs-16); } .z .n span { font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.bar { position: relative; height: 32px; background: var(--surface-2); border-radius: var(--r-sm); }
+.bar i { position: absolute; inset: 0 auto 0 0; border-radius: var(--r-sm); min-width: 2px; transition: width var(--dur-3) var(--ease-out); }
+.bar em { position: absolute; top: -5px; bottom: -5px; width: 2px; background: var(--text); }
+.bar em span { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); font-style: normal; font-size: var(--fs-12); line-height: 14px; white-space: nowrap; background: var(--bg); padding: 0 4px; }
+.m { text-align: right; font-variant-numeric: tabular-nums; } .m b { font-size: var(--fs-20); } .m span { display: block; font-size: var(--fs-13); color: var(--text-muted); }
+.more { padding: 0 8px 16px 178px; margin: 0; }
+.when { position: relative; height: 14px; background: var(--surface-2); border-radius: var(--r-sm); margin: 0 0 6px; overflow: hidden; } .when i { position: absolute; top: 0; bottom: 0; }
+.end { margin: 20px 0 0; }
+@media (max-width: 639px) {
+  .wrap { padding: 20px 16px 40px; } h1 { font-size: 26px; line-height: 32px; }
+  .top .ui-segment { width: 100%; } .top .ui-segment button { flex: 1; }
+  .z { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; padding: 12px 0; }
+  .z .n { grid-row: 1; } .m { grid-row: 1; } .bar { grid-column: 1 / -1; height: 24px; }
+  .z.has-goal { gap: 18px 12px; }
+  .more { padding: 0 0 14px; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top"><div><h1 id="head"></h1><p class="ui-muted" id="sub"></p></div>
+    <span class="ui-segment" role="group" aria-label="Period" id="span"><button type="button" data-value="run" aria-pressed="true">This run</button><button type="button" data-value="week" aria-pressed="false">Last 7 days</button></span></header>
+  <ol class="zones" id="zones"></ol>
+  <div class="ui-empty" id="none" hidden><h3>No heart rate for this run</h3><p>The watch did not feel a pulse. Distance and time are saved. Wear it a finger’s width above the wrist bone next time.</p></div>
+  <p class="ui-small ui-muted end">Example data, not medical advice.</p>
+</main>
+<script>
+// one easy run: a heart rate every 12 seconds, 48:12 in all
+const ANCHOR = [[0, 86], [2, 103], [4, 112], [12, 120], [18, 124], [21, 129], [23, 141], [25, 151], [28, 155], [30, 150], [32, 137], [34, 127], [40, 123], [44, 126], [45.4, 131], [47, 126], [48.2, 119]], STEP = 12, LONG = 2892;
+const HR = Array.from({ length: LONG / STEP + 1 }, (_, k) => { const s = k * STEP, m = s / 60, i = Math.max(1, ANCHOR.findIndex((a, j) => j && a[0] >= m)), [a, b] = ANCHOR[i - 1], [c, d] = ANCHOR[i]; return Math.round(b + (d - b) * Math.min(1, (m - a) / (c - a)) + 1.6 * Math.sin(s / 41) + 1.1 * Math.sin(s / 17)); });
+const LOW = [0, 110, 129, 147, 166], Z = [['Very easy', 'under 110', 'Warming up and cooling down.'], ['Easy', '110 to 128', 'You can still talk. Most training belongs here.'], ['Steady', '129 to 146', 'Talking gets harder.'], ['Hard', '147 to 165', 'Short words only. For intervals and races.'], ['All out', '166 and more', 'Cannot be held for long.']];
+const $ = (id) => document.getElementById(id), GOAL = { run: [1, 40], week: [1, 120] };
+const zone = (h) => LOW.findLastIndex((l) => h >= l);
+const mine = HR.slice(1).map(zone), sums = (a) => LOW.map((_, i) => a.filter((z) => z === i).length * STEP);
+let span = 'run', open = -1, hard = false;
+const HARD = HR.slice(1).map((h) => zone(h + 24));
+const data = () => { const one = hard ? HARD : mine, s = sums(one); return span === 'run' ? s : s.map((x, i) => x + [240, 3180, 960, 660, 150][i]); };
+const min = (s) => s > 0 && s < 60 ? 'under 1 min' : `${Math.round(s / 60)} min`;
+const clock = (s) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
+function runs(i) { const a = hard ? HARD : mine, out = []; a.forEach((z, k) => { if (z !== i) return; const l = out.at(-1); if (l && l[1] === k) l[1]++; else out.push([k, k + 1]); }); return out; }
+function draw() {
+  const d = data(), all = d.reduce((a, b) => a + b), [g, goal] = GOAL[span], got = Math.round(d[g] / 60), over = Math.round((d[2] + d[3] + d[4]) / 60), max = Math.max(...d, goal * 60);
+  $('head').textContent = got >= goal ? `${got} minutes in your easy zone, goal reached` : `${got} of ${goal} easy minutes`;
+  $('sub').textContent = (span === 'run' ? 'Easy run, Sunday 27 December, 8.2 km in 48:12. ' : '3 runs, 21 to 27 December. ') + (over > goal * .2 ? `${over} minutes were harder than planned.` : 'Only a little was harder than planned.');
+  if (!$('zones').children.length) $('zones').innerHTML = [4, 3, 2, 1, 0].map((i) => `<li><button class="z${i === g ? ' has-goal' : ''}" type="button" aria-expanded="false" aria-controls="m${i}" data-i="${i}"><span class="n"><b>${i + 1} ${Z[i][0]}</b><span>${Z[i][1]} bpm</span></span><span class="bar"><i style="background:var(--z${i + 1})"></i>${i === g ? '<em><span></span></em>' : ''}</span><span class="m"><b></b><span></span></span></button><div class="more" id="m${i}" hidden></div></li>`).join('');
+  document.querySelectorAll('.z').forEach((b) => {
+    const i = +b.dataset.i, m = $('m' + i);
+    b.querySelector('i').style.width = d[i] / max * 100 + '%'; b.querySelector('i').hidden = !d[i];
+    if (i === g) { b.querySelector('em').style.left = `calc(${goal * 60 / max * 100}% - 2px)`; const t = b.querySelector('em span'); t.textContent = `Goal ${goal} min`; t.style.transform = goal * 60 / max > .85 ? 'translateX(-100%)' : ''; }
+    b.querySelector('.m b').textContent = min(d[i]); b.querySelector('.m span').textContent = `${Math.round(d[i] / all * 100)}%`;
+    b.setAttribute('aria-expanded', String(open === i)); m.hidden = open !== i;
+    if (open === i) { const r = runs(i), long = r.reduce((a, x) => x[1] - x[0] > a[1] - a[0] ? x : a, [0, 0]);
+      m.innerHTML = `<p style="margin:0 0 10px">${Z[i][2]}</p>` + (span === 'run' && r.length ? `<div class="when" aria-hidden="true">${r.map((x) => `<i style="left:${x[0] / mine.length * 100}%;width:${(x[1] - x[0]) / mine.length * 100}%;background:var(--z${i + 1})"></i>`).join('')}</div><span class="ui-small ui-muted">Longest stretch ${clock((long[1] - long[0]) * STEP)}, from ${clock(long[0] * STEP)} to ${clock(long[1] * STEP)}</span>` : span === 'run' ? '<span class="ui-small ui-muted">Not reached in this run</span>' : ''); }
+  });
+}
+$('zones').addEventListener('click', (e) => { const b = e.target.closest('.z'); if (b) { open = open === +b.dataset.i ? -1 : +b.dataset.i; draw(); } });
+$('span').addEventListener('ui:change', (e) => { span = e.detail.value; draw(); });
+function start() {
+  const st = ui.state; hard = st === 'too-hard'; open = st === 'open' ? 3 : -1; span = st === 'week' ? 'week' : 'run';
+  $('span').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === span)));
+  const no = st === 'no-pulse'; $('none').hidden = !no; $('zones').hidden = no; $('span').hidden = no; draw();
+  if (no) { $('head').textContent = 'Easy run, 8.2 km in 48:12'; $('sub').textContent = 'Sunday 27 December'; }
+}
+document.addEventListener('ui:state', start);
+if (!$('head').textContent) start();
+</script>
+</body>
+</html>

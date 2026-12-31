@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heading numbering by level</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--bg); } h1, h2, h3, h4, p { margin: 0; }
+.bar { box-sizing: border-box; min-height: 60px; padding: var(--sp-3) var(--sp-6); display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); background: var(--surface); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 6; }
+.bar h1 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); flex: 1 1 200px; min-width: 0; }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.desk { padding: var(--sp-6); }
+/* paper is always light: bright colours of a dark theme get dark enough to read on it */
+body { --raw-a: var(--accent); --raw-b: var(--bad); --raw-c: var(--c1); } .ui-paper.sheet { --accent: oklch(from var(--raw-a) min(l, .45) c h); --bad: oklch(from var(--raw-b) min(l, .48) c h); --c1: oklch(from var(--raw-c) min(l, .55) c h); --wash-accent: color-mix(in oklab, var(--accent) 12%, var(--surface)); }
+.ui-paper.sheet { position: relative; box-sizing: border-box; max-width: 720px; margin: 0 auto; padding: 48px 64px 64px; font-size: var(--fs-14); line-height: 24px; }
+.sheet .title { font-size: 26px; line-height: 34px; font-weight: var(--fw-strong); letter-spacing: -.02em; margin-bottom: var(--sp-2); }
+.blk { position: relative; border-radius: var(--r-sm); } .sheet h2.blk { font-size: 20px; line-height: 28px; font-weight: var(--fw-strong); margin: 28px 0 8px; } .sheet h3.blk { font-size: 16px; line-height: 24px; font-weight: var(--fw-strong); margin: 20px 0 6px; } .sheet h4.blk { font-size: 14px; line-height: 24px; font-weight: var(--fw-strong); margin: 14px 0 4px; } .sheet p.blk { margin: 0 0 12px; } .sheet figure.blk { margin: 16px 0 20px; display: flex; flex-direction: column; gap: 8px; }
+.is-pick { cursor: pointer; outline: 0; } .is-pick:hover { box-shadow: 0 0 0 6px var(--surface-2); background: var(--surface-2); } .is-pick:focus-visible, .is-pick.is-on { box-shadow: 0 0 0 6px var(--wash-accent), 0 0 0 7.5px var(--accent); background: var(--wash-accent); }
+.no { color: inherit; font-variant-numeric: tabular-nums; margin-right: .5em; } .no:empty { display: none; }
+figcaption { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } figcaption .no { color: var(--text); font-weight: var(--fw-strong); margin-right: 0; } figcaption.top { order: -1; }
+.ref { color: var(--accent); white-space: nowrap; } .ref.gone { color: var(--bad); font-weight: var(--fw-strong); }
+.did { animation: did 2.4s var(--ease-out); border-radius: 3px; } @keyframes did { 0%, 40% { background: color-mix(in oklab, var(--accent) 28%, var(--surface)); box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 28%, var(--surface)); } }
+@media (prefers-reduced-motion: reduce) { .did { animation: did 2.4s steps(1); } }
+.art svg { display: block; width: 100%; } .art text { font-family: var(--font-ui); font-size: 12px; fill: var(--text-muted); } .art .v { fill: var(--text); } .art rect { fill: var(--c1); } .art .base { stroke: var(--line-field); }
+.sheet table { width: 100%; border-collapse: collapse; font-size: var(--fs-13); line-height: 20px; } .sheet :is(th, td) { text-align: left; padding: 6px 12px 6px 0; border-bottom: 1px solid var(--line); } .sheet th { font-weight: 600; border-color: var(--text); } .sheet .n { text-align: right; padding-right: 0; font-variant-numeric: tabular-nums; }
+.tool { position: absolute; z-index: 4; display: flex; gap: 2px; padding: 4px; border-radius: var(--r-md); background: var(--surface); box-shadow: 0 0 0 1px var(--line), var(--shadow); } .tool[hidden] { display: none; }
+@media (max-width: 640px) { .bar { padding: var(--sp-3) var(--sp-4); } .desk { padding: 0; } .ui-paper.sheet { padding: 28px 20px 64px; border-radius: 0; } .art text { font-size: 22px; } .bar h1 { flex: 1 1 100%; } }
+@media print { .bar, .tool { display: none !important; } .desk { padding: 0; } .is-on { box-shadow: none !important; background: none !important; } }
+/* ---- this option ---- */
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: var(--sp-6); } .lv { display: grid; border: 1px solid var(--line-press); border-radius: var(--r-md); overflow: hidden; } .lv button { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: var(--sp-3); align-items: baseline; padding: 10px 12px; } .lv button + button { border-top: 1px solid var(--line); } .lv button:hover { background: var(--wash-1); } .lv button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: var(--r-md); } .lv button[aria-selected="true"] { background: var(--wash-accent); } .lv b { font-size: var(--fs-16); line-height: 24px; overflow-wrap: anywhere; } .lv span { color: var(--text-muted); }
+.set { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4); margin-top: var(--sp-5); } .set .w { grid-column: 1 / -1; }
+.pre { background: var(--bg); border-radius: var(--r-md); padding: var(--sp-4); align-self: start; } .pre h3 { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); font-weight: var(--fw-medium); margin-bottom: var(--sp-2); } .pre ol { list-style: none; margin: 0; padding: 0; } .pre li { padding: 4px 0; display: flex; gap: 8px; } .pre li b { white-space: nowrap; font-variant-numeric: tabular-nums; } .pre [data-l="1"] { font-weight: var(--fw-strong); } .pre [data-l="2"] { padding-left: 16px; } .pre [data-l="3"] { padding-left: 32px; } .pre li:not([data-l="1"]) b { font-weight: var(--fw-medium); } .pre .mine b { color: var(--accent); }
+@media (max-width: 640px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } }
+</style>
+</head>
+<body>
+<header class="bar"><h1>Customer support review 2026</h1><button class="ui-btn ui-btn--primary" id="edit">Heading numbering</button></header>
+<main class="desk"><article class="ui-paper sheet" id="sheet" aria-label="Customer support review 2026"></article></main>
+<dialog class="ui-dialog ui-dialog--lg ui-dialog--sheet" id="dlg" data-ui-strict><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Heading numbering</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="two"><div><div class="lv" id="lv" role="tablist" aria-label="Level" aria-orientation="vertical"></div>
+    <div class="set" id="set" role="tabpanel" aria-labelledby="lv-0"><div class="ui-field"><label class="ui-label" for="s">Counts with</label><span class="ui-select"><select id="s" autofocus><option value="1">1, 2, 3</option><option value="A">A, B, C</option><option value="a">a, b, c</option><option value="I">I, II, III</option><option value="i">i, ii, iii</option><option value="">No number</option></select></span></div><div class="ui-field"><label class="ui-label" for="st">Starts at</label><input class="ui-input ui-input--num" id="st" inputmode="numeric" autocomplete="off"></div>
+      <div class="ui-field"><label class="ui-label" for="bf">Text before</label><input class="ui-input" id="bf" maxlength="16" autocomplete="off"></div><div class="ui-field"><label class="ui-label" for="af">Text after</label><input class="ui-input" id="af" maxlength="6" autocomplete="off"></div>
+      <label class="ui-choice w" id="upw"><input class="ui-check" type="checkbox" id="up"><span id="upt"></span></label><p class="ui-error w" id="same" hidden><i data-ui-icon="alert sm"></i><span></span></p></div></div>
+    <div class="pre"><h3>Your headings</h3><ol id="pre" aria-live="off"></ol></div></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn ui-btn--ghost is-start" id="reset">Back to 1, 1.1, 1.1.1</button><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="apply">Apply</button></div></dialog>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+/* the document: a yearly review with headings on three levels, three figures and two tables */
+const bars = (rows, unit = '', show = (v) => v + unit) => { const m = Math.max(...rows.map((r) => r[1])), w = 590 / rows.length; return `<svg viewBox="0 0 590 170" role="img" aria-label="${rows.map((r) => `${r[0]} ${show(r[1])}`).join(', ')}">${rows.map(([t, v], i) => { const h = (v / m) * 116; return `<rect x="${i * w + 8}" y="${144 - h}" width="${w - 16}" height="${h}"/><text class="v" x="${i * w + w / 2}" y="${138 - h}" text-anchor="middle">${show(v)}</text><text x="${i * w + w / 2}" y="163" text-anchor="middle">${t}</text>`; }).join('')}<line class="base" x1="0" x2="590" y1="144.5" y2="144.5"/></svg>`; };
+const table = (head, rows) => `<table><thead><tr>${head.map((h, i) => `<th${i ? ' class="n"' : ''}>${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => `<td${i ? ' class="n"' : ''}>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+const ART = { hours: bars([['Jan to Mar', 9], ['Apr to Jun', 7], ['Jul to Sep', 4], ['Oct to Dec', 3]], ' h'), days: bars([['Mon', 610], ['Tue', 480], ['Wed', 450], ['Thu', 430], ['Fri', 410], ['Sat', 220], ['Sun', 190]]), late: bars([['On time', 81], ['1 day late', 12], ['2 days late', 5], ['Later', 2]], '%'), topics: table(['Topic', 'Questions', 'Share'], [['Where is my order?', '6,570', '36%'], ['Returns and refunds', '4,380', '24%'], ['Size and fit', '3,280', '18%'], ['Everything else', '4,010', '22%']]), team: table(['Team', 'Now', 'July 2027'], [['Chat', '5', '6'], ['Email', '4', '4'], ['Weekends', '1', '3']]), cost: bars([['2023', 4.1], ['2024', 3.8], ['2025', 3.4], ['2026', 2.9]], '', (v) => `$${v.toFixed(2)}`) };
+const R = (id) => `<a class="ref" data-to="${id}"></a>`;
+const H = (id, l, text) => `<h${l + 1} class="blk is-pick" data-id="${id}" data-l="${l}" tabindex="0"><span class="no"></span><span class="tx">${text}</span></h${l + 1}>`, P = (html) => `<p class="blk">${html}</p>`;
+const F = (id, kind, art, cap, top = kind === 'table') => `<figure class="blk is-pick" data-id="${id}" data-kind="${kind}" tabindex="0"><div class="art">${ART[art]}</div>${cap === null ? '' : `<figcaption${top ? ' class="top"' : ''}><span class="no"></span><span class="tx">${esc(cap)}</span></figcaption>`}</figure>`;
+const CAPS = { hours: 'Hours until the first answer', days: 'Questions per weekday', late: 'Deliveries on time', topics: 'What people ask about', team: 'People per team' };
+const DOC = (cap = CAPS) => `<div class="title">Customer support review 2026</div>` + [
+  H('h-sum', 1, 'Summary'), P(`We answered 18,240 questions this year. The first answer now comes after three hours, a third of the time it took in January (${R('hours')}). Most people ask where their order is (${R('topics')}).`),
+  H('h-fast', 1, 'How fast we answer'), H('h-first', 2, 'First answer'), P('Two changes made the difference: ready answers for the ten most common questions, and one inbox for all channels.'), F('hours', 'figure', 'hours', cap.hours),
+  H('h-chat', 3, 'Chat'), P('Chat is answered in four minutes on average, and in under one minute during office hours.'), H('h-mail', 3, 'Email'), P('Email takes five hours. Messages with a photo take longest, because somebody has to look at them.'),
+  H('h-week', 2, 'Weekends'), P(`Monday is the busiest day, because questions from the weekend wait until then (${R('days')}).`), F('days', 'figure', 'days', cap.days),
+  H('h-ask', 1, 'What people ask about'), P(`Four topics make up nearly everything. For the first one, see section ${R('h-late')}.`), F('topics', 'table', 'topics', cap.topics),
+  H('h-late', 2, 'Late deliveries'), P('One parcel in five arrives late, most of them by a single day.'), F('late', 'figure', 'late', cap.late),
+  H('h-ret', 2, 'Returns'), P('Refunds take six days. People ask after three.'),
+  H('h-plan', 1, 'What we change in 2027'), P(`We open the chat on Saturdays and Sundays. ${R('team')} shows who we need for it. We expect the peak in ${R('days')} to go away by July.`), F('team', 'table', 'team', cap.team)].join('');
+/* numbering */
+const roman = (n) => [[10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']].reduce((s, [v, t]) => { while (n >= v) { s += t; n -= v; } return s; }, ''), letter = (n) => (n > 26 ? letter(Math.floor((n - 1) / 26)) : '') + String.fromCharCode(65 + ((n - 1) % 26));
+const STYLE = { 1: String, A: letter, a: (n) => letter(n).toLowerCase(), I: roman, i: (n) => roman(n).toLowerCase(), '': () => '' };
+const LV = (s, up = false, before = '', after = '', start = 1) => ({ s, up, before, after, start });
+let LEVELS = [LV('1'), LV('1', true), LV('1', true)], CAP = { figure: { word: 'Figure', chapter: false, sep: '.' }, table: { word: 'Table', chapter: false, sep: '.' } };
+const sheet = $('sheet'), blocks = () => [...sheet.querySelectorAll('.blk')], byId = (id) => sheet.querySelector(`[data-id="${CSS.escape(id)}"]`), numbers = new Map();
+/* counts through the document once and writes only the numbers that changed; the text itself is never drawn again */
+function count(els = blocks()) {
+  const out = new Map(), c = [0, 0, 0], k = {}, plain = (i) => STYLE[LEVELS[i].s](c[i]); let chapter = '';
+  for (const el of els) {
+    if (el.dataset.l) { const l = el.dataset.l - 1, L = LEVELS[l]; if (el.dataset.plain) { out.set(el.dataset.id, { full: '', bare: '' }); continue; } c[l] = c[l] ? c[l] + 1 : L.start; for (let i = l + 1; i < 3; i++) c[i] = 0; if (l === 0) { chapter = STYLE[LEVELS[0].s || '1'](c[0]); for (const x in k) if (CAP[x]?.chapter) k[x] = 0; } const ups = L.up ? [0, 1].filter((i) => i < l && c[i] && LEVELS[i].s).map(plain) : [], own = plain(l), bare = own ? [...ups, own].join('.') : ''; const all = [0, 1].filter((i) => i < l && c[i] && LEVELS[i].s).map(plain), ref = !own || L.up || !all.length ? bare : L.before.includes('(') ? `${all[0]}${all.slice(1).map((x) => `(${x})`).join('')}(${own})` : [...all, own].join('.'); out.set(el.dataset.id, { full: bare ? L.before + bare + L.after : '', bare, ref }); }
+    else if (el.dataset.kind && el.querySelector('figcaption')) { const t = el.dataset.kind, o = CAP[t]; k[t] = (k[t] || 0) + 1; const n = `${o.chapter && chapter ? chapter + o.sep : ''}${k[t]}`; out.set(el.dataset.id, { full: `${o.word} ${n}`, bare: `${o.word} ${n}`, n }); }
+  }
+  return out;
+}
+function renumber(quiet) {
+  const now = count(); let changed = 0; const put = (el, t) => { if (el.textContent === t) return; el.textContent = t; if (quiet) return; changed++; el.classList.remove('did'); void el.offsetWidth; el.classList.add('did'); };
+  for (const el of blocks()) { const n = el.querySelector(':scope > .no, :scope > figcaption > .no'), v = now.get(el.dataset.id); if (n && v) { const cap = el.querySelector('figcaption .tx'); put(n, v.full + (cap && (cap.textContent || cap.dataset.ph) ? ': ' : '')); } if (el.dataset.id) el.setAttribute('aria-label', el.dataset.l ? `Heading ${v?.full || ''} ${el.querySelector('.tx').textContent}` : v ? `${v.full} ${el.querySelector('.tx').textContent}` : `${el.dataset.kind === 'table' ? 'Table' : 'Figure'} without a caption`); if (el.dataset.id) el.setAttribute('role', el.dataset.l ? 'heading' : 'group'); }
+  for (const r of sheet.querySelectorAll('.ref')) { const t = byId(r.dataset.to), v = now.get(r.dataset.to); const gone = !t || !v; put(r, gone ? lost : refText(r, t, v)); r.classList.toggle('gone', gone); r.href = `#${r.dataset.to}`; }
+  numbers.clear(); now.forEach((v, id) => numbers.set(id, v)); document.dispatchEvent(new Event('numbers')); return changed;
+}
+let lost = 'missing', refText = (r, t, v) => v.ref || v.bare || `“${t.querySelector('.tx').textContent}”`;
+/* press a heading or a figure: a small bar to move it. A heading takes everything below it along */
+const tool = document.createElement('div'); tool.className = 'tool'; tool.hidden = true; tool.setAttribute('role', 'toolbar'); let on = null, extra = () => '';
+const part = (el) => { if (!el.dataset.l) return [el]; const o = [el]; let n = el.nextElementSibling; while (n?.classList.contains('blk') && !(n.dataset.l && n.dataset.l <= el.dataset.l)) { o.push(n); n = n.nextElementSibling; } return o; };
+function target(el, d) { const g = part(el); if (el.dataset.l) { if (d > 0) { const n = g.at(-1).nextElementSibling; return n?.dataset?.l === el.dataset.l ? { g, after: part(n).at(-1) } : null; } let p = el.previousElementSibling; while (p?.classList.contains('blk') && !(p.dataset.l && p.dataset.l <= el.dataset.l)) p = p.previousElementSibling; return p?.dataset?.l === el.dataset.l ? { g, before: p } : null; } const n = d > 0 ? el.nextElementSibling : el.previousElementSibling; return n?.classList.contains('blk') && !(d < 0 && n === sheet.querySelector('.blk')) ? (d > 0 ? { g, after: n } : { g, before: n }) : null; }
+function place() { if (!on) return; const b = on.getBoundingClientRect(), s = sheet.getBoundingClientRect(); tool.style.right = '20px'; const up = b.top - s.top - tool.offsetHeight - 10; tool.style.top = `${on.dataset.l || up < 0 ? b.bottom - s.top + 12 : Math.max(4, up)}px`; }
+function select(el) { on?.classList.remove('is-on'); on = el; if (!el) { tool.hidden = true; return; } el.classList.add('is-on'); const what = el.dataset.l ? 'section' : el.dataset.kind; tool.setAttribute('aria-label', `This ${what}`); tool.innerHTML = `${extra(el)}<button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" data-mv="-1" aria-label="Move ${what} up"${target(el, -1) ? '' : ' disabled'}>${ui.icon('arrow-up')}</button><button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" data-mv="1" aria-label="Move ${what} down"${target(el, 1) ? '' : ' disabled'}>${ui.icon('arrow-down')}</button><button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" data-del aria-label="Delete ${what}">${ui.icon('trash')}</button>`; tool.hidden = false; sheet.append(tool); place(); }
+const snapshot = () => { tool.remove(); const keep = [...sheet.childNodes]; return () => { sheet.replaceChildren(...keep); renumber(); select(null); }; };
+const told = (n) => (n ? `${n} ${n === 1 ? 'number' : 'numbers'} changed` : 'No number changed');
+function move(d) { const t = on && target(on, d); if (!t) return; const el = on, back = snapshot(); t.after ? t.after.after(...t.g) : t.before.before(...t.g); const n = renumber(); select(el); const f = tool.querySelector(`[data-mv="${d}"]`); (f.disabled ? el : f).focus({ preventScroll: true }); el.scrollIntoView({ block: 'nearest' }); ui.toast(`Moved. ${told(n)}`, { action: 'Undo', onAction: back }); }
+function remove() { if (!on) return; const el = on, g = part(el), next = g.at(-1).nextElementSibling, back = snapshot(); select(null); g.forEach((x) => x.remove()); const n = renumber(); (next?.matches?.('.is-pick') ? next : sheet.querySelector('.is-pick'))?.focus({ preventScroll: true }); ui.toast(`${el.dataset.l ? 'Section' : el.dataset.kind === 'table' ? 'Table' : 'Figure'} deleted. ${told(n)}`, { ms: 10000, action: 'Undo', onAction: back }); }
+sheet.addEventListener('click', (e) => { const r = e.target.closest('.ref'); if (r) { e.preventDefault(); if (!r.closest('[contenteditable="true"]')) go(r.dataset.to); return; } if (e.target.closest('.tool')) { const m = e.target.closest('[data-mv]'); if (m) move(+m.dataset.mv); else if (e.target.closest('[data-del]')) remove(); return; } const p = e.target.closest('.is-pick'); select(p); });
+sheet.addEventListener('keydown', (e) => { if (e.target.classList.contains('is-pick')) { if (e.altKey && /^Arrow(Up|Down)$/.test(e.key)) { e.preventDefault(); if (on !== e.target) select(e.target); move(e.key === 'ArrowUp' ? -1 : 1); } else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(e.target); tool.querySelector('button:not([disabled])')?.focus(); } } if (e.key === 'Escape' && on && !e.defaultPrevented) { const el = on; select(null); el.focus({ preventScroll: true }); } });
+const go = (id) => { const el = byId(id); if (!el) return; el.scrollIntoView({ block: 'center' }); select(el); el.focus({ preventScroll: true }); };
+addEventListener('resize', place);
+function load(html) { tool.remove(); on = null; tool.hidden = true; sheet.innerHTML = html; }
+/* ---- this option ---- */
+const START = () => [LV('1'), LV('1', true), LV('1', true)], NAMES = ['Chapter', 'Section', 'Subsection'];
+let live = START(), draft = START(), lvl = 0;
+const using = (l, f) => { const k = LEVELS; LEVELS = l; const r = f(); LEVELS = k; return r; };
+function preview() {
+  const n = using(draft, () => count()), heads = blocks().filter((b) => b.dataset.l);
+  $('pre').innerHTML = heads.map((h) => `<li data-l="${h.dataset.l}"${+h.dataset.l - 1 === lvl ? ' class="mine"' : ''}>${n.get(h.dataset.id).full ? `<b>${esc(n.get(h.dataset.id).full)}</b>` : ''}<span>${esc(h.querySelector('.tx').textContent)}</span></li>`).join('');
+  const s = using(draft, () => count([1, 2, 3].map((l) => ({ dataset: { id: `x${l}`, l: String(l) } })))); $('lv').querySelectorAll('button').forEach((b, i) => { b.setAttribute('aria-selected', i === lvl); b.tabIndex = i === lvl ? 0 : -1; b.querySelector('b').textContent = s.get(`x${i + 1}`).full || 'None'; }); $('set').setAttribute('aria-labelledby', `lv-${lvl}`);
+  const by = {}; let twice = null; heads.forEach((h) => { const v = n.get(h.dataset.id).full; if (!v) return; if (by[v] && by[v] !== h.dataset.l) twice ??= v; by[v] ??= h.dataset.l; }); $('same').hidden = !twice; if (twice) $('same').lastElementChild.textContent = `“${twice}” stands at two levels. Count one of them another way, or put the level above in front.`;
+}
+function fields() { const d = draft[lvl]; $('s').value = d.s; $('st').value = d.start; $('bf').value = d.before; $('af').value = d.after; $('up').checked = d.up; $('upw').hidden = !lvl; $('upt').textContent = lvl === 1 ? 'Put the chapter in front, as in 2.1' : 'Put chapter and section in front, as in 2.1.1'; off(); }
+const off = () => { const no = !draft[lvl].s; for (const i of ['st', 'bf', 'af', 'up']) $(i).disabled = no; };
+$('lv').innerHTML = NAMES.map((n, i) => `<button type="button" role="tab" id="lv-${i}" aria-controls="set"><b></b><span>${n}, heading ${i + 1}</span></button>`).join('');
+const pick = (i, f) => { lvl = i; fields(); preview(); if (f) $(`lv-${i}`).focus(); };
+$('lv').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) pick(+b.id.slice(3)); }); $('lv').addEventListener('keydown', (e) => { const j = { ArrowDown: lvl + 1, ArrowUp: lvl - 1, Home: 0, End: 2 }[e.key]; if (j === undefined) return; e.preventDefault(); pick((j + 3) % 3, true); });
+$('s').onchange = () => { draft[lvl].s = $('s').value; off(); preview(); }; $('bf').oninput = () => { draft[lvl].before = $('bf').value; preview(); }; $('af').oninput = () => { draft[lvl].after = $('af').value; preview(); }; $('up').onchange = () => { draft[lvl].up = $('up').checked; preview(); };
+$('st').oninput = () => { const v = +$('st').value; if (Number.isInteger(v) && v > 0 && v < 100) { draft[lvl].start = v; preview(); } }; $('st').onblur = () => { $('st').value = draft[lvl].start; };
+$('reset').onclick = () => { draft = START(); fields(); preview(); ui.say('Back to 1, 1.1, 1.1.1'); };
+$('edit').onclick = () => { draft = structuredClone(live); lvl = 0; fields(); preview(); ui.open('dlg', $('edit')); };
+$('apply').onclick = () => { const was = live; live = structuredClone(draft); LEVELS = live; ui.close('dlg'); const n = renumber(); ui.toast(told(n), { action: 'Undo', onAction() { live = was; LEVELS = live; renumber(); } }); };
+document.addEventListener('ui:state', () => { const s = ui.state; live = START(); if (s === 'applied') live = [LV('1', false, 'Chapter '), LV('1', true), LV('a', false, '', ')')]; LEVELS = live; load(DOC()); renumber(true); draft = structuredClone(live); lvl = 0;
+  if (s === 'default') draft = [LV('1', false, 'Chapter '), LV('1', true), LV('a', false, '', ')')]; if (s === 'letters-for-sections') { draft = [LV('1', false, '', '.'), LV('A', true), LV('1', true)]; lvl = 1; } if (s === 'same-number-twice') { draft = [LV('1'), LV('1'), LV('1', true)]; lvl = 1; } if (s === 'start-at-4') { draft = [LV('1', false, '', '', 4), LV('1', true), LV('1', true)]; }
+  fields(); preview(); const go = () => (s === 'applied' ? ui.close('dlg') : ui.open('dlg', $('edit'))); if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true }); });
+</script>
+</body>
+</html>

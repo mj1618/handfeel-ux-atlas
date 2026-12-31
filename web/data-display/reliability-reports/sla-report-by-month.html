@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SLA report by month</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); } h1, h2, h3, p { margin: 0; } h1:focus, h2:focus { outline: 0; }
+.ui-page { max-width: 1080px; margin-inline: auto; width: 100%; box-sizing: border-box; }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.bad { color: var(--bad); } .warn { color: var(--warn); } .good { color: var(--good); }
+.big { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; text-wrap: balance; overflow-wrap: anywhere; }
+.plot { position: relative; min-width: 0; border-radius: var(--r-md); } .plot svg { display: block; width: 100%; overflow: visible; } .plot text { font-family: var(--font-ui); }
+.plot .goal { stroke: var(--text-muted); stroke-dasharray: 4 4; fill: none; } .plot .mark { stroke: var(--text-muted); stroke-width: 1; } .plot .lab { fill: var(--text); font-size: 12px; } .plot .lab.q { fill: var(--text-muted); } .plot .cur { stroke: var(--line-field); }
+.plot .is-bad { stroke: var(--bad); } .plot .f-bad { fill: var(--bad); } .plot .ahead { stroke-dasharray: 2 6; }
+.fail { min-height: 220px; }
+@media (max-width: 640px) { .ui-page { padding: var(--sp-5) var(--sp-4) var(--sp-10); } .big { font-size: 26px; line-height: 32px; } }
+/* ---- this option ---- */
+.head { display: grid; gap: 4px; } .pick { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); } .pick h1 { font-size: var(--fs-16); line-height: 24px; flex: 1 1 120px; }
+.mo { cursor: pointer; } .mo button[aria-expanded] { all: unset; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; min-height: 28px; font-weight: var(--fw-medium); } .mo button[aria-expanded]:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: var(--r-sm); } .mo button[aria-expanded] .ui-icon { color: var(--text-muted); transition: transform var(--dur-1); } .mo button[aria-expanded="true"] .ui-icon { transform: rotate(90deg); }
+.use { display: grid; grid-template-columns: minmax(60px, 1fr) 124px; gap: var(--sp-3); align-items: center; min-width: 200px; } .use i { position: relative; height: 8px; border-radius: 4px; background: linear-gradient(var(--text-muted), var(--text-muted)) left / var(--v) 100% no-repeat, var(--surface-2); } .is-miss .use i { background: var(--bad); } .use span { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.outs { list-style: none; margin: 0; padding: 0 0 var(--sp-2) 22px; } .outs li { display: grid; grid-template-columns: 170px minmax(0, 1fr) auto; gap: var(--sp-3); padding: 4px 0; white-space: normal; }
+.res { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+@media (max-width: 640px) { .use { min-width: 0; width: 100%; } .outs { padding-left: 0; } .outs li { grid-template-columns: minmax(0, 1fr) auto; } .outs li > :first-child { grid-column: 1 / -1; color: var(--text-muted); } .pick .ui-select { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <div class="pick"><h1>Uptime promised by contract</h1><span class="ui-select"><select id="who" aria-label="Customer"></select></span><button class="ui-btn" id="save"><i data-ui-icon="download"></i>Download</button></div>
+  <div id="out"></div>
+</main>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, nf = new Intl.NumberFormat('en-AU');
+const TODAY = ui.date.today(), day = (n) => ui.date.addDays(TODAY, n), WD = ui.date.DAYS.map((d) => d.slice(0, 3)), MO = ui.date.MONTHS.map((m) => m.slice(0, 3)), dm = (d) => `${d.getDate()} ${MO[d.getMonth()]}`, wdm = (d) => `${WD[d.getDay()]} ${dm(d)}`;
+const ms = (v) => (v < 1000 ? `${Math.round(v)} ms` : `${(v / 1000).toFixed(v < 9950 ? 2 : 1)} s`), pct = (v) => `${v.toFixed(2)}%`;
+const rnd = (seed) => { let a = [...seed].reduce((s, c) => (s * 31 + c.charCodeAt(0)) | 0, 7); return () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+/* the pages and calls of a shop system: name, address, calls in 7 days, speed p50 p95 p99 now, p95 the week before, failed % now and before, goal for p95 */
+const CALLS = [['pay', 'Pay for an order', 'POST /checkout/pay', 48210, 540, 1840, 3900, 620, .15, .06, 1000], ['stock', 'Check stock', 'GET /stock', 2410000, 18, 45, 120, 44, .01, .01, 100], ['product', 'Product page', 'GET /products/:id', 1204800, 140, 310, 740, 305, .02, .02, 500], ['search', 'Search products', 'GET /search', 612400, 260, 940, 1700, 910, .08, .07, 1000], ['cart', 'Add to cart', 'POST /cart/items', 186300, 95, 280, 610, 290, .04, .05, 400], ['signin', 'Sign in', 'POST /sign-in', 71250, 190, 460, 980, 610, .56, .52, 800], ['orders', 'Order list', 'GET /admin/orders', 38900, 720, 2350, 4100, 3990, .11, .12, 2500], ['people', 'Find a customer', 'GET /admin/customers', 22780, 410, 1120, 2200, 690, .05, .05, 1500], ['mail', 'Send invoice by email', 'POST /admin/invoices/:id/send', 9310, 330, 780, 1500, 760, .22, .24, 2000], ['photo', 'Upload a product photo', 'POST /admin/products/:id/photos', 5940, 1300, 3800, 7600, 3600, 1.9, .8, 4000], ['export', 'Export orders', 'POST /admin/orders/export', 412, 6100, 14200, 26000, 10900, .97, 1.02, 10000], ['zones', 'Work out shipping prices again for all delivery zones', 'PUT /admin/shipping/zones/recalculate', 38, 3900, 7300, 9900, 5200, 0, 0, 8000]]
+  .map(([id, name, path, calls, p50, p95, p99, was, fail, failWas, goal]) => ({ id, name, path, calls, p50, p95, p99, was, fail, failWas, goal }));
+const RELEASE = { name: 'Release 4.18', i: 10.6, when: 'Thu 24 Dec, 2:20 pm' }; /* i: days after 14 Dec */
+/* what the shop has promised for 7 Dec to 3 Jan (28 days), and what went wrong on each day since the 7th */
+const P0 = -21, DAYS = 28, GONE = 21.6; /* today is day 22, a little after half past two */
+const spread = (seed, total, spikes = {}) => { const r = rnd(seed), a = Array.from({ length: 22 }, (_, i) => (i === 21 ? .5 : 1) * (.7 + .6 * r())), s = Object.values(spikes).reduce((x, y) => x + y, 0), sum = a.reduce((x, y) => x + y, 0); const o = a.map((v, i) => Math.round((v / sum) * (total - s)) + (spikes[i] || 0)); o[20] += total - o.reduce((x, y) => x + y, 0); return o; };
+const SLO = [
+  { id: 'signin', name: 'Sign-in works', promise: '99.5% of sign-ins succeed', part: .005, calls: 285000, thing: 'failed sign-ins', days: spread('signin', 1590, { 6: 610, 11: 240 }), why: [[6, 610, 'Codes by text message did not arrive', '1 h 50 min'], [11, 240, 'Sign-in with a company account was down', '35 min']] },
+  { id: 'pay', name: 'Paying works', promise: '99.9% of payments go through', part: .001, calls: 192840, thing: 'failed payments', days: [4, 5, 3, 4, 4, 3, 5, 4, 4, 4, 42, 4, 3, 5, 4, 4, 4, 12, 16, 15, 17, 4], why: [[10, 38, 'Payment provider did not answer', '42 min'], [17, 44, 'More failures since Release 4.18', 'still going on']] },
+  { id: 'search', name: 'Search is fast', promise: '99% of searches answer within 1 second', part: .01, calls: 2449600, thing: 'slow searches', days: spread('search', 8820, { 15: 2100 }), why: [[15, 2100, 'Search index was built again', '3 h 10 min']] },
+  { id: 'mail', name: 'Invoices arrive', promise: '99% of invoice emails leave within 5 minutes', part: .01, calls: 37240, thing: 'late emails', days: spread('mail', 88, { 3: 31 }), why: [[3, 31, 'Queue for emails stood still', '18 min']] },
+  { id: 'product', name: 'Product pages open', promise: '99.9% of product pages open', part: .001, calls: 4819200, thing: 'failed page views', days: spread('product', 612), why: [] }
+].map((s) => measure(s));
+function measure(s) { const all = Math.floor(s.calls * s.part), used = s.days.reduce((a, b) => a + b, 0), left = all - used, pace = s.pace ?? (s.days[18] + s.days[19] + s.days[20]) / 3, end = left > 0 ? GONE + left / pace : null; let sum = 0, broke = null; s.days.forEach((d, i) => { sum += d; if (broke === null && sum > all) broke = i; }); return { ...s, all, used, left, share: left / all, pace, end, broke, early: end !== null && end < DAYS }; }
+const pday = (i) => day(P0 + i), near = (i) => { const d = Math.floor(i) - 21; return d <= 0 ? 'today' : d === 1 ? 'tomorrow' : `on ${wdm(pday(Math.floor(i)))}`; };
+const share = (x) => (x > 0 && x < .01 ? 'Less than 1%' : `${Math.round(x * 100)}%`);
+/* one chart: lines over a row of points, with a goal line, marks, and a value under the pointer or the arrow keys */
+function plot(el, o) {
+  el.o = o = o || el.o; if (!o || !el.clientWidth) return; el.classList.add('plot');
+  const W = el.clientWidth, H = o.h || 220, L = o.left ?? 56, R = 10, T = o.marks ? 30 : 12, B = 26, lo = o.min || 0, X = (i) => L + ((W - L - R) * i) / (o.n - 1), Y = (v) => T + (H - T - B) * (1 - (Math.max(lo, Math.min(o.max, v)) - lo) / (o.max - lo));
+  const path = (a, i0 = 0) => a.map((v, i) => (v === null ? '' : `${i && a[i - 1] !== null ? 'L' : 'M'}${X(i + i0).toFixed(1)} ${Y(v).toFixed(1)}`)).join('');
+  let s = `<svg viewBox="0 0 ${W} ${H}" height="${H}" aria-hidden="true">`;
+  for (const [v, t] of o.ticks) s += `<line class="${v === lo ? 'ui-chart__base' : 'ui-chart__grid'}" x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}"/><text class="ui-chart__tick" x="${L - 8}" y="${Y(v) + 4}" text-anchor="end">${t}</text>`;
+  let last = -99; for (const [i, t] of o.xt) { const x = X(i); if (x - last < 64) continue; last = x; s += `<text class="ui-chart__tick" x="${x}" y="${H - 6}" text-anchor="${x > W - 40 ? 'end' : x < L + 16 ? 'start' : 'middle'}">${t}</text>`; }
+  for (const b of o.back || []) s += b(X, Y, W - R);
+  if (o.goal) s += `<line class="goal" x1="${L}" x2="${W - R}" y1="${Y(o.goal[0])}" y2="${Y(o.goal[0])}"/><text class="ui-chart__tick" x="${W - R}" y="${Y(o.goal[0]) - 6}" text-anchor="end">${o.goal[1]}</text>`;
+  for (const l of o.lines) { if (l.area) s += `<path class="ui-chart__area ${l.cls || 'ui-s1'}" d="${path(l.v)}L${X(l.v.length - 1)} ${Y(lo)}L${X(0)} ${Y(lo)}Z"/>`; s += `<path class="ui-chart__line ${l.cls || 'ui-s1'}" d="${path(l.v, l.from || 0)}"/>`; }
+  for (const m of o.marks || []) { const x = X(m.i), end = x > W - 130; s += `<line class="mark" x1="${x}" x2="${x}" y1="${m.y !== undefined ? Y(m.y) : 20}" y2="${H - B}"/><text class="lab" x="${x}" y="13" text-anchor="${end ? 'end' : 'middle'}">${esc(m.t)}</text>`; }
+  s += `<g class="at" hidden><line class="cur" y1="${T}" y2="${H - B}"/></g></svg>`;
+  const tip = '<div class="ui-chart__tip" hidden></div>'; el.innerHTML = s + tip;
+  el.tabIndex = 0; el.setAttribute('role', 'slider'); el.setAttribute('aria-label', o.label); el.setAttribute('aria-valuemin', 0); el.setAttribute('aria-valuemax', o.n - 1);
+  const show = (i) => { el.at = i; const g = el.querySelector('.at'), t = el.querySelector('.ui-chart__tip'), off = i === null; g.toggleAttribute('hidden', off); g.style.display = off ? 'none' : ''; t.hidden = off; if (off) return; g.firstChild.setAttribute('x1', X(i)); g.firstChild.setAttribute('x2', X(i)); const [a, b] = o.tip(i); t.innerHTML = `<b>${esc(a)}</b><span>${esc(b)}</span>`; t.style.top = `${T}px`; const w = t.offsetWidth; t.style.left = `${Math.max(0, Math.min(W - w, X(i) + (X(i) > W / 2 ? -w - 10 : 10)))}px`; el.setAttribute('aria-valuenow', i); el.setAttribute('aria-valuetext', `${a}, ${b}`); };
+  const n = o.last ?? o.n - 1; el.setAttribute('aria-valuenow', n); el.setAttribute('aria-valuetext', o.tip(n).join(', ')); show(null);
+  el.onpointermove = (e) => { const r = el.getBoundingClientRect(); show(Math.max(0, Math.min(n, Math.round(((e.clientX - r.left - L) / (W - L - R)) * (o.n - 1))))); }; el.onpointerleave = () => show(null); el.onblur = () => show(null);
+  el.onkeydown = (e) => { const c = el.at ?? n, k = { ArrowLeft: c - 1, ArrowRight: c + 1, Home: 0, End: n }[e.key]; if (e.key === 'Escape' && el.at !== null) { show(null); e.stopPropagation(); } if (k === undefined) return; e.preventDefault(); show(el.at === null ? n : Math.max(0, Math.min(n, k))); };
+}
+let wide = 0; addEventListener('resize', () => { if (innerWidth !== wide) { wide = innerWidth; document.querySelectorAll('.plot').forEach((p) => plot(p)); } });
+const failed = (what) => `<div class="ui-empty fail"><i data-ui-icon="offline"></i><h3>${what} could not be loaded</h3><p>Nothing has changed. The figures are still being recorded.</p><div class="ui-empty__actions"><button class="ui-btn" onclick="ui.setState('default')">Try again</button></div></div>`;
+/* ---- this option ---- */
+const WHO = [{ id: 'harbour', name: 'Harbour Hotels Group', p: 99.9, fee: 1900, since: 0 }, { id: 'bell', name: 'Bellbird Primary School', p: 99.5, fee: 320, since: 0 }, { id: 'okafor', name: 'Okafor and Daughters Wholesale', p: 99.95, fee: 4200, since: 0 }, { id: 'pell', name: 'Pellrowe Dental', p: 99.9, fee: 640, since: 11 }];
+/* month, day, from, minutes, what, planned */
+const OUT = [[1, 9, '7:12 am', 7, 'Restart after an update'], [2, 22, '4:40 pm', 18, 'Wrong setting in the network'], [4, 14, '10:03 am', 31, 'Database was full'], [5, 11, '1:00 am', 120, 'Move to new servers', true], [6, 30, '9:25 pm', 12, 'Certificate had run out'], [8, 3, '11:18 am', 96, 'Main database failed, the copy took over late'], [9, 19, '2:51 pm', 8, 'Restart after an update'], [11, 17, '2:05 pm', 42, 'Payment provider did not answer, checkout was closed']];
+let who = WHO[0], open = new Set(), planned = false, given = new Set();
+const months = () => Array.from({ length: 12 }, (_, m) => { const days = new Date(2026, m + 1, 0).getDate(), o = OUT.filter((x) => x[0] === m), down = o.reduce((a, x) => a + (x[5] && !planned ? 0 : x[3]), 0), allowed = days * 1440 * (1 - who.p / 100), up = 100 - (down / (days * 1440)) * 100, miss = down > allowed, rate = !miss ? 0 : up < 99 ? .25 : up < 99.5 ? .1 : .05; return { m, days, o, down, allowed, up, miss, credit: who.fee * rate, rate, now: m === 11 }; }).filter((x) => x.m >= who.since).reverse();
+const cut = (v) => `${(Math.floor(v * 1000) / 1000).toFixed(3)}%`, mins = (v) => (v >= 100 ? `${Math.floor(v / 60)} h ${Math.round(v % 60)} min` : `${Math.floor(v)} min`);
+function draw(focus) {
+  const a = months(), bad = a.filter((x) => x.miss), kept = a.length - bad.length, due = bad.filter((x) => !given.has(who.id + x.m) && !x.now);
+  $('out').innerHTML = `<div class="head"><h2 class="big">${a.length === 1 ? (bad.length ? 'Broken in the first month' : 'Kept so far') : bad.length ? `Kept in ${kept} of ${a.length} months` : `Kept in all ${a.length} months`}</h2><p class="ui-muted">Promised: ${who.p}% of every month.${due.length ? ` ${ui.money(due.reduce((s, x) => s + x.credit, 0))} credit is still to be given.` : ''}</p></div>
+  <div class="ui-tablewrap" style="margin-top:var(--sp-5)"><table class="ui-table ui-table--reflow"><thead><tr><th>Month</th><th class="is-num">Up</th><th>Down, of what is allowed</th><th>Result</th></tr></thead><tbody>${a.map((x) => { const k = who.id + x.m, on = open.has(x.m), n = x.o.length; return `<tr class="${n ? 'mo' : ''}${x.miss ? ' is-miss' : ''}" data-mo="${x.m}"><td data-m="title">${n ? `<button type="button" aria-expanded="${on}" aria-controls="o${x.m}">${ui.icon('chevron-right', 'sm')}${ui.date.MONTHS[x.m]}${x.now ? ' so far' : ''}</button>` : `<span style="padding-left:22px">${ui.date.MONTHS[x.m]}</span>`}</td><td class="is-num ${x.miss ? 'bad ui-strong' : ''}" data-m="end">${cut(x.up)}</td><td data-m="meta"><span class="use"><i style="--v:${Math.min(100, (x.down / x.allowed) * 100)}%"></i><span>${x.down ? mins(x.down) : '0'} of ${mins(x.allowed)}</span></span></td><td data-m="status">${!x.miss ? `<span class="${x.now && x.down / x.allowed > .8 ? 'warn' : 'ui-muted'}">${x.now ? (x.down / x.allowed > .8 ? `${Math.max(1, Math.floor(x.allowed - x.down))} min left` : 'Kept so far') : 'Kept'}</span>` : x.now ? '<span class="bad">Broken</span>' : given.has(k) ? `<span class="ui-status ui-status--done">${ui.money(x.credit)} credited</span>` : `<button class="ui-btn ui-btn--sm" data-give="${x.m}">Give ${ui.money(x.credit)} credit</button>`}</td></tr>${n ? `<tr class="ui-table__expand" id="o${x.m}"${on ? '' : ' hidden'}><td colspan="4" data-m="title"><ul class="outs">${x.o.map((o) => `<li><span class="ui-num">${WD[new Date(2026, o[0], o[1]).getDay()]} ${o[1]} ${MO[o[0]]}, ${o[2]}</span><span>${o[4]}${o[5] ? `<span class="ui-muted">, announced 14 days before${planned ? '' : ', does not count'}</span>` : ''}</span><b class="ui-num">${mins(o[3])}</b></li>`).join('')}${x.miss ? `<li><span></span><span class="ui-muted">Below ${x.rate === .05 ? `${who.p}%` : x.rate === .1 ? '99.5%' : '99%'}: ${x.rate * 100}% of the ${ui.money(who.fee)} monthly fee</span><b class="ui-num">${ui.money(x.credit)}</b></li>` : ''}</ul></td></tr>` : ''}`; }).join('')}</tbody></table></div>
+  <label class="ui-choice" style="margin-top:var(--sp-4)"><input class="ui-check" type="checkbox" id="pl"${planned ? ' checked' : ''}><span>Count announced maintenance too</span></label>`;
+  $('pl').onchange = () => { planned = $('pl').checked; draw('#pl'); }; if (focus) $('out').querySelector(focus)?.focus();
+}
+$('out').addEventListener('click', (e) => { const g = e.target.closest('[data-give]'); if (g) { const m = +g.dataset.give, k = who.id + m, x = months().find((y) => y.m === m), w = who; given.add(k); draw(`[data-mo="${m}"] button`); ui.toast(`${ui.money(x.credit)} goes on the next invoice of ${who.name}`, { ms: 10000, action: 'Undo', onAction() { given.delete(k); if (who === w) draw(`[data-give="${m}"]`); } }); return; } const r = e.target.closest('.mo'); if (!r) return; const m = +r.dataset.mo, on = !open.has(m); on ? open.add(m) : open.delete(m); r.querySelector('button').setAttribute('aria-expanded', on); $(`o${m}`).hidden = !on; });
+$('who').innerHTML = WHO.map((w) => `<option value="${w.id}">${w.name}</option>`).join(''); $('who').onchange = () => { who = WHO.find((w) => w.id === $('who').value); open.clear(); draw(); };
+$('save').onclick = () => { const t = [['Month', 'Promised %', 'Up %', 'Minutes down', 'Minutes allowed', 'Credit'], ...months().reverse().map((x) => [`${ui.date.MONTHS[x.m]} 2026`, who.p, cut(x.up).slice(0, -1), Math.round(x.down), Math.floor(x.allowed), x.credit.toFixed(2)])].map((r) => r.join(',')).join('\n'), l = document.createElement('a'); l.href = URL.createObjectURL(new Blob([t], { type: 'text/csv' })); l.download = `uptime-2026-${who.id}.csv`; l.click(); setTimeout(() => URL.revokeObjectURL(l.href), 2000); ui.toast(`Uptime report for ${who.name} downloaded`); };
+document.addEventListener('ui:state', () => { const s = ui.state; who = WHO[{ 'stricter-contract': 2, 'all-kept': 1, 'new-customer': 3 }[s] || 0]; $('who').value = who.id; open = new Set(s === 'default' || s === 'month-open' ? (s === 'default' ? [] : [8]) : []); planned = s === 'maintenance-counted'; given = new Set(s === 'credit-given' ? ['harbour8'] : []); $('save').hidden = s === 'error'; if (s === 'error') $('out').innerHTML = failed('The uptime report'); else draw(); });
+</script>
+</body>
+</html>

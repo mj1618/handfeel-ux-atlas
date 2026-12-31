@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rights table by act</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, dl, dd, ul, ol, fieldset { margin: 0; }
+fieldset { border: 0; padding: 0; min-width: 0; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.page { max-width: 1040px; margin-inline: auto; }
+.big { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+[tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+@media (max-width: 640px) { .big { font-size: 28px; line-height: 36px; } }
+.on { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: end; } .on .ui-field { width: 190px; }
+.v { display: inline-flex; align-items: center; gap: var(--sp-2); font-weight: var(--fw-strong); white-space: nowrap; }
+.v.no { color: var(--bad); } .v.ask { color: var(--warn); } .v.none { color: var(--text-muted); font-weight: var(--fw-regular); }
+.acts { list-style: none; padding: 0; border-top: 1px solid var(--line-press); }
+.acts > li { border-bottom: 1px solid var(--line); }
+.row { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1.2fr) 140px minmax(0, 1.5fr) 20px; gap: var(--sp-4); align-items: center; min-height: 60px; padding: var(--sp-2) var(--sp-2); }
+.row:hover { background: var(--wash-1); } .row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: var(--r-md); }
+.row > :first-child { font-weight: var(--fw-medium); } .row[aria-expanded=true] > .ui-icon { transform: rotate(180deg); }
+.ui-dialog__body { padding-top: var(--sp-3); }
+.head { display: grid; grid-template-columns: minmax(0, 1.2fr) 140px minmax(0, 1.5fr) 20px; gap: var(--sp-4); padding: 0 var(--sp-2) var(--sp-2); font-size: var(--fs-13); color: var(--text-muted); }
+.rules { padding: 0 var(--sp-2) var(--sp-4); display: grid; gap: var(--sp-3); }
+.rule { display: grid; grid-template-columns: 140px minmax(0, 1fr) auto; gap: var(--sp-4); align-items: center; padding: var(--sp-2) var(--sp-3); background: var(--surface-2); border-radius: var(--r-md); }
+@media (max-width: 720px) { .head { display: none; } .row { grid-template-columns: minmax(0, 1fr) auto 20px; gap: 2px var(--sp-3); padding-block: var(--sp-3); } .row > :nth-child(3) { grid-column: 1 / 3; grid-row: 2; } .row > .ui-icon { grid-column: 3; grid-row: 1; } .rule { grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-1) var(--sp-3); } .rule > :nth-child(2) { grid-column: 1; grid-row: 2; } .rule > .ui-btn { grid-column: 2; grid-row: 1 / 3; } }
+</style>
+</head>
+<body>
+<main class="ui-page page" style="max-width:900px">
+  <header><h1 class="ui-title">What is allowed with this photograph?</h1><p class="ui-muted">Station Street, looking north, 1962. Rights held by the estate of Ruth Calloway</p></header>
+  <div class="on" id="tools"><div class="ui-field"><label class="ui-label" for="on">On this day</label><div class="ui-control" data-ui-date id="od"><input class="ui-input" id="on" data-value="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div><button class="ui-btn ui-btn--lg" id="next"></button></div>
+  <section id="tab"><div class="head" aria-hidden="true"><span>Act</span><span id="hd">Today</span><span>How long</span></div><ul class="acts" id="acts" aria-label="Acts"></ul></section>
+  <div class="ui-empty" id="none" hidden><i data-ui-art="files"></i><h3>No rights recorded yet</h3><p>Until there are, treat every use as "ask first".</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="first">Add the first rule</button></div></div>
+  <p class="ui-small ui-muted">Example data, not legal advice.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="ed" data-ui-strict><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="et"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <form id="ef" novalidate><div class="ui-dialog__body"><div class="ui-fields">
+    <div class="ui-field"><span class="ui-label" id="vl">Is it allowed?</span><span class="ui-segment" role="group" aria-labelledby="vl" id="vs" style="justify-self:start"><button type="button" data-value="yes" aria-pressed="true">Allowed</button><button type="button" data-value="ask" aria-pressed="false">On condition</button><button type="button" data-value="no" aria-pressed="false">Not allowed</button></span></div>
+    <div class="ui-field" id="cf"><label class="ui-label" for="co">Condition</label><input class="ui-input" id="co" placeholder="Small size only" aria-describedby="co-e"><p class="ui-error" id="co-e" hidden></p></div>
+    <div class="ui-field is-half"><label class="ui-label" for="ba">Because of</label><span class="ui-select"><select id="ba"><option>Copyright</option><option>Agreement with the donor</option><option>Law</option><option>Our own policy</option></select></span></div>
+    <div class="ui-field is-half"><label class="ui-label" for="wh">Rights holder <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="wh"></div>
+    <div class="ui-field is-half"><label class="ui-label" for="fr">From</label><div class="ui-control" data-ui-date id="fd"><input class="ui-input" id="fr"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+    <div class="ui-field is-half"><label class="ui-label" for="un">Until <span class="ui-label__hint">Empty: no end</span></label><div class="ui-control" data-ui-date id="ud"><input class="ui-input" id="un"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div><p class="ui-error" id="un-e" hidden></p></div>
+  </div></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--danger-quiet is-start" type="button" id="rm">Remove rule</button><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Save rule</button></div></form></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date, today = D.today();
+const day = d => `${d.getDate()} ${D.MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+const fieldErr = (id, t) => { const f = document.getElementById(id), e = document.getElementById(id + '-e'); e.hidden = !t; e.textContent = t || ''; if (t) f.setAttribute('aria-invalid', 'true'); else f.removeAttribute('aria-invalid'); return !t; };
+const closeThen = (id, fn) => { document.getElementById(id).addEventListener('close', () => setTimeout(fn), { once: true }); ui.close(id); };
+const ACTS = ['Look at it in the reading room', 'Show it online', 'Download it', 'Print or publish it', 'Crop or change it', 'Copy it for safekeeping'];
+const DATA = [[0, 'yes', 'Our own policy', '', '1990-01-01', ''], [1, 'ask', 'Agreement with the donor', 'Calloway family', '1988-03-14', '2030-12-31', 'Small size only'], [1, 'yes', 'Copyright', 'Estate of Ruth Calloway', '2015-06-01', ''], [2, 'no', 'Agreement with the donor', 'Calloway family', '1988-03-14', '2030-12-31'], [2, 'yes', 'Our own policy', '', '2020-01-01', ''], [3, 'ask', 'Copyright', 'Estate of Ruth Calloway', '1962-01-01', '2044-12-31', 'Written yes from the estate'], [3, 'yes', 'Our own policy', '', '2045-01-01', ''], [4, 'no', 'Copyright', 'Estate of Ruth Calloway', '1962-01-01', '2044-12-31'], [4, 'yes', 'Our own policy', '', '2045-01-01', ''], [5, 'yes', 'Law', '', '1990-01-01', '']].map(([act, v, why, who, from, until, cond = '']) => ({ act, v, why, who, from, until, cond }));
+const WORD = { yes: 'Allowed', ask: 'On condition', no: 'Not allowed', none: 'No rule: ask' }, IC = { yes: 'check', ask: 'info', no: 'x', none: 'help' }, RANK = { no: 3, ask: 2, yes: 1 };
+let rules, on, open = -1, cur, act;
+const plus = (iso, n) => D.iso(D.addDays(D.fromIso(iso), n)), T = D.iso(today), nice = iso => day(D.fromIso(iso));
+const force = (a, d) => rules.filter(r => r.act === a && r.from <= d && (!r.until || r.until >= d)).sort((x, y) => RANK[y.v] - RANK[x.v]);
+const verdict = (a, d) => force(a, d)[0] || { v: 'none' };
+const change = (a, d) => { const days = rules.filter(r => r.act === a).flatMap(r => [r.from, r.until && plus(r.until, 1)]).filter(x => x && x > d).sort(), now = verdict(a, d); return days.find(x => { const n = verdict(a, x); return n.v !== now.v || n.cond !== now.cond; }); };
+const badge = v => `<span class="v ${v}">${ui.icon(IC[v], 'sm')}${WORD[v]}</span>`;
+function draw() {
+  const some = rules.length; $('#none').hidden = some; $('#tab').hidden = $('#tools').hidden = !some; $('#hd').textContent = on === T ? 'Today' : nice(on);
+  $('#acts').innerHTML = ACTS.map((name, a) => { const r = verdict(a, on), c = change(a, on), all = rules.filter(x => x.act === a), o = open === a;
+    const text = [r.cond, c ? `Until ${nice(plus(c, -1))}, then ${WORD[verdict(a, c).v].toLowerCase()}` : r.v === 'none' ? '' : 'No end'].filter(Boolean).join('. ');
+    return `<li><button class="row" id="a${a}" aria-expanded="${o}" aria-controls="r${a}"><span>${name}</span>${badge(r.v)}<span class="ui-muted">${esc(text)}</span>${ui.icon('chevron-down', 'sm')}</button><div class="rules" id="r${a}" ${o ? '' : 'hidden'}>${o ? `${force(a, on).length > 1 ? '<p class="ui-small ui-muted">More than one rule holds on this day. The strictest one counts.</p>' : ''}${all.map(x => `<div class="rule">${badge(x.v)}<span class="ui-two ui-two--wrap"><span>${esc(x.why)}${x.who ? ', ' + esc(x.who) : ''}${x.cond ? ': ' + esc(x.cond.toLowerCase()) : ''}</span><small>${nice(x.from)} ${x.until ? 'to ' + nice(x.until) : 'on, no end'}</small></span><button class="ui-btn" data-ed="${rules.indexOf(x)}" aria-label="Edit rule: ${esc(x.why)}">Edit</button></div>`).join('')}<div><button class="ui-btn" data-new="${a}">${ui.icon('plus')}Add a rule</button></div>` : ''}</div></li>`; }).join('');
+  const nx = ACTS.map((_, a) => change(a, on)).filter(Boolean).sort()[0], b = $('#next'); b.dataset.to = nx || T; b.hidden = !nx && on === T; b.textContent = nx ? `Next change: ${nice(nx)}` : 'Back to today';
+}
+const go = iso => { on = iso; $('#od').uiSet(iso); draw(); ui.say(`Rights on ${nice(iso)}`); };
+$('#next').onclick = e => go(e.currentTarget.dataset.to);
+$('#od').addEventListener('ui:change', e => { if (e.detail.value && !e.detail.bad) { on = e.detail.value; draw(); } });
+$('#acts').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.classList.contains('row')) { const a = +b.id.slice(1); open = open === a ? -1 : a; draw(); $('#a' + a).focus(); } else edit(b.dataset.ed != null ? rules[b.dataset.ed] : null, +b.dataset.new, b); };
+$('#first').onclick = e => edit(null, 1, e.currentTarget);
+let v = 'yes'; const setV = x => { v = x; $$('#vs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === x)); $('#cf').hidden = x !== 'ask'; };
+$('#vs').addEventListener('ui:change', e => setV(e.detail.value));
+function edit(r, a, by) { cur = r; act = r ? r.act : a; $('#et').textContent = ACTS[act]; setV(r?.v || 'yes'); $('#co').value = r?.cond || ''; $('#ba').value = r?.why || 'Copyright'; $('#wh').value = r?.who || ''; $('#fd').uiSet(r?.from || T); $('#ud').uiSet(r?.until || ''); $('#rm').hidden = !r; fieldErr('co', ''); fieldErr('un', ''); ui.open('ed', by); }
+$('#co').oninput = () => fieldErr('co', ''); $('#ud').addEventListener('ui:change', () => $('#un-e').hidden || fieldErr('un', ''));
+const after = (text, old) => { closeThen('ed', () => { open = act; draw(); $('#a' + act).focus(); }); ui.toast(text, { action: 'Undo', onAction() { rules = old; draw(); } }); };
+$('#ef').onsubmit = e => { e.preventDefault(); const from = $('#fd').uiValue, until = $('#ud').uiValue || ''; if (v === 'ask' && !$('#co').value.trim()) { fieldErr('co', 'Say what the condition is'); return $('#co').focus(); } if (!from) return $('#fr').focus(); if ($('#un').value.trim() && !until) return $('#un').focus(); if (until && until < from) { fieldErr('un', 'This is before the first day'); return $('#un').focus(); }
+  const old = rules, n = { act, v, why: $('#ba').value, who: $('#wh').value.trim(), from, until, cond: v === 'ask' ? $('#co').value.trim() : '' }; rules = cur ? rules.map(r => r === cur ? n : r) : [...rules, n]; after('Rule saved', old); };
+$('#rm').onclick = () => { const old = rules; rules = rules.filter(r => r !== cur); after('Rule removed', old); };
+document.addEventListener('ui:state', () => { const s = ui.state; rules = s === 'empty' ? [] : DATA; on = s === 'later-day' ? '2031-01-01' : T; open = s === 'two-rules' || s === 'editing' ? 1 : -1; draw(); const set = () => { $('#od').uiSet?.(on); if (s === 'editing') edit(rules[1], 1, $('[data-ed]')); }; document.readyState === 'complete' ? set() : addEventListener('load', () => setTimeout(set)); });
+</script>
+</body>
+</html>

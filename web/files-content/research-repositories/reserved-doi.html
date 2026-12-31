@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reserve a DOI before publishing</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, dl, dd, ul, ol, fieldset { margin: 0; }
+fieldset { border: 0; padding: 0; min-width: 0; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.page { max-width: 1040px; margin-inline: auto; }
+.big { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+[tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+@media (max-width: 640px) { .big { font-size: 28px; line-height: 36px; } }
+.page { max-width: 680px; }
+.doi { font-size: 40px; line-height: 48px; font-weight: var(--fw-strong); letter-spacing: -.02em; overflow-wrap: anywhere; }
+.part { display: grid; gap: var(--sp-3); border-top: 1px solid var(--line); padding-top: var(--sp-5); }
+.addr { overflow-wrap: anywhere; } .quote { padding: var(--sp-3) var(--sp-4); background: var(--surface-2); border-radius: var(--r-md); overflow-wrap: anywhere; }
+@media (max-width: 640px) { .doi { font-size: 28px; line-height: 36px; } }
+</style>
+</head>
+<body>
+<main class="ui-page page" id="pg" tabindex="-1"></main>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="pub"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Publish now?</h2></div><div class="ui-dialog__body"><p>The address starts to work, and 3 files open to everybody. The link for reviewers stops. The files cannot be changed afterwards.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Not yet</button><button class="ui-btn ui-btn--primary" data-ui-close="yes">Publish</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="del"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Delete the draft and its DOI?</h2></div><div class="ui-dialog__body"><p>10.5555/tur.4821 will never work. If it is already in your article, change it there first. The 3 files are deleted too.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep it</button><button class="ui-btn ui-btn--danger" data-ui-close="yes">Delete draft</button></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date, today = D.today();
+const day = d => `${d.getDate()} ${D.MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+const fieldErr = (id, t) => { const f = document.getElementById(id), e = document.getElementById(id + '-e'); e.hidden = !t; e.textContent = t || ''; if (t) f.setAttribute('aria-invalid', 'true'); else f.removeAttribute('aria-invalid'); return !t; };
+const DOI = '10.5555/tur.4821', URL_ = 'https://doi.example/' + DOI, REV = 'https://repository.tarrant.example/review/k7m2-qx94';
+const TITLE = '<header><h1 class="ui-title">Station Street traffic counts, 2024 to 2026</h1><p class="ui-muted">Draft with 3 files. Only you can see it.</p></header>';
+let mode = 'reserved', rev = false;
+function draw(focus) {
+  $('#pg').innerHTML = {
+    before: () => TITLE + `<section class="ui-stack"><div><h2>Need the address for your article?</h2><p>Reserve a DOI now, put it in the text, and publish the data when the article is accepted.</p></div><div><button class="ui-btn ui-btn--primary ui-btn--lg" id="res">Reserve a DOI</button></div></section>`,
+    deleted: () => `<section class="ui-stack"><h1 class="ui-title">The draft and its DOI are deleted</h1><div><button class="ui-btn ui-btn--lg" id="new">Start a new draft</button></div></section>`,
+    published: () => TITLE.replace('Draft with 3 files. Only you can see it.', 'Published on 28 December 2026, 3 files') + `<section class="ui-stack"><div><p>This address works now</p><p class="doi">${DOI}</p></div><div><button class="ui-btn ui-btn--primary ui-btn--lg" data-ui-copy="${URL_}">Copy the address</button></div><p class="ui-muted">It is the same one you reserved, so nothing in your article has to change.</p></section>`,
+    reserved: () => TITLE + `<section class="ui-stack"><div><p>Reserved DOI</p><p class="doi">${DOI}</p><p>It starts to work on the day you publish. It does not change.</p></div><div><button class="ui-btn ui-btn--lg" data-ui-copy="${URL_}">Copy the address</button></div></section>
+      <section class="part"><h2>For your article</h2><p class="quote" id="q">The data for this study are available at ${URL_}</p><div><button class="ui-btn" data-ui-copy="#q">Copy the sentence</button></div></section>
+      <section class="part" id="rv"><div><h2>For reviewers</h2><p class="ui-muted">${rev ? 'Opens the files without your names. Works until you publish, for one year at most.' : 'They can open the files before anybody else, without seeing your names.'}</p></div>${rev ? `<p class="addr"><a class="ui-link" href="#review">${REV}</a></p><div class="ui-row ui-row--wrap"><button class="ui-btn" data-ui-copy="${REV}" id="cp">Copy the link</button><button class="ui-btn ui-btn--ghost" id="off">Turn the link off</button></div>` : '<div><button class="ui-btn" id="mk">Make a private link</button></div>'}</section>
+      <section class="part"><div><h2>When your article is accepted</h2><p class="ui-muted">Until then you can still change the files.</p></div><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary ui-btn--lg" data-ui-dialog="pub">Publish the data</button><button class="ui-btn ui-btn--danger-quiet ui-btn--lg" data-ui-dialog="del">Delete draft</button></div></section>` }[mode]();
+  const on = (id, f) => { const b = document.getElementById(id); if (b) b.onclick = f; };
+  on('res', e => { const b = e.currentTarget; if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { if (mode === 'before') { mode = 'reserved'; draw(true); } }, 700); });
+  on('new', () => { mode = 'before'; draw(true); }); on('mk', () => { rev = true; draw(); $('#cp').focus(); ui.settle($('#rv')); ui.say('Link made'); });
+  on('off', () => { rev = false; draw(); $('#mk').focus(); ui.toast('The link no longer opens', { action: 'Undo', onAction() { rev = true; draw(); } }); });
+  if (focus) { $('#pg').focus(); scrollTo(0, 0); ui.settle($('#pg')); }
+}
+[['pub', 'published'], ['del', 'deleted']].forEach(([id, k]) => document.getElementById(id).addEventListener('close', e => { if (e.target.returnValue === 'yes') { mode = k; setTimeout(() => draw(true)); } }));
+document.addEventListener('ui:state', () => { const s = ui.state; rev = s === 'reviewers'; mode = { before: 'before', published: 'published', deleted: 'deleted' }[s] || 'reserved'; draw(); });
+</script>
+</body>
+</html>

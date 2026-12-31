@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Therapy progress toward goals</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus { outline: 0; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 260px; min-width: 0; display: grid; gap: 4px; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+.with-icon { display: flex; align-items: flex-start; gap: 8px; } .with-icon .ui-icon { flex: none; margin-top: 1px; } .h1.with-icon .ui-icon { margin-top: 6px; }
+.is-good .ui-icon, .is-good.ui-icon { color: var(--good); } .is-warn .ui-icon { color: var(--warn); } .is-bad .ui-icon { color: var(--bad); }
+.foot { margin: 0; color: var(--text-muted); font-size: var(--fs-12); }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* ---- this option ---- */
+.wrap { max-width: 920px; }
+.say { display: grid; gap: 4px; } .say .h2 { font-size: var(--fs-20); line-height: 28px; }
+#chart { margin: 0; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><div><p class="quiet">George Tran, new left knee on 2 November</p><h1 class="h1" id="h" tabindex="-1"></h1></div><div class="acts"><button class="ui-btn ui-btn--primary" id="new">Add measurement</button></div></header>
+  <div class="ui-figs" role="tablist" aria-label="Measure" id="figs"></div>
+  <section class="ui-stack" id="panel"><div class="say" id="say" aria-live="polite"></div><figure class="ui-chart" id="chart"><figcaption id="cap"></figcaption></figure></section>
+  <p class="foot">Example data and goals, not medical advice.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="add" aria-labelledby="a-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="a-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <form id="f" novalidate><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="v">Today</label><div class="ui-control"><input class="ui-input ui-input--num" id="v" inputmode="numeric" autocomplete="off"><span class="ui-control__affix" id="u"></span></div><p class="ui-help" id="v-h"></p><p class="ui-error" id="v-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Save</button></div></form></dialog>
+<script>
+/* ---- the same people and dates in every option of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date, icon = ui.icon, TODAY = D.iso(D.today());
+const MON = (d) => D.MONTHS[d.getMonth()].slice(0, 3);
+const short = (s) => { const d = D.fromIso(s); return `${d.getDate()} ${MON(d)}`; };
+const say = (s) => `${short(s)} ${s.slice(0, 4)}`;
+const day = (s) => `${D.DAYS[D.fromIso(s).getDay()].slice(0, 3)} ${short(s)}`;
+const plus = (s, n) => D.iso(D.addDays(D.fromIso(s), n));
+const days = (a, b) => Math.round((D.fromIso(b) - D.fromIso(a)) / 864e5) + 1;
+const count = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const S = ui.state;
+/* Draw a part again and keep the focus where it was; when that control is gone, go to the heading. */
+const paint = (el, html, to) => {
+  const had = document.activeElement, inside = el.contains(had), id = to || had?.id;
+  el.innerHTML = html;
+  if (inside || to) (id && $(id) || el.querySelector('h1, h2'))?.focus({ preventScroll: !to });
+};
+/* George had a new knee on 2 November. In hospital the bed left a pressure wound on his left heel; at home he trains the knee. */
+const P = { name: 'George Tran', born: '1955-04-19', nurse: 'Tomas Reyes', physio: 'Ines Carvalho' };
+/* date, length and width in cm, depth in mm, worst tissue 0 to 4, fluid 0 to 3 */
+const CHECKS = [['2026-11-09', 4.2, 3.1, 4, 3, 2], ['2026-11-16', 4.1, 3.0, 4, 3, 2], ['2026-11-23', 3.8, 2.8, 3, 3, 2], ['2026-11-30', 3.6, 2.6, 3, 3, 1], ['2026-12-07', 3.3, 2.4, 3, 2, 1], ['2026-12-14', 3.0, 2.1, 2, 2, 1], ['2026-12-21', 2.7, 1.9, 2, 2, 1]].map(([d, l, w, deep, tissue, fluid]) => ({ d, l, w, deep, tissue, fluid }));
+const TISSUE = ['Closed', 'New skin', 'Granulation', 'Slough', 'Dead tissue'], FLUID = ['None', 'Light', 'Moderate', 'Heavy'];
+const area = (c) => c.l * c.w, one = (n) => n.toFixed(1);
+/* PUSH 3.0: size 0 to 10, fluid 0 to 3, tissue 0 to 4. Lower is better. */
+const push = (c) => { const a = Math.round(area(c) * 10) / 10; return (a === 0 ? 0 : 1 + [0.3, 0.7, 1.1, 2.1, 3.1, 4.1, 8.1, 12.1, 24.1].filter((x) => a >= x).length) + c.fluid + c.tissue; };
+
+/* ---- this option ---- */
+const DATES = ['2026-11-16', '2026-11-23', '2026-11-30', '2026-12-07', '2026-12-14', '2026-12-21'];
+/* id, name, unit, goal, by, values, largest allowed, whether lower is better, how it is measured */
+const M = [
+  { id: 'bend', name: 'Knee bend', unit: '°', goal: 120, v: [62, 74, 83, 92, 99, 106], max: 160, how: 'Lying on the back, measured with a goniometer' },
+  { id: 'pain', name: 'Pain when walking', unit: ' of 10', goal: 2, v: [7, 6, 6, 5, 4, 4], max: 10, down: true, how: 'His own number, from 0 to 10' },
+  { id: 'stand', name: 'Sit to stand in 30 s', unit: ' times', goal: 12, v: [3, 4, 5, 7, 8, 9], max: 40, how: 'From a chair, without using the arms' }];
+const END = '2027-01-31';
+if (S === 'standing-still') M[0].v = [62, 74, 83, 90, 91, 90]; if (S === 'goal-reached') M[0].v = [62, 78, 92, 104, 113, 121]; if (S === 'too-few') M.forEach((m) => { m.v = m.v.slice(0, 1); });
+M.forEach((m) => { m.d = DATES.slice(0, m.v.length); });
+let at = 0;
+/* the pace of the last three measurements, carried on in a straight line */
+const pace = (m) => { const n = m.v.length, z = m.v[n - 1], there = m.down ? z <= m.goal : z >= m.goal; if (there) return { k: 'there' }; if (n < 3) return { k: 'few' }; const from = n - 3, per = (z - m.v[from]) / (days(m.d[from], m.d[n - 1]) - 1), need = m.goal - z; if (per * need <= 0 || Math.abs(per) * 7 < Math.abs(m.goal - m.v[0]) * .03) return { k: 'still' }; const on = plus(m.d[n - 1], Math.ceil(need / per)); return { k: on <= END ? 'on' : 'late', on }; };
+const val = (m, x) => `${x}${m.unit}`;
+const HEAD = { there: (m) => `${m.name}: goal reached`, on: (m) => `${m.name}: on the way to ${val(m, m.goal)}`, late: (m) => `${m.name}: too slow for the goal`, still: (m) => `${m.name}: no progress for two weeks`, few: () => 'One measurement so far' };
+const draw = () => {
+  const m = M[at], p = pace(m), z = m.v.at(-1), a = m.v[0];
+  $('h').textContent = HEAD[p.k](m);
+  [...$('figs').children].forEach((b, i) => { b.querySelector('b').textContent = val(M[i], M[i].v.at(-1)); });
+  $('say').innerHTML = `<p class="p ${p.k === 'there' ? 'with-icon is-good' : p.k === 'still' || p.k === 'late' ? 'with-icon is-warn' : ''}">${p.k === 'there' ? icon('check-circle') : p.k === 'still' || p.k === 'late' ? icon('alert') : ''}<span>${{ there: `He started at ${val(m, a)}. Set the next goal with him.`, on: `From ${val(m, a)} to ${val(m, z)} in ${Math.round((days(m.d[0], m.d.at(-1)) - 1) / 7)} weeks. At this pace he gets there around ${short(p.on || TODAY)}.`, late: `At this pace it takes until ${p.on ? short(p.on) : ''}. The goal is ${short(END)}.`, still: `${val(m, m.v.at(-3))}, ${val(m, m.v.at(-2))}, ${val(m, z)}. Change the exercises or look for the reason.`, few: 'After three measurements you see whether he gets better.' }[p.k]}</span></p><p class="quiet">Goal ${val(m, m.goal)} by ${short(END)}. ${m.how}.</p>`;
+  $('chart').hidden = m.v.length < 2; $('cap').textContent = `${m.name}, with the goal`;
+  if (m.v.length > 1) ui.chart($('chart'), { type: 'line', height: 260, zero: m.id !== 'bend', labels: m.d.map(short), series: [{ name: m.name, values: m.v, colour: 1 }, { name: 'Goal', values: m.v.map(() => m.goal), colour: 3 }] });
+};
+$('figs').innerHTML = M.map((m, i) => `<button class="ui-fig" role="tab" id="g${i}" data-value="${i}" aria-controls="panel" aria-selected="${!i}"><b></b><span>${m.name}</span></button>`).join('');
+$('figs').addEventListener('ui:change', (e) => { at = +e.detail.value; draw(); });
+const open = (by) => { const m = M[at]; $('a-t').textContent = m.name; $('u').textContent = m.unit.trim(); $('v').value = ''; $('v-h').textContent = `Last time ${val(m, m.v.at(-1))}. ${m.how}.`; $('v-e').hidden = true; $('v').removeAttribute('aria-invalid'); ui.open('add', by); setTimeout(() => $('v').focus(), 60); };
+$('new').onclick = (e) => open(e.currentTarget);
+$('f').onsubmit = (e) => {
+  e.preventDefault(); const m = M[at], t = $('v').value.trim(), v = +t;
+  if (!/^\d+$/.test(t) || v > m.max) { $('v-e').hidden = false; $('v-e').querySelector('span').textContent = `Write a whole number from 0 to ${m.max}`; $('v').setAttribute('aria-invalid', 'true'); return $('v').focus(); }
+  const old = [[...m.v], [...m.d]]; if (m.d.at(-1) === TODAY) m.v[m.v.length - 1] = v; else { m.v.push(v); m.d.push(TODAY); }
+  ui.close('add'); setTimeout(() => { draw(); ui.toast(`${m.name} ${val(m, v)} is saved`, { action: 'Undo', onAction() { [m.v, m.d] = old; draw(); } }); }, 30);
+};
+draw();
+if (S === 'adding') addEventListener('load', () => open($('new')));
+</script>
+</body>
+</html>

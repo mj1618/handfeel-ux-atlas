@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Financial statements by year</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { margin: 0; background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+main { max-width: 1120px; margin: 0 auto; padding: var(--sp-8) var(--sp-6) var(--sp-10); box-sizing: border-box; } main > * { min-width: 0; }
+.h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; overflow-wrap: anywhere; }
+.h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.lead { color: var(--text-muted); margin-top: 4px; max-width: 62ch; text-wrap: pretty; }
+.foot { margin-top: var(--sp-8); } .num { font-variant-numeric: tabular-nums; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; }
+[tabindex="-1"]:focus { outline: 0; }
+@media (max-width: 760px) { main { padding: var(--sp-5) var(--sp-4) var(--sp-8); } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+.who { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--sp-3) var(--sp-6); }
+.ctl { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-4); margin: var(--sp-5) 0 var(--sp-3); } .ctl .quiet { margin-left: auto; }
+#wrap { border: 0; border-radius: 0; } .fs { width: 100%; } .fs th, .fs td { white-space: nowrap; } .fs thead th { vertical-align: bottom; } .fs thead small { display: block; font-weight: 400; }
+.fs th[scope="row"] { text-align: left; font-weight: 400; color: var(--text); min-width: 210px; } .fs tr.is-sum > * { font-weight: var(--fw-strong); } .fs tr.is-main > * { border-bottom-color: var(--line-field); } .fs tr.is-sub th[scope="row"] { padding-left: 34px; color: var(--text-muted); } .fs tr.is-sub td { color: var(--text-muted); }
+.fold { display: inline-flex; align-items: center; gap: 4px; margin-left: -20px; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; min-height: 28px; } .fold .ui-icon { transition: transform var(--dur-1); } .fold[aria-expanded="true"] .ui-icon { transform: rotate(90deg); } .fs th[scope="row"] { padding-left: 24px; }
+.fs .sep td, .fs .sep th { height: 12px; padding: 0; border: 0; }
+@media (max-width: 760px) { .fs th[scope="row"] { min-width: 138px; max-width: 150px; white-space: normal; padding-left: 18px; line-height: 18px; } .fs thead .is-pin { min-width: 138px; } .fold { min-height: 44px; margin-left: -18px; text-align: left; gap: 2px; } .fs tr.is-sub th[scope="row"] { padding-left: 24px; } .ctl .ui-segment { width: 100%; } .ctl .ui-segment button { flex: 1; } .ctl .quiet { margin-left: 0; } }
+</style>
+</head>
+<body>
+<main><div class="who"><div><h1 class="h1" id="co"></h1><p class="lead" id="sub"></p></div></div>
+  <div class="ui-tabs" role="tablist" aria-label="Statement" style="margin-top:20px"><button class="ui-tab" role="tab" aria-controls="pan" data-t="income">Income</button><button class="ui-tab" role="tab" aria-controls="pan" data-t="balance">Balance sheet</button><button class="ui-tab" role="tab" aria-controls="pan" data-t="flow">Cash flow</button><button class="ui-tab" role="tab" aria-controls="pan" data-t="ratio">Ratios</button></div>
+  <div id="pan"><div class="ctl"><span class="ui-segment" role="group" aria-label="Period" id="per"><button data-value="y" aria-pressed="true">Years</button><button data-value="q" aria-pressed="false">Quarters</button></span><span class="ui-segment" role="group" aria-label="Show as" id="as"><button data-value="amt" aria-pressed="true">Dollars</button><button data-value="grow" aria-pressed="false">Growth</button><button data-value="share" aria-pressed="false" id="shb">% of sales</button></span><span class="quiet" id="unit"></span></div>
+  <div class="ui-tablewrap ui-tablewrap--scroll" id="wrap" tabindex="0" role="region" aria-label="Figures, newest first"><table class="ui-table ui-table--compact fs"><thead id="hd"></thead><tbody id="bd"></tbody></table></div></div>
+  <p class="quiet foot">An invented company, not financial advice.</p></main>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), st = ui.state;
+const set = (id, text) => { const e = $(id); if (e.textContent !== text) e.textContent = text; };
+/* An invented company in millions of dollars. Whole numbers go in, and every sum is worked out from them, so the three statements always agree, and four quarters make a year.
+   cost, staff, office, wear: percent of sales. debt: loans at the end of the year. build: spent on buildings and machines. pay: part of the profit paid out. */
+const SHARES = 100, LAST = 2026;
+function model(p) { const out = []; let cash = p.cash, plant = p.plant, debt = p.debt[0]; const nwc = (s) => [Math.round(s * .09), Math.round(s * .12), Math.round(s * .11)]; let [owed, stock, bills] = nwc(p.sales[0]), equity = cash + owed + stock + plant - bills - debt;
+  for (let i = 1; i < p.sales.length; i++) { const s = p.sales[i], fix = (k, v) => p.year && i % 4 === 0 ? Math.abs(p.year[i / 4 - 1][k]) - out.slice(-3).reduce((a, r) => a + Math.abs(r[k]), 0) : Math.round(v), cost = fix('cost', s * p.cost[i] / 100), staff = fix('staff', s * p.staff / 100), office = fix('office', s * p.office / 100), wear = fix('wear', s * p.wear / 100), gross = s - cost, run = staff + office + wear, op = gross - run, interest = fix('interest', debt * .05 / (p.per || 1)), tax = fix('tax', Math.max(0, (op - interest) * .28)), net = op - interest - tax;
+    const [o2, s2, b2] = p.nwc ? p.nwc[i] : nwc(s), dw = (o2 + s2 - b2) - (owed + stock - bills), build = p.build[i], div = fix('div', Math.max(0, net * p.pay)), dd = p.debt[i] - debt, work = net + wear - dw, free = work - build, dc = free - div + dd;
+    owed = o2; stock = s2; bills = b2; debt = p.debt[i]; plant += build - wear; cash += dc; equity += net - div;
+    out.push({ sales: s, cost: -cost, gross, run: -run, staff: -staff, office: -office, wear: -wear, op, interest: -interest, tax: -tax, net, eps: net / SHARES, dps: div / SHARES, cash, owed, stock, plant, assets: cash + owed + stock + plant, bills, debt, liab: bills + debt, equity, wearBack: wear, dw: -dw, work, build: -build, free, div: -div, dd, dc,
+      gm: gross / s * 100, om: op / s * 100, nm: net / s * 100, roe: net / equity * 100 * (p.per || 1), de: debt / equity, cover: interest ? op / interest : null }); }
+  return out; }
+const BELL = { cash: 190, plant: 940, sales: [1765, 1840, 1962, 2071, 2058, 1986, 2214, 2497, 2688, 2804, 3012], cost: [0, 66, 65.4, 65, 65.5, 67.6, 65.6, 64.6, 64.1, 63.6, 63], staff: 14.4, office: 5, wear: 3.3, pay: .6, debt: [520, 540, 560, 590, 640, 690, 650, 610, 560, 520, 480], build: [0, 88, 96, 118, 92, 58, 84, 112, 118, 124, 131] };
+const AIR = { cash: 380, plant: 1450, sales: [1220, 1310, 1402, 1465, 1120, 640, 980, 1390, 1520, 1604, 1688], cost: [0, 63.5, 63, 63.8, 74, 92, 76, 66, 64, 64.2, 67.4], staff: 21, office: 4, wear: 6, pay: 0, debt: [610, 620, 650, 700, 860, 1180, 1290, 1270, 1230, 1190, 1170], build: [0, 120, 130, 140, 70, 20, 30, 60, 70, 80, 90] };
+const yearly = (p) => model(p).map((r, i, a) => ({ ...r, label: String(LAST - a.length + 1 + i) }));
+/* four quarters that add up to each year. Sales are a little higher from October to December. */
+function quarterly(p) { const W = [.28, .24, .235], q = { ...p, per: 4, year: yearly(p).slice(7), sales: [p.sales[7]], cost: [0], debt: [p.debt[7]], build: [0], nwc: [0] }, all = yearly(p), nw = (s) => [s * .09, s * .12, s * .11]; let base = all[6]; q.cash = base.cash; q.plant = base.plant;
+  for (let y = 8; y < p.sales.length; y++) { const s = W.map((w) => Math.round(p.sales[y] * w)); s.push(p.sales[y] - s[0] - s[1] - s[2]); const b = Math.round(p.build[y] / 4); s.forEach((v, k) => { q.sales.push(v); q.cost.push(p.cost[y]); const f = (k + 1) / 4; q.debt.push(Math.round(p.debt[y - 1] + (p.debt[y] - p.debt[y - 1]) * f)); q.build.push(k < 3 ? b : p.build[y] - 3 * b); const A = nw(p.sales[y - 1]).map(Math.round), Z = nw(p.sales[y]).map(Math.round); q.nwc.push(A.map((a, j) => Math.round(a + (Z[j] - a) * f))); }); }
+  const names = ['Oct–Dec', 'Jan–Mar', 'Apr–Jun', 'Jul–Sep']; return model(q).map((r, i) => ({ ...r, label: names[i % 4], year: String(2024 + Math.floor(i / 4) - (i % 4 ? 0 : 1)) })); }
+const mil = (n) => `${n < 0 ? '−' : ''}${Math.abs(Math.round(n)).toLocaleString('en-AU')}`, pct = (n, sign) => n === null || !isFinite(n) ? '–' : `${n < 0 ? '−' : sign && n > 0 ? '+' : ''}${Math.abs(n).toFixed(1)}%`, times = (n) => n === null ? '–' : `${n < 0 ? '−' : ''}${Math.abs(n).toFixed(n < 10 ? 2 : 1)}`;
+/* ---- this option ---- */
+/* [key, name, kind]. kind: sum = a bold result, main = with a firm line, sub = part of the row above, per = dollars a share, nog = growth says nothing here */
+const T = {
+  income: [['sales', 'Sales', 'sum'], ['cost', 'Cost of goods'], ['gross', 'Gross profit', 'sum main'], ['run', 'Operating costs', 'fold'], ['staff', 'Staff', 'sub'], ['office', 'Marketing and offices', 'sub'], ['wear', 'Depreciation', 'sub'], ['op', 'Operating profit', 'sum main'], ['interest', 'Interest'], ['tax', 'Tax'], ['net', 'Net profit', 'sum main'], ['eps', 'Earnings per share', 'per'], ['dps', 'Dividend per share', 'per']],
+  balance: [['cash', 'Cash'], ['owed', 'Owed by customers'], ['stock', 'Stock'], ['plant', 'Buildings and machines'], ['assets', 'Total assets', 'sum main'], ['bills', 'Owed to suppliers'], ['debt', 'Loans'], ['liab', 'Total liabilities', 'sum main'], ['equity', 'Equity', 'sum']],
+  flow: [['net', 'Net profit'], ['wearBack', 'Depreciation added back'], ['dw', 'Change in stock and bills', 'nog'], ['work', 'Cash from operations', 'sum main'], ['build', 'Buildings and machines'], ['free', 'Free cash flow', 'sum main'], ['div', 'Dividends paid'], ['dd', 'Loans taken or paid back', 'nog'], ['dc', 'Change in cash', 'sum main nog']],
+  ratio: [['gm', 'Gross margin', 'p'], ['om', 'Operating margin', 'p'], ['nm', 'Net margin', 'p'], ['roe', 'Return on equity', 'p'], ['de', 'Debt to equity', 'x'], ['cover', 'Profit covers interest', 'x']] };
+let tab = { balance: 'balance' }[st] || 'income', per = st === 'quarters' ? 'q' : 'y', as = { growth: 'grow', 'percent-of-sales': 'share' }[st] || 'amt', open = false;
+const YEARS = yearly(BELL).slice(st === 'three-years' ? -3 : 0), QU = quarterly(BELL);
+set('co', 'Bellwick Foods'); set('sub', st === 'three-years' ? 'BEFO, on the exchange since 2024' : 'BEFO, year ends 30 September');
+function draw() { const data = per === 'y' ? YEARS : QU, back = per === 'y' ? 1 : 4, first = per === 'y' ? 0 : QU.length - 8, col = data.map((r, i) => ({ r, was: data[i - back] })).slice(first).reverse(), whole = tab === 'balance' ? 'assets' : 'sales';
+  $('as').hidden = tab === 'ratio'; set('shb', `% of ${whole}`); set('unit', tab === 'ratio' ? '' : as === 'amt' ? 'Millions of dollars' : as === 'grow' ? `Change from ${per === 'y' ? 'the year before' : 'the same quarter a year before'}` : `Share of ${whole === 'sales' ? 'sales' : 'total assets'}`);
+  $('hd').innerHTML = `<tr><th class="is-pin"><span class="ui-sr">Line</span></th>${col.map(({ r }) => `<th class="is-num" scope="col">${r.year ? `${r.label}<small>${r.year}</small>` : r.label}</th>`).join('')}</tr>`;
+  const cell = (k, kind, { r, was }) => { const v = r[k]; if (tab === 'ratio') return kind === 'p' ? pct(v) : times(v); if (as === 'share') return pct(v / r[whole] * 100); if (as === 'grow') { const b = was && was[k]; return !b || kind.includes('nog') || (b < 0) !== (v < 0) ? '–' : pct((v / b - 1) * 100, true); } return kind.includes('per') ? v.toFixed(2) : mil(v); };
+  $('bd').innerHTML = T[tab].filter(([, , kind = '']) => !(as === 'share' && kind === 'per' && tab !== 'ratio')).map(([k, name, kind = '']) => `<tr class="${kind.split(' ').filter(Boolean).map((x) => 'is-' + x).join(' ')}"${kind === 'sub' && !open ? ' hidden' : ''}><th scope="row" class="is-pin">${kind === 'fold' ? `<button class="fold" aria-expanded="${open}">${ui.icon('chevron-right', 'sm')}${name}</button>` : name}</th>${col.map((c) => `<td class="is-num">${cell(k, kind, c)}</td>`).join('')}</tr>`).join(''); }
+$('pan').previousElementSibling.addEventListener('click', (e) => { const b = e.target.closest('[data-t]'); if (b) go(b.dataset.t); });
+$('pan').previousElementSibling.addEventListener('focusin', (e) => { const b = e.target.closest('[data-t]'); if (b) go(b.dataset.t); });
+function go(t) { if (t === tab) return; tab = t; draw(); $('wrap').scrollLeft = 0; }
+$('per').addEventListener('ui:change', (e) => { per = e.detail.value; draw(); $('wrap').scrollLeft = 0; }); $('as').addEventListener('ui:change', (e) => { as = e.detail.value; draw(); });
+$('bd').addEventListener('click', (e) => { if (!e.target.closest('.fold')) return; open = !open; e.target.closest('.fold').setAttribute('aria-expanded', String(open)); $('bd').querySelectorAll('.is-sub').forEach((r) => { r.hidden = !open; }); });
+document.querySelectorAll('[data-t]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.t === tab)));
+const press = (id, v) => $(id).querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === v))); press('per', per); press('as', as); draw();
+</script>
+</body>
+</html>

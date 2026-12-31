@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repair estimate line by line</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } [hidden] { display: none !important; }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, blockquote { margin: 0; } p { text-wrap: pretty; }
+h1 { font-family: var(--font-display); font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); letter-spacing: -.02em; text-wrap: balance; } h1:focus, h2:focus { outline: 0; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); min-height: 56px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); } .top b { font-size: var(--fs-16); letter-spacing: -.01em; }
+.wrap { max-width: 1120px; margin-inline: auto; padding: var(--sp-8) var(--sp-8) var(--sp-16); } .lead { margin-top: 6px; color: var(--text-muted); }
+.got { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--sp-8) var(--sp-12); align-items: start; margin-top: var(--sp-8); grid-template-rows: auto 1fr; } .got > * { grid-column: 1; } .got > aside { grid-column: 2; grid-row: 1 / span 2; }
+.panel { position: sticky; top: 24px; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); padding: var(--sp-6); border: 1px solid var(--line-press); border-radius: var(--r-lg); }
+.big { font-family: var(--font-display); font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .big small { font-size: var(--fs-14); font-weight: var(--fw-regular); letter-spacing: 0; color: var(--text-muted); }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; } .stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } .foot { margin-top: var(--sp-10); }
+.lines { list-style: none; padding: 0; margin-top: 4px; } .hd, .line { display: grid; grid-template-columns: minmax(0, 1fr) 90px 140px; gap: 6px var(--sp-5, 20px); align-items: center; } .hd { padding-bottom: 8px; border-bottom: 1px solid var(--line-press); color: var(--text-muted); font-size: var(--fs-13); } .hd > :not(:first-child) { text-align: right; }
+.line { padding: 12px 0; border-bottom: 1px solid var(--line); } .line small { display: block; color: var(--text-muted); font-size: var(--fs-13); } .line .ask { text-align: right; font-variant-numeric: tabular-nums; } .line.is-less .ask { text-decoration: line-through; color: var(--text-muted); }
+.tip { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 8px 8px 8px 14px; border-radius: var(--r-md); background: color-mix(in oklab, var(--warn) 12%, var(--surface)); } .tip p { min-width: 0; } .tip .ui-btn { flex: none; } .tip.is-done { background: var(--surface-2); }
+.why { grid-column: 1 / -1; } .sum { display: grid; gap: 8px; } .sum div { display: flex; justify-content: space-between; gap: 16px; } .sum dd { font-variant-numeric: tabular-nums; } .is-bad { color: var(--bad); }
+@media (max-width: 860px) { .top { padding: 0 var(--sp-4); } .wrap { padding: var(--sp-6) var(--sp-4) var(--sp-12); } .got { grid-template-columns: minmax(0, 1fr); margin-top: var(--sp-6); } .got > aside { grid-column: 1; grid-row: auto; } .panel { position: static; padding: var(--sp-4); } }
+@media (max-width: 640px) { h1 { font-size: 24px; line-height: 32px; } .hd { display: none; } .line { grid-template-columns: minmax(0, 1fr) 130px; } .line .ask { grid-row: 2; text-align: left; } .line .ask::before { content: 'Asked '; color: var(--text-muted); } .line .ui-control { grid-row: 1 / span 2; grid-column: 2; } .tip { flex-wrap: wrap; } }
+</style>
+</head>
+<body>
+<header class="top"><b>Kerrigan Claims</b><span class="ui-small ui-muted">Claim C-30718</span></header>
+<main class="wrap">
+  <h1 id="h" tabindex="-1"></h1><p class="lead">Burst pipe in the kitchen of Ailsa McKinnon. Estimate from Delmonte Repairs, 28 December.</p>
+  <div class="got">
+    <section aria-label="Lines of the estimate"><div class="hd" aria-hidden="true"><span>Work</span><span>Asked</span><span>We pay</span></div><ul class="lines" id="lines"></ul></section>
+    <aside class="panel" id="panel" aria-label="Payment"><div><p class="ui-muted">To pay</p><p class="big" id="tot" aria-live="polite"></p></div><dl class="sum" id="sum"></dl><p id="say"></p><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" type="button" id="go"></button><button class="ui-btn ui-btn--block" type="button" id="anyway"></button></aside>
+    <aside class="panel" id="done" aria-label="Payment" hidden></aside>
+  </div>
+  <p class="ui-small ui-muted foot">Example data, invented policy.</p>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], W = (n) => `${n < 0 ? '−' : ''}$${Math.round(Math.abs(n)).toLocaleString('en-AU')}`;
+const L = [{ n: 'Dry out the kitchen', s: '4 days', q: 960 }, { n: 'New floorboards', s: '14 m² at $185', q: 2590, to: 1665, tip: 'The plumber measured 9 m² of wet floor, not 14.', why: 'Only 9 m² were wet' }, { n: '3 base cabinets', s: 'Same model', q: 2340 }, { n: 'Paint the walls', s: '22 m²', q: 880 }, { n: 'New dishwasher', s: 'The old one is 9 years old', q: 1150, to: 460, tip: 'Contents are paid at today’s value: $460 after 9 years.', why: 'Value after 9 years' }, { n: 'Repair the pipe', s: 'Under the sink', q: 420, to: 0, tip: 'The policy does not pay for the part that burst.', why: 'The part that burst is not covered' }, { n: 'Take the waste away', s: '1 load', q: 260 }];
+const EX = 750; let v, why, locked; const f = (n) => n.toLocaleString('en-AU'), sum = (a) => a.reduce((x, y) => x + y, 0);
+function build() {
+  $('#lines').innerHTML = L.map((l, i) => `<li class="line" data-i="${i}"><label for="v${i}">${l.n}<small>${l.s}</small></label><span class="ask">${W(l.q)}</span><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="v${i}" inputmode="decimal" autocomplete="off" value="${f(v[i])}" aria-describedby="t${i}"></div>${l.tip ? `<div class="tip"><p id="t${i}">${l.tip}</p><button class="ui-btn ui-btn--sm" type="button"></button></div>` : ''}<div class="why ui-field" hidden><label class="ui-label" for="w${i}">Why less?</label><input class="ui-input" id="w${i}" placeholder="She reads this in the letter"></div></li>`).join(''); draw();
+}
+function draw() {
+  L.forEach((l, i) => { const el = $(`.line[data-i="${i}"]`), less = v[i] < l.q; el.classList.toggle('is-less', less); const t = $('.tip', el), same = l.tip && v[i] === l.to; if (t) { t.classList.toggle('is-done', less); const b = $('button', t); b.textContent = same ? 'Put back' : l.to ? `Pay ${W(l.to)}` : 'Pay nothing'; } $('.why', el).hidden = !less || same; });
+  const ask = sum(L.map((l) => l.q)), got = sum(v), to = Math.max(0, got - EX), open = L.filter((l, i) => l.tip && v[i] === l.q).length, bare = L.filter((l, i) => v[i] < l.q && !why[i]?.trim()).length;
+  $('#h').textContent = open ? `${open} of ${L.length} lines look${open === 1 ? 's' : ''} too high` : `${W(to)} of ${W(ask)} is covered`; $('#tot').textContent = W(to);
+  $('#sum').innerHTML = [['Asked', W(ask)], ['Taken off', W(got - ask)], ['Excess, she pays', W(-EX)]].map(([k, x]) => `<div><dt>${k}</dt><dd>${x}</dd></div>`).join('');
+  const s = $('#say'); s.hidden = !bare && !open; s.textContent = bare ? `${bare} line${bare > 1 ? 's' : ''} without a reason.` : `${open} remark${open > 1 ? 's' : ''} not used yet.`; s.classList.toggle('is-bad', !!bare); s.classList.toggle('ui-muted', !bare); $('#go').textContent = open ? (open > 1 ? `Use all ${open} remarks` : 'Use the remark') : `Pay ${W(to)}`; $('#anyway').hidden = !open; $('#anyway').textContent = `Pay ${W(to)} without them`;
+}
+const setV = (i, n) => { v[i] = Math.max(0, Math.min(L[i].q, n)); };
+$('#lines').addEventListener('click', (e) => { const b = e.target.closest('.tip button'); if (!b) return; const i = +b.closest('.line').dataset.i, back = v[i] === L[i].to; setV(i, back ? L[i].q : L[i].to); why[i] = back ? '' : L[i].why; ui.write($(`#v${i}`), f(v[i])); draw(); });
+$('#lines').addEventListener('input', (e) => { const i = +e.target.closest('.line').dataset.i; if (e.target.id[0] === 'w') why[i] = e.target.value; else { setV(i, +e.target.value.replace(/[^\d.]/g, '') || 0); why[i] = v[i] === L[i].to ? L[i].why : $(`#w${i}`).value; } draw(); });
+$('#lines').addEventListener('change', (e) => { if (e.target.id[0] === 'v') { const i = +e.target.id.slice(1); ui.write(e.target, f(v[i])); } });
+$('#lines').addEventListener('keydown', (e) => { if (e.target.id[0] !== 'v') return; const d = { Enter: 1, ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!d) return; e.preventDefault(); const n = $(`#v${+e.target.id.slice(1) + d}`); if (n) { n.focus(); n.select(); } });
+function send(quiet) { const cut = L.filter((l, i) => v[i] < l.q); $('#panel').hidden = true; $$('#lines input, #lines button').forEach((x) => { x.disabled = true; }); const d = $('#done'); d.hidden = false; d.innerHTML = `<h2 tabindex="-1">${$('#tot').textContent} is on its way</h2><p>To Ailsa McKinnon, account ending 2093, by Wednesday. Her letter says what was taken off:</p><ul style="padding-left:20px">${cut.map((l) => `<li>${l.n}: ${ui.escape(why[L.indexOf(l)])}</li>`).join('') || '<li>Only the excess of $750</li>'}</ul><button class="ui-btn" type="button" id="undo">Undo</button>`; $('#undo').onclick = () => { d.hidden = true; $('#panel').hidden = false; $$('#lines input, #lines button').forEach((x) => { x.disabled = false; }); $('#go').focus(); }; if (!quiet) { ui.settle(d); $('h2', d).focus(); } }
+$('#go').onclick = () => { if (L.some((l, i) => l.tip && v[i] === l.q)) { L.forEach((l, i) => { if (l.tip && v[i] === l.q) { v[i] = l.to; why[i] = l.why; ui.write($(`#v${i}`), f(v[i])); } }); draw(); ui.settle($('#go')); return $('#go').focus(); } pay(); };
+$('#anyway').onclick = () => pay();
+const pay = () => { const i = L.findIndex((l, k) => v[k] < l.q && !why[k]?.trim()); if (i >= 0) return $(`#w${i}`).focus(); send(); };
+document.addEventListener('ui:state', () => { const s = ui.state; v = L.map((l) => l.q); why = []; if (['remarks-used', 'paid'].includes(s)) L.forEach((l, i) => { if (l.tip) { v[i] = l.to; why[i] = l.why; } }); if (s === 'reason-missing') v[3] = 600; $('#panel').hidden = false; $('#done').hidden = true; build(); if (s === 'paid') send(1); });
+</script>
+</body>
+</html>

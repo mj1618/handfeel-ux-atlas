@@ -81,3 +81,4 @@ The lines wrap to full width. The button is wide and stands above the rows. Rows
 - [Undo an import or bulk change](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/undo-bulk-change.md) in Change history and audit logs: Choose a past import, see what each record goes back to, and put hundreds back at once.
 - [Staged edits with review](https://mj1618.github.io/handfeel-ux-atlas/index/types/database-browsers/staged-edits.md): Edit cells in place. Changes are only marked until you review and save them together.
 - [Rule and condition builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders.md): Let someone say which records a rule applies to, and what then happens.
+- Alternative to [Dry run first](https://mj1618.github.io/handfeel-ux-atlas/index/types/dangerous-command-warnings/dry-run-first.md) in Warnings before a risky command: Run shows how many rows would change, with old and new values. A second press does it.

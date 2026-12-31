@@ -81,3 +81,4 @@ One column: headline, figures as three rows with the value at the right, main bu
 - [Financial calendar](https://mj1618.github.io/handfeel-ux-atlas/index/types/investor-pages/financial-calendar.md): The next date is the headline, with what happens that day and one press to put it in your calendar.
 - [Annual report in key figures](https://mj1618.github.io/handfeel-ux-atlas/index/types/investor-pages/annual-report-key-figures.md): One long page: each figure is huge, says what it means in one line, and has five years beside it.
 - [Press pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/press-pages.md): Give a journalist facts, pictures and a person to call.
+- Alternative to [Investor update page](https://mj1618.github.io/handfeel-ux-atlas/index/types/startup-fundraising/investor-update-page.md) in Start-up fundraising and investor updates: What investors open: a headline, three figures, requests with a button, and older months.

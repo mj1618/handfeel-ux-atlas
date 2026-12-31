@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live heart rate zone dial</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+:root { --z1: color-mix(in oklab, var(--text) 38%, var(--surface)); --z2: var(--info); --z3: var(--good); --z4: var(--warn); --z5: var(--bad); }
+body { min-height: 100vh; display: flex; }
+.wrap { flex: 1; max-width: 760px; min-width: 0; margin: 0 auto; padding: 24px 32px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.say { font-size: 40px; line-height: 48px; font-weight: var(--fw-strong); letter-spacing: -.02em; text-align: center; margin: 0; }
+.say2 { margin: 2px 0 8px; font-size: var(--fs-16); color: var(--text-muted); text-align: center; }
+.dial { position: relative; width: min(100%, 520px); }
+.dial svg { display: block; width: 100%; height: auto; overflow: visible; }
+.dial path { fill: none; stroke-width: 26; transition: stroke-width var(--dur-2); }
+.dial path.is-goal { stroke-width: 26; } .dial .mark { stroke-width: 4; stroke: var(--text); stroke-linecap: round; }
+.dial text { font-size: 14px; fill: var(--text-muted); font-family: var(--font-ui); text-anchor: middle; }
+.dial text.is-on { fill: var(--text); font-weight: 600; }
+.now { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; }
+.now b { display: block; font-size: clamp(88px, 27vw, 136px); line-height: .95; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; letter-spacing: -.04em; }
+.now span { font-size: var(--fs-16); color: var(--text-muted); }
+#needle { transition: transform .8s linear; }
+.figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: min(100%, 520px); margin: 24px 0; text-align: center; }
+.figs dt { font-size: var(--fs-13); color: var(--text-muted); } .figs dd { margin: 0; font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.figs div { display: flex; flex-direction: column-reverse; }
+.foot { width: min(100%, 520px); display: grid; gap: 16px; }
+.foot .ui-btn { height: 56px; font-size: var(--fs-16); }
+.try { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: center; color: var(--text-muted); font-size: var(--fs-13); }
+@media (max-width: 639px) { .wrap { padding: 16px; } .say { font-size: 34px; line-height: 40px; } .figs { margin: 16px 0; } }
+@media (prefers-reduced-motion: reduce) { #needle { transition: none; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="say" id="say" aria-live="polite"></p><p class="say2" id="say2"></p>
+  <div class="dial"><svg id="svg" viewBox="0 0 520 292" role="img" aria-label="Heart rate zones"></svg><div class="now"><b id="bpm"></b><span id="unit">beats a minute</span></div></div>
+  <dl class="figs"><div><dt>In easy zone</dt><dd id="in"></dd></div><div><dt>Time</dt><dd id="time"></dd></div><div><dt>Per km</dt><dd id="pace"></dd></div></dl>
+  <div class="foot"><button class="ui-btn ui-btn--primary" id="pause" type="button">Pause</button>
+    <label class="try"><span>Try it: heart rate</span><input class="ui-range" type="range" id="hr" min="80" max="184" value="121"></label>
+    <p class="ui-small ui-muted" style="margin:0;text-align:center">Example data, not medical advice.</p></div>
+</main>
+<script>
+const LOW = [92, 110, 129, 147, 166, 184], NAME = ['Very easy', 'Easy', 'Steady', 'Hard', 'All out'], GOAL = 1, WAIT = 5;
+const $ = (id) => document.getElementById(id);
+let bpm, t, inside, paused, lost, out, said, timer, held;
+const zone = (h) => Math.max(0, Math.min(4, LOW.findLastIndex((l) => h >= l)));
+const clock = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+// five equal pieces of a half circle; inside a piece the needle moves with the heart rate
+const deg = (h) => { const z = zone(h), f = Math.max(0, Math.min(1, (h - LOW[z]) / (LOW[z + 1] - LOW[z]))); return (z + f) * 36; };
+const P = (r, a) => [260 - r * Math.cos(a * Math.PI / 180), 262 - r * Math.sin(a * Math.PI / 180)].map((n) => n.toFixed(1)).join(' ');
+$('svg').innerHTML = NAME.map((n, i) => { const g = i === GOAL, a = i * 36 + (i ? 1 : 0), b = (i + 1) * 36 - (i < 4 ? 1 : 0); return `<path data-z="${i}" d="M${P(214, a)}A214 214 0 0 1 ${P(214, b)}"/>${g ? `<path class="mark" d="M${P(236, a)}A236 236 0 0 1 ${P(236, b)}"/>` : ''}`; }).join('')
+  + `<text x="${P(253, 54).split(' ')[0]}" y="${P(253, 54).split(' ')[1]}" transform="rotate(-36 ${P(253, 54)})" class="is-on">Goal</text>`
+  + '<g id="needle" style="transform-origin:260px 262px"><circle cx="46" cy="262" r="17" fill="var(--surface)" stroke="var(--text)" stroke-width="6"/></g>';
+function draw(quiet) {
+  const z = zone(bpm), off = lost ? 0 : z < GOAL ? -1 : z > GOAL ? 1 : 0;
+  document.querySelectorAll('[data-z]').forEach((p, i) => { p.style.stroke = i === z && !lost ? `var(--z${i + 1})` : `color-mix(in oklab, var(--z${i + 1}) 32%, var(--surface))`; });
+  $('needle').style.transform = `rotate(${deg(bpm)}deg)`; $('needle').style.visibility = lost ? 'hidden' : '';
+  $('svg').setAttribute('aria-label', lost ? 'No pulse' : `Zone ${z + 1} of 5, ${NAME[z]}. Goal: zone 2, easy, 110 to 128`);
+  $('bpm').textContent = lost ? '– –' : bpm; $('unit').textContent = lost ? 'no pulse' : `beats a minute, ${NAME[z].toLowerCase()}`;
+  $('in').textContent = clock(inside); $('time').textContent = clock(t); $('pace').textContent = clock(Math.max(280, Math.round(720 - bpm * 3)));
+  // words change only after 5 seconds outside, so a short climb does not nag
+  const want = paused ? 'Paused' : lost ? 'No pulse' : off && (out >= WAIT || quiet) ? (off > 0 ? 'Slow down' : 'Go a little faster') : off ? said || 'Just right' : 'Just right';
+  if (want !== said) { said = want; $('say').textContent = want; if (off && !paused && !lost && !quiet) navigator.vibrate?.(200); }
+  $('say2').textContent = paused ? 'Time is stopped' : lost ? 'Push the watch a little tighter' : want === 'Slow down' ? `${bpm - 128 > 0 ? bpm - 128 : 1} above your easy zone` : want === 'Go a little faster' ? `${Math.max(1, 110 - bpm)} below your easy zone` : 'Stay between 110 and 128';
+  $('pause').textContent = paused ? 'Go on' : 'Pause'; if ($('hr').value !== String(bpm)) $('hr').value = bpm;
+}
+function tick() {
+  if (paused || window.hf?.paused) return;
+  t++; if (!lost) { if (!held) bpm += [0, 1, 0, -1, 1, 0, -1, 0][t % 8]; if (zone(bpm) === GOAL) { inside++; out = 0; } else out++; }
+  draw();
+}
+$('hr').addEventListener('input', () => { bpm = +$('hr').value; lost = false; held = true; if (zone(bpm) === GOAL) out = 0; draw(); });
+$('pause').onclick = () => { paused = !paused; draw(); };
+function start() {
+  bpm = { 'too-high': 151, 'too-low': 101 }[ui.state] || 121; t = 1274; inside = 1027; paused = ui.state === 'paused'; lost = ui.state === 'no-pulse'; out = /too/.test(ui.state) ? WAIT : 0; said = ''; held = false;
+  draw(true); clearInterval(timer); timer = setInterval(tick, 1000);
+}
+document.addEventListener('ui:state', start);
+if (!timer) start();
+</script>
+</body>
+</html>

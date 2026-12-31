@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Award chart by distance</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+body { background: var(--surface); } .ui-page > * { min-width: 0; }
+.ui-page { max-width: 1040px; margin-inline: auto; }
+.set { display: grid; grid-template-columns: repeat(3, minmax(0, 220px)); gap: 12px 16px; }
+.ans { font-size: var(--fs-20); line-height: 28px; } .ans b { font-variant-numeric: tabular-nums; }
+.z { width: 100%; border-collapse: collapse; } .z th, .z td { padding: 12px; text-align: right; font-weight: var(--fw-regular); } .z thead th { color: var(--text-muted); vertical-align: bottom; } .z th:first-child, .z .ex { text-align: left; } .z tbody tr { border-top: 1px solid var(--line); } .z tbody tr:last-child { border-bottom: 1px solid var(--line); }
+.z td.n { font-size: var(--fs-16); font-variant-numeric: tabular-nums; } .z tbody th { white-space: nowrap; font-variant-numeric: tabular-nums; } .z tr.on { background: var(--wash-accent); } .z tr.on th, .z tr.on td.n { font-weight: var(--fw-strong); }
+.ex { width: 34%; } .ex .ui-link { margin-right: 10px; min-height: 24px; } .col { display: none; }
+@media (max-width: 700px) { .set { grid-template-columns: repeat(2, minmax(0, 1fr)); } .col { display: block; } .z .off { display: none; } .z th, .z td { padding: 10px 6px; } .ex { width: auto; } .ex .ui-link { display: inline-flex; align-items: center; min-height: 36px; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Points by distance</h1></div><p class="ui-pagehead__lead">The further you fly, the more it costs. One way, one person.</p></header>
+  <div class="set"><div class="ui-field"><label class="ui-label" for="from">From</label><span class="ui-select"><select id="from"></select></span></div><div class="ui-field"><label class="ui-label" for="to">To</label><span class="ui-select"><select id="to"></select></span></div><div class="ui-field"><label class="ui-label" for="via">Change planes in</label><span class="ui-select"><select id="via"></select></span></div>
+    <div class="ui-field col"><label class="ui-label" for="col">Class</label><span class="ui-select"><select id="col"></select></span></div></div>
+  <div><p class="ans" id="ans" aria-live="polite"></p><p class="ui-muted" id="why"></p></div>
+  <table class="z" id="z"></table>
+  <p class="ui-small ui-muted">Taxes are paid in money. With a change of planes, the distances of both flights are added.</p>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const pts = n => Math.round(n).toLocaleString('en-AU');
+// Airports with their place on the globe, so the distances are real
+const A = { MEL: ['Melbourne', -37.67, 144.84], SYD: ['Sydney', -33.95, 151.18], ADL: ['Adelaide', -34.95, 138.53], PER: ['Perth', -31.94, 115.97], ZQN: ['Queenstown', -45.02, 168.74], AKL: ['Auckland', -37.01, 174.79], NAN: ['Nadi', -17.76, 177.44], DPS: ['Denpasar', -8.75, 115.17], SIN: ['Singapore', 1.36, 103.99], HND: ['Tokyo', 35.55, 139.78], LAX: ['Los Angeles', 33.94, -118.41], LHR: ['London', 51.47, -.45] };
+const km = (a, b) => { const r = Math.PI / 180, [, p, l] = A[a], [, q, m] = A[b], h = Math.sin((q - p) * r / 2) ** 2 + Math.cos(p * r) * Math.cos(q * r) * Math.sin((m - l) * r / 2) ** 2; return Math.round(12742 * Math.asin(Math.sqrt(h))); };
+const B = [[1000, 8], [2000, 12], [3500, 18], [5500, 25], [7500, 30], [10000, 36], [13000, 45], [20000, 55]], r5 = n => Math.round(n * 2) * 500;
+const CL = [['Economy', 1], ['Premium economy', 1.5], ['Business', 2.2]], band = d => B.findIndex(b => d <= b[0]);
+const cities = skip => Object.keys(A).filter(k => !skip.includes(k)).sort((a, b) => A[a][0].localeCompare(A[b][0]));
+let from = 'MEL', to = 'ZQN', via = '', col = 0;
+$('#col').innerHTML = CL.map((c, i) => `<option value="${i}">${c[0]}</option>`).join('');
+function draw() {
+  const o = l => l.map(k => `<option value="${k}">${A[k][0]}</option>`).join('');
+  $('#from').innerHTML = o(cities([to])); $('#from').value = from; $('#to').innerHTML = '<option value="">Any city</option>' + o(cities([from])); $('#to').value = to; $('#via').innerHTML = '<option value="">Direct flight</option>' + (to ? o(cities([from, to])) : ''); $('#via').value = via; $('#via').disabled = !to;
+  const d = to && (via ? km(from, via) + km(via, to) : km(from, to)), b = to ? band(d) : -1, p = i => r5(B[i][1] * CL[col][1]);
+  const over = b < 0 && to, direct = to && band(km(from, to));
+  $('#ans').innerHTML = !to ? `Choose where you want to go, or press a city below.` : over ? `<b>${pts(d)} km</b> is longer than this chart covers` : `<b>${pts(p(b))} points</b> for ${pts(d)} km`;
+  $('#why').textContent = !to ? '' : over ? 'Choose another place to change planes.' : via ? (b > direct ? `The change in ${A[via][0]} costs ${pts(p(b) - p(direct))} points more than a direct flight.` : `The change in ${A[via][0]} costs no more points than a direct flight.`) : `${CL[col][0]}, ${A[from][0]} to ${A[to][0]}.`;
+  $('#z').innerHTML = `<caption class="ui-sr">Points by distance flown</caption><thead><tr><th scope="col">Up to</th>${CL.map((c, i) => `<th scope="col" class="${i === col ? '' : 'off'}">${c[0]}</th>`).join('')}<th scope="col" class="ex">From ${A[from][0]}, for example</th></tr></thead><tbody>${B.map((x, i) => `<tr class="${i === b ? 'on' : ''}" ${i === b ? 'aria-current="true"' : ''}><th scope="row">${pts(x[0])} km</th>${CL.map((c, j) => `<td class="n ${j === col ? '' : 'off'}">${pts(r5(x[1] * c[1]))}</td>`).join('')}<td class="ex">${cities([from]).filter(k => band(km(from, k)) === i).map(k => `<button class="ui-link" data-to="${k}">${A[k][0]}</button>`).join('') || '<span class="ui-muted">No flights</span>'}</td></tr>`).join('')}</tbody>`;
+}
+$('.set').addEventListener('change', e => { const v = e.target.value; ({ from: () => { from = v; if (via === v) via = ''; }, to: () => { to = v; if (via === v || !v) via = ''; }, via: () => via = v, col: () => col = +v })[e.target.id](); draw(); $('#' + e.target.id).focus(); });
+$('#z').onclick = e => { const k = e.target.dataset.to; if (!k) return; to = k; via = ''; draw(); $(`#z [data-to="${k}"]`).focus({ preventScroll: true }); };
+document.addEventListener('ui:state', () => { const s = ui.state; from = 'MEL'; to = s === 'any-city' ? '' : s === 'too-far' ? 'LHR' : s === 'change-of-planes' ? 'ZQN' : 'ZQN'; via = s === 'change-of-planes' ? 'AKL' : s === 'too-far' ? 'LAX' : ''; draw(); });
+</script>
+</body>
+</html>

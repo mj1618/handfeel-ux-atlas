@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coverage of a change</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.wrap { max-width: 1000px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-12); }
+.wrap h1 { font-size: var(--fs-20); margin: 0 0 var(--sp-4); }
+.verdict { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--sp-2) var(--sp-5); align-items: center; padding: var(--sp-4) var(--sp-5); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+.verdict > b { font-size: var(--fs-32); line-height: 1.1; }
+.verdict p { margin: 0; }
+.verdict p + p { color: var(--text-muted); margin-top: 2px; }
+.bar { height: 6px; border-radius: 3px; background: var(--surface-2); grid-column: 1 / -1; position: relative; }
+.bar span { display: block; height: 100%; border-radius: 3px; background: var(--good); }
+.bar.is-low span { background: var(--bad); }
+.bar i { position: absolute; left: 80%; top: -4px; bottom: -4px; width: 2px; background: var(--text); }
+.tools { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-3); flex-wrap: wrap; margin: var(--sp-6) 0 var(--sp-3); }
+.tools h2 { font-size: var(--fs-16); margin: 0; }
+.file { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; margin-bottom: var(--sp-4); background: var(--surface); }
+.file h3 { margin: 0; font-size: var(--fs-14); padding: var(--sp-3) var(--sp-4); border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: var(--sp-3); flex-wrap: wrap; overflow-wrap: anywhere; }
+.file h3 span { font-weight: 400; color: var(--text-muted); }
+.scroll { overflow-x: auto; }
+.scroll ol { list-style: none; margin: 0; padding: var(--sp-1) 0; min-width: max-content; font: 13px/24px var(--font-mono); }
+.scroll li { display: grid; grid-template-columns: 44px 22px 1fr; border-left: 4px solid transparent; }
+.scroll .n { text-align: right; color: var(--text-muted); padding-right: 8px; }
+.scroll .c { white-space: pre; padding-right: 16px; }
+.scroll li.is-yes { border-left-color: var(--good); }
+.scroll li.is-no { border-left-color: var(--bad); background: color-mix(in oklab, var(--bad) 10%, var(--surface)); }
+.scroll li.is-ok { border-left-color: var(--line-press); background: var(--surface-2); }
+.gap { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); flex-wrap: wrap; padding: var(--sp-2) var(--sp-4); border-block: 1px solid var(--line); }
+.gap b { color: var(--bad); }
+.gap.is-ok b { color: inherit; }
+.gap + .scroll { border-top: 0; }
+@media (max-width: 639px) { .wrap { padding: var(--sp-4) var(--sp-4) 96px; } .verdict { grid-template-columns: 1fr; } .verdict .ui-btn { width: 100%; margin-top: var(--sp-2); } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Discount codes can end on a date</h1>
+  <section class="verdict" aria-label="Coverage of this change"><b class="ui-num" id="pc"></b><div role="status"><p id="v1"></p><p id="v2"></p></div><button class="ui-btn ui-btn--primary" id="merge">Merge</button><div class="bar" id="bar"><span></span><i></i></div></section>
+  <div class="tools"><h2 id="count"></h2><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="all"><span>Show tested lines too</span></label></div>
+  <div id="files"></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sm" id="skip"><form method="dialog">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="skip-t"></h2></div>
+  <div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="why">Why is no test needed?</label><input class="ui-input" id="why" autofocus aria-describedby="why-h"><p class="ui-help" id="why-h">Shown to everybody who reviews this change.</p><p class="ui-error" id="why-e" hidden><i data-ui-icon="alert sm"></i><span>Write a few words</span></p></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="skip-ok" type="button">Leave out</button></div></form></dialog>
+<script>
+const $ = (id) => document.getElementById(id);
+/* parts: lines are [number, code, 1 tested | 0 not | '' nothing to run] */
+const FILES = [
+  { name: 'checkout/discount.ts', parts: [
+    { lines: [[9, '  if (found.ends && found.ends < today()) {', 1]] },
+    { id: 'ended', what: 'When the code has ended', lines: [[10, '    return { ...order, message: `${code} ended on ${found.ends}` };', 0], [11, '  }', '']] },
+    { lines: [[13, '  if (order.subtotal < found.from) {', 1]] },
+    { id: 'small', what: 'When the order is too small', lines: [[14, '    const missing = found.from - order.subtotal;', 0], [15, '    return { ...order, message: `Add $${missing} to use ${code}` };', 0], [16, '  }', '']] }] },
+  { name: 'shared/dates.ts', parts: [
+    { lines: [[4, 'export function today() {', 1], [5, '  return new Date().toISOString().slice(0, 10);', 1], [6, '}', '']] },
+    { id: 'words', what: 'inWords()', lines: [[8, 'export function inWords(date) {', 0], [9, "  return date.toLocaleDateString('en-AU');", 0], [10, '}', '']] }] },
+  { name: 'admin/code-form.ts', parts: [{ lines: [[31, "  const ends = form.get('ends');", 1], [32, '  if (ends && ends < today()) {', 1], [33, "    return error('Pick a day that is still to come');", 1], [34, '  }', ''], [35, '  await codes.save({ ...code, ends });', 1]] }] },
+];
+let left = {}, mode = 'low', cur = '', merged = false;
+const runs = (p) => p.lines.filter((l) => l[2] !== '').length;
+const isNo = (p) => p.id && mode !== 'tested' && !left[p.id];
+function draw() {
+  const parts = FILES.flatMap((f) => f.parts), counted = parts.filter((p) => !(p.id && left[p.id])), all = counted.reduce((n, p) => n + runs(p), 0), no = parts.filter(isNo), miss = no.reduce((n, p) => n + runs(p), 0);
+  const pc = all ? Math.floor((all - miss) / all * 100) : 100, ok = pc >= 80, busy = mode === 'waiting';
+  $('pc').textContent = busy ? '\u2013' : `${pc}%`;
+  $('v1').innerHTML = busy ? '<b>Tests are still running</b>' : miss ? `<b>${miss} of ${all} changed lines have no test</b>` : '<b>Every changed line has a test</b>';
+  $('v2').textContent = busy ? 'About 2 minutes left' : merged ? 'Merged just now' : ok ? 'The goal is 80%' : 'Merging needs 80%';
+  $('merge').setAttribute('aria-disabled', String(!ok || busy || merged)); $('merge').className = `ui-btn ${ok && !busy && !merged ? 'ui-btn--primary' : ''}`; $('merge').textContent = merged ? 'Merged' : 'Merge';
+  $('bar').className = 'bar' + (ok ? '' : ' is-low'); $('bar').firstElementChild.style.width = (busy ? 0 : pc) + '%';
+  const showAll = $('all').checked || !parts.some((p) => p.id && mode !== 'tested');
+  $('count').textContent = busy ? 'Changed lines' : no.length ? `${no.length} place${no.length > 1 ? 's' : ''} without a test` : 'Changed lines'; $('all').closest('label').hidden = busy || mode === 'tested';
+  $('files').innerHTML = FILES.map((f) => {
+    const vis = f.parts.filter((p) => showAll || busy || p.id); if (!vis.length) return '';
+    const m = f.parts.filter(isNo).reduce((n, p) => n + runs(p), 0), t = f.parts.reduce((n, p) => n + runs(p), 0);
+    return `<section class="file"><h3>${f.name}<span class="ui-num">${busy ? `${t} changed lines` : m ? `${t - m} of ${t} tested` : 'nothing missing'}</span></h3>${vis.map((p) => {
+      const no1 = isNo(p) && !busy, l = p.id && left[p.id], n = runs(p);
+      const bar = no1 ? `<div class="gap"><span><b>No test:</b> ${p.what}</span><button class="ui-btn ui-btn--sm" data-skip="${p.id}"${merged ? " hidden" : ""}>Leave out</button></div>` : l ? `<div class="gap is-ok"><span><b>Left out:</b> ${ui.escape(l)}</span><button class="ui-btn ui-btn--sm" data-back="${p.id}"${merged ? " hidden" : ""}>Count it again</button></div>` : '';
+      return `${bar}<div class="scroll" tabindex="0" role="region" aria-label="${f.name}, line ${p.lines[0][0]}"><ol>${p.lines.map(([k, c, r]) => `<li class="${busy || r === '' ? '' : l ? 'is-ok' : no1 ? 'is-no' : 'is-yes'}"><span class="n">${k}</span><span aria-hidden="true">+</span><span class="c">${ui.escape(c)}</span></li>`).join('')}</ol></div>`;
+    }).join('')}</section>`;
+  }).join('');
+}
+const part = (id) => FILES.flatMap((f) => f.parts).find((p) => p.id === id);
+$('files').addEventListener('click', (e) => {
+  const s = e.target.closest('[data-skip]'), b = e.target.closest('[data-back]');
+  if (s) { cur = s.dataset.skip; $('skip-t').textContent = `Leave out ${runs(part(cur))} line${runs(part(cur)) > 1 ? 's' : ''}?`; $('why').value = ''; $('why-e').hidden = true; $('why').removeAttribute('aria-invalid'); ui.open('skip', s); }
+  if (b) { delete left[b.dataset.back]; draw(); $('files').querySelector(`[data-skip="${b.dataset.back}"]`).focus(); }
+});
+$('skip').querySelector('form').addEventListener('submit', (e) => { e.preventDefault(); $('skip-ok').click(); });
+$('skip-ok').onclick = () => { const v = $('why').value.trim(); if (v.length < 3) { $('why-e').hidden = false; $('why').setAttribute('aria-invalid', 'true'); $('why').focus(); return; } left[cur] = v; ui.close('skip'); draw(); $('files').querySelector(`[data-back="${cur}"]`).focus(); };
+$('all').onchange = draw;
+$('merge').onclick = () => { if ($('merge').getAttribute('aria-disabled') === 'true') { if (!merged) ui.toast(mode === 'waiting' ? 'Wait until the tests have finished' : 'Add tests, or leave lines out with a reason, to reach 80%'); return; }
+  merged = true; draw(); ui.toast('Merged', { kind: 'good' }); };
+document.addEventListener('ui:state', () => { const s = ui.state; merged = false; mode = { 'all-tested': 'tested', 'tests-running': 'waiting' }[s] || 'low'; left = s === 'left-out' ? { words: 'Only used on our own staff page', small: 'Tested by hand, a test follows in January' } : {}; $('all').checked = false; draw(); });
+</script>
+</body>
+</html>

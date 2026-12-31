@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open and download a copy: works in every browser</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the same in every option ---- */
+  body { min-height: 100dvh; display: flex; flex-direction: column; gap: 12px; padding: 14px 20px 20px; background: var(--bg); }
+  .scene { display: flex; align-items: center; gap: 4px 16px; flex-wrap: wrap; width: min(1040px, 100%); min-height: 28px; margin: 0 auto; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .scene p { flex: 1 1 240px; min-width: 0; margin: 0; }
+  .win { position: relative; flex: 1; display: flex; flex-direction: column; width: min(1040px, 100%); min-height: 460px; margin: 0 auto; border: 1px solid var(--line-press); border-radius: 14px; background: var(--surface); overflow: clip; }
+  .web { display: flex; align-items: center; gap: 8px; flex: none; min-height: 48px; padding: 6px 12px; border-bottom: 1px solid var(--line); background: var(--surface-2); }
+  .web__box { flex: 1; display: flex; align-items: center; gap: 8px; min-width: 0; min-height: 36px; padding: 0 4px 0 14px; border-radius: 18px; background: var(--surface); font-size: var(--fs-13); }
+  .web__box > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; flex: none; min-height: 64px; padding: 10px 24px; border-bottom: 1px solid var(--line); }
+  .head h1 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  .head__name { flex: 1 1 200px; min-width: 0; } .head__name p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); }
+  .head__acts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .note { padding: 16px 24px 0; } .note:empty { display: none; } .note .ui-alert { flex-wrap: wrap; } .note .ui-alert__body { flex: 1 1 240px; min-width: 0; overflow-wrap: anywhere; } .note__acts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .sheet { padding: 20px 24px 28px; } .sheet .ui-cells__row { grid-template-columns: minmax(0, 1fr) 128px 128px; } .sheet .ui-cells__head > .is-num { text-align: right; }
+  .sheet .is-changed { background: var(--wash-accent); font-weight: var(--fw-strong); }
+  /* the browser's own question: drawn, never real */
+  .shade { position: absolute; z-index: 5; inset: 49px 0 0; background: var(--scrim); }
+  .ask { position: absolute; z-index: 6; top: 58px; left: 50%; transform: translateX(-50%); width: min(440px, calc(100% - 32px)); padding: 24px; border-radius: 14px; background: var(--surface-float); box-shadow: 0 0 0 1px var(--line-press), var(--shadow); outline: 0; }
+  .ask h2 { margin: 0 0 8px; font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); overflow-wrap: anywhere; } .ask p { margin: 0; overflow-wrap: anywhere; }
+  .ask__acts { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 20px; } .ask.is-three .ask__acts { display: grid; justify-content: stretch; }
+  .ask__check { display: flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 8px; }
+  /* what is really on the computer */
+  .disk { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; width: min(1040px, 100%); margin: 0 auto; padding: 10px 14px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); }
+  .disk > b { flex: none; font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); } .disk ul { flex: 1 1 260px; display: grid; gap: 6px; min-width: 0; margin: 0; padding: 0; list-style: none; }
+  .disk li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-width: 0; } .disk li > span { min-width: 0; overflow-wrap: anywhere; } .disk li small { flex: 1; color: var(--text-muted); font-size: var(--fs-13); } .disk li.is-new small { color: var(--text); font-weight: var(--fw-strong); }
+  .peek { width: min(360px, 100%); } .peek pre { margin: 8px 0 0; font: var(--fs-13)/20px var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; } .peek p { margin: 0; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  .files { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; } .files button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 6px 12px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .files button:hover { background: var(--wash-1); } .files .ui-two { flex: 1; } .files .ui-icon { flex: none; color: var(--text-muted); }
+  @media (max-width: 860px) {
+    body { padding: 0; gap: 0; background: var(--surface); } .win { order: -1; border: 0; border-radius: 0; overflow: visible; } .scene { padding: 12px 16px; border-top: 1px solid var(--line); background: var(--bg); } .disk { width: 100%; padding: 12px 16px; border-width: 1px 0 0; border-radius: 0; }
+    .web { padding: 6px 8px; } .web__box { min-height: 44px; border-radius: 22px; } .head { padding: 10px 16px; } .note { padding: 12px 16px 0; } .sheet { padding: 16px; } .sheet .ui-cells__row { grid-template-columns: minmax(0, 1fr) 80px 80px; }
+    .shade { position: fixed; inset: 0; z-index: 20; } .ask { position: fixed; z-index: 21; top: auto; bottom: 12px; padding: 20px; } .ask .ui-btn { flex: 1 1 auto; } .disk li > span { flex: 1; } .disk li small { order: 3; flex: 1 0 100%; padding-left: 26px; }
+  }
+  /* ---- this option ---- */
+  .start { flex: 1; display: grid; place-content: center; } .start[hidden], .head[hidden] { display: none; }
+  .nameform { display: grid; gap: 16px; }
+</style>
+</head>
+<body>
+<div class="scene"><p id="scene"></p><button class="ui-btn ui-btn--sm" id="again">Start from the beginning</button></div>
+<div class="win" id="win">
+  <div class="web"><div class="web__box"><span>pricelists.example</span></div></div>
+  <div class="view" id="view">
+    <div class="start" id="start" hidden><div class="ui-empty"><i data-ui-art="files"></i><h3>Open a price list from your computer</h3><p>You work on a copy. Your file is never changed.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="open"><i data-ui-icon="folder"></i>Open file</button></div></div></div>
+    <header class="head" id="head"><div class="head__name"><h1 id="fname">supplier-prices.csv</h1><p id="stat" role="status"></p></div><div class="head__acts"><button class="ui-btn ui-btn--primary" id="save" data-ui-key="mod+s"><i data-ui-icon="download"></i>Download a copy</button></div></header>
+    <div class="note" id="note"></div>
+    <div class="sheet" id="sheet"></div>
+  </div>
+</div>
+<div class="disk"><b>On your computer</b><ul id="disk"></ul></div>
+<div class="ui-popover ui-popover--sheet" id="peek" popover aria-label="Inside the file"></div>
+<dialog class="ui-dialog" id="name" aria-labelledby="name-t"><form method="dialog"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="name-t">Download a copy</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="newname">File name</label><div class="ui-control"><input class="ui-input" id="newname" autocomplete="off" spellcheck="false" autofocus aria-describedby="newname-h"><span class="ui-control__affix">.csv</span></div><p class="ui-help" id="newname-h">Goes to Downloads. supplier-prices.csv stays as it is.</p></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" value="go">Download</button></div></form></dialog>
+<dialog class="ui-dialog ui-dialog--sm" id="leave" aria-labelledby="leave-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="leave-t">Leave without downloading?</h2></div><div class="ui-dialog__body"><p style="margin:0" id="leave-p"></p></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--danger-quiet" data-ui-close="leave">Leave</button><button class="ui-btn ui-btn--primary" data-ui-close autofocus>Stay here</button></div></dialog>
+<script>
+  // ---- the same in every option ----
+  // Nothing here touches a real file or the File System Access API: `disk` is a stand-in for the computer, `ask` for the browser.
+  const by = (id) => document.getElementById(id), esc = ui.escape, icon = ui.icon, SITE = 'pricelists.example', NOW = '10:24 am';
+  const LIST = [['Desk lamp, black', 18.4, 39], ['Office chair, grey', 96, 189], ['A4 paper, box of 5', 21.5, 34.9], ['Whiteboard markers, 12', 7.2, 14.5], ['Monitor arm, single', 41, 89], ['Standing desk, 140 cm', 268, 449], ['Cable tray, 80 cm', 11.3, 24]];
+  const rowsOf = (list) => list.map((r) => [r[0], r[1].toFixed(2), r[2].toFixed(2)]);
+  const csv = (rows) => ['Product,Cost,Price', ...rows.map((r) => r.map((c) => (/[",]/.test(c) ? `"${c.replace(/"/g, '""')}"` : c)).join(','))].join('\n');
+  const FILE = 'supplier-prices.csv';
+  const disk = {
+    files: [], peek: null,
+    put(name, folder, rows, when, isNew) { const old = this.files.find((f) => f.name === name && f.folder === folder), f = old || { name, folder }; Object.assign(f, { rows: rows.map((r) => [...r]), when, isNew }); if (!old) this.files.push(f); this.draw(); return f; },
+    get(name) { return this.files.find((f) => f.name === name); },
+    draw() {
+      if (by("disk")) by("disk").innerHTML = this.files.filter((f) => !f.quiet).map((f) => `<li class="${f.isNew ? 'is-new' : ''}">${icon('file', 'sm')}<span>${esc(f.name)}</span><small>${esc(f.folder)}, changed ${esc(f.when)}</small><button class="ui-btn ui-btn--link" data-peek="${esc(f.name)}" data-ui-popover="peek" aria-label="Look inside ${esc(f.name)}">Look inside</button></li>`).join('') || '<li><small>Nothing there</small></li>';
+    }
+  };
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-peek]'); if (b) { const f = disk.get(b.dataset.peek); by('peek').innerHTML = `<div class="peek"><p>${esc(f.name)}</p><pre>${esc(csv(f.rows))}</pre></div>`; } }, true);
+
+  // The table. It is drawn once per file; typing only touches the cell itself, so undo and the cursor stay
+  const sheet = {
+    was: [], changed() {},
+    load(rows) { this.was = rows.map((r) => [...r]); by('sheet').innerHTML = `<div class="ui-cells"><div class="ui-cells__row ui-cells__head"><span>Product</span><span class="is-num">Cost</span><span class="is-num">Price</span></div>${rows.map((r, y) => `<div class="ui-cells__row">${r.map((c, x) => `<div><input class="ui-cell ${x ? 'ui-cell--num' : ''}" data-y="${y}" data-x="${x}" ${x ? 'inputmode="decimal"' : ''} value="${esc(c)}" aria-label="${['Product', 'Cost', 'Price'][x]}, row ${y + 1}"></div>`).join('')}</div>`).join('')}</div>`; },
+    rows() { const out = this.was.map((r) => [...r]); by('sheet').querySelectorAll('.ui-cell').forEach((c) => { out[c.dataset.y][c.dataset.x] = c.value.trim(); }); return out; },
+    count() { let n = 0; this.rows().forEach((r, y) => r.forEach((c, x) => { if (c !== this.was[y][x]) n++; })); return n; },
+    mark() { by('sheet').querySelectorAll('.ui-cell').forEach((c) => c.classList.toggle('is-changed', c.value.trim() !== this.was[c.dataset.y][c.dataset.x])); this.changed(this.count()); },
+    set(y, x, v) { const c = by('sheet').querySelector(`[data-y="${y}"][data-x="${x}"]`); c.value = v; this.mark(); },
+    saved() { this.was = this.rows(); this.mark(); }
+  };
+  document.addEventListener('input', (e) => { if (e.target.closest('#sheet')) sheet.mark(); });
+  document.addEventListener('keydown', (e) => { const c = e.target.closest && e.target.closest('#sheet .ui-cell'); if (!c) return; const d = { Enter: e.shiftKey ? -1 : 1, ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!d) return; const n = by('sheet').querySelector(`[data-y="${+c.dataset.y + d}"][data-x="${c.dataset.x}"]`); if (n) { e.preventDefault(); n.focus(); n.select(); } });
+
+  // The browser's question. Answers with the key of the button, or '' for Escape. A double press decides nothing: it takes no answer for half a second
+  let asking = null;
+  function ask({ title, text, acts, check, focus = true }) {
+    if (asking) asking('');
+    return new Promise((done) => {
+      const from = document.activeElement, shade = document.createElement('div'), box = document.createElement('div'); shade.className = 'shade'; box.className = `ask ${acts.length > 2 ? 'is-three' : ''}`; box.tabIndex = -1; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-labelledby', 'ask-t'); box.setAttribute('aria-describedby', 'ask-d');
+      box.innerHTML = `<h2 id="ask-t">${esc(title)}</h2><p id="ask-d">${esc(text)}</p>${check ? `<label class="ask__check"><input class="ui-check" type="checkbox" id="ask-c">${esc(check)}</label>` : ''}<div class="ask__acts">${acts.map(([k, l, c]) => `<button class="ui-btn ${c || ''}" data-a="${k}">${esc(l)}</button>`).join('')}</div>`;
+      by('win').append(shade, box); by('view').inert = true; ui.settle(box);
+      asking = (a) => { asking = null; ask.ticked = !!box.querySelector('#ask-c:checked'); box.remove(); shade.remove(); by('view').inert = false; const back = from && from.isConnected && from !== document.body ? from : by('save'); if (back) back.focus(); done(a); };
+      box.addEventListener('click', (e) => { const b = e.target.closest('[data-a]'); if (b) asking(b.dataset.a); });
+      box.addEventListener('keydown', (e) => { if (e.key !== 'Tab') return; const all = [...box.querySelectorAll('button, input')], i = all.indexOf(document.activeElement); if (e.shiftKey ? i <= 0 : i === all.length - 1) { e.preventDefault(); all[e.shiftKey ? all.length - 1 : 0].focus(); } });
+      if (focus) box.focus();
+    });
+  }
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && asking) { e.preventDefault(); asking(''); } });
+  const note = (kind, title, text, acts = []) => { by('note').innerHTML = title ? `<div class="ui-alert ui-alert--${kind}" role="status">${icon(kind === 'good' ? 'check-circle' : 'alert')}<div class="ui-alert__body"><p class="ui-alert__title">${esc(title)}</p><p>${esc(text)}</p></div>${acts.length ? `<div class="note__acts">${acts.map(([k, l, c]) => `<button class="ui-btn ui-btn--sm ${c || ''}" data-do="${k}">${esc(l)}</button>`).join('')}</div>` : ''}</div>` : ''; };
+  const scene = (t) => { by('scene').textContent = t; };
+  // The computer's own "Open" window, drawn. Files of another kind are listed but cannot be chosen
+  function pick(names, chosen) {
+    let d = by('pick'); if (!d) { d = document.createElement('dialog'); d.id = 'pick'; d.className = 'ui-dialog'; d.setAttribute('aria-labelledby', 'pick-t'); document.body.append(d); d.addEventListener('click', (e) => { const b = e.target.closest('[data-file]'); if (b) { ui.close('pick', 'open'); d.chosen(b.dataset.file); } }); }
+    d.chosen = chosen;
+    d.innerHTML = `<div class="ui-dialog__head"><h2 class="ui-dialog__title" id="pick-t">Open from Downloads</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${icon('x')}</button></div><div class="ui-dialog__body"><ul class="files">${names.map((n) => `<li><button data-file="${esc(n)}">${icon('file')}<span class="ui-two"><span>${esc(n)}</span><small>Changed ${esc(disk.get(n).when)}</small></span></button></li>`).join('')}</ul><p class="ui-small ui-muted" style="margin:12px">Only price lists (.csv) are shown.</p></div>`;
+    ui.open('pick', document.activeElement);
+  }
+
+  // ---- this option ----
+  let source = FILE;
+  const stat = (t) => { if (by('stat').textContent !== t) by('stat').textContent = t; };
+  sheet.changed = (n) => { if (n) stat(`${n} ${n === 1 ? 'change' : 'changes'} only in this tab`); };
+  function show(open) { by('start').hidden = open; by('head').hidden = !open; by('sheet').hidden = !open; }
+  function load(name) { source = name; show(true); by('fname').textContent = name; sheet.load(disk.get(name).rows); sheet.mark(); stat('A copy of the file in Downloads'); note(); scene('Change a price, then download your copy.'); }
+  // A name that is taken gets a number from the browser. The date in the name avoids "(1)", "(2)", "(3)"
+  const free = (stem) => { if (!disk.get(stem + '.csv')) return stem + '.csv'; let n = 1; while (disk.get(`${stem} (${n}).csv`)) n++; return `${stem} (${n}).csv`; };
+  function download(stem) {
+    const name = free(stem); disk.put(name, 'Downloads', sheet.rows(), 'just now', true); disk.files.forEach((f) => { f.isNew = f.name === name; }); disk.draw(); sheet.saved(); stat('Downloaded at ' + NOW);
+    note('good', `Downloaded as ${name}`, `It is a new file in Downloads. ${source} has not changed.`); scene('There are two files now. Send or open the new one.');
+  }
+  by('save').onclick = () => { by('newname').value = source.replace(/\.csv$/, '') + ' ' + ui.date.text(ui.date.today(), false); ui.open('name', by('save')); by('newname').select(); };
+  by('name').addEventListener('close', () => { const v = by('name').returnValue; by('name').returnValue = ''; if (v === 'go') download(by('newname').value.trim().replace(/\.csv$/i, '').replace(/[\\/:*?"<>|]/g, '-') || 'price-list'); });
+  by('open').onclick = () => pick([FILE, 'supplier-prices-2025.csv'], (n) => { load(n); by('sheet').querySelector('.ui-cell').focus(); });
+  function reset() { disk.files = []; disk.put('supplier-prices-2025.csv', 'Downloads', rowsOf(LIST).map((r) => [r[0], r[1], (r[2] * 0.95).toFixed(2)]), '8 Jan', false).quiet = true; disk.put(FILE, 'Downloads', rowsOf(LIST), 'yesterday, 4:12 pm', false); }
+  const restart = () => { reset(); show(false); note(); scene('Nothing is open yet.'); by('open').focus(); };
+  const leaving = () => { const n = sheet.count(); if (by('head').hidden || !n) return false; by('leave-p').textContent = `${n} ${n === 1 ? 'change is' : 'changes are'} only in this tab. Leave and ${n === 1 ? 'it is' : 'they are'} gone.`; ui.open('leave', by('again')); return true; };
+  by('again').onclick = () => { if (!leaving()) restart(); };
+  by('leave').addEventListener('close', () => { if (by('leave').returnValue === 'leave') restart(); by('leave').returnValue = ''; });
+  document.addEventListener('ui:state', () => {
+    reset(); if (ui.state === 'start') { show(false); note(); scene('Nothing is open yet.'); return; }
+    load(FILE); sheet.set(0, 2, '42.00'); sheet.set(4, 2, '92.00'); if (ui.state === 'edited') { scene('You changed two prices.'); return; }
+    if (ui.state === 'leaving') { scene('You are about to close the page.'); queueMicrotask(leaving); return; }
+    download('supplier-prices 28 Dec'); if (ui.state === 'again') { sheet.set(1, 2, '199.00'); download('supplier-prices 28 Dec'); }
+  });
+</script>
+</body>
+</html>

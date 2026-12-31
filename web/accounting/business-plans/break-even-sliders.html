@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What if: break-even sliders</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+[hidden] { display: none !important; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; } h1, h2 { text-wrap: balance; }
+h1 { font-size: 24px; line-height: 32px; letter-spacing: -.015em; font-weight: var(--fw-strong); } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.wrap { width: min(var(--w, 1120px), 100% - 64px); margin-inline: auto; } main.wrap { padding-block: 32px 64px; }
+.answer { font-size: 32px; line-height: 40px; letter-spacing: -.02em; font-weight: var(--fw-strong); text-wrap: balance; } .sub { font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); margin-top: 6px; max-width: 64ch; }
+@media (max-width: 640px) { .wrap { width: calc(100% - 32px); } main.wrap { padding-block: 20px 48px; } h1 { font-size: 22px; line-height: 28px; } .answer { font-size: 26px; line-height: 32px; } }
+.plot { min-width: 0; touch-action: pan-y; cursor: crosshair; border-radius: var(--r-md); } .plot svg { display: block; width: 100%; height: auto; overflow: visible; }
+.loss { fill: color-mix(in oklab, var(--bad) 12%, var(--surface)); } .gain { fill: color-mix(in oklab, var(--good) 14%, var(--surface)); }
+.cur { stroke: var(--text-muted); stroke-dasharray: 3 3; } .bep { fill: var(--surface); stroke: var(--text); stroke-width: 3; } .bel { fill: var(--text); font: 600 14px var(--font-ui); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+.key { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: var(--fs-13); color: var(--text-muted); } .key li { display: flex; align-items: center; gap: 8px; } .key li::before { content: ""; width: 14px; height: 10px; border-radius: 2px; background: var(--k); } .key .ln::before { height: 2px; }
+@media (min-width: 641px) { .key .ln { display: none; } }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; margin-top: 36px; align-items: center; } .set { display: grid; gap: 36px; min-width: 0; }
+.big { font-size: 48px; line-height: 56px; letter-spacing: -.03em; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .big.is-loss { color: var(--bad); } .big small { font-size: var(--fs-16); font-weight: 400; letter-spacing: 0; color: var(--text-muted); }
+.row { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; align-items: baseline; } .row label { font-weight: var(--fw-medium); } .row output { font-size: var(--fs-20); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .row > div { grid-column: 1 / -1; position: relative; padding-bottom: 26px; } .row input { width: 100%; margin: 8px 0 0; display: block; }
+.tick { position: absolute; bottom: 0; translate: -50% 0; display: grid; justify-items: center; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; } .tick::before { content: ""; width: 2px; height: 14px; margin-bottom: 1px; background: var(--text); } .tick.is-left { translate: -1px 0; justify-items: start; } .tick.is-right { translate: calc(-100% + 1px) 0; justify-items: end; } .tick.is-out::before { visibility: hidden; }
+.foot { display: flex; align-items: center; gap: 12px; min-height: 40px; }
+.plot { cursor: default; } @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 20px; } .set { gap: 24px; } .top { position: sticky; top: 0; z-index: 2; background: var(--surface); padding-block: 8px; margin-block: -8px; } .big { font-size: 36px; line-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>What if the price or the sales change?</h1>
+  <p class="sub">Fixed costs stay at $9,600 a month, with 20 working days.</p>
+  <div class="two">
+    <div class="set">
+      <div class="top"><p class="big" id="big" aria-live="polite"></p></div>
+      <div class="row"><label for="price">Price of a lunch</label><output id="price-o"></output><div><input class="ui-range" type="range" id="price" min="8" max="20" step="0.25" value="14"><span class="tick" id="price-t"></span></div></div>
+      <div class="row"><label for="day">Lunches sold a day</label><output id="day-o"></output><div><input class="ui-range" type="range" id="day" min="20" max="120" step="1" value="72"><span class="tick" id="day-t"></span></div></div>
+      <div class="row"><label for="cost">Cost to make a lunch</label><output id="cost-o"></output><div><input class="ui-range" type="range" id="cost" min="3" max="12" step="0.25" value="6"><span class="tick" id="cost-t"></span></div></div>
+      <div class="foot"><button class="ui-btn" id="reset" disabled>Back to the plan</button></div>
+    </div>
+    <figure><ul class="key"><li class="ln" style="--k:var(--c1)">Income</li><li class="ln" style="--k:var(--c2)">All costs</li></ul><div class="plot" id="plot"></div></figure>
+  </div>
+</main>
+<script>
+const $ = id => document.getElementById(id), n0 = v => Math.round(v).toLocaleString('en-AU'), dollars = v => (v < 0 ? '\u2212$' : '$') + n0(Math.abs(v));
+const num = el => { const v = parseFloat(el.value.replace(/[^\d.]/g, '')); return isFinite(v) ? v : NaN; };
+const step = max => { const p = 10 ** Math.floor(Math.log10(max / 4)); return [1, 2, 2.5, 5, 10].map(k => k * p).find(k => max / k <= 5); };
+const breakEven = m => m.price > m.cost ? Math.ceil(m.fixed / (m.price - m.cost) - 1e-9) : Infinity;
+const profit = (m, q) => (m.price - m.cost) * q - m.fixed;
+/* two lines, the loss and profit between them, and a cursor that starts at the plan */
+function breakEvenPlot(el, m, at, height, fit) {
+  const W = Math.max(el.clientWidth, 280), H = height, L = 48, R = W < 480 ? 12 : 84, T = 28, B = 44, be = breakEven(m);
+  const xs = step(fit ? fit.x : Math.max(m.plan * 1.5, be < m.plan * 6 ? be * 1.6 : 0, 10)), xmax = fit ? fit.x : Math.ceil(Math.max(m.plan * 1.5, be < m.plan * 6 ? be * 1.6 : 0, 10) / xs) * xs;
+  const top = Math.max(m.price * xmax, m.fixed + m.cost * xmax, 1), ys = step(fit ? fit.y : top), ymax = fit ? fit.y : Math.ceil(top / ys) * ys;
+  const x = q => L + q / xmax * (W - L - R), y = v => H - B - v / ymax * (H - T - B), near = q => Math.max(0, Math.min(xmax, q));
+  const bx = Math.min(be, xmax), end = { i: m.price * xmax, c: m.fixed + m.cost * xmax };
+  let s = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">`;
+  for (let v = 0; v <= ymax + 1; v += ys) s += `<line class="${v ? 'ui-chart__grid' : 'ui-chart__base'}" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text class="ui-chart__tick" x="${L - 8}" y="${y(v) + 4}" text-anchor="end">$${v >= 1000 ? +(v / 1000).toFixed(1) + 'k' : v}</text>`;
+  const every = W < 480 && xmax / xs > 4 ? 2 : 1;
+  for (let q = 0, i = 0; q <= xmax + .1; q += xs, i++) if (i % every === 0) s += `<text class="ui-chart__tick" x="${x(q)}" y="${H - B + 18}" text-anchor="middle">${n0(q)}</text>`;
+  s += `<text class="ui-chart__tick" x="${(L + W - R) / 2}" y="${H - 4}" text-anchor="middle">Lunches sold in a month</text>`;
+  s += `<path class="loss" d="M${x(0)} ${y(0)}L${x(0)} ${y(m.fixed)}L${x(bx)} ${y(m.fixed + m.cost * bx)}L${x(bx)} ${y(m.price * bx)}Z"/>`;
+  if (be < xmax) s += `<path class="gain" d="M${x(be)} ${y(m.price * be)}L${x(xmax)} ${y(end.i)}L${x(xmax)} ${y(end.c)}Z"/>`;
+  s += `<path class="ui-chart__line ui-s2" d="M${x(0)} ${y(m.fixed)}L${x(xmax)} ${y(end.c)}"/><path class="ui-chart__line ui-s1" d="M${x(0)} ${y(0)}L${x(xmax)} ${y(end.i)}"/>`;
+  if (W >= 480) { let a = y(end.i), b = y(end.c); if (Math.abs(a - b) < 16) { const mid = (a + b) / 2; [a, b] = end.i > end.c ? [mid - 8, mid + 8] : [mid + 8, mid - 8]; }
+    s += `<text class="ui-chart__label" x="${W - R + 8}" y="${a + 4}">Income</text><text class="ui-chart__label" x="${W - R + 8}" y="${b + 4}">All costs</text>`; }
+  s += `<line class="cur" y1="${T}" y2="${H - B}"/><circle class="ui-chart__dot ui-s1 ci" r="4"/><circle class="ui-chart__dot ui-s2 cc" r="4"/><text class="ui-chart__label ct" y="${T - 10}"></text>`;
+  if (be <= xmax) { const px = x(be), py = y(m.price * be), right = px < 142, ty = right ? py + 34 : py - 14;
+    s += `<circle class="bep" cx="${px}" cy="${py}" r="6"/><text class="bel" x="${px + (right ? 6 : -8)}" y="${ty}" text-anchor="${right ? 'start' : 'end'}">Break-even: ${n0(be)}</text>`; }
+  el.innerHTML = s + '</svg>';
+  const q = x2 => near(Math.round((x2 - L) / (W - L - R) * xmax));
+  const show = v => { const c = el.querySelector('.cur'); c.setAttribute('x1', x(v)); c.setAttribute('x2', x(v));
+    for (const [k, val] of [['.ci', m.price * v], ['.cc', m.fixed + m.cost * v]]) { el.querySelector(k).setAttribute('cx', x(v)); el.querySelector(k).setAttribute('cy', y(val)); }
+    const t = el.querySelector('.ct'), end2 = x(v) > W - R - 90; t.setAttribute('x', x(v)); t.setAttribute('text-anchor', x(v) < L + 50 ? 'start' : end2 ? 'end' : 'middle'); t.textContent = v === m.plan ? `Your plan: ${n0(v)}` : `${n0(v)} lunches`; };
+  show(near(at));
+  return { q, show, xmax, near };
+}
+const PLAN = { price: 14, day: 72, cost: 6 }, FIXED = 9600, DAYS = 20, keys = Object.keys(PLAN);
+const val = k => +$(k).value, fmt = { price: ui.money, cost: ui.money, day: n0 };
+function draw() {
+  const v = Object.fromEntries(keys.map(k => [k, val(k)])), q = v.day * DAYS, p = (v.price - v.cost) * q - FIXED;
+  $('big').innerHTML = `${p < 0 ? 'Loss ' : 'Profit '}${dollars(Math.abs(p))} <small>a month</small>`; $('big').classList.toggle('is-loss', p < 0);
+  /* where each slider alone would bring the month to zero */
+  const zero = { price: Math.ceil((v.cost + FIXED / q) * 100 - 1e-6) / 100, cost: Math.floor((v.price - FIXED / q) * 100 + 1e-6) / 100, day: v.price > v.cost ? Math.ceil(FIXED / (v.price - v.cost) / DAYS - 1e-9) : Infinity };
+  for (const k of keys) {
+    const el = $(k), t = $(k + '-t'), lo = +el.min, hi = +el.max, z = zero[k], out = z < lo || z > hi, f = Math.max(0, Math.min(1, (z - lo) / (hi - lo)));
+    $(k + '-o').textContent = fmt[k](v[k]); el.setAttribute('aria-valuetext', fmt[k](v[k]) + (out ? '' : ', break-even at ' + fmt[k](z)));
+    t.textContent = z === Infinity || (k === 'cost' && z <= 0) ? 'Cannot break even' : (out ? 'Break-even is at ' : 'Break-even ') + fmt[k](z);
+    t.style.left = `calc(${f * 100}% + ${(0.5 - f) * 18}px)`; t.classList.toggle('is-out', out); t.classList.toggle('is-left', f < .2); t.classList.toggle('is-right', f > .8);
+  }
+  $('reset').disabled = keys.every(k => v[k] === PLAN[k]);
+  breakEvenPlot($('plot'), { price: v.price, cost: v.cost, fixed: FIXED, plan: q }, q, innerWidth < 640 ? 260 : 400, { x: 2500, y: 50000 });
+  $('plot').querySelector('.ct').textContent = `Now: ${n0(q)}`;
+}
+keys.forEach(k => $(k).addEventListener('input', draw));
+$('reset').addEventListener('click', () => { const was = keys.map(val), set = a => { keys.forEach((k, i) => { $(k).value = a[i]; }); draw(); }; set(keys.map(k => PLAN[k])); $('price').focus(); ui.toast('Back to the plan', { action: 'Undo', onAction: () => set(was) }); });
+new ResizeObserver(draw).observe($('plot').parentElement);
+document.addEventListener('ui:state', () => { if (ui.state === 'loss') { $('price').value = 12; $('day').value = 60; } if (ui.state === 'never') { $('price').value = 8; $('cost').value = 8.5; } draw(); });
+</script>
+</body>
+</html>

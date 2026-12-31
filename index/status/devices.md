@@ -517,7 +517,7 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Crash detected countdown `crash-detected` | screen | 20 | mapped |  | 0 of 2 | Asks if all right, then calls help |
 | Delay start `delay-start` | component | 20 | mapped |  | 0 of 2 | Start later or be ready at a time |
 | Drive-through menu board `drive-through-menu-board` | screen | 20 | mapped |  | 0 of 0 | Menu, your order as you speak |
-| Edit rights to a file prompt `edit-rights-to-a-file-prompt` | component | 20 | mapped |  | 0 of 0 | The browser asks if a page may change a file |
+| Edit rights to a file prompt `edit-rights-to-a-file-prompt` | component | 20 | built | `local-file-access` | 3 of 3 | The browser asks if a page may change a file |
 | Endless aisle kiosk `endless-aisle-kiosk` | page | 20 | mapped |  | 0 of 0 | Find sizes not on shelf and ship |
 | Error code display `error-code-display` | element | 20 | mapped |  | 0 of 0 | Short code that needs looking up; better says what to do |
 | Gaze target highlight `gaze-target-highlight` | component | 20 | mapped |  | 0 of 0 | Item lifts when looked at, pinch acts |
@@ -527,7 +527,7 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Headset list `headset-list` | component | 20 | reviewed | `stacked-lists-on-spatial` | 0 of 0 | Look and pinch to open a row, or pull it out into the room |
 | Immersive space `immersive-space` | screen | 20 | mapped |  | 0 of 3 | App fills your surroundings |
 | Mail in terminal `mail-in-terminal` | page | 20 | reviewed | `mail-inbox-on-terminal` | 0 of 0 | List, message, reply in editor |
-| Open with this app `open-with-this-app` | flow | 20 | mapped |  | 0 of 0 | A file opens in the installed web app |
+| Open with this app `open-with-this-app` | flow | 20 | built | `local-file-access` | 1 of 1 | A file opens in the installed web app |
 | Pane focus border `pane-focus-border` | element | 20 | mapped |  | 0 of 0 | Active pane has brighter border |
 | Parcel locker drop-off `parcel-locker-drop-off` | flow | 20 | built | `sending-parcels` | 1 of 1 | Size, label, door, close, receipt |
 | Permit then operate `permit-then-operate` | flow | 20 | reviewed | `confirmations-on-panel` | 0 of 0 | Choose device, then command, in two acts |

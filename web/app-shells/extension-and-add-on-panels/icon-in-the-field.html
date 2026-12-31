@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Extension icon in the field</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.pl { background: var(--accent); color: var(--on-accent); font-weight: 600; flex: none; }
+/* the page of somebody else, in a window */
+.site { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; background: var(--surface); min-width: 0; }
+.site__bar { display: flex; align-items: center; gap: var(--sp-2); padding: var(--sp-2) var(--sp-3); background: var(--surface-2); border-bottom: 1px solid var(--line); min-height: 44px; }
+.site__url { flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--sp-2); padding: 4px 12px; border-radius: 999px; background: var(--surface); font-size: var(--fs-13); color: var(--text-muted); }
+.site__url span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.win { height: 100dvh; display: flex; flex-direction: column; box-sizing: border-box; }
+.win .site { flex: 1; min-height: 0; border: 0; border-radius: 0; display: flex; flex-direction: column; }
+.site__page { flex: 1; min-height: 0; overflow: auto; position: relative; }
+.ext { width: 36px; height: 36px; border: 0; border-radius: var(--r-md); background: none; display: grid; place-items: center; cursor: pointer; flex: none; position: relative; }
+.ext:hover { background: var(--wash-2); }
+.ext:focus-visible { outline: 2px solid var(--accent); }
+.ext.is-off .pl { background: var(--surface); color: var(--text-muted); box-shadow: inset 0 0 0 1px var(--line-field); }
+@media (max-width: 639px) { .ext { width: 44px; height: 44px; } }
+@media (max-width: 639px) { #ext-pop { width: auto !important; max-width: none; } }
+.form { max-width: 520px; margin: 0 auto; padding: var(--sp-8) var(--sp-5); }
+.form h1 { font-size: var(--fs-24); margin: 0 0 var(--sp-6); }
+.has { position: relative; }
+.has .ui-input { padding-right: 48px; }
+.in { position: absolute; right: 5px; top: 50%; transform: translateY(-50%); width: 28px; height: 28px; border: 0; border-radius: 6px; background: none; padding: 0; display: grid; place-items: center; cursor: pointer; }
+.in:hover { background: var(--wash-2); }
+.in:focus-visible { outline: 2px solid var(--accent); }
+.is-filled { background: var(--wash-accent); }
+.list { padding: 0; width: 420px; max-width: calc(100vw - 32px); overflow: hidden; }
+.list .ui-listbox { box-shadow: none; border: 0; max-height: none; }
+.list__foot { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-2); border-top: 1px solid var(--line); padding: 6px 8px 6px 12px; color: var(--text-muted); font-size: var(--fs-13); }
+.by { display: flex; align-items: center; gap: var(--sp-2); margin: 8px 0 0; }
+@media (max-width: 639px) { .in { width: 40px; height: 40px; right: 2px; } }
+</style>
+</head>
+<body>
+<main class="win"><div class="site"><div class="site__bar"><div class="site__url"><i data-ui-icon="lock sm"></i><span>harrowstreet.example/orders/4182/address</span></div><button class="ext" id="ext" data-ui-popover="ext-pop" data-ui-align="end" aria-label="Postlane extension">
+<span class="ui-avatar ui-avatar--square ui-avatar--sm pl">P</span></button></div>
+<div class="site__page"><form class="form" id="form" autocomplete="off"><h1>Delivery address</h1><div class="ui-fields">
+  <div class="ui-field"><label class="ui-label" for="f-who">Name</label><input class="ui-input" id="f-who" value="Margaux Oyelaran"></div>
+  <div class="ui-field"><label class="ui-label" for="f-street">Street</label><div class="has" id="has"><input class="ui-input" id="f-street" value="14 kestrel"><button class="in" type="button" id="in" aria-label="Addresses from Postlane" aria-expanded="false" aria-controls="list"><span class="ui-avatar ui-avatar--square ui-avatar--sm pl">P</span></button></div>
+    <div class="by ui-small ui-muted" id="by" hidden><span>Filled in by Postlane</span><button class="ui-btn ui-btn--link" type="button" id="undo">Undo</button></div></div>
+  <div class="ui-field is-half"><label class="ui-label" for="f-sub">Suburb</label><input class="ui-input" id="f-sub"></div>
+  <div class="ui-field is-half is-keep"><label class="ui-label" for="f-st">State</label><input class="ui-input" id="f-st"></div>
+  <div class="ui-field is-half is-keep"><label class="ui-label" for="f-pc">Postcode</label><input class="ui-input" id="f-pc" inputmode="numeric"></div>
+</div><div class="ui-form__actions" style="margin-top:24px"><button class="ui-btn ui-btn--primary">Save address</button></div></form></div></div></main>
+<div class="ui-popover list" id="list" popover="manual" aria-label="Postlane"><div class="ui-listbox" id="lb" role="listbox" aria-label="Addresses from Postlane"></div><div class="list__foot"><span id="l-by">Postlane</span><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" id="off">Hide on this site</button></div></div>
+<div class="ui-popover ui-popover--sheet" id="ext-pop" popover aria-label="Postlane in this browser" style="width:300px"><div class="ui-row" style="margin-bottom:12px"><span class="ui-avatar ui-avatar--square ui-avatar--sm pl" aria-hidden="true">P</span><b>Postlane</b></div><label class="ui-choice" style="justify-content:space-between;flex-direction:row-reverse"><input class="ui-switch" type="checkbox" role="switch" id="ext-on" checked><span id="ext-l">Works on this site</span></label></div>
+<script>
+/* Postlane, an invented shipping tool, and three orders of an invented shop */
+const $ = (id) => document.getElementById(id);
+const ORDERS = [
+  { no: 4182, who: 'Margaux Oyelaran', street: '14 Kestrel Street', town: 'Brunswick VIC 3056', kg: 1.2, total: 104, items: [['Stoneware bowl, large', 1, 68], ['Linen tea towel', 2, 36]] },
+  { no: 4181, who: 'Okafor and Daughters', street: 'Unit 3, 208 Wharf Road', town: 'Newstead QLD 4006', kg: 6.8, total: 312, items: [['Serving platter', 4, 312]] },
+  { no: 4179, who: 'Christopher Vandermeulen-Fitzgerald', street: 'Level 11, 90 Old Exchange Lane', town: 'Hobart TAS 7000', kg: 0.4, total: 36, items: [['Linen tea towel', 2, 36]] },
+];
+const rates = (o) => [['Standard', 9.4 + o.kg * 1.25 + (o.kg > 5 ? 3 : 0), 'Thu 31 Dec'], ['Express', 15.9 + o.kg * 2.5, 'Tue 29 Dec']].map(([n, p, d]) => ({ name: n, price: Math.round(p * 10) / 10, day: d }));
+const track = (o) => `PL${o.no}7093AU`;
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const LOGO = '<span class="ui-avatar ui-avatar--square ui-avatar--sm pl" aria-hidden="true">P</span>';
+const BOOK = [['14 Kestrel Street', 'Brunswick', 'VIC', '3056', 'Used for order 4096'], ['14 Kestrel Avenue', 'Newstead', 'QLD', '4006', ''], ['14A Kestrel Street', 'Brunswick East', 'VIC', '3057', ''], ['208 Wharf Road', 'Newstead', 'QLD', '4006', ''], ['90 Old Exchange Lane', 'Hobart', 'TAS', '7000', '']];
+const F = ['f-street', 'f-sub', 'f-st', 'f-pc'], st = $('f-street'), list = $('list');
+let on = true, before = null, down = false;
+const isOpen = () => list.matches(':popover-open');
+function rows() {
+  const q = st.value.trim(), hit = BOOK.filter((b) => ui.matches(b.join(' '), q)).slice(0, 4);
+  $('lb').innerHTML = down ? '<p style="margin:0;padding:12px">Postlane is not answering. Type the address as usual.</p>' : hit.length ? hit.map((b) => `<div class="ui-option" role="option" data-value="${BOOK.indexOf(b)}"><span class="ui-two ui-two--wrap"><span>${ui.mark(b[0], q)}</span><small>${b[1]} ${b[2]} ${b[3]}${b[4] ? `. ${b[4]}` : ''}</small></span></div>`).join('') : `<p style="margin:0;padding:12px">No address found for \u201c${ui.escape(q)}\u201d</p>`;
+  nav.refresh();
+}
+const nav = ui.listbox(st, $('lb'), { first: false, pick(op) { fill(BOOK[+op.dataset.value]); } });
+function open() { if (!on) return; list.style.width = Math.max(300, $('has').offsetWidth) + 'px'; ui.show(list, $('has'), { align: 'start', manual: true }); rows(); $('in').setAttribute('aria-expanded', 'true'); }
+function shut() { if (isOpen()) ui.hide(list); $('in').setAttribute('aria-expanded', 'false'); }
+function fill(b) { before = F.map((f) => $(f).value); shut(); F.forEach((f, k) => { ui.write($(f), b[k]); $(f).classList.add('is-filled'); }); $('by').hidden = false; st.focus(); shut(); ui.say('Address filled in by Postlane'); }
+const clean = () => { F.forEach((f) => $(f).classList.remove('is-filled')); $('by').hidden = true; before = null; };
+$('undo').onclick = () => { const b = before; clean(); F.forEach((f, k) => ui.write($(f), b[k])); st.focus(); shut(); };
+$('in').onpointerdown = (e) => e.preventDefault();
+$('in').onclick = () => { if (isOpen()) shut(); else { st.focus(); open(); } };
+st.addEventListener('input', () => { if (!st.matches(':focus') || before && $('by').hidden === false && st.value === BOOK.find((b) => b[0] === st.value)?.[0]) return; if (!$('by').hidden) clean(); if (st.value.trim().length > 1) isOpen() ? rows() : open(); else shut(); });
+st.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown' && !isOpen()) { e.preventDefault(); e.stopImmediatePropagation(); open(); } if (e.key === 'Escape' && isOpen()) { e.preventDefault(); shut(); } if (e.key === 'Tab') shut(); if (e.key === 'Enter' && !isOpen()) return; }, true);
+document.addEventListener('pointerdown', (e) => { if (!list.contains(e.target) && !$('has').contains(e.target)) shut(); });
+function power(v, quiet) { on = v; $('in').hidden = !v; $('ext-on').checked = v; $('ext').classList.toggle('is-off', !v); if (!v) shut(); if (!v && !quiet) ui.toast('Hidden on this site. The icon in the browser bar brings it back.', { action: 'Undo', onAction: () => power(true) }); }
+$('off').onclick = () => { power(false); $('ext').focus(); };
+$('ext-on').onchange = () => power($('ext-on').checked, true);
+$('form').onsubmit = (e) => { e.preventDefault(); if (isOpen()) return; const empty = F.find((f) => !$(f).value.trim()); if (empty) { $(empty).focus(); ui.toast(`Fill in the ${document.querySelector(`label[for=${empty}]`).textContent.toLowerCase()}`, { kind: 'bad' }); } else ui.toast('Address saved', { kind: 'good' }); };
+document.addEventListener('ui:state', () => { const s = ui.state; down = s === 'not-answering'; clean(); shut(); F.forEach((f) => { $(f).value = ''; }); st.value = s === 'no-match' ? '7 Larkspur' : s === 'icon-only' ? '' : '14 kestrel'; power(s !== 'hidden-here', true);
+  requestAnimationFrame(() => { if (['default', 'no-match', 'not-answering'].includes(s)) open(); if (s === 'filled') { F.forEach((f, k) => { $(f).value = BOOK[0][k]; $(f).classList.add('is-filled'); }); before = ['14 kestrel', '', '', '']; $('by').hidden = false; } }); });
+</script>
+</body>
+</html>

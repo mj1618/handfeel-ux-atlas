@@ -82,3 +82,4 @@ The days scroll sideways. A dish opens as a sheet from below. The week becomes a
 - [Menu with a section bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/food-menus/menu-with-section-bar.md): One long page of dishes; a bar of sections stays on top, jumps, and follows your reading.
 - [One-page printed menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/food-menus/printed-menu-sheet.md): The whole menu on one sheet without pictures, in columns, quick to read and to print.
 - [Stock and delivery date messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-delivery-messages.md): Tell shoppers whether they can have it, and which day it arrives.
+- Alternative to [Tap list](https://mj1618.github.io/handfeel-ux-atlas/index/types/drinks-menus/tap-list.md) in Drinks menus: wine lists and beers on tap: Every beer on now, with style, strength, a price per size and what is left in the keg.

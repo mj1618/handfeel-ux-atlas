@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New version of a deposit</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, dl, dd, ul, ol, fieldset { margin: 0; }
+fieldset { border: 0; padding: 0; min-width: 0; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.page { max-width: 1040px; margin-inline: auto; }
+.big { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+[tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+@media (max-width: 640px) { .big { font-size: 28px; line-height: 36px; } }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--sp-12); align-items: start; }
+.lines { list-style: none; padding: 0; border-top: 1px solid var(--line); }
+.lines li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); min-height: 60px; padding-block: var(--sp-2); border-bottom: 1px solid var(--line); } .lines .ui-two { flex: 1 1 200px; min-width: 0; }
+.acts { display: flex; gap: var(--sp-2); }
+@media (max-width: 640px) { .lines .acts { flex: 1 0 100%; padding-left: 28px; } }
+.gone .ui-two > span { text-decoration: line-through; }
+.ad { display: grid; gap: var(--sp-5); border-top: 1px solid var(--line-press); padding-top: var(--sp-4); } .ad dl { display: grid; gap: var(--sp-4); } .ad dd b { overflow-wrap: anywhere; display: block; }
+.ad dt { color: var(--text-muted); font-size: var(--fs-13); }
+.doi { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; overflow-wrap: anywhere; }
+@media (max-width: 860px) { .split { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } .doi { font-size: 26px; line-height: 34px; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <div class="ui-stack ui-stack--lg" id="edit">
+    <header><h1 class="ui-title">Make version 2</h1><p class="ui-muted">Station Street traffic counts, 2024 to 2026. Version 1 stays as it is.</p></header>
+    <form class="split" id="f" novalidate>
+      <div class="ui-stack ui-stack--lg">
+        <section class="ui-stack ui-stack--sm" aria-labelledby="h1"><h2 id="h1">Files</h2><ul class="lines" id="files"></ul><div style="margin-top:var(--sp-2)"><button class="ui-btn" type="button" id="add"><i data-ui-icon="plus"></i>Add a file</button></div><div class="ui-error" id="files-e" role="alert" hidden></div></section>
+        <div class="ui-field"><label class="ui-label" for="why">What changed?</label><textarea class="ui-textarea" id="why" rows="3" aria-describedby="why-h why-e"></textarea><p class="ui-help" id="why-h">Shown beside the version, so readers can tell if it matters to them</p><p class="ui-error" id="why-e" hidden></p></div>
+        <div><button class="ui-btn ui-btn--primary ui-btn--lg">Publish version 2</button></div>
+      </div>
+      <aside class="ad" aria-labelledby="h2"><h2 id="h2">What each address opens</h2><dl><div><dt>Always the newest version</dt><dd><b>10.5555/tur.4820</b>Will open version 2</dd></div><div><dt>Version 1</dt><dd><b>10.5555/tur.4821</b>Still opens version 1</dd></div><div><dt>Version 2</dt><dd><b>10.5555/tur.5107</b>New</dd></div></dl></aside>
+    </form>
+  </div>
+  <section class="ui-stack ui-stack--lg" id="rec" tabindex="-1" hidden></section>
+  <input type="file" id="pick" hidden aria-label="Choose a file">
+</main>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="det"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Correct the details of version 1</h2></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="ti">Title</label><input class="ui-input" id="ti" value="Station Street traffic counts, 2024 to 2026"><p class="ui-help">The address stays the same. No new version is made.</p></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" data-ui-close="save">Save</button></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date, today = D.today();
+const day = d => `${d.getDate()} ${D.MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+const fieldErr = (id, t) => { const f = document.getElementById(id), e = document.getElementById(id + '-e'); e.hidden = !t; e.textContent = t || ''; if (t) f.setAttribute('aria-invalid', 'true'); else f.removeAttribute('aria-invalid'); return !t; };
+const OLD = [['counts-2024-2026.csv', '18.4 MB'], ['counter-positions.geojson', '312 KB'], ['read-me.txt', '6 KB']];
+let files, target, seen = 2;
+const size = n => n > 1e6 ? (n / 1e6).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1e3)) + ' KB';
+const changed = () => files.some(f => f.state);
+function draw() {
+  $('#files').innerHTML = files.map((f, i) => `<li class="${f.state === 'gone' ? 'gone' : ''}">${ui.icon('file')}<span class="ui-two"><span>${esc(f.name)}</span><small>${{ gone: 'Not in version 2', swap: `Replaced: ${f.size}, was ${f.was}`, add: `New, ${f.size}` }[f.state] || `Same as version 1, ${f.size}`}</small></span><span class="acts">${f.state ? `<button class="ui-btn" type="button" data-back="${i}" aria-label="Undo for ${esc(f.name)}">Undo</button>` : `<button class="ui-btn" type="button" data-swap="${i}" aria-label="Replace ${esc(f.name)}">Replace</button><button class="ui-btn ui-btn--ghost" type="button" data-gone="${i}" aria-label="Leave out ${esc(f.name)}">Leave out</button>`}</span></li>`).join('');
+  if (changed()) $('#files-e').hidden = true;
+}
+const focusBack = i => ($(`[data-back="${i}"]`) || $(`[data-swap="${i}"]`) || $('#add')).focus();
+$('#files').onclick = e => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.swap) { target = +d.swap; $('#pick').click(); return; }
+  const i = +(d.gone ?? d.back), f = files[i];
+  if (d.gone) f.state = 'gone'; else if (f.state === 'add') files.splice(i, 1); else { if (f.was) { f.size = f.was; delete f.was; } delete f.state; }
+  draw(); focusBack(i); };
+$('#add').onclick = () => { target = -1; $('#pick').click(); };
+$('#pick').onchange = e => { const x = e.target.files[0]; if (!x) return; e.target.value = ''; if (target < 0) { files.push({ name: x.name, size: size(x.size), state: 'add' }); target = files.length - 1; } else { const f = files[target]; f.was = f.size; f.size = size(x.size); f.state = 'swap'; } draw(); focusBack(target); };
+const noChange = () => { const b = $('#files-e'); b.hidden = false; b.innerHTML = `<div><p>Replace, add or leave out a file first. Only the title or the authors are wrong? <button class="ui-link" type="button" data-ui-dialog="det">Correct them in version 1</button></p></div>`; };
+$('#why').oninput = () => fieldErr('why', '');
+$('#f').onsubmit = e => { e.preventDefault(); if (!changed()) { noChange(); return $('#files button').focus(); } if (files.every(f => f.state === 'gone')) { $('#files-e').hidden = false; $('#files-e').textContent = 'A version needs at least one file'; return $('#add').focus(); } if (!$('#why').value.trim()) { fieldErr('why', 'Say in a few words what changed'); return $('#why').focus(); } seen = 2; record(true); };
+$('#det').addEventListener('close', () => { if ($('#det').returnValue === 'save') ui.toast('Details corrected. It is still version 1'); });
+function record(focus) {
+  $('#edit').hidden = true; const r = $('#rec'), v2 = seen === 2; r.hidden = false; const list = v2 ? files.filter(f => f.state !== 'gone') : OLD.map(([name, size]) => ({ name, size }));
+  r.innerHTML = `${v2 ? '' : `<div class="ui-alert ui-alert--warn">${ui.icon('info')}<div class="ui-alert__body"><p class="ui-alert__title">This is version 1. There is a newer one</p><p>${esc($('#why').value)}</p></div><button class="ui-btn" data-see="2">Open version 2</button></div>`}
+    <header><h1 class="ui-title">Station Street traffic counts, 2024 to 2026</h1><p class="ui-muted">Version ${seen}, ${v2 ? '28 December 2026' : '3 July 2026'}</p></header>
+    <div class="split"><div class="ui-stack ui-stack--lg"><div><p>Cite this version as</p><p class="doi">${v2 ? '10.5555/tur.5107' : '10.5555/tur.4821'}</p><div style="margin-top:var(--sp-3)"><button class="ui-btn ui-btn--lg" data-ui-copy="https://doi.example/${v2 ? '10.5555/tur.5107' : '10.5555/tur.4821'}">Copy the address</button></div></div>
+    <section class="ui-stack ui-stack--sm"><h2>Files</h2><ul class="lines">${list.map(f => `<li>${ui.icon('file')}<span class="ui-two"><span>${esc(f.name)}</span><small>${f.size}</small></span></li>`).join('')}</ul></section></div>
+    <section class="ui-stack ui-stack--sm"><h2>Versions</h2><ul class="ui-list"><li><button class="ui-list__row" data-see="2" ${v2 ? 'aria-current="true"' : ''}><span class="ui-two ui-two--wrap"><span>Version 2, 28 December 2026</span><small>${esc($('#why').value)}</small></span></button></li><li><button class="ui-list__row" data-see="1" ${v2 ? '' : 'aria-current="true"'}><span class="ui-two ui-two--wrap"><span>Version 1, 3 July 2026</span><small>First version</small></span></button></li></ul><p class="ui-small ui-muted">10.5555/tur.4820 always opens the newest version.</p></section></div>`;
+  if (focus) { r.focus(); scrollTo(0, 0); ui.settle(r); }
+}
+$('#rec').onclick = e => { const b = e.target.closest('[data-see]'); if (b && +b.dataset.see !== seen) { seen = +b.dataset.see; record(true); } };
+document.addEventListener('ui:state', () => { const s = ui.state; files = OLD.map(([name, size]) => ({ name, size })); $('#edit').hidden = false; $('#rec').hidden = true; $('#why').value = ''; $('#files-e').hidden = true; fieldErr('why', '');
+  if (['changed', 'published', 'old-version'].includes(s)) { Object.assign(files[0], { state: 'swap', was: files[0].size, size: '19.1 MB' }); files[1].state = 'gone'; files.push({ name: 'counter-positions-corrected.geojson', size: '318 KB', state: 'add' }); $('#why').value = 'Counter 4 was placed on the wrong side of the street. Corrected, with its counts.'; }
+  draw(); if (s === 'nothing-changed') noChange(); if (s === 'published') { seen = 2; record(); } if (s === 'old-version') { seen = 1; record(); } });
+</script>
+</body>
+</html>

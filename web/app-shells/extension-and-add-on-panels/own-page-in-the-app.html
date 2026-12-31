@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App on its own page inside the host</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.pl { background: var(--accent); color: var(--on-accent); font-weight: 600; flex: none; }
+.ui-app { --app: 1; }
+.none { padding: var(--sp-8) 0; }
+.app { min-height: 380px; }
+.by { color: var(--text-muted); font-size: var(--fs-13); margin: 0; }
+.subs { display: none; }
+@media (max-width: 859px) { .subs { display: flex; } .ui-page { padding-bottom: 96px; } .ui-pagehead__actions { position: fixed; inset: auto 0 0; padding: var(--sp-3) var(--sp-4); background: var(--surface); border-top: 1px solid var(--line); z-index: 3; } .ui-pagehead__actions .ui-btn { flex: 1; } .ui-pagehead__actions[hidden] { display: none; } }
+</style>
+</head>
+<body>
+<div class="ui-app"><aside class="ui-sidebar"><div class="ui-switcher" style="cursor:default"><span class="ui-avatar ui-avatar--square ui-avatar--mark">H</span><span class="ui-switcher__text"><b>Harrow Street</b></span></div><nav aria-label="Main" id="side"></nav></aside>
+<main class="ui-main"><div class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-dialog="nav" aria-label="Menu"><i data-ui-icon="menu"></i></button><span class="ui-avatar ui-avatar--square ui-avatar--sm pl" id="t-logo">P</span><span class="ui-truncate" id="t-name">Postlane</span></div>
+<div class="ui-page" id="pg"><header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="h"></h1></div><div class="ui-pagehead__actions" id="acts" data-ui-foot><button class="ui-btn ui-btn--primary" id="buy"></button></div></header>
+<nav class="ui-tabs subs" id="subs" aria-label="Postlane"></nav><div class="app" id="app"></div><p class="by" id="by">Made by Postlane Pty Ltd, not by us. <button class="ui-link" id="help" style="border:0;background:none;padding:4px 0;min-height:28px;font:inherit;cursor:pointer">Get help from Postlane</button></p></div></main></div>
+<dialog class="ui-dialog ui-dialog--drawer ui-dialog--left" id="nav" aria-label="Menu"><div class="ui-dialog__body" id="nav-b"></div></dialog>
+<script>
+/* Postlane, an invented shipping tool, and three orders of an invented shop */
+const $ = (id) => document.getElementById(id);
+const ORDERS = [
+  { no: 4182, who: 'Margaux Oyelaran', street: '14 Kestrel Street', town: 'Brunswick VIC 3056', kg: 1.2, total: 104, items: [['Stoneware bowl, large', 1, 68], ['Linen tea towel', 2, 36]] },
+  { no: 4181, who: 'Okafor and Daughters', street: 'Unit 3, 208 Wharf Road', town: 'Newstead QLD 4006', kg: 6.8, total: 312, items: [['Serving platter', 4, 312]] },
+  { no: 4179, who: 'Christopher Vandermeulen-Fitzgerald', street: 'Level 11, 90 Old Exchange Lane', town: 'Hobart TAS 7000', kg: 0.4, total: 36, items: [['Linen tea towel', 2, 36]] },
+];
+const rates = (o) => [['Standard', 9.4 + o.kg * 1.25 + (o.kg > 5 ? 3 : 0), 'Thu 31 Dec'], ['Express', 15.9 + o.kg * 2.5, 'Tue 29 Dec']].map(([n, p, d]) => ({ name: n, price: Math.round(p * 10) / 10, day: d }));
+const track = (o) => `PL${o.no}7093AU`;
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const LOGO = '<span class="ui-avatar ui-avatar--square ui-avatar--sm pl" aria-hidden="true">P</span>';
+const LIST = [...ORDERS, { no: 4176, who: 'Bellbird Primary School', town: 'Coburg VIC 3058', kg: 12.5 }, { no: 4174, who: 'Priya Raghunathan', town: 'Glebe NSW 2037', kg: 2.1 }, { no: 4171, who: 'Tomasz Wieczorek', town: 'Fremantle WA 6160', kg: .8 }];
+const HOST = [['Home', 'home'], ['Orders', 'inbox'], ['Products', 'tag'], ['Customers', 'users']], SUB = ['Labels', 'Pick-ups', 'Prices'];
+let at = 'Labels', mode = 'ready', tick, sent, pickup, run = 0;
+const price = (o) => rates(o)[0].price, todo = () => LIST.filter((o) => !sent[o.no]), on = () => todo().filter((o) => tick.has(o.no));
+function nav() {
+  const item = (n, ic, sub) => `<li><a class="ui-nav__item ${sub ? 'ui-nav__sub' : ''}" href="#${n}" data-go="${n}" ${at === n ? 'aria-current="page"' : ''}>${ic || ''}<span>${n}</span></a></li>`;
+  const h = `<ul class="ui-nav">${HOST.map(([n, i]) => item(n, ui.icon(i))).join('')}</ul><p class="ui-nav__label">Apps</p><ul class="ui-nav"><li><a class="ui-nav__item" href="#Labels" data-go="Labels"><span class="ui-avatar ui-avatar--square ui-avatar--sm pl" style="width:20px;height:20px" aria-hidden="true">P</span><span>Postlane</span></a></li>${SUB.map((n) => item(n, '', true)).join('')}</ul>`;
+  $('side').innerHTML = h; $('nav-b').innerHTML = `<nav aria-label="Main">${h}</nav>`;
+  $('subs').innerHTML = SUB.map((n) => `<a class="ui-tab" href="#${n}" data-go="${n}" ${at === n ? 'aria-current="page"' : ''}>${n}</a>`).join('');
+}
+function draw() {
+  const mine = SUB.includes(at); $('subs').hidden = $('by').hidden = $('t-logo').hidden = !mine; $('t-name').textContent = mine ? 'Postlane' : at; $('h').textContent = at === 'Labels' && mine ? 'Labels to make' : at;
+  const act = at === 'Labels' && mode === 'ready' && todo().length; $('acts').hidden = !act; bar();
+  if (!mine) { $('app').innerHTML = `<p class="ui-muted">Your own ${at.toLowerCase()} page. Postlane is one press away in the menu.</p>`; return; }
+  $('app').innerHTML = mode === 'loading' ? `<div class="ui-stack" aria-busy="true">${'<span class="ui-skel" style="height:44px"></span>'.repeat(5)}</div>`
+    : mode === 'down' ? '<div class="ui-empty"><i data-ui-art="offline"></i><h3>Postlane is not answering</h3><p>Your shop works as usual. Labels you bought are safe.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="again">Try again</button></div></div>'
+    : mode === 'rights' ? '<div class="ui-empty"><h3>Postlane wants to see phone numbers</h3><p>The driver sends a message before arriving. Until you decide, everything else keeps working.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="yes">Allow</button><button class="ui-btn" id="no">Do not allow</button></div></div>'
+    : at === 'Labels' ? (todo().length ? `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th class="is-check"><input class="ui-check" type="checkbox" id="all" aria-label="Select all"></th><th>Customer</th><th>To</th><th class="is-num">Weight</th><th class="is-num">Standard</th></tr></thead><tbody>${todo().map((o) => `<tr><td class="is-check" data-m="check"><input class="ui-check" type="checkbox" value="${o.no}" ${tick.has(o.no) ? 'checked' : ''} aria-label="Order ${o.no}"></td><td data-m="title"><span class="ui-two"><span>${o.who}</span><small>Order ${o.no}</small></span></td><td data-m="meta">${o.town}</td><td class="is-num" data-m="meta-end">${o.kg} kg</td><td class="is-num" data-m="end">${ui.money(price(o))}</td></tr>`).join('')}</tbody></table></div>` : '<div class="ui-empty"><i data-ui-art="done"></i><h3>Every order has a label</h3><p>New orders turn up here by themselves.</p></div>')
+    : at === 'Pick-ups' ? `<div class="ui-stack" style="max-width:480px"><p style="margin:0">${pickup ? '<b>The van comes tomorrow between 2 and 4 pm.</b>' : 'No van is booked. It comes to Harrow Street, Fitzroy.'}</p><div><button class="ui-btn ${pickup ? '' : 'ui-btn--primary'}" id="van">${pickup ? 'Cancel the van' : 'Book a van for tomorrow'}</button></div></div>`
+    : '<dl class="ui-dl ui-dl--rows" style="max-width:480px"><div><dt>Standard, up to 5 kg</dt><dd class="ui-num">from $9.40</dd></div><div><dt>Standard, over 5 kg</dt><dd class="ui-num">from $18.65</dd></div><div><dt>Express</dt><dd class="ui-num">from $15.90</dd></div></dl>';
+  bar();
+}
+function bar() { const n = on(), t = n.length ? `Buy ${n.length} label${n.length > 1 ? 's' : ''} for ${ui.money(n.reduce((s, o) => s + price(o), 0))}` : 'Tick orders to buy labels'; $('buy').textContent = t; $('buy').disabled = !n.length; const a = $('all'); if (a) { a.checked = n.length === todo().length; a.indeterminate = !!n.length && !a.checked; } }
+async function load() { const me = ++run; mode = 'loading'; draw(); await wait(700); if (me === run) { mode = 'ready'; draw(); } }
+document.addEventListener('click', (e) => { const g = e.target.closest('[data-go]'); if (!g) return; e.preventDefault(); const was = SUB.includes(at); at = g.dataset.go; if ($('nav').open) ui.close('nav'); nav(); if (SUB.includes(at) && !was && mode !== 'down') load(); else draw(); const v = g.closest('#side, #subs')?.querySelector(`[data-go="${at}"][aria-current]`); v?.focus(); });
+$('app').addEventListener('change', (e) => { if (e.target.id === 'all') { tick = new Set(e.target.checked ? todo().map((o) => o.no) : []); $('app').querySelectorAll('tbody input').forEach((c) => { c.checked = e.target.checked; }); } else { const v = +e.target.value; e.target.checked ? tick.add(v) : tick.delete(v); } bar(); });
+$('app').addEventListener('click', (e) => { const id = e.target.closest('button')?.id; if (id === 'again') load(); if (id === 'yes' || id === 'no') { mode = 'ready'; draw(); ui.toast(id === 'yes' ? 'Postlane can now see phone numbers' : 'Postlane cannot see phone numbers'); } if (id === 'van') { pickup = !pickup; draw(); $('van').focus(); } });
+$('buy').onclick = async () => { const l = on(); $('buy').setAttribute('aria-busy', 'true'); await wait(800); $('buy').removeAttribute('aria-busy'); l.forEach((o) => { sent[o.no] = 1; }); tick = new Set(); draw(); ui.settle($('acts')); ui.toast(`${l.length} label${l.length > 1 ? 's' : ''} bought and sent to the printer`, { kind: 'good' }); };
+$('help').onclick = () => ui.toast('Write to help@postlane.example');
+document.addEventListener('ui:state', () => { const s = ui.state; run++; at = 'Labels'; sent = {}; pickup = false; tick = new Set([4182, 4181, 4179]); mode = { loading: 'loading', 'not-answering': 'down', 'asks-for-more': 'rights' }[s] || 'ready'; if (s === 'all-done') LIST.forEach((o) => { sent[o.no] = 1; }); nav(); draw(); });
+</script>
+</body>
+</html>

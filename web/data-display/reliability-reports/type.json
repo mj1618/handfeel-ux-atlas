@@ -1,0 +1,895 @@
+{
+  "id": "reliability-reports",
+  "name": "Speed and reliability reports (SLO, error budget)",
+  "section": "data-display",
+  "usefulness": 20,
+  "job": "See which pages or calls of your software are slow or fail, and how much more trouble your promise allows.",
+  "summary": "Endpoint table, regressions, error budget as bars or burn-down, burn rate with alarms, and the monthly SLA report.",
+  "aka": [
+    "SLO",
+    "error budget",
+    "service level objective",
+    "service level objective tile",
+    "service level panel",
+    "SLO card",
+    "SLA tracker",
+    "burn rate",
+    "transaction list",
+    "API performance",
+    "endpoint performance",
+    "APM",
+    "latency report",
+    "p95",
+    "performance regression",
+    "uptime report"
+  ],
+  "tags": [
+    "monitoring",
+    "performance",
+    "reliability",
+    "devops",
+    "sre"
+  ],
+  "decide": [
+    {
+      "if": "You want to know what is slow or fails in the whole product",
+      "use": "endpoint-performance-table",
+      "because": "Every page and call is a row, and those over their goal stand on top."
+    },
+    {
+      "if": "You just released, or have too many pages to read them all",
+      "use": "performance-regressions",
+      "because": "It lists only what moved, and says since when."
+    },
+    {
+      "if": "You keep several promises and ask which needs care",
+      "use": "error-budget-bars",
+      "because": "The shortest bar is on top, with the day it runs out."
+    },
+    {
+      "if": "You decide each week between new features and repairs",
+      "use": "error-budget-burn-down",
+      "because": "The line against even use shows whether you can afford more risk."
+    },
+    {
+      "if": "Somebody is on duty and must know whether to act now",
+      "use": "burn-rate",
+      "because": "It tells an outage from a slow leak, and sets off the right alarm."
+    },
+    {
+      "if": "A customer's contract promises uptime per month",
+      "use": "sla-report-by-month",
+      "because": "It counts minutes as the contract does and works out the credit."
+    }
+  ],
+  "compare": {
+    "criteria": [
+      "Question it answers",
+      "What stands out first",
+      "Covers",
+      "Looks at",
+      "Knowledge needed"
+    ],
+    "rows": {
+      "endpoint-performance-table": [
+        "What is slow?",
+        "Rows over their goal",
+        "All pages and calls",
+        "The last 1 to 28 days",
+        "Some"
+      ],
+      "performance-regressions": [
+        "What got worse?",
+        "3.0 × slower",
+        "Only what changed",
+        "This week against last",
+        "Little"
+      ],
+      "error-budget-bars": [
+        "Which promise is in danger?",
+        "The emptiest bar",
+        "5 to 20 promises",
+        "This period so far",
+        "Little"
+      ],
+      "error-budget-burn-down": [
+        "Will it last?",
+        "Runs out tomorrow",
+        "One promise",
+        "The period and a forecast",
+        "Some"
+      ],
+      "burn-rate": [
+        "Do we act now?",
+        "2.4 × the planned speed",
+        "One promise",
+        "The last hours",
+        "High: explain it once"
+      ],
+      "sla-report-by-month": [
+        "Did we keep the contract?",
+        "Kept in 11 of 12",
+        "One customer",
+        "Finished months",
+        "None"
+      ]
+    }
+  },
+  "smallVariations": [
+    "Rolling 28 days instead of a fixed period",
+    "p50, p95 or p99 first",
+    "A column for the total time people wait (calls × time)",
+    "Budget in minutes instead of failed calls",
+    "A link from each row to its releases or errors",
+    "One promise as a small tile on a dashboard"
+  ],
+  "pitfalls": [
+    "Averages. A few very slow calls vanish in them; show the slowest 5%.",
+    "A promise of 100%. It leaves no budget, so every failure is an alarm.",
+    "\"89% consumed\" beside \"11% left\". Choose one direction and keep it everywhere.",
+    "Showing a full budget when figures are missing. Say that it is not known.",
+    "Red for everything slow. Red means it misses its goal.",
+    "A verdict on 14 calls. Say that it is too few.",
+    "Technical names only. \"Pay for an order\" is found faster than POST /checkout/pay.",
+    "Saying a release caused it, when it only began at the same time.",
+    "Rounding 99.8999 up to 99.9 and calling the promise kept."
+  ],
+  "usedIn": [
+    "daily-operations-dashboards",
+    "servers-and-services",
+    "software-catalogues"
+  ],
+  "goesWith": [
+    "servers-and-services",
+    "error-tracking",
+    "alert-watch",
+    "status-pages",
+    "incident-response",
+    "releases"
+  ],
+  "sources": [
+    {
+      "title": "Implementing SLOs",
+      "url": "https://sre.google/workbook/implementing-slos/",
+      "publisher": "Google",
+      "howUsed": "Budget as 100% minus the goal, periods of four weeks, and what to do when nothing is left.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Alerting on SLOs",
+      "url": "https://sre.google/workbook/alerting-on-slos/",
+      "publisher": "Google",
+      "howUsed": "Burn rate, and the limits 14.4, 6 and 1 over 1 hour, 6 hours and 3 days with short windows that switch the alarm off. Basis for burn-rate.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Example Error Budget Policy",
+      "url": "https://sre.google/workbook/error-budget-policy/",
+      "publisher": "Google",
+      "howUsed": "Only repairs and security fixes are released when the budget of four weeks is spent.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Service Level Objectives",
+      "url": "https://docs.datadoghq.com/service_level_objectives/",
+      "publisher": "Datadog",
+      "howUsed": "A list of SLOs, and a side panel with status, remaining error budget and history.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Burn Rate Alerts",
+      "url": "https://docs.datadoghq.com/service_level_objectives/burn_rate/",
+      "publisher": "Datadog",
+      "howUsed": "A long and a short window for each alarm.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Introduction to Grafana SLO",
+      "url": "https://grafana.com/docs/grafana-cloud/observe-and-act/alert-and-measure-reliability/slo/introduction/",
+      "publisher": "Grafana Labs",
+      "howUsed": "Burndown and remaining budget as the two key figures, a 28-day period, fast and slow burn alerts.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Consume service levels",
+      "url": "https://docs.newrelic.com/docs/service-level-management/consume-slm/",
+      "publisher": "New Relic",
+      "howUsed": "Yellow when the budget is nearly used, red when it is gone. Views for daily work and period over period.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Transactions page",
+      "url": "https://docs.newrelic.com/docs/apm/apm-ui-pages/monitoring/transactions-page-find-specific-performance-problems/",
+      "publisher": "New Relic",
+      "howUsed": "Transactions sorted by time used, slowest or throughput. Basis for endpoint-performance-table.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Resource Page",
+      "url": "https://docs.datadoghq.com/tracing/services/resource_page/",
+      "publisher": "Datadog",
+      "howUsed": "One page per endpoint with its latency distribution and percentiles.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Endpoint Regression",
+      "url": "https://docs.sentry.io/product/issues/issue-details/performance-issues/endpoint-regressions/",
+      "publisher": "Sentry",
+      "howUsed": "Change in p95, approximate start, 14 days before and after, and the parts that got slower. The page says new issues of this kind are no longer created. Basis for performance-regressions.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Amazon Compute Service Level Agreement",
+      "url": "https://aws.amazon.com/compute/sla/",
+      "publisher": "Amazon Web Services",
+      "howUsed": "Uptime per month with steps of credit. The steps in the demo are invented.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Cloud Run Service Level Agreement",
+      "url": "https://cloud.google.com/run/sla",
+      "publisher": "Google Cloud",
+      "howUsed": "Monthly uptime as minutes, credit as a share of the monthly bill, exclusions.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "UptimeRobot",
+      "url": "https://uptimerobot.com/",
+      "publisher": "UptimeRobot",
+      "howUsed": "Uptime, incidents and maintenance shared with customers.",
+      "accessed": "2026-12-31",
+      "verified": true
+    }
+  ],
+  "variants": [
+    {
+      "id": "endpoint-performance-table",
+      "name": "Endpoint performance table",
+      "usefulness": 24,
+      "idea": "One row per page or call: how slow, how often it fails, how often it is used.",
+      "bestFor": "Developers who want to know what to make faster next.",
+      "avoidWhen": "You only want to hear about what changed. Then a list of changes is shorter.",
+      "tradeoffs": {
+        "gains": [
+          "Answers \"what is slow?\" for the whole product at once",
+          "Small lines show at once whether it is new",
+          "Sorts by speed, failures or calls"
+        ],
+        "costs": [
+          "Needs a goal per page, or nothing stands out",
+          "Many rows on a phone"
+        ]
+      },
+      "seenIn": [
+        "New Relic: Transactions page, sorted by time used, slowest or most calls",
+        "Datadog: a page per resource with latency, errors and hits"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title, and the period: 24 hours, 7 days, 28 days",
+          "Search by name or address. Which speed to show: typical (p50), slowest 5% (p95), slowest 1% (p99)",
+          "Table: name in plain words with the address below, small line of the speed, speed, failed share, calls",
+          "Two groups: Slower than the goal, then Fast enough",
+          "Drawer for one row: speed now and goal, 14 days as a chart with the goal and the release, where a slow call spends its time, the slowest calls today"
+        ],
+        "flow": [
+          "Read the first group: these need work",
+          "Look at the small line: a step means something changed, a flat line means it was always slow",
+          "Press a row. The drawer opens over the right side",
+          "See which part takes the time and copy the trace ID of a slow call",
+          "Close it. The table stands where it was"
+        ],
+        "behaviour": [
+          "Starts with p95 over 7 days",
+          "Slower than the goal is sorted by how many times over the goal, not by milliseconds. Fast enough is sorted by calls",
+          "Press a column head: largest first, again smallest first, a third time back to the groups",
+          "Red only on the speed that misses its goal and on its line. A high failure rate has its own promise and is not red here",
+          "Goals are set for p95, so with p50 and p99 there are no groups",
+          "Under 1,000 ms in whole milliseconds, above in seconds with three figures. Failures with two decimals",
+          "Each small line has its own scale: it shows the shape, not the height",
+          "Search looks in name and address, and keeps the groups"
+        ],
+        "states": [
+          "Default: 2 of 12 too slow",
+          "row-open: the drawer for one call",
+          "all-fast-enough: one group, nothing red",
+          "no-data: how to install the recorder",
+          "error: could not be loaded, Try again",
+          "Nothing found: says what was searched, Show all 12"
+        ],
+        "keyboard": [
+          "Tab to a row's name, Enter opens it, Escape closes it and goes back to the row",
+          "Chart: left and right move through it, Home and End jump, Escape puts the value away"
+        ],
+        "phone": "Each row is a card: name and address left, speed right, calls and failures below, then the line. A list Sort by replaces the column heads. The drawer fills the screen.",
+        "a11y": [
+          "Real table with aria-sort on the heads",
+          "The name is the button, the whole row only helps the pointer",
+          "\"failed\" is read after the share",
+          "A chart is one stop in the tab order. It reads out the time and the value in words"
+        ],
+        "copy": [
+          "Names people use, \"Pay for an order\", with POST /checkout/pay below",
+          "\"Slowest 5% (p95)\", never only p95"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Only the group over the goal, one card each"
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "The five worst rows in large type on a wall"
+        },
+        {
+          "formFactor": "terminal",
+          "ref": "",
+          "how": "The same table as text, sorted by speed"
+        }
+      ],
+      "alternatives": [
+        "reliability-reports/performance-regressions",
+        "error-tracking",
+        "servers-and-services/service-overview"
+      ],
+      "states": [
+        "default",
+        "row-open",
+        "all-fast-enough",
+        "no-data",
+        "error"
+      ],
+      "height": 920,
+      "width": "full",
+      "apps": [
+        "any",
+        "analytics"
+      ]
+    },
+    {
+      "id": "error-budget-bars",
+      "name": "Error budget bars",
+      "usefulness": 22,
+      "idea": "One bar per promise that shrinks as things go wrong, the emptiest on top.",
+      "bestFor": "Teams with several promises (SLOs) who ask each week which one needs care.",
+      "avoidWhen": "You have a single promise. Then show its course over the period.",
+      "tradeoffs": {
+        "gains": [
+          "Understood without knowing the term",
+          "All promises on one screen, worst first",
+          "Says in words when each one runs out"
+        ],
+        "costs": [
+          "Does not show when it was used up",
+          "A bar hides that 1% can be 2 failures or 2,000"
+        ]
+      },
+      "seenIn": [
+        "Datadog: SLO list with status and error budget left",
+        "New Relic: service levels with remaining error budget",
+        "Grafana SLO"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title and the period in one line",
+          "One row per promise: name, what is left in per cent, the bar, the promise in words, what happens next",
+          "Opened row: how many failures are still allowed, what used the budget up, the agreed rule"
+        ],
+        "flow": [
+          "The eye lands on Nothing left, then on the short bar",
+          "Read the line at its right: broken since, or runs out tomorrow",
+          "Press the row: it opens in place and lists the causes with their share"
+        ],
+        "behaviour": [
+          "Budget = calls in the period × (100% − promise). 192,840 payments at 99.9% allow 192 failures",
+          "The full track is the whole budget. The filled part is what is left, so the bar gets shorter",
+          "Emptiest first. A promise without figures stands above all",
+          "Amber when the pace of the last three full days uses it up before the period ends, whatever the length of the bar. Red when nothing is left. Otherwise grey",
+          "A spent budget shows a pale red track, never a bar below zero. The opened row says by how much",
+          "Runs out: what is left divided by the average of the last three full days",
+          "Causes: single outages, the largest first, and all the rest as one line. Shares are of the whole budget",
+          "Several rows can be open"
+        ],
+        "states": [
+          "Default: one broken, one that will run out, three that last",
+          "one-open: with causes and rule",
+          "all-lasting: all grey",
+          "new-promise: the period has just begun for it, says since when there are figures",
+          "no-figures: Not known, with the last known value. Never shown as 100%",
+          "no-promises: first run",
+          "error"
+        ],
+        "keyboard": [
+          "Tab from row to row, Enter opens and closes"
+        ],
+        "phone": "The same rows. What happens next moves under the promise.",
+        "a11y": [
+          "Each row is one button with aria-expanded",
+          "The bar is hidden from screen readers, because the per cent is in the words"
+        ],
+        "copy": [
+          "\"11% left\", not \"89% consumed\"",
+          "\"At this pace it runs out tomorrow\"",
+          "\"22 of 192 failed payments are still allowed\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "A widget with the one emptiest bar"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "A ring that empties, for one promise"
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "The bars on a wall, without the detail"
+        }
+      ],
+      "alternatives": [
+        "reliability-reports/error-budget-burn-down",
+        "reliability-reports/burn-rate",
+        "meters-gauges",
+        "usage-limits"
+      ],
+      "states": [
+        "default",
+        "one-open",
+        "all-lasting",
+        "new-promise",
+        "no-figures",
+        "no-promises",
+        "error"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
+        "any",
+        "analytics"
+      ]
+    },
+    {
+      "id": "performance-regressions",
+      "name": "Performance regressions",
+      "usefulness": 21,
+      "idea": "Only what got slower or fails more since last week, worst change first.",
+      "bestFor": "The look after a release, and teams with hundreds of pages who cannot read a full table.",
+      "avoidWhen": "You need the slowest pages. Something can be slow for years and never show up here.",
+      "tradeoffs": {
+        "gains": [
+          "Short: a handful of rows instead of hundreds",
+          "Names the release or day it began",
+          "Shows which part inside got slower"
+        ],
+        "costs": [
+          "Silent about what was always slow",
+          "Needs two weeks of figures"
+        ]
+      },
+      "seenIn": [
+        "Sentry: Endpoint Regression issues with change, start time and possible causes",
+        "New Relic: service levels, period over period"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title, the two weeks that are compared, switch Worse and Better",
+          "One row per change: how many times slower, name, since when, before → now",
+          "Opened row: two weeks as a chart with a mark where it began, what takes the time before and now, Mark as expected",
+          "Last line: how many did not change, how many had too few calls"
+        ],
+        "flow": [
+          "The top row is open on arrival: 3.0 × slower since Release 4.18",
+          "The chart shows the step, the table below shows the part to blame",
+          "If the change was intended, press Mark as expected. The row leaves, with Undo",
+          "Switch to Better to see what an improvement gave"
+        ],
+        "behaviour": [
+          "Compares the p95 of the last 7 days with the 7 days before",
+          "Listed from 20% change and 100 calls a week. The last line counts what is left out",
+          "Sorted by how many times, not by milliseconds",
+          "Failures count as a change too, in the same list, as \"2.4 × as many failures\"",
+          "One row per page: the larger of the two changes",
+          "The start is where the level moves for good. A release within 15 minutes of it is named, otherwise the day",
+          "A slow drift has no mark and says \"slowly, since about\"",
+          "Marked as expected: the new level is the normal one from now on. Show again brings all back",
+          "A part that did not exist before says \"not there\", not 0"
+        ],
+        "states": [
+          "Default: four got worse, the first is open",
+          "better: what got faster",
+          "one-marked-as-expected: named in the last line",
+          "nothing-worse",
+          "too-early: under 14 days of figures, with the date it starts",
+          "error"
+        ],
+        "keyboard": [
+          "Tab to a row, Enter opens and closes",
+          "Chart: left and right move through it, Home and End jump, Escape puts the value away",
+          "After Mark as expected the focus is on the next row"
+        ],
+        "phone": "Factor and before → now on one line, name and start below. The chart keeps 200 px.",
+        "a11y": [
+          "Rows are buttons with aria-expanded",
+          "\"before\" and \"now\" are read before the figures",
+          "A chart is one stop in the tab order. It reads out the time and the value in words"
+        ],
+        "copy": [
+          "\"3.0 × slower\", then \"620 ms → 1.84 s\"",
+          "\"Since Release 4.18, Thu 24 Dec, 2:20 pm\"",
+          "\"since\" means at the same time, not because of it"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "A notice after a release: Pay for an order is 3 × slower"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "The same list as a comment on the release"
+        }
+      ],
+      "alternatives": [
+        "reliability-reports/endpoint-performance-table",
+        "releases",
+        "servers-and-services/service-overview",
+        "error-tracking"
+      ],
+      "states": [
+        "default",
+        "better",
+        "one-marked-as-expected",
+        "nothing-worse",
+        "too-early",
+        "error"
+      ],
+      "height": 880,
+      "width": "full",
+      "apps": [
+        "any",
+        "analytics"
+      ]
+    },
+    {
+      "id": "sla-report-by-month",
+      "name": "SLA report by month",
+      "usefulness": 19,
+      "idea": "Each month against the uptime in a customer's contract, with the credit you owe.",
+      "bestFor": "Account managers and customers who check a contract at the end of a month.",
+      "avoidWhen": "It is for your own team. A contract tells you too late; use an error budget.",
+      "tradeoffs": {
+        "gains": [
+          "Matches the contract: month by month, in minutes",
+          "The credit is worked out",
+          "Every minute is backed by an outage with its date"
+        ],
+        "costs": [
+          "Looks back only",
+          "Disputes about what counts need a clear rule"
+        ]
+      },
+      "seenIn": [
+        "Contracts of Amazon EC2 and Google Cloud Run: monthly uptime with steps of credit",
+        "UptimeRobot: uptime and incidents shared with customers"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Customer and Download",
+          "Verdict: Kept in 11 of 12 months, the promise, credit still to be given",
+          "Table, newest first: month, uptime, minutes down of the minutes allowed as a bar, result",
+          "Opened month: each outage with day, time, reason and minutes, and how the credit is worked out",
+          "Tick box: Count announced maintenance too"
+        ],
+        "flow": [
+          "Choose the customer. The same outages are measured against that contract",
+          "Look for the red row",
+          "Press the month to see the outages",
+          "Press Give $95.00 credit. The row says credited, with Undo for 10 seconds",
+          "Download the year as a CSV file"
+        ],
+        "behaviour": [
+          "Uptime = 100% minus minutes down, of all minutes of the month. Three decimals, always rounded down, so 99.8999 never looks like 99.900",
+          "Allowed minutes follow the length of the month: 44 in December, 40 in February at 99.9%",
+          "The running month counts as if nothing more happens, and says \"2 min left\". No credit before it is over",
+          "Amber when over 80% of the running month is used",
+          "Credit steps in the example contract: 5% under the promise, 10% under 99.5%, 25% under 99%, of the monthly fee",
+          "Announced maintenance does not count unless the box is ticked. It is always listed",
+          "A new customer starts with the first month of the contract"
+        ],
+        "states": [
+          "Default: one month missed",
+          "month-open: outages and credit",
+          "stricter-contract: 99.95%, three missed",
+          "all-kept",
+          "new-customer: only this month",
+          "maintenance-counted: June is missed as well",
+          "credit-given",
+          "error"
+        ],
+        "keyboard": [
+          "Tab to a month, Enter opens it",
+          "The credit button is the next stop in the row"
+        ],
+        "phone": "Each month is a card: name and uptime, bar with minutes, result. Outages open below it.",
+        "a11y": [
+          "Real table. The month is a button with aria-expanded",
+          "The minutes stand in words beside the bar"
+        ],
+        "copy": [
+          "\"42 min of 44 min\"",
+          "\"Kept\", \"Broken\", \"2 min left\"",
+          "\"Below 99.9%: 5% of the $1,900.00 monthly fee\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The verdict and the missed months, the rest behind Show all"
+        },
+        {
+          "formFactor": "eink",
+          "ref": "",
+          "how": "The table on paper, sent with the invoice"
+        }
+      ],
+      "alternatives": [
+        "status-pages",
+        "servers-and-services/one-address-over-time",
+        "reliability-reports/error-budget-bars"
+      ],
+      "states": [
+        "default",
+        "month-open",
+        "stricter-contract",
+        "all-kept",
+        "new-customer",
+        "maintenance-counted",
+        "credit-given",
+        "error"
+      ],
+      "height": 830,
+      "width": "full",
+      "apps": [
+        "any",
+        "analytics"
+      ]
+    },
+    {
+      "id": "error-budget-burn-down",
+      "name": "Error budget burn-down chart",
+      "usefulness": 18,
+      "idea": "A line falls from 100% beside the line of even use, and goes on to the day it runs out.",
+      "bestFor": "The weekly meeting that decides between new features and repairs.",
+      "avoidWhen": "Nobody reads charts, or there are many promises to compare.",
+      "tradeoffs": {
+        "gains": [
+          "Shows ahead of or behind plan at a glance",
+          "Tells one big outage from a slow leak",
+          "Names what used the budget up"
+        ],
+        "costs": [
+          "One promise at a time",
+          "The forecast jumps when a day is unusual"
+        ]
+      },
+      "seenIn": [
+        "Google's workbook on service goals",
+        "Grafana SLO: error budget burndown",
+        "Datadog: history and budget of one SLO"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Which promise",
+          "Verdict in words: Runs out tomorrow, 5 days too early. Below it how many failures are still allowed",
+          "Chart of the period: what is left as a filled line, even use dashed from 100% to 0, the forecast dotted, numbers at the outages",
+          "List with the same numbers: day, reason, share of the budget"
+        ],
+        "flow": [
+          "Read the verdict",
+          "See where the line falls under the dashed one",
+          "Press an outage in the list: its days are lit in the chart. Press again to clear",
+          "Choose another promise at the top"
+        ],
+        "behaviour": [
+          "A fixed period of 28 days, so there is an end to aim at",
+          "Even use loses the same share each day",
+          "Forecast: the average of the last three full days, up to the end or to zero",
+          "Verdict: Runs out, when the forecast reaches zero before the end. Lasts, with what will be left. The promise is broken, with the day",
+          "The line stops at zero. How far beyond is said in words",
+          "Numbers mark only outages that took 5% of the budget or more, in order of time",
+          "No figures: the line ends there and there is no forecast"
+        ],
+        "states": [
+          "Default: runs out too early",
+          "will-last",
+          "broken: flat at zero, no forecast",
+          "cause-marked: one outage lit",
+          "period-just-started",
+          "no-figures",
+          "error"
+        ],
+        "keyboard": [
+          "Chart: left and right move through it, Home and End jump, Escape puts the value away",
+          "Tab to an outage, Enter lights it"
+        ],
+        "phone": "Verdict first, chart 260 px high, the day under the reason in the list.",
+        "a11y": [
+          "A chart is one stop in the tab order. It reads out the time and the value in words, with even use beside it",
+          "Outages are buttons with a pressed state",
+          "Three kinds of line, not three colours"
+        ],
+        "copy": [
+          "\"Runs out tomorrow, 5 days too early\"",
+          "\"Even use\", not \"ideal burn-down\"",
+          "\"If it goes on like the last 3 days\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The same page, with a finger along the line"
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "Verdict and chart for the most important promise"
+        }
+      ],
+      "alternatives": [
+        "reliability-reports/error-budget-bars",
+        "reliability-reports/burn-rate"
+      ],
+      "states": [
+        "default",
+        "will-last",
+        "broken",
+        "cause-marked",
+        "period-just-started",
+        "no-figures",
+        "error"
+      ],
+      "height": 780,
+      "width": "full",
+      "apps": [
+        "any",
+        "analytics"
+      ]
+    },
+    {
+      "id": "burn-rate",
+      "name": "Burn rate",
+      "usefulness": 15,
+      "idea": "One figure for how fast the budget goes right now, and which alarms it sets off.",
+      "bestFor": "Whoever is on duty and has to decide: get up now, or fix it on Monday.",
+      "avoidWhen": "Few calls. With 14 an hour one failure looks like an outage.",
+      "tradeoffs": {
+        "gains": [
+          "Knows an outage from a slow leak",
+          "One rule for all promises, whatever their size",
+          "Alarms stop by themselves when it is over"
+        ],
+        "costs": [
+          "Needs explaining once",
+          "Says nothing about how much is left"
+        ]
+      },
+      "seenIn": [
+        "Google's workbook: alerts on several burn rates",
+        "Grafana SLO: fast-burn and slow-burn alerts",
+        "Datadog: burn rate alerts"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Which promise",
+          "The rate as the largest thing: 2.4 × the planned speed. Below it when nothing will be left",
+          "Alarms: last hour, last 6 hours, last 3 days, each with its rate, a bar with a mark for the limit, and what it does",
+          "Chart hour by hour with the line at 1 ×, 24 hours or 3 days"
+        ],
+        "flow": [
+          "Read the figure and the day",
+          "See which alarm is on: one that wakes somebody, or a task for the day",
+          "Look in the chart whether it began now or goes on for days"
+        ],
+        "behaviour": [
+          "1 × uses the budget up exactly at the end of the period. Rate = share of failures now ÷ share of failures promised",
+          "Limits from Google's workbook: 14.4 × over 1 hour and 6 × over 6 hours wake somebody, 1 × over 3 days makes a task",
+          "An alarm goes off again when the last hour (for 3 days: the last 6 hours) is under the limit as well",
+          "The large figure is the 3-day rate. While the 1-hour alarm is on, it is the last hour",
+          "All marks stand at the same place on the bars, so a bar past the mark means alarm, whatever the limit",
+          "Amber above 1 ×, red when somebody is woken",
+          "One decimal under 10, none above"
+        ],
+        "states": [
+          "Default: a slow leak, one task",
+          "burning-fast: 31 ×, somebody was called",
+          "over-again: calm for an hour, alarm off, the task stays",
+          "slow-enough: under 1 ×",
+          "nothing-left: says since when",
+          "too-few-calls",
+          "error"
+        ],
+        "keyboard": [
+          "Chart: left and right move through it, Home and End jump, Escape puts the value away",
+          "Tab to 24 hours or 3 days"
+        ],
+        "phone": "Rate and bar of each alarm below its name. The large figure is 34 px.",
+        "a11y": [
+          "Each bar is read as rate and limit",
+          "A chart is one stop in the tab order. It reads out the time and the value in words"
+        ],
+        "copy": [
+          "\"2.4 × the planned speed\"",
+          "\"At this speed nothing is left tomorrow\"",
+          "\"Off again: the last hour is calm\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The call at night: 31 ×, nothing left in 7 hours, I am on it"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "The rate and I am on it"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "The rate in the menu bar, only above 1 ×"
+        }
+      ],
+      "alternatives": [
+        "alert-watch",
+        "reliability-reports/error-budget-burn-down",
+        "incident-response"
+      ],
+      "states": [
+        "default",
+        "burning-fast",
+        "over-again",
+        "slow-enough",
+        "nothing-left",
+        "too-few-calls",
+        "error"
+      ],
+      "height": 800,
+      "width": "full",
+      "apps": [
+        "any",
+        "analytics"
+      ]
+    }
+  ],
+  "created": "2026-12-31"
+}

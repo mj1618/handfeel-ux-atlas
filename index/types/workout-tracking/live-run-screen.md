@@ -83,3 +83,4 @@ The normal case. The large figure takes 40% of the width per two digits, the but
 
 - [Live run screen with a map](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-tracking/live-run-map.md): The map follows you and shows the next turn. Pace, distance and time sit in a sheet below.
 - [Workout with one exercise at a time](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/one-exercise-at-a-time.md) in Habit and fitness trackers: The current set fills the screen; one big button, then the rest counts down.
+- Alternative to [Live heart rate zone dial](https://mj1618.github.io/handfeel-ux-atlas/index/types/running-pace-and-heart-rate-zones/live-heart-rate-zone-dial.md) in Running pace and heart rate zones: During the run: a dial with five zones, your heart rate in the middle, and “Slow down”.

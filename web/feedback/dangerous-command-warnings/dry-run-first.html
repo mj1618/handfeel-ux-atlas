@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dry run first: see which rows a query changes before it changes them</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the same in every option ---- */
+  body { min-height: 100dvh; display: flex; flex-direction: column; gap: 12px; padding: 14px 20px 20px; background: var(--bg); }
+  .scene { display: flex; align-items: center; gap: 8px 16px; flex-wrap: wrap; width: min(960px, 100%); min-height: 28px; margin: 0 auto; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .scene p { flex: 1 1 240px; min-width: 0; margin: 0; }
+  .win { position: relative; flex: 1; display: flex; flex-direction: column; width: min(960px, 100%); min-height: 460px; margin: 0 auto; border: 1px solid var(--line-press); border-radius: 14px; background: var(--surface); overflow: clip; }
+  .title { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; flex: none; min-height: 48px; padding: 6px 12px 6px 20px; border-bottom: 1px solid var(--line); background: var(--surface-2); font-weight: var(--fw-strong); } .title > span:first-of-type { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .term { flex: 1; min-width: 0; padding: 20px 24px; font: var(--fs-14)/22px var(--font-mono); overflow-wrap: anywhere; } .term p { margin: 0; white-space: pre-wrap; } .term .is-out { color: var(--text-muted); } .term .is-bad { color: var(--bad); }
+  .line { display: flex; align-items: flex-start; gap: 10px; } .line[hidden] { display: none; } .line > span { flex: none; padding-top: 7px; } .line textarea { flex: 1; min-width: 0; min-height: 36px; padding: 7px 8px; border: 0; border-radius: var(--r-md); background: var(--wash-1); color: inherit; font: inherit; resize: none; field-sizing: content; } .line textarea:focus { outline: 2px solid var(--accent); outline-offset: 0; }
+  .bad { color: var(--bad); } .why { font-family: var(--font-ui); font-size: var(--fs-13); line-height: 18px; }
+  @media (max-width: 860px) { body { padding: 0; gap: 0; background: var(--surface); } .win { order: -1; border: 0; border-radius: 0; overflow: visible; } .scene { padding: 12px 16px; border-top: 1px solid var(--line); background: var(--bg); } .title { padding: 6px 8px 6px 16px; } .term { padding: 16px; } .line textarea { font-size: 16px; min-height: 44px; padding: 11px 8px; } .line > span { padding-top: 11px; } }
+  /* ---- this option ---- */
+  .sql { padding: 16px 20px; border-bottom: 1px solid var(--line); } .sql textarea { width: 100%; min-height: 92px; font: var(--fs-14)/22px var(--font-mono); resize: vertical; } .sql__acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+  .out { flex: 1; padding: 20px; min-width: 0; } .out h2 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); outline: 0; } .out__lead { margin: 4px 0 0; } .out__lead.is-bad { color: var(--bad); font-weight: var(--fw-medium); } .out__acts { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; } .out td s { color: var(--text-muted); } .out td b { font-weight: var(--fw-strong); } .out__more { margin: 10px 0 0; }
+  @media (max-width: 860px) { .sql, .out { padding: 16px; } .sql textarea { font-size: 16px; } } @media (max-width: 640px) { .out__acts .ui-btn { flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<div class="scene"><p id="scene"></p><button class="ui-btn ui-btn--sm" data-ui-menu="tries" data-ui-align="end">Try another query<i data-ui-icon="chevron-down sm"></i></button></div>
+<div class="win"><div class="title"><i data-ui-icon="layers"></i><span>Query on shop-live</span></div>
+  <form class="sql" id="form"><label class="ui-sr" for="sql">Query</label><textarea class="ui-textarea" id="sql" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="sql__acts"><button class="ui-btn ui-btn--primary" id="run" data-ui-key="mod+enter">Run</button><span class="ui-small ui-muted">Changes are shown first</span></div></form>
+  <section class="out" id="out" aria-label="Result"></section></div>
+<div class="ui-menu ui-menu--sheet" id="tries" popover aria-label="Try another query"><button class="ui-menu__item" data-try="all"><span>Update with no WHERE</span></button><button class="ui-menu__item" data-try="few"><span>Update a few orders</span></button><button class="ui-menu__item" data-try="remove"><span>Delete old orders</span></button><button class="ui-menu__item" data-try="none"><span>No order matches</span></button><button class="ui-menu__item" data-try="read"><span>Only read</span></button></div>
+<script>
+  // ---- the same in every option ----
+  // Nothing here runs a command, opens a file or reaches a database: every answer is written by this page.
+  const by = (id) => document.getElementById(id), esc = ui.escape, icon = ui.icon;
+  const scene = (t) => { by('scene').textContent = t; };
+
+  // ---- this option ----
+  const Q = { all: "UPDATE orders\nSET status = 'cancelled'", few: "UPDATE orders\nSET status = 'cancelled'\nWHERE status = 'unpaid' AND total > 500", remove: 'DELETE FROM orders\nWHERE id < 4000', none: "UPDATE orders\nSET status = 'sent'\nWHERE status = 'returned'", read: "SELECT * FROM orders\nWHERE status = 'unpaid'" };
+  const WHO = ['Margaux Oyelaran', 'Bellbird Primary School', 'Okafor and Daughters', 'Tomasz Wierzbicki', 'Harbour Dental', 'Aroha Ngata', 'Northside Physio', 'Lena Fischer'], ST = ['paid', 'sent', 'paid', 'unpaid', 'sent', 'paid', 'sent'];
+  const fresh = () => Array.from({ length: 214 }, (_, i) => ({ id: 4182 - i, customer: WHO[(i * 5) % 8], status: ST[(i * 3) % 7], total: 38 + (i * 173) % 760 }));
+  let rows = fresh(), plan = null, undo = null;
+  const out = by('out'), plural = (n) => `${n.toLocaleString('en-AU')} ${n === 1 ? 'order' : 'orders'}`;
+  function parse(q) {
+    const t = q.trim().replace(/;$/, '').replace(/\s+/g, ' '); let m, kind, col, val, where;
+    if ((m = t.match(/^update orders set (status|customer|total) ?= ?(?:'([^']*)'|(\d+(?:\.\d+)?))(?: where (.+))?$/i))) { kind = 'update'; col = m[1].toLowerCase(); val = m[2] ?? +m[3]; where = m[4]; if (col === 'total' && typeof val !== 'number') return { error: 'total needs a number, such as SET total = 120.' }; val = col === 'total' ? val : String(val); }
+    else if ((m = t.match(/^delete from orders(?: where (.+))?$/i))) { kind = 'delete'; where = m[1]; }
+    else if ((m = t.match(/^select .+ from orders(?: where (.+))?$/i))) { kind = 'read'; where = m[1]; }
+    else return { error: 'This example reads UPDATE, DELETE and SELECT on the table orders.' };
+    const tests = []; for (const p of where ? where.split(/ and /i) : []) { const c = p.trim().match(/^(id|customer|status|total) ?(<=|>=|<>|!=|=|<|>) ?(?:'([^']*)'|(\d+(?:\.\d+)?))$/i); if (!c) { const w = (p.trim().match(/^\w+/) || [''])[0]; return { error: /^(id|customer|status|total)$/i.test(w) || !w ? `Cannot read “${p.trim()}” after WHERE.` : `orders has no column “${w}”. It has id, customer, status and total.` }; } const v = c[3] ?? +c[4], k = c[1].toLowerCase(); tests.push((r) => ({ '=': r[k] == v, '<': r[k] < v, '>': r[k] > v, '<=': r[k] <= v, '>=': r[k] >= v, '<>': r[k] != v, '!=': r[k] != v })[c[2]]); }
+    return { kind, col, val, where, hit: (r) => tests.every((f) => f(r)), q };
+  }
+  const hits = (p) => rows.filter((r) => p.hit(r));
+  const cell = (r, p, k) => { const t = k === 'total' ? (v) => (+v).toFixed(2) : (v) => esc(v); return p && p.kind === 'update' && p.col === k && r[k] !== p.val ? `<s>${t(r[k])}</s> <b>${t(p.val)}</b>` : p && p.kind === 'delete' ? `<s>${t(r[k])}</s>` : t(r[k]); };
+  const table = (list, p) => `<div class="ui-tablewrap ui-tablewrap--scroll" tabindex="0" role="region" aria-label="Orders"><table class="ui-table ui-table--compact"><thead><tr><th class="is-num">id</th><th>customer</th><th>status</th><th class="is-num">total</th></tr></thead><tbody>${list.slice(0, 5).map((r) => `<tr><td class="is-num">${cell(r, p, 'id')}</td><td>${cell(r, p, 'customer')}</td><td>${cell(r, p, 'status')}</td><td class="is-num">${cell(r, p, 'total')}</td></tr>`).join('')}</tbody></table></div>${list.length > 5 ? `<p class="ui-small ui-muted out__more">and ${plural(list.length - 5)} more</p>` : ''}`;
+  const main = () => by('run').classList.toggle('ui-btn--primary', !plan);
+  const head = (t) => { const h = out.querySelector('h2'); if (h && t) h.focus(); };
+  function preview(focus = true, moved) { look(focus, moved); main(); }
+  function look(focus, moved) {
+    plan = null; const p = parse(by('sql').value); if (p.error) { out.innerHTML = `<div class="ui-alert ui-alert--bad" role="alert">${icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">Not run</p><p>${esc(p.error)}</p></div></div>`; scene('Nothing has changed.'); return; }
+    const h = hits(p), n = h.length; if (p.kind === 'read') { out.innerHTML = `<h2 tabindex="-1">${plural(n)}</h2><div style="height:12px"></div>${table(h)}`; scene('Reading changes nothing, so it runs at once.'); head(focus); return; }
+    if (!n) { out.innerHTML = '<h2 tabindex="-1">Changes nothing</h2><p class="out__lead ui-muted">No order matches what is after WHERE.</p>'; scene('Nothing has changed.'); head(focus); return; }
+    const all = n === rows.length, verb = p.kind === 'delete' ? 'Delete' : 'Change'; plan = { ...p, n };
+    out.innerHTML = `<h2 tabindex="-1">${p.kind === 'delete' ? 'Deletes' : 'Changes'} ${all ? 'all ' : ''}${plural(n)}</h2><p class="out__lead ${all || moved ? 'is-bad' : 'ui-muted'}">${moved ? `It was ${plural(moved)} a moment ago. Look again.` : !p.where ? 'There is no WHERE, so every order is hit.' : `Out of ${rows.length}. Nothing has changed yet.`}</p><div class="out__acts">${all ? `<button class="ui-btn" data-do="back">Back to the query</button><button class="ui-btn ui-btn--danger-quiet" data-do="go">${verb} all ${plural(n)}</button>` : `<button class="ui-btn ${p.kind === 'delete' ? 'ui-btn--danger' : 'ui-btn--primary'}" data-do="go">${verb} ${plural(n)}</button><button class="ui-btn" data-do="back">Back to the query</button>`}</div>${table(h, p)}`;
+    ui.settle(out); head(focus); scene('A dry run. The database is as it was.');
+  }
+  function go() {
+    const h = hits(plan); if (h.length !== plan.n) { const was = plan.n; preview(true, was); return; }
+    undo = rows.map((r) => ({ ...r })); const p = plan; plan = null; if (p.kind === 'delete') rows = rows.filter((r) => !p.hit(r)); else h.forEach((r) => { r[p.col] = p.val; });
+    out.innerHTML = `<h2 tabindex="-1">${plural(h.length)} ${p.kind === 'delete' ? 'deleted' : 'changed'}</h2><p class="out__lead ui-muted">The old values are kept until 10:54 am.</p><div class="out__acts"><button class="ui-btn" data-do="undo"><i data-ui-icon="undo"></i>Undo</button></div>${p.kind === 'delete' ? '' : table(h)}`; head(true); main(); scene('It ran on the live database.');
+  }
+  out.addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (!b) return; if (b.dataset.do === 'go') go(); if (b.dataset.do === 'back') { by('sql').focus(); by('sql').setSelectionRange(by('sql').value.length, by('sql').value.length); } if (b.dataset.do === 'undo') { rows = undo; out.innerHTML = '<h2 tabindex="-1">Put back</h2><p class="out__lead ui-muted">Every order is as it was before.</p>'; head(true); scene('Nothing has changed.'); } });
+  by('form').addEventListener('submit', (e) => { e.preventDefault(); preview(); });
+  // A dry run belongs to the query it was made from: editing the query takes it away
+  by('sql').addEventListener('input', () => { if (plan && by('sql').value !== plan.q) { plan = null; main(); out.innerHTML = '<p class="ui-muted" style="margin:0">The query has changed. Run it to see what it hits now.</p>'; scene('Nothing has changed.'); } });
+  by('tries').addEventListener('click', (e) => { const b = e.target.closest('[data-try]'); if (b) { ui.hide(by('tries')); by('sql').value = Q[b.dataset.try]; preview(); } });
+  document.addEventListener('ui:state', () => {
+    rows = fresh(); const s = ui.state; by('sql').value = Q[{ default: 'all', 'no-match': 'none' }[s]] || Q[s] || Q.few; if (s === 'error') by('sql').value = "UPDATE orders\nSET status = 'sent'\nWHERE satus = 'paid'"; preview(false);
+    if (s === 'done') go(); if (s === 'moved') { rows.find((r) => r.status !== 'unpaid' && r.total > 500).status = 'unpaid'; go(); }
+  });
+</script>
+</body>
+</html>

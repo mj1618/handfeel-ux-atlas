@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sprinkler zones with run times</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h2, h3 { margin: 0; }
+.now { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-4); align-items: center; padding: var(--sp-5) var(--sp-6); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+.now.is-on { border-color: var(--accent); }
+.now h2 { font-size: var(--fs-24); line-height: var(--lh-24); } .now p { margin: var(--sp-1) 0 0; color: var(--text-muted); }
+.now progress { grid-column: 1 / -1; width: 100%; } .now .ui-row { justify-content: end; }
+.zones { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.zone { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) auto 40px; gap: var(--sp-1) var(--sp-4); align-items: center; padding: var(--sp-3) 0; min-height: 68px; border-bottom: 1px solid var(--line); }
+.zone h3 { font-size: var(--fs-16); line-height: var(--lh-16); overflow-wrap: anywhere; }
+.zone .go { min-width: 104px; }
+.rain { display: inline-flex; gap: var(--sp-1); align-items: center; }
+.dayset { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--sp-1); } .dayset .ui-btn { padding-inline: 0; min-width: 0; }
+.quick { display: grid; gap: var(--sp-3); min-width: 220px; }
+@media (max-width: 640px) {
+  .now { grid-template-columns: minmax(0, 1fr); padding: var(--sp-4); } .now .ui-row { justify-content: stretch; } .now .ui-row > * { flex: 1; }
+  .zone { grid-template-columns: minmax(0, 1fr) auto 44px; gap: var(--sp-1) var(--sp-2); } .zone .when { grid-column: 1; grid-row: 2; } .zone .go { grid-row: 1 / 3; grid-column: 2; } .zone > .ui-btn--icon { grid-row: 1 / 3; grid-column: 3; }
+}
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--narrow">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Garden watering</h1></div><div class="ui-pagehead__actions"><button class="ui-btn" id="pause" data-ui-menu="pm">Pause all<i data-ui-icon="chevron-down sm"></i></button></div></header>
+  <div class="ui-alert ui-alert--bad" id="off" hidden><i data-ui-icon="offline"></i><div class="ui-alert__body"><p class="ui-alert__title">The controller has been offline since 9:40 am</p><p>It keeps to its last schedule. You cannot start or stop water from here. Check its power and the Wi-Fi in the shed.</p></div><button class="ui-btn ui-btn--sm" id="retry">Try again</button></div>
+  <section class="now" id="now" aria-live="polite"></section>
+  <section aria-label="Zones"><ul class="zones" id="zones"></ul></section>
+</main>
+<div class="ui-menu ui-menu--sheet" id="pm" popover><div class="ui-menu__label">Pause all watering</div><button class="ui-menu__item" data-days="1"><span>Until tomorrow evening</span></button><button class="ui-menu__item" data-days="3"><span>For 3 days</span></button><button class="ui-menu__item" data-days="7"><span>For a week</span></button><button class="ui-menu__item" data-days="0"><span>Until I start it again</span></button></div>
+<div class="ui-popover ui-popover--sheet" id="how" popover><div class="quick"><b id="how-t"></b><span class="ui-segment" role="group" aria-label="Minutes" id="mins"><button type="button" aria-pressed="false" data-value="5">5 min</button><button type="button" aria-pressed="true" data-value="10">10 min</button><button type="button" aria-pressed="false" data-value="20">20 min</button></span><button class="ui-btn ui-btn--primary" id="start">Start water</button></div></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="edit" aria-labelledby="ed-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ed-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack ui-stack--lg"><div class="ui-field"><label class="ui-label" for="ed-m">Minutes each time</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One minute less"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="ed-m" type="number" min="1" max="90"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One minute more"><i data-ui-icon="plus sm"></i></button></div></div>
+    <fieldset class="ui-choices"><legend>Days, early in the morning</legend><div class="dayset" id="ed-d"></div></fieldset>
+    <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="ed-r"><span class="ui-choice__text"><span>Skip when it rains</span><span class="ui-small ui-muted">Off for plants under a roof</span></span></label></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="ed-s">Save</button></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const plural = (n, one, many = one + 's') => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+// Monday 28 December, 2:10 pm. Watering starts at 5:30 am, one zone after the other.
+const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+const zones = [
+  { id: 'front', name: 'Front lawn', min: 18, days: [1, 4] }, { id: 'back', name: 'Back lawn', min: 22, days: [2, 5] }, { id: 'veg', name: 'Vegetable beds', min: 12, days: [0, 1, 2, 3, 4, 5, 6] },
+  { id: 'rose', name: 'Roses', min: 15, days: [1, 3, 5] }, { id: 'fruit', name: 'Fruit trees', min: 30, days: [6] }, { id: 'pots', name: 'Terrace pots', min: 4, days: [0, 1, 2, 3, 4, 5, 6], roof: true }];
+const weather = [[27, 0], [31, 0], [22, 14], [21, 3], [26, 0], [29, 0], [33, 0]].map(([t, mm]) => ({ t, mm }));
+const D = ui.date, LIMIT = 6; let paused = ui.state === 'paused' ? '2026-12-31' : null, run = null, queue = [], offline = ui.state === 'offline', picked, timer;
+const rainy = (z, i) => !z.roof && weather[i].mm + (weather[i - 1]?.mm || 0) >= LIMIT;
+const dayName = (i) => i === 1 ? 'Tomorrow' : DAYS[i % 7];
+// the next day that really gets water, and the first one that rain takes away
+function next(z) { let skip = null; for (let i = 1; i < 8; i++) { if (!z.days.includes(i % 7)) continue; if (i < 7 && rainy(z, i)) { skip ??= i; continue; } return { i, skip }; } return { i: null, skip }; }
+// zones run one after the other, in the order of the list
+const starts = (z, i) => { const m = 330 + zones.slice(0, zones.indexOf(z)).filter((x) => x.days.includes(i % 7) && !(i < 7 && rainy(x, i))).reduce((a, x) => a + x.min, 0); return `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')} am`; };
+const clock = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+function lead() {
+  const el = $('#now'); el.classList.toggle('is-on', !!run);
+  if (run) { el.innerHTML = `<div><h2>Watering ${run.z.name.toLowerCase()}</h2><p><b class="ui-num" id="left"></b> left${queue.length ? `. Then ${queue.map((q) => q.z.name.toLowerCase()).join(', ')}` : ''}</p></div><div class="ui-row"><button class="ui-btn" id="more">5 more minutes</button><button class="ui-btn ui-btn--primary" id="stop">Stop water</button></div><progress class="ui-progress" id="bar" max="${run.all}" value="0" aria-label="Time watered"></progress>`; tick(true); return; }
+  if (paused) { el.innerHTML = `<div><h2>${paused === 'on' ? 'All watering is paused' : `Paused until ${D.text(D.fromIso(paused)).replace(/,? \d{4}$/, '')}`}</h2><p>Nothing gets water, also in the heat.</p></div><div class="ui-row"><button class="ui-btn ui-btn--primary" id="resume">Start again</button></div>`; return; }
+  const soon = zones.map((z) => ({ z, ...next(z) })).filter((n) => n.i), day = Math.min(...soon.map((n) => n.i)), on = soon.filter((n) => n.i === day), min = on.reduce((a, n) => a + n.z.min, 0);
+  if (!on.length) { el.innerHTML = '<div><h2>No watering planned</h2><p>Choose days for a zone below.</p></div>'; return; }
+  const wet = zones.some((z) => next(z).skip === 2);
+  el.innerHTML = `<div><h2>${dayName(day)}, 5:30 to ${ending(min)} am</h2><p>${on.map((n) => n.z.name).join(', ')}</p>${wet ? `<p class="rain">${ui.icon('cloud', 'sm')}14 mm of rain on Wednesday: Wednesday and Thursday skipped, except under the roof</p>` : ''}</div>`;
+}
+const ending = (m) => `${5 + Math.floor((30 + m) / 60)}:${String((30 + m) % 60).padStart(2, '0')}`;
+function draw() {
+  $('#off').hidden = !offline; $('#pause').disabled = offline; $('#pause').hidden = !!paused; lead();
+  $('#zones').innerHTML = zones.map((z) => { const n = next(z), on = run?.z === z, q = queue.some((x) => x.z === z);
+    const text = on ? '<b>Water is on</b>' : q ? `Next, after ${run.z.name.toLowerCase()}` : paused ? 'Paused' : n.i ? `${dayName(n.i)} ${starts(z, n.i)}, ${z.min} min` : 'No days chosen';
+    return `<li class="zone" data-id="${z.id}"><h3>${esc(z.name)}</h3><div class="when">${text}${!on && !q && !paused && n.skip && n.skip < (n.i || 9) ? `<br><span class="ui-small ui-muted">${DAYS[n.skip]} skipped for rain</span>` : ''}</div>${on ? `<button class="ui-btn go" data-stop="${z.id}">Stop</button>` : q ? `<button class="ui-btn go" data-unq="${z.id}">Take off</button>` : `<button class="ui-btn go" data-water="${z.id}" data-ui-popover="how" data-ui-align="end" ${offline ? 'disabled' : ''} aria-label="Water ${esc(z.name)} now">Water now</button>`}<button class="ui-btn ui-btn--ghost ui-btn--icon" data-edit="${z.id}" aria-label="Change ${esc(z.name)}">${ui.icon('settings')}</button></li>`; }).join('');
+}
+function tick(quiet) { if (!run) return; if (!quiet && !hf.paused) run.left--; if (run.left <= 0) return finish(true); $('#left').textContent = clock(run.left); $('#bar').max = run.all; $('#bar').value = run.all - run.left; }
+function begin(z, min) { run = { z, all: min * 60, left: min * 60 }; clearInterval(timer); timer = setInterval(tick, 1000); draw(); }
+function finish(done) { const { z, all, left } = run; run = null; clearInterval(timer); const q = queue.shift(); q ? begin(q.z, q.min) : draw(); ui.toast(done ? `${z.name}: ${all / 60} minutes watered` : `Water off. ${z.name} got ${Math.max(1, Math.round((all - left) / 60))} min`); $('#stop, #zones button')?.focus({ preventScroll: true }); }
+const zone = (id) => zones.find((z) => z.id === id);
+document.addEventListener('pointerdown', which, true); document.addEventListener('keydown', which, true);
+function which(e) { const b = e.target.closest?.('[data-water]'); if (!b) return; picked = zone(b.dataset.water); $('#how-t').textContent = `Water ${picked.name.toLowerCase()} for`; }
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (b.id === 'start') { ui.hide($('#how')); const min = +$('#mins [aria-pressed=true]').dataset.value; if (run) { queue.push({ z: picked, min }); draw(); ui.toast(`${picked.name} is next, for ${min} min`); $(`[data-unq=${picked.id}]`)?.focus(); } else { begin(picked, min); $('#stop').focus({ preventScroll: true }); window.scrollTo({ top: 0 }); } }
+  if (b.id === 'stop' || d.stop) finish(false);
+  if (b.id === 'more') { run.all += 300; run.left += 300; tick(true); }
+  if (d.unq) { queue = queue.filter((q) => q.z.id !== d.unq); draw(); $(`[data-water=${d.unq}]`).focus(); }
+  if (d.days) { const n = +d.days; ui.hide($('#pm')); paused = n ? D.iso(D.addDays(D.today(), n)) : 'on'; if (run) { run = null; queue = []; clearInterval(timer); } draw(); ui.settle($('#now')); $('#resume').focus(); }
+  if (b.id === 'resume') { paused = null; draw(); $('#pause').focus(); ui.toast('Watering is on again'); }
+  if (b.id === 'retry') { b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); offline = false; draw(); ui.toast('Connected again', { kind: 'good' }); $('#pause').focus(); }, 1200); }
+  if (d.edit) { picked = zone(d.edit); $('#ed-t').textContent = picked.name; $('#ed-m').value = picked.min; $('#ed-r').checked = !picked.roof; $('#ed-d').innerHTML = DAYS.map((t, i) => `<button class="ui-btn ui-btn--toggle" type="button" data-ui-press aria-pressed="${picked.days.includes(i)}" aria-label="${t}">${t.slice(0, 2)}</button>`).join(''); ui.open('edit'); }
+  if (b.id === 'ed-s') { const old = { ...picked }, z = picked; z.min = Math.min(90, Math.max(1, +$('#ed-m').value || z.min)); z.roof = !$('#ed-r').checked; z.days = $$('#ed-d button').map((x, i) => x.getAttribute('aria-pressed') === 'true' ? i : -1).filter((i) => i >= 0); ui.close('edit'); draw(); ui.toast(`${z.name} saved`, { action: 'Undo', onAction() { Object.assign(z, old); draw(); } }); }
+});
+if (ui.state === 'watering') { run = { z: zones[2], all: 720, left: 463 }; queue = [{ z: zones[3], min: 10 }]; timer = setInterval(tick, 1000); }
+draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Door unlock schedule</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.pg { max-width: 1080px; margin-inline: auto; padding: var(--sp-8); display: grid; gap: var(--sp-6); align-content: start; }
+.pg > * { min-width: 0; }
+h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; text-wrap: balance; }
+h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; }
+h3 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+p, fieldset { margin: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+@media (max-width: 640px) { .pg { padding: var(--sp-5) var(--sp-4) var(--sp-16); gap: var(--sp-5); } h1 { font-size: 22px; line-height: 28px; } }
+@media (max-width: 800px), (pointer: coarse) { main .ui-choice, .ui-popover .ui-choice { padding-block: 10px; } }
+.pg { max-width: 960px; }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--sp-4); } .top .ui-field { width: 220px; }
+.now { display: flex; align-items: center; gap: var(--sp-5); padding: var(--sp-5) var(--sp-6); border-radius: var(--r-lg); background: var(--surface-2); } .now > .ui-icon { width: 32px; height: 32px; flex: none; } .now > div { flex: 1; min-width: 0; } .now h2 { font-size: var(--fs-24); line-height: 32px; } .now p { color: var(--text-muted); }
+.wk { display: grid; } .row, .ax { display: grid; grid-template-columns: 104px minmax(0, 1fr) 150px; gap: 16px; align-items: center; } .row { min-height: 46px; padding: 4px 8px; margin-inline: -8px; border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .row:hover, .row[aria-expanded="true"] { background: var(--wash-1); } .row b { font-weight: var(--fw-medium); } .row.is-today b { font-weight: var(--fw-strong); } .row > span:last-child { color: var(--text-muted); font-size: var(--fs-13); } .row:hover > span:last-child { color: var(--text); text-decoration: underline; }
+.bar { position: relative; height: 22px; border-radius: var(--r-sm); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); } .bar i { position: absolute; top: 0; bottom: 0; border-radius: var(--r-sm); background: var(--accent); } .bar u { position: absolute; top: -5px; bottom: -5px; width: 2px; background: var(--text); }
+.ax { font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); } .ax div { position: relative; height: 18px; } .ax em { position: absolute; translate: -50%; font-style: normal; white-space: nowrap; }
+.key { display: flex; gap: 20px; font-size: var(--fs-13); } .key span { display: inline-flex; align-items: center; gap: 8px; } .key i { width: 20px; height: 12px; border-radius: 3px; background: var(--accent); } .key i.c { background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line-field); }
+.sec { display: grid; gap: var(--sp-3); } .sec > .h { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; } .ex { list-style: none; margin: 0; padding: 0; } .ex li { display: flex; align-items: center; gap: 12px; min-height: 48px; border-top: 1px solid var(--line); } .ex li > span:nth-child(1) { flex: 1; min-width: 0; } .ex small { display: block; color: var(--text-muted); font-size: var(--fs-13); }
+.pop { width: 320px; } .pop:popover-open { display: grid; gap: var(--sp-4); } .pop h3 { margin: 0; } .span { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center; }
+@media (max-width: 640px) { .top .ui-field { width: 100%; } .now { flex-wrap: wrap; padding: var(--sp-4); gap: var(--sp-3); } .now h2 { font-size: var(--fs-20); line-height: 26px; } .now .ui-btn { width: 100%; } .row { grid-template-columns: 1fr auto; gap: 4px 12px; padding: 8px; min-height: 60px; } .row .bar { grid-column: 1 / -1; grid-row: 2; height: 14px; } .ax { grid-template-columns: minmax(0, 1fr); } .ax > span { display: none; } .key { flex-wrap: wrap; gap: 6px 20px; } .pop { width: auto; } }
+</style>
+</head>
+<body>
+<main class="pg"><div class="top"><h1>Door schedule</h1><div class="ui-field"><label class="ui-label" for="door">Door</label><span class="ui-select"><select id="door"></select></span></div></div>
+  <section class="now" id="now" aria-live="polite"></section>
+  <section class="sec"><div class="h"><h2 id="wh">Every week</h2><div class="key"><span><i></i>Open to everyone</span><span><i class="c"></i>Card needed</span></div></div><div class="wk" id="wk"></div>
+    <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="firstin"><span class="ui-choice__text"><span>Wait for the first person from the team</span><span class="ui-small ui-muted">The door stays locked until one of you has come in.</span></span></label></section>
+  <section class="sec"><div class="h"><h2>Days that differ</h2><button class="ui-btn ui-btn--sm" data-ui-popover="addp" data-ui-align="end"><i data-ui-icon="plus sm"></i>Add a day</button></div><ul class="ex" id="ex"></ul></section>
+</main>
+<div class="ui-popover ui-popover--sheet pop" id="day" popover aria-labelledby="dh"><h3 id="dh"></h3><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="on"><span>Open to everyone</span></label><div class="span" id="sp"><span class="ui-select"><select id="a" aria-label="From"></select></span><span>to</span><span class="ui-select"><select id="b" aria-label="Until"></select></span></div><p class="ui-error" id="err" hidden><span>The end must be after the start</span></p><label class="ui-choice"><input class="ui-check" type="checkbox" id="five"><span>Same for Monday to Friday</span></label><button class="ui-btn ui-btn--primary" id="setday" type="button">Set hours</button></div>
+<div class="ui-popover ui-popover--sheet pop" id="addp" popover aria-label="Add a day that differs"><div class="ui-field"><label class="ui-label" for="exd">Day</label><div class="ui-control" data-ui-date id="exbox"><input class="ui-input" id="exd" data-value="2027-04-02" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div><div class="ui-field"><label class="ui-label" for="exw">Why</label><input class="ui-input" id="exw" placeholder="Good Friday"></div><div class="ui-field"><label class="ui-label" for="exk">That day</label><span class="ui-select"><select id="exk"><option>Card needed all day</option><option>Locked, only the team gets in</option><option>Open 10 am–4 pm</option></select></span></div><button class="ui-btn ui-btn--primary" id="exadd" type="button">Add day</button></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const many = (n, a, b = a + 's') => `${n} ${n === 1 ? a : b}`, copy = (x) => JSON.parse(JSON.stringify(x)), and = (l) => l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} and ${l.at(-1)}`;
+/* A shared office: five doors, five groups. Times are minutes after midnight, day 0 is Monday. An end before the start is on the next day. */
+const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], WEEK = [0, 1, 2, 3, 4];
+const DOORS = [['front', 'Front door'], ['studio', 'Studio floor'], ['rooms', 'Meeting rooms'], ['storage', 'Storage'], ['server', 'Server room']], doorName = (id) => DOORS.find((d) => d[0] === id)[1];
+const clock = (m) => { const h = Math.floor(m / 60) % 24; return m === 1440 ? 'midnight' : `${h % 12 || 12}${m % 60 ? ':' + String(m % 60).padStart(2, '0') : ''}\u00a0${h < 12 ? 'am' : 'pm'}`; };
+const dayText = (l) => { const s = [...l].sort(), n = s.map((d) => DAYS[d].slice(0, 3)); return s.length === 7 ? 'Every day' : s.length > 2 && s.at(-1) - s[0] === s.length - 1 ? `${n[0]}–${n.at(-1)}` : s.length === 1 ? DAYS[s[0]] : and(n); };
+const hoursText = (h) => !h ? 'No access' : h === 'any' ? 'Any time' : h.d.length ? `${dayText(h.d)}, ${clock(h.a)}–${clock(h.b)}` : 'Never: no day is chosen';
+const isIn = (h, d, m) => h === 'any' || !!h && (h.b > h.a ? h.d.includes(d) && m >= h.a && m < h.b : h.d.includes(d) && m >= h.a || h.d.includes((d + 6) % 7) && m < h.b);
+const OFFICE = { d: WEEK, a: 480, b: 1080 }, EVENING = { d: WEEK, a: 1080, b: 1320 }, CLASS = { d: [1, 3], a: 1020, b: 1260 };
+const GROUPS = [
+  { id: 'flex', name: 'Flex members', n: 126, doors: ['front', 'studio', 'rooms'], hours: OFFICE, who: ['Priya Raman', 'Tom Baker', 'Wilhelmina van der Straaten-Okonkwo', 'Leo Marchetti'] },
+  { id: 'resident', name: 'Resident members', n: 84, doors: ['front', 'studio', 'rooms', 'storage'], hours: 'any', who: ['Omar Haddad', 'Sofia Marino', 'Ingrid Solheim', 'Samuel Oduya'] },
+  { id: 'class', name: 'Evening class', n: 31, doors: ['front', 'rooms'], hours: CLASS, who: ['Farah Aziz', 'Ben Whitlock', 'Nadia Costa', 'Owen Pritchard'] },
+  { id: 'team', name: 'Our team', n: 9, doors: ['front', 'studio', 'rooms', 'storage', 'server'], hours: 'any', who: ['Mara Lindqvist', 'Daniel Osei', 'Yuki Tanaka', 'Rosa Delgado'] },
+  { id: 'clean', name: 'Cleaners', n: 4, doors: ['front', 'studio', 'rooms'], hours: EVENING, who: ['Grace Adeyemi', 'Kieran Doyle', 'Alma Reyes', 'Jon Petit'] }];
+const initials = (n) => { const p = n.split(' '); return (p[0][0] + p.at(-1)[0]).toUpperCase(); }, face = (n, k = '') => `<span class="ui-avatar ${k} ui-avatar--${[...n].reduce((a, c) => a + c.charCodeAt(0), 0) % 6 + 1}">${initials(n)}</span>`;
+const times = (v) => Array.from({ length: 48 }, (_, i) => i * 30).map((m) => `<option value="${m}" ${m === v % 1440 ? 'selected' : ''}>${clock(m)}</option>`).join('');
+const NOW = [0, 624], nine = [480, 1080], none = null;
+const S = { front: { w: [nine, nine, nine, nine, nine, [600, 840], none], first: true }, studio: { w: [none, none, none, none, none, none, none], first: false }, rooms: { w: [nine, nine, nine, nine, [480, 960], none, none], first: false }, storage: { w: Array(7).fill(none), first: false }, server: { w: Array(7).fill(none), first: false } };
+let door = ui.state === 'always-card' ? 'server' : 'front', ex = [['2027-01-01', 'New Year’s Day', 'Card needed all day'], ['2027-01-14', 'Open day', 'Open 10 am–4 pm'], ['2027-01-26', 'Australia Day', 'Card needed all day']], over = {}, sel = 0;
+if (ui.state === 'locked-by-hand') over.front = 'card';
+const D = ui.date, dl = (s) => { const x = D.fromIso(s); return `${D.DAYS[x.getDay()].slice(0, 3)} ${x.getDate()} ${D.MONTHS[x.getMonth()].slice(0, 3)}`; };
+$('#door').innerHTML = DOORS.map(([i, n]) => `<option value="${i}" ${i === door ? 'selected' : ''}>${n}</option>`).join('');
+const span = (h) => h ? `${clock(h[0])}–${clock(h[1])}` : 'Card needed';
+function draw() {
+  const s = S[door], n = doorName(door), h = s.w[NOW[0]], byPlan = !!h && NOW[1] >= h[0] && NOW[1] < h[1], o = over[door], open = o ? o === 'open' : byPlan;
+  let nxt = null; for (let k = 0; k < 8 && !nxt; k++) { const w = s.w[k % 7]; if (w && (k > 0 || w[0] > NOW[1])) nxt = [k, w[0]]; }
+  $('#now').innerHTML = `${ui.icon(open ? 'user' : 'lock')}<div><h2>${n} ${/s$/.test(n) ? (open ? 'are open to everyone' : 'need a card') : (open ? 'is open to everyone' : 'needs a card')}</h2><p>${o === 'card' ? `Locked by you at ${clock(NOW[1])}. The schedule goes on tomorrow.` : o === 'open' ? `Opened by you. Locks again at ${clock(NOW[1] + 30)}.` : open ? `Until ${clock(h[1])} today.` : nxt ? `Opens to everyone ${nxt[0] ? DAYS[nxt[0] % 7] : 'today'} at ${clock(nxt[1])}.` : 'Day and night, all week.'}</p></div><button class="ui-btn" type="button" id="hand">${o ? 'Back to the schedule' : open ? 'Lock it now' : 'Open for 30 minutes'}</button>`;
+  $('#wk').innerHTML = s.w.map((w, i) => `<button class="row ${i === NOW[0] ? 'is-today' : ''}" type="button" id="d-${i}" data-ui-popover="day" data-ui-align="end" data-i="${i}" aria-label="${DAYS[i]}: ${w ? 'open to everyone ' + span(w) : 'card needed all day'}. Change"><b>${i === NOW[0] ? 'Today, Mon' : DAYS[i]}</b><span class="bar">${w ? `<i style="left:${w[0] / 14.4}%;width:${(w[1] - w[0]) / 14.4}%"></i>` : ''}${i === NOW[0] ? `<u style="left:${NOW[1] / 14.4}%"></u>` : ''}</span><span>${span(w)}</span></button>`).join('') + `<div class="ax" aria-hidden="true"><span></span><div>${[360, 720, 1080].map((m) => `<em style="left:${m / 14.4}%">${m === 720 ? 'noon' : clock(m)}</em>`).join('')}</div><span></span></div>`;
+  $('#firstin').checked = s.first; $('#firstin').closest('label').hidden = !s.w.some(Boolean);
+  $('#ex').innerHTML = ex.map((e, i) => `<li><span>${dl(e[0])}, ${esc(e[1])}<small>${e[2]}</small></span><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-x="${i}" aria-label="Remove ${esc(e[1])}">${ui.icon('x', 'sm')}</button></li>`).join('') || '<li class="ui-muted">None. Public holidays are not taken off by themselves.</li>';
+}
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.i) { sel = +b.dataset.i; fill(); }
+  if (b.id === 'hand') { const d = door, was = over[d], h = S[d].w[0], open = h && NOW[1] >= h[0] && NOW[1] < h[1]; if (was) delete over[d]; else over[d] = open ? 'card' : 'open'; draw(); ui.settle($('#now')); $('#hand').focus(); }
+  if (b.dataset.x) { const i = +b.dataset.x, old = ex[i]; ex.splice(i, 1); draw(); ($('#ex button') || $('[data-ui-popover=addp]')).focus(); ui.toast(`${old[1]} follows the week again`, { action: 'Undo', onAction() { ex.splice(i, 0, old); draw(); } }); } }, true);
+function fill() { const w = S[door].w[sel]; $('#dh').textContent = `${doorName(door)}, ${DAYS[sel]}`; $('#on').checked = !!w; $('#a').innerHTML = times(w ? w[0] : 480); $('#b').innerHTML = times(w ? w[1] : 1080); $('#five').checked = false; $('#five').closest('label').hidden = sel > 4; $('#sp').hidden = !w; $('#err').hidden = true; }
+$('#on').onchange = (e) => { $('#sp').hidden = !e.target.checked; };
+$('#setday').onclick = () => { const a = +$('#a').value, b = +$('#b').value || 1440, on = $('#on').checked; if (on && b <= a) { $('#err').hidden = false; $('#b').focus(); return; } const d = door, was = copy(S[d].w), l = $('#five').checked ? WEEK : [sel]; l.forEach((i) => { S[d].w[i] = on ? [a, b] : null; }); ui.hide($('#day')); draw(); $(`#d-${sel}`).focus(); ui.toast(`${l.length > 1 ? 'Monday to Friday' : DAYS[sel]}: ${on ? `open to everyone ${span([a, b])}` : 'card needed all day'}`, { action: 'Undo', onAction() { S[d].w = was; draw(); } }); };
+$('#exadd').onclick = () => { const v = $('#exbox').uiValue; if (!v || $('#exd').getAttribute('aria-invalid') === 'true') { $('#exd').focus(); return; } const k = $('#exk').value, old = ex.find((x) => x[0] === v); if (old) ex.splice(ex.indexOf(old), 1); const it = [v, $('#exw').value.trim() || 'Different day', k]; ex.push(it); ex.sort((x, y) => x[0] < y[0] ? -1 : 1); ui.hide($('#addp')); $('#exw').value = ''; draw(); ui.toast(`${dl(v)} added`, { action: 'Undo', onAction() { ex = ex.filter((x) => x !== it); if (old) ex.push(old); draw(); } }); };
+$('#door').onchange = (e) => { door = e.target.value; draw(); };
+$('#firstin').onchange = (e) => { S[door].first = e.target.checked; };
+if (ui.state === 'no-days-that-differ') ex = [];
+draw();
+if (ui.state === 'change-a-day') addEventListener('load', () => setTimeout(() => $('#d-5').click(), 60));
+</script>
+</body>
+</html>

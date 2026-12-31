@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drag grade boundaries over the marks</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.wrap { max-width: 1080px; margin: 0 auto; padding: 32px; }
+.top { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+.top h1 { font-size: var(--fs-20); line-height: var(--lh-20); margin: 0; }
+.top p { margin: 4px 0 0; }
+.plot { position: relative; height: 330px; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.band { position: absolute; top: 0; bottom: 32px; text-align: center; overflow: hidden; }
+.band:nth-child(odd) { background: var(--wash-1); }
+.band b { display: block; font-size: 32px; line-height: 40px; margin-top: 12px; }
+.band span { display: block; color: var(--text-muted); font-size: var(--fs-13); font-variant-numeric: tabular-nums; }
+.dot { position: absolute; width: 24px; height: 24px; margin-left: -12px; border-radius: 50%; border: 0; padding: 0; background: color-mix(in oklab, var(--text) 55%, var(--surface)); }
+.dot.is-near { background: var(--warn); }
+.axis { position: absolute; bottom: 0; transform: translateX(-50%); font-size: var(--fs-12); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.base { position: absolute; left: 0; right: 0; bottom: 32px; height: 1px; background: var(--line-press); }
+.cut { position: absolute; top: 0; bottom: 32px; width: 44px; margin-left: -22px; cursor: ew-resize; touch-action: none; border: 0; background: none; padding: 0; outline: none; z-index: 1; }
+.cut::before { content: ""; position: absolute; left: 21px; top: 0; bottom: 0; width: 2px; background: var(--accent); }
+.cut i { position: absolute; left: 50%; top: 96px; transform: translateX(-50%); min-width: 38px; padding: 5px 6px; border-radius: var(--r-md); background: var(--primary); color: var(--on-primary); font-style: normal; font-weight: var(--fw-strong); font-size: var(--fs-14); font-variant-numeric: tabular-nums; text-align: center; }
+.cut:focus-visible i { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cut.is-drag { z-index: 2; }
+.near { margin: 24px 0 0; display: grid; gap: 4px; min-height: 72px; }
+.near h2 { font-size: var(--fs-16); margin: 0; }
+.near p { margin: 0; }
+.key { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--warn); margin-right: 8px; vertical-align: -1px; }
+.steps { display: none; }
+.foot { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+@media (max-width: 639px) {
+  .wrap { padding: 20px 16px 40px; }
+  .plot { height: 290px; }
+  .band b { font-size: 24px; line-height: 32px; } .band span { font-size: var(--fs-12); }
+  .band .w { display: none; }
+  .dot { width: 14px; height: 14px; margin-left: -7px; }
+  .cut i { min-width: 32px; padding: 6px 4px; }
+  .steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; margin-top: 20px; }
+  .steps > div { display: flex; align-items: center; justify-content: space-between; }
+  .steps b { min-width: 58px; text-align: center; font-variant-numeric: tabular-nums; }
+  .foot .ui-btn { flex: 1 1 100%; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top"><div><h1>Where does each grade start?</h1><p class="ui-muted">Maths, marks for the term. Each dot is one of <span id="count"></span> students. Drag a line.</p></div></header>
+  <div data-ui-when="default gaps many"><div class="plot" id="plot"><div id="bands"></div><div id="dots"></div><div class="base"></div><div id="axis"></div><div id="cuts"></div></div>
+  <div class="steps" id="steps"></div>
+  <div class="near" id="near" aria-live="polite"></div>
+  <div class="foot"><button class="ui-btn ui-btn--primary" id="use" type="button">Use these boundaries</button><button class="ui-btn" id="gap" type="button">Move lines into gaps</button><button class="ui-btn ui-btn--ghost" id="reset" type="button">Back to 90, 80, 70, 60</button></div></div>
+  <div data-ui-when="empty" hidden class="ui-empty"><h3>No marks yet</h3><p>Boundaries can be set when at least 5 students have a mark. Until then 90, 80, 70 and 60 count.</p></div>
+</main>
+<script>
+const BASE = [['Amara Bell', 92], ['Benedikt Vogel', 83], ['Carla Nunes', 76], ['Daniel Okoro', 88], ['Elif Demir', 98], ['Femi Adeyemi', 72], ['Grace Whitlock', 83], ['Hugo Martens', 54], ['Ines Duarte', 78], ['Jonas Falk', 86], ['Kavita Subramaniam-Fotheringham', 92], ['Liam O’Rourke', 63], ['Mei Tan', 95], ['Noah Petersen', 73], ['Oskar Lind', 66], ['Priya Nair', 84], ['Quentin Moreau', 58], ['Rosa Keller', 79], ['Samir Haddad', 74], ['Tilda Berg', 93], ['Umar Sheikh', 68], ['Vera Novak', 85], ['William Achterberg', 44], ['Yara Costa', 78]];
+const L = ['A', 'B', 'C', 'D', 'F'], USUAL = [90, 80, 70, 60], MIN = 4, NEAR = 2;
+const $ = (id) => document.getElementById(id);
+let cls = BASE, cuts, used = [...USUAL], lo = 40;
+const x = (v) => (v - lo) / (100 - lo) * 100;
+const grade = (v, c = cuts) => L[c.findIndex((q) => v >= q) < 0 ? 4 : c.findIndex((q) => v >= q)];
+const names = (a) => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a.at(-1);
+function build() {
+  lo = Math.max(0, Math.floor((Math.min(...cls.map((c) => c[1]), 60) - 4) / 10) * 10);
+  $('count').textContent = cls.length;
+  $('bands').innerHTML = L.map((l) => `<div class="band"><b>${l}</b><span></span></div>`).join('');
+  $('cuts').innerHTML = cuts.map((_, i) => `<div class="cut" role="slider" tabindex="0" data-i="${i}" aria-label="${L[i]} starts at" aria-orientation="horizontal"><i></i></div>`).join('');
+  $('steps').innerHTML = cuts.map((_, i) => `<div><button class="ui-btn ui-btn--icon" type="button" data-i="${i}" data-d="-1" aria-label="${L[i]} one lower">${ui.icon('minus', 'sm')}</button><b></b><button class="ui-btn ui-btn--icon" type="button" data-i="${i}" data-d="1" aria-label="${L[i]} one higher">${ui.icon('plus', 'sm')}</button></div>`).join('');
+  $('axis').innerHTML = Array.from({ length: (100 - lo) / 10 + 1 }, (_, k) => lo + k * 10).map((v) => `<span class="axis" style="left:${x(v)}%${v === 100 ? ';transform:translateX(-100%)' : v === lo ? ';transform:none' : ''}">${v}${v === 100 ? '%' : ''}</span>`).join('');
+  // a dot that would touch another one goes on top of it
+  const d = cls.length > 60 ? (innerWidth < 640 ? 5 : 11) : innerWidth < 640 ? 14 : 24, px = $('plot').clientWidth / (100 - lo), put = [];
+  const level = new Map([...cls].sort((p, q) => p[1] - q[1]).map((c) => { let k = 0; while (put.some((o) => o[1] === k && Math.abs(o[0] - c[1]) * px < d)) k++; put.push([c[1], k]); return [c, k]; }));
+  $('dots').innerHTML = cls.map((c) => `<span class="dot" title="${ui.escape(c[0])}, ${c[1]}%" style="left:${x(c[1])}%;bottom:${36 + level.get(c) * (d + 2)}px${cls.length > 60 ? `;width:${d}px;height:${d}px;margin-left:${-d / 2}px` : ''}"></span>`).join('');
+  paint();
+}
+function paint() {
+  const edge = [100, ...cuts, lo], w = $('plot').clientWidth;
+  [...$('bands').children].forEach((b, i) => {
+    const n = cls.filter((c) => grade(c[1]) === L[i]).length, wide = (x(edge[i]) - x(edge[i + 1])) / 100 * w;
+    b.style.left = x(edge[i + 1]) + '%'; b.style.width = x(edge[i]) - x(edge[i + 1]) + '%';
+    const t = wide > 86 ? `${n} ${n === 1 ? 'student' : 'students'}` : String(n);
+    b.lastChild.textContent = t;
+  });
+  [...$('cuts').children].forEach((c, i) => {
+    c.style.left = x(cuts[i]) + '%'; c.firstChild.textContent = cuts[i];
+    c.setAttribute('aria-valuenow', cuts[i]); c.setAttribute('aria-valuemin', i < 3 ? cuts[i + 1] + 1 : lo + 1); c.setAttribute('aria-valuemax', i ? cuts[i - 1] - 1 : 100);
+    c.setAttribute('aria-valuetext', `${cuts[i]} percent, ${cls.filter((s) => grade(s[1]) === L[i]).length} students get ${L[i]}`);
+  });
+  [...$('steps').children].forEach((s, i) => { s.children[1].textContent = `${L[i]} ${cuts[i]}%`; });
+  const near = cls.map(([n, v]) => { const q = cuts.find((c) => c > v && c - v <= NEAR); return q ? [n, v, q - v, L[cuts.indexOf(q)]] : null; });
+  [...$('dots').children].forEach((d, i) => d.classList.toggle('is-near', !!near[i]));
+  const list = near.filter(Boolean), by = L.map((l) => [l, list.filter((q) => q[3] === l)]).filter((q) => q[1].length);
+  $('near').innerHTML = list.length ? `<h2><span class="key"></span>${list.length} ${list.length === 1 ? 'student misses' : 'students miss'} the next grade by 1 or 2 marks</h2>` + (list.length > 12 ? '<p class="ui-muted">Move a line to see who changes.</p>' : by.map(([l, q]) => `<p><b>${l}</b>: ${names(q.map((s) => `${ui.escape(s[0])} (${s[1]})`))}</p>`).join('')) : '<h2>Nobody just misses a grade</h2><p class="ui-muted">No mark lies 1 or 2 below a line.</p>';
+  $('use').disabled = cuts.join() === used.join(); $('reset').disabled = cuts.join() === USUAL.join();
+}
+function set(i, v) { const a = i < 3 ? cuts[i + 1] + 1 : lo + 1, b = i ? cuts[i - 1] - 1 : 100; const n = Math.max(a, Math.min(b, Math.round(v))); if (n !== cuts[i]) { cuts[i] = n; paint(); } }
+let drag = null;
+$('cuts').addEventListener('pointerdown', (e) => {
+  if (e.button) return;
+  // where two handles overlap, the nearest line is meant
+  const r = $('plot').getBoundingClientRect(), at = lo + (e.clientX - r.left) / r.width * (100 - lo);
+  const i = cuts.reduce((m, c, k) => Math.abs(c - at) < Math.abs(cuts[m] - at) ? k : m, 0), c = $('cuts').children[i];
+  e.preventDefault(); c.focus({ preventScroll: true }); c.setPointerCapture(e.pointerId); c.classList.add('is-drag'); drag = { i, off: cuts[i] - at, r };
+});
+$('cuts').addEventListener('pointermove', (e) => { if (drag) set(drag.i, lo + (e.clientX - drag.r.left) / drag.r.width * (100 - lo) + drag.off); });
+const end = () => { drag = null; document.querySelectorAll('.is-drag').forEach((c) => c.classList.remove('is-drag')); };
+$('cuts').addEventListener('pointerup', end); $('cuts').addEventListener('pointercancel', end);
+$('cuts').addEventListener('keydown', (e) => {
+  const i = +e.target.dataset.i, d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 5, PageDown: -5 }[e.key];
+  if (d) { e.preventDefault(); set(i, cuts[i] + d * (e.shiftKey ? 5 : 1)); }
+});
+$('steps').addEventListener('click', (e) => { const b = e.target.closest('[data-d]'); if (b) set(+b.dataset.i, cuts[b.dataset.i] + +b.dataset.d); });
+// each line goes to the middle of the widest empty stretch within 5 marks of where it stands
+function gaps() {
+  const v = [...new Set(cls.map((c) => c[1]))].sort((a, b) => a - b);
+  let top = 101;
+  return cuts.map((c) => {
+    let best = [0, c];
+    for (let k = 1; k < v.length; k++) { const size = v[k] - v[k - 1], mid = v[k - 1] + Math.max(NEAR + 1, Math.ceil(size / 2)), q = Math.min(mid, v[k]); if (Math.abs(q - c) <= 5 && q < top && (size > best[0] || (size === best[0] && Math.abs(q - c) < Math.abs(best[1] - c)))) best = [size, q]; }
+    top = best[1]; return best[1];
+  });
+}
+const change = (next, words) => { const before = [...cuts]; cuts = next; paint(); ui.toast(words, { action: 'Undo', onAction() { cuts = before; paint(); } }); };
+$('gap').onclick = () => { const g = gaps(); if (g.join() === cuts.join()) ui.toast('The lines are already in the widest gaps'); else change(g, 'Lines moved into the widest gaps'); };
+$('reset').onclick = () => change([...USUAL], 'Back to 90, 80, 70 and 60');
+$('use').onclick = () => { const before = used; const n = cls.filter((c) => grade(c[1]) !== grade(c[1], used)).length; used = [...cuts]; paint(); ui.toast(`Boundaries saved, ${n} ${n === 1 ? 'grade' : 'grades'} changed`, { kind: 'good', action: 'Undo', onAction() { used = before; paint(); } }); };
+function start() {
+  cls = BASE; cuts = [...USUAL]; used = [...USUAL];
+  if (ui.state === 'many') cls = Array.from({ length: 180 }, (_, i) => { const a = Math.sin(i * 12.9898) * 43758.5453, b = Math.sin(i * 78.233) * 12345.678, r = (a - Math.floor(a) + (b - Math.floor(b))) / 2; return [`Student ${i + 1}`, Math.round(46 + r * 54)]; });
+  if (ui.state === 'gaps') cuts = gaps();
+  build();
+}
+document.addEventListener('ui:state', start);
+if (!cuts) start();
+let w = innerWidth; addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; build(); } });
+</script>
+</body>
+</html>

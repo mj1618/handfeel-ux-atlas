@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loan amount and term grid</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } [hidden] { display: none !important; }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, blockquote { margin: 0; } p { text-wrap: pretty; }
+h1 { font-family: var(--font-display); font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); letter-spacing: -.02em; text-wrap: balance; } h1:focus, h2:focus { outline: 0; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); min-height: 56px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); } .top b { font-size: var(--fs-16); letter-spacing: -.01em; }
+.wrap { max-width: 1120px; margin-inline: auto; padding: var(--sp-8) var(--sp-8) var(--sp-16); } .lead { margin-top: 6px; color: var(--text-muted); }
+.got { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--sp-8) var(--sp-12); align-items: start; margin-top: var(--sp-8); grid-template-rows: auto 1fr; } .got > * { grid-column: 1; } .got > aside { grid-column: 2; grid-row: 1 / span 2; }
+.panel { position: sticky; top: 24px; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); padding: var(--sp-6); border: 1px solid var(--line-press); border-radius: var(--r-lg); }
+.big { font-family: var(--font-display); font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .big small { font-size: var(--fs-14); font-weight: var(--fw-regular); letter-spacing: 0; color: var(--text-muted); }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; } .stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } .foot { margin-top: var(--sp-10); }
+.grid { width: 100%; border-collapse: separate; border-spacing: 4px; margin: var(--sp-4) -4px 0; table-layout: fixed; } .grid th { font-weight: var(--fw-regular); color: var(--text-muted); font-size: var(--fs-13); padding: 4px; } .grid tbody th { text-align: right; padding-right: 8px; font-variant-numeric: tabular-nums; } .grid tr.is-asked th, .grid th.is-asked { color: var(--text); font-weight: var(--fw-strong); } .grid td { padding: 0; }
+.cell { width: 100%; min-height: 44px; padding: 4px 2px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; font-variant-numeric: tabular-nums; cursor: pointer; } .cell:hover { background: var(--wash-1); } .cell.is-off { border-color: transparent; background: var(--surface-2); color: var(--text-muted); text-decoration: line-through; } .cell[aria-selected="true"] { border-color: var(--primary); background: var(--primary); color: var(--on-primary); font-weight: var(--fw-strong); } .cell.is-off[aria-selected="true"] { background: var(--surface); color: var(--bad); border-color: var(--bad); }
+.key { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 12px; } .key span { display: inline-flex; align-items: center; gap: 6px; } .key i { width: 16px; height: 16px; border-radius: 4px; border: 1px solid var(--line-press); } .key .off { background: var(--surface-2); border-color: transparent; }
+.max { display: flex; justify-content: space-between; gap: 12px; font-weight: var(--fw-medium); } .limit { max-width: 420px; } .is-bad { color: var(--bad); }
+@media (max-width: 860px) { .top { padding: 0 var(--sp-4); } .wrap { padding: var(--sp-6) var(--sp-4) var(--sp-12); } .got { grid-template-columns: minmax(0, 1fr); margin-top: var(--sp-6); } .got > aside { grid-column: 1; grid-row: auto; } .panel { position: static; padding: var(--sp-4); } }
+@media (max-width: 640px) { h1 { font-size: 24px; line-height: 32px; } .grid { border-spacing: 2px; margin-inline: -2px; font-size: var(--fs-13); } .grid tbody th { padding: 0 4px 0 0; } }
+</style>
+</head>
+<body>
+<header class="top"><b>Kerrigan Loans</b><span class="ui-small ui-muted">Request L-20418</span></header>
+<main class="wrap">
+  <h1 id="h" tabindex="-1"></h1><p class="lead">Tomasz Wieczorek asked for $32,000 over 5 years. He earns $5,400 a month after tax.</p>
+  <div class="got">
+    <section><div class="limit"><label class="max" for="mx"><span>He wants to pay at most</span><span class="ui-num" id="mx-o"></span></label><input class="ui-range" type="range" id="mx" min="300" max="900" step="10"></div>
+      <table class="grid" role="grid" aria-label="Payment each month, by amount and years"><thead><tr id="hd"></tr></thead><tbody id="bd"></tbody></table>
+      <p class="key ui-small ui-muted"><span><i></i>Can be lent, a month</span><span><i class="off"></i>Breaks a rule or is over his wish</span></p></section>
+    <aside class="panel" id="panel" aria-label="Chosen offer"><div><p class="ui-muted" id="s-h"></p><p class="big"><span id="pm"></span> <small>a month</small></p></div><dl class="ui-dl" id="dl"></dl><p id="say" aria-live="polite"></p><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" type="button" id="go"></button></aside>
+    <aside class="panel" id="done" aria-label="Offer sent" hidden></aside>
+  </div>
+  <p class="ui-small ui-muted foot">Example data. The rules are those of an invented lender.</p>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], W = (n) => `${n < 0 ? '−' : ''}$${Math.round(Math.abs(n)).toLocaleString('en-AU')}`;
+let IN = 5400, OLD = 500, max, amt, yrs; const YRS = [3, 4, 5, 6, 7], AMTS = [34, 32, 30, 28, 26, 24, 22, 20].map((n) => n * 1000);
+const pay = (p, y) => { const r = .094 / 12; return p * r / (1 - (1 + r) ** (-12 * y)); };
+const why = (p, y) => { const m = pay(p, y), s = (OLD + m) / IN * 100; return s > 20 ? `Breaks a rule: ${s.toFixed(1)}% of his income would go to loans, at most 20%.` : IN - 3550 - OLD - m < 600 ? `Breaks a rule: ${W(IN - 3550 - OLD - m)} left each month, at least $600.` : m > max ? `${W(m - max)} a month more than he wants to pay.` : ''; };
+function draw() {
+  let best = null; for (const a of AMTS) for (const y of YRS) if (!best && !why(a, y)) best = [a, y];
+const y0 = YRS.find((y) => !why(32000, y));
+  $('#h').textContent = y0 ? `$32,000 fits over ${y0} years${y0 > 5 ? ', not over 5' : ''}` : best ? `Up to ${W(best[0])} fits, over ${best[1]} years` : 'No amount here fits'; $('#mx-o').textContent = `${W(max)} a month`; $('#mx').value = max; $('#mx').setAttribute('aria-valuetext', `${W(max)} a month`);
+  $('#hd').innerHTML = `<th scope="col"><span class="ui-sr">Amount</span></th>${YRS.map((y) => `<th scope="col"${y === 5 ? ' class="is-asked"' : ''}>${y} years</th>`).join('')}`;
+  const had = document.activeElement?.classList.contains('cell');
+  $('#bd').innerHTML = AMTS.map((a) => `<tr${a === 32000 ? ' class="is-asked"' : ''}><th scope="row">${W(a)}</th>${YRS.map((y) => { const w = why(a, y), on = a === amt && y === yrs; return `<td><button class="cell${w ? ' is-off' : ''}" type="button" role="gridcell" data-a="${a}" data-y="${y}" aria-selected="${on}" tabindex="${on ? 0 : -1}" aria-label="${W(a)}, ${y} years, ${W(pay(a, y))} a month${w ? ', does not fit' : ''}">${W(pay(a, y))}</button></td>`; }).join('')}</tr>`).join('');
+  if (had) $('.cell[aria-selected="true"]').focus();
+  const m = pay(amt, yrs), w = why(amt, yrs); $('#s-h').textContent = `${W(amt)} over ${yrs} years`; $('#pm').textContent = ui.money(m);
+  $('#dl').innerHTML = [['Interest in all', W(m * 12 * yrs - amt)], ['Goes to loans', `${((OLD + m) / IN * 100).toFixed(1)}% of income`], ['Left each month', W(IN - 3550 - OLD - m)]].map(([k, v]) => `<dt>${k}</dt><dd class="ui-num">${v}</dd>`).join('');
+  $('#say').textContent = w || (amt === 32000 ? 'All he asked for. It takes longer and costs more interest.' : `${W(Math.abs(32000 - amt))} ${amt < 32000 ? 'less' : 'more'} than he asked for.`); $('#say').classList.toggle('is-bad', !!w); $('#say').classList.toggle('ui-muted', !w);
+  $('#go').textContent = `Offer ${W(amt)} over ${yrs} years`; $('#go').disabled = !!w;
+}
+$('#bd').addEventListener('click', (e) => { const c = e.target.closest('.cell'); if (!c) return; amt = +c.dataset.a; yrs = +c.dataset.y; c.focus(); draw(); });
+$('#bd').addEventListener('keydown', (e) => { const d = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1], Home: [0, -9], End: [0, 9] }[e.key]; if (!d) return; e.preventDefault(); const c = (n, l) => Math.max(0, Math.min(l - 1, n)); amt = AMTS[c(AMTS.indexOf(amt) + d[0], AMTS.length)]; yrs = YRS[c(YRS.indexOf(yrs) + d[1], YRS.length)]; draw(); });
+$('#mx').oninput = () => { max = +$('#mx').value; draw(); };
+function send(quiet) { $('#panel').hidden = true; const d = $('#done'); d.hidden = false; d.innerHTML = `<h2 tabindex="-1">Offered ${W(amt)}</h2><p>Tomasz has it by email and can sign until 11 January.</p><dl class="ui-dl"><dt>Over</dt><dd>${yrs} years</dd><dt>Each month</dt><dd class="ui-num">${ui.money(pay(amt, yrs))}</dd></dl><button class="ui-btn" type="button" id="undo">Undo</button>`; $('#undo').onclick = () => { d.hidden = true; $('#panel').hidden = false; $('#go').focus(); }; if (!quiet) { ui.settle(d); $('h2', d).focus(); } }
+$('#go').onclick = () => send();
+document.addEventListener('ui:state', () => { const s = ui.state; max = s === 'he-wants-to-pay-less' ? 450 : 600; OLD = s === 'nothing-fits' ? 900 : 500; [amt, yrs] = { 'he-wants-to-pay-less': [26000, 7], 'breaks-a-rule': [32000, 5], 'nothing-fits': [20000, 7] }[s] ?? [32000, 7]; $('#panel').hidden = false; $('#done').hidden = true; draw(); if (s === 'offer-sent') send(1); });
+</script>
+</body>
+</html>

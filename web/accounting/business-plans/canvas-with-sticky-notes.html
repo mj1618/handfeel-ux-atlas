@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business canvas with sticky notes</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+[hidden] { display: none !important; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; } h1, h2 { text-wrap: balance; }
+h1 { font-size: 24px; line-height: 32px; letter-spacing: -.015em; font-weight: var(--fw-strong); } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.wrap { width: min(var(--w, 1120px), 100% - 64px); margin-inline: auto; } main.wrap { padding-block: 32px 64px; }
+.answer { font-size: 32px; line-height: 40px; letter-spacing: -.02em; font-weight: var(--fw-strong); text-wrap: balance; } .sub { font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); margin-top: 6px; max-width: 64ch; }
+@media (max-width: 640px) { .wrap { width: calc(100% - 32px); } main.wrap { padding-block: 20px 48px; } h1 { font-size: 22px; line-height: 28px; } .answer { font-size: 26px; line-height: 32px; } }
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-bottom: 20px; } .top .end { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+.sheet { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); grid-template-rows: minmax(190px, auto) minmax(190px, auto) minmax(150px, auto); border: 1px solid var(--line-field); border-radius: var(--r-lg); overflow: clip; } .box { min-width: 0; padding: 14px 14px 12px; box-shadow: 0 0 0 .5px var(--line-field); display: flex; flex-direction: column; gap: 8px; scroll-margin-top: 80px; } .box h2 { font-size: var(--fs-14); line-height: 20px; }
+.partners { grid-area: 1 / 1 / 3 / 3; } .activities { grid-area: 1 / 3 / 2 / 5; } .resources { grid-area: 2 / 3 / 3 / 5; } .value { grid-area: 1 / 5 / 3 / 7; } .relations { grid-area: 1 / 7 / 2 / 9; } .channels { grid-area: 2 / 7 / 3 / 9; } .customers { grid-area: 1 / 9 / 3 / 11; } .costs { grid-area: 3 / 1 / 4 / 6; } .income { grid-area: 3 / 6 / 4 / 11; }
+@media (max-width: 860px) { .sheet { display: flex; flex-direction: column; } .box { order: var(--o); min-height: 88px; padding: 16px; } }
+.wrap { --w: 1240px; } main.wrap { padding-top: 24px; } .sheet { grid-template-rows: minmax(210px, auto) minmax(210px, auto) minmax(150px, auto); }
+.who { display: flex; flex-wrap: wrap; gap: 8px; } .who button { display: inline-flex; align-items: center; gap: 8px; } .dot { width: 14px; height: 14px; border-radius: 3px; background: var(--n); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--n), var(--text) 25%); flex: none; }
+.n1 { --n: color-mix(in oklab, var(--c1) 26%, var(--surface)); } .n2 { --n: color-mix(in oklab, var(--c2) 26%, var(--surface)); } .n0 { --n: var(--surface-2); }
+.notes { display: flex; flex-wrap: wrap; gap: 8px; align-content: flex-start; flex: 1; min-height: 40px; } .note { all: unset; box-sizing: border-box; flex: 1 1 100%; max-width: 100%; padding: 8px 10px; border-radius: 3px; background: var(--n); color: var(--text); font-size: var(--fs-13); line-height: 18px; overflow-wrap: anywhere; cursor: grab; touch-action: manipulation; user-select: none; -webkit-user-select: none; } .costs .note, .income .note { flex: 0 1 calc(50% - 4px); } .note:hover { box-shadow: 0 0 0 1px var(--line-field); } .note:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.note.is-off { background: none; box-shadow: inset 0 0 0 1px var(--line); color: var(--text-muted); } .note.is-lifted { position: fixed; z-index: 20; margin: 0; pointer-events: none; box-shadow: var(--shadow); rotate: 2deg; cursor: grabbing; } .gap { flex: 1 1 100%; border-radius: 3px; background: var(--wash-accent); box-shadow: inset 0 0 0 1px var(--accent); } .costs .gap, .income .gap { flex: 0 1 calc(50% - 4px); } .box.is-over { background: var(--wash-1); }
+.box > header { display: flex; align-items: center; justify-content: space-between; gap: 4px; min-height: 28px; } .box > header .ui-btn { margin: -4px -6px -4px 0; } .new { width: 100%; box-sizing: border-box; border: 0; border-radius: 3px; background: var(--n); color: var(--text); font: 13px/18px var(--font-ui); padding: 8px 10px; resize: none; min-height: 52px; outline: 2px solid var(--accent); }
+.fields { display: grid; gap: 20px; } .fields .ui-segment { justify-self: start; } .ui-segment .dot { margin-right: 6px; } .ui-dialog__foot .del { margin-right: auto; }
+@media (max-width: 860px) { .note, .new { font-size: 16px; line-height: 22px; padding: 11px 12px; } .costs .note, .income .note { flex-basis: 100%; } .note { cursor: pointer; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top"><h1>Linden Lunch</h1><div class="who" role="group" aria-label="Show notes about" id="who"></div></div>
+  <div class="sheet" id="sheet"></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="edit" aria-labelledby="edit-t"><button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="edit-t">Note</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <form class="ui-dialog__body fields" id="form">
+    <div class="ui-field"><label class="ui-label" for="words">Text</label><textarea class="ui-textarea" id="words" rows="2"></textarea></div>
+    <div class="ui-field"><span class="ui-label" id="col-l">About</span><span class="ui-segment" role="group" aria-labelledby="col-l" id="col"></span></div>
+    <div class="ui-field"><label class="ui-label" for="where">Box</label><span class="ui-select"><select id="where"></select></span></div>
+  </form>
+  <div class="ui-dialog__foot"><button class="ui-btn ui-btn--danger-quiet del" id="del" type="button">Delete</button><button class="ui-btn" data-ui-close type="button">Cancel</button><button class="ui-btn ui-btn--primary" type="submit" form="form">Save</button></div>
+</dialog>
+<script>
+const $ = id => document.getElementById(id);
+/* the nine boxes: place on the sheet, order to fill in, the question each one answers */
+const BUSINESS = [
+  ['partners', 'Key partners', 8, 'Who do you rely on?'], ['activities', 'Key activities', 7, 'What do you have to do well?'], ['resources', 'Key resources', 6, 'What do you need to have?'],
+  ['value', 'Value proposition', 2, 'Why do they choose you?'], ['relations', 'Customer relationships', 4, 'How do you win and keep them?'], ['channels', 'Channels', 3, 'How do you reach them?'],
+  ['customers', 'Customer segments', 1, 'Who pays you?'], ['costs', 'Cost structure', 9, 'What costs the most?'], ['income', 'Revenue streams', 5, 'What do they pay for, and how?']];
+const WHO = [['0', 'Everyone'], ['1', 'Offices'], ['2', 'Meetings']];
+let id = 0; const N = (box, who, text) => ({ id: ++id, box, who, text });
+let notes = [N('partners', 0, 'Harbour Bakery'), N('partners', 0, 'Two vegetable growers'), N('partners', 2, 'Meeting room hosts'), N('activities', 0, 'Cook by 10:30'), N('activities', 1, 'Deliver before noon'), N('resources', 0, 'Rented kitchen, mornings'), N('resources', 1, 'Delivery van'),
+  N('value', 1, 'Fresh lunch at the desk by noon'), N('value', 1, 'One bill for the whole office'), N('value', 2, 'Platters ordered the same morning'), N('relations', 1, 'First week free'), N('relations', 2, 'Discount for regular bookings'), N('channels', 1, 'Visits to office managers'), N('channels', 2, 'Link on the room booking page'),
+  N('customers', 1, 'Offices with 10 to 60 people'), N('customers', 2, 'Training days and meetings'), N('costs', 0, 'Kitchen and wages: $9,600 a month'), N('costs', 1, 'Food and box: $6.00 a lunch'), N('income', 1, '$14.00 a lunch'), N('income', 2, 'Platters from $90')];
+let only = null, lastWho = 1, open = null;
+const nameOf = b => BUSINESS.find(x => x[0] === b)[1];
+$('where').innerHTML = [...BUSINESS].sort((a, b) => a[2] - b[2]).map(b => `<option value="${b[0]}">${b[1]}</option>`).join('');
+$('col').innerHTML = WHO.map(([v, n]) => `<button type="button" aria-pressed="false" data-value="${v}"><span class="dot n${v}"></span>${n}</button>`).join('');
+const off = n => only !== null && n.who !== only && n.who !== 0;
+function draw(focus) {
+  $('who').innerHTML = WHO.slice(1).map(([v, n]) => `<button class="ui-btn ui-btn--toggle" aria-pressed="${only === +v}" data-who="${v}"><span class="dot n${v}"></span>${n}</button>`).join('');
+  $('sheet').innerHTML = BUSINESS.map(([b, name, n, ask]) => { const mine = notes.filter(x => x.box === b); return `<section class="box ${b}" data-box="${b}" style="--o:${n}" aria-label="${name}"><header><h2>${name}</h2><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-add="${b}" aria-label="Add a note to ${name}"><i data-ui-icon="plus sm"></i></button></header><div class="notes">${mine.map(x => `<button class="note n${x.who} ${off(x) ? 'is-off' : ''}" data-note="${x.id}">${ui.escape(x.text)}<span class="ui-sr">, ${WHO[x.who][1]}</span></button>`).join('') || `<p class="ui-small ui-muted">${ask}</p>`}</div></section>`; }).join('');
+  if (focus) document.querySelector(focus)?.focus();
+}
+$('who').addEventListener('click', e => { const b = e.target.closest('[data-who]'); if (!b) return; only = only === +b.dataset.who ? null : +b.dataset.who; draw(`[data-who="${b.dataset.who}"]`); });
+/* write a note in its box: Enter adds it and starts the next one */
+function write(box) {
+  draw(); const who = only ?? lastWho, holder = document.querySelector(`[data-box="${box}"] .notes`), t = document.createElement('textarea'); t.className = `new n${who}`; t.setAttribute('aria-label', `New note in ${nameOf(box)}`); t.placeholder = 'Type, then Enter'; holder.querySelector('p')?.remove(); holder.append(t); t.focus(); t.scrollIntoView({ block: 'nearest' });
+  let done = false; const end = next => { if (done) return; done = true; const v = t.value.trim(); if (v) notes.push(N(box, who, v)); if (next && v) write(box); else draw(next === null ? `[data-add="${box}"]` : ''); };
+  t.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); end(true); } if (e.key === 'Escape') { e.preventDefault(); t.value = ''; end(null); } }); t.addEventListener('blur', () => setTimeout(() => end(false), 150));
+}
+$('sheet').addEventListener('click', e => { const a = e.target.closest('[data-add]'); if (a) return write(a.dataset.add); const n = e.target.closest('[data-note]'); if (!n || moved) return;
+  open = notes.find(x => x.id === +n.dataset.note); $('words').value = open.text; $('where').value = open.box; for (const b of $('col').children) b.setAttribute('aria-pressed', +b.dataset.value === open.who); ui.open('edit', n); });
+$('sheet').addEventListener('dblclick', e => { const b = e.target.closest('[data-box]'); if (b && !e.target.closest('button, textarea')) write(b.dataset.box); });
+$('form').addEventListener('submit', e => { e.preventDefault(); const v = $('words').value.trim(); if (!v) return $('words').focus(); const o = open, to = $('where').value; o.text = v; o.who = +$('col').querySelector('[aria-pressed=true]').dataset.value; lastWho = o.who; if (to !== o.box) { o.box = to; notes = [...notes.filter(x => x !== o), o]; } ui.close('edit'); draw(`[data-note="${o.id}"]`); });
+$('words').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('form').requestSubmit(); } });
+$('del').addEventListener('click', () => { const o = open, i = notes.indexOf(o); notes.splice(i, 1); ui.close('edit'); draw(`[data-add="${o.box}"]`); ui.toast('Note deleted', { action: 'Undo', onAction() { notes.splice(i, 0, o); draw(`[data-note="${o.id}"]`); } }); });
+/* drag with a mouse or pen; a finger scrolls, and moves notes in the dialog */
+let moved = false;
+$('sheet').addEventListener('pointerdown', e => { const el = e.target.closest('[data-note]'); moved = false; if (!el || e.button || e.pointerType === 'touch') return; const n = notes.find(x => x.id === +el.dataset.note), r = el.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top, x0 = e.clientX, y0 = e.clientY; let gap = null, was = notes.slice(), from = n.box;
+  const place = ev => { const box = document.elementFromPoint(ev.clientX, ev.clientY)?.closest('[data-box]'); document.querySelectorAll('.is-over').forEach(b => b !== box && b.classList.remove('is-over')); if (!box) return; box.classList.add('is-over'); const list = box.querySelector('.notes'), next = [...list.querySelectorAll('[data-note]:not(.is-lifted)')].find(o => { const q = o.getBoundingClientRect(); return ev.clientY < q.top + q.height / 2 && ev.clientX < q.right; }); if (gap.parentNode !== list || gap.nextElementSibling !== (next || null)) list.insertBefore(gap, next || null); };
+  const move = ev => { if (!moved) { if (Math.hypot(ev.clientX - x0, ev.clientY - y0) < 5) return; moved = true; gap = document.createElement('div'); gap.className = 'gap'; gap.style.height = r.height + 'px'; el.before(gap); el.style.width = r.width + 'px'; el.classList.add('is-lifted'); document.body.append(el); } el.style.left = ev.clientX - dx + 'px'; el.style.top = ev.clientY - dy + 'px'; place(ev); };
+  const stop = keep => { removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', cancel); removeEventListener('keydown', key, true); if (!moved) return; if (keep) { const box = gap.closest('[data-box]').dataset.box, next = gap.nextElementSibling?.dataset?.note; notes = notes.filter(x => x !== n); n.box = box; next ? notes.splice(notes.findIndex(x => x.id === +next), 0, n) : notes.push(n); } el.remove(); draw(`[data-note="${n.id}"]`); setTimeout(() => { moved = false; }, 0); if (keep && n.box !== from) ui.toast(`Moved to ${nameOf(n.box)}`, { action: 'Undo', onAction() { n.box = from; notes = was; draw(); } }); };
+  const up = () => stop(true), cancel = () => stop(false), key = ev => { if (ev.key === 'Escape') { ev.preventDefault(); stop(false); } };
+  addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', cancel); addEventListener('keydown', key, true); });
+document.addEventListener('ui:state', () => { if (ui.state === 'empty') notes = []; if (ui.state === 'one-group') only = 2; draw(); });
+</script>
+</body>
+</html>

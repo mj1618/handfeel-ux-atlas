@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Award chart by zone</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+body { background: var(--surface); } .ui-page > * { min-width: 0; }
+.ui-page { max-width: 1040px; margin-inline: auto; padding-bottom: 120px; }
+.set { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; } .set .ui-choice { min-height: 36px; }
+.z { width: 100%; border-collapse: collapse; table-layout: fixed; } .z th { text-align: left; font-weight: var(--fw-regular); padding: 10px 12px; } .z col:first-child { width: 28%; }
+.z thead th { color: var(--text-muted); text-align: right; vertical-align: bottom; } .z thead th:first-child { text-align: left; padding-left: 0; } .z tbody th { padding-left: 0; font-weight: var(--fw-medium); } .z tbody tr { border-top: 1px solid var(--line); } .z tbody tr:last-child { border-bottom: 1px solid var(--line); } .z td { padding: 4px 0 4px 8px; text-align: right; }
+.z td button { font: inherit; font-size: var(--fs-16); font-variant-numeric: tabular-nums; color: var(--text-muted); background: none; border: 1px solid transparent; border-radius: var(--r-md); width: 100%; min-height: 44px; padding: 0 12px; text-align: right; cursor: pointer; }
+.z td button.can { color: var(--text); font-weight: var(--fw-strong); background: color-mix(in oklab, var(--accent) 12%, var(--surface)); } .z td button:hover { border-color: var(--line-field); } .z td button[aria-pressed=true] { background: var(--primary); color: var(--on-primary); }
+.z td > span { padding: 0 12px; color: var(--text-muted); } .col { display: none; }
+.pay { position: fixed; inset: auto 0 0; background: var(--surface); border-top: 1px solid var(--line-press); z-index: 5; } .pay > div { max-width: 1040px; margin: auto; padding: 12px 32px; display: flex; align-items: center; gap: 16px; } .pay p { flex: 1; min-width: 0; } .pay b { font-size: var(--fs-16); }
+@media (max-width: 700px) { .col { display: block; } .z col:first-child { width: 58%; } .z col.off, .z .off { display: none; } .pay > div { padding: 10px 16px; flex-wrap: wrap; gap: 10px; } .pay p { flex-basis: 100%; } .pay .ui-btn { flex: 1; } .ui-page { padding-bottom: 150px; } .set .ui-field { flex: 1 1 140px; min-width: 0; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Award chart</h1></div><p class="ui-pagehead__lead">You have 46,400 points. What you can book now is shaded.</p></header>
+  <div class="set"><span class="ui-segment" role="group" aria-label="What for" id="kind"><button aria-pressed="true" data-value="seat">Book a seat</button><button aria-pressed="false" data-value="up">Upgrade a ticket</button></span>
+    <div class="ui-field"><label class="ui-label" for="from">From</label><span class="ui-select"><select id="from"></select></span></div>
+    <div class="ui-field col"><label class="ui-label" for="col">Class</label><span class="ui-select"><select id="col"></select></span></div>
+    <label class="ui-choice"><input class="ui-check" type="checkbox" id="ret"><span>There and back</span></label></div>
+  <table class="z" id="z"></table>
+  <p class="ui-small ui-muted" id="note"></p>
+</main>
+<div class="pay" id="pay" data-ui-foot hidden><div><p aria-live="polite"><b id="sum"></b><br><span class="ui-muted ui-small" id="sub"></span></p><button class="ui-btn ui-btn--primary ui-btn--lg" id="go"></button></div></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const pts = n => Math.round(n).toLocaleString('en-AU');
+const Z = { au: 'Australia', nz: 'New Zealand and Pacific', se: 'South-east Asia', jk: 'Japan and Korea', na: 'North America', eu: 'Europe' }, K = Object.keys(Z), BAL = 46400;
+const ECO = { au: [8, 18, 30, 36, 45, 55], nz: [18, 10, 36, 36, 40, 60], se: [30, 36, 12, 18, 45, 40], jk: [36, 36, 18, 8, 36, 40], na: [45, 40, 45, 36, 12, 30], eu: [55, 60, 40, 40, 30, 9] };
+const TAX = [28, 64, 71, 84, 96, 142], r5 = n => Math.round(n * 2) * 500;
+const COLS = { seat: [['Economy', e => r5(e)], ['Premium economy', e => r5(e * 1.5)], ['Business', e => r5(e * 2.2)], ['First', e => e >= 30 ? r5(e * 3.3) : 0]], up: [['Economy to premium', e => r5(e * .6)], ['Economy to business', e => r5(e * 1.1)], ['Business to first', e => e >= 30 ? r5(e * 1.2) : 0]] };
+let kind = 'seat', from = 'au', ret = false, col = 0, pick = null;
+$('#from').innerHTML = K.map(k => `<option value="${k}">${Z[k]}</option>`).join('');
+const val = (i, c) => COLS[kind][c][1](ECO[from][i]) * (ret ? 2 : 1);
+function draw(cols) {
+  const C = COLS[kind]; if (col >= C.length) col = 0; if (cols) $('#col').innerHTML = C.map((c, i) => `<option value="${i}">${c[0]}</option>`).join(''); $('#col').value = col;
+  const off = i => i === col ? '' : 'off';
+  $('#z').innerHTML = `<caption class="ui-sr">Points for one person</caption><colgroup><col>${C.map((c, i) => `<col class="${off(i)}">`).join('')}</colgroup><thead><tr><th scope="col">To</th>${C.map((c, i) => `<th scope="col" class="${off(i)}">${c[0]}</th>`).join('')}</tr></thead><tbody>${K.map((k, i) => `<tr><th scope="row">${k === from ? 'Within ' + Z[k] : Z[k]}</th>${C.map((c, j) => { const v = val(i, j); return `<td class="${off(j)}">${v ? `<button data-c="${i},${j}" class="${v <= BAL ? 'can' : ''}" aria-pressed="${pick === i + ',' + j}">${pts(v)}</button>` : '<span aria-label="Not offered">–</span>'}</td>`; }).join('')}</tr>`).join('')}</tbody>`;
+  $('#note').textContent = kind === 'seat' ? `Points for one person, ${ret ? 'there and back' : 'one way'}. Taxes are paid in money.` : `Points for one person, ${ret ? 'there and back' : 'one way'}, on top of a ticket you already paid for. Ask at least 7 days before you fly.`;
+  bar();
+}
+function bar() {
+  $('#pay').hidden = !pick; if (!pick) return; const [i, j] = pick.split(',').map(Number), v = val(i, j), c = COLS[kind][j][0];
+  if (!v) { pick = null; $('#pay').hidden = true; return; }
+  $('#sum').textContent = `${pts(v)} points${kind === 'seat' ? ` and about $${TAX[Math.abs(i - K.indexOf(from))] * (ret ? 2 : 1)}` : ''}`;
+  $('#sub').textContent = `${c}, ${Z[from]} to ${i === K.indexOf(from) ? 'the same zone' : Z[K[i]]}. ${v <= BAL ? pts(BAL - v) + ' points left after this' : pts(v - BAL) + ' points short'}`;
+  $('#go').textContent = v > BAL ? 'Use points and money' : kind === 'seat' ? 'Find flights' : 'Choose a ticket';
+}
+$('#z').onclick = e => { const b = e.target.closest('button'); if (!b) return; pick = pick === b.dataset.c ? null : b.dataset.c; $$('#z button').forEach(x => x.setAttribute('aria-pressed', x.dataset.c === pick)); bar(); };
+$('#z').onkeydown = e => { const m = { ArrowRight: [0, 1], ArrowLeft: [0, -1], ArrowDown: [1, 0], ArrowUp: [-1, 0] }[e.key], b = e.target.closest('button'); if (!m || !b) return; e.preventDefault(); const [i, j] = b.dataset.c.split(',').map(Number); $(`#z [data-c="${i + m[0]},${j + m[1]}"]`)?.focus(); };
+$('#kind').addEventListener('ui:change', e => { kind = e.detail.value; pick = null; col = 0; draw(true); }); $('#from').onchange = e => { from = e.target.value; pick = null; draw(); }; $('#ret').onchange = e => { ret = e.target.checked; draw(); }; $('#col').onchange = e => { col = +e.target.value; pick = null; draw(); };
+$('#go').onclick = () => ui.toast({ 'Find flights': 'Next: flights with reward seats', 'Choose a ticket': 'Next: your tickets that can be upgraded' }[$('#go').textContent] || 'Next: points and money together');
+document.addEventListener('ui:state', () => { const s = ui.state; kind = s === 'upgrades' ? 'up' : 'seat'; $$('#kind button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === kind)); ret = s === 'there-and-back'; $('#ret').checked = ret; pick = s === 'price-chosen' ? '1,2' : s === 'too-few-points' ? '3,2' : null; col = pick ? 2 : 0; draw(true); });
+</script>
+</body>
+</html>

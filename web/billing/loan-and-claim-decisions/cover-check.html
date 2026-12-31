@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cover check: policy beside the facts</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } [hidden] { display: none !important; }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, blockquote { margin: 0; } p { text-wrap: pretty; }
+h1 { font-family: var(--font-display); font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); letter-spacing: -.02em; text-wrap: balance; } h1:focus, h2:focus { outline: 0; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); min-height: 56px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); } .top b { font-size: var(--fs-16); letter-spacing: -.01em; }
+.wrap { max-width: 1120px; margin-inline: auto; padding: var(--sp-8) var(--sp-8) var(--sp-16); } .lead { margin-top: 6px; color: var(--text-muted); }
+.got { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--sp-8) var(--sp-12); align-items: start; margin-top: var(--sp-8); grid-template-rows: auto 1fr; } .got > * { grid-column: 1; } .got > aside { grid-column: 2; grid-row: 1 / span 2; }
+.panel { position: sticky; top: 24px; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); padding: var(--sp-6); border: 1px solid var(--line-press); border-radius: var(--r-lg); }
+.big { font-family: var(--font-display); font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .big small { font-size: var(--fs-14); font-weight: var(--fw-regular); letter-spacing: 0; color: var(--text-muted); }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; } .stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } .foot { margin-top: var(--sp-10); }
+.qs { list-style: none; padding: 0; } .qs > li { border-top: 1px solid var(--line); } .qs > li:last-child { border-bottom: 1px solid var(--line); }
+.qh { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 10px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .qh:hover b { text-decoration: underline; } .qh b { flex: 1; min-width: 0; font-weight: var(--fw-medium); } .qh .ans { color: var(--text-muted); text-align: right; } .qh[aria-expanded="true"] b { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); text-decoration: none; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-6); padding: 4px 0 var(--sp-5, 20px); } .two h3 { font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); } .two > div { display: grid; gap: 8px; align-content: start; } .two blockquote { padding: 14px 16px; border-radius: var(--r-md); background: var(--surface-2); font-size: var(--fs-16); line-height: 24px; } .two mark { font-weight: var(--fw-medium); } .two small { display: block; margin-top: 6px; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+.pick { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: var(--sp-6); } .note { padding-bottom: var(--sp-6); } .letter { padding: 16px; font-size: var(--fs-13); line-height: 20px; display: grid; gap: 8px; }
+@media (max-width: 860px) { .top { padding: 0 var(--sp-4); } .wrap { padding: var(--sp-6) var(--sp-4) var(--sp-12); } .got { grid-template-columns: minmax(0, 1fr); margin-top: var(--sp-6); } .got > aside { grid-column: 1; grid-row: auto; } .panel { position: static; padding: var(--sp-4); } }
+@media (max-width: 640px) { h1 { font-size: 24px; line-height: 32px; } .two { grid-template-columns: minmax(0, 1fr); gap: 16px; } .qh { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; } .qh .ans { grid-row: 2; text-align: left; } .qh .ui-icon { grid-column: 2; grid-row: 1; } .pick .ui-btn { flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<header class="top"><b>Kerrigan Claims</b><span class="ui-small ui-muted">Claim C-30718</span></header>
+<main class="wrap">
+  <h1 id="h" tabindex="-1" aria-live="polite"></h1><p class="lead">Burst pipe in the kitchen of Ailsa McKinnon, 19 December.</p>
+  <div class="got">
+    <section aria-label="Questions"><ol class="qs" id="qs"></ol></section>
+    <aside class="panel" id="panel" aria-label="Letter"><h2>Her letter so far</h2><article class="ui-paper letter" id="letter"></article><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" type="button" id="go"></button></aside>
+    <aside class="panel" id="done" aria-label="Letter" hidden></aside>
+  </div>
+  <p class="ui-small ui-muted foot">Example data. The policy wording is invented.</p>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], W = (n) => `${n < 0 ? '−' : ''}$${Math.round(Math.abs(n)).toLocaleString('en-AU')}`;
+/* good: the answer that keeps the claim covered. The rest is said in the letter */
+const Q = [{ q: 'Was the policy running that day?', c: 'This policy runs <mark>from 3 March 2026 to 3 March 2027</mark>.', cn: 'Policy H-5521, page 1', f: 'It happened on <mark>19 December 2026</mark>. The year was paid on 1 March.', fn: 'Claim form, bank record', good: 'yes', ok: 'Your policy was running on 19 December.', no: 'your policy was not running on 19 December' },
+{ q: 'Does the policy pay for this?', c: 'We pay for damage by water that <mark>escapes suddenly from a pipe</mark>, tank or machine.', cn: 'Policy, part 4.2', f: '“I heard a bang at 2 am. In the morning <mark>the pipe under the sink was split</mark>.”', fn: 'Ailsa McKinnon, claim form', good: 'yes', ok: 'It pays for water that escapes suddenly from a pipe.', no: 'the water did not escape suddenly from a pipe (part 4.2)' },
+{ q: 'Did it leak for weeks before?', c: 'We do not pay for a leak that <mark>went on for more than 14 days</mark> and that you could see.', cn: 'Policy, part 4.9', f: '“Rust on the joint. <mark>May have dripped before.</mark> The split itself is fresh, the wood behind it was dry.”', fn: 'Plumber, 21 December', good: 'no', ok: 'The leak was new. The plumber found dry wood behind the split.', no: 'the pipe had leaked for more than 14 days and this could be seen (part 4.9)', ask: 'the plumber' },
+{ q: 'Did she do what she could to stop it?', c: 'You must <mark>turn off the water</mark> and tell us within 7 days.', cn: 'Policy, part 7.1', f: 'She turned off the water <mark>at 7 am</mark> and called us <mark>on 20 December</mark>.', fn: 'Claim form, phone record', good: 'yes', ok: 'You turned off the water and told us the next day.', no: 'the water was not turned off, or we were told too late (part 7.1)' }];
+let a, open;
+const res = () => { const bad = Q.findIndex((q, i) => a[i] && a[i] !== 'ask' && a[i] !== q.good), left = Q.filter((q, i) => !a[i]).length; return { bad, left, ask: a.includes('ask') }; };
+const word = (x) => ({ yes: 'Yes', no: 'No', ask: 'Asked' })[x] ?? 'Your answer';
+function draw() {
+  const { bad, left, ask } = res(), had = document.activeElement?.closest('#qs') && document.activeElement.id;
+  $('#h').textContent = bad >= 0 ? 'Not covered' : left ? `${left} question${left > 1 ? 's' : ''} left before you can say if it is covered` : ask ? 'Waiting for the plumber' : 'Covered, less the $750 excess';
+  $('#qs').innerHTML = Q.map((q, i) => `<li><button class="qh" type="button" id="q${i}" aria-expanded="${i === open}" aria-controls="b${i}"><b>${q.q}</b>${i === open && !a[i] ? '' : `<span class="ans">${word(a[i])}</span>`}${ui.icon(i === open ? 'chevron-up' : 'chevron-down', 'sm')}</button><div id="b${i}"${i === open ? '' : ' hidden'}><div class="two"><div><h3>The policy says</h3><blockquote>${q.c}<small>${q.cn}</small></blockquote></div><div><h3>What we know</h3><blockquote>${q.f}<small>${q.fn}</small></blockquote></div></div><div class="pick" role="group" aria-label="${q.q}">${[['yes', 'Yes'], ['no', 'No'], ...(q.ask ? [['ask', `Ask ${q.ask}`]] : [])].map(([k, t]) => `<button class="ui-btn ui-btn--lg" type="button" id="p${i}${k}" data-i="${i}" data-k="${k}" aria-pressed="${a[i] === k}">${a[i] === k ? ui.icon('check', 'sm') : ''}${t}</button>`).join('')}</div></div></li>`).join('');
+  if (had) document.getElementById(had)?.focus();
+  $('#letter').innerHTML = '<p>Dear Ailsa,</p>' + (bad >= 0 ? `<p>We cannot pay for the damage in your kitchen, because ${Q[bad].no}.</p><p>If you see it differently, answer this letter and somebody else will look at it.</p>` : `${left || ask ? '' : '<p><b>We pay for the damage in your kitchen, less your excess of $750.</b></p>'}${Q.map((q, i) => a[i] === q.good ? `<p>${q.ok}</p>` : '').join('')}`) + (left && bad < 0 ? '<p>…</p>' : '<p>Ruth Adeyemi</p>');
+  const g = $('#go'); g.disabled = bad < 0 && (left > 0 || ask); g.textContent = bad >= 0 ? 'Send “not covered”' : 'Send “covered”';
+}
+$('#qs').addEventListener('click', (e) => { const h = e.target.closest('.qh'), p = e.target.closest('.pick button'); if (h) { const i = +h.id.slice(1); open = open === i ? -1 : i; draw(); $(`#q${i}`).focus(); } if (p) { const i = +p.dataset.i; a[i] = p.dataset.k; const n = Q.findIndex((q, k) => !a[k]); if (a[i] === 'ask') ui.toast('The plumber got your question and the photos'); if (n >= 0 && res().bad < 0) open = n; draw(); if (open !== i) { $(`#q${open}`).focus(); ui.settle($(`#b${open}`)); } else $(`#p${i}${a[i]}`).focus(); } });
+function send(quiet) { const bad = res().bad >= 0; $('#panel').hidden = true; const d = $('#done'); d.hidden = false; d.innerHTML = `<h2 tabindex="-1">Letter sent: ${bad ? 'not covered' : 'covered'}</h2><p>${bad ? 'Malik Osei looks at every no within 2 days.' : 'Next: check the builder’s estimate of $8,600.'}</p><button class="ui-btn" type="button" id="undo">Undo</button>`; $('#undo').onclick = () => { d.hidden = true; $('#panel').hidden = false; $('#go').focus(); }; if (!quiet) { ui.settle(d); $('h2', d).focus(); } }
+$('#go').onclick = () => send();
+document.addEventListener('ui:state', () => { const s = ui.state; a = { covered: ['yes', 'yes', 'no', 'yes'], 'not-covered': ['yes', 'yes', 'yes'], 'asked-the-plumber': ['yes', 'yes', 'ask', 'yes'], 'letter-sent': ['yes', 'yes', 'no', 'yes'] }[s] ?? ['yes', 'yes', undefined, undefined]; a = Q.map((q, i) => a[i]); open = s === 'covered' || s === 'letter-sent' ? -1 : 2; $('#panel').hidden = false; $('#done').hidden = true; draw(); if (s === 'letter-sent') send(1); });
+</script>
+</body>
+</html>

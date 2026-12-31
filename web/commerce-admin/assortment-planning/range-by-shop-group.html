@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Range plan by shop group</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+body { background: var(--surface); } .ui-page > * { min-width: 0; }
+.ui-page { max-width: 1120px; margin-inline: auto; padding-bottom: 72px; }
+.money { display: grid; gap: 6px; max-width: 420px; } .money b { font-size: 32px; line-height: 40px; font-variant-numeric: tabular-nums; } .money span { color: var(--text-muted); } .money.bad b { color: var(--bad); }
+.r { width: 100%; border-collapse: collapse; table-layout: fixed; } .r col:first-child { width: 30%; } .r col:last-child { width: 12%; }
+.r th, .r td { font-weight: var(--fw-regular); text-align: left; padding: 6px 8px; } .r th:first-child { padding-left: 0; } .r tbody tr { border-top: 1px solid var(--line); } .r thead th { vertical-align: bottom; padding-bottom: 10px; } .r thead b { display: block; font-weight: var(--fw-strong); } .r thead span { font-size: var(--fs-13); color: var(--text-muted); } .r thead .full { color: var(--bad); }
+.r .g th { padding: 18px 0 6px; font-weight: var(--fw-strong); } .r .g { border-top: 0; } .r .n { text-align: right; font-variant-numeric: tabular-nums; padding-right: 0; }
+.st b { font-weight: var(--fw-medium); display: block; } .st small { font-size: var(--fs-13); color: var(--text-muted); }
+.c { font: inherit; width: 100%; min-height: 40px; border-radius: var(--r-md); border: 1px dashed var(--line-field); background: none; color: var(--text-muted); cursor: pointer; font-variant-numeric: tabular-nums; } .c:hover { border-style: solid; color: var(--text); } .c.on { border: 1px solid transparent; background: color-mix(in oklab, var(--accent) 14%, var(--surface)); color: var(--text); font-weight: var(--fw-strong); } .c.on:hover { border-color: var(--accent); }
+.pop { display: grid; gap: 14px; width: 260px; } .pop .ui-stepper { justify-self: start; } .gs { display: none; }
+@media (max-width: 760px) { .gs { display: block; } .gs .ui-segment { display: flex; } .gs button { flex: 1; padding: 0 6px; } .r .off { display: none; } .r, .r tbody { display: block; } .r colgroup, .r .n, .r thead { display: none; } .r tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) 104px; align-items: center; } .money { position: sticky; top: 0; z-index: 3; background: var(--surface); padding: 10px 0; max-width: none; } .money b { font-size: var(--fs-24); line-height: 30px; } .c { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Autumn range</h1></div><div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary" id="ok">Send to buying</button></div><p class="ui-pagehead__lead">Add each style to the shops that sell it. The number is how many each shop gets.</p></header>
+  <div class="money" id="money" aria-live="polite"></div>
+  <div class="gs"><span class="ui-segment" role="group" aria-label="Shops" id="gs"></span><p class="ui-small ui-muted" id="gst" style="margin-top:8px"></p></div>
+  <table class="r" id="r"></table>
+  <div class="ui-empty" id="none" hidden><i data-ui-art="shelf"></i><h3>Nothing planned for autumn yet</h3><p>Last autumn had 10 styles for $70,548.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="copy">Start from last autumn</button></div></div>
+</main>
+<div class="ui-popover" id="pop" popover><div class="pop"><b id="pt"></b><div class="ui-field"><label class="ui-label" for="pq">Pieces for each shop</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="6 fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="pq" type="number" min="6" max="96" step="6"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="6 more"><i data-ui-icon="plus sm"></i></button></div></div><p class="ui-small ui-muted" id="pc"></p><button class="ui-btn ui-btn--danger-quiet" id="px">Take out</button></div></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const num = n => Math.round(n).toLocaleString('en-AU'), usd = n => (n < 0 ? '\u2212$' : '$') + num(Math.abs(n));
+const G = [{ id: 'city', n: 'City', shops: 3, space: 11, d: 24 }, { id: 'sub', n: 'Suburb', shops: 4, space: 9, d: 18 }, { id: 'small', n: 'Country', shops: 2, space: 6, d: 12 }, { id: 'web', n: 'Online', shops: 1, space: 99, d: 48 }];
+const S = [['Knitwear', [['Merino crew neck', 'Fine wool, 6 colours', 38, [36, 24, 12, 72]], ['Chunky cable cardigan', 'New this season', 52, [18, 0, 0, 36]], ['Roll neck in lambswool', '2 colours', 41, [24, 18, 0, 48]]]], ['Shirts and tops', [['Linen shirt', '4 colours', 27, [36, 24, 18, 72]], ['Long-sleeved striped top', '3 colours', 16, [36, 30, 24, 60]], ['Silk blouse with a tie collar', 'New this season', 49, [12, 0, 0, 24]], ['Everyday T-shirt', '8 colours', 9, [48, 48, 36, 96]]]], ['Trousers and skirts', [['Straight jeans', '2 washes', 31, [36, 30, 18, 60]], ['Wool trousers', '3 colours', 44, [18, 12, 0, 36]], ['Pleated midi skirt', 'New this season', 36, [0, 0, 0, 0]]]], ['Coats', [['Double-breasted wool coat', '2 colours', 118, [12, 6, 0, 18]], ['Quilted jacket', '3 colours', 64, [0, 0, 0, 0]]]]];
+const L = S.flatMap(([g, l]) => l.map(([n, t, c, q]) => ({ g, n, t, c, plan: q, q: [...q] })));
+let BUD = 74000, g = 0, cur = null;
+const cost = s => s.q.reduce((a, q, i) => a + q * G[i].shops * s.c, 0), count = i => L.filter(s => s.q[i]).length;
+function money() { const used = L.reduce((a, s) => a + cost(s), 0), left = BUD - used; $('#money').className = 'money' + (left < 0 ? ' bad' : ''); $('#money').innerHTML = `<b>${left < 0 ? usd(-left) + ' over' : usd(left) + ' left'}</b><progress class="ui-progress ui-progress--thick ${left < 0 ? 'ui-progress--bad' : ''}" max="${BUD}" value="${Math.min(BUD, used)}" aria-label="Budget used"></progress><span>${usd(used)} of ${usd(BUD)} planned</span>`; }
+const room = i => G[i].space > 50 ? `${count(i)} styles` : `${count(i)} of ${G[i].space} styles`;
+function draw(focus) {
+  const off = i => i === g ? 'k' : 'k off', empty = !L.some(s => s.q.some(Boolean)) && ui.state === 'empty' && !copied; $('#none').hidden = !empty; $('#r').hidden = $('#money').hidden = empty; $('.gs').hidden = empty; $('#ok').hidden = empty; if (empty) return;
+  money();
+  $('#gs').innerHTML = G.map((x, i) => `<button aria-pressed="${i === g}" data-value="${i}">${x.n}</button>`).join(''); $('#gst').textContent = `${G[g].shops} ${G[g].shops > 1 ? 'shops' : 'shop'}, ${room(g)}${count(g) > G[g].space ? ': more than fits' : ''}`;
+  $('#r').innerHTML = `<caption class="ui-sr">Styles and the shops that sell them</caption><colgroup><col>${G.map((x, i) => `<col class="${off(i)}">`).join('')}<col></colgroup><thead><tr><th scope="col"><span>Style</span></th>${G.map((x, i) => `<th scope="col" class="${off(i)}"><b>${x.n}</b><span>${x.id === 'web' ? 'Web shop' : x.shops + ' shops'}</span><br><span class="${count(i) > x.space ? 'full' : ''}">${room(i)}${count(i) > x.space ? ', too many' : ''}</span></th>`).join('')}<th scope="col" class="n"><span>Cost</span></th></tr></thead><tbody>${L.map((s, r) => `${!r || L[r - 1].g !== s.g ? `<tr class="g"><th scope="rowgroup" colspan="6">${s.g}</th></tr>` : ''}<tr><th scope="row" class="st"><b>${s.n}</b><small>${s.t}, $${s.c}</small></th>${s.q.map((q, i) => `<td class="${off(i)}"><button class="c ${q ? 'on' : ''}" data-c="${r},${i}" aria-pressed="${!!q}" aria-label="${s.n}, ${G[i].n}: ${q ? q + ' for each shop' : 'not sold'}">${q || 'Add'}</button></td>`).join('')}<td class="n">${cost(s) ? usd(cost(s)) : '–'}</td></tr>`).join('')}</tbody>`;
+  if (focus) $(`[data-c="${focus}"]`)?.focus({ preventScroll: true });
+}
+let copied = false;
+const set = (r, i, q) => { L[r].q[i] = q; draw(); };
+$('#r').onclick = e => { const b = e.target.closest('.c'); if (!b) return; const [r, i] = b.dataset.c.split(',').map(Number); if (!L[r].q[i]) { L[r].q[i] = L[r].plan[i] || G[i].d; draw(b.dataset.c); return ui.say(`${L[r].n} added to ${G[i].n}`); } cur = [r, i]; $('#pt').textContent = `${L[r].n}, ${G[i].n}`; $('#pq').value = L[r].q[i]; pc(); ui.show($('#pop'), b); };
+const pc = () => { const [r, i] = cur, q = L[r].q[i]; $('#pc').textContent = `${num(q * G[i].shops)} pieces for ${G[i].shops} ${G[i].shops > 1 ? 'shops' : 'shop'}, ${usd(q * G[i].shops * L[r].c)}`; };
+$('#pq').addEventListener('input', e => { const v = Math.max(6, Math.min(96, +e.target.value || 6)), [r, i] = cur; L[r].q[i] = v; const b = $(`[data-c="${cur}"]`); b.textContent = v; b.closest('tr').lastElementChild.textContent = usd(cost(L[r])); money(); pc(); });
+$('#px').onclick = () => { const [r, i] = cur, was = L[r].q[i], key = cur.join(); ui.hide($('#pop')); L[r].q[i] = 0; draw(key); ui.toast(`${L[r].n} taken out of ${G[i].n}`, { action: 'Undo', onAction: () => set(r, i, was) }); };
+$('#r').onkeydown = e => { const m = { ArrowRight: [0, 1], ArrowLeft: [0, -1], ArrowDown: [1, 0], ArrowUp: [-1, 0] }[e.key], b = e.target.closest('.c'); if (!m || !b) return; e.preventDefault(); const [r, i] = b.dataset.c.split(',').map(Number); $(`[data-c="${r + m[0]},${i + m[1]}"]`)?.focus(); };
+$('#gs').addEventListener('ui:change', e => { g = +e.detail.value; draw(); $(`#gs [data-value="${g}"]`).focus(); });
+$('#ok').onclick = () => { const over = L.reduce((a, s) => a + cost(s), 0) - BUD, i = G.findIndex((x, i) => count(i) > x.space); ui.toast(over > 0 ? `Take out ${usd(over)} first` : i >= 0 ? `${G[i].n} has more styles than fit` : `${L.filter(s => cost(s)).length} styles sent to buying`, { kind: over > 0 || i >= 0 ? 'bad' : 'good' }); };
+$('#copy').onclick = () => { copied = true; L.forEach(s => s.q = [...s.plan]); draw(); $('.c').focus(); };
+document.addEventListener('ui:state', () => { const s = ui.state; copied = false; L.forEach(x => x.q = s === 'empty' ? [0, 0, 0, 0] : [...x.plan]); if (s === 'over-budget') { L[9].q = [24, 18, 0, 48]; L[11].q = [24, 0, 0, 48]; } if (s === 'too-many-styles') { L[1].q[2] = 6; L[2].q[2] = 6; g = 2; } else g = 0; draw(); });
+</script>
+</body>
+</html>

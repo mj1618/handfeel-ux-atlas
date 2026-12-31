@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add-on side panel</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.pl { background: var(--accent); color: var(--on-accent); font-weight: 600; flex: none; }
+body { overflow: hidden; }
+.host { display: grid; grid-template-columns: minmax(0, 1fr) auto 56px; height: 100dvh; }
+.order { overflow: auto; min-width: 0; }
+.order .ui-page { max-width: 760px; margin: 0 auto; }
+.order section { border-top: 1px solid var(--line); padding-top: var(--sp-4); }
+.order h2 { font-size: var(--fs-16); margin: 0 0 var(--sp-2); }
+.order p { margin: 0; }
+.rail { border-left: 1px solid var(--line); display: flex; flex-direction: column; align-items: center; gap: var(--sp-2); padding: var(--sp-3) 0; background: var(--surface); }
+.rail button { width: 40px; height: 40px; border: 0; background: none; border-radius: var(--r-md); cursor: pointer; display: grid; place-items: center; color: inherit; position: relative; }
+.rail button:hover { background: var(--wash-1); }
+.rail button[aria-expanded=true] { background: var(--wash-accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.rail button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.panel { width: 340px; border-left: 1px solid var(--line); background: var(--surface); display: flex; flex-direction: column; min-height: 0; }
+.panel__head { display: flex; align-items: center; gap: var(--sp-2); padding: var(--sp-2) var(--sp-3) var(--sp-2) var(--sp-4); border-bottom: 1px solid var(--line); min-height: 40px; }
+.panel__head h2 { font-size: var(--fs-14); margin: 0; flex: 1; }
+.panel__body { flex: 1; overflow: auto; padding: var(--sp-5) var(--sp-4); }
+.panel__body h3 { margin: 0 0 2px; font-size: var(--fs-16); }
+.panel__foot { padding: var(--sp-3) var(--sp-4); border-top: 1px solid var(--line); }
+.phoneway { display: none; }
+@media (max-width: 859px) {
+  body { overflow: auto; }
+  .host { display: block; height: auto; }
+  .rail { display: none; }
+  .order .ui-page { padding-bottom: 96px; }
+  .phoneway { display: block; position: fixed; inset: auto 0 0; padding: var(--sp-3) var(--sp-4); background: var(--surface); border-top: 1px solid var(--line); z-index: 2; }
+  .panel { position: fixed; inset: auto 0 0; width: auto; max-height: 82dvh; border: 0; border-radius: 16px 16px 0 0; box-shadow: var(--shadow); z-index: 4; }
+  .shade { position: fixed; inset: 0; background: var(--scrim); z-index: 3; }
+}
+</style>
+</head>
+<body>
+<div class="host">
+  <main class="order" id="order"><div class="ui-page">
+    <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="o-no"></h1><span class="ui-status" id="o-st"></span></div><div class="ui-pagehead__actions"><button class="ui-btn ui-btn--icon" id="prev" aria-label="Order before"><i data-ui-icon="arrow-left"></i></button><button class="ui-btn ui-btn--icon" id="next" aria-label="Next order"><i data-ui-icon="arrow-right"></i></button></div></header>
+    <section><h2 id="o-who"></h2><p id="o-adr"></p></section>
+    <section><h2>Items</h2><dl class="ui-dl" id="o-items"></dl></section>
+    <section><h2>Delivery</h2><p id="o-del"></p></section>
+  </div></main>
+  <div class="shade" id="shade" hidden></div>
+  <aside class="panel" id="panel" aria-label="Postlane add-on"><div class="panel__head"><span class="ui-avatar ui-avatar--square ui-avatar--sm pl" id="p-logo" aria-hidden="true">P</span><h2 id="p-name">Postlane</h2><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-ui-menu="opts" data-ui-align="end" aria-label="Options for this add-on"><i data-ui-icon="more"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" id="shut" aria-label="Close the panel"><i data-ui-icon="x"></i></button></div><div class="panel__body" id="body"></div><div class="panel__foot" id="foot"></div></aside>
+  <nav class="rail" id="rail" aria-label="Add-ons"><button data-app="post" aria-label="Postlane" aria-expanded="true" data-ui-tip="Postlane" data-ui-tip-side="left"><span class="ui-avatar ui-avatar--square ui-avatar--sm pl">P</span></button><button data-app="notes" aria-label="Team notes" aria-expanded="false" data-ui-tip="Team notes" data-ui-tip-side="left"><span class="ui-avatar ui-avatar--square ui-avatar--sm ui-avatar--4">N</span></button></nav>
+</div>
+<div class="phoneway" id="way" data-ui-foot><button class="ui-btn ui-btn--lg ui-btn--block" id="open">Open Postlane</button></div>
+<div class="ui-menu ui-menu--sheet" id="opts" popover><div class="ui-menu__label">Made by Postlane Pty Ltd</div><button class="ui-menu__item" id="reload"><i data-ui-icon="refresh"></i><span>Load again</span></button><button class="ui-menu__item" id="sees"><i data-ui-icon="shield"></i><span>What it can see</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" id="remove"><i data-ui-icon="trash"></i><span>Remove from the shop</span></button></div>
+<dialog class="ui-dialog ui-dialog--sm" id="rights"><div class="ui-dialog__head"><h2 class="ui-dialog__title">What Postlane can see</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><p>The address, items and weight of the order you have open.</p><p>It can write the tracking number and mark the order as sent.</p></div></dialog>
+<script>
+/* Postlane, an invented shipping tool, and three orders of an invented shop */
+const $ = (id) => document.getElementById(id);
+const ORDERS = [
+  { no: 4182, who: 'Margaux Oyelaran', street: '14 Kestrel Street', town: 'Brunswick VIC 3056', kg: 1.2, total: 104, items: [['Stoneware bowl, large', 1, 68], ['Linen tea towel', 2, 36]] },
+  { no: 4181, who: 'Okafor and Daughters', street: 'Unit 3, 208 Wharf Road', town: 'Newstead QLD 4006', kg: 6.8, total: 312, items: [['Serving platter', 4, 312]] },
+  { no: 4179, who: 'Christopher Vandermeulen-Fitzgerald', street: 'Level 11, 90 Old Exchange Lane', town: 'Hobart TAS 7000', kg: 0.4, total: 36, items: [['Linen tea towel', 2, 36]] },
+];
+const rates = (o) => [['Standard', 9.4 + o.kg * 1.25 + (o.kg > 5 ? 3 : 0), 'Thu 31 Dec'], ['Express', 15.9 + o.kg * 2.5, 'Tue 29 Dec']].map(([n, p, d]) => ({ name: n, price: Math.round(p * 10) / 10, day: d }));
+const track = (o) => `PL${o.no}7093AU`;
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const LOGO = '<span class="ui-avatar ui-avatar--square ui-avatar--sm pl" aria-hidden="true">P</span>';
+let i = 0, app = 'post', mode = 'ready', pick = {}, sent = {}, notes = {}, run = 0;
+const o = () => ORDERS[i];
+function host() {
+  $('o-no').textContent = `Order ${o().no}`; $('o-who').textContent = o().who; $('o-adr').innerHTML = `${o().street}<br>${o().town}`;
+  $('o-items').innerHTML = o().items.map(([n, q, p]) => `<dt>${n}${q > 1 ? `, ${q}` : ""}</dt><dd class="ui-num">${ui.money(p)}</dd>`).join('');
+  const s = sent[o().no]; $('o-st').textContent = s ? 'Label made' : 'To send'; $('o-st').className = `ui-status ${s ? 'ui-status--part' : ''}`;
+  $('o-del').innerHTML = s ? `${s.name}, arrives ${s.day}. Tracking number <b class="ui-num">${track(o())}</b>` : 'No label yet';
+  $('prev').disabled = !i; $('next').disabled = i === ORDERS.length - 1;
+}
+function panel() {
+  const phone = innerWidth < 860; $('panel').hidden = !app; $('shade').hidden = !app || !phone;
+  $('rail').querySelectorAll('button').forEach((b) => b.setAttribute('aria-expanded', String(b.dataset.app === app)));
+  if (!app) return;
+  const post = app === 'post'; $('p-name').textContent = post ? 'Postlane' : 'Team notes'; $('p-logo').textContent = post ? 'P' : 'N'; $('p-logo').className = `ui-avatar ui-avatar--square ui-avatar--sm ${post ? 'pl' : 'ui-avatar--4'}`;
+  $('panel').setAttribute('aria-label', `${post ? 'Postlane' : 'Team notes'} add-on`);
+  const s = sent[o().no], R = rates(o()), p = pick[o().no] ?? 0; let foot = '', h;
+  if (!post) h = `<h3>Order ${o().no}</h3><div class="ui-field" style="margin-top:12px"><label class="ui-label" for="note">Note for the team</label><textarea class="ui-textarea" id="note" rows="4">${ui.escape(notes[o().no] || '')}</textarea></div>`;
+  else if (mode === 'loading') h = '<div class="ui-stack" aria-busy="true"><span class="ui-skel" style="width:50%"></span><span class="ui-skel" style="height:56px"></span><span class="ui-skel" style="height:56px"></span></div>';
+  else if (mode === 'down') h = `<div class="ui-stack"><h3>Postlane is not answering</h3><p style="margin:0">Your orders still work. Nothing was bought.</p><div><button class="ui-btn" id="again">Try again</button></div></div>`;
+  else if (mode === 'signin') { h = '<h3>Connect your Postlane account</h3><p style="margin:8px 0 0">Then prices for the open order show up here.</p>'; foot = '<button class="ui-btn ui-btn--primary ui-btn--block" id="connect">Connect Postlane</button>'; }
+  else if (s) { h = `<h3>Label for order ${o().no}</h3><p class="ui-muted" style="margin:0 0 16px">${s.name}, ${ui.money(s.price)}</p><dl class="ui-dl ui-dl--rows"><div><dt>Tracking</dt><dd class="ui-num">${track(o())}</dd></div><div><dt>Arrives</dt><dd>${s.day}</dd></div></dl><p style="margin:16px 0 0"><button class="ui-btn ui-btn--danger-quiet" id="void">Cancel this label</button></p>`; foot = '<button class="ui-btn ui-btn--primary ui-btn--block" id="print"><i data-ui-icon="printer"></i>Print label</button>'; }
+  else { h = `<h3>Send order ${o().no}</h3><p class="ui-muted" style="margin:0 0 16px">${o().kg} kg to ${o().town}</p><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Delivery">${R.map((r, k) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="r" value="${k}" ${k === p ? 'checked' : ''}><span class="ui-choice__text" style="flex:1"><span class="ui-spread"><span>${r.name}</span><b class="ui-num">${ui.money(r.price)}</b></span><span class="ui-small ui-muted">Arrives ${r.day}</span></span></label>`).join('')}</div>`; foot = `<button class="ui-btn ui-btn--primary ui-btn--block" id="buy">Buy label for ${ui.money(R[p].price)}</button>`; }
+  $('body').innerHTML = h; $('foot').innerHTML = foot; $('foot').hidden = !foot;
+}
+const draw = () => { host(); panel(); };
+async function load(then = 'ready') { const me = ++run; mode = 'loading'; panel(); await wait(700); if (me !== run) return; mode = then; draw(); }
+const go = (d) => { i += d; host(); if (app === 'post' && mode === 'ready' && innerWidth > 859) load(); else panel(); ui.say(`Order ${o().no}`); };
+$('prev').onclick = () => go(-1); $('next').onclick = () => go(1);
+$('rail').onclick = (e) => { const a = e.target.closest('button')?.dataset.app; if (a) { app = app === a ? '' : a; panel(); } };
+const shut = () => { const a = app; app = ''; panel(); (innerWidth < 860 ? $('open') : $('rail').querySelector(`[data-app=${a}]`)).focus(); };
+$('shut').onclick = shut; $('shade').onclick = shut; $('open').onclick = () => { app = 'post'; panel(); $('shut').focus(); };
+$('panel').addEventListener('keydown', (e) => { if (e.key === 'Escape' && !document.querySelector('.ui-menu:popover-open')) shut(); });
+$('body').addEventListener('change', (e) => { if (e.target.name === 'r') { pick[o().no] = +e.target.value; $('buy').textContent = `Buy label for ${ui.money(rates(o())[+e.target.value].price)}`; } });
+$('body').addEventListener('input', (e) => { if (e.target.id === 'note') notes[o().no] = e.target.value; });
+$('panel').addEventListener('click', async (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'buy') { if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true'); const at = o().no, r = rates(o())[pick[at] ?? 0]; await wait(700); sent[at] = r; draw(); ui.settle($('panel')); $('print')?.focus(); ui.toast(`Postlane added the tracking number to order ${at}`, { kind: 'good', at: innerWidth > 859 ? 'left' : undefined }); }
+  if (b.id === 'void') { delete sent[o().no]; draw(); $('buy').focus(); ui.toast('Label cancelled. You get the money back.', { at: innerWidth > 859 ? 'left' : undefined }); }
+  if (b.id === 'again' || b.id === 'connect') { await load(); $('buy')?.focus(); }
+  if (b.id === 'print') ui.toast('Sent to the label printer', { at: innerWidth > 859 ? 'left' : undefined });
+});
+$('reload').onclick = () => { ui.hide($('opts')); if (app === 'post') load(); }; $('sees').onclick = () => { ui.hide($('opts')); ui.open('rights', $('shut')); };
+$('remove').onclick = () => { const a = app; ui.hide($('opts')); const icon = $('rail').querySelector(`[data-app=${a}]`), n = $('p-name').textContent; icon.hidden = true; if (a === 'post') $('way').hidden = true; app = ''; panel(); ui.toast(`${n} removed`, { action: 'Undo', onAction() { icon.hidden = false; $('way').hidden = false; app = a; panel(); } }); };
+addEventListener('resize', () => { $('shade').hidden = !app || innerWidth > 859; });
+document.addEventListener('ui:state', () => { run++; const s = ui.state; i = 0; sent = {}; pick = {}; app = s === 'closed' ? '' : 'post'; mode = { loading: 'loading', 'not-answering': 'down', 'sign-in': 'signin' }[s] || 'ready'; if (s === 'label-bought') sent[4182] = rates(ORDERS[0])[0]; draw(); });
+</script>
+</body>
+</html>

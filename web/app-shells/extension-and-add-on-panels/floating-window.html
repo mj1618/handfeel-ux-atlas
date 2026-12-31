@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Floating plug-in window</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.pl { background: var(--accent); color: var(--on-accent); font-weight: 600; flex: none; }
+body { overflow: hidden; }
+.ed { height: 100dvh; display: flex; flex-direction: column; }
+.ed__bar { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-2) var(--sp-4); border-bottom: 1px solid var(--line); background: var(--surface); }
+.ed__bar h1 { font-size: var(--fs-14); margin: 0; flex: 1; min-width: 0; }
+.ed__desk { flex: 1; min-height: 0; overflow: auto; background: var(--surface-2); padding: var(--sp-6); }
+.slip { position: relative; width: min(440px, 100%); min-height: 600px; margin: 0 auto 0 clamp(0px, 14vw, 200px); background: var(--surface); box-shadow: 0 0 0 1px var(--line); padding: var(--sp-6); box-sizing: border-box; display: grid; align-content: start; gap: var(--sp-3); }
+.it { border: 0; background: none; font: inherit; color: inherit; text-align: left; padding: var(--sp-2); border-radius: 2px; cursor: pointer; width: 100%; box-sizing: border-box; }
+.it:hover { box-shadow: 0 0 0 1px var(--line-field); }
+.it:focus-visible, .it[aria-pressed=true] { outline: 0; box-shadow: 0 0 0 2px var(--accent); }
+.it h2 { margin: 0; font-size: var(--fs-24); }
+.it .ui-spread { padding: 4px 0; }
+.it svg { display: block; max-width: 100%; }
+.w { position: fixed; z-index: 10; width: 300px; background: var(--surface-float); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow); left: 0; top: 0; }
+.w__head { display: flex; align-items: center; gap: var(--sp-2); padding: 6px 6px 6px 12px; border-bottom: 1px solid var(--line); cursor: grab; touch-action: none; user-select: none; border-radius: var(--r-lg) var(--r-lg) 0 0; }
+.w__head:active { cursor: grabbing; }
+.w__head:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.w__head b { flex: 1; font-weight: 600; }
+.w__body { padding: var(--sp-4); display: grid; gap: var(--sp-4); }
+.w.is-min .w__body { display: none; }
+.w.is-min .w__head { border-bottom: 0; }
+.prev { background: var(--surface-2); border-radius: var(--r-md); padding: var(--sp-3); display: grid; place-items: center; min-height: 72px; color: var(--text); }
+.prev svg { max-width: 100%; }
+@media (max-width: 859px) {
+  .ed__desk { padding: var(--sp-4); }
+  .slip { margin: 0 auto; }
+  .w { left: 0 !important; right: 0; top: auto !important; bottom: 0; width: auto; border-radius: 16px 16px 0 0; border-width: 1px 0 0; }
+  .w__head { cursor: default; }
+  .ed__desk { padding-bottom: 380px; }
+}
+</style>
+</head>
+<body>
+<div class="ed"><header class="ed__bar"><h1 class="ui-truncate">Packing slip</h1><button class="ui-btn" data-ui-menu="plugs" data-ui-align="end"><i data-ui-icon="plug"></i>Plug-ins</button></header>
+<div class="ed__desk" id="desk"><div class="slip" id="slip"></div></div></div>
+<section class="w" id="win" aria-label="Postlane Barcodes" hidden><div class="w__head" id="grip" tabindex="0" role="group" aria-label="Postlane Barcodes. Arrow keys move the window"><span class="ui-avatar ui-avatar--square ui-avatar--sm pl" id="w-logo" aria-hidden="true">P</span><b id="w-name"></b><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm ui-btn--fold" id="min" aria-label="Fold" aria-expanded="true"><i data-ui-icon="minus"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" id="shut" aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="w__body" id="body"></div></section>
+<div class="ui-menu ui-menu--sheet" id="plugs" popover><button class="ui-menu__item" data-p="post"><i data-ui-icon="barcode"></i><span>Postlane Barcodes</span></button><button class="ui-menu__item" data-p="words"><i data-ui-icon="edit"></i><span>Thank-you Lines</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item" data-p="last"><i data-ui-icon="refresh"></i><span>Run the last one again</span><kbd data-ui-kbd="mod+alt+p"></kbd></button></div>
+<script>
+/* Postlane, an invented shipping tool, and three orders of an invented shop */
+const $ = (id) => document.getElementById(id);
+const ORDERS = [
+  { no: 4182, who: 'Margaux Oyelaran', street: '14 Kestrel Street', town: 'Brunswick VIC 3056', kg: 1.2, total: 104, items: [['Stoneware bowl, large', 1, 68], ['Linen tea towel', 2, 36]] },
+  { no: 4181, who: 'Okafor and Daughters', street: 'Unit 3, 208 Wharf Road', town: 'Newstead QLD 4006', kg: 6.8, total: 312, items: [['Serving platter', 4, 312]] },
+  { no: 4179, who: 'Christopher Vandermeulen-Fitzgerald', street: 'Level 11, 90 Old Exchange Lane', town: 'Hobart TAS 7000', kg: 0.4, total: 36, items: [['Linen tea towel', 2, 36]] },
+];
+const rates = (o) => [['Standard', 9.4 + o.kg * 1.25 + (o.kg > 5 ? 3 : 0), 'Thu 31 Dec'], ['Express', 15.9 + o.kg * 2.5, 'Tue 29 Dec']].map(([n, p, d]) => ({ name: n, price: Math.round(p * 10) / 10, day: d }));
+const track = (o) => `PL${o.no}7093AU`;
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const LOGO = '<span class="ui-avatar ui-avatar--square ui-avatar--sm pl" aria-hidden="true">P</span>';
+let items, sel, plug, last = 'post', form, n = 0, down = false; const pos = { x: 0, y: 0 }, win = $('win'), slip = $('slip');
+const TEXT = { 'Tracking number': 'PL41827093AU', 'Order number': '4182', Postcode: '3056' }, LINES = ['Thank you for your order.', 'Packed by hand in Fitzroy.', 'Something broken? Write to us within 14 days.'];
+/* bars made from the letters: a picture, not a real code */
+function bars(t, h) { let x = 0, r = ''; for (const c of `*${t}*`) { const k = c.charCodeAt(0) * 37 % 512; for (let b = 0; b < 9; b++) { const w = k >> b & 1 ? 2.4 : 1.2; if (!(b % 2)) r += `<rect x="${x.toFixed(1)}" width="${w}" height="${h}"/>`; x += w; } x += 1.2; } return `<svg viewBox="0 0 ${x.toFixed(1)} ${h + 13}" width="${Math.min(260, x).toFixed(0)}" role="img" aria-label="Barcode ${t}" fill="currentColor">${r}<text x="${(x / 2).toFixed(1)}" y="${h + 11}" text-anchor="middle" font-size="10" font-family="var(--font-mono)">${t}</text></svg>`; }
+const start = () => [{ id: 'a', h: '<h2>Harrow Street</h2>', name: 'Shop name' }, { id: 'b', h: '<b>Margaux Oyelaran</b><br>14 Kestrel Street<br>Brunswick VIC 3056', name: 'Address' }, { id: 'c', h: '<div class="ui-spread"><span>Stoneware bowl, large</span><span class="ui-num">1</span></div><div class="ui-spread"><span>Linen tea towel</span><span class="ui-num">2</span></div>', name: 'Items' }];
+const cur = () => items.find((i) => i.id === sel);
+function page() { slip.innerHTML = items.map((i) => `<button class="it" data-id="${i.id}" aria-pressed="${i.id === sel}" aria-label="${ui.escape(i.name)}">${i.code ? bars(TEXT[i.code.what], i.code.tall ? 56 : 32) : i.h}</button>`).join(''); }
+function plugin() {
+  win.hidden = !plug; if (!plug) return; const post = plug === 'post', c = cur()?.code, nm = post ? 'Postlane Barcodes' : 'Thank-you Lines';
+  $('w-name').textContent = nm; win.setAttribute('aria-label', nm); $('grip').setAttribute('aria-label', `${nm}. Arrow keys move the window`); $('w-logo').textContent = nm[0]; $('w-logo').className = `ui-avatar ui-avatar--square ui-avatar--sm ${post ? 'pl' : 'ui-avatar--3'}`;
+  if (down) { $('body').innerHTML = '<p style="margin:0">This plug-in stopped. Your page is unharmed.</p><button class="ui-btn" id="again">Start it again</button>'; return; }
+  if (!post) { $('body').innerHTML = `<div class="ui-stack ui-stack--sm">${LINES.map((l, k) => `<button class="ui-btn ui-btn--wrap ui-btn--block" style="text-align:left;justify-content:start" data-l="${k}">${l}</button>`).join('')}</div>`; return; }
+  if (c) form = { ...c };
+  $('body').innerHTML = `<div class="ui-field"><label class="ui-label" for="what">Barcode of</label><span class="ui-select"><select id="what">${Object.keys(TEXT).map((t) => `<option ${t === form.what ? 'selected' : ''}>${t}</option>`).join('')}</select></span></div><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="tall" ${form.tall ? 'checked' : ''}><span>Tall bars</span></label><div class="prev" id="prev">${bars(TEXT[form.what], form.tall ? 56 : 32)}</div>${c ? '<p class="ui-muted" style="margin:0" role="status">You are changing the selected barcode.</p>' : `<button class="ui-btn ui-btn--primary" id="put">Put it below \u201c${ui.escape(cur()?.name || items.at(-1).name)}\u201d</button>`}`;
+}
+const draw = () => { page(); plugin(); };
+function place(x, y) { const w = win.offsetWidth || 300, h = $('grip').offsetHeight || 44; pos.x = Math.min(Math.max(8 - w + 80, x), innerWidth - 80); pos.y = Math.min(Math.max(4, y), innerHeight - h - 4); win.style.left = pos.x + 'px'; win.style.top = pos.y + 'px'; }
+function open(p) { const swap = plug && plug !== p; plug = last = p; down = false; fold(false); draw(); place(pos.x, pos.y); if (swap) ui.say('The other plug-in was closed'); $('body').querySelector('select, button')?.focus(); }
+function fold(v) { win.classList.toggle('is-min', v); $('min').setAttribute('aria-expanded', String(!v)); $('min').setAttribute('aria-label', v ? 'Unfold' : 'Fold'); $('min').innerHTML = ui.icon(v ? 'plus' : 'minus'); }
+const shut = () => { plug = ''; plugin(); document.querySelector('[data-ui-menu=plugs]').focus(); };
+slip.addEventListener('click', (e) => { const b = e.target.closest('.it'); if (!b) return; sel = b.dataset.id; draw(); slip.querySelector(`[data-id="${sel}"]`).focus(); });
+slip.addEventListener('keydown', (e) => { if ((e.key === 'Delete' || e.key === 'Backspace') && cur()) { const old = [...items], g = cur(); items = items.filter((i) => i !== g); sel = ''; draw(); ui.toast(`${g.name} deleted`, { action: 'Undo', onAction() { items = old; draw(); } }); } });
+$('desk').addEventListener('click', (e) => { if (!e.target.closest('.it') && sel) { sel = ''; draw(); } });
+const insert = (it) => { const k = items.findIndex((i) => i.id === sel); items.splice(k < 0 ? items.length : k + 1, 0, it); const was = sel; sel = it.id; draw(); slip.querySelector(`[data-id="${sel}"]`).scrollIntoView({ block: 'nearest' }); ui.toast(`${it.name} added`, { at: innerWidth > 859 ? 'left' : 'top', action: 'Undo', onAction() { items = items.filter((i) => i !== it); sel = was; draw(); } }); };
+$('body').addEventListener('change', (e) => { if (e.target.id === 'what') form.what = e.target.value; if (e.target.id === 'tall') form.tall = e.target.checked; const c = cur(); if (c?.code) { c.code = { ...form }; c.name = `Barcode, ${form.what.toLowerCase()}`; page(); } $('prev').innerHTML = bars(TEXT[form.what], form.tall ? 56 : 32); });
+$('body').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'put') { insert({ id: 'n' + ++n, code: { ...form }, name: `Barcode, ${form.what.toLowerCase()}` }); $('what').focus(); } if (b.dataset.l) insert({ id: 'n' + ++n, h: LINES[b.dataset.l], name: 'Line of text' }); if (b.id === 'again') { down = false; draw(); $('what').focus(); } });
+$('plugs').onclick = (e) => { const p = e.target.closest('button')?.dataset.p; if (!p) return; ui.hide($('plugs')); open(p === 'last' ? last : p); };
+$('shut').onclick = shut; $('min').onclick = () => fold(!win.classList.contains('is-min'));
+const wide = () => innerWidth > 859; let drag = null;
+$('grip').addEventListener('pointerdown', (e) => { if (!wide() || e.target.closest('button')) return; drag = { x: e.clientX - pos.x, y: e.clientY - pos.y }; $('grip').setPointerCapture(e.pointerId); });
+$('grip').addEventListener('pointermove', (e) => { if (drag) place(e.clientX - drag.x, e.clientY - drag.y); });
+for (const t of ['pointerup', 'pointercancel']) $('grip').addEventListener(t, () => { drag = null; });
+$('grip').addEventListener('keydown', (e) => { if (e.target !== $('grip') || !wide()) return; const s = e.shiftKey ? 48 : 12, d = { ArrowLeft: [-s, 0], ArrowRight: [s, 0], ArrowUp: [0, -s], ArrowDown: [0, s] }[e.key]; if (d) { e.preventDefault(); place(pos.x + d[0], pos.y + d[1]); } });
+win.addEventListener('keydown', (e) => { if (e.key === 'Escape') shut(); });
+addEventListener('keydown', (e) => { if ((e.metaKey || e.ctrlKey) && e.altKey && e.code === 'KeyP') { e.preventDefault(); open(last); } });
+addEventListener('resize', () => { if (wide()) place(pos.x, pos.y); });
+document.addEventListener('ui:state', () => { const s = ui.state; items = start(); sel = 'b'; form = { what: 'Tracking number', tall: true }; plug = s === 'closed' ? '' : 'post'; down = s === 'stopped'; if (s === 'barcode-selected') { items.splice(2, 0, { id: 'n0', code: { ...form }, name: 'Barcode, tracking number' }); sel = 'n0'; } fold(s === 'folded'); draw(); place(Math.min(innerWidth * .6, innerWidth - 340), 110); });
+</script>
+</body>
+</html>

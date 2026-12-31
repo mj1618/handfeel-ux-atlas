@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proof of insurance as a PDF</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } [hidden] { display: none !important; }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, blockquote { margin: 0; } p { text-wrap: pretty; }
+h1 { font-family: var(--font-display); font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); letter-spacing: -.02em; text-wrap: balance; } h1:focus, h2:focus { outline: 0; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); min-height: 56px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); } .top b { font-size: var(--fs-16); letter-spacing: -.01em; }
+.wrap { max-width: 1120px; margin-inline: auto; padding: var(--sp-8) var(--sp-8) var(--sp-16); } .lead { margin-top: 6px; color: var(--text-muted); }
+.got { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--sp-8) var(--sp-12); align-items: start; margin-top: var(--sp-8); grid-template-rows: auto 1fr; } .got > * { grid-column: 1; } .got > aside { grid-column: 2; grid-row: 1 / span 2; }
+.panel { position: sticky; top: 24px; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); padding: var(--sp-6); border: 1px solid var(--line-press); border-radius: var(--r-lg); }
+.big { font-family: var(--font-display); font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .big small { font-size: var(--fs-14); font-weight: var(--fw-regular); letter-spacing: 0; color: var(--text-muted); }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; } .stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } .foot { margin-top: var(--sp-10); }
+.got { grid-template-columns: 380px minmax(0, 1fr); } .got > * { grid-column: auto; } .got > .doc { grid-column: 2; grid-row: 1 / span 2; } .form { display: grid; gap: var(--sp-6); }
+.pdf { padding: 40px; min-height: 560px; display: grid; gap: 20px; align-content: start; box-shadow: var(--shadow); } .pdf .hd { display: flex; justify-content: space-between; gap: 16px; } .pdf .ttl { font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -.02em; } .pdf dl { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 8px 16px; } .pdf dd { font-weight: 500; overflow-wrap: anywhere; }
+.reader { max-width: 560px; display: grid; gap: 16px; justify-items: start; } .reader .ui-dl { width: 100%; } .stat { display: flex; gap: 8px; align-items: center; }
+@media (max-width: 860px) { .got { grid-template-columns: minmax(0, 1fr); } .got > .doc { grid-column: 1; grid-row: auto; } }
+@media (max-width: 860px) { .top { padding: 0 var(--sp-4); } .wrap { padding: var(--sp-6) var(--sp-4) var(--sp-12); } .got { grid-template-columns: minmax(0, 1fr); margin-top: var(--sp-6); } .got > aside { grid-column: 1; grid-row: auto; } .panel { position: static; padding: var(--sp-4); } }
+@media (max-width: 640px) { h1 { font-size: 24px; line-height: 32px; } .pdf { padding: 20px; min-height: 0; } .pdf dl { grid-template-columns: minmax(0, 1fr); gap: 0; } .pdf dd { margin-bottom: 8px; } .form .acts > * { flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<header class="top"><b>Kerrigan</b><span class="ui-small ui-muted">Policy K-88213</span></header>
+<main class="wrap">
+  <div id="work"><h1 id="h" tabindex="-1">Proof of insurance for somebody else</h1><p class="lead">A letter with your cover on it, ready as a PDF.</p>
+  <div class="got">
+    <form class="form" id="form" novalidate>
+      <div class="ui-field"><label class="ui-label" for="who">Who asks for it? <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="who" autocomplete="off" placeholder="To whom it may concern"></div>
+      <div class="ui-field"><label class="ui-label" for="ref">Their reference <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="ref" autocomplete="off"></div>
+      <fieldset class="ui-choices" id="inc"><legend>Also show</legend><label class="ui-choice"><input class="ui-check" type="checkbox" name="addr"><span>Your address</span></label><label class="ui-choice"><input class="ui-check" type="checkbox" name="price"><span>What you pay</span></label><label class="ui-choice"><input class="ui-check" type="checkbox" name="claims"><span>Years without a claim</span></label></fieldset>
+      <button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" type="button" id="dl"><i data-ui-icon="download"></i>Download PDF</button>
+      <div class="acts"><button class="ui-btn" type="button" id="em" data-ui-dialog="mail"><i data-ui-icon="mail"></i>Send by email</button><button class="ui-btn" type="button" id="ln"><i data-ui-icon="link"></i>Copy link</button></div>
+    </form>
+    <article class="ui-paper pdf doc" id="pdf" aria-label="Preview of the PDF"></article>
+    <section id="sent"><h2>Already sent</h2><ul class="ui-list ui-list--flush" id="list"></ul></section>
+  </div></div>
+  <section class="reader" id="reader" hidden></section>
+  <p class="ui-small ui-muted foot">Example data.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="mail" aria-labelledby="mail-t"><button class="ui-sheet__grip" type="button" aria-label="Close"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="mail-t">Send the PDF</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><form id="mf" novalidate><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="to">Email</label><input class="ui-input" id="to" type="email" autocomplete="off" autofocus aria-describedby="to-e"><p class="ui-error" id="to-e" hidden><i data-ui-icon="alert sm"></i><span>Write a whole address, such as lena@harbour.example</span></p></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close type="button">Back</button><button class="ui-btn ui-btn--primary">Send PDF</button></div></form></dialog>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], W = (n) => `${n < 0 ? '−' : ''}$${Math.round(Math.abs(n)).toLocaleString('en-AU')}`;
+document.documentElement.dataset.uiToasts = 'top'; /* the list stands at the bottom */
+let sent; const val = (id) => $(id).value.trim(), on = (n) => $(`#inc [name=${n}]`).checked;
+const lines = () => [['Insured', 'Imogen Karlsson'], ...(on('addr') ? [['Address', '8/41 Rowan Street, Brightwater']] : []), ['Car', '2021 Arden Corra 1.8 hatch, 1KD-7QX'], ['Policy', 'K-88213'], ['Valid', '14 September 2026 to 14 September 2027'], ['Cover', 'Own car, theft, fire, other people’s cars up to $20 million'], ['Excess', '$800'], ...(on('price') ? [['Price', '$1,104 a year, paid']] : []), ...(on('claims') ? [['Without a claim', '6 years']] : [])];
+const END = 'It says what is insured on this day. It does not insure the person who reads it.';
+function draw() { $('#pdf').innerHTML = `<div class="hd"><b>Kerrigan Insurance</b><span>28 December 2026</span></div><div><p>${ui.escape(val('#who') || 'To whom it may concern')}</p>${val('#ref') ? `<p>Your reference: ${ui.escape(val('#ref'))}</p>` : ''}</div><p class="ttl">Imogen Karlsson’s car is insured</p><dl>${lines().map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl><p>${END}</p><p>Check that it is still valid: kerrigan.example/p/7Q4M</p>`; }
+function list() { $('#sent').hidden = !sent.length; $('#list').innerHTML = sent.map((x, i) => `<li><div class="ui-list__row"><span class="ui-two ui-two--wrap"><span>${ui.escape(x.who)}</span><small>${x.off ? 'Link stopped' : x.how}</small></span><span class="ui-list__end">${x.off ? '' : `<button class="ui-btn ui-btn--sm" type="button" data-see="${i}">See link</button><button class="ui-btn ui-btn--sm" type="button" data-off="${i}">Stop</button>`}</span></div></li>`).join(''); }
+/* A real one-page PDF, written by hand: letters only from the standard font */
+function pdf() {
+  const t = (s) => s.replace(/’/g, "'").replace(/[^\x20-\x7e]/g, '').replace(/[\\()]/g, '\\$&'), out = []; let y = 780; const w = (s, x, size, f = 1, gap = 20) => { out.push(`BT /F${f} ${size} Tf ${x} ${y} Td (${t(s)}) Tj ET`); y -= gap; };
+  w('Kerrigan Insurance', 60, 12, 2); w('28 December 2026', 60, 11, 1, 36); w(val('#who') || 'To whom it may concern', 60, 11); if (val('#ref')) w(`Your reference: ${val('#ref')}`, 60, 11); y -= 16; w('Imogen Karlsson’s car is insured', 60, 20, 2, 36); for (const [k, v] of lines()) { out.push(`BT /F1 11 Tf 60 ${y} Td (${t(k)}) Tj ET`); w(v, 170, 11, 2); } y -= 16; w(END, 60, 10); w('Check that it is still valid: kerrigan.example/p/7Q4M', 60, 10);
+  const c = out.join('\n'), o = ['<</Type/Catalog/Pages 2 0 R>>', '<</Type/Pages/Kids[3 0 R]/Count 1>>', '<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Contents 4 0 R/Resources<</Font<</F1 5 0 R/F2 6 0 R>>>>>>', `<</Length ${c.length}>>stream\n${c}\nendstream`, '<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>', '<</Type/Font/Subtype/Type1/BaseFont/Helvetica-Bold>>'];
+  let s = '%PDF-1.4\n'; const at = o.map((x, i) => { const p = s.length; s += `${i + 1} 0 obj${x}endobj\n`; return p; }), xr = s.length; s += `xref\n0 7\n0000000000 65535 f \n${at.map((p) => `${String(p).padStart(10, '0')} 00000 n \n`).join('')}trailer<</Size 7/Root 1 0 R>>\nstartxref\n${xr}\n%%EOF`; return new Blob([s], { type: 'application/pdf' });
+}
+$('#form').addEventListener('input', draw); $('#form').onsubmit = (e) => e.preventDefault();
+$('#dl').onclick = () => { const a = document.createElement('a'), u = URL.createObjectURL(pdf()); a.href = u; a.download = 'Proof of insurance 1KD-7QX.pdf'; a.click(); setTimeout(() => URL.revokeObjectURL(u), 2000); ui.toast('Proof of insurance 1KD-7QX.pdf is in your downloads'); };
+const add = (who, how) => { sent.unshift({ who, how }); list(); };
+$('#ln').onclick = () => { navigator.clipboard?.writeText('https://kerrigan.example/p/7Q4M').catch(() => {}); add(val('#who') || 'Anybody with the link', 'Link copied today'); ui.toast('Link copied. It shows the cover as it is on the day it is opened.'); };
+$('#mail').addEventListener('ui:open', () => { $('#to-e').hidden = true; $('#to').removeAttribute('aria-invalid'); $('#to').value = ''; });
+$('#mf').onsubmit = (e) => { e.preventDefault(); const t = $('#to').value.trim(); if (!/^\S+@\S+\.\S+$/.test(t)) { $('#to-e').hidden = false; $('#to').setAttribute('aria-invalid', 'true'); return $('#to').focus(); } add(val('#who') || t, `Sent today to ${t}`); ui.close('mail'); ui.toast(`Sent to ${t}`); };
+$('#list').addEventListener('click', (e) => { const s = e.target.closest('[data-see]'), o = e.target.closest('[data-off]'); if (s) reader(); if (o) { const x = sent[o.dataset.off]; x.off = 1; list(); $('#h').focus(); ui.toast('Link stopped', { action: 'Undo', onAction() { x.off = 0; list(); } }); } });
+function reader(quiet) { $('#work').hidden = true; const r = $('#reader'); r.hidden = false; r.innerHTML = `<p class="ui-muted">This is what they see</p><h1 class="stat" tabindex="-1">${ui.icon('check-circle')}Insured today, 28 December</h1><dl class="ui-dl ui-dl--start"><dt>Car</dt><dd>2021 Arden Corra, 1KD-7QX</dd><dt>Insured</dt><dd>Imogen Karlsson</dd><dt>Until</dt><dd>14 September 2027</dd></dl><button class="ui-btn" type="button" id="bk">Back to your proof</button>`; $('#bk').onclick = () => { r.hidden = true; $('#work').hidden = false; $('#h').focus(); }; if (!quiet) { ui.settle(r); scrollTo(0, 0); $('h1', r).focus({ preventScroll: true }); } }
+document.addEventListener('ui:state', () => { const s = ui.state; $('#who').value = s === 'for-nobody-special' ? '' : 'Harbour Car Finance'; $('#ref').value = s === 'for-nobody-special' ? '' : 'Loan 55-20931'; $$('#inc input').forEach((c) => { c.checked = s === 'everything-shown' || (c.name === 'addr' && s !== 'for-nobody-special'); }); sent = s === 'already-sent' ? [{ who: 'Harbour Car Finance', how: 'Sent today to papers@harbour.example' }, { who: 'Brunswick Permit Office', how: 'Opened 3 November' }] : []; $('#work').hidden = false; $('#reader').hidden = true; draw(); list(); if (s === 'what-they-see') reader(1); });
+</script>
+</body>
+</html>

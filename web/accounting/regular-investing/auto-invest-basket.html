@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auto-invest into a basket</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { margin: 0; background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+main { max-width: 960px; margin: 0 auto; padding: var(--sp-8) var(--sp-6) var(--sp-10); box-sizing: border-box; }
+main > *, .two > * { min-width: 0; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-6) var(--sp-12); align-items: start; margin-top: var(--sp-6); }
+.h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; overflow-wrap: anywhere; }
+.h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.big { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.lead { color: var(--text-muted); margin-top: 4px; max-width: 62ch; text-wrap: pretty; }
+.foot { margin-top: var(--sp-8); }
+.gap { display: grid; gap: var(--sp-5); align-content: start; } .gap > * { min-width: 0; }
+.tight { display: grid; gap: 4px; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; }
+.num { font-variant-numeric: tabular-nums; }
+.rows > li { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); padding: var(--sp-3) 0; border-top: 1px solid var(--line); min-width: 0; } .rows > li:last-child { border-bottom: 1px solid var(--line); } .rows > li > :first-child { min-width: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+@media (max-width: 760px) { main { padding: var(--sp-5) var(--sp-4) var(--sp-8); } .two { grid-template-columns: minmax(0, 1fr); margin-top: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } .wide-m { width: 100%; } }
+/* ---- this option ---- */
+.pie { position: relative; width: min(100%, 264px); margin: 0 auto; } .pie svg { display: block; width: 100%; transform: rotate(-90deg); } .pie circle { fill: none; stroke-width: 13; } .pie__in { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+.lines { display: grid; } .line { display: grid; grid-template-columns: 12px minmax(0, 1fr) 104px 84px 36px; gap: var(--sp-3); align-items: center; padding: var(--sp-3) 0; border-top: 1px solid var(--line); } .line:last-child { border-bottom: 1px solid var(--line); }
+.line--h { padding: 0 0 var(--sp-2); border: 0; } .line .ui-control { width: 104px; box-sizing: border-box; } .key { width: 12px; height: 12px; border-radius: 3px; background: var(--k); }
+.r { text-align: right; } .tot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); min-height: 36px; } .tot b.is-bad { color: var(--bad); }
+.basket { display: grid; grid-template-columns: 264px minmax(0, 1fr); gap: var(--sp-6) var(--sp-12); align-items: start; margin-top: var(--sp-6); } .basket > * { min-width: 0; }
+.set { display: flex; flex-wrap: wrap; gap: var(--sp-4); } .set > * { flex: 1 1 140px; }
+@media (max-width: 760px) { .basket { grid-template-columns: minmax(0, 1fr); } .pie { width: 184px; } .line { grid-template-columns: 12px minmax(0, 1fr) 84px 44px; gap: 6px var(--sp-3); } .line .ui-control { width: 84px; } .line .r { grid-column: 2; grid-row: 2; text-align: left; } .line .x { grid-column: 4; grid-row: 1; } .line--h { display: none; } }
+</style>
+</head>
+<body>
+<main id="m">
+  <section id="ed"><h1 class="h1">One amount, split over your basket</h1><p class="lead" id="ld"></p>
+  <div class="basket">
+    <div class="gap"><div class="pie"><svg viewBox="0 0 100 100" role="img" id="pie"></svg><div class="pie__in"><span class="big" id="mid"></span><span class="quiet">a month</span></div></div>
+      <div class="set"><div class="ui-field"><label class="ui-label" for="amt">Each month</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input" id="amt" inputmode="decimal" value="500" aria-describedby="amt-e"></div><p class="ui-error" id="amt-e" hidden>Type at least $20</p></div><div class="ui-field"><label class="ui-label" for="on">On the</label><span class="ui-select"><select id="on"></select></span></div></div></div>
+    <div class="gap"><div><div class="line line--h quiet"><span></span><span>Fund</span><span>Share</span><span class="r" id="colm"></span><span></span></div><div class="lines" id="ls"></div></div>
+      <div class="tot"><b class="num" id="tot"></b><button class="ui-btn ui-btn--sm" id="even" hidden></button><button class="ui-btn ui-btn--sm" data-ui-menu="add" id="addb" style="margin-left:auto"><i data-ui-icon="plus sm"></i>Add a fund</button></div>
+      <p class="ui-error" id="tot-e" hidden><i data-ui-icon="alert sm"></i><span id="tot-t"></span></p>
+      <label class="ui-choice"><input class="ui-check" type="checkbox" id="behind"><span class="ui-choice__text"><span>Buy first what has fallen behind</span><span class="ui-small ui-muted">Brings the basket back to your shares without selling anything</span></span></label>
+      <div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg wide-m" id="go">Start auto-invest</button></div></div>
+  </div></section>
+  <section id="ok" hidden><h1 class="h1" tabindex="-1" id="ok-t"></h1><p class="lead" id="ok-l"></p><div class="two"><div><h2 class="h2" style="margin-bottom:8px" id="ok-h"></h2><ul class="rows" id="ok-r"></ul></div></div><div class="acts" style="margin-top:24px"><button class="ui-btn" id="back">Change the basket</button><button class="ui-btn" id="hold">Pause</button></div></section>
+  <p class="quiet foot">Example data, not financial advice.</p>
+</main>
+<div class="ui-menu ui-menu--sheet" id="add" popover></div>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), D = ui.date, st = ui.state, esc = ui.escape, NOW = D.today();
+const M = (n) => ui.money(Math.round(n * 100) / 100).replace('.00', ''), M0 = (n) => ui.money(Math.round(n)).replace('.00', '');
+const set = (id, text) => { const e = $(id); if (e.textContent !== text) e.textContent = text; };
+const FUNDS = [['world', 'World Shares Fund', 61.2], ['local', 'Local Shares Fund', 38.45], ['bonds', 'Government Bonds Fund', 24.1], ['property', 'Harbour Property Trust', 412], ['bellwick', 'Bellwick Foods', 42.6], ['norrland', 'Norrland Energy', 8.72]].map(([id, name, price]) => ({ id, name, price }));
+const fund = (id) => FUNDS.find((f) => f.id === id);
+const units = (n) => n.toFixed(n < 10 ? 3 : 2);
+/* the exchange is shut on weekends and holidays: the buy goes to the next open day */
+const SHUT = ['2027-01-01', '2027-01-26', '2027-03-26', '2027-03-29'];
+const open = (d) => { while (d.getDay() % 6 === 0 || SHUT.includes(D.iso(d))) d = D.addDays(d, 1); return d; };
+const nth = (n) => n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
+const WEEK = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const day = (d) => `${WEEK[d.getDay()].slice(0, 3)} ${d.getDate()} ${MON[d.getMonth()]}${d.getFullYear() === NOW.getFullYear() ? '' : ' ' + d.getFullYear()}`;
+/* freq: week, two, month. on: weekday 1 to 5, or day of the month, 31 = last day. Gives { plan, buy } */
+function coming(freq, on, count) { const out = []; let d;
+  if (freq === 'month') for (let m = 0; out.length < count; m++) { const last = new Date(NOW.getFullYear(), NOW.getMonth() + m + 1, 0).getDate(); d = new Date(NOW.getFullYear(), NOW.getMonth() + m, Math.min(on, last)); if (d > NOW) out.push({ plan: d, buy: open(d) }); }
+  else { d = D.addDays(NOW, 1); while (d.getDay() !== on) d = D.addDays(d, 1); for (; out.length < count; d = D.addDays(d, freq === 'two' ? 14 : 7)) out.push({ plan: d, buy: open(d) }); }
+  return out; }
+/* ---- this option ---- */
+/* have: what is in the basket today. share: the target in percent */
+let lines = [{ id: 'world', share: 50, have: 6120 }, { id: 'local', share: 25, have: 2310 }, { id: 'bonds', share: 15, have: 1890 }, { id: 'property', share: 10, have: 824 }], amount = 500, on = 15, paused = false;
+const COL = { world: 1, local: 2, bonds: 3, property: 4, bellwick: 5, norrland: 6 };
+$('on').innerHTML = Array.from({ length: 28 }, (_, i) => `<option value="${i + 1}">${nth(i + 1)}</option>`).join(''); $('on').value = 15;
+const total = () => lines.reduce((a, l) => a + l.share, 0);
+/* this month's money: by the shares, or first to the funds below their target. Cents left over go to the largest. */
+function split() { const t = total() || 1, all = lines.reduce((a, l) => a + l.have, 0) + amount; let w = lines.map((l) => $('behind').checked ? Math.max(0, l.share / t * all - l.have) : l.share / t); const s = w.reduce((a, b) => a + b, 0) || 1; w = w.map((v) => Math.floor(v / s * amount * 100 + 1e-6) / 100); const rest = amount - w.reduce((a, b) => a + b, 0), top = w.indexOf(Math.max(...w)); if (w.length) w[top] = Math.round((w[top] + rest) * 100) / 100; return w; }
+/* rows are drawn only when a fund comes or goes; typing changes the figures around the field */
+function rows() { $('ls').innerHTML = lines.map((l) => `<div class="line" data-id="${l.id}"><span class="key" style="--k:var(--c${COL[l.id]})"></span><span class="ui-two ui-two--wrap"><span>${fund(l.id).name}</span><small data-now></small></span><div class="ui-control"><input class="ui-input ui-input--num" inputmode="numeric" value="${l.share}" aria-label="Share of ${fund(l.id).name} in percent"><span class="ui-control__affix">%</span></div><span class="r num" data-buy></span><button class="ui-btn ui-btn--ghost ui-btn--icon x" aria-label="Remove ${fund(l.id).name}"><i data-ui-icon="x sm"></i></button></div>`).join('');
+  const left = FUNDS.filter((f) => !lines.some((l) => l.id === f.id)); $('add').innerHTML = left.map((f) => `<button class="ui-menu__item" data-add="${f.id}"><span>${f.name}</span></button>`).join(''); $('addb').hidden = !left.length; calc(); }
+function calc() { const t = total(), s = split(), have = lines.reduce((a, l) => a + l.have, 0), c = coming('month', on, 1)[0]; let at = 0;
+  $('pie').innerHTML = `<circle cx="50" cy="50" r="42" stroke="var(--wash-2)"/>` + lines.filter((l) => l.share > 0).map((l) => { const p = l.share / Math.max(100, t), len = 2 * Math.PI * 42, seg = `<circle cx="50" cy="50" r="42" stroke="var(--c${COL[l.id]})" stroke-dasharray="${Math.max(.5, p * len - .8)} ${len}" stroke-dashoffset="${-at * len}"/>`; at += p; return seg; }).join('');
+  $('pie').setAttribute('aria-label', lines.map((l) => `${fund(l.id).name} ${l.share}%`).join(', ')); set('mid', M(amount)); set('ld', `First buy ${day(c.buy)}, from Everyday account.`); set('colm', `Buys in ${MON[c.buy.getMonth()]}`);
+  lines.forEach((l, i) => { const r = $('ls').children[i]; r.querySelector('[data-buy]').textContent = ui.money(s[i]); r.querySelector('[data-now]').textContent = l.have ? `${Math.round(l.have / have * 100)}% now` : 'New'; });
+  set('tot', `${t}% of 100%`); $('tot').classList.toggle('is-bad', t !== 100); $('even').hidden = t === 100 || !lines.length || !t; set('even', t < 100 ? `Share out the other ${100 - t}%` : `Take ${t - 100}% off evenly`); if (t === 100) $('tot-e').hidden = true; }
+$('ls').addEventListener('input', (e) => { const l = lines.find((x) => x.id === e.target.closest('.line').dataset.id), n = Math.round(Number(e.target.value.replace('%', ''))); l.share = n >= 0 ? Math.min(n, 100) : 0; calc(); });
+$('ls').addEventListener('change', (e) => { const l = lines.find((x) => x.id === e.target.closest('.line').dataset.id); if (e.target.value !== String(l.share)) ui.write(e.target, String(l.share)); });
+$('ls').addEventListener('keydown', (e) => { const d = { ArrowUp: 1, ArrowDown: -1 }[e.key]; if (!d || !e.target.matches('input')) return; e.preventDefault(); const n = Math.min(100, Math.max(0, (Number(e.target.value) || 0) + d * (e.shiftKey ? 10 : 1))); ui.write(e.target, String(n)); lines.find((x) => x.id === e.target.closest('.line').dataset.id).share = n; calc(); });
+$('ls').addEventListener('click', (e) => { if (!e.target.closest('.x')) return; const i = [...$('ls').children].indexOf(e.target.closest('.line')), was = lines.map((l) => ({ ...l })); lines.splice(i, 1); rows(); ($('ls').querySelectorAll('input')[Math.min(i, lines.length - 1)] || $('addb')).focus(); ui.toast(`${fund(was[i].id).name} taken out`, { action: 'Undo', onAction() { lines = was; rows(); } }); });
+$('add').addEventListener('click', (e) => { const b = e.target.closest('[data-add]'); if (!b) return; const id = b.dataset.add; ui.hide($('add')); lines.push({ id, share: Math.max(0, 100 - total()), have: 0 }); rows(); const f = $('ls').lastElementChild.querySelector('input'); f.focus(); f.select(); });
+$('even').addEventListener('click', () => { const t = total(); let s = lines.map((l) => Math.floor(l.share / t * 100)), r = 100 - s.reduce((a, b) => a + b, 0); for (let i = 0; r > 0; i = (i + 1) % s.length, r--) s[i]++; lines.forEach((l, i) => { l.share = s[i]; $('ls').children[i].querySelector('input').value = s[i]; }); calc(); $('go').focus(); });
+const readAmt = () => Number($('amt').value.replace(/[$,\s]/g, ''));
+$('amt').addEventListener('input', () => { const n = readAmt(); if (n >= 20) { amount = Math.round(n * 100) / 100; $('amt-e').hidden = true; $('amt').removeAttribute('aria-invalid'); calc(); } });
+$('amt').addEventListener('change', () => { if (!(readAmt() >= 20)) setTimeout(() => { $('amt-e').hidden = false; $('amt').setAttribute('aria-invalid', 'true'); }, 200); });
+$('on').addEventListener('change', (e) => { on = Number(e.target.value); calc(); }); $('behind').addEventListener('change', calc);
+function offBy() { const t = total(); set('tot-t', !lines.length ? 'Add at least one fund' : t < 100 ? `${100 - t}% is not given to any fund yet` : `The shares come to ${t}%, ${t - 100}% too much`); $('tot-e').hidden = false; }
+$('go').addEventListener('click', () => { if (!(readAmt() >= 20)) { $('amt-e').hidden = false; $('amt').setAttribute('aria-invalid', 'true'); $('amt').focus(); return; } if (total() !== 100) { offBy(); ($('even').hidden ? $('addb') : $('even')).focus(); return; } ui.toast.clear(); started(); $('ok-t').focus(); ui.settle($('ok')); ui.toast('Auto-invest is on', { kind: 'good' }); });
+function started() { const c = coming('month', on, 1)[0], s = split(); $('ed').hidden = true; $('ok').hidden = false; set('ok-t', paused ? 'Auto-invest is paused' : `${M(amount)} goes into your basket on ${day(c.buy)}`); set('ok-l', paused ? 'No money is taken until you start it again.' : `Then on the ${nth(on)} of every month, from Everyday account.`); set('ok-h', paused ? 'Would buy' : `Buys in ${MON[c.buy.getMonth()]}`); $('ok-r').innerHTML = lines.map((l, i) => `<li><span>${fund(l.id).name}</span><b class="num">${ui.money(s[i])}</b></li>`).join(''); set('hold', paused ? 'Start again' : 'Pause'); scrollTo(0, 0); }
+$('back').addEventListener('click', () => { $('ok').hidden = true; $('ed').hidden = false; $('amt').focus(); }); $('hold').addEventListener('click', () => { paused = !paused; started(); });
+if (st === 'not-100') { lines[1].share = 15; } if (st === 'behind') $('behind').checked = true; rows(); if (st === 'not-100') offBy(); if (st === 'started') started();
+</script>
+</body>
+</html>

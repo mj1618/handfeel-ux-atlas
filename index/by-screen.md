@@ -46,6 +46,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - workout-tracking (Start, follow and finish a workout; run tracker): maps, year-in-review, social-posts
 - browser-warning-pages (Connection error, unsafe site and unsafe program warnings; this site can't be reached): in-between-pages, saving-changes, blocked-by-the-browser, sync-presence
 - game-maps (world map; minimap): pan-and-zoom, touch-game-controls, skill-trees-and-game-shops
+- extension-and-add-on-panels (Extensions and add-ons inside another app; content script UI): side-panels, plugin-managers, connected-app-access, integrations
 - game-gear-and-crafting (equipment screen; paper doll): skill-trees-and-game-shops, virtual-tabletops, comparisons
 
 ## Settings
@@ -80,6 +81,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - daily-operations-dashboards (Clinic and restaurant dashboards; health care dashboard): rosters, till-and-table, queues-check-in, date-ranges
 - school-reports (school admin dashboard; student performance report): student-records, stat-tiles, trend-charts, funnel-retention-charts
 - heating-controls (temperature programme; thermostat schedule): repeat-rules, indoor-maps, alert-watch
+- carbon-footprint-calculators (CO2 calculator; scope 1 2 3): checkers-calculators, bar-share-charts, relationship-charts, multi-step-forms
 - equipment-status (machine status board; shop floor dashboard): servers-and-services, asset-registers, parking-and-charging, court-and-equipment-booking, live-charts, long-jobs
 - production-dashboards (OEE dashboard; overall equipment effectiveness): stat-tiles, trend-charts, bar-share-charts, chart-legends-tooltips
 
@@ -273,6 +275,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - banking-screen (Banking: accounts, payments and cards; account overview): list-and-detail, bank-overview-pages, transaction-history-pages, multi-step-forms, extra-checks, status-trackers, date-ranges, confirmations
 - bank-overview-pages (online banking home; accounts page): stat-tiles, trend-charts, bank-reconciliation, stacked-lists, send-money, start-investing, stock-tickers, alert-watch
 - working-with-suppliers (request for quotation; RFQ): purchase-requests, bills-expenses, stock-control, stat-tiles, contracts
+- stock-screeners (share screener; filter shares): table-filters, data-tables, trading-orders, start-investing, comparisons
 
 ## AI
 

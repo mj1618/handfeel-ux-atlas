@@ -76,3 +76,4 @@ The tree fills the screen. A test opens code and result full size, with Back.
 - [Test results, failed first](https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-ide/test-report-failed-first.md): What failed, expected next to got, and the line. What passed is one folded line.
 - [Code editor window](https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-ide/code-editor-window.md): Files at the left, code in the middle, terminal below. Each pane folds away.
 - [Code editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors/code-editor.md) in Code, query and formula editors: A script in your product, with suggestions, marked problems and a safe test run beside it.
+- Alternative to [Test recorder that writes code](https://mj1618.github.io/handfeel-ux-atlas/index/types/automated-tests/code-recorder.md) in Automated tests: record and find gaps: Use the page and watch the test appear as code, line by line, ready to copy.

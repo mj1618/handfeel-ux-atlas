@@ -72,3 +72,4 @@ No code: a phone cannot scan itself. The page shows the pass, Add to wallet and 
 
 - [Add to wallet button](https://mj1618.github.io/handfeel-ux-atlas/index/types/loyalty-cards/add-to-wallet-button.md): One button on the ticket, after buying or in the email puts the pass in the phone.
 - [Continue on your phone (QR code)](https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks/continue-on-phone.md) in Identity verification (ID and selfie): Scan a code, take the photos on your phone, and the computer carries on by itself.
+- Alternative to [Insurance card on the phone](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-insurance-policy/insurance-card.md) in Your insurance policy: change it, prove it: One card with plate, name and "Covered today". Show it full screen, put it in the wallet or send it.

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Import list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+body { background: var(--surface); } .ui-page > * { min-width: 0; }
+.ui-page { max-width: 1000px; margin-inline: auto; padding-bottom: 110px; }
+.pic { width: 56px; height: 56px; } .pic path { fill: color-mix(in oklab, var(--k) 55%, var(--surface)); stroke: var(--text); stroke-width: 1.2; stroke-linejoin: round; fill-rule: evenodd; }
+.rule { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; } .rule .ui-input { width: 72px; } .rule label { display: inline-flex; gap: 10px; align-items: center; }
+.i { display: grid; grid-template-columns: auto 56px minmax(0, 1fr) 120px 110px; gap: 8px 16px; align-items: start; padding: 18px 0; border-top: 1px solid var(--line); } .i > .ui-check { margin-top: 32px; } .i > .pic { margin-top: 14px; }
+.i .keep { text-align: right; font-variant-numeric: tabular-nums; } .i .keep b { font-size: var(--fs-16); line-height: 36px; display: block; } .i .keep.bad b { color: var(--bad); } .i small, .lb { font-size: var(--fs-13); color: var(--text-muted); } .i .lb { display: block; margin-bottom: 4px; }
+.v { grid-column: 3 / -1; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; } .v .ui-btn { min-width: 44px; } .st { grid-column: 3 / -1; }
+.bar { position: fixed; inset: auto 0 0; background: var(--surface); border-top: 1px solid var(--line-press); z-index: 5; } .bar > div { max-width: 1000px; margin: auto; padding: 12px 32px; display: flex; align-items: center; justify-content: flex-end; gap: 12px 16px; } .bar .ui-choice { margin-right: auto; }
+@media (max-width: 700px) { .i { grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr); gap: 10px 12px; } .i > .pic { display: none; } .i > .ui-check { margin-top: 34px; } .i .nm { grid-column: 2 / -1; } .i .pr { grid-column: 2; } .i .keep { grid-column: 3; } .v, .st { grid-column: 2 / -1; } .bar > div { padding: 10px 16px; flex-wrap: wrap; } .bar .ui-btn { width: 100%; } .ui-page { padding-bottom: 150px; } .rule .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="h" tabindex="-1">Import list</h1></div><p class="ui-pagehead__lead" id="lead" aria-live="polite"></p></header>
+  <form class="rule" id="rule"><b>Price for all</b><label>What you pay times <input class="ui-input ui-input--num" id="x" inputmode="decimal" value="2.2"></label><label>ending in <span class="ui-select"><select id="end"><option value=".95">.95</option><option value=".00">.00</option><option value="">as it is</option></select></span></label><button class="ui-btn">Set all prices</button></form>
+  <ul id="l"></ul>
+  <div class="ui-empty" id="none" hidden><i data-ui-art="box"></i><h3>Your import list is empty</h3><p>Add products in the finder. You check names and prices here before they reach the shop.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="find">Find products</button></div></div>
+</main>
+<div class="bar" id="bar" data-ui-foot><div><label class="ui-choice"><input class="ui-check" type="checkbox" id="pub"><span>Show them in the shop at once</span></label><button class="ui-btn ui-btn--primary ui-btn--lg" id="go"></button></div></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const num = n => Math.round(n).toLocaleString('en-AU'), usd = n => (n < 0 ? '\u2212$' : '$') + num(Math.abs(n));
+// Simple drawings of products, coloured from the tokens
+const SHAPE = { knit: 'M16 12 22 8h12l6 4 8 26-7 3-4-12v19H19V29l-4 12-7-3z', tee: 'M18 10h7c1 4 5 4 6 0h7l10 8-6 9-4-3v24H18V24l-4 3-6-9z', shirt: 'M18 9h6l4 4 4-4h6l9 27-6 2-4-10v21H19V28l-4 10-6-2z', trousers: 'M18 8h20l4 40h-10l-4-26-4 26H14z', skirt: 'M20 10h16l10 36H10z', coat: 'M20 6h5l3 5 3-5h5l11 32-6 3-5-12v23H20V29l-5 12-6-3z', bag: 'M12 20h32l3 28H9zM20 20v-4a8 8 0 0 1 16 0v4h-3v-4a5 5 0 0 0-10 0v4z', mug: 'M12 16h26v5h4a6 6 0 0 1 0 18h-4v5H12zM38 25v10h3a3 3 0 0 0 0-10z', socks: 'M20 8h14v22l10 8a6 6 0 0 1-8 9L20 36z', cap: 'M10 34a18 18 0 0 1 36-2l6 5-8 1z', candle: 'M16 24h24v22H16zM27 10h2v14h-2z', scarf: 'M17 9q11 6 22 0l3 8q-4 4-9 5l5 25h-10l-3-24q-6-1-10-7z' };
+const pic = (k, c = 1) => `<svg class="pic" viewBox="0 0 56 56" aria-hidden="true" style="--k:var(--c${c})"><path d="${SHAPE[k]}"/></svg>`;
+const P0 = [['Canvas weekend bag', 'NEW 2027 Large Canvas Travel Duffel Bag Men Women Overnight Holdall 45L', 'bag', 2, 43, 89, ['Olive', 'Navy', 'Sand']], ['Soy candle in a glass', 'Scented Soy Wax Candle Glass Jar 220g Home Decor Gift', 'candle', 5, 19, 39, ['Fig', 'Cedar', 'Linen']], ['Recycled wool scarf', 'Recycled Wool Scarf Fringe Unisex 180x30', 'scarf', 1, 33, 69, ['Blue', 'Charcoal']], ['Corduroy cap', 'Corduroy Baseball Cap Adjustable Vintage Dad Hat', 'cap', 4, 15, 35, ['Rust', 'Green', 'Black', 'Cream']], ['Merino hiking socks', 'Merino Wool Hiking Socks Cushioned Crew', 'socks', 3, 19, 32, ['S', 'M', 'L', 'XL']]];
+let P, busy = false; const keep = p => p.sell - p.pay - p.sell * .019 - .3;
+const keepHtml = p => `<span class="lb">You keep</span><b>${ui.money(keep(p))}</b><small>You pay ${ui.money(p.pay)}</small>`;
+const mark = p => p.st === 'run' ? '<span class="ui-row"><span class="ui-spinner ui-spinner--sm" role="img" aria-label="Importing"></span>Importing</span>' : p.st === 'done' ? `<span class="ui-row ui-row--wrap"><span class="ui-status ui-status--done">${$('#pub').checked ? 'In your shop' : 'In your shop as a draft'}</span><button class="ui-link" data-a="open">Open product</button></span>` : p.st === 'bad' ? '<p class="ui-error"><i data-ui-icon="alert sm"></i><span>The supplier has just sold out. Nothing was imported.</span></p><div class="ui-row ui-row--wrap" style="margin-top:8px"><button class="ui-btn ui-btn--sm" data-a="other">Use Harbour Goods at $22.00</button><button class="ui-btn ui-btn--sm" data-a="rm">Remove</button></div>' : '';
+const row = p => { const lock = p.st === 'run' || p.st === 'done'; return `<input class="ui-check" type="checkbox" aria-label="Import ${ui.escape(p.n)}" ${p.on ? 'checked' : ''} ${lock ? 'disabled' : ''}>${pic(p.d, p.c)}<div class="nm"><label class="lb" for="n${p.id}">Name in your shop</label><input class="ui-input" id="n${p.id}" data-k="n" value="${ui.escape(p.n)}" ${lock ? 'readonly' : ''}><small>From the supplier: ${p.t}</small></div><div class="pr"><label class="lb" for="p${p.id}">Price</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="p${p.id}" data-k="p" inputmode="decimal" value="${p.sell.toFixed(2)}" ${lock ? 'readonly' : ''}></div></div><div class="keep ${keep(p) < 0 ? 'bad' : ''}">${keepHtml(p)}</div>${lock ? '' : `<div class="v" role="group" aria-label="Versions of ${ui.escape(p.n)}">${p.v.map((v, i) => `<button class="ui-btn ui-btn--sm ui-btn--toggle" data-v="${i}" aria-pressed="${p.vs[i]}">${v}</button>`).join('')}</div>`}<div class="st">${mark(p)}</div>`; };
+const one = p => { $(`li[data-id="${p.id}"]`).innerHTML = `<div class="i">${row(p)}</div>`; };
+function draw() { $('#l').innerHTML = P.map(p => `<li data-id="${p.id}"><div class="i">${row(p)}</div></li>`).join(''); head(); }
+function head() {
+  const n = P.filter(p => p.on && !p.st).length, done = P.filter(p => p.st === 'done').length, bad = P.filter(p => p.st === 'bad').length, open = P.filter(p => !p.st).length, none = !P.length;
+  $('#none').hidden = !none; $('#rule').hidden = none || !open || busy; $('#bar').hidden = none || (!open && !busy);
+  $('#lead').textContent = none ? '' : busy ? `${done + bad} of ${done + bad + P.filter(p => p.on && !['done', 'bad'].includes(p.st)).length} imported` : done || bad ? `${done} ${done === 1 ? 'product is' : 'products are'} in your shop${$('#pub').checked ? '' : ' as drafts. Customers cannot see them yet'}.${bad ? ` ${bad} could not be imported.` : ''}` : 'Check the name, the price and the versions. Then import.';
+  const g = $('#go'), t = `Import ${n} ${n === 1 ? 'product' : 'products'}`; if (g.textContent !== t) g.textContent = t; g.disabled = !n && !busy; g.toggleAttribute('aria-busy', busy); if (busy) g.setAttribute('aria-busy', 'true'); $('#pub').disabled = busy;
+}
+const of = e => P.find(p => p.id === +e.target.closest('li')?.dataset.id);
+$('#l').addEventListener('change', e => { const p = of(e), t = e.target; if (!p) return; if (t.type === 'checkbox') p.on = t.checked; else if (t.dataset.k === 'n') { p.n = t.value.trim() || p.n; if (t.value !== p.n) ui.write(t, p.n); } else if (t.dataset.k === 'p') { const v = parseFloat(t.value.replace(/[^\d.]/g, '')); if (v > 0) p.sell = v; ui.write(t, p.sell.toFixed(2)); const k = $('.keep', t.closest('li')); k.innerHTML = keepHtml(p); k.classList.toggle('bad', keep(p) < 0); } head(); });
+$('#l').addEventListener('click', e => { const p = of(e), b = e.target.closest('button'); if (!p || !b) return; if (b.dataset.v) { const i = +b.dataset.v; if (p.vs[i] && p.vs.filter(Boolean).length === 1) return ui.toast('Keep at least one version, or untick the product'); p.vs[i] = !p.vs[i]; b.setAttribute('aria-pressed', p.vs[i]); } else if (b.dataset.a === 'open') ui.toast(`Next: the product page of ${p.n}`); else if (b.dataset.a === 'other') { p.st = ''; p.pay = 22; p.on = true; p.soldout = false; one(p); head(); $(`#p${p.id}`).focus(); } else { const at = P.indexOf(p); P.splice(at, 1); draw(); $('#h').focus(); ui.toast(`${p.n} removed`, { action: 'Undo', onAction() { P.splice(at, 0, p); draw(); } }); } });
+$('#rule').onsubmit = e => { e.preventDefault(); const x = parseFloat($('#x').value.replace(',', '.')), end = $('#end').value; if (!(x > 0)) { $('#x').setAttribute('aria-invalid', 'true'); return $('#x').focus(); } $('#x').removeAttribute('aria-invalid'); const was = P.map(p => p.sell); P.forEach(p => { if (p.st) return; const v = p.pay * x; p.sell = end === '' ? Math.round(v * 100) / 100 : end === '.00' ? Math.ceil(v) : Math.max(1, Math.round(v)) - .05; }); draw(); ui.toast('All prices are set', { action: 'Undo', onAction() { P.forEach((p, i) => p.sell = was[i]); draw(); } }); };
+$('#go').onclick = () => { const l = P.filter(p => p.on && !p.st); busy = true; head(); let i = 0; (function next() { const p = l[i++]; if (!p) { busy = false; head(); $('#h').focus({ preventScroll: true }); return; } p.st = 'run'; one(p); setTimeout(() => { p.st = p.soldout ? 'bad' : 'done'; one(p); head(); next(); }, 650); })(); };
+$('#pub').onchange = head; $('#find').onclick = () => ui.toast('Next: the product finder');
+document.addEventListener('ui:state', () => { const s = ui.state; busy = false; P = s === 'empty' ? [] : P0.map(([n, t, d, c, pay, sell, v], id) => ({ id, n, t, d, c, pay, sell, v, vs: v.map(() => true), on: true, st: '', soldout: id === 3 })); if (s === 'imported') P.forEach(p => p.st = 'done'); if (s === 'one-sold-out') P.forEach(p => p.st = p.id === 3 ? 'bad' : 'done'); if (s === 'price-too-low') P[0].sell = 42; draw(); });
+</script>
+</body>
+</html>

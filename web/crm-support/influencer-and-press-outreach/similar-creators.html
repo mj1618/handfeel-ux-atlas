@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Similar creators (lookalike search)</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h2, h3 { margin: 0; }
+.like { display: grid; gap: var(--sp-3); padding: var(--sp-5); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+.like h2 { font-size: var(--fs-16); }
+.seeds { display: flex; flex-wrap: wrap; gap: var(--sp-3); }
+.seed { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-2) var(--sp-2) var(--sp-2) var(--sp-3); border: 1px solid var(--accent); border-radius: var(--r-md); background: var(--wash-accent); min-width: 0; max-width: 100%; }
+.seed .ui-two { min-width: 0; }
+.add { flex: 0 1 300px; min-width: 220px; align-self: center; }
+.hits:not([hidden]) { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.hit { display: grid; grid-template-columns: 44px minmax(0, 1.1fr) minmax(0, 1.5fr) auto; gap: var(--sp-2) var(--sp-4); align-items: center; padding: var(--sp-4) 0; border-bottom: 1px solid var(--line); }
+.hit h3 { font-size: var(--fs-16); line-height: var(--lh-16); overflow-wrap: anywhere; }
+.why { margin: 0; } .why b { font-weight: var(--fw-strong); }
+.acts { display: flex; gap: var(--sp-2); }
+.new { animation: in var(--dur-3) var(--ease-out); }
+@keyframes in { from { background: var(--wash-accent); } }
+@media (prefers-reduced-motion: reduce) { .new { animation: none; } }
+.head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--sp-3); }
+.head h2 { font-size: var(--fs-16); }
+@media (max-width: 860px) {
+  .hit { grid-template-columns: 44px minmax(0, 1fr); } .why, .acts { grid-column: 1 / -1; }
+  .acts > * { flex: 1; } .seed, .add { flex: 1 1 100%; } .seed .ui-two { flex: 1; } .like { padding: var(--sp-4); }
+}
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Find more like these</h1></div></header>
+  <section class="like" aria-labelledby="l1"><h2 id="l1">Influencers who worked for you</h2><div class="seeds" id="seeds"></div></section>
+  <section class="ui-stack" aria-labelledby="n">
+    <div class="head"><h2 id="n" aria-live="polite"></h2><span class="ui-segment" role="group" aria-label="Followers" id="size"><button type="button" aria-pressed="true" data-value="any">Any size</button><button type="button" aria-pressed="false" data-value="small">Smaller</button><button type="button" aria-pressed="false" data-value="big">Bigger</button></span></div>
+    <ul class="hits" id="hits"></ul>
+    <div class="ui-empty" id="none" hidden><i data-ui-icon="users"></i><h3 id="none-t"></h3><p id="none-p"></p><div class="ui-empty__actions"><button class="ui-btn" id="none-b" type="button"></button></div></div>
+  </section>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const plural = (n, one, many = one + 's') => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+const initials = (n) => n.split(' ').map((w) => w[0]).slice(0, 2).join('');
+const avatar = (n, size = '') => `<span class="ui-avatar ${size} ui-avatar--${[...n].reduce((a, c) => a + c.charCodeAt(0), 0) % 6 + 1}" aria-hidden="true">${initials(n)}</span>`;
+// share of the other one's audience that is the same, by pair; topics; followers
+const people = {
+  tessa: ['Tessa Marchetti', 64200, ['weeknight dinners', 'one-pan meals'], '214 orders in October'],
+  ruth: ['Ruth Abelard', 8900, ['bread', 'slow cooking'], '61 orders in November'],
+  jack: ['Jack Tremaine', 132000, ['repairs', 'home'], '180 orders in November'],
+  priya: ['Priya Raghunathan', 38700, ['weeknight dinners', 'Indian cooking', 'small kitchens'], '', { tessa: 34, ruth: 9, jack: 5 }],
+  lewis: ['Lewis Okafor', 21300, ['one-pan meals', 'budget meals'], '', { tessa: 27, ruth: 6, jack: 11 }],
+  sunday: ['The Sunday Table (Annika and Bartholomew Wetherington)', 204500, ['weeknight dinners', 'slow cooking', 'baking'], '', { tessa: 22, ruth: 31, jack: 4 }],
+  mei: ['Mei-Lin Cho', 91800, ['one-pan meals', 'wok cooking'], '', { tessa: 19, ruth: 3, jack: 6 }],
+  cooper: ['Cooper Vance', 47100, ['one-pan meals', 'camping'], '', { tessa: 12, ruth: 4, jack: 24 }],
+  noor: ['Noor Haddad', 55600, ['home', 'small kitchens'], '', { tessa: 14, ruth: 5, jack: 29 }],
+  ola: ['Ola Bergström', 12400, ['bread', 'baking'], '', { tessa: 7, ruth: 46, jack: 2 }],
+  gus: ['Gus Paredes', 28900, ['repairs', 'camping'], '', { tessa: 3, ruth: 2, jack: 41 }],
+  ivy: ['Ivy Castellano', 173000, ['weeknight dinners', 'budget meals'], '', { tessa: 25, ruth: 8, jack: 9 }],
+  hamish: ['Hamish Dell', 118000, ['barbecue', 'slow cooking'], '', { tessa: 11, ruth: 18, jack: 16 }],
+  fern: ['Fern Adeyemi', 6700, ['small kitchens', 'one-pan meals'], '', { tessa: 21, ruth: 7, jack: 8 }],
+};
+const P = Object.fromEntries(Object.entries(people).map(([id, [name, followers, topics, orders, share]]) => [id, { id, name, followers, topics, orders, share }]));
+const past = ['tessa', 'ruth', 'jack'];
+let seeds = ui.state === 'start' ? [] : ['tessa'], no = ui.state === 'none-left' ? Object.keys(P).filter((k) => !past.includes(k)) : [], size = 'any', listed = new Set(), fresh = '';
+const first = (n) => n.startsWith('The ') ? 'The Sunday Table' : n.split(' ')[0];
+const overlap = (a, b) => a.share?.[b.id] ?? b.share?.[a.id] ?? a.topics.filter((t) => b.topics.includes(t)).length * 13 + 4;
+function rank() {
+  const s = seeds.map((k) => P[k]), avg = s.reduce((a, p) => a + p.followers, 0) / s.length;
+  return Object.values(P).filter((p) => !seeds.includes(p.id) && !past.includes(p.id) && !no.includes(p.id) && (size === 'any' || (size === 'small' ? p.followers < avg : p.followers > avg)))
+    .map((p) => {
+      const best = [...s].sort((a, b) => overlap(p, b) - overlap(p, a))[0], topics = p.topics.filter((t) => s.some((x) => x.topics.includes(t)));
+      const against = no.flatMap((k) => P[k].topics).filter((t) => p.topics.includes(t) && !topics.includes(t)).length;
+      return { p, best, topics, share: overlap(p, best), score: s.reduce((a, b) => a + overlap(p, b), 0) / s.length + topics.length * 12 - against * 15 };
+    }).filter((r) => r.score > 14).sort((a, b) => b.score - a.score);
+}
+function draw() {
+  $('#seeds').innerHTML = seeds.map((k) => { const p = P[k]; return `<div class="seed">${avatar(p.name.replace('The ', ''))}<span class="ui-two"><span><b>${esc(p.name)}</b></span><small>${p.orders ? 'Brought ' + p.orders : p.topics.join(', ')}</small></span><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-off="${k}" aria-label="Stop looking like ${esc(p.name)}">${ui.icon('x', 'sm')}</button></div>`; }).join('')
+    + past.filter((k) => !seeds.includes(k)).map((k) => `<button class="ui-btn ui-btn--wrap" type="button" data-more="${k}">${ui.icon('plus', 'sm')}${esc(P[k].name)}<span class="ui-muted">${P[k].orders.split(' in')[0]}</span></button>`).join('');
+  const r = seeds.length ? rank() : [], shown = r.slice(0, 6);
+  $('#size').hidden = !seeds.length || (!r.length && size === 'any');
+  $('#n').textContent = !seeds.length ? '' : r.length ? `${plural(r.length, 'influencer')} like ${seeds.length === 1 ? first(P[seeds[0]].name) : 'these ' + seeds.length}` : '';
+  $('#hits').innerHTML = shown.map(({ p, best, topics, share }) => `<li class="hit ${fresh === p.id ? 'new' : ''}">${avatar(p.name.replace('The ', ''), 'ui-avatar--lg')}
+    <div><h3 tabindex="-1" id="h-${p.id}">${esc(p.name)}</h3><span class="ui-small ui-muted ui-num">${p.followers.toLocaleString('en-AU')} followers</span></div>
+    <p class="why"><b>${share}% of their followers also follow ${esc(first(best.name))}</b><br><span class="ui-small ui-muted">${topics.length ? 'Both post about ' + topics.join(' and ') : 'Posts about ' + p.topics.join(' and ')}</span></p>
+    <div class="acts"><button class="ui-btn ui-btn--toggle" type="button" data-list="${p.id}" aria-pressed="${listed.has(p.id)}" aria-label="Shortlist ${esc(p.name)}">${ui.icon(listed.has(p.id) ? 'check' : 'plus', 'sm')}${listed.has(p.id) ? 'Shortlisted' : 'Shortlist'}</button><button class="ui-btn" type="button" data-more="${p.id}" aria-label="More like ${esc(p.name)}">More like this</button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-no="${p.id}" data-ui-tip="Not like this" aria-label="Not like ${esc(p.name)}">${ui.icon('thumb-down')}</button></div></li>`).join('');
+  fresh = ''; $('#none').hidden = !!r.length; $('#hits').hidden = !r.length;
+  $('#none-t').textContent = seeds.length ? 'Nobody else is close enough' : 'Choose somebody who worked well';
+  $('#none-p').textContent = !seeds.length ? 'We look for influencers whose followers and topics are close to theirs.' : no.length ? `You turned ${plural(no.length, 'person', 'people')} down.` : 'Add a second influencer above, or allow any size.';
+  const b = $('#none-b'); b.hidden = !!seeds.length && !no.length && size === 'any'; b.textContent = !seeds.length ? 'Start with Tessa Marchetti' : no.length ? 'Bring them back' : 'Any size';
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.more) { seeds.push(d.more); draw(); ui.settle($('#hits')); $(`[data-off="${d.more}"]`)?.focus(); ui.toast(`Now also like ${first(P[d.more].name)}`, { action: 'Undo', onAction() { seeds = seeds.filter((k) => k !== d.more); draw(); } }); }
+  if (d.off) { seeds = seeds.filter((k) => k !== d.off); draw(); ($(`[data-more="${d.off}"]`) || $('#seeds button'))?.focus(); }
+  if (d.no) {
+    const at = $$('#hits [data-no]').indexOf(b); no.push(d.no); draw(); ui.settle($('#hits')); ($$('#hits [data-no]')[at] || $$('#hits [data-no]').at(-1) || $('#none-b')).focus();
+    ui.toast(`${first(P[d.no].name)} is gone, and others like that move down`, { action: 'Undo', onAction() { no = no.filter((k) => k !== d.no); fresh = d.no; draw(); } });
+  }
+  if (d.list) { listed.has(d.list) ? listed.delete(d.list) : listed.add(d.list); draw(); $(`[data-list="${d.list}"]`).focus(); if (listed.has(d.list)) ui.say(`${P[d.list].name} is on your shortlist`); }
+  if (b.id === 'none-b') { if (!seeds.length) seeds = ['tessa']; else if (no.length) no = []; else { $('#size [data-value=any]').click(); return; } draw(); }
+});
+$('#size').addEventListener('ui:change', (e) => { size = e.detail.value; draw(); });
+draw();
+</script>
+</body>
+</html>

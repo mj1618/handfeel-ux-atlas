@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carbon reduction planner, what if</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+[hidden] { display: none !important; }
+h1:focus, h2:focus { outline: 0; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-12); display: grid; gap: var(--sp-6); }
+.wrap > *, .stack > * { min-width: 0; }
+.stack { display: grid; gap: var(--sp-4); align-content: start; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 31px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.big { margin: 0; font-size: 44px; line-height: 50px; font-weight: var(--fw-strong); letter-spacing: -.025em; font-variant-numeric: tabular-nums; }
+.big small { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-regular); letter-spacing: 0; color: var(--text-muted); }
+.fine { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-3); }
+.s1 { --k: var(--c2); } .s2 { --k: var(--c4); } .s3 { --k: var(--c1); }
+.key { width: 12px; height: 12px; border-radius: 3px; background: var(--k); display: inline-block; flex: none; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-10); gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 28px; } .big { font-size: 38px; line-height: 44px; } }
+/* ---- this option ---- */
+.wrap { max-width: 920px; gap: var(--sp-6); }
+.sum { position: sticky; top: 0; z-index: 2; background: var(--surface); padding: var(--sp-3) 0 var(--sp-4); border-bottom: 1px solid var(--line-press); display: grid; gap: var(--sp-3); }
+.line { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-6); justify-content: space-between; align-items: end; }
+.track { position: relative; height: 32px; background: repeating-linear-gradient(-45deg, var(--surface-2) 0 5px, var(--surface) 5px 9px); border: 1px solid var(--line); border-radius: 4px; }
+.track i { position: absolute; inset: -1px auto -1px -1px; background: var(--accent); border-radius: 4px 0 0 4px; transition: width var(--dur-2) var(--ease-out); }
+.track b { position: absolute; top: -6px; bottom: -6px; width: 3px; margin-left: -1px; background: var(--text); outline: 2px solid var(--surface); }
+.sc { margin-top: 6px; position: relative; height: 18px; font-size: var(--fs-13); color: var(--text-muted); } .sc span { position: absolute; transform: translateX(-50%); white-space: nowrap; } .sc span:last-child { right: 0; transform: none; }
+.ms { list-style: none; margin: 0; padding: 0; } .ms > li { border-bottom: 1px solid var(--line); padding: var(--sp-4) 0; display: grid; grid-template-columns: 44px minmax(0, 1fr) 100px; gap: var(--sp-1) var(--sp-3); align-items: start; }
+.ms .t { cursor: pointer; } .ms .t b { font-size: var(--fs-16); font-weight: var(--fw-strong); line-height: 24px; display: block; } .ms .out { text-align: right; line-height: 24px; font-size: var(--fs-16); font-weight: var(--fw-strong); } .ms .off { color: var(--text-muted); font-weight: var(--fw-regular); }
+.amt { grid-column: 2 / -1; display: grid; grid-template-columns: minmax(0, 1fr) 150px; gap: var(--sp-4); align-items: center; padding-top: var(--sp-2); } .amt output { text-align: right; }
+.end { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--sp-3); }
+@media (max-width: 640px) { .ms > li { grid-template-columns: 44px minmax(0, 1fr) 72px; } .amt { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr); gap: 0; } .amt output { text-align: left; } .track { height: 26px; } .end .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="sum"><div class="line"><div><p class="p ui-muted">Harrow Goods in 2030, with these changes</p><h1 class="big" tabindex="-1"><span id="now"></span> <small>tonnes a year</small></h1></div><p class="p" id="gap" role="status"></p></div>
+    <div><div class="track" id="tr" role="img"><i id="fill"></i><b id="goal"></b></div><div class="sc"><span id="gl">Goal 260</span><span>Today 372</span></div></div></div>
+  <section><h2 class="h2">What could we change?</h2><ul class="ms" id="ms"></ul></section>
+  <div class="end"><p class="p" id="cost"></p><button class="ui-btn ui-btn--primary ui-btn--lg" id="save">Save this plan</button></div>
+  <p class="fine">Example data. Savings and prices are estimates.</p>
+</main>
+<script>
+/* ---- the same in every option for a company: Harrow Goods, 24 people, an online shop and one store, 2026 ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+const D = [
+  { k: 'goods', n: 'Goods we buy', s: 3, t: 168, was: 172, est: 1, parts: [['Ceramics and glass', 71], ['Textiles', 46], ['Furniture', 33], ['Packaging', 18]], by: [118, 50, 0] },
+  { k: 'freight', n: 'Freight', s: 3, t: 74, was: 61, parts: [['By air', 48], ['By sea', 17], ['By road', 9]], by: [55, 19, 0] },
+  { k: 'vans', n: 'Our vans', s: 1, t: 36.4, was: 41, parts: [['Deliveries to customers', 26.4], ['Between the store and the warehouse', 10]], by: [26.4, 10, 0] },
+  { k: 'power', n: 'Electricity', s: 2, t: 32, was: 44.2, parts: [['Warehouse', 19], ['Store', 8], ['Office', 5]], by: [19, 8, 5] },
+  { k: 'flights', n: 'Business flights', s: 3, t: 22, was: 26, parts: [['Long flights', 15], ['Short flights', 7]], by: [9, 2, 11] },
+  { k: 'gas', n: 'Gas heating', s: 1, t: 19.8, was: 21.8, parts: [['Warehouse', 14.8], ['Office', 5]], by: [14.8, 0, 5] },
+  { k: 'commute', n: 'Getting to work', s: 3, t: 14.4, was: 18.6, est: 1, parts: [['By car', 12.6], ['By bus and train', 1.8]], by: [6.4, 4, 4] },
+  { k: 'waste', n: 'Waste', s: 3, t: 5.4, was: 6.4, est: 1, parts: [], by: [3.4, 1.5, .5] }];
+const SCOPE = { 1: ['Scope 1', 'Burned by us'], 2: ['Scope 2', 'Electricity we buy'], 3: ['Scope 3', 'Everything else we cause'] };
+const ALL = 372;
+const t1 = (v) => v.toLocaleString('en-AU', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const pc = (v, of = ALL) => { const x = v / of * 100; return x < 1 ? 'under 1%' : Math.round(x) + '%'; };
+const change = (d) => { const x = d.t - d.was; return Math.abs(x) < .05 ? 'same as 2025' : `${t1(Math.abs(x))} t ${x > 0 ? 'more' : 'less'} than 2025`; };
+/* ---- this option ---- */
+const GOAL = 260, S = ui.state;
+/* top: what is saved at the full amount, in tonnes. year: what it costs (or saves) a year at the full amount */
+const M = [
+  { k: 'sea', n: 'Send goods by sea instead of by air', why: 'Air freight causes 48 tonnes today', top: 44, year: -21000, max: 100, step: 10, say: (v) => `${v}% of air freight`, v: 50, on: 1 },
+  { k: 'sup', n: 'Choose suppliers with lower emissions', why: 'Goods we buy cause 168 tonnes today', top: 34, year: 18000, max: 20, step: 5, say: (v) => `${v}% lower on average`, v: 10 },
+  { k: 'power', n: 'Buy renewable electricity', why: 'Electricity causes 32 tonnes today', top: 32, year: 4200, max: 100, step: 25, say: (v) => `${v}% of what we use`, v: 100, on: 1 },
+  { k: 'vans', n: 'Replace vans with electric ones', why: 'Our 4 vans cause 36 tonnes today', top: 28, year: 9600, max: 4, step: 1, say: (v) => `${v} of 4 vans`, v: 2 },
+  { k: 'heat', n: 'Heat the warehouse with a heat pump', why: 'Gas there causes 15 tonnes today', top: 11, year: 2500 },
+  { k: 'train', n: 'Take the train instead of short flights', why: 'Short flights cause 7 tonnes today', top: 6, year: 1300, max: 100, step: 25, say: (v) => `${v}% of short flights`, v: 100 }];
+if (S === 'nothing-chosen') M.forEach((m) => { m.on = 0; }); if (S === 'goal-reached') { M[0].v = 80; M[1].on = 1; M[3].on = 1; M[3].v = 3; M[4].on = 1; M[1].v = 15; }
+const part = (m) => m.max ? m.v / m.max : 1, cut = (m) => m.top * part(m), cash = (v) => ui.money(Math.abs(v)).replace(/\.00$/, '');
+$('ms').innerHTML = M.map((m) => `<li data-k="${m.k}"><input class="ui-switch" type="checkbox" role="switch" id="s-${m.k}" ${m.on ? 'checked' : ''}><label class="t" for="s-${m.k}"><b>${m.n}</b><span class="fine">${m.why}</span></label><span class="out n"></span>${m.max ? `<div class="amt"><input class="ui-range" type="range" aria-label="${m.n}: how much" min="${m.step}" max="${m.max}" step="${m.step}" value="${m.v}"><output class="n"></output></div>` : ''}</li>`).join('');
+function draw() {
+  const on = M.filter((m) => m.on), v = ALL - on.reduce((a, m) => a + cut(m), 0), left = v - GOAL, y = on.reduce((a, m) => a + m.year * part(m), 0);
+  $('now').textContent = Math.round(v); $('fill').style.width = `calc(${v / ALL * 100}% + 1px)`; $('goal').style.left = $('gl').style.left = GOAL / ALL * 100 + '%'; $('tr').setAttribute('aria-label', `${Math.round(v)} of 372 tonnes, goal 260`);
+  $('gap').innerHTML = left <= .5 ? `<span class="ui-badge ui-badge--good">${ui.icon('check', 'sm')}Goal reached</span>` : on.length ? `<b>${Math.round(left)} tonnes</b> above the goal` : 'Switch something on to see what it does';
+  for (const m of M) { const li = document.querySelector(`[data-k="${m.k}"]`), o = li.querySelector('.out'); o.textContent = `−${Math.round(cut(m))} t`; o.classList.toggle('off', !m.on); const a = li.querySelector('.amt'); if (a) { a.hidden = !m.on; a.querySelector('output').textContent = m.say(m.v); a.querySelector('input').setAttribute('aria-valuetext', `${m.say(m.v)}, ${Math.round(cut(m))} tonnes less`); } }
+  $('cost').innerHTML = !on.length ? 'Nothing chosen yet' : Math.round(y) ? `${y > 0 ? 'Costs' : 'Saves'} about <b class="n">${cash(Math.round(y / 100) * 100)}</b> a year` : 'Costs nothing extra'; $('save').disabled = !on.length;
+}
+$('ms').addEventListener('input', (e) => { const m = M.find((x) => x.k === e.target.closest('li').dataset.k); if (e.target.type === 'range') m.v = +e.target.value; else m.on = e.target.checked; draw(); });
+$('save').onclick = () => ui.toast(`Plan saved: ${$('now').textContent} tonnes in 2030`, { kind: 'good' });
+draw();
+</script>
+</body>
+</html>

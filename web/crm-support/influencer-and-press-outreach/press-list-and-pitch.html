@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Press contacts and pitch</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h2, h3 { margin: 0; }
+.tools { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; }
+.tools .ui-control { flex: 1 1 240px; max-width: 340px; }
+.last { display: block; overflow-wrap: anywhere; }
+.bar { position: sticky; bottom: 0; z-index: 3; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-4); padding: var(--sp-3) var(--sp-4); background: var(--surface-float); border: 1px solid var(--line); border-radius: var(--r-lg) var(--r-lg) 0 0; box-shadow: var(--shadow); }
+.bar[hidden] { display: none; }
+.write { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: var(--sp-6); align-items: start; }
+.to { display: grid; gap: var(--sp-1); margin: 0; padding: 0; list-style: none; }
+.to button { width: 100%; display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-2) var(--sp-3); border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; min-height: 56px; }
+.to button:hover { background: var(--wash-1); } .to button[aria-current=true] { background: var(--wash-accent); }
+.to .ui-two { flex: 1; min-width: 0; } .to .ui-icon { flex: none; color: var(--good); }
+.letter { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); padding: var(--sp-6); display: grid; gap: var(--sp-5); }
+.own { border-radius: var(--r-md); background: var(--wash-accent); padding: var(--sp-4); display: grid; gap: var(--sp-2); }
+.own .ui-textarea { background: var(--surface); }
+.send { display: flex; flex-wrap: wrap; gap: var(--sp-4); align-items: end; justify-content: space-between; }
+.send .when { display: flex; flex-wrap: wrap; gap: var(--sp-3); }
+.send .when .ui-field { width: 170px; }
+.tally { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-8); align-items: baseline; }
+.tally h2 { font-size: var(--fs-20); line-height: var(--lh-20); }
+.ans { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) 116px; gap: var(--sp-2) var(--sp-4); align-items: center; padding: var(--sp-3) 0; border-top: 1px solid var(--line); }
+.ans blockquote { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 860px) {
+  .write { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); } .letter { padding: var(--sp-4); }
+  .to { display: flex; overflow-x: auto; margin-inline: calc(var(--sp-4) * -1); padding: 2px var(--sp-4) var(--sp-2); } .to li { flex: none; max-width: 220px; }
+  .to button { border: 1px solid var(--line); }
+  .ans { grid-template-columns: minmax(0, 1fr); } .send .when, .send .when .ui-field, .send > .ui-btn { width: 100%; } .send .when .ui-field { flex: 1 1 130px; width: auto; }
+  .bar { margin-inline: calc(var(--sp-4) * -1); border-radius: 0; border-inline: 0; } .bar .ui-btn { flex: 1 1 100%; }
+}
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Free pan repairs: press</h1></div></header>
+  <div class="ui-tabs" role="tablist" aria-label="Steps" id="tabs"><button class="ui-tab" role="tab" aria-controls="p1" data-value="p1">Contacts</button><button class="ui-tab" role="tab" aria-controls="p2" data-value="p2">Pitch <span class="ui-tab__n" id="t2"></span></button><button class="ui-tab" role="tab" aria-controls="p3" data-value="p3">Answers <span class="ui-tab__n" id="t3"></span></button></div>
+  <section id="p1" class="ui-stack">
+    <div class="tools" id="tools"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" placeholder="Name, paper or topic" aria-label="Find a journalist"></div>
+      <span class="ui-segment" role="group" aria-label="Writes about" id="beat"><button type="button" aria-pressed="true" data-value="all">All</button><button type="button" aria-pressed="false" data-value="Home">Home</button><button type="button" aria-pressed="false" data-value="Food">Food</button><button type="button" aria-pressed="false" data-value="Business">Business</button></span></div>
+    <div class="ui-tablewrap" id="wrap"><table class="ui-table ui-table--roomy ui-table--reflow"><thead><tr><th class="is-check"><span class="ui-sr">Choose</span></th><th>Journalist</th><th>Last article</th><th>You and them</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <div class="ui-empty" id="none" hidden></div>
+    <div class="bar" id="bar" data-ui-foot hidden><b id="bar-t" aria-live="polite"></b><button class="ui-btn ui-btn--primary" id="go"></button></div>
+  </section>
+  <section id="p2" hidden>
+    <div class="ui-empty" id="p2-none"><i data-ui-icon="mail"></i><h3>Nobody chosen yet</h3><p>Tick the journalists who write about homes, food or repairs.</p><div class="ui-empty__actions"><button class="ui-btn" type="button" data-tab="p1">Choose contacts</button></div></div>
+    <div class="write" id="write"><ul class="to" id="to" aria-label="Recipients"></ul>
+      <div class="ui-stack ui-stack--lg"><div class="letter">
+        <div class="ui-field"><label class="ui-label" for="subj">Subject</label><input class="ui-input" id="subj" value="Free pan repairs from 12 January"></div>
+        <div class="own"><label class="ui-label" for="own" id="own-l"></label><textarea class="ui-textarea" id="own" rows="3"></textarea><div><button class="ui-btn ui-btn--sm" type="button" id="use">Start from their last article</button></div></div>
+        <div class="ui-field"><label class="ui-label" for="body">For everybody</label><textarea class="ui-textarea" id="body" rows="8">From Tuesday 12 January, Marlow Cookware repairs any steel pan for free, whoever made it. People bring it to our workshop in Geelong or post it.
+
+We expect 4,000 pans in the first year. Loose handles and warped bases are the most common faults.
+
+Imogen Kerr, 03 5550 0142
+Pictures: marlow.example/press</textarea></div></div>
+        <div class="send"><div class="when"><div class="ui-field"><label class="ui-label" for="emb">Not to print before</label><div class="ui-control" data-ui-date id="emb-d"><input class="ui-input" id="emb" data-value="2027-01-12" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+          <div class="ui-field"><label class="ui-label" for="emb-t">Time</label><span class="ui-select"><select id="emb-t"><option>12:01 am</option><option selected>6:00 am</option><option>9:00 am</option></select></span></div></div>
+          <button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="send"></button></div></div></div>
+  </section>
+  <section id="p3" class="ui-stack" hidden></section>
+</main>
+<dialog class="ui-dialog" id="sure" aria-labelledby="sure-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="sure-t"></h2></div><div class="ui-dialog__body"><p id="sure-p"></p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Write them first</button><button class="ui-btn ui-btn--primary" data-ui-close="send">Send anyway</button></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const plural = (n, one, many = one + 's') => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+const initials = (n) => n.split(' ').map((w) => w[0]).slice(0, 2).join('');
+const avatar = (n, size = '') => `<span class="ui-avatar ${size} ui-avatar--${[...n].reduce((a, c) => a + c.charCodeAt(0), 0) % 6 + 1}" aria-hidden="true">${initials(n)}</span>`;
+const people = [
+  ['Karen Oduya', 'The Bay Courier', 'Home', 'Why nobody fixes a kettle any more', '14 Dec', 'Printed you twice', 'good'],
+  ['Marcus Thiele', 'Morning Ledger', 'Business', 'Small makers bring work back from overseas', '9 Dec', 'Printed you once', 'good'],
+  ['Yasmin Farrow', 'Kitchen & Table', 'Food', 'Eleven pans, one stove: which to keep', '18 Dec', 'Printed you once', 'good'],
+  ['Daniel Ruiz-Montgomery', 'Radio Corio, Saturday Repairs', 'Home', 'How to sharpen a mower blade', '19 Dec', 'Never written to', ''],
+  ['Beatrix Lang', 'Weekend Edition', 'Food', 'The best soups for hot days', '21 Dec', 'Never written to', ''],
+  ['Oliver Nash', 'Trade and Retail Weekly', 'Business', 'Shops that lend, mend and take back', '2 Dec', 'Never written to', ''],
+  ['Penny Achterberg', 'The Bay Courier', 'Home', 'Cricket club opens new nets', '20 Dec', 'Now writes about sport', 'warn'],
+  ['Simon Prowse', 'National Post-Record', 'Business', 'Steel prices, explained', '16 Dec', 'Asked for no emails', 'stop'],
+].map(([name, paper, beat, last, when, past, kind], id) => ({ id, name, paper, beat, last, when, past, kind, own: '', first: name.split(' ')[0] }));
+const chosen = new Set(ui.state === 'pitch' || ui.state === 'answers' ? [0, 1, 2, 3] : []);
+people[0].own = ui.state === 'pitch' ? 'I read your piece on kettles nobody fixes. We are about to try the opposite with pans.' : '';
+let beat = 'all', at = 0, answers = null;
+if (ui.state === 'answers') answers = [
+  { id: 0, s: 'yes', t: 'Yes please. Can I come to the workshop on the 6th with a photographer?', on: '22 Dec' }, { id: 1, s: 'ask', t: 'What does a repair cost you?', on: '22 Dec' },
+  { id: 2, s: 'open' }, { id: 3, s: 'shut' }];
+const who = () => [...chosen].map((i) => people[i]);
+function contacts() {
+  const l = ui.state === 'empty' && !contacts.imported ? [] : people.filter((p) => (beat === 'all' || p.beat === beat) && ui.matches(`${p.name} ${p.paper} ${p.beat} ${p.last}`, $('#q').value));
+  $('#tools').hidden = ui.state === 'empty' && !contacts.imported; $('#tools').style.display = $('#tools').hidden ? 'none' : '';
+  $('#rows').innerHTML = l.map((p) => `<tr><td class="is-check" data-m="check"><input class="ui-check" type="checkbox" id="c${p.id}" data-id="${p.id}" ${chosen.has(p.id) ? 'checked' : ''} ${p.kind === 'stop' ? 'disabled' : ''} aria-label="${esc(p.name)}, ${esc(p.paper)}"></td><td data-m="title"><label for="c${p.id}" class="ui-two ui-two--wrap"><span><b>${esc(p.name)}</b></span><small>${esc(p.paper)}, ${p.beat.toLowerCase()}</small></label></td>
+    <td data-m="meta"><span class="last">${esc(p.last)}</span><span class="ui-small ui-muted">${p.when}</span></td><td data-m="status">${p.kind === 'good' ? `<b>${p.past}</b>` : p.kind === 'warn' || p.kind === 'stop' ? `<span class="ui-badge ui-badge--${p.kind === 'warn' ? 'warn' : 'plain'}">${p.past}</span>` : `<span class="ui-muted">${p.past}</span>`}</td></tr>`).join('');
+  $('#wrap').hidden = !l.length; const e = $('#none'); e.hidden = !!l.length;
+  if (!l.length) e.innerHTML = $('#tools').hidden ? `${ui.art('people')}<h3>No press contacts yet</h3><p>Start with the papers, radio shows and websites that already wrote about you.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" type="button" id="import">Add 8 suggested contacts</button></div>` : `${ui.icon('search')}<h3>Nobody for “${esc($('#q').value)}”</h3><div class="ui-empty__actions"><button class="ui-btn" type="button" id="clear">Clear search</button></div>`;
+  marks();
+}
+function marks() {
+  $('#bar').hidden = !chosen.size; $('#bar-t').textContent = `${plural(chosen.size, 'journalist')} chosen`; $('#go').textContent = 'Write the pitch';
+  $('#t2').textContent = chosen.size || ''; $('#t3').textContent = answers ? answers.filter((a) => a.t && !a.done).length || '' : '';
+}
+function pitch() {
+  const l = who(); $('#p2-none').hidden = !!l.length; $('#write').style.display = l.length ? '' : 'none'; if (!l.length) return;
+  if (!chosen.has(at)) at = l[0].id;
+  $('#to').innerHTML = l.map((p) => `<li><button type="button" data-at="${p.id}" aria-current="${p.id === at}">${avatar(p.name)}<span class="ui-two"><span>${esc(p.name)}</span><small></small></span><span class="ok"></span></button></li>`).join('');
+  letter(); state();
+}
+function letter() { const p = people[at]; $('#own-l').textContent = `Only for ${p.first}`; $('#own').value = p.own; $('#own').placeholder = `Why ${p.first}? One sentence is enough.`; $('#use').hidden = !!p.own.trim(); }
+function state() {
+  who().forEach((p) => { const b = $(`[data-at="${p.id}"]`), ok = !!p.own.trim(); if (!b) return; $('small', b).textContent = ok ? 'Personal line written' : 'No personal line yet'; $('.ok', b).innerHTML = ok ? ui.icon('check', 'sm') : ''; });
+  $('#send').textContent = `Send ${plural(chosen.size, 'email')}`;
+}
+const word = { yes: 'Will write about it', ask: 'Asks something', open: 'Opened, no answer', shut: 'Not opened', new: 'Sent just now', again: 'Reminded today', told: 'You answered today' };
+function results() {
+  const el = $('#p3');
+  if (!answers) { el.innerHTML = `<div class="ui-empty">${ui.icon('send')}<h3>Nothing sent yet</h3><p>Answers, and who opened your email, appear here.</p></div>`; return; }
+  const yes = answers.filter((a) => a.s === 'yes').length, need = answers.filter((a) => a.t && !a.done).length;
+  el.innerHTML = `<div class="tally"><h2>${need ? `${need} ${need === 1 ? 'journalist waits' : 'journalists wait'} for your answer` : answers.every((a) => a.s === 'new') ? `${plural(answers.length, 'email')} sent` : 'Nobody waits for you'}</h2><span class="ui-muted">${yes ? `${yes} will write about it, not before 12 January, 6:00 am` : 'Give them two working days before a reminder'}</span></div>
+    <div>${answers.map((a) => { const p = people[a.id], s = a.done || a.s; return `<div class="ans"><div class="ui-person">${avatar(p.name)}<span class="ui-two"><span><b>${esc(p.name)}</b></span><small>${esc(p.paper)}</small></span></div><div>${a.t ? `<blockquote>“${esc(a.t)}”</blockquote>` : ''}<span class="ui-small ${a.t && !a.done ? 'ui-strong' : 'ui-muted'}">${word[s]}${a.on && !a.done ? ', ' + a.on : ''}</span></div>${a.t && !a.done ? `<button class="ui-btn" type="button" data-ans="${a.id}">Answer</button>` : (a.s === 'open' || a.s === 'shut') && !a.done ? `<button class="ui-btn" type="button" data-rem="${a.id}">Remind</button>` : ''}</div>`; }).join('')}</div>
+    ${answers.some((a) => a.s === 'open') ? '<p class="ui-small ui-muted">Some mail programs open emails by themselves, so “opened” is a guess.</p>' : ''}`;
+}
+const tab = (id) => { $(`#tabs [data-value=${id}]`).click(); window.scrollTo(0, 0); };
+$('#tabs').addEventListener('ui:change', (e) => { if (e.detail.value === 'p2') pitch(); if (e.detail.value === 'p3') results(); });
+$('#q').addEventListener('input', contacts); $('#beat').addEventListener('ui:change', (e) => { beat = e.detail.value; contacts(); });
+$('#rows').addEventListener('change', (e) => { const id = +e.target.dataset.id; e.target.checked ? chosen.add(id) : chosen.delete(id); marks(); });
+$('#own').addEventListener('input', () => { people[at].own = $('#own').value; $('#use').hidden = !!$('#own').value.trim(); state(); });
+const send = () => { answers = who().map((p) => ({ id: p.id, s: 'new' })); const old = new Set(chosen); chosen.clear(); contacts(); tab('p3'); ui.toast(`${plural(answers.length, 'email')} sent`, { kind: 'good', action: 'Undo', ms: 10000, onAction() { answers = null; old.forEach((i) => chosen.add(i)); contacts(); tab('p2'); } }); };
+$('#send').addEventListener('click', () => {
+  if ($('#emb').getAttribute('aria-invalid') === 'true') return $('#emb').focus();
+  const no = who().filter((p) => !p.own.trim()); if (!no.length) return send();
+  $('#sure-t').textContent = no.length === 1 ? `Nothing personal for ${no[0].name}` : `Nothing personal for ${no.length} of ${chosen.size}`;
+  $('#sure-p').textContent = `${no.map((p) => p.first).join(', ')} will get the same words as everybody else.`; ui.open('sure');
+});
+$('#sure').addEventListener('close', (e) => { if (e.target.returnValue === 'send') send(); else { const p = who().find((x) => !x.own.trim()); if (p) { at = p.id; pitch(); $('#own').focus(); } } });
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'go') tab('p2'); if (b.dataset.tab) tab(b.dataset.tab);
+  if (b.dataset.at) { at = +b.dataset.at; $$('#to button').forEach((x) => x.setAttribute('aria-current', x === b)); letter(); }
+  if (b.id === 'use') { const p = people[at]; ui.write($('#own'), `I read “${p.last}”. `); p.own = $('#own').value; b.hidden = true; state(); $('#own').focus(); $('#own').setSelectionRange(9999, 9999); }
+  if (b.id === 'import') { contacts.imported = true; contacts(); $('#q').focus(); }
+  if (b.id === 'clear') { $('#q').value = ''; contacts(); $('#q').focus(); }
+  for (const [k, v, t] of [['ans', 'told', 'Answer sent to'], ['rem', 'again', 'Reminder sent to']]) if (b.dataset[k]) { const a = answers.find((x) => x.id === +b.dataset[k]); a.done = v; results(); marks(); ui.settle($('#p3')); ($('#p3 button') || $('#tabs [aria-selected=true]')).focus(); ui.toast(`${t} ${people[a.id].name}`, { action: 'Undo', onAction() { delete a.done; results(); marks(); } }); }
+});
+contacts(); pitch(); results();
+addEventListener('load', () => { if (ui.state === 'pitch') tab('p2'); if (ui.state === 'answers') { chosen.clear(); marks(); tab('p3'); } });
+</script>
+</body>
+</html>

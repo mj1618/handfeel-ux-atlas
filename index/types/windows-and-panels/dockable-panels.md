@@ -83,6 +83,7 @@ One panel fills the screen, with all panels in a row at the bottom. "Keep on top
 - foldable: Main panel on one half, tabs of the others on the other half.
 - terminal: Panes that move with a prefix key and an arrow.
 - kiosk: Fixed layout set by the owner. Visitors move nothing.
+- Equivalent to [Add-on side panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/extension-and-add-on-panels/side-panel.md) in Extensions and add-ons inside another app: An outside tool in a panel beside your work. It follows the record you open.
 
 ## Also consider
 

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare two places</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+[hidden] { display: none !important; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; } h1, h2 { text-wrap: balance; }
+h1 { font-size: 24px; line-height: 32px; letter-spacing: -.015em; font-weight: var(--fw-strong); } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.wrap { width: min(var(--w, 1120px), 100% - 64px); margin-inline: auto; } main.wrap { padding-block: 32px 64px; }
+.answer { font-size: 32px; line-height: 40px; letter-spacing: -.02em; font-weight: var(--fw-strong); text-wrap: balance; } .sub { font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); margin-top: 6px; max-width: 64ch; }
+@media (max-width: 640px) { .wrap { width: calc(100% - 32px); } main.wrap { padding-block: 20px 48px; } h1 { font-size: 22px; line-height: 28px; } .answer { font-size: 26px; line-height: 32px; } }
+.site { border-bottom: 1px solid var(--line); } .site .wrap { display: flex; align-items: center; min-height: 56px; } .brand { display: flex; align-items: center; gap: 10px; font-size: var(--fs-16); font-weight: var(--fw-strong); color: var(--text); text-decoration: none; } .brand svg { width: 24px; height: 24px; color: var(--accent); flex: none; }
+h1 { font-size: 32px; line-height: 40px; letter-spacing: -.02em; } @media (max-width: 640px) { h1 { font-size: 26px; line-height: 32px; } }
+.made { margin-top: 48px; color: var(--text-muted); font-size: var(--fs-13); }
+.wrap { --w: 880px; } .pick { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 12px; align-items: end; margin-top: 24px; } .pick .ui-label { display: flex; justify-content: flex-start; align-items: center; gap: 8px; } .sq { width: 12px; height: 12px; border-radius: 3px; background: var(--k); }
+.answer { margin-top: 36px; } .rows { margin-top: 28px; } .row { padding: 18px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 8px 32px; align-items: center; } .row h2 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); } .row h2 b { display: block; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; } .row.is-same h2 b { font-weight: 400; color: var(--text-muted); }
+.bars { display: grid; gap: 4px; position: relative; } .bars div { display: flex; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; } .bars div::before { content: ""; height: 16px; min-width: 2px; width: calc((100% - 84px) * var(--v)); background: var(--k); border-radius: 0 3px 3px 0; }
+.group { margin: 28px 0 8px; font-size: var(--fs-16); } .same { padding: 40px 0; }
+@media (max-width: 640px) { .pick { gap: 8px; } .answer { margin-top: 28px; } .row { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap"><a class="brand" href="#top"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="2" y="13" width="5" height="9" rx="1"/><rect x="9.5" y="8" width="5" height="14" rx="1"/><rect x="17" y="2" width="5" height="20" rx="1"/></svg>Statistics Arden</a></div></header>
+<main class="wrap" id="top">
+  <h1>Compare two places</h1>
+  <div class="pick"><div class="ui-field"><label class="ui-label" for="a"><span class="sq" style="--k:var(--c1)"></span>First</label><span class="ui-select"><select id="a"></select></span></div>
+    <button class="ui-btn ui-btn--lg ui-btn--icon" id="swap" data-ui-tip="Swap"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h12M13 4l3 3-3 3M16 13H4M7 10l-3 3 3 3"/></svg></button>
+    <div class="ui-field"><label class="ui-label" for="b"><span class="sq" style="--k:var(--c2)"></span>Second</label><span class="ui-select"><select id="b"></select></span></div></div>
+  <div id="out" aria-live="polite"></div>
+  <p class="made">Figures for 2026. Example data for an invented country.</p>
+</main>
+<script>
+const $ = id => document.getElementById(id), n0 = v => Math.round(v).toLocaleString('en-AU');
+/* one row for each district: people, median age, weekly rent, own their home, weekly pay, out of work, degree */
+const PLACES = { 'Elder Plains': [38200, 47, 365, 74, 1090, 3.4, 16], 'Fennick': [61500, 44, 420, 70, 1140, 5.9, 18], 'Harlow Vale': [152800, 36, 470, 58, 1210, 6.4, 23], 'Kestrel Hills': [97400, 43, 540, 76, 1480, 3.1, 37], 'Marlow': [84600, 40, 525, 69, 1330, 4.2, 29], 'Northgate': [268900, 35, 560, 52, 1350, 5.2, 34], 'Oakmere': [119300, 41, 495, 71, 1290, 4.0, 27], 'Port Ellery': [412700, 34, 690, 46, 1560, 4.6, 45], 'Riverton': [176500, 38, 510, 63, 1260, 4.9, 26], 'Saltford': [73900, 45, 445, 68, 1120, 6.8, 17], 'Tamsin Bay': [129400, 49, 625, 72, 1240, 3.7, 31], 'Westbrook': [214300, 37, 585, 55, 1420, 4.4, 41] };
+const ARDEN = [152458, 39, 545, 62, 1350, 4.7, 31];   /* for people: the average district */
+const pct = v => v + '%', NAMES = Object.keys(PLACES);
+const MEASURES = [['People', n0, 'people'], ['Median age', v => v + ' years', 'older'], ['Median weekly rent', v => '$' + n0(v), 'higher'], ['Own their home', pct, 'more'], ['Median weekly pay', v => '$' + n0(v), 'higher'], ['Out of work', v => v.toFixed(1) + '%', 'more'], ['Have a degree', pct, 'more']];
+const ALL = { ...PLACES, 'Arden, all districts': ARDEN };
+for (const id of ['a', 'b']) $(id).innerHTML = Object.keys(ALL).map(n => `<option>${n}</option>`).join('');
+$('a').value = 'Westbrook'; $('b').value = 'Harlow Vale';
+const DIFF = [d => n0(d) + (d === 1 ? ' person more' : ' more people'), d => d + (d === 1 ? ' year older' : ' years older'), d => '$' + n0(d) + ' dearer', d => d + ' points more', d => '$' + n0(d) + ' more', d => d + ' points more', d => d + ' points more'];
+const SAY = ['has more people', 'is older', 'has higher rents', 'has a higher share of home owners', 'has higher pay', 'has higher unemployment', 'has a higher share of graduates'];
+function draw() {
+  const a = $('a').value, b = $('b').value, A = ALL[a], B = ALL[b], nm = n => n.replace(', all districts', '');
+  if (a === b) { $('out').innerHTML = '<p class="same">Both are the same place. Choose another one to compare.</p>'; return; }
+  /* the size of a difference is measured against how far apart all districts are, so dollars and percent can be ranked together */
+  const rows = MEASURES.map((m, i) => { const all = NAMES.map(n => PLACES[n][i]), spread = Math.max(...all) - Math.min(...all), d = Math.round((A[i] - B[i]) * 10) / 10; return { i, d, size: Math.abs(d) / spread }; }).sort((p, q) => q.size - p.size);
+  const row = r => { const [label, fmt] = MEASURES[r.i], max = Math.max(A[r.i], B[r.i]); return `<section class="row ${r.size < .1 ? 'is-same' : ''}"><h2>${label}<b>${r.d === 0 ? 'The same' : `${nm(r.d > 0 ? a : b)}: ${DIFF[r.i](Math.abs(r.d))}`}</b></h2><div class="bars"><div style="--k:var(--c1);--v:${A[r.i] / max}"><span class="ui-sr">${nm(a)}</span>${fmt(A[r.i])}</div><div style="--k:var(--c2);--v:${B[r.i] / max}"><span class="ui-sr">${nm(b)}</span>${fmt(B[r.i])}</div></div></section>`; };
+  const big = rows.filter(r => r.size >= .1), small = rows.filter(r => r.size < .1), lead = rows.slice(0, 2);
+  const who = lead.map(r => nm(r.d > 0 ? a : b));
+  $('out').innerHTML = `<p class="answer">${!big.length ? `${nm(a)} and ${nm(b)} are much alike` : big.length === 1 ? `${who[0]} ${SAY[lead[0].i]}` : who[0] === who[1] ? `${who[0]} ${SAY[lead[0].i]} and ${SAY[lead[1].i]}` : `${who[0]} ${SAY[lead[0].i]}, ${who[1]} ${SAY[lead[1].i]}`}</p><div class="rows">${big.map(row).join('')}</div>${small.length ? `<h2 class="group">About the same</h2><div>${small.map(row).join('')}</div>` : ''}`;
+}
+for (const id of ['a', 'b']) $(id).addEventListener('change', draw);
+$('swap').addEventListener('click', () => { const v = $('a').value; $('a').value = $('b').value; $('b').value = v; draw(); });
+document.addEventListener('ui:state', () => { if (ui.state === 'country') $('b').value = 'Arden, all districts'; if (ui.state === 'same-place') $('b').value = 'Westbrook'; draw(); });
+</script>
+</body>
+</html>

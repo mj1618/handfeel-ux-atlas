@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wound assessment form</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus { outline: 0; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 260px; min-width: 0; display: grid; gap: 4px; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+.with-icon { display: flex; align-items: flex-start; gap: 8px; } .with-icon .ui-icon { flex: none; margin-top: 1px; } .h1.with-icon .ui-icon { margin-top: 6px; }
+.is-good .ui-icon, .is-good.ui-icon { color: var(--good); } .is-warn .ui-icon { color: var(--warn); } .is-bad .ui-icon { color: var(--bad); }
+.foot { margin: 0; color: var(--text-muted); font-size: var(--fs-12); }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* ---- this option ---- */
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: var(--sp-6) var(--sp-12); align-items: start; }
+.form { display: grid; gap: var(--sp-6); min-width: 0; } .form fieldset { min-width: 0; }
+.size { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-3); }
+.lab { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--sp-3); width: 100%; } .lab .quiet { font-weight: var(--fw-regular); }
+.seg { justify-self: start; max-width: 100%; }
+.score { position: sticky; top: var(--sp-6); display: grid; gap: var(--sp-4); } .score .fig { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); margin: 0; }
+.score dl { margin: 0; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } .score { position: static; padding-top: var(--sp-5); border-top: 1px solid var(--line); } }
+@media (max-width: 420px) { .size .ui-control__affix { padding-inline: 0 8px; } }
+</style>
+</head>
+<body>
+<main class="wrap" id="view">
+  <header class="head"><div><p class="quiet">George Tran, left heel</p><h1 class="h1" id="h" tabindex="-1">Wound check, 28 December</h1></div></header>
+  <div class="two"><form class="form" id="f" novalidate>
+    <div class="ui-field"><div class="size">
+      <div class="ui-field"><label class="ui-label" for="l">Length</label><div class="ui-control"><input class="ui-input ui-input--num" id="l" inputmode="decimal" autocomplete="off"><span class="ui-control__affix">cm</span></div><p class="ui-help">Last 2.7</p></div>
+      <div class="ui-field"><label class="ui-label" for="w">Width</label><div class="ui-control"><input class="ui-input ui-input--num" id="w" inputmode="decimal" autocomplete="off"><span class="ui-control__affix">cm</span></div><p class="ui-help">Last 1.9</p></div>
+      <div class="ui-field"><label class="ui-label" for="deep">Depth</label><div class="ui-control"><input class="ui-input ui-input--num" id="deep" inputmode="decimal" autocomplete="off"><span class="ui-control__affix">cm</span></div><p class="ui-help">Last 0.2</p></div></div>
+      <p class="ui-error" id="size-e" hidden><i data-ui-icon="alert sm"></i><span></span></p>
+      <p class="p with-icon is-warn" id="odd" hidden role="status"><i data-ui-icon="alert sm"></i><span><span id="odd-t"></span> <button class="ui-link" type="button" id="odd-b"></button></span></p>
+      <p class="quiet">Length runs from head to toe, width across.</p></div>
+    <fieldset class="ui-choices" id="tissue"><legend class="lab"><span>Worst tissue you see</span><span class="quiet">Last time granulation</span></legend>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="t" value="4"><span class="ui-choice__text"><span>Dead tissue</span><span class="ui-small ui-muted">Black, brown or tan, stuck to the wound</span></span></label>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="t" value="3"><span class="ui-choice__text"><span>Slough</span><span class="ui-small ui-muted">Yellow or white, in strings or clumps</span></span></label>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="t" value="2"><span class="ui-choice__text"><span>Granulation</span><span class="ui-small ui-muted">Pink or red, shiny and moist</span></span></label>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="t" value="1"><span class="ui-choice__text"><span>New skin</span><span class="ui-small ui-muted">Pink, growing in from the edge</span></span></label>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="t" value="0"><span>Closed</span></label></fieldset>
+    <div class="ui-field"><span class="ui-label lab"><span id="fl-l">Fluid</span><span class="quiet">Last time light</span></span><span class="ui-segment seg" role="group" aria-labelledby="fl-l" id="fluid"><button type="button" data-value="0" aria-pressed="false">None</button><button type="button" data-value="1" aria-pressed="false">Light</button><button type="button" data-value="2" aria-pressed="false">Moderate</button><button type="button" data-value="3" aria-pressed="false">Heavy</button></span></div>
+    <fieldset class="ui-choices" id="skin"><legend class="lab"><span>Skin around it</span><span class="quiet">Last time healthy</span></legend>
+      <label class="ui-choice"><input class="ui-check" type="checkbox" value="ok"><span>Healthy</span></label><label class="ui-choice"><input class="ui-check" type="checkbox" value="soft"><span>Soft and white from moisture</span></label><label class="ui-choice"><input class="ui-check" type="checkbox" value="red"><span>Red, warm or swollen</span></label></fieldset>
+    <p class="ui-error" id="more-e" hidden role="alert"><i data-ui-icon="alert sm"></i><span></span></p>
+    <div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg">Save check</button></div></form>
+  <aside class="score" aria-live="polite" id="score"></aside></div>
+  <p class="foot">Example data, not medical advice. The score is the PUSH Tool 3.0 for pressure wounds.</p>
+</main>
+<script>
+/* ---- the same people and dates in every option of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date, icon = ui.icon, TODAY = D.iso(D.today());
+const MON = (d) => D.MONTHS[d.getMonth()].slice(0, 3);
+const short = (s) => { const d = D.fromIso(s); return `${d.getDate()} ${MON(d)}`; };
+const say = (s) => `${short(s)} ${s.slice(0, 4)}`;
+const day = (s) => `${D.DAYS[D.fromIso(s).getDay()].slice(0, 3)} ${short(s)}`;
+const plus = (s, n) => D.iso(D.addDays(D.fromIso(s), n));
+const days = (a, b) => Math.round((D.fromIso(b) - D.fromIso(a)) / 864e5) + 1;
+const count = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const S = ui.state;
+/* Draw a part again and keep the focus where it was; when that control is gone, go to the heading. */
+const paint = (el, html, to) => {
+  const had = document.activeElement, inside = el.contains(had), id = to || had?.id;
+  el.innerHTML = html;
+  if (inside || to) (id && $(id) || el.querySelector('h1, h2'))?.focus({ preventScroll: !to });
+};
+/* George had a new knee on 2 November. In hospital the bed left a pressure wound on his left heel; at home he trains the knee. */
+const P = { name: 'George Tran', born: '1955-04-19', nurse: 'Tomas Reyes', physio: 'Ines Carvalho' };
+/* date, length and width in cm, depth in mm, worst tissue 0 to 4, fluid 0 to 3 */
+const CHECKS = [['2026-11-09', 4.2, 3.1, 4, 3, 2], ['2026-11-16', 4.1, 3.0, 4, 3, 2], ['2026-11-23', 3.8, 2.8, 3, 3, 2], ['2026-11-30', 3.6, 2.6, 3, 3, 1], ['2026-12-07', 3.3, 2.4, 3, 2, 1], ['2026-12-14', 3.0, 2.1, 2, 2, 1], ['2026-12-21', 2.7, 1.9, 2, 2, 1]].map(([d, l, w, deep, tissue, fluid]) => ({ d, l, w, deep, tissue, fluid }));
+const TISSUE = ['Closed', 'New skin', 'Granulation', 'Slough', 'Dead tissue'], FLUID = ['None', 'Light', 'Moderate', 'Heavy'];
+const area = (c) => c.l * c.w, one = (n) => n.toFixed(1);
+/* PUSH 3.0: size 0 to 10, fluid 0 to 3, tissue 0 to 4. Lower is better. */
+const push = (c) => { const a = Math.round(area(c) * 10) / 10; return (a === 0 ? 0 : 1 + [0.3, 0.7, 1.1, 2.1, 3.1, 4.1, 8.1, 12.1, 24.1].filter((x) => a >= x).length) + c.fluid + c.tissue; };
+
+/* ---- this option ---- */
+const last = CHECKS.at(-1), c = { l: null, w: null, deep: null, tissue: null, fluid: null, skin: [] };
+const num = (id) => { const t = $(id).value.trim().replace(',', '.'); return /^\d+(\.\d+)?$/.test(t) && +t <= 30 ? +t : null; };
+const score = () => {
+  const size = c.l !== null && c.w !== null, left = [size && c.deep !== null, c.tissue !== null, c.fluid !== null, c.skin.length > 0].filter((x) => !x).length, full = size && c.tissue !== null && c.fluid !== null;
+  const p = full ? push(c) : 0, was = push(last), word = p < was ? 'Better than last week' : p > was ? 'Worse than last week' : 'Same as last week';
+  $('score').innerHTML = `<div><h2 class="quiet">Healing score</h2><p class="fig ui-num">${full ? p : '–'} <span class="quiet">of 17</span></p><p class="p ${full && p > was ? 'with-icon is-bad' : ''}">${full && p > was ? icon('alert', 'sm') : ''}<span>${full ? `${word}, it was ${was}` : `Last week ${was}. Lower is better.`}</span></p></div>
+    <dl class="ui-dl"><dt>Size</dt><dd class="ui-num">${size ? `${one(c.l * c.w)} cm²` : '–'}</dd><dt>Last week</dt><dd class="ui-num">${one(area(last))} cm²</dd></dl>${left && left < 4 ? `<p class="quiet">${count(left, 'answer')} left</p>` : ''}`;
+};
+/* A slip of the decimal point is far more likely than a wound that grew threefold in a week. */
+let asked = false;
+const odd = () => {
+  const hit = [['l', 'Length', last.l], ['w', 'Width', last.w], ['deep', 'Depth', last.deep / 10]].find(([id, , was]) => c[id] !== null && c[id] > was * 3);
+  $('odd').hidden = !hit; if (!hit) return false;
+  const better = +(c[hit[0]] / 10).toFixed(2); $('odd-t').textContent = `${hit[1]} ${c[hit[0]]} cm? Last time it was ${hit[2]}.`; $('odd-b').textContent = `Use ${better}`;
+  $('odd-b').onclick = () => { ui.write($(hit[0]), String(better)); c[hit[0]] = better; odd(); score(); $(hit[0]).focus(); };
+  return true;
+};
+['l', 'w', 'deep'].forEach((id) => {
+  $(id).oninput = () => { c[id] = num(id); asked = false; score(); if (!$('size-e').hidden && num(id) !== null) { $('size-e').hidden = true; $(id).removeAttribute('aria-invalid'); } };
+  $(id).onblur = () => setTimeout(() => { if (!$(id)) return; const bad = $(id).value.trim() && num(id) === null; $(id).toggleAttribute('aria-invalid', !!bad); if (bad) { $(id).setAttribute('aria-invalid', 'true'); $('size-e').hidden = false; $('size-e').querySelector('span').textContent = 'Write a number in cm, from 0 to 30, such as 2.4'; } odd(); }, 250);
+});
+$('tissue').onchange = (e) => { c.tissue = +e.target.value; $('more-e').hidden = true; score(); };
+$('fluid').addEventListener('ui:change', (e) => { c.fluid = +e.detail.value; $('more-e').hidden = true; score(); });
+$('skin').onchange = (e) => {   // healthy and a problem cannot both be true
+  if (e.target.checked) document.querySelectorAll('#skin input').forEach((x) => { if (e.target.value === 'ok' ? x !== e.target : x.value === 'ok') x.checked = false; });
+  c.skin = [...document.querySelectorAll('#skin :checked')].map((x) => x.value); $('more-e').hidden = true; score();
+};
+const saved = () => {
+  const p = push(c), was = push(last), red = c.skin.includes('red');
+  paint($('view'), `<header class="head"><div><p class="quiet">${P.name}, left heel</p><h1 class="h1 with-icon ${p > was ? 'is-bad' : 'is-good'}" id="h" tabindex="-1">${icon(p > was ? 'alert' : 'check-circle')}<span>${p > was ? 'Saved. Worse than last week' : p < was ? 'Saved. Better than last week' : 'Saved. Same as last week'}</span></h1><p class="p ui-muted">Healing score ${was} to ${p}, size ${one(area(last))} to ${one(area(c))} cm². Next check Mon 4 Jan.</p></div></header>
+    <dl class="ui-dl ui-dl--rows" style="max-width:560px"><div><dt>Size</dt><dd>${one(c.l)} × ${one(c.w)} cm, ${c.deep} cm deep</dd></div><div><dt>Worst tissue</dt><dd>${TISSUE[c.tissue]}</dd></div><div><dt>Fluid</dt><dd>${FLUID[c.fluid]}</dd></div><div><dt>Skin around it</dt><dd>${c.skin.map((s) => ({ ok: 'Healthy', soft: 'Soft and white', red: 'Red, warm or swollen' })[s]).join(', ')}</dd></div><div><dt>Checked by</dt><dd>${P.nurse}, ${say(TODAY)}</dd></div></dl>
+    <div class="acts">${p > was || red ? '<button class="ui-btn ui-btn--primary" id="ask">Ask the wound nurse</button>' : ''}<button class="ui-btn" id="fix">Correct it</button></div><p class="foot">Example data, not medical advice.</p>`, 'h');
+  scrollTo(0, 0); ui.settle($('view'));
+  if ($('ask')) $('ask').onclick = (e) => { e.currentTarget.outerHTML = `<span class="with-icon is-good" id="asked" tabindex="-1">${icon('check')}<span>Sent to the wound nurse, 10:42 am</span></span>`; $('asked').focus(); };
+  $('fix').onclick = () => { $('view').replaceChildren(...form); $('l').focus(); };
+};
+const form = [...$('view').childNodes];
+$('f').onsubmit = (e) => {
+  e.preventDefault();
+  const no = ['l', 'w', 'deep'].find((id) => num(id) === null);
+  if (no) { $('size-e').hidden = false; $('size-e').querySelector('span').textContent = 'Write length, width and depth in cm'; $(no).setAttribute('aria-invalid', 'true'); return $(no).focus(); }
+  if (!asked && odd()) { asked = true; return $('odd-b').focus(); }   // asks once; a second Save keeps the number
+  const miss = c.tissue === null ? ['Choose the worst tissue you see', '#tissue input'] : c.fluid === null ? ['Choose how much fluid there is', '#fluid button'] : !c.skin.length ? ['Say how the skin around it looks', '#skin input'] : null;
+  if (miss) { $('more-e').hidden = false; $('more-e').querySelector('span').textContent = miss[0]; return document.querySelector(miss[1]).focus(); }
+  saved();
+};
+const fill = (l, w, deep, t, f, s) => { $('l').value = l; $('w').value = w; $('deep').value = deep; Object.assign(c, { l, w, deep, tissue: t, fluid: f, skin: s }); if (t !== null) document.querySelector(`[name=t][value="${t}"]`).checked = true; document.querySelectorAll('#fluid button').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.value === f)); document.querySelectorAll('#skin input').forEach((x) => { x.checked = s.includes(x.value); }); };
+if (S === 'filled-in' || S === 'saved') fill(2.4, 1.6, 0.2, 2, 1, ['ok']);
+if (S === 'typing-slip') { fill(24, 1.6, 0.2, null, null, []); odd(); }
+if (S === 'got-worse') fill(3.1, 2.3, 0.4, 3, 2, ['red']);
+score(); if (S === 'saved' || S === 'got-worse') saved();
+</script>
+</body>
+</html>

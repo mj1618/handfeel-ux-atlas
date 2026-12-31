@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Credit limit offer to accept or decline</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, dl, dd, ul, ol, fieldset { margin: 0; }
+fieldset { border: 0; padding: 0; min-width: 0; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.page { max-width: 760px; margin-inline: auto; }
+.big { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+[tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+@media (max-width: 640px) { .big { font-size: 28px; line-height: 36px; } }
+.page { max-width: 520px; }
+.offer { display: grid; gap: var(--sp-6); }
+.hero { font-size: 48px; line-height: 56px; font-weight: var(--fw-strong); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-3); }
+.less { display: grid; gap: var(--sp-2); } .less .ui-range { width: 100%; }
+.ends { display: flex; justify-content: space-between; font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.rule { border-top: 1px solid var(--line); padding-top: var(--sp-5); display: grid; gap: var(--sp-4); }
+.inc { display: flex; flex-wrap: wrap; gap: 0 var(--sp-2); align-items: baseline; }
+@media (max-width: 640px) { .hero { font-size: 44px; line-height: 52px; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <section class="offer" id="o" tabindex="-1" aria-label="Offer"></section>
+  <div class="rule">
+    <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="sw" checked><span class="ui-choice__text"><span>Send me offers like this</span><span class="ui-small ui-muted">Your limit never goes up without your yes</span></span></label>
+    <p class="ui-small ui-muted">Example data, not financial advice.</p>
+  </div>
+</main>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="inc"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Your income has changed?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <form id="incf" novalidate><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="i">Income a year, before tax</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="i" inputmode="decimal" autocomplete="off" autofocus aria-describedby="i-e"></div><p class="ui-error" id="i-e" hidden>Type what you earn in a year before tax</p></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Work out the offer again</button></div></form></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date, today = D.today();
+const m = n => ui.money(n), m0 = n => m(n).replace(/\.00$/, ''), r2 = n => Math.round(n * 100) / 100;
+const day = d => `${d.getDate()} ${D.MONTHS[d.getMonth()]}`, dayY = d => `${day(d)} ${d.getFullYear()}`;
+const num = t => { const s = t.replace(/[$,\s]/g, ''); return s && !isNaN(s) ? r2(+s) : NaN; };
+const closeThen = (id, fn) => { document.getElementById(id).addEventListener('close', () => setTimeout(fn), { once: true }); ui.close(id); };
+const NOW = 6000; let income = 78000, top_ = 8500, pick = 8500, mode = 'offer';
+const cap = i => Math.min(8500, Math.floor(i * .11 / 500) * 500);
+const o = $('#o');
+const inc = () => `<p class="inc ui-muted">Based on your income of ${m0(income)}. <button class="ui-btn ui-btn--link" type="button" data-ui-dialog="inc" id="chg">Not right any more?</button></p>`;
+function draw(focus) {
+  o.innerHTML = {
+    offer: () => `<header><h1 class="ui-title">You can raise your credit limit</h1><p class="ui-muted">Now ${m0(NOW)}. Take it or leave it until 27 January.</p></header>
+      <div><p id="lab">New limit</p><p class="hero" id="big" aria-live="polite"></p></div>
+      ${top_ - 500 > NOW ? `<div class="less"><label class="ui-label" for="r">Take less if you like</label><input class="ui-range" type="range" id="r" min="${NOW + 500}" max="${top_}" step="500" value="${pick}"><div class="ends"><span>${m0(NOW + 500)}</span><span>${m0(top_)}</span></div></div>` : ''}
+      <div class="two"><button class="ui-btn ui-btn--xl" id="no">Keep ${m0(NOW)}</button><button class="ui-btn ui-btn--xl" id="yes"></button></div>
+      ${inc()}`,
+    raised: () => `<div><p>Done</p><p class="big">Your limit is now ${m0(pick)}</p><p class="ui-muted">It was ${m0(NOW)}. You can lower it again at any time.</p></div><div><button class="ui-btn ui-btn--lg" id="back">Go back to ${m0(NOW)}</button></div>`,
+    kept: () => `<div><p class="big">Your limit stays ${m0(NOW)}</p><p class="ui-muted">We will not ask about this offer again.</p></div><div><button class="ui-btn ui-btn--lg" id="again">See the offer again</button></div>`,
+    expired: () => `<div><p class="big">This offer has ended</p><p class="ui-muted">You did not answer by 27 January, so nothing changed. Your limit is ${m0(NOW)}.</p></div><div><a class="ui-btn ui-btn--lg" href="#ask">Ask for a higher limit</a></div>`,
+    none: () => `<div><p class="big">No higher limit for now</p><p class="ui-muted">With this income, ${m0(NOW)} is the right limit. It stays as it is.</p></div>${inc()}` }[mode]();
+  if (mode === 'offer') { paint(); if ($('#r')) $('#r').oninput = e => { pick = +e.target.value; paint(); }; $('#no').onclick = () => go('kept'); $('#yes').onclick = () => go('raised'); }
+  if ($('#back')) $('#back').onclick = () => go('offer'); if ($('#again')) $('#again').onclick = () => go('offer');
+  if (focus) { o.focus(); ui.settle(o); }
+}
+const paint = () => { $('#big').textContent = m0(pick); $('#yes').textContent = `Raise to ${m0(pick)}`; if ($('#r')) $('#r').setAttribute('aria-valuetext', m0(pick)); };
+const go = k => { mode = k; draw(true); };
+$('#sw').onchange = e => ui.toast(e.target.checked ? 'You will get offers again' : 'No more offers. You can still ask for a higher limit yourself');
+$('#inc').addEventListener('ui:open', () => { $('#i').value = m0(income).slice(1); bad(false); });
+const bad = t => { $('#i-e').hidden = !t; if (t) $('#i').setAttribute('aria-invalid', 'true'); else $('#i').removeAttribute('aria-invalid'); };
+$('#i').oninput = () => bad(false);
+$('#incf').onsubmit = e => { e.preventDefault(); const v = num($('#i').value); if (!(v > 0)) { bad(true); return $('#i').focus(); } income = v; top_ = cap(v); pick = Math.min(pick, top_); if (top_ > NOW && pick <= NOW) pick = top_; mode = top_ > NOW ? 'offer' : 'none'; closeThen('inc', () => { draw(); o.focus(); }); };
+document.addEventListener('ui:state', () => { const s = ui.state; income = 78000; top_ = pick = 8500; mode = { raised: 'raised', kept: 'kept', expired: 'expired', 'no-offer': 'none' }[s] || 'offer'; $('#sw').checked = s !== 'offers-off'; if (s === 'smaller') pick = 7000; if (s === 'no-offer') { income = 48000; top_ = 5000; } if (s === 'offers-off') mode = 'kept'; draw(); });
+</script>
+</body>
+</html>

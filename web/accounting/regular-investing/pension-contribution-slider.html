@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pension contribution slider with employer match</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { margin: 0; background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+main { max-width: 960px; margin: 0 auto; padding: var(--sp-8) var(--sp-6) var(--sp-10); box-sizing: border-box; }
+main > *, .two > * { min-width: 0; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-6) var(--sp-12); align-items: start; margin-top: var(--sp-6); }
+.h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; overflow-wrap: anywhere; }
+.h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.big { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.lead { color: var(--text-muted); margin-top: 4px; max-width: 62ch; text-wrap: pretty; }
+.foot { margin-top: var(--sp-8); }
+.gap { display: grid; gap: var(--sp-5); align-content: start; } .gap > * { min-width: 0; }
+.tight { display: grid; gap: 4px; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; }
+.num { font-variant-numeric: tabular-nums; }
+.rows > li { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); padding: var(--sp-3) 0; border-top: 1px solid var(--line); min-width: 0; } .rows > li:last-child { border-bottom: 1px solid var(--line); } .rows > li > :first-child { min-width: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+@media (max-width: 760px) { main { padding: var(--sp-5) var(--sp-4) var(--sp-8); } .two { grid-template-columns: minmax(0, 1fr); margin-top: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } .wide-m { width: 100%; } }
+/* ---- this option ---- */
+.sl { position: relative; margin-top: var(--sp-6); } .sl__m { position: relative; height: 26px; margin: 2px 9px 0; } .sl__m span { position: absolute; transform: translateX(-50%); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); white-space: nowrap; padding-top: 6px; } .sl__m span::before { content: ""; position: absolute; left: 50%; top: 0; height: 6px; border-left: 1px solid var(--line-press); } .sl__m .is-m { color: var(--text); font-weight: var(--fw-medium); } .sl__m .is-0 { transform: none; } .sl__m .is-0::before { left: 0; } .sl__m .is-e { transform: translateX(-100%); } .sl__m .is-e::before { left: 100%; }
+.ttl { font-size: var(--fs-32); line-height: 40px; }
+.tip { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-4); padding: var(--sp-4) 0 0; min-height: 56px; box-sizing: border-box; }
+.month { display: flex; gap: 2px; height: 44px; margin-top: var(--sp-3); border-radius: 6px; background: var(--wash-2); } .month span { flex: var(--v) 1 0; min-width: 0; background: var(--k); } .month span:first-child { border-radius: 6px 0 0 6px; } .month span:last-child { border-radius: 0 6px 6px 0; } .month span[hidden] { display: none; }
+.parts { margin-top: var(--sp-3); } .parts > div { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; padding: 6px 0; } .parts i { width: 12px; height: 12px; border-radius: 3px; background: var(--k); } .parts .t { border-top: 1px solid var(--line); margin-top: 6px; padding-top: 10px; font-weight: var(--fw-strong); } .parts dd { text-align: right; }
+.ln { display: grid; gap: var(--sp-2); }
+@media (max-width: 760px) { .ttl { font-size: 26px; line-height: 33px; } .sl__m { margin-inline: 12px; } .tip { padding-top: var(--sp-3); } .tip .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main><section id="ed">
+  <h1 class="h1 ttl">You pay in <span id="rt" class="num"></span> of your pay</h1>
+  <div class="sl"><input class="ui-range" type="range" id="rg" min="0" max="20" step="1" value="4" aria-label="Percent of your pay" aria-describedby="tip"><div class="sl__m" aria-hidden="true"><span class="is-0" style="left:0">0%</span><span class="is-m" style="left:30%" id="mm">6%, full match</span><span style="left:60%">12%</span><span class="is-e" style="left:100%">20%</span></div></div>
+  <div class="tip" id="tipbox"><p id="tip"></p><button class="ui-btn" id="full">Go to 6%</button></div>
+  <div class="two"><section><h2 class="h2">Each month</h2><div class="month" id="bar" aria-hidden="true"><span style="--k:var(--c1)"></span><span style="--k:var(--c2)"></span><span style="--k:var(--c3)"></span></div>
+      <dl class="parts"><div><i style="--k:var(--c1)"></i><dt>Less in your bank account</dt><dd class="num" id="v1"></dd></div><div><i style="--k:var(--c2)"></i><dt>Tax you do not pay now</dt><dd class="num" id="v2"></dd></div><div><i style="--k:var(--c3)"></i><dt>Your employer adds</dt><dd class="num" id="v3"></dd></div><div class="t"><i style="--k:none"></i><dt>Goes into your pension</dt><dd class="num" id="v4"></dd></div></dl></section>
+    <section class="ln"><h2 class="h2">When you stop at <span class="ui-select ui-select--sm" style="display:inline-grid;width:76px;vertical-align:middle"><select id="age" aria-label="Age when you stop working"><option>60</option><option>63</option><option selected>67</option><option>70</option></select></span></h2>
+      <p class="big" id="pot"></p><p>About <b class="num" id="inc"></b> a month to live on</p><p class="quiet" id="rng"></p>
+      <p class="quiet">In today’s money. Assumes it grows 3.5% a year after inflation and you take out 4% a year.</p></section></div>
+  <div class="acts" style="margin-top:28px"><button class="ui-btn ui-btn--primary ui-btn--lg wide-m" id="go"></button><span class="quiet">From your pay on 15 January. You can change it every month.</span></div>
+  </section>
+  <section id="ok" hidden><h1 class="h1" id="ok-t" tabindex="-1"></h1><p class="lead" id="ok-l"></p><div class="acts" style="margin-top:20px"><button class="ui-btn" id="re">Change it</button></div></section>
+  <p class="quiet foot">Example pay, tax and growth, not financial advice.</p></main>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), D = ui.date, st = ui.state, esc = ui.escape, NOW = D.today();
+const M = (n) => ui.money(Math.round(n * 100) / 100).replace('.00', ''), M0 = (n) => ui.money(Math.round(n)).replace('.00', '');
+const set = (id, text) => { const e = $(id); if (e.textContent !== text) e.textContent = text; };
+const FUNDS = [['world', 'World Shares Fund', 61.2], ['local', 'Local Shares Fund', 38.45], ['bonds', 'Government Bonds Fund', 24.1], ['property', 'Harbour Property Trust', 412], ['bellwick', 'Bellwick Foods', 42.6], ['norrland', 'Norrland Energy', 8.72]].map(([id, name, price]) => ({ id, name, price }));
+const fund = (id) => FUNDS.find((f) => f.id === id);
+const units = (n) => n.toFixed(n < 10 ? 3 : 2);
+/* pay before tax a month; the employer adds the same up to MATCH percent; the rest is an assumption written on the page */
+const PAY = 5800, MATCH = 6, TAX = .3, AGE = 34, POT = 48000;
+const own = (r) => PAY * r / 100, boss = (r) => PAY * Math.min(r, MATCH) / 100, net = (r) => own(r) * (1 - TAX);
+/* rateAt(year) in percent; growth a year after inflation; gives the pot in today's money */
+const grow = (rateAt, years, g) => { let p = POT; for (let y = 0; y < years; y++) { const r = rateAt(y); p = p * (1 + g) + (own(r) + boss(r)) * 12 * (1 + g / 2); } return p; };
+const K = (n) => ui.money(Math.round(n / 1000) * 1000).replace('.00', '');
+/* ---- this option ---- */
+let rate = { 'full-match': 6, nothing: 0, high: 12 }[st] ?? 4, saved = 4;
+function draw() { const y = Number($('age').value) - AGE, p = (g) => grow(() => rate, y, g), mid = p(.035), lost = boss(MATCH) - boss(rate);
+  set('rt', `${rate}%`); $('rg').setAttribute('aria-valuetext', `${rate} percent, ${M0(net(rate))} less in your bank account`);
+  set('tip', rate === 0 ? `Your employer would add ${M0(lost)} a month if you paid in 6%.` : lost > 0 ? `Your employer would add ${M0(lost)} more a month at 6%.` : rate === MATCH ? 'You get all your employer offers.' : 'You get all your employer offers. Above 6% it is only your own money.'); $('full').hidden = !lost;
+  [net(rate), own(rate) * TAX, boss(rate)].forEach((v, i) => { $('bar').children[i].style.setProperty('--v', v); $('bar').children[i].hidden = !v; set(`v${i + 1}`, M0(v)); }); set('v4', M0(Math.round(net(rate)) + Math.round(own(rate) * TAX) + Math.round(boss(rate))));
+  set('pot', K(mid)); set('inc', M0(Math.round(mid * .04 / 12 / 10) * 10)); set('rng', `${K(p(.015))} in poor years, ${K(p(.05))} in good ones`); set('go', rate === saved ? `Keep ${rate}%` : rate ? `Pay in ${rate}%` : 'Stop paying in'); }
+$('rg').addEventListener('input', () => { rate = Number($('rg').value); draw(); });
+$('age').addEventListener('change', draw);
+$('full').addEventListener('click', () => { rate = MATCH; $('rg').value = 6; draw(); $('rg').focus(); ui.say('6 percent. You get all your employer offers.'); });
+$('go').addEventListener('click', () => { const same = rate === saved; saved = rate; $('ed').hidden = true; $('ok').hidden = false; set('ok-t', same ? `You stay at ${rate}%` : rate ? `You pay in ${rate}% from 15 January` : 'You stop paying in from 15 January'); set('ok-l', rate ? `${M0(net(rate))} a month less in your bank account, ${$('v4').textContent} a month into your pension.` : `What is in your pension stays there. Your employer stops too.`); $('ok-t').focus(); ui.settle($('ok')); });
+$('re').addEventListener('click', () => { $('ok').hidden = true; $('ed').hidden = false; draw(); $('rg').focus(); });
+$('rg').value = rate; draw();
+</script>
+</body>
+</html>

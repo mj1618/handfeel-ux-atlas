@@ -95,6 +95,8 @@ This is the main form. The step buttons are 48 px high and stay at the bottom, t
 - [Offline queue indicator](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence/waiting-to-send.md) in Offline, sync and live presence: “4 changes waiting” opens to show what has not been sent, and counts down when it goes.
 - [Live delivery map](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/live-until-the-door.md) in Progress and status trackers: Minutes left in large type, a moving van on a map, and how old its position is.
 - [Full-screen packing mode](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-orders-screen/full-screen-packing-mode.md) in Shop admin order pages: One box fills the screen; press each item as it goes in, print, next box.
+- Alternative to [Go online button on a busy-zone map](https://mj1618.github.io/handfeel-ux-atlas/index/types/driver-and-courier-work/go-online-map.md) in Driver and courier work: A map shows where jobs pay more. One large button puts you online.
+- Alternative to [Guided first job](https://mj1618.github.io/handfeel-ux-atlas/index/types/driver-and-courier-work/guided-first-job.md) in Driver and courier work: The first paid job, one step at a time, with a tip where people go wrong.
 
 ## Tested by agents, not by people
 

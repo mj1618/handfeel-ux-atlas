@@ -521,10 +521,10 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Knitting or cross-stitch chart editor `knitting-or-cross-stitch-chart-editor` | component | 20 | mapped |  | 0 of 0 | Grid of signs with a row counter |
 | Lap timer and position `lap-timer-and-position` | component | 20 | mapped |  | 0 of 0 | Lap, place and gap |
 | Leave match warning `leave-match-warning` | component | 20 | reviewed | `confirmations` | 1 of 1 | What you lose by leaving |
-| Lens blur control `lens-blur-control` | component | 20 | mapped |  | 0 of 0 | Pick what is sharp and how soft the rest is |
+| Lens blur control `lens-blur-control` | component | 20 | built | `photo-light-and-colour` | 1 of 1 | Pick what is sharp and how soft the rest is |
 | Level editor `level-editor` | screen | 20 | built | `level-and-game-editors` | 4 of 4 | Build a level |
 | Live race tracker `live-race-tracker` | screen | 20 | built | `sports-fixtures` | 1 of 1 | Dots on the course and next times |
-| Local adjustment masks `local-adjustment-masks` | component | 20 | mapped |  | 0 of 4 | Limit a change to an area or a kind of thing |
+| Local adjustment masks `local-adjustment-masks` | component | 20 | built | `photo-light-and-colour` | 2 of 5 | Limit a change to an area or a kind of thing |
 | Map print layout `map-print-layout` | component | 20 | built | `map-making` | 2 of 2 | Paper, scale and title for a map |
 | Map symbol styling `map-symbol-styling` | component | 20 | built | `map-making` | 3 of 6 | Colour and size by a value |
 | Match scoreboard `match-scoreboard` | component | 20 | mapped |  | 0 of 2 | Points of all players while playing |
@@ -588,7 +588,7 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Text on a path `text-on-a-path` | component | 20 | built | `design-editors` | 1 of 3 | Words along a curve |
 | Text wrap control `text-wrap-control` | component | 20 | mapped |  | 0 of 0 | How words flow round a picture |
 | Time zone map `time-zone-map` | component | 20 | built | `language-region-pickers` | 1 of 1 | Press a place to see its time |
-| Tone curve editor `tone-curve-editor` | component | 20 | mapped |  | 0 of 3 | Bend light and dark by dots on a line |
+| Tone curve editor `tone-curve-editor` | component | 20 | built | `photo-light-and-colour` | 2 of 4 | Bend light and dark by dots on a line |
 | Transform gizmo `transform-gizmo` | component | 20 | built | `3d-editors` | 1 of 4 | Arrows, rings and squares to move, turn and size |
 | Tutorial prompt `tutorial-prompt` | component | 20 | built | `product-tours` | 1 of 4 | Teaches one action at the right moment |
 | Upgrade choice `upgrade-choice` | component | 20 | mapped |  | 0 of 0 | Pick one of three |
@@ -596,7 +596,7 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Virtual tabletop `virtual-tabletop` | screen | 20 | built | `virtual-tabletops` | 5 of 5 | Shared map, figures, sheets and talk |
 | Visual novel screen `visual-novel-screen` | screen | 20 | built | `game-screens` | 1 of 1 | Backdrop, figures and words |
 | Web gallery export `web-gallery-export` | flow | 20 | mapped |  | 0 of 0 | Make a ready web page from chosen photos |
-| White balance control `white-balance-control` | component | 20 | mapped |  | 0 of 3 | Take a colour cast away |
+| White balance control `white-balance-control` | component | 20 | built | `photo-light-and-colour` | 1 of 4 | Take a colour cast away |
 | Wind map `wind-map` | component | 20 | built | `map-layers` | 1 of 1 | Wind as arrows or moving lines |
 | Word groups puzzle `word-groups-puzzle` | screen | 20 | built | `word-games` | 2 of 2 | Sort sixteen words into four hidden groups |
 | Word search and letter wheel `word-search-and-letter-wheel` | component | 20 | built | `word-games` | 3 of 3 | Swipe over letters to make words |
@@ -609,7 +609,7 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Camera grid and level `camera-grid-and-level` | component | 19 | built | `camera-controls` | 1 of 4 | Lines over the live picture that help to hold straight and place the subject |
 | Dashcam recorder `dashcam-recorder` | component | 19 | mapped |  | 0 of 0 | Records in a loop and saves on a bump |
 | Geometry board `geometry-board` | screen | 19 | mapped |  | 0 of 0 | Points and lines that keep their rules |
-| Haze removal `haze-removal` | component | 19 | mapped |  | 0 of 2 | Clears mist and dull air from a photo |
+| Haze removal `haze-removal` | component | 19 | built | `photo-light-and-colour` | 1 of 3 | Clears mist and dull air from a photo |
 | Photo format switch `photo-format-switch` | element | 19 | mapped |  | 0 of 2 | Choose raw, HEIF or JPEG while shooting, with the present one shown on the camera screen |
 | Prize wheel `prize-wheel` | component | 19 | built | `quiz-and-campaign-pages` | 2 of 6 | Spin for a discount in return for an address |
 | Theme park wait times `theme-park-wait-times` | page | 19 | built | `indoor-maps` | 1 of 1 | Queue minutes on a map |

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coverage colours in the code</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.wrap { max-width: 1000px; margin: 0 auto; padding: var(--sp-6) var(--sp-8); }
+.head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-4); margin-bottom: var(--sp-4); }
+.head h1 { margin: 0; font-size: var(--fs-20); flex: 1 1 260px; min-width: 0; overflow-wrap: anywhere; }
+.head h1 small { display: block; font-size: var(--fs-14); font-weight: 400; color: var(--text-muted); margin-top: 2px; }
+.box { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow-x: auto; padding: var(--sp-2) 0; }
+.code { list-style: none; margin: 0; padding: 0; font-family: var(--font-mono); font-size: 13px; line-height: 24px; min-width: max-content; }
+.code li { display: grid; grid-template-columns: 68px 44px 1fr; }
+.code .g { position: sticky; left: 0; background: var(--surface); z-index: 1; }
+.hit { width: 100%; border: 0; font: inherit; text-align: right; padding: 0 10px 0 0; min-height: 24px; color: var(--text); background: var(--surface-2); cursor: pointer; box-sizing: border-box; border-left: 4px solid transparent; display: block; }
+span.hit { cursor: default; background: transparent; }
+.is-yes .hit { background: color-mix(in oklab, var(--good) 14%, var(--surface)); border-left-color: var(--good); }
+.is-part .hit { background: color-mix(in oklab, var(--warn) 20%, var(--surface)); border-left-color: var(--warn); }
+.is-no .hit { background: color-mix(in oklab, var(--bad) 16%, var(--surface)); border-left-color: var(--bad); font-weight: 600; }
+.is-no .c, .is-no .n { background: color-mix(in oklab, var(--bad) 9%, var(--surface)); }
+.hit:hover { filter: brightness(.95); }
+.hit:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.n { color: var(--text-muted); text-align: right; padding-right: 12px; }
+.c { white-space: pre; padding-right: 16px; }
+.is-here .c, .is-here .n { box-shadow: inset 0 1px 0 var(--accent), inset 0 -1px 0 var(--accent); }
+.fold { grid-column: 1 / -1; border: 0; background: var(--surface-2); color: var(--text-muted); font: 13px/1.4 var(--font-ui); padding: 6px 16px; text-align: left; cursor: pointer; min-height: 32px; }
+.fold:hover { color: var(--text); }
+.key { display: flex; flex-wrap: wrap; gap: 6px var(--sp-5); margin: var(--sp-3) 0 0; padding: 0; list-style: none; color: var(--text-muted); font-size: var(--fs-13); }
+.key i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+#why { width: 340px; max-width: calc(100vw - 24px); }
+#why h2 { font-size: var(--fs-16); margin: 0 0 4px; }
+#why p { margin: 0 0 var(--sp-2); }
+#why ul { margin: 0; padding: 0; list-style: none; }
+#why li { padding: 6px 0; border-top: 1px solid var(--line); }
+#why code { font-family: var(--font-mono); font-size: 13px; background: var(--surface-2); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+@media (max-width: 639px) { .wrap { padding: var(--sp-4); } .code { line-height: 30px; } .hit { min-height: 30px; } .code li { grid-template-columns: 52px 34px 1fr; } .fold { min-height: 44px; } .key { padding-bottom: 72px; } }
+@media (max-width: 639px) { #why { width: auto !important; max-width: none; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="head"><h1>checkout/discount.ts<small id="sum" role="status"></small></h1>
+    <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="only"><span>Only untested parts</span></label>
+    <button class="ui-btn ui-btn--primary" id="next" data-ui-key="n" data-ui-tip="Next gap" data-ui-tip-key="n"><i data-ui-icon="arrow-down"></i><span>Next gap</span></button></div>
+  <div class="ui-alert ui-alert--warn" id="old" hidden style="margin-bottom:16px"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">Lines 13 to 16 changed after the last run</p><p>They have no colour until the tests run again.</p></div><button class="ui-btn ui-btn--sm" id="rerun">Run tests</button></div>
+  <div class="box" id="box" tabindex="0" role="region" aria-label="Code with coverage"><ol class="code" id="code"></ol></div>
+  <ul class="key"><li><i style="background:var(--good)"></i>A test ran it, and how often</li><li><i style="background:var(--warn)"></i>Only one of its two ways</li><li><i style="background:var(--bad)"></i>No test ran it</li></ul>
+</main>
+<div class="ui-popover ui-popover--sheet" id="why" popover aria-labelledby="why-t"></div>
+<script>
+const $ = (id) => document.getElementById(id);
+const SRC = `import { today } from './dates';
+
+export function applyCode(order, code) {
+  const found = codes.find((c) => c.name === code);
+  if (!found) {
+    return { ...order, message: 'We do not know this code' };
+  }
+
+  if (found.ends && found.ends < today()) {
+    return { ...order, message: \`\${code} ended on \${found.ends}\` };
+  }
+
+  if (order.subtotal < found.from) {
+    const missing = found.from - order.subtotal;
+    return { ...order, message: \`Add $\${missing} to use \${code}\` };
+  }
+
+  const off = found.percent
+    ? (order.subtotal * found.percent) / 100
+    : found.amount;
+
+  return { ...order, off: Math.min(off, order.subtotal) };
+}
+
+export function removeCode(order) {
+  return { ...order, off: 0, message: '' };
+}`.split('\n');
+/* line: how often it ran */
+const HITS = { 4: 9, 5: 9, 6: 2, 9: 7, 10: 0, 13: 7, 14: 0, 15: 0, 18: 7, 19: 7, 20: 0, 22: 7, 26: 0 };
+const PART = { 9: ['found.ends && found.ends < today()', 'false', 7], 13: ['order.subtotal < found.from', 'false', 7], 18: ['found.percent', 'filled in', 7] };
+const WHY = { 10: ['found.ends < today()', 'the code has ended'], 14: ['order.subtotal < found.from', 'the order is too small for the code'], 20: ['!found.percent', 'the code takes off a fixed amount'], 26: ['removeCode(order)', 'somebody removes the code'] };
+WHY[15] = WHY[14];
+const TESTS = [['Buy with a discount code', 3], ['Code in small letters', 2], ['Code used twice', 2], ['Wrong code', 2]];
+let hits, part, stale = [], here = 0, open = new Set();
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+function gaps() { const no = Object.keys(hits).map(Number).filter((n) => !hits[n] && !stale.includes(n)), out = []; for (const n of no) { const g = out.at(-1); if (g && n - g.at(-1) === 1) g.push(n); else out.push([n]); } return out; }
+function draw() {
+  const only = $('only').checked, G = gaps(), near = new Set(G.flatMap((g) => { const r = []; for (let n = g[0] - 2; n <= g.at(-1) + 1; n++) r.push(n); return r; }));
+  let html = '', fold = [];
+  const flush = () => { if (!fold.length) return; html += fold.length < 3 ? fold.map(row).join('') : `<li><button class="fold" data-open="${fold.join(' ')}">Lines ${fold[0]} to ${fold.at(-1)}</button></li>`; fold = []; };
+  const row = (n) => {
+    const known = n in hits && !stale.includes(n), k = !known ? '' : !hits[n] ? 'is-no' : part[n] ? 'is-part' : 'is-yes';
+    const label = !hits[n] ? 'no test' : part[n] ? `ran ${hits[n]} times, one way only` : `ran ${hits[n]} times`;
+    return `<li class="${k}${here === n ? ' is-here' : ''}"><span class="g">${known ? `<button class="hit" data-n="${n}" aria-label="Line ${n}, ${label}">${hits[n]}\u00d7</button>` : '<span class="hit"></span>'}</span><span class="n">${n}</span><span class="c">${ui.escape(SRC[n - 1]) || ' '}</span></li>`;
+  };
+  SRC.forEach((_, i) => { const n = i + 1; if (only && !near.has(n) && !open.has(n)) fold.push(n); else { flush(); html += row(n); } });
+  flush(); $('code').innerHTML = html;
+  const all = Object.keys(hits).filter((n) => !stale.includes(+n)), no = all.filter((n) => !hits[n]).length;
+  $('sum').innerHTML = no ? `<b class="ui-num" style="color:var(--text)">${no} of ${all.length} lines</b> have no test` : `All ${all.length} lines have a test`;
+  $('next').hidden = !no; $('only').closest('label').hidden = !no; $('next').lastElementChild.textContent = 'Next gap';
+}
+function tell(n, by) {
+  const p = $('why'); let h;
+  const again = n + (hits[n + 1] === 0 && WHY[n + 1] === WHY[n] ? 1 : 0);
+  if (!hits[n]) h = `<h2 id="why-t">No test runs line ${n}${again > n ? ` and ${again}` : ''}</h2><p>It runs when ${WHY[n][1]}:</p><p><code>${ui.escape(WHY[n][0])}</code></p>`;
+  else if (part[n]) h = `<h2 id="why-t">Only one way is tested</h2><p><code>${ui.escape(part[n][0])}</code></p><p>was ${part[n][1]} all ${part[n][2]} times.</p>`;
+  else { const t = hits[n] === 2 ? TESTS.slice(3) : hits[n] === 9 ? TESTS : TESTS.slice(0, 3); h = `<h2 id="why-t">Ran ${hits[n]} times in ${plural(t.length, 'test')}</h2><ul>${t.map(([a, c]) => `<li class="ui-spread"><span>${a}</span><span class="ui-num ui-muted">${c}\u00d7</span></li>`).join('')}</ul>`; }
+  p.innerHTML = h; p.tabIndex = -1; const r = by.getBoundingClientRect(), R = $('box').getBoundingClientRect();
+  ui.show(p, by, innerWidth > 859 ? { at: { x: R.right - 356, y: r.bottom + 2 } } : { align: 'start' });
+}
+$('code').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-n]'), f = e.target.closest('[data-open]');
+  if (f) { const l = f.dataset.open.split(' ').map(Number); l.forEach((n) => open.add(n)); draw(); $('code').querySelector(`[data-n="${l.find((n) => n in hits)}"]`)?.focus(); }
+  if (b) { here = +b.dataset.n; $('code').querySelectorAll('.is-here').forEach((x) => x.classList.remove('is-here')); b.closest('li').classList.add('is-here'); tell(here, b); }
+});
+$('next').onclick = () => {
+  const G = gaps(); const g = G.find((x) => x[0] > here) || G[0]; here = g[0]; ui.hide($('why')); draw();
+  const b = $('code').querySelector(`[data-n="${here}"]`); b.scrollIntoView({ block: 'center', inline: 'nearest' }); b.focus({ preventScroll: true });
+  $('next').lastElementChild.textContent = `Gap ${G.indexOf(g) + 1} of ${G.length}`; tell(here, b);
+};
+$('only').onchange = () => { open.clear(); draw(); };
+$('rerun').onclick = async () => { $('rerun').setAttribute('aria-busy', 'true'); await new Promise((r) => setTimeout(r, 900)); $('rerun').removeAttribute('aria-busy'); stale = []; $('old').hidden = true; draw(); $('next').focus(); ui.say('Tests ran again'); };
+document.addEventListener('ui:state', () => {
+  const s = ui.state; hits = { ...HITS }; part = { ...PART }; stale = []; here = 0; open.clear(); $('old').hidden = s !== 'code-changed'; $('only').checked = s === 'only-gaps';
+  if (s === 'all-tested') { for (const n in hits) hits[n] ||= n == 14 || n == 15 ? 2 : 1; part = {}; }
+  if (s === 'code-changed') stale = [13, 14, 15, 16];
+  draw();
+  if (s === 'gap-explained') requestAnimationFrame(() => requestAnimationFrame(() => $('next').click()));
+});
+</script>
+</body>
+</html>

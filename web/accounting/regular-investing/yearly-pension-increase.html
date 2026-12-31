@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yearly automatic increase</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { margin: 0; background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+main { max-width: 960px; margin: 0 auto; padding: var(--sp-8) var(--sp-6) var(--sp-10); box-sizing: border-box; }
+main > *, .two > * { min-width: 0; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-6) var(--sp-12); align-items: start; margin-top: var(--sp-6); }
+.h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; overflow-wrap: anywhere; }
+.h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.big { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.lead { color: var(--text-muted); margin-top: 4px; max-width: 62ch; text-wrap: pretty; }
+.foot { margin-top: var(--sp-8); }
+.gap { display: grid; gap: var(--sp-5); align-content: start; } .gap > * { min-width: 0; }
+.tight { display: grid; gap: 4px; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; }
+.num { font-variant-numeric: tabular-nums; }
+.rows > li { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); padding: var(--sp-3) 0; border-top: 1px solid var(--line); min-width: 0; } .rows > li:last-child { border-bottom: 1px solid var(--line); } .rows > li > :first-child { min-width: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+@media (max-width: 760px) { main { padding: var(--sp-5) var(--sp-4) var(--sp-8); } .two { grid-template-columns: minmax(0, 1fr); margin-top: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } .wide-m { width: 100%; } }
+/* ---- this option ---- */
+.opts { display: flex; flex-wrap: wrap; gap: var(--sp-4) var(--sp-6); margin-top: var(--sp-5); align-items: start; } .opts .ui-field { min-width: 0; }
+.st { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; margin-top: var(--sp-6); }
+.yr { display: grid; grid-template-rows: 180px auto; gap: 6px; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; min-width: 0; border-radius: var(--r-md); } .yr:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.yr__b { display: flex; flex-direction: column; justify-content: end; } .yr__b b { font-variant-numeric: tabular-nums; line-height: 24px; } .yr__b span { display: block; height: var(--h); border-radius: 6px 6px 0 0; background: var(--c1); transition: height var(--dur-2) var(--ease-out); } .yr:hover .yr__b span { background: color-mix(in oklab, var(--c1) 86%, var(--text)); }
+.yr__t { font-size: var(--fs-13); line-height: 18px; text-align: center; } .yr__t small { display: block; font-size: var(--fs-12); color: var(--text-muted); } .yr[aria-pressed="false"] small { color: var(--text); font-weight: var(--fw-medium); }
+.yr[aria-pressed="false"] .yr__b span { background: color-mix(in oklab, var(--c1) 40%, var(--surface)); }
+.st.is-off .yr { cursor: default; }
+@media (prefers-reduced-motion: reduce) { .yr__b span { transition: none; } }
+@media (max-width: 760px) { .st { gap: 4px; } .yr { grid-template-rows: 150px auto; } .yr__b b { font-size: 13px; } .yr__t { font-size: 12px; } .opts .ui-field { width: 100%; } .opts .ui-segment { width: 100%; } .opts .ui-segment button { flex: 1; } }
+</style>
+</head>
+<body>
+<main><h1 class="h1" id="ti"></h1><p class="lead" id="ld"></p>
+  <div class="opts"><div class="ui-field"><span class="ui-label" id="by-l">Add each March, with your pay rise</span><span class="ui-segment" role="group" aria-labelledby="by-l" id="by"><button aria-pressed="false" data-value="0">Nothing</button><button aria-pressed="true" data-value="1">1%</button><button aria-pressed="false" data-value="2">2%</button></span></div>
+    <div class="ui-field"><label class="ui-label" for="cap">Stop at</label><span class="ui-select"><select id="cap"><option value="8">8%</option><option value="10">10%</option><option value="12" selected>12%</option><option value="15">15%</option></select></span></div></div>
+  <div class="st" id="st" role="group" aria-label="Percent of your pay in each year. Press a year to leave out its increase."></div>
+  <p class="quiet" style="margin-top:12px" id="hint"></p>
+  <div class="two"><div class="tight"><p class="quiet">In your pension at 67</p><p class="big" id="pot"></p><p id="more"></p></div><div class="tight"><p class="quiet">Your pay after tax and pension</p><p class="big" id="net"></p><p id="nt"></p></div></div>
+  <div class="acts" style="margin-top:28px"><button class="ui-btn ui-btn--primary ui-btn--lg wide-m" id="go"></button><span class="quiet" id="gt">We write to you two weeks before each step, so you can skip it.</span></div>
+  <p class="quiet foot">Today’s money, 3.5% growth and pay rises of 3% a year assumed. Example data, not financial advice.</p></main>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), D = ui.date, st = ui.state, esc = ui.escape, NOW = D.today();
+const M = (n) => ui.money(Math.round(n * 100) / 100).replace('.00', ''), M0 = (n) => ui.money(Math.round(n)).replace('.00', '');
+const set = (id, text) => { const e = $(id); if (e.textContent !== text) e.textContent = text; };
+const FUNDS = [['world', 'World Shares Fund', 61.2], ['local', 'Local Shares Fund', 38.45], ['bonds', 'Government Bonds Fund', 24.1], ['property', 'Harbour Property Trust', 412], ['bellwick', 'Bellwick Foods', 42.6], ['norrland', 'Norrland Energy', 8.72]].map(([id, name, price]) => ({ id, name, price }));
+const fund = (id) => FUNDS.find((f) => f.id === id);
+const units = (n) => n.toFixed(n < 10 ? 3 : 2);
+/* pay before tax a month; the employer adds the same up to MATCH percent; the rest is an assumption written on the page */
+const PAY = 5800, MATCH = 6, TAX = .3, AGE = 34, POT = 48000;
+const own = (r) => PAY * r / 100, boss = (r) => PAY * Math.min(r, MATCH) / 100, net = (r) => own(r) * (1 - TAX);
+/* rateAt(year) in percent; growth a year after inflation; gives the pot in today's money */
+const grow = (rateAt, years, g) => { let p = POT; for (let y = 0; y < years; y++) { const r = rateAt(y); p = p * (1 + g) + (own(r) + boss(r)) * 12 * (1 + g / 2); } return p; };
+const K = (n) => ui.money(Math.round(n / 1000) * 1000).replace('.00', '');
+/* ---- this option ---- */
+/* the rate goes up once a year in March; a year pressed out keeps the rate of the year before */
+const START = 6, Y0 = 2027, N = 8, skip = new Set(st === 'skipped' ? [2029] : []); let by = st === 'nothing' ? 0 : 1, cap = 12, on = st === 'running';
+$('st').innerHTML = Array.from({ length: N }, (_, i) => `<button class="yr" data-y="${Y0 + i}" aria-pressed="true"><span class="yr__b"><b></b><span></span></span><span class="yr__t">${Y0 + i}<small></small></span></button>`).join('');
+const rates = () => { const out = []; let r = START; for (let i = 0; i < 33; i++) { if (!skip.has(Y0 + i)) r = Math.max(r, Math.min(cap, r + by)); out.push(r); } return out; };
+function draw() { const R = rates(), pot = grow((y) => R[y], 33, .035), stay = grow(() => START, 33, .035), stop = R.findIndex((r) => r >= cap);
+  $('st').classList.toggle('is-off', !by);
+  [...$('st').children].forEach((b, i) => { const y = Y0 + i, up = R[i] > (i ? R[i - 1] : START), out = skip.has(y) && by; b.querySelector('b').textContent = `${R[i]}%`; b.querySelector('.yr__b span').style.setProperty('--h', `${R[i] / cap * 86}%`); b.querySelector('small').textContent = out ? '+0%' : up ? `+${R[i] - (i ? R[i - 1] : START)}%` : ''; b.setAttribute('aria-pressed', String(!out)); b.disabled = !by || (!up && !out); b.setAttribute('aria-label', `${y}: ${R[i]} percent, ${out ? 'increase skipped' : up ? 'increase on' : 'no increase'}`); });
+  set('ti', !by ? `You stay at ${START}%` : on ? `Your pension rises by ${by}% a year, up to ${cap}%` : `Raise your pension by ${by}% a year`); set('ld', !by ? 'Nothing changes until you change it.' : `From ${START}% today to ${cap}%${stop < N && stop >= 0 ? ` in ${Y0 + stop}` : ''}.`); set('hint', by ? 'Press a year to leave out its step.' : '');
+  set('pot', K(pot)); set('more', pot - stay > 500 ? `${K(pot - stay)} more than staying at ${START}%` : `At ${START}% all the way`);
+  const now = PAY * (1 - START / 100) * (1 - TAX), then = PAY * 1.03 * (1 - R[0] / 100) * (1 - TAX); set('net', `${M0(then)} a month`); set('nt', `From March 2027. It is ${M0(now)} today.`);
+  set('go', !by ? `Stay at ${START}%` : on ? 'Turn it off' : 'Turn on yearly increase'); $('go').classList.toggle('ui-btn--primary', !(on && by)); $('gt').hidden = !by; }
+$('by').addEventListener('ui:change', (e) => { by = Number(e.detail.value); draw(); if (on && by) ui.toast(`Now ${by}% each year`, { kind: 'good' }); });
+$('cap').addEventListener('change', (e) => { cap = Number(e.target.value); draw(); });
+$('st').addEventListener('click', (e) => { const b = e.target.closest('.yr'); if (!b || b.disabled) return; const y = Number(b.dataset.y); skip.has(y) ? skip.delete(y) : skip.add(y); draw(); ui.say(b.getAttribute('aria-label')); });
+$('go').addEventListener('click', () => { if (!by) { on = false; ui.toast(`You stay at ${START}%`); return; } on = !on; draw(); ui.toast(on ? 'On. The first step is in March 2027.' : 'Yearly increase is off', on ? { kind: 'good' } : { action: 'Undo', onAction() { on = true; draw(); } }); });
+if (!by) $('by').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === '0')));
+draw();
+</script>
+</body>
+</html>

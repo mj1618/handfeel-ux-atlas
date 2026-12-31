@@ -71,9 +71,11 @@ Card first, as wide as the screen, then the choice. Full screen shows only name 
 - watch: The code alone, bright, with the name above.
 - paper: The same card printed, folded to card size. See [Certificate with a check code](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents/certificate-with-code.md) in Printed documents and PDFs: One page with a name, a date and a code. Anybody can scan it and see if it is real.
 - kiosk: The reader’s side: green, name and birth date. See [Check-in kiosk](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/check-in-kiosk/component.json): Hold your code under the reader or type your name, and your badge prints. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/check-in-kiosk/)
+- Equivalent to [Vaccination certificate](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-certificates/vaccination-certificate.md) in Medical certificates and sick notes: One page with animal, tag, vaccine, batch, dates and signature; tick what it shows, then print.
 
 ## Also consider
 
 - [Expiring QR code](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-marks/expiring-qr-code.md) in QR codes, barcodes, date tiles, icon tiles and level marks: A code that works for 30 seconds, renews itself, then asks for a new one.
 - [Certificate with a check code](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents/certificate-with-code.md) in Printed documents and PDFs: One page with a name, a date and a code. Anybody can scan it and see if it is real.
 - [Vaccination record](https://mj1618.github.io/handfeel-ux-atlas/index/types/vaccinations-allergies/vaccination-record.md): What is due stands on top, then one row per vaccine with doses, last date and next.
+- Alternative to [Copy for work without the illness](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-certificates/copy-for-work.md) in Medical certificates and sick notes: Two copies under one switch; only the one without the illness can be sent to work.

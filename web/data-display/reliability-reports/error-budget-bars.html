@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Error budget bars</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); } h1, h2, h3, p { margin: 0; } h1:focus, h2:focus { outline: 0; }
+.ui-page { max-width: 1080px; margin-inline: auto; width: 100%; box-sizing: border-box; }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.bad { color: var(--bad); } .warn { color: var(--warn); } .good { color: var(--good); }
+.big { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; text-wrap: balance; overflow-wrap: anywhere; }
+.plot { position: relative; min-width: 0; border-radius: var(--r-md); } .plot svg { display: block; width: 100%; overflow: visible; } .plot text { font-family: var(--font-ui); }
+.plot .goal { stroke: var(--text-muted); stroke-dasharray: 4 4; fill: none; } .plot .mark { stroke: var(--text-muted); stroke-width: 1; } .plot .lab { fill: var(--text); font-size: 12px; } .plot .lab.q { fill: var(--text-muted); } .plot .cur { stroke: var(--line-field); }
+.plot .is-bad { stroke: var(--bad); } .plot .f-bad { fill: var(--bad); } .plot .ahead { stroke-dasharray: 2 6; }
+.fail { min-height: 220px; }
+@media (max-width: 640px) { .ui-page { padding: var(--sp-5) var(--sp-4) var(--sp-10); } .big { font-size: 26px; line-height: 32px; } }
+/* ---- this option ---- */
+.ui-page { max-width: 880px; }
+.items { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .item { border-bottom: 1px solid var(--line); }
+.top { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--sp-5); padding: var(--sp-4) var(--sp-2) var(--sp-5); } .top:hover { background: var(--wash-1); } .top:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: var(--r-md); }
+.name { font-size: var(--fs-16); line-height: 28px; font-weight: var(--fw-strong); } .left { text-align: right; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; letter-spacing: -.012em; }
+.bar { grid-column: 1 / -1; height: 16px; border-radius: 8px; background: var(--surface-2); margin: 6px 0; overflow: hidden; } .bar i { display: block; height: 100%; width: var(--v); background: var(--text-muted); border-radius: 8px; } .is-warn .bar i { background: var(--warn); } .is-bad .bar { background: color-mix(in oklab, var(--bad) 22%, var(--surface)); }
+.end { text-align: right; }
+.more { padding: 0 var(--sp-2) var(--sp-6); display: grid; gap: var(--sp-4); } .more h3 { font-size: var(--fs-14); line-height: 20px; } .why { list-style: none; margin: 0; padding: 0; } .why li { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: var(--sp-3); padding: 6px 0; } .why .ui-num { color: var(--text-muted); }
+@media (max-width: 640px) { .end { grid-column: 1 / -1; text-align: left; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Error budgets</h1></div><p class="ui-pagehead__lead">How much may still go wrong before a promise is broken. 7 December to 3 January.</p></header>
+  <div id="out"></div>
+</main>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, nf = new Intl.NumberFormat('en-AU');
+const TODAY = ui.date.today(), day = (n) => ui.date.addDays(TODAY, n), WD = ui.date.DAYS.map((d) => d.slice(0, 3)), MO = ui.date.MONTHS.map((m) => m.slice(0, 3)), dm = (d) => `${d.getDate()} ${MO[d.getMonth()]}`, wdm = (d) => `${WD[d.getDay()]} ${dm(d)}`;
+const ms = (v) => (v < 1000 ? `${Math.round(v)} ms` : `${(v / 1000).toFixed(v < 9950 ? 2 : 1)} s`), pct = (v) => `${v.toFixed(2)}%`;
+const rnd = (seed) => { let a = [...seed].reduce((s, c) => (s * 31 + c.charCodeAt(0)) | 0, 7); return () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+/* the pages and calls of a shop system: name, address, calls in 7 days, speed p50 p95 p99 now, p95 the week before, failed % now and before, goal for p95 */
+const CALLS = [['pay', 'Pay for an order', 'POST /checkout/pay', 48210, 540, 1840, 3900, 620, .15, .06, 1000], ['stock', 'Check stock', 'GET /stock', 2410000, 18, 45, 120, 44, .01, .01, 100], ['product', 'Product page', 'GET /products/:id', 1204800, 140, 310, 740, 305, .02, .02, 500], ['search', 'Search products', 'GET /search', 612400, 260, 940, 1700, 910, .08, .07, 1000], ['cart', 'Add to cart', 'POST /cart/items', 186300, 95, 280, 610, 290, .04, .05, 400], ['signin', 'Sign in', 'POST /sign-in', 71250, 190, 460, 980, 610, .56, .52, 800], ['orders', 'Order list', 'GET /admin/orders', 38900, 720, 2350, 4100, 3990, .11, .12, 2500], ['people', 'Find a customer', 'GET /admin/customers', 22780, 410, 1120, 2200, 690, .05, .05, 1500], ['mail', 'Send invoice by email', 'POST /admin/invoices/:id/send', 9310, 330, 780, 1500, 760, .22, .24, 2000], ['photo', 'Upload a product photo', 'POST /admin/products/:id/photos', 5940, 1300, 3800, 7600, 3600, 1.9, .8, 4000], ['export', 'Export orders', 'POST /admin/orders/export', 412, 6100, 14200, 26000, 10900, .97, 1.02, 10000], ['zones', 'Work out shipping prices again for all delivery zones', 'PUT /admin/shipping/zones/recalculate', 38, 3900, 7300, 9900, 5200, 0, 0, 8000]]
+  .map(([id, name, path, calls, p50, p95, p99, was, fail, failWas, goal]) => ({ id, name, path, calls, p50, p95, p99, was, fail, failWas, goal }));
+const RELEASE = { name: 'Release 4.18', i: 10.6, when: 'Thu 24 Dec, 2:20 pm' }; /* i: days after 14 Dec */
+/* what the shop has promised for 7 Dec to 3 Jan (28 days), and what went wrong on each day since the 7th */
+const P0 = -21, DAYS = 28, GONE = 21.6; /* today is day 22, a little after half past two */
+const spread = (seed, total, spikes = {}) => { const r = rnd(seed), a = Array.from({ length: 22 }, (_, i) => (i === 21 ? .5 : 1) * (.7 + .6 * r())), s = Object.values(spikes).reduce((x, y) => x + y, 0), sum = a.reduce((x, y) => x + y, 0); const o = a.map((v, i) => Math.round((v / sum) * (total - s)) + (spikes[i] || 0)); o[20] += total - o.reduce((x, y) => x + y, 0); return o; };
+const SLO = [
+  { id: 'signin', name: 'Sign-in works', promise: '99.5% of sign-ins succeed', part: .005, calls: 285000, thing: 'failed sign-ins', days: spread('signin', 1590, { 6: 610, 11: 240 }), why: [[6, 610, 'Codes by text message did not arrive', '1 h 50 min'], [11, 240, 'Sign-in with a company account was down', '35 min']] },
+  { id: 'pay', name: 'Paying works', promise: '99.9% of payments go through', part: .001, calls: 192840, thing: 'failed payments', days: [4, 5, 3, 4, 4, 3, 5, 4, 4, 4, 42, 4, 3, 5, 4, 4, 4, 12, 16, 15, 17, 4], why: [[10, 38, 'Payment provider did not answer', '42 min'], [17, 44, 'More failures since Release 4.18', 'still going on']] },
+  { id: 'search', name: 'Search is fast', promise: '99% of searches answer within 1 second', part: .01, calls: 2449600, thing: 'slow searches', days: spread('search', 8820, { 15: 2100 }), why: [[15, 2100, 'Search index was built again', '3 h 10 min']] },
+  { id: 'mail', name: 'Invoices arrive', promise: '99% of invoice emails leave within 5 minutes', part: .01, calls: 37240, thing: 'late emails', days: spread('mail', 88, { 3: 31 }), why: [[3, 31, 'Queue for emails stood still', '18 min']] },
+  { id: 'product', name: 'Product pages open', promise: '99.9% of product pages open', part: .001, calls: 4819200, thing: 'failed page views', days: spread('product', 612), why: [] }
+].map((s) => measure(s));
+function measure(s) { const all = Math.floor(s.calls * s.part), used = s.days.reduce((a, b) => a + b, 0), left = all - used, pace = s.pace ?? (s.days[18] + s.days[19] + s.days[20]) / 3, end = left > 0 ? GONE + left / pace : null; let sum = 0, broke = null; s.days.forEach((d, i) => { sum += d; if (broke === null && sum > all) broke = i; }); return { ...s, all, used, left, share: left / all, pace, end, broke, early: end !== null && end < DAYS }; }
+const pday = (i) => day(P0 + i), near = (i) => { const d = Math.floor(i) - 21; return d <= 0 ? 'today' : d === 1 ? 'tomorrow' : `on ${wdm(pday(Math.floor(i)))}`; };
+const share = (x) => (x > 0 && x < .01 ? 'Less than 1%' : `${Math.round(x * 100)}%`);
+/* one chart: lines over a row of points, with a goal line, marks, and a value under the pointer or the arrow keys */
+function plot(el, o) {
+  el.o = o = o || el.o; if (!o || !el.clientWidth) return; el.classList.add('plot');
+  const W = el.clientWidth, H = o.h || 220, L = o.left ?? 56, R = 10, T = o.marks ? 30 : 12, B = 26, lo = o.min || 0, X = (i) => L + ((W - L - R) * i) / (o.n - 1), Y = (v) => T + (H - T - B) * (1 - (Math.max(lo, Math.min(o.max, v)) - lo) / (o.max - lo));
+  const path = (a, i0 = 0) => a.map((v, i) => (v === null ? '' : `${i && a[i - 1] !== null ? 'L' : 'M'}${X(i + i0).toFixed(1)} ${Y(v).toFixed(1)}`)).join('');
+  let s = `<svg viewBox="0 0 ${W} ${H}" height="${H}" aria-hidden="true">`;
+  for (const [v, t] of o.ticks) s += `<line class="${v === lo ? 'ui-chart__base' : 'ui-chart__grid'}" x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}"/><text class="ui-chart__tick" x="${L - 8}" y="${Y(v) + 4}" text-anchor="end">${t}</text>`;
+  let last = -99; for (const [i, t] of o.xt) { const x = X(i); if (x - last < 64) continue; last = x; s += `<text class="ui-chart__tick" x="${x}" y="${H - 6}" text-anchor="${x > W - 40 ? 'end' : x < L + 16 ? 'start' : 'middle'}">${t}</text>`; }
+  for (const b of o.back || []) s += b(X, Y, W - R);
+  if (o.goal) s += `<line class="goal" x1="${L}" x2="${W - R}" y1="${Y(o.goal[0])}" y2="${Y(o.goal[0])}"/><text class="ui-chart__tick" x="${W - R}" y="${Y(o.goal[0]) - 6}" text-anchor="end">${o.goal[1]}</text>`;
+  for (const l of o.lines) { if (l.area) s += `<path class="ui-chart__area ${l.cls || 'ui-s1'}" d="${path(l.v)}L${X(l.v.length - 1)} ${Y(lo)}L${X(0)} ${Y(lo)}Z"/>`; s += `<path class="ui-chart__line ${l.cls || 'ui-s1'}" d="${path(l.v, l.from || 0)}"/>`; }
+  for (const m of o.marks || []) { const x = X(m.i), end = x > W - 130; s += `<line class="mark" x1="${x}" x2="${x}" y1="${m.y !== undefined ? Y(m.y) : 20}" y2="${H - B}"/><text class="lab" x="${x}" y="13" text-anchor="${end ? 'end' : 'middle'}">${esc(m.t)}</text>`; }
+  s += `<g class="at" hidden><line class="cur" y1="${T}" y2="${H - B}"/></g></svg>`;
+  const tip = '<div class="ui-chart__tip" hidden></div>'; el.innerHTML = s + tip;
+  el.tabIndex = 0; el.setAttribute('role', 'slider'); el.setAttribute('aria-label', o.label); el.setAttribute('aria-valuemin', 0); el.setAttribute('aria-valuemax', o.n - 1);
+  const show = (i) => { el.at = i; const g = el.querySelector('.at'), t = el.querySelector('.ui-chart__tip'), off = i === null; g.toggleAttribute('hidden', off); g.style.display = off ? 'none' : ''; t.hidden = off; if (off) return; g.firstChild.setAttribute('x1', X(i)); g.firstChild.setAttribute('x2', X(i)); const [a, b] = o.tip(i); t.innerHTML = `<b>${esc(a)}</b><span>${esc(b)}</span>`; t.style.top = `${T}px`; const w = t.offsetWidth; t.style.left = `${Math.max(0, Math.min(W - w, X(i) + (X(i) > W / 2 ? -w - 10 : 10)))}px`; el.setAttribute('aria-valuenow', i); el.setAttribute('aria-valuetext', `${a}, ${b}`); };
+  const n = o.last ?? o.n - 1; el.setAttribute('aria-valuenow', n); el.setAttribute('aria-valuetext', o.tip(n).join(', ')); show(null);
+  el.onpointermove = (e) => { const r = el.getBoundingClientRect(); show(Math.max(0, Math.min(n, Math.round(((e.clientX - r.left - L) / (W - L - R)) * (o.n - 1))))); }; el.onpointerleave = () => show(null); el.onblur = () => show(null);
+  el.onkeydown = (e) => { const c = el.at ?? n, k = { ArrowLeft: c - 1, ArrowRight: c + 1, Home: 0, End: n }[e.key]; if (e.key === 'Escape' && el.at !== null) { show(null); e.stopPropagation(); } if (k === undefined) return; e.preventDefault(); show(el.at === null ? n : Math.max(0, Math.min(n, k))); };
+}
+let wide = 0; addEventListener('resize', () => { if (innerWidth !== wide) { wide = innerWidth; document.querySelectorAll('.plot').forEach((p) => plot(p)); } });
+const failed = (what) => `<div class="ui-empty fail"><i data-ui-icon="offline"></i><h3>${what} could not be loaded</h3><p>Nothing has changed. The figures are still being recorded.</p><div class="ui-empty__actions"><button class="ui-btn" onclick="ui.setState('default')">Try again</button></div></div>`;
+/* ---- this option ---- */
+let list = [], open = new Set();
+const kind = (s) => (s.none || s.fresh ? '' : s.left <= 0 ? 'is-bad' : s.early ? 'is-warn' : '');
+const verdict = (s) => (s.none ? 'No figures since 9:12 am' : s.fresh ? `First figures ${wdm(day(-2))}` : s.left <= 0 ? `Promise broken since ${wdm(pday(s.broke))}` : s.early ? `At this pace it runs out ${near(s.end)}` : 'Lasts until the period ends');
+const head = (s) => (s.none ? 'Not known' : s.left <= 0 ? 'Nothing left' : `${share(s.share)} left`);
+const count = (s) => (s.left > 0 ? `${nf.format(s.left)} of ${nf.format(s.all)} ${s.thing} are still allowed` : `${nf.format(s.used)} ${s.thing}, ${nf.format(s.all)} were allowed`);
+function draw() {
+  const a = [...list].sort((x, y) => (x.none ? -1 : 0) - (y.none ? -1 : 0) || x.share - y.share);
+  $('out').innerHTML = `<ul class="items">${a.map((s) => `<li class="item ${kind(s)}" data-id="${s.id}"><button class="top" type="button" aria-expanded="${open.has(s.id)}" aria-controls="m-${s.id}"><span class="name">${s.name}</span><span class="left ${kind(s).slice(3)}">${head(s)}</span><span class="bar" aria-hidden="true"><i style="--v:${s.none ? 0 : Math.max(0, s.share * 100)}%"></i></span><span class="quiet">${s.promise}</span><span class="quiet end">${verdict(s)}</span></button><div class="more" id="m-${s.id}"${open.has(s.id) ? '' : ' hidden'}>${detail(s)}</div></li>`).join('')}</ul>`;
+}
+function detail(s) {
+  if (s.none) return '<p>The recorder stopped sending. What went wrong since then is not counted, so the budget may be smaller than it was. Last known: 11% left.</p><div><button class="ui-btn" type="button" onclick="ui.setState(\'default\')">Look for figures again</button></div>';
+  const known = s.why.reduce((a, w) => a + w[1], 0), rows = [...s.why.map(([i, n, t, d]) => [dm(pday(i)), `${t}, ${d}`, n]), ['', s.why.length ? 'Everything else, a little every day' : 'A little every day, no single outage', s.used - known]].sort((a, b) => b[2] - a[2]);
+  return `<p class="ui-strong">${count(s)}</p><div><h3>What used it up</h3><ul class="why">${rows.map(([d, t, n]) => `<li><span class="ui-num">${d}</span><span>${t}</span><span>${share(n / s.all)}</span></li>`).join('')}</ul></div>${s.left <= 0 ? '<p>Agreed rule: only repairs are released until the new period starts on Mon 4 Jan.</p>' : s.early ? '<p>Agreed rule: when nothing is left, only repairs are released.</p>' : ''}`;
+}
+$('out').addEventListener('click', (e) => { const t = e.target.closest('.top'); if (!t) return; const id = t.closest('.item').dataset.id, on = !open.has(id); on ? open.add(id) : open.delete(id); t.setAttribute('aria-expanded', on); $(`m-${id}`).hidden = !on; });
+document.addEventListener('ui:state', () => { const s = ui.state; open = new Set(s === 'one-open' ? ['pay'] : s === 'no-figures' ? ['pay'] : []);
+  list = s === 'all-lasting' ? SLO.map((x) => (x.left <= 0 || x.early ? measure({ ...x, days: x.days.map((d) => Math.round(d * .32)), why: [] }) : x)) : s === 'no-figures' ? SLO.map((x) => (x.id === 'pay' ? { ...x, none: true } : x)) : s === 'new-promise' ? [measure({ id: 'export', name: 'Exports finish', promise: '95% of exports finish within 10 seconds', part: .05, calls: 1648, thing: 'late exports', days: [...Array(19).fill(0), 1, 2, 1], why: [] }), ...SLO].map((x) => (x.id === 'export' ? { ...x, fresh: true } : x)) : SLO;
+  if (s === 'error') $('out').innerHTML = failed('The error budgets'); else if (s === 'no-promises') $('out').innerHTML = '<div class="ui-empty"><i data-ui-art="done"></i><h3>No promises yet</h3><p>Say what has to work and how often, such as 99.9% of payments. Then you see here how much may still go wrong.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" onclick="ui.setState(\'new-promise\')">Make a promise</button></div></div>'; else draw(); });
+</script>
+</body>
+</html>

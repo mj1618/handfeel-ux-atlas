@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App block on a record</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.pl { background: var(--accent); color: var(--on-accent); font-weight: 600; flex: none; }
+.cardx { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); padding: var(--sp-4) var(--sp-5); min-width: 0; }
+.cardx h2 { font-size: var(--fs-16); margin: 0 0 var(--sp-3); }
+.cardx p { margin: 0; }
+.cards { display: grid; gap: var(--sp-4); max-width: 640px; }
+.ui-page { max-width: 704px; margin: 0 auto; }
+.app__head { display: flex; align-items: center; gap: var(--sp-2); margin-bottom: var(--sp-3); }
+.app__head h2 { margin: 0; flex: 1; }
+.rate { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-4); flex-wrap: wrap; }
+.rate b { font-size: var(--fs-20); font-weight: 600; }
+.is-edit .cardx { border-style: dashed; border-color: var(--line-field); }
+.tools { display: none; gap: 4px; }
+.is-edit .tools { display: flex; }
+.is-edit .app__head [data-ui-menu] { display: none; }
+.head { display: flex; align-items: center; gap: var(--sp-2); }
+.head h2 { flex: 1; }
+.is-edit .head { margin-bottom: var(--sp-3); }
+.is-edit .head h2 { margin: 0; }
+@media (max-width: 639px) { .rate .ui-row { width: 100%; } .rate .ui-row .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page"><header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Order 4182</h1><span class="ui-status" id="st">To send</span></div><div class="ui-pagehead__actions"><button class="ui-btn" id="edit">Arrange page</button></div></header>
+<div class="cards" id="cards">
+  <section class="cardx" data-c="Customer"><div class="head"><h2>Margaux Oyelaran</h2></div><p>14 Kestrel Street<br>Brunswick VIC 3056</p></section>
+  <section class="cardx" data-c="Postlane" id="app" aria-label="Postlane"><div class="app__head"><span class="ui-avatar ui-avatar--square ui-avatar--sm pl" aria-hidden="true">P</span><h2>Postlane</h2><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-ui-menu="am" data-ui-align="end" aria-label="Options for Postlane"><i data-ui-icon="more"></i></button></div><div id="body" style="min-height:52px"></div></section>
+  <section class="cardx" data-c="Items"><div class="head"><h2>Items</h2></div><dl class="ui-dl"><dt>Stoneware bowl, large</dt><dd class="ui-num">$68.00</dd><dt>Linen tea towel, 2</dt><dd class="ui-num">$36.00</dd></dl></section>
+  <section class="cardx" data-c="Delivery"><div class="head"><h2>Delivery</h2></div><p id="del">No label yet</p></section>
+</div>
+<div id="hiddenlist" hidden style="margin-top:20px;max-width:640px"><p class="ui-muted" style="margin:0 0 8px">Not on the page</p><button class="ui-btn" id="add"><i data-ui-icon="plus"></i>Add Postlane</button></div></main>
+<div class="ui-menu ui-menu--sheet" id="am" popover><button class="ui-menu__item" data-a="up"><i data-ui-icon="arrow-up"></i><span>Move up</span></button><button class="ui-menu__item" data-a="down"><i data-ui-icon="arrow-down"></i><span>Move down</span></button><button class="ui-menu__item" data-a="hide"><i data-ui-icon="eye-off"></i><span>Take off this page</span></button></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="all"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Send order 4182</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Delivery" id="ways"></div><label class="ui-choice"><input class="ui-check" type="checkbox" id="sign"><span>Signature at the door, $2.50</span></label></div><div class="ui-dialog__foot"><span class="ui-small ui-muted is-start">By Postlane</span><button class="ui-btn ui-btn--primary" id="buy2"></button></div></dialog>
+<script>
+/* Postlane, an invented shipping tool, and three orders of an invented shop */
+const $ = (id) => document.getElementById(id);
+const ORDERS = [
+  { no: 4182, who: 'Margaux Oyelaran', street: '14 Kestrel Street', town: 'Brunswick VIC 3056', kg: 1.2, total: 104, items: [['Stoneware bowl, large', 1, 68], ['Linen tea towel', 2, 36]] },
+  { no: 4181, who: 'Okafor and Daughters', street: 'Unit 3, 208 Wharf Road', town: 'Newstead QLD 4006', kg: 6.8, total: 312, items: [['Serving platter', 4, 312]] },
+  { no: 4179, who: 'Christopher Vandermeulen-Fitzgerald', street: 'Level 11, 90 Old Exchange Lane', town: 'Hobart TAS 7000', kg: 0.4, total: 36, items: [['Linen tea towel', 2, 36]] },
+];
+const rates = (o) => [['Standard', 9.4 + o.kg * 1.25 + (o.kg > 5 ? 3 : 0), 'Thu 31 Dec'], ['Express', 15.9 + o.kg * 2.5, 'Tue 29 Dec']].map(([n, p, d]) => ({ name: n, price: Math.round(p * 10) / 10, day: d }));
+const track = (o) => `PL${o.no}7093AU`;
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const LOGO = '<span class="ui-avatar ui-avatar--square ui-avatar--sm pl" aria-hidden="true">P</span>';
+const O = ORDERS[0], R = rates(O); let mode = 'ready', sent = null, editing = false, run = 0;
+const app = $('app'), cards = $('cards');
+function draw() {
+  $('body').innerHTML = { loading: '<div aria-busy="true" class="ui-stack ui-stack--sm"><span class="ui-skel" style="width:40%"></span><span class="ui-skel" style="width:60%"></span></div>',
+    down: '<div class="rate"><p>Postlane is not answering. The order is fine.</p><button class="ui-btn" id="again">Try again</button></div>',
+    ready: `<div class="rate"><div><b class="ui-num">${ui.money(R[0].price)}</b><p class="ui-muted">${R[0].name}, arrives ${R[0].day}</p></div><div class="ui-row"><button class="ui-btn" id="more">Other ways</button><button class="ui-btn ui-btn--primary" id="buy">Buy label</button></div></div>`,
+    sent: sent && `<div class="rate"><div><b class="ui-num">${track(O)}</b><p class="ui-muted">${sent.name}, arrives ${sent.day}, ${ui.money(sent.price)}</p></div><div class="ui-row"><button class="ui-btn ui-btn--danger-quiet" id="void">Cancel label</button><button class="ui-btn ui-btn--primary" id="print">Print label</button></div></div>` }[sent && mode === 'ready' ? 'sent' : mode];
+  $('st').textContent = sent ? 'Label made' : 'To send'; $('st').className = `ui-status ${sent ? 'ui-status--part' : ''}`;
+  $('del').innerHTML = sent ? `${sent.name}. Tracking number <span class="ui-num">${track(O)}</span>` : 'No label yet';
+}
+async function buy(b, r) { if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true'); await wait(700); b.removeAttribute('aria-busy'); if ($('all').open) ui.close('all'); sent = r; draw(); ui.settle(app); setTimeout(() => $('print')?.focus()); ui.say('Label bought. Tracking number added to the order.'); }
+async function load() { const me = ++run; mode = 'loading'; draw(); await wait(700); if (me === run) { mode = 'ready'; draw(); $('buy')?.focus(); } }
+app.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'buy') buy(b, R[0]); if (b.id === 'more') { ways(); ui.open('all', b); } if (b.id === 'again') load(); if (b.id === 'void') { sent = null; draw(); $('buy').focus(); ui.toast('Label cancelled. You get the money back.'); } if (b.id === 'print') ui.toast('Sent to the label printer'); });
+let way = 0; const cost = () => R[way].price + ($('sign').checked ? 2.5 : 0), tellCost = () => { $('buy2').textContent = `Buy label for ${ui.money(cost())}`; };
+function ways() { way = 0; $('sign').checked = false; $('ways').innerHTML = R.map((r, k) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="${k}" ${k ? '' : 'checked'}><span class="ui-choice__text" style="flex:1"><span class="ui-spread"><span>${r.name}</span><b class="ui-num">${ui.money(r.price)}</b></span><span class="ui-small ui-muted">Arrives ${r.day}</span></span></label>`).join(''); tellCost(); }
+$('all').addEventListener('change', (e) => { if (e.target.name === 'w') way = +e.target.value; tellCost(); });
+$('buy2').onclick = () => buy($('buy2'), { ...R[way], price: cost() });
+function move(c, d) { const s = d < 0 ? c.previousElementSibling : c.nextElementSibling; if (!s) return; d < 0 ? s.before(c) : s.after(c); ends(); ui.say(`${c.dataset.c} is now number ${[...cards.children].indexOf(c) + 1} of ${cards.children.length}`); }
+function ends() { cards.querySelectorAll('.tools').forEach((t) => { const c = t.closest('.cardx'); t.children[0].disabled = !c.previousElementSibling; t.children[1].disabled = !c.nextElementSibling; }); }
+const off = () => { const next = app.nextElementSibling; app.remove(); $('hiddenlist').hidden = false; ends(); ui.toast('Postlane is off the page. Your labels stay.', { action: 'Undo', onAction() { next ? next.before(app) : cards.append(app); $('hiddenlist').hidden = true; ends(); } }); };
+$('am').onclick = (e) => { const a = e.target.closest('button')?.dataset.a; if (!a) return; ui.hide($('am')); if (a === 'hide') return off(), $('add').focus(); move(app, a === 'up' ? -1 : 1); };
+$('am').addEventListener('beforetoggle', () => { $('am').querySelector('[data-a=up]').disabled = !app.previousElementSibling; $('am').querySelector('[data-a=down]').disabled = !app.nextElementSibling; });
+$('add').onclick = () => { cards.children[0].after(app); $('hiddenlist').hidden = true; ends(); ($('buy') || $('print'))?.focus(); };
+cards.querySelectorAll('.head, .app__head').forEach((h) => h.insertAdjacentHTML('beforeend', `<span class="tools"><button class="ui-btn ui-btn--icon ui-btn--sm" data-d="-1" aria-label="Move ${h.closest('.cardx').dataset.c} up">${ui.icon('arrow-up', 'sm')}</button><button class="ui-btn ui-btn--icon ui-btn--sm" data-d="1" aria-label="Move ${h.closest('.cardx').dataset.c} down">${ui.icon('arrow-down', 'sm')}</button></span>`));
+cards.addEventListener('click', (e) => { const b = e.target.closest('[data-d]'); if (b) { move(b.closest('.cardx'), +b.dataset.d); (b.disabled ? b.parentElement.querySelector(':enabled') : b).focus(); } });
+const arrange = (v) => { editing = v; document.body.classList.toggle('is-edit', v); $('edit').textContent = v ? 'Done' : 'Arrange page'; ends(); };
+$('edit').onclick = () => arrange(!editing);
+document.addEventListener('ui:state', () => { const s = ui.state; run++; if (!app.isConnected) cards.children[0].after(app); $('hiddenlist').hidden = true; sent = s === 'label-bought' ? R[0] : null; mode = { loading: 'loading', 'not-answering': 'down' }[s] || 'ready'; draw(); arrange(s === 'arrange'); if (s === 'taken-off') { app.remove(); $('hiddenlist').hidden = false; } });
+</script>
+</body>
+</html>

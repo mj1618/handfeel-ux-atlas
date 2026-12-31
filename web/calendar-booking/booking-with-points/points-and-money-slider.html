@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Points and money slider</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+body { background: var(--surface); } .ui-page > * { min-width: 0; }
+.ui-page { max-width: 640px; margin-inline: auto; gap: 28px; }
+.two { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: center; text-align: center; }
+.two b { display: block; font-size: 40px; line-height: 48px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; letter-spacing: -.01em; } .two span { color: var(--text-muted); }
+.sl { display: grid; gap: 8px; } .sl input { width: 100%; } .ends { display: flex; justify-content: space-between; font-size: var(--fs-13); color: var(--text-muted); }
+.quick { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; } .quick .ui-field { margin-left: auto; width: 160px; }
+.done { display: grid; gap: 16px; justify-items: start; }
+@media (max-width: 520px) { .two { gap: 4px; } .two b { font-size: 28px; line-height: 36px; } .quick .ui-field { margin: 0; width: 100%; } .quick > .ui-btn { flex: 1; } .ui-page { padding-bottom: 96px; } .go { position: sticky; bottom: 12px; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Pay with points and money</h1></div><p class="ui-pagehead__lead">Melbourne to Queenstown, Fri 12 February, 9:40 am. You have <b id="bal"></b> points.</p></header>
+  <section id="edit" class="ui-stack ui-stack--lg">
+    <div class="two"><div><b id="p"></b><span>points</span></div><span aria-hidden="true">+</span><div><b id="m"></b><span>money</span></div></div>
+    <div class="sl"><input class="ui-range" type="range" id="r" min="0" step="100" aria-label="Points to use"><div class="ends"><span>All money</span><span id="end"></span></div></div>
+    <div class="quick"><button class="ui-btn" data-q="0">No points</button><button class="ui-btn" data-q=".5">Half</button><button class="ui-btn" data-q="1">As many as I can</button>
+      <div class="ui-field"><label class="ui-label" for="n">Points to use</label><input class="ui-input ui-input--num" id="n" inputmode="numeric" aria-describedby="ne"></div></div>
+    <p class="ui-error" id="ne" hidden><i data-ui-icon="alert sm"></i><span></span></p>
+    <dl class="ui-totals"><dt>Flight</dt><dd>$284.00</dd><dt id="offl"></dt><dd id="off"></dd><dt>Taxes, always in money</dt><dd>$64.00</dd><div class="ui-totals__sum"><dt>You pay by card</dt><dd id="tot"></dd></div></dl>
+    <p class="ui-small ui-muted">1,000 points take off $12.50. If you cancel, points go back as points and money as money.</p>
+    <button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block go" id="go"></button>
+  </section>
+  <section id="done" class="done" hidden tabindex="-1"><h2 class="ui-title" id="dt"></h2><dl class="ui-dl ui-dl--rows" style="width:100%"><div><dt>Points used</dt><dd class="ui-num" id="d1"></dd></div><div><dt>Paid by card</dt><dd class="ui-num" id="d2"></dd></div><div><dt>Points left</dt><dd class="ui-num" id="d3"></dd></div></dl><button class="ui-btn" id="back">Change how I pay</button></section>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const pts = n => Math.round(n).toLocaleString('en-AU');
+const FARE = 284, TAX = 64, RATE = .0125, MIN = 1000, FULL = Math.ceil(FARE / RATE / 100) * 100;
+let bal = 46400, use = 8000;
+const max = () => Math.min(FULL, Math.floor(bal / 100) * 100), off = () => Math.min(FARE, use * RATE);
+// between nothing and the smallest amount there is no choice: go to the nearer one
+const fit = n => { n = Math.max(0, Math.min(max(), Math.round(n / 100) * 100)); return n < MIN ? (n < MIN / 2 || max() < MIN ? 0 : MIN) : n; };
+function draw(from) {
+  const pay = FARE + TAX - off(), r = $('#r');
+  $('#bal').textContent = pts(bal); $('#p').textContent = pts(use); $('#m').textContent = ui.money(pay); $('#tot').textContent = ui.money(pay);
+  $('#offl').textContent = `${pts(use)} points`; $('#off').textContent = use ? ui.money(-off()) : '$0.00';
+  $('#end').textContent = max() < FULL ? `All your points, ${pts(max())}` : `Whole flight, ${pts(FULL)} points`;
+  r.max = max(); if (from !== 'r') r.value = use; r.setAttribute('aria-valuetext', `${pts(use)} points and ${ui.money(pay)}`); if (from !== 'n') $('#n').value = pts(use);
+  $('#go').textContent = use ? `Pay ${pts(use)} points and ${ui.money(pay)}` : `Pay ${ui.money(pay)}`;
+}
+const err = t => { $('#ne').hidden = !t; $('#ne span').textContent = t || ''; $('#n').toggleAttribute('aria-invalid', !!t); if (t) $('#n').setAttribute('aria-invalid', 'true'); };
+$('#r').oninput = e => { use = fit(+e.target.value); err(); draw('r'); }; $('#r').onchange = () => { $('#r').value = use; };
+$('#r').onkeydown = e => { const d = { ArrowRight: 500, ArrowUp: 500, ArrowLeft: -500, ArrowDown: -500, PageUp: 2000, PageDown: -2000 }[e.key]; if (!d) return; e.preventDefault(); use = d < 0 && use <= MIN ? 0 : d > 0 && !use ? fit(MIN) : fit(use + d); err(); draw(); };
+$('.quick').onclick = e => { const q = e.target.dataset.q; if (q === undefined) return; use = fit(max() * q); err(); draw(); ui.say(`${pts(use)} points`); };
+$('#n').onchange = e => { const n = +e.target.value.replace(/[^\d]/g, ''); use = fit(n); err(n && n < MIN ? 'The smallest amount is 1,000 points.' : n > max() ? (max() < FULL ? `You have ${pts(bal)} points. We used them all.` : `The flight costs ${pts(FULL)} points at most.`) : ''); draw(); };
+$('#n').onkeydown = e => { if (e.key === 'Enter') e.target.blur(); };
+$('#go').onclick = () => { const b = $('#go'); b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); done(); $('#done').focus(); }, 700); };
+function done() { $('#edit').hidden = true; $('#done').hidden = false; $('#dt').textContent = 'Your seat to Queenstown is booked'; $('#d1').textContent = pts(use); $('#d2').textContent = ui.money(FARE + TAX - off()); $('#d3').textContent = $('#bal').textContent = pts(bal - use); }
+$('#back').onclick = () => { $('#edit').hidden = false; $('#done').hidden = true; draw(); $('#r').focus(); };
+document.addEventListener('ui:state', () => { const s = ui.state; bal = s === 'few-points' ? 5240 : 46400; use = s === 'whole-flight' ? FULL : s === 'few-points' ? 5200 : s === 'no-points' ? 0 : 8000; $('#edit').hidden = false; $('#done').hidden = true; draw(); if (s === 'booked') done(); });
+</script>
+</body>
+</html>

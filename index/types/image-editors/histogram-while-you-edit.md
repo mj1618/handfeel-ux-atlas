@@ -80,3 +80,5 @@ The graph lies right under the photo, so both can be seen while dragging with on
 
 - [Filters and adjustments](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/filters-adjustments.md): Press a ready-made look, or move sliders for brightness, contrast, colour and warmth.
 - [Black and white with a slider per colour](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/black-and-white-by-colour.md): Say how light red, green or blue becomes in grey, or drag on the photo to change that grey.
+- Alternative to [Tone curve with points](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-light-and-colour/tone-curve.md) in Photo light, colour and focus: Bend a line: left is dark, right is light. Points hold it where you want it.
+- Alternative to [Tone curve in four ranges](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-light-and-colour/tone-ranges.md) in Photo light, colour and focus: Four sliders for highlights, lights, darks and shadows bend one curve for you.

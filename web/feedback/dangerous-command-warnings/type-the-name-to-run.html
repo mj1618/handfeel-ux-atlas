@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Type the name to run it: a harmful command waits until you type what it hits</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the same in every option ---- */
+  body { min-height: 100dvh; display: flex; flex-direction: column; gap: 12px; padding: 14px 20px 20px; background: var(--bg); }
+  .scene { display: flex; align-items: center; gap: 8px 16px; flex-wrap: wrap; width: min(960px, 100%); min-height: 28px; margin: 0 auto; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .scene p { flex: 1 1 240px; min-width: 0; margin: 0; }
+  .win { position: relative; flex: 1; display: flex; flex-direction: column; width: min(960px, 100%); min-height: 460px; margin: 0 auto; border: 1px solid var(--line-press); border-radius: 14px; background: var(--surface); overflow: clip; }
+  .title { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; flex: none; min-height: 48px; padding: 6px 12px 6px 20px; border-bottom: 1px solid var(--line); background: var(--surface-2); font-weight: var(--fw-strong); } .title > span:first-of-type { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .term { flex: 1; min-width: 0; padding: 20px 24px; font: var(--fs-14)/22px var(--font-mono); overflow-wrap: anywhere; } .term p { margin: 0; white-space: pre-wrap; } .term .is-out { color: var(--text-muted); } .term .is-bad { color: var(--bad); }
+  .line { display: flex; align-items: flex-start; gap: 10px; } .line[hidden] { display: none; } .line > span { flex: none; padding-top: 7px; } .line textarea { flex: 1; min-width: 0; min-height: 36px; padding: 7px 8px; border: 0; border-radius: var(--r-md); background: var(--wash-1); color: inherit; font: inherit; resize: none; field-sizing: content; } .line textarea:focus { outline: 2px solid var(--accent); outline-offset: 0; }
+  .bad { color: var(--bad); } .why { font-family: var(--font-ui); font-size: var(--fs-13); line-height: 18px; }
+  @media (max-width: 860px) { body { padding: 0; gap: 0; background: var(--surface); } .win { order: -1; border: 0; border-radius: 0; overflow: visible; } .scene { padding: 12px 16px; border-top: 1px solid var(--line); background: var(--bg); } .title { padding: 6px 8px 6px 16px; } .term { padding: 16px; } .line textarea { font-size: 16px; min-height: 44px; padding: 11px 8px; } .line > span { padding-top: 11px; } }
+  /* ---- this option ---- */
+  .held { margin: 12px 0 0; padding: 20px; border: 1px solid var(--bad); border-radius: var(--r-lg); background: var(--surface); font-family: var(--font-ui); max-width: 620px; } .held h2 { margin: 0 0 4px; font-size: var(--fs-20); line-height: var(--lh-20); } .held > p { color: var(--text-muted); }
+  .held ul { display: grid; margin: 14px 0; padding: 0; list-style: none; border-block: 1px solid var(--line); } .held li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); } .held li:first-child { border-top: 0; } .held li span { color: var(--text-muted); text-align: right; }
+  .held__acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; } .held .ui-field { max-width: 320px; } .held__acts .ui-btn--link { margin-left: auto; }
+  @media (max-width: 640px) { .held { padding: 16px; } .held__acts .ui-btn { flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<div class="scene"><p id="scene"></p><button class="ui-btn ui-btn--sm" data-ui-menu="tries" data-ui-align="end">Type an example<i data-ui-icon="chevron-down sm"></i></button></div>
+<div class="win"><div class="title"><i data-ui-icon="command"></i><span>Terminal</span></div>
+  <div class="term" id="term"><div id="log" role="log" aria-label="What the terminal said"></div><div id="hold"></div><div class="line" id="line"><span>$</span><textarea id="cmd" rows="1" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Command"></textarea></div></div></div>
+<div class="ui-menu ui-menu--sheet" id="tries" popover aria-label="Type an example"><button class="ui-menu__item" data-try="git push --force origin main"><span>Force push to main</span></button><button class="ui-menu__item" data-try="drop database shop_live"><span>Delete the live database</span></button><button class="ui-menu__item" data-try="drop database shop_test"><span>Delete the test database</span></button><button class="ui-menu__item" data-try="drop database billing_live"><span>Delete one that is not yours</span></button><button class="ui-menu__item" data-try="git status"><span>A harmless command</span></button></div>
+<script>
+  // ---- the same in every option ----
+  // Nothing here runs a command, opens a file or reaches a database: every answer is written by this page.
+  const by = (id) => document.getElementById(id), esc = ui.escape, icon = ui.icon;
+  const scene = (t) => { by('scene').textContent = t; };
+
+  // ---- this option ----
+  const log = (t, c) => { const p = document.createElement('p'); p.className = c || ''; p.textContent = t; by('log').append(p); };
+  let held = null;
+  function look(cmd) {
+    let m = cmd.match(/^git push\b(?=.*(?:\s-f\b|--force(?!-with-lease)))(?:\s+-\S+)*(?:\s+(\S+))?(?:\s+-\S+)*(?:\s+([^-\s]\S*))?/);
+    if (m) { const b = m[2] || 'main'; if (b !== 'main') return null; return { name: b, title: 'This replaces main for everyone', text: '3 commits by other people are on main and not in your copy. They would be gone.', list: [['Fix tax on returns', 'Malik Osei, 9:41 am'], ['Add gift card orders', 'Priya Raman, yesterday'], ['Correct the invoice footer', 'Priya Raman, yesterday']], go: 'Replace main', done: 'main was replaced. 3 commits are gone.', safe: 'Push to a new branch instead', safeDone: 'Pushed to main-imogen-28-dec. main is as it was.' }; }
+    m = cmd.match(/^drop\s+(database|table)\s+(\w+);?$/i); if (!m) return null; const n = m[2];
+    if (/^billing/.test(n)) return { stop: `Not run. Only Malik Osei may delete ${n}. Ask him, or work on billing_test.` };
+    if (!/live$/.test(n)) return null;
+    return { name: n, title: `This deletes ${n} for good`, text: 'Your shop runs on this database. It stops taking orders at once.', list: [['Orders', '18,204'], ['Customers', '6,311'], ['Last backup', 'Today, 2:00 am']], go: `Delete ${n}`, done: `${n} was deleted.`, safe: 'Back it up first', safeDone: `Backup of ${n} started. Nothing was deleted.` };
+  }
+  function run(cmd, focus = true) {
+    log('$ ' + cmd); const h = look(cmd);
+    if (!h) { log(/^git status/.test(cmd) ? 'On main. Nothing to commit' : /shop_test/.test(cmd) ? 'shop_test was deleted.' : 'Done', 'is-out'); scene(/test/.test(cmd) ? 'No question for a test database: nobody is hurt.' : 'Harmless, so it runs at once.'); return; }
+    if (h.stop) { log(h.stop, 'is-bad'); scene('It says who can, so nobody types a name for nothing.'); return; }
+    held = h; by('line').hidden = true; scene('The command waits. Nothing has run yet.');
+    by('hold').innerHTML = `<form class="held" id="held" aria-labelledby="held-t"><h2 id="held-t">${esc(h.title)}</h2><p>${esc(h.text)}</p><ul>${h.list.map(([a, b]) => `<li>${esc(a)}<span>${esc(b)}</span></li>`).join('')}</ul><div class="ui-field"><label class="ui-label" for="word"><span>Type <b>${esc(h.name)}</b> to go on</span></label><input class="ui-input ui-mono" id="word" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="word-h"><p class="ui-help" id="word-h" role="status">Or press Escape to cancel.</p></div><div class="held__acts"><button class="ui-btn ui-btn--danger" id="go" aria-disabled="true">${esc(h.go)}</button><button class="ui-btn" type="button" id="cancel">Cancel</button><button class="ui-btn ui-btn--link" type="button" id="safe">${esc(h.safe)}</button></div></form>`;
+    ui.settle(by('held')); if (focus) by('word').focus();
+  }
+  const right = () => held && by('word').value.trim().toLowerCase() === held.name.toLowerCase();
+  function end(text, cls, s) { held = null; by('hold').replaceChildren(); by('line').hidden = false; log(text, cls); by('cmd').focus(); scene(s); }
+  const help = (t) => { if (by('word-h').textContent !== t) by('word-h').textContent = t; };
+  by('hold').addEventListener('input', () => { const v = by('word').value.trim().toLowerCase(), ok = right(); by('go').setAttribute('aria-disabled', String(!ok)); help(ok ? 'That is the name. It runs when you press the button or Enter.' : v && !held.name.toLowerCase().startsWith(v) ? `That is not ${held.name} yet.` : 'Or press Escape to cancel.'); });
+  by('hold').addEventListener('submit', (e) => { e.preventDefault(); if (!right()) { help(`Type ${held.name} first.`); by('word').focus(); return; } if (by('go').getAttribute('aria-busy')) return; const h = held; by('go').setAttribute('aria-busy', 'true'); by('word').readOnly = true; by('cancel').disabled = by('safe').disabled = true; setTimeout(() => { if (held === h) end(h.done, 'is-bad', 'It ran, after the name was typed.'); }, 700); });
+  by('hold').addEventListener('click', (e) => { if (e.target.closest('#cancel')) end('Cancelled. Nothing was changed.', 'is-out', 'Nothing has run.'); if (e.target.closest('#safe')) end(held.safeDone, 'is-out', 'The safe way does what people usually wanted.'); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && held && !by('go').getAttribute('aria-busy') && !by('tries').matches(':popover-open')) end('Cancelled. Nothing was changed.', 'is-out', 'Nothing has run.'); });
+  by('cmd').addEventListener('keydown', (e) => { if (e.key !== 'Enter' || e.shiftKey || e.isComposing) return; e.preventDefault(); const t = by('cmd').value.trim(); if (!t) return; by('cmd').value = ''; run(t); });
+  by('tries').addEventListener('click', (e) => { const b = e.target.closest('[data-try]'); if (!b) return; ui.hide(by('tries')); if (held) end('Cancelled. Nothing was changed.', 'is-out', ''); run(b.dataset.try); if (!held) by('cmd').focus(); });
+  document.addEventListener('ui:state', () => { held = null; by('log').replaceChildren(); by('hold').replaceChildren(); by('line').hidden = false; const s = ui.state; run({ database: 'drop database shop_live', test: 'drop database shop_test', 'no-rights': 'drop database billing_live' }[s] || 'git push --force origin main', false); if (s === 'ready') { by('word').value = 'main'; by('word').dispatchEvent(new Event('input', { bubbles: true })); } });
+</script>
+</body>
+</html>

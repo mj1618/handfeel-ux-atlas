@@ -78,3 +78,4 @@ The card takes the width at the foot. Editing opens as a sheet from below.
 
 - [Clipboard history at the cursor](https://mj1618.github.io/handfeel-ux-atlas/index/types/copy-and-paste/clipboard-history.md): A list of everything you copied lately opens at the cursor; choose one to paste it.
 - [Screenshot thumbnail](https://mj1618.github.io/handfeel-ux-atlas/index/types/screenshot-tools/screenshot-thumbnail.md) in Screenshots and drawing on the screen: After a shot, a small picture waits in the corner: drag it, press an action, or ignore it.
+- Alternative to [Paste warning](https://mj1618.github.io/handfeel-ux-atlas/index/types/dangerous-command-warnings/paste-warning.md) in Warnings before a risky command: A paste with several lines or a risky command is shown first. Nothing runs until you choose.

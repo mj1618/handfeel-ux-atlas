@@ -87,3 +87,4 @@ The same list. The two buttons of the refused card share the width at 44 px. A r
 - [Allow once or always](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions/allow-once-or-always.md): A small question in the chat: allow this action once, always, or not at all.
 - [Permission rules per action](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions/a-rule-per-kind-of-action.md): A list of kinds of action, each set to Allow, Ask or Never. Save sets and pick one for each chat.
 - [Agents at work](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work.md): See what an AI agent is doing, answer its questions, and check that the work is right.
+- Alternative to [AI as second reader](https://mj1618.github.io/handfeel-ux-atlas/index/types/radiology-reports/ai-second-reader.md) in Radiology reports and scan findings: Mark the scan yourself first. Then the AI’s marks appear, and you settle only the differences.

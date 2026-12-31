@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Investor update page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.pg { max-width: 1080px; margin-inline: auto; padding: var(--sp-8); display: grid; gap: var(--sp-6); align-content: start; }
+.pg > * { min-width: 0; }
+h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; text-wrap: balance; }
+h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; }
+h3 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+p, fieldset, dl, dd { margin: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+@media (max-width: 640px) { .pg { padding: var(--sp-5) var(--sp-4) var(--sp-16); gap: var(--sp-5); } h1 { font-size: 22px; line-height: 28px; } }
+.pg { max-width: 1040px; } .top { display: flex; justify-content: space-between; gap: 16px; align-items: center; flex-wrap: wrap; font-size: var(--fs-13); color: var(--text-muted); } .top b { color: var(--text); font-size: var(--fs-14); }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: var(--sp-16); align-items: start; } .two > * { min-width: 0; }
+.art { display: grid; gap: var(--sp-8); max-width: 680px; } .art h1 { font-size: var(--fs-32); line-height: 40px; letter-spacing: -.02em; } .art .by { margin-top: 6px; color: var(--text-muted); }
+.fig { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid var(--line-press); } .fig > div { padding: 14px 16px; } .fig > div + div { border-left: 1px solid var(--line); } .fig > div:first-child { padding-left: 0; } .fig dt { font-size: var(--fs-13); color: var(--text-muted); } .fig dd { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .fig dd small { display: block; font-size: var(--fs-13); line-height: 18px; font-weight: 400; letter-spacing: 0; color: var(--text-muted); }
+.txt { display: grid; gap: var(--sp-5); font-size: var(--fs-16); line-height: 26px; } .txt ul { margin: 6px 0 0; padding-left: 20px; } .txt li + li { margin-top: 6px; }
+.asks { display: grid; gap: var(--sp-3); } .ak { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; padding: 14px 0; border-top: 1px solid var(--line); } .ak p { flex: 1 1 300px; min-width: 0; font-size: var(--fs-16); line-height: 24px; } .ak form { flex: 1 1 100%; display: grid; gap: 10px; } .ak form > div { display: flex; gap: 8px; }
+.old { display: grid; gap: 2px; position: sticky; top: 24px; } .old h2 { font-size: var(--fs-13); line-height: 20px; margin: 0 0 6px 10px; } .old button { display: flex; justify-content: space-between; gap: 8px; padding: 8px 10px; border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .old button:hover { background: var(--wash-1); } .old button[aria-current="page"] { background: var(--wash-accent); font-weight: var(--fw-medium); } .old small { font-weight: 400; color: var(--text-muted); font-size: var(--fs-13); }
+.none { max-width: 480px; margin-inline: auto; }
+@media (max-width: 800px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-10); } .art { gap: var(--sp-6); } .art h1 { font-size: 26px; line-height: 32px; } .old { position: static; border-top: 1px solid var(--line-press); padding-top: 20px; } .old h2 { margin-left: 0; } .old button { min-height: 44px; align-items: center; margin-inline: -10px; } .fig > div { padding: 12px 10px; } .fig dd { font-size: var(--fs-20); line-height: 28px; } .ak > .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="pg"><div class="top"><b>Fernway</b><span>Only for people with this link. Please do not pass it on.</span></div>
+  <div class="two" id="two"><article class="art" id="art" tabindex="-1"></article><nav class="old" id="old" aria-label="All updates"></nav></div>
+  <div class="ui-empty none" id="gone" hidden><i data-ui-icon="lock"></i><h1>This link has run out</h1><p>Links to updates work for 90 days. A new one goes to the address this one was sent to.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="mail">Send me a new link</button></div></div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, copy = (x) => JSON.parse(JSON.stringify(x));
+const many = (n, a, b = a + 's') => `${n} ${n === 1 ? a : b}`, and = (l) => l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} and ${l.at(-1)}`;
+const pct = (x) => `${(Math.round(x * 1000) / 10).toFixed(1)}%`, big = (n) => n >= 1e6 ? `$${+(n / 1e6).toFixed(2)}M` : n >= 1e3 ? `$${Math.round(n / 1e3)}K` : `$${Math.round(n)}`;
+/* "2.5m", "800k" and "2,500,000" are all read. Anything else is null. */
+const readMoney = (s) => { const m = /^\$?\s*([\d.,]+)\s*(k|m)?$/i.exec(String(s).trim()); if (!m) return null; const n = parseFloat(m[1].replace(/,/g, '')) * ({ k: 1e3, m: 1e6 }[(m[2] || '').toLowerCase()] || 1); return isFinite(n) ? n : null; };
+const commas = (n) => Math.round(n).toLocaleString('en-AU');
+/* The company today: a small software firm with two founders, an option pool and one early investor on a SAFE */
+const NOWCAP = { mara: 4000000, daniel: 3200000, pool: 800000 }, SAFE = { money: 400000, cap: 5000000 };
+/* One round. pre = value before the money, pool = share of options after the round. Gives shares after it, or why it cannot work. */
+function round(cap, { raise, pre, pool }, safe) {
+  const post = pre + raise, i = raise / post, others = Object.entries(cap).filter(([k]) => k !== 'pool').reduce((n, [, v]) => n + v, 0), base = others + cap.pool;
+  if (i + pool >= .95) return { bad: true };
+  const solve = (fixed, share) => { let n = (others + fixed) / (1 - i - pool - share), p = pool * n; if (p < cap.pool) { p = cap.pool; n = (base + fixed) / (1 - i - share); } return { n, p }; };
+  let s = 0, r, capped = null;
+  if (safe) { const c = base / (1 - safe.money / safe.cap); s = c - base; r = solve(s, 0); capped = safe.cap / c < raise / (i * r.n); if (!capped) { r = solve(0, safe.money / post); s = safe.money / post * r.n; } } else r = solve(0, 0);
+  return { post, n: r.n, price: post / r.n, capped, shares: { ...cap, ...(safe ? { safe: s } : {}), pool: r.p, fresh: i * r.n } };
+}
+const M = ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], S = [29800, 33100, 35900, 39400, 43100, 48200];
+const U = [
+  { id: 'Dec', m: 'December 2026', t: 'Sales are up 12%, hiring is late', d: 'Sent 28 December by Mara Lindqvist', n: 6, f: [['Sales a month', '$48,200', '$43,100 in Nov'], ['Customers', '212', '196 in Nov'], ['Money lasts until', 'Mar 2027', '$240,000 in the bank']], good: ['Bayside Clinics signed for a year, our largest customer so far', 'Booking reminders are live, and missed visits fell by a third in the first three weeks'], bad: ['We hired one engineer, not two. The second starts in February, so the reporting screens move to March'], ask: ['Do you know somebody who runs operations at a dental group with more than 20 locations?', 'We look for a part-time head of finance in Melbourne from February.'] },
+  { id: 'Nov', m: 'November 2026', t: 'Sales are up 9%, two customers left', d: 'Sent 30 November by Mara Lindqvist', n: 5, f: [['Sales a month', '$43,100', '$39,400 in Oct'], ['Customers', '196', '187 in Oct'], ['Money lasts until', 'Mar 2027', '$325,000 in the bank']], good: ['The first clinic group is testing us in three locations'], bad: ['Two customers left for a cheaper tool. Both used only the calendar'], ask: [] },
+  { id: 'Oct', m: 'October 2026', t: 'Sales are up 10%, the phone app is out', d: 'Sent 30 October by Daniel Osei', n: 4, f: [['Sales a month', '$39,400', '$35,900 in Sep'], ['Customers', '187', '171 in Sep'], ['Money lasts until', 'Mar 2027', '$404,400 in the bank']], good: ['The phone app is out, and 60 customers used it in the first week'], bad: ['Support took two days to answer in the week of the launch'], ask: [] }];
+let at = ui.state === 'earlier-month' ? 1 : 0, help = {}, typed = {}; if (ui.state === 'offered-help') help['0-0'] = 'I know the operations lead at Tidewater Dental. Shall I write to both of you?';
+function ask(i) { const k = `${at}-${i}`, q = U[at].ask[i]; return help[k] ? `<p>${q}</p><span class="ui-badge ui-badge--good">You offered to help</span><p class="ui-small ui-muted" style="flex-basis:100%">“${esc(help[k])}”</p>` : typed[k] !== undefined ? `<p>${q}</p><form data-f="${i}"><div class="ui-field"><label class="ui-label" for="t${i}">Your message to Mara</label><textarea class="ui-textarea" id="t${i}" placeholder="I know somebody at">${esc(typed[k])}</textarea><p class="ui-error" hidden><span>Write a line first</span></p></div><div><button class="ui-btn ui-btn--primary">Send to Mara</button><button class="ui-btn" type="button" data-no="${i}">Cancel</button></div></form>` : `<p>${q}</p><button class="ui-btn" type="button" data-y="${i}">I can help</button>`; }
+const redo = (i) => { $(`#a${i}`).innerHTML = ask(i); };
+function draw() { const u = U[at], ul = (h, l) => `<section><h2>${h}</h2><ul>${l.map((x) => `<li>${x}</li>`).join('')}</ul></section>`;
+  $('#art').innerHTML = `<header><h1>${u.t}</h1><p class="by">${u.d}</p></header><dl class="fig">${u.f.map(([a, b, c]) => `<div><dt>${a}</dt><dd>${b}<small>${c}</small></dd></div>`).join('')}</dl>${u.ask.length ? `<section class="asks"><h2>Can you help?</h2><div>${u.ask.map((_, i) => `<div class="ak" id="a${i}">${ask(i)}</div>`).join('')}</div></section>` : ''}<div class="txt">${ul('What went well', u.good)}${ul('What did not', u.bad)}</div><figure class="ui-chart" id="ch"><figcaption>Sales a month</figcaption></figure>`;
+  ui.chart($('#ch'), { type: 'bar', format: 'money', height: 180, labels: M.slice(0, u.n), series: [{ name: 'Sales', values: S.slice(0, u.n) }] });
+  $('#old').innerHTML = `<h2>All updates</h2>${U.map((x, i) => `<button type="button" data-u="${i}" ${i === at ? 'aria-current="page"' : ''}>${x.m}${i === 0 ? '<small>Newest</small>' : ''}</button>`).join('')}`; }
+$('#old').onclick = (e) => { const b = e.target.closest('[data-u]'); if (!b) return; at = +b.dataset.u; draw(); scrollTo(0, 0); $('#art').focus({ preventScroll: true }); };
+$('#art').addEventListener('click', (e) => { const y = e.target.closest('[data-y]'), n = e.target.closest('[data-no]'); if (y) { const i = y.dataset.y; typed[`${at}-${i}`] = ''; redo(i); $(`#t${i}`).focus(); ui.settle($(`#a${i}`)); } if (n) { const i = n.dataset.no; delete typed[`${at}-${i}`]; redo(i); $(`[data-y="${i}"]`).focus(); } });
+$('#art').addEventListener('input', (e) => { const f = e.target.closest('[data-f]'); if (f) { typed[`${at}-${f.dataset.f}`] = e.target.value; $('.ui-error', f).hidden = true; } });
+$('#art').addEventListener('submit', (e) => { e.preventDefault(); const f = e.target, i = f.dataset.f, k = `${at}-${i}`, t = typed[k].trim(); if (!t) { $('.ui-error', f).hidden = false; $('textarea', f).focus(); return; } help[k] = t; delete typed[k]; redo(i); $('#art').focus({ preventScroll: true }); ui.toast('Sent to Mara. She answers by email.'); });
+$('#mail').onclick = (e) => { const b = e.currentTarget; b.className = 'ui-btn ui-btn--done'; b.setAttribute('aria-disabled', 'true'); b.innerHTML = `${ui.icon('check')}New link sent`; ui.say('New link sent'); };
+if (ui.state === 'link-run-out') { $('#two').hidden = true; $('.top span').hidden = true; $('#gone').hidden = false; } else draw();
+</script>
+</body>
+</html>

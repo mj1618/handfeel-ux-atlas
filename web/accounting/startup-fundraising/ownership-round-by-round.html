@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ownership round by round</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.pg { max-width: 1080px; margin-inline: auto; padding: var(--sp-8); display: grid; gap: var(--sp-6); align-content: start; }
+.pg > * { min-width: 0; }
+h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; text-wrap: balance; }
+h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; }
+h3 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+p, fieldset, dl, dd { margin: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+@media (max-width: 640px) { .pg { padding: var(--sp-5) var(--sp-4) var(--sp-16); gap: var(--sp-5); } h1 { font-size: 22px; line-height: 28px; } }
+.head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; } .lead { font-size: var(--fs-20); line-height: 28px; }
+.ch { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 10px; } .col { display: grid; grid-template-rows: auto 280px auto; gap: 8px; padding: 10px; border: 1px solid transparent; border-radius: var(--r-lg); background: none; color: var(--text); font: inherit; text-align: left; min-width: 0; } button.col { cursor: pointer; } button.col:hover { background: var(--wash-1); } .col[aria-pressed="true"] { border-color: var(--accent); background: var(--wash-accent); }
+.col .t b { display: block; font-size: var(--fs-24); line-height: 30px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .col .t span { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+.stk { display: flex; flex-direction: column-reverse; gap: 2px; } .stk i { flex-basis: 0; min-height: 0; border-radius: 3px; display: grid; place-items: center; font-style: normal; font-size: var(--fs-13); overflow: hidden; transition: flex-grow var(--dur-2) var(--ease-out); color: var(--text); font-variant-numeric: tabular-nums; }
+.stk em { padding: 0 6px; border-radius: 3px; background: var(--surface); color: var(--text); font-style: normal; line-height: 15px; }
+.col .nm { font-weight: var(--fw-strong); } .col .nm small { display: block; font-weight: 400; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+.leg { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: var(--fs-13); } .leg span { display: inline-flex; gap: 8px; align-items: center; } .leg i { width: 12px; height: 12px; border-radius: 3px; }
+.ed { display: grid; gap: var(--sp-4); padding-top: var(--sp-5); border-top: 1px solid var(--line-press); } .ed .r { display: grid; grid-template-columns: repeat(3, minmax(0, 200px)); gap: 16px; } .ed .h { display: flex; justify-content: space-between; gap: 12px; align-items: center; flex-wrap: wrap; min-height: 36px; }
+@media (max-width: 700px) { .ch { gap: 2px; margin-inline: -6px; } .col { padding: 6px; grid-template-rows: auto 220px auto; } .col .t b { font-size: 17px; line-height: 24px; } .col .t span, .col .nm small { font-size: var(--fs-12); line-height: 16px; } .stk i { font-size: var(--fs-12); } .col .nm { font-size: var(--fs-13); } .ed .r { grid-template-columns: 1fr 1fr; } .lead { font-size: var(--fs-16); line-height: 24px; } }
+</style>
+</head>
+<body>
+<main class="pg"><div class="head"><h1>Your share, round by round</h1><span class="ui-segment" id="unit" role="group" aria-label="Show"><button type="button" data-value="share" aria-pressed="true">Share</button><button type="button" data-value="worth" aria-pressed="false">Worth</button></span></div>
+  <p class="lead" id="lead" aria-live="polite"></p><div class="ch" id="ch" role="group" aria-label="Rounds. Press one to change it"></div><div class="leg" id="leg"></div><section class="ed" id="ed" aria-label="Change the round"></section></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, copy = (x) => JSON.parse(JSON.stringify(x));
+const many = (n, a, b = a + 's') => `${n} ${n === 1 ? a : b}`, and = (l) => l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} and ${l.at(-1)}`;
+const pct = (x) => `${(Math.round(x * 1000) / 10).toFixed(1)}%`, big = (n) => n >= 1e6 ? `$${+(n / 1e6).toFixed(2)}M` : n >= 1e3 ? `$${Math.round(n / 1e3)}K` : `$${Math.round(n)}`;
+/* "2.5m", "800k" and "2,500,000" are all read. Anything else is null. */
+const readMoney = (s) => { const m = /^\$?\s*([\d.,]+)\s*(k|m)?$/i.exec(String(s).trim()); if (!m) return null; const n = parseFloat(m[1].replace(/,/g, '')) * ({ k: 1e3, m: 1e6 }[(m[2] || '').toLowerCase()] || 1); return isFinite(n) ? n : null; };
+const commas = (n) => Math.round(n).toLocaleString('en-AU');
+/* The company today: a small software firm with two founders, an option pool and one early investor on a SAFE */
+const NOWCAP = { mara: 4000000, daniel: 3200000, pool: 800000 }, SAFE = { money: 400000, cap: 5000000 };
+/* One round. pre = value before the money, pool = share of options after the round. Gives shares after it, or why it cannot work. */
+function round(cap, { raise, pre, pool }, safe) {
+  const post = pre + raise, i = raise / post, others = Object.entries(cap).filter(([k]) => k !== 'pool').reduce((n, [, v]) => n + v, 0), base = others + cap.pool;
+  if (i + pool >= .95) return { bad: true };
+  const solve = (fixed, share) => { let n = (others + fixed) / (1 - i - pool - share), p = pool * n; if (p < cap.pool) { p = cap.pool; n = (base + fixed) / (1 - i - share); } return { n, p }; };
+  let s = 0, r, capped = null;
+  if (safe) { const c = base / (1 - safe.money / safe.cap); s = c - base; r = solve(s, 0); capped = safe.cap / c < raise / (i * r.n); if (!capped) { r = solve(0, safe.money / post); s = safe.money / post * r.n; } } else r = solve(0, 0);
+  return { post, n: r.n, price: post / r.n, capped, shares: { ...cap, ...(safe ? { safe: s } : {}), pool: r.p, fresh: i * r.n } };
+}
+const KIND = [['founders', 'You two', 'var(--c1)'], ['pool', 'Options for staff', 'var(--text-muted)'], ['old', 'Earlier investors', 'var(--c4)'], ['fresh', 'New in this round', 'var(--c3)']];
+let R = [{ n: 'Seed', y: 'Early 2027', raise: 2000000, pre: 8000000, pool: .1 }, { n: 'Series A', y: 'Mid 2028', raise: 8000000, pre: 32000000, pool: .1 }, { n: 'Series B', y: 'Early 2030', raise: 25000000, pre: 100000000, pool: .08 }], sel = 0, unit = ui.state === 'worth' ? 'worth' : 'share';
+if (ui.state === 'down-round') R[1].pre = 6000000, R[1].raise = 3000000, sel = 1; if (ui.state === 'only-seed') R = R.slice(0, 1);
+function run() { let cap = { founders: 7200000, pool: 800000 }, out = [{ n: 'Today', y: 'Two founders', s: { founders: .9, pool: .1, old: 0, fresh: 0 }, post: null }], prev = null;
+  for (const [i, r] of R.entries()) { const x = round(cap, r, i ? null : SAFE); if (x.bad) { out.push({ ...r, bad: true }); break; } const s = x.shares, old = (s.old || 0) + (s.safe || 0), low = prev && x.price < prev; out.push({ ...r, low, post: x.post, s: { founders: s.founders / x.n, pool: s.pool / x.n, old: old / x.n, fresh: s.fresh / x.n } }); prev = x.price; cap = { founders: s.founders, pool: s.pool, old: old + s.fresh }; } return out; }
+const val = (o) => o.bad ? '0%' : unit === 'share' ? pct(o.s.founders) : o.post ? big(o.s.founders * o.post) : 'No price yet';
+function draw() {
+  const o = run(), last = o.at(-1);
+  $('#lead').innerHTML = last.bad ? `${last.n} takes more than there is. Raise less, or start from a higher value.` : unit === 'share' ? `From ${pct(.9)} today to <b>${pct(last.s.founders)}</b> after ${last.n}.` : `Your part would be worth <b>${big(last.s.founders * last.post)}</b> after ${last.n}, on paper.`;
+  $('#ch').style.setProperty('--n', o.length);
+  $('#ch').innerHTML = o.map((x, i) => { const T = i ? 'button' : 'div'; return `<${T} class="col" ${i ? `type="button" data-r="${i - 1}" aria-pressed="${i - 1 === sel}" aria-label="${x.n}: you two ${x.bad ? 'keep nothing' : `keep ${pct(x.s.founders)}, worth ${big(x.s.founders * x.post)}`}. Change"` : ''}><span class="t"><b>${i || unit === 'share' ? val(x) : '–'}</b><span>${i ? 'you two' : unit === 'share' ? 'you two' : 'no price yet'}</span></span><span class="stk">${x.bad ? '' : KIND.map(([k, , c]) => x.s[k] ? `<i style="flex-grow:${x.s[k]};background:color-mix(in oklab, ${c} 75%, var(--surface))">${x.s[k] > .07 ? `<em>${Math.round(x.s[k] * 100)}%</em>` : ''}</i>` : '').join('')}</span><span class="nm">${x.n}<small>${x.low ? 'Lower price than before' : i ? `${big(x.raise)} raised` : 'Two founders'}</small></span></${T}>`; }).join('');
+  $('#leg').innerHTML = KIND.map(([, n, c]) => `<span><i style="background:color-mix(in oklab, ${c} 75%, var(--surface))"></i>${n}</span>`).join('');
+}
+const short = (n) => n >= 1e6 ? `${+(n / 1e6).toFixed(3)}M` : `${+(n / 1e3).toFixed(1)}K`, shown = (k) => k === 'pool' ? String(+(R[sel].pool * 100).toFixed(1)) : short(R[sel][k]);
+const NEXT = [['Seed', 'Early 2027', 2e6, 8e6, .1], ['Series A', 'Mid 2028', 8e6, 32e6, .1], ['Series B', 'Early 2030', 25e6, 1e8, .08], ['Series C', 'Mid 2031', 6e7, 3e8, .06]];
+function ed() { const r = R[sel]; $('#ed').innerHTML = `<div class="h"><h2>${r.n}, ${r.y.toLowerCase()}</h2><span class="ui-row">${R.length > 1 && sel === R.length - 1 ? `<button class="ui-btn ui-btn--ghost" type="button" id="rm">Remove ${r.n}</button>` : ''}${R.length < 4 ? `<button class="ui-btn" type="button" id="add">${ui.icon('plus')}Add ${NEXT[R.length][0]}</button>` : ''}</span></div><div class="r">${[['raise', 'You raise', '$'], ['pre', 'Value before it', '$'], ['pool', 'Options for staff', '%']].map(([k, t, u]) => `<div class="ui-field"><label class="ui-label" for="${k}">${t}</label><div class="ui-control">${u === '$' ? '<span class="ui-control__affix">$</span>' : ''}<input class="ui-input" id="${k}" inputmode="decimal" autocomplete="off" value="${shown(k)}">${u === '%' ? '<span class="ui-control__affix">%</span>' : ''}</div><p class="ui-error" id="${k}-e" hidden><span>${u === '%' ? 'From 0 to 60' : 'Such as 2.5m'}</span></p></div>`).join('')}</div>`; }
+const read = (k, s) => { if (k === 'pool') { const n = parseFloat(s); return isFinite(n) && n >= 0 && n <= 60 ? n / 100 : null; } const n = readMoney(s); return n && n >= 1000 ? n : null; };
+$('#ed').addEventListener('input', (e) => { const k = e.target.id, n = read(k, e.target.value); if (n === null) return; $(`#${k}-e`).hidden = true; e.target.setAttribute('aria-invalid', false); R[sel][k] = n; draw(); });
+$('#ed').addEventListener('change', (e) => { const k = e.target.id, bad = read(k, e.target.value) === null; $(`#${k}-e`).hidden = !bad; e.target.setAttribute('aria-invalid', bad); if (!bad && e.target.value !== shown(k)) ui.write(e.target, shown(k)); });
+$('#ed').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'add') { const [n, y, raise, pre, pool] = NEXT[R.length]; R.push({ n, y, raise, pre, pool }); sel = R.length - 1; draw(); ed(); $('#raise').focus(); } if (b.id === 'rm') { const o = R.pop(); sel = R.length - 1; draw(); ed(); $(`[data-r="${sel}"]`).focus(); ui.toast(`${o.n} removed`, { action: 'Undo', onAction() { R.push(o); draw(); ed(); } }); } });
+$('#ch').onclick = (e) => { const b = e.target.closest('[data-r]'); if (!b) return; sel = +b.dataset.r; $$('[data-r]').forEach((x) => x.setAttribute('aria-pressed', x === b)); ed(); };
+$('#unit').addEventListener('ui:change', (e) => { unit = e.detail.value; draw(); });
+$$('#unit button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === unit)); draw(); ed();
+</script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carbon Sankey diagram</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+[hidden] { display: none !important; }
+h1:focus, h2:focus { outline: 0; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-12); display: grid; gap: var(--sp-6); }
+.wrap > *, .stack > * { min-width: 0; }
+.stack { display: grid; gap: var(--sp-4); align-content: start; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 31px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.big { margin: 0; font-size: 44px; line-height: 50px; font-weight: var(--fw-strong); letter-spacing: -.025em; font-variant-numeric: tabular-nums; }
+.big small { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-regular); letter-spacing: 0; color: var(--text-muted); }
+.fine { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-3); }
+.s1 { --k: var(--c2); } .s2 { --k: var(--c4); } .s3 { --k: var(--c1); }
+.key { width: 12px; height: 12px; border-radius: 3px; background: var(--k); display: inline-block; flex: none; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-10); gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 28px; } .big { font-size: 38px; line-height: 44px; } }
+/* ---- this option ---- */
+.wrap { max-width: 1160px; gap: var(--sp-5); }
+.say { min-height: 80px; } /* room for the longest answer, so the picture never moves under the pointer */
+@media (max-width: 860px) { .say { min-height: 148px; } }
+.sk { width: 100%; display: block; overflow: visible; } .sk text { fill: var(--text); font-family: var(--font-ui); font-size: 14px; pointer-events: none; } .sk .v { font-size: 13px; } .sk .one { stroke: var(--surface); stroke-width: 3px; stroke-opacity: .75; paint-order: stroke; } .sk .ch { font-weight: 600; font-size: 13px; fill: var(--text-muted); }
+.sk path { fill: var(--k); fill-opacity: .24; cursor: pointer; transition: fill-opacity var(--dur-2); } .sk path:hover { fill-opacity: .5; }
+.sk .nd { cursor: pointer; outline: 0; } .sk .nd rect.f { fill: var(--k, var(--text)); } .sk .nd rect.h { fill: transparent; } .sk .nd:focus-visible rect.h { stroke: var(--accent); stroke-width: 2; }
+.sk.is-pick path { fill-opacity: .08; } .sk.is-pick path.on { fill-opacity: .55; } .sk .nd.on text:first-of-type { font-weight: 600; }
+summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: var(--sp-2); font-weight: var(--fw-medium); list-style: none; } summary::-webkit-details-marker { display: none; } details[open] summary .ui-icon { rotate: 180deg; }
+.ui-shares-s { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); margin: 0; padding: 0; list-style: none; } .ui-shares-s li { display: flex; align-items: center; gap: var(--sp-2); }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="say"><p class="p ui-muted">Harrow Goods, 2026</p><h1 class="h1" id="say" role="status" style="margin-top:2px"></h1><p class="p ui-muted" id="sub" style="margin-top:4px"></p></div>
+  <div id="host"></div>
+  <ul class="ui-shares-s" id="lg" hidden></ul>
+  <details id="tb"><summary>Show as a table<i data-ui-icon="chevron-down sm"></i></summary><div class="ui-tablewrap ui-tablewrap--scroll" tabindex="0" role="region" aria-label="Tonnes by source and part of the business"><table class="ui-table ui-table--compact"><thead><tr><th class="is-pin">Source</th><th class="is-num">Online shop</th><th class="is-num">Store</th><th class="is-num">Office</th><th class="is-num">Total</th></tr></thead><tbody id="rows"></tbody></table></div></details>
+  <p class="fine">Example data, in tonnes of CO2e.</p>
+</main>
+<script>
+/* ---- the same in every option for a company: Harrow Goods, 24 people, an online shop and one store, 2026 ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+const D = [
+  { k: 'goods', n: 'Goods we buy', s: 3, t: 168, was: 172, est: 1, parts: [['Ceramics and glass', 71], ['Textiles', 46], ['Furniture', 33], ['Packaging', 18]], by: [118, 50, 0] },
+  { k: 'freight', n: 'Freight', s: 3, t: 74, was: 61, parts: [['By air', 48], ['By sea', 17], ['By road', 9]], by: [55, 19, 0] },
+  { k: 'vans', n: 'Our vans', s: 1, t: 36.4, was: 41, parts: [['Deliveries to customers', 26.4], ['Between the store and the warehouse', 10]], by: [26.4, 10, 0] },
+  { k: 'power', n: 'Electricity', s: 2, t: 32, was: 44.2, parts: [['Warehouse', 19], ['Store', 8], ['Office', 5]], by: [19, 8, 5] },
+  { k: 'flights', n: 'Business flights', s: 3, t: 22, was: 26, parts: [['Long flights', 15], ['Short flights', 7]], by: [9, 2, 11] },
+  { k: 'gas', n: 'Gas heating', s: 1, t: 19.8, was: 21.8, parts: [['Warehouse', 14.8], ['Office', 5]], by: [14.8, 0, 5] },
+  { k: 'commute', n: 'Getting to work', s: 3, t: 14.4, was: 18.6, est: 1, parts: [['By car', 12.6], ['By bus and train', 1.8]], by: [6.4, 4, 4] },
+  { k: 'waste', n: 'Waste', s: 3, t: 5.4, was: 6.4, est: 1, parts: [], by: [3.4, 1.5, .5] }];
+const SCOPE = { 1: ['Scope 1', 'Burned by us'], 2: ['Scope 2', 'Electricity we buy'], 3: ['Scope 3', 'Everything else we cause'] };
+const ALL = 372;
+const t1 = (v) => v.toLocaleString('en-AU', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const pc = (v, of = ALL) => { const x = v / of * 100; return x < 1 ? 'under 1%' : Math.round(x) + '%'; };
+const change = (d) => { const x = d.t - d.was; return Math.abs(x) < .05 ? 'same as 2025' : `${t1(Math.abs(x))} t ${x > 0 ? 'more' : 'less'} than 2025`; };
+/* ---- this option ---- */
+const BIZ = ['Online shop', 'Store', 'Office']; const S = ui.state; let pick = { 'freight-picked': 'freight', 'office-picked': 'b2' }[S] || null; let narrow = null;
+const host = $('host'), lum = (k) => D.find((d) => d.k === k);
+function node(id) { if (id[0] === 's' && id.length === 2) { const a = D.filter((d) => d.s === +id[1]); return { n: `${SCOPE[id[1]][0]}, ${SCOPE[id[1]][1].toLowerCase()}`, t: a.reduce((x, d) => x + d.t, 0) }; } if (id[0] === 'b' && id.length === 2) return { n: BIZ[id[1]], t: D.reduce((x, d) => x + d.by[id[1]], 0) }; const d = lum(id); return { n: d.n, t: d.t }; }
+function draw() {
+  const W = Math.max(320, host.clientWidth); narrow = W < 700; const H = narrow ? 560 : 540, top = narrow ? 26 : 30, gap = narrow ? 26 : 20, nw = 12;
+  const src = [...D].sort((a, b) => a.s - b.s || b.t - a.t).sort((a, b) => ({ 3: 0, 1: 1, 2: 2 })[a.s] - ({ 3: 0, 1: 1, 2: 2 })[b.s] || b.t - a.t);
+  const k = (H - top - gap * (src.length - 1)) / ALL; const xs = narrow ? [null, 0, W - nw] : [0, W * .43, W - nw]; const N = {}, P = [];
+  let y = top; for (const d of src) { N[d.k] = { x: xs[1], y, h: d.t * k, s: d.s, out: y, in: y }; y += d.t * k + gap; }
+  const stack = (ids, x) => { const g = (H - top - ALL * k) / (ids.length - 1); let yy = top; for (const id of ids) { const h = node(id).t * k; N[id] = { x, y: yy, h, s: id[0] === 's' ? +id[1] : 0, out: yy, in: yy }; yy += h + g; } };
+  if (!narrow) stack(['s3', 's1', 's2'], xs[0]); stack(['b0', 'b1', 'b2'], xs[2]);
+  const band = (a, b, t, s, ids, label) => { const h = t * k, x0 = N[a].x + nw, x1 = N[b].x, m = (x0 + x1) / 2, y0 = N[a].out, y1 = N[b].in; N[a].out += h; N[b].in += h; P.push(`<path class="s${s}" data-ids="${ids}" d="M${x0} ${y0}C${m} ${y0} ${m} ${y1} ${x1} ${y1}V${y1 + h}C${m} ${y1 + h} ${m} ${y0 + h} ${x0} ${y0 + h}Z"><title>${label}: ${t1(t)} t</title></path>`); };
+  for (const d of src) { if (!narrow) band('s' + d.s, d.k, d.t, d.s, `s${d.s} ${d.k} b0 b1 b2`, `${SCOPE[d.s][0]}, ${d.n}`); }
+  for (const d of src) d.by.forEach((t, i) => t && band(d.k, 'b' + i, t, d.s, `s${d.s} ${d.k} b${i}`, `${d.n}, ${BIZ[i]}`));
+  const nd = Object.entries(N).map(([id, o]) => { const { n, t } = node(id), right = id[0] === 'b' && id.length === 2, tx = right ? o.x - 8 : o.x + nw + 8, my = o.y + Math.max(o.h, 1) / 2, two = o.h > 42; const short = id[0] === 's' && id.length === 2 ? SCOPE[id[1]][0] : n; const hh = Math.max(o.h, 24);
+    return `<g class="nd s${o.s || ''}" role="button" tabindex="0" data-id="${id}" aria-pressed="false" aria-label="${esc(n)}, ${t1(t)} tonnes, ${pc(t)}"><rect class="h" x="${right ? o.x - 130 : o.x - 2}" y="${my - hh / 2 - 2}" width="${right ? 144 : narrow ? 170 : 190}" height="${hh + 4}" rx="4"/><rect class="f" x="${o.x}" y="${o.y}" width="${nw}" height="${Math.max(2, o.h)}" rx="2"/><text class="${two ? '' : 'one'}" x="${tx}" y="${my + (two ? -4 : 5)}" text-anchor="${right ? 'end' : 'start'}">${esc(short)}${two ? '' : `<tspan class="v" dx="6">${t1(t)}</tspan>`}</text>${two ? `<text class="v" x="${tx}" y="${my + 14}" text-anchor="${right ? 'end' : 'start'}">${t1(t)} t, ${pc(t)}</text>` : ''}</g>`; });
+  const head = [narrow ? '' : `<text class="ch" x="0" y="14">Scope</text>`, `<text class="ch" x="${xs[1]}" y="14">Source</text>`, `<text class="ch" x="${W}" y="14" text-anchor="end">Part of the business</text>`];
+  const f = document.activeElement?.closest?.('.nd')?.dataset.id;
+  host.innerHTML = `<svg class="sk" viewBox="0 0 ${W} ${H + 4}" height="${H + 4}" role="group" aria-label="Where the carbon comes from and which part of the business causes it">${P.join('')}${nd.join('')}${head.join('')}</svg>`; light(pick); if (f) host.querySelector(`[data-id="${f}"]`)?.focus({ preventScroll: true });
+}
+function light(id) {
+  const v = host.firstChild; v.classList.toggle('is-pick', !!id); for (const p of v.querySelectorAll('path')) p.classList.toggle('on', !!id && p.dataset.ids.split(' ').includes(id) && !(id[0] === 'b' && id.length === 2 && p.dataset.ids.includes('b0 b1 b2')));
+  for (const g of v.querySelectorAll('.nd')) { g.classList.toggle('on', g.dataset.id === id); g.setAttribute('aria-pressed', String(g.dataset.id === pick)); } words(id);
+}
+function words(id) {
+  if (!id) { $('say').textContent = 'The online shop causes 68% of our 372 tonnes'; $('sub').textContent = 'Press a name to follow it through.'; return; }
+  const { n, t } = node(id); $('say').textContent = `${n}: ${t1(t)} tonnes, ${pc(t)}`;
+  if (id[0] === 'b' && id.length === 2) { const a = [...D].sort((x, y) => y.by[id[1]] - x.by[id[1]]).slice(0, 2); $('sub').textContent = `Mostly ${a[0].n.toLowerCase()} (${t1(a[0].by[id[1]])}) and ${a[1].n.toLowerCase()} (${t1(a[1].by[id[1]])}).`; }
+  else if (id[0] === 's' && id.length === 2) { const a = D.filter((d) => d.s === +id[1]).sort((x, y) => y.t - x.t); $('sub').textContent = a.map((d) => `${d.n} ${t1(d.t)}`).join(', ') + '.'; }
+  else { const d = lum(id); $('sub').textContent = d.by.map((v, i) => [v, BIZ[i]]).filter(([v]) => v).sort((a, b) => b[0] - a[0]).map(([v, b]) => `${b} ${t1(v)}`).join(', ') + '. ' + change(d)[0].toUpperCase() + change(d).slice(1) + '.'; }
+}
+const idOf = (e) => { const g = e.target.closest('.nd'); if (g) return g.dataset.id; const p = e.target.closest('path'); return p ? p.dataset.ids.split(' ')[1] : null; };
+host.addEventListener('click', (e) => { const id = idOf(e); pick = id === pick ? null : id; light(pick); });
+host.addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse' && !pick) light(idOf(e)); }); host.addEventListener('pointerleave', () => { if (!pick) light(null); });
+host.addEventListener('keydown', (e) => { if (e.key === 'Escape') { pick = null; light(null); return; } if (e.key !== 'Enter' && e.key !== ' ') return; const g = e.target.closest('.nd'); if (!g) return; e.preventDefault(); pick = pick === g.dataset.id ? null : g.dataset.id; light(pick); });
+$('rows').innerHTML = D.map((d) => `<tr><td class="is-pin">${d.n}</td>${d.by.map((v) => `<td class="is-num">${t1(v)}</td>`).join('')}<td class="is-num"><b>${t1(d.t)}</b></td></tr>`).join('') + `<tr><td class="is-pin"><b>Total</b></td>${[0, 1, 2].map((i) => `<td class="is-num"><b>${t1(node('b' + i).t)}</b></td>`).join('')}<td class="is-num"><b>${t1(ALL)}</b></td></tr>`;
+$('lg').innerHTML = [3, 1, 2].map((s) => `<li class="s${s}"><span class="key"></span>${SCOPE[s][0]}, ${SCOPE[s][1].toLowerCase()}</li>`).join('');
+let w0 = 0; new ResizeObserver(() => { if (host.clientWidth !== w0) { w0 = host.clientWidth; draw(); $('lg').hidden = !narrow; } }).observe(host);
+if (S === 'as-a-table') $('tb').open = true;
+</script>
+</body>
+</html>

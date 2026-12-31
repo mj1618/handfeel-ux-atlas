@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pass rights down to child records</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, dl, dd, ul, ol, fieldset { margin: 0; }
+fieldset { border: 0; padding: 0; min-width: 0; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.page { max-width: 1040px; margin-inline: auto; }
+.big { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+[tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+@media (max-width: 640px) { .big { font-size: 28px; line-height: 36px; } }
+.split { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: var(--sp-10); align-items: start; }
+.set { display: grid; gap: var(--sp-6); } .set legend { font-weight: var(--fw-strong); padding: 0; margin-bottom: var(--sp-2); }
+.lines { list-style: none; padding: 0; border-top: 1px solid var(--line); }
+.lines li { border-bottom: 1px solid var(--line); }
+.ln { display: grid; grid-template-columns: 20px minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-3); align-items: center; min-height: 52px; padding-block: var(--sp-2); }
+.ln s { color: var(--text-muted); } .ln .same { color: var(--text-muted); } .ln p.warn { color: var(--bad); font-size: var(--fs-13); }
+button.ln { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; display: grid; grid-template-columns: 20px minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-3); align-items: center; min-height: 48px; }
+button.ln:hover { background: var(--wash-1); } button.ln:focus-visible { outline: 2px solid var(--accent); border-radius: var(--r-md); } button.ln[aria-expanded=true] .ui-icon { transform: rotate(90deg); }
+.kids { list-style: none; padding: 0 0 var(--sp-3) 32px; } .kids li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-3); border: 0; padding-block: 6px; font-size: var(--fs-13); }
+@media (max-width: 860px) { .split { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header><h1 class="ui-title">Pass rights down to the records below</h1><p class="ui-muted">Station Street photographs, 1958 to 1974. <b style="color:var(--text)">In copyright, ask the estate</b></p></header>
+  <div class="split" id="work">
+    <form class="set" id="f">
+      <fieldset><legend>Which records?</legend><div class="ui-choices"><label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="all"><span>All 46</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="files"><span>Only the 38 with a picture file</span></label></div></fieldset>
+      <fieldset><legend>If a record has rights of its own?</legend><div class="ui-choices"><label class="ui-choice"><input class="ui-radio" type="radio" name="o" value="keep"><span class="ui-choice__text"><span>Leave it alone</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="o" value="both"><span class="ui-choice__text"><span>Keep both</span><span class="ui-small ui-muted">The stricter one counts</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="o" value="over"><span class="ui-choice__text"><span>Replace its own</span></span></label></div></fieldset>
+      <div class="ui-stack ui-stack--sm"><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="go"></button><p class="ui-small ui-muted">It is a copy: if you change the collection later, pass its rights down again.</p></div>
+    </form>
+    <section class="ui-stack ui-stack--lg" aria-label="What will change"><div class="ui-stack ui-stack--sm"><h2 id="oh"></h2><ul class="lines" id="own"></ul></div><div class="ui-stack ui-stack--sm"><h2 id="rh"></h2><ul class="lines" id="rest"></ul></div></section>
+  </div>
+  <section class="ui-stack" id="done" tabindex="-1" hidden></section>
+  <p class="ui-small ui-muted">Example data, not legal advice.</p>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date, today = D.today();
+const day = d => `${d.getDate()} ${D.MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+const fieldErr = (id, t) => { const f = document.getElementById(id), e = document.getElementById(id + '-e'); e.hidden = !t; e.textContent = t || ''; if (t) f.setAttribute('aria-invalid', 'true'); else f.removeAttribute('aria-invalid'); return !t; };
+const NEW = 'In copyright, ask the estate';
+const OWN = [{ name: 'Street plan with house numbers, 1958', now: 'No known copyright', file: true, both: `${NEW} (stricter)` }, { name: 'Opening of the town library, 1964', now: 'In copyright, ask the newspaper', file: true, both: 'Ask the estate and the newspaper' }, { name: 'Residents at number 14, 1971', now: 'Closed until 2035', file: false, both: 'Closed until 2035 (stricter)', closed: true }];
+const BOX = [['Box 1, 1958 to 1962', 12, 11, ['Station Street, looking north', 'Tram stop at the bridge', 'Market stalls in the rain']], ['Box 2, 1963 to 1967', 13, 10, ['Library steps', 'Bus and bicycle at the crossing', 'Shop window, Christmas']], ['Box 3, 1968 to 1970', 11, 9, ['Road works, May', 'Children at the fountain', 'New lamps being put up']], ['Box 4, 1971 to 1974', 7, 6, ['Last tram', 'Empty street, Sunday', 'Demolition of the cinema']]];
+let which = 'all', own = 'keep', open = -1, timer;
+const inn = o => which === 'all' || o.file, ownN = () => own === 'keep' ? 0 : OWN.filter(inn).length, restN = () => BOX.reduce((a, b) => a + b[which === 'all' ? 1 : 2], 0), n = () => restN() + ownN();
+function draw() {
+  $$('[name=w]').forEach(r => r.checked = r.value === which); $$('[name=o]').forEach(r => r.checked = r.value === own);
+  $('#go').textContent = `Pass down to ${n()} records`; $('#oh').textContent = '3 records have rights of their own';
+  $('#own').innerHTML = OWN.map(o => { const go = inn(o) && own !== 'keep', t = !inn(o) ? 'Not included: no picture file' : own === 'keep' ? 'Stays as it is' : own === 'both' ? o.both : NEW; return `<li class="ln">${ui.icon('file', 'sm')}<span class="ui-two ui-two--wrap"><span>${o.name}</span><small>${own === 'over' && go ? `<s>${o.now}</s>` : o.now}</small></span><div><p class="${go ? '' : 'same'}">${t}</p>${own === 'over' && go && o.closed ? '<p class="warn">This opens a closed record</p>' : ''}</div></li>`; }).join('');
+  $('#rh').textContent = `${restN()} records have none yet`;
+  $('#rest').innerHTML = BOX.map((b, i) => { const k = which === 'all' ? b[1] : b[2]; return `<li><button class="ln" type="button" data-b="${i}" aria-expanded="${open === i}">${ui.icon('chevron-right', 'sm')}<span>${b[0]} <span class="ui-muted">(${k})</span></span><span>${NEW}</span></button><ul class="kids" ${open === i ? '' : 'hidden'}>${b[3].map(t => `<li><span>${t}</span><span>${NEW}</span></li>`).join('')}<li class="same"><span>and ${k - 3} more</span></li></ul></li>`; }).join('');
+}
+$('#f').onchange = e => { if (e.target.name === 'w') which = e.target.value; else own = e.target.value; draw(); ui.say(`${n()} records will change`); };
+$('#rest').onclick = e => { const b = e.target.closest('[data-b]'); if (!b) return; const i = +b.dataset.b; open = open === i ? -1 : i; draw(); $(`[data-b="${i}"]`).focus(); };
+function run(stop) { const all = n(), d = $('#done'); $('#work').hidden = true; d.hidden = false; let k = stop ? 21 : 0;
+  d.innerHTML = `<div><h2 id="pt"></h2><p class="ui-muted">You can leave this page. It goes on by itself.</p></div><progress class="ui-progress ui-progress--thick" max="${all}" aria-label="Passing rights down"></progress>`;
+  const step = () => { $('#pt').textContent = `${Math.min(k, all)} of ${all} records`; $('progress').value = k; if (stop) return; if (k >= all) return finish(true); k += 4; timer = setTimeout(step, 120); }; step(); if (!stop) d.focus(); }
+function finish(focus) { const d = $('#done'), left = 46 - n(); $('#work').hidden = true; d.hidden = false;
+  d.innerHTML = `<div><p>Done</p><p class="big">${n()} records now have these rights</p><p class="ui-muted">${left ? `${left} stayed as they were. ` : ''}Each one says that its rights came from the collection.</p></div><div><button class="ui-btn ui-btn--lg" id="undo">Undo for all ${n()}</button></div>`;
+  $('#undo').onclick = () => { d.hidden = true; $('#work').hidden = false; $('#go').focus(); ui.toast('All records have their old rights again'); }; if (focus) { d.focus(); ui.settle(d); } }
+$('#f').onsubmit = e => { e.preventDefault(); run(); };
+document.addEventListener('ui:state', () => { clearTimeout(timer); const s = ui.state; which = s === 'only-files' ? 'files' : 'all'; own = { replace: 'over', 'keep-both': 'both' }[s] || 'keep'; open = -1; $('#work').hidden = false; $('#done').hidden = true; draw(); if (s === 'working') run(true); if (s === 'done') finish(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Centre pivot dial</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h2, h3 { margin: 0; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 400px); gap: var(--sp-10); align-items: center; }
+.dial { max-width: 580px; width: 100%; margin-inline: auto; touch-action: pan-y; } .dial svg { display: block; width: 100%; height: auto; overflow: visible; }
+.sec { stroke: var(--surface); stroke-width: 3; cursor: pointer; } .sec.a { fill: color-mix(in oklab, var(--good) 36%, var(--surface)); } .sec.b { fill: color-mix(in oklab, var(--c2) 30%, var(--surface)); } .sec.c { fill: var(--surface-2); }
+.wet { fill: color-mix(in oklab, var(--c1) 42%, transparent); pointer-events: none; }
+.sel { fill: none; stroke: var(--accent); stroke-width: 3; pointer-events: none; }
+.arm { stroke: var(--text); stroke-width: 7; stroke-linecap: round; } .hub { fill: var(--text); } .wheel { fill: var(--surface); stroke: var(--text); stroke-width: 3; }
+.t { fill: var(--text); font-size: 17px; font-weight: 600; text-anchor: middle; pointer-events: none; } .t2 { fill: var(--text); font-size: 14px; text-anchor: middle; pointer-events: none; } .lab { fill: var(--surface); pointer-events: none; } .deg { fill: var(--text-muted); font-size: 14px; text-anchor: middle; }
+.stopline { stroke: var(--bad); stroke-width: 3; stroke-dasharray: 7 5; }
+.grab { cursor: grab; outline: none; touch-action: none; } .grab circle { fill: var(--bad); stroke: var(--surface); stroke-width: 3; } .grab text { fill: var(--surface); font-size: 12px; font-weight: 600; text-anchor: middle; } .grab:focus-visible .ring { stroke: var(--accent); fill: none; stroke-width: 3; } .grab .ring { fill: transparent; stroke: transparent; }
+.side { display: grid; gap: var(--sp-6); } .side h2 { font-size: var(--fs-24); line-height: var(--lh-24); } .side p { margin: var(--sp-1) 0 0; }
+.set { display: grid; grid-template-columns: minmax(0, 1fr) 150px; gap: var(--sp-3) var(--sp-4); align-items: center; }
+.set > b { font-weight: var(--fw-medium); } .set small { display: block; font-size: var(--fs-13); color: var(--text-muted); font-weight: var(--fw-regular); } .set .ui-segment { width: 100%; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .dial { max-width: 420px; } .t { font-size: 22px; } .t2, .lab { fill: var(--surface); pointer-events: none; } .deg { font-size: 18px; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>North paddock</h1></div></header>
+  <div class="two"><div class="dial"><svg viewBox="-20 -22 540 544" id="svg" role="group" aria-label="Pivot from above, north at the top"></svg></div>
+    <div class="side"><div aria-live="polite" id="say"></div><div id="fault" class="ui-alert ui-alert--bad" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">Water pressure is too low</p><p>1.1 bar at the centre, it needs 2.0. Check the pump and the filter, then test again.</p></div><button class="ui-btn ui-btn--sm" id="test">Test again</button></div>
+      <button class="ui-btn ui-btn--primary ui-btn--lg" id="main"></button>
+      <div class="set"><b>Direction</b><span class="ui-segment" role="group" aria-label="Direction" id="dir"><button type="button" data-value="1" aria-pressed="true">Clockwise</button><button type="button" data-value="-1" aria-pressed="false">Back</button></span>
+        <b id="l-stop">Stop at<small>Or drag the red mark</small></b><div class="ui-control"><input class="ui-input ui-input--num" id="stop" inputmode="numeric" aria-labelledby="l-stop"><span class="ui-control__affix">°</span></div>
+        <b id="l-mm"></b><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One millimetre less"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="mm" type="number" min="0" max="25" aria-labelledby="l-mm"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One millimetre more"><i data-ui-icon="plus sm"></i></button></div></div>
+    </div></div>
+  <p class="ui-small ui-muted">Example machine. Its clock runs a minute each second here.</p>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const plural = (n, one, many = one + 's') => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+// Full speed: one circle in 14 hours, 3.5 mm of water. Twice the water means half the speed.
+const HOURS = 14, FILM = 3.5, C = 250, R = 232;
+const secs = [{ n: 'Lucerne', a: 0, b: 150, mm: 12, c: 'a' }, { n: 'Barley', a: 150, b: 270, mm: 8, c: 'b' }, { n: 'Track', a: 270, b: 360, mm: 0, c: 'c' }];
+let at = 96, from = 20, stop = 270, dir = 1, on = ui.state !== 'stopped' && ui.state !== 'low-pressure', fault = ui.state === 'low-pressure', sel = 0, min = 14 * 60 + 10;
+const mod = (a) => ((a % 360) + 360) % 360, sec = (a) => secs.find((s) => mod(a) >= s.a && mod(a) < s.b), xy = (a, r) => [C + r * Math.sin(a * Math.PI / 180), C - r * Math.cos(a * Math.PI / 180)].map((v) => v.toFixed(1));
+const wedge = (a, b, r = R) => { const s = mod(b - a) || 360, [x, y] = xy(a, r), [u, v] = xy(a + Math.min(s, 359.9), r); return `M${C} ${C}L${x} ${y}A${r} ${r} 0 ${s > 180 ? 1 : 0} 1 ${u} ${v}Z`; };
+const perDeg = (s) => HOURS * 60 / 360 * Math.max(1, s.mm / FILM);          // minutes for one degree
+function toStop() { let m = 0, a = at, n = Math.round(mod((stop - at) * dir)); for (let i = 0; i < n; i++, a += dir) m += perDeg(sec(a + (dir < 0 ? -.01 : 0))); return m; }
+const D = ui.date, clock = (m) => { const d = Math.floor(m / 1440), t = ((m % 1440) + 1440) % 1440, h = Math.floor(t / 60); return `${d === 0 ? 'today' : d === 1 ? 'tomorrow' : D.DAYS[D.addDays(D.today(), d).getDay()]} ${h % 12 || 12}:${String(Math.floor(t % 60)).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+const label = (s, i) => { const m = (s.a + s.b) / 2, [x, y] = xy(m, 140); return `<rect class="lab" x="${x - 50}" y="${y - 23}" width="100" height="54" rx="8"/><text class="t" x="${x}" y="${y}">${s.n}</text><text class="t2" x="${x}" y="${+y + 21}">${s.mm ? s.mm + ' mm' : 'Dry'}</text>`; };
+function build() {
+  $('#svg').innerHTML = `${secs.map((s, i) => `<path class="sec ${s.c}" d="${wedge(s.a, s.b)}" data-s="${i}"/>`).join('')}<path class="wet" id="wet"/><path class="sel" id="sel"/><g id="names"></g>${[['0°', C, -6], ['90°', 504, 255], ['180°', C, 508], ['270°', -4, 255]].map(([t, x, y]) => `<text class="deg" data-deg="${parseInt(t)}" x="${x}" y="${y}">${t}</text>`).join('')}
+    <line class="stopline" id="sl" x1="${C}" y1="${C}"/><g id="arm"><line class="arm" x1="${C}" y1="${C}" x2="${C}" y2="${C - R + 4}"/>${[75, 150, 222].map((r) => `<circle class="wheel" cx="${C}" cy="${C - r}" r="6"/>`).join('')}</g><circle class="hub" cx="${C}" cy="${C}" r="11"/>
+    <g class="grab" id="grab" role="slider" tabindex="0" aria-label="Stop at" aria-valuemin="0" aria-valuemax="359"><circle class="ring" r="27"/><circle r="19"/><text y="4">Stop</text></g>`;
+}
+function draw() {
+  $('#arm').setAttribute('transform', `rotate(${at} ${C} ${C})`); const done = mod((at - from) * dir); $('#wet').setAttribute('d', done > .3 ? (dir > 0 ? wedge(from, at) : wedge(at, from)) : '');
+  $('#sel').setAttribute('d', wedge(secs[sel].a, secs[sel].b)); $('#names').innerHTML = secs.map(label).join('');
+  const [x, y] = xy(stop, R); $('#sl').setAttribute('x2', x); $('#sl').setAttribute('y2', y); const g = $('#grab'); g.setAttribute('transform', `translate(${x} ${y})`); g.setAttribute('aria-valuenow', stop); g.setAttribute('aria-valuetext', `${stop} degrees, ${sec(stop).n}`);
+  $$('.deg').forEach((t) => { t.style.display = Math.min(mod(stop - t.dataset.deg), mod(t.dataset.deg - stop)) < 14 ? 'none' : ''; });
+  const h = toStop(), s = sec(at), t = on ? `<h2>Watering ${s.mm ? s.n.toLowerCase() : 'nothing, driving over the ' + s.n.toLowerCase()}, at ${Math.floor(at)}°</h2><p>Stops at ${stop}°, ${clock(min + h)}</p>` : `<h2>Stopped at ${Math.floor(at)}°</h2><p>${fault ? 'Since today 1:52 pm' : h ? `Would reach ${stop}° in ${h >= 90 ? Math.round(h / 60) + ' hours' : Math.round(h) + ' minutes'}` : 'It is at the stop mark'}</p>`;
+  if ($('#say').innerHTML !== t) $('#say').innerHTML = t;
+  const b = $('#main'); b.textContent = on ? 'Stop the pivot' : 'Start the pivot'; b.disabled = fault || (!on && h < 1); $('#fault').hidden = !fault;
+  $('#l-mm').innerHTML = `Water on ${secs[sel].n.toLowerCase()}<small>In millimetres. ${secs[sel].mm ? `Takes ${Math.round(perDeg(secs[sel]) * (secs[sel].b - secs[sel].a) / 60)} hours` : `Dry, drives over in ${(perDeg(secs[sel]) * (secs[sel].b - secs[sel].a) / 60).toFixed(1)} hours`}</small>`;
+}
+function fields() { if (document.activeElement !== $('#stop')) $('#stop').value = stop; if (+$('#mm').value !== secs[sel].mm) $('#mm').value = secs[sel].mm; }
+const setStop = (a) => { stop = Math.round(mod(a)); fields(); draw(); };
+build(); draw(); fields();
+setInterval(() => { if (!on || hf.paused) return; min++; const left = mod((stop - at) * dir), step = 1 / perDeg(sec(at + dir * .01)); if (left <= step || left > 359.99) { at = stop; on = false; draw(); ui.toast(`Pivot stopped at ${stop}°`); return; } at = mod(at + dir * step); draw(); }, 1000);
+$('#main').addEventListener('click', () => { on = !on; if (on) from = at; draw(); ui.toast(on ? 'Pivot started' : `Pivot stopped at ${Math.floor(at)}°`); });
+$('#dir').addEventListener('ui:change', (e) => { dir = +e.detail.value; from = at; draw(); });
+$('#stop').addEventListener('change', (e) => { const v = parseInt(e.target.value, 10); if (Number.isNaN(v)) { e.target.value = stop; return; } stop = mod(v); e.target.value = stop; draw(); });
+$('#mm').addEventListener('input', (e) => { if (e.target.value === '') return; secs[sel].mm = Math.min(25, Math.max(0, +e.target.value)); draw(); });
+$('#mm').addEventListener('change', (e) => { e.target.value = secs[sel].mm; });
+$('#test').addEventListener('click', (e) => { const b = e.currentTarget; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); fault = false; draw(); ui.toast('Pressure is back: 2.4 bar', { kind: 'good' }); $('#main').focus(); }, 1300); });
+$('#svg').addEventListener('click', (e) => { const p = e.target.closest('[data-s]'); if (p) { sel = +p.dataset.s; fields(); draw(); } });
+const grab = $('#grab'); let held = false;
+grab.addEventListener('pointerdown', (e) => { held = true; grab.setPointerCapture(e.pointerId); e.preventDefault(); grab.focus({ preventScroll: true }); });
+grab.addEventListener('pointermove', (e) => { if (!held) return; const r = $('#svg').getBoundingClientRect(), k = 540 / r.width, x = (e.clientX - r.left) * k - 20 - C, y = (e.clientY - r.top) * k - 22 - C; setStop(Math.atan2(x, -y) * 180 / Math.PI); });
+['pointerup', 'pointercancel'].forEach((t) => grab.addEventListener(t, () => { held = false; }));
+grab.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 10, PageDown: -10 }[e.key]; if (d) { e.preventDefault(); setStop(stop + d); } if (e.key === 'Home') { e.preventDefault(); setStop(0); } });
+</script>
+</body>
+</html>

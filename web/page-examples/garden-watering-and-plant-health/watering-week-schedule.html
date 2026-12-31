@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watering schedule by week, with rain skip</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h2, h3 { margin: 0; }
+.rules { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-8); align-items: center; }
+.rules .ui-row { flex-wrap: wrap; } .rules .ui-stepper { width: 132px; }
+.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3); } .head h2 { font-size: var(--fs-16); }
+.wk { width: 100%; border-collapse: separate; border-spacing: 4px; table-layout: fixed; margin-inline: -4px; }
+.wk th { font-weight: var(--fw-medium); padding: var(--sp-2) var(--sp-1); vertical-align: bottom; } .wk thead th { text-align: center; } .wk tbody th { text-align: start; vertical-align: middle; } .wk col:first-child { width: 150px; }
+.wk .d { display: grid; justify-items: center; gap: 2px; } .wk .d b { font-weight: var(--fw-strong); } .wk .d span { font-size: var(--fs-13); color: var(--text-muted); font-weight: var(--fw-regular); }
+.wk .d .wet { color: var(--info); font-weight: var(--fw-strong); display: inline-flex; gap: 3px; align-items: center; }
+.cell { width: 100%; min-height: 48px; border: 1px solid transparent; border-radius: var(--r-md); font: inherit; color: var(--text); background: color-mix(in oklab, var(--c1) 20%, var(--surface)); cursor: pointer; display: grid; place-content: center; justify-items: center; line-height: 1.25; }
+.cell b { font-weight: var(--fw-strong); } .cell small { font-size: var(--fs-12); }
+.cell:hover { border-color: var(--accent); } .cell:disabled { cursor: default; border-color: transparent; }
+.cell.is-none { background: none; color: var(--text-muted); } .cell.is-skip { background: var(--surface); border: 1px dashed var(--line-field); color: var(--text-muted); } .cell.is-skip b { text-decoration: line-through; font-weight: var(--fw-regular); }
+.cell.is-past { background: var(--surface-2); }
+.wk tfoot td, .wk tfoot th { text-align: center; font-size: var(--fs-13); color: var(--text-muted); font-weight: var(--fw-regular); padding: var(--sp-2) 0; } .wk tfoot th { text-align: start; }
+.phone { display: none; }
+.prow { display: grid; grid-template-columns: minmax(0, 1fr) 116px; gap: var(--sp-3); align-items: center; padding: var(--sp-2) 0; border-top: 1px solid var(--line); }
+.pop { display: grid; gap: var(--sp-3); width: 264px; max-width: 100%; }
+@media (max-width: 760px) { .wk { display: none; } .phone { display: block; } .pop { width: auto; } .rules { display: grid; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Watering schedule</h1></div></header>
+  <section class="rules" aria-label="Rules"><div class="ui-row"><label for="mm">Skip after rain of</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One millimetre less"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="mm" type="number" min="1" max="40" value="6"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One millimetre more"><i data-ui-icon="plus sm"></i></button></div><span>mm or more</span></div>
+    <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="heat" checked><span>A quarter longer from 30°</span></label></section>
+  <section class="ui-stack"><div class="head"><h2 id="t" aria-live="polite"></h2><div class="ui-row"><button class="ui-btn ui-btn--icon" id="prev" aria-label="This week"><i data-ui-icon="chevron-left"></i></button><span id="span" class="ui-num"></span><button class="ui-btn ui-btn--icon" id="nextw" aria-label="Next week"><i data-ui-icon="chevron-right"></i></button></div></div>
+    <table class="wk"><colgroup><col><col span="7"></colgroup><thead><tr id="hd"></tr></thead><tbody id="tb"></tbody><tfoot><tr id="ft"></tr></tfoot></table>
+    <div class="phone"><div class="ui-tabs" role="tablist" aria-label="Day" id="days"></div><p id="pw" class="ui-muted"></p><div id="pl"></div></div></section>
+</main>
+<div class="ui-popover ui-popover--sheet" id="pop" popover><div class="pop"><b id="pop-t"></b><p class="ui-small ui-muted" id="pop-w" style="margin:0"></p>
+  <div class="ui-field"><label class="ui-label" for="pm">Minutes</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One minute less"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="pm" type="number" min="0" max="90"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One minute more"><i data-ui-icon="plus sm"></i></button></div></div>
+  <div class="ui-choices" role="radiogroup" aria-label="Which days"><label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="one"><span id="w1"></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="all"><span id="w2"></span></label></div>
+  <button class="ui-btn ui-btn--primary" id="ok"></button><button class="ui-btn" id="noo"></button></div></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const plural = (n, one, many = one + 's') => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+// Monday 28 December, 2:10 pm. Watering starts at 5:30 am, one zone after the other.
+const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+const zones = [
+  { id: 'front', name: 'Front lawn', min: 18, days: [1, 4] }, { id: 'back', name: 'Back lawn', min: 22, days: [2, 5] }, { id: 'veg', name: 'Vegetable beds', min: 12, days: [0, 1, 2, 3, 4, 5, 6] },
+  { id: 'rose', name: 'Roses', min: 15, days: [1, 3, 5] }, { id: 'fruit', name: 'Fruit trees', min: 30, days: [6] }, { id: 'pots', name: 'Terrace pots', min: 4, days: [0, 1, 2, 3, 4, 5, 6], roof: true }];
+const weather = [[27, 0], [31, 0], [22, 14], [21, 3], [26, 0], [29, 0], [33, 0]].map(([t, mm]) => ({ t, mm }));
+if (ui.state === 'dry-week') weather.forEach((w, i) => { w.mm = 0; w.t = [27, 31, 34, 36, 35, 30, 28][i]; });
+if (ui.state === 'wet-week') [2, 9, 14, 3, 11, 0, 7].forEach((mm, i) => { weather[i].mm = mm; weather[i].t = 20 + i % 3; });
+const D = ui.date, mm = $('#mm'), heat = $('#heat'); let week = 0, day = 1, cur;
+const plan = Object.fromEntries(zones.map((z) => [z.id, DAYS.map((_, i) => z.days.includes(i) ? z.min : 0)])), once = {}, force = {};
+const limit = () => Math.max(1, +mm.value || 6), key = (z, i) => `${z.id}-${week}-${i}`;
+// what a zone gets on a day: { min, base, why }
+function get(z, i) {
+  const base = once[key(z, i)] ?? plan[z.id][i], w = week ? null : weather[i], fell = w ? w.mm + (weather[i - 1]?.mm || 0) : 0;
+  if (!base) return { min: 0, base: 0 };
+  if (w && !z.roof && fell >= limit() && !force[key(z, i)]) return { min: 0, base, why: 'rain', fell };
+  return heat.checked && w && w.t >= 30 && !force[key(z, i)] ? { min: Math.round(base * 1.25), base, why: 'heat' } : { min: base, base };
+}
+const cell = (z, i) => { const g = get(z, i), past = !week && i === 0, t = g.why === 'rain' ? `${g.base} min, skipped for rain` : g.min ? `${g.min} min${g.why ? ', longer in the heat' : ''}${past ? ', done' : ''}` : 'no water';
+  return `<button class="cell ${past ? 'is-past' : g.why === 'rain' ? 'is-skip' : g.min ? '' : 'is-none'}" data-z="${z.id}" data-i="${i}" ${past ? 'disabled' : 'data-ui-popover="pop"'} aria-label="${z.name}, ${DAYS[i]}: ${t}">${g.why === 'rain' ? `<b>${g.base} min</b><small>Rain</small>` : g.min ? `<b class="ui-num">${g.min} min</b>${past ? '<small>Done</small>' : g.why ? '<small>Heat</small>' : ''}` : '<span aria-hidden="true">–</span>'}</button>`; };
+const ends = (m) => { const e = 330 + m; return `${Math.floor(e / 60)}:${String(e % 60).padStart(2, '0')} am`; };
+function draw() {
+  const start = D.addDays(D.today(), week * 7), date = (i) => D.addDays(start, i), sh = (d) => D.text(d).replace(/,? \d{4}$/, '');
+  const skips = DAYS.map((_, i) => zones.some((z) => get(z, i).why === 'rain') ? DAYS[i] : '').filter(Boolean), total = DAYS.map((_, i) => zones.reduce((a, z) => a + get(z, i).min, 0));
+  $('#t').textContent = week ? 'No forecast yet, so nothing is skipped' : skips.length ? `${skips.length > 3 ? skips.length + ' days' : skips.join(', ').replace(/, (?=[^,]*$)/, ' and ')} skipped for rain` : 'No rain to skip for this week';
+  $('#span').textContent = `${sh(date(0))} to ${sh(date(6))}`; $('#prev').disabled = !week; $('#nextw').disabled = !!week;
+  const w = (i) => week ? '' : weather[i].mm ? `<span class="wet">${ui.icon('cloud', 'sm')}${weather[i].mm} mm</span>` : `<span>${weather[i].t}°</span>`;
+  $('#hd').innerHTML = '<td></td>' + DAYS.map((t, i) => `<th scope="col"><div class="d"><b>${!week && i === 0 ? 'Today' : t.slice(0, 3)}</b>${w(i)}</div></th>`).join('');
+  $('#tb').innerHTML = zones.map((z) => `<tr><th scope="row">${z.name}${z.roof ? '<br><span class="ui-small ui-muted">Under a roof</span>' : ''}</th>${DAYS.map((_, i) => `<td>${cell(z, i)}</td>`).join('')}</tr>`).join('');
+  $('#ft').innerHTML = '<th scope="row">From 5:30 am</th>' + total.map((m) => `<td class="ui-num">${m ? 'to ' + ends(m) : 'Nothing'}</td>`).join('');
+  if (!$('#days').children.length) $('#days').innerHTML = DAYS.map((t, i) => `<button class="ui-tab" role="tab" data-value="${i}" aria-selected="${i === day}">${t.slice(0, 3)}</button>`).join('');
+  $('#pw').textContent = `${sh(date(day))}${week ? '' : `, ${weather[day].t}°${weather[day].mm ? `, ${weather[day].mm} mm of rain` : ', dry'}`}. ${total[day] ? `5:30 to ${ends(total[day])}` : 'Nothing gets water'}`;
+  $('#pl').innerHTML = zones.map((z) => `<div class="prow"><b>${z.name}</b>${cell(z, day)}</div>`).join('');
+}
+const before = (e) => { const b = e.target.closest?.('.cell'); if (!b || b.disabled) return; const z = zones.find((x) => x.id === b.dataset.z), i = +b.dataset.i, g = get(z, i); cur = { z, i, g };
+  $('#pop-t').textContent = `${z.name}, ${DAYS[i]}`; $('#pop-w').textContent = g.why === 'rain' ? `${g.fell} mm of rain is enough. Your limit is ${limit()} mm.` : g.why ? `${g.base} min, and a quarter more because it is ${weather[i].t}°.` : ''; $('#pop-w').hidden = !g.why;
+  $('#pm').value = g.base || z.min; $('#w1').textContent = `Only this ${DAYS[i]}`; $('#w2').textContent = `Every ${DAYS[i]}`; $('[name=w][value=one]').checked = true; $('#ok').textContent = g.why === 'rain' ? 'Water anyway' : g.base ? 'Save' : 'Add watering'; $('#noo').textContent = 'No water'; $('#noo').hidden = !g.base || g.why === 'rain'; };
+document.addEventListener('pointerdown', before, true); document.addEventListener('keydown', before, true);
+function set(min) {
+  const { z, i, g } = cur, k = key(z, i), all = $('[name=w][value=all]').checked, old = [plan[z.id][i], once[k], force[k]];
+  if (all) { plan[z.id][i] = min; delete once[k]; } else once[k] = min; if (g.why === 'rain' && min) force[k] = true;
+  ui.hide($('#pop')); draw(); $$(`[data-z=${z.id}][data-i="${i}"]`).find((b) => b.offsetParent)?.focus();
+  ui.toast(`${z.name}: ${min ? min + ' min' : 'no water'} ${all ? 'every' : 'this'} ${DAYS[i]}`, { action: 'Undo', onAction() { plan[z.id][i] = old[0]; old[1] === undefined ? delete once[k] : once[k] = old[1]; old[2] ? force[k] = true : delete force[k]; draw(); } });
+}
+$('#ok').addEventListener('click', () => set(Math.min(90, Math.max(0, +$('#pm').value || 0)))); $('#noo').addEventListener('click', () => set(0));
+mm.addEventListener('input', draw); heat.addEventListener('change', draw);
+$('#prev').addEventListener('click', () => { week = 0; draw(); $('#nextw').focus(); }); $('#nextw').addEventListener('click', () => { week = 1; draw(); $('#prev').focus(); });
+$('#days').addEventListener('ui:change', (e) => { day = +e.detail.value; draw(); });
+draw();
+</script>
+</body>
+</html>

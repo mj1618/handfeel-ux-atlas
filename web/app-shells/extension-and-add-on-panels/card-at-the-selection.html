@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Extension card at the selected text</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.pl { background: var(--accent); color: var(--on-accent); font-weight: 600; flex: none; }
+/* the page of somebody else, in a window */
+.site { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; background: var(--surface); min-width: 0; }
+.site__bar { display: flex; align-items: center; gap: var(--sp-2); padding: var(--sp-2) var(--sp-3); background: var(--surface-2); border-bottom: 1px solid var(--line); min-height: 44px; }
+.site__url { flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--sp-2); padding: 4px 12px; border-radius: 999px; background: var(--surface); font-size: var(--fs-13); color: var(--text-muted); }
+.site__url span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.win { height: 100dvh; display: flex; flex-direction: column; box-sizing: border-box; }
+.win .site { flex: 1; min-height: 0; border: 0; border-radius: 0; display: flex; flex-direction: column; }
+.site__page { flex: 1; min-height: 0; overflow: auto; position: relative; }
+.ext { width: 36px; height: 36px; border: 0; border-radius: var(--r-md); background: none; display: grid; place-items: center; cursor: pointer; flex: none; position: relative; }
+.ext:hover { background: var(--wash-2); }
+.ext:focus-visible { outline: 2px solid var(--accent); }
+.ext.is-off .pl { background: var(--surface); color: var(--text-muted); box-shadow: inset 0 0 0 1px var(--line-field); }
+@media (max-width: 639px) { .ext { width: 44px; height: 44px; } }
+@media (max-width: 639px) { #ext-pop { width: auto !important; max-width: none; } }
+.mail { max-width: 720px; margin: 0 auto; padding: var(--sp-8) var(--sp-5) 320px; }
+.mail h1 { font-size: var(--fs-24); margin: 0 0 var(--sp-5); }
+.mail__from { display: flex; gap: var(--sp-3); align-items: center; margin-bottom: var(--sp-5); }
+.mail__text { font-size: var(--fs-16); line-height: 1.7; }
+.mail__text p { margin: 0 0 var(--sp-4); }
+.near { padding: 0; border: 0; background: none; box-shadow: none; min-width: 0; width: auto; overflow: visible; }
+.near button { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface-float); box-shadow: var(--shadow); display: grid; place-items: center; cursor: pointer; }
+.near button:hover { background: var(--surface-2); }
+.near button:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+.near .pl { border-radius: 50%; }
+.card { width: 340px; max-width: calc(100vw - 24px); }
+.card h2 { font-size: var(--fs-20); margin: 0 0 2px; }
+.card p { margin: 0; }
+.card__by { display: flex; align-items: center; gap: var(--sp-2); margin-bottom: var(--sp-3); }
+.card__by span:nth-child(2) { flex: 1; color: var(--text-muted); font-size: var(--fs-13); }
+.card .ui-row { margin-top: var(--sp-4); }
+@media (max-width: 639px) { .near button { width: 44px; height: 44px; } .card { max-width: none; } }
+</style>
+</head>
+<body>
+<main class="win"><div class="site"><div class="site__bar"><div class="site__url"><i data-ui-icon="lock sm"></i><span>mail.oldfield.example/message/88</span></div><button class="ext" id="ext" data-ui-popover="ext-pop" data-ui-align="end" aria-label="Postlane extension"><span class="ui-avatar ui-avatar--square ui-avatar--sm pl">P</span></button></div>
+<div class="site__page" id="page"><article class="mail"><h1>Where is my parcel?</h1><div class="mail__from"><span class="ui-avatar ui-avatar--2">MO</span><span class="ui-two"><span>Margaux Oyelaran</span><small>margaux@oldfield.example, today 9:12 am</small></span></div>
+<div class="mail__text" id="text"><p>Hello,</p><p>My tracking number is <span id="t-no">PL41827093AU</span> and I have not heard anything since Friday. Could you have a look?</p><p>For the next order, please send it to my studio: <span id="t-adr">Unit 3, 208 Wharf Road, Newstead QLD 4006</span>. Somebody is there every day until five.</p><p>Thank you,<br>Margaux</p></div></article></div></div></main>
+<div class="ui-popover near" id="near" popover="manual"><button id="dot" aria-label="Look this up in Postlane"><span class="ui-avatar ui-avatar--square ui-avatar--sm pl">P</span></button></div>
+<div class="ui-popover ui-popover--sheet card" id="card" popover="manual" role="dialog" aria-label="Postlane"></div>
+<div class="ui-popover ui-popover--sheet" id="ext-pop" popover aria-label="Postlane in this browser" style="width:300px"><div class="ui-row" style="margin-bottom:12px"><span class="ui-avatar ui-avatar--square ui-avatar--sm pl" aria-hidden="true">P</span><b>Postlane</b></div><label class="ui-choice" style="justify-content:space-between;flex-direction:row-reverse"><input class="ui-switch" type="checkbox" role="switch" id="ext-on" checked><span id="ext-l">Works on this site</span></label></div>
+<script>
+/* Postlane, an invented shipping tool, and three orders of an invented shop */
+const $ = (id) => document.getElementById(id);
+const ORDERS = [
+  { no: 4182, who: 'Margaux Oyelaran', street: '14 Kestrel Street', town: 'Brunswick VIC 3056', kg: 1.2, total: 104, items: [['Stoneware bowl, large', 1, 68], ['Linen tea towel', 2, 36]] },
+  { no: 4181, who: 'Okafor and Daughters', street: 'Unit 3, 208 Wharf Road', town: 'Newstead QLD 4006', kg: 6.8, total: 312, items: [['Serving platter', 4, 312]] },
+  { no: 4179, who: 'Christopher Vandermeulen-Fitzgerald', street: 'Level 11, 90 Old Exchange Lane', town: 'Hobart TAS 7000', kg: 0.4, total: 36, items: [['Linen tea towel', 2, 36]] },
+];
+const rates = (o) => [['Standard', 9.4 + o.kg * 1.25 + (o.kg > 5 ? 3 : 0), 'Thu 31 Dec'], ['Express', 15.9 + o.kg * 2.5, 'Tue 29 Dec']].map(([n, p, d]) => ({ name: n, price: Math.round(p * 10) / 10, day: d }));
+const track = (o) => `PL${o.no}7093AU`;
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const LOGO = '<span class="ui-avatar ui-avatar--square ui-avatar--sm pl" aria-hidden="true">P</span>';
+let on = true, kind = '', words = '', fail = false, quiet = false, run = 0;
+const near = $('near'), card = $('card'), openNow = (e) => e.matches(':popover-open');
+/* what the selected words are; for anything else no button comes up */
+const what = (t) => /\bPL\d{8}AU\b/i.test(t) ? 'parcel' : /\d+[^,]*,?.*\b(VIC|NSW|QLD|TAS|SA|WA|ACT|NT)\s*\d{4}\b/.test(t) ? 'address' : '';
+function spot() { const s = getSelection(); if (!s.rangeCount || s.isCollapsed || !$('text').contains(s.anchorNode)) return null; const R = [...s.getRangeAt(0).getClientRects()].filter((r) => r.width); return R.at(-1) || null; }
+function look() {
+  if (quiet || openNow(card) && card.contains(document.activeElement)) return;
+  const t = String(getSelection()).trim(), r = spot(); kind = on && r ? what(t) : ''; words = t;
+  if (openNow(card)) hide();
+  if (kind) { ui.show(near, $('page'), { at: { x: r.right + 4, y: r.bottom + 4 }, manual: true }); $('dot').setAttribute('aria-label', kind === 'parcel' ? 'Where is this parcel? Ask Postlane' : 'Send a parcel here with Postlane'); } else if (openNow(near)) ui.hide(near);
+}
+const hide = () => { if (openNow(card)) ui.hide(card); };
+const head = '<div class="card__by">' + LOGO + '<span>Postlane</span><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-shut aria-label="Close">' + ui.icon('x') + '</button></div>';
+async function show() {
+  const me = ++run, r = spot() || $('t-no').getBoundingClientRect(); if (openNow(near)) ui.hide(near);
+  const put = (h) => { card.innerHTML = head + h; ui.show(card, $('page'), { at: { x: Math.max(12, r.right - 120), y: r.bottom + 6 }, manual: true }); };
+  put('<p role="status"><span class="ui-spinner ui-spinner--sm"></span> Looking it up</p>'); card.querySelector('[data-shut]').focus({ preventScroll: true }); await wait(500); if (me !== run || !openNow(card)) return;
+  put(body());
+}
+function body() {
+  if (fail) return '<h2>Postlane is not answering</h2><p>The page itself still works.</p><div class="ui-row"><button class="ui-btn" data-again>Try again</button></div>';
+  if (kind === 'parcel') return `<h2>Arrives tomorrow, Tue 29 Dec</h2><p class="ui-muted">In Brunswick since 6:40 this morning</p><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" data-copy>Copy answer</button><button class="ui-btn" data-hide>Hide on this site</button></div>`;
+  return `<h2>Send a parcel here from $10.90</h2><p>Unit 3, 208 Wharf Road<br>Newstead QLD 4006</p><p class="ui-muted" style="margin-top:4px">We deliver there on weekdays</p><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" data-save>Save this address</button><button class="ui-btn" data-hide>Hide on this site</button></div>`;
+}
+document.addEventListener('selectionchange', () => { if (openNow(card)) return; clearTimeout(look.t); look.t = setTimeout(look, 200); });
+$('dot').onpointerdown = (e) => e.preventDefault(); $('dot').onclick = show;
+addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (openNow(card)) { hide(); getSelection().removeAllRanges(); $('page').focus(); } else if (openNow(near)) ui.hide(near); } if (e.altKey && e.code === 'KeyP' && kind && openNow(near)) { e.preventDefault(); show(); } });
+document.addEventListener('pointerdown', (e) => { if (openNow(card) && !card.contains(e.target)) hide(); });
+$('page').addEventListener('scroll', () => { if (openNow(near)) ui.hide(near); if (innerWidth > 639) hide(); });
+card.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if ('shut' in d) hide();
+  if ('again' in d) { fail = false; show(); }
+  if ('copy' in d) { navigator.clipboard?.writeText('Your parcel arrives tomorrow, Tuesday 29 December.').catch(() => {}); b.textContent = 'Copied'; ui.say('Copied'); }
+  if ('save' in d) { b.textContent = 'Saved'; b.className = 'ui-btn ui-btn--done'; b.setAttribute('aria-disabled', 'true'); ui.say('Saved in your Postlane address book'); }
+  if ('hide' in d) { hide(); power(false); ui.toast('Hidden on this site. The icon in the browser bar brings it back.', { action: 'Undo', onAction: () => power(true) }); $('ext').focus(); }
+});
+function power(v) { on = v; $('ext-on').checked = v; $('ext').classList.toggle('is-off', !v); if (!v && openNow(near)) ui.hide(near); else if (v) look(); }
+$('ext-on').onchange = () => power($('ext-on').checked);
+$('page').tabIndex = -1;
+function mark(id) { const r = document.createRange(); r.selectNodeContents($(id)); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+document.addEventListener('ui:state', () => {
+  const s = ui.state; run++; hide(); if (openNow(near)) ui.hide(near); getSelection().removeAllRanges(); fail = s === 'not-answering'; power(s !== 'hidden-here');
+  if (s === 'nothing-selected') return;
+  requestAnimationFrame(() => { mark(s === 'address' ? 't-adr' : 't-no'); clearTimeout(look.t); setTimeout(() => { clearTimeout(look.t); look(); if (on && s !== 'button-only') { const r = spot(); ui.hide(near); card.innerHTML = head + body(); ui.show(card, $('page'), { at: { x: Math.max(12, r.right - 120), y: r.bottom + 6 }, manual: true }); } }, 50); });
+});
+</script>
+</body>
+</html>
