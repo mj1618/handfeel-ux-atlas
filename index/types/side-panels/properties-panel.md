@@ -3,7 +3,7 @@
 
 A panel at the side shows the settings of whatever you select.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/side-panels.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/side-panels.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Editors and builders where each thing has up to about 15 settings: pages, forms, emails, diagrams, reports.
@@ -79,4 +79,4 @@ The page stays on top and the panel is docked under it at half the height, with 
 - [Inline visual editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders/inline-editing.md) in Page builders and publishing: Press a text or picture on the finished page and change it right there. The design stays locked.
 - Alternative to [Collapsible side panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/side-panels/folds-to-a-thin-bar.md): The panel folds to a thin bar of icons; press one to open that part.
 - Alternative to [Several selected: mixed values](https://mj1618.github.io/handfeel-ux-atlas/index/types/side-panels/several-things-selected.md): Select many things and change them together; what differs says Mixed.
-- Alternative to [Select an element and change it](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-builders/point-and-change.md) in App builders by prompt: Press a part of the running app, type new words or say what to change, and send all changes at once.
+- Alternative to [Floating mini panel (HUD)](https://mj1618.github.io/handfeel-ux-atlas/index/types/side-panels/small-panel-at-the-thing.md): The four or five settings you change most float beside the selected thing, and can be pinned.

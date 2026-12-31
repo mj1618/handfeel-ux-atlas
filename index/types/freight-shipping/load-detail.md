@@ -3,7 +3,7 @@
 
 One page for a load: when it arrives, its stops, goods, rate and papers.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/freight-shipping.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/freight-shipping.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Anybody who books, answers for or pays for freight.
@@ -75,3 +75,4 @@ One column: title, main button, stops, goods as cards, rate, papers, carrier. A 
 - [Shipment tracking map](https://mj1618.github.io/handfeel-ux-atlas/index/types/freight-shipping/shipment-tracking-map.md): The arrival time in large figures beside a map with the truck, the way done and the way to go.
 - [Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md): Show one customer, order or case, and what to do next.
 - [Order detail pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-detail-pages.md): Look up one past order: where it is, what it cost, and what can still be done.
+- Alternative to [Customs clearance status](https://mj1618.github.io/handfeel-ux-atlas/index/types/freight-shipping/customs-clearance.md): Says why a load is held: which paper is missing, who must act, and what each day costs.

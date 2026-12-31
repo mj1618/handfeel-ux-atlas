@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Extra fees by rule</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:var(--sp-10);align-items:start}
+.two>*{min-width:0}
+.b{position:sticky;top:var(--sp-6)}
+.swap{display:none}
+@media(max-width:959px){.two{grid-template-columns:minmax(0,1fr)}.b{position:static}.swap{display:flex}.swap button{flex:1}.two[data-show=a]>.b,.two[data-show=b]>.a{display:none}}
+.fee{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:var(--sp-1) var(--sp-4);align-items:center;padding:var(--sp-4) 0;border-top:1px solid var(--line)}
+.fee:last-child{border-bottom:1px solid var(--line)}
+.fee p{margin:0}.fee .nm{font-weight:var(--fw-strong)}
+.fee .amt{font-variant-numeric:tabular-nums;font-weight:var(--fw-strong);text-align:right}.fee .amt small{display:block;color:var(--text-muted);font-weight:var(--fw-regular);font-size:var(--fs-13)}
+.fee.is-off .nm,.fee.is-off .amt{color:var(--text-muted)}
+.fees{margin:0;padding:0;list-style:none}
+.shop{border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--sp-5);display:grid;gap:var(--sp-3);background:var(--surface)}
+.it{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:var(--sp-3);align-items:center;padding:var(--sp-2) 0}
+.bill{margin:0;display:grid;gap:var(--sp-2);border-top:1px solid var(--line);padding-top:var(--sp-3)}
+.bill>div{display:flex;justify-content:space-between;gap:var(--sp-3)}.bill dt{min-width:0}.bill dd{margin:0;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bill .fe dt{font-weight:var(--fw-medium)}.bill .fe{border-radius:var(--r-sm)}.bill .fe.is-new{animation:mark 1.4s var(--ease-out)}@keyframes mark{from{background:var(--wash-accent)}}
+.bill .sum{border-top:3px double var(--text);padding-top:var(--sp-2);font-weight:var(--fw-strong);font-size:var(--fs-16)}
+.not{margin:0;padding:0;list-style:none;display:grid;gap:2px;color:var(--text-muted);font-size:var(--fs-13)}
+#by{justify-self:start}.full{width:100%}.full button{flex:1}
+.per{display:grid;gap:var(--sp-2)}.per>div{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:var(--sp-3);align-items:center;min-height:36px}
+.ui-field[hidden],.per [hidden]{display:none}
+.when{display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:var(--sp-3)}.when.is-one{grid-template-columns:minmax(0,1fr)}
+@media(max-width:640px){.fee{grid-template-columns:minmax(0,1fr) auto}.fee .amt{grid-column:2;grid-row:1}.fee .sw{grid-column:1;grid-row:2}.fee .ed{grid-column:2;grid-row:2;justify-self:end}}
+@media(prefers-reduced-motion:reduce){.bill .fe.is-new{animation:none}}
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+<header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Extra fees</h1></div><div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary" type="button" id="add">Add fee</button></div></header>
+<div class="ui-segment swap" role="group" aria-label="View"><button aria-pressed="true" data-value="a">Fees</button><button aria-pressed="false" data-value="b">Test order</button></div>
+<div class="two" id="two" data-show="a">
+<section class="a" aria-label="Fees"><ul class="fees" id="fees"></ul></section>
+<aside class="b" aria-label="Test order"><div class="shop"><h2 class="ui-title" style="font-size:var(--fs-16)">Test order</h2>
+<div class="ui-segment full" id="ch" role="group" aria-label="Ordered through"><button type="button" data-value="online">Online</button><button type="button" data-value="phone">Phone</button><button type="button" data-value="till">In the shop</button></div>
+<div class="ui-segment full" id="way" role="group" aria-label="Goes out by"><button type="button" data-value="delivery">Delivery</button><button type="button" data-value="pickup">Pickup</button></div>
+<div id="items"></div><div id="hand" role="group" aria-label="Add by hand"></div><dl class="bill" id="bill"></dl><p class="ui-strong" id="msg" role="status" style="margin:0"></p><ul class="not" id="not" aria-label="Fees not added"></ul></div></aside>
+</div></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="dlg"><form id="f" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+<div class="ui-dialog__body"><div class="ui-fields">
+<div class="ui-field"><label class="ui-label" for="nm">Name on the receipt</label><input class="ui-input" id="nm" autofocus aria-describedby="nm-e"><p class="ui-error" id="nm-e" hidden><i data-ui-icon="alert sm"></i><span>Give it a name customers understand.</span></p></div>
+<div class="ui-field"><span class="ui-label" id="byl">Added</span><div class="ui-segment" id="by" role="group" aria-labelledby="byl"><button type="button" data-value="rule">By rule</button><button type="button" data-value="hand">By hand</button></div><p class="ui-help" id="by-h"></p></div>
+<div class="ui-field" id="wf"><label class="ui-label" for="when">When</label><div class="when" id="wg"><span class="ui-select"><select id="when"><option value="always">Every order</option><option value="under">Orders under</option><option value="has">For each item from</option></select></span><div class="ui-control" id="uw"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="under" inputmode="decimal" aria-label="Order value"></div><span class="ui-select" id="gw"><select id="group" aria-label="Product group"><option>Furniture</option><option>Lighting</option><option>Tableware</option></select></span></div></div>
+<div class="ui-field" id="gof"><label class="ui-label" for="goes">Goes out by</label><span class="ui-select"><select id="goes"><option value="any">Delivery or pickup</option><option value="delivery">Delivery only</option><option value="pickup">Pickup only</option></select></span></div>
+<div class="ui-field"><span class="ui-label" id="chl">Channels and amount</span><div class="per" id="per" role="group" aria-labelledby="chl"></div><p class="ui-error" id="ch-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div></div></div>
+<div class="ui-dialog__foot"><button class="ui-btn ui-btn--danger-quiet is-start" type="button" id="del">Delete</button><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Save fee</button></div></form></dialog>
+<script>
+const $=i=>document.getElementById(i),esc=ui.escape,CH={online:'Online',phone:'Phone',till:'In the shop'},KEYS=Object.keys(CH);
+const PR={'Wine glass':[14,'Tableware'],'Dining chair':[120,'Furniture'],'Beeswax candle':[9,'Candles']};
+/* amt holds the amount per channel; a channel that is missing does not have the fee */
+const FIRST=()=>[
+{id:1,name:'Packing',by:'rule',when:'always',goes:'delivery',amt:{online:2.5,phone:2.5},on:true},
+{id:2,name:'Small order fee',by:'rule',when:'under',under:50,goes:'any',amt:{online:5,phone:5},on:true},
+{id:3,name:'Bulky item handling',by:'rule',when:'has',group:'Furniture',goes:'delivery',amt:{online:25,phone:25},on:true},
+{id:4,name:'Paper bag',by:'rule',when:'always',goes:'pickup',amt:{online:.5,phone:.5,till:.25},on:true},
+{id:5,name:'Gift wrapping',by:'hand',when:'always',goes:'any',amt:{phone:6,till:6},on:true}];
+let F=[],next=6,ch='online',way='delivery',Q={},hand=new Set(),ed=null,D=null,was=[];
+const same=f=>new Set(Object.values(f.amt)).size<2,low=f=>Math.min(...Object.values(f.amt)),goes={delivery:'delivery',pickup:'pickup',any:''};
+const rule=f=>{const g=f.goes==='any'?'':f.goes==='delivery'?'delivered ':'pickup ';return f.by==='hand'?'Staff add it by hand':f.when==='always'?`Every ${g}order`:f.when==='under'?`Orders under ${ui.money(f.under)}${f.goes==='any'?'':`, ${f.goes} only`}`:`Each item from ${f.group}${f.goes==='any'?'':`, ${f.goes} only`}`};
+const where=f=>{const k=KEYS.filter(c=>c in f.amt);return k.length===3?'all channels':k.map(c=>CH[c].toLowerCase()).join(' and ')};
+function fees(){$('fees').innerHTML=F.map(f=>`<li class="fee${f.on?'':' is-off'}" data-id="${f.id}"><div><p class="nm">${esc(f.name)}</p><p class="ui-small ui-muted">${rule(f)}, ${where(f)}</p></div><div class="amt">${same(f)?'':'<small>from</small>'}${ui.money(low(f))}</div><label class="sw"><input class="ui-switch" type="checkbox" role="switch" ${f.on?'checked':''} aria-label="${esc(f.name)}"></label><button class="ui-btn ui-btn--sm ed" type="button" aria-label="Change ${esc(f.name)}">Change</button></li>`).join('')||'<li class="ui-empty"><h2 class="ui-title">No extra fees</h2><p>Customers pay for goods and delivery, nothing else.</p></li>';order()}
+/* One order, one answer: which fees are added, how much, and why the others are not. */
+function work(){const sub=Object.entries(Q).reduce((t,[p,n])=>t+PR[p][0]*n,0),w=ch==='till'?'pickup':way,yes=[],no=[];if(!sub)return{sub,yes,no};
+for(const f of F){if(!f.on)continue;const a=f.amt[ch],n=f.when==='has'?Object.entries(Q).reduce((t,[p,q])=>t+(PR[p][1]===f.group?q:0),0):1;
+let why='';if(a===undefined)why=`not for ${ch==='till'?'the shop':ch+' orders'}`;else if(f.by==='hand'){if(!hand.has(f.id))continue}else if(f.goes!=='any'&&f.goes!==w)why=f.goes==='delivery'?'only when delivered':'only for pickup';else if(f.when==='under'&&sub>=f.under)why=`only under ${ui.money(f.under)}`;else if(!n)why=`nothing from ${f.group} in it`;
+if(why)no.push([f,why]);else yes.push([f,a*n,n])}return{sub,yes,no}}
+function order(){const till=ch==='till',{sub,yes,no}=work();$('way').hidden=till;[['ch',ch],['way',way]].forEach(([k,v])=>$(k).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.value===v)));
+document.querySelectorAll('#items output').forEach(o=>{const p=o.dataset.p;o.textContent=Q[p]||0;o.previousElementSibling.disabled=!Q[p]});
+const by=F.filter(f=>f.on&&f.by==='hand'&&ch in f.amt),focus=document.activeElement?.dataset?.h;$('hand').hidden=!by.length||!sub;$('hand').innerHTML=by.map(f=>`<button class="ui-btn ui-btn--sm ui-btn--toggle" type="button" data-h="${f.id}" aria-pressed="${hand.has(f.id)}">${ui.icon(hand.has(f.id)?'check':'plus','sm')}${esc(f.name)}</button>`).join(' ');if(focus)$('hand').querySelector(`[data-h="${focus}"]`)?.focus();
+const ship=till||way==='pickup'||!sub?0:9.95,now=yes.map(y=>y[0].id);
+$('bill').innerHTML=`<div><dt>Goods</dt><dd>${ui.money(sub)}</dd></div>${yes.map(([f,a,n])=>`<div class="fe${was.includes(f.id)?'':' is-new'}"><dt>${esc(f.name)}${n>1?` <span class="ui-muted">${n} × ${ui.money(a/n)}</span>`:''}</dt><dd>${ui.money(a)}</dd></div>`).join('')}${ship?`<div><dt>Delivery</dt><dd>${ui.money(ship)}</dd></div>`:''}<div class="sum"><dt>Total</dt><dd>${ui.money(sub+ship+yes.reduce((t,y)=>t+y[1],0))}</dd></div>`;was=now;
+const s=yes.find(([f])=>f.when==='under'&&f.by==='rule');$('msg').textContent=!sub?'Add something to see the fees.':s?`Add ${ui.money(s[0].under-sub)} more to save the ${s[0].name.toLowerCase()}.`:'';$('msg').hidden=!$('msg').textContent;
+$('not').innerHTML=no.map(([f,w])=>`<li>No ${esc(f.name.toLowerCase())}: ${w}</li>`).join('')}
+$('items').innerHTML=Object.keys(PR).map(p=>`<div class="it"><span class="ui-two"><span>${p}</span><small>${ui.money(PR[p][0])}, ${PR[p][1]}</small></span><span class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-p="${p}" data-d="-1" aria-label="Fewer: ${p}">${ui.icon('minus','sm')}</button><output class="ui-input ui-num" data-p="${p}" style="text-align:center;display:grid;place-items:center" aria-label="${p}">0</output><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-p="${p}" data-d="1" aria-label="More: ${p}">${ui.icon('plus','sm')}</button></span></div>`).join('');
+$('items').onclick=e=>{const b=e.target.closest('button');if(!b)return;const p=b.dataset.p;Q[p]=Math.max(0,(Q[p]||0)+ +b.dataset.d);order();if(b.disabled)b.parentElement.lastElementChild.focus()};
+$('ch').addEventListener('ui:change',e=>{ch=e.detail.value;order()});$('way').addEventListener('ui:change',e=>{way=e.detail.value;order()});
+$('hand').onclick=e=>{const b=e.target.closest('[data-h]');if(!b)return;const i=+b.dataset.h;hand.has(i)?hand.delete(i):hand.add(i);order()};
+$('fees').addEventListener('change',e=>{const f=F.find(x=>x.id==e.target.closest('li').dataset.id);f.on=e.target.checked;e.target.closest('li').classList.toggle('is-off',!f.on);order();ui.say(`${f.name} ${f.on?'on':'off'}`)});
+$('fees').onclick=e=>{const b=e.target.closest('.ed');if(b)edit(F.find(x=>x.id==b.closest('li').dataset.id))};
+/* The form for one fee. Each channel has its own tick and amount; a new tick takes over the amount above it. */
+function parts(){$('by').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.value===D.by));$('by-h').textContent=D.by==='rule'?'Added by itself when the order fits.':'Staff press it on an order. It is never added by itself.';$('wf').hidden=$('gof').hidden=D.by==='hand';const w=$('when').value;$('uw').hidden=w!=='under';$('gw').hidden=w!=='has';$('wg').classList.toggle('is-one',w==='always')}
+function edit(f){ed=f;D=f?structuredClone(f):{name:'',by:'rule',when:'always',goes:'any',amt:{online:''},on:true};$('dt').textContent=f?`Change ${f.name.toLowerCase()}`:'Add fee';$('del').hidden=!f;$('nm').value=D.name;$('when').value=D.when;$('under').value=D.under??50;$('group').value=D.group??'Furniture';$('goes').value=D.goes;$('nm-e').hidden=$('ch-e').hidden=true;$('nm').removeAttribute('aria-invalid');
+$('per').innerHTML=KEYS.map(k=>`<div><label class="ui-choice"><input class="ui-check" type="checkbox" data-c="${k}" ${k in D.amt?'checked':''}><span>${CH[k]}</span></label><div class="ui-control" ${k in D.amt?'':'hidden'}><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" inputmode="decimal" data-a="${k}" aria-label="Amount, ${CH[k].toLowerCase()}" value="${D.amt[k]===undefined||D.amt[k]===''?'':D.amt[k].toFixed(2)}"></div></div>`).join('');parts();ui.open('dlg')}
+$('add').onclick=()=>edit(null);$('by').addEventListener('ui:change',e=>{D.by=e.detail.value;parts()});$('when').onchange=parts;
+$('per').addEventListener('change',e=>{const c=e.target.dataset.c;if(!c)return;const box=e.target.closest('div').querySelector('.ui-control'),i=box.querySelector('input');box.hidden=!e.target.checked;if(e.target.checked&&!i.value){i.value=[...$('per').querySelectorAll('.ui-control:not([hidden]) input')].map(x=>x.value).find(Boolean)||''}});
+$('f').onsubmit=e=>{e.preventDefault();const num=v=>{const n=parseFloat(String(v).replace(/[$,\s]/g,''));return Number.isFinite(n)&&n>0?Math.round(n*100)/100:null},name=$('nm').value.trim(),on=[...$('per').querySelectorAll('.ui-control:not([hidden]) input')],amt={};on.forEach(i=>amt[i.dataset.a]=num(i.value));
+$('nm-e').hidden=!!name;$('nm').setAttribute('aria-invalid',!name);const bad=on.find(i=>num(i.value)===null);on.forEach(i=>i.setAttribute('aria-invalid',i===bad));const say=!on.length?'Tick at least one channel.':bad?'Type an amount above zero.':'';$('ch-e').hidden=!say;$('ch-e').lastElementChild.textContent=say;const u=num($('under').value),ub=D.by==='rule'&&$('when').value==='under'&&!u;$('under').setAttribute('aria-invalid',ub);
+if(!name)return $('nm').focus();if(ub)return $('under').focus();if(say)return(bad||$('per').querySelector('input')).focus();
+const f={...D,name,when:D.by==='hand'?'always':$('when').value,under:u,group:$('group').value,goes:D.by==='hand'?'any':$('goes').value,amt},old=F.slice();if(ed)F=F.map(x=>x===ed?f:x);else{f.id=next++;F=[...F,f]}ui.close('dlg');fees();ui.toast(`${name} saved for new orders`,{action:'Undo',onAction(){F=old;fees()}})};
+$('del').onclick=()=>{const old=F.slice(),n=ed.name;F=F.filter(x=>x!==ed);ui.close('dlg');fees();$('add').focus();ui.toast(`${n} deleted`,{action:'Undo',onAction(){F=old;fees()}})};
+document.querySelector('.swap').addEventListener('ui:change',e=>$('two').dataset.show=e.detail.value);
+document.addEventListener('ui:state',()=>{const s=ui.state;F=s==='no-fees'?[]:FIRST();ch=s==='in-the-shop'?'till':'online';way='delivery';const show=['large-order','in-the-shop'].includes(s)?'b':'a';$('two').dataset.show=show;document.querySelectorAll('.swap button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.value===show));Q=s==='large-order'?{'Wine glass':6,'Dining chair':2}:{'Wine glass':2,'Beeswax candle':1};hand=new Set(s==='in-the-shop'?[5]:[]);was=F.map(f=>f.id);fees();if(s==='changing')setTimeout(()=>edit(F[3]),60)});
+</script>
+</body>
+</html>

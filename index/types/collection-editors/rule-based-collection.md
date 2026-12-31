@@ -3,7 +3,7 @@
 
 Say what belongs in, such as “label is summer”. The products on the right follow.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/collection-editors.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/collection-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops with changing stock, many products, brands, sizes or sales.
@@ -83,3 +83,4 @@ The rules first, each on two lines, then the products in two columns. The bar at
 - [Rule and condition builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders.md): Let someone say which records a rule applies to, and what then happens.
 - [Pinned products, rest sorted](https://mj1618.github.io/handfeel-ux-atlas/index/types/collection-editors/pinned-products-then-sorted.md): Pin the few that must come first. Everything else sorts itself.
 - [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md): Narrow a long list, and always see which filters are on.
+- Alternative to [Results for a search word](https://mj1618.github.io/handfeel-ux-atlas/index/types/collection-editors/results-for-a-search-word.md): Type what shoppers type, then pin, lift or hide results and add words that mean the same.

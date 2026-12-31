@@ -3,7 +3,7 @@
 
 The AI answers by itself, and you fix the steps only for topics that must go one way.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chatbot-builders.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chatbot-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Most new support bots: many questions, a few of them with money or promises.
@@ -76,4 +76,6 @@ A switch shows Topics or Test chat. The three choices fill the width under each 
 - [Script as a list of steps](https://mj1618.github.io/handfeel-ux-atlas/index/types/chatbot-builders/step-list.md): The bot says the steps from top to bottom; a step can wait for a certain answer.
 - [Settings with a test chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-setup/settings-with-test-chat.md) in AI assistant setup: Settings on the left, a chat on the right that already uses them.
 - [Guardrail rules with a test question](https://mj1618.github.io/handfeel-ux-atlas/index/types/chatbot-builders/guardrail-rules-with-test.md): A list of topics it must not touch, what it says instead, and a box to try a question.
+- Alternative to [Topics with examples](https://mj1618.github.io/handfeel-ux-atlas/index/types/chatbot-builders/topics-with-examples.md): A list of what people come for, each with sentences they write and what the bot does.
 - Alternative to [Flow canvas with boxes and lines](https://mj1618.github.io/handfeel-ux-atlas/index/types/chatbot-builders/flow-canvas.md): Each step is a box; draw lines from its answers to what the bot says next.
+- Alternative to [Phone agent with a test call](https://mj1618.github.io/handfeel-ux-atlas/index/types/chatbot-builders/phone-agent-with-test-call.md): Set voice, first sentence and turn-taking, then ring it and read every word.

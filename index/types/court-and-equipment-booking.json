@@ -3,7 +3,7 @@
  "name": "Court and equipment booking",
  "section": "calendar-booking",
  "job": "Reserve a court, machine or tool that many people share, for some hours or days.",
- "summary": "Courts, tee times, open matches, things for days, free count per day, one machine, company cars, training first.",
+ "summary": "Courts, tee times, open matches, loans by day, one machine, company cars, training first, shared rooms at home.",
  "usefulness": 37,
  "aka": [
   "court booking",
@@ -32,7 +32,15 @@
   "company car booking",
   "pool car",
   "car sharing at work",
-  "vehicle booking"
+  "vehicle booking",
+  "amenity booking",
+  "amenity reservation",
+  "residents booking",
+  "shared facility booking",
+  "party room booking",
+  "goods lift booking",
+  "common room booking",
+  "fair use limit"
  ],
  "tags": [
   "booking",
@@ -44,7 +52,10 @@
   "lab",
   "rental",
   "stock",
-  "cars"
+  "cars",
+  "residents",
+  "amenities",
+  "property"
  ],
  "decide": [
   {
@@ -56,6 +67,11 @@
    "if": "You rent out a few equal places by the hour",
    "use": "court-grid",
    "because": "Every free hour of every court is in one picture."
+  },
+  {
+   "if": "The people of one building share a few quite different rooms",
+   "use": "shared-rooms-for-residents",
+   "because": "They see what is free next in each, and how many bookings their home has left."
   },
   {
    "if": "Staff look after many things and loans",
@@ -174,6 +190,14 @@
     "About 30 cars",
     "Best: made for it",
     "High: box in the car"
+   ],
+   "shared-rooms-for-residents": [
+    "A room, then a time",
+    "Hours",
+    "Only “taken”",
+    "About 15 rooms",
+    "Very good",
+    "Medium: limits per home"
    ]
   }
  },
@@ -199,7 +223,8 @@
   "No limit for each person: a few book every evening. Show what is left before it runs out.",
   "Showing only at the last step that a training is needed.",
   "Forgetting the way back: parts, damage, and what happens when it is late.",
-  "Dragging as the only way to choose several hours or days."
+  "Dragging as the only way to choose several hours or days.",
+  "A limit that people meet only when they are refused. Show what is left in the list."
  ],
  "usedIn": [
   "booking-screen",
@@ -284,6 +309,22 @@
    "url": "https://www.nyc.gov/assets/dcas/downloads/pdf/fleet/nyc-fleet-how-to-start-and-finish-a-booking-via-fleetster-mobile-app.pdf",
    "publisher": "NYC Department of Citywide Administrative Services",
    "howUsed": "Old damage first, unlock by app, extend, and finish with km and damage.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Managing summer amenity bookings without front desk headaches",
+   "url": "https://www.buildinglink.io/blog/managing-summer-amenity-bookings-without-front-desk-headaches",
+   "publisher": "BuildingLink",
+   "howUsed": "Limits per household and month, a cancellation deadline, rules of its own for each amenity, all shown while booking. Basis of the counts in the list.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Amenity bookings",
+   "url": "https://intercom.help/payhoa/en/articles/18450731",
+   "publisher": "PayHOA",
+   "howUsed": "Hours, shortest and longest booking, daily limit, and a fee that goes on the unit's account.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -540,6 +581,10 @@
    ],
    "linkedFrom": [
     {
+     "ref": "court-and-equipment-booking/shared-rooms-for-residents",
+     "as": "alternative"
+    },
+    {
      "ref": "court-and-equipment-booking/machine-hours",
      "as": "alternative"
     }
@@ -551,6 +596,127 @@
     564
    ],
    "previewPhone": "web/calendar-booking/court-and-equipment-booking/previews/court-grid-phone.jpg"
+  },
+  {
+   "id": "shared-rooms-for-residents",
+   "name": "Shared rooms for residents",
+   "usefulness": 37,
+   "idea": "All shared rooms with their next free time, and how many bookings your home has left in each.",
+   "bestFor": "Apartment buildings, student homes, co-housing and offices with a gym, party room, terrace or goods lift.",
+   "avoidWhen": "There is one kind of place with many equal ones, such as courts. Show them as a grid by the hour.",
+   "tradeoffs": {
+    "gains": [
+     "The next free time is read without opening anything",
+     "The limit is seen before it runs out, so it feels fair",
+     "One place for rooms with quite different rules"
+    ],
+    "costs": [
+     "No picture of the whole day until a room is opened",
+     "Rules for each room have to be agreed and kept up to date",
+     "Homes share one limit, so people at home must talk"
+    ]
+   },
+   "seenIn": [
+    "BuildingLink (rules and a limit for each amenity)",
+    "PayHOA (hours, length, buffer and daily limit for each amenity)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title, the building and the home you book for",
+     "A row for each room: icon, name, where and for how many, next free time, bookings left, Book",
+     "Bookings left: one short bar for each booking of the week or month, filled while it is left, and \"2 of 4 left this week\"",
+     "Open row: ten days, how long, start times, the rule of the room, and one button with day and hours",
+     "Under the rooms: your bookings, each with Cancel"
+    ],
+    "flow": [
+     "Read the rows: what is free next, and what your home still has",
+     "Press Book. The row opens with the next free day and time already chosen",
+     "Change the length, day or start if needed",
+     "Press \"Book today, 6 to 8 pm\"",
+     "The row closes, the count goes down by one, and the booking stands in your list"
+    ],
+    "behaviour": [
+     "The limit is for the home, not the person. Each room has its own: gym 4 a week, party room 1 a month",
+     "When none is left, the row shows the first free time after the new week or month: \"First for you, from 1 January\"",
+     "A day in a used-up month says so and offers the first day that works. Other homes are never named",
+     "Start times that do not fit the length are grey, with \"taken\" for screen readers",
+     "Changing the length keeps the start when it still fits",
+     "Cancelling until the day before gives the booking back. On the day itself it still counts",
+     "A cost or a rule stands beside the button before booking: \"$50 for cleaning goes on your next levy notice\"",
+     "A closed room stays in the list with the reason and the first time after it",
+     "Booking and cancelling have Undo"
+    ],
+    "states": [
+     "Default: five rooms, one limit used up",
+     "Room open: the terrace, first free time chosen",
+     "Limit reached: the party room in a month that is used",
+     "Booked: the last one of the month",
+     "Lift closed: being repaired until a day",
+     "Nothing booked: no list of own bookings"
+    ],
+    "keyboard": [
+     "Tab: Book of each room, then days, length, starts and the button",
+     "Enter chooses",
+     "Escape closes the room and returns to its button"
+    ],
+    "phone": "Each room is a block: name, next free time, bookings left, with Book at the right. The days scroll sideways, starts stand in three columns.",
+    "a11y": [
+     "The bars are decoration, the words beside them say the same",
+     "Taken starts are disabled buttons with the reason in their name",
+     "The answer after booking is announced with what is left"
+    ],
+    "copy": [
+     "\"2 of 4 left this week\", \"None left in December\"",
+     "\"Home 4B has had its booking in December. So every home gets a turn.\"",
+     "\"A booking for today counts, even if you cancel it.\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same rows as blocks; the door opens with the phone at the booked time"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "On the wall beside the door: free until 6 pm, and Book for the home that holds its key to it"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "\"When is the terrace free on Saturday?\""
+    }
+   ],
+   "alternatives": [
+    "court-grid",
+    "machine-hours",
+    "slot-pickers",
+    "my-bookings-pages"
+   ],
+   "states": [
+    "default",
+    "room-open",
+    "limit-reached",
+    "booked",
+    "lift-closed",
+    "nothing-booked"
+   ],
+   "height": 820,
+   "width": "container",
+   "apps": [
+    "property",
+    "booking"
+   ],
+   "linkedFrom": [],
+   "path": "web/calendar-booking/court-and-equipment-booking/shared-rooms-for-residents.html",
+   "preview": "web/calendar-booking/court-and-equipment-booking/previews/shared-rooms-for-residents.jpg",
+   "previewSize": [
+    984,
+    625
+   ],
+   "previewPhone": "web/calendar-booking/court-and-equipment-booking/previews/shared-rooms-for-residents-phone.jpg"
   },
   {
    "id": "equipment-calendar",
@@ -885,7 +1051,12 @@
     "booking",
     "education"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "court-and-equipment-booking/shared-rooms-for-residents",
+     "as": "alternative"
+    }
+   ],
    "path": "web/calendar-booking/court-and-equipment-booking/machine-hours.html",
    "preview": "web/calendar-booking/court-and-equipment-booking/previews/machine-hours.jpg",
    "previewSize": [

@@ -4,7 +4,7 @@
 See where your flight or car is now, whether it is late, and what to do next.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 35 of 100, which is how likely a normal product needs this. Also called: flight tracker, flight status, live flight card, flight status card, driver on the way, trip status, ride in progress, ride tracking, inbound plane tracker, share my trip, live activity, gate change, baggage belt, train status, live train tracker, stop list, calling points, route stops, train stops, bus stops on the way, where is my train.
+8 options, most useful first. Usefulness 35 of 100, which is how likely a normal product needs this. Also called: flight tracker, flight status, live flight card, flight status card, driver on the way, trip status, ride in progress, ride tracking, inbound plane tracker, share my trip, live activity, gate change, baggage belt, train status, live train tracker, stop list, calling points, route stops, train stops, bus stops on the way, where is my train, school bus tracker, school bus app, bus for parents, student scan, rider check-on, child on the bus, school bus route map, not riding today.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people open the app again and again for one fact: **Lock screen live card** (`lock-screen-live-card`). Gate, belt or plate shows without opening anything.
 - If the trip has a change and the first flight is late: **Connection risk and rebooking** (`connection-and-rebooking`). It says whether the change works and lets people act before the desk fills up.
 - If somebody else waits: a pick-up, a parent, a host: **Shared trip page** (`shared-trip-page`). It says when they have to leave home, not only when the plane lands.
+- If parents wait for a school bus, or want to know their child is on it: **School bus with child on or off** (`child-on-the-school-bus`). It follows the child, not only the bus: on, off, or not there.
 - If frequent flyers want to know before the airline says so: **Inbound plane tracker** (`inbound-plane-tracker`). A late plane on its way in means a late flight out.
 
 ## Compare
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Connection risk and rebooking | Will I miss the next one? | Yes or no, then choices | Traveller with a change | 1 to rebook | High: seats, rules, bags |
 | Shared trip page | When do I have to be there? | Time to leave home | The person who waits | 0, no account | Medium: link, travel time |
 | Inbound plane tracker | Why will it be late? | Where the plane is | Frequent flyer, hours before | 0 | High: plane positions, estimate |
+| School bus with child on or off | Is my child on it? | Minutes, then each child | Parent, twice a day | 0 | High: scans, position, drivers |
 
 ## Options
 
@@ -66,6 +68,11 @@ A link for the person who waits: when to leave home, where to meet, and a quick 
 Shows where your plane is now, and what that means for your own departure time. Best for: Trackers for people who fly often, and airline staff at the gate. Avoid when: You cannot say which plane flies. A wrong guess makes people miss flights.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status/inbound-plane-tracker.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/flight-and-ride-status/previews/inbound-plane-tracker.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/flight-and-ride-status/previews/inbound-plane-tracker-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/flight-and-ride-status/inbound-plane-tracker.html)
 
+### 8. School bus with child on or off (`child-on-the-school-bus`)
+
+Minutes to your stop, each child as on or off the bus, and a button for “Not riding today”. Best for: Schools, bus companies, day care and holiday camps that carry children. Avoid when: Grown-ups ride by themselves: show the stops or the vehicle instead.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status/child-on-the-school-bus.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/flight-and-ride-status/previews/child-on-the-school-bus.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/flight-and-ride-status/previews/child-on-the-school-bus-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/flight-and-ride-status/child-on-the-school-bus.html)
+
 ## Pitfalls
 
 - Showing only the new time. Keep the old one beside it, crossed out, or nobody knows how late it is.
@@ -78,9 +85,10 @@ Shows where your plane is now, and what that means for your own departure time. 
 - Counting down to landing when the person waiting needs the time to leave home.
 - A shared link that goes on after arrival.
 - Offering a new flight without saying what happens to the bag and what it costs.
+- Saying “the bus left” when the news is that a child is not on it. Name the child first, and give a number to call.
 
 ## Often used with it
 
-[My bookings and trips pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages.md), [Ride booking](https://mj1618.github.io/handfeel-ux-atlas/index/types/ride-booking.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md), [Journey and trip planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners.md), [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md), [Notification centres](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres.md), [Tickets on the phone](https://mj1618.github.io/handfeel-ux-atlas/index/types/mobile-tickets.md), [Car hire and taxi websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/car-hire-and-taxi-websites.md), [Sharing your location](https://mj1618.github.io/handfeel-ux-atlas/index/types/location-sharing.md), [Airline, airport, train and bus websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/airline-train-and-bus-websites.md)
+[My bookings and trips pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages.md), [Ride booking](https://mj1618.github.io/handfeel-ux-atlas/index/types/ride-booking.md), [Parent portals and school reports](https://mj1618.github.io/handfeel-ux-atlas/index/types/parent-portals.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md), [Journey and trip planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners.md), [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md), [Notification centres](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres.md), [Tickets on the phone](https://mj1618.github.io/handfeel-ux-atlas/index/types/mobile-tickets.md), [Travel and availability results pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-results-pages.md), [Car hire and taxi websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/car-hire-and-taxi-websites.md), [Sharing your location](https://mj1618.github.io/handfeel-ux-atlas/index/types/location-sharing.md), [Airline, airport, train and bus websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/airline-train-and-bus-websites.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=flight-and-ride-status. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status.json

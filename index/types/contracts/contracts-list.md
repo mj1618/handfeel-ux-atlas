@@ -3,7 +3,7 @@
 
 All contracts in a table that says what comes next for each, with the soonest date on top.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/contracts.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/contracts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any business with more than about ten contracts, of customers, suppliers or both.
@@ -83,3 +83,4 @@ Each row becomes a card: name and purpose, amount on the right, the next date be
 - [Contract renewal queue](https://mj1618.github.io/handfeel-ux-atlas/index/types/contracts/contract-renewal-queue.md): Contracts that need an answer, one at a time: let it renew, ask for new terms or end it.
 - [Contract timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/contracts/contract-timeline.md): Contracts as bars on a calendar, with a mark on the last day to give notice.
 - [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
+- Alternative to [Contract lifecycle board](https://mj1618.github.io/handfeel-ux-atlas/index/types/contracts/board-from-draft-to-renewal.md): Contracts in columns from Draft to To renew; each card names who holds it up and for how long.

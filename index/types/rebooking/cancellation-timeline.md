@@ -3,7 +3,7 @@
 
 A bar of dates shows when all, part or nothing comes back. Slide to any day.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rebooking.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rebooking.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Stays, rentals, tours and events with a refund that falls in steps, and rates with different rules.

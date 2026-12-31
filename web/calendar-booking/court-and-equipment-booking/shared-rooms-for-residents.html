@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shared rooms for residents</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* shared by the options of this type */
+body { background: var(--surface); }
+.pg { gap: var(--sp-5); overflow-wrap: anywhere; }
+.pg p, .ui-dialog p { margin: 0; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--sp-3) var(--sp-4); }
+.head > div:first-child { flex: 1 1 200px; min-width: 0; display: grid; gap: 4px; }
+.head h1 { margin: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; text-wrap: balance; }
+.head p { color: var(--text-muted); }
+.name { border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-strong); text-align: left; padding: 0; margin: 0; cursor: pointer; border-radius: 3px; min-width: 0; min-height: 24px; }
+.name:hover { text-decoration: underline; text-underline-offset: 3px; }
+.num { font-variant-numeric: tabular-nums; }
+.is-bad { color: var(--bad); } .is-good { color: var(--good); }
+.ui-dialog__body { display: grid; gap: var(--sp-5); align-content: start; }
+.ui-dialog .ui-dl { margin: 0; }
+h2.h, h3.h { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+@media (max-width: 640px) { .head h1 { font-size: 22px; line-height: 28px; } .pg { gap: var(--sp-4); } }
+.mid { max-width: 1000px; margin-inline: auto; width: 100%; }
+.ui-segment { overflow-wrap: normal; } .ui-segment button { white-space: nowrap; } .ui-dialog__body { padding-top: 6px; }
+.days { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; margin-inline: -4px; padding: 4px; } .days button { flex: 1 0 60px; max-width: 110px; border: 1px solid transparent; border-radius: var(--r-md); background: none; color: inherit; font: inherit; padding: 6px 4px; min-height: 48px; cursor: pointer; display: grid; justify-items: center; }
+.days button:hover { background: var(--wash-1); } .days button[aria-pressed=true] { background: var(--wash-accent); border-color: var(--accent); } .days b { font-variant-numeric: tabular-nums; } .days small { font-size: var(--fs-13); color: var(--text-muted); }
+.tools { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-5); align-items: end; }
+.lab { display: grid; gap: 6px; } .lab > span:first-child { font-size: var(--fs-13); color: var(--text-muted); }
+/* this option */
+.mine { display: grid; gap: var(--sp-1); } .mine ul, .rooms { list-style: none; margin: 0; padding: 0; } .mine ul { border-top: 1px solid var(--line-press); } .mine li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--sp-4); padding: 10px 0; border-bottom: 1px solid var(--line); } .mine li b { font-weight: var(--fw-medium); } .mine li > span { flex: 1 1 220px; min-width: 0; }
+.rooms { border-top: 1px solid var(--line-press); } .rooms > li { border-bottom: 1px solid var(--line); } .rm { display: grid; grid-template-columns: 40px minmax(0, 1.25fr) minmax(0, 1fr) 150px 92px; gap: 4px var(--sp-4); align-items: center; padding: 14px 0; } .rm h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .rm small, .left small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .rm__i { display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--r-md); background: var(--surface-2); } .next b { display: block; font-weight: var(--fw-medium); } .rm > .ui-btn { justify-self: end; }
+.dots { display: flex; gap: 4px; margin-bottom: 4px; } .dots i { width: 22px; height: 8px; border-radius: 4px; background: var(--accent); } .dots i.used { background: color-mix(in oklab, var(--text) 16%, var(--surface)); }
+.open { display: grid; gap: var(--sp-4); padding: 4px 0 20px 56px; } .open > * { min-width: 0; } .times { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; } .times button { min-height: 40px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: inherit; font: inherit; font-variant-numeric: tabular-nums; cursor: pointer; } .times button:hover:enabled { background: var(--wash-1); } .times button[aria-pressed=true] { background: var(--wash-accent); border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); font-weight: var(--fw-strong); } .times button:disabled { border-color: transparent; background: var(--surface-2); color: var(--text-muted); cursor: default; }
+.note { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 12px 16px; border-radius: var(--r-md); background: var(--surface-2); } .note span { flex: 1 1 240px; } .fin { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; } .fin p { flex: 1 1 220px; }
+@media (max-width: 760px) { .rm { grid-template-columns: 40px minmax(0, 1fr) auto; } .rm .next { grid-column: 2; grid-row: 2; } .rm .left { grid-column: 2; grid-row: 3; } .rm > .ui-btn { grid-column: 3; grid-row: 1 / span 2; } .rm__i { grid-row: 1; } .left { display: flex; align-items: center; gap: 8px; } .dots { margin: 0; } .open { padding-left: 0; } .fin .ui-btn { flex: 1 0 100%; } }
+@media (max-width: 640px) { .times { grid-template-columns: repeat(3, minmax(0, 1fr)); } .times button { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="ui-page pg mid"><header class="head"><div><h1>Shared rooms</h1><p>Alder Court. You book for home 4B.</p></div></header><ul class="rooms" id="rooms"></ul><section class="mine" id="mine" aria-labelledby="mt"></section></main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const h = ui.escape, icon = ui.icon, state = ui.state, D = s => ui.date.fromIso(s), TODAY = ui.date.iso(ui.date.today());
+// draw again and keep the focus on the same control
+function keep(draw) { const k = document.activeElement?.dataset?.k; draw(); if (k) $(`[data-k="${CSS.escape(k)}"]`)?.focus({ preventScroll: true }); }
+const add = (s, n) => ui.date.iso(ui.date.addDays(D(s), n)), day = s => `${D(s).getDate()} ${ui.date.MONTHS[D(s).getMonth()].slice(0, 3)}`;
+const gap = (a, b) => Math.round((D(b) - D(a)) / 864e5), n1 = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const DAYS = ui.date.DAYS.map(d => d.slice(0, 3)), dow = s => DAYS[(D(s).getDay() + (/^Mon/.test(DAYS[0]) ? 6 : 0)) % 7], long = s => s === TODAY ? 'today' : `${dow(s)} ${day(s)}`;
+const NOW = 13 + 20 / 60, t12 = (x, end = true) => { const H = Math.floor(x), m = Math.round((x - H) * 60); return `${H % 12 || 12}${m ? ':' + String(m).padStart(2, '0') : ''}${end ? H % 24 < 12 ? ' am' : ' pm' : ''}`; };
+const span = (a, b) => `${t12(a, (a < 12) !== (b < 12))} to ${t12(b)}`, cap = s => s[0].toUpperCase() + s.slice(1), $$$ = n => ui.money(n).replace(/\.00$/, '');
+const busy = (a, b, c) => { let x = (a * 73 + b * 151 + c * 283 + 17) * 2654435761 >>> 0; x ^= x >>> 15; return (x * 2246822519 >>> 0) % 100; };
+const dayStrip = (el, n, on) => { el.innerHTML = Array.from({ length: n }, (_, i) => add(TODAY, i)).map(d => `<button data-day="${d}" data-k="d${d}" aria-pressed="${d === on}"><small>${d === TODAY ? 'Today' : dow(d)}</small><b>${day(d)}</b></button>`).join(''); };
+
+
+const svg = p => `<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+/* lim: bookings for each home in a week or a month. len: hours to choose from. book: what home 4B has */
+const R = [{ id: 'gym', n: 'Gym', s: 'Level 1, up to 6 people', i: svg('<path d="M6.500 10h7M4.500 6v8M6.500 5v10M13.500 5v10M15.500 6v8M2.500 8.500v3M17.500 8.500v3"/>'), lim: 4, per: 'week', len: [1, 2], from: 6, to: 22, full: 48 },
+  { id: 'roof', n: 'Roof terrace and barbecue', s: 'Level 7, up to 12 people', i: svg('<path d="M4 8h12a6 5 0 0 1-12 0zM7 12.500 5.500 17M13 12.500l1.500 4.500M8 5c-1-1.500 1-1.500 0-3M12 5c-1-1.500 1-1.500 0-3"/>'), lim: 2, per: 'month', len: [2, 3, 4], from: 10, to: 22, full: 40, till: [0, 18], must: 'Clean the grill and take your rubbish with you.' },
+  { id: 'party', n: 'Party room', s: 'Ground floor, up to 30 people', i: svg('<path d="M3 17 7.500 6.500l6 6zM12 3c1.500 1 1.500 2.500.5 4M17 7.500c-1.500-.5-2.500 0-3.500 1M16.500 3.500l-2 2M16.500 12.500h.01"/>'), lim: 1, per: 'month', len: [3, 4, 6], from: 10, to: 23, full: 60, cost: 50, must: '$50 for cleaning goes on your next levy notice.' },
+  { id: 'lift', n: 'Goods lift', s: 'For moving in, out and big deliveries', i: svg('<rect x="4" y="2.500" width="12" height="15" rx="1.500"/><path d="M10 2.500v15M6 8l1-1.500L8 8M12 12l1 1.500 1-1.500"/>'), lim: 2, per: 'month', len: [1, 2, 3], from: 8, to: 18, full: 40, till: [1, 10], must: 'Get the key and the wall covers from the caretaker.' },
+  { id: 'meet', n: 'Meeting room', s: 'Ground floor, 8 seats and a screen', i: svg('<rect x="3" y="4" width="14" height="9" rx="1.500"/><path d="M10 13v3.500M6.500 16.500h7"/>'), lim: 4, per: 'week', len: [1, 2, 3], from: 8, to: 21, full: 45, till: [0, 16] }];
+const mon = s => add(s, -((D(s).getDay() + 6) % 7)), key = (r, d) => r.per === 'month' ? d.slice(0, 7) : mon(d), MN = d => ui.date.MONTHS[D(d).getMonth()];
+/* cancelling on the day itself does not give the booking back */
+let spent = [], B = [{ r: 'gym', d: add(TODAY, 1), a: 7, l: 1 }, { r: 'gym', d: add(TODAY, 3), a: 7, l: 1 }, { r: 'party', d: '2026-12-12', a: 16, l: 4 }, { r: 'roof', d: '2026-12-19', a: 17, l: 3 }], open = null, pick = {}, last = null;
+const by = id => R.find(r => r.id === id), used = (r, d) => [...B, ...spent].filter(b => b.r === r.id && key(r, b.d) === key(r, d)).length, left = (r, d) => r.lim - used(r, d);
+const shut = (r, d) => r.closed && d < r.closed, taken = (r, d, x) => r.till && (d < add(TODAY, r.till[0]) || (d === add(TODAY, r.till[0]) && x < r.till[1])) ? true : r.till && d === add(TODAY, r.till[0]) && x < r.till[1] + r.len[1] ? false : busy(D(d).getDate() * 7 + D(d).getMonth(), Math.floor(x / 2) * 3, r.n.length) < r.full, mineAt = (r, d, x) => B.some(b => b.r === r.id && b.d === d && x >= b.a && x < b.a + b.l);
+const free = (r, d, a, l) => { if (shut(r, d) || a + l > r.to || (d === TODAY && a < NOW)) return false; for (let x = a; x < a + l; x++) if (taken(r, d, x) || mineAt(r, d, x)) return false; return true; };
+/* the next free time that this home may still take */
+const next = (r, l = r.len[0], fair = true) => { for (let i = 0; i < 40; i++) { const d = add(TODAY, i); if (fair && left(r, d) < 1) continue; for (let a = r.from; a <= r.to - l; a++) if (free(r, d, a, l)) return { d, a }; } return null; };
+const again = r => r.per === 'month' ? `1 ${MN(add(TODAY.slice(0, 8) + '28', 5))}` : 'Monday', perText = (r, d) => r.per === 'month' ? `in ${MN(d)}` : mon(d) === mon(TODAY) ? 'this week' : `in the week of ${day(mon(d))}`;
+const dots = (r, d) => { const n = Math.max(0, left(r, d)); return `<div class="left"><span class="dots" aria-hidden="true">${Array.from({ length: r.lim }, (_, i) => `<i class="${i < n ? '' : 'used'}"></i>`).join('')}</span><small>${n ? `${n} of ${r.lim} left ${perText(r, d)}` : `None left ${perText(r, d)}`}</small></div>`; };
+function row(r) {
+  const on = open === r.id, f = next(r), none = left(r, TODAY) < 1, w = f && `${cap(long(f.d))}, ${t12(f.a)}`;
+  return `<li><div class="rm"><span class="rm__i">${r.i}</span><div><h2>${r.n}</h2><small>${r.s}</small></div><div class="next">${r.closed ? `<b class="is-bad">Closed until ${long(r.closed)}</b><small>Being repaired. ${w} is free</small>` : `<b>${w}</b><small>${none ? `First for you, from ${again(r)}` : 'Next free'}</small>`}</div>${dots(r, on ? pick.d : TODAY)}<button class="ui-btn ${on ? 'ui-btn--fold' : ''}" data-k="o${r.id}" data-open="${r.id}" aria-expanded="${on}" aria-label="${on ? 'Close' : 'Book'} ${r.n}">${on ? 'Close' : 'Book'}</button></div>${on ? panel(r) : ''}</li>`;
+}
+function panel(r) {
+  const p = pick, no = left(r, p.d) < 1, ok = p.a != null && free(r, p.d, p.a, p.l) && !no, T = []; for (let a = r.from; a <= r.to - p.l; a++) T.push(a); const any = T.some(a => free(r, p.d, a, p.l));
+  return `<div class="open" role="group" aria-label="Book the ${r.n}"><div class="days" id="days" role="group" aria-label="Day"></div>${no ? `<div class="note"><span><b>Home 4B has had its ${r.lim === 1 ? 'booking' : `${r.lim} bookings`} ${perText(r, p.d)}.</b> So every home gets a turn. Cancel one, or book from ${again(r)}.</span><button class="ui-btn" data-k="jump" data-jump>Go to ${long(next(r, p.l)?.d ?? p.d)}</button></div>`
+    : `<div class="tools"><div class="lab"><span id="ll">How long?</span><span class="ui-segment" role="group" aria-labelledby="ll" id="len">${r.len.map(l => `<button type="button" data-value="${l}" data-k="l${l}" aria-pressed="${l === p.l}">${n1(l, 'hour')}</button>`).join('')}</span></div></div>${any ? `<div class="times" role="group" aria-label="Start">${T.map(a => { const y = free(r, p.d, a, p.l); return `<button data-a="${a}" data-k="t${a}" aria-pressed="${ok && a === p.a}" ${y ? '' : 'disabled'} ${y ? '' : `aria-label="${t12(a)}, ${mineAt(r, p.d, a) ? 'yours' : 'taken'}"`}>${t12(a)}</button>`; }).join('')}</div>` : `<div class="note"><span>Nothing is free ${long(p.d)} for ${n1(p.l, 'hour')}.</span><button class="ui-btn" data-k="jump" data-jump>Next free: ${(x => x ? `${long(x.d)}, ${t12(x.a)}` : 'none')(next(r, p.l))}</button></div>`}
+    <div class="fin"><p class="ui-muted">${r.must || ''} ${ok ? left(r, p.d) === 1 ? `This is the last one for home 4B ${perText(r, p.d)}.` : `Uses 1 of the ${left(r, p.d)} that home 4B has left.` : any ? 'Choose a start.' : ''} ${p.d === TODAY ? 'A booking for today counts, even if you cancel it.' : 'Cancel until the day before and you get it back.'}</p><button class="ui-btn ui-btn--primary" data-k="go" data-go ${ok ? '' : 'disabled'}>${ok ? `Book ${long(p.d)}, ${span(p.a, p.a + p.l)}` : 'Book'}</button></div>`}</div>`;
+}
+const coming = () => B.filter(b => b.d > TODAY || (b.d === TODAY && b.a + b.l > NOW)).sort((x, y) => x.d < y.d ? -1 : x.d > y.d ? 1 : x.a - y.a);
+function draw() { const l = coming(); $('#mine').hidden = !l.length; $('#mine').innerHTML = `<h2 class="h" id="mt">Your bookings</h2><ul>${l.map(b => `<li><span><b>${by(b.r).n}</b>, ${long(b.d)}, ${span(b.a, b.a + b.l)}</span><button class="ui-btn ui-btn--sm" data-k="c${b.r}${b.d}${b.a}" data-cancel="${B.indexOf(b)}">Cancel</button></li>`).join('')}</ul>`; $('#rooms').innerHTML = R.map(row).join(''); if (open) { dayStrip($('#days'), 10, pick.d); const o = $('#days [aria-pressed=true]'), z = $('#days'); if (o && z.scrollWidth > z.clientWidth) z.scrollLeft = o.offsetLeft - z.offsetLeft - 80; } }
+const start = id => { const r = by(id), f = next(r) || { d: TODAY }; open = id; pick = { d: f.d, a: f.a, l: r.len[0] }; };
+document.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const s = b.dataset, r = open && by(open);
+  if (s.open) { if (open === s.open) open = null; else start(s.open); keep(draw); } if (s.day) { pick.d = s.day; if (!free(r, pick.d, pick.a, pick.l)) pick.a = null; keep(draw); } if (s.a) { pick.a = +s.a; keep(draw); }
+  if ('jump' in s) { const f = next(r, pick.l); if (f) { pick.d = f.d; pick.a = f.a; draw(); ($('[data-go]') || b).focus({ preventScroll: true }); if (pick.d > add(TODAY, 9)) ui.say(long(pick.d)); } }
+  if ('go' in s) { const x = { r: open, d: pick.d, a: pick.a, l: pick.l }; B.push(x); const n = left(r, x.d), id = open; open = null; draw(); $(`[data-open="${id}"]`).focus({ preventScroll: true }); ui.settle($('#rooms')); ui.toast(`${r.n} booked, ${long(x.d)}, ${span(x.a, x.a + x.l)}. ${n ? `${n} left ${perText(r, x.d)}` : `That was the last one ${perText(r, x.d)}`}`, { kind: 'good', action: 'Undo', onAction() { B = B.filter(y => y !== x); draw(); } }); }
+  if (s.cancel) { const x = B[+s.cancel], q = by(x.r), late = x.d === TODAY; B = B.filter(y => y !== x); if (late) spent.push(x); draw(); ($('[data-cancel]') || $('[data-open]')).focus({ preventScroll: true }); ui.toast(`${q.n}, ${long(x.d)}, is cancelled. ${late ? 'It still counts, because it was for today' : `Home 4B has ${left(q, x.d)} left ${perText(q, x.d)}`}`, { action: 'Undo', onAction() { spent = spent.filter(y => y !== x); B.push(x); draw(); } }); } });
+document.addEventListener('ui:change', e => { if (!e.target.closest('#len')) return; const r = by(open); pick.l = +e.detail.value; if (pick.a != null && !free(r, pick.d, pick.a, pick.l)) pick.a = null; keep(draw); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && open) { const id = open; open = null; draw(); $(`[data-open="${id}"]`).focus(); } });
+if (state === 'room-open') start('roof'); if (state === 'limit-reached') { start('party'); pick = { d: add(TODAY, 2), a: null, l: 3 }; } if (state === 'lift-closed') by('lift').closed = add(TODAY, 8); if (state === 'nothing-booked') B = B.filter(b => b.d < TODAY);
+draw(); if (state === 'booked') { start('roof'); draw(); addEventListener('load', () => $('[data-go]').click()); }
+</script>
+</body>
+</html>

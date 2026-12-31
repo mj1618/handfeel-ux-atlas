@@ -2,8 +2,8 @@
   "id": "working-with-suppliers",
   "name": "Working with suppliers",
   "section": "accounting",
-  "job": "Ask suppliers for prices, take on a new one, show them their orders and payments, and see how well they deliver.",
-  "summary": "Ask for quotes, compare them, take on and approve suppliers, give them a portal, and score how they deliver.",
+  "job": "Ask suppliers for prices, take on a new one, show them their orders and payments, and see what you spend and how well they deliver.",
+  "summary": "Ask for and compare quotes, take on suppliers, check bank details, give them a portal, and follow spending and delivery.",
   "usefulness": 34,
   "aka": [
     "request for quotation",
@@ -29,7 +29,20 @@
     "supplier rating",
     "supplier performance",
     "supplier evaluation",
-    "on-time delivery"
+    "on-time delivery",
+    "purchasing dashboard",
+    "purchase dashboard",
+    "purchase report",
+    "supplier report",
+    "spend analysis",
+    "spend by supplier",
+    "maverick spend",
+    "contract leakage",
+    "changed bank details",
+    "bank detail change",
+    "supplier bank account change",
+    "vendor fraud check",
+    "call-back verification"
   ],
   "tags": [
     "purchasing",
@@ -64,9 +77,14 @@
       "because": "Price, missing items and late days stand next to each other."
     },
     {
-      "if": "Somebody has to say yes before the first payment, or before a new bank account is used",
+      "if": "Somebody has to say yes before the first payment to a new supplier",
       "use": "supplier-approval",
       "because": "It puts the one check that prevents fraud first."
+    },
+    {
+      "if": "A known supplier writes that their bank account has changed",
+      "use": "supplier-approval",
+      "because": "Old and new account stand side by side, and payments wait until you called the number you already had."
     },
     {
       "if": "Suppliers are small and will not open an account to quote",
@@ -77,6 +95,11 @@
       "if": "You order from the same supplier again and again, and wonder whether to stay",
       "use": "supplier-scorecard",
       "because": "It shows what they did, not what they promised, with the late deliveries behind each figure."
+    },
+    {
+      "if": "The question is where the money goes, across all suppliers",
+      "use": "spending-by-supplier",
+      "because": "It shows what is bought from whom, what is owed, which prices rose, and what was bought past a contract."
     }
   ],
   "compare": {
@@ -118,7 +141,7 @@
       ],
       "supplier-approval": [
         "Buyer or finance",
-        "Each new supplier",
+        "Each new supplier or account",
         "Whether you may pay them",
         "Yes",
         "Good, call from there"
@@ -136,6 +159,13 @@
         "Stay, talk or change",
         "Yes",
         "Good, list becomes cards"
+      ],
+      "spending-by-supplier": [
+        "Buyer or owner",
+        "Every month",
+        "Where the money goes",
+        "Yes",
+        "Good, figures scroll sideways"
       ]
     }
   },
@@ -168,7 +198,9 @@
     "bills-expenses",
     "approvals",
     "uploads",
-    "stock-control"
+    "stock-control",
+    "dashboards",
+    "stat-tiles"
   ],
   "sources": [
     {
@@ -224,6 +256,30 @@
       "url": "https://en.wikipedia.org/wiki/Supplier_evaluation",
       "publisher": "Wikipedia",
       "howUsed": "Quality and delivery as the measures that are used everywhere",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Purchase Analysis report",
+      "url": "https://www.odoo.com/documentation/18.0/applications/inventory_and_mrp/purchase/advanced/analyze.html",
+      "publisher": "Odoo",
+      "howUsed": "Which figures a purchase report offers, and one figure at a time in a chart",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Purchase dashboard",
+      "url": "https://dreamspos.dreamstechnologies.com/grocery-pos/tailwind/purchase-dashboard.html",
+      "publisher": "DreamsPOS",
+      "howUsed": "Bought, owed, top suppliers and months on one page",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Maverick spend rate",
+      "url": "https://umbrex.com/resources/company-analysis/supply-chain-logistics/maverick-spend-rate/",
+      "publisher": "Umbrex",
+      "howUsed": "What counts as buying outside a contract, and what data it needs",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -659,9 +715,9 @@
     },
     {
       "id": "supplier-approval",
-      "name": "Supplier approval with bank check",
+      "name": "Supplier approval and changed bank details",
       "usefulness": 31,
-      "idea": "Go through a new supplier's checks. The call about the bank account comes first.",
+      "idea": "Check a new supplier, or a new bank account of a known one. The call to a number you trust comes first.",
       "bestFor": "Every business that pays by bank transfer, and every change of a bank account.",
       "avoidWhen": "You pay by card or through a marketplace that has already checked the seller.",
       "tradeoffs": {
@@ -986,6 +1042,117 @@
       "apps": [
         "accounting",
         "commerce",
+        "logistics"
+      ]
+    },
+    {
+      "id": "spending-by-supplier",
+      "name": "Purchasing dashboard",
+      "usefulness": 36,
+      "idea": "Bought, owed, prices that rose and buying outside a contract. Press a figure to see what is behind it.",
+      "bestFor": "Owners and buyers with more than about five regular suppliers.",
+      "avoidWhen": "You want to judge one supplier’s work. That is the scorecard.",
+      "tradeoffs": {
+        "gains": [
+          "The four questions about purchasing on one page",
+          "Price rises are in order of what they cost, not of percent",
+          "Buying past a contract is seen while it is small"
+        ],
+        "costs": [
+          "Needs orders and bills with items, not only totals",
+          "Contract prices have to be entered"
+        ]
+      },
+      "seenIn": [
+        "DreamsPOS",
+        "Odoo Purchase"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title, period, and a switch for 3 or 6 months",
+          "Four figures that are also the tabs: Bought, Still owed, Prices that rose, Outside a contract. Each has a second line that makes it mean something: the time before, what is late, how many items, how much more it cost",
+          "Bought: suppliers in order of money with a bar and a share, beside a chart by month",
+          "Still owed: bills in three groups, late, in the next 14 days, later, each with its sum",
+          "Prices that rose: item, supplier, old and new price, percent, and what it costs in a year",
+          "Outside a contract: what was bought elsewhere, by whom, price paid and price agreed, and how much more it was"
+        ],
+        "flow": [
+          "Read the four figures",
+          "Press one: the part below changes to what it is made of",
+          "In Bought, press a supplier: the chart shows only that one, with what you owe them, their price rises and buying outside a contract",
+          "In Outside a contract, press Follow up: ask the person why, or say that it is fine this time"
+        ],
+        "behaviour": [
+          "The period changes Bought and Outside a contract. Still owed is as of today, and prices are against the start of the half year",
+          "Suppliers are sorted by money, and the shares add up to all purchases",
+          "A price rise = the difference times what you buy in a year. The largest is on top; prices that fell are at the end and do not count in the figure",
+          "A purchase is outside a contract when another supplier has an agreed price for the same item on that day",
+          "One marked as fine leaves the figure, and stays in the list in grey",
+          "Sums without tax"
+        ],
+        "states": [
+          "Default: bought by supplier and by month",
+          "One supplier: chart and three facts about it",
+          "Owed: late bills first",
+          "Prices rose: by cost in a year",
+          "Outside a contract: with Follow up",
+          "Empty: before the first bill"
+        ],
+        "keyboard": [
+          "Left and right: move between the four figures",
+          "Tab: into the list below",
+          "Enter on a supplier: show only that one; again for all",
+          "Escape: closes the Follow up menu"
+        ],
+        "phone": "The figures scroll sideways. The chart comes under the suppliers, and pressing a supplier goes to it. Rows become two lines.",
+        "a11y": [
+          "The figures are tabs, with their second line as part of the name",
+          "Suppliers are buttons with aria-pressed",
+          "The chart has a table for screen readers",
+          "Late is written with the number of days"
+        ],
+        "copy": [
+          "\"Outside a contract\", not \"Maverick spend\"",
+          "\"$652 more than agreed\"",
+          "\"+$2,860 a year\", not only \"+8.6%\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The four figures, and late bills on top"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "Figures and list side by side"
+        },
+        {
+          "formFactor": "print",
+          "ref": "",
+          "how": "One page a month for the owner"
+        }
+      ],
+      "alternatives": [
+        "working-with-suppliers/supplier-scorecard",
+        "bills-expenses",
+        "financial-reports"
+      ],
+      "states": [
+        "default",
+        "one-supplier",
+        "owed",
+        "prices-rose",
+        "outside-a-contract",
+        "empty"
+      ],
+      "height": 900,
+      "width": "full",
+      "apps": [
+        "commerce",
+        "accounting",
         "logistics"
       ]
     }

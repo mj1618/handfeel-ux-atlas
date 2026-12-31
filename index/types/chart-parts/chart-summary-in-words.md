@@ -3,7 +3,7 @@
 
 Two sentences say what the chart shows; press a figure to see its bars light up.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-parts.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-parts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Reports for people who do not study charts, emails, and anybody who uses a screen reader
@@ -86,3 +86,4 @@ The text is 16 px and stands above the chart. A figure is lit by touch. The tabl
 - [Chart and table switch](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-cards/chart-or-table.md) in Chart cards: A switch shows the same data as a chart, as rows, or both at once.
 - [To-do cards and insights](https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights.md): Tell people the few things worth doing or knowing, and let them act right there.
 - Alternative to [Chart in an article](https://mj1618.github.io/handfeel-ux-atlas/index/types/digests/chart-in-article.md) in Digests and briefings: A chart inside the text with title, key, note and source. Point at it for the figures.
+- Alternative to [Margin of error on a chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-parts/margin-of-error.md): Thin lines on bars, or a band on a line, show how sure each value is. Compare two in words.

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contracts board from draft to renewal</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the same in every option of this type */
+  h1, h2, h3, p, ul { margin: 0; } ul { padding: 0; list-style: none; } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; } .bad { color: var(--bad); } .warn { color: var(--warn); }
+  /* this option */
+  .page { max-width: 1440px; margin-inline: auto; width: 100%; } .q { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } #stages { display: none; }
+  .board { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; align-items: stretch; } .col { min-width: 0; min-height: 460px; padding: 8px; border-radius: var(--r-lg); background: var(--surface-2); display: grid; align-content: start; gap: 8px; }
+  .col h2 { display: flex; justify-content: space-between; gap: 8px; padding: 6px 6px 0; font-size: var(--fs-14); line-height: 20px; } .col h2 span { color: var(--text-muted); font-weight: 400; } .col > .q { padding: 0 6px 4px; } .col ul { display: grid; gap: 8px; } .col.can { outline: 1px dashed var(--accent); outline-offset: -1px; } .col.over { outline: 2px solid var(--accent); outline-offset: -2px; } .col.no > * { visibility: hidden; } .col.no { background: none; }
+  .c { position: relative; display: grid; gap: 8px; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); cursor: grab; user-select: none; -webkit-user-select: none; } .c:hover { border-color: var(--line-press); } .c:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .c b { font-weight: var(--fw-strong); overflow-wrap: anywhere; padding-right: 28px; } .c > .ui-btn { position: absolute; top: 4px; right: 4px; }
+  .holds { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 8px; align-items: start; padding-top: 8px; border-top: 1px solid var(--line); font-size: var(--fs-13); line-height: 18px; } .holds strong { font-weight: var(--fw-medium); } .holds .ui-avatar--none { color: var(--text-muted); } .two { display: grid; }
+  .c.lift { position: fixed; z-index: 10; box-shadow: var(--shadow); cursor: grabbing; pointer-events: none; } .gap { border: 1px dashed var(--line-field); border-radius: var(--r-md); }
+  .needs { display: grid; gap: 16px; } .from { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--text-muted); } .from b { color: var(--text); }
+  @media (max-width: 960px) { #stages { display: flex; } .board { grid-template-columns: minmax(0, 1fr); } .col { padding: 0; background: none; min-height: 0; } .col h2 { display: none; } .col:not(.on) { display: none; } .col > .q { padding: 0; } .c { padding: 14px 16px; cursor: default; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Contracts</h1></div><div class="ui-pagehead__actions"><button class="ui-btn" data-ui-menu="m-who"><span data-ui-label>Everybody</span><i data-ui-icon="chevron-down sm"></i></button><button class="ui-btn ui-btn--primary" id="new">New draft</button></div></header>
+  <div class="ui-tabs" id="stages" role="tablist" aria-label="Stage"></div>
+  <div class="board" id="board"></div>
+</main>
+<div class="ui-menu" id="m-who" popover></div><div class="ui-menu ui-menu--sheet" id="move" popover></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="dlg" aria-labelledby="dlg-h" data-ui-strict><form id="form" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dlg-h"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body needs" id="needs"></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="ok"></button></div></form></dialog>
+<script>
+/* Brightwater Cleaning, its customers and suppliers: the same business as in every option of this type. Monday 28 December 2026. */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], E = ui.escape, D = ui.date, icon = ui.icon;
+const TODAY = '2026-12-28', add = (s, n) => D.iso(D.addDays(D.fromIso(s), n)), gap = (a, b) => Math.round((D.fromIso(b) - D.fromIso(a)) / 864e5), cash = (n) => ui.money(n).replace(/\.00$/, '');
+const day = (s) => { const [y, m, d] = s.split('-').map(Number); return `${d} ${D.MONTHS[m - 1].slice(0, 3)}${y > 2027 || gap(TODAY, s) > 200 ? ' ' + y : ''}`; }, since = (s) => { const n = gap(s, TODAY); return n <= 0 ? 'since today' : n === 1 ? 'since yesterday' : `for ${n} days`; };
+const TEAM = { 'Priya Raghunathan': ['PR', 5], 'Sam Whitford': ['SW', 4], 'Leo Marchetti': ['LM', 2], 'Dana Okafor': ['DO', 1] };
+const S = { draft: ['Draft', 'Being written'], review: ['Review', 'Somebody checks it'], sign: ['To sign', 'Waiting for signatures'], on: ['Active', 'Runs until its end'], renew: ['To renew', 'Decide before the last day'] }, KEYS = Object.keys(S);
+/* id, with, what for, a year, stage, looked after by, who holds it up, what is missing, since or last day */
+const FIRST = [
+  ['CT-153', 'Fernhill Sports Centre', 'Evening cleaning', 27600, 'draft', 'Leo Marchetti', 'Leo Marchetti', 'Price per visit missing', '2026-12-22'], ['CT-154', 'Greenline Waste', 'Bin collection', 6900, 'draft', 'Sam Whitford', 'Sam Whitford', 'Started from the standard text', '2026-12-27'],
+  ['CT-152', 'Quayside Apartments', 'Stairs and windows, 3 blocks', 48000, 'review', 'Priya Raghunathan', 'Dana Okafor', 'Has to check the liability clause', '2026-12-14'], ['CT-149', 'Ondine Cafe Group', 'Kitchen deep clean', 11200, 'review', 'Leo Marchetti', 'Sam Whitford', 'Has to check the price', '2026-12-23'],
+  ['CT-150', 'Marlow and Finch Architects', 'Office cleaning', 14400, 'sign', 'Leo Marchetti', 'Jonas Marlow', 'Has not signed', '2026-12-21'], ['CT-151', 'Sunrise Childcare Centres', 'Daily cleaning, 2 centres', 38700, 'sign', 'Priya Raghunathan', 'Amara Nwosu', 'Has not signed', '2026-12-23'],
+  ['CT-109', 'Puretex Laundry', 'Uniform washing', 7800, 'on', 'Sam Whitford', '', '', '2027-05-14'], ['CT-140', 'Okafor and Daughters Accountants', 'Weekly office cleaning', 9360, 'on', 'Leo Marchetti', '', '', '2027-06-30'], ['CT-137', 'Clearpath Insurance', 'Public liability cover', 5640, 'on', 'Sam Whitford', '', '', '2027-07-31'], ['CT-144', 'Association of Independent Retail Pharmacies and Health Stores', 'Window cleaning, 14 sites', 22500, 'on', 'Leo Marchetti', '', '', '2027-09-30'], ['CT-125', 'Bellbird Primary School', 'Daily cleaning in term time', 64000, 'on', 'Priya Raghunathan', '', '', '2027-12-31'], ['CT-133', 'Riverside Council Library', 'Evening cleaning', 41200, 'on', 'Leo Marchetti', '', '', '2028-03-31'],
+  ['CT-118', 'Harbour View Medical Centre', 'Office cleaning, 3 floors', 86400, 'renew', 'Priya Raghunathan', 'Priya Raghunathan', 'Has to decide', '2026-12-30'], ['CT-096', 'Northgate Fleet Hire', 'Lease of 3 vans', 31200, 'renew', 'Sam Whitford', 'Sam Whitford', 'Has to decide', '2026-12-31'], ['CT-128', 'Cobalt Rostering', 'Roster software, 45 people', 4320, 'renew', 'Sam Whitford', 'Sam Whitford', 'Has to decide', '2027-01-29'], ['CT-131', 'Kestrel Logistics', 'Warehouse cleaning', 52800, 'renew', 'Priya Raghunathan', 'Priya Raghunathan', 'Has to decide', '2027-01-31'],
+].map(([id, who, what, year, stage, owner, by, why, at]) => ({ id, who, what, year, stage, owner, by, why, at }));
+let all, person = '', tab = 'review', cur, to, showAll = false, no = 155;
+const get = (id) => all.find((c) => c.id === id), inCol = (s) => all.filter((c) => c.stage === s && (!person || c.by === person || c.owner === person)).sort((a, b) => a.at < b.at ? -1 : 1);
+/* where a contract can go from here: one step on, back for changes, and from To renew back to Active */
+const WAYS = { draft: ['review'], review: ['sign', 'draft'], sign: ['on', 'draft'], on: ['renew'], renew: ['on', 'draft'] };
+const label = (c, t) => ({ 'draft>review': 'Send to review', 'review>sign': 'Send for signing', 'review>draft': 'Send back to draft', 'sign>on': 'Signed, make it active', 'sign>draft': 'Take back to draft', 'on>renew': 'Decide on renewal now', 'renew>on': 'Renew it', 'renew>draft': 'Write new terms' })[`${c.stage}>${t}`];
+const face = (n) => TEAM[n] ? `<span class="ui-avatar ui-avatar--xs ui-avatar--${TEAM[n][1]}" aria-hidden="true">${TEAM[n][0]}</span>` : `<span class="ui-avatar ui-avatar--xs ui-avatar--none" aria-hidden="true">${icon('user', 'sm')}</span>`;
+function holds(c) {
+  if (c.stage === 'on') return `<p class="q">Ends ${day(c.at)}</p>`;
+  if (c.stage === 'renew') { const n = gap(TODAY, c.at); return `<div class="holds">${face(c.by)}<span class="two"><strong>${E(c.by)}</strong><span class="${n <= 7 ? 'bad' : n <= 45 ? 'warn' : ''}">${c.why} by ${day(c.at)}${n <= 7 ? `, ${n === 0 ? 'today' : n === 1 ? 'tomorrow' : `in ${n} days`}` : ''}</span></span></div>`; }
+  const n = gap(c.at, TODAY); return `<div class="holds">${face(c.by)}<span class="two"><strong>${E(c.by)}</strong><span>${E(c.why)}</span><span class="${n > 10 ? 'warn' : 'q'}">${since(c.at)}</span></span></div>`;
+}
+function draw(focus) {
+  $('#board').innerHTML = KEYS.map((s) => { const l = inCol(s), cut = s === 'on' && !showAll && l.length > 4, seen = cut ? l.slice(0, 4) : l; return `<section class="col${s === tab ? ' on' : ''}" data-s="${s}" aria-labelledby="h-${s}"><h2 id="h-${s}">${S[s][0]} <span>${l.length}</span></h2><p class="q">${S[s][1]}</p><ul>${seen.map((c) => `<li class="c" tabindex="0" data-id="${c.id}" aria-label="${E(c.who)}, ${S[s][0]}${c.by ? `, waiting for ${E(c.by)}` : ''}"><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-ui-menu="move" data-for="${c.id}" aria-label="Move ${E(c.who)}">${icon('more', 'sm')}</button><span class="two"><b>${E(c.who)}</b><span class="q">${E(c.what)}, ${cash(c.year)} a year</span></span>${holds(c)}</li>`).join('') || '<li class="q" style="padding:6px">No contracts</li>'}</ul>${cut ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" id="rest">${l.length - 4} more, ending later</button>` : ''}</section>`; }).join('');
+  $('#stages').innerHTML = KEYS.map((s) => `<button class="ui-tab" role="tab" data-s="${s}" aria-selected="${s === tab}" tabindex="${s === tab ? 0 : -1}">${S[s][0]} <span class="ui-tab__n">${inCol(s).length}</span></button>`).join(''); if (focus) $(`.c[data-id="${focus}"]`)?.focus();
+}
+/* what the next stage needs */
+const people = (id, l, cur) => `<div class="ui-field"><label class="ui-label" for="${id}">${l}</label><span class="ui-select"><select id="${id}">${Object.keys(TEAM).map((n) => `<option${n === cur ? ' selected' : ''}>${n}</option>`).join('')}</select></span></div>`;
+const date = (id, l, v, min) => `<div class="ui-field"><label class="ui-label" for="${id}">${l}</label><div class="ui-control" data-ui-date><input class="ui-input" id="${id}" data-value="${v}"${min ? ` data-min="${min}"` : ''}><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar">${icon('calendar')}</button></div></div>`;
+const words = (id, l, err, v = '', type = 'text') => `<div class="ui-field"><label class="ui-label" for="${id}">${l}</label><input class="ui-input" id="${id}" type="${type}" value="${E(v)}" autocomplete="off" data-must aria-describedby="${id}-e"><p class="ui-error" id="${id}-e" hidden>${icon('alert', 'sm')}<span>${err}</span></p></div>`;
+const FORM = {
+  'draft>review': (c) => people('f-by', 'Who checks it?', c.owner === 'Dana Okafor' ? 'Sam Whitford' : 'Dana Okafor') + words('f-why', 'What should they check?', 'Write one thing to look at', c.year > 20000 ? 'Has to check the liability clause' : 'Has to check the price'),
+  'review>sign': () => words('f-name', 'Who signs for them?', 'Write the name of the person who signs') + words('f-mail', 'Their email', 'Write the whole address, such as name@company.example', '', 'email'),
+  'sign>on': (c) => `<div class="ui-field"><span class="ui-label">Signed copy</span><label class="ui-drop ui-drop--sm">${icon('paperclip')}<b>Add the file</b><span>PDF, signed by both</span><input type="file" id="f-file" accept=".pdf" aria-label="Add the signed copy"></label><p class="ui-help" id="f-got" role="status">Without it you can go on, and the card says so.</p></div>` + date('f-end', 'Ends', '2028-12-31', '2026-12-29'),
+  'renew>on': (c) => date('f-end', 'New end', '2028-02-28', '2026-12-29') + `<div class="ui-field"><label class="ui-label" for="f-year">A year</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="f-year" inputmode="decimal" value="${ui.money(c.year, '').replace(/\.00$/, '')}"></div></div>`,
+  'on>renew': (c) => people('f-by', 'Who decides?', c.owner) + date('f-end', 'Decide by', add(TODAY, 30), TODAY),
+};
+const back = (k) => words('f-why', 'What has to change?', 'Write what has to change', k === 'renew>draft' ? 'New terms to be agreed' : '');
+let file = '';
+function move(id, t, by) {
+  cur = get(id); if (!cur || cur.stage === t) return; if (!WAYS[cur.stage].includes(t)) return ui.toast(`${S[cur.stage][0]} cannot go to ${S[t][0]} in one step. Next is ${S[WAYS[cur.stage][0]][0]}.`, { kind: 'warn' });
+  to = t; file = ''; const k = `${cur.stage}>${t}`; $('#dlg-h').textContent = label(cur, t); $('#needs').innerHTML = `<p class="from"><b>${E(cur.who)}</b><span>${S[cur.stage][0]}</span>${icon('arrow-right', 'sm')}<span>${S[t][0]}</span></p>${(FORM[k] || (() => back(k)))(cur)}`; $('#ok').textContent = label(cur, t); ui.open('dlg', by || $(`.c[data-id="${id}"]`)); setTimeout(() => $('#needs input, #needs select')?.focus(), 30);
+}
+document.addEventListener('ui:files', (e) => { file = e.detail.files[0]?.name || ''; $('#f-got').textContent = file ? `Added: ${file}` : ''; });
+$('#form').addEventListener('submit', (e) => {
+  e.preventDefault(); let bad; $$('[data-must]').forEach((i) => { const v = i.value.trim(), wrong = !v || (i.type === 'email' && !/^\S+@\S+\.\S+$/.test(v)); $(`#${i.id}-e`).hidden = !wrong; wrong ? i.setAttribute('aria-invalid', 'true') : i.removeAttribute('aria-invalid'); if (wrong) bad ||= i; }); bad ||= $('#needs [aria-invalid="true"]'); if (bad) return bad.focus();
+  const c = cur, was = { ...c }, wasTab = tab, v = (id) => $('#' + id)?.value.trim(), end = $('#needs [data-ui-date]')?.uiValue; c.stage = to; c.at = TODAY; c.why = v('f-why') || '';
+  if (to === 'review') c.by = v('f-by'); if (to === 'sign') { c.by = v('f-name'); c.why = 'Has not signed'; } if (to === 'draft') c.by = c.owner; if (to === 'on') { c.by = ''; c.at = end || '2028-12-31'; if (v('f-year')) c.year = parseFloat(v('f-year').replace(/[^\d.]/g, '')) || c.year; if (was.stage === 'sign' && !file) c.what = was.what.replace(/, signed copy missing$/, '') + ', signed copy missing'; } if (to === 'renew') { c.by = v('f-by'); c.why = 'Has to decide'; c.at = end || add(TODAY, 30); }
+  tab = to; showAll ||= to === 'on'; ui.close('dlg', 'ok'); draw(c.id); ui.settle($('#board'));
+  const said = { review: `${c.by} is asked to check it`, sign: `Sent to ${c.by} to sign`, on: `Active until ${day(c.at)}`, renew: `${c.by} decides by ${day(c.at)}`, draft: 'Back in Draft' }[to]; ui.toast(`${c.who}: ${said}`, { ms: 10000, action: 'Undo', onAction() { Object.assign(c, was); tab = wasTab; draw(c.id); } });
+});
+function fill(id) { cur = get(id); $('#move').innerHTML = `${WAYS[cur.stage].map((t, i) => `<button class="ui-menu__item" data-to="${t}">${icon(KEYS.indexOf(t) > KEYS.indexOf(cur.stage) || t === 'on' ? 'arrow-right' : 'undo')}<span>${label(cur, t)}</span></button>`).join('')}<div class="ui-menu__sep"></div><button class="ui-menu__item" data-open>${icon('file')}<span>Open contract</span></button>`; }
+document.addEventListener('pointerdown', (e) => { const m = e.target.closest('[data-for]'); if (m) fill(m.dataset.for); }, true); document.addEventListener('focusin', (e) => { const m = e.target.closest?.('[data-for]'); if (m) fill(m.dataset.for); });
+document.addEventListener('click', (e) => { const t = e.target.closest('[data-to]'), g = e.target.closest('#stages [data-s]'), w = e.target.closest('#m-who [data-k]');
+  if (t) { const id = cur.id; ui.hide($('#move')); move(id, t.dataset.to); } if (e.target.closest('[data-open]')) ui.toast('Opens the contract with its text and history', { kind: 'info' }); if (g) { tab = g.dataset.s; draw(); $(`#stages [data-s=${tab}]`).focus({ preventScroll: true }); } if (w) { person = w.dataset.k; draw(); } if (e.target.closest('#rest')) { const f = inCol('on')[4].id; showAll = true; draw(f); }
+  if (e.target.closest('#new')) { const c = { id: `CT-${no++}`, who: 'New contract', what: 'Standard text', year: 0, stage: 'draft', owner: 'Leo Marchetti', by: 'Leo Marchetti', why: 'Customer and price missing', at: TODAY }; all.push(c); tab = 'draft'; draw(c.id); ui.toast('A new draft from the standard text', { action: 'Undo', onAction() { all = all.filter((x) => x !== c); draw(); } }); } });
+document.addEventListener('keydown', (e) => {
+  const c = e.target.closest?.('.c'), t = e.target.closest?.('#stages'); if (t && /Arrow(Left|Right)/.test(e.key)) { const n = KEYS[KEYS.indexOf(tab) + (e.key === 'ArrowRight' ? 1 : -1)]; if (n) { tab = n; draw(); $(`#stages [data-s=${n}]`).focus(); } e.preventDefault(); return; }
+  if (!c || e.target !== c) return; const i = KEYS.indexOf(get(c.dataset.id).stage), dir = e.key === 'ArrowRight' ? 1 : -1;
+  if (e.shiftKey && /Arrow(Left|Right)/.test(e.key)) { e.preventDefault(); if (KEYS[i + dir]) move(c.dataset.id, KEYS[i + dir]); } else if (/Arrow(Up|Down)/.test(e.key)) { const l = $$('.c', c.parentNode); l[l.indexOf(c) + (e.key === 'ArrowDown' ? 1 : -1)]?.focus(); e.preventDefault(); }
+  else if (/Arrow(Left|Right)/.test(e.key)) { for (let j = i + dir; KEYS[j]; j += dir) { const n = $(`.col[data-s=${KEYS[j]}] .c`); if (n) { n.focus(); break; } } e.preventDefault(); } else if (e.key === 'Enter') c.querySelector('button').click();
+});
+/* Drag with a mouse. A finger scrolls and uses the button on the card. */
+let d; document.addEventListener('pointerdown', (e) => { const c = e.target.closest('.c'); if (c && e.pointerType === 'mouse' && !e.button && !e.target.closest('button') && innerWidth > 960) d = { c, id: c.dataset.id, x: e.clientX, y: e.clientY }; });
+document.addEventListener('pointermove', (e) => {
+  if (!d) return; const dx = e.clientX - d.x, dy = e.clientY - d.y; if (!d.on) { if (Math.hypot(dx, dy) < 6) return; const r = d.c.getBoundingClientRect(), s = get(d.id).stage; d.on = true; d.g = document.createElement('li'); d.g.className = 'gap'; d.g.style.height = r.height + 'px'; d.c.after(d.g); d.c.style.cssText = `width:${r.width}px;left:${r.left}px;top:${r.top}px;box-sizing:border-box`; d.c.classList.add('lift'); $$('.col').forEach((c) => c.classList.toggle('can', WAYS[s].includes(c.dataset.s))); }
+  d.c.style.translate = `${dx}px ${dy}px`; const o = document.elementFromPoint(e.clientX, e.clientY)?.closest('.col'); $$('.col').forEach((c) => c.classList.toggle('over', c === o && c.classList.contains('can'))); d.to = o?.dataset.s;
+});
+const drop = (ok) => { if (!d) return; const { on, to: t, id } = d; d = null; if (!on) return; draw(id); if (ok && t) move(id, t); }; document.addEventListener('pointerup', () => drop(true)); document.addEventListener('pointercancel', () => drop()); document.addEventListener('keydown', (e) => { if (e.key === 'Escape') drop(); });
+document.addEventListener('ui:state', () => {
+  const s = ui.state; all = s === 'none-yet' ? [] : FIRST.map((c) => ({ ...c })); person = s === 'one-person' ? 'Sam Whitford' : ''; tab = 'review'; showAll = s === 'all-active';
+  $('#m-who').innerHTML = ['', ...Object.keys(TEAM)].map((k) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${k === person}" data-k="${k}">${icon('check')}<span>${k || 'Everybody'}</span></button>`).join(''); $('[data-ui-menu=m-who] [data-ui-label]').textContent = person || 'Everybody'; draw();
+  if (s === 'asks-who-signs') setTimeout(() => move('CT-149', 'sign'), 60); if (s === 'renew') setTimeout(() => move('CT-118', 'on'), 60); if (s === 'something-missing') setTimeout(() => { move('CT-149', 'sign'); $('#ok').click(); }, 60);
+});
+</script>
+</body>
+</html>

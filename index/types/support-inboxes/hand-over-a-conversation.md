@@ -3,7 +3,7 @@
 
 Pass an open chat to a colleague or team, with a note on what is known and what to do.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams where one person starts and another finishes: live chat, special skills, end of a shift
@@ -93,5 +93,6 @@ The panel takes the whole screen with the button fixed at the bottom. Waiting, a
 - [Auto-assigned next ticket](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes/auto-assigned-next-ticket.md): No list to choose from: the most urgent ticket opens by itself, then the next one.
 - [Question-by-question reply](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes/question-by-question-reply.md): A long message is split into its questions, and each one gets its own answer.
 - [Ticket table for managers](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes/ticket-table-for-managers.md): All open tickets in a table, with each person’s load beside it, to share out the work.
-- Alternative to [Blind transfer with quick connects](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre/blind-transfer.md) in Call centre tools for agents: Saved teams, people and numbers with their wait; one press sends the caller on.
-- Alternative to [Warm transfer](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre/warm-transfer.md) in Call centre tools for agents: The caller holds while you talk to a colleague, then you connect the two.
+- Alternative to [Side conversation in a ticket](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes/side-conversation.md): Ask a supplier or colleague from inside the ticket. The customer does not see it.
+- Alternative to [Blind transfer with quick connects](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre/blind-transfer.md) in Call centre tools: Saved teams, people and numbers with their wait; one press sends the caller on.
+- Alternative to [Warm transfer](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre/warm-transfer.md) in Call centre tools: The caller holds while you talk to a colleague, then you connect the two.

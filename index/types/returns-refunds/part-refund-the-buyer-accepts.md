@@ -3,7 +3,7 @@
 
 You offer part of the money. It is paid only when the buyer accepts.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Small faults and late work, where the buyer might keep the goods for less: marketplaces, freelance jobs, furniture.

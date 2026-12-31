@@ -3,7 +3,7 @@
 
 Say when you need a car, take one of the free ones, unlock it by phone and hand it back with km and fuel.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/court-and-equipment-booking.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/court-and-equipment-booking.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Companies, councils and clubs with a few cars that many people share.
@@ -84,4 +84,4 @@ One column. Unlock and Lock are across the full width, because people stand besi
 - [Equipment booking by dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/court-and-equipment-booking/equipment-by-dates.md): Choose the item, the day you pick it up and the day you bring it back; the calendar shows how many are free.
 - [Equipment calendar](https://mj1618.github.io/handfeel-ux-atlas/index/types/court-and-equipment-booking/equipment-calendar.md): A row for each thing, days across, a bar for each loan; drag over free days to reserve.
 - [Equipment check-out and return](https://mj1618.github.io/handfeel-ux-atlas/index/types/asset-registers/equipment-check-out.md) in Asset registers: Scan a thing: if it is here it goes out, if it is out it comes back. Late ones are on top.
-- [Ride booking](https://mj1618.github.io/handfeel-ux-atlas/index/types/ride-booking.md): Say where to, choose a car and see it come.
+- [Ride booking](https://mj1618.github.io/handfeel-ux-atlas/index/types/ride-booking.md): Get from here to there: by car with a driver, in somebody’s car, or on a shared bike.

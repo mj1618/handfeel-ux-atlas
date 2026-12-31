@@ -3,7 +3,7 @@
 
 Under every step: a phone number, a code that opens your answers, and print and sign.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rebooking.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rebooking.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Forms with several steps where some people get stuck: claims, benefits, tax, loans.

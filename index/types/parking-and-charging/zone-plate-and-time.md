@@ -3,7 +3,7 @@
 
 Zone number, number plate, and six times that each say when they end and what they cost.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Street and car park operators where drivers pay in advance.
@@ -80,3 +80,5 @@ The same column at full width, three tiles in a row. Number keys open for the zo
 - [Parking time dial](https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging/time-dial.md): Turn a ring to set the time. After paying, the same ring runs down, and turning it adds more.
 - [Start and stop parking](https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging/start-and-stop.md): Press start when you park and stop when you leave. You pay for the minutes between.
 - [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md): Let someone book an appointment, a visit or a place that suits them.
+- Alternative to [Book a parking space ahead](https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging/book-a-space-ahead.md): Give arrival, departure and plate, compare price with the walk, and pick the space on a plan.
+- Alternative to [My number plates](https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging/my-number-plates.md): The cars of a household in a list; one is used for parking, and paying for the wrong one is caught.

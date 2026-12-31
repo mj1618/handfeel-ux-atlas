@@ -3,7 +3,7 @@
 
 On this computer, mixed or cloud: three cards with what leaves, how fast and what it costs.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products that can work with a model on the device: notes, calls, email, writing, health, law.

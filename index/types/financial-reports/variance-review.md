@@ -3,7 +3,7 @@
 
 Bars lead from last year’s profit to this one; you write why each large change happened.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports.md
 Rebuild it with the product's own components. 
 
 - Best for: Month ends where an owner, board, bank or auditor asks for reasons, and outside bookkeepers who report to clients
@@ -90,8 +90,8 @@ First the bridge, with the bar under the name. A press opens the line as a page 
 - [Metric tree](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages/metric-tree.md) in Analytics report pages: One figure splits into its causes, column by column, the largest first.
 - [One transaction at a time](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation/one-transaction-at-a-time.md) in Bank reconciliation: One payment fills the screen: what was this? Tap an answer and the next one comes.
 - Alternative to [Budget vs actual table](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts/plan-and-real.md) in Budgets and cash forecasts: Each line shows budget, spent so far and where it ends in June; the worst gaps come first.
+- Alternative to [Monthly report pack (management accounts)](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports/monthly-report-pack.md): Statements, charts and written notes in a fixed order, approved, then sent to the same people.
 - Alternative to [Period close checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports/period-close-checklist.md): A list of checks with proof under each, and a lock on the month when all are done.
-- Alternative to [Job cost report](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-costing/job-cost-report.md) in Job costing and estimates: Per trade: budget, spent, committed, still to buy and forecast, and how far over or under.
 
 ## Tested by agents, not by people
 

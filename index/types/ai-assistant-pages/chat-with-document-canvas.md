@@ -3,7 +3,7 @@
 
 The text it writes opens beside the chat, and you can edit it there yourself.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: A text, table, page or program that goes through many small changes before it is used

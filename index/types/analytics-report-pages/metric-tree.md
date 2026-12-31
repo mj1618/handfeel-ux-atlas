@@ -3,7 +3,7 @@
 
 One figure splits into its causes, column by column, the largest first.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Finding out why one main figure moved, and proving it to others
@@ -88,7 +88,7 @@ Columns become nested boxes: what a box is made of opens right under it, a step 
 - [To-do cards and insights](https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights.md): Tell people the few things worth doing or knowing, and let them act right there.
 - Alternative to [Goals scorecard](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages/goals-scorecard.md): One row per goal: now, target, last 8 weeks and who looks after it. Worst first.
 - Alternative to [Anomaly insight card](https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights/speaks-when-it-shifts.md) in To-do cards and insights: Silent while figures are normal. When one shifts, a card shows how much, since when and why.
-- Alternative to [Analysis notebook](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages/analysis-notebook.md): A document of text and live charts that explains one question from top to bottom.
+- Alternative to [Benchmark report](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages/you-against-others.md): Your figures beside a group of similar firms, the costliest gap first.
 
 ## Tested by agents, not by people
 

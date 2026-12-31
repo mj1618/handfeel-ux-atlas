@@ -3,7 +3,7 @@
 
 Large counts for coming, maybe, no answer and not coming. Press one to see and write to them.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Dinners, openings, trainings, customer events and weddings with invited people.
@@ -85,5 +85,5 @@ Counts scroll sideways. Each guest is a card with answer and meal. The message c
 - [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md): Change many records at once, without changing the wrong ones.
 - [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
 - Alternative to [Group booking: number first, names later](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-forms/group-number-first.md) in Booking details forms and widgets: Say how many are coming and hold the places. Names and needs come later by a link.
+- Alternative to [Seating plan with who sits together](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings/who-should-sit-together.md): Say who sits together and who must not. It suggests the tables and marks every clash.
 - Alternative to [Door list by name](https://mj1618.github.io/handfeel-ux-atlas/index/types/guest-check-in/door-list-by-name.md) in Checking guests in: Type three letters of a name, press Check in. A counter says how many of all are here.
-- Alternative to [Volunteer sign-up: pick a job and an hour](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings/volunteer-jobs-and-hours.md): Jobs down, hours across, and how many hands are still needed. Pick one, leave your name.

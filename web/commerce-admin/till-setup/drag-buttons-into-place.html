@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Till button layout editor</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+p, h1, h2, h3, ul, ol { margin: 0; } p { text-wrap: pretty; } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+.page { max-width: 1080px; margin-inline: auto; width: 100%; } .page > * { min-width: 0; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 24px 40px; align-items: start; }
+.opens { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-height: 36px; margin-bottom: 12px; color: var(--text-muted); } .opens b { color: var(--text); font-weight: var(--fw-medium); }
+.ui-tab .when { color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-regular); margin-left: 6px; }
+/* the till: 4 by 5 places */
+.till { --gap: 8px; position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 88px; gap: var(--gap); padding: 12px; border: 1px solid var(--line-press); border-radius: 14px; background: var(--surface-2); touch-action: pan-y; }
+.hole { border: 1px dashed var(--line-field); border-radius: var(--r-lg); } .till.is-moving .hole { background: var(--surface); }
+.b { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; min-width: 0; padding: 10px 12px; border: 1px solid color-mix(in oklab, var(--tone) 45%, var(--surface)); border-radius: var(--r-lg); background: color-mix(in oklab, var(--tone) 20%, var(--surface)); color: var(--text); font: inherit; text-align: left; cursor: grab; user-select: none; -webkit-user-select: none; }
+.b b { font-weight: var(--fw-strong); line-height: 18px; overflow-wrap: anywhere; hyphens: auto; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; } .b span { font-size: var(--fs-13); font-variant-numeric: tabular-nums; }
+.b.is-big b { font-size: var(--fs-20); line-height: 26px; -webkit-line-clamp: 4; }
+.b[aria-pressed="true"] { outline: 3px solid var(--accent); outline-offset: 1px; touch-action: none; } .b:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+.b.is-up { z-index: 5; box-shadow: var(--shadow); cursor: grabbing; pointer-events: none; }
+.land { z-index: 0; border: 2px solid var(--accent); border-radius: var(--r-lg); background: var(--wash-accent); pointer-events: none; } .land.is-no { border-color: var(--bad); background: none; }
+.t0 { --tone: var(--text-muted); } .t1 { --tone: var(--c1); } .t2 { --tone: var(--c2); } .t3 { --tone: var(--c3); } .t4 { --tone: var(--c4); } .t5 { --tone: var(--c5); }
+.side { display: grid; gap: 20px; } .side h2 { font-size: var(--fs-16); line-height: 24px; }
+.goods { list-style: none; padding: 0; max-height: 400px; overflow-y: auto; margin: 0 -8px; } .goods button { display: flex; width: 100%; min-height: 40px; gap: 12px; align-items: center; justify-content: space-between; padding: 6px 8px; border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; text-align: left; cursor: grab; } .goods button:hover { background: var(--wash-1); } .goods .ui-num { color: var(--text-muted); } .goods .there { color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; }
+.tones { display: flex; flex-wrap: wrap; gap: 8px; border: 0; padding: 0; margin: 0; min-width: 0; } .tones legend, .sizes legend { padding: 0 0 6px; font-weight: var(--fw-medium); }
+.tones label { position: relative; width: 40px; height: 40px; border-radius: var(--r-md); border: 1px solid color-mix(in oklab, var(--tone) 60%, var(--surface)); background: color-mix(in oklab, var(--tone) 32%, var(--surface)); display: grid; place-items: center; cursor: pointer; } .tones input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; } .tones svg { visibility: hidden; } .tones :checked + svg { visibility: visible; } .tones label:has(:checked) { outline: 2px solid var(--text); outline-offset: 1px; } .tones label:has(:focus-visible) { outline: 3px solid var(--accent); }
+.sizes { border: 0; padding: 0; margin: 0; min-width: 0; } .sizes .ui-segment { display: flex; } .sizes button { flex: 1; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ghost { position: fixed; z-index: 30; width: 130px; height: 80px; pointer-events: none; box-shadow: var(--shadow); }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); } .goods { max-height: none; } }
+@media (max-width: 640px) { .till { --gap: 6px; padding: 8px; grid-auto-rows: 76px; } .b { padding: 7px 5px; } .b b { font-size: var(--fs-12); line-height: 15px; letter-spacing: -.02em; } .ui-pagehead__title { flex: 1 0 100%; } .ui-pagehead__actions { width: 100%; } .ui-pagehead__actions > :first-child { margin-right: auto; } .b.is-big b { font-size: var(--fs-16); line-height: 21px; } .goods button { min-height: 48px; cursor: pointer; } .ui-tab .when { display: none; } .keys { display: none; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Till buttons</h1></div>
+    <div class="ui-pagehead__actions"><button class="ui-btn" data-ui-menu="tills"><span data-ui-label>Front counter</span><i data-ui-icon="chevron-down sm"></i></button><button class="ui-btn" id="undo" data-ui-key="mod+z" disabled><i data-ui-icon="undo"></i>Undo</button><button class="ui-btn ui-btn--primary" id="save" disabled>Save</button></div></header>
+  <div><div class="ui-tabs" role="tablist" aria-label="Pages of this till" id="tabs"></div></div>
+  <div class="cols" id="panel">
+    <section aria-label="Buttons on this page"><div class="opens"><span id="opens"></span><button class="ui-btn ui-btn--sm" data-ui-popover="times" id="timeb"><i data-ui-icon="clock sm"></i>Change times</button></div>
+      <div class="till" id="till" role="group" aria-label="Till, 4 across and 5 down" aria-describedby="how"></div>
+      <p class="ui-small ui-muted" id="how" style="margin-top:10px">Drag a button to move it. The others stay where hands expect them.<span class="keys"> By keyboard: Space, then the arrow keys.</span></p></section>
+    <aside class="side" id="side" aria-label="Button or products"></aside>
+  </div>
+</main>
+<div class="ui-menu" id="tills" popover><button class="ui-menu__item" role="menuitemradio" aria-checked="true"><i data-ui-icon="check"></i><span>Front counter</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false"><i data-ui-icon="check"></i><span>Back counter</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false"><i data-ui-icon="check"></i><span>Market stall</span></button></div>
+<div class="ui-popover ui-popover--sheet" id="times" popover aria-label="When this page opens"><form id="tf" class="ui-stack" novalidate>
+  <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="auto"><span>Opens by itself every day</span></label>
+  <div class="pair" id="pair"><div class="ui-field"><label class="ui-label" for="from">From</label><span class="ui-select"><select id="from"></select></span></div><div class="ui-field"><label class="ui-label" for="to">Until</label><span class="ui-select"><select id="to"></select></span></div></div>
+  <p class="ui-error" id="terr" hidden><i data-ui-icon="alert sm"></i><span></span></p><button class="ui-btn">Set times</button></form></div>
+<script>
+/* Alder & Finch Homewares, the same shop as in the other options. It has a small coffee bar at the front counter. Monday 28 December, 9:10 am. */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, icon = ui.icon, W = 4, H = 5, NOW = 9 + 10 / 60;
+const GOODS = { flat: ['Flat white', 5.5], latte: ['Latte', 5.5], capp: ['Cappuccino', 5.5], long: ['Long black', 5], tea: ['Pot of tea', 5], choc: ['Hot chocolate', 6], crois: ['Butter croissant', 5.8], banana: ['Banana bread', 6.5], cookie: ['Oat cookie', 4.5], juice: ['Orange juice', 7.5], own: ['Own cup, 50c off', -0.5], towel: ['Linen tea towel', 18], mug: ['Stoneware mug, oat', 28], bowl: ['Serving bowl', 64], candle: ['Beeswax candle', 24], vase: ['Glass vase, tall', 72], soap: ['Olive soap', 9], bag: ['Paper bag', 0.2], card: ['Greeting card', 6.5], gift: ['Gift card', 50], wrap: ['Gift wrapping', 5], ribbon: ['Ribbon, per metre', 1.5], ret: ['Return an item', null], disc: ['Discount', null], throw: ['Wool throw, charcoal and cream', 189] };
+const TONES = ['Grey', 'Blue', 'Colour 2', 'Colour 3', 'Colour 4', 'Colour 5'], SIZES = { s: [1, 1, 'Small'], w: [2, 1, 'Wide'], l: [2, 2, 'Large'] };
+const P = (l) => l.map(([id, x, y, size = 's', tone = 0]) => ({ id, x, y, size, tone, name: GOODS[id][0] }));
+const FIRST = [
+  { name: 'Coffee bar', from: 7, to: 11, b: P([['flat', 0, 0, 'l', 1], ['latte', 2, 0, 's', 1], ['capp', 3, 0, 's', 1], ['long', 2, 1, 's', 1], ['tea', 3, 1, 's', 1], ['crois', 0, 2, 'w', 2], ['banana', 2, 2, 's', 2], ['cookie', 3, 2, 's', 2], ['choc', 0, 3, 's', 1], ['own', 0, 4], ['disc', 3, 4]]) },
+  { name: 'Homewares', from: null, to: null, b: P([['towel', 0, 0, 'w', 3], ['mug', 2, 0, 's', 3], ['bowl', 3, 0, 's', 3], ['candle', 0, 1, 's', 4], ['soap', 1, 1, 's', 4], ['vase', 2, 1, 's', 3], ['throw', 0, 2, 'w', 3], ['bag', 0, 4], ['ret', 2, 4], ['disc', 3, 4]]) },
+  { name: 'Gifts', from: 17, to: 21, b: P([['gift', 0, 0, 'l', 5], ['wrap', 2, 0, 'w', 5], ['ribbon', 2, 1, 's', 5], ['card', 3, 1, 's', 5], ['candle', 0, 2, 's', 4], ['soap', 1, 2, 's', 4], ['bag', 0, 4], ['disc', 3, 4]]) },
+];
+const OTHER = { 'Back counter': [{ ...FIRST[1], name: 'Homewares' }, FIRST[2]], 'Market stall': [{ name: 'Stall', from: null, to: null, b: P([['towel', 0, 0, 'l', 3], ['candle', 2, 0, 'w', 4], ['soap', 2, 1, 'w', 4], ['mug', 0, 2, 'w', 3], ['card', 2, 2, 's', 5], ['bag', 0, 4], ['disc', 3, 4]]) }] };
+let tills = {}, till = 'Front counter', S, page = 0, sel = null, lift = null, past = [], clean = '', q = '';
+const cur = () => S[page], get = (id) => cur().b.find((b) => b.id === id), wh = (b) => SIZES[b.size], dirty = () => JSON.stringify(S) !== clean;
+const hour = (t) => `${((t + 11) % 12) + 1}:00 ${t < 12 ? 'am' : 'pm'}`, short = (t) => `${((t + 11) % 12) + 1} ${t < 12 ? 'am' : 'pm'}`;
+const price = (id) => GOODS[id][1] === null ? '' : ui.money(GOODS[id][1]);
+const hits = (a, x, y, [w, h]) => a.x < x + w && x < a.x + wh(a)[0] && a.y < y + h && y < a.y + wh(a)[1], inside = (x, y, [w, h]) => x >= 0 && y >= 0 && x + w <= W && y + h <= H;
+const free = (list, size) => { for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (inside(x, y, size) && !list.some((b) => hits(b, x, y, size))) return [x, y]; return null; };
+/* Where everything ends up when b goes to x, y: what lies there takes the empty place, or the first free one. null when it does not fit */
+function plan(b, x, y, size = b.size) {
+  const s = SIZES[size]; if (!inside(x, y, s)) return null;
+  const rest = cur().b.filter((o) => o.id !== b.id), away = rest.filter((o) => hits(o, x, y, s)), stay = rest.filter((o) => !away.includes(o)).map((o) => ({ ...o })), out = [...stay, { ...b, x, y, size }];
+  for (const o of away) {
+    const [w, h] = wh(o); let to = null;
+    if (b.x !== undefined) for (let yy = b.y; yy < b.y + wh(b)[1] && !to; yy++) for (let xx = b.x; xx < b.x + wh(b)[0] && !to; xx++) if (inside(xx, yy, [w, h]) && !out.some((k) => hits(k, xx, yy, [w, h]))) to = [xx, yy];
+    to ||= free(out, [w, h]); if (!to) return null; out.push({ ...o, x: to[0], y: to[1] });
+  }
+  return out;
+}
+const step = () => { past.push(JSON.stringify([S, page])); }, done = (say) => { draw(); if (say) ui.say(say); };
+function put(b, x, y, size) { const p = plan(b, x, y, size); if (!p) return false; const old = cur().b.find((o) => o.id === b.id); if (old && old.x === x && old.y === y && (!size || size === old.size)) return true; step(); cur().b = p; return true; }
+const at = (b) => `grid-column:${b.x + 1}/span ${wh(b)[0]};grid-row:${b.y + 1}/span ${wh(b)[1]}`;
+function draw(focus) {
+  const f = document.activeElement?.closest?.('.b')?.dataset.id;
+  $('#tabs').innerHTML = S.map((p, i) => `<button class="ui-tab" role="tab" aria-controls="panel" data-p="${i}" aria-selected="${i === page}" tabindex="${i === page ? 0 : -1}">${esc(p.name)}<span class="when">${p.from === null ? 'other times' : `${short(p.from)} to ${short(p.to)}`}</span></button>`).join('') + '<button class="ui-btn ui-btn--ghost ui-btn--sm" id="newp" style="align-self:center"><i data-ui-icon="plus sm"></i>Page</button>';
+  const p = cur(), on = S.find((s) => s.from !== null && NOW >= s.from && NOW < s.to) || S.find((s) => s.from === null);
+  $('#opens').innerHTML = (p.from === null ? 'Opens <b>when no other page is due</b>' : `Opens by itself <b>${hour(p.from)} to ${hour(p.to)}</b>`) + (on === p ? ', on the till now' : '');
+  const taken = (x, y) => p.b.some((b) => hits(b, x, y, [1, 1]));
+  $('#till').innerHTML = Array.from({ length: W * H }, (_, i) => [i % W, Math.floor(i / W)]).filter(([x, y]) => !taken(x, y)).map(([x, y]) => `<span class="hole" style="grid-column:${x + 1};grid-row:${y + 1}"></span>`).join('') +
+    [...p.b].sort((a, b) => a.y - b.y || a.x - b.x).map((b) => `<button class="b t${b.tone}${b.size === 'l' ? ' is-big' : ''}" data-id="${b.id}" aria-pressed="${sel === b.id}" style="${at(b)}" aria-label="${esc(b.name)}${price(b.id) ? ', ' + price(b.id) : ''}, row ${b.y + 1}, place ${b.x + 1}"><b>${esc(b.name)}</b><span>${price(b.id)}</span></button>`).join('');
+  $('#save').disabled = !dirty(); $('#undo').disabled = !past.length; side();
+  if (focus || f) $(`.b[data-id="${focus || f}"]`)?.focus({ preventScroll: !focus });
+}
+let shown = '';
+function side() {
+  const b = sel && get(sel), key = b ? 'b' + b.id + page : 'list';
+  if (b && shown === key) { $$('#side [name=tone]').forEach((i) => { i.checked = +i.value === b.tone; }); $$('#side .ui-segment button').forEach((s) => s.setAttribute('aria-pressed', s.dataset.value === b.size)); if (document.activeElement !== $('#bn')) $('#bn').value = b.name; return; }
+  shown = key;
+  if (b) { $('#side').innerHTML = `<div class="ui-spread"><h2>${esc(GOODS[b.id][0])}</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" id="shut" aria-label="Back to the products">${icon('x')}</button></div>
+    <div class="ui-field"><label class="ui-label" for="bn">Words on the button</label><input class="ui-input" id="bn" maxlength="32" autocomplete="off" value="${esc(b.name)}"></div>
+    <fieldset class="tones"><legend>Colour</legend>${TONES.map((t, i) => `<label class="t${i}"><input type="radio" name="tone" value="${i}" aria-label="${t}"${i === b.tone ? ' checked' : ''}>${icon('check')}</label>`).join('')}</fieldset>
+    <fieldset class="sizes"><legend>Size</legend><span class="ui-segment" role="group" aria-label="Size">${Object.entries(SIZES).map(([k, v]) => `<button type="button" data-value="${k}" aria-pressed="${k === b.size}">${v[2]}</button>`).join('')}</span></fieldset>
+    <div><button class="ui-btn" id="off">${icon('minus')}Take off this page</button></div>`; return; }
+  $('#side').innerHTML = `<div class="ui-field"><label class="ui-label" for="find">Add a button</label><div class="ui-control">${icon('search')}<input class="ui-input" id="find" type="search" placeholder="Find a product" autocomplete="off" value="${esc(q)}"></div></div><ul class="goods" id="goods"></ul>`; goods();
+}
+function goods() { const l = $('#goods'); if (!l) return; const hit = Object.entries(GOODS).filter(([, g]) => ui.matches(g[0], q)).sort((a, b) => !!get(a[0]) - !!get(b[0]));
+  l.innerHTML = hit.map(([id, g]) => `<li><button data-add="${id}"${get(id) ? ' aria-disabled="true"' : ''}><span>${ui.mark(g[0], q)}</span>${get(id) ? '<span class="there">On this page</span>' : `<span class="ui-num">${price(id)}</span>`}</button></li>`).join('') || `<li class="ui-muted" style="padding:8px">No product called “${esc(q)}”</li>`; }
+function add(id, x, y) {
+  if (get(id)) { sel = id; draw(id); return; } const n = { id, size: 's', tone: 0, name: GOODS[id][0] }, spot = x === undefined ? free(cur().b, [1, 1]) : [x, y];
+  if (!spot || !put(n, ...spot)) return ui.toast('This page is full. Take a button off, or add a page.', { kind: 'warn' }); shown = ''; draw(id); goods(); ui.say(`${n.name} added, row ${spot[1] + 1}, place ${spot[0] + 1}`);
+}
+document.addEventListener('click', (e) => {
+  if (swallow) { swallow = false; return; }
+  const t = e.target.closest('[data-p]'), b = e.target.closest('.till .b'), a = e.target.closest('[data-add]'), s = e.target.closest('#side .ui-segment button');
+  if (t) { page = +t.dataset.p; sel = null; shown = ''; draw(); $(`[data-p="${page}"]`).focus(); }
+  if (b) { sel = sel === b.dataset.id ? null : b.dataset.id; draw(b.dataset.id); }
+  if (a) add(a.dataset.add);
+  if (s) { const o = get(sel); if (s.dataset.value !== o.size) { const [w, h] = SIZES[s.dataset.value], ok = put(o, Math.min(o.x, W - w), Math.min(o.y, H - h), s.dataset.value); draw(); if (!ok) ui.toast('There is no room for that size on this page', { kind: 'warn' }); } }
+  if (e.target.closest('#shut')) { const id = sel; sel = null; draw(id); }
+  if (e.target.closest('#off')) { step(); const o = get(sel); cur().b = cur().b.filter((k) => k !== o); sel = null; const near = [...cur().b].sort((a, z) => Math.hypot(a.x - o.x, a.y - o.y) - Math.hypot(z.x - o.x, z.y - o.y))[0]; draw(near?.id); ui.toast(`${o.name} is off this page`, { action: 'Undo', onAction: undo }); if (!near) $('#find')?.focus({ preventScroll: true }); }
+  if (e.target.closest('#newp')) { step(); S.push({ name: `Page ${S.length + 1}`, from: 12, to: 12, b: [] }); const n = S.at(-1); n.from = null; n.to = null; n.extra = true; page = S.length - 1; sel = null; shown = ''; draw(); $(`[data-p="${page}"]`).focus(); }
+});
+function undo() { if (!past.length) return; [S, page] = JSON.parse(past.pop()); if (sel && !get(sel)) sel = null; shown = ''; draw(); ui.say('Undone'); }
+$('#undo').addEventListener('click', undo);
+function show(name) { if (S) tills[till] = [S, clean]; till = name; [S, clean] = tills[name]; page = 0; sel = null; past = []; shown = ''; draw(); }
+$('#tills').addEventListener('click', (e) => { const m = e.target.closest('.ui-menu__item'); if (m && m.textContent.trim() !== till) { const open = dirty(), was = till; show(m.textContent.trim()); if (open) ui.toast(`${was} has changes that are not saved. They wait there.`); } });
+$('#save').addEventListener('click', () => { clean = JSON.stringify(S); past = []; draw(); ui.toast(`Saved. ${till} changes after the sale in progress`, { kind: 'good' }); $('h1').tabIndex = -1; $('h1').focus({ preventScroll: true }); });
+let named = false; document.addEventListener('input', (e) => {
+  if (e.target.id === 'find') { q = e.target.value; goods(); }
+  if (e.target.id === 'bn') { if (!named) { step(); named = true; } get(sel).name = e.target.value.trim() || GOODS[sel][0]; $(`.b[data-id="${sel}"] b`).textContent = get(sel).name; $('#save').disabled = !dirty(); $('#undo').disabled = false; }
+  if (e.target.name === 'tone') { step(); get(sel).tone = +e.target.value; draw(); }
+});
+document.addEventListener('focusout', (e) => { if (e.target.id === 'bn') { named = false; if (sel) e.target.value = get(sel).name; } });
+/* moving with the pointer */
+let d = null, swallow = false;
+const cell = (cx, cy, [w, h]) => { const r = $('#till').getBoundingClientRect(), st = getComputedStyle($('#till')), pad = parseFloat(st.paddingLeft), g = parseFloat(st.columnGap), cw = (r.width - 2 * pad - 2 + g) / W, ch = parseFloat(st.gridAutoRows) + g; return { x: Math.round((cx - r.left - pad) / cw - w / 2), y: Math.round((cy - r.top - pad) / ch - h / 2), over: cx > r.left && cx < r.right && cy > r.top && cy < r.bottom }; };
+const land = (b, x, y) => { let l = $('.land'); if (!l) { l = document.createElement('span'); l.className = 'land'; $('#till').append(l); } const ok = !!plan(b, x, y); l.classList.toggle('is-no', !ok); if (inside(x, y, wh(b))) l.style.cssText = at({ ...b, x, y }); return ok; };
+document.addEventListener('pointerdown', (e) => {
+  swallow = false; if (e.button || lift) return; const b = e.target.closest('.till .b'), a = e.target.closest('[data-add]:not([aria-disabled])');
+  if (e.pointerType !== 'mouse' && (!b || b.dataset.id !== sel)) return; /* a finger scrolls, unless the button is chosen first */
+  if (b) { const r = b.getBoundingClientRect(), o = get(b.dataset.id); d = { b: o, el: b, x: e.clientX, y: e.clientY, dx: r.left + r.width / 2 - e.clientX, dy: r.top + r.height / 2 - e.clientY }; } else if (a) d = { b: { id: a.dataset.add, size: 's', tone: 0, name: GOODS[a.dataset.add][0] }, x: e.clientX, y: e.clientY, dx: 0, dy: 0, fresh: true };
+});
+document.addEventListener('pointermove', (e) => {
+  if (!d) return; const mx = e.clientX - d.x, my = e.clientY - d.y;
+  if (!d.on) { if (Math.hypot(mx, my) < 6) return; d.on = true; $('#till').classList.add('is-moving'); if (d.fresh) { d.el = document.createElement('div'); d.el.className = 'b t0 ghost'; d.el.innerHTML = `<b>${esc(d.b.name)}</b><span>${price(d.b.id)}</span>`; document.body.append(d.el); } else d.el.classList.add('is-up'); }
+  if (d.fresh) { d.el.style.left = e.clientX - 65 + 'px'; d.el.style.top = e.clientY - 40 + 'px'; } else d.el.style.translate = `${mx}px ${my}px`;
+  const c = cell(e.clientX + d.dx, e.clientY + d.dy, wh(d.b)); d.to = c.over ? c : null; if (d.to) { d.ok = land(d.b, c.x, c.y); } else $('.land')?.remove();
+});
+const end = (ok) => { if (!d) return; const o = d; d = null; if (!o.on) return; swallow = ok; setTimeout(() => { swallow = false; }, 0); $('#till').classList.remove('is-moving'); if (o.fresh) o.el.remove();
+  if (ok && o.to && o.ok) { o.fresh ? add(o.b.id, o.to.x, o.to.y) : (put(o.b, o.to.x, o.to.y), draw(o.b.id)); } else { draw(); if (ok && o.to) ui.toast('It does not fit there', { kind: 'warn' }); } };
+document.addEventListener('pointerup', () => end(true)); document.addEventListener('pointercancel', () => end(false));
+/* moving with the keyboard */
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && d) return end(false);
+  const t = e.target.closest?.('#tabs [role=tab]'); if (t && /Arrow(Left|Right)/.test(e.key)) { const n = page + (e.key === 'ArrowRight' ? 1 : -1); e.preventDefault(); e.stopPropagation(); if (S[n]) { page = n; sel = null; shown = ''; draw(); $(`[data-p="${n}"]`).focus(); } return; }
+  const el = e.target.closest?.('.till .b'); if (!el) return; const b = get(el.dataset.id), way = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+  if (e.key === ' ') { e.preventDefault(); if (lift) { const ok = put(b, lift.x, lift.y); if (!ok) return ui.say('It does not fit there'); lift = null; draw(b.id); ui.say(`Put down, row ${get(b.id).y + 1}, place ${get(b.id).x + 1}`); } else { lift = { id: b.id, x: b.x, y: b.y }; land(b, b.x, b.y); el.classList.add('is-up'); ui.say(`${b.name} picked up. Arrow keys move it, Space puts it down.`); } return; }
+  if (e.key === 'Escape' && lift) { lift = null; draw(b.id); ui.say('Put back'); return; }
+  if (e.key === 'Delete' || e.key === 'Backspace') { sel = b.id; draw(); $('#off').click(); return; }
+  if (!way) return; e.preventDefault();
+  if (lift) { const x = lift.x + way[0], y = lift.y + way[1]; if (inside(x, y, wh(b))) { lift.x = x; lift.y = y; const ok = land(b, x, y), l = $('.land').getBoundingClientRect(), r = $('#till').getBoundingClientRect(); el.style.translate = 'none'; el.style.cssText = at({ ...b, x, y }) + ';box-shadow:var(--shadow)'; ui.say(`Row ${y + 1}, place ${x + 1}${ok ? '' : ', does not fit'}`); } return; }
+  const c = [b.x + wh(b)[0] / 2, b.y + wh(b)[1] / 2], next = cur().b.filter((o) => o !== b).map((o) => { const v = [o.x + wh(o)[0] / 2 - c[0], o.y + wh(o)[1] / 2 - c[1]], along = v[0] * way[0] + v[1] * way[1], off = Math.abs(v[0] * way[1]) + Math.abs(v[1] * way[0]); return { o, along, far: along + off * 2 }; }).filter((n) => n.along > .4).sort((a, z) => a.far - z.far)[0]; if (next) $(`.b[data-id="${next.o.id}"]`).focus();
+});
+document.addEventListener('focusout', (e) => { if (lift && e.target.closest?.('.b') && e.relatedTarget) { lift = null; draw(); } });
+/* when a page opens */
+const hours = Array.from({ length: 17 }, (_, i) => i + 6); $('#from').innerHTML = $('#to').innerHTML = hours.map((t) => `<option value="${t}">${hour(t)}</option>`).join('');
+const fill = () => { const p = cur(); $('#auto').checked = p.from !== null; $('#from').value = p.from ?? 11; $('#to').value = p.to ?? 17; $('#pair').hidden = p.from === null; $('#terr').hidden = true; };
+$('#times').addEventListener('beforetoggle', (e) => { if (e.newState === 'open') fill(); }); $('#auto').addEventListener('change', () => { $('#pair').hidden = !$('#auto').checked; });
+$('#tf').addEventListener('submit', (e) => { e.preventDefault(); const p = cur(), a = +$('#from').value, z = +$('#to').value, on = $('#auto').checked, clash = S.find((o) => o !== p && o.from !== null && o.from < z && a < o.to), bad = (t) => { $('#terr').hidden = false; $('#terr span').textContent = t; };
+  if (on && z <= a) return bad('Choose an end after the start'); if (on && clash) return bad(`${clash.name} opens ${hour(clash.from)} to ${hour(clash.to)}. Two pages cannot open at once.`); if (on && !S.some((o) => o !== p && o.from === null)) return bad('One page has to stay for all other times. Add a page first.');
+  step(); p.from = on ? a : null; p.to = on ? z : null; ui.hide($('#times')); draw(); });
+document.addEventListener('ui:state', () => {
+  const s = ui.state; S = null; for (const [n, l] of [['Front counter', FIRST], ...Object.entries(OTHER)]) { const t = JSON.stringify(l); tills[n] = [JSON.parse(t), t]; } till = 'Front counter'; S = tills[till][0]; page = 0; sel = null; past = []; q = ''; shown = ''; clean = JSON.stringify(S);
+  if (s === 'button-chosen') sel = 'flat'; if (s === 'evening-page') page = 2;
+  if (s === 'empty-page') { S.push({ name: 'Page 4', from: null, to: null, b: [] }); page = 3; }
+  if (s === 'full-page') { page = 1; Object.keys(GOODS).forEach((id) => { if (!get(id)) { const f = free(cur().b, [1, 1]); if (f) cur().b.push({ id, x: f[0], y: f[1], size: 's', tone: 0, name: GOODS[id][0] }); } }); clean = JSON.stringify(S); }
+  draw(); if (s === 'times-open') setTimeout(() => $('#timeb').click(), 80);
+});
+</script>
+</body>
+</html>

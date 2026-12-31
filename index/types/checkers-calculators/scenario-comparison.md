@@ -87,6 +87,7 @@ The table becomes one block per figure: label, A and B side by side, and the dif
 - [Cash flow forecast](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts/cash-flow-forecast.md) in Budgets and cash forecasts: The bank balance ahead as a line, with the lowest day marked and what-ifs you switch on.
 - Alternative to [Ask several firms at once](https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms/ask-several-firms.md) in Enquiry and quote request forms: Describe the job once, choose up to three firms and compare their answers side by side.
 - Alternative to [Reverse calculator](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/reverse-calculator.md): Type the result you can live with and see which inputs would get you there.
+- Alternative to [Loan offers side by side](https://mj1618.github.io/handfeel-ux-atlas/index/types/insurance-and-loans/loan-offers-side-by-side.md) in Insurance quotes and loan applications: All offers for the same sum and years. Change either, and costs, fees and the cheapest move with it.
 
 ## Tested by agents, not by people
 

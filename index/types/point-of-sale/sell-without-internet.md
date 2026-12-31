@@ -3,7 +3,7 @@
 
 With no internet the till says what still works, keeps each sale and sends it later.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Markets, events, food trucks and shops with a weak connection.

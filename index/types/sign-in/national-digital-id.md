@@ -3,7 +3,7 @@
 
 One official ID proves who you are. Press it, say yes in its app, and you are in, also at a first visit.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in.md
+One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Public services, health, insurance, banking and contracts: places that must know the legal person.

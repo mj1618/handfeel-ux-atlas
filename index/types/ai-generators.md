@@ -4,7 +4,7 @@
 Make a few choices and get a finished text, picture, recording or set of slides.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-11 options, most useful first. Usefulness 35 of 100, which is how likely a normal product needs this. Also called: AI text generator, copy generator, AI writer, text maker, AI report writer, AI slide maker, AI presentation maker, deck from prompt, AI image generator, image prompt options, style picker, aspect ratio picker, style presets, saved styles, sample prompts, AI tools library, AI product photo, product photography generator, virtual staging, background generator, product in a scene, text to speech studio, voiceover maker, voice generator, speech maker, text to voice, generation queue, image generation queue, job history, reuse settings.
+12 options, most useful first. Usefulness 35 of 100, which is how likely a normal product needs this. Also called: AI text generator, copy generator, AI writer, text maker, AI report writer, AI slide maker, AI presentation maker, deck from prompt, AI image generator, image prompt options, style picker, aspect ratio picker, style presets, saved styles, sample prompts, AI tools library, AI product photo, product photography generator, virtual staging, background generator, product in a scene, text to speech studio, voiceover maker, voice generator, speech maker, text to voice, generation queue, image generation queue, job history, reuse settings, style reference, image to image, reference picture, character reference, pose reference, face reference, image guidance, style transfer.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -20,6 +20,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you have a photo of the item itself, and it must stay exactly as it is: **AI product photo** (`product-in-a-scene`). The item is cut out and laid into the scene. The same scene then serves for all items.
 - If each result takes 10 seconds or more, and people have the next idea already: **Picture queue beside the work** (`queue-beside-the-work`). Nothing stands still. Finished ones wait in the strip with their settings.
 - If a written text has to become a recording that people listen to more than once: **Script to speech, line by line** (`script-to-speech`). Lines are put right one at a time, by ear, and the rest stays as it is.
+- If pictures must look like one you have, or show the same person again: **Copy from a picture** (`copy-from-a-picture`). You show it instead of describing it, and say what to copy: look, person or pose.
 
 ## Compare
 
@@ -36,6 +37,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Document to slides | A file | Nothing | After reading the file | Add parts left out | Passage beside the slide |
 | Picture queue beside the work | Sentence after sentence | Nothing, settings stay | In the strip, one by one | Use its settings again | Look, compare in the strip |
 | Script to speech, line by line | A text, line by line | Voice, stress and pauses | Line by line | Make one line again | Listen to the line |
+| Copy from a picture | A sentence and your pictures | What to copy, how closely | Some seconds | Slide, swap a picture | Each source is listed |
 
 ## Options
 
@@ -94,6 +96,11 @@ Ask for the next picture while the last is being made. Waiting and finished ones
 Each line has its own voice, stress and pause, and is made again alone when it sounds wrong. Best for: Voice for films, courses, phone menus and podcasts with a written text. Avoid when: One sentence to be read out now, or a long article that people only want to hear.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators/script-to-speech.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-generators/previews/script-to-speech.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-generators/previews/script-to-speech-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-generators/script-to-speech.html)
 
+### 12. Copy from a picture (`copy-from-a-picture`)
+
+Give up to four pictures and say of each: copy its look, its person or its pose. Best for: Series that must look alike, the same person in several pictures, and looks nobody can put into words. Avoid when: The item itself must stay exactly as in the photo: put it into a scene instead.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators/copy-from-a-picture.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-generators/previews/copy-from-a-picture.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-generators/previews/copy-from-a-picture-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-generators/copy-from-a-picture.html)
+
 ## Pitfalls
 
 - Facts nobody gave. A generator that does not know the delivery time must leave a marked gap, not write “fast delivery”.
@@ -108,6 +115,7 @@ Each line has its own voice, stress and pause, and is made again alone when it s
 - Drawing the item itself again. A changed shape or colour comes back as a return.
 - One wrong word, and the whole recording has to be made again.
 - A finished picture that pushes away the one somebody is looking at.
+- A reference picture without saying what is copied from it. People want the colours and get the face.
 
 ## Often used with it
 

@@ -3,7 +3,7 @@
 
 Type a six-digit code and a new password without leaving the page.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/account-recovery.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/account-recovery.md
 Rebuild it with the product's own components. 
 
 - Best for: Forgetting in the middle of a checkout, and in mobile and desktop apps.

@@ -4,7 +4,7 @@
 Tell the billing system what is sold and how it is charged.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 42 of 100, which is how likely a normal product needs this. Also called: price editor, pricing model, plans setup, packages editor, product catalogue, price tier editor, volume pricing, graduated pricing, tiered rates, plan entitlements, grandfathering, multi-currency pricing.
+7 options, most useful first. Usefulness 42 of 100, which is how likely a normal product needs this. Also called: price editor, pricing model, plans setup, packages editor, product catalogue, price tier editor, volume pricing, graduated pricing, tiered rates, plan entitlements, grandfathering, multi-currency pricing, membership tier editor, tier builder, perk levels, membership tiers, subscription tiers for fans, creator memberships.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -12,6 +12,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you need the page where one price is made: **Price form with a pricing model** (`pricing-model-form`). It asks how you charge first, so people only see the fields they need.
 - If the price falls with the number bought: **Tier table with an example bill** (`tier-table`). Only the end of a tier is typed, so there are no gaps, and the bill beside it proves it.
 - If you sell two to four plans that differ in limits and features: **Plans and features grid** (`plan-feature-grid`). What each plan gets is a comparison. A page per plan hides the mistakes.
+- If fans or members choose a monthly level for what they get, not for limits: **Membership levels with perks** (`levels-with-perks`). The maker edits the card itself, and one list of perks keeps all levels consistent.
 - If a price goes up and customers already pay the old one: **Price change for existing customers** (`price-change-migration`). Who moves, when, and which email they get are the real decisions.
 - If you charge in more than one currency: **Prices per currency** (`prices-per-currency`). Rounded prices that follow the rate, with a mark on those that have drifted.
 - If people try out tiers together, in a meeting or a workshop: **Draggable price tiers** (`draggable-tiers`). Moving a line answers "what if it started at 40?" faster than typing.
@@ -25,6 +26,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Tier table with an example bill | Numbers in rows | Yes, tier by tier | No gaps possible, warns on drops | About 10 tiers | Good | Low to medium |
 | Price change for existing customers | Customers who pay now | Yes, and your income | Notice period, cancel until email | One plan at a time | Good | High: emails and renewals |
 | Prices per currency | One home price | Yes, per currency | Marks prices that drifted | About 10 currencies | Good | Medium: daily rates |
+| Membership levels with perks | Cards as fans see them | Card only, no bill | Keeps old prices, minimum places | 2 to 5 levels | Good, one level at a time | Medium |
 | Draggable price tiers | A picture | One line below | Tiers cannot overlap | Up to 8 tiers | Works, small steps by field | Medium to high |
 
 ## Options
@@ -54,7 +56,12 @@ Set the new price, then choose who keeps the old one and who moves, and when. Be
 One home price fills in every currency; type over the ones you want to fix. Best for: Selling to several countries with rounded prices in their own money. Avoid when: You charge in one currency and the bank converts.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-setup/prices-per-currency.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/billing/price-setup/previews/prices-per-currency.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/billing/price-setup/previews/prices-per-currency-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/billing/price-setup/prices-per-currency.html)
 
-### 6. Draggable price tiers (`draggable-tiers`)
+### 6. Membership levels with perks (`levels-with-perks`)
+
+Monthly levels as cards, as fans will see them; tick perks from one list and limit the places. Best for: Creators, clubs, museums and small teachers who sell two to five monthly levels to fans or members. Avoid when: Plans differ in numbers and software features. Use the plans and features grid.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-setup/levels-with-perks.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/billing/price-setup/previews/levels-with-perks.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/billing/price-setup/previews/levels-with-perks-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/billing/price-setup/levels-with-perks.html)
+
+### 7. Draggable price tiers (`draggable-tiers`)
 
 New idea, not seen in a product yet. Drag the lines between blocks to move where each price starts. Best for: Finding the right tiers with others, on a screen everybody looks at. Avoid when: The numbers are already decided. Typing them in a table is faster.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-setup/draggable-tiers.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/billing/price-setup/previews/draggable-tiers.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/billing/price-setup/previews/draggable-tiers-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/billing/price-setup/draggable-tiers.html)
@@ -70,6 +77,7 @@ New idea, not seen in a product yet. Drag the lines between blocks to move where
 - Converting prices every day, so customers see $25.74 today and $25.91 tomorrow.
 - Deleting a plan that people still have. Take it off sale instead.
 - Publishing price changes at once from a table cell, without a list of what changed.
+- Offering a perk that takes time, such as a monthly call, without a limit on places.
 
 ## Often used with it
 

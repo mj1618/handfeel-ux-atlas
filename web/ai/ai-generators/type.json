@@ -3,7 +3,7 @@
   "name": "AI generators",
   "section": "ai",
   "job": "Make a few choices and get a finished text, picture, recording or set of slides.",
-  "summary": "AI text, report, slide, picture, product photo and speech generators, and a queue beside the work.",
+  "summary": "AI text, report, slide, picture, reference picture, product photo and speech generators, and a queue.",
   "usefulness": 35,
   "aka": [
     "AI text generator",
@@ -35,7 +35,15 @@
     "generation queue",
     "image generation queue",
     "job history",
-    "reuse settings"
+    "reuse settings",
+    "style reference",
+    "image to image",
+    "reference picture",
+    "character reference",
+    "pose reference",
+    "face reference",
+    "image guidance",
+    "style transfer"
   ],
   "tags": [
     "ai",
@@ -106,6 +114,11 @@
       "if": "A written text has to become a recording that people listen to more than once",
       "use": "script-to-speech",
       "because": "Lines are put right one at a time, by ear, and the rest stays as it is."
+    },
+    {
+      "if": "Pictures must look like one you have, or show the same person again",
+      "use": "copy-from-a-picture",
+      "because": "You show it instead of describing it, and say what to copy: look, person or pose."
     }
   ],
   "compare": {
@@ -193,6 +206,13 @@
         "Line by line",
         "Make one line again",
         "Listen to the line"
+      ],
+      "copy-from-a-picture": [
+        "A sentence and your pictures",
+        "What to copy, how closely",
+        "Some seconds",
+        "Slide, swap a picture",
+        "Each source is listed"
       ]
     }
   },
@@ -216,7 +236,8 @@
     "A long wait with a spinner. Show the first sentence, slide or picture as soon as it is there.",
     "Drawing the item itself again. A changed shape or colour comes back as a return.",
     "One wrong word, and the whole recording has to be made again.",
-    "A finished picture that pushes away the one somebody is looking at."
+    "A finished picture that pushes away the one somebody is looking at.",
+    "A reference picture without saying what is copied from it. People want the colours and get the face."
   ],
   "usedIn": [
     "page-builders",
@@ -328,6 +349,33 @@
       "url": "https://docs.comfy.org/interface/overview",
       "publisher": "ComfyUI",
       "howUsed": "Run adds to a queue, Shift puts it first, a counter opens the queue. Basis for queue-beside-the-work.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Style transfer",
+      "url": "https://www.krea.ai/docs/developers/krea-2/style-transfer",
+      "product": "Krea",
+      "publisher": "Krea",
+      "howUsed": "Up to 10 style references, each with a strength from 0 to 1. Basis for copy-from-a-picture.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Style reference",
+      "url": "https://docs.ideogram.ai/using-ideogram/features-and-tools/reference-features/style-reference",
+      "product": "Ideogram",
+      "publisher": "Ideogram",
+      "howUsed": "Up to 10 pictures whose look is copied, similar ones give a steadier result. Basis for copy-from-a-picture.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Generate images using image to image guidance",
+      "url": "https://docs.leonardo.ai/docs/generate-images-using-image-to-image-guidance",
+      "product": "Leonardo.Ai",
+      "publisher": "Leonardo.Ai",
+      "howUsed": "Style, character, content and pose as separate kinds of guidance that can be combined, with named strengths such as low, mid and high. Basis for the kinds and the named strengths in copy-from-a-picture.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1460,6 +1508,111 @@
         "content",
         "education",
         "support",
+        "commerce"
+      ]
+    },
+    {
+      "id": "copy-from-a-picture",
+      "name": "Copy from a picture",
+      "usefulness": 42,
+      "idea": "Give up to four pictures and say of each: copy its look, its person or its pose.",
+      "bestFor": "Series that must look alike, the same person in several pictures, and looks nobody can put into words",
+      "avoidWhen": "The item itself must stay exactly as in the photo: put it into a scene instead",
+      "tradeoffs": {
+        "gains": [
+          "A look is shown, not described",
+          "The same person or style across a whole series",
+          "Look, person and pose can come from different pictures"
+        ],
+        "costs": [
+          "It never copies exactly: faces and hands drift",
+          "Pictures of real people and of other artists need permission",
+          "More settings than a box with words"
+        ]
+      },
+      "seenIn": [
+        "Krea (up to 10 style references, each with a strength)",
+        "Ideogram (style reference images)",
+        "Leonardo.Ai (style, character, content and pose guidance)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "The sentence that says what the picture shows",
+          "The list of reference pictures: small picture, name, Look, Person or Pose, and a slider",
+          "Under the choice, in words, what is copied at this strength",
+          "“Add a picture” with “3 of 4”",
+          "“Make 2 pictures”",
+          "The results, with a line for each reference that says what was taken from it"
+        ],
+        "flow": [
+          "Write what the picture shows",
+          "Add a picture from your own or from a file",
+          "Say what to copy from it, and how closely",
+          "Make two pictures",
+          "Change one thing and make them again"
+        ],
+        "behaviour": [
+          "Three strengths with names: A little, Clearly, Closely. The words under them change with the kind: “Only its colours”, “Colours and how it is drawn”, “Everything, also the background”",
+          "Two looks are mixed by their strengths",
+          "There is one person and one pose. A second one says “Not used: the person already comes from …” and is not dropped silently",
+          "After a change the old results stay and say “Made before your last change”",
+          "What the sentence says wins over the reference",
+          "Removing a picture offers Undo",
+          "A file that is not a picture is named and refused"
+        ],
+        "states": [
+          "Three pictures: look, person and pose",
+          "No reference: only the sentence counts",
+          "Two looks mixed",
+          "Copied only a little",
+          "Two persons: the second is not used"
+        ],
+        "keyboard": [
+          "Tab: sentence, then each picture with its kind, slider and remove",
+          "Left and right arrow: strength",
+          "Enter on “Add a picture”: opens your pictures, Escape closes them"
+        ],
+        "phone": "One column. Kind and slider take the full width under each small picture, and your pictures open as a sheet from below. The results come after the button.",
+        "a11y": [
+          "The slider is read as “Clearly: colours and how it is drawn”, not as 2",
+          "Every group of buttons names its picture",
+          "“1 of 2 ready” and the end are read out",
+          "Results have a description made from the sentence and the references"
+        ],
+        "copy": [
+          "“Look”, “Person”, “Pose”: not style reference, character reference or ControlNet",
+          "Words for strength, never 0.65"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "image-prompt-chips",
+          "how": "Take the reference with the camera, the rest is the same in one column"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "Not suited: what counts has to be seen"
+        }
+      ],
+      "alternatives": [
+        "image-style-picker",
+        "image-prompt-chips",
+        "product-in-a-scene"
+      ],
+      "states": [
+        "default",
+        "no-picture",
+        "two-looks",
+        "only-a-little",
+        "two-persons"
+      ],
+      "height": 820,
+      "width": "container",
+      "apps": [
+        "content",
         "commerce"
       ]
     }

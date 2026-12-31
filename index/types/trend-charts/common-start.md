@@ -3,7 +3,7 @@
 
 Every line starts at 0% and shows how much it grew since the day you pick.
 
-One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md
+One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md
 Rebuild it with the product's own components. 
 
 - Best for: Comparing the growth of things of very different size: a small and a large shop, channels, plans, regions, funds.

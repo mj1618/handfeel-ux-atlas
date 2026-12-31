@@ -3,7 +3,7 @@
 
 How much of a service is used each day, split by service, key or person, with a table below.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Software paid by use: messages, AI, requests, storage, minutes. For the person who pays and the one who has to find a leak.

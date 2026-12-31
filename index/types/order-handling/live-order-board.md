@@ -3,7 +3,7 @@
 
 Orders move across four columns as the team packs them, live on every screen.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling.md
 Rebuild it with the product's own components. 
 
 - Best for: Two to eight people packing side by side, shop counters with collection, kitchens and same-day delivery.

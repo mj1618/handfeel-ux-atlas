@@ -3,7 +3,7 @@
  "name": "Travel and availability results pages",
  "section": "calendar-booking",
  "job": "Choose a flight, train or room by time, price and what is included.",
- "summary": "List with Best and Cheapest, price calendar, rate table, time bars, ticket panel, or fares checked by policy.",
+ "summary": "Flights, trains and rooms: best first, price calendar, rate table, time bars, packages, layovers, policy.",
  "usefulness": 48,
  "aka": [
   "flight results",
@@ -22,7 +22,17 @@
   "trip booking with policy",
   "out of policy",
   "travel policy",
-  "policy compliant fares"
+  "policy compliant fares",
+  "holiday package builder",
+  "dynamic packaging",
+  "flight and hotel",
+  "package holiday results",
+  "layover details",
+  "stopover time",
+  "connection details",
+  "transfer information",
+  "tight connection warning",
+  "self transfer"
  ],
  "tags": [
   "travel",
@@ -36,7 +46,10 @@
   "booking",
   "price calendar",
   "timetable",
-  "business travel"
+  "business travel",
+  "packages",
+  "layover",
+  "connections"
  ],
  "decide": [
   {
@@ -58,6 +71,16 @@
    "if": "Trains, buses or ferries that leave all day",
    "use": "departure-list-with-ticket-panel",
    "because": "People think “after ten”. Time order, earlier and later, and the tickets stay beside the list."
+  },
+  {
+   "if": "You sell the whole trip: flight, hotel and perhaps a car in one booking",
+   "use": "flight-and-stay-together",
+   "because": "People accept a ready package and swap only what does not suit them, with the difference in view."
+  },
+  {
+   "if": "Many journeys have a stop, and people ask whether they can make it",
+   "use": "change-between-flights",
+   "because": "Minutes to spare, terminal and bags stand between the two flights. Put it into the opened row of any list here."
   },
   {
    "if": "People must be somewhere at a fixed hour",
@@ -132,6 +155,22 @@
     "About 6",
     "2, or 3 with a reason",
     "Good: verdict under each flight"
+   ],
+   "flight-and-stay-together": [
+    "Three packages, then their parts",
+    "One swap, by its difference",
+    "One package price, parts hidden",
+    "3 packages and 4 parts",
+    "1",
+    "Good: parts stacked, total stays"
+   ],
+   "change-between-flights": [
+    "By departure, change opened between",
+    "Time to spare at the stop",
+    "Price only, bags explained",
+    "1 open and 4 more",
+    "2",
+    "Good: full width, plan above steps"
    ]
   }
  },
@@ -160,7 +199,9 @@
   "“Only 2 left” when it is not true, or on every row.",
   "Going back from a flight resets filters, order and place in the list, or the browser’s Back leaves the results altogether.",
   "Local times without saying so when the two towns have different clocks.",
-  "\"Out of policy\" without the rule and the amount. People cannot tell whether $8 or $800 is in the way."
+  "\"Out of policy\" without the rule and the amount. People cannot tell whether $8 or $800 is in the way.",
+  "A package whose parts do not fit: a landing after the car desk or the reception has closed.",
+  "Two separate tickets sold like one journey. Say that bags must be collected and that nobody pays for a missed flight."
  ],
  "usedIn": [
   "booking-screen"
@@ -175,7 +216,9 @@
   "date-time-fields",
   "loading",
   "empty-states",
-  "approvals"
+  "approvals",
+  "travel-search-forms",
+  "flight-and-ride-status"
  ],
  "sources": [
   {
@@ -279,6 +322,30 @@
    "url": "https://help.expensify.com/articles/travel/travel-policy/Configuring-Flight-Settings",
    "publisher": "Expensify",
    "howUsed": "Price caps, cabin, fare and refund rules; out of policy leads to no action, approval or a block; reasons can be required.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Dynamic packaging solutions for online booking engines",
+   "url": "https://www.altexsoft.com/blog/dynamic-packaging-solutions-for-online-booking-engines-building-one-stop-shop-for-travel-experience/",
+   "publisher": "AltexSoft",
+   "howUsed": "Flight, hotel and transfer in one interface, parts can be changed, and people see what each choice does to the total. Basis of the package.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Self-transfer flights",
+   "url": "https://www.kayak.com/news/self-transfer-flights/",
+   "publisher": "KAYAK",
+   "howUsed": "Separate check-in, collecting bags, changing terminal and the extra time to plan. Basis of the box between two flights.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Self-transfer travel hack",
+   "url": "https://www.kiwi.com/en/help/visa-and-travel-restrictions-148/article/self-transfer-travel-hack-131",
+   "publisher": "Kiwi.com",
+   "howUsed": "What to do with bags at a self-transfer, and that an airline helps only with flights on its own booking.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -421,7 +488,7 @@
      "as": "alternative"
     },
     {
-     "ref": "availability-results-pages/in-or-out-of-policy",
+     "ref": "availability-results-pages/flight-and-stay-together",
      "as": "alternative"
     }
    ],
@@ -562,15 +629,15 @@
    ],
    "linkedFrom": [
     {
+     "ref": "availability-results-pages/flight-and-stay-together",
+     "as": "alternative"
+    },
+    {
      "ref": "hotel-websites/room-cards-with-prices",
      "as": "alternative"
     },
     {
      "ref": "hotel-websites/room-comparison-table",
-     "as": "alternative"
-    },
-    {
-     "ref": "rebooking/cancellation-timeline",
      "as": "alternative"
     }
    ],
@@ -869,6 +936,244 @@
    "previewPhone": "web/calendar-booking/availability-results-pages/previews/departure-list-with-ticket-panel-phone.jpg"
   },
   {
+   "id": "flight-and-stay-together",
+   "name": "Flight and hotel package",
+   "usefulness": 50,
+   "idea": "Flight, hotel and car are put together for one price; change one part and see the difference.",
+   "bestFor": "Travel agents, airlines and holiday sites that sell the whole trip as one booking.",
+   "avoidWhen": "People have a flight already, or compare many hotels closely. Give them a list for the one thing they still need.",
+   "tradeoffs": {
+    "gains": [
+     "A complete trip to accept with one press",
+     "A swap shows only what it adds or saves, so no sums in the head",
+     "Parts that do not fit together are caught before paying"
+    ],
+    "costs": [
+     "The price of a single part is hidden",
+     "Few alternatives for each part, so choosy people miss the full list",
+     "Every part must be checked again before the price is held"
+    ]
+   },
+   "seenIn": [
+    "Online travel agents with dynamic packaging, as described by AltexSoft"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Heading with the place, and under it from where, dates, nights and travellers",
+     "Three ready packages side by side: name, total, what is in it (Best value, Lowest price, Most comfort)",
+     "The parts of the chosen package, one row each: flight there, flight back, stay, car. Kind, main fact, details, and a button Change",
+     "Under an open part: its alternatives as radio rows, with the difference in price at the right",
+     "At the right, 320 px, staying in view: the total for everybody, the price each, what the package saves, your changes, Continue"
+    ],
+    "flow": [
+     "Read the three packages and press one. The parts below change",
+     "Press Change at a part. Its alternatives open under it",
+     "Choose one. The row, the differences and the total change at once, and the list stays open",
+     "Press Close, or Change at another part: only one is open",
+     "Press Continue. The package is held for 20 minutes while the names are typed"
+    ],
+    "behaviour": [
+     "Differences are counted against what is in the package now: \"+$292\", \"−$52\", \"Same price\", and \"In your package\"",
+     "The price of a single part is never shown, because it is only sold as part of the package",
+     "The changes are listed under the total, with one button back to the ready package",
+     "Choosing another ready package drops the changes, with \"Bring them back\"",
+     "\"No car\" is one of the choices, not a small cross",
+     "Parts are checked against each other. Landing at 10:15 pm when the car desk closes at 10 pm shows a warning at the car, with a fix and its price. Continue leads there first",
+     "A part that sells out while people look goes grey in the list. Nothing in the package changes by itself",
+     "Taxes and fees are in every figure"
+    ],
+    "states": [
+     "Default: Best value, the stay open",
+     "As offered: nothing open",
+     "Changed: two swaps listed under the total",
+     "Late landing: the car does not fit, one press repairs it",
+     "Sold out: one hotel just gone",
+     "Held: the package with 20 minutes to type the names"
+    ],
+    "keyboard": [
+     "Tab: packages, then Change at each part, then Continue",
+     "Up and down choose among the alternatives, the total is read out",
+     "Escape closes the open part and returns to its button"
+    ],
+    "phone": "One column. The three packages stay side by side with name and price only. The total and Continue stand in a bar at the bottom.",
+    "a11y": [
+     "Alternatives are a group of radio buttons named after the part",
+     "The new total is announced after each choice",
+     "A warning has an icon and a sentence, not only colour"
+    ],
+    "copy": [
+     "\"$1,378 for 2 travellers, $689 each, with all taxes\"",
+     "\"$96 less than booking each part alone\"",
+     "\"You land at 10:15 pm and the car desk closes at 10 pm.\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The parts stand under each other, the total and Continue stay at the bottom"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "Like the desktop, the price moves under the parts in portrait"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "\"What does it cost with the hotel on the docks?\" The answer is the difference and the new total"
+    }
+   ],
+   "alternatives": [
+    "results-list-with-best-cheapest-fastest",
+    "room-and-rate-table",
+    "travel-search-forms"
+   ],
+   "states": [
+    "default",
+    "as-offered",
+    "changed",
+    "late-landing",
+    "sold-out",
+    "held"
+   ],
+   "height": 900,
+   "width": "full",
+   "apps": [
+    "booking"
+   ],
+   "linkedFrom": [],
+   "path": "web/calendar-booking/availability-results-pages/flight-and-stay-together.html",
+   "preview": "web/calendar-booking/availability-results-pages/previews/flight-and-stay-together.jpg",
+   "previewSize": [
+    1020,
+    765
+   ],
+   "previewPhone": "web/calendar-booking/availability-results-pages/previews/flight-and-stay-together-phone.jpg"
+  },
+  {
+   "id": "change-between-flights",
+   "name": "Layover details between flights",
+   "usefulness": 47,
+   "idea": "Between two flights stands how long you have, which terminal, what your bags do, and if it is short.",
+   "bestFor": "Any flight or train search with stops, above all when a cheap journey has a short change or two tickets.",
+   "avoidWhen": "Everything goes direct. On the day of travel itself, show the live status and rebooking instead.",
+   "tradeoffs": {
+    "gains": [
+     "People see before they pay whether a change can be made",
+     "Bags and terminals are answered where the question comes up",
+     "A longer change can be asked for in one press"
+    ],
+    "costs": [
+     "Needs terminal, walking and bag rules for every airport",
+     "Makes the journey longer to read",
+     "Minutes are estimates and must be cautious"
+    ]
+   },
+   "seenIn": [
+    "KAYAK (self-transfer flights are marked, with tips on bags and time)",
+    "Kiwi.com (self-transfer: collect bags and check in again)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Above the list: least time to change planes (Any, 1 h 30 or more, 2 h or more) and a switch \"We walk slowly\"",
+     "Row for each journey: times, airline and length, time and place of the change with the one thing to know, price",
+     "Open row: the first flight as a line with two dots, then the change as a box, then the second flight",
+     "In the box: \"1 h in Melbourne\" and the verdict, \"Short: 9 min to spare\"",
+     "A bar cut into leave the plane, walk, security, gate closes early, and what is left over",
+     "Three facts: terminal and walk, bags, what happens if you miss it",
+     "\"Show the way\": a plan of the terminals with the way drawn in, and numbered steps with minutes"
+    ],
+    "flow": [
+     "Read the line under the stop in the list: \"Terminal 4 to 1\", \"Collect your bags\", \"A night in between\"",
+     "Open the row: both flights with the change between them",
+     "Read the verdict, then the bar if you want to know why",
+     "Press Show the way for the plan and the steps",
+     "Choose the flight, or ask for more time above the list"
+    ],
+    "behaviour": [
+     "To spare = time between the flights, less leaving the plane, walking, bags and check-in where needed, security, and the 15 minutes the gate closes early",
+     "Under 20 minutes to spare is \"Short\", in the warning colour. Under zero is \"Too short\", and the button to buy becomes \"Show changes of 1 h 30 or more\"",
+     "\"We walk slowly\" doubles the walk in every journey and judges again",
+     "Two tickets: bags are collected and checked in again, that is 60 minutes, and nobody has to help when the first flight is late. Both are said before the price is chosen",
+     "A night in between has no bar. It says that no hotel is included and what a room costs",
+     "Hidden journeys are counted under the list with their lowest price",
+     "One row open at a time. Journeys are in order of departure",
+     "Direct flights stay in the list, for comparison"
+    ],
+    "states": [
+     "Default: a short change, open",
+     "The way: plan and steps",
+     "Too short: the same change for people who walk slowly",
+     "Two tickets: collect the bags, own risk",
+     "Overnight: no hotel included",
+     "More time: 2 h or more, two journeys hidden"
+    ],
+    "keyboard": [
+     "Tab: filter, switch, rows",
+     "Enter or Space opens and closes a row",
+     "Left and right are not used, so scrolling stays free"
+    ],
+    "phone": "The price stands beside the times, the change under them. The box takes the full width, the plan stands above its steps.",
+    "a11y": [
+     "Rows are buttons with aria-expanded",
+     "The bar has one spoken sentence with every part and the verdict",
+     "Short and too short are written out, never only coloured"
+    ],
+    "copy": [
+     "\"Terminal 4 to 1. 14 minutes on foot, then security again.\"",
+     "\"Bags go on by themselves. You get them in Hobart.\"",
+     "\"These are two tickets. Nobody has to help you, and a new flight is at your own cost.\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same box between two flights, full width"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "flight-and-ride-status",
+     "how": "On the day: minutes until the gate closes and the next terminal"
+    },
+    {
+     "formFactor": "car",
+     "ref": "",
+     "how": "Not while driving"
+    }
+   ],
+   "alternatives": [
+    "results-list-with-best-cheapest-fastest",
+    "timeline-of-departures",
+    "flight-and-ride-status"
+   ],
+   "states": [
+    "default",
+    "the-way",
+    "too-short",
+    "two-tickets",
+    "overnight",
+    "more-time"
+   ],
+   "height": 900,
+   "width": "full",
+   "apps": [
+    "booking",
+    "logistics"
+   ],
+   "linkedFrom": [],
+   "path": "web/calendar-booking/availability-results-pages/change-between-flights.html",
+   "preview": "web/calendar-booking/availability-results-pages/previews/change-between-flights.jpg",
+   "previewSize": [
+    1200,
+    900
+   ],
+   "previewPhone": "web/calendar-booking/availability-results-pages/previews/change-between-flights-phone.jpg"
+  },
+  {
    "id": "in-or-out-of-policy",
    "name": "Fares in or out of policy",
    "usefulness": 44,
@@ -1109,7 +1414,12 @@
     "logistics",
     "booking"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "availability-results-pages/change-between-flights",
+     "as": "alternative"
+    }
+   ],
    "path": "web/calendar-booking/availability-results-pages/timeline-of-departures.html",
    "preview": "web/calendar-booking/availability-results-pages/previews/timeline-of-departures.jpg",
    "previewSize": [
@@ -1120,7 +1430,6 @@
   }
  ],
  "linkedFrom": [
-  "travel-search-forms",
   "rebooking",
   "hotel-websites",
   "fare-choices",

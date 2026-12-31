@@ -3,7 +3,7 @@
 
 Staff check a request, set price and deposit, approve, and see who has not paid.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Venues where a person says yes to each hire and a deposit makes it firm.

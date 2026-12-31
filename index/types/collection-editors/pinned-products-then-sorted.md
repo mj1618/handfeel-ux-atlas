@@ -3,7 +3,7 @@
 
 Pin the few that must come first. Everything else sorts itself.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/collection-editors.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/collection-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Most shops: a few things to push, and a long tail nobody has time to arrange.
@@ -76,3 +76,4 @@ Two columns, the pinned ones on top. The sorting and the switch stand between th
 
 - [Drag-and-drop product grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/collection-editors/drag-and-drop-product-grid.md): The page as shoppers see it. Drag products to where they should stand.
 - [Rule-based collection](https://mj1618.github.io/handfeel-ux-atlas/index/types/collection-editors/rule-based-collection.md): Say what belongs in, such as “label is summer”. The products on the right follow.
+- Alternative to [Results for a search word](https://mj1618.github.io/handfeel-ux-atlas/index/types/collection-editors/results-for-a-search-word.md): Type what shoppers type, then pin, lift or hide results and add words that mean the same.

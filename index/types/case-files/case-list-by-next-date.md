@@ -3,7 +3,7 @@
 
 All open cases in a table, the next date first, with late and undated ones counted on top.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Anybody who carries more than about ten cases, and managers who watch several people
@@ -79,3 +79,4 @@ Rows become cards: names, then next date, then stage and lawyer. The counts scro
 - [List pages (index pages)](https://mj1618.github.io/handfeel-ux-atlas/index/types/index-pages.md): See all orders, customers or invoices, narrow them down, and open or change the right ones.
 - [Record page with previous and next](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/through-the-list.md) in Record pages and their headers: A bar with Previous, Next and "7 of 23" walks through the list you came from.
 - Alternative to [Case page with summary, tabs and timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files/case-page-with-timeline.md): The next date and its button on top, facts at the side, tabs with timeline, papers and people.
+- Alternative to [Case overview by worker](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files/late-cases-by-worker.md): Each worker with open cases, late ones and room left; tick cases and move them to somebody else.

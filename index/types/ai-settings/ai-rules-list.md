@@ -3,7 +3,7 @@
 
 Standing wishes as single rules, each with a switch and the task it is for.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams and heavy users with more than about five wishes, or different wishes per task.

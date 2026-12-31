@@ -3,7 +3,7 @@
 
 One page: a main switch, a switch per function, the model, and what may be done with your data.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products with 3 to 10 AI functions, set once by an owner or administrator.
@@ -91,4 +91,4 @@ The same single column. Rows keep the switch on the right with a 44 px target, t
 - [Model picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes/model-picker.md) in Prompt boxes: A small menu in the box: Automatic, Fast, Balanced or Thorough, each with what it is good for.
 - [Privacy settings and data requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md): See what is kept about me, change what it is used for, and get a copy or have it deleted.
 - Alternative to [AI training consent](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings/ai-training-consent.md): Asked once, at first use: may your chats improve the AI? Two equal answers, changeable later.
-- Alternative to [Choose where the AI runs](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings/where-the-ai-runs.md): On this computer, mixed or cloud: three cards with what leaves, how fast and what it costs.
+- Alternative to [Sites it is signed in to](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings/sites-it-is-signed-in-to.md): A list of the sites its browser is signed in to, with one press to sign out.

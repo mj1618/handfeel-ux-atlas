@@ -79,4 +79,4 @@ Heading, line and buttons fill the first screen. The agreed list, picture and st
 
 - [Milestone payments in escrow](https://mj1618.github.io/handfeel-ux-atlas/index/types/freelance-hiring/milestone-payments-in-escrow.md): Money is set aside for each step, and you release it when that step is done.
 - [Deadline as text](https://mj1618.github.io/handfeel-ux-atlas/index/types/countdowns/deadline-as-text.md) in Countdowns and time left: A sentence with the day and the time left: Due Friday 8 January, in 11 days.
-- [Returns and refunds](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md): Take something back and return the right amount of money.
+- [Returns and refunds](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md): Take something back, send a new one, or return the right amount of money.

@@ -3,7 +3,7 @@
 
 The form on the left, the shop page on the right. It changes while you type.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors.md
 Rebuild it with the product's own components. 
 
 - Best for: Small shops and brands where one person writes, crops pictures and cares how the page looks.

@@ -3,7 +3,7 @@
   "name": "Allow an app to use your account (OAuth consent)",
   "section": "auth",
   "job": "Decide whether another app may use your account, and for what.",
-  "summary": "One yes, choose rights or records, look at the data, bank data until a date, browser sign-in, device code, an admin.",
+  "summary": "One yes, choose rights or records, look at the data, bank data until a date, device code, an admin, sign a payment.",
   "usefulness": 57,
   "aka": [
     "OAuth consent screen",
@@ -37,7 +37,16 @@
     "consumer data right",
     "account information consent",
     "data sharing until a date",
-    "manage consents"
+    "manage consents",
+    "sign transaction request",
+    "signature request",
+    "wallet confirmation",
+    "transaction preview",
+    "transaction simulation",
+    "token approval",
+    "spending cap",
+    "clear signing",
+    "crypto wallet"
   ],
   "tags": [
     "oauth",
@@ -92,6 +101,11 @@
       "if": "An app reads bank, energy or health data, and the law or good sense sets an end",
       "use": "bank-data-until-a-date",
       "because": "The end date stands in the question, the bank asks for the yes, and people renew or let it end. Nothing runs on forgotten."
+    },
+    {
+      "if": "One press moves money or tokens out of a wallet, and nobody can bring them back",
+      "use": "transaction-in-plain-words",
+      "because": "It shows the result of a test run instead of code, and sets a limit where the app asked for none."
     }
   ],
   "compare": {
@@ -165,6 +179,13 @@
         "Accounts not ticked, all payments out",
         "An end date, and renewals",
         "Very good, bank app opens"
+      ],
+      "transaction-in-plain-words": [
+        "One act, and its limit",
+        "1, or 2 with a limit",
+        "All but the sum named",
+        "A no, or a lower limit",
+        "Very good, face or finger"
       ]
     }
   },
@@ -176,7 +197,8 @@
     "Names for the yes: Allow, Authorise, Connect",
     "Number of installs, a check mark for apps you looked at",
     "A choice of workspace before the rights, when somebody belongs to several",
-    "Length of a consent: three fixed lengths, or a date to choose"
+    "Length of a consent: three fixed lengths, or a date to choose",
+    "Sums in the coin, in dollars, or both"
   ],
   "pitfalls": [
     "Rights in the words of the programming interface: \"read:org\", \"Full access to resources\".",
@@ -191,7 +213,8 @@
     "A code page that does not ask \"is this in front of you?\". Strangers send codes by phone and message.",
     "A dead end for members: \"Contact your administrator\" without a button.",
     "A waiting screen with only a spinner. When the wrong browser opened, people have no way on: offer the link.",
-    "A consent that ends without a word. The report is simply empty one day. Remind two weeks before, and say what stops."
+    "A consent that ends without a word. The report is simply empty one day. Remind two weeks before, and say what stops.",
+    "A signature shown as code, or as “Contract interaction”. If the wallet cannot say what it does, that is the message."
   ],
   "usedIn": [
     "sign-in",
@@ -206,7 +229,8 @@
     "ai-permissions",
     "extra-checks",
     "download-pages",
-    "connected-app-access"
+    "connected-app-access",
+    "send-money"
   ],
   "sources": [
     {
@@ -326,6 +350,30 @@
       "url": "https://cx.dsb.gov.au/consent-management/consent-management-data-recipient/withdrawal/cx-guidelines",
       "publisher": "Data Standards Body (Australia)",
       "howUsed": "Each consent shows when it ends, 12 months at the latest for most, and can be withdrawn at any time in the dashboard with a word on the consequences.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Transaction simulations",
+      "url": "https://support.metamask.io/manage-crypto/transactions/simulations/",
+      "publisher": "MetaMask",
+      "howUsed": "A test run before signing shows the estimated changes, on by default, with a word on how such tests can be fooled. Enforced ones are undone when the real result differs. Basis for transaction-in-plain-words.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "What are token approvals?",
+      "url": "https://revoke.cash/learn/approvals/what-are-token-approvals",
+      "publisher": "Revoke.cash",
+      "howUsed": "Limited and unlimited rights to move tokens, and taking them back.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "ERC-7730: Structured data clear signing format",
+      "url": "https://eips.ethereum.org/EIPS/eip-7730",
+      "publisher": "Ethereum Improvement Proposals",
+      "howUsed": "Why names of functions and raw numbers do not tell people what they sign. A draft.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1360,6 +1408,129 @@
       "width": "full",
       "apps": [
         "accounting",
+        "banking",
+        "any"
+      ]
+    },
+    {
+      "id": "transaction-in-plain-words",
+      "name": "Sign a wallet transaction, in plain words",
+      "usefulness": 29,
+      "idea": "Says what leaves your wallet and what comes in, after a test run, before you sign.",
+      "bestFor": "Wallets for digital money and tokens, and any one press that moves money and cannot be undone.",
+      "avoidWhen": "An app only wants to read data. Then a consent screen is enough.",
+      "tradeoffs": {
+        "gains": [
+          "People see the result, not a string of code",
+          "Fraud and open-ended rights are caught before the signature",
+          "The amount is on the button"
+        ],
+        "costs": [
+          "The test run can be wrong or be fooled",
+          "Every kind of transaction needs its own sentence",
+          "Warnings wear off when they come too often"
+        ]
+      },
+      "seenIn": [
+        "MetaMask (estimated balance changes)",
+        "Hardware wallets (clear signing)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Who asks: web address, and what you know of it: You paid them on 3 November, First time, Reported 212 times",
+          "One sentence that says what it is: Buy a year of Reportwell",
+          "Two rows: Leaves, with sum, receiver and fee, and Comes in",
+          "One line on the test: We tried it out a moment ago. This is what happened.",
+          "Refuse, and the main button with the sum: Sign and pay $240.42",
+          "Once signed, nobody can bring it back",
+          "Technical details, closed: address, action, network"
+        ],
+        "flow": [
+          "A website asks for a signature. The wallet opens over it with the test already done",
+          "Read two rows, press Sign and pay. It is tested once more, then signed",
+          "On its way, about 15 seconds. The window can be closed",
+          "Paid: what really left, what came in, and the real fee",
+          "A right to take money: choose how much, 240.00 is set, then Allow up to $240.00",
+          "Fraud: Refuse is the main button. Sign anyway asks to type the word sign first"
+        ],
+        "behaviour": [
+          "The test runs before the window opens and again right after the press. If the second result differs, nothing is signed and the new one is shown",
+          "Leaves always stands first, also when it is nothing",
+          "A right without a limit is never taken over as asked. The limit starts at the price on the page; Any amount is there, with what could be lost",
+          "Three grades. Known and tested: sign is the main button. Would fail, or not enough money: Add money is. Cannot be read, or takes everything: Refuse is",
+          "A name is shown only for addresses that were checked. An address that looks like a known one is called out",
+          "The fee is an estimate with about; the highest possible is in the details",
+          "No main button is pressed by Enter in the first half second after a change",
+          "Refuse tells the website no. A refused fraud cannot ask again",
+          "A signature that moves nothing, such as signing in, says so: Leaves: Nothing"
+        ],
+        "states": [
+          "Pay",
+          "Open-ended right, with a limit",
+          "Takes everything",
+          "Cannot be read",
+          "Would fail",
+          "Price changed while reading",
+          "Sign in only",
+          "Paid",
+          "Refused"
+        ],
+        "keyboard": [
+          "Tab goes to Refuse first, then to the main button",
+          "Up, Down: change the limit",
+          "Nothing is signed with a single key: Enter works only on the focused button",
+          "The focus starts on the heading, not on a button"
+        ],
+        "phone": "A sheet or a page over the whole screen, one column, both buttons at the thumb. Signing is confirmed with face or finger.",
+        "a11y": [
+          "Leaves and Comes in are a list of terms and values, read in that order",
+          "Fraud is said in the heading, not only in red",
+          "The heading of each new step gets the focus"
+        ],
+        "copy": [
+          "Leaves and Comes in, not Outflow and Inflow",
+          "Let Reportwell take USD coin from you. Not Approve spender",
+          "This takes everything you have",
+          "Refuse, not Cancel"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same page in the wallet’s app, confirmed with face or finger"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "Only what leaves and Refuse; sign on the phone"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "A device with a small screen that shows the same two rows, one after the other"
+        }
+      ],
+      "alternatives": [
+        "one-yes-with-plain-rights",
+        "send-money/scam-check-before-paying",
+        "ai-permissions/this-act-this-effect"
+      ],
+      "states": [
+        "default",
+        "open-ended",
+        "takes-everything",
+        "cannot-say",
+        "would-fail",
+        "price-changed",
+        "only-sign-in",
+        "paid",
+        "refused"
+      ],
+      "height": 800,
+      "width": "full",
+      "apps": [
         "banking",
         "any"
       ]

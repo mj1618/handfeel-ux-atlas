@@ -3,7 +3,7 @@
 
 Open a bad answer, see which text or rule caused it, and repair that.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-setup.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-setup.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams whose assistant is live and who get complaints about single answers.
@@ -83,4 +83,4 @@ One column: conversation, causes, save. After a choice it scrolls to the new ans
 - [Fix and replay failed runs](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-runs/fix-and-replay.md) in Automation overviews and runs: Repair the shared cause once, then all runs it stopped go on from the step they had reached.
 - Alternative to [Assistant conversation log](https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-reports/assistant-conversation-log.md) in AI assistant reports: The bad conversations wait in their own list; open one and fix the marked answer.
 - Alternative to [Set of test questions with wanted answers](https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-setup/question-set-to-keep.md): A table of real questions, each with the answer you want, and who still has to agree.
-- Alternative to [AI rules list](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings/ai-rules-list.md) in AI settings: Standing wishes as single rules, each with a switch and the task it is for.
+- Alternative to [What it finds in the sources](https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-setup/what-it-finds-in-the-sources.md): Type a question and see the passages it finds, with scores, before any answer is written.

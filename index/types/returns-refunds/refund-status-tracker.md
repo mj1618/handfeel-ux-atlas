@@ -3,7 +3,7 @@
 
 Shows the amount, the card it goes to, the step it is at and the last day it should arrive.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md
 Rebuild it with the product's own components. 
 
 - Best for: Shops, travel and bookings that refund to cards, where the money takes days and people write to ask.

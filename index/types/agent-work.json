@@ -3,7 +3,7 @@
  "name": "Agents at work",
  "section": "ai",
  "job": "See what an AI agent is doing, answer its questions, and check that the work is right.",
- "summary": "Step log, editable plan, task list, taking over a job, task record, result with evidence, assumptions, tool cards.",
+ "summary": "Step log, editable plan, where it works, task list, taking over, task record, proof, assumptions, tool cards.",
  "usefulness": 57,
  "aka": [
   "AI agent progress",
@@ -35,7 +35,14 @@
   "session handoff",
   "external sessions",
   "resume elsewhere",
-  "fork a session"
+  "fork a session",
+  "run in picker",
+  "worktree picker",
+  "agent target picker",
+  "choose agent workspace",
+  "new or current session",
+  "sandbox or local",
+  "agent branch picker"
  ],
  "tags": [
   "ai",
@@ -87,6 +94,11 @@
    "if": "People start jobs on one device and look after them on another",
    "use": "watch-then-take-over",
    "because": "Everything is in one list, reading is safe, and one press moves the steering here."
+  },
+  {
+   "if": "The agent changes files that people have open, or several jobs run on the same ones",
+   "use": "choose-where-it-works",
+   "because": "It works beside your files, and nothing is overwritten without a word."
   }
  ],
  "compare": {
@@ -162,6 +174,14 @@
     "Take over, then tell it",
     "List, then job with a bar",
     "High: every place reports live"
+   ],
+   "choose-where-it-works": [
+    "Before it starts",
+    "The place, in the box",
+    "Only if there is a choice",
+    "Throw the copy away",
+    "Full-width button, list below",
+    "Medium: copies, branches, taking over"
    ]
   }
  },
@@ -186,7 +206,8 @@
   "Letting a corrected mistake stand in the records that came from it.",
   "No named person who answers for the result.",
   "Confidence percentages. Say what is unsure and why, and put it first.",
-  "A failed call that is hidden inside a folded group. Failures come first and stay in view."
+  "A failed call that is hidden inside a folded group. Failures come first and stay in view.",
+  "Letting an agent change files that are open somewhere without saying where it works."
  ],
  "usedIn": [
   "accounting-screen",
@@ -377,6 +398,24 @@
    "url": "https://help.gitkraken.com/kepler/kepler-external-sessions/",
    "publisher": "GitKraken",
    "howUsed": "Sessions from other places are listed and read-only; a bar in place of the message box says where they run and offers Fork or Continue here; questions are answered where they were asked; quiet sessions are flagged. Basis for \"Watch a job, then take it over\".",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Actions",
+   "url": "https://help.gitkraken.com/kepler/actions/",
+   "product": "GitKraken Kepler",
+   "publisher": "GitKraken",
+   "howUsed": "A “Run in” step asks for a new or the current session and then which worktree, and is left out when there is nothing to choose. A prompt waits behind the work of a running session. Basis for choose-where-it-works.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Run agents in worktrees",
+   "url": "https://code.visualstudio.com/docs/agents/run/worktrees",
+   "product": "Visual Studio Code",
+   "publisher": "Microsoft",
+   "howUsed": "Current folder or a new worktree. Changes that are not committed are not copied into it, and the result is reviewed and merged afterwards. Basis for choose-where-it-works.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -1104,15 +1143,15 @@
    ],
    "linkedFrom": [
     {
+     "ref": "agent-work/choose-where-it-works",
+     "as": "alternative"
+    },
+    {
      "ref": "agent-work/watch-then-take-over",
      "as": "alternative"
     },
     {
      "ref": "agent-controls/job-list-with-controls",
-     "as": "alternative"
-    },
-    {
-     "ref": "ai-run-traces/message-queue",
      "as": "alternative"
     }
    ],
@@ -1386,6 +1425,125 @@
    "previewPhone": "web/ai/agent-work/previews/it-guesses-and-notes-phone.jpg"
   },
   {
+   "id": "choose-where-it-works",
+   "name": "Choose where it works",
+   "usefulness": 41,
+   "idea": "Before the start: a fresh copy, a branch, your own files or a job that already runs.",
+   "bestFor": "Agents that change files, code or documents while people work on the same ones",
+   "avoidWhen": "The agent only reads, or there is one place to work: then say where it works and ask nothing",
+   "tradeoffs": {
+    "gains": [
+     "Your open work is not overwritten by surprise",
+     "Several jobs run side by side without getting in each other’s way",
+     "A follow-up can go to the job that already knows the matter"
+    ],
+    "costs": [
+     "One more decision before every start, so the suggested place must be right most of the time",
+     "Copies and branches need explaining to people who do not write code",
+     "Changes in a copy have to be taken over afterwards"
+    ]
+   },
+   "seenIn": [
+    "GitKraken Kepler (Run in: new or current session, then the worktree)",
+    "Visual Studio Code (current folder or new worktree)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "The box for the job",
+     "In the box, at the lower left, a button that names the place: “Fresh copy from main”. At the right Start",
+     "The button unfolds a panel in the same box: “New job” or “Give it to a running job”",
+     "New job: three choices with one sentence each. Fresh copy (suggested), A branch, Your files",
+     "Running jobs: name, where each works, what it does now, and when it would read your job",
+     "After the start: a card that says where it works, the steps, and what to do with the result"
+    ],
+    "flow": [
+     "Write the job. The place is already chosen",
+     "To change it, press the button and pick. The choice shows what it needs: where the copy starts from, which branch, which of your files are at risk",
+     "Start, or Ctrl or Cmd and Enter",
+     "The card repeats the place in words: “From main. Your 3 open changes are not in it.”",
+     "When it is done: take the changes over, or throw the copy away"
+    ],
+    "behaviour": [
+     "The place can be changed until the start, and the button always says the present one",
+     "A fresh copy leaves out changes that are not saved as a version. Say so, and offer “Take my 3 open changes along”",
+     "Your files: name the files that have open changes, and save a version before the first change",
+     "A running job reads the new one at its next pause. A job that waits for an answer says that it must be answered first",
+     "“Stop and choose another place” brings the draft back with every word",
+     "With only one possible place the button is left out, and a line says where it works",
+     "The last choice is kept for the next job in the same project"
+    ],
+    "states": [
+     "New job, place panel open",
+     "Place panel closed",
+     "Given to a running job",
+     "Your files, with a warning",
+     "Nothing to choose: one line instead of the button",
+     "Working",
+     "Finished: take over or throw away"
+    ],
+    "keyboard": [
+     "Tab: job, place button, Start",
+     "Enter or Space on the place button: opens the panel and goes to the chosen place",
+     "Arrow keys: move between the places",
+     "Escape in the panel: closes it and goes back to the button",
+     "Ctrl or Cmd and Enter in the job: start"
+    ],
+    "phone": "The place button and Start take the full width under the job. The panel opens in the page below them, so the choice and its warning are read without a second screen.",
+    "a11y": [
+     "The button is announced with its value: “Where it works: Fresh copy, from main”",
+     "Places are radio buttons with their sentence as part of the label",
+     "After the start the focus goes to the name of the job on the card",
+     "The warning has a sign and words, not only a colour"
+    ],
+    "copy": [
+     "“Fresh copy”, “A branch”, “Your files”: not worktree, sandbox or local",
+     "Each place says what happens to your files: “Your own files stay as they are”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same choices as a list in a sheet; files on the computer are missing there"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "Says the place in the read-back: “I work in a fresh copy. Start?”"
+    }
+   ],
+   "alternatives": [
+    "watch-then-take-over",
+    "all-that-is-running",
+    "plan-first"
+   ],
+   "states": [
+    "default",
+    "running-job",
+    "your-files",
+    "closed",
+    "nothing-to-choose",
+    "working",
+    "finished"
+   ],
+   "height": 720,
+   "width": "container",
+   "apps": [
+    "any",
+    "projects",
+    "content"
+   ],
+   "linkedFrom": [],
+   "path": "web/ai/agent-work/choose-where-it-works.html",
+   "preview": "web/ai/agent-work/previews/choose-where-it-works.jpg",
+   "previewSize": [
+    808,
+    601
+   ],
+   "previewPhone": "web/ai/agent-work/previews/choose-where-it-works-phone.jpg"
+  },
+  {
    "id": "watch-then-take-over",
    "name": "Watch a job, then take it over",
    "usefulness": 39,
@@ -1501,6 +1659,10 @@
     "any"
    ],
    "linkedFrom": [
+    {
+     "ref": "agent-work/choose-where-it-works",
+     "as": "alternative"
+    },
     {
      "ref": "ai-run-traces/rewind-and-rerun",
      "as": "alternative"

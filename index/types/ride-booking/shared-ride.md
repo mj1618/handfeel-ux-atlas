@@ -3,7 +3,7 @@
 
 Shared or just you: what you save, and between when and when you arrive.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ride-booking.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ride-booking.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Commutes, students, late evenings, and services that fill vans.
@@ -79,3 +79,4 @@ Map on top, choices below, button at the bottom.
 
 - [Where to first, then choose a car](https://mj1618.github.io/handfeel-ux-atlas/index/types/ride-booking/where-to-first.md): "Where to?" with your usual places, then cars with price, wait and arrival.
 - [Classes, guest lists and helpers](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings.md): Fill the places of a class or event, find helpers, and know who is coming.
+- Alternative to [Seat in somebody's car](https://mj1618.github.io/handfeel-ux-atlas/index/types/ride-booking/seat-in-somebodys-car.md): Private people who drive anyway: find a trip by day and time, ask for a seat, or offer your own.

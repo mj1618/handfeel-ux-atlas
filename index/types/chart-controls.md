@@ -4,7 +4,7 @@
 Ask the next question of a chart without leaving it.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: chart type switcher, chart type picker, view as, visualization picker, granularity picker, time grain, interval switch, group by day week month, break down by, breakdown selector, split by, group by for charts, drill down, drill through, show underlying data, see records, rows behind a number, data tile, tile legend, selectable stat tile, chart toolbar.
+11 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: chart type switcher, chart type picker, view as, visualization picker, granularity picker, time grain, interval switch, group by day week month, break down by, breakdown selector, split by, group by for charts, drill down, drill through, show underlying data, see records, rows behind a number, data tile, tile legend, selectable stat tile, chart toolbar, chart chooser, chart gallery, chart templates, choose a chart, which chart should I use, report time zone, report time zone picker, first day of the week, week starts on, day boundary, time slider, animation player, time playback, animated chart, motion chart, bubble chart over time, bar chart race.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people check single records and compare one month with the next: **Records in a side panel** (`records-side-panel`). The chart stays in view and usable while the rows are open.
 - If the next question is open: rows, a closer look or another split: **Drill-through menu** (`drill-through-menu`). One press on a bar offers all of them, and the trail leads back.
 - If three to six totals of one unit stand above the chart anyway: **Selectable data tiles** (`data-tiles-as-legend`). The totals become the switches, so the chart needs no legend.
+- If people know what they want to say, but not what the charts are called: **Choose a chart by question** (`what-do-you-want-to-show`). A question leads to two or three charts with their own figures.
+- If readers sit in several time zones, or two systems show different days: **Time zone and week start of a report** (`time-zone-and-week-start`). It says which midnight the days are cut by and shows what moves.
+- If you present how a whole picture changed over many years: **Play through time** (`play-through-the-years`). Playing tells the story, and the slider stops at any year.
 
 ## Compare
 
@@ -30,6 +33,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Chart type menu with reasons | Which chart fits these figures? | A menu with pictures | Two | Automatic, on top | Sheet from below |
 | Drill-through menu | Why is this one so high? | The bar, then a menu | Two per step | The trail above | Menu as a sheet |
 | Selectable data tiles | How do these totals move? | The number | One | Press it again | Tiles in a row that slides |
+| Choose a chart by question | Which chart says what I mean? | A question, then a chart | Two | Change chart | Questions, then charts below |
+| Time zone and week start of a report | Which midnight ends the day? | Two lists under the title | Two | Back to the shop’s time | Lists under each other |
+| Play through time | How did it get here? | Play, or the slider | One, then watch | Drag back, or play again | Player under the chart |
 
 ## Options
 
@@ -73,6 +79,21 @@ Press a bar for a menu: see its records, zoom in to days, or break it down. Best
 Each total is a tile in the colour of its line; press it to add the line or take it away. Best for: Three to six totals of one unit above one chart: channels, shops, plans, campaigns. Avoid when: Figures of different units, such as sales and visitors. Then let a tile swap the whole chart.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-controls/data-tiles-as-legend.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-controls/previews/data-tiles-as-legend.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-controls/previews/data-tiles-as-legend-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-controls/data-tiles-as-legend.html)
 
+### 9. Choose a chart by question (`what-do-you-want-to-show`)
+
+Pick what you want to show. Two or three charts appear, drawn with your own figures. Best for: Report builders and spreadsheets used by people who do not know the names of charts. Avoid when: People switch between two or three known types. Then buttons above the chart are faster.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-controls/what-do-you-want-to-show.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-controls/previews/what-do-you-want-to-show.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-controls/previews/what-do-you-want-to-show-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-controls/what-do-you-want-to-show.html)
+
+### 10. Time zone and week start of a report (`time-zone-and-week-start`)
+
+Under the title: where the day ends and when the week starts. Change it and see what moves. Best for: Reports read in several countries, or compared with a till, a bank or an advertising account. Avoid when: Everybody works in one place and one system. Then say the time zone once in the settings.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-controls/time-zone-and-week-start.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-controls/previews/time-zone-and-week-start.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-controls/previews/time-zone-and-week-start-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-controls/time-zone-and-week-start.html)
+
+### 11. Play through time (`play-through-the-years`)
+
+Press play or drag through the years. The whole chart moves, and one item leaves a trail. Best for: Talks, teaching and public data: many years, where the way matters more than the figures. Avoid when: People have to compare exact figures of two years. Nobody remembers the last picture.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-controls/play-through-the-years.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-controls/previews/play-through-the-years.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-controls/previews/play-through-the-years-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-controls/play-through-the-years.html)
+
 ## Pitfalls
 
 - Changing the type loses the period, the filter or the chosen month
@@ -86,6 +107,8 @@ Each total is a tile in the colour of its line; press it to add the line or take
 - Drilling opens another page and the chart is lost
 - No way back but to start again
 - Bars that can be pressed but do not look or say so
+- Days cut by the time zone of each reader’s computer. Two people then quote different figures for the same Tuesday.
+- Scales that change while the years play. Fix them for the whole time.
 
 ## Often used with it
 

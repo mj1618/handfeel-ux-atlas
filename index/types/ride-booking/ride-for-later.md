@@ -3,7 +3,7 @@
 
 Say when to be picked up, or when you must be there. The price is fixed now.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ride-booking.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ride-booking.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Airports, early mornings, clinics, hotels and offices that book for guests.
@@ -81,4 +81,5 @@ The form without a map. The answer stands right above the button.
 - [Date and time fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md): Let someone enter a date, a time or a length, and see what was understood.
 - [Next booking first](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages/next-booking-first.md) in My bookings and trips pages: The next booking fills the top with time, place and buttons. Later ones are short rows.
 - [Where to first, then choose a car](https://mj1618.github.io/handfeel-ux-atlas/index/types/ride-booking/where-to-first.md): "Where to?" with your usual places, then cars with price, wait and arrival.
+- Alternative to [Seat in somebody's car](https://mj1618.github.io/handfeel-ux-atlas/index/types/ride-booking/seat-in-somebodys-car.md): Private people who drive anyway: find a trip by day and time, ask for a seat, or offer your own.
 - Alternative to [Airport transfer website by flight number](https://mj1618.github.io/handfeel-ux-atlas/index/types/car-hire-and-taxi-websites/airport-transfer-by-flight-number.md) in Car hire and taxi websites: Give your flight number. The page works out when and where the driver meets you.

@@ -3,7 +3,7 @@
  "name": "Team and resource planners",
  "section": "calendar-booking",
  "job": "Decide who, or which room, vehicle or machine, takes each piece of work and when, without booking anybody twice",
- "summary": "Plan work for people, rooms, vehicles or machines: who is free or away, what is too much, and what gets late.",
+ "summary": "Plan work for people, rooms, vehicles or machines: who is free, who is asked for, what is too much or late.",
  "usefulness": 57,
  "aka": [
   "staff scheduler",
@@ -52,7 +52,15 @@
   "shop floor schedule",
   "production schedule board",
   "machine plan",
-  "job shop scheduling"
+  "job shop scheduling",
+  "resource request",
+  "staffing request",
+  "ask for resources",
+  "resource booking for projects",
+  "request a team member",
+  "placeholder role",
+  "unfilled role",
+  "skills matching"
  ],
  "tags": [
   "calendar",
@@ -67,7 +75,9 @@
   "leave",
   "warnings",
   "machines",
-  "production"
+  "production",
+  "requests",
+  "skills"
  ],
  "decide": [
   {
@@ -124,6 +134,11 @@
    "if": "Orders go through several machines, one step after the other",
    "use": "jobs-on-machines",
    "because": "A move pushes everything behind it, and you see at once which order gets late."
+  },
+  {
+   "if": "Projects need people from a team that somebody else plans",
+   "use": "ask-for-people",
+   "because": "They ask for a skill and weeks, and the one who knows the team picks the person."
   }
  ],
  "compare": {
@@ -223,6 +238,14 @@
     "Pushes the rest, names late orders",
     "Lists by machine or order",
     "Very high: steps, pushing, advice"
+   ],
+   "ask-for-people": [
+    "Who has the skill and time",
+    "Ask, the team lead picks",
+    "Any team, weeks ahead",
+    "Two people, or other weeks",
+    "Very good: form, then answer",
+    "Medium: two roles, states"
    ]
   }
  },
@@ -251,7 +274,8 @@
   "Arrival times that look exact. Round to five minutes and say “about”.",
   "Names cut to “Safety ins…” three times over. Put what differs first, usually the customer.",
   "Fixed differences between time zones. Clocks change on different days, so work it out for the day of the meeting.",
-  "A production plan that moves jobs without saying which orders get late."
+  "A production plan that moves jobs without saying which orders get late.",
+  "A request that nobody answers. Show its state to the one who asked, and let them take it back."
  ],
  "usedIn": [
   "booking-screen",
@@ -459,6 +483,30 @@
    "url": "https://www.mrpeasy.com/production-scheduling/",
    "publisher": "MRPeasy",
    "howUsed": "Which order runs on which machine, in what order; what depends on what. Used for the steps and the list for each machine.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Overview: resourcing request workflow",
+   "url": "https://help.runn.io/en/articles/8328516-resourcing-requests-overview",
+   "publisher": "Runn",
+   "howUsed": "Project managers ask for skills and a work schedule, resource managers find somebody by availability; states and notes in between.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Raising a resource request",
+   "url": "https://help.runn.io/en/articles/10407383-raising-a-resource-request",
+   "publisher": "Runn",
+   "howUsed": "A placeholder for a role with skills, turned into a request with a note.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Plan ahead with placeholders",
+   "url": "https://www.float.com/whats-new/plan-ahead-with-placeholders",
+   "publisher": "Float",
+   "howUsed": "Planning weeks for a role before anybody is named.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -1218,7 +1266,12 @@
     "logistics",
     "booking"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "team-schedulers/ask-for-people",
+     "as": "alternative"
+    }
+   ],
    "path": "web/calendar-booking/team-schedulers/days-off-in-the-plan.html",
    "preview": "web/calendar-booking/team-schedulers/previews/days-off-in-the-plan.jpg",
    "previewSize": [
@@ -1533,7 +1586,7 @@
      "as": "alternative"
     },
     {
-     "ref": "team-schedulers/hour-that-suits-all-zones",
+     "ref": "team-schedulers/ask-for-people",
      "as": "alternative"
     }
    ],
@@ -1831,6 +1884,133 @@
     680
    ],
    "previewPhone": "web/calendar-booking/team-schedulers/previews/map-and-rounds-phone.jpg"
+  },
+  {
+   "id": "ask-for-people",
+   "name": "Ask for people for a project",
+   "usefulness": 44,
+   "idea": "A project asks for a skill and some weeks, not a name; the team lead answers with somebody free.",
+   "bestFor": "Agencies, workshops, IT and consulting, where teams lend people to projects.",
+   "avoidWhen": "One person plans everybody: then plan directly in the grid.",
+   "tradeoffs": {
+    "gains": [
+     "Projects ask without knowing who is free",
+     "The team lead sees skill and free days at once",
+     "Every request has an answer and a state"
+    ],
+    "costs": [
+     "Two roles have to take part",
+     "Free days must be up to date"
+    ]
+   },
+   "seenIn": [
+    "Runn",
+    "Float"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Switch between the two sides: project lead asks, team lead answers. In a product each person sees their own side",
+     "Ask: skill, first week, number of weeks, days a week, what the work is",
+     "Below it: how likely it is, days in all, how many people have the skill. No names",
+     "Asked so far: each request with its state: waiting, question, found, not possible",
+     "Answer, left: open requests, the earliest start first, then the answered ones",
+     "Answer, right: the request, then everybody with the skill, with free days in each week and a Give button; the others folded away",
+     "Ask a question, Not possible"
+    ],
+    "flow": [
+     "The project lead fills in skill and weeks and presses \"Ask Marcus for somebody\"",
+     "The team lead opens the request. People who are free every week are on top",
+     "Press Give: the days are taken off that person and the project sees the name",
+     "Nobody free all the time: two people one after the other are proposed, \"Give both\"",
+     "Nobody at all: the first weeks in which somebody is free are offered",
+     "A question goes back to the project and the answer returns to the request"
+    ],
+    "behaviour": [
+     "Only people with the skill are listed. Sorted by free every week, then by days they can give",
+     "A week counts as free when it has at least the days asked for; other weeks have only an outline",
+     "Leave and planned work are already taken off the free days",
+     "Somebody with fewer days can still be given. The project then sees \"11 of 12 days\"",
+     "The project sees odds, not names, until somebody is given",
+     "Giving can be undone for 10 seconds, and the free days come back",
+     "A request can be taken back as long as it waits"
+    ],
+    "states": [
+     "Default: the form and what was asked",
+     "Nothing asked yet",
+     "Answer: one person is free every week",
+     "Two people: a proposal to split",
+     "Nobody free: other weeks are offered",
+     "Found: the name in the project’s list"
+    ],
+    "keyboard": [
+     "Tab through the form, Enter sends it",
+     "Tab: requests, people, Give"
+    ],
+    "phone": "The form comes first, the list below. For the team lead a request opens in place of the list, with a way back; the weeks go below each name.",
+    "a11y": [
+     "States are words, not only marks",
+     "After Give the focus goes to the request, and the message is read out",
+     "Each Give button names the person"
+    ],
+    "copy": [
+     "\"Ask Marcus for somebody\": say who gets it",
+     "\"Not possible\" asks why and what would work",
+     "\"Free every week\", \"7 of 9 days\", no percentages"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Two screens: the form, and for the team lead the request with its people"
+    },
+    {
+     "formFactor": "email",
+     "ref": "",
+     "how": "To the team lead: skill, weeks and the best two people, each with a link to give"
+    },
+    {
+     "formFactor": "chat",
+     "ref": "",
+     "how": "The request as a card with Give and Ask a question"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "\"Aisha for Harbour Taxis, 4 to 22 Jan?\" with Yes and Later"
+    }
+   ],
+   "alternatives": [
+    "week-capacity",
+    "suggested-people-and-times",
+    "approvals",
+    "days-off-in-the-plan"
+   ],
+   "states": [
+    "default",
+    "nothing-asked",
+    "answer",
+    "two-people",
+    "nobody-free",
+    "found"
+   ],
+   "height": 800,
+   "width": "full",
+   "apps": [
+    "projects",
+    "hr",
+    "support",
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/calendar-booking/team-schedulers/ask-for-people.html",
+   "preview": "web/calendar-booking/team-schedulers/previews/ask-for-people.jpg",
+   "previewSize": [
+    1200,
+    800
+   ],
+   "previewPhone": "web/calendar-booking/team-schedulers/previews/ask-for-people-phone.jpg"
   },
   {
    "id": "hour-that-suits-all-zones",

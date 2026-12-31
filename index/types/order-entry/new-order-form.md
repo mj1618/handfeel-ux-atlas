@@ -3,7 +3,7 @@
 
 Choose the customer, add products line by line, then choose how it is paid.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/order-entry.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/order-entry.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops and wholesalers whose staff take orders by phone, mail or at the counter.
@@ -89,3 +89,4 @@ One column. Each line takes two rows: name above, price, amount and total below.
 - [Quotes and approvals by customers](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes.md): Price a job for a customer, and let them ask, choose, accept and sign.
 - Alternative to [Product picker dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-entry/product-picker.md): A dialog to search, tick products and versions, or scan them, then add all at once.
 - Alternative to [Single-product order form](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-entry/single-product-form.md): One product, its choices, the amount and the address on one page with a live price.
+- Alternative to [Hold an item for a buyer](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-entry/hold-for-a-buyer.md): Take one item off sale for a named buyer until a day, with or without a deposit.

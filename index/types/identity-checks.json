@@ -3,7 +3,7 @@
  "name": "Identity verification (ID and selfie)",
  "section": "auth",
  "job": "Let someone prove who they are, know what happens to their data, and carry on.",
- "summary": "ID photo, selfie, phone handover, typed details, digital ID, waiting, refusal and review.",
+ "summary": "ID photo, selfie, phone handover, typed details, digital ID, pose, waiting, refusal, and review of people and companies.",
  "usefulness": 50,
  "aka": [
   "identity verification",
@@ -19,7 +19,25 @@
   "ID upload",
   "onboarding check",
   "seller verification",
-  "age verification"
+  "age verification",
+  "KYB",
+  "know your business",
+  "business verification",
+  "company check",
+  "beneficial owners",
+  "UBO check",
+  "sanctions screening",
+  "PEP check",
+  "KYC case review",
+  "KYC review queue",
+  "analyst case",
+  "onboarding case",
+  "photo verification",
+  "verified badge",
+  "verified profile photo",
+  "video selfie",
+  "pose selfie",
+  "selfie badge"
  ],
  "tags": [
   "identity",
@@ -70,6 +88,16 @@
    "if": "Your own team decides the doubtful cases",
    "use": "manual-id-review",
    "because": "Everything needed for one decision is on one screen."
+  },
+  {
+   "if": "A company wants an account, and you must know who stands behind it",
+   "use": "company-owners-and-matches",
+   "because": "Owners, list matches and papers are one case, and it cannot be approved while something is open."
+  },
+  {
+   "if": "People only need to trust that a profile photo is real",
+   "use": "copy-a-pose",
+   "because": "No ID is shown and it takes ten seconds. It says nothing about the name."
   }
  ],
  "compare": {
@@ -145,6 +173,22 @@
     "High, with training",
     "Tired or uneven decisions",
     "Medium"
+   ],
+   "company-owners-and-matches": [
+    "Your team",
+    "Owners and papers of the company",
+    "None, a team works 10 minutes",
+    "High, if owners are complete",
+    "Clearing a real match by habit",
+    "High: register and list data"
+   ],
+   "copy-a-pose": [
+    "The person",
+    "One selfie in a pose",
+    "10 seconds",
+    "Only that the photo is them",
+    "Taken for a check of the name",
+    "Medium: a face service"
    ]
   }
  },
@@ -156,7 +200,9 @@
   "How long photos are kept, written with a number of days",
   "A badge \"Verified\" with its date on the public profile",
   "Reading the chip of a passport with the phone",
-  "Asking at sign-up, or only before the first payout"
+  "Asking at sign-up, or only before the first payout",
+  "One photo in the pose, or a short video that shows the move into it",
+  "Ownership as a chart, or as an indented list with the share in all"
  ],
  "pitfalls": [
   "Asking for an ID at sign-up when it is only needed for payouts. Ask when it matters, and say why.",
@@ -169,7 +215,10 @@
   "Blocking the whole account during the check. Say what works already.",
   "Names compared letter by letter. Accents, middle names and order differ every day.",
   "Unlimited tries, or a limit that is told only after the last one.",
-  "Showing the full ID to every colleague. Limit it to reviewers and record who looked."
+  "Showing the full ID to every colleague. Limit it to reviewers and record who looked.",
+  "A mark on a photo that people read as \"ID checked\". Say in the mark itself what was checked and what was not.",
+  "Clearing a list match by its name alone. Compare birth date, place and number, and keep the reason.",
+  "Stopping at the first company in the chain. Multiply the shares until you reach people."
  ],
  "usedIn": [
   "sign-up",
@@ -181,7 +230,8 @@
   "extra-checks",
   "device-permission-prompts",
   "approvals",
-  "privacy-choices"
+  "privacy-choices",
+  "feed-controls"
  ],
  "sources": [
   {
@@ -230,6 +280,30 @@
    "publisher": "Didit",
    "howUsed": "Reviewers see the warnings that brought a case to them, approve, decline with a reason or ask for a step again, and leave notes.",
    "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Assessing OFAC name matches",
+   "url": "https://ofac.treasury.gov/faqs/5",
+   "publisher": "Office of Foreign Assets Control",
+   "howUsed": "How a list match is cleared: compare birth date, numbers, nationality and address, not only the name, and keep a record.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Beneficial ownership",
+   "url": "https://en.wikipedia.org/wiki/Beneficial_ownership",
+   "publisher": "Wikipedia",
+   "howUsed": "The line at more than 25% of shares or votes, as the United Kingdom has it, used in the company check.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Bumble will soon let users get verified",
+   "url": "https://techcrunch.com/2016/09/22/bumble-will-soon-let-users-get-verified-in-an-effort-to-squash-impersonators",
+   "publisher": "TechCrunch",
+   "howUsed": "Copying one of many poses given at random, compared with the profile photos, for a mark on the profile.",
+   "accessed": "2026-12-31",
    "verified": true
   }
  ],
@@ -1227,7 +1301,12 @@
     "commerce",
     "property"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "identity-checks/company-owners-and-matches",
+     "as": "alternative"
+    }
+   ],
    "path": "web/auth/identity-checks/manual-id-review.html",
    "preview": "web/auth/identity-checks/previews/manual-id-review.jpg",
    "previewSize": [
@@ -1235,6 +1314,239 @@
     800
    ],
    "previewPhone": "web/auth/identity-checks/previews/manual-id-review-phone.jpg"
+  },
+  {
+   "id": "company-owners-and-matches",
+   "name": "Company check with owners and list matches",
+   "usefulness": 33,
+   "idea": "For your team: who owns the company, each match on a list to clear, then a decision with a risk level.",
+   "bestFor": "Marketplaces, banks, payment and business services that must know the people behind a company.",
+   "avoidWhen": "Customers are private people, or a service decides every case for you.",
+   "tradeoffs": {
+    "gains": [
+     "The real owners are found behind a second company",
+     "Each match is answered by itself, with the reason kept",
+     "Approve comes only when nothing is open"
+    ],
+    "costs": [
+     "Needs data from a register and from the lists",
+     "Reviewers need training, and a true match has legal duties",
+     "A long chain of companies does not fit one screen"
+    ]
+   },
+   "seenIn": [
+    "Compliance teams of banks and marketplaces, by the steps the US sanctions office describes"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Company name, what it wants, how long it waits, its number",
+     "\"Who owns it\": a chart from the company down to people, each box with name, share in all and one sign: ID checked, 1 match to clear, no check needed",
+     "\"Matches on lists\": one box per match with a question as title, then our owner and the list entry side by side, and Same or Differs at the end of each line",
+     "Papers: what each one shows, and its date",
+     "At the right, always in view: what is still open, or the risk level with Approve. Ask for more and Refuse are always there"
+    ],
+    "flow": [
+     "Read \"2 still open\" and the two red boxes in the chart.",
+     "Compare birth date, place and passport with the list entry. Press Not the same person or Same person.",
+     "The box folds to one line with the reason, who and when. The next match gets the focus.",
+     "With nothing open, the risk is suggested. Keep it or raise it, then press Approve.",
+     "Something missing: Ask for more, tick what, read the email, Send and wait."
+    ],
+    "behaviour": [
+     "Share in all = the shares along the chain multiplied: 70% of a company that holds 40% is 28%.",
+     "Everybody with more than 25% in all needs an ID check. The others are shown and need none. Take the limit from your own law.",
+     "The questions for each match stand in the order name, birth date, place, number. Differences are bold, sameness is quiet.",
+     "A true match on a sanctions list ends it: no risk level, only Refuse and report. The seller is told in general words.",
+     "A political role is allowed, but makes the risk medium or higher. Lower levels cannot be chosen then.",
+     "The risk level sets when you look again: 3 years, 1 year or 6 months in the demo. A new owner or a changed list opens the case at once.",
+     "An owner who is not known counts as open, until the paper has been asked for.",
+     "Every answer can be changed until the decision, and the decision can be undone for 10 seconds."
+    ],
+    "states": [
+     "default: two matches to clear",
+     "all-cleared: medium risk suggested",
+     "on-the-list: a true match, cannot be approved",
+     "owner-unknown: 40% has no known owner",
+     "ask-for-more: what to ask, with the email",
+     "approved: when you look again"
+    ],
+    "keyboard": [
+     "Tab: matches first, then the decision",
+     "Enter: press the answer; the focus goes to the next match, then to the decision",
+     "Escape: close a dialog without a decision"
+    ],
+    "phone": "The chart becomes an indented list with the same boxes. Under the name it says how much is open, and the decision stands at the end. Fine for reading and for one match, not for a day of cases.",
+    "a11y": [
+     "The chart is a list inside a list, so the chain is heard in order",
+     "Result words, never only a red line",
+     "After each answer the number still open is announced"
+    ],
+    "copy": [
+     "Ask a question: \"Is Daniel Ferrow on the sanctions list?\", not \"Hit 92%\"",
+     "\"Not the same person\", not \"False positive\"",
+     "\"28% in all\", then \"70% of Halden\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "tablet",
+     "ref": "list-and-detail-on-tablet",
+     "how": "The chart on top, one match at a time below it"
+    },
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Read the case and answer one match. Approve waits for a large screen"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "Only a note that a case has waited too long"
+    }
+   ],
+   "alternatives": [
+    "manual-id-review",
+    "approvals/approvals-inbox",
+    "customer-profiles/duplicate-review-list"
+   ],
+   "states": [
+    "default",
+    "all-cleared",
+    "on-the-list",
+    "owner-unknown",
+    "ask-for-more",
+    "approved"
+   ],
+   "height": 800,
+   "width": "full",
+   "apps": [
+    "banking",
+    "commerce",
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/auth/identity-checks/company-owners-and-matches.html",
+   "preview": "web/auth/identity-checks/previews/company-owners-and-matches.jpg",
+   "previewSize": [
+    1200,
+    800
+   ],
+   "previewPhone": "web/auth/identity-checks/previews/company-owners-and-matches-phone.jpg"
+  },
+  {
+   "id": "copy-a-pose",
+   "name": "Copy a pose for a verified photo",
+   "usefulness": 29,
+   "idea": "Copy the pose you are shown. It proves you are the person in your profile photo, without an ID.",
+   "bestFor": "Dating, marketplaces, rides, room sharing and communities: strangers meet, and false photos are the worry.",
+   "avoidWhen": "You must know the legal name or the age: that needs an ID.",
+   "tradeoffs": {
+    "gains": [
+     "Nothing secret is shown, so more people do it",
+     "An old or stolen photo cannot copy a new pose",
+     "Others see a mark, and can read what it means"
+    ],
+    "costs": [
+     "Says nothing about name, age or honesty",
+     "Some people cannot make some poses, so offer another",
+     "Good fakes get better: add a short video where money is at stake"
+    ]
+   },
+   "seenIn": [
+    "Bumble (pose given at random, mark on the profile)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title \"Copy this pose\" and one line why, with \"No ID needed\"",
+     "Left, small: a plain figure in the pose, with the pose in words above it",
+     "Right, large: yourself in the camera, with one line of help in the picture",
+     "Take the photo, and Another pose",
+     "Photo or Short video",
+     "What happens to the picture"
+    ],
+    "flow": [
+     "See the pose, get into it, press Take the photo.",
+     "3, 2, 1, the photo is taken. Profile photo and new picture stand side by side for a few seconds.",
+     "Good: your profile as others see it, with the mark behind your name.",
+     "Press the mark: when it was checked, and what was not checked.",
+     "Change the photo later: the mark is off until you copy a new pose, or you keep the old photo."
+    ],
+    "behaviour": [
+     "The pose is picked at random from many. It is never the same twice in a row.",
+     "Another pose can be asked for as often as you like, without a reason.",
+     "Two things are checked: is it the pose, and is it the person in the profile photo. Each has its own message.",
+     "Short video: 3 seconds, starting with the hands down. The move is the proof.",
+     "The picture is never shown on the profile and is deleted after the check.",
+     "A changed profile photo takes the mark away at once. Going back to the checked photo brings it back.",
+     "A photo taken in the app says so and shows its age: \"Photo taken in the app today\", \"Photo from March 2025\".",
+     "No number of tries is counted, and a failed try changes nothing on the profile."
+    ],
+    "states": [
+     "default: the pose and the camera",
+     "short-video: film the move",
+     "pose-not-seen: the hand is missing, try again",
+     "no-face-in-photo: the profile shows a logo",
+     "verified: the profile with the mark",
+     "photo-changed: the mark is off"
+    ],
+    "keyboard": [
+     "Tab: Take the photo, Another pose, Photo or Short video",
+     "Enter or Space: starts the 3 seconds",
+     "Escape: closes the explanation of the mark"
+    ],
+    "phone": "Made for it: example and camera stay side by side, so nobody has to remember the pose. The buttons go below each other.",
+    "a11y": [
+     "The pose is written, not only drawn",
+     "The seconds are spoken",
+     "Another pose for people who cannot raise a hand, and a person to write to when none works"
+    ],
+    "copy": [
+     "\"Copy this pose\", not \"Liveness check\"",
+     "\"We do not see the pose\", then what is missing",
+     "In the mark: \"We did not check her name or an ID.\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same page with the front camera; the usual place for it"
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "identity-checks/continue-on-phone",
+     "how": "Without a camera: scan a code and do it on the phone"
+    }
+   ],
+   "alternatives": [
+    "selfie-match",
+    "feed-controls/verified-badge",
+    "identity-checks/id-photo-capture"
+   ],
+   "states": [
+    "default",
+    "short-video",
+    "pose-not-seen",
+    "no-face-in-photo",
+    "verified",
+    "photo-changed"
+   ],
+   "height": 660,
+   "width": "container",
+   "apps": [
+    "any",
+    "commerce"
+   ],
+   "linkedFrom": [],
+   "path": "web/auth/identity-checks/copy-a-pose.html",
+   "preview": "web/auth/identity-checks/previews/copy-a-pose.jpg",
+   "previewSize": [
+    680,
+    665
+   ],
+   "previewPhone": "web/auth/identity-checks/previews/copy-a-pose-phone.jpg"
   }
  ],
  "created": "2026-12-28",

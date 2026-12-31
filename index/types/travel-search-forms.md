@@ -4,7 +4,7 @@
 Say where, when and with how many people, or what kind of trip, and start the search.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 53 of 100, which is how likely a normal product needs this. Also called: travel search, trip search, flight search form, hotel search bar, booking search bar, destination search, where when who, check-in check-out search, multi-city search, flexible dates search, car hire search, train search, search widget with tabs, trips by theme, tour finder, tour operator website, travel agency website, tours by interest, tailor-made trip, trip enquiry form, departure dates.
+8 options, most useful first. Usefulness 53 of 100, which is how likely a normal product needs this. Also called: travel search, trip search, flight search form, hotel search bar, booking search bar, destination search, where when who, check-in check-out search, multi-city search, flexible dates search, car hire search, train search, search widget with tabs, trips by theme, tour finder, tour operator website, travel agency website, tours by interest, tailor-made trip, trip enquiry form, departure dates, explore map, explore destinations, anywhere search, where can I go, inspiration map, price map, destinations by budget.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If round trips and business travel have more than one stop: **Multi-city search form** (`multi-city-form`). A row for each flight, and the next start fills itself in.
 - If wishes such as a kitchen or a price limit matter as much as the dates: **Describe your trip in a sentence** (`describe-your-trip`). One sentence holds everything, and people see how it was understood.
 - If you sell ready trips, and people know what they like but not where to go: **Start with the kind of trip** (`trips-by-theme`). Kind, month and budget lead to trips with dates, and the rest to a request.
+- If people have a budget and free days but no place in mind: **Where can I go map** (`map-with-prices`). It turns the search round: home and budget in, places with prices out.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Step-by-step trip search | 1 question | About 7 | Exact or none yet | Made for it | Medium: steps and Back |
 | Start with the kind of trip | Kind, month, budget | About 3 | Fixed departures | Two columns, then a list | Medium: trips sorted by theme |
 | Flexible dates search | Length and months | About 5 | Length and month, or give or take | Works well, long page | High: prices for each date |
+| Where can I go map | Home, month, budget | About 3 | A month, or any month | Map on top, list below | High: prices for every place |
 | Multi-city search form | 3 fields for each flight | About 14 for 3 flights | Exact, in order | A card for each flight | High: linked rows |
 | Describe your trip in a sentence | One sentence | 1, after typing | Any way you say it | Good with dictation | High: must understand text |
 
@@ -56,12 +58,17 @@ Choose walking, food or with children, a month and a budget, and see ready trips
 Say a weekend in March or a week in May. You get the cheapest dates, not a calendar. Best for: Leisure trips where the price decides: holidays, city breaks, visits to family. Avoid when: Fixed dates, such as business trips and weddings, or prices that hardly change.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-search-forms/flexible-dates.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/travel-search-forms/previews/flexible-dates.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/travel-search-forms/previews/flexible-dates-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/travel-search-forms/flexible-dates.html)
 
-### 6. Multi-city search form (`multi-city-form`)
+### 6. Where can I go map (`map-with-prices`)
+
+Give your airport, month and budget. A map shows the price to every place you can reach. Best for: Airlines, rail and travel sites whose visitors have a budget and free days, but no place in mind. Avoid when: You sell few places, or people already know where they go. Then a map is a detour.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-search-forms/map-with-prices.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/travel-search-forms/previews/map-with-prices.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/travel-search-forms/previews/map-with-prices-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/travel-search-forms/map-with-prices.html)
+
+### 7. Multi-city search form (`multi-city-form`)
 
 One row for each flight. The next one starts where the last one ended. Best for: Business travel, round trips, and trips that fly home from another city. Avoid when: Plain returns. Then two extra rows are only in the way.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-search-forms/multi-city-form.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/travel-search-forms/previews/multi-city-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/travel-search-forms/previews/multi-city-form-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/travel-search-forms/multi-city-form.html)
 
-### 7. Describe your trip in a sentence (`describe-your-trip`)
+### 8. Describe your trip in a sentence (`describe-your-trip`)
 
 Type or dictate one sentence. It shows the place, dates, people and wishes it understood. Best for: People with several wishes at once, and beginners who do not know the filters. Avoid when: Plain searches with fixed dates, where three presses are quicker than a sentence.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-search-forms/describe-your-trip.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/travel-search-forms/previews/describe-your-trip.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/travel-search-forms/previews/describe-your-trip-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/travel-search-forms/describe-your-trip.html)
@@ -79,9 +86,10 @@ Type or dictate one sentence. It shows the place, dates, people and wishes it un
 - Placeholder text that looks like an answer. People think Auckland is already filled in.
 - Understanding a sentence wrongly and not showing it. Always show the parts, each one press from being changed.
 - Themes with a pretty picture and nothing behind them for the chosen month. Show how many trips there are, and what comes close.
+- A map with prices that vanish when they are over the budget. Keep the place as a dot, and say how much more it is.
 
 ## Often used with it
 
-[Travel and availability results pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-results-pages.md), [Hero sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/heroes.md), [Landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages.md), [Date ranges and periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md), [Search and pick fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes.md), [My bookings and trips pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages.md), [Archive, print, swap, lock and other single-job buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/single-job-buttons.md), [Traveller details and places](https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details.md), [Flight fares and baggage](https://mj1618.github.io/handfeel-ux-atlas/index/types/fare-choices.md), [Car hire and taxi websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/car-hire-and-taxi-websites.md), [Airline, airport, train and bus websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/airline-train-and-bus-websites.md)
+[Travel and availability results pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-results-pages.md), [Hero sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/heroes.md), [Landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages.md), [Date ranges and periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md), [Search and pick fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes.md), [My bookings and trips pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages.md), [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md), [Archive, print, swap, lock and other single-job buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/single-job-buttons.md), [Traveller details and places](https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details.md), [Flight fares and baggage](https://mj1618.github.io/handfeel-ux-atlas/index/types/fare-choices.md), [Car hire and taxi websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/car-hire-and-taxi-websites.md), [Airline, airport, train and bus websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/airline-train-and-bus-websites.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=travel-search-forms. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-search-forms.json

@@ -160,7 +160,7 @@ Generated from `map/feedback.json` and the files. Mapped: we know it exists. Bui
 | Recording indicator `recording-indicator` | element | 25 | reviewed | `voice-attention-ring` | 0 of 4 | Shows that camera, microphone or screen is in use, with stop |
 | Keep this change? `revert-countdown` | component | 25 | mapped |  | 0 of 2 | Goes back by itself unless you confirm in time |
 | Is this a scam? checker `scam-checker` | component | 25 | mapped |  | 0 of 3 | Hand in a message, link, number or screenshot and hear if it looks like a scam and what to do |
-| Video tutorials list `video-tutorials` | page | 25 | mapped |  | 0 of 3 | Short films that show how to do things |
+| Video tutorials list `video-tutorials` | page | 25 | built | `help-centres` | 1 of 4 | Short films that show how to do things |
 | Break reminder `break-reminder` | component | 24 | mapped |  | 0 of 9 | Says it is time to stop or rest |
 | Full-screen alert `critical-alert` | screen | 24 | mapped |  | 1 of 3 | Breaks through silence for alarms and danger |
 | Daily goals `daily-quest` | component | 24 | mapped |  | 0 of 3 | Small goals for today with a count or reward |

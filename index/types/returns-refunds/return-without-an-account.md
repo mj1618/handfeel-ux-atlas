@@ -3,7 +3,7 @@
 
 Order number and email open the return. No sign-in, and a return number at the end.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops where most people buy as guests, and shops that must offer a simple way to withdraw from a sale.

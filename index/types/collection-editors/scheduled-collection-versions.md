@@ -3,7 +3,7 @@
 
 Seasons on a time line. Each version has its own products and dates.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/collection-editors.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/collection-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops with seasons, holidays and campaigns that are prepared weeks ahead.

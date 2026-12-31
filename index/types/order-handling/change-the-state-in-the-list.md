@@ -3,7 +3,7 @@
 
 Change the status in the row, or tick several orders and change them together.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops with their own steps, where orders move back and forth and staff know which status comes next.

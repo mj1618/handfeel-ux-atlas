@@ -3,7 +3,7 @@
 
 Departures in time order, earlier and later; the chosen one’s tickets stay beside it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-results-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-results-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Trains, coaches, ferries and shuttles that run all day, and people who travel the same way often

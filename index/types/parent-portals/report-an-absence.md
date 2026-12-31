@@ -82,3 +82,4 @@ The same order in one column, buttons 48 px high, the send button over the full 
 - [Leave request with balance](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave/leave-request-with-balance.md) in Leave and absence: A short form; beside it the days it costs, what is left, and who else is away.
 - [Attendance and staff activity](https://mj1618.github.io/handfeel-ux-atlas/index/types/attendance.md): See who is here, who is late, and how much each person got done.
 - [Parent portal by child](https://mj1618.github.io/handfeel-ux-atlas/index/types/parent-portals/parent-portal-by-child.md): A tab per child: what needs your answer on top, then dates, marks and news.
+- Alternative to [School bus with child on or off](https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status/child-on-the-school-bus.md) in Flight and ride status: Minutes to your stop, each child as on or off the bus, and a button for “Not riding today”.

@@ -3,7 +3,7 @@
 
 Your own questions stand as a list, or as ticks at the edge. Press one to go to that place.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Long working chats, where people come back to an answer from an hour ago
@@ -85,3 +85,4 @@ No column and no ticks. In the head stand up, “5 of 12” and down. “5 of 12
 - [Documentation pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md): Find the exact piece I need, copy it, and get back to work.
 - [Ask about selected text](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers/ask-about-selected-text.md) in AI answers and sources: Select words in an answer and ask about them beside it. The main chat stays as it is.
 - [Thread side panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads/thread-side-panel.md) in Conversations and threads: Replies to one message open beside the channel, not in it.
+- Alternative to [Agreed so far](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages/agreed-so-far.md): Cards beside the chat hold what was agreed, what is open and how far you are.

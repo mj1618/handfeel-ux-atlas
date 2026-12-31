@@ -74,4 +74,4 @@ One column: status and task first, then the steps, then what was sent.
 
 - [Seller registration in steps](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-onboarding/seller-registration-steps.md): Five short steps, from business to papers, then a date for the answer.
 - [Verification pending](https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks/verification-pending.md) in Identity verification (ID and selfie): Shows since when we check, until when, what you can do now and what waits.
-- Alternative to [Supplier approval with bank check](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers/supplier-approval.md) in Working with suppliers: Go through a new supplier's checks. The call about the bank account comes first.
+- Alternative to [Supplier approval and changed bank details](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers/supplier-approval.md) in Working with suppliers: Check a new supplier, or a new bank account of a known one. The call to a number you trust comes first.

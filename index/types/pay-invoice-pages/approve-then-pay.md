@@ -3,7 +3,7 @@
 
 Check the invoice, add a note, and send it to a colleague who pays.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages.md
 Rebuild it with the product's own components. 
 
 A new idea of this atlas, not seen in a product yet. An invoice page only offers Pay, and approval lives in the accounting tools of larger companies. A small company forwards the email, and the payer has to ask whether it is right. Here the invoice page takes the approval, the note and the booking, and hands them to the payer. Closest: approving from an email, and naming another payer. We found no product where the receiver does both on the page. It could fail if the link reaches the wrong hands, or if approvals must stay in the company system.

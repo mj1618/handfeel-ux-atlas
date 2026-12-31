@@ -3,7 +3,7 @@
 
 All costs of a trip in one table with one total, sent for approval together.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses.md
 Rebuild it with the product's own components. 
 
 - Best for: Trips, events and months with several receipts, driving and daily allowance, approved as one thing.
@@ -84,6 +84,7 @@ Lines become cards with name and amount on top, date and way of payment below. T
 - [Receipt photo expense claim](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses/receipt-photo-claim.md): Photograph a receipt, check what was read, and send the claim.
 - [Receipt matching for card purchases](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses/card-receipt-matching.md): The card lists every purchase; add receipts and each finds its own.
 - [Expandable line items](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items/line-opens-in-full.md) in Repeating rows and line items: Each line is one short row; press it to open all its fields.
+- Alternative to [Business trip request (pre-trip approval)](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses/ask-before-a-trip.md): Say why, when and what it will cost; the travel rules answer beside it before anybody books.
 - Alternative to [Expense list](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-cards/expense-list.md) in Company cards: Every cost as a row with kind, receipt and state. Figures on top filter what is missing.
 - Alternative to [Mileage from a map route](https://mj1618.github.io/handfeel-ux-atlas/index/types/expense-logs/mileage-from-a-map-route.md) in Mileage, petty cash and transaction rules: Pick where you started and went; the map gives the distance and the amount to claim.
 

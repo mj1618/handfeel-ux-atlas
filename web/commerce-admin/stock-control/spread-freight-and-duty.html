@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Landed cost split</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; }
+.wrap { max-width: 1120px; margin-inline: auto; width: 100%; }
+h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; text-wrap: balance; } h2 { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); } h1:focus, h2:focus { outline: none; }
+.head { display: grid; gap: 4px; } .head p, .mute { color: var(--text-muted); } .small { font-size: var(--fs-13); line-height: var(--lh-13); } .warn { color: var(--warn); } .bad { color: var(--bad); }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 48px; align-items: start; } .cols > * { min-width: 0; }
+.blk { display: grid; gap: 12px; } .blk > * { min-width: 0; } .blk + .blk { margin-top: 32px; } .blk[hidden] { display: none; }
+.side { display: grid; gap: 16px; padding: 20px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); position: sticky; top: 24px; } .side .ui-totals { width: 100%; }
+.big { font: var(--fw-strong) 28px/34px var(--font-display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.after { display: grid; gap: 24px; max-width: 640px; }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: 28px; } .side { position: static; } }
+@media (max-width: 640px) { h1 { font-size: 22px; line-height: 28px; } main:has(.go) { padding-bottom: 104px; } .go { position: fixed; z-index: 4; inset: auto 0 0; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line-press); background: var(--surface); } }
+
+  .pic { flex: none; display: block; width: 40px; height: 40px; padding: 4px; border-radius: var(--r-md); background: var(--surface-2); color: color-mix(in oklab, var(--text) 62%, var(--surface)); fill: var(--tone); stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; }
+  .pic--red { --tone: color-mix(in oklab, var(--bad) 45%, var(--surface)); } .pic--blue { --tone: color-mix(in oklab, var(--info) 45%, var(--surface)); } .pic--sun { --tone: color-mix(in oklab, var(--warn) 45%, var(--surface)); } .pic--leaf { --tone: color-mix(in oklab, var(--good) 40%, var(--surface)); } .pic--wood { --tone: color-mix(in oklab, var(--warn) 24%, var(--surface)); } .pic--plain { --tone: var(--surface); }
+.costs { border-top: 1px solid var(--line-press); } .costs > li { display: grid; grid-template-columns: minmax(0, 1fr) 132px auto 36px; gap: 8px 20px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); } .costs b { font-weight: var(--fw-medium); } .costs .ui-segment button { white-space: nowrap; }
+.prod { display: flex; align-items: center; gap: 12px; min-width: 0; } .extra { display: block; color: var(--text-muted); font-size: var(--fs-12); line-height: 16px; white-space: normal; } .new { font-weight: var(--fw-strong); } .low { color: var(--warn); font-weight: var(--fw-medium); } .wt { display: flex; align-items: center; gap: 8px; margin-top: 4px; font-size: var(--fs-13); } .wt .ui-control { width: 104px; }
+.foot { position: sticky; z-index: 4; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding: 14px 0; background: var(--surface); border-top: 1px solid var(--line-press); } .foot p { flex: 1 1 260px; min-width: 0; } main.ui-page { padding-bottom: 0; }
+.ui-table { table-layout: auto; } .ui-table td { vertical-align: middle; }
+.ph { display: none; } @media (max-width: 640px) { .ph { display: inline; } .costs > li { grid-template-columns: minmax(0, 1fr) 116px 40px; } .costs .ui-segment { grid-row: 2; grid-column: 1 / -1; display: flex; } .costs .ui-segment button { flex: 1; } .costs [data-del] { grid-row: 1; grid-column: 3; } .foot .ui-btn { width: 100%; } .foot { padding: 10px 0; } }
+</style>
+</head>
+<body>
+<main class="ui-page wrap">
+  <header class="head"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#po">Purchase orders</a></li><li><a href="#po">PO-1182</a></li></ol></nav><h1 id="h" tabindex="-1">What these goods really cost</h1><p id="lead">160 pieces from Larkfield Toys, received today. Prices without tax.</p></header>
+  <section aria-labelledby="ch"><div class="ui-heading"><h2 id="ch">Costs to share out</h2><button class="ui-btn ui-btn--sm" id="add"><i data-ui-icon="plus sm"></i>Add a cost</button></div><ul class="costs" id="costs" style="margin-top:12px"></ul></section>
+  <section aria-labelledby="gh"><h2 id="gh" style="margin-bottom:12px">New cost of each product</h2><div class="ui-tablewrap"><table class="ui-table ui-table--reflow" aria-labelledby="gh"><thead><tr><th>Product</th><th class="is-num">Paid for one</th><th class="is-num">Share for one</th><th class="is-num">Real cost</th><th class="is-num">Sells for</th><th class="is-num">You keep</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+  <div class="foot" data-ui-foot><p id="sum" aria-live="polite"></p><button class="ui-btn ui-btn--primary ui-btn--lg" id="save">Save the new costs</button></div>
+</main>
+<script>
+{
+  /* Pinecone Outdoor Toys, the same purchase order as in Receive purchase order. Pieces that arrived: 160 */
+  const DRAW = {
+    boxkite: '<path d="M14 6l14 3v11l-14-3zM28 9l8-4v11l-8 4zM14 27l14 3v11l-14-3zM28 30l8-4v11l-8 4z"/><path d="M14 17v10M28 20v10M36 16v10" fill="none"/>',
+    kite: '<path d="M24 6L5 28l19-6 19 6z"/><path d="M24 6v16M24 22c0 8 6 6 5 12s-5 4-4 9" fill="none"/>',
+    bottle: '<path d="M18 6h8v7h-8zM15 13h14a4 4 0 0 1 4 4v21a4 4 0 0 1-4 4H15a4 4 0 0 1-4-4V17a4 4 0 0 1 4-4z"/><path d="M11 23h22M11 33h22" fill="none"/><circle cx="39" cy="10" r="3"/>',
+    chalk: '<path d="M10 20V9h6v11M18 20V6h6v14M26 20V9h6v11M34 20V12h5v8"/><path d="M7 20h34v20H7z"/>',
+    hoop: '<path fill-rule="evenodd" d="M24 6a18 18 0 1 0 0 36 18 18 0 0 0 0-36zm0 5a13 13 0 1 1 0 26 13 13 0 0 1 0-26z"/>',
+    glove: '<path d="M14 42V29l-6-8c-2-3 2-6 4-3l4 4V9a3 3 0 0 1 6 0v9-11a3 3 0 0 1 6 0v11-8a3 3 0 0 1 6 0v18c0 6-3 8-3 14z"/><path d="M14 36h17" fill="none"/>'
+  };
+  const by = (id) => document.getElementById(id), esc = ui.escape, money = (n) => ui.money(n), LOW = 40;
+  const WAYS = { value: 'By value', weight: 'By weight', number: 'By number' };
+  const GOODS = [['KTB', 'Box kite', 'Red', 'boxkite', 'red', 36, 14, 34.95, .45], ['KTD', 'Delta kite', 'Rainbow', 'kite', 'blue', 20, 11, 27.95, .3], ['BUB', 'Bubble refill', '1 litre', 'bottle', 'blue', 24, 2.6, 8.95, 1.1], ['CHK', 'Pavement chalk', '20 sticks', 'chalk', 'sun', 48, 2.2, 6.95, .9], ['HPL', 'Hula hoop', '90 cm', 'hoop', 'blue', 20, 4.4, 12.95, .25], ['GLV', 'Gardening gloves', 'Ages 4 to 6', 'glove', 'leaf', 12, 3, 9.95, .08]];
+  let G, C, saved, uid = 0; const cost = (name, note, cents, way, short) => ({ id: ++uid, name, note, cents, way, short });
+  const read = (t) => { const s = t.replace(/[$,\s]/g, ''); return /^\d+(\.\d{1,2})?$/.test(s) ? Math.round(+s * 100) : null; };
+  /* Shares are whole cents per line; the cents left by rounding go to the lines that lost most, so the sum is exact. */
+  const share = (c) => { const w = G.map((g) => (c.way === 'value' ? g.n * g.cost : c.way === 'weight' ? g.n * (g.kg || 0) : g.n)), t = w.reduce((a, b) => a + b, 0); if (!t) return w.map(() => 0); const raw = w.map((v) => c.cents * v / t), out = raw.map(Math.floor); let rest = c.cents - out.reduce((a, b) => a + b, 0); raw.map((r, i) => [r - out[i], i]).sort((a, b) => b[0] - a[0]).slice(0, rest).forEach(([, i]) => { out[i]++; }); return out; };
+  const keep = (p, c) => Math.round((p - c) / p * 100), noWeight = () => C.some((c) => c.way === 'weight' && c.cents) && G.some((g) => !g.kg), badCost = () => C.find((c) => c.cents === null || !c.name.trim());
+  function costs() { by('costs').innerHTML = C.map((c) => `<li data-id="${c.id}"><div>${c.own ? `<input class="ui-input ui-input--sm" data-name value="${esc(c.name)}" placeholder="Insurance" aria-label="Name of this cost">` : `<b>${esc(c.name)}</b><p class="mute small">${c.note}</p>`}</div><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" data-sum inputmode="decimal" autocomplete="off" value="${c.cents === null ? '' : ui.money(c.cents / 100, '')}" aria-label="${esc(c.name || 'New cost')}, amount"></div><span class="ui-segment" role="group" aria-label="Share out ${esc(c.name || 'this cost')}">${Object.entries(WAYS).map(([k, l]) => `<button type="button" aria-pressed="${c.way === k}" data-value="${k}">${l}</button>`).join('')}</span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-del aria-label="Remove ${esc(c.name || 'this cost')}">${ui.icon('x', 'sm')}</button></li>`).join('') || '<li><span class="mute">No costs yet. Add the freight bill, duty or handling.</span></li>'; }
+  function rows() { by('rows').innerHTML = G.map((g, i) => `<tr data-i="${i}"><td data-m="title"><span class="prod"><svg class="pic pic--${g.tone}" viewBox="0 0 48 48" aria-hidden="true">${DRAW[g.art]}</svg><span><span>${g.name}, ${g.ver}</span><small class="mute" style="display:block">${g.n} pieces</small>${g.miss ? `<span class="wt"><label for="w${i}">Weight of one</label><span class="ui-control ui-control--sm"><input class="ui-input ui-input--num" id="w${i}" data-kg inputmode="numeric" autocomplete="off"><span class="ui-control__affix">g</span></span></span>` : ''}</span></span></td><td class="is-num" data-m="meta">${money(g.cost)}<span class="ph"></span></td><td class="is-num"></td><td class="is-num new" data-m="end"></td><td class="is-num">${money(g.price)}</td><td class="is-num" data-m="meta-end"></td></tr>`).join(''); }
+  function update() {
+    const parts = C.map((c) => share({ ...c, cents: c.cents ?? 0 })), sum = C.reduce((a, c) => a + (c.cents ?? 0), 0), goods = G.reduce((a, g) => a + g.n * g.cost, 0), block = noWeight(); let low = 0;
+    document.querySelectorAll('#rows tr').forEach((tr, i) => { const g = G[i], ex = parts.reduce((a, p) => a + p[i], 0) / 100 / g.n, real = g.cost + ex, was = keep(g.price, g.cost), is = keep(g.price, real), t = tr.children, wait = C.some((c) => c.way === 'weight' && c.cents) && !g.kg; if (is < LOW) low++;
+      t[2].innerHTML = wait ? '<span class="low">Weight missing</span>' : `+ ${money(ex)}<span class="extra">${C.map((c, n) => (parts[n][i] ? `${esc((c.short || c.name || 'other').toLowerCase())} ${ui.money(parts[n][i] / 100 / g.n, '')}` : '')).filter(Boolean).join(', ')}</span>`; t[1].lastElementChild.textContent = wait ? ', weight missing' : ` paid, + ${money(ex)}`; t[3].textContent = money(real); t[5].innerHTML = `${was !== is ? `<span class="mute">${was}% → </span>` : ''}<span class="${is < LOW ? 'low' : ''}">${is}%</span>`; });
+    by('sum').innerHTML = `<b>${money(sum / 100)}</b> shared out on ${money(goods)} of goods${block ? '<br><span class="small warn">One weight is missing, so freight is not right yet</span>' : low ? `<br><span class="small warn">${low === 1 ? '1 product keeps' : `${low} products keep`} less than ${LOW}%</span>` : ''}`;
+    by('save').disabled = saved; by('save').textContent = saved ? 'Saved' : 'Save the new costs'; }
+  const dirty = () => { saved = false; update(); }, item = (e) => C.find((c) => c.id === +e.target.closest('li').dataset.id);
+  by('costs').addEventListener('input', (e) => { const c = item(e); if (e.target.matches('[data-sum]')) { c.cents = read(e.target.value); if (c.cents !== null) e.target.removeAttribute('aria-invalid'); } if (e.target.matches('[data-name]')) c.name = e.target.value; dirty(); });
+  by('costs').addEventListener('change', (e) => { if (e.target.matches('[data-sum]')) { const c = item(e); if (c.cents === null) e.target.setAttribute('aria-invalid', 'true'); else ui.write(e.target, ui.money(c.cents / 100, '')); } });
+  by('costs').addEventListener('ui:change', (e) => { if (e.detail?.value in WAYS) { item(e).way = e.detail.value; dirty(); } });
+  by('costs').addEventListener('click', (e) => { if (!e.target.closest('[data-del]')) return; const c = item(e), at = C.indexOf(c); C.splice(at, 1); costs(); dirty(); by('add').focus(); ui.toast(`${c.name || 'Cost'} removed`, { action: 'Undo', onAction() { C.splice(at, 0, c); costs(); dirty(); } }); });
+  by('rows').addEventListener('input', (e) => { if (e.target.matches('[data-kg]')) { const v = +e.target.value.trim(); G[+e.target.closest('tr').dataset.i].kg = v > 0 ? v / 1000 : 0; dirty(); } });
+  by('add').onclick = () => { C.push({ ...cost('', '', null, 'value'), own: true }); costs(); dirty(); document.querySelector('#costs li:last-child [data-name]').focus(); };
+  by('save').onclick = () => { const b = badCost(); if (b) { const li = document.querySelector(`[data-id="${b.id}"]`), f = b.name.trim() ? li.querySelector('[data-sum]') : li.querySelector('[data-name]'); f.setAttribute('aria-invalid', 'true'); return f.focus(); } if (noWeight()) return document.querySelector('[data-kg]')?.focus();
+    const n = by('save'); n.setAttribute('aria-busy', 'true'); setTimeout(() => { n.removeAttribute('aria-busy'); saved = true; update(); ui.toast('New costs saved for 160 pieces', { action: 'Undo', ms: 10000, onAction: dirty }); }, 500); };
+  function show() { const s = ui.state; G = GOODS.map(([id, name, ver, art, tone, n, c, price, kg]) => ({ id, name, ver, art, tone, n, cost: c, price, kg })); C = [cost('Freight', 'Bill 8841, Tasman Freight', 18600, 'weight'), cost('Import duty', 'Customs entry, 21 December', 5080, 'value', 'duty'), cost('Unloading', 'Two hours', 3200, 'number')]; saved = s === 'saved';
+    if (s === 'all-by-value') C.forEach((c) => { c.way = 'value'; }); if (s === 'weight-missing') { G[5].kg = 0; G[5].miss = true; } if (s === 'no-costs') C = []; costs(); rows(); update(); }
+  show(); document.addEventListener('ui:state', show);
+}
+</script>
+</body>
+</html>

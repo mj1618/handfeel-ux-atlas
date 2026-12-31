@@ -85,6 +85,6 @@ Short form: place, team, played, goal difference, points. "All columns" scrolls 
 ## Also consider
 
 - [Leaderboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists/leaderboard.md): People in order of their score: the top five, then your own place with its neighbours.
-- [Bump chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/places-in-a-ranking.md) in Line charts and trends: Height is the place, first to twelfth, so you see who overtook whom and when.
+- [Bump chart and ribbon chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/places-in-a-ranking.md) in Line charts and trends: Height is the place, so you see who overtook whom; switch to ribbons as wide as the amounts.
 - [Sortable table with sticky header](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/sort-and-compare.md) in Data tables: Click a column header to sort. Header, first column and totals stay in view.
 - [Live-updating table](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/live-rows.md) in Data tables: Figures change by themselves and are marked; rows only move when you press Sort again.

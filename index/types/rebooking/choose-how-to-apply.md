@@ -3,7 +3,7 @@
 
 Before the form starts, four ways stand side by side with how long each takes.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rebooking.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rebooking.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Claims, applications and complaints that everybody must be able to make: public offices, insurers, airlines, banks.

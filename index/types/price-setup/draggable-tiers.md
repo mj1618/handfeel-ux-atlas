@@ -3,7 +3,7 @@
 
 Drag the lines between blocks to move where each price starts.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/price-setup.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/price-setup.md
 Rebuild it with the product's own components. Not tested yet.
 
 A new idea of this atlas, not seen in a product yet. Tier tables show numbers but not the shape, and the sliders on price pages only let a buyer choose an amount. Here the person who sets the prices moves the borders. The closest things are the tier table in billing systems and gradient editors in drawing tools. It fails where tiers are many or numbers are already decided, and exact values still need a field.

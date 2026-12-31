@@ -253,12 +253,12 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Wait or approval in a flow `wait-step` | component | 28 | built | `automation-steps` | 2 of 3 | Hold until a time or until someone says yes |
 | Role play with an AI `ai-role-play` | screen | 27 | built | `ai-tutors` | 3 of 3 | Practise a hard talk and see how it went |
 | Backup and restore dialog `backup-and-restore-dialog` | screen | 27 | mapped |  | 0 of 0 | Choose parts, format and place |
-| Intents and use cases of a bot `bot-intent-list` | screen | 27 | mapped |  | 0 of 2 | Lists what people come for, with examples and what the bot does for each |
+| Intents and use cases of a bot `bot-intent-list` | screen | 27 | built | `chatbot-builders` | 1 of 2 | Lists what people come for, with examples and what the bot does for each |
 | Escalation policy `escalation-policy` | component | 27 | built | `alert-watch` | 1 of 3 | Who is called next when nobody answers |
 | Grant access wizard `grant-access-wizard` | flow | 27 | mapped |  | 0 of 0 | Pick things, people and rights |
 | Problem solver from a photo `homework-solver` | flow | 27 | built | `ai-tutors` | 4 of 4 | Photo of a task gives steps, or hints first |
 | Merge conflict resolver `merge-conflict-resolver` | screen | 27 | mapped |  | 0 of 3 | Choose between two versions of the same lines |
-| Reference picture for a prompt `reference-picture-input` | component | 27 | mapped |  | 0 of 2 | Show a picture and say what to copy from it |
+| Reference picture for a prompt `reference-picture-input` | component | 27 | built | `ai-generators` | 1 of 2 | Show a picture and say what to copy from it |
 | Service map `service-map` | screen | 27 | built | `software-catalogues` | 3 of 6 | How services depend on each other and which one hurts |
 | AI video maker `video-generator` | screen | 27 | built | `ai-video-and-music` | 4 of 4 | Make a short clip from words or a picture |
 | Agent status sign `agent-status-glyph` | element | 26 | built | `avatars` | 1 of 4 | Tiny sign for working, needs you, done or failed |
@@ -275,13 +275,13 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Dependency risks `dependency-risks` | screen | 26 | mapped |  | 0 of 0 | Package, hole, licence and upgrade |
 | Design tokens page `design-tokens-page` | page | 26 | built | `design-system-sites` | 3 of 3 | Colours, sizes and spaces with their names |
 | Developer toolbar `dev-toolbar` | component | 26 | mapped |  | 0 of 3 | Tools at the page edge that only the team sees |
-| Show the AI your camera or screen `live-camera-ai` | screen | 26 | mapped |  | 0 of 3 | Talk about what the camera or screen shows, live |
+| Show the AI your camera or screen `live-camera-ai` | screen | 26 | built | `prompt-boxes` | 1 of 3 | Talk about what the camera or screen shows, live |
 | Demo page of a model `model-demo-page` | page | 26 | mapped |  | 0 of 2 | Give input, press run, see output |
 | Things found in a picture `object-detection-overlay` | component | 26 | mapped |  | 0 of 2 | Boxes with names over what the machine saw |
 | Query history and saved queries `query-history` | component | 26 | mapped |  | 0 of 3 | Find and share a query from before |
 | Queue monitor `queue-monitor` | screen | 26 | mapped |  | 1 of 2 | Jobs waiting, failed and tried again |
 | Release approval `release-approval` | component | 26 | mapped |  | 0 of 3 | Hold a release until checks and people agree |
-| Search test for AI sources `retrieval-test` | screen | 26 | mapped |  | 0 of 2 | See which passages a question finds, with their scores |
+| Search test for AI sources `retrieval-test` | screen | 26 | built | `assistant-setup` | 1 of 2 | See which passages a question finds, with their scores |
 | Runbook `runbook` | screen | 26 | mapped |  | 0 of 3 | Steps to follow under stress, some with a button |
 | Software service catalogue `software-service-catalogue` | screen | 26 | built | `software-catalogues` | 3 of 3 | What runs here, who owns it, where the documents are |
 | Output fields for an AI `structured-output-builder` | component | 26 | mapped |  | 0 of 3 | Say which fields to pull out and of what kind |
@@ -297,13 +297,13 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Test case runner `test-case-runner` | screen | 25 | built | `software-testing` | 2 of 2 | Steps, pass or fail, bug |
 | Website change alert `website-change-alert` | screen | 25 | mapped |  | 0 of 0 | What changed on a page |
 | Activity bar `activity-bar` | component | 24 | reviewed | `sidebars` | 1 of 3 | Thin strip of icons that switches the side panel |
-| Where an agent should work `agent-workplace-picker` | component | 24 | mapped |  | 0 of 2 | Before an AI job starts: new or running session, and which branch, folder or fresh copy it may change |
-| Saved sign-ins for an AI browser `ai-browser-sign-ins` | screen | 24 | mapped |  | 0 of 4 | Sign in to sites once so an agent can use them; see the sites kept and remove one or all |
+| Where an agent should work `agent-workplace-picker` | component | 24 | built | `agent-work` | 1 of 2 | Before an AI job starts: new or running session, and which branch, folder or fresh copy it may change |
+| Saved sign-ins for an AI browser `ai-browser-sign-ins` | screen | 24 | built | `ai-settings` | 1 of 4 | Sign in to sites once so an agent can use them; see the sites kept and remove one or all |
 | Allowed addresses list `allowed-addresses` | component | 24 | built | `domain-settings` | 1 of 3 | Which sites or networks may connect |
 | API version picker `api-version-picker` | component | 24 | mapped |  | 1 of 2 | Read or use the right version of an interface |
 | Who last changed each line `blame-view` | component | 24 | built | `code-history-and-branches` | 1 of 3 | Author, date and reason per line |
 | Certificate expiry list `certificates` | screen | 24 | mapped |  | 0 of 0 | Name, days left and renew |
-| What was agreed in a chat `chat-memory-canvas` | component | 24 | mapped |  | 0 of 2 | Points settled so far, as cards to correct |
+| What was agreed in a chat `chat-memory-canvas` | component | 24 | built | `ai-assistant-pages` | 1 of 2 | Points settled so far, as cards to correct |
 | Cloud console home `cloud-console-home` | screen | 24 | reviewed | `app-home-pages` | 1 of 4 | Many services, found by search and favourites |
 | Code file page `code-file-page` | page | 24 | mapped |  | 0 of 2 | One file with history and links to lines |
 | Code folding `code-folding` | element | 24 | mapped |  | 0 of 2 | Hide the inside of a block |
@@ -318,7 +318,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Screen size and device bar `device-emulator-bar` | component | 24 | mapped |  | 0 of 3 | See a page as on another device or slow line |
 | Enriched table `enriched-table` | screen | 24 | built | `customer-lists` | 1 of 1 | Looks up missing facts per row |
 | Error code reference `error-code-page` | page | 24 | mapped |  | 0 of 2 | Look up what an error means and how to fix it |
-| Browser extension side panel `extension-side-panel` | component | 24 | mapped |  | 0 of 2 | A tool that stays beside every page |
+| Browser extension side panel `extension-side-panel` | component | 24 | built | `app-shells` | 1 of 3 | A tool that stays beside every page |
 | What failures have in common `failure-correlation` | component | 24 | reviewed | `log-explorers` `heatmap-outlier-explainer` | 1 of 2 | Find the field that differs in the bad cases |
 | Highlighted parts of a text `highlighted-entities` | component | 24 | mapped |  | 0 of 2 | Words coloured by kind: names, places, mood |
 | Hover documentation `hover-documentation` | component | 24 | mapped |  | 0 of 2 | Meaning and type of the word under the pointer |
@@ -338,7 +338,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Split editor `split-editor` | layout | 24 | built | `windows-and-panels` | 1 of 4 | Several files side by side |
 | What to do when a step fails `step-error-path` | component | 24 | mapped |  | 0 of 2 | Try again, skip, or take another way |
 | Tab order editor `tab-order-editor` | component | 24 | mapped |  | 0 of 2 | Set in which order the keyboard moves through a form |
-| Voice agent builder `voice-agent-builder` | screen | 24 | mapped |  | 0 of 3 | Set up an AI that answers the phone, and call it to test |
+| Voice agent builder `voice-agent-builder` | screen | 24 | built | `chatbot-builders` | 1 of 3 | Set up an AI that answers the phone, and call it to test |
 | Webhook tester `webhook-tester` | screen | 24 | mapped |  | 0 of 2 | An address that shows what arrives |
 | Mark where the AI shortened its memory `ai-memory-shortened-mark` | element | 23 | mapped |  | 0 of 1 | Line in a long talk or run: what came before is now only a summary; open it to see what was kept |
 | Editor margin `editor-gutter` | component | 23 | mapped |  | 0 of 2 | Line numbers, folds, changes and stop points beside the code |

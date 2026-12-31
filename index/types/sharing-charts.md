@@ -4,7 +4,7 @@
 Show a chart to other people, in a message or on paper, and talk about it.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 29 of 100, which is how likely a normal product needs this. Also called: chart in a message, chart unfurl, chart card in chat, chart in email, comments on a chart, chart discussion, annotation thread, chart annotations, print dashboard, dashboard PDF, share a chart, export dashboard.
+7 options, most useful first. Usefulness 29 of 100, which is how likely a normal product needs this. Also called: chart in a message, chart unfurl, chart card in chat, chart in email, comments on a chart, chart discussion, annotation thread, chart annotations, print dashboard, dashboard PDF, share a chart, export dashboard, dashboard snapshot, shared snapshot of a dashboard, point-in-time copy, frozen dashboard, share link that expires, public dashboard link.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people discuss the chart as a whole, or with different filters: **Comments panel beside a chart** (`comments-panel-beside-a-chart`). All comments can be read in a row, and each brings back the view it was written about.
 - If somebody wants the dashboard on the table in a meeting: **One-page dashboard print** (`one-page-dashboard-print`). One sheet is read. The preview says at once when the type gets too small.
 - If the dashboard has several tabs or long tables, and goes out as a file: **Dashboard PDF with a page per tab** (`dashboard-pdf-page-per-tab`). Every tab gets its own page, and long tables carry on with their headings.
+- If somebody outside should explore the figures as they were on one day: **Frozen copy of a dashboard (snapshot)** (`frozen-copy-with-end-date`). They can point and filter without an account, nothing changes under your notes, and the link ends by itself.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Comments panel beside a chart | Yes | Yes | Talk, ask, bring back views | Longer discussions | Good, comments below |
 | One-page dashboard print | No, as printed | No | Read, write on it | Meetings, wall, folder | For setting up only |
 | Dashboard PDF with a page per tab | No, as printed | No | Leaf through | Board pack, monthly report | For setting up only |
+| Frozen copy of a dashboard (snapshot) | No, one day kept | No, until the link ends | Point, filter, read notes | Clients, reviews, proof of a day | Good, notes below |
 
 ## Options
 
@@ -59,6 +61,11 @@ Tick what goes on the sheet. It is laid out again for paper and always fits on o
 Each tab of the dashboard becomes its own page. Long tables carry on over the next one. Best for: Monthly reports, board packs and files that are kept. Avoid when: One look is enough: a single sheet is more likely to be read.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/sharing-charts/dashboard-pdf-page-per-tab.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/sharing-charts/previews/dashboard-pdf-page-per-tab.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/sharing-charts/previews/dashboard-pdf-page-per-tab-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/sharing-charts/dashboard-pdf-page-per-tab.html)
 
+### 7. Frozen copy of a dashboard (snapshot) (`frozen-copy-with-end-date`)
+
+A link opens the board as it was on one day; you can still filter it, until the link ends. Best for: Clients, accountants, investors and colleagues who should see and explore the figures of one day. Avoid when: People need today’s figures, or one chart is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/sharing-charts/frozen-copy-with-end-date.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/sharing-charts/previews/frozen-copy-with-end-date.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/sharing-charts/previews/frozen-copy-with-end-date-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/sharing-charts/frozen-copy-with-end-date.html)
+
 ## Pitfalls
 
 - A picture of a chart with no date. Two weeks later nobody knows which figures it showed.
@@ -70,9 +77,11 @@ Each tab of the dashboard becomes its own page. Long tables carry on over the ne
 - Printing the screen: menus, buttons and half a chart on the page. Lay the page out again for paper.
 - Colours that turn into the same grey on an office printer. Let people check it before they print.
 - A long table cut at the first screen or the first twenty rows without a word. Print it all, or say what is missing.
+- A link for everybody that never ends. Offer a last day first, and let the owner end it at once
+- A frozen copy that looks like the live board. Say the day on top, on every screen
 
 ## Often used with it
 
-[Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Analytics report pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages.md), [Digests and briefings](https://mj1618.github.io/handfeel-ux-atlas/index/types/digests.md), [Conversations and threads](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md), [Chart cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-cards.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [Report library pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-library-pages.md), [Article and blog post pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md), [Data stories and written reports](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-stories.md)
+[Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Analytics report pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages.md), [Digests and briefings](https://mj1618.github.io/handfeel-ux-atlas/index/types/digests.md), [Conversations and threads](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md), [Chart cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-cards.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [Report library pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-library-pages.md), [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md), [Article and blog post pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md), [Data stories and written reports](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-stories.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=sharing-charts. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/sharing-charts.json

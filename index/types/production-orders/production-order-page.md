@@ -3,7 +3,7 @@
 
 One batch on a page: how many are made, which parts are missing, what to do next.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/production-orders.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/production-orders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every business that makes goods in batches; the page the office opens all day.
@@ -82,3 +82,4 @@ One column. The main button fills the width under the progress; recording is a b
 - [Job sheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-sheets.md): Do a job on site or in the workshop, write down what was done, and have it signed off.
 - [Orders and dispatch](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling.md): Get every order packed, sent and settled on time, and notice the few that need a decision.
 - [Step-by-step work order](https://mj1618.github.io/handfeel-ux-atlas/index/types/production-orders/shop-floor-work-order.md): One step fills the screen: picture, three lines, and a large button for each piece done.
+- Alternative to [Temperature and time steps (ramp and hold)](https://mj1618.github.io/handfeel-ux-atlas/index/types/production-orders/temperature-and-time-steps.md): Set each step in a table or drag it on the curve; both always show the same program.

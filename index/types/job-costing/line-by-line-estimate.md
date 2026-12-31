@@ -3,7 +3,7 @@
 
 Type item, quantity, unit cost and markup per line, grouped by trade or by room.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/job-costing.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/job-costing.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Builders, fitters, agencies and workshops that price every job anew
@@ -87,5 +87,6 @@ Each line is a block: item on top, then quantity, unit, unit cost and markup sid
 - [Invoice editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md): Let someone make a correct invoice and send it to the customer.
 - [Editable tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
 - [Monthly budget grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts/monthly-budget-grid.md) in Budgets and cash forecasts: Type the budget month by month like a spreadsheet; totals and profit follow at once.
+- Alternative to [Cost catalogue with current prices](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-costing/cost-catalogue.md): One list of items with unit, price and date. A new price shows which open estimates it changes.
 - Alternative to [Good, better, best estimate](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-costing/good-better-best.md): Three versions of one job side by side; only the parts that differ are shown.
 - Alternative to [Quantity takeoff](https://mj1618.github.io/handfeel-ux-atlas/index/types/measure-on-maps-and-plans/quantity-takeoff.md) in Measure on maps and plans: Choose an item, mark it on the plan, and its quantity and price add up beside it.

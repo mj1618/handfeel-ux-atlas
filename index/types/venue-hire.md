@@ -4,7 +4,7 @@
 Book several things for one time and know the price.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-11 options, most useful first. Usefulness 36 of 100, which is how likely a normal product needs this. Also called: venue hire request, hall booking, room hire, space hire, building hire, function room enquiry, multi-resource booking, linked resources, ticket type editor, ticket tiers, allocation, sales window, organiser tools, group booking, private dining, party booking, group menu, price per person, hire our space, school visits, venue page, venue information, hall page, room capacity chart, capacity table, seating plans, room layouts, floor plan, conference rooms.
+12 options, most useful first. Usefulness 36 of 100, which is how likely a normal product needs this. Also called: venue hire request, hall booking, room hire, space hire, building hire, function room enquiry, multi-resource booking, linked resources, ticket type editor, ticket tiers, allocation, sales window, organiser tools, group booking, private dining, party booking, group menu, price per person, hire our space, school visits, venue page, venue information, hall page, room capacity chart, capacity table, seating plans, room layouts, floor plan, conference rooms, event floor plan, room layout planner, table layout, event diagram, seating chart, table plan, floor plan editor.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -20,6 +20,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you sell a few kinds of ticket for one event: **Ticket types as rows with limits** (`ticket-rows-with-limits`). Price, number and sale dates are read across one row.
 - If the price goes up as the event gets closer: **Early bird price levels that open in turn** (`price-levels-in-turn`). One level follows the other, so there is never a gap or two prices at once.
 - If seats are numbered and the front costs more: **Seat plan with price colours** (`seat-plan-with-prices`). You paint prices where people will sit, and see the income.
+- If the set-up is special, and tables, stage and buffet have to fit together: **Event floor plan with tables and chairs** (`place-tables-and-chairs`). You place each table yourself and see seats and walking room change.
 
 ## Compare
 
@@ -35,6 +36,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Repeating hire with a list of dates | Hirer | Dates that clash | Staff say yes | For all dates | Good, total stays visible | Medium |
 | Availability rows that show what blocks | Staff who plan | Why a time fails | At once | No | Fair, three narrow columns | High |
 | Early bird price levels that open in turn | Organiser | Price today | By itself, level by level | Rising steps | Good, long form | Medium |
+| Event floor plan with tables and chairs | Hirer, planner or venue staff | The room with its tables | Venue has the plan | No | Fair, better on a tablet | High |
 | Seat plan with price colours | Organiser | The hall in price colours | Saved | Per zone, and in total | Fair, row by row | High |
 
 ## Options
@@ -89,7 +91,12 @@ A row for each person, room and device. Move a frame and see what is in the way.
 Early bird, standard, last chance: when one is sold out or over, the next opens by itself. Best for: Conferences, festivals and courses that reward people who buy early. Avoid when: Every buyer pays the same, or tickets differ in what they give.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire/price-levels-in-turn.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/venue-hire/previews/price-levels-in-turn.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/venue-hire/previews/price-levels-in-turn-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/venue-hire/price-levels-in-turn.html)
 
-### 11. Seat plan with price colours (`seat-plan-with-prices`)
+### 11. Event floor plan with tables and chairs (`place-tables-and-chairs`)
+
+Drag tables, rows and a stage into the room. Seats and the way between them are counted. Best for: Halls, hotels and event planners who agree on the set-up of a dinner, a fair or a talk. Avoid when: The usual seating plans are enough, or nobody will set up the room by the drawing.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire/place-tables-and-chairs.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/venue-hire/previews/place-tables-and-chairs.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/venue-hire/previews/place-tables-and-chairs-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/venue-hire/place-tables-and-chairs.html)
+
+### 12. Seat plan with price colours (`seat-plan-with-prices`)
 
 Choose a price and paint seats or whole rows with it. The income adds up beside it. Best for: Theatres, halls and stadium stands with numbered seats. Avoid when: People sit where they like. Rows of tickets are enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire/seat-plan-with-prices.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/venue-hire/previews/seat-plan-with-prices.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/venue-hire/previews/seat-plan-with-prices-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/venue-hire/seat-plan-with-prices.html)
@@ -108,6 +115,7 @@ Choose a price and paint seats or whole rows with it. The income adds up beside 
 - Changing the price of seats or tickets that are already sold.
 - A price per person without the room in it, or a total nobody can divide in their head. Show both.
 - One capacity per room. A hall for 180 in rows holds 108 at tables, and that is what a dinner needs.
+- A floor plan that measures from table to table. People sit on chairs, so measure between the chairs.
 
 ## Often used with it
 

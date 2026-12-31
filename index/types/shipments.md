@@ -4,7 +4,7 @@
 Send goods to a customer or to another shop, in one or more parcels.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-9 options, most useful first. Usefulness 37 of 100, which is how likely a normal product needs this. Also called: create shipment, book a label, shipping label, partial fulfilment, split shipment, ship in parts, part shipment, stock transfer, inventory transfer, store transfer, stock move, landed cost at checkout, delivered duty paid, import duties, DDP, DAP.
+11 options, most useful first. Usefulness 37 of 100, which is how likely a normal product needs this. Also called: create shipment, book a label, shipping label, partial fulfilment, split shipment, ship in parts, part shipment, stock transfer, inventory transfer, store transfer, stock move, landed cost at checkout, delivered duty paid, import duties, DDP, DAP, rejected items, partial rejection, refused delivery, refused at delivery, proof of delivery, 3PL, third-party logistics, fulfilment partner, fulfilment service, warehouse partner, outsourced fulfilment.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,6 +18,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you have several shops and sales history: **Suggested stock transfers** (`suggested-transfers`). It names what to move, from where, and how long it then lasts.
 - If you sell abroad and can pay customs yourself: **Duties and import taxes at checkout** (`duties-at-checkout`). The total is the final price, and nobody refuses the parcel at the door.
 - If buyers abroad complain about the total, and both ways are possible: **Pay duties now or on delivery** (`choose-when-to-pay-duties`). Both prices stand side by side, with the wait and the courier’s fee.
+- If a partner stores and sends your goods: **Outside warehouse (3PL) orders** (`sent-by-an-outside-warehouse`). You see what they took, sent or refused, and where their count differs from yours.
+- If customers check the goods at the door and may refuse some: **Partly refused delivery** (`refused-at-the-door`). Reason and photo are taken on the spot, and bill, credit and stock follow.
 
 ## Compare
 
@@ -28,10 +30,12 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Duties and import taxes at checkout | Nothing, only the country | Customs rates per product | None | Product codes, a paying courier | Good |
 | Stock transfer between locations | Product, amount, places | You | Three per product | Stock per place | Fair, long |
 | Split shipment into parcels | What goes in which box | You, by dragging | One per item | Weight per product | Fair, with a menu |
+| Outside warehouse (3PL) orders | Which orders to hand over | The partner's answers | One for all | A connected partner | Good, cards |
 | Request stock from another shop | Who to ask, how many | The other shop | Two | Somebody who answers | Good, one screen |
 | Suggested shipping plan (split by location) | When it arrives | Stock in all places | One | Live stock per place | Good |
 | Suggested stock transfers | Yes or no per product | Sales of the last weeks | One per route | Sales history per place | Good |
 | Pay duties now or on delivery | Pay now or at the door | The buyer | None or one | Both kinds of courier service | Good |
+| Partly refused delivery | What was taken, and why not | The customer at the door | One | Phone with a camera | Made for it |
 
 ## Options
 
@@ -60,25 +64,35 @@ From here to there, how many of each. The other side counts and checks it in. Be
 Drag the items into parcels. Each shows its weight and gets its own label. Best for: Big, heavy or fragile orders that need more than one box. Avoid when: Nearly every order fits in one box, or the packing is done by weight alone.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/shipments/split-into-parcels.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/shipments/previews/split-into-parcels.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/shipments/previews/split-into-parcels-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/shipments/split-into-parcels.html)
 
-### 6. Request stock from another shop (`stock-request`)
+### 6. Outside warehouse (3PL) orders (`sent-by-an-outside-warehouse`)
+
+Hand orders to a partner, see which they took, sent or refused, and compare stock counts. Best for: Shops whose goods lie with a logistics partner that packs and ships for them. Avoid when: You pack yourself. Then the order list with labels is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/shipments/sent-by-an-outside-warehouse.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/shipments/previews/sent-by-an-outside-warehouse.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/shipments/previews/sent-by-an-outside-warehouse-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/shipments/sent-by-an-outside-warehouse.html)
+
+### 7. Request stock from another shop (`stock-request`)
 
 See who has one, ask for it, and that shop says yes, fewer or no. Best for: Shop floors with a customer waiting, and shops that guard their own stock. Avoid when: One person decides for all shops: then let them send without asking.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/shipments/stock-request.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/shipments/previews/stock-request.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/shipments/previews/stock-request-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/shipments/stock-request.html)
 
-### 7. Suggested shipping plan (split by location) (`suggested-split`)
+### 8. Suggested shipping plan (split by location) (`suggested-split`)
 
 Pick an arrival day and a price. Each plan already says which place sends what. Best for: Shops with several places and an honest stock count in each. Avoid when: You ship from one place, or orders rarely need splitting.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/shipments/suggested-split.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/shipments/previews/suggested-split.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/shipments/previews/suggested-split-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/shipments/suggested-split.html)
 
-### 8. Suggested stock transfers (`suggested-transfers`)
+### 9. Suggested stock transfers (`suggested-transfers`)
 
 It finds what runs out in one shop and lies still in another. You say yes. Best for: Three or more shops with the same products and a few weeks of sales. Avoid when: New shops without sales history, or products that are sold once.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/shipments/suggested-transfers.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/shipments/previews/suggested-transfers.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/shipments/previews/suggested-transfers-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/shipments/suggested-transfers.html)
 
-### 9. Pay duties now or on delivery (`choose-when-to-pay-duties`)
+### 10. Pay duties now or on delivery (`choose-when-to-pay-duties`)
 
 The buyer chooses: pay import charges now, or pay the courier more at the door. Best for: Countries where both work and buyers know how customs goes. Avoid when: You can always pay customs yourself: then do not ask, put it in the total.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/shipments/choose-when-to-pay-duties.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/shipments/previews/choose-when-to-pay-duties.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/shipments/previews/choose-when-to-pay-duties-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/shipments/choose-when-to-pay-duties.html)
+
+### 11. Partly refused delivery (`refused-at-the-door`)
+
+Count what the customer takes at the door; the rest gets a reason, a photo and a credit. Best for: Own drivers and deliveries that are checked at the door: furniture, food, building supplies, wholesale. Avoid when: Couriers leave parcels without a check. Then it is a return.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/shipments/refused-at-the-door.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/shipments/previews/refused-at-the-door.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/shipments/previews/refused-at-the-door-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/shipments/refused-at-the-door.html)
 
 ## Pitfalls
 
@@ -93,6 +107,9 @@ The buyer chooses: pay import charges now, or pay the courier more at the door. 
 - Calling an estimate final. Say "about" unless you pay the difference yourself.
 - Offering a service that cannot take the parcel. Show it switched off with the limit.
 - Dragging as the only way. Every item needs a Move button too.
+- Putting refused goods straight back on sale. Broken ones go to checking first.
+- Comparing your count with the partner's from another hour. Compare both at the same time of day.
+- "Handed over" shown as "sent". The partner can still refuse.
 
 ## Often used with it
 

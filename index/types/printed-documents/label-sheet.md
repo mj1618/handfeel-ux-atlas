@@ -85,7 +85,7 @@ Notes and the question after printing stand at the top. Then the numbers, then t
 
 - [Bulk shipping labels](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/bulk-labels.md) in Orders and dispatch: Buy and print all labels at once; only orders with a problem ask you something.
 - [Batch print](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents/batch-print.md): Tick orders and documents, see every page in the order it leaves the printer, then print all at once.
-- [Product and variant editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors.md): Add a product, with its pictures, price and versions, and keep it right.
+- [Product and variant editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors.md): Add a product with its pictures, price and versions, keep it right, and stop selling it.
 - Alternative to [QR code with link](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-marks/qr-code.md) in QR codes, barcodes, date tiles, icon tiles and level marks: A square code a phone camera opens, with the same link written below.
 - Alternative to [Barcode](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-marks/barcode.md) in QR codes, barcodes, date tiles, icon tiles and level marks: Bars for a hand scanner, with the number below to type.
 - Alternative to [Printed QR code](https://mj1618.github.io/handfeel-ux-atlas/index/types/paying-in-person/printed-qr-code.md) in Paying in person with a phone: One code on paper for every customer. They type the amount, and your phone shows it arrive.

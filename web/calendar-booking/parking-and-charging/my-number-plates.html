@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My number plates</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .np { display: grid; gap: var(--sp-5); width: 100%; max-width: 640px; margin: 0 auto; padding: var(--sp-8) var(--sp-5) 96px; } .np :is(h1, h2, p) { margin: 0; } h1 { font-size: var(--fs-24); line-height: 32px; }
+  .plate { display: inline-block; padding: 3px 10px; border: 2px solid var(--text); border-radius: var(--r-md); background: var(--surface); font: 600 20px/28px var(--font-mono); letter-spacing: .04em; white-space: nowrap; }
+  .cars { border: 0; margin: 0; padding: 0; min-width: 0; border-top: 1px solid var(--line); } .car { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; border-bottom: 1px solid var(--line); padding-right: var(--sp-2); } .car:has(:checked) { background: var(--wash-accent); } .car:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .car label { display: grid; grid-template-columns: auto 142px minmax(0, 1fr); gap: 2px var(--sp-4); align-items: center; padding: var(--sp-4) var(--sp-3); cursor: pointer; } .car label:hover { background: var(--wash-1); } .car .t { display: grid; gap: 1px; min-width: 0; overflow-wrap: anywhere; } .car .t b { font-size: var(--fs-16); line-height: 22px; } .car .t span { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .car .on { display: none; } .car:has(:checked) .on { display: block; color: var(--text); font-weight: 500; }
+  .now { display: grid; gap: var(--sp-3); } .now h2 { font-size: var(--fs-16); line-height: 24px; } .till { font-size: 32px; line-height: 40px; font-weight: 600; letter-spacing: -.02em; }
+  .pick { display: grid; gap: var(--sp-3); } .pick button { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--sp-3); align-items: center; padding: var(--sp-3) var(--sp-4); border: 1px solid var(--line-press); border-radius: var(--r-lg); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .pick button:hover { background: var(--wash-1); } .pick button:first-child { border: 2px solid var(--accent); background: var(--wash-accent); } .pick button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .pick span span { display: block; } .pick small { font-size: var(--fs-13); color: var(--text-muted); }
+  #plate { text-transform: uppercase; font-family: var(--font-mono); font-weight: 600; letter-spacing: .04em; } #plate::placeholder { font-weight: 400; }
+  @media (max-width: 640px) { .np { padding: var(--sp-5) var(--sp-4) 96px; } .car label { grid-template-columns: auto minmax(0, 1fr); padding-inline: var(--sp-2); } .car .t { grid-column: 2; } }
+</style>
+</head>
+<body>
+<main class="np">
+  <div class="ui-spread"><h1>Your cars</h1><button class="ui-btn" type="button" id="add"><i data-ui-icon="plus"></i>Add a car</button></div>
+  <fieldset class="cars" id="cars"><legend class="ui-sr">Car used when you park</legend></fieldset>
+  <div class="ui-empty" id="none" hidden><i data-ui-art="box"></i><h3>No cars yet</h3><p>Add the plate once. After that you only check it when you park.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" type="button" id="add1">Add a car</button></div></div>
+  <section class="now" id="now" aria-label="Park now"></section>
+</main>
+<div class="ui-menu" id="more" popover><button class="ui-menu__item" data-do="edit"><i data-ui-icon="edit"></i><span>Edit</span></button><button class="ui-menu__item ui-menu__item--danger" data-do="remove"><i data-ui-icon="trash"></i><span>Remove</span></button></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="ask" aria-labelledby="ask-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ask-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close" autofocus><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><p id="ask-p"></p><div class="pick" id="ask-c"></div></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="form" aria-labelledby="f-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="f-t">Add a car</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <form id="ff" novalidate><div class="ui-dialog__body ui-stack ui-stack--lg">
+    <div class="ui-field"><label class="ui-label" for="plate">Number plate</label><input class="ui-input ui-input--xl" id="plate" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC 123" aria-describedby="p-h p-e" autofocus><p class="ui-help" id="p-h">As on the car. Spaces do not matter.</p><p class="ui-error" id="p-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+    <div class="ui-field"><label class="ui-label" for="nick">What you call it <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="nick" maxlength="40" placeholder="Family van" autocomplete="off"></div>
+    <label class="ui-choice"><input class="ui-check" type="checkbox" id="temp"><span class="ui-choice__text"><span>Only for a few days</span><span class="ui-small ui-muted">A hire car or a visitor. It leaves the list by itself.</span></span></label>
+    <div class="ui-field" id="t-f" hidden><label class="ui-label" for="till">Last day</label><div class="ui-control" data-ui-date id="t-d"><input class="ui-input" id="till" data-value="2027-01-03" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+  </div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="save">Add car</button></div></form></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], ic = ui.icon, esc = ui.escape, st = ui.state, D = ui.date;
+const day = (iso) => { const d = D.fromIso(iso); return `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`; }, bare = (p) => p.toUpperCase().replace(/[^A-Z0-9]/g, '');
+/* near: the phone is connected to this car. busy: it stands somewhere else, paid by somebody in the household */
+let cars = [{ id: 1, p: '1QK 7TD', n: 'My car', who: 'You drove it last, on Wednesday' }, { id: 2, p: '1MC 4RP', n: 'Family van', who: 'Your phone is connected to it', near: true }, { id: 3, p: '1TS 8WL', n: 'Leo\u2019s car', who: 'Parked at Mill End Car Park until 11:40 am', busy: 'Leo paid for it at Mill End Car Park until 11:40 am' }, { id: 4, p: 'ZRB 209', n: 'Hire car', who: '', till: '2027-01-03' }];
+let on = 1, next = 5, menuFor = 0, edit = 0, paid = null; if (st === 'empty') cars = []; if (st === 'right-car') on = 2;
+const car = (id = on) => cars.find((c) => c.id === id), sub = (c) => (c.till ? `Leaves the list after ${day(c.till)}` : c.who);
+function list() {
+  $('#cars').hidden = !cars.length; $('#none').hidden = !!cars.length; $('#add').hidden = !cars.length;
+  $('#cars').innerHTML = '<legend class="ui-sr">Car used when you park</legend>' + cars.map((c) => `<div class="car"><label><input class="ui-radio ui-radio--lg" type="radio" name="c" value="${c.id}" ${c.id === on ? 'checked' : ''}><span><span class="plate">${esc(c.p)}</span></span><span class="t"><b>${esc(c.n || 'No name')}</b><span class="on">Used when you park</span>${sub(c) ? `<span>${esc(sub(c))}</span>` : ''}</span></label><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-menu="more" data-ui-align="end" data-car="${c.id}" aria-label="More for ${esc(c.p)}">${ic('more')}</button></div>`).join('');
+}
+function now() {
+  const c = car(); $('#now').hidden = !cars.length; if (!c) return;
+  $('#now').innerHTML = paid ? `<p class="ui-muted">Church Street, zone 4120</p><p class="till" id="till-h" tabindex="-1">Parked until 11:12 am</p><p class="ui-row ui-row--wrap"><span class="plate">${esc(paid.p)}</span><span>${esc(paid.n)}, $4.20 paid</span></p><div class="ui-row ui-row--wrap"><button class="ui-btn" type="button" id="swap">Wrong car? Change the plate</button></div>`
+    : `<h2>Park now: Church Street, zone 4120</h2><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" type="button" id="pay">Pay $4.20 for ${esc(c.p)}, 1 hour</button><p class="ui-small ui-muted">Until 11:12 am. Visa ending 4471.</p>`;
+}
+function done(c) { on = c.id; paid = c; list(); now(); $('#till-h').focus(); ui.settle($('#now')); ui.say(`${c.p} is parked until 11:12 am`); }
+function choose(title, text, order, word) { $('#ask-t').textContent = title; $('#ask-p').textContent = text; $('#ask-c').innerHTML = order.map((c) => `<button type="button" data-pay="${c.id}"><span class="plate">${esc(c.p)}</span><span><span class="ui-strong">${word} ${esc(c.n || c.p)}</span><small>${esc(c.busy || sub(c) || '')}</small></span></button>`).join(''); ui.open('ask'); }
+function pay() {
+  const c = car(), near = cars.find((x) => x.near);
+  if (c.busy) return choose('This car is parked somewhere else', `${c.busy}. Which car is here with you?`, [near, ...cars.filter((x) => x !== c && x !== near), c].filter(Boolean), 'Pay for');
+  if (near && near !== c) return choose('Which car is here with you?', `${c.p} is chosen, but your phone is connected to ${near.p}. The wrong plate can mean a fine.`, [near, c], 'Pay for');
+  $('#pay').setAttribute('aria-busy', 'true'); setTimeout(() => done(c), 600);
+}
+$('#now').addEventListener('click', (e) => { if (e.target.closest('#pay')) pay(); if (e.target.closest('#swap')) choose('Which car did you park?', 'The time and the price stay the same. You can change the plate once.', cars.filter((c) => c !== paid && !c.busy), 'It is'); });
+$('#ask-c').addEventListener('click', (e) => { const b = e.target.closest('[data-pay]'); if (!b) return; const c = car(+b.dataset.pay), was = paid; ui.close('ask'); done(c); if (was) ui.toast(`Changed to ${c.p}`, { kind: 'good' }); });
+$('#cars').addEventListener('change', (e) => { if (e.target.name === 'c') { on = +e.target.value; if (!paid) now(); } });
+$('#cars').addEventListener('click', (e) => { const b = e.target.closest('[data-car]'); if (b) menuFor = +b.dataset.car; });
+$('#more').addEventListener('click', (e) => { const w = e.target.closest('[data-do]')?.dataset.do, c = car(menuFor); if (!w || !c) return; if (w === 'edit') return openForm(c);
+  if (c.busy) { ui.toast(`${c.p} is parked until 11:40 am. Remove it after that.`, { kind: 'warn' }); return; }
+  const at = cars.indexOf(c), was = on; cars.splice(at, 1); if (on === c.id) on = cars[0]?.id; list(); now(); ($('#cars :checked') || $('#add1')).focus(); ui.toast(`${c.p} removed`, { action: 'Undo', onAction() { cars.splice(at, 0, c); on = was; list(); now(); } }); });
+/* ---- add and edit ---- */
+const err = (t) => { $('#p-e').hidden = !t; $('#p-h').hidden = !!t; $('#p-e span').textContent = t || ''; if (t) $('#plate').setAttribute('aria-invalid', 'true'); else $('#plate').removeAttribute('aria-invalid'); };
+const wrong = () => { const v = bare($('#plate').value), same = cars.find((c) => bare(c.p) === v && c.id !== edit); return v.length < 2 ? 'Write the plate as on the car' : same ? `${same.p} is already in your list${same.n ? `, as ${same.n}` : ''}` : ''; };
+function openForm(c) { edit = c?.id || 0; $('#f-t').textContent = c ? 'Edit car' : 'Add a car'; $('#save').textContent = c ? 'Save' : 'Add car'; $('#plate').value = c?.p || ''; $('#nick').value = c?.n || ''; $('#temp').checked = !!c?.till; $('#t-f').hidden = !c?.till; if (c?.till) $('#t-d').uiSet(c.till); err(); ui.open('form'); }
+$('#add').onclick = $('#add1').onclick = () => openForm(); $('#temp').onchange = (e) => { $('#t-f').hidden = !e.target.checked; }; $('#plate').onblur = () => { if ($('#plate').value) err(wrong()); }; $('#plate').oninput = () => { if (!$('#p-e').hidden && !wrong()) err(); };
+$('#ff').addEventListener('submit', (e) => { e.preventDefault(); const w = wrong(); err(w); if (w) { $('#plate').focus(); return; } if ($('#temp').checked && !$('#t-d').uiValue) { $('#till').focus(); return; }
+  const v = { p: $('#plate').value.trim().toUpperCase(), n: $('#nick').value.trim(), till: $('#temp').checked ? $('#t-d').uiValue : '' }; let c = car(edit); if (c) Object.assign(c, v); else { c = { id: next++, who: '', ...v }; cars.push(c); if (cars.length === 1) on = c.id; }
+  ui.close('form'); list(); now(); ui.toast(edit ? `${c.p} saved` : `${c.p} added`, { kind: 'good' }); });
+list(); now(); if (st === 'parked') { on = 2; paid = car(); list(); now(); }
+addEventListener('load', () => { if (st === 'wrong-car') pay(); if (st === 'parked-elsewhere') { on = 3; list(); now(); pay(); } if (st === 'add-a-car') openForm(); if (st === 'already-added') { openForm(); $('#plate').value = '1MC4RP'; err(wrong()); } });
+</script>
+</body>
+</html>

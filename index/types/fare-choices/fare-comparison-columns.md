@@ -3,7 +3,7 @@
 
 Light, Standard and Flex side by side, with the same rows in each. Choose a column.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/fare-choices.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/fare-choices.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Two to four ticket levels for a flight, train or ferry.
@@ -77,4 +77,5 @@ Cards that open: name, what it adds in a few words, and the price. The chosen ca
 - [Feature comparison table](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers/everything-compared.md) in Pricing and plan pickers: Every feature on its own row, with plan names and buttons that stay on top.
 - [Standard, Plus and VIP ticket cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/ticket-pickers/ticket-levels-as-cards.md) in Ticket type and quantity pickers: Levels side by side. Each card says what it adds to the one before.
 - Alternative to [Change flight list with price difference](https://mj1618.github.io/handfeel-ux-atlas/index/types/rebooking/change-flight-list.md) in Changed trips and cancelling: Pick a day, then a flight; each one shows what it costs more or gives back.
+- Alternative to [Fare rules in plain words](https://mj1618.github.io/handfeel-ux-atlas/index/types/fare-choices/rules-in-plain-words.md): Can I change, cancel, not turn up? A short answer with its cost, before and after you leave.
 - Alternative to [Price breakdown on press](https://mj1618.github.io/handfeel-ux-atlas/index/types/fare-choices/price-breakdown.md): Press a total and it opens into flights, nights, taxes and fees that add up to it.

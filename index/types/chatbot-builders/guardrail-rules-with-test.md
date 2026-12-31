@@ -3,7 +3,7 @@
 
 A list of topics it must not touch, what it says instead, and a box to try a question.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chatbot-builders.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chatbot-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any public assistant: health, law, prices of others and promises about money.
@@ -76,3 +76,5 @@ Try a question stands on top, the rules below.
 - [Content filter strength per kind](https://mj1618.github.io/handfeel-ux-atlas/index/types/chatbot-builders/content-filter-strength.md): Set insults, threats and the like to off, low, medium or high, and see which messages stop.
 - [AI agent with fixed steps](https://mj1618.github.io/handfeel-ux-atlas/index/types/chatbot-builders/ai-with-fixed-steps.md): The AI answers by itself, and you fix the steps only for topics that must go one way.
 - [Fix from a wrong answer](https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-setup/fix-from-wrong-answer.md) in AI assistant setup: Open a bad answer, see which text or rule caused it, and repair that.
+- Alternative to [Topics with examples](https://mj1618.github.io/handfeel-ux-atlas/index/types/chatbot-builders/topics-with-examples.md): A list of what people come for, each with sentences they write and what the bot does.
+- Alternative to [Phone agent with a test call](https://mj1618.github.io/handfeel-ux-atlas/index/types/chatbot-builders/phone-agent-with-test-call.md): Set voice, first sentence and turn-taking, then ring it and read every word.

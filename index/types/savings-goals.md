@@ -4,7 +4,7 @@
 Put money aside for something and see it grow.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 39 of 100, which is how likely a normal product needs this. Also called: savings pots, savings goal progress, spending goal jar, create savings pot, pot, vault, money pot, goals, envelopes, space, jar, goal thermometer, piggy bank, tip jar, savings buckets, sinking funds, goal tracker, save up goal.
+8 options, most useful first. Usefulness 39 of 100, which is how likely a normal product needs this. Also called: savings pots, savings goal progress, spending goal jar, create savings pot, pot, vault, money pot, goals, envelopes, space, jar, goal thermometer, piggy bank, tip jar, savings buckets, sinking funds, goal tracker, save up goal, bills pot, bills account, pay bills from a pot, direct debits from a pot, set-aside account, bill money.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If one savings account pays for many things: **Savings buckets with progress bars** (`savings-buckets`). One balance is split by name, and money without a goal is shared out in one go.
 - If a couple, family or group saves together: **Shared savings goal** (`shared-goal`). It shows who put in what, and taking money out needs a second yes.
 - If people keep dipping into their savings: **Locked savings pot until a date** (`locked-until-date`). Money goes in any time and comes out on the day they chose.
+- If money for rent and other bills keeps getting spent: **Bills paid from their own pot** (`bills-from-a-pot`). Bills are paid from a pot of their own, and it says what to put in each payday.
 
 ## Compare
 
@@ -23,6 +24,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|---|
 | Savings goals with progress rings | How far is each goal? | Rings with percentages | Two to eight | Seeing the ring grow | Good: one row each | Low |
 | New savings goal form with auto-save | What am I saving for? | Name and picture | One, being made | Auto-save from day one | Good: one column | Medium: repeating transfers |
+| Bills paid from their own pot | Are my bills covered? | The next bill at risk | One pot, many bills | Bills that pay themselves | Good: list by date | Medium: forecast, direct debits |
 | Savings goal with date forecast | When do I get there? | A date in large type | One | An earlier date | Good: slider under chart | Medium: forecast |
 | Savings buckets with progress bars | What is this money for? | Money without a goal | Up to thirty | Every dollar has a name | Fair: long list | Medium: splitting one balance |
 | Savings goal with a photo that fills up | How close is it? | Their own photo | One | A photo gaining colour | Best: fills the screen | Medium: photo upload |
@@ -41,27 +43,32 @@ One card per goal: a ring with the percentage, the amount, and when you get ther
 Name, picture, amount and auto-save on one page; a card beside it says when you get there. Best for: Creating a pot or goal in any savings, banking or budgeting app. Avoid when: People open pots in seconds without a plan: ask for the name only and offer the rest later.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals/new-goal-form.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/savings-goals/previews/new-goal-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/savings-goals/previews/new-goal-form-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/savings-goals/new-goal-form.html)
 
-### 3. Savings goal with date forecast (`date-forecast`)
+### 3. Bills paid from their own pot (`bills-from-a-pot`)
+
+Regular bills are paid from a pot. It says what to put in each payday, and warns before one is short. Best for: People who want to know what is left to spend after rent, power and insurance. Avoid when: Bills are few and small, or the money comes in on no fixed day.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals/bills-from-a-pot.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/savings-goals/previews/bills-from-a-pot.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/savings-goals/previews/bills-from-a-pot-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/savings-goals/bills-from-a-pot.html)
+
+### 4. Savings goal with date forecast (`date-forecast`)
 
 A date in large type. Slide the monthly amount and see the day you get there move. Best for: Goals with a date that matters: a trip, a wedding, a deposit, a tax bill. Avoid when: Money is put in now and then with no rhythm: the date would be a guess.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals/date-forecast.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/savings-goals/previews/date-forecast.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/savings-goals/previews/date-forecast-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/savings-goals/date-forecast.html)
 
-### 4. Savings buckets with progress bars (`savings-buckets`)
+### 5. Savings buckets with progress bars (`savings-buckets`)
 
 One savings account split into named bars. Share out what has no goal yet, all at once. Best for: One real account that pays for many things: yearly bills, repairs, trips, a buffer. Avoid when: Each goal is an account of its own with its own interest, or there is one goal only.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals/savings-buckets.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/savings-goals/previews/savings-buckets.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/savings-goals/previews/savings-buckets-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/savings-goals/savings-buckets.html)
 
-### 5. Savings goal with a photo that fills up (`picture-that-fills`)
+### 6. Savings goal with a photo that fills up (`picture-that-fills`)
 
 Your own photo turns from grey to colour, from the bottom up, as you save. Best for: One goal people care about: a holiday, a first car, a child's savings. Avoid when: Goals are dull or many (tax, rego, bills): a list with bars is quicker.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals/picture-that-fills.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/savings-goals/previews/picture-that-fills.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/savings-goals/previews/picture-that-fills-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/savings-goals/picture-that-fills.html)
 
-### 6. Shared savings goal (`shared-goal`)
+### 7. Shared savings goal (`shared-goal`)
 
 Several people fill one bar. See who put in what; taking money out needs a second yes. Best for: Couples, families, flatmates and friends saving for one thing. Avoid when: People share all their money: a joint account is simpler.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals/shared-goal.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/savings-goals/previews/shared-goal.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/savings-goals/previews/shared-goal-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/savings-goals/shared-goal.html)
 
-### 7. Locked savings pot until a date (`locked-until-date`)
+### 8. Locked savings pot until a date (`locked-until-date`)
 
 A lock and a date. Money goes in any time and comes out only on that day. Best for: People who spend what they can reach: tax money, gifts, rent in advance. Avoid when: The money may be needed at once, such as an emergency fund.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals/locked-until-date.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/savings-goals/previews/locked-until-date.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/savings-goals/previews/locked-until-date-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/savings-goals/locked-until-date.html)
@@ -77,6 +84,7 @@ A lock and a date. Money goes in any time and comes out only on that day. Best f
 - A locked pot with no way out in an emergency
 - A shared pot where anybody can take everything
 - Confetti at every deposit
+- A bills pot that gets the average month, without saying that a quarterly bill comes first
 
 ## Often used with it
 

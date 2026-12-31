@@ -3,7 +3,7 @@
 
 Each total is a tile in the colour of its line; press it to add the line or take it away.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-controls.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-controls.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Three to six totals of one unit above one chart: channels, shops, plans, campaigns

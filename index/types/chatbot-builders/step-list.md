@@ -3,7 +3,7 @@
 
 The bot says the steps from top to bottom; a step can wait for a certain answer.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chatbot-builders.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chatbot-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Short scripts of up to 20 steps, first bots, and building on a phone.

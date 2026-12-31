@@ -3,7 +3,7 @@
 
 Paste a chart link in the chat and it unfolds into a live chart with a button to open it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sharing-charts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sharing-charts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams that talk about their figures in a chat tool every day.
@@ -75,3 +75,4 @@ The avatar goes, the card takes the full width, the switch moves under the figur
 
 - [Chart picture in a message](https://mj1618.github.io/handfeel-ux-atlas/index/types/sharing-charts/chart-picture-in-a-message.md): A still picture of the chart in an email or chat, with the day it was taken.
 - [Embedded chart from another service](https://mj1618.github.io/handfeel-ux-atlas/index/types/digests/embedded-chart.md) in Digests and briefings: A picture of the chart first. The live one loads from the other service when you press.
+- Alternative to [Frozen copy of a dashboard (snapshot)](https://mj1618.github.io/handfeel-ux-atlas/index/types/sharing-charts/frozen-copy-with-end-date.md): A link opens the board as it was on one day; you can still filter it, until the link ends.

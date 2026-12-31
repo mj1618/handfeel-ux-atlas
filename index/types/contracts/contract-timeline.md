@@ -3,7 +3,7 @@
 
 Contracts as bars on a calendar, with a mark on the last day to give notice.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/contracts.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/contracts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Planning a year: seeing which contracts end together and how much money that is.

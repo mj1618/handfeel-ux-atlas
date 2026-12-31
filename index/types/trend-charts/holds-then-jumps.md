@@ -3,7 +3,7 @@
 
 The line stays flat until the day a value changes, then jumps, so you see how long it held.
 
-One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md
+One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Prices, interest and tax rates, stock levels, plan limits, settings, staff on duty

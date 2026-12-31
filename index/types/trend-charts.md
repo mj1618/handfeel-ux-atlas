@@ -3,8 +3,8 @@
 
 See how a number changes over time, and read any point exactly.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: trend-charts/range-with-from-and-to, trend-charts/bars-and-line, trend-charts/smooth-line-over-daily-values, trend-charts/find-one-line-among-many, trend-charts/holds-then-jumps, trend-charts/price-with-periods, trend-charts/places-in-a-ranking.
-16 options, most useful first. Usefulness 78 of 100, which is how likely a normal product needs this. Also called: line chart, line graph, area chart, time series, trend chart, multi-line chart, year over year chart, small multiples, annotated chart, forecast chart, chart with range slider, stacked area chart, stacked area graph, 100% stacked area chart, indexed chart, rebased chart, percent change chart, growth comparison chart, combo chart, combination chart, bar and line chart, column and line chart, dual axis chart, two axis chart, highlight a line, search in a chart, find a series, one line in colour, grey lines chart, spaghetti chart, range selector, chart range selector, range buttons, period buttons, period tabs, date range chart, from and to dates, 1M 3M 6M YTD 1Y All, stock chart range, time range picker, rolling average, moving average, 7-day average, smoothed line, smooth line chart, trend line over daily values, running mean, step line chart, step chart, stepped line, stepped line graph, stock level chart, price history chart, staircase chart, rate history, stock price chart, stock chart, share price chart, price chart with period switch, stock price chart with ranges, stock price page, candlestick chart, candles, OHLC chart, bump chart, rank chart, ranking over time, ribbon chart, position chart.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: trend-charts/range-with-from-and-to, trend-charts/bars-and-line, trend-charts/smooth-line-over-daily-values, trend-charts/find-one-line-among-many, trend-charts/holds-then-jumps, trend-charts/years-over-each-other, trend-charts/price-with-periods, trend-charts/candlestick-chart, trend-charts/places-in-a-ranking.
+18 options, most useful first. Usefulness 78 of 100, which is how likely a normal product needs this. Also called: line chart, line graph, area chart, time series, trend chart, multi-line chart, year over year chart, small multiples, annotated chart, forecast chart, chart with range slider, stacked area chart, stacked area graph, 100% stacked area chart, indexed chart, rebased chart, percent change chart, growth comparison chart, combo chart, combination chart, bar and line chart, column and line chart, dual axis chart, two axis chart, highlight a line, search in a chart, find a series, one line in colour, grey lines chart, spaghetti chart, range selector, chart range selector, range buttons, period buttons, period tabs, date range chart, from and to dates, 1M 3M 6M YTD 1Y All, stock chart range, time range picker, rolling average, moving average, 7-day average, smoothed line, smooth line chart, trend line over daily values, running mean, step line chart, step chart, stepped line, stepped line graph, stock level chart, price history chart, staircase chart, rate history, stock price chart, stock chart, share price chart, price chart with period switch, stock price chart with ranges, stock price page, candlestick chart, candles, OHLC chart, bump chart, rank chart, ranking over time, ribbon chart, position chart, candle chart, candlestick chart with indicators, candlestick chart with volume, Heikin-Ashi chart, hollow candles, price chart, seasonality chart, seasonal plot, seasonal chart, year overlay, years on top of each other, one line per year, usual range chart, ranked stacked bands, ranked area chart, stacked ordered area chart.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -24,7 +24,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people look for odd stretches in long data and want to go closer: **Line chart with range zoom** (`zoom-into-a-stretch`). They see all three years and drag to the part that looks odd. In the test it could add up 10 May to 20 June. If the dates are known, take range buttons.
 - If there are dozens of lines and each reader looks for their own one: **Line chart with one line highlighted by search** (`find-one-line-among-many`). Typing two letters lights the line up, and the grey rest shows whether it is large or small. Small charts take many screens for that.
 - If a price moves all the time and people ask how much it gained since a day: **Price chart with periods** (`price-with-periods`). Price and gain stand on top for each period, and a drag measures between any two days.
-- If the order matters more than the amounts: who overtook whom: **Bump chart** (`places-in-a-ranking`). Each place has its own height, so lines never lie on top of each other. Bands add the amounts.
+- If the order matters more than the amounts: who overtook whom: **Bump chart and ribbon chart** (`places-in-a-ranking`). Each place has its own height, so lines never lie on top of each other. Its ribbons add the amounts, the largest always on top.
+- If you have three years or more and ask what is normal for this month: **Seasonality chart (a line per year)** (`years-over-each-other`). All years lie on the same twelve months, so the season shows and an odd year stands out.
+- If people trade or study a price and need open, high, low and close: **Candlestick chart** (`candlestick-chart`). Every candle holds four prices, and its length, volume and averages are set beside it. For “how much did it gain” take the price chart.
 
 ## Compare
 
@@ -44,8 +46,10 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Indexed line chart | Which grew most since then? | Two to six, and the total | Point: percent and rounded amount | Yes, with 12 months per point | Two years for 12-month points | Good, start is typed |
 | Step line chart | What was it, and how long? | One | Point: value, dates, days held | Yes: every step is real | Date and value of each change | Very good |
 | Line chart with range zoom | What happened that week? | One, or two stretches | Choose a stretch, then point | Yes, after choosing a year earlier | Long, daily or finer | Works, exact dates are typed |
+| Seasonality chart (a line per year) | Is this month normal? | This year, 2 to 8 in grey | Point: value and usual range | Yes: same days in every year | Three years or more | Good, years in one row |
 | Price chart with periods | What is it worth, what gained? | One, or two in percent | Point: large figures on top | Yes, every price is real | Prices during the day | Very good, two ends to measure |
-| Bump chart | Who overtook whom? | Five to fifteen, some lit | Point: place and amount | Only says it is unfinished | One series per name | Good, names beside the chart |
+| Candlestick chart | How did each period trade? | 15 to 160 candles, two averages | Point: fixed line on top | Yes, every price is real | Four prices per period, volume | Good, swipe and tap |
+| Bump chart and ribbon chart | Who overtook whom? | Five to fifteen, some lit | Point: place and amount | Only says it is unfinished | One series per name | Good, names beside the chart |
 
 ## Options
 
@@ -119,14 +123,24 @@ The line stays flat until the day a value changes, then jumps, so you see how lo
 A slim chart of all the data below; drag its handles, or drag on the chart, to zoom in. Best for: Years of daily data, or anything finer: sales, energy, prices, traffic, measurements. Avoid when: There are fewer than about 60 points. A period menu is enough then. In the test: A tool more than a picture. It asks for a choice first and then answers questions the others cannot.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/zoom-into-a-stretch.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/previews/zoom-into-a-stretch.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/previews/zoom-into-a-stretch-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/zoom-into-a-stretch.html)
 
-### 15. Price chart with periods (`price-with-periods`)
+### 15. Seasonality chart (a line per year) (`years-over-each-other`)
+
+All years lie over the same twelve months: this year strong, the others pale with their usual range. Best for: Sales, bookings, energy, visits and prices with a yearly pattern and three to about eight years. Avoid when: There are only two years, or nothing repeats within a year.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/years-over-each-other.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/previews/years-over-each-other.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/previews/years-over-each-other-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/years-over-each-other.html)
+
+### 16. Price chart with periods (`price-with-periods`)
 
 The price and its gain stand on top; period buttons change them, and a drag measures between two days. Best for: Shares, funds, currencies, energy and raw materials: a price that moves all the time. Avoid when: You show amounts per day or month, such as sales, or a price that holds for weeks.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/price-with-periods.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/previews/price-with-periods.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/previews/price-with-periods-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/price-with-periods.html)
 
-### 16. Bump chart (`places-in-a-ranking`)
+### 17. Candlestick chart (`candlestick-chart`)
 
-Height is the place, first to twelfth, so you see who overtook whom and when. Best for: Best sellers, leagues, search positions, regions or teams: 5 to 15 things over 4 to 12 periods. Avoid when: It matters how far apart they are: a place says nothing about the distance.
+Each candle shows open, high, low and close of its hour, day or week, with volume and averages. Best for: Trading, investing and energy or commodity tools whose users know candles. Avoid when: Readers only ask what it is worth or what it gained: a line answers that without a lesson.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/candlestick-chart.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/previews/candlestick-chart.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/previews/candlestick-chart-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/candlestick-chart.html)
+
+### 18. Bump chart and ribbon chart (`places-in-a-ranking`)
+
+Height is the place, so you see who overtook whom; switch to ribbons as wide as the amounts. Best for: Best sellers, leagues, search positions, regions or teams: 5 to 15 things over 4 to 12 periods. Avoid when: It matters how far apart they are: a place says nothing about the distance.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/places-in-a-ranking.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/previews/places-in-a-ranking.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/previews/places-in-a-ranking-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/places-in-a-ranking.html)
 
 ## Pitfalls

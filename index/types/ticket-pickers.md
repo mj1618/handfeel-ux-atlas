@@ -4,7 +4,7 @@
 Choose which tickets and how many for an event, museum or attraction.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 52 of 100, which is how likely a normal product needs this. Also called: ticket selector, ticket type picker, ticket quantity, timed entry, time slot tickets, general admission, VIP tickets, ticket tiers, early bird, family ticket, attendee names, admission tickets, museum tickets, event registration types, presale code, access code, unlock code, member code, hidden tickets, voucher code tickets, discount and access codes.
+7 options, most useful first. Usefulness 52 of 100, which is how likely a normal product needs this. Also called: ticket selector, ticket type picker, ticket quantity, timed entry, time slot tickets, general admission, VIP tickets, ticket tiers, early bird, family ticket, attendee names, admission tickets, museum tickets, event registration types, presale code, access code, unlock code, member code, hidden tickets, voucher code tickets, discount and access codes, season pass, annual pass, multi-visit card, ten-visit card, punch card, visits left, pass or single ticket.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If tickets are checked by name, or people arrive separately: **Attendee names on each ticket** (`name-on-each-ticket`). Each ticket gets its person now, later or by link.
 - If prices depend on age, group size or number of days: **Cheapest tickets for your group** (`cheapest-for-your-group`). People know who is coming, not which mix of tickets is cheapest.
 - If members, staff or presale buyers may have tickets that others should not see: **Presale code that opens hidden tickets** (`code-opens-hidden-tickets`). The code opens them on the same page, with its limit and its end in view.
+- If people may come again, and you sell a pass or a card for several visits: **Season pass or single tickets** (`single-or-season-pass`). It says from which visit the pass is cheaper, and later how many visits are left.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Attendee names on each ticket | How many, then names | 2 and typing | Easy | No | Too much to fill in |
 | Presale code that opens hidden tickets | A code, then how many | 4 | Easy, up to the limit | Little | Shared codes, unclear refusals |
 | Cheapest tickets for your group | Who is coming | 3 and an age | Works it out | Passes for more days | People doubt the result |
+| Season pass or single tickets | How often you will come | 1, or 3 for a family | Easy, all together | Yes, when it saves | People guess their visits |
 
 ## Options
 
@@ -59,6 +61,11 @@ A presale or member code shows extra kinds of ticket, how many it still allows, 
 Say who is coming, their ages and how many days. It finds the cheapest set of tickets. Best for: Zoos, pools, fairs, trains and ski lifts with family, group, age and season prices. Avoid when: One price for everybody, or two kinds that people can add up themselves.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ticket-pickers/cheapest-for-your-group.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/ticket-pickers/previews/cheapest-for-your-group.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/ticket-pickers/previews/cheapest-for-your-group-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/ticket-pickers/cheapest-for-your-group.html)
 
+### 7. Season pass or single tickets (`single-or-season-pass`)
+
+Say how often you will come. A line shows from which visit the pass is cheaper. Best for: Zoos, pools, museums, fairs and gyms with single tickets, visit cards and season passes. Avoid when: People come once, as to a concert, or there is no pass to sell.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ticket-pickers/single-or-season-pass.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/ticket-pickers/previews/single-or-season-pass.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/ticket-pickers/previews/single-or-season-pass-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/ticket-pickers/single-or-season-pass.html)
+
 ## Pitfalls
 
 - Prices without the fee, and a higher total at the end. Show the price people will pay from the start.
@@ -73,9 +80,10 @@ Say who is coming, their ages and how many days. It finds the cheapest set of ti
 - Concession tickets without a word about who gets them and what to bring.
 - "Invalid code" for everything. Say if it has ended, has not started or is used up.
 - A code whose limit shows only after paying is tried.
+- “Pays for itself after a few visits” without the number. Say from which visit.
 
 ## Often used with it
 
-[Event pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages.md), [Event listing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-discovery-pages.md), [Landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages.md), [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [Countdowns and time left](https://mj1618.github.io/handfeel-ux-atlas/index/types/countdowns.md), [My bookings and trips pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages.md), [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md), [Seat, desk and room finders](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps.md), [Classes, guest lists and helpers](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings.md), [QR codes, barcodes, date tiles, icon tiles and level marks](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-marks.md), [Traveller details and places](https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details.md), [Check-in and waiting](https://mj1618.github.io/handfeel-ux-atlas/index/types/queues-check-in.md), [Tickets on the phone](https://mj1618.github.io/handfeel-ux-atlas/index/types/mobile-tickets.md)
+[Event pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages.md), [Event listing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-discovery-pages.md), [Landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages.md), [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [Countdowns and time left](https://mj1618.github.io/handfeel-ux-atlas/index/types/countdowns.md), [My bookings and trips pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages.md), [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md), [Pricing and plan pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md), [Seat, desk and room finders](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps.md), [Classes, guest lists and helpers](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings.md), [QR codes, barcodes, date tiles, icon tiles and level marks](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-marks.md), [Traveller details and places](https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details.md), [Check-in and waiting](https://mj1618.github.io/handfeel-ux-atlas/index/types/queues-check-in.md), [Tickets on the phone](https://mj1618.github.io/handfeel-ux-atlas/index/types/mobile-tickets.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=ticket-pickers. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/ticket-pickers.json

@@ -3,8 +3,8 @@
 
 Get bills and receipts into the books, checked, approved and paid, with little typing.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: bills-expenses/owed-by-age.
-8 options, most useful first. Usefulness 63 of 100, which is how likely a normal product needs this. Also called: accounts payable, AP automation, bill capture, invoice capture, invoice processing, OCR review, receipt scanning, receipt capture, expense claim, expense report, reimbursement, travel expenses, mileage, per diem, pay bills, payment run, batch payment, purchase order matching, 3-way match, missing receipts, corporate card, auto-approve, aged payables, AP aging, accounts payable aging report, aged creditors, what we owe, bills due, cash requirements, upcoming bills.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: bills-expenses/owed-by-age, bills-expenses/ask-before-a-trip, bills-expenses/payment-file-two-approve.
+10 options, most useful first. Usefulness 63 of 100, which is how likely a normal product needs this. Also called: accounts payable, AP automation, bill capture, invoice capture, invoice processing, OCR review, receipt scanning, receipt capture, expense claim, expense report, reimbursement, travel expenses, mileage, per diem, pay bills, payment run, batch payment, purchase order matching, 3-way match, missing receipts, corporate card, auto-approve, aged payables, AP aging, accounts payable aging report, aged creditors, what we owe, bills due, cash requirements, upcoming bills, travel request, business trip approval, corporate trip approval, pre-trip approval, trip request, travel policy check, bulk payment file, payroll upload, ABA file, ABA upload, payment file upload, dual authorisation, dual approval, two to sign, maker-checker, four eyes.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If many approved bills are paid on one day: **Batch bill payment** (`batch-bill-payment`). It shows what is left in the account before anything goes.
 - If goods are ordered and booked in on arrival: **Three-way match** (`three-way-match`). It stops only at differences and says what each way out costs.
 - If the same small bills keep coming and nobody ever changes them: **Auto-approval rules** (`auto-approval-rules`). It takes away approvals, not checks. Use it on top of a way to enter bills.
+- If somebody has to agree before a trip is booked: **Business trip request (pre-trip approval)** (`ask-before-a-trip`). Rules and exceptions are settled before the money is gone, and the report starts by itself.
+- If another program makes a file with many payments, such as wages: **Payment file with two approvals (bulk upload)** (`payment-file-two-approve`). It finds the bad lines, checks count and total, and waits for two people.
 
 ## Compare
 
@@ -28,7 +30,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Expense report | Any employee | A trip or month | A few reasons | Ten costs, one approval | Good, table becomes cards | Medium: limits, kinds |
 | Batch bill payment | Bookkeeper and a second person | Approved bills | None, a name for holds | Paying many, within balance | Good for releasing | High: bank, two people |
 | Receipt matching for card purchases | Card holders | Card purchases | None | Finding missing receipts | Good, one long list | High: card feed, matching |
+| Business trip request (pre-trip approval) | Any employee, then a manager | A trip not booked yet | Reason and rough costs | Settling limits before spending | Good, best for the yes | Medium: rules, approval |
 | Three-way match | Bookkeeper or buyer | Order, delivery, bill | A reason at most | Catching wrong bills | Works, line by line | High: needs orders, deliveries |
+| Payment file with two approvals (bulk upload) | Bookkeeper and two approvers | A file from another program | Only wrong numbers | Hundreds of payments, safely | Good for approving | High: bank formats, codes |
 | Auto-approval rules | Approver | Past bills | One limit | Fewer routine approvals | Good | Medium, on top of approval |
 
 ## Options
@@ -63,12 +67,22 @@ Tick the bills to pay and see what is left in the account before you send. Best 
 The card lists every purchase; add receipts and each finds its own. Best for: Teams with company cards: the purchase is known, only the proof is missing. Avoid when: People pay with their own money: there is no purchase to match. In the test: The list does the work, and you only answer when it is unsure.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses/card-receipt-matching.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bills-expenses/previews/card-receipt-matching.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bills-expenses/previews/card-receipt-matching-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bills-expenses/card-receipt-matching.html)
 
-### 7. Three-way match (`three-way-match`)
+### 7. Business trip request (pre-trip approval) (`ask-before-a-trip`)
+
+Say why, when and what it will cost; the travel rules answer beside it before anybody books. Best for: Companies where staff travel now and then, somebody has to agree first, and there are limits for hotels and notice. Avoid when: People travel every week on a fixed budget, or book in a tool that already blocks what is not allowed.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses/ask-before-a-trip.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bills-expenses/previews/ask-before-a-trip.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bills-expenses/previews/ask-before-a-trip-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bills-expenses/ask-before-a-trip.html)
+
+### 8. Three-way match (`three-way-match`)
 
 Order, delivery and bill are compared; only the line that differs is open. Best for: Goods bought on purchase orders and booked in on arrival: shops, builders, warehouses. Avoid when: Rent, fees and services: nothing is ordered or received by the piece. In the test: It says what is wrong in one sentence, and the usual answer is already chosen.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses/three-way-match.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bills-expenses/previews/three-way-match.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bills-expenses/previews/three-way-match-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bills-expenses/three-way-match.html)
 
-### 8. Auto-approval rules (`auto-approval-rules`)
+### 9. Payment file with two approvals (bulk upload) (`payment-file-two-approve`)
+
+Drop a file with many payments, settle the lines with errors, and two people release it. Best for: Wages, refunds and supplier runs made in another program and paid through the bank as one file (ABA, CSV, ISO XML). Avoid when: The bills are in the same product. Then tick them there. For five payments, typing them is quicker.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses/payment-file-two-approve.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bills-expenses/previews/payment-file-two-approve.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bills-expenses/previews/payment-file-two-approve-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bills-expenses/payment-file-two-approve.html)
+
+### 10. Auto-approval rules (`auto-approval-rules`)
 
 Set a limit for a supplier and see which past bills it would have approved. Best for: Bills that repeat with small changes: water, phone, software, cleaning. Avoid when: New suppliers, irregular amounts, or rules that demand a person for every bill. In the test: Seeing old bills pass or stop makes the limit easy to trust.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses/auto-approval-rules.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bills-expenses/previews/auto-approval-rules.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bills-expenses/previews/auto-approval-rules-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bills-expenses/auto-approval-rules.html)
@@ -87,6 +101,8 @@ Set a limit for a supplier and see which past bills it would have approved. Best
 - Stopping at every cent of difference. Set a tolerance, and show what it let pass.
 - Automatic approval that nobody reviews. Send a list, and let rules end.
 - An age table that counts disputed bills like forgotten ones. Say which are on hold, or people pay them by mistake.
+- A travel rule that only says no. Ask for the reason and let the one who decides see it.
+- A payment file corrected on screen without a trace. Show approvers every line that differs from the file.
 
 ## Test results
 
@@ -119,6 +135,6 @@ Goals:
 
 ## Often used with it
 
-[Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md), [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md), [Repeating rows and line items](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items.md), [Bank reconciliation](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [To-do cards and insights](https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights.md), [Payments in and reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid.md), [Budgets and cash forecasts](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts.md), [Financial reports and ledgers](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports.md), [Validation and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md), [Alerts and inline messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/inline-messages.md), [Pay an invoice online](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages.md), [Rule and condition builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders.md), [Agents at work](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work.md), [Transaction history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/transaction-history-pages.md)
+[Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md), [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md), [Repeating rows and line items](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items.md), [Bank reconciliation](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [To-do cards and insights](https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights.md), [Payments in and reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid.md), [Budgets and cash forecasts](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts.md), [Financial reports and ledgers](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports.md), [Imports and exports](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md), [Validation and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md), [Alerts and inline messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/inline-messages.md), [Pay an invoice online](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages.md), [Rule and condition builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders.md), [Agents at work](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work.md), [Transaction history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/transaction-history-pages.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=bills-expenses. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses.json

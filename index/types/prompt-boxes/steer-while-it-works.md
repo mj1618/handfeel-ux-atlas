@@ -3,7 +3,7 @@
 
 Type while it works to change what comes next, or stop it and keep what is done.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes.md
 Rebuild it with the product's own components. 
 
 - Best for: Work of one minute or more, in steps whose results are useful one by one

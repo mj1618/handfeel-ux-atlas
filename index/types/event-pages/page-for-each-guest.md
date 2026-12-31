@@ -3,7 +3,7 @@
 
 A personal link shows only the parts you are invited to, with an answer for each person.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Weddings, family parties and company days where not everybody is invited to everything.
@@ -84,3 +84,4 @@ Each person is a block with the parts under each other and Yes and No at the rig
 - [Guest list with RSVP counts](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings/guest-list-with-counts.md) in Classes, guest lists and helpers: Large counts for coming, maybe, no answer and not coming. Press one to see and write to them.
 - [Group booking: number first, names later](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-forms/group-number-first.md) in Booking details forms and widgets: Say how many are coming and hold the places. Names and needs come later by a link.
 - [Gift registries](https://mj1618.github.io/handfeel-ux-atlas/index/types/gift-registries.md): Let others buy from a list without doubles.
+- Alternative to [Save the date](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages/save-the-date.md): Months ahead: the day, a button that puts it in the calendar, and where to send the invitation.

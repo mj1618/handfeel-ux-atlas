@@ -70,3 +70,4 @@ No table: under each group its opened folders as shaded rows with the time at th
 
 - [Searchable audit log](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/log-for-everyone.md) in Change history and audit logs: One list of everything everybody did, narrowed by name, kind of change and date.
 - [Data room index with numbered folders](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-rooms/data-room-index.md): A tree of numbered folders beside the papers; type 3.1.2 to go straight to one.
+- Alternative to [Deal room](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages/deal-room.md) in Client portal pages: One shared page before the sale: dated steps for both sides, price, papers and who decides.

@@ -3,7 +3,7 @@
 
 Late invoices with fee and interest worked out by day. Add it or waive it; the rule stands beside.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Businesses, landlords and clubs whose terms say that late payers are charged.

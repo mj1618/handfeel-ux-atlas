@@ -3,7 +3,7 @@
 
 Three cards side by side show what each way out gives, when, and what it costs.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md
 Rebuild it with the product's own components. 
 
 - Best for: Staff on the phone, in chat or at a counter, who want to keep the sale without pushing.
@@ -85,8 +85,8 @@ The cards stack. The chosen one shows all its lines, the others only amount and 
 - [Self-service return request](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds/self-service-return-request.md): The customer picks items, a reason and what they want, and gets a return code at once.
 - [Radio cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists/cards-with-facts.md) in Radio groups and choice cards: Each option is a card with its price and details, side by side.
 - [Item-by-item refund](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds/item-by-item-refund.md): Set how many of each item come back, and the refund adds itself up beside them.
+- Alternative to [Replacement order (send it again free)](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds/send-a-new-one-free.md): Pick the items that go out again at no charge, say what went wrong and who pays for it.
 - Alternative to [Gift card manager](https://mj1618.github.io/handfeel-ux-atlas/index/types/discounts/gift-cards.md) in Discounts and gift cards: Find a card by its last 4 characters and see its balance and every change to it.
-- Alternative to [Refund with a receipt at the till](https://mj1618.github.io/handfeel-ux-atlas/index/types/till-and-table/refund-with-receipt.md) in Till and table service: Scan the receipt, set how many come back, and the money goes back to the card that paid.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Minutes and number plate over a live map, with call, message, share and safety below.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Taxi, ride, transfer and shuttle services, from booking to the door.
@@ -92,3 +92,4 @@ The map fills the screen and the panel is a sheet at the bottom: headline, plate
 - [Where to first, then choose a car](https://mj1618.github.io/handfeel-ux-atlas/index/types/ride-booking/where-to-first.md) in Ride booking: "Where to?" with your usual places, then cars with price, wait and arrival.
 - [Live delivery map](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/live-until-the-door.md) in Progress and status trackers: Minutes left in large type, a moving van on a map, and how old its position is.
 - [Shared trip page](https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status/shared-trip-page.md): A link for the person who waits: when to leave home, where to meet, and a quick answer.
+- Alternative to [School bus with child on or off](https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status/child-on-the-school-bus.md): Minutes to your stop, each child as on or off the bus, and a button for “Not riding today”.

@@ -3,7 +3,7 @@
 
 A table of everything the assistant reads, and the questions it could not answer.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-setup.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-setup.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Assistants that answer from help pages, files and prices that change.
@@ -85,3 +85,4 @@ Rows become cards: name, state, who, date, use. The drawer fills the screen. The
 - [Folder tree with file table](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers/folders-and-table.md) in File managers: Folders on the left, the files of the open folder in a table on the right.
 - Alternative to [Fix from a wrong answer](https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-setup/fix-from-wrong-answer.md): Open a bad answer, see which text or rule caused it, and repair that.
 - Alternative to [Results by topic](https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-reports/assistant-results-by-topic.md) in AI assistant reports: Topics as bars, the one that loses most customers on top; open it for the reason and a fix.
+- Alternative to [What it finds in the sources](https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-setup/what-it-finds-in-the-sources.md): Type a question and see the passages it finds, with scores, before any answer is written.

@@ -3,7 +3,7 @@
 
 Ways from A to B as coloured bars on one time axis. The first line says when to leave.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Transit apps, city sites, venue and office pages that answer "how do I get there?"
@@ -87,5 +87,5 @@ The same order. The time switch fills the width, every second mark on the axis g
 - [Map with route alternatives](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners/map-with-route-sheet.md): All ways drawn on the map with their minutes. Press a grey one to choose it.
 - [Step-by-step directions](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners/step-by-step-directions.md): One journey as a vertical line: each stop, platform, walk and change in order.
 - [Where, when, who search bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-search-forms/where-when-who-bar.md) in Travel search forms: Three parts in one bar. Finish one and the next opens. It shrinks to one line above the results.
+- Alternative to [Route preferences](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners/avoid-stairs-or-tolls.md): Switch off stairs, long walks, tolls or ferries once. Every route follows, with the minutes it costs.
 - Alternative to [Next departures near me](https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables/next-departures-near-me.md) in Public timetables: The lines close to where you stand, with minutes to go, the walk to the stop and when to leave.
-- Alternative to [Transit website with line status first](https://mj1618.github.io/handfeel-ux-atlas/index/types/airline-train-and-bus-websites/transit-website-line-status-first.md) in Airline, airport, train and bus websites: The headline says how many lines have problems. Those come first, with what to do instead.

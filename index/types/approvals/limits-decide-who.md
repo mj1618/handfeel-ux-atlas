@@ -94,8 +94,8 @@ Each range is a block: amount and remove on one line, the people below, then the
 - [Auto-approval rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses/auto-approval-rules.md) in Bills, receipts and expense claims: Set a limit for a supplier and see which past bills it would have approved.
 - [Roles and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md): Decide who may see and do what, and check that it is right.
 - Alternative to [Approvals one after another](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/in-a-set-order.md): Numbered steps, one person each. The next one can answer only when the one before has said yes.
+- Alternative to [Business trip request (pre-trip approval)](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses/ask-before-a-trip.md) in Bills, receipts and expense claims: Say why, when and what it will cost; the travel rules answer beside it before anybody books.
 - Alternative to [Purchase request form](https://mj1618.github.io/handfeel-ux-atlas/index/types/purchase-requests/purchase-request-form.md) in Purchase requests and suppliers: Say what you need, why and what it costs; see the budget and who has to agree.
-- Alternative to [Company buyers and limits](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages/buyers-and-limits.md) in My account pages: Who may buy for which branch, up to how much without asking, and who says yes above it.
 
 ## Tested by agents, not by people
 

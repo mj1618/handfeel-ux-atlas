@@ -90,6 +90,7 @@ The bar is fixed at the bottom, above the keyboard, because the phone puts its o
 - [Right-click context menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus/right-click-where-you-are.md) in Menus: Right-click a row, or several selected rows, and the menu opens at the pointer.
 - [Basic toolbar](https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars/basic-toolbar.md): One row of grouped tools above the content. All of them are always in sight.
 - Alternative to [Smart guides](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors/smart-guides.md) in Canvas, whiteboard and drawing editors: Lines appear while you drag, when edges, centres or gaps agree, and it snaps there.
+- Alternative to [Floating mini panel (HUD)](https://mj1618.github.io/handfeel-ux-atlas/index/types/side-panels/small-panel-at-the-thing.md) in Properties and side panels: The four or five settings you change most float beside the selected thing, and can be pinned.
 
 ## Tested by agents, not by people
 

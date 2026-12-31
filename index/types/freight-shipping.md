@@ -4,7 +4,7 @@
 Get a price for moving goods, choose a carrier, and follow the load until it arrives.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 31 of 100, which is how likely a normal product needs this. Also called: freight quote, rate quote for freight, lane pricing, get a freight rate, cargo quote, shipping quote, carrier selection, rate shopping, carrier rates, load detail, shipment details, shipment order, shipment tracking, where is my truck, transport management, TMS, spot quote.
+7 options, most useful first. Usefulness 31 of 100, which is how likely a normal product needs this. Also called: freight quote, rate quote for freight, lane pricing, get a freight rate, cargo quote, shipping quote, carrier selection, rate shopping, carrier rates, load detail, shipment details, shipment order, shipment tracking, where is my truck, transport management, TMS, spot quote, customs clearance, import clearance, customs status, held at customs, customs hold, customs documents, demurrage, import entry, customs broker.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the load is too large, tall or odd for a listed price: **Ask carriers for bids** (`ask-carriers-for-bids`). Carriers name a price until a set time, and you can offer less.
 - If somebody asks anything about one load: stops, goods, cost, papers: **Load detail page** (`load-detail`). One page answers it, and the invoice stands beside the agreed rate.
 - If the only question is where the truck is and when it comes: **Shipment tracking map** (`shipment-tracking-map`). The arrival is the largest thing, and the map shows why.
+- If goods cross a border and wait at the port or airport: **Customs clearance status** (`customs-clearance`). It names the missing paper, who must send it, and what each day of waiting costs.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Load detail page | What was agreed, what happened? | At once | From booking to payment | Already chosen | Medium |
 | Cheaper carrier alert | Am I paying too much? | No question asked | While booking many | Usual one, unless cheaper | High: links and history |
 | Ask carriers for bids | Who takes this odd load? | Minutes to hours | Before booking | Carriers offer, you accept | Medium: email is enough |
+| Customs clearance status | Why does it not move? | At once | Between arrival and collection | Already chosen | Medium: a broker's updates |
 
 ## Options
 
@@ -59,6 +61,11 @@ Every load goes with its usual carrier. One line speaks up when another is cheap
 Send one load to several carriers. Their prices arrive until a set time, and you accept one. Best for: Loads that are too tall, heavy, urgent or unusual for a price list. Avoid when: The load is ordinary and a listed price is there at once.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/freight-shipping/ask-carriers-for-bids.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/freight-shipping/previews/ask-carriers-for-bids.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/freight-shipping/previews/ask-carriers-for-bids-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/freight-shipping/ask-carriers-for-bids.html)
 
+### 7. Customs clearance status (`customs-clearance`)
+
+Says why a load is held: which paper is missing, who must act, and what each day costs. Best for: Businesses that import by sea or air and answer for the papers themselves or with a broker. Avoid when: Loads stay in one country, or the carrier settles customs without you.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/freight-shipping/customs-clearance.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/freight-shipping/previews/customs-clearance.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/freight-shipping/previews/customs-clearance-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/freight-shipping/customs-clearance.html)
+
 ## Pitfalls
 
 - Asking for name and phone before showing a price. People leave, or type a false number.
@@ -68,9 +75,10 @@ Send one load to several carriers. Their prices arrive until a set time, and you
 - A dot on the map without its age. An old position shown as live is worse than none.
 - An arrival time that ignores rest hours and the booked dock slot.
 - Paying the invoice without the agreed rate beside it.
+- "Held by customs" with nothing else. Say which paper is missing, who must send it, and what each day costs.
 
 ## Often used with it
 
-[Logistics and delivery pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/logistics-screen.md), [Shipments and transfers](https://mj1618.github.io/handfeel-ux-atlas/index/types/shipments.md), [Orders and dispatch](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling.md), [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md), [Address and place fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md)
+[Logistics and delivery pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/logistics-screen.md), [Shipments and transfers](https://mj1618.github.io/handfeel-ux-atlas/index/types/shipments.md), [Orders and dispatch](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling.md), [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md), [Address and place fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=freight-shipping. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/freight-shipping.json

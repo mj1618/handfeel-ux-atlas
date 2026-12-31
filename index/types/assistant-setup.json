@@ -3,7 +3,7 @@
  "name": "AI assistant setup",
  "section": "ai",
  "job": "Set up an AI assistant: what it is for, what it may read and do, and whether it answers well.",
- "summary": "Settings with a test chat, builder in words, sources, test questions, batch test, fix an answer, staged release.",
+ "summary": "Settings with a test chat, builder in words, sources, search test, test questions, batch test, fixes, staged release.",
  "usefulness": 52,
  "aka": [
   "AI agent builder",
@@ -25,7 +25,15 @@
   "test set manager",
   "expected answers",
   "eval dataset editor",
-  "expected answers table"
+  "expected answers table",
+  "retrieval test",
+  "retrieval playground",
+  "RAG test",
+  "chunk viewer",
+  "chunking preview",
+  "retrieved passages",
+  "search test for a knowledge base",
+  "how text is split"
  ],
  "tags": [
   "ai",
@@ -77,6 +85,11 @@
    "if": "You want to test, but nobody has agreed what a right answer is",
    "use": "question-set-to-keep",
    "because": "It collects real questions and one agreed answer each. The batch test then has something to measure against."
+  },
+  {
+   "if": "An answer is wrong although the right page is in the sources",
+   "use": "what-it-finds-in-the-sources",
+   "because": "It shows the passages before the answer, so you see whether the source, the search or the wording is at fault."
   }
  ],
  "compare": {
@@ -144,6 +157,14 @@
     "No, it says what good is",
     "Good, as cards",
     "Medium"
+   ],
+   "what-it-finds-in-the-sources": [
+    "Finding a fault",
+    "Ask, read passages, mark one",
+    "Some: scores and passages",
+    "One question, before the answer",
+    "Good, one column",
+    "Medium, if you own the search"
    ]
   }
  },
@@ -171,7 +192,8 @@
   "Ratings that vanish after each run. Keep the rating of every answer that did not change.",
   "Judging by the share solved without a person alone. Put it next to answers rated poor.",
   "Drafting refunds or other powers without saying so. Actions need their own yes.",
-  "Test questions written by the team only. They are cleaner than real ones, and the assistant looks better than it is."
+  "Test questions written by the team only. They are cleaner than real ones, and the assistant looks better than it is.",
+  "Rewriting the instructions when the right passage never reached the assistant. Look first at what it found."
  ],
  "usedIn": [
   "settings-pages",
@@ -239,6 +261,15 @@
    "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/analytics-agent-evaluation-create",
    "publisher": "Microsoft Learn",
    "howUsed": "Questions generated, written, imported or taken from the test chat and real users, up to 100 in a set, with an expected response for each.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Retrieval test and citation",
+   "url": "https://docs.dify.ai/en/guides/knowledge-base/retrieval-test-and-citation",
+   "product": "Dify",
+   "publisher": "LangGenius",
+   "howUsed": "Type a question and see the passages found. Settings changed here count for the test only, and earlier questions are kept. Basis for what-it-finds-in-the-sources.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -487,6 +518,10 @@
     {
      "ref": "assistant-reports/assistant-results-by-topic",
      "as": "alternative"
+    },
+    {
+     "ref": "assistant-setup/what-it-finds-in-the-sources",
+     "as": "alternative"
     }
    ],
    "path": "web/ai/assistant-setup/knowledge-source-library.html",
@@ -724,7 +759,7 @@
      "as": "alternative"
     },
     {
-     "ref": "ai-settings/ai-rules-list",
+     "ref": "assistant-setup/what-it-finds-in-the-sources",
      "as": "alternative"
     }
    ],
@@ -849,7 +884,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "assistant-setup/what-it-finds-in-the-sources",
+     "as": "alternative"
+    }
+   ],
    "path": "web/ai/assistant-setup/question-set-to-keep.html",
    "preview": "web/ai/assistant-setup/previews/question-set-to-keep.jpg",
    "previewSize": [
@@ -857,6 +897,115 @@
     680
    ],
    "previewPhone": "web/ai/assistant-setup/previews/question-set-to-keep-phone.jpg"
+  },
+  {
+   "id": "what-it-finds-in-the-sources",
+   "name": "What it finds in the sources",
+   "usefulness": 42,
+   "idea": "Type a question and see the passages it finds, with scores, before any answer is written.",
+   "bestFor": "Finding out why an answer is wrong: the source, the search or the wording",
+   "avoidWhen": "Nobody on the team can change sources or how files are cut up: a list of wrong answers helps more",
+   "tradeoffs": {
+    "gains": [
+     "Shows in seconds whether the answer is in the sources at all",
+     "Finds old files that say something else",
+     "Settings are tried without changing anything for customers"
+    ],
+    "costs": [
+     "Scores and passages need some explaining",
+     "One question at a time says little about all the others",
+     "It does not show how the answer is worded in the end"
+    ]
+   },
+   "seenIn": [
+    "Dify (retrieval test in a knowledge base)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Two tabs: “Ask a question” and “How files are cut up”",
+     "The question, with a few ready ones",
+     "One sentence that says where the fault is",
+     "How many passages it may use, and the lowest score",
+     "The passages, best first: score, text with the matching words underlined, file, “See it in the file” and “Answers it”",
+     "A line: “Below this line nothing reaches the assistant”",
+     "The other tab: a file as it is cut, with dotted lines, and passages that stop inside a sentence in red"
+    ],
+    "flow": [
+     "Type a question a customer asked",
+     "Read the passages above the line",
+     "Mark the one that answers it",
+     "Read where the fault is: nothing found, found but too low, cut in the middle, or another file says something else",
+     "Change the cutting or the limits and see the order change at once"
+    ],
+    "behaviour": [
+     "No answer is written here: only what the assistant would get",
+     "The limits hold for the test only, and the page says so",
+     "“See it in the file” opens the other tab at that passage",
+     "With an old file that says something else it offers to try without that file",
+     "Cut after a number of words, with some repeated, or at each heading. Every change is shown on the file itself",
+     "Nothing found: says that the sources are missing something, not the wording",
+     "Questions you tried stay as buttons"
+    ],
+    "states": [
+     "Passages found, none marked",
+     "Nothing asked yet",
+     "Nothing found",
+     "Cut at headings",
+     "Fault found",
+     "A file as it is cut up"
+    ],
+    "keyboard": [
+     "Enter in the question: search",
+     "Tab: from passage to passage, with its link and “Answers it”",
+     "Left and right arrow: between the two tabs"
+    ],
+    "phone": "One column. The score and “Answers it” stand above the text of each passage, and the settings of the cutting two in a row.",
+    "a11y": [
+     "The passages are a numbered list, and the score is text beside its bar",
+     "Matching words are underlined as well as strong",
+     "The sentence on the fault is read out when it changes",
+     "“Answers it” is a button that stays pressed"
+    ],
+    "copy": [
+     "“Passage”, not chunk. “Lowest score”, not threshold or top k",
+     "Name the fault and the next step: “The passage stops in the middle of a sentence. Change how files are cut up”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same page in one column, for a quick look at one question"
+    }
+   ],
+   "alternatives": [
+    "fix-from-wrong-answer",
+    "knowledge-source-library",
+    "question-set-to-keep"
+   ],
+   "states": [
+    "default",
+    "nothing-asked",
+    "nothing-found",
+    "cut-at-headings",
+    "fault-found",
+    "file-cut-up"
+   ],
+   "height": 820,
+   "width": "container",
+   "apps": [
+    "support",
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/ai/assistant-setup/what-it-finds-in-the-sources.html",
+   "preview": "web/ai/assistant-setup/previews/what-it-finds-in-the-sources.jpg",
+   "previewSize": [
+    952,
+    707
+   ],
+   "previewPhone": "web/ai/assistant-setup/previews/what-it-finds-in-the-sources-phone.jpg"
   },
   {
    "id": "batch-test",

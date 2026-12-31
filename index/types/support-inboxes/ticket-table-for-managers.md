@@ -3,7 +3,7 @@
 
 All open tickets in a table, with each person’s load beside it, to share out the work.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md
 Rebuild it with the product's own components. 
 
 - Best for: Team leads who check a few times a day what is late and who has too much.

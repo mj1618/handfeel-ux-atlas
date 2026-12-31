@@ -3,7 +3,7 @@
 
 A full form: choose problem, idea or praise first, then answer the questions that fit.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/feedback-forms.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/feedback-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products that act on details, and a place to link to from help, emails and the footer
@@ -83,3 +83,4 @@ One column, the three cards under each other, the button across the full width a
 - [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md): Let a support team answer the right customer next, with the order and history at hand.
 - Alternative to [Request an integration](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/ask-for-a-missing-one.md) in Integrations, API keys and webhooks: Nothing found turns into a request: say what it should do, or join others who asked.
 - Alternative to [Report form, type first](https://mj1618.github.io/handfeel-ux-atlas/index/types/problem-reports/type-first-report.md) in Reporting a problem and putting it right: Choose what is wrong from six tiles, then only say where it is.
+- Alternative to [Testimonial form with consent](https://mj1618.github.io/handfeel-ux-atlas/index/types/feedback-forms/story-with-consent.md): Three helping questions, in text or a short film, then what name, picture and places are allowed.

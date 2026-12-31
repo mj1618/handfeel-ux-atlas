@@ -89,6 +89,7 @@ Filters wrap below the search. Suggestions are full-width rows, tall enough for 
 - [First-use empty state](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states/first-use-one-step.md): Says nothing is here yet and gives one button to add the first item.
 - Alternative to [404 page with suggestions](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/not-found-with-ways-on.md) in Error and no-access pages: Offers the page closest to the address you typed, then a search box.
 - Alternative to [Hidden by filters count](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/hidden-by-filters.md) in Filters: The end of the list says how many rows each filter hides, and one press shows them.
+- Alternative to [Results for a search word](https://mj1618.github.io/handfeel-ux-atlas/index/types/collection-editors/results-for-a-search-word.md) in Collection editors: Type what shoppers type, then pin, lift or hide results and add words that mean the same.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 One instruction at a time. It counts the stops and calls you before yours.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Travellers in a city they do not know, long rides, people who read or sleep on the way.

@@ -81,3 +81,4 @@ Faces go. The buttons fill the width, and More opens as a sheet. The call bar st
 - [Missed calls to call back](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-recordings/missed-calls-to-return.md): Who still waits for a call, the longest first. They leave the list when somebody reached them.
 - [Call history](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-recordings/call-history.md): All calls by day, newest first, missed ones in red, with a Call button on each row.
 - [Transcription](https://mj1618.github.io/handfeel-ux-atlas/index/types/transcription.md): Turn a recording into text with the right words and the right names.
+- Alternative to [Calls outside opening hours](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre/calls-when-closed.md) in Call centre tools: A week plan shows when calls ring the team and where they go when closed, with a switch for today.

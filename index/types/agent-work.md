@@ -4,7 +4,7 @@
 See what an AI agent is doing, answer its questions, and check that the work is right.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 57 of 100, which is how likely a normal product needs this. Also called: AI agent progress, agent task plan, agent log, agent activity, tool calls, background agents, agent dashboard, agent sessions, agent run history, agent results, agentic workflow, human in the loop, AI teammate, AI assumptions, tool call card, function call, tool use, tool activity, action log row, call chip, plan block, task card, MCP tool result, take over a session, continue on another device, read-only agent session, session handoff, external sessions, resume elsewhere, fork a session.
+9 options, most useful first. Usefulness 57 of 100, which is how likely a normal product needs this. Also called: AI agent progress, agent task plan, agent log, agent activity, tool calls, background agents, agent dashboard, agent sessions, agent run history, agent results, agentic workflow, human in the loop, AI teammate, AI assumptions, tool call card, function call, tool use, tool activity, action log row, call chip, plan block, task card, MCP tool result, take over a session, continue on another device, read-only agent session, session handoff, external sessions, resume elsewhere, fork a session, run in picker, worktree picker, agent target picker, choose agent workspace, new or current session, sandbox or local, agent branch picker.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the agent meets many small doubts that can be changed later: **Agent assumptions log** (`it-guesses-and-notes`). It does not stop for each one, and one correction mends every record that followed from it.
 - If the AI works inside a chat and uses other systems, such as mail, files or your books: **Tool call card** (`tool-call-card`). Each use is one line in the conversation, so people see what was read and what was changed.
 - If people start jobs on one device and look after them on another: **Watch a job, then take it over** (`watch-then-take-over`). Everything is in one list, reading is safe, and one press moves the steering here.
+- If the agent changes files that people have open, or several jobs run on the same ones: **Choose where it works** (`choose-where-it-works`). It works beside your files, and nothing is overwritten without a word.
 
 ## Compare
 
@@ -29,6 +30,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Agent task list | Any time, several jobs | Jobs by who must act | In the list, with buttons | Open the job, or stop it | The same list, answers full width | Medium: job states, a server list |
 | Task assigned to an agent | While it works, and later | The task and its activity | As a comment on the task | Comment, or assign a person | Details first, then activity | Low, if tasks and comments exist |
 | Agent assumptions log | During or after the work | What it took to be true | It does not, it notes | One correction mends all | The same list, full-width buttons | High: link records to assumptions |
+| Choose where it works | Before it starts | The place, in the box | Only if there is a choice | Throw the copy away | Full-width button, list below | Medium: copies, branches, taking over |
 | Watch a job, then take it over | Any time, from another place | The job, first read only | Where it runs, or after taking over | Take over, then tell it | List, then job with a bar | High: every place reports live |
 
 ## Options
@@ -68,7 +70,12 @@ Pick the assistant as the assignee of a task. It reports and asks in the task’
 New idea, not seen in a product yet. A list of what it assumed instead of asking. Correct one, and all records based on it change. Best for: Work on many records with small doubts that repeat: entering bills, cleaning data, sorting tickets, importing customers. Avoid when: A wrong assumption cannot be taken back: payments, emails, deleting. There it has to ask first.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work/it-guesses-and-notes.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/agent-work/previews/it-guesses-and-notes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/agent-work/previews/it-guesses-and-notes-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/agent-work/it-guesses-and-notes.html)
 
-### 8. Watch a job, then take it over (`watch-then-take-over`)
+### 8. Choose where it works (`choose-where-it-works`)
+
+Before the start: a fresh copy, a branch, your own files or a job that already runs. Best for: Agents that change files, code or documents while people work on the same ones. Avoid when: The agent only reads, or there is one place to work: then say where it works and ask nothing.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work/choose-where-it-works.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/agent-work/previews/choose-where-it-works.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/agent-work/previews/choose-where-it-works-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/agent-work/choose-where-it-works.html)
+
+### 9. Watch a job, then take it over (`watch-then-take-over`)
 
 Jobs you started on another device are in the list too. Read along, or take one over to steer it here. Best for: Assistants that people use in several places: computer, phone, terminal, a tablet in the warehouse. Avoid when: All jobs run on your server and can be steered from everywhere at once. Then there is nothing to take over.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work/watch-then-take-over.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/agent-work/previews/watch-then-take-over.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/agent-work/previews/watch-then-take-over-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/agent-work/watch-then-take-over.html)
@@ -86,6 +93,7 @@ Jobs you started on another device are in the list too. Read along, or take one 
 - No named person who answers for the result.
 - Confidence percentages. Say what is unsure and why, and put it first.
 - A failed call that is hidden inside a folded group. Failures come first and stay in view.
+- Letting an agent change files that are open somewhere without saying where it works.
 
 ## Often used with it
 

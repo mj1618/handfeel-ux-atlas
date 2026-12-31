@@ -3,7 +3,7 @@
 
 Double-click a word: other words grouped by meaning. Press one and it takes its place.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Text people care about: adverts, product texts, letters, schoolwork, titles.
@@ -86,3 +86,4 @@ Tap a word, then the button under the field that names it. The card stands at th
 - [Rewrite selected text](https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help/change-what-you-marked.md): Select words, choose shorter, clearer or friendlier, and compare old and new before replacing.
 - [Underlined corrections](https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help/underlined-corrections.md): Mistakes are underlined as you write; press one to see the fix and change or ignore it.
 - [Menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus.md): Let people see what they can do with something, and do it.
+- Alternative to [Personal dictionary (my words)](https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help/my-own-words-list.md): A list you look after: words to accept, words to avoid with a better one, and what was learned.

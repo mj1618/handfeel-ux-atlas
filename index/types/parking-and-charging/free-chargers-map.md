@@ -3,7 +3,7 @@
 
 Each pin says how many chargers are free. The list puts the nearest free ones first.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Drivers who need a charger now, near where they are.
@@ -79,4 +79,6 @@ The map takes the top 42%, the list scrolls below. A place replaces the list.
 - [Split list and map](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps/list-with-map.md) in Maps and locations: The same places as a list and as pins. Point at one and it lights up in the other.
 - [Map and list search pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages.md): Choose a place to rent, visit or collect from, by where it is and what it offers.
 - [Charging stops on a route](https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging/charging-stops-on-route.md): Trip time with charging in it, then the stops: how long at each, and the battery before and after.
+- Alternative to [Bike and scooter share map](https://mj1618.github.io/handfeel-ux-atlas/index/types/ride-booking/scooter-or-bike-near-you.md) in Ride booking: Walk to a free scooter or bike, see its charge, unlock it, and end the ride only at an allowed spot.
+- Alternative to [Parking finder with prices](https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging/find-a-free-space.md): Car parks as price pins and streets as coloured lines around a goal, priced for your hours.
 - Alternative to [Start and watch a charge](https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging/charging-session.md): Choose the charger number, plug in and start. Then see the battery and when it is ready.

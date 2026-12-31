@@ -3,8 +3,8 @@
 
 Let someone ask an AI for something, with what it needs to know, and stay in charge.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: prompt-boxes/model-picker, prompt-boxes/ask-about-a-photo.
-10 options, most useful first. Usefulness 70 of 100, which is how likely a normal product needs this. Also called: AI input, prompt input, chat composer, chat input, ask AI, assistant input, AI message box, prompt field, context chips, prompt starters, voice input, dictation, clarifying questions, ask user question, model picker, model selector, model switcher, LLM selector, reasoning effort, thinking level, auto mode, image question, ask about an image, photo search, vision chat, AI vision, picture question, bounding boxes, circle to search.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: prompt-boxes/model-picker, prompt-boxes/ask-about-a-photo, prompt-boxes/show-it-live.
+11 options, most useful first. Usefulness 70 of 100, which is how likely a normal product needs this. Also called: AI input, prompt input, chat composer, chat input, ask AI, assistant input, AI message box, prompt field, context chips, prompt starters, voice input, dictation, clarifying questions, ask user question, model picker, model selector, model switcher, LLM selector, reasoning effort, thinking level, auto mode, image question, ask about an image, photo search, vision chat, AI vision, picture question, bounding boxes, circle to search, live camera AI, screen sharing with AI, live vision, share screen with an assistant, video chat with AI, camera mode, point and ask.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -19,6 +19,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If questions are about figures, and a wrong period or tax basis would go unnoticed: **Prompt with visible assumptions** (`shows-its-assumptions`). What was not said is shown before the answer. It was the only option that asked which of two customers was meant.
 - If people ask on a phone, away from a desk: **Voice input** (`talk-to-it`). Long requests need no typing, and a misheard name is caught before sending.
 - If people stand in front of something they cannot name or describe: **Ask about a photo** (`ask-about-a-photo`). They press the spot in a photo, and the answer marks what it means.
+- If hands are busy, or the thing changes while they ask: **Show it live** (`show-it-live`). It watches along, so the next question needs no new photo.
 
 ## Compare
 
@@ -32,6 +33,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Model picker | You, in words | Which model answers | Says what each is for | Stop, then ask again | Good, menu in a sheet | Medium: choosing well automatically |
 | Ask about a photo | You, with a photo | The photo and your ring | Press the spot, no words needed | Photo stays, one line | Very good: camera in hand | High: places found in photos |
 | Interrupt and redirect | You, while it runs | What is waiting to be read | Progress shows what is happening | Change course, stop, carry on | Box stays under the list | High: work in small steps |
+| Show it live | Camera or screen, live | What it sees now | A few things to say | Ask on, or freeze | Best here | High: live picture and voice |
 | Voice input | You, by voice | The words it heard | None | Stop, then ask again | Best here | Medium: permission, errors, checking |
 | Prompt with visible assumptions | It fills the gaps | How it read you | Shows what can be set | Stop, then ask again | Fine, but tall | High: reading questions reliably |
 
@@ -77,12 +79,17 @@ Take or drop a photo, press the spot you mean and ask. The answer marks its plac
 Type while it works to change what comes next, or stop it and keep what is done. Best for: Work of one minute or more, in steps whose results are useful one by one. Avoid when: Answers of a few seconds, or a step that cannot be changed once it has begun. In the test: Correcting work that has already begun feels safe: you see when it was read and what it changed.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes/steer-while-it-works.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-boxes/previews/steer-while-it-works.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-boxes/previews/steer-while-it-works-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-boxes/steer-while-it-works.html)
 
-### 9. Voice input (`talk-to-it`)
+### 9. Show it live (`show-it-live`)
+
+Point the camera or share the screen and ask aloud. Freeze the picture to press a spot. Best for: Hands-on help: a repair, a shelf, a form on the screen that is hard to describe. Avoid when: One still picture is enough, or others and private things are in view.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes/show-it-live.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-boxes/previews/show-it-live.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-boxes/previews/show-it-live-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-boxes/show-it-live.html)
+
+### 10. Voice input (`talk-to-it`)
 
 Press Speak, see your words appear, fix the doubtful one, then send. Best for: Phones, field work, busy hands, and long requests that are tiring to type. Avoid when: Open offices, private subjects, and codes or numbers that must be exact. In the test: Good for a long sentence. The check of the doubtful name is what makes it safe to use.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes/talk-to-it.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-boxes/previews/talk-to-it.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-boxes/previews/talk-to-it-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-boxes/talk-to-it.html)
 
-### 10. Prompt with visible assumptions (`shows-its-assumptions`)
+### 11. Prompt with visible assumptions (`shows-its-assumptions`)
 
 New idea, not seen in a product yet. While you type, it lists what it will use, marks what it assumed, and lets you change it. Best for: Questions about figures and letters to customers, where period, basis or a mistaken name changes the result. Avoid when: Open writing and chat, where nothing can be set. In the test: You see how you were understood before it answers. The idea held up on names as well as on figures.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes/shows-its-assumptions.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-boxes/previews/shows-its-assumptions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-boxes/previews/shows-its-assumptions-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-boxes/shows-its-assumptions.html)
@@ -107,6 +114,7 @@ New idea, not seen in a product yet. While you type, it lists what it will use, 
 - Questions as text in the chat, which people must remember and answer in prose
 - A list of model names and version numbers without a word on what each is good for
 - A small mark with a sure tone. Make frames roomy, and say when a part of the photo cannot be read
+- A camera or a shared screen without a sign that never goes away and a Stop beside it.
 
 ## Test results
 

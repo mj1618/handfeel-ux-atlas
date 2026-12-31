@@ -2,8 +2,8 @@
   "id": "product-editors",
   "name": "Product and variant editors",
   "section": "commerce-admin",
-  "job": "Add a product, with its pictures, price and versions, and keep it right.",
-  "summary": "A long page with a side column, a size and colour grid, a live preview, steps, a quick row, a photo, or a copy.",
+  "job": "Add a product with its pictures, price and versions, keep it right, and stop selling it.",
+  "summary": "A long page, a variant grid, a live preview, steps, a quick row, a photo, a copy, a list of gaps, and phasing out.",
   "usefulness": 66,
   "aka": [
     "product form",
@@ -21,7 +21,19 @@
     "product options",
     "duplicate product",
     "quick add product",
-    "product from photo"
+    "product from photo",
+    "discontinue product",
+    "retire product",
+    "phase out",
+    "end of life",
+    "last time buy",
+    "product obsolescence",
+    "product data completeness",
+    "completeness score",
+    "PIM score",
+    "catalogue health",
+    "missing attributes",
+    "channel readiness"
   ],
   "tags": [
     "shop",
@@ -69,6 +81,16 @@
       "if": "The new product is almost the same as one you have: next season, another flavour or pack size",
       "use": "copy-and-change",
       "because": "People fill in only what must differ, and the old name is found where it was left in the new text."
+    },
+    {
+      "if": "Products are sold in several places and some fields are still empty",
+      "use": "missing-before-it-goes-live",
+      "because": "It goes over all products, and the missing fields are filled in the list itself."
+    },
+    {
+      "if": "A product ends, while there is still stock, a set or an order that uses it",
+      "use": "stop-selling-a-product",
+      "because": "Everything that still uses it is on one page, with what shoppers see instead."
     }
   ],
   "compare": {
@@ -136,6 +158,22 @@
         "Meaning that no word shows",
         "Good, old value above",
         "Medium"
+      ],
+      "missing-before-it-goes-live": [
+        "All products at once",
+        "Seconds per gap",
+        "Not shown",
+        "Filled in without care",
+        "Good, gaps only",
+        "Medium: rules per channel"
+      ],
+      "stop-selling-a-product": [
+        "A product on sale",
+        "A minute, once",
+        "Ends all of them",
+        "Forgetting a set or order",
+        "Good, button at the bottom",
+        "Medium: finding every use"
       ]
     }
   },
@@ -149,7 +187,9 @@
     "\"Save and add another\" next to Save",
     "A checklist of what is missing, or notes at each section",
     "A date when the product goes on sale",
-    "Prices with or without tax, always said beside the field"
+    "Prices with or without tax, always said beside the field",
+    "The gap list as a plain count, a percentage or a bar",
+    "Which fields each channel asks for: a settings page, or fixed by the channel"
   ],
   "pitfalls": [
     "Asking for everything before anything can be saved. A draft needs a name.",
@@ -162,7 +202,9 @@
     "No way to find out why a product is on sale but not in the shop. Say it beside the status.",
     "A copy that keeps the old stock, barcode or sale price.",
     "Filling in suggestions without saying where they come from.",
-    "Dragging as the only way to order pictures."
+    "Dragging as the only way to order pictures.",
+    "One score for all channels. 80% says nothing: name what is missing, and for which channel.",
+    "Hiding a product at once while a set, a purchase order or a discount still uses it."
   ],
   "usedIn": [],
   "goesWith": [
@@ -176,7 +218,8 @@
     "imports-exports",
     "comboboxes",
     "number-fields",
-    "order-handling"
+    "order-handling",
+    "stock-control"
   ],
   "sources": [
     {
@@ -294,6 +337,30 @@
       "publisher": "Shopify developer community",
       "howUsed": "A report of copied hidden data that led to wrong products. The problem that copy-and-change answers.",
       "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Retire products",
+      "url": "https://learn.microsoft.com/en-us/dynamics365/sales/retire-product",
+      "publisher": "Microsoft",
+      "howUsed": "A retired product stays on record, is no longer offered, and a single product can be activated again. Basis for stop-selling-a-product.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "To use up remaining stock of outdated items",
+      "url": "https://docs.infor.com/ln/10.3.in/en-us/lnolh/help/ti/onlinemanual/000420.html",
+      "publisher": "Infor",
+      "howUsed": "Stock that is left is used first, and a last allowed order date stops reordering.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Follow your product's completeness",
+      "url": "https://help.akeneo.com/187-serenity-follow-your-products-completeness",
+      "publisher": "Akeneo",
+      "howUsed": "Completeness per channel and language, the list of missing required fields, and a press on one that leads to the field. Basis for missing-before-it-goes-live.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -1113,6 +1180,230 @@
         "choose-product"
       ],
       "height": 900,
+      "width": "full",
+      "apps": [
+        "commerce"
+      ]
+    },
+    {
+      "id": "missing-before-it-goes-live",
+      "name": "Product completeness by channel",
+      "usefulness": 41,
+      "idea": "A table shows what each product still lacks for each sales channel; fill it in right there.",
+      "bestFor": "Shops with many products that also sell in a store, on a marketplace or through resellers.",
+      "avoidWhen": "You sell in one place and have a few dozen products. A checklist in the product editor is enough.",
+      "tradeoffs": {
+        "gains": [
+          "Gaps of all products on one screen, without opening each",
+          "Each channel asks only for what it needs",
+          "A product goes on sale as soon as its last gap is closed"
+        ],
+        "costs": [
+          "Somebody has to say which fields each channel needs",
+          "Filled in is not the same as good",
+          "Wide on a phone, so it turns into a list"
+        ]
+      },
+      "seenIn": [
+        "Akeneo"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title \"What is missing\" and the main button \"Put 3 ready on sale\"",
+          "Figures that filter: all products, then for each channel how many are not ready",
+          "One row per product: picture and name, \"4 of 6\" filled in, and one cell per channel",
+          "A cell is one of three: \"2 missing\" (a button), \"Ready\" with a tick, or \"On sale\" in grey",
+          "Under the open row a small form with only the missing fields. Each field names the channels that need it"
+        ],
+        "flow": [
+          "Press a channel figure. Only products with a gap there stay",
+          "Press \"2 missing\". The row opens and the cursor is in the first missing field",
+          "Type and press Enter. Saved fields leave the form; the ones left empty stay",
+          "When the last gap is closed the row closes, the cell says \"Ready\" and a message says for which channel",
+          "Press \"Put 3 ready on sale\". The cells turn to \"On sale\", with Undo"
+        ],
+        "behaviour": [
+          "A part can be saved. Nothing is lost because one field is still unknown",
+          "Press the product name to get the gaps of all channels at once, press a cell for that channel only",
+          "One field can close gaps in several channels, and all cells change together",
+          "Only one row is open at a time",
+          "A product on sale that later lacks a required field stays on sale and shows the gap",
+          "\"Suggest a text\" writes a description from known facts into the box. It is marked as suggested, and Undo with Ctrl+Z works",
+          "A barcode is checked on leaving the field: 13 digits, with the number typed so far",
+          "A row that is open stays in the list while a channel filter is on, also when it no longer matches"
+        ],
+        "states": [
+          "Open product: the form with two fields for one channel",
+          "One channel: only products with a gap there",
+          "Everything missing: a new draft, all six fields",
+          "Suggested text: filled in, with the line to read it first",
+          "Wrong barcode: \"This has 11 digits. A barcode has 13.\"",
+          "Nothing missing: all cells grey, the button is off and says \"Nothing new to put on sale\""
+        ],
+        "keyboard": [
+          "Tab: from cell to cell that has a gap",
+          "Enter on a cell: opens the form and goes to the first field",
+          "Enter in a field: saves",
+          "Left and right on the figures: change the channel"
+        ],
+        "phone": "Each product is a block: name and \"4 of 6\", then one line per channel that has a gap or is ready. Channels where it is on sale share one grey line. The form takes the full width.",
+        "a11y": [
+          "Each cell button is named \"2 missing for Marketplace: Canvas tote bag\"",
+          "The open cell has aria-expanded, and after closing the focus is back on it, or on the product name when the gap is gone",
+          "What was saved is read out"
+        ],
+        "copy": [
+          "\"2 missing\", not \"67%\"",
+          "\"Ready\" means it can go on sale; \"On sale\" means it is",
+          "\"Marketplace still needs 2 things. You can save a part.\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same list with only the gaps; good for taking the missing picture on the spot"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "In the storeroom: scan a product, and its missing weight or barcode is asked for"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "A weekly mail with the number of gaps per channel and a link to each list"
+        }
+      ],
+      "alternatives": [
+        "page-with-side-facts",
+        "category-first-steps",
+        "editable-grids"
+      ],
+      "states": [
+        "default",
+        "one-channel",
+        "everything-missing",
+        "suggested-text",
+        "wrong-barcode",
+        "nothing-missing"
+      ],
+      "height": 860,
+      "width": "full",
+      "apps": [
+        "commerce"
+      ]
+    },
+    {
+      "id": "stop-selling-a-product",
+      "name": "Discontinue a product",
+      "usefulness": 37,
+      "idea": "Choose when it ends and what replaces it, and settle everything that still uses it.",
+      "bestFor": "Shops and wholesalers that end products while stock, orders or sets still depend on them.",
+      "avoidWhen": "Nothing was ever sold and nothing is in stock. Then Archive in the menu of the product is enough.",
+      "tradeoffs": {
+        "gains": [
+          "No forgotten purchase order, set or discount",
+          "Stock that is left is sold, not written off",
+          "Old links lead to the replacement"
+        ],
+        "costs": [
+          "Needs links to orders, sets and suppliers",
+          "More steps than one Archive button",
+          "The end day is an estimate when it depends on sales"
+        ]
+      },
+      "seenIn": [
+        "Microsoft Dynamics 365",
+        "Infor LN"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Picture, \"Stop selling Canvas tote bag\", and one line: price, stock, how many are sold in a week",
+          "\"When does it end?\": when the last one is sold, on a last order day, or today",
+          "\"What do shoppers see instead?\": the replacement, or none",
+          "\"What still uses it\": open orders, purchase orders, sets, and what will be left over, each with its choice",
+          "Beside them \"What happens\": the days and what each brings, and the main button"
+        ],
+        "flow": [
+          "Open it from the menu of the product",
+          "Choose how it ends. The plan beside it and the words on the button change at once",
+          "Choose the replacement",
+          "Answer each line that needs one",
+          "Press the button. The page turns into the state of the product, with the shop page as shoppers now see it",
+          "\"Keep selling it after all\" puts everything back"
+        ],
+        "behaviour": [
+          "The first choice is to sell what is left. Its day is worked out from the free stock and the sales of the last weeks",
+          "Goods promised to open orders are not counted as free. Those orders go out as usual",
+          "Letting a purchase order come adds its pieces, so the day moves",
+          "With a last order day or today, a line shows how many will be left over: keep for exchanges, send back, or write off",
+          "No choice is made for a purchase order or a set: they start on \"Choose\". The button goes to the first open one",
+          "Without a replacement the set cannot use one, and that choice is off",
+          "When it ends the product leaves the shop and the search. Its page stays and points to the replacement. Past orders and reports keep it",
+          "It can be put on sale again at any time"
+        ],
+        "states": [
+          "Default: sell the rest, two answers open",
+          "On a date: the date box, and what is left over by then",
+          "Today: everything free is left over",
+          "Needs an answer: both lines marked, the cursor in the first",
+          "No replacement: the old page says that it is no longer sold",
+          "Phasing out: the shop page with \"Last 60\"",
+          "No longer sold: the shop page with the replacement, and \"Sell it again\""
+        ],
+        "keyboard": [
+          "Up and down: how it ends",
+          "Type a day such as \"15 jan\" or \"+14\"",
+          "Tab: replacement, then each line",
+          "Enter on the button: does it, or goes to what is open"
+        ],
+        "phone": "One column: when, instead, uses, plan. The button stays at the bottom.",
+        "a11y": [
+          "The three ways are one radio group with its question as name",
+          "The plan is a polite live region",
+          "An open answer has its error text tied to the choice"
+        ],
+        "copy": [
+          "The button says what happens: \"Sell the last 60, then stop\", \"Stop selling today\"",
+          "\"No longer sold\", not \"inactive\"",
+          "\"Last 60. We are not making it again.\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same page in one column, with the button fixed at the bottom"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "In a wholesale program: the same questions for a whole list of products, with one last order day"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "To customers who buy it often: the last order day and the replacement, two weeks before"
+        }
+      ],
+      "alternatives": [
+        "page-with-side-facts",
+        "stock-control/order-before-it-runs-out",
+        "copy-and-change"
+      ],
+      "states": [
+        "default",
+        "on-a-date",
+        "stop-today",
+        "needs-an-answer",
+        "no-replacement",
+        "phasing-out",
+        "no-longer-sold"
+      ],
+      "height": 820,
       "width": "full",
       "apps": [
         "commerce"

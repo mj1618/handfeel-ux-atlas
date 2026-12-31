@@ -3,7 +3,7 @@
 
 Accounts stay on the left. The chosen one shows its balance and payments on the right.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: People who check several accounts in a row on a wide screen: bookkeepers, owners, office teams

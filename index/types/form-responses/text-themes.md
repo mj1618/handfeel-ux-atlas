@@ -3,7 +3,7 @@
 
 Comments are sorted into themes with counts; open one to read the words, move what is wrong.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: An open question with more than about 20 comments, asked again every few months
@@ -80,4 +80,5 @@ The list of themes fills the screen. A theme opens as its own page with “All t
 - [Summary by question](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses/question-summary.md): One block per question, in the order of the form, each with a chart and who skipped it.
 - [Answer with citations](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers/stands-on-its-sources.md) in AI answers and sources: Source names stand in the text. Press one to see the exact words it came from.
 - Alternative to [AI clustering](https://mj1618.github.io/handfeel-ux-atlas/index/types/affinity-maps/ai-clustering.md) in Sorting notes into groups: One press sorts all notes into named groups. You check them, then keep or discard.
+- Alternative to [Word cloud (tag cloud)](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/words-sized-by-use.md) in Heat maps, scatter plots, histograms and risk matrix: Words from reviews or answers, larger the more often they come up; press one to read them.
 - Alternative to [Mentions of your name (social listening)](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-dashboards/what-people-say-about-you.md) in Social media dashboards: Set the words to watch, read what others wrote, compare with rivals, hear when it rises.

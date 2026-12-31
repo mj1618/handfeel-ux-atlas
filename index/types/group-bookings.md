@@ -4,7 +4,7 @@
 Fill the places of a class or event, find helpers, and know who is coming.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-9 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: class booking, reserve a spot, group class, class sign-up, gym timetable, class schedule, waitlist, attendee list, guest management, participants, RSVP tracker, RSVP list, VIP list, seating plan, event builder, ticket setup, publish event, event setup wizard, duplicate event, volunteer sign-up, sign-up sheet, helper list, volunteer shifts, volunteer slots, shift sign-up, bring and help list.
+10 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: class booking, reserve a spot, group class, class sign-up, gym timetable, class schedule, waitlist, attendee list, guest management, participants, RSVP tracker, RSVP list, VIP list, seating plan, event builder, ticket setup, publish event, event setup wizard, duplicate event, volunteer sign-up, sign-up sheet, helper list, volunteer shifts, volunteer slots, shift sign-up, bring and help list, table plan, wedding seating chart, gala seating, seating chart, table seating planner, who sits with whom, keep apart.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you invited people and have to chase answers: **Guest list with RSVP counts** (`guest-list-with-counts`). The counts are the filter, and one button writes to those who have not answered.
 - If a meeting or small event sits in a calendar: **Attendee list inside an event** (`attendees-in-an-event`). Names and answers fit in the event itself, with no page of their own.
 - If guests bring others and sit at tables: **Guest list by table, with plus ones** (`guests-by-table`). People who come together are one piece that takes as many seats as it needs.
+- If some guests must sit together, and some must not: **Seating plan with who sits together** (`who-should-sit-together`). You say it once. The plan is suggested from it, and every table shows a clash before you let go.
 - If somebody sells an event for the first time: **Create an event in steps, with a preview** (`event-setup-steps`). Four short steps, with the public page growing beside them.
 - If the same event comes back every year or month: **Copy last year’s event** (`copy-past-event`). Only what is different needs a look: date, prices and old dates in the text.
 - If you need helpers for several jobs over a few hours: **Volunteer sign-up: pick a job and an hour** (`volunteer-jobs-and-hours`). They see where hands are missing, and sign up without an account.
@@ -31,6 +32,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Waiting list that moves up | Member | One class | 0 while waiting | It is about that | Booked in and does not know |
 | Copy last year’s event | Organiser | Repeated events | 3 | Shows what sold out | Old text goes public |
 | Guest list by table, with plus ones | Organiser | 20 to 200 guests | 2 for each party | Says which tables fit | Slow with many tables |
+| Seating plan with who sits together | Organiser | 20 to 200 guests | 1, then small changes | Says which rules cannot be met | Rules that contradict each other |
 | Volunteer sign-up: pick a job and an hour | Helper | 4 to 12 jobs, one day | 1 each, then 1 | Leave a number | Easy jobs go first |
 
 ## Options
@@ -75,7 +77,12 @@ Last time beside this time: choose the new date, check the prices and the old da
 Parties without a seat on the left, tables with free seats on the right. Press one, then the other. Best for: Weddings, gala dinners and training days with tables or rooms. Avoid when: Seats are free to choose, or each seat has a number: use a plan of the room.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings/guests-by-table.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/group-bookings/previews/guests-by-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/group-bookings/previews/guests-by-table-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/group-bookings/guests-by-table.html)
 
-### 9. Volunteer sign-up: pick a job and an hour (`volunteer-jobs-and-hours`)
+### 9. Seating plan with who sits together (`who-should-sit-together`)
+
+Say who sits together and who must not. It suggests the tables and marks every clash. Best for: Weddings, gala dinners, sponsor tables, training groups and school classes. Avoid when: Everybody gets along: seating by table is quicker, or let people choose a seat.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings/who-should-sit-together.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/group-bookings/previews/who-should-sit-together.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/group-bookings/previews/who-should-sit-together-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/group-bookings/who-should-sit-together.html)
+
+### 10. Volunteer sign-up: pick a job and an hour (`volunteer-jobs-and-hours`)
 
 Jobs down, hours across, and how many hands are still needed. Pick one, leave your name. Best for: School fairs, club dinners, food banks and moving days with several jobs over a few hours. Avoid when: The same people work every week. Use a rota.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings/volunteer-jobs-and-hours.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/group-bookings/previews/volunteer-jobs-and-hours.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/group-bookings/previews/volunteer-jobs-and-hours-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/group-bookings/volunteer-jobs-and-hours.html)
@@ -94,6 +101,7 @@ Jobs down, hours across, and how many hands are still needed. Pick one, leave yo
 - Two classes at the same time, both booked, and no word about it.
 - An account before somebody may help. Name and mobile are enough.
 - A sign-up sheet that shows who has signed up, but not where hands are still missing.
+- A suggested plan that moves people you had placed, and does not say so. Keep them unless a rule breaks, and say how many moved.
 
 ## Often used with it
 

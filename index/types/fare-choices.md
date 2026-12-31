@@ -4,12 +4,13 @@
 Know what a ticket includes, and what the trip really costs, before you pay.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 37 of 100, which is how likely a normal product needs this. Also called: fare families, branded fares, fare class comparison, ticket class picker, light standard flex, ancillaries, add-ons step, baggage picker, baggage and extras, bag fees, carry-on size checker, all-in pricing, total price toggle, fee breakdown, nightly price breakdown, drip pricing.
+8 options, most useful first. Usefulness 37 of 100, which is how likely a normal product needs this. Also called: fare families, branded fares, fare class comparison, ticket class picker, light standard flex, ancillaries, add-ons step, baggage picker, baggage and extras, bag fees, carry-on size checker, all-in pricing, total price toggle, fee breakdown, nightly price breakdown, drip pricing, fare rules, ticket conditions, fare conditions, change and refund rules, fare details, can I cancel my flight, no-show rule.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
 
 - If tickets come in two to four levels: **Fare comparison columns** (`fare-comparison-columns`). The same rows in every column show the few things that differ.
+- If people ask what happens if they change, cancel or miss the flight: **Fare rules in plain words** (`rules-in-plain-words`). It answers in a sentence with the cost, before and after leaving, and keeps the exact words one press away.
 - If somebody took the lowest fare and adds what the next one includes: **Fare upgrade offer** (`fare-upgrade-offer`). It compares their own basket with the higher fare, in money.
 - If several people fly, and each needs something else on each flight: **Bags, seats and extras by person and flight** (`bags-seats-extras`). One table of people and flights, and the total follows.
 - If people ask if their bag may come into the cabin: **Cabin bag size check** (`cabin-bag-size-check`). It answers yes or no and offers the right bag at once.
@@ -24,6 +25,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Fare comparison columns | What does each fare include? | After the flight | One of three columns | No | Cards that open |
 | Bags, seats and extras by person and flight | Who takes what? | Before paying | A list for each cell | Yes, and each flight | A block for each person |
 | Total price switch | Which trip is cheapest? | While searching | One switch | No, all together | Same, stacked |
+| Fare rules in plain words | Can I change or cancel? | Before paying, and after booking | Nothing: you read | No, cost for all | A block for each question |
 | Price breakdown on press | What is in this price? | Searching or paying | Press the price | No, all together | Same, one column |
 | Add bags after booking | What does a bag cost now? | After booking | Plus and minus | Yes, and each flight | Same, pay bar below |
 | Fare upgrade offer | Is the next fare cheaper? | After the extras | Keep or change | No | Two blocks, offer first |
@@ -46,22 +48,27 @@ People down the side, flights across the top. Choose a bag, seat or meal in each
 One switch shows every price with fees and bags, and sorts the list by it. Best for: Lists of flights, hotels or tickets from sellers with different fees. Avoid when: All prices already hold everything. Then show the total and no switch.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/fare-choices/total-price-switch.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/fare-choices/previews/total-price-switch.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/fare-choices/previews/total-price-switch-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/fare-choices/total-price-switch.html)
 
-### 4. Price breakdown on press (`price-breakdown`)
+### 4. Fare rules in plain words (`rules-in-plain-words`)
+
+Can I change, cancel, not turn up? A short answer with its cost, before and after you leave. Best for: The fare step, the booking page and help pages of airlines, railways, coaches and hotels. Avoid when: There is one rule for everybody. Then one sentence beside the price is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/fare-choices/rules-in-plain-words.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/fare-choices/previews/rules-in-plain-words.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/fare-choices/previews/rules-in-plain-words-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/fare-choices/rules-in-plain-words.html)
+
+### 5. Price breakdown on press (`price-breakdown`)
 
 Press a total and it opens into flights, nights, taxes and fees that add up to it. Best for: Hotels, holiday homes and packages, where a total holds nights, cleaning and fees. Avoid when: A price has only one part.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/fare-choices/price-breakdown.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/fare-choices/previews/price-breakdown.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/fare-choices/previews/price-breakdown-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/fare-choices/price-breakdown.html)
 
-### 5. Add bags after booking (`add-bags-after-booking`)
+### 6. Add bags after booking (`add-bags-after-booking`)
 
 Today’s price for a bag, the later prices beside it, and plus and minus for each person. Best for: Manage my booking, and the reminder mail a week before the trip. Avoid when: The price never changes. Then a plain list of people is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/fare-choices/add-bags-after-booking.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/fare-choices/previews/add-bags-after-booking.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/fare-choices/previews/add-bags-after-booking-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/fare-choices/add-bags-after-booking.html)
 
-### 6. Fare upgrade offer (`fare-upgrade-offer`)
+### 7. Fare upgrade offer (`fare-upgrade-offer`)
 
 Your fare with extras beside the next fare: what each costs, and what you would gain. Best for: After extras are chosen, when the next fare has them included. Avoid when: Nothing was added yet. An offer then is only an advert.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/fare-choices/fare-upgrade-offer.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/fare-choices/previews/fare-upgrade-offer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/fare-choices/previews/fare-upgrade-offer-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/fare-choices/fare-upgrade-offer.html)
 
-### 7. Cabin bag size check (`cabin-bag-size-check`)
+### 8. Cabin bag size check (`cabin-bag-size-check`)
 
 Type the size of your bag and see it drawn over the limits, with a plain yes or no. Best for: Airlines and travel sites with strict cabin bag rules, and help pages about baggage. Avoid when: Bags are only weighed, or every bag is free.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/fare-choices/cabin-bag-size-check.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/fare-choices/previews/cabin-bag-size-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/fare-choices/previews/cabin-bag-size-check-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/fare-choices/cabin-bag-size-check.html)
@@ -77,6 +84,8 @@ Type the size of your bag and see it drawn over the limits, with a plain yes or 
 - A decline button that shames, such as "No, I like risk". Two plain buttons of the same size.
 - Bag prices without "for each flight". A return trip then costs double what people expected.
 - Bag sizes only in text. People do not know if wheels and handles count: say that they do.
+- “Changes permitted, fees may apply”. Write the sum, for one person and for all.
+- Forgetting to say that a missed flight also cancels the way back. It is the rule that hurts most.
 
 ## Often used with it
 

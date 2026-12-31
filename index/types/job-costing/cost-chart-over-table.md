@@ -3,7 +3,7 @@
 
 A line shows costs climbing to the budget; the table below chooses what the line shows.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/job-costing.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/job-costing.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Seeing when a job goes over, and how much time is left to act

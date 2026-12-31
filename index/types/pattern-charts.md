@@ -4,7 +4,7 @@
 See when it is busy, how values are spread, and which things do not fit the rest.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 56 of 100, which is how likely a normal product needs this. Also called: heatmap, heat map, punch card chart, contribution graph, calendar heatmap, activity calendar, scatter chart, bubble chart, quadrant chart, histogram, distribution chart, box plot, box and whisker, range chart, correlation matrix, cross table, pivot heatmap, risk matrix, risk heat map, risk heatmap, likelihood and impact grid, impact likelihood matrix, 5x5 matrix, priority matrix, risk assessment matrix, trend line, trendline, regression line, line of best fit, best fit line, scatter plot with trend line.
+10 options, most useful first. Usefulness 56 of 100, which is how likely a normal product needs this. Also called: heatmap, heat map, punch card chart, contribution graph, calendar heatmap, activity calendar, scatter chart, bubble chart, quadrant chart, histogram, distribution chart, box plot, box and whisker, range chart, correlation matrix, cross table, pivot heatmap, risk matrix, risk heat map, risk heatmap, likelihood and impact grid, impact likelihood matrix, 5x5 matrix, priority matrix, risk assessment matrix, trend line, trendline, regression line, line of best fit, best fit line, scatter plot with trend line, word cloud, tag cloud, wordle, weighted list, terms list, taxonomy terms, word frequency chart, cycle time chart, lead time chart, lead time scatter plot, control chart, aging work chart, ageing work chart, aging work in progress, days to finish.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If two lists cross: product and region, page and device: **Matrix heat map** (`matrix-heatmap`). Shade and number together find strong pairs, and “more than expected” removes the effect of size.
 - If a team weighs risks by how likely and how bad they are: **Risk matrix with drag to move** (`risk-matrix`). Names on a 5 by 5 grid show what comes first, and an arrow shows what a measure changed.
 - If two numbers seem to go together and you ask what a little more would bring: **Scatter plot with trend line** (`line-through-the-dots`). It puts the direction into words and says how sure the answer is. For odd ones and groups take the plain scatter plot.
+- If finished work took how long, and what is open for too long already: **Cycle time chart (days each item took)** (`days-each-item-took`). A line says what most take, and the same line shows which open ones are late, step by step.
+- If hundreds of reviews or answers, and you want a first idea of what they are about: **Word cloud (tag cloud)** (`words-sized-by-use`). One look gives the topics, one press the sentences. To compare counts, take its list.
 
 ## Compare
 
@@ -28,8 +30,10 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Calendar heat map | Which days stand out? | One day | A count per day | Point at a day | Hardly | Four quarters below each other |
 | Risk matrix with drag to move | What do we tackle first? | A named risk | A list and two opinions each | Score in square and panel | No | Numbers, names below |
 | Matrix heat map | Which pairs are strong? | A pair | Two lists, up to 15 by 12 | Written in every cell | “Expected” needs a line | Up to eight columns |
+| Cycle time chart (days each item took) | How long, and what is late? | One finished or open item | 20 items, start and end day | Point, or open the item | A little: what the line means | Good, last six weeks |
 | Scatter plot with trend line | What does a little more bring? | One week or one thing | 8 or more, two numbers | Type a value, or point | A little: the shaded range | Good, two taps per dot |
 | Box plot by group | Who is reliable? | A group | 10 or more in each group | Open a group | Yes: keep the key | Good, names above bars |
+| Word cloud (tag cloud) | What do people write about? | A word | 30 texts or more | Point, or its counted list | No | Good, 24 words |
 
 ## Options
 
@@ -63,15 +67,25 @@ Named risks stand on a grid of how likely and how bad; drag one and see where it
 One list down, one across, a number in each cell, shaded by how strong the pair is. Best for: Product and region, page and device, reason and team: finding pairs worth acting on. Avoid when: One of the lists has more than about 15 entries.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/matrix-heatmap.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/pattern-charts/previews/matrix-heatmap.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/pattern-charts/previews/matrix-heatmap-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/pattern-charts/matrix-heatmap.html)
 
-### 7. Scatter plot with trend line (`line-through-the-dots`)
+### 7. Cycle time chart (days each item took) (`days-each-item-took`)
+
+Each finished item is a dot by its end day and the days it took, with a line that most stay under. Best for: Returns, tasks, repairs, tickets and orders that pass through steps, from about 20 finished items on. Avoid when: Items take minutes, or are so different in size that one line for all says nothing.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/days-each-item-took.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/pattern-charts/previews/days-each-item-took.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/pattern-charts/previews/days-each-item-took-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/pattern-charts/days-each-item-took.html)
+
+### 8. Scatter plot with trend line (`line-through-the-dots`)
 
 A line through the dots says what one step more brings, with a shaded range and a box to ask about any value. Best for: Two numbers that may go together: ad spend and orders, price and sales, staff and waiting time. Avoid when: Dots form separate groups or no direction at all: then a line claims something that is not there.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/line-through-the-dots.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/pattern-charts/previews/line-through-the-dots.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/pattern-charts/previews/line-through-the-dots-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/pattern-charts/line-through-the-dots.html)
 
-### 8. Box plot by group (`box-plot`)
+### 9. Box plot by group (`box-plot`)
 
 One bar per group from low to high, the middle marked, so ranges can be compared. Best for: Delivery times, response times and prices across three to fifteen carriers, teams or places. Avoid when: Readers see it once and nobody can explain it, or groups have under ten values.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/box-plot.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/pattern-charts/previews/box-plot.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/pattern-charts/previews/box-plot-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/pattern-charts/box-plot.html)
+
+### 10. Word cloud (tag cloud) (`words-sized-by-use`)
+
+Words from reviews or answers, larger the more often they come up; press one to read them. Best for: A first look at hundreds of reviews, survey answers, posts or tags. Avoid when: Exact comparison matters, or there are fewer than about 30 texts: read those.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/words-sized-by-use.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/pattern-charts/previews/words-sized-by-use.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/pattern-charts/previews/words-sized-by-use-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/pattern-charts/words-sized-by-use.html)
 
 ## Pitfalls
 
@@ -89,9 +103,11 @@ One bar per group from low to high, the middle marked, so ranges can be compared
 - Cells that can only be read by hovering: no finger, no keyboard
 - Shades that carry dark text on a dark cell
 - A risk matrix as proof. Two opinions multiplied stay opinions: use it to talk, not to calculate
+- A word cloud as proof. Long words look larger than they are, and nobody can tell 40 from 50: keep the counted list one press away
+- Averages of days per item. One item of 40 days moves the average, while “85 of 100 took 12 days” stays put
 
 ## Often used with it
 
-[Analytics report pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages.md), [Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Shift rosters](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters.md), [Financial reports and ledgers](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports.md), [Risk registers and compliance checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Bar and share charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md), [Date ranges and periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md), [Segmented controls and toggles](https://mj1618.github.io/handfeel-ux-atlas/index/types/segmented-controls.md), [Chart legends, tooltips and goal lines](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-legends-tooltips.md), [Article and blog post pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md), [Session replays and heat maps](https://mj1618.github.io/handfeel-ux-atlas/index/types/session-replays.md), [Putting ideas and tasks in order of importance](https://mj1618.github.io/handfeel-ux-atlas/index/types/prioritise-ideas.md)
+[Analytics report pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages.md), [Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Shift rosters](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters.md), [Financial reports and ledgers](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports.md), [Risk registers and compliance checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Bar and share charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md), [Date ranges and periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md), [Segmented controls and toggles](https://mj1618.github.io/handfeel-ux-atlas/index/types/segmented-controls.md), [Response time and ageing reports](https://mj1618.github.io/handfeel-ux-atlas/index/types/turnaround-reports.md), [Form and survey responses](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses.md), [Chart legends, tooltips and goal lines](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-legends-tooltips.md), [Article and blog post pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md), [Session replays and heat maps](https://mj1618.github.io/handfeel-ux-atlas/index/types/session-replays.md), [Putting ideas and tasks in order of importance](https://mj1618.github.io/handfeel-ux-atlas/index/types/prioritise-ideas.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=pattern-charts. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts.json

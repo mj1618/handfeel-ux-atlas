@@ -73,4 +73,4 @@ One column, the message grows with its text, Send across the full width.
 
 - [Approval chain tracker](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/who-has-it-now.md) in Progress and status trackers: The steps are people: who said yes, whose turn it is and how long they have had it.
 - [Delivered but not here: look, then report](https://mj1618.github.io/handfeel-ux-atlas/index/types/parcel-tracking/delivered-but-not-here.md): The driver’s photo and four places to look, then one button to report it missing.
-- [Returns and refunds](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md): Take something back and return the right amount of money.
+- [Returns and refunds](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md): Take something back, send a new one, or return the right amount of money.

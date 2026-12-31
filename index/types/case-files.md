@@ -4,7 +4,7 @@
 Decide whether to take a case on, then keep its facts and next date in view until it is decided.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-5 options, most useful first. Usefulness 31 of 100, which is how likely a normal product needs this. Also called: case management, matter management, case record, case file, benefit case file, welfare case, caseworker page, case summary, matter list, case list, docket, caseload, legal intake questionnaire, case evaluation form, client intake, free consultation form, free case review, conflict check.
+7 options, most useful first. Usefulness 31 of 100, which is how likely a normal product needs this. Also called: case management, matter management, case record, case file, benefit case file, welfare case, caseworker page, case summary, matter list, case list, docket, caseload, legal intake questionnaire, case evaluation form, client intake, free consultation form, free case review, conflict check, similar cases, similar alerts, related cases, linked by shared facts, common observables, case matching, caseload dashboard, case dashboard, workload by worker, team caseload, reassign cases, supervisor view.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -14,6 +14,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the team meets to see where cases are stuck: **Case board by stage** (`case-board-by-stage`). Stages side by side show the pile-up, and a move asks for the new date.
 - If people ask for help on your website and many cannot be helped: **Legal intake form** (`legal-intake-form`). A few questions give an honest answer before asking for a name.
 - If staff answer new enquiries and have to say yes or no: **Case evaluation: take or decline** (`take-or-decline-review`). Time limit, conflict and fit are checked and shown beside the two buttons.
+- If the same address, number or person may turn up in several cases: **Cases that share the same facts** (`cases-that-share-facts`). It names the facts that match, so you see in seconds whether it is a link or chance.
+- If a head of team has to spread the work and nothing may run late: **Case overview by worker** (`late-cases-by-worker`). Late cases and free room stand side by side, and moving a case takes three presses.
 
 ## Compare
 
@@ -22,8 +24,10 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Case page with summary, tabs and timeline | What is next here? | Caseworker, lawyer | Next date and its button | One | Facts go stale |
 | Matter list by next date | Which case first? | Caseworker, manager | Late, then soonest dates | 10 to 1,000 | Everything looks equally urgent |
 | Legal intake form | Can you help me? | Possible client | One question | One, before it exists | Wrong no scares people off |
+| Case overview by worker | Who has too much? | Head of the team | Late cases, then the bars | A team’s, about 30 to 500 | People reduced to numbers |
 | Case board by stage | Where are cases stuck? | Team in a meeting | Longest column | Up to about 60 | Dates less easy to compare |
 | Case evaluation: take or decline | Do we take it? | Whoever answers enquiries | Verdict, then checks | One at a time | Verdict trusted blindly |
+| Cases that share the same facts | Is it linked to others? | Caseworker, investigator | Number of equal facts | One against all | Chance taken for a link |
 
 ## Options
 
@@ -42,15 +46,25 @@ All open cases in a table, the next date first, with late and undated ones count
 One question at a time; the answers decide the next one and whether you can be helped. Best for: Law firms, advice centres, insurers and benefits offices that get many enquiries they cannot take. Avoid when: Nearly everybody qualifies, or every case needs a person to judge it: use a plain enquiry form.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files/legal-intake-form.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/case-files/previews/legal-intake-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/case-files/previews/legal-intake-form-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/case-files/legal-intake-form.html)
 
-### 4. Case board by stage (`case-board-by-stage`)
+### 4. Case overview by worker (`late-cases-by-worker`)
+
+Each worker with open cases, late ones and room left; tick cases and move them to somebody else. Best for: Heads of teams with about 4 to 30 workers and dates that must not be missed. Avoid when: People pick their own cases, or one person has them all. The list by next date does more.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files/late-cases-by-worker.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/case-files/previews/late-cases-by-worker.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/case-files/previews/late-cases-by-worker-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/case-files/late-cases-by-worker.html)
+
+### 5. Case board by stage (`case-board-by-stage`)
 
 Cases as cards in columns from New to Hearing; a move asks for the next date. Best for: Teams that talk through their cases together, and firms where every case passes the same stages. Avoid when: People ask what is due today, or carry more than about 60 open cases.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files/case-board-by-stage.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/case-files/previews/case-board-by-stage.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/case-files/previews/case-board-by-stage-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/case-files/case-board-by-stage.html)
 
-### 5. Case evaluation: take or decline (`take-or-decline-review`)
+### 6. Case evaluation: take or decline (`take-or-decline-review`)
 
 Each enquiry with time limit, conflict and fit already checked, beside Take and Decline. Best for: Firms and advice centres that get several enquiries a day and must answer each one. Avoid when: Every enquiry becomes a case, or one person knows all clients by heart.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files/take-or-decline-review.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/case-files/previews/take-or-decline-review.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/case-files/previews/take-or-decline-review-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/case-files/take-or-decline-review.html)
+
+### 7. Cases that share the same facts (`cases-that-share-facts`)
+
+Other cases with the same address, number or name, each showing which facts match. Best for: Housing, fraud, complaints, security and insurance, where one landlord, account or number is behind many cases. Avoid when: Facts are kept only as free text. There is nothing to compare until address, number and name have fields.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files/cases-that-share-facts.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/case-files/previews/cases-that-share-facts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/case-files/previews/cases-that-share-facts-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/case-files/cases-that-share-facts.html)
 
 ## Pitfalls
 
@@ -64,9 +78,12 @@ Each enquiry with time limit, conflict and fit already checked, beside Take and 
 - Checking for conflicts after the first long talk instead of before it.
 - Moving a card on the board and keeping the date of the old stage.
 - Using the timeline as a to-do list. It is for what happened.
+- Matching on a fact that hundreds of cases have, such as a switchboard number. Say how common it is and let people leave it out.
+- Showing the name of a private case because one fact matches. Show the fact and whom to ask.
+- Counting cases without saying how many are too many. Give each worker a full load to compare with.
 
 ## Often used with it
 
-[Client portal pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md), [List pages (index pages)](https://mj1618.github.io/handfeel-ux-atlas/index/types/index-pages.md), [Activity and timelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md), [Kanban boards](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban.md), [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md), [Enquiry and quote request forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms.md), [Contracts](https://mj1618.github.io/handfeel-ux-atlas/index/types/contracts.md), [Closed, full or not eligible](https://mj1618.github.io/handfeel-ux-atlas/index/types/closed-or-not-eligible-pages.md)
+[Client portal pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md), [List pages (index pages)](https://mj1618.github.io/handfeel-ux-atlas/index/types/index-pages.md), [Activity and timelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md), [Kanban boards](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban.md), [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md), [Enquiry and quote request forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms.md), [Contracts](https://mj1618.github.io/handfeel-ux-atlas/index/types/contracts.md), [Closed, full or not eligible](https://mj1618.github.io/handfeel-ux-atlas/index/types/closed-or-not-eligible-pages.md), [Team and resource planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=case-files. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files.json

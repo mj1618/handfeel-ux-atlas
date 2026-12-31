@@ -3,7 +3,7 @@
 
 One box for the words, with chips for style, shape and number. Samples below start you off.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Image tools people use every day, and small places such as a dialog
@@ -71,6 +71,7 @@ The box over the full width, chips wrap, Make under them as a wide button. Menus
 
 - phone: Chips in a row over the keyboard, menus as sheets.
 - chat: The same chips appear in the chat box when somebody asks for a picture. See [Prompt box](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes/standard-prompt-box.md) in Prompt boxes: A box that grows as you type, takes files, and swaps Send for Stop while it works.
+- Equivalent to [Copy from a picture](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators/copy-from-a-picture.md): Give up to four pictures and say of each: copy its look, its person or its pose.
 
 ## Also consider
 

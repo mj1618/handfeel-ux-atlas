@@ -3,7 +3,7 @@
 
 Your session ended: sign in again in a dialog, and nothing you typed is lost.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/account-recovery.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/account-recovery.md
 Rebuild it with the product's own components. 
 
 - Best for: Editors, long forms, admin screens and any page that stays open for hours or days.

@@ -3,7 +3,7 @@
 
 One savings account split into named bars. Share out what has no goal yet, all at once.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One real account that pays for many things: yearly bills, repairs, trips, a buffer
@@ -75,3 +75,4 @@ Name, amounts and bar over the full width, the field or button under it. The str
 
 - [Envelope budgeting](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts/envelope-budgeting.md) in Budgets and cash forecasts: Share out the money you have into named envelopes; cover one that is over from another.
 - [Savings goals with progress rings](https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals/progress-rings.md): One card per goal: a ring with the percentage, the amount, and when you get there.
+- Alternative to [Bills paid from their own pot](https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals/bills-from-a-pot.md): Regular bills are paid from a pot. It says what to put in each payday, and warns before one is short.

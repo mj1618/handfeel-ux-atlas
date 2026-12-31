@@ -3,7 +3,7 @@
 
 Copy a similar product, then see what must differ and what still fits the old one.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors.md
 Rebuild it with the product's own components. 
 
 A new idea of this atlas, not seen in a product yet. Shop systems copy nearly every field and open the copy as an ordinary form, so old names, codes and hidden data go on sale unnoticed. Here the copy opens as a comparison sorted by risk. Words of the old name that are left in the new text are shown in their sentence with one press to replace them, and a detail that contradicts the new name is pointed out. In our search we found no product that does this.

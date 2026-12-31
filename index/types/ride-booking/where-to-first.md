@@ -3,7 +3,7 @@
 
 "Where to?" with your usual places, then cars with price, wait and arrival.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ride-booking.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ride-booking.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any ride, taxi or transfer service where people know the address.
@@ -93,4 +93,4 @@ Rebuild it with the product's own components. Not tested yet.
 - [Live delivery map](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/live-until-the-door.md) in Progress and status trackers: Minutes left in large type, a moving van on a map, and how old its position is.
 - Alternative to [Ride for later](https://mj1618.github.io/handfeel-ux-atlas/index/types/ride-booking/ride-for-later.md): Say when to be picked up, or when you must be there. The price is fixed now.
 - Alternative to [Ride in progress with safety button](https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status/ride-in-progress.md) in Flight and ride status: Minutes and number plate over a live map, with call, message, share and safety below.
-- Alternative to [Shared ride](https://mj1618.github.io/handfeel-ux-atlas/index/types/ride-booking/shared-ride.md): Shared or just you: what you save, and between when and when you arrive.
+- Alternative to [Bike and scooter share map](https://mj1618.github.io/handfeel-ux-atlas/index/types/ride-booking/scooter-or-bike-near-you.md): Walk to a free scooter or bike, see its charge, unlock it, and end the ride only at an allowed spot.

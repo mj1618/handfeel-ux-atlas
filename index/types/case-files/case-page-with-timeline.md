@@ -3,7 +3,7 @@
 
 The next date and its button on top, facts at the side, tabs with timeline, papers and people.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Law firms, benefits, housing and complaint teams where a case runs for weeks and changes hands
@@ -82,3 +82,4 @@ One column: title, next date with a full-width button, facts folded into one lin
 - [Main column with details sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/story-and-facts.md) in Record pages and their headers: Activity in the wide column, editable details in a sidebar next to it.
 - [Timeline with upcoming events](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines/next-above-past.md) in Activity and timelines: Planned events stand above a Now line and move below it when done.
 - [Matter list by next date](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files/case-list-by-next-date.md): All open cases in a table, the next date first, with late and undated ones counted on top.
+- Alternative to [Cases that share the same facts](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files/cases-that-share-facts.md): Other cases with the same address, number or name, each showing which facts match.

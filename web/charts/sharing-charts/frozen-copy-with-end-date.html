@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frozen copy of a dashboard</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.strip { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); padding: var(--sp-3) var(--sp-8); background: var(--surface-2); border-bottom: 1px solid var(--line); } .strip[hidden] { display: none; }
+.strip p { flex: 1 1 320px; min-width: 0; margin: 0; } .strip b { font-weight: var(--fw-strong); } .strip span { color: var(--text-muted); } .strip__acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.board { max-width: 1120px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .board[hidden] { display: none; }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: var(--sp-3) var(--sp-6); } .top h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; } .top p { margin: 2px 0 0; color: var(--text-muted); } .top > div:first-child { flex: 1 1 300px; min-width: 0; } .tools { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: var(--sp-8); align-items: start; } .cols > * { min-width: 0; } .main { display: grid; gap: var(--sp-6); grid-template-columns: minmax(0, 1fr); }
+h2 { margin: 0 0 var(--sp-2); font-size: var(--fs-16); line-height: 24px; }
+.bars { position: relative; height: 260px; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); padding-left: 44px; }
+.grid { position: absolute; inset: 0 0 24px 44px; pointer-events: none; } .grid i { position: absolute; left: 0; right: 0; border-top: 1px solid var(--line); } .grid i span { position: absolute; right: calc(100% + 8px); top: -9px; font-size: var(--fs-12); line-height: 18px; font-style: normal; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.bar { position: relative; display: flex; flex-direction: column; justify-content: flex-end; height: 100%; margin: 0; padding: 0 14%; border: 0; background: none; font: inherit; color: var(--text-muted); cursor: pointer; } .bar i { display: block; border-radius: 3px 3px 0 0; background: var(--c1); } .bar small { height: 24px; font-size: var(--fs-12); line-height: 24px; margin-inline: -40%; text-align: center; white-space: nowrap; } .bar:nth-last-of-type(1) small { margin-inline: -80% 0; text-align: right; } #ends { justify-self: start; } .bar:hover { background: var(--wash-1); } .bar:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .has-pick .bar i { background: color-mix(in oklab, var(--c1) 36%, var(--surface)); } .has-pick .bar[aria-pressed="true"] i { background: var(--c1); } .bar[aria-pressed="true"] small { color: var(--text); font-weight: var(--fw-strong); }
+.pin { position: absolute; left: 50%; translate: -50% -100%; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--strong); color: var(--on-strong); font-size: var(--fs-12); font-weight: var(--fw-strong); font-style: normal; }
+.tip { position: absolute; z-index: 3; pointer-events: none; padding: 6px 10px; border-radius: var(--r-sm); background: var(--strong); color: var(--on-strong); font-size: var(--fs-13); line-height: 18px; white-space: nowrap; } .tip[hidden] { display: none; }
+.prod { display: grid; grid-template-columns: 132px minmax(0, 1fr) 72px; gap: 6px var(--sp-3); align-items: center; margin: 0; } .prod dt { overflow-wrap: anywhere; } .prod dd { margin: 0; } .prod .v { text-align: right; font-variant-numeric: tabular-nums; } .prod i { display: block; height: 16px; border-radius: 2px; background: var(--c1); }
+.notes { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--sp-1); } .note { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 2px 10px; width: 100%; padding: 10px; margin: 0; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .note:hover { background: var(--wash-1); } .note[aria-pressed="true"] { background: var(--wash-accent); } .note:focus-visible { outline: 2px solid var(--accent); } .note em { grid-row: 1 / 3; position: static; translate: none; } .note small { grid-column: 2; color: var(--text-muted); font-size: var(--fs-13); }
+.by { margin: 0 0 var(--sp-2) 10px; color: var(--text-muted); font-size: var(--fs-13); }
+.gone { min-height: 70vh; display: grid; place-content: center; padding: var(--sp-8) var(--sp-4); } .gone[hidden] { display: none; }
+.ends { display: grid; gap: var(--sp-2); } .sum { margin: 0; padding: var(--sp-3) var(--sp-4); border-radius: var(--r-md); background: var(--surface-2); }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .strip { padding: var(--sp-3) var(--sp-4); } .strip p { flex-basis: 100%; } .board { padding: var(--sp-5) var(--sp-4); } .bars { height: 220px; } .bar small.is-odd { visibility: hidden; } .prod { grid-template-columns: 104px minmax(0, 1fr) 64px; } .ui-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
+</head>
+<body>
+<div class="strip" id="strip"><p id="was"></p><div class="strip__acts" id="acts"></div></div>
+<main class="board" id="board">
+  <header class="top"><div><h1>Shop overview</h1><p id="sub"></p></div><div class="tools"><span class="ui-segment" id="where" role="group" aria-label="Where sold"><button type="button" data-value="all" aria-pressed="true">All sales</button><button type="button" data-value="online" aria-pressed="false">Online</button><button type="button" data-value="shop" aria-pressed="false">Showroom</button></span><button class="ui-btn ui-btn--primary" type="button" id="freeze" hidden>Share a frozen copy</button></div></header>
+  <div class="cols" id="cols"><div class="main"><dl class="ui-stats" id="figs"></dl>
+    <section><h2>Sales by week</h2><div class="bars" id="bars"></div></section>
+    <section><h2 id="ph">Best-selling products</h2><dl class="prod" id="prod"></dl></section></div>
+    <aside id="side"><h2 style="margin-left:10px">Notes</h2><p class="by">Priya Raghunathan, 21 Dec</p><ol class="notes" id="notes"></ol></aside></div>
+</main>
+<main class="gone" id="gone" hidden><div class="ui-empty"><i data-ui-icon="clock"></i><h1 class="ui-title">This copy has ended</h1><p id="gonep"></p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" type="button" id="ask">Ask Priya for a new copy</button><button class="ui-btn" type="button" id="golive">Open the live board</button></div></div></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="dlg"><form id="form"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dt">Share a frozen copy</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><p class="sum" id="what">The board as it is now, Mon 28 Dec, 9:12 am. Readers can point and filter. The figures never change.</p>
+    <div class="ui-field" id="nf"><label class="ui-label" for="msg">Note for readers <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="msg" rows="2" autofocus placeholder="What should they look at?"></textarea></div>
+    <div class="ui-field"><span class="ui-label" id="el">Link ends</span><span class="ui-segment" id="ends" role="group" aria-labelledby="el"><button type="button" data-value="7">7 days</button><button type="button" data-value="30">30 days</button><button type="button" data-value="90">90 days</button><button type="button" data-value="0">Never</button></span></div>
+    <div class="ui-field" id="df"><label class="ui-label" for="day">Last day</label><div class="ui-control" data-ui-date id="daybox"><input class="ui-input" id="day" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+    <p class="ui-help" id="open">Anyone with the link can open it, without an account.</p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn ui-btn--danger-quiet is-start" type="button" id="stop" hidden>End it now</button><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="go">Make copy</button></div></form></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+/* The office supplies shop of this type. The copy holds what was known on Monday 21 December: eleven weeks. The live board has one week more. */
+const WEEKS = ['5 Oct', '12 Oct', '19 Oct', '26 Oct', '2 Nov', '9 Nov', '16 Nov', '23 Nov', '30 Nov', '7 Dec', '14 Dec', '21 Dec'];
+const SALES = [24100, 25300, 24800, 26200, 27400, 26900, 18400, 28700, 31900, 33600, 35200, 29800], ONLINE = [13900, 14800, 14300, 15400, 16200, 15900, 8200, 17300, 20100, 21700, 22600, 19400];
+const SETS = { all: ['All sales', SALES, 259], online: ['Online', ONLINE, 214], shop: ['Showroom', SALES.map((v, i) => v - ONLINE[i]), 347] };
+const PRODUCTS = [['Desk chairs', .215, .12, .33], ['Copy paper, A4', .177, .22, .12], ['Gift sets', .133, .17, .08], ['Standing desks', .126, .06, .21], ['Toner', .11, .16, .05], ['Notebooks', .065, .08, .05]];
+const usd = (n) => '$' + Math.round(n).toLocaleString('en-AU'), D = ui.date, long = (d) => `${d.getDate()} ${D.MONTHS[d.getMonth()]}${d.getFullYear() === 2026 ? '' : ` ${d.getFullYear()}`}`;
+const NOTES = [{ w: 6, t: 'Cards did not work online for four days', set: 'online', s: 'Week of 16 Nov, online' }, { w: 10, t: 'Best week of the year', set: 'all', s: 'Week of 14 Dec, all sales' }];
+let live = false, mine = false, set = 'all', pick = null, copy, note = null;
+const FIRST = () => ({ at: 'Monday 21 December 2026, 8:30 am', until: D.fromIso('2027-01-31'), weeks: 11, notes: NOTES });
+const weeks = () => (live ? 12 : copy.weeks), left = () => Math.round((copy.until - D.today()) / 864e5);
+function draw() {
+  const n = weeks(), v = SETS[set][1].slice(0, n), total = v.reduce((a, b) => a + b, 0), of = pick === null ? total : v[pick], notes = live ? [] : copy.notes;
+  $('#board').hidden = false; $('#gone').hidden = true; $('#strip').hidden = false; $('#freeze').hidden = !live;
+  $('#was').innerHTML = live ? `<b>Live board.</b> <span>Updated today, 9:12 am</span>` : `<b>Copy from ${copy.at}.</b> <span>The figures do not change. ${copy.until ? `The link ends ${long(copy.until)}, in ${left()} ${left() === 1 ? 'day' : 'days'}.` : 'The link does not end.'}</span>`;
+  $('#acts').innerHTML = live ? '<button class="ui-btn ui-btn--sm" type="button" data-a="copy">Back to the copy</button>' : `${mine ? '<button class="ui-btn ui-btn--sm" type="button" data-a="link">Copy link</button><button class="ui-btn ui-btn--sm" type="button" data-a="change">Change last day</button>' : ''}<button class="ui-btn ui-btn--sm" type="button" data-a="live">Open live board</button>`;
+  $('#sub').textContent = `Marlow Office Supplies, ${WEEKS[0]} to ${n === 12 ? '27 Dec' : '20 Dec'}`; $$('#where button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === set));
+  const orders = Math.round(of / SETS[set][2]);
+  $('#figs').innerHTML = [[pick === null ? 'Sales' : `Sales, week of ${WEEKS[pick]}`, usd(of)], ['Orders', orders.toLocaleString('en-AU')], ['Average order', usd(SETS[set][2])]].map(([a, b]) => `<div class="ui-stat"><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+  const top = set === 'all' ? 40000 : 30000, box = $('#bars'), had = document.activeElement?.closest?.('.bar')?.dataset.i;
+  box.className = `bars${pick === null ? '' : ' has-pick'}`; box.innerHTML = `<div class="grid">${[0, 1, 2, 3, 4].filter((k) => k * 10000 <= top).map((k) => `<i style="bottom:${k * 10000 / top * 100}%"><span>${k ? `$${k * 10}k` : '$0'}</span></i>`).join('')}</div>${v.map((x, i) => { const k = notes.findIndex((o) => o.w === i); return `<button class="bar" type="button" data-i="${i}" aria-pressed="${pick === i}" aria-label="Week of ${WEEKS[i]}: ${usd(x)}${k < 0 ? '' : `, note ${k + 1}`}"><i style="height:calc((100% - 24px) * ${x / top})">${k < 0 ? '' : `<em class="pin" style="top:calc((100% - 24px) * ${1 - x / top} - 4px)">${k + 1}</em>`}</i><small class="${(n - 1 - i) % 2 ? 'is-odd' : ''}">${WEEKS[i]}</small></button>`; }).join('')}<div class="tip" hidden></div>`; if (had !== undefined) $(`.bar[data-i="${had}"]`)?.focus({ preventScroll: true });
+  const k = { all: 1, online: 2, shop: 3 }[set], P = PRODUCTS.map((p, i) => [p[0], of * p[k] * (pick === null ? 1 : 1 + .13 * Math.sin(pick * 2.1 + i * 1.7))]).sort((a, b) => b[1] - a[1]);
+  $('#ph').textContent = `Best-selling products${pick === null ? '' : `, week of ${WEEKS[pick]}`}`; $('#prod').innerHTML = P.map(([a, b]) => `<dt>${a}</dt><dd><i style="width:${b / P[0][1] * 100}%"></i></dd><dd class="v">${usd(b)}</dd>`).join('');
+  $('#side').hidden = !notes.length; $('#cols').style.gridTemplateColumns = notes.length ? '' : 'minmax(0, 1fr)'; $('.by').textContent = mine ? 'You, today' : 'Priya Raghunathan, 21 Dec';
+  $('#notes').innerHTML = notes.map((o, i) => `<li><button class="note" type="button" data-n="${i}" aria-pressed="${note === i}"><em class="pin">${o.w === null ? '<svg class="ui-icon ui-icon--sm" aria-hidden="true"><use href="#i-edit"/></svg>' : i + 1}</em><span>${esc(o.t)}</span><small>${esc(o.s)}</small></button></li>`).join('');
+}
+const same = () => { const o = note === null ? null : copy.notes[note]; if (o && (o.set !== set || o.w !== pick)) note = null; };
+$('#where').addEventListener('ui:change', (e) => { set = e.detail.value; same(); draw(); ui.say(`${SETS[set][0]} shown`); });
+$('#bars').addEventListener('click', (e) => { const b = e.target.closest('.bar'); if (!b) return; pick = pick === +b.dataset.i ? null : +b.dataset.i; same(); draw(); });
+const tip = (b) => { const t = $('#bars .tip'); if (!t) return; if (!b) { t.hidden = true; return; } const i = +b.dataset.i, c = $('#bars'), o = live ? null : copy.notes.find((x) => x.w === i); t.textContent = `Week of ${WEEKS[i]}: ${usd(SETS[set][1][i])}`; t.hidden = false; t.style.left = `${Math.max(0, Math.min(c.clientWidth - t.offsetWidth, b.offsetLeft + b.offsetWidth / 2 - t.offsetWidth / 2))}px`; t.style.top = `${Math.max(-8, b.querySelector('i').offsetTop - (o ? 64 : 38))}px`; };
+$('#bars').addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse') tip(e.target.closest('.bar')); }); $('#bars').addEventListener('pointerleave', () => tip(null)); $('#bars').addEventListener('focusin', (e) => { if (e.target.matches('.bar:focus-visible')) tip(e.target); }); $('#bars').addEventListener('focusout', () => tip(null));
+/* A note brings back what it was written about: the filter and the week. */
+$('#notes').addEventListener('click', (e) => { const b = e.target.closest('.note'); if (!b) return; const i = +b.dataset.n, o = copy.notes[i]; if (note === i) { note = null; set = 'all'; pick = null; } else { note = i; set = o.set; pick = o.w; } draw(); $(`[data-n="${i}"]`).focus({ preventScroll: true }); if (innerWidth < 860 && note !== null) $('#bars').scrollIntoView({ block: 'center' }); });
+const reset = () => { set = 'all'; pick = note = null; };
+$('#acts').addEventListener('click', (e) => { const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return; if (a === 'live') { live = true; reset(); draw(); $('#freeze').focus({ preventScroll: true }); } if (a === 'copy') { live = false; reset(); draw(); $('[data-a="live"]').focus({ preventScroll: true }); } if (a === 'change') open(true); if (a === 'link') { navigator.clipboard?.writeText('https://boards.marlow.example/copy/k7f2').catch(() => {}); ui.toast('Link copied', { kind: 'good' }); } });
+/* Making a copy, or giving it another last day: the same small form. */
+let changing = false, choice = '30'; const setDay = (d) => { const box = $('#daybox'); box.uiSet?.(d); };
+const chosen = (v) => { choice = v; $$('#ends button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v)); $('#df').hidden = v === '0'; };
+function open(change) { changing = change; $('#dt').textContent = change ? 'Change last day' : 'Share a frozen copy'; $('#what').hidden = $('#nf').hidden = change; $('#go').textContent = change ? 'Save' : 'Make copy'; $('#stop').hidden = !change; $('#msg').value = ''; const u = change ? copy.until : D.addDays(D.today(), 30); chosen(change ? (u ? ({ 7: '7', 30: '30', 90: '90' }[left()] ?? '') : '0') : '30'); setDay(D.iso(u ?? D.addDays(D.today(), 30))); ui.open('dlg'); }
+$('#freeze').onclick = () => open(false);
+$('#ends').addEventListener('ui:change', (e) => { chosen(e.detail.value); if (+choice) setDay(D.iso(D.addDays(D.today(), +choice))); });
+$('#daybox').addEventListener('ui:change', () => { const v = $('#daybox').uiValue, d = v ? Math.round((D.fromIso(v) - D.today()) / 864e5) : 0; if (v) $$('#ends button').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.value === d && d > 0)); });
+$('#form').onsubmit = (e) => { e.preventDefault(); const v = $('#daybox').uiValue; if (choice !== '0' && (!v || $('#day').getAttribute('aria-invalid') === 'true')) { $('#day').focus(); return; } const until = choice === '0' ? null : D.fromIso(v); ui.close('dlg');
+  if (changing) { const was = copy.until; copy.until = until; draw(); ui.toast(until ? `The link ends ${long(until)}` : 'The link does not end', { action: 'Undo', onAction() { copy.until = was; draw(); } }); }
+  else { const t = $('#msg').value.trim(), s = SETS[set][0]; copy = { at: 'today, Monday 28 December 2026, 9:12 am', until, weeks: 12, notes: t ? [{ w: pick, set, t, s: pick === null ? s : `Week of ${WEEKS[pick]}, ${s.toLowerCase()}` }] : [] }; mine = true; live = false; reset(); draw(); ui.toast('Copy made, link copied', { kind: 'good' }); $('[data-a="link"]').focus({ preventScroll: true }); } };
+const ended = (day) => { $('#board').hidden = $('#strip').hidden = true; $('#gone').hidden = false; $('#gonep').textContent = `Priya shared it until ${day}. The figures can no longer be opened with this link.`; };
+$('#stop').onclick = () => { const was = copy; ui.close('dlg'); ended('today'); ui.toast('The link has ended', { action: 'Undo', ms: 10000, onAction() { copy = was; draw(); } }); };
+$('#ask').onclick = (e) => { const b = e.currentTarget; b.innerHTML = `${ui.icon('check')}Asked`; b.classList.replace('ui-btn--primary', 'ui-btn--done'); b.setAttribute('aria-disabled', 'true'); ui.say('Priya gets an email'); }; $('#golive').onclick = () => { live = true; reset(); draw(); };
+document.addEventListener('ui:state', () => { const s = ui.state; copy = FIRST(); mine = s === 'ending'; live = s === 'live-board' || s === 'making-a-copy'; reset(); if (s === 'note-open') { note = 0; set = 'online'; pick = 6; } draw(); if (s === 'ended') ended('15 December 2026'); if (s === 'making-a-copy') setTimeout(() => open(false), 60); if (s === 'ending') setTimeout(() => open(true), 60); });
+</script>
+</body>
+</html>

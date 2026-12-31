@@ -78,6 +78,7 @@ The page is open on the phone that pays, so the code is replaced by Open your ba
 - kiosk: The same step beside the card reader at an order kiosk. See [Kiosk payment step](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/kiosk-payment-step/component.json): See the total and hold your card on the reader, go back to the order, or pay at the counter. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/kiosk-payment-step/)
 - tv: Code at a third of the height, amount above, no buttons.
 - watch: Cannot scan. The phone passes the request on and the watch confirms.
+- Equivalent to [Customer-facing display](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale/screen-facing-the-customer.md) in Point of sale and till screens: A second screen for the buyer: lines and total, then tip, payment and receipt.
 
 ## Also consider
 

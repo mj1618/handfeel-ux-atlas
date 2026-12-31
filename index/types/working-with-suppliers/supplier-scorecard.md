@@ -3,7 +3,7 @@
 
 On time, faulty and price by month. Press a figure to see the deliveries behind it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Suppliers you order from at least monthly: before a price talk, a new contract or a change of supplier.
@@ -87,5 +87,6 @@ Three figures side by side, six bars across the width, then the list as cards. W
 
 - [Compare supplier quotes](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers/compare-supplier-quotes.md): Suppliers in columns, items in rows. Take one supplier, or the best price per item.
 - [Supplier portal home](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers/supplier-portal-home.md): The supplier signs in and sees what to do, the next payment, and their orders and bills.
-- [Supplier approval with bank check](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers/supplier-approval.md): Go through a new supplier's checks. The call about the bank account comes first.
+- [Supplier approval and changed bank details](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers/supplier-approval.md): Check a new supplier, or a new bank account of a known one. The call to a number you trust comes first.
+- Alternative to [Purchasing dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers/spending-by-supplier.md): Bought, owed, prices that rose and buying outside a contract. Press a figure to see what is behind it.
 - Alternative to [Purchase return form](https://mj1618.github.io/handfeel-ux-atlas/index/types/supplier-returns/purchase-return-form.md) in Returns and claims to suppliers: Set how many of each delivered item go back and why, and choose credit, new goods or money.

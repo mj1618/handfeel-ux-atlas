@@ -3,7 +3,7 @@
 
 Mark the line that is wrong, say why, and pay the rest now.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Wholesale, trades and services with several lines on an invoice, where a missing item or a wrong price holds up the whole payment.
@@ -111,6 +111,7 @@ One column: the invoice, then the payment. The form opens under its line at full
 - [Deposit and instalments](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages/part-payment-schedule.md): The price as a list of dated payments. The one due now is open, ready to pay.
 - [Quote with change requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes/ask-for-a-change.md) in Quotes and approvals by customers: Say on each line what should differ. The next version shows only what changed.
 - [Self-service return request](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds/self-service-return-request.md) in Returns and refunds: The customer picks items, a reason and what they want, and gets a return code at once.
+- Alternative to [Short payment case: why a customer paid less](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid/customer-paid-less.md) in Payments in and reminders: The missing sum becomes a case: their reason, the proof, then credit it, ask again or write it off.
 - Alternative to [Forward to the person who pays](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages/approve-then-pay.md): Check the invoice, add a note, and send it to a colleague who pays.
 - Alternative to [Patient statement](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing/patient-statement.md) in Medical bills and insurance claims: What you owe on top, then charge, discount, insurer and copay as steps down to it.
 

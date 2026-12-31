@@ -78,3 +78,4 @@ The same single column. Long names break into two lines, the amounts stay at the
 - [Pay in full, a deposit, or later](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-extras/full-deposit-or-later.md) in Booking payment, extras and rules: Three rows say what you pay today and what is left for the day. Choose one and book.
 - [Visit pack balance](https://mj1618.github.io/handfeel-ux-atlas/index/types/treatment-bookings/visit-pack-balance.md): How many visits are left and until when, with a mark for each visit used, booked and left.
 - [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md): Pay for an order with as few questions as possible, and be sure it worked.
+- Alternative to [Appointment checkout](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale/services-goods-and-tip.md) in Point of sale and till screens: Starts from the finished appointment: services are filled in. Add goods, tip and next visit.

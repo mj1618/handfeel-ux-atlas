@@ -3,7 +3,7 @@
 
 A table of rooms and seating plans says how many fit; press a number to see the floor plan.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Venue pages of hotels, conference centres, libraries, halls and offices with more than one room
@@ -83,3 +83,4 @@ The name of each room stands above its five numbers, with the drawings of the se
 - [Live calendar with instant price](https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire/live-calendar-and-price.md): Drag your event on the rooms’ day. Set-up time and the exact price follow, then book.
 - [Comparison table](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/all-facts-side-by-side.md) in Comparisons: Each thing is a column, each fact is a line; a switch hides what is the same.
 - [Plan your visit pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages.md): Tell people when to come, what to do, what it costs, how to get there and whether they can get in.
+- Alternative to [Event floor plan with tables and chairs](https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire/place-tables-and-chairs.md): Drag tables, rows and a stage into the room. Seats and the way between them are counted.

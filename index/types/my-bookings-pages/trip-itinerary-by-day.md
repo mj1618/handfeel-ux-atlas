@@ -3,7 +3,7 @@
 
 One trip, day by day and hour by hour, with the ways between and the free time.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Travel, events and site visits with several bookings that depend on each other

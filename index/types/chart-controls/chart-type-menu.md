@@ -3,7 +3,7 @@
 
 A menu shows every type drawn with your figures, and says why some do not fit.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-controls.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-controls.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Report builders and analytics where people make their own charts
@@ -77,3 +77,4 @@ A sheet from below with one column.
 
 - [Chart type switcher](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-controls/chart-type-switcher.md): A row of buttons draws the same figures as a line, bars, an area, a donut or a table.
 - [Metric and dimension report builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders/choose-the-parts.md) in Report builders: Pick a measure, a split and filters in a side panel; the chart follows at once.
+- Alternative to [Choose a chart by question](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-controls/what-do-you-want-to-show.md): Pick what you want to show. Two or three charts appear, drawn with your own figures.

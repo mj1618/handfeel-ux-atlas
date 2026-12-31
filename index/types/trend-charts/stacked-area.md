@@ -3,7 +3,7 @@
 
 Coloured bands add up to the total; press a band to put it at the bottom.
 
-One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md
+One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md
 Rebuild it with the product's own components. 
 
 - Best for: Two to five parts of one total over at least ten or so dates: sales by channel, costs by kind, visits by source, storage by team.

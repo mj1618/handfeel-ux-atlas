@@ -3,7 +3,7 @@
 
 It finds out what your site runs on and adds the chat with one press, no code.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chatbot-builders.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chatbot-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shop and site builders with an app store, and people who never saw code.

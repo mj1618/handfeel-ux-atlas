@@ -3,7 +3,7 @@
 
 The price and its gain stand on top; period buttons change them, and a drag measures between two days.
 
-One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md
+One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shares, funds, currencies, energy and raw materials: a price that moves all the time
@@ -89,3 +89,4 @@ Period buttons fill the width. One finger reads. Measure brings two round ends t
 - [Step line chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/holds-then-jumps.md): The line stays flat until the day a value changes, then jumps, so you see how long it held.
 - [Indexed line chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/common-start.md): Every line starts at 0% and shows how much it grew since the day you pick.
 - [Line chart with range zoom](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/zoom-into-a-stretch.md): A slim chart of all the data below; drag its handles, or drag on the chart, to zoom in.
+- Alternative to [Candlestick chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/candlestick-chart.md): Each candle shows open, high, low and close of its hour, day or week, with volume and averages.

@@ -3,7 +3,7 @@
 
 Shows the lowest day in the next six weeks, and what comes in and goes out each week.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Owners, bookkeepers and treasurers who must know if wages, rent and tax are covered

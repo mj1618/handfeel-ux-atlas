@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personal dictionary</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, p, ul { margin: 0; } [hidden] { display: none !important; } h1:focus { outline: 0; }
+  .stage { box-sizing: border-box; max-width: 1120px; margin: 0 auto; padding: 36px 24px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 380px); gap: 24px 48px; align-items: start; }
+  .list { display: grid; gap: 16px; min-width: 0; } .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; } .top h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; }
+  .hint { color: var(--text-muted); line-height: 20px; }
+  .add { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; } .add .ui-field { flex: 1 1 150px; min-width: 0; } .add .ui-field.is-lang { flex: 0 1 150px; } .add__e { flex-basis: 100%; } .add__e .ui-btn { margin-left: 4px; }
+  .words { list-style: none; padding: 0; border-top: 1px solid var(--line); } .words > li { border-bottom: 1px solid var(--line); } .words > li.is-hit { background: var(--wash-accent); }
+  .w { display: grid; grid-template-columns: minmax(0, 1fr) 130px auto; gap: 4px 12px; align-items: center; min-height: 52px; } .w__main { display: block; min-width: 0; padding: 7px 0; border: 0; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; border-radius: var(--r-sm); } .w__main:hover b { text-decoration: underline; text-underline-offset: 3px; } .w__main:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .w b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .w small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); overflow-wrap: anywhere; } .w .ui-icon { color: var(--text-muted); } .w__main .ui-icon { display: inline-block; vertical-align: -3px; margin: 0 6px; } .w__lang { color: var(--text-muted); font-size: var(--fs-13); } .w--read { min-height: 40px; }
+  .edit { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; padding: 12px 0; } .edit .ui-field { flex: 1 1 130px; min-width: 0; } .none { padding: 20px 0; color: var(--text-muted); }
+  .grp { display: flex; align-items: center; gap: 6px; font-size: var(--fs-13); font-weight: var(--fw-strong); padding-top: 4px; } .grp span { font-weight: var(--fw-regular); color: var(--text-muted); }
+  .find { max-width: 240px; } .bar { display: flex; flex-wrap: wrap; gap: 8px; } .bar .find { flex: 1 1 160px; } .bar .ui-select { flex: 0 1 180px; }
+  /* the writing field: the same as in the other options of this type */
+  .try { display: grid; gap: 8px; min-width: 0; position: sticky; top: 24px; } .wf { border: 1px solid var(--line-field); border-radius: 12px; background: var(--surface); } .wf:has(> .wf__text > textarea:focus) { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+  .wf__text { position: relative; min-width: 0; } .wf__text > textarea, .wf__back { display: block; box-sizing: border-box; width: 100%; margin: 0; padding: 14px 16px; border: 0; font: inherit; font-size: var(--fs-16); line-height: 27px; letter-spacing: normal; white-space: pre-wrap; overflow-wrap: anywhere; } .wf__text > textarea { position: absolute; inset: 0; height: 100%; resize: none; overflow: hidden; outline: 0; border-radius: 12px; background: none; color: var(--text); }
+  .wf__back { min-height: 200px; color: transparent; } .wf__back mark { padding: 3px 0; margin: 0; border-radius: 3px; font: inherit; color: transparent; background: none; box-shadow: none; text-decoration: underline 1.5px wavy var(--bad); text-underline-offset: 4px; text-decoration-skip-ink: none; } .wf__back mark.is-avoid { text-decoration: underline 2px dotted var(--accent); } .wf__back mark.is-on { background: var(--wash-accent); }
+  .wf__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; min-height: 48px; box-sizing: border-box; padding: 6px 8px 6px 16px; border-top: 1px solid var(--line); } .wf__foot p { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .sug { touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  .card { position: absolute; z-index: 4; box-sizing: border-box; width: 320px; max-width: calc(100% - 16px); padding: 14px 16px 12px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface-float); box-shadow: var(--shadow); } .card h2 { font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); } .card p { margin: 2px 0 12px; font-size: var(--fs-16); line-height: 24px; overflow-wrap: anywhere; } .card p del { color: var(--text-muted); } .card p .ui-icon { display: inline-block; vertical-align: -3px; margin: 0 4px; } .card div { display: flex; flex-wrap: wrap; gap: 8px; }
+  @media (max-width: 860px) { .stage { grid-template-columns: minmax(0, 1fr); padding: 20px 16px; } .try { position: static; } }
+  @media (max-width: 640px) { .w { grid-template-columns: minmax(0, 1fr) auto; } .w__lang, #next .ui-kbd { display: none; } .grp { flex-wrap: wrap; } .w--read { grid-template-columns: minmax(0, 1fr); } .find { max-width: none; } .add > .ui-btn { flex: 1 1 100%; } .add .ui-field.is-lang { flex: 1 1 130px; } .hint { font-size: var(--fs-13); } .card { position: fixed; inset: auto 8px 8px !important; width: auto; max-width: none; } .stage:has(.card:not([hidden])) { padding-bottom: 40vh; } }
+</style>
+</head>
+<body>
+<main class="stage">
+<!-- handfeel:component:start -->
+  <section class="list" aria-labelledby="h">
+    <div class="top"><h1 id="h" tabindex="-1">My words</h1><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-menu="more" data-ui-align="end" aria-label="More"><i data-ui-icon="more"></i></button></div>
+    <div class="ui-tabs" role="tablist" aria-label="Kinds of words" id="tabs"><button class="ui-tab" role="tab" data-value="accept" aria-controls="pane">Accept <span class="ui-tab__n"></span></button><button class="ui-tab" role="tab" data-value="avoid" aria-controls="pane">Avoid <span class="ui-tab__n"></span></button><button class="ui-tab" role="tab" data-value="learned" aria-controls="pane">Learned <span class="ui-tab__n"></span></button></div>
+    <div id="pane" class="list">
+      <p class="hint" id="hint"></p>
+      <form class="add" id="add" novalidate>
+        <div class="ui-field"><label class="ui-label" for="word" id="word-l">Word</label><input class="ui-input" id="word" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="add-e"></div>
+        <div class="ui-field" id="better-f"><label class="ui-label" for="better">Write instead</label><input class="ui-input" id="better" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
+        <div class="ui-field is-lang"><label class="ui-label" for="lang">Language</label><span class="ui-select"><select id="lang"></select></span></div>
+        <button class="ui-btn ui-btn--primary ui-btn--lg">Add</button>
+        <p class="ui-error add__e" id="add-e" role="status" hidden></p>
+      </form>
+      <div class="bar" id="bar"><div class="ui-control ui-control--sm find"><i data-ui-icon="search sm"></i><input class="ui-input" type="search" id="find" placeholder="Find a word" aria-label="Find a word"></div><span class="ui-select ui-select--sm"><select id="only" aria-label="Show language"></select></span></div>
+      <div id="out" class="list"></div>
+    </div>
+  </section>
+  <section class="try" aria-label="Where the list is used">
+    <label class="ui-label" for="text">Description <span class="ui-label__hint">Flat 5, 14 Alder Street</span></label>
+    <div class="wf"><div class="wf__text"><div class="wf__back" id="back" aria-hidden="true"></div><textarea id="text" spellcheck="false" aria-describedby="count"></textarea><div class="card" id="card" role="group" aria-labelledby="card-t" hidden></div></div>
+      <div class="wf__foot"><p id="count" role="status"></p><span id="sugs" class="ui-row ui-row--wrap"></span><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" id="next">Next<kbd class="ui-kbd">F7</kbd></button></div></div>
+  </section>
+<!-- handfeel:component:end -->
+</main>
+<div class="ui-menu ui-menu--sheet" id="more" popover><button class="ui-menu__item" data-m="out"><i data-ui-icon="download"></i><span>Save the list as a file</span></button><button class="ui-menu__item" data-m="learn" role="menuitemcheckbox" aria-checked="true"><i data-ui-icon="check"></i><span>Learn words while I type</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-m="all"><i data-ui-icon="trash"></i><span>Forget all learned words</span></button></div>
+<div class="ui-menu" id="forget" popover="manual"><button class="ui-menu__item ui-menu__item--danger" id="forget-b"><i data-ui-icon="trash"></i><span></span></button></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc } = ui;
+const LANG = { all: 'All languages', en: 'English', de: 'German' }, HINT = { accept: 'Never underlined. A capital counts: “Rose” does not cover “rose”.', avoid: 'Underlined wherever you write them, with the better word one press away.', learned: 'Picked up while you typed, and offered as you type. Forget what is wrong.' };
+const START = [['Thornbury', 'accept', '', 'all', '12 December'], ['Wilmore', 'accept', '', 'all', '9 December'], ['walk-in robes', 'accept', '', 'en', '2 December'], ['kitchenette', 'accept', '', 'en', '18 November'], ['Nebenkosten', 'accept', '', 'de', '4 November'], ['Raghunathan', 'accept', '', 'all', '30 October'],
+  ['master bedroom', 'avoid', 'main bedroom', 'en', '12 December'], ['whilst', 'avoid', 'while', 'en', '20 November'], ['cheap', 'avoid', 'good value', 'en', '20 November'], ['utilise', 'avoid', 'use', 'en', '3 November'],
+  ['Northcote', 'learned', '', 'en', 'used 14 times'], ['viewings', 'learned', '', 'en', 'used 11 times'], ['recieves', 'learned', '', 'en', 'used 3 times'], ['Kaution', 'learned', '', 'de', 'used twice']];
+const OFFICE = [['Alder & Finch', 'accept', ''], ['strata', 'accept', ''], ['no pets', 'avoid', 'ask us about pets']];
+const LOOKS = { recieves: 'receives', recieve: 'receive', bulding: 'building', kichen: 'kitchen', accomodation: 'accommodation', seperate: 'separate', teh: 'the', balcon: 'balcony' };
+const DRAFT = 'Sunny flat in Thornbury, on the second floor. The master bedroom has walk-in robes by Wilmore, and the kitchen has a Brenholt cooktop.\n\nViewings are on Thursdays from 4 pm.';
+const make = (a) => a.map(([w, kind, better, lang, from], id) => ({ id: `s${id}`, w, kind, better, lang, from }));
+let list, tab, editing, learnOn = true, ids = 0, hit = '', found = [], now = null, ignored = new Set(), byMe = false; const text = $('#text'), back = $('#back'), card = $('#card');
+/* every word a dictionary would not know: the ones on any list, and the usual typing mistakes */
+const odd = new Set([...START.filter((x) => x[1] !== 'avoid' && !x[0].includes(' ') && x[0] !== 'viewings').map((x) => x[0].toLowerCase()), 'brenholt', ...Object.keys(LOOKS)]);
+$('#lang').innerHTML = Object.entries(LANG).map(([k, t]) => `<option value="${k}"${k === 'en' ? ' selected' : ''}>${t}</option>`).join(''); $('#only').innerHTML = `<option value="">Every language</option>${Object.entries(LANG).slice(1).map(([k, t]) => `<option value="${k}">${t}</option>`).join('')}`;
+const same = (e, t) => (/[A-Z]/.test(e.w) ? e.w === t : e.w.toLowerCase() === t.toLowerCase());
+/* ---- the list ---- */
+function row(e) {
+  if (editing === e.id) return `<li data-id="${e.id}"><form class="edit" novalidate><div class="ui-field"><label class="ui-label" for="ew">Word</label><input class="ui-input" id="ew" value="${esc(e.w)}" autocomplete="off" spellcheck="false"></div>${e.kind === 'avoid' ? `<div class="ui-field"><label class="ui-label" for="eb">Write instead</label><input class="ui-input" id="eb" value="${esc(e.better)}" autocomplete="off" spellcheck="false"></div>` : ''}<div class="ui-field"><label class="ui-label" for="el">Language</label><span class="ui-select"><select id="el">${Object.entries(LANG).map(([k, t]) => `<option value="${k}"${k === e.lang ? ' selected' : ''}>${t}</option>`).join('')}</select></span></div><button class="ui-btn ui-btn--lg">Save</button><button class="ui-btn ui-btn--ghost ui-btn--lg" type="button" data-do="cancel">Cancel</button></form></li>`;
+  const words = `<b>${ui.mark(e.w, $('#find').value)}</b>${e.kind === 'avoid' ? `${icon('arrow-right', 'sm')}<span class="ui-sr">write </span>${esc(e.better)}` : ''}`, wrong = e.kind === 'learned' && LOOKS[e.w];
+  return `<li data-id="${e.id}"${hit === e.id ? ' class="is-hit"' : ''}><div class="w">${e.kind === 'learned' ? `<div class="w__main" style="cursor:default"><b>${ui.mark(e.w, $('#find').value)}</b><small>${wrong ? `Looks like a slip for “${wrong}”, ${e.from}` : e.from[0].toUpperCase() + e.from.slice(1)}</small></div>` : `<button class="w__main" type="button" data-do="edit" aria-label="Change ${esc(e.w)}">${words}<small>Added ${e.from}</small></button>`}<span class="w__lang">${LANG[e.lang]}</span>${e.kind === 'learned' ? `<span class="ui-row"><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-do="keep" aria-label="Always accept ${esc(e.w)}">Accept</button><button class="ui-btn ui-btn--sm" type="button" data-do="drop" aria-label="Forget ${esc(e.w)}">Forget</button></span>` : `<button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-do="drop" aria-label="Take ${esc(e.w)} off the list"><i data-ui-icon="trash"></i></button>`}</div></li>`;
+}
+function draw() {
+  const q = $('#find').value, only = $('#only').value, mine = list.filter((e) => e.kind === tab), show = mine.filter((e) => ui.matches(`${e.w} ${e.better}`, q) && (!only || e.lang === only || e.lang === 'all')).sort((a, b) => a.w.localeCompare(b.w, 'en', { sensitivity: 'base' }));
+  $$('#tabs .ui-tab').forEach((t) => { $('.ui-tab__n', t).textContent = list.filter((e) => e.kind === t.dataset.value).length; });
+  $('#hint').textContent = HINT[tab]; $('#add').hidden = tab === 'learned'; $('#better-f').hidden = tab !== 'avoid'; $('#word-l').textContent = tab === 'avoid' ? 'Word to avoid' : 'Word to accept'; $('#bar').hidden = !mine.length;
+  const office = tab === 'learned' || q || only === 'de' ? [] : OFFICE.filter((o) => o[1] === tab);
+  $('#out').innerHTML = (show.length ? `<ul class="words" aria-label="Words">${show.map(row).join('')}</ul>` : mine.length ? `<p class="none">No word fits ${q ? `“${esc(q)}”` : LANG[only]}. <button class="ui-link" type="button" data-do="clear">Show all</button></p>` : `<p class="none">${{ accept: 'No words yet. Add one here, or choose “Accept” on an underlined word while you write.', avoid: 'Nothing to avoid yet. Add a word you keep replacing.', learned: 'Nothing learned.' }[tab]}</p>`)
+    + (office.length ? `<p class="grp">${icon('lock', 'sm')}From your office <span>Only an administrator can change these</span></p><ul class="words" aria-label="From your office">${office.map((o) => `<li><div class="w w--read"><div class="ui-row" style="gap:6px"><b>${esc(o[0])}</b>${o[2] ? `${icon('arrow-right', 'sm')}<span class="ui-sr">write </span><span>${esc(o[2])}</span>` : ''}</div></div></li>`).join('')}</ul>` : '');
+}
+const err = (html) => { const e = $('#add-e'); e.innerHTML = html ? `${icon('alert', 'sm')}<span>${html}</span>` : ''; e.hidden = !html; html ? $('#word').setAttribute('aria-invalid', 'true') : $('#word').removeAttribute('aria-invalid'); };
+const NAME = { accept: 'accept', avoid: 'avoid', learned: 'learned' };
+function put(w, kind, better, lang) { list = list.filter((x) => !(x.w.toLowerCase() === w.toLowerCase() && x.kind === 'learned')); const e = { id: `n${ids++}`, w, kind, better, lang, from: 'today' }; list.push(e); if (kind === 'accept' && !w.includes(' ')) odd.add(w.toLowerCase()); hit = e.id; draw(); look(); ui.say(`${w} is on the list`); setTimeout(() => { if (hit === e.id) { hit = ''; $(`[data-id="${e.id}"]`)?.classList.remove('is-hit'); } }, 2000); }
+function add(sure) {
+  const w = $('#word').value.trim().replace(/\s+/g, ' '), better = $('#better').value.trim(); err('');
+  if (!w) { err('Type the word first'); return $('#word').focus(); }
+  const old = list.find((e) => e.kind !== 'learned' && e.w.toLowerCase() === w.toLowerCase());
+  if (old) { if (old.kind === tab) { $('#find').value = $('#only').value = ''; hit = old.id; draw(); $(`[data-id="${old.id}"]`).scrollIntoView({ block: 'nearest' }); } err(old.kind === tab ? `“${esc(old.w)}” is on this list already` : `“${esc(old.w)}” is on the other list: ${NAME[old.kind]}. <button class="ui-link" type="button" data-move="${old.id}">Move it here</button>`); return $('#word').focus(); }
+  if (tab === 'avoid' && !better) { err('Type what to write instead'); return $('#better').focus(); }
+  if (tab === 'accept' && !sure && LOOKS[w.toLowerCase()]) { err(`That looks like a slip for “${LOOKS[w.toLowerCase()]}”. <button class="ui-link" type="button" data-sure>Add it anyway</button>`); return $('#word').focus(); }
+  put(w, tab, tab === 'avoid' ? better : '', $('#lang').value); $('#word').value = $('#better').value = ''; $('#word').focus();
+}
+$('#add').onsubmit = (e) => { e.preventDefault(); add(); }; $('#add').addEventListener('input', () => { if (!$('#add-e').hidden) err(''); });
+$('#add-e').onclick = (e) => { if (e.target.closest('[data-sure]')) add(true); const m = e.target.closest('[data-move]'); if (m) { if (tab === 'avoid' && !$('#better').value.trim()) { err('Type what to write instead, then press Add'); list = list.filter((x) => x.id !== m.dataset.move); draw(); look(); return $('#better').focus(); } list = list.filter((x) => x.id !== m.dataset.move); add(true); } };
+function drop(ids_, words) { const gone = list.filter((e) => ids_.includes(e.id)), at = $$('#out [data-id]').findIndex((l) => l.dataset.id === ids_[0]); list = list.filter((e) => !ids_.includes(e.id)); draw(); look(); const rest = $$('#out [data-do="drop"]'); (rest[Math.min(Math.max(at, 0), rest.length - 1)] ?? $('#h')).focus({ preventScroll: true }); ui.toast(words, { action: 'Undo', onAction() { list.push(...gone); draw(); look(); } }); }
+$('#out').addEventListener('click', (e) => {
+  const d = e.target.closest('[data-do]')?.dataset.do, x = list.find((i) => i.id === e.target.closest('[data-id]')?.dataset.id); if (!d) return;
+  if (d === 'clear') { $('#find').value = $('#only').value = ''; draw(); $('#find').focus(); } if (d === 'edit') { editing = x.id; draw(); $('#ew').focus(); $('#ew').select(); } if (d === 'cancel') shutEdit();
+  if (d === 'drop') drop([x.id], x.kind === 'learned' ? `“${x.w}” is forgotten` : `“${x.w}” is off the list`);
+  if (d === 'keep') { const at = $$('#out [data-id]').findIndex((l) => l.dataset.id === x.id); x.kind = 'accept'; x.from = 'today'; draw(); look(); ui.toast(`“${x.w}” is always accepted`, { action: 'Undo', onAction() { x.kind = 'learned'; x.from = 'used often'; draw(); look(); } }); ($$('#out [data-do="keep"]')[at] ?? $('#h')).focus(); }
+});
+function shutEdit() { const id = editing; editing = null; draw(); $(`[data-id="${id}"] [data-do="edit"]`)?.focus(); }
+$('#out').addEventListener('submit', (e) => { e.preventDefault(); const x = list.find((i) => i.id === editing), w = $('#ew').value.trim(), b = $('#eb')?.value.trim(); const bad = !w ? $('#ew') : b === '' ? $('#eb') : null; if (bad) { bad.setAttribute('aria-invalid', 'true'); return bad.focus(); } Object.assign(x, { w, better: b ?? '', lang: $('#el').value }); if (x.kind === 'accept') odd.add(w.toLowerCase()); shutEdit(); look(); });
+$('#out').addEventListener('keydown', (e) => { if (e.key === 'Escape' && editing) { e.preventDefault(); shutEdit(); } });
+$('#tabs').addEventListener('ui:change', (e) => { tab = e.detail.value; editing = null; $('#find').value = $('#only').value = ''; err(''); draw(); }); $('#find').oninput = draw; $('#only').onchange = draw;
+$('#more').addEventListener('click', (e) => { const m = e.target.closest('[data-m]'); if (!m) return; const k = m.dataset.m; if (k !== 'learn') ui.hide($('#more')); if (k === 'out') ui.toast(`${list.filter((x) => x.kind !== 'learned').length} words saved as my-words.csv`); if (k === 'learn') { learnOn = !learnOn; m.setAttribute('aria-checked', learnOn); } if (k === 'all') { const l = list.filter((x) => x.kind === 'learned'); if (!l.length) return ui.toast('Nothing was learned'); $(`[data-value="learned"]`).click(); drop(l.map((x) => x.id), `${l.length} learned words forgotten`); } });
+/* ---- the text the list is for ---- */
+function paint() { const t = text.value; let at = 0, h = ''; for (const m of found) { h += `${esc(t.slice(at, m.from))}<mark data-m="${m.from}" class="${m.kind === 'avoid' ? 'is-avoid' : ''}${now?.from === m.from ? ' is-on' : ''}">${esc(m.was)}</mark>`; at = m.to; } back.innerHTML = `${h}${esc(t.slice(at))}\u200b`; }
+const all = () => [...list, ...OFFICE.map(([w, kind, better]) => ({ w, kind, better, lang: 'all' }))], inEnglish = (e) => e.lang !== 'de';
+function check() {
+  const t = text.value, hits = [], ok = all().filter((e) => e.kind === 'accept' && inEnglish(e)), free = (a, b) => !hits.some((h) => a < h.to && b > h.from);
+  for (const e of all().filter((x) => x.kind === 'avoid' && inEnglish(x))) for (const m of t.matchAll(new RegExp(`(?<![\\w])${e.w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\w])`, 'gi'))) if (free(m.index, m.index + m[0].length) && !ignored.has(m[0].toLowerCase())) hits.push({ from: m.index, to: m.index + m[0].length, was: m[0], kind: 'avoid', fix: /^[A-Z]/.test(m[0]) ? e.better[0].toUpperCase() + e.better.slice(1) : e.better });
+  for (const m of t.matchAll(/[A-Za-zÀ-ž]+(?:-[A-Za-zÀ-ž]+)*/g)) if (odd.has(m[0].toLowerCase()) && !ignored.has(m[0].toLowerCase()) && !ok.some((e) => same(e, m[0])) && free(m.index, m.index + m[0].length)) hits.push({ from: m.index, to: m.index + m[0].length, was: m[0], kind: 'odd', fix: LOOKS[m[0].toLowerCase()] ?? '', other: list.find((e) => e.kind === 'accept' && !inEnglish(e) && same(e, m[0])) });
+  return hits.sort((a, b) => a.from - b.from);
+}
+function look(typing) { found = check().filter((f) => !typing || text.selectionStart !== f.to); paint(); const n = found.length; $('#count').textContent = $('#sugs').children.length ? '' : n ? `${n} ${n === 1 ? 'word' : 'words'} marked` : 'Nothing marked'; $('#next').hidden = !n || !!$('#sugs').children.length; }
+function show(f, focus) {
+  now = f; paint(); card.innerHTML = `<h2 id="card-t">${f.kind === 'avoid' ? 'On your list of words to avoid' : f.other ? 'On your list for German only' : 'Not in the dictionary'}</h2><p>${f.fix ? `<del>${esc(f.was)}</del>${icon('arrow-right', 'sm')}<b>${esc(f.fix)}</b>` : `<b>${esc(f.was)}</b>`}</p><div>${f.fix ? '<button class="ui-btn ui-btn--sm ui-btn--primary" type="button" data-c="fix">Change</button>' : ''}${f.kind === 'odd' ? `<button class="ui-btn ui-btn--sm${f.fix ? '' : ' ui-btn--primary'}" type="button" data-c="add">${f.other ? 'Accept in English too' : 'Accept'}</button>` : ''}<button class="ui-btn ui-btn--sm" type="button" data-c="skip">${f.kind === 'avoid' ? 'Keep it here' : 'Ignore here'}</button></div>`;
+  card.hidden = false; const r = $(`mark[data-m="${f.from}"]`).getClientRects(), b = back.getBoundingClientRect(), l = r[r.length - 1]; card.style.top = `${l.bottom - b.top + 6}px`; card.style.left = `${Math.max(8, Math.min(l.left - b.left - 8, b.width - card.offsetWidth - 8))}px`; if (innerWidth <= 640) { const room = innerHeight - card.offsetHeight - 24; if (l.bottom > room || l.top < 0) scrollBy({ top: l.top - 90 }); } if (focus) $('button', card).focus({ preventScroll: true });
+}
+const shut = () => { if (!card.hidden) { card.hidden = true; now = null; paint(); } };
+function write(a, b, w) { byMe = true; text.focus({ preventScroll: true }); text.setSelectionRange(a, b); if (!document.execCommand('insertText', false, w)) text.setRangeText(w, a, b, 'end'); byMe = false; }
+card.addEventListener('mousedown', (e) => { if (e.target.closest('button')) e.preventDefault(); });
+card.addEventListener('click', (e) => { const c = e.target.closest('[data-c]')?.dataset.c, f = now; if (!c) return; shut(); if (c === 'fix') write(f.from, f.to, f.fix); if (c === 'skip') ignored.add(f.was.toLowerCase()); if (c === 'add') { if (f.other) { f.other.lang = 'all'; draw(); } else { if (tab !== 'accept') $('[data-value="accept"]').click(); put(f.was, 'accept', '', 'en'); } } look(); text.focus({ preventScroll: true }); if (c !== 'fix') text.setSelectionRange(f.to, f.to); });
+text.addEventListener('click', () => { const a = text.selectionStart; if (a !== text.selectionEnd) return shut(); const f = found.find((x) => a >= x.from && a <= x.to); f ? show(f) : shut(); });
+/* words offered while you type; hold one, or right-click it, to forget it */
+let timer = 0, holding = 0, held = '';
+function offer() { const at = text.selectionStart, part = text.value.slice(0, at).match(/[A-Za-z]{2,}$/)?.[0] ?? '', from = part ? list.filter((e) => e.kind !== 'avoid' && inEnglish(e) && e.w.toLowerCase().startsWith(part.toLowerCase()) && e.w.toLowerCase() !== part.toLowerCase()).slice(0, 3) : []; $('#sugs').innerHTML = from.map((e) => `<button class="ui-btn ui-btn--sm sug" type="button" data-s="${e.id}" data-n="${part.length}">${esc(e.w)}</button>`).join(''); }
+function learn() { if (!learnOn) return; for (const m of text.value.matchAll(/[A-Za-z][a-z]{3,}/g)) if (LOOKS[m[0].toLowerCase()] && !list.some((e) => same(e, m[0]))) { list.push({ id: `n${ids++}`, w: m[0], kind: 'learned', better: '', lang: 'en', from: 'used once' }); draw(); } }
+text.addEventListener('input', () => { if (byMe) return; shut(); offer(); clearTimeout(timer); look(true); timer = setTimeout(() => look(true), 400); }); text.addEventListener('blur', () => { setTimeout(() => { if (document.activeElement !== text && !$('#forget:popover-open')) { $('#sugs').innerHTML = ''; look(); learn(); } }, 150); });
+const sugs = $('#sugs'); sugs.addEventListener('mousedown', (e) => e.preventDefault());
+const ask = (b) => { held = b.dataset.s; $('#forget-b span').textContent = `Forget “${b.textContent}”`; ui.show($('#forget'), b); };
+sugs.addEventListener('pointerdown', (e) => { const b = e.target.closest('.sug'); if (!b) return; held = ''; clearTimeout(holding); holding = setTimeout(() => ask(b), 500); }); addEventListener('pointerup', () => clearTimeout(holding)); sugs.addEventListener('contextmenu', (e) => { const b = e.target.closest('.sug'); if (b) { e.preventDefault(); clearTimeout(holding); ask(b); } });
+sugs.addEventListener('keydown', (e) => { const b = e.target.closest('.sug'); if (b && (e.key === 'Delete' || e.key === 'Backspace')) { e.preventDefault(); ask(b); } });
+sugs.addEventListener('click', (e) => { const b = e.target.closest('.sug'); if (!b || held) return; const x = list.find((i) => i.id === b.dataset.s), at = text.selectionStart; write(at - b.dataset.n, at, `${x.w} `); sugs.innerHTML = ''; look(); });
+$('#forget-b').onclick = () => { const x = list.find((i) => i.id === held); ui.hide($('#forget')); sugs.innerHTML = ''; held = ''; if (x) { list = list.filter((i) => i !== x); draw(); look(); ui.toast(`“${x.w}” is forgotten`, { action: 'Undo', onAction() { list.push(x); draw(); look(); } }); } text.focus(); };
+/* a menu that opens while the finger is still down would be closed by letting go, so this one closes itself */
+document.addEventListener('pointerdown', (e) => { if (!e.target.closest('#forget') && $('#forget:popover-open')) { ui.hide($('#forget')); held = ''; } }, true); document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('#forget:popover-open')) { e.preventDefault(); e.stopPropagation(); ui.hide($('#forget')); held = ''; text.focus(); } }, true);
+const next = () => { if (!found.length) return; const at = now ? now.from : -1; show(found.find((f) => f.from > at) ?? found[0], true); }; $('#next').onclick = next;
+document.addEventListener('keydown', (e) => { if (e.key === 'F7') { e.preventDefault(); next(); } if (e.key === 'Escape' && !card.hidden) { e.preventDefault(); const f = now; shut(); text.focus({ preventScroll: true }); text.setSelectionRange(f.to, f.to); } }); document.addEventListener('pointerdown', (e) => { if (!e.target.closest('.wf')) shut(); });
+document.addEventListener('ui:state', () => {
+  const s = ui.state; list = s === 'empty' ? [] : make(START); editing = null; hit = ''; ignored = new Set(); shut(); err(''); $('#word').value = $('#better').value = $('#find').value = $('#only').value = ''; text.value = DRAFT; sugs.innerHTML = '';
+  tab = { avoid: 'avoid', learned: 'learned' }[s] ?? 'accept'; const t = $(`#tabs [data-value="${tab}"]`); $$('#tabs .ui-tab').forEach((x) => { x.setAttribute('aria-selected', x === t); x.tabIndex = x === t ? 0 : -1; }); if (s === 'nothing-found') $('#find').value = 'Fitzroy'; if (s === 'already-there') { $('#word').value = 'thornbury'; draw(); add(); document.activeElement.blur(); } if (s === 'change-a-word') editing = 's0';
+  draw(); look(); if (s === 'while-writing') show(found.find((f) => f.was === 'Brenholt'));
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vesting schedule: company shares earned over time</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the same in every option of this type */
+  body { background: var(--surface); }
+  .ui-navbar { padding-inline: var(--sp-8); } .ui-navbar__brand { white-space: nowrap; }
+  .page { max-width: 1120px; width: 100%; margin-inline: auto; gap: var(--sp-6); } .page > * { min-width: 0; }
+  h1, h2, p { margin: 0; } [tabindex="-1"]:focus { outline: 0; }
+  /* this option */
+  .top { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: var(--sp-12); align-items: start; } .top > * { min-width: 0; }
+  .ring { position: relative; width: 200px; } .ring svg { display: block; width: 100%; transform: rotate(-90deg); } .ring circle { fill: none; stroke-width: 14; } .ring .t { stroke: var(--surface-2); } .ring .v { stroke: var(--accent); }
+  .ring div { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; } .ring b { font-size: 36px; line-height: 40px; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+  .next { margin-top: var(--sp-5); } .next b { display: block; font-size: var(--fs-16); line-height: 24px; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3); }
+  .curve svg { display: block; width: 100%; height: 250px; overflow: visible; } .curve .past { fill: color-mix(in oklab, var(--accent) 18%, var(--surface)); } .curve .line { fill: none; stroke: var(--accent); stroke-width: 2.5; } .curve .ahead { fill: none; stroke: var(--line-field); stroke-width: 2; stroke-dasharray: 5 4; }
+  .curve .grid { stroke: var(--line); } .curve text { fill: var(--text-muted); font-size: 12px; font-variant-numeric: tabular-nums; } .curve .mark { stroke: var(--text); stroke-width: 1.5; } .curve .dot { fill: var(--surface); stroke: var(--text); stroke-width: 2; }
+  .leave { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--sp-6); align-items: baseline; margin-top: var(--sp-2); } .leave .ui-range { grid-column: 1 / -1; width: 100%; margin: 0; } .leave p { font-size: var(--fs-16); line-height: 24px; } .leave b { font-variant-numeric: tabular-nums; }
+  .worth { display: flex; flex-wrap: wrap; gap: var(--sp-4) var(--sp-10); align-items: end; padding-block: var(--sp-5); border-block: 1px solid var(--line); } .worth .ui-field { width: 190px; } .worth dl { display: flex; flex-wrap: wrap; gap: var(--sp-4) var(--sp-10); margin: 0; } .worth dt { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .worth dd { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .worth .hint { flex: 1 1 200px; }
+  tr.is-next { background: var(--wash-accent); } .more { justify-self: start; }
+  @media (max-width: 860px) { .top { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .lead { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: var(--sp-5); align-items: center; } .ring { width: 132px; } .ring b { font-size: 24px; line-height: 28px; } .ring span { max-width: 74px; line-height: 16px; font-size: 12px; } .ring circle { stroke-width: 16; } .next { margin: 0; } .curve svg { height: 210px; } }
+  @media (max-width: 640px) { .leave { grid-template-columns: minmax(0, 1fr); } .bar .ui-segment { max-width: 100%; } .hide { display: none; } }
+</style>
+</head>
+<body>
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#page"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark">P</span>Priya, personal</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#x">Home</a><a class="ui-tab" href="#x">Payments</a><a class="ui-tab" href="#x">Investments</a><a class="ui-tab" href="#page" aria-current="page">Shares from work</a></nav>
+  <div class="ui-navbar__end"><span class="ui-person"><span class="ui-avatar ui-avatar--sm ui-avatar--3">PN</span><span>Priya</span></span></div></header>
+<div class="ui-topbar"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" style="margin-inline:8px 6px">P</span><span class="ui-truncate">Shares from work</span><span class="ui-avatar ui-avatar--sm ui-avatar--3" style="margin-right:8px">PN</span></div>
+<main class="ui-page page" id="page">
+  <div id="some" class="ui-stack ui-stack--lg">
+    <div class="bar"><div><h1 class="ui-title" id="h" tabindex="-1">Your Northlight Software shares</h1><p class="ui-muted" id="sub"></p></div><span class="ui-segment" role="group" aria-label="Grant" id="pick"></span></div>
+    <section class="top"><div class="lead"><div class="ring" id="ring"></div><p class="next" id="next"></p></div>
+      <div><div class="curve" id="curve"></div>
+        <div class="leave" id="leave"><label class="ui-label" for="day">If you left on another day</label><span class="ui-small ui-muted" id="when"></span><input class="ui-range" type="range" id="day" min="0" step="1"><p id="keep" aria-live="polite"></p></div></div></section>
+    <section class="worth" aria-label="What they may be worth"><div class="ui-field"><label class="ui-label" for="price">Price of one share</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="price" inputmode="decimal" aria-describedby="price-h price-e"></div><p class="ui-error" id="price-e" hidden></p></div><dl id="value"></dl><p class="ui-small ui-muted hint" id="price-h"></p></section>
+    <section class="ui-stack"><div class="bar"><h2 class="ui-title">Every date</h2></div><div class="ui-tablewrap"><table class="ui-table ui-table--reflow" id="t"></table></div><button class="ui-btn more" type="button" id="more"></button></section>
+  </div>
+  <div id="none" hidden><div class="ui-empty"><i data-ui-art="calendar"></i><h3>No shares from work yet</h3><p>When Northlight Software gives you shares, the dates you earn them on show here.</p></div></div>
+</main>
+<script>
+const $ = s => document.querySelector(s), D = ui.date, S = ui.state, T = D.today(), N = n => n.toLocaleString('en-AU'), M = n => ui.money(n), R = n => ui.money(Math.round(n)).replace('.00', '');
+const day = d => D.text(d, true), days = (a, b) => Math.round((b - a) / 864e5), few = (n, w) => `${N(n)} ${n === 1 ? w : w + 's'}`;
+/* a grant: shares, first day, months until the first part, months between parts, months in all. A quarter comes after the first year */
+const ALL = { join: { n: 'Joining grant', total: 4800, from: '2025-03-01' }, top: { n: '2026 grant', total: 1200, from: '2026-07-01' }, old: { n: 'Joining grant', total: 4800, from: '2022-12-01' } };
+const G = S === 'first-year' ? [ALL.top] : S === 'all-earned' ? [ALL.old] : [ALL.join, ALL.top], OPTION = S === 'options' ? 4.1 : 0, WORD = OPTION ? 'option' : 'share', LEFT = S === 'left-company' ? D.fromIso('2026-10-30') : null;
+G.forEach(g => { const f = D.fromIso(g.from); g.parts = [{ d: D.addMonths(f, 12), n: g.total / 4, first: true }]; for (let m = 15; m <= 48; m += 3) g.parts.push({ d: D.addMonths(f, m), n: g.total / 16 }); g.parts.forEach(p => { p.g = g; }); });
+let sel = 'all', price = 14.2, full = false, look = LEFT || T;
+const grants = () => sel === 'all' ? G : [G[+sel]], parts = () => grants().flatMap(g => g.parts).sort((a, b) => a.d - b.d), total = () => grants().reduce((s, g) => s + g.total, 0), earned = d => parts().filter(p => p.d <= d).reduce((s, p) => s + p.n, 0), worth = n => n * Math.max(0, price - OPTION);
+const first = () => new Date(Math.min(...grants().map(g => +D.fromIso(g.from)))), end = () => parts().at(-1).d, until = () => LEFT || T;
+function head() {
+  const e = earned(until()), all = total(), k = 2 * Math.PI * 42, nx = parts().find(p => p.d > T), together = nx && parts().filter(p => +p.d === +nx.d).reduce((s, p) => s + p.n, 0);
+  $('#sub').textContent = LEFT ? `You left on ${day(LEFT)}` : `${N(all)} ${WORD}s, earned by staying, until ${day(end())}`;
+  $('#ring').innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true"><circle class="t" cx="50" cy="50" r="42" style="stroke-width:8"/>${e ? `<circle class="v" cx="50" cy="50" r="42" style="stroke-width:8" stroke-dasharray="${k * e / all} ${k}"/>` : ''}</svg><div><b>${N(e)}</b><span class="ui-small ui-muted">of ${N(all)} ${LEFT ? 'kept' : 'earned'}</span></div>`;
+  $('#next').innerHTML = LEFT ? `<b>${N(all - e)} went back</b><span class="ui-muted">They were not earned when you left</span>` : nx ? `<span class="ui-muted">Next</span><b>${N(together)} on ${day(nx.d)}</b><span class="ui-muted">in ${few(days(T, nx.d), 'day')}${nx.first && !e ? '. Nothing before that' : ''}</span>` : `<b>All earned</b><span class="ui-muted">since ${day(end())}. They stay yours if you leave</span>`;
+}
+/* a staircase: the shares jump on a date and stay level in between */
+function curve() {
+  const box = $('#curve'), W = Math.max(260, box.clientWidth), H = innerWidth <= 860 ? 210 : 250, a = +first(), b = +end(), pad = 10, x = d => pad + (Math.min(b, Math.max(a, +d)) - a) / (b - a) * (W - 2 * pad), max = total(), y = n => 222 / 250 * H - n / max * (H - 62), s = until();
+  const path = (from, to) => { let n = earned(from), p = `M${x(from)} ${y(n)}`; parts().filter(q => q.d > from && q.d <= to).forEach(q => { p += `H${x(q.d)}`; n += q.n; p += `V${y(n)}`; }); return p + `H${x(to)}`; };
+  const years = []; for (let v = first().getFullYear() + 1; v <= end().getFullYear(); v++) years.push(new Date(v, 0, 1)); const gap = (W - 2 * pad) / ((b - a) / 31557e6);
+  const lk = look, txt = +lk === +T ? 'Today' : +lk === +LEFT ? 'You left' : D.text(lk), lx = x(lk);
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${N(earned(s))} of ${N(max)} earned by ${day(s)}, all by ${day(end())}">${[0, .5, 1].map(f => `<line class="grid" x1="0" x2="${W}" y1="${y(max * f)}" y2="${y(max * f)}"/>${f ? `<text x="0" y="${y(max * f) - 6}">${N(max * f)}</text>` : ''}`).join('')}${years.map(d => `<line class="grid" x1="${x(d)}" x2="${x(d)}" y1="${y(0)}" y2="${y(0) + 5}"/>${x(d) + gap / 2 < W || x(d) < W - 34 ? `<text x="${x(d) + 4}" y="${y(0) + 17}">${d.getFullYear()}</text>` : ''}`).join('')}<path class="past" d="${path(first(), lk)}V${y(0)}H${x(first())}Z"/><path class="line" d="${path(first(), s)}"/>${s < end() ? `<path class="ahead" d="${path(s, end())}"/>` : ''}<line class="mark" x1="${lx}" x2="${lx}" y1="22" y2="${y(0)}"/><circle class="dot" cx="${lx}" cy="${y(earned(lk))}" r="5"/><text x="${Math.min(W - 40, Math.max(34, lx))}" y="14" text-anchor="middle" style="fill:var(--text);font-weight:600">${txt}</text></svg>`;
+}
+function keep() {
+  const e = earned(look), lost = total() - e; $('#when').textContent = +look === +T ? `Today, ${day(T)}` : day(look); $('#day').setAttribute('aria-valuetext', day(look));
+  $('#keep').innerHTML = lost ? `You keep <b>${N(e)}</b> and lose <b>${N(lost)}</b>${worth(lost) ? `, about ${R(worth(lost))}` : ''}` : `You keep all <b>${N(e)}</b>`;
+}
+function value() {
+  const e = earned(until()), rest = total() - e; $('#value').innerHTML = `<div><dt>${LEFT ? 'What you kept' : 'Earned so far'}</dt><dd>${M(worth(e))}</dd></div>${rest && !LEFT ? `<div><dt>Still to come</dt><dd>${M(worth(rest))}</dd></div>` : ''}`;
+  $('#price-h').textContent = OPTION ? `Before tax, less the $4.10 you pay for each. ${price <= OPTION ? 'At this price they are worth nothing.' : 'You own nothing until you pay it.'}` : 'Before tax. Valued at $14.20 on 30 June 2026. The shares cannot be sold on a market, so try another price.';
+}
+function table() {
+  let sum = 0; const l = parts().map(p => ({ ...p, sum: sum += p.n })), at = l.findIndex(p => p.d > until()), done = at < 0 ? l.length : at, from = full ? 0 : Math.max(0, Math.min(done - 1, l.length - 5)), show = full ? l : l.slice(from, from + 5);
+  $('#t').innerHTML = `<thead><tr><th>Date</th><th>${sel === 'all' && G.length > 1 ? 'Grant' : 'Part'}</th><th>Status</th><th class="is-num">${WORD === 'option' ? 'Options' : 'Shares'}</th><th class="is-num">Earned by then</th><th class="is-num">Worth at ${M(price)}</th></tr></thead><tbody>${show.map(p => { const i = l.indexOf(p), nx = i === done && !LEFT; return `<tr class="${nx ? 'is-next' : ''}"><td data-m="title" class="ui-num">${day(p.d)}</td><td data-m="meta">${sel === 'all' && G.length > 1 ? p.g.n + (p.first ? ', first 25%' : '') : p.first ? 'First 25%, after a year' : 'One of 12 equal parts'}</td><td data-m="status">${i < done ? '<span class="ui-status ui-status--done">Earned</span>' : LEFT ? '<span class="ui-status ui-status--stopped">Went back</span>' : nx ? `<span class="ui-status ui-status--part">Next, in ${few(days(T, p.d), 'day')}</span>` : '<span class="ui-status">To come</span>'}</td><td class="is-num" data-m="end">${N(p.n)}</td><td class="is-num">${LEFT && i >= done ? '–' : N(p.sum)}</td><td class="is-num" data-m="status-end">${M(worth(p.n))}</td></tr>`; }).join('')}</tbody>`;
+  $('#more').hidden = l.length <= 5; $('#more').textContent = full ? 'Show fewer' : `Show all ${l.length} dates`;
+}
+function all() { head(); curve(); keep(); value(); table(); }
+function slider() { const r = $('#day'); r.max = days(first(), end()); r.value = days(first(), look); }
+$('#pick').innerHTML = `<button type="button" aria-pressed="true" data-value="all">All</button>${G.map((g, i) => `<button type="button" aria-pressed="false" data-value="${i}">${g.n}</button>`).join('')}`; $('#pick').hidden = G.length < 2;
+$('#pick').addEventListener('ui:change', e => { sel = e.detail.value; if (look < first() || look > end()) look = until(); slider(); all(); });
+$('#day').addEventListener('input', e => { look = D.addDays(first(), +e.target.value); if (Math.abs(days(look, T)) < 8 && S !== 'all-earned') look = T; curve(); keep(); });
+$('#day').addEventListener('change', slider);
+$('#price').value = ui.money(price, ''); $('#price').addEventListener('input', e => { const v = e.target.value.replace(/[$,\s]/g, ''), ok = /^\d+(\.\d{0,2})?$/.test(v); $('#price-e').hidden = ok; $('#price-e').textContent = 'Write it like 14.20'; ok ? e.target.removeAttribute('aria-invalid') : e.target.setAttribute('aria-invalid', 'true'); if (ok) { price = +v; keep(); value(); table(); } });
+$('#price').addEventListener('change', e => { if (!e.target.hasAttribute('aria-invalid')) ui.write(e.target, ui.money(price, '')); });
+$('#more').addEventListener('click', () => { full = !full; table(); });
+document.addEventListener('click', e => { const a = e.target.closest('a[href="#x"]'); if (a) { e.preventDefault(); ui.toast('Only Shares from work is built in this example'); } });
+if (S === 'none') { $('#none').hidden = false; $('#some').hidden = true; } else { $('#leave').hidden = !!LEFT || S === 'all-earned'; slider(); all(); new ResizeObserver(curve).observe($('#curve')); }
+</script>
+</body>
+</html>

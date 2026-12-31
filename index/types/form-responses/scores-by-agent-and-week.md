@@ -3,7 +3,7 @@
 
 One score in a grid: weeks across, people or topics down. Press a low one to read why.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Support teams that ask “How was our help?” after each conversation
@@ -83,3 +83,4 @@ Each name stands above its own row of 8 cells, so all weeks fit without scrollin
 - [Two groups compared](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses/compare-groups.md): Choose two groups; every answer shows both shares and whether the difference is clear.
 - [Ticket table for managers](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes/ticket-table-for-managers.md) in Support inboxes and tickets: All open tickets in a table, with each person’s load beside it, to share out the work.
 - [Ratings and reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings.md): Let someone say how good something was, or see what others thought and why.
+- Alternative to [Survey heat map by team](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses/heat-map-by-team.md): Teams across, questions down, coloured by how far each score is from the company.

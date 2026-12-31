@@ -3,7 +3,7 @@
 
 A row above the product list. Type a name and a price, press Enter, type the next.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors.md
 Rebuild it with the product's own components. 
 
 - Best for: Starting a shop, a delivery with new goods, or a till: many simple products now, details later.

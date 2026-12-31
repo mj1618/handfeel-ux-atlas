@@ -3,7 +3,7 @@
 
 Today’s price for a bag, the later prices beside it, and plus and minus for each person.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/fare-choices.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/fare-choices.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Manage my booking, and the reminder mail a week before the trip.

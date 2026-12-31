@@ -3,7 +3,7 @@
 
 What you owe on top, then charge, discount, insurer and copay as steps down to it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every bill that goes to a patient after the insurer has paid
@@ -78,3 +78,4 @@ Amount and a full-width button on the first screen. Bars stand under their row.
 
 - [Payment link page](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages/amount-first-payment-link.md) in Pay an invoice online: The amount in large figures, who asks for it, and one button to pay. Details are folded.
 - [Dispute a line and pay the rest](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages/dispute-line-pay-rest.md) in Pay an invoice online: Mark the line that is wrong, say why, and pay the rest now.
+- Alternative to [Treatment plan with costs by visit](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing/treatment-plan-by-visit.md): Each visit with its fee, the insurer’s part and yours. Tick what you want, then sign.

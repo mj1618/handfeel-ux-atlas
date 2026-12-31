@@ -3,7 +3,7 @@
  "name": "Line charts and trends",
  "section": "charts",
  "job": "See how a number changes over time, and read any point exactly.",
- "summary": "One line, ranges, last year, several, one of many, average, steps, stacked, growth, notes, forecast, price, ranking.",
+ "summary": "One line, ranges, last year, all years by month, several, average, steps, stacked, growth, forecast, candles, ranking.",
  "usefulness": 78,
  "aka": [
   "line chart",
@@ -74,7 +74,23 @@
   "rank chart",
   "ranking over time",
   "ribbon chart",
-  "position chart"
+  "position chart",
+  "candle chart",
+  "candlestick chart with indicators",
+  "candlestick chart with volume",
+  "Heikin-Ashi chart",
+  "hollow candles",
+  "price chart",
+  "seasonality chart",
+  "seasonal plot",
+  "seasonal chart",
+  "year overlay",
+  "years on top of each other",
+  "one line per year",
+  "usual range chart",
+  "ranked stacked bands",
+  "ranked area chart",
+  "stacked ordered area chart"
  ],
  "tags": [
   "chart",
@@ -99,7 +115,11 @@
   "price",
   "stock",
   "candlestick",
-  "ranking"
+  "ranking",
+  "season",
+  "months",
+  "volume",
+  "ribbon"
  ],
  "decide": [
   {
@@ -180,7 +200,17 @@
   {
    "if": "The order matters more than the amounts: who overtook whom",
    "use": "places-in-a-ranking",
-   "because": "Each place has its own height, so lines never lie on top of each other. Bands add the amounts."
+   "because": "Each place has its own height, so lines never lie on top of each other. Its ribbons add the amounts, the largest always on top."
+  },
+  {
+   "if": "You have three years or more and ask what is normal for this month",
+   "use": "years-over-each-other",
+   "because": "All years lie on the same twelve months, so the season shows and an odd year stands out."
+  },
+  {
+   "if": "People trade or study a price and need open, high, low and close",
+   "use": "candlestick-chart",
+   "because": "Every candle holds four prices, and its length, volume and averages are set beside it. For “how much did it gain” take the price chart."
   }
  ],
  "compare": {
@@ -320,6 +350,22 @@
     "Only says it is unfinished",
     "One series per name",
     "Good, names beside the chart"
+   ],
+   "years-over-each-other": [
+    "Is this month normal?",
+    "This year, 2 to 8 in grey",
+    "Point: value and usual range",
+    "Yes: same days in every year",
+    "Three years or more",
+    "Good, years in one row"
+   ],
+   "candlestick-chart": [
+    "How did each period trade?",
+    "15 to 160 candles, two averages",
+    "Point: fixed line on top",
+    "Yes, every price is real",
+    "Four prices per period, volume",
+    "Good, swipe and tap"
    ]
   }
  },
@@ -588,6 +634,22 @@
    "url": "https://vega.github.io/vega-lite/examples/line_bump.html",
    "publisher": "Vega-Lite",
    "howUsed": "Lines through ranks per period, the first on top.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Seasonal plots",
+   "url": "https://otexts.com/fpp3/seasonal-plots.html",
+   "publisher": "OTexts, Forecasting: Principles and Practice",
+   "howUsed": "Years drawn over the same months, and what that shows.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "How to Read Hollow Candlesticks",
+   "url": "https://www.highcharts.com/blog/tutorials/how-to-read-hollow-candlesticks/",
+   "publisher": "Highcharts",
+   "howUsed": "Hollow or solid compares with the open, green or red with the close before.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -995,6 +1057,10 @@
    "linkedFrom": [
     {
      "ref": "trend-charts/price-with-periods",
+     "as": "alternative"
+    },
+    {
+     "ref": "trend-charts/candlestick-chart",
      "as": "alternative"
     },
     {
@@ -2606,6 +2672,138 @@
    "previewPhone": "web/charts/trend-charts/previews/zoom-into-a-stretch-phone.jpg"
   },
   {
+   "id": "years-over-each-other",
+   "name": "Seasonality chart (a line per year)",
+   "usefulness": 42,
+   "idea": "All years lie over the same twelve months: this year strong, the others pale with their usual range.",
+   "bestFor": "Sales, bookings, energy, visits and prices with a yearly pattern and three to about eight years",
+   "avoidWhen": "There are only two years, or nothing repeats within a year",
+   "tradeoffs": {
+    "gains": [
+     "The season is visible at once",
+     "Says whether a month is normal, not only whether it beat last year",
+     "An odd year can be found and brought out"
+    ],
+    "costs": [
+     "The way from December to January is cut",
+     "Growth pushes this year out of the range, so a second view is needed",
+     "Pale lines cannot be told apart until one is pressed"
+    ]
+   },
+   "seenIn": [
+    "Forecasting: Principles and Practice (seasonal plot, gg_season)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title that says what stands out: “2026 is above all earlier years in every month”, below it what is counted",
+     "At the right: Dollars or Season only, Chart or Table",
+     "Key: this year, the usual range with its years, then one button for each earlier year",
+     "January to December across. A grey area from the lowest to the highest of the earlier years, their middle as a dotted line, each earlier year as a thin grey line, this year as a thick line",
+     "The year written at the end of the thick line and of every line that was brought out",
+     "A line below that says what the grey area is and which month is not over"
+    ],
+    "flow": [
+     "Compare the thick line with the grey area",
+     "Move along the chart: this year, the usual range for that month, and whether it is inside",
+     "Press a year, or its line, to bring it out in colour. The title says in which month it was furthest from usual",
+     "Press Season only: every year is measured against its own average month, so growth is gone",
+     "Table lists months down and years across"
+    ],
+    "behaviour": [
+     "The range takes the earlier years only, never this one. The middle is the median",
+     "A range is drawn from three earlier years on. With fewer there are only lines, and the page says so",
+     "Season only: 100% is the average month of the same year, counted from January to November because December is not over",
+     "The running month counts the same days in every year. Its piece of the line is dotted and ends in an open dot",
+     "Up to two years can be brought out, a third lets go of the first",
+     "A grey line catches the pointer from 9 px away",
+     "The scale starts at zero",
+     "Order in the key and the table: this year, then the newest first"
+    ],
+    "states": [
+     "Default: five earlier years with their range, in dollars",
+     "odd-year: 2022 brought out, the title says what was odd",
+     "season-only: growth taken out",
+     "month-read: July with range and verdict",
+     "second-year: one earlier year, no range",
+     "table: months and years"
+    ],
+    "keyboard": [
+     "Tab: count in, view, each year, chart",
+     "On the chart, Left and Right: month by month. Page keys: three months. Home and End: January and December. Escape: closes the box",
+     "Enter or Space on a year: brings it out, or lets go"
+    ],
+    "phone": "Every second month has a name. The five years share one row of 44 px buttons under the key, and the year names at the line ends are left out.",
+    "a11y": [
+     "The chart is one slider that reads “July: 2026 $133,955, usually $66,900 to $103,271. Above every earlier year”",
+     "Brought-out years carry their name at the line, not only a colour",
+     "Year buttons say whether they are pressed"
+    ],
+    "copy": [
+     "“Usually $66,900 to $103,271”, not “min/max”",
+     "“Season only”, not “index” or “seasonal factor”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Same chart, every second month named"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "The same as on a desktop"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "This month against its usual range, in one line"
+    },
+    {
+     "formFactor": "tv",
+     "ref": "",
+     "how": "Chart with title, no buttons"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "“July is above every earlier year. Usual is 67 to 103 thousand dollars.”"
+    }
+   ],
+   "alternatives": [
+    "trend-charts/this-and-last",
+    "pattern-charts/calendar-heatmap",
+    "trend-charts/what-may-come",
+    "trend-charts/small-multiples",
+    "stat-tiles/figure-against-usual"
+   ],
+   "states": [
+    "default",
+    "odd-year",
+    "season-only",
+    "month-read",
+    "second-year",
+    "table"
+   ],
+   "height": 600,
+   "width": "container",
+   "apps": [
+    "analytics",
+    "commerce",
+    "accounting",
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/charts/trend-charts/years-over-each-other.html",
+   "preview": "web/charts/trend-charts/previews/years-over-each-other.jpg",
+   "previewSize": [
+    1024,
+    616
+   ],
+   "previewPhone": "web/charts/trend-charts/previews/years-over-each-other-phone.jpg"
+  },
+  {
    "id": "price-with-periods",
    "name": "Price chart with periods",
    "usefulness": 39,
@@ -2730,7 +2928,12 @@
     "commerce",
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "trend-charts/candlestick-chart",
+     "as": "alternative"
+    }
+   ],
    "path": "web/charts/trend-charts/price-with-periods.html",
    "preview": "web/charts/trend-charts/previews/price-with-periods.jpg",
    "previewSize": [
@@ -2740,10 +2943,146 @@
    "previewPhone": "web/charts/trend-charts/previews/price-with-periods-phone.jpg"
   },
   {
+   "id": "candlestick-chart",
+   "name": "Candlestick chart",
+   "usefulness": 34,
+   "idea": "Each candle shows open, high, low and close of its hour, day or week, with volume and averages.",
+   "bestFor": "Trading, investing and energy or commodity tools whose users know candles",
+   "avoidWhen": "Readers only ask what it is worth or what it gained: a line answers that without a lesson",
+   "tradeoffs": {
+    "gains": [
+     "Four prices per period in one mark",
+     "Shows how wild a day was, not only where it ended",
+     "Prices stand in one fixed line, so the eye need not follow a box"
+    ],
+    "costs": [
+     "Has to be learned",
+     "Too dense for more than about 150 candles",
+     "Green and red alone fail for some readers"
+    ]
+   },
+   "seenIn": [
+    "Highcharts Stock (hollow and filled candlesticks)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Name and short name of the share. At the right the length of a candle (15 minutes, 1 hour, 1 day, 1 week, 1 month) and how to draw it",
+     "One fixed line: date, open, high, low, close, change against the close before, volume. It shows the last candle until one is pointed at",
+     "The candles: a body from open to close, a thin line from highest to lowest. Prices at the right, dates below",
+     "The last price as a dotted line with its amount in a dark tag",
+     "Volume as pale columns under the candles, the largest amount written beside them",
+     "Averages as lines over the candles",
+     "Below: ticks for volume, average of 20 and average of 50. At the right earlier and later, zoom out and zoom in",
+     "A key for the chosen drawing, and the time of the last price"
+    ],
+    "flow": [
+     "Read the last candle in the line on top",
+     "Point at any candle: the line on top changes, a cross shows the price at the pointer",
+     "Drag the chart to go back in time, or press Earlier",
+     "Press plus for fewer, larger candles",
+     "Choose another length: the chart starts again at the newest candle",
+     "Choose hollow, bars with ticks or averaged",
+     "Tick Average of 50 to lay it over the candles"
+    ],
+    "behaviour": [
+     "Filled: green when it closed above its open, red when below",
+     "Hollow: an empty body closed above its open, a filled one below. Green or red compares with the close before",
+     "Bars with ticks: open to the left, close to the right",
+     "Averaged (Heikin-Ashi): close is the mean of the four prices, open the middle of the averaged candle before. The line on top keeps the real prices",
+     "Averages use the close of the last 20 or 50 candles of the chosen length and start only when there are enough",
+     "70 candles at first, 32 on a phone. Zoom goes in steps of about 30%, from 15 to 160",
+     "The price scale fits what is visible and does not start at zero. Volume does",
+     "At the edge, the arrow keys pull older candles into view",
+     "Choices of drawing and lines stay when the length changes"
+    ],
+    "states": [
+     "Default: filled daily candles with volume and average of 20",
+     "hollow",
+     "bars: open and close as ticks",
+     "averaged: a trend shows more clearly",
+     "fifteen-minutes: short candles, days below",
+     "candle-read: an earlier day in the line on top",
+     "only-candles: no volume, no averages"
+    ],
+    "keyboard": [
+     "Tab: length, drawing, chart, ticks, moving, zoom",
+     "On the chart, Left and Right: candle by candle. Page keys: ten candles. Home: oldest in view. End: newest",
+     "Plus and minus: zoom. Escape: back to the last candle"
+    ],
+    "phone": "The lengths fill one row, the drawing menu the next. The prices wrap onto three lines that keep their height. Swipe sideways to go back in time, tap a candle to read it.",
+    "a11y": [
+     "The chart is one slider that reads date, four prices, change and volume",
+     "The change carries plus or minus, so red and green are never alone",
+     "Hollow candles work without any colour"
+    ],
+    "copy": [
+     "Open, High, Low, Close in this order, written out",
+     "“Average of 20”, with the length of a candle beside it, not “MA(20)”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "32 candles, swipe to go back"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "The same as on a desktop, dragged with a finger"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "Price and change, no candles"
+    },
+    {
+     "formFactor": "tv",
+     "ref": "",
+     "how": "Candles with the last price, no controls"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "“It opened at 41.96 and is at 42.18, up 1.2 percent.”"
+    }
+   ],
+   "alternatives": [
+    "trend-charts/price-with-periods",
+    "trend-charts/zoom-into-a-stretch",
+    "trend-charts/range-with-from-and-to",
+    "pattern-charts/box-plot"
+   ],
+   "states": [
+    "default",
+    "hollow",
+    "bars",
+    "averaged",
+    "fifteen-minutes",
+    "candle-read",
+    "only-candles"
+   ],
+   "height": 690,
+   "width": "container",
+   "apps": [
+    "banking",
+    "analytics"
+   ],
+   "linkedFrom": [],
+   "path": "web/charts/trend-charts/candlestick-chart.html",
+   "preview": "web/charts/trend-charts/previews/candlestick-chart.jpg",
+   "previewSize": [
+    1024,
+    678
+   ],
+   "previewPhone": "web/charts/trend-charts/previews/candlestick-chart-phone.jpg"
+  },
+  {
    "id": "places-in-a-ranking",
-   "name": "Bump chart",
+   "name": "Bump chart and ribbon chart",
    "usefulness": 33,
-   "idea": "Height is the place, first to twelfth, so you see who overtook whom and when.",
+   "idea": "Height is the place, so you see who overtook whom; switch to ribbons as wide as the amounts.",
    "bestFor": "Best sellers, leagues, search positions, regions or teams: 5 to 15 things over 4 to 12 periods",
    "avoidWhen": "It matters how far apart they are: a place says nothing about the distance",
    "tradeoffs": {
@@ -2862,6 +3201,10 @@
    "linkedFrom": [
     {
      "ref": "stacked-lists/league-table",
+     "as": "alternative"
+    },
+    {
+     "ref": "relationship-charts/sankey-diagram",
      "as": "alternative"
     }
    ],

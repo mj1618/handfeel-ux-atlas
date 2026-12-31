@@ -3,7 +3,7 @@
 
 New answers wait in a list until somebody takes them, replies and marks them as done.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Contact, feedback, quote and sign-up forms where people expect an answer

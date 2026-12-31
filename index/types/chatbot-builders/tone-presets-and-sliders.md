@@ -3,7 +3,7 @@
 
 Pick a named voice, move three sliders, and read a real answer change.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chatbot-builders.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chatbot-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Nearly every assistant: people know what they like when they read it.
@@ -69,3 +69,4 @@ The answer sticks to the top while voices and sliders scroll under it.
 
 - [Voice learned from your texts](https://mj1618.github.io/handfeel-ux-atlas/index/types/chatbot-builders/voice-from-your-texts.md): Paste replies that sound right; it lists what it learned, with your own words as proof.
 - [Custom instructions](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings/custom-instructions.md) in AI settings: Two text fields, about you and how to answer, with an example that shows the difference.
+- Alternative to [Phone agent with a test call](https://mj1618.github.io/handfeel-ux-atlas/index/types/chatbot-builders/phone-agent-with-test-call.md): Set voice, first sentence and turn-taking, then ring it and read every word.

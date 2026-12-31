@@ -3,7 +3,7 @@
 
 A few sentences say how the day went. Press a phrase to see the numbers.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md
 Rebuild it with the product's own components. 
 
 - Best for: Busy owners who read it once, often on a phone, and do not like charts

@@ -3,7 +3,7 @@
 
 A round button in the corner opens a small chat that stays open as you browse.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-widgets.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-widgets.md
 Rebuild it with the product's own components. 
 
 - Best for: Shops and products with people who answer within minutes, for questions of every kind, before and after buying.

@@ -3,7 +3,7 @@
  "name": "Plans and prices setup",
  "section": "billing",
  "job": "Tell the billing system what is sold and how it is charged.",
- "summary": "Choose how to charge, set tiers with an example bill, fill a plan grid, price per currency, and move old customers.",
+ "summary": "Choose how to charge: tiers with an example bill, a plan grid, currencies, a price change, or levels with perks.",
  "usefulness": 42,
  "aka": [
   "price editor",
@@ -17,7 +17,13 @@
   "tiered rates",
   "plan entitlements",
   "grandfathering",
-  "multi-currency pricing"
+  "multi-currency pricing",
+  "membership tier editor",
+  "tier builder",
+  "perk levels",
+  "membership tiers",
+  "subscription tiers for fans",
+  "creator memberships"
  ],
  "tags": [
   "billing",
@@ -25,7 +31,9 @@
   "plans",
   "tiers",
   "currency",
-  "price change"
+  "price change",
+  "membership",
+  "perks"
  ],
  "decide": [
   {
@@ -42,6 +50,11 @@
    "if": "You sell two to four plans that differ in limits and features",
    "use": "plan-feature-grid",
    "because": "What each plan gets is a comparison. A page per plan hides the mistakes."
+  },
+  {
+   "if": "Fans or members choose a monthly level for what they get, not for limits",
+   "use": "levels-with-perks",
+   "because": "The maker edits the card itself, and one list of perks keeps all levels consistent."
   },
   {
    "if": "A price goes up and customers already pay the old one",
@@ -116,6 +129,14 @@
     "Up to 8 tiers",
     "Works, small steps by field",
     "Medium to high"
+   ],
+   "levels-with-perks": [
+    "Cards as fans see them",
+    "Card only, no bill",
+    "Keeps old prices, minimum places",
+    "2 to 5 levels",
+    "Good, one level at a time",
+    "Medium"
    ]
   }
  },
@@ -138,7 +159,8 @@
   "Calling an empty limit nothing. Say \"No limit\" in the box itself.",
   "Converting prices every day, so customers see $25.74 today and $25.91 tomorrow.",
   "Deleting a plan that people still have. Take it off sale instead.",
-  "Publishing price changes at once from a table cell, without a list of what changed."
+  "Publishing price changes at once from a table cell, without a list of what changed.",
+  "Offering a perk that takes time, such as a monthly call, without a limit on places."
  ],
  "usedIn": [
   "admin-panels"
@@ -206,6 +228,22 @@
    "howUsed": "Existing subscribers keep their price by default, can be moved later, and hear 30 days or more before.",
    "accessed": "2026-12-31",
    "verified": true
+  },
+  {
+   "title": "Memberships",
+   "url": "https://more.ko-fi.com/memberships",
+   "publisher": "Ko-fi",
+   "howUsed": "A monthly price and a list of benefits for each tier. Basis of the level cards.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "How to set up paid tiers and benefits",
+   "url": "https://support.patreon.com/hc/en-gb/articles/203913559-How-to-set-up-paid-tiers-and-benefits",
+   "publisher": "Patreon",
+   "howUsed": "Tiers with benefits from one list, and a limit on member spots. Read in search results only, the page did not open.",
+   "accessed": "2026-12-31",
+   "verified": false
   }
  ],
  "variants": [
@@ -825,6 +863,114 @@
     "any"
    ],
    "newIdea": "Tier tables show numbers but not the shape, and the sliders on price pages only let a buyer choose an amount. Here the person who sets the prices moves the borders. The closest things are the tier table in billing systems and gradient editors in drawing tools. It fails where tiers are many or numbers are already decided, and exact values still need a field."
+  },
+  {
+   "id": "levels-with-perks",
+   "name": "Membership levels with perks",
+   "usefulness": 32,
+   "idea": "Monthly levels as cards, as fans will see them; tick perks from one list and limit the places.",
+   "bestFor": "Creators, clubs, museums and small teachers who sell two to five monthly levels to fans or members.",
+   "avoidWhen": "Plans differ in numbers and software features. Use the plans and features grid.",
+   "tradeoffs": {
+    "gains": [
+     "The maker sees exactly the card a fan will see, while typing",
+     "A perk is written once and stays the same in every level",
+     "Limited places protect the perks that take time"
+    ],
+    "costs": [
+     "More than five levels do not fit side by side",
+     "No limits per perk, no tiers and no usage prices",
+     "Price for the year or in other currencies needs its own step"
+    ]
+   },
+   "seenIn": [
+    "Patreon (tiers with benefits, limited member spots)",
+    "Ko-fi (price and list of benefits for each tier)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title, one line that says the cards are what fans see, and \"Add a level\"",
+     "Left: one card for each level, cheapest first: picture, name, price a month, one sentence, perks with a tick, places",
+     "Right, 348 px: the form for the chosen card: name, price, places, sentence, picture, perks",
+     "Perks in the form: one list for all levels, a tick for this level, \"Also in Friend\" under each, a pencil to rename, a field to add",
+     "Bar at the bottom when something changed: how many changes, members who would lose a perk, Discard, Publish"
+    ],
+    "flow": [
+     "Press a card. It gets the accent line and its fields stand in the form",
+     "Type or tick. The card changes with every key",
+     "Tick perks, or type a new one and press Enter: it is added to the list and ticked here",
+     "Switch on \"Limit the places\" and type how many",
+     "Press Publish. Fans see the new levels from then on"
+    ],
+    "behaviour": [
+     "Cards are sorted by price when the price field is left",
+     "A level that holds all perks of the one before it says \"Everything in Friend, and\" and lists only what is new",
+     "Renaming a perk changes it in every level. Deleting one takes it out of every level, with Undo",
+     "People who have joined keep the old price. The form says so with their number",
+     "Places cannot be fewer than the members who have joined",
+     "Fewer than five places left are marked. A full level offers the wait list",
+     "A level with members cannot be deleted, only closed to new members. They stay and go on paying",
+     "A new level starts with the perks of the highest one and $10 more",
+     "Six drawn pictures or an own one, cut to the shape of the card",
+     "Nothing is public until Publish. Publish and Discard have Undo"
+    ],
+    "states": [
+     "Default: three levels, the middle one chosen",
+     "Changed: three changes in the bar, 73 members would lose a perk",
+     "New level: empty name, perks of the level before",
+     "Full: all 20 places taken, fans can join the wait list",
+     "No levels: start with one, two or three ready-made ones"
+    ],
+    "keyboard": [
+     "Tab: cards, then the form",
+     "Enter on a card chooses it",
+     "Enter in \"New perk\" adds it and stays in the field",
+     "Escape closes the rename box"
+    ],
+    "phone": "The level names stand in a row on top. One card shows at a time, and its form follows under it. The bar with Publish stays at the bottom.",
+    "a11y": [
+     "Each card is a button named after its level, with aria-pressed",
+     "Pictures are radio buttons with a name each",
+     "The bar is announced when its text changes"
+    ],
+    "copy": [
+     "\"16 members keep paying $45. The new price is for people who join from now on.\"",
+     "\"16 people have joined, so 16 is the lowest\"",
+     "\"4 of 20 places left\", \"Full. Fans can join the wait list\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "One card on top, its fields under it, level names as a row to switch"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "Two cards and the form side by side"
+    }
+   ],
+   "alternatives": [
+    "plan-feature-grid",
+    "pricing-model-form",
+    "plan-pickers"
+   ],
+   "states": [
+    "default",
+    "changed",
+    "new-level",
+    "full",
+    "no-levels"
+   ],
+   "height": 880,
+   "width": "full",
+   "apps": [
+    "content",
+    "commerce",
+    "education"
+   ]
   }
  ],
  "created": "2026-12-31"

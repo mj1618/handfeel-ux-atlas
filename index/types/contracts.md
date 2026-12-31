@@ -4,7 +4,7 @@
 Know what was agreed, with whom and when it ends.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 39 of 100, which is how likely a normal product needs this. Also called: agreements, agreement document, contract management, contract repository, CLM, contract register, renewals, service agreements, contract editor, clause library, contract builder, contract template, contract drafting, contract authoring, fallback clauses, contract obligation tracker, obligation tracker, obligation management, key dates, contract key dates, contract compliance, deliverables, service contract, maintenance agreement, maintenance contract, service plan, recurring visits, planned visits, recurring jobs.
+9 options, most useful first. Usefulness 39 of 100, which is how likely a normal product needs this. Also called: agreements, agreement document, contract management, contract repository, CLM, contract register, renewals, service agreements, contract editor, clause library, contract builder, contract template, contract drafting, contract authoring, fallback clauses, contract obligation tracker, obligation tracker, obligation management, key dates, contract key dates, contract compliance, deliverables, service contract, maintenance agreement, maintenance contract, service plan, recurring visits, planned visits, recurring jobs, contract lifecycle, contract lifecycle board, contract workspace, CLM pipeline, contract pipeline, contract kanban, contract approval stages.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you write similar contracts and the words must stay approved: **Contract editor with clause library** (`built-from-clauses`). Clauses come from a library, and whatever differs is marked and approved before sending.
 - If contracts ask for reports, certificates or notices during the year: **Contract obligations list** (`duties-and-dates`). Each duty has a date, a person and the sentence that proves it.
 - If a contract promises regular visits, such as service or cleaning: **Service contract visits by month** (`visits-over-the-year`). A year in one row shows what is late and what nobody has planned yet.
+- If several people write, check and sign, and contracts get stuck between them: **Contract lifecycle board** (`board-from-draft-to-renewal`). Each card names who holds it up and for how long, and a move asks for what comes next.
 
 ## Compare
 
@@ -27,6 +28,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Contract renewal queue | Renew it or end it? | The soonest last day | One, with the queue beside it | Yes, that is its job | Very good | Medium: notice and reminders |
 | Service contract visits by month | Did we come as agreed? | This month | About 20, one row each | Yes, plan or tick off | Good: two rows of months | Medium: rules for days |
 | Contract editor with clause library | What should it say? | Approved clauses | One, being written | No, it is before signing | Fair: fill in and approve | High: library, blanks, compare |
+| Contract lifecycle board | Who holds it up? | The stage | About 40 | Yes, a move asks | Fair: one stage at a time | Medium: forms per stage |
 | Contract timeline | What ends when? | A calendar | About 30 | Yes, in the drawer | Works, a computer is better | Medium: drawing bars |
 | Contract obligations list | Who must do what? | What is late | All, as duties | Yes, tick it done | Good: list, then sentence | Medium, plus reading the texts |
 | Contract with amendments | What applies today? | Today, or an earlier date | One | No, it is for reading | Good | High: terms kept as data |
@@ -58,17 +60,22 @@ A row of twelve months per contract: visits done, planned, late or without a job
 Put a contract together from approved clauses, fill in the blanks and see what differs. Best for: Teams that write the same kinds of contracts often, with a few changes per customer. Avoid when: Every contract is new, or the other side sends theirs. Then a text editor with tracked changes fits better.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/contracts/built-from-clauses.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/contracts/previews/built-from-clauses.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/contracts/previews/built-from-clauses-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/contracts/built-from-clauses.html)
 
-### 6. Contract timeline (`contract-timeline`)
+### 6. Contract lifecycle board (`board-from-draft-to-renewal`)
+
+Contracts in columns from Draft to To renew; each card names who holds it up and for how long. Best for: Teams with several contracts on the way at once and more than two people involved in each. Avoid when: Most contracts only run. The list by next date shows them better.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/contracts/board-from-draft-to-renewal.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/contracts/previews/board-from-draft-to-renewal.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/contracts/previews/board-from-draft-to-renewal-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/contracts/board-from-draft-to-renewal.html)
+
+### 7. Contract timeline (`contract-timeline`)
 
 Contracts as bars on a calendar, with a mark on the last day to give notice. Best for: Planning a year: seeing which contracts end together and how much money that is. Avoid when: There are more than about 30 contracts, or people want to find one by name.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/contracts/contract-timeline.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/contracts/previews/contract-timeline.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/contracts/previews/contract-timeline-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/contracts/contract-timeline.html)
 
-### 7. Contract obligations list (`duties-and-dates`)
+### 8. Contract obligations list (`duties-and-dates`)
 
 What each side has promised and by when, each with the sentence it comes from. Best for: Contracts with reports, certificates, price notices and services due through the year. Avoid when: Contracts only run and end. The renewal queue covers that.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/contracts/duties-and-dates.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/contracts/previews/duties-and-dates.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/contracts/previews/duties-and-dates-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/contracts/duties-and-dates.html)
 
-### 8. Contract with amendments (`contract-with-amendments`)
+### 9. Contract with amendments (`contract-with-amendments`)
 
 The terms that apply today, each with the document that set it. Pick a date to go back. Best for: Long contracts whose price, scope or hours are changed while they run. Avoid when: Contracts are replaced by new ones and never amended.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/contracts/contract-with-amendments.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/contracts/previews/contract-with-amendments.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/contracts/previews/contract-with-amendments-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/contracts/contract-with-amendments.html)
@@ -87,9 +94,10 @@ The terms that apply today, each with the document that set it. Pick a date to g
 - A changed clause that looks like the standard. Mark it, show the difference and let somebody approve it.
 - Duties read by software and trusted at once. A person checks each against its sentence first.
 - Jobs made far beyond the end of the contract. Stop at its last day and show it.
+- A board that moves a contract on without what the next stage needs. Ask for the checker, the signer or the signed copy at the move.
 
 ## Often used with it
 
-[CRM screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen.md), [Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [Admin panels and customer accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels.md), [Client portal pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md), [Quotes and approvals by customers](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Bills, receipts and expense claims](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md), [Terms and consent checkboxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/terms-consent.md), [Documents made from answers](https://mj1618.github.io/handfeel-ux-atlas/index/types/document-makers.md), [Case files and case intake](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files.md), [Customer equipment and service agreements](https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-service-plans.md), [Letting a home: free units, viewings and lease](https://mj1618.github.io/handfeel-ux-atlas/index/types/letting-a-home.md), [Tenders and answers to them](https://mj1618.github.io/handfeel-ux-atlas/index/types/tenders.md)
+[CRM screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen.md), [Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [Admin panels and customer accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels.md), [Client portal pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md), [Quotes and approvals by customers](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Bills, receipts and expense claims](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md), [Kanban boards](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban.md), [Terms and consent checkboxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/terms-consent.md), [Documents made from answers](https://mj1618.github.io/handfeel-ux-atlas/index/types/document-makers.md), [Case files and case intake](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files.md), [Customer equipment and service agreements](https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-service-plans.md), [Letting a home: free units, viewings and lease](https://mj1618.github.io/handfeel-ux-atlas/index/types/letting-a-home.md), [Tenders and answers to them](https://mj1618.github.io/handfeel-ux-atlas/index/types/tenders.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=contracts. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/contracts.json

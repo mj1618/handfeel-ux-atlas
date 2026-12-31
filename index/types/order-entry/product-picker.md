@@ -3,7 +3,7 @@
 
 A dialog to search, tick products and versions, or scan them, then add all at once.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/order-entry.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/order-entry.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any task that needs a set of products: an order, a discount, a bundle, a collection, a stock transfer.

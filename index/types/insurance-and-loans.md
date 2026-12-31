@@ -4,7 +4,7 @@
 Say what matters, see the price and know what happens next.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 36 of 100, which is how likely a normal product needs this. Also called: insurance quote, insurance quote flow, get a quote, get a price, insurance calculator, get insured, compare insurance, excess slider, deductible slider, loan application, apply for a loan, loan application form, borrow flow, borrower form, card application, soft credit check, check your rate, instant decision, rental application, tenancy application, tenant application, apply for a flat.
+8 options, most useful first. Usefulness 36 of 100, which is how likely a normal product needs this. Also called: insurance quote, insurance quote flow, get a quote, get a price, insurance calculator, get insured, compare insurance, excess slider, deductible slider, loan application, apply for a loan, loan application form, borrow flow, borrower form, card application, soft credit check, check your rate, instant decision, rental application, tenancy application, tenant application, apply for a flat, compare loans, loan comparison, loan offer comparison, rate table, loan comparison table, total cost of a loan, comparison rate.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people borrow money and compare lenders: **Loan with a soft credit check first** (`loan-rate-check`). They see what they would pay before anything touches their credit score.
 - If the lender needs employer, spending and papers before it can say yes: **One-page loan application** (`loan-application-form`). All parts are in view, in any order, and nothing typed is lost.
 - If somebody applies to rent a home: **Rental application** (`rental-application`). It finds the missing months and serves for the next home too.
+- If several lenders have answered, and people must pick one: **Loan offers side by side** (`loan-offers-side-by-side`). All offers get the same sum and years, so a long loan cannot hide behind a small payment.
 
 ## Compare
 
@@ -27,6 +28,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | One-page loan application | The whole form | 12 answers and a payslip | Any order, any time | Looks like work | One long column |
 | Rental application | Five parts with a sign | Rent is known | Open the part again | Late references | Parts below each other |
 | Quick quote with prefilled answers | Three fields | 3 answers | In the row, with difference | Unchecked guesses | Price first, then rows |
+| Loan offers side by side | Cost of each offer in all | None: offers are there | Move sum or years, all follow | Offers that cannot be compared | One card per lender |
 | Chat insurance quote | One question | 6 answers | Press the old answer | Slow, no overview | Made for it |
 
 ## Options
@@ -61,7 +63,12 @@ Five parts to tick off. Gaps in where you lived show as holes in a bar. One fee 
 Three answers give a price. The rest is looked up or guessed, and you correct it. Best for: Products with a register to look things up in, and visitors who compare several insurers. Avoid when: A wrong guess would be costly and people will not check it.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/insurance-and-loans/quick-quote-prefilled.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/billing/insurance-and-loans/previews/quick-quote-prefilled.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/billing/insurance-and-loans/previews/quick-quote-prefilled-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/billing/insurance-and-loans/quick-quote-prefilled.html)
 
-### 7. Chat insurance quote (`insurance-quote-chat`)
+### 7. Loan offers side by side (`loan-offers-side-by-side`)
+
+All offers for the same sum and years. Change either, and costs, fees and the cheapest move with it. Best for: Loan brokers, banks with partners, and comparison sites, once two to five offers are there. Avoid when: You have one lender: show its terms as three lengths, as in the rate check.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/insurance-and-loans/loan-offers-side-by-side.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/billing/insurance-and-loans/previews/loan-offers-side-by-side.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/billing/insurance-and-loans/previews/loan-offers-side-by-side-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/billing/insurance-and-loans/loan-offers-side-by-side.html)
+
+### 8. Chat insurance quote (`insurance-quote-chat`)
 
 One question at a time in a chat, with answers to press and a price at the end. Best for: Phones, simple products with up to ten questions, first-time buyers. Avoid when: People compare several quotes, or know their answers and want to be quick.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/insurance-and-loans/insurance-quote-chat.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/billing/insurance-and-loans/previews/insurance-quote-chat.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/billing/insurance-and-loans/previews/insurance-quote-chat-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/billing/insurance-and-loans/insurance-quote-chat.html)
@@ -78,6 +85,8 @@ One question at a time in a chat, with answers to press and a price at the end. 
 - Making people type the same history for every home or lender.
 - Losing the answers when somebody goes back or comes back tomorrow.
 - Showing only the monthly payment of a loan, not what it costs in all.
+- Sorting offers by the monthly payment. The longest loan wins and costs most.
+- Offers that change places while somebody moves the slider. Keep the order, move the mark.
 
 ## Often used with it
 

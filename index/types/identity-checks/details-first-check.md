@@ -3,7 +3,7 @@
 
 Type name, birth date and address. An ID is asked for only if records do not agree.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Low and medium risk, in countries with a register or credit records you may ask.

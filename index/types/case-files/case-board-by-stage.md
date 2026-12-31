@@ -3,7 +3,7 @@
 
 Cases as cards in columns from New to Hearing; a move asks for the next date.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams that talk through their cases together, and firms where every case passes the same stages
@@ -75,3 +75,4 @@ One stage at a time, chosen from tabs with counts. No dragging: the … button o
 - [Kanban board](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban/columns-and-cards.md) in Kanban boards: One column per status, one card per task. Drag a card to move it on.
 - [Sales pipelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines.md): See every open deal, what it needs next, and what will come in.
 - [Matter list by next date](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files/case-list-by-next-date.md): All open cases in a table, the next date first, with late and undated ones counted on top.
+- Alternative to [Case overview by worker](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files/late-cases-by-worker.md): Each worker with open cases, late ones and room left; tick cases and move them to somebody else.

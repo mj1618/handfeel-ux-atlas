@@ -3,7 +3,7 @@
 
 One payment is spread over open invoices, oldest first. You correct the amounts.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid.md
 Rebuild it with the product's own components. 
 
 - Best for: Business customers who pay a round sum, a statement, or several invoices at once.
@@ -93,6 +93,8 @@ Each invoice is a card: number, what for and days late at the left, amount left 
 - [Suggested matches side by side](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation/suggested-matches.md) in Bank reconciliation: Each bank line sits beside its likely match, and one press on OK accepts it.
 - [Two-list matching](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation/two-list-matching.md) in Bank reconciliation: Tick lines in the bank list and in the books list until the difference is zero.
 - [Statement with several invoices](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages/statement-pick-invoices.md) in Pay an invoice online: All open invoices with tick boxes. Pay one, some or all of them in one payment.
+- Alternative to [Short payment case: why a customer paid less](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid/customer-paid-less.md): The missing sum becomes a case: their reason, the proof, then credit it, ask again or write it off.
+- Alternative to [Bank deposit slip for cash and cheques](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid/cash-and-cheques-in-one-deposit.md): Tick the cash and cheques you take to the bank. The slip adds them up to the one line the bank shows.
 - Alternative to [Unapplied payments list](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-credit/unapplied-payments-list.md) in Customer credit and write-offs: Money that came in without a clear invoice, each with our best guess and one button.
 
 ## Tested by agents, not by people

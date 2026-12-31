@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Route preferences</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } h1:focus, h2:focus { outline: 0; } [hidden] { display: none !important; }
+.ln { --l: color-mix(in oklab, var(--c1) 76%, var(--text)); display: inline-grid; place-items: center; min-width: 26px; height: 22px; padding: 0 6px; border-radius: var(--r-sm); background: var(--l); color: var(--surface); font: 600 var(--fs-13)/1 var(--font-ui); } .ln--7 { --l: color-mix(in oklab, var(--c2) 76%, var(--text)); } .ln--12 { --l: color-mix(in oklab, var(--c3) 76%, var(--text)); } .ln--N { --l: color-mix(in oklab, var(--c4) 76%, var(--text)); }
+.page { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 0 56px; width: min(1080px, 100% - 64px); margin: 0 auto; padding: 32px 0 72px; align-items: start; } .page > * { min-width: 0; }
+h2 { font: var(--fw-strong) var(--fs-20)/28px var(--font-display); letter-spacing: -.012em; } h3 { font: var(--fw-strong) var(--fs-13)/20px var(--font-ui); color: var(--text-muted); } .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+.avoid { display: grid; gap: 4px; } .avoid h3 { margin: 18px 0 2px; } .opt { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 0 14px; align-items: center; min-height: 52px; padding: 6px 0; border-top: 1px solid var(--line); cursor: pointer; } .opt small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .opt .c { font-size: var(--fs-13); color: var(--text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; } .opt:has(:checked) .c { color: var(--text); font-weight: var(--fw-medium); }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 20px; margin-bottom: 24px; } .top p { color: var(--text-muted); } .res h1 { font: var(--fw-strong) 28px/36px var(--font-display); letter-spacing: -.02em; text-wrap: balance; } .sum { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin: 4px 0 20px; }
+.ways > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 16px; align-items: center; padding: 16px 0; border-top: 1px solid var(--line); } .ways > li:last-child { border-bottom: 1px solid var(--line); } .way__t { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; } .way__t b { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .why { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .why span { display: inline-flex; gap: 5px; align-items: center; } .why .ok { color: var(--text); } .why .no { color: var(--bad); }
+.out { margin-top: 20px; } .out summary { cursor: pointer; padding: 8px 0; font-weight: var(--fw-medium); } .out .way__t b { font-weight: var(--fw-medium); color: var(--text-muted); }
+.sum .jump { display: none; } @media (max-width: 859px) { .sum .jump { display: inline-flex; } .sum { gap: 10px 8px; margin-bottom: 16px; } .sum p { flex: 1 1 100%; } .page { grid-template-columns: minmax(0, 1fr); width: calc(100% - 32px); padding: 20px 0 56px; gap: 32px; } .res { display: contents; } .res > .rt { order: 1; } .avoid { order: 2; } .top { margin-bottom: 0; order: 0; } .top .ui-segment { width: 100%; } .top .ui-segment button { flex: 1; } .page { gap: 20px; } .res h1 { font-size: 24px; line-height: 32px; } .opt { min-height: 56px; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <section class="avoid" aria-labelledby="av-h"><h2 id="av-h">What I avoid</h2><p class="fine">Counts for every journey until you change it.</p><div id="opts"></div></section>
+  <section class="res" aria-label="Ways"><div class="top"><p id="ab">Harbour Hotel to Science Museum, now 9:12 am</p><span class="ui-segment" role="group" aria-label="How" id="mode"><button type="button" data-value="transit">Tram, bus, train</button><button type="button" data-value="car">Car</button></span></div>
+    <div class="rt"><h1 id="head" tabindex="-1" role="status"></h1><div class="sum" id="sum"></div><div id="note"></div><ol class="ways" id="ways"></ol><details class="out" id="out"><summary></summary><ul class="ways" id="outl"></ul></details></div></section>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], ic = ui.icon;
+/* What somebody can avoid. "ok" is what a way says when it has none of it. */
+const OPT = [
+  { id: 'stairs', g: 'transit', n: 'Stairs and escalators', s: 'Only lifts, ramps and level ways' }, { id: 'walk', g: 'transit', n: 'Walks over 10 minutes', s: 'At a stretch' }, { id: 'change', g: 'transit', n: 'Changing lines', s: 'One ride from start to end' },
+  { id: 'toll', g: 'car', n: 'Toll roads', s: 'Bridges and tunnels too' }, { id: 'ferry', g: 'car', n: 'Ferries', s: '' }, { id: 'motor', g: 'car', n: 'Motorways', s: '' }];
+/* The same journey as in the other options. has: what a way contains, in words */
+const WAYS = [
+  { id: 'a', g: 'transit', from: 557, to: 593, l: ['4', '7'], has: { stairs: '24 steps at Town Hall', change: '1 change' }, ok: {}, walk: '8 min walk' },
+  { id: 'b', g: 'transit', from: 556, to: 596, l: ['12'], has: { walk: '11 min walk to the stop' }, ok: { stairs: 'Low-floor bus, no steps', change: 'No changes' }, walk: '18 min walk' },
+  { id: 'c', g: 'transit', from: 564, to: 598, l: ['4', 'N'], has: { change: '1 change' }, ok: { stairs: 'Lift at Central Station', walk: 'Longest walk 5 min' }, walk: '9 min walk', lift: 1 },
+  { id: 'd', g: 'transit', from: 557, to: 604, l: ['4', '12'], has: { change: '1 change' }, ok: { stairs: 'Ramp at Eastgate', walk: 'Longest walk 4 min' }, walk: '6 min walk' },
+  { id: 'e', g: 'transit', from: 573, to: 603, l: ['4', '7'], has: { stairs: '24 steps at Town Hall', change: '1 change' }, ok: {}, walk: '8 min walk' },
+  { id: 'f', g: 'car', from: 552, to: 566, n: 'Harbour Tunnel', has: { toll: 'Toll $5.80', motor: 'Motorway for 4 km' }, cost: 5.8 },
+  { id: 'g', g: 'car', from: 552, to: 569, n: 'Ring Road', has: { motor: 'Motorway for 7 km' }, ok: { toll: 'No toll' }, cost: 0 },
+  { id: 'h', g: 'car', from: 552, to: 571, n: 'Mill End ferry', has: { ferry: 'Car ferry, $9.00' }, ok: { toll: 'No toll', motor: 'No motorway' }, cost: 9 },
+  { id: 'i', g: 'car', from: 552, to: 574, n: 'Bridge Street', has: {}, ok: { toll: 'No toll', ferry: 'No ferry', motor: 'No motorway' }, cost: 0 }];
+const clock = (m, s) => `${(Math.floor(m / 60) + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')}${s ? '' : m < 720 ? ' am' : ' pm'}`, many = (n, a, b = a + 's') => `${n} ${n === 1 ? a : b}`, low = (t) => t[0].toLowerCase() + t.slice(1);
+let on, mode, off, broken;   /* off: settings ignored for this journey */
+const has = (w, k) => w.has[k] || (broken && w.lift && k === 'stairs' ? 'Lift at Central Station is out of order' : ''), all = (g) => WAYS.filter((w) => w.g === g).sort((a, b) => a.to - b.to || b.from - a.from), good = (g, set) => all(g).filter((w) => ![...set].some((k) => has(w, k))), best = (g, set) => good(g, set)[0];
+function cost(o) {   /* minutes this one setting adds here, with the others as they are */
+  const w = new Set(on), n = new Set(on); w.add(o.id); n.delete(o.id); const a = best(o.g, w), b = best(o.g, n); return !b ? '' : !a ? 'no way left' : a.to === b.to ? 'no difference' : `+${a.to - b.to} min`; }
+const badge = (w) => (w.l ? w.l.map((x) => `<span class="ln ln--${x}"><span class="ui-sr">${{ 4: 'Tram', 7: 'Tram', 12: 'Bus', N: 'Train' }[x]} </span>${x}</span>`).join('') : `<span>${w.n}</span>`);
+const row = (w, i, out) => { const bad = [...on].filter((k) => has(w, k)), ok = [...on].filter((k) => w.ok?.[k] && !has(w, k)); return `<li><div><div class="way__t"><b>${clock(w.from, 1)} – ${clock(w.to)}</b>${badge(w)}<span class="ui-muted">${w.to - w.from} min</span></div><div class="why">${bad.map((k) => `<span class="${out ? '' : 'no'}">${ic(out ? 'minus' : 'alert', 'sm')}${has(w, k)}</span>`).join('')}${ok.map((k) => `<span class="ok">${ic('check', 'sm')}${w.ok[k]}</span>`).join('')}${out ? '' : w.walk && !has(w, 'walk') ? `<span>${w.walk.replace('walk', 'on foot in all')}</span>` : w.cost && !on.has('toll') && w.has.toll ? `<span>${w.has.toll}</span>` : ''}</div></div><button class="ui-btn ${!i && !out ? 'ui-btn--primary' : ''}" type="button" data-go="${w.id}" aria-label="${out ? 'Take it anyway' : 'Directions'}: ${clock(w.from, 1)} to ${clock(w.to)}">${out ? 'Take it anyway' : 'Directions'}</button></li>`; };
+function draw() {
+  $$('#mode button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === mode)); const mine = OPT.filter((o) => o.g === mode && on.has(o.id)), set = off ? new Set() : on, L = good(mode, set), fast = all(mode)[0], X = all(mode).filter((w) => !L.includes(w)), names = mine.map((o) => low(o.n)).join(' and ').replace(/ and (?=.* and )/g, ', ');
+  OPT.forEach((o) => { $(`#o-${o.id}`).checked = on.has(o.id); $(`#c-${o.id}`).textContent = cost(o); });
+  const later = L[0] ? L[0].to - fast.to : 0, save = mode === 'car' && L[0] && fast.cost > L[0].cost ? `, and ${ui.money(fast.cost - L[0].cost)} cheaper` : '';
+  $('#head').textContent = L[0] ? `There at ${clock(L[0].to)}` : `No way fits all ${mine.length} settings`;
+  $('#sum').innerHTML = off ? `<p>Your settings are off for this journey.</p><button class="ui-btn ui-btn--sm" type="button" id="again">Use them again</button>` : !L.length ? `<p>Without ${names} there is none. These come closest.</p>` : !mine.length ? '<p class="ui-muted">The fastest way. You avoid nothing here.</p>' : `<p>Without ${names}. ${later ? `${later} min later than the fastest way${save}.` : 'It costs you no time.'}</p>${later ? '<button class="ui-btn ui-btn--sm" type="button" id="ignore">Turn off for this journey</button>' : ''}`; $('#sum').insertAdjacentHTML('beforeend', '<a class="ui-btn ui-btn--sm jump" href="#av-h">Change what I avoid</a>');
+  $('#note').innerHTML = broken && on.has('stairs') && mode === 'transit' && !off ? `<div class="ui-alert ui-alert--warn" style="margin-bottom:20px">${ic('alert')}<div class="ui-alert__body"><p class="ui-alert__title">The lift at Central Station is out of order</p><p>Since 7:40 am today. Ways that need it are left out.</p></div></div>` : '';
+  const few = L.length ? L.slice(0, 3) : X.slice().sort((a, b) => [...on].filter((k) => has(a, k)).length - [...on].filter((k) => has(b, k)).length || a.to - b.to).slice(0, 3); $('#ways').innerHTML = few.map((w, i) => row(w, L.length ? i : 1)).join('');
+  $('#out').hidden = !L.length || !X.length; $('#out summary').textContent = `${many(X.length, 'way')} left out`; $('#outl').innerHTML = X.map((w, i) => row(w, i, true)).join(''); }
+$('#opts').innerHTML = [['transit', 'On tram, bus and train'], ['car', 'By car']].map(([g, t]) => `<div role="group" aria-labelledby="g-${g}"><h3 id="g-${g}">${t}</h3>${OPT.filter((o) => o.g === g).map((o) => `<label class="opt"><span>${o.n}${o.s ? `<small>${o.s}</small>` : ''}</span><span class="c" id="c-${o.id}"></span><input class="ui-switch" type="checkbox" role="switch" id="o-${o.id}" value="${o.id}"></label>`).join('')}</div>`).join('');
+$('#opts').addEventListener('change', (e) => { const o = OPT.find((x) => x.id === e.target.value); e.target.checked ? on.add(o.id) : on.delete(o.id); off = false; if (o.g !== mode) mode = o.g; draw(); });
+$('#mode').addEventListener('ui:change', (e) => { mode = e.detail.value; off = false; draw(); });
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'ignore' || b.id === 'again') { off = b.id === 'ignore'; draw(); $(off ? '#again' : '#ignore')?.focus(); } if (b.dataset.go) { const w = WAYS.find((x) => x.id === b.dataset.go), bad = [...on].map((k) => has(w, k)).filter(Boolean); ui.toast(`Directions: leave at ${clock(w.from)}${bad.length ? `. On the way: ${low(bad[0])}. Your settings stay` : ''}`); } });
+document.addEventListener('ui:state', () => { const s = ui.state; on = new Set(['stairs', 'toll']); mode = s === 'by-car' ? 'car' : 'transit'; off = s === 'off-this-journey'; broken = s === 'lift-out-of-order'; if (s === 'lift-out-of-order') on.add('walk'); if (s === 'no-way-left') ['walk', 'change'].forEach((k) => on.add(k)); if (s === 'nothing-avoided') on.clear(); draw(); $('#out').open = s === 'left-out'; });
+</script>
+</body>
+</html>

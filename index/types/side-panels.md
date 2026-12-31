@@ -4,7 +4,7 @@
 Change the details of what is selected while you see the result.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 58 of 100, which is how likely a normal product needs this. Also called: inspector, inspector panel, property panel, properties pane, settings sidebar, format pane, right sidebar, collapsible side panel, collapsible sidebar right, attributes panel, style panel, block settings, object properties, auto-hide panel, auto-hide sidebar, edge reveal, hover panel, peek panel, hidden sidebar, full screen mode panel.
+9 options, most useful first. Usefulness 58 of 100, which is how likely a normal product needs this. Also called: inspector, inspector panel, property panel, properties pane, settings sidebar, format pane, right sidebar, collapsible side panel, collapsible sidebar right, attributes panel, style panel, block settings, object properties, auto-hide panel, auto-hide sidebar, edge reveal, hover panel, peek panel, hidden sidebar, full screen mode panel, last operation panel, adjust last operation, adjust last action, redo panel, tweak the last action, repeat with other values, HUD, heads-up display, parameter HUD, floating inspector, mini inspector, contextual panel, quick settings beside the selection.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people select many things and make them alike: **Several selected: mixed values** (`several-things-selected`). It shows where they differ and changes all with one press.
 - If there are 40 settings or more, or people know the name but not the place: **Search the settings** (`search-the-settings`). A word finds it, also a word of their own such as "rounded".
 - If the page needs the whole width, and people work with a mouse: **Auto-hide panel at the edge** (`comes-out-at-the-edge`). It takes no width at all, and comes and goes with one movement of the mouse. Needs a button as well.
+- If actions have numbers, such as copies, distance or percent, and people get them right by trying: **Adjust the last action** (`adjust-the-last-step`). They act at once and correct the numbers afterwards. No question before, no undo and do again. Add it beside a properties panel.
+- If people change the same few settings again and again, and the side panel is far from the work: **Floating mini panel (HUD)** (`small-panel-at-the-thing`). The five that matter are beside the thing. Keep the full panel one press away.
 
 ## Compare
 
@@ -26,8 +28,10 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Tabs in the panel | 15 to 40 | One or two | One tab | Less by 320 px | Medium: guess the tab | Low |
 | Collapsible side panel | Up to 30 | Two | One part | Most: 76 px when folded | Medium: open it first | Medium |
 | Several selected: mixed values | Only shared ones | One | Yes, with Mixed | Less by 320 px | Medium: learn Mixed | High |
+| Floating mini panel (HUD) | Four or five, rest behind All | One, close by | Those five | All, covers a neighbour | High, few choices | Medium: finding a free place |
 | Search the settings | 40 and more | A word, then one | While scrolling | Less by 320 px | High, if words match | Medium: synonyms |
 | Auto-hide panel at the edge | Up to about 25 | None, move to the edge | While it is out | All of it | Low: nothing shows it | Medium: timing |
+| Adjust the last action | Two or three of one action | One, after the action | Yes | All, small panel over it | Medium: not the selection | High: steps must run again |
 
 ## Options
 
@@ -56,15 +60,25 @@ The panel folds to a thin bar of icons; press one to open that part. Best for: E
 Select many things and change them together; what differs says Mixed. Best for: Page builders, diagrams, floor plans, slides and calendars, where things should look alike. Avoid when: People work on one thing at a time, or on table rows: use a bulk edit bar there.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/side-panels/several-things-selected.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/side-panels/previews/several-things-selected.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/side-panels/previews/several-things-selected-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/side-panels/several-things-selected.html)
 
-### 6. Search the settings (`search-the-settings`)
+### 6. Floating mini panel (HUD) (`small-panel-at-the-thing`)
+
+The four or five settings you change most float beside the selected thing, and can be pinned. Best for: Big screens and canvas work, where the side panel is far from what you are changing. Avoid when: Crowded pages where any panel covers something people need, and phones.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/side-panels/small-panel-at-the-thing.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/side-panels/previews/small-panel-at-the-thing.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/side-panels/previews/small-panel-at-the-thing-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/side-panels/small-panel-at-the-thing.html)
+
+### 7. Search the settings (`search-the-settings`)
 
 Type a word above the list and only the matching settings stay. Best for: Tools with 40 settings or more for one thing, and people who come rarely. Avoid when: There are fewer than 20 settings: reading them is faster than typing.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/side-panels/search-the-settings.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/side-panels/previews/search-the-settings.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/side-panels/previews/search-the-settings-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/side-panels/search-the-settings.html)
 
-### 7. Auto-hide panel at the edge (`comes-out-at-the-edge`)
+### 8. Auto-hide panel at the edge (`comes-out-at-the-edge`)
 
 Hidden until the pointer touches the edge of the window. Back on the page, it goes away. Best for: Full-screen work with a mouse, where every pixel counts: drawing, maps, reading, slides, video. Avoid when: People come rarely, or on touch screens. Nothing on the screen tells them that the panel exists.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/side-panels/comes-out-at-the-edge.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/side-panels/previews/comes-out-at-the-edge.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/side-panels/previews/comes-out-at-the-edge-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/side-panels/comes-out-at-the-edge.html)
+
+### 9. Adjust the last action (`adjust-the-last-step`)
+
+After you duplicate or move something, a small panel lets you change its numbers without undoing. Best for: Editors where actions have numbers: copies, distance, angle, percent, rounding. Avoid when: Actions without numbers, or settings that belong to the thing for good. Those go in the properties panel.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/side-panels/adjust-the-last-step.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/side-panels/previews/adjust-the-last-step.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/side-panels/previews/adjust-the-last-step-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/side-panels/adjust-the-last-step.html)
 
 ## Pitfalls
 
@@ -80,9 +94,11 @@ Hidden until the pointer touches the edge of the window. Back on the page, it go
 - Showing 0 or an empty field when several things differ. Say Mixed.
 - A panel that comes out at the edge and has no button. Nobody finds it, and with keys or a finger it does not exist.
 - A panel that hides while somebody types in it, because the mouse was pushed aside.
+- Adjusting the last step on top of its own result. Always start again from the page before the step.
+- A floating panel that lies over the very thing it changes, or runs away while somebody types.
 
 ## Often used with it
 
-[Page builders and publishing](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders.md), [Form and field builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders.md), [Image editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md), [Report builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders.md), [Automation builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders.md), [App shells](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md), [Accordions and show more](https://mj1618.github.io/handfeel-ux-atlas/index/types/accordions.md), [Tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs.md), [Toolbars and menu bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars.md), [Colour pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [Segmented controls and toggles](https://mj1618.github.io/handfeel-ux-atlas/index/types/segmented-controls.md), [Trees and reordering](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering.md), [AI summaries](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-summaries.md), [Windows and movable panels](https://mj1618.github.io/handfeel-ux-atlas/index/types/windows-and-panels.md)
+[Page builders and publishing](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders.md), [Form and field builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders.md), [Image editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md), [Report builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders.md), [Automation builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders.md), [App shells](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md), [Accordions and show more](https://mj1618.github.io/handfeel-ux-atlas/index/types/accordions.md), [Tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs.md), [Toolbars and menu bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars.md), [Colour pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [Segmented controls and toggles](https://mj1618.github.io/handfeel-ux-atlas/index/types/segmented-controls.md), [Trees and reordering](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering.md), [Design editor tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors.md), [AI summaries](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-summaries.md), [Windows and movable panels](https://mj1618.github.io/handfeel-ux-atlas/index/types/windows-and-panels.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=side-panels. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/side-panels.json

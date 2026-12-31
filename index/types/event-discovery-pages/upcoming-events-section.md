@@ -3,7 +3,7 @@
 
 The next three events as rows on your home page, with place, ticket button and a link to all.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/event-discovery-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/event-discovery-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The home page of a venue, club, school, shop or company that has something on now and then.
@@ -87,3 +87,4 @@ One column. The date block stays at the left; title, time, place and button stan
 - [Event cards by category](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-discovery-pages/event-cards-by-category.md): Pictures in rows, one row for each kind of event, with tiles to open a whole kind.
 - [Dates list for a repeating event](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages/dates-list-for-a-repeating-event.md) in Event pages: One description and a row for every date, each with places left and its own button.
 - [Landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages.md): Tell a visitor what this is, who it is for and what to do next.
+- Alternative to [Organiser page with all events](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-discovery-pages/one-organiser.md): One host on one page: coming events first, past ones as proof, and Follow to hear of the next.

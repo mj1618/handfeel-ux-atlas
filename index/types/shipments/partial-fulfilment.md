@@ -3,7 +3,7 @@
 
 Say how many of each go out now. The rest stays on the order with a date.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shipments.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shipments.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Orders where something is missing, back orders, and large orders sent as they are made.
@@ -82,3 +82,4 @@ One column. The stepper stands under the product name, the sum and button come a
 - [Order detail page](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/order-detail-page.md) in Orders and dispatch: One order on one page, with the next step in a box on top.
 - Alternative to [Create shipping label](https://mj1618.github.io/handfeel-ux-atlas/index/types/shipments/create-shipment.md): Pick a box, type the weight, choose a price, and buy the label.
 - Alternative to [Several shipments at checkout](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts/delivery-per-shipment.md) in Checkouts: The order is shown as parcels, each with its goods, day and own delivery choice.
+- Alternative to [Partly refused delivery](https://mj1618.github.io/handfeel-ux-atlas/index/types/shipments/refused-at-the-door.md): Count what the customer takes at the door; the rest gets a reason, a photo and a credit.

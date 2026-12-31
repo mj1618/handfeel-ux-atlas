@@ -3,7 +3,7 @@
 
 Shares, funds and gold you follow, in your own groups, with price, today's change and a small line.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who look at prices every day and wait for the right one before they buy or sell.

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business trip request</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by every option of this type ---- */
+  body { background: var(--surface); }
+  .top { position: sticky; top: 0; z-index: 6; display: flex; align-items: center; gap: var(--sp-3); min-height: 60px; padding: 8px var(--sp-8); border-bottom: 1px solid var(--line); background: var(--surface); }
+  .top h1 { margin: 0; min-width: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .top__end { display: flex; align-items: center; gap: var(--sp-2); margin-left: auto; }
+  .t-small { font-size: var(--fs-13); line-height: 20px; } .t-muted { color: var(--text-muted); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-12); }
+  h2.h { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  p { margin: 0; } h2[tabindex]:focus { outline: none; }
+  @media (max-width: 860px) { .top { padding-inline: var(--sp-4); min-height: 56px; gap: var(--sp-2); } .wrap { padding: var(--sp-4) var(--sp-4) var(--sp-10); } }
+  /* ---- this option ---- */
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 48px; align-items: start; } .main { display: grid; gap: var(--sp-8); min-width: 0; } .side { position: sticky; top: 84px; display: grid; gap: var(--sp-5); min-width: 0; }
+  .costs { width: 100%; border-collapse: collapse; } .costs th { text-align: left; font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); padding: 0 var(--sp-3) var(--sp-2) 0; } .costs td { padding: 10px var(--sp-3) 10px 0; border-top: 1px solid var(--line); vertical-align: middle; } .costs :is(td, th):last-child { padding-right: 0; } .costs .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; } .costs .f { width: 136px; } .costs tfoot td { border-top: 1px solid var(--text); font-weight: var(--fw-strong); font-size: var(--fs-16); } .costs small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .rules { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-3); } .rules li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: var(--sp-3); } .rules .ui-icon { margin-top: 1px; } .rules .no .ui-icon { color: var(--warn); } .rules li:not(.no) .ui-icon { color: var(--text-muted); } .rules b { display: block; font-weight: var(--fw-medium); } .rules small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .big { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--sp-4) var(--sp-6); margin: 0; } .facts dt { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .facts dd { margin: 0; overflow-wrap: anywhere; }
+  .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); } .side .acts > .ui-btn--primary { flex: 1 1 100%; }
+  .over, .costs small.over { color: var(--warn); }
+  @media (max-width: 860px) { .grid { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } .side { position: static; } .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } .top .ui-status { display: none; } }
+  @media (max-width: 560px) { .costs .hide { display: none; } .costs .f { width: 118px; } .costs .f .ui-control__affix { display: none; } }
+</style>
+</head>
+<body>
+<header class="top"><a class="ui-btn ui-btn--ghost ui-btn--icon" href="#trips" aria-label="Back to trips"><i data-ui-icon="arrow-left"></i></a><h1 id="h1"></h1><span id="stat"></span><div class="top__end t-small t-muted" id="who"></div></header>
+<main class="wrap"><div id="note" style="margin-bottom:24px" hidden></div><div class="grid"><div class="main" id="main"></div><aside class="side" id="side"></aside></div></main>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="ask" aria-labelledby="ask-t"><button class="ui-sheet__grip" type="button" aria-label="Pull down to close"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ask-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><form id="ask-f" class="ui-stack" novalidate><div class="ui-field"><label class="ui-label" for="ask-i" id="ask-l"></label><textarea class="ui-textarea" id="ask-i" rows="3" aria-describedby="ask-e" autofocus></textarea><p class="ui-error" id="ask-e" hidden><i data-ui-icon="alert sm"></i><span>Write a few words, so Malik knows what to do.</span></p></div></form></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="submit" form="ask-f" id="ask-go"></button></div></dialog>
+<script>
+{
+  const $ = s => document.querySelector(s), D = ui.date, E = ui.escape, S = ui.state, T = D.today(), M = n => ui.money(n).replace(/\.00$/, ''), N = n => ui.money(n, ''), few = (n, w) => `${n} ${n === 1 ? w : w + 's'}`;
+  /* the same company, people, customer and limits as in the expense report */
+  const NIGHT = 220, DAY = 48, AHEAD = 14, SECOND = 2000;
+  const t = { why: 'Fit out the second computer room', cust: 'Bellbird Primary School', to: 'Adelaide', from: '2027-01-18', till: '2027-01-21', flight: 286, night: 248, taxi: 90, other: 0, reason: '' };
+  let step = { default: 'write', 'within-rules': 'write', waiting: 'waiting', approver: 'approver', 'asked-to-change': 'write', approved: 'approved', refused: 'refused', 'after-the-trip': 'after' }[S] || 'write', back = S === 'asked-to-change' ? 'Please find a hotel within $220, or stay with the school’s partner hotel.' : '', tried = false, answer = S === 'refused' ? 'The school can take the delivery itself. Let us do this one by video call.' : '';
+  if (S === 'within-rules') t.night = 205; if (['waiting', 'approver', 'approved', 'after-the-trip'].includes(S)) t.reason = 'School holidays, all cheaper hotels near the school are full';
+  const nights = () => t.from && t.till ? Math.max(0, Math.round((D.fromIso(t.till) - D.fromIso(t.from)) / 864e5)) : 0, dayN = () => t.from ? nights() + 1 : 0, d = iso => D.text(D.fromIso(iso)), span = () => !t.from ? 'No dates yet' : t.from.slice(0, 7) === t.till.slice(0, 7) ? `${+t.from.slice(8)} to ${d(t.till)}` : `${d(t.from)} to ${d(t.till)}`;
+  const lines = () => [['Flight, return', '', t.flight], ['Hotel', `${few(nights(), 'night')} at ${M(t.night)}`, nights() * t.night], ['Daily allowance', `${few(dayN(), 'day')} at ${M(DAY)}`, dayN() * DAY], ['Taxi and parking', '', t.taxi], ['Other', '', t.other]], total = () => lines().reduce((s, l) => s + l[2], 0);
+  /* the travel rules, worked out again at every change: fits or not, what it says, the figure behind it */
+  const rules = () => { const ahead = t.from ? Math.round((D.fromIso(t.from) - T) / 864e5) : 0, over = t.night - NIGHT; return [
+    [ahead >= AHEAD, ahead >= AHEAD ? 'Booked early enough' : 'Short notice', t.from ? `${few(ahead, 'day')} ahead, the rule is ${AHEAD}` : 'Choose the dates first'],
+    [over <= 0, over <= 0 ? 'Hotel within the limit' : `Hotel ${M(over)} a night over`, `Limit in Australia ${M(NIGHT)}${over > 0 && nights() ? `, ${M(over * nights())} for the trip` : ''}`],
+    [true, 'Room in the travel budget', `${M(6400 - total())} left until March after this trip`]]; };
+  const broken = () => rules().filter(r => !r[0]);
+  const ruleList = () => `<section><h2 class="h" style="margin-bottom:12px">Travel rules</h2><ul class="rules">${rules().map(r => `<li class="${r[0] ? '' : 'no'}">${ui.icon(r[0] ? 'check' : 'alert')}<span><b>${r[1]}</b><small>${r[2]}</small></span></li>`).join('')}</ul></section>`;
+  const people = () => total() > SECOND ? 'Priya, then Ludmila' : 'Priya', PEOPLE = () => total() > SECOND ? `Trips over ${M(SECOND)} need a second yes from Ludmila Novak.` : `Priya Raghunathan decides. Under ${M(SECOND)} one yes is enough.`;
+  const facts = () => `<dl class="facts"><div><dt>Reason</dt><dd>${E(t.why)}</dd></div><div><dt>For</dt><dd>${E(t.cust)}</dd></div><div><dt>Where</dt><dd>${E(t.to)}, from Melbourne</dd></div><div><dt>When</dt><dd>${span()}, ${few(nights(), 'night')}</dd></div></dl>`;
+  const table = () => `<table class="costs"><thead><tr><th>Expected cost</th><th class="n">Amount</th></tr></thead><tbody>${lines().filter(l => l[2]).map(l => `<tr><td>${l[0]}${l[1] ? `<small>${l[1]}${l[0] === 'Hotel' && t.night > NIGHT ? `, <span class="over">${M(t.night - NIGHT)} over the limit</span>` : ''}</small>` : ''}</td><td class="n">${N(l[2])}</td></tr>`).join('')}</tbody><tfoot><tr><td>Together</td><td class="n">${N(total())}</td></tr></tfoot></table>`;
+  const field = (id, label, v, hint = '') => `<div class="ui-field"><label class="ui-label" for="${id}">${label}</label><input class="ui-input" id="${id}" data-f="${id}" value="${E(v)}">${hint}</div>`, money = (id, label) => `<div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" inputmode="decimal" data-n="${id}" aria-label="${label}" value="${N(t[id])}"></div>`;
+  function write() {
+    $('#main').innerHTML = `<section class="ui-fields"><div class="ui-field"><label class="ui-label" for="why">Why do you need to go?</label><input class="ui-input" id="why" data-f="why" value="${E(t.why)}" aria-describedby="why-e"><p class="ui-error" id="why-e" hidden>Write the reason in a few words.</p></div><div class="ui-field is-half"><label class="ui-label" for="cust">Customer or project</label><input class="ui-input" id="cust" data-f="cust" value="${E(t.cust)}"></div><div class="ui-field is-half"><label class="ui-label" for="to">Where to</label><input class="ui-input" id="to" data-f="to" value="${E(t.to)}"></div><div class="ui-field is-half"><label class="ui-label" for="span">First and last day</label><div class="ui-control" data-ui-date="range" id="box"><input class="ui-input" id="span" data-value="${t.from}/${t.till}" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div></section>
+      <section><table class="costs"><thead><tr><th>What will it cost, about?</th><th class="hide"></th><th class="f">Price</th><th class="n">Together</th></tr></thead><tbody>
+      <tr><td>Flight, return</td><td class="hide"></td><td class="f">${money('flight', 'Flight, return')}</td><td class="n" id="c0"></td></tr>
+      <tr><td>Hotel, a night<small id="n1"></small></td><td class="hide t-small t-muted">Up to ${M(NIGHT)}</td><td class="f">${money('night', 'Hotel, a night')}</td><td class="n" id="c1"></td></tr>
+      <tr><td>Daily allowance<small id="n2"></small></td><td class="hide t-small t-muted">Fixed</td><td class="f n" style="padding-right:24px">${N(DAY)}</td><td class="n" id="c2"></td></tr>
+      <tr><td>Taxi and parking</td><td class="hide"></td><td class="f">${money('taxi', 'Taxi and parking')}</td><td class="n" id="c3"></td></tr>
+      <tr><td>Other</td><td class="hide"></td><td class="f">${money('other', 'Other costs')}</td><td class="n" id="c4"></td></tr></tbody></table></section>`;
+    $('#side').innerHTML = `<div><p class="t-muted">Expected cost</p><p class="big" id="sum" aria-live="polite"></p></div><div id="rl"></div><div class="ui-field" id="rf"><label class="ui-label" for="reason">Why is this needed anyway?</label><textarea class="ui-textarea" id="reason" rows="2" aria-describedby="reason-e" placeholder="Such as: the cheaper hotels are full">${E(t.reason)}</textarea><p class="ui-error" id="reason-e" hidden><i data-ui-icon="alert sm"></i><span>Say why, or keep to the limit.</span></p></div><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="send"></button></div><p class="t-small t-muted" id="ppl"></p>`;
+    follow();
+  }
+  /* only figures and rules are written again, never the fields */
+  function follow() { lines().forEach((l, i) => { $('#c' + i).textContent = N(l[2]); }); $('#n1').textContent = few(nights(), 'night'); $('#n2').textContent = few(dayN(), 'day'); $('#sum').textContent = M(total()); $('#rl').innerHTML = ruleList(); $('#rf').hidden = !broken().length; $('#send').textContent = back ? 'Send again to Priya' : `Ask ${people().split(',')[0]}`; $('#ppl').textContent = PEOPLE(); }
+  const alert = (kind, icon, title, text, btn = '') => `<div class="ui-alert ui-alert--${kind}">${ui.icon(icon)}<div class="ui-alert__body"><p class="ui-alert__title">${title}</p><p>${text}</p></div>${btn}</div>`;
+  function read(side) { $('#main').innerHTML = facts() + (broken().length && t.reason ? `<section><h2 class="h">Why it goes over the rules</h2><p style="margin-top:4px">${E(t.reason)}</p></section>` : '') + table(); $('#side').innerHTML = side; }
+  const ACT = [['Flight, return', () => t.flight, -6.6], ['Hotel', () => nights() * t.night, 0], ['Daily allowance', () => dayN() * DAY, 0], ['Taxi and parking', () => t.taxi, 41.5]].map(a => [a[0], a[1], () => a[1]() + a[2]]);
+  function draw(focus) {
+    const n = $('#note'), first = () => { n.hidden = false; };
+    $('#h1').textContent = step === 'write' && !back ? 'Ask for a trip' : `Trip to ${t.to}`; $('#who').textContent = step === 'approver' ? 'Priya Raghunathan' : 'Malik Osei'; n.hidden = true;
+    const st = { waiting: ['--part', 'Waiting for Priya'], approver: ['--part', 'Waiting for you'], approved: ['--done', 'Approved'], refused: ['--stopped', 'Refused'], after: ['--done', 'Trip finished'], write: back ? ['', 'Change asked'] : null }[step]; $('#stat').innerHTML = st ? `<span class="ui-status ui-status${st[0]}">${st[1]}</span>` : '';
+    if (step === 'write') { if (back) { first(); n.innerHTML = alert('warn', 'undo', 'Priya asks for a change', E(back)); } write(); }
+    if (step === 'waiting') { read(`<div><p class="t-muted">Asked for</p><p class="big">${M(total())}</p></div><ol class="ui-timeline"><li class="is-done"><span>Asked</span><time>Today, 10:12 am</time></li><li class="is-now"><b>Priya decides</b><time>She usually answers within a day</time></li>${total() > SECOND ? '<li class="is-next"><span>Ludmila decides</span></li>' : ''}<li class="is-next"><span>You book</span></li></ol><p class="t-small t-muted">Do not book yet. Nothing is paid back without a yes.</p><div class="acts"><button class="ui-btn" type="button" data-to="write">Take back and change</button></div><button class="ui-btn ui-btn--link" type="button" data-to="approver" style="justify-self:start">Demo: see it as Priya</button>`); }
+    if (step === 'approver') { read(`<div><p class="t-muted">Malik asks for</p><p class="big">${M(total())}</p></div>${ruleList()}<div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" data-yes>${broken().length ? 'Approve with the exception' : 'Approve'}</button><button class="ui-btn" type="button" data-ask="change">Ask for a change</button><button class="ui-btn ui-btn--danger-quiet" type="button" data-ask="no">Refuse</button></div>`); }
+    if (step === 'approved') { first(); n.innerHTML = alert('good', 'check-circle', 'Priya said yes. You can book now', `Up to ${M(total())}, for ${span()}. She allowed the hotel at ${M(t.night)} a night.`); if (t.night <= NIGHT) n.querySelector('p + p').textContent = `Up to ${M(total())}, for ${span()}.`; read(`<div><p class="t-muted">Approved</p><p class="big">${M(total())}</p></div><p>Your expense report is ready, with this trip and its approved costs in it. Add the receipts on the way.</p><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" data-to="after">Open the expense report</button><button class="ui-btn" type="button" data-off>Call the trip off</button></div>`); }
+    if (step === 'refused') { first(); n.innerHTML = alert('bad', 'x-circle', 'Priya said no', E(answer)); read(`<div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" data-to="write">Change and ask again</button></div><p class="t-small t-muted">The request is kept, with her answer.</p>`); }
+    if (step === 'after') { const plan = ACT.reduce((s, a) => s + a[1](), 0) + t.other, real = ACT.reduce((s, a) => s + a[2](), 0), diff = real - plan;
+      $('#main').innerHTML = facts() + `<table class="costs"><thead><tr><th>Cost</th><th class="n">Approved</th><th class="n">Spent</th><th class="n hide">Difference</th></tr></thead><tbody>${ACT.map(a => { const x = a[2]() - a[1](); return `<tr><td>${a[0]}${x > 20 ? '<small class="over">More than approved, add a word why</small>' : ''}</td><td class="n">${N(a[1]())}</td><td class="n">${N(a[2]())}</td><td class="n hide">${x ? (x > 0 ? '+' : '') + N(x) : '–'}</td></tr>`; }).join('')}</tbody><tfoot><tr><td>Together</td><td class="n">${N(plan)}</td><td class="n">${N(real)}</td><td class="n hide">${diff > 0 ? '+' : ''}${N(diff)}</td></tr></tfoot></table>`;
+      $('#side').innerHTML = `<div><p class="t-muted">Spent</p><p class="big">${M(real)}</p><p>${diff > 0 ? `${M(diff)} more than approved` : `${M(-diff)} less than approved`}</p></div><div class="ui-field"><label class="ui-label" for="taxiwhy">Why the taxi cost more</label><textarea class="ui-textarea" id="taxiwhy" rows="2"></textarea></div><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" data-rep>Send expense report</button></div><p class="t-small t-muted">Within ${M(50)} of the approved sum nobody has to say yes again.</p>`; }
+    if (focus) { const h = $('#h1'); h.tabIndex = -1; h.style.outline = '0'; h.focus({ preventScroll: true }); scrollTo(0, 0); ui.settle($('#side')); }
+  }
+  const go = (to, text) => { const from = step; step = to; draw(true); if (text) ui.toast(text, { kind: 'good' }); return from; };
+  $('#main').addEventListener('input', e => { const f = e.target.dataset.f, n = e.target.dataset.n; if (f) t[f] = e.target.value; if (n) { const v = e.target.value.replace(/[$,\s]/g, ''), ok = /^\d*(\.\d{0,2})?$/.test(v); ok ? e.target.removeAttribute('aria-invalid') : e.target.setAttribute('aria-invalid', 'true'); if (ok) { t[n] = +v || 0; follow(); } } });
+  $('#main').addEventListener('change', e => { const n = e.target.dataset.n; if (n && !e.target.hasAttribute('aria-invalid')) ui.write(e.target, N(t[n])); });
+  $('#main').addEventListener('ui:change', e => { if (e.detail.bad || !/\//.test(e.detail.value || '')) return; [t.from, t.till] = e.detail.value.split('/'); follow(); });
+  document.addEventListener('input', e => { if (e.target.id === 'reason') { t.reason = e.target.value; if (t.reason.trim()) { $('#reason-e').hidden = true; e.target.removeAttribute('aria-invalid'); } } });
+  document.addEventListener('click', e => { const b = e.target.closest('button, a'); if (!b) return;
+    if (b.id === 'send') { const bad = $('#main [aria-invalid="true"]'); $('#why-e').hidden = !!t.why.trim(); if (bad) return bad.focus(); if (!t.why.trim()) return $('#why').focus(); if (broken().length && !t.reason.trim()) { $('#reason-e').hidden = false; $('#reason').setAttribute('aria-invalid', 'true'); return $('#reason').focus(); } back = ''; go('waiting', 'Sent to Priya'); }
+    if (b.dataset.to) go(b.dataset.to); if ('yes' in b.dataset) go('approved', 'Approved. Malik gets a message');
+    if (b.dataset.ask) { const no = b.dataset.ask === 'no'; $('#ask').dataset.no = no ? 1 : ''; $('#ask-t').textContent = no ? 'Refuse this trip?' : 'Ask Malik for a change'; $('#ask-l').textContent = no ? 'Reason, sent to Malik' : 'What should he change?'; $('#ask-go').textContent = no ? 'Refuse trip' : 'Send back'; $('#ask-i').value = ''; $('#ask-e').hidden = true; ui.open('ask', b); }
+    if ('off' in b.dataset) { step = 'write'; draw(true); ui.toast('Trip called off. Priya was told', { action: 'Undo', onAction() { step = 'approved'; draw(); } }); }
+    if ('rep' in b.dataset) { b.textContent = 'Sent'; b.classList.add('ui-btn--done'); b.classList.remove('ui-btn--primary'); b.setAttribute('aria-disabled', 'true'); ui.toast('Expense report sent', { kind: 'good' }); }
+    if (b.getAttribute('href') === '#trips') { e.preventDefault(); ui.toast('Only this trip is built in this example'); } });
+  $('#ask-f').addEventListener('submit', e => { e.preventDefault(); const v = $('#ask-i').value.trim(); $('#ask-e').hidden = !!v; if (!v) return $('#ask-i').focus(); const no = $('#ask').dataset.no; ui.close('ask'); if (no) { answer = v; go('refused'); } else { back = v; go('write'); } });
+  draw();
+}
+</script>
+</body>
+</html>

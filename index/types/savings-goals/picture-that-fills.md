@@ -3,7 +3,7 @@
 
 Your own photo turns from grey to colour, from the bottom up, as you save.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One goal people care about: a holiday, a first car, a child's savings

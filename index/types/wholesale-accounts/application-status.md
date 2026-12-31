@@ -76,4 +76,4 @@ Heading, reason and action come first, then the steps, then what was sent.
 
 - [Approval chain tracker](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/who-has-it-now.md) in Progress and status trackers: The steps are people: who said yes, whose turn it is and how long they have had it.
 - [Application status page](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-forms/application-status.md) in School forms for parents: The heading says what you have to do now. Below, how far it is and which papers are in.
-- [Supplier approval with bank check](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers/supplier-approval.md) in Working with suppliers: Go through a new supplier's checks. The call about the bank account comes first.
+- [Supplier approval and changed bank details](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers/supplier-approval.md) in Working with suppliers: Check a new supplier, or a new bank account of a known one. The call to a number you trust comes first.

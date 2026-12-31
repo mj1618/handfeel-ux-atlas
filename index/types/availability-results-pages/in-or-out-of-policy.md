@@ -3,7 +3,7 @@
 
 Every fare says if your company allows it. One that breaks a rule needs a reason and a yes.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-results-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-results-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Booking tools for staff: flights, hotels, trains, cars and also equipment or courses.

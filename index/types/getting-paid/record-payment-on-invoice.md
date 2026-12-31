@@ -3,7 +3,7 @@
 
 A short form beside the invoice. The amount left is filled in; change it if they paid less or more.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid.md
 Rebuild it with the product's own components. 
 
 - Best for: Every product with invoices: money that came by transfer, cash, cheque or a card terminal.
@@ -89,7 +89,8 @@ One column: title with what is left, then the form, then the lines and the payme
 - [Suggested matches side by side](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation/suggested-matches.md) in Bank reconciliation: Each bank line sits beside its likely match, and one press on OK accepts it.
 - [Invoice with payment panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages/invoice-with-pay-panel.md) in Pay an invoice online: The whole invoice on the left, the amount and the ways to pay on the right.
 - Alternative to [Payments received](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid/payments-received.md): A list of all payments with their status. Open one to see its history, the reason and what to do.
-- Alternative to [Use credit on an invoice](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-credit/use-credit-on-invoice.md) in Customer credit and write-offs: The total offers the credit this customer has. One press takes it off.
+- Alternative to [Bank deposit slip for cash and cheques](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid/cash-and-cheques-in-one-deposit.md): Tick the cash and cheques you take to the bank. The slip adds them up to the one line the bank shows.
+- Alternative to [Bounced cheque or returned debit](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid/bounced-payment.md): Open the bank line that came back: the invoice opens again, with the fee and a day for the next try.
 
 ## Tested by agents, not by people
 

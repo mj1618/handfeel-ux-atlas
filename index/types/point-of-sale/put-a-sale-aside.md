@@ -3,7 +3,7 @@
 
 Every unfinished sale is a tab on top, so the next customer is served while one fetches her purse.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Counters where people forget something, ask for a price or are served two at a time.
@@ -76,3 +76,4 @@ Two tabs fit, the rest scrolls sideways or stands in "All". The sale is a sheet 
 
 - [Table plan with open bills](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale/table-plan-with-open-bills.md): Start from a plan of the room; press a table to see its bill, add to it, split it or take payment.
 - [Product tiles with cart](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale/product-tiles-with-cart.md): Press a product tile to add it; the cart grows beside the tiles, with Pay and the total below.
+- Alternative to [Hold an item for a buyer](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-entry/hold-for-a-buyer.md) in Order entry by staff: Take one item off sale for a named buyer until a day, with or without a deposit.

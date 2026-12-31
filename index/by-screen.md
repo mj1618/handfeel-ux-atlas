@@ -7,14 +7,14 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 
 ## Sign-in and accounts
 
-- sign-in (login; log in): extra-checks, switchers, checkboxes-switches, identity-checks
+- sign-in (login; log in): extra-checks, switchers, checkboxes-switches, identity-checks, first-run
 - sign-up (registration; register): extra-checks, first-run, team-members, multi-step-forms, form-validation, cards, switchers, identity-checks
 - account-recovery (Password reset and session timeout; auto sign-out): extra-checks, saving-changes, dialogs
 - sign-in-page-designs (login page design; centered login form): extra-checks, landing-page-designs
 - sign-in-walls (Sign in to continue and guest access; login wall): permissions, magazine-and-member-websites, dialogs
 - bot-checks (CAPTCHA; reCAPTCHA): extra-checks, calls-to-action
 - sign-in-messages (Sign-in messages: link sent, expired, locked, failed; check your email): extra-checks, transactional-emails, seats-licences
-- app-authorisation (Allow an app to use your account (OAuth consent); authorise application): integrations, connect-and-verify, permissions, ai-permissions, extra-checks, connected-app-access
+- app-authorisation (Allow an app to use your account (OAuth consent); authorise application): integrations, connect-and-verify, permissions, ai-permissions, extra-checks, connected-app-access, send-money
 - entry-gates (Choices before you enter; age gate): switchers, language-region-pickers, identity-checks, id-number-fields, first-run, parental-controls
 
 ## Pages of any product
@@ -29,7 +29,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - public-profile-pages (member page; creator page): navbars, tabs, avatars, card-grids, timelines, ratings, menus
 - directory-pages (listings; listing site): search-boxes, table-filters, pagination, card-grids, ratings
 - shared-item-pages (Shared link and password; public share): extra-checks, share-dialogs
-- side-panels (inspector; property panel): toolbars, accordions, tabs, colour-pickers, number-fields, segmented-controls, trees-reordering
+- side-panels (inspector; property panel): toolbars, accordions, tabs, colour-pickers, number-fields, segmented-controls, trees-reordering, design-editors
 - map-search-pages (split view search; store locator): maps, table-filters, search-boxes, card-grids, drawers
 - template-gallery-pages (templates page; theme store): card-grids, search-boxes, table-filters, first-run, dialogs
 - status-pages (uptime page; incident page): timelines, status-labels, alert-watch
@@ -64,7 +64,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - section-landing-pages (hub page; navigation page): sidebars, navbars, wayfinding, page-headers, launchers
 - analytics-report-pages (metrics page; reports page): date-ranges, stat-tiles, trend-charts, bar-share-charts, table-filters, data-tables, attention-insights, report-builders
 - report-library-pages (reports page; reporting page): report-builders, financial-reports, search-boxes, data-tables, permissions, share-dialogs
-- form-responses (survey results; response summary): form-builders, ratings, table-filters, bar-share-charts, saved-views, time-tracking
+- form-responses (survey results; response summary): form-builders, ratings, table-filters, bar-share-charts, saved-views, time-tracking, pattern-charts, surveys
 - analytics-screen (report explorer; conversion funnel): analytics-report-pages, dashboards, trend-charts, bar-share-charts, stat-tiles, date-ranges, table-filters, report-builders
 - stock-dashboards (inventory dashboard; low stock report): stock-control, trend-charts, stat-tiles, collection-editors
 - social-dashboards (creator analytics; influencer dashboard): post-composers, social-posts, campaigns, stat-tiles, trend-charts, funnel-retention-charts
@@ -204,23 +204,23 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - help-centres (knowledge base; support portal): wayfinding, chat-widgets, search-boxes, multi-step-forms
 - customer-profiles (contact page; CRM record): timelines, description-lists, pipelines, comparisons, avatars, data-tables
 - support-inboxes (help desk; ticket queue): list-and-detail, message-threads, message-composers, chat-widgets, data-tables, bulk-actions, saved-views, status-labels
-- feedback-forms (bug report form; suggestion box): ratings, surveys
+- feedback-forms (bug report form; suggestion box): ratings, surveys, proof-sections
 - quotes (Quotes and approvals by customers; proposal): line-items, pipelines, invoice-editors, getting-paid, change-history, comparisons, status-trackers, price-lists
-- client-portal-pages (extranet; customer area): getting-paid, message-threads, status-trackers, timelines, images
+- client-portal-pages (extranet; customer area): getting-paid, message-threads, status-trackers, timelines, images, data-rooms
 - customer-lists (customers page; contacts list): table-filters, bulk-actions, saved-views, pipelines, campaigns, imports-exports, discounts, rule-builders
 - crm-screen (sales dashboard; contact page): pipelines, customer-profiles, record-pages, timelines, attention-insights, message-composers, quotes, task-lists
 - help-desk-screen (support inbox; ticket page): support-inboxes, message-threads, message-composers, customer-profiles, triage-queues, returns-refunds, dashboards, chat-widgets
 - review-management (Answering the reviews you receive; customer reviews inbox): ratings, triage-queues, transactional-emails, campaigns
-- case-files (matter management; benefit case file): timelines, kanban, multi-step-forms, enquiry-forms, contracts
+- case-files (matter management; benefit case file): timelines, kanban, multi-step-forms, enquiry-forms, contracts, team-schedulers
 
 ## Calendar and booking
 
 - slot-pickers (Booking pages and time slots; scheduling page): working-hours, calendars, date-time-fields, multi-step-forms
 - booking-screen (appointment page; scheduling screen): slot-pickers, calendars, my-bookings-pages, working-hours, event-editors, multi-step-forms, payment-fields, kanban
-- event-pages (ticket page; conference page): calendars, transactional-emails, gift-registries, group-bookings, confirmations, menus
-- my-bookings-pages (my appointments; reservations page): event-editors, calendars, stacked-lists, tabs, status-trackers, confirmations, drawers
+- event-pages (ticket page; conference page): calendars, transactional-emails, gift-registries, group-bookings, address-fields, confirmations, menus
+- my-bookings-pages (my appointments; reservations page): event-editors, calendars, stacked-lists, tabs, status-trackers, integrations, confirmations, drawers
 - staff-booking-lists (Bookings list for staff; appointment requests): team-schedulers, calendars, working-hours, data-tables, table-filters, transactional-emails, confirmations
-- availability-results-pages (flight search results; hotel room list): date-ranges, table-filters, date-time-fields
+- availability-results-pages (flight search results; hotel room list): date-ranges, table-filters, date-time-fields, travel-search-forms, flight-and-ride-status
 - patient-forms (Patient registration and requests; new patient form): patient-records, queues-check-in, signature-fields, multi-step-forms
 - event-discovery-pages (what’s on; events page): date-time-fields, date-ranges, search-boxes
 - health-screen (clinic software; EHR): health-record-pages, booking-screen, record-pages, timelines, form-layouts, multi-step-forms, slot-pickers, message-threads
@@ -232,7 +232,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 
 - order-handling (Orders and dispatch; OMS): data-tables, bulk-actions, status-labels, status-trackers, timelines, returns-refunds, stock-control, drawers
 - shop-orders-screen (Shop admin order; fulfilment screen): list-and-detail, order-handling, returns-refunds, stock-control, data-tables, bulk-actions, status-labels, index-pages
-- point-of-sale (POS; till): returns-refunds, stock-control, discounts, payment-fields, number-fields, getting-paid, customer-credit
+- point-of-sale (POS; till): returns-refunds, stock-control, discounts, payment-fields, number-fields, getting-paid, customer-credit, treatment-bookings
 - logistics-screen (dispatch screen; delivery management): maps, team-schedulers, status-trackers, order-handling, stock-control, triage-queues, alert-watch, sync-presence
 
 ## Accounting
@@ -242,6 +242,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - transaction-history-pages (transactions page; account activity): bank-reconciliation, bills-expenses, search-boxes, table-filters, pagination, date-ranges, send-money
 - banking-screen (Banking: accounts, payments and cards; account overview): list-and-detail, bank-overview-pages, transaction-history-pages, multi-step-forms, extra-checks, status-trackers, date-ranges, confirmations
 - bank-overview-pages (online banking home; accounts page): stat-tiles, trend-charts, bank-reconciliation, stacked-lists, alert-watch
+- working-with-suppliers (request for quotation; RFQ): purchase-requests, bills-expenses, stock-control, stat-tiles
 
 ## AI
 

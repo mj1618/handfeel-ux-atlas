@@ -1,9 +1,9 @@
 {
  "id": "call-centre",
- "name": "Call centre tools for agents",
+ "name": "Call centre tools",
  "section": "crm-support",
- "job": "Take one call after another: say when you are ready, get help while you talk, and pass a call on.",
- "summary": "Agent status menu, after-call work, live hints, call script, blind transfer with quick connects and warm transfer.",
+ "job": "Take one call after another: say when you are ready, get help, pass a call on, and send calls somewhere when closed.",
+ "summary": "Agent status, after-call work, live hints, call script, blind and warm transfer, and calls outside opening hours.",
  "usefulness": 31,
  "aka": [
   "contact centre",
@@ -31,7 +31,15 @@
   "warm transfer",
   "attended transfer",
   "consult transfer",
-  "quick connects"
+  "quick connects",
+  "after-hours call routing",
+  "business hours for calls",
+  "out of hours calls",
+  "call routing by time of day",
+  "auto attendant",
+  "closed message",
+  "holiday greeting",
+  "night mode"
  ],
  "tags": [
   "phone",
@@ -39,7 +47,9 @@
   "agent",
   "transfer",
   "status",
-  "call"
+  "call",
+  "opening hours",
+  "voicemail"
  ],
  "decide": [
   {
@@ -71,6 +81,11 @@
    "if": "Agents are new, or some sentences must be said exactly",
    "use": "guided-call-script",
    "because": "It shows one sentence and its possible answers, and writes the record as you go."
+  },
+  {
+   "if": "Calls come in when nobody is there",
+   "use": "calls-when-closed",
+   "because": "The week shows every hour and where its calls go, and you can try any time before a caller does."
   }
  ],
  "compare": {
@@ -130,6 +145,14 @@
     "The script",
     "Sounds like reading",
     "Medium: writing the script"
+   ],
+   "calls-when-closed": [
+    "Before anybody calls",
+    "Open now, then the week",
+    "2 to close early",
+    "The owner, in advance",
+    "Callers reach nobody",
+    "Medium: hours and rules"
    ]
   }
  },
@@ -141,7 +164,8 @@
   "Hints as short lines or as full articles",
   "Dial pad beside the number field",
   "Time limits of 30, 45 or 90 seconds after a call",
-  "Sound or no sound for a new hint"
+  "Sound or no sound for a new hint",
+  "One rule for all closed hours, or one more for lunch"
  ],
  "pitfalls": [
   "Letting people choose Break during a call and then ignoring it. Keep the choice and start it when the call ends.",
@@ -154,7 +178,9 @@
   "Hints that change while somebody is reading one aloud. The next hint waits until the first is let go.",
   "Several hints at once. Nobody compares three cards while talking.",
   "Hints without a source, so nobody can check them.",
-  "Using red for every status but Available. Red is for the one that needs something."
+  "Using red for every status but Available. Red is for the one that needs something.",
+  "A closed message with a fixed date in it. Fill in the next opening by itself, or it is wrong after the holiday.",
+  "A switch by hand that nobody turns back. Let it end by itself and say when."
  ],
  "usedIn": [
   "support-inboxes",
@@ -166,7 +192,9 @@
   "availability-status",
   "call-recordings",
   "customer-profiles",
-  "support-inboxes"
+  "support-inboxes",
+  "working-hours",
+  "on-call-schedules"
  ],
  "sources": [
   {
@@ -230,6 +258,22 @@
    "url": "https://www.twilio.com/docs/flex/end-user-guide/warm-transfer",
    "publisher": "Twilio",
    "howUsed": "The customer cannot hear the consultation; then all three talk, and the agent leaves. Cancel returns to the customer. Basis for the warm transfer.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Set up an auto attendant",
+   "url": "https://learn.microsoft.com/en-us/microsoftteams/create-a-phone-system-auto-attendant",
+   "publisher": "Microsoft",
+   "howUsed": "Separate call flows for business hours, after hours and holidays, with a greeting and a destination each.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Switch business hours and holidays",
+   "url": "https://help.yeastar.com/en/p-series-software-edition/operator-panel-user-guide/switch-business-hours-and-holidays.html",
+   "publisher": "Yeastar",
+   "howUsed": "Switching the phone system by hand from open to closed on a normal working day.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -816,6 +860,128 @@
    "previewPhone": "web/crm-support/call-centre/previews/after-call-wrap-up-phone.jpg"
   },
   {
+   "id": "calls-when-closed",
+   "name": "Calls outside opening hours",
+   "usefulness": 25,
+   "idea": "A week plan shows when calls ring the team and where they go when closed, with a switch for today.",
+   "bestFor": "Any business with a phone number and opening hours: service firms, practices, shops, help lines.",
+   "avoidWhen": "Somebody answers around the clock. Then plan shifts instead.",
+   "tradeoffs": {
+    "gains": [
+     "Holes in the week are seen at once",
+     "You can check what a caller hears at any time",
+     "Closing early takes two presses and ends by itself"
+    ],
+    "costs": [
+     "Two rules do not cover every special case",
+     "Somebody has to name the person on duty each week",
+     "Works only as well as the holidays in it"
+    ]
+   },
+   "seenIn": [
+    "Microsoft Teams",
+    "Yeastar"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title \"Calls when closed\" and the phone number it is for",
+     "A bar for now: \"Open now\", until when, and the button \"Close now\"",
+     "The week: a row for each day, midnight to midnight. Open hours in the accent colour, closed hours grey with where calls go written in them, weekends and holidays hatched. A line marks now",
+     "A question under it: \"If somebody calls on\" day and time, with the answer in words",
+     "Two rules side by side: \"Evenings and nights\" and \"Weekends and public holidays\". Each has four ways: play a message, voicemail, another number, person on duty",
+     "Under the chosen way what it needs: the number or the people on duty, and the words the caller hears first"
+    ],
+    "flow": [
+     "Press a day: a small form opens with \"Open on this day\", from and until",
+     "Choose where calls go for each rule. The week changes its words at once",
+     "Press anywhere in the week, or choose a day and time: the answer says what the caller hears and what happens then",
+     "\"Close now\": for an hour, for two hours, or for the rest of today",
+     "While it is switched by hand the bar says until when, and \"Back to the plan\" ends it"
+    ],
+    "behaviour": [
+     "Changes work at once, there is no Save. A change of hours offers Undo",
+     "\"{next opening}\" in the text is filled in from the plan: \"Wednesday at 8 am\"",
+     "A public holiday counts as a weekend and carries its name in the week",
+     "Switching by hand always has an end, then the plan counts again",
+     "Person on duty rings 25 seconds, then voicemail",
+     "Without a person on duty, or without a number, the page says what happens to the call instead"
+    ],
+    "states": [
+     "Default: open now, Tuesday 7:30 pm asked",
+     "Closed by hand: accent border, until when, and the way back",
+     "Nobody on duty: the day is marked and the answer says voicemail",
+     "Another number: its field with the number",
+     "Number missing: an error at the field and in the week",
+     "Holiday: the answer for New Year’s Day",
+     "Change a day: the form is open"
+    ],
+    "keyboard": [
+     "Tab: bar, days, question, rules",
+     "Enter on a day opens its hours, Escape closes them",
+     "Up and down in a rule: other way",
+     "The day and time of the question are plain lists, so no pointer is needed"
+    ],
+    "phone": "The week keeps its bars with short hours (8 to 5:30) and only the middle of the scale. The words in the closed parts go, colour and hatching match the two rules below, which stand under each other.",
+    "a11y": [
+     "Each day button reads its hours: \"Tuesday 29 Dec, open 8 am to 5:30 pm. Change hours\"",
+     "The answer to the question is a status that is read out",
+     "Open and closed differ by words and pattern, not by colour alone"
+    ],
+    "copy": [
+     "\"Closed by hand until 5:30 pm, then the plan again\"",
+     "\"We are closed. They hear ... Then they can leave a message.\"",
+     "\"Without a person, calls go to voicemail on that day\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "A switch \"Closed now\" and until when, in the owner’s app"
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "working-hours/rows-per-day",
+     "how": "The opening hours themselves, when bookings use them too"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "The caller hears the message, then one of the four ways"
+    }
+   ],
+   "alternatives": [
+    "working-hours/rows-per-day",
+    "on-call-schedules",
+    "call-recordings/voicemail-as-text"
+   ],
+   "states": [
+    "default",
+    "closed-by-hand",
+    "nobody-on-duty",
+    "another-number",
+    "number-missing",
+    "holiday",
+    "change-a-day"
+   ],
+   "height": 900,
+   "width": "full",
+   "apps": [
+    "support",
+    "booking",
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/crm-support/call-centre/calls-when-closed.html",
+   "preview": "web/crm-support/call-centre/previews/calls-when-closed.jpg",
+   "previewSize": [
+    1020,
+    765
+   ],
+   "previewPhone": "web/crm-support/call-centre/previews/calls-when-closed-phone.jpg"
+  },
+  {
    "id": "guided-call-script",
    "name": "Guided call script",
    "usefulness": 23,
@@ -927,6 +1093,7 @@
  "created": "2026-12-31",
  "linkedFrom": [
   "patient-lists",
+  "chatbot-builders",
   "location-sharing",
   "windows-and-panels"
  ],

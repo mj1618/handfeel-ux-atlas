@@ -3,7 +3,7 @@
 
 A table with sales and stock. Type a number to move a product there.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/collection-editors.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/collection-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Long collections, wholesale catalogues, and people who decide by figures.

@@ -3,7 +3,7 @@
 
 A line through the dots says what one step more brings, with a shaded range and a box to ask about any value.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Two numbers that may go together: ad spend and orders, price and sales, staff and waiting time

@@ -3,7 +3,7 @@
 
 Choose the category first. It decides which details the next steps ask for.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors.md
 Rebuild it with the product's own components. 
 
 - Best for: Marketplaces and shops with rules per category: sizes for shoes, energy labels for lamps.
@@ -86,6 +86,7 @@ One step per screen, "Step 2 of 5" with a bar on top, and Back and Next fixed at
 - [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.
 - Alternative to [Choose the type, then its own form](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts/pick-the-kind-first.md) in Form layouts: First choose a type from a short page. The next page asks only what that type needs.
 - Alternative to [Product from photo](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors/photo-first.md): Drop photos in. Each becomes a filled-in draft that you correct and put on sale.
+- Alternative to [Product completeness by channel](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors/missing-before-it-goes-live.md): A table shows what each product still lacks for each sales channel; fill it in right there.
 
 ## Tested by agents, not by people
 

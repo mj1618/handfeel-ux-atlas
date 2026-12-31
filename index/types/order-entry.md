@@ -4,7 +4,7 @@
 Take an order for somebody else quickly and without mistakes.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: draft order, phone order, manual order, create order, sales order, bulk order form, quick order, order form, resource picker, order desk, counter order, select products, product selector, add products dialog, variant picker, sales orders, open orders, order book, to invoice, backorders, one-page order form, quick order form, wholesale order form, order list with amounts, matrix order, reorder, order again, duplicate order, copy order, from the last order, standing order, email to order, order from email, paste an order, AI order entry, text to order, order form for one product, custom order form, made to order form, embedded order form, one product.
+8 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: draft order, phone order, manual order, create order, sales order, bulk order form, quick order, order form, resource picker, order desk, counter order, select products, product selector, add products dialog, variant picker, sales orders, open orders, order book, to invoice, backorders, one-page order form, quick order form, wholesale order form, order list with amounts, matrix order, reorder, order again, duplicate order, copy order, from the last order, standing order, email to order, order from email, paste an order, AI order entry, text to order, order form for one product, custom order form, made to order form, embedded order form, one product, reserve an item, hold an item, hold with deposit, reserved until, reserve a vehicle, put aside for a customer, layaway deposit, reserve stock.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If customers order nearly the same thing every week or two: **Repeat the last order** (`repeat-last-order`). Only what changed needs a look: prices, stock and products no longer sold.
 - If orders arrive as emails or text messages: **Paste a message** (`paste-message`). The text is turned into lines, and only the unclear ones ask something.
 - If you sell one thing with choices, such as a printed apron: **Single-product order form** (`single-product-form`). All choices, the price and the address fit one form that you can also send as a link.
+- If there is only one of it, and somebody wants to think or get the money first: **Hold an item for a buyer** (`hold-for-a-buyer`). It is off sale until a set day, and back on sale by itself if nobody buys.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Repeat the last order | An earlier order | Regular customers | Repeating an old mistake | Yes | Good | Medium: must compare |
 | Paste a message | The customer's own words | Written orders | A wrong match unnoticed | No, staff only | Good | High: matching |
 | Single-product order form | The product | One product with choices | No second product | Yes, as a link | Good | Low |
+| Hold an item for a buyer | One single item | Keeping it for somebody | A hold nobody ends | No, staff only | Good | Medium: ends by itself |
 
 ## Options
 
@@ -66,6 +68,11 @@ Paste the customer's email or text; it becomes order lines, and unclear ones ask
 One product, its choices, the amount and the address on one page with a live price. Best for: Made-to-order and printed goods, school or team orders, and forms sent as a link. Avoid when: People want two different products in one order.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-entry/single-product-form.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-entry/previews/single-product-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-entry/previews/single-product-form-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-entry/single-product-form.html)
 
+### 8. Hold an item for a buyer (`hold-for-a-buyer`)
+
+Take one item off sale for a named buyer until a day, with or without a deposit. Best for: Single things that cannot be reordered: cars, machines, furniture, art, used goods, plots. Avoid when: There are plenty more in stock. A normal order with a later delivery day does the job.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-entry/hold-for-a-buyer.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-entry/previews/hold-for-a-buyer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-entry/previews/hold-for-a-buyer-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-entry/hold-for-a-buyer.html)
+
 ## Pitfalls
 
 - Hiding products that are out of stock. Staff need to say when they come back, so show them with the date.
@@ -78,9 +85,10 @@ One product, its choices, the amount and the address on one page with a live pri
 - A button that says Save. Say what happens: create the order, send the link, charge the card.
 - Treating an unpaid link as an order to pack.
 - Counting an order as done when it is delivered but not invoiced.
+- A hold without an end. Nobody dares to sell the item, and the buyer has long forgotten it.
 
 ## Often used with it
 
-[Shop admin order pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-orders-screen.md), [Admin panels and customer accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels.md), [CRM screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen.md), [Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [Orders and dispatch](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling.md), [Point of sale and till screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md), [Repeating rows and line items](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items.md), [Stock and receiving](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md), [Quotes and approvals by customers](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes.md), [Invoice editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md), [Search and pick fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes.md), [Price lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-lists.md), [Customer credit and write-offs](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-credit.md), [Subscription boxes and standing orders](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-deliveries.md)
+[Shop admin order pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-orders-screen.md), [Admin panels and customer accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels.md), [CRM screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen.md), [Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [Orders and dispatch](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling.md), [Point of sale and till screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md), [Repeating rows and line items](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items.md), [Stock and receiving](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md), [Quotes and approvals by customers](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes.md), [Invoice editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md), [Search and pick fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes.md), [Vehicle listings](https://mj1618.github.io/handfeel-ux-atlas/index/types/vehicle-listings.md), [Price lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-lists.md), [Checkout and return rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkout-and-return-rules.md), [Customer credit and write-offs](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-credit.md), [Subscription boxes and standing orders](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-deliveries.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=order-entry. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/order-entry.json

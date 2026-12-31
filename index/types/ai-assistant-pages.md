@@ -3,8 +3,8 @@
 
 Ask an AI for something, follow the answer, and find it again later.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: ai-assistant-pages/chat-with-several-people, ai-assistant-pages/jump-between-questions.
-8 options, most useful first. Usefulness 63 of 100, which is how likely a normal product needs this. Also called: AI chat interface, chatbot page, copilot, AI sidebar, chat with artifacts, canvas, AI workspace, prompt library, prompt gallery, AI spreadsheet, bulk AI, assistant UI, LLM app layout, AI chat page, AI project, AI start page, chat history, shared AI chat, multiplayer AI chat, group AI chat, collaborate on an AI chat, team chat with AI, chat outline, conversation outline, conversation minimap, conversation map, scroll marks, table of contents for a chat, jump to message, long chat navigation.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: ai-assistant-pages/chat-with-several-people, ai-assistant-pages/jump-between-questions, ai-assistant-pages/agreed-so-far.
+9 options, most useful first. Usefulness 63 of 100, which is how likely a normal product needs this. Also called: AI chat interface, chatbot page, copilot, AI sidebar, chat with artifacts, canvas, AI workspace, prompt library, prompt gallery, AI spreadsheet, bulk AI, assistant UI, LLM app layout, AI chat page, AI project, AI start page, chat history, shared AI chat, multiplayer AI chat, group AI chat, collaborate on an AI chat, team chat with AI, chat outline, conversation outline, conversation minimap, conversation map, scroll marks, table of contents for a chat, jump to message, long chat navigation, conversation state, goal tracker, conversation goals, memory canvas for a chat, decisions in a chat, agreed points, notes beside a chat, chat summary cards.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people come rarely, or do not know what to ask: **Prompt home with templates** (`prompt-home-with-templates`). Sentences with blanks show what is possible and lead to a complete request.
 - If two to ten colleagues work out one thing with the AI together: **AI chat with several people** (`chat-with-several-people`). All ask in the same chat and see the same answers, so nobody passes copies around.
 - If single chats get long, and people scroll up and down to find one answer again: **Outline of a long chat** (`jump-between-questions`). Their own questions are the list. One press leads there, one more leads back.
+- If a long talk builds one thing, and early decisions must hold to the end: **Agreed so far** (`agreed-so-far`). Points stand beside the chat as cards, every answer follows them, and a wrong one is corrected in one place.
 
 ## Compare
 
@@ -30,6 +31,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | AI chat with several people | In the chat, for everybody | What anybody said in it | Anybody asks again | By chat, for each person | Very good, one column | Large: live, roles, waiting |
 | Outline of a long chat | In the chat | What was said in this chat | Ask again for all of it | Best inside one chat | Good, “5 of 12” with arrows | Small |
 | Batch prompt table | In a table cell | Only its own row | One press, or edit the cell | By table, then by filter | Works, one column at a time | Large: runs, stops and retries |
+| Agreed so far | In the chat | Points agreed in this chat | Correct a card, write again | By card, then its message | Good, cards replace the chat | Large: noticing points well |
 
 ## Options
 
@@ -73,6 +75,11 @@ Your own questions stand as a list, or as ticks at the edge. Press one to go to 
 A table where the AI fills a whole column, one answer for each row. Best for: The same small task for dozens to thousands of items: products, tickets, reviews, addresses. Avoid when: Each item needs a talk of its own, or there are fewer than about ten. In the test: A slower start, then 120 answers at once. The wrong number was found for me and put right in one press.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages/batch-prompt-table.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-assistant-pages/previews/batch-prompt-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-assistant-pages/previews/batch-prompt-table-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-assistant-pages/batch-prompt-table.html)
 
+### 9. Agreed so far (`agreed-so-far`)
+
+Cards beside the chat hold what was agreed, what is open and how far you are. Best for: Long talks that build one thing over days, where early decisions must hold to the end. Avoid when: Short questions with one answer: the cards would stay empty and take the width.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages/agreed-so-far.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-assistant-pages/previews/agreed-so-far.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-assistant-pages/previews/agreed-so-far-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-assistant-pages/agreed-so-far.html)
+
 ## Pitfalls
 
 - The page runs along while the answer is written, and nobody can read the beginning. Put the question at the top and let the answer grow.
@@ -93,6 +100,7 @@ A table where the AI fills a whole column, one answer for each row. Best for: Th
 - A shared chat that quietly makes a copy when somebody else writes. Say it, or let them write in the same one.
 - Several people ask at once and the answers mix. Answer one at a time, and show who is next.
 - A jump without a way back. People lose the place where they were reading.
+- Notes the assistant takes about the talk without showing them. People then correct the answer again and again instead of the wrong note.
 
 ## Test results
 

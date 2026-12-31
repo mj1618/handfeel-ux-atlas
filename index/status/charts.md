@@ -195,7 +195,7 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Property dashboard `property-dashboard` | page | 29 | reviewed | `property-screen` | 2 of 3 | Homes, rent, repairs and leases that end |
 | Trend line on a scatter `trend-line-on-a-scatter` | element | 29 | built | `pattern-charts` | 1 of 3 | Fitted line that shows the overall direction |
 | Venn diagram `venn-diagram` | component | 29 | built | `relationship-charts` | 1 of 4 | What groups share and where they differ |
-| Benchmark report `benchmark-report` | page | 27 | mapped |  | 0 of 3 | How you do against others like you |
+| Benchmark report `benchmark-report` | page | 27 | built | `analytics-report-pages` | 1 of 4 | How you do against others like you |
 | Business profile insights `business-profile-insights` | page | 27 | mapped |  | 0 of 2 | How often a business was seen, called and visited |
 | Butterfly chart `butterfly-chart` | component | 27 | built | `relationship-charts` | 1 of 3 | Two groups back to back on a shared middle |
 | Channel path `channel-path` | component | 27 | built | `customer-paths` | 1 of 1 | Order of touches before buying |
@@ -208,7 +208,7 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | IT and devices dashboard `it-and-devices-dashboard` | page | 27 | built | `device-access-rules` | 1 of 4 | Devices, licences, requests and what is out of date |
 | Labelled picture `labelled-picture` | component | 27 | mapped |  | 0 of 3 | A picture with its parts named |
 | Patient dashboard `patient-dashboard` | page | 27 | reviewed | `health-record-pages` | 2 of 4 | A patient's vitals, visits and results at a glance |
-| Purchasing dashboard `purchasing-dashboard` | page | 27 | mapped |  | 0 of 3 | What is bought, from whom and what is owed |
+| Purchasing dashboard `purchasing-dashboard` | page | 27 | built | `working-with-suppliers` | 1 of 3 | What is bought, from whom and what is owed |
 | School dashboard `school-dashboard` | page | 27 | built | `school-reports` | 3 of 3 | Pupils, staff, fees and notices |
 | Scrolling data story `scrolling-data-story` | layout | 27 | built | `data-stories` | 3 of 3 | A chart changes step by step as you read |
 | SLA report `sla-report` | page | 27 | built | `turnaround-reports` | 3 of 3 | How often you answered or delivered in the time promised |
@@ -216,25 +216,25 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Swimlane diagram `swimlane-diagram` | component | 27 | built | `diagram-editors` | 1 of 3 | Steps in lanes by who does them |
 | Uptime monitor details `uptime-monitor-details` | screen | 27 | mapped |  | 0 of 2 | One checked address: up or down, speed, past outages |
 | Written report with live numbers `written-report-with-live-numbers` | screen | 27 | built | `data-stories` | 3 of 3 | Text whose figures update from the data |
-| Candlestick chart `candlestick-chart` | component | 26 | mapped |  | 0 of 4 | Open, high, low and close of a price per period |
-| Case dashboard `case-dashboard` | page | 25 | mapped |  | 0 of 2 | Counts, late cases and next work for staff |
-| Choose a chart by question `choose-a-chart-by-question` | component | 25 | mapped |  | 0 of 3 | Finds the right chart from what you want to show |
+| Candlestick chart `candlestick-chart` | component | 26 | built | `trend-charts` | 1 of 5 | Open, high, low and close of a price per period |
+| Case dashboard `case-dashboard` | page | 25 | built | `case-files` | 1 of 3 | Counts, late cases and next work for staff |
+| Choose a chart by question `choose-a-chart-by-question` | component | 25 | built | `chart-controls` | 2 of 3 | Finds the right chart from what you want to show |
 | Class progress grid `class-progress-grid` | component | 25 | built | `school-reports` | 1 of 3 | Which pupil has reached which goal |
-| Donations dashboard `donations-dashboard` | page | 25 | mapped |  | 0 of 3 | Gifts, givers and campaigns, and who has lapsed |
-| Error bars `error-bars` | element | 25 | mapped |  | 0 of 3 | Margin of error on a point or bar |
+| Donations dashboard `donations-dashboard` | page | 25 | built | `dashboards` | 1 of 4 | Gifts, givers and campaigns, and who has lapsed |
+| Error bars `error-bars` | element | 25 | built | `chart-parts` | 1 of 3 | Margin of error on a point or bar |
 | Health measure page `health-measure-page` | screen | 25 | mapped |  | 0 of 3 | One body measure over day, week, month and year |
 | Key influencers `key-influencers` | component | 25 | mapped |  | 0 of 3 | What makes a result more or less likely |
 | Lollipop chart `lollipop-chart` | component | 25 | built | `bar-share-charts` | 1 of 3 | A lighter bar chart: thin stem with a dot at the value |
 | Net worth chart `net-worth-chart` | component | 25 | reviewed | `bank-overview-pages` | 1 of 4 | What is owned and owed over time |
-| Portfolio allocation `portfolio-allocation` | component | 25 | mapped |  | 0 of 4 | How money is spread by kind, sector or country |
+| Portfolio allocation `portfolio-allocation` | component | 25 | built | `bank-overview-pages` | 1 of 4 | How money is spread by kind, sector or country |
 | Screen time report `screen-time-report` | page | 25 | mapped |  | 0 of 2 | Time by app and day, with limits |
-| Seasonality chart `seasonality-chart` | component | 25 | mapped |  | 0 of 2 | Years laid over each other by month |
+| Seasonality chart `seasonality-chart` | component | 25 | built | `trend-charts` | 1 of 3 | Years laid over each other by month |
 | Test results over time `test-results-over-time` | component | 25 | reviewed | `health-record-pages` | 2 of 2 | One health measure over years with its range and treatment marks |
-| Time zone of a report `time-zone-of-a-report` | element | 25 | mapped |  | 0 of 2 | Says and sets which time zone and week start the figures use |
+| Time zone of a report `time-zone-of-a-report` | element | 25 | built | `chart-controls` | 1 of 3 | Says and sets which time zone and week start the figures use |
 | Weather day chart `weather-day-chart` | component | 25 | built | `weather-forecasts` | 1 of 3 | Temperature, rain and wind by hour |
 | Capacity load chart `capacity-load-chart` | component | 24 | built | `gantt` | 1 of 3 | Hours booked against hours there |
-| Confidence band `confidence-band` | element | 24 | mapped |  | 0 of 2 | A line with its likely range shaded |
-| Dashboard snapshot `dashboard-snapshot` | component | 24 | mapped |  | 0 of 3 | A frozen copy of a board as it was |
+| Confidence band `confidence-band` | element | 24 | built | `chart-parts` | 1 of 2 | A line with its likely range shaded |
+| Dashboard snapshot `dashboard-snapshot` | component | 24 | built | `sharing-charts` | 1 of 4 | A frozen copy of a board as it was |
 | Data story deck `data-story-deck` | page | 24 | built | `data-stories` | 1 of 2 | Findings as slides with a chart and a sentence each |
 | Days of stock left `days-of-stock-left` | component | 24 | reviewed | `stock-control` | 1 of 3 | How long each product lasts at this pace |
 | Deal ageing report `deal-ageing-report` | page | 24 | built | `turnaround-reports` | 3 of 3 | How long deals stand still, and where |
@@ -243,9 +243,9 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Pictogram chart `pictogram-chart` | component | 24 | mapped |  | 0 of 3 | Amounts as repeated small pictures |
 | Postmortem `postmortem` | page | 24 | mapped |  | 0 of 3 | What happened, why, and what will change |
 | Restaurant dashboard `restaurant-dashboard` | page | 24 | built | `daily-operations-dashboards` | 3 of 3 | Covers, sales and labour, now and by day |
-| Ribbon chart `ribbon-chart` | component | 24 | mapped |  | 0 of 1 | Stacked bands that swap order as ranks change |
+| Ribbon chart `ribbon-chart` | component | 24 | built | `trend-charts` | 1 of 2 | Stacked bands that swap order as ranks change |
 | Sunburst chart `sunburst-chart` | component | 24 | mapped |  | 0 of 3 | Rings of parts and their parts |
-| Time playback control `time-playback-control` | element | 24 | mapped |  | 0 of 3 | Play or step through the years of a chart or map |
+| Time playback control `time-playback-control` | element | 24 | built | `chart-controls` | 1 of 4 | Play or step through the years of a chart or map |
 | Tree diagram `tree-diagram` | component | 24 | mapped |  | 0 of 4 | Branches from one root |
 | Waffle chart `waffle-chart` | component | 24 | mapped |  | 0 of 3 | A grid of 100 squares, so shares can be counted |
 | Control chart `control-chart` | component | 23 | mapped |  | 0 of 4 | Is a process steady? Values against limits, breaks marked |

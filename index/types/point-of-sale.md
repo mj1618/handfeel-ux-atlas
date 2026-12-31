@@ -3,8 +3,8 @@
 
 Ring up a sale for the person at the counter, take the money, and close the cash drawer.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: point-of-sale/discount-with-reason-and-yes, point-of-sale/sell-without-internet, point-of-sale/put-a-sale-aside, point-of-sale/customer-on-the-sale, point-of-sale/on-the-customers-account, point-of-sale/one-pad-for-the-line.
-12 options, most useful first. Usefulness 50 of 100, which is how likely a normal product needs this. Also called: POS, POS system, till, cash register, register, checkout counter, cashier screen, in-person payment, cash drawer, end of day, cash up, Z report, restaurant POS, park a sale, hold and recall, held sales, parked orders, open tickets, POS park sale, open sales, multiple carts, suspend sale, customer lookup, POS customer attach, add customer to sale, loyalty at checkout, member card, loyalty points, house account, store credit account, numpad modes, POS numpad, quantity keypad, price override, line discount, change quantity at the till, offline POS, offline payments, store and forward, credit customers, charge to account, tab account, manager approval, manager PIN, manual discount, till discount.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: point-of-sale/screen-facing-the-customer, point-of-sale/discount-with-reason-and-yes, point-of-sale/services-goods-and-tip, point-of-sale/sell-without-internet, point-of-sale/put-a-sale-aside, point-of-sale/customer-on-the-sale, point-of-sale/on-the-customers-account, point-of-sale/one-pad-for-the-line, point-of-sale/find-it-for-the-customer.
+15 options, most useful first. Usefulness 50 of 100, which is how likely a normal product needs this. Also called: POS, POS system, till, cash register, register, checkout counter, cashier screen, in-person payment, cash drawer, end of day, cash up, Z report, restaurant POS, park a sale, hold and recall, held sales, parked orders, open tickets, POS park sale, open sales, multiple carts, suspend sale, customer lookup, POS customer attach, add customer to sale, loyalty at checkout, member card, loyalty points, house account, store credit account, numpad modes, POS numpad, quantity keypad, price override, line discount, change quantity at the till, offline POS, offline payments, store and forward, credit customers, charge to account, tab account, manager approval, manager PIN, manual discount, till discount, appointment checkout, salon till, salon POS, checkout for services, tip per person, customer display, customer-facing display, second screen, pole display, cart display, clienteling, assisted selling, endless aisle, stock lookup in store, ship from store to home.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -21,6 +21,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the internet drops now and then and the queue cannot wait: **Offline mode at the till** (`sell-without-internet`). It says which payments still work and up to what amount, and names any card that fails afterwards.
 - If businesses nearby buy often and pay once a month: **Charge to customer account** (`on-the-customers-account`). Staff see debt, limit and late bills before the goods leave, and can take a payment on the spot.
 - If staff give discounts and somebody has to answer for them: **Discount with reason and manager code** (`discount-with-reason-and-yes`). Every discount has a reason, and large ones a manager’s name.
+- If people pay after an appointment, and staff get tips: **Appointment checkout** (`services-goods-and-tip`). The bill starts from the calendar, and each tip goes to the person who did the work.
+- If the buyer should check the lines, choose a tip or type an email: **Customer-facing display** (`screen-facing-the-customer`). They do it themselves on their own screen, and staff do not have to ask.
+- If staff on the floor are asked for another size or colour: **Stock lookup on the shop floor** (`find-it-for-the-customer`). One scan shows every size in every shop, and it can be sent home at once.
 
 ## Compare
 
@@ -29,8 +32,10 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Product tiles with cart | Ringing up | One, more with choices | Products with groups | Easy: everything is in sight | Sales per product | Good, cart in a sheet | No, needs the payment screen |
 | Payment screen with change | Taking the money | One for the usual cases | Card terminal | Easy: change is worked out | Payments per way | Good, all in one column | Half, third, quarter or any amount |
 | Barcode-first till | Ringing up | None, just scan | Products with codes, a scanner | Easy until a code fails | Sales per product, stock | Good with the camera | No, needs the payment screen |
+| Customer-facing display | What the buyer sees | None, it follows the till | A second screen | Nothing to learn | Tips, receipts by mail | Works as the small display | No, follows the till |
 | Amount keypad | Ringing up | Its digits, then Next amount | None | Easy, prices by heart | Amounts and rough groups | Made for it | No, needs the payment screen |
 | Discount with reason and manager code | Taking money off | Two: percent, then reason | Limits, reasons, manager codes | Easy: ready percentages | Discounts by reason and person | Good, button stays in reach | No, needs the payment screen |
+| Appointment checkout | After an appointment | None, services are filled in | Calendar, prices, staff | Easy: one page, top down | Service, goods, tip per person | Good, Pay stays in reach | No, needs the payment screen |
 | Table plan with open bills | Ringing up over time | Two before the product itself | Products and a room plan | Medium: bills have stages | Products, tables, waiting time | Good, list replaces the plan | By item or equal parts |
 | Offline mode at the till | Selling with no connection | One, as with tiles | Limits for cards, a local store | Easy: it says what works | Sales as usual, a little later | Good, bar on top | Card to the limit, rest cash |
 | Open sales as tabs | Between two customers | One, as with tiles | Products with groups | Easy: tabs are known | Sales per product | Good, two tabs fit | No, needs the payment screen |
@@ -38,6 +43,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Cash drawer closing | End of the day | One field per coin | A known float | Easy, step by step | Differences and their reasons | Good, count then result | Does not apply |
 | Charge to customer account | Paying later | None, starts from the sale | Accounts, limits, buyers | Easy: one bar shows it | Who owes what, since when | Good, one column | Part on account, rest now |
 | Quantity, price and discount keypad | Changing a line | None to scan, two to change | Products, limits for discounts | Medium: look at the mode | Discounts and who gave them | Good, pad below the lines | No, needs the payment screen |
+| Stock lookup on the shop floor | Before the till | Two: size, then place | Stock per shop, addresses | Easy: scan and read | Sales saved, by place | Made for it | No, hands over to till |
 
 ## Options
 
@@ -56,50 +62,65 @@ Card is one button; cash has one button per likely note, each showing the change
 Scan items one after another; the newest shows large on top and the list fills the screen. Best for: Shops with hundreds or thousands of labelled goods: grocery, books, hardware, pharmacy, gifts. Avoid when: Most of what you sell has no label, such as coffee, haircuts or cut flowers. In the test: Fast and forgiving. A code nobody knows becomes a line without a price, and scanning goes on.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale/barcode-first-till.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/point-of-sale/previews/barcode-first-till.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/point-of-sale/previews/barcode-first-till-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/point-of-sale/barcode-first-till.html)
 
-### 4. Amount keypad (`amount-keypad`)
+### 4. Customer-facing display (`screen-facing-the-customer`)
+
+A second screen for the buyer: lines and total, then tip, payment and receipt. Best for: Counters where people wait and watch: cafes, food shops, markets, salons. Avoid when: The card reader has its own screen that shows the lines, or there is no room on the counter.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale/screen-facing-the-customer.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/point-of-sale/previews/screen-facing-the-customer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/point-of-sale/previews/screen-facing-the-customer-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/point-of-sale/screen-facing-the-customer.html)
+
+### 5. Amount keypad (`amount-keypad`)
 
 Type each price on a large number pad and charge the sum; no product list needed. Best for: Market stalls, trades, repairs and one-person businesses with changing prices. Avoid when: You need sales per product or stock counts, or several people have to know the same prices. In the test: Like a pocket calculator that takes money. Best on the phone, where the keys sit under the thumb.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale/amount-keypad.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/point-of-sale/previews/amount-keypad.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/point-of-sale/previews/amount-keypad-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/point-of-sale/amount-keypad.html)
 
-### 5. Discount with reason and manager code (`discount-with-reason-and-yes`)
+### 6. Discount with reason and manager code (`discount-with-reason-and-yes`)
 
 Press a percentage and a reason. Above your limit a manager types a code. Best for: Shops where several people give discounts and the owner wants to know why. Avoid when: Discounts only come from offers and codes that apply by themselves.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale/discount-with-reason-and-yes.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/point-of-sale/previews/discount-with-reason-and-yes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/point-of-sale/previews/discount-with-reason-and-yes-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/point-of-sale/discount-with-reason-and-yes.html)
 
-### 6. Table plan with open bills (`table-plan-with-open-bills`)
+### 7. Appointment checkout (`services-goods-and-tip`)
+
+Starts from the finished appointment: services are filled in. Add goods, tip and next visit. Best for: Salons, spas, clinics, garages and trainers: work done by a person, with a few goods beside it. Avoid when: People buy things from a shelf. An empty till is faster.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale/services-goods-and-tip.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/point-of-sale/previews/services-goods-and-tip.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/point-of-sale/previews/services-goods-and-tip-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/point-of-sale/services-goods-and-tip.html)
+
+### 8. Table plan with open bills (`table-plan-with-open-bills`)
 
 Start from a plan of the room; press a table to see its bill, add to it, split it or take payment. Best for: Restaurants, bars and cafes with table service, where a bill stays open for an hour. Avoid when: People pay when they order. Then the table is one step too many. In the test: The room reads at a glance. Single sales take longer, and shared bills are easy.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale/table-plan-with-open-bills.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/point-of-sale/previews/table-plan-with-open-bills.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/point-of-sale/previews/table-plan-with-open-bills-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/point-of-sale/table-plan-with-open-bills.html)
 
-### 7. Offline mode at the till (`sell-without-internet`)
+### 9. Offline mode at the till (`sell-without-internet`)
 
 With no internet the till says what still works, keeps each sale and sends it later. Best for: Markets, events, food trucks and shops with a weak connection. Avoid when: Most sales are far above what you would risk on a card nobody has checked.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale/sell-without-internet.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/point-of-sale/previews/sell-without-internet.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/point-of-sale/previews/sell-without-internet-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/point-of-sale/sell-without-internet.html)
 
-### 8. Open sales as tabs (`put-a-sale-aside`)
+### 10. Open sales as tabs (`put-a-sale-aside`)
 
 Every unfinished sale is a tab on top, so the next customer is served while one fetches her purse. Best for: Counters where people forget something, ask for a price or are served two at a time. Avoid when: Bills stay open for hours or belong to tables. Then use the table plan.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale/put-a-sale-aside.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/point-of-sale/previews/put-a-sale-aside.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/point-of-sale/previews/put-a-sale-aside-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/point-of-sale/put-a-sale-aside.html)
 
-### 9. Customer lookup at the till (`customer-on-the-sale`)
+### 11. Customer lookup at the till (`customer-on-the-sale`)
 
 Find the customer by phone, name or card: points, own prices and account join the sale. Best for: Shops with points, member prices or customers who pay by the month. Avoid when: Nobody gets a better price or points. Then asking only slows the queue.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale/customer-on-the-sale.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/point-of-sale/previews/customer-on-the-sale.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/point-of-sale/previews/customer-on-the-sale-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/point-of-sale/customer-on-the-sale.html)
 
-### 10. Cash drawer closing (`cash-drawer-closing`)
+### 12. Cash drawer closing (`cash-drawer-closing`)
 
 Count notes and coins, then see if the drawer is short or over, and what goes to the bank. Best for: The end of a shift or a day at any till that takes cash. Avoid when: Nobody pays in cash. Then a daily list of card payments is enough. In the test: Honest and unhurried. It asks for the count first, then says short or over in words.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale/cash-drawer-closing.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/point-of-sale/previews/cash-drawer-closing.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/point-of-sale/previews/cash-drawer-closing-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/point-of-sale/cash-drawer-closing.html)
 
-### 11. Charge to customer account (`on-the-customers-account`)
+### 13. Charge to customer account (`on-the-customers-account`)
 
 See what the customer owes and their limit, then add this sale or take a payment. Best for: Cafes, hardware and trade counters where firms buy often and pay by the month. Avoid when: Customers are strangers, or nobody follows up on unpaid bills.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale/on-the-customers-account.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/point-of-sale/previews/on-the-customers-account.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/point-of-sale/previews/on-the-customers-account-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/point-of-sale/on-the-customers-account.html)
 
-### 12. Quantity, price and discount keypad (`one-pad-for-the-line`)
+### 14. Quantity, price and discount keypad (`one-pad-for-the-line`)
 
 Choose a line, choose what to change, type the number: one pad for quantity, price and discount. Best for: Counters that sell in numbers, bargain or mark down damaged goods all day. Avoid when: Most lines are one piece at the listed price. Plus and minus on the line are enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale/one-pad-for-the-line.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/point-of-sale/previews/one-pad-for-the-line.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/point-of-sale/previews/one-pad-for-the-line-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/point-of-sale/one-pad-for-the-line.html)
+
+### 15. Stock lookup on the shop floor (`find-it-for-the-customer`)
+
+Scan one, see every size here and in other shops, then hold it or send it home. Best for: Clothes, shoes and furniture in several shops, with staff who walk around. Avoid when: There is one shop and everything in stock is on the shelf.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale/find-it-for-the-customer.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/point-of-sale/previews/find-it-for-the-customer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/point-of-sale/previews/find-it-for-the-customer-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/point-of-sale/find-it-for-the-customer.html)
 
 ## Pitfalls
 
@@ -117,6 +138,8 @@ Choose a line, choose what to change, type the number: one pad for quantity, pri
 - A card taken offline and shown as paid. It is only read: say that it is charged later, on the screen and on the receipt.
 - A discount without a reason or a name. At the end of the month nobody knows what it was for.
 - Showing the credit limit only after the refusal. Show it with the sale already in it.
+- A tip screen where "No tip" is small or grey. People feel tricked, and staff hear about it.
+- Telling a customer "we do not have it" when another shop does.
 
 ## Test results
 
@@ -147,6 +170,6 @@ Goals:
 
 ## Often used with it
 
-[Shop admin order pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-orders-screen.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Returns and refunds](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md), [Stock and receiving](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md), [Discounts and gift cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/discounts.md), [Order confirmation and thank-you pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-confirmation-pages.md), [Payment fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [Payments in and reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid.md), [Customer credit and write-offs](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-credit.md), [Password reset and session timeout](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-recovery.md), [Shopping carts](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md), [Offline, sync and live presence](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence.md), [Restaurant menus and dish options](https://mj1618.github.io/handfeel-ux-atlas/index/types/food-menus.md), [ID, tax, PIN, expiry date and number plate fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/id-number-fields.md), [Order entry by staff](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-entry.md)
+[Shop admin order pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-orders-screen.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Returns and refunds](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md), [Stock and receiving](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md), [Discounts and gift cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/discounts.md), [Order confirmation and thank-you pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-confirmation-pages.md), [Payment fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [Payments in and reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid.md), [Customer credit and write-offs](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-credit.md), [Salon, spa and treatment bookings](https://mj1618.github.io/handfeel-ux-atlas/index/types/treatment-bookings.md), [Paying in person with a phone](https://mj1618.github.io/handfeel-ux-atlas/index/types/paying-in-person.md), [Password reset and session timeout](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-recovery.md), [Shopping carts](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md), [Offline, sync and live presence](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence.md), [Restaurant menus and dish options](https://mj1618.github.io/handfeel-ux-atlas/index/types/food-menus.md), [ID, tax, PIN, expiry date and number plate fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/id-number-fields.md), [Order entry by staff](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-entry.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=point-of-sale. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.json

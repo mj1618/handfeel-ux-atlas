@@ -75,6 +75,7 @@ It is a phone screen. On a narrow window the reader is the bar on top; press it 
 - phone: The stack of cards on its own, with its gestures. See [Wallet Card Stack](https://mj1618.github.io/handfeel-ux-atlas/components/phone/wallet-card-stack/component.json): Tap a card to pull it from an overlapping stack, or hold and drag to put your default card in front. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/wallet-card-stack/)
 - watch: Double press the side key, hold the wrist to the reader. The wrist lock replaces face and PIN.
 - phone: The other side: what the reader shows. See [Card payment terminal](https://mj1618.github.io/handfeel-ux-atlas/components/phone/card-payment-terminal/component.json): Type the amount, turn the terminal round, and the customer taps, inserts or swipes a card. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/card-payment-terminal/)
+- Equivalent to [Customer-facing display](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale/screen-facing-the-customer.md) in Point of sale and till screens: A second screen for the buyer: lines and total, then tip, payment and receipt.
 
 ## Also consider
 

@@ -3,7 +3,7 @@
 
 Shows a large tile for every app, with a count of what waits inside.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Suites of separate apps, and people who come rarely or use one or two of them
@@ -82,6 +82,7 @@ Two columns. The line on what is inside is left out, the icon, the name and what
 - [Sidebars](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars.md): Let people move between the pages of a product and see where they are.
 - [Launchers and command menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.md): Let someone open any page or record, or start an action, without going through menus.
 - [App launcher grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/app-launcher.md) in Launchers and command menus: Press the nine-dot button and pick an app from a grid of icons.
+- Alternative to [New tab page](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages/new-tab-page.md): Opens with every new tab: one search field, the sites you use most and your own links.
 
 ## Tested by agents, not by people
 

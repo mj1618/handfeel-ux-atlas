@@ -3,7 +3,7 @@
 
 Mark the wrong sentence, write it right and send it. The owner accepts it with one press.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/feedback-forms.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/feedback-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Help pages, listings and handbooks, where readers spot mistakes before the owner does.

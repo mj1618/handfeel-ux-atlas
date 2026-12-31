@@ -3,7 +3,7 @@
  "name": "Customer credit and write-offs",
  "section": "accounting",
  "job": "See what a customer has paid ahead or still owes, and settle what is left.",
- "summary": "Deposits and credit balance, credit on an invoice, retainers, credit limit, unapplied payments and write-offs.",
+ "summary": "Deposits and credit balance, credit on an invoice, retainers, limits, orders on hold, unapplied payments, write-offs.",
  "usefulness": 35,
  "aka": [
   "deposits",
@@ -19,7 +19,14 @@
   "waive balance",
   "forgive a debt",
   "small balance write-off",
-  "store credit"
+  "store credit",
+  "credit hold",
+  "credit hold release",
+  "blocked orders",
+  "orders on hold",
+  "order release",
+  "credit check",
+  "stop supply"
  ],
  "tags": [
   "credit",
@@ -64,6 +71,11 @@
    "if": "Dozens of invoices are open by a few cents",
    "use": "write-off-small-balances",
    "because": "A limit and an age find them all, and one press closes them."
+  },
+  {
+   "if": "Several orders a day are stopped by the credit check",
+   "use": "orders-on-hold",
+   "because": "One person works through them with debt and history in view. The gauge only judges one order."
   }
  ],
  "compare": {
@@ -131,6 +143,14 @@
     "An argued invoice slips in",
     "Good, bar at the foot",
     "Medium"
+   ],
+   "orders-on-hold": [
+    "Which stopped orders may go",
+    "All stopped orders",
+    "Daily",
+    "Released from habit",
+    "Good, list then order",
+    "Medium: rules, fresh payments"
    ]
   }
  },
@@ -140,7 +160,8 @@
   "A gauge as half circle or as a straight bar in a table row",
   "Reasons in the list, and the account each one books to",
   "Credit used by itself on the next invoice, or only when asked",
-  "Deposits kept for one order or free for any"
+  "Deposits kept for one order or free for any",
+  "Which reasons stop an order, and from how many days late"
  ],
  "pitfalls": [
   "Calling it \"balance\" without saying whose. Write \"can still use\" or \"still owes\".",
@@ -151,7 +172,8 @@
   "Writing off without a reason. A year later nobody knows why.",
   "Deleting an invoice instead of writing it off. It has to stay in the books, with the tax put right.",
   "Reminders that go on after a write-off, or stop although a part is still open.",
-  "Keeping unused deposits for good. They belong to the customer until they are earned."
+  "Keeping unused deposits for good. They belong to the customer until they are earned.",
+  "Holding an order without telling sales. The promised day passes and nobody knows why."
  ],
  "usedIn": [
   "customer-profiles",
@@ -237,6 +259,33 @@
    "url": "https://desktophelp.sage.co.uk/sage200/professional/content/SL/WriteOffCustomerSmallAmounts.htm",
    "publisher": "Sage",
    "howUsed": "A largest value finds the small leftovers of one or all customers, and each is closed with a matching entry and a report. Basis for write-off-small-balances.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Credit holds for sales orders",
+   "url": "https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/cm-sales-order-credit-holds",
+   "product": "Dynamics 365 Finance",
+   "publisher": "Microsoft",
+   "howUsed": "Rules that stop an order (days late, limit used, limit expired), a hold list with release and reject, and a check that lets go of orders whose reason has gone. Basis for orders-on-hold.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Release Holds for Order Lines That Fail Credit Check",
+   "url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/25d/fauom/release-holds-for-order-lines-that-fail-credit-check.html",
+   "product": "Order Management",
+   "publisher": "Oracle",
+   "howUsed": "Open the order, read the details of the check, release. The check runs again. Informed “Check again”.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "How to block sales to customers",
+   "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-how-block-customers",
+   "product": "Business Central",
+   "publisher": "Microsoft",
+   "howUsed": "A whole customer can be blocked from shipping or invoicing. Informed the choice to hold single orders instead.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -814,7 +863,12 @@
     "logistics",
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "customer-credit/orders-on-hold",
+     "as": "alternative"
+    }
+   ],
    "path": "web/accounting/customer-credit/credit-limit-gauge.html",
    "preview": "web/accounting/customer-credit/previews/credit-limit-gauge.jpg",
    "previewSize": [
@@ -822,6 +876,131 @@
     482
    ],
    "previewPhone": "web/accounting/customer-credit/previews/credit-limit-gauge-phone.jpg"
+  },
+  {
+   "id": "orders-on-hold",
+   "name": "Orders on credit hold (release or refuse)",
+   "usefulness": 31,
+   "idea": "A list of the orders stopped by the credit check, each with debt, history and a way on.",
+   "bestFor": "Wholesale and trade with many customers on account, where one person decides which stopped orders may go out.",
+   "avoidWhen": "Orders are paid at once, or a stop is so rare that a message to the owner does.",
+   "tradeoffs": {
+    "gains": [
+     "All stopped orders in one place, the first to go out on top",
+     "Debt, limit and paying habits stand beside the decision",
+     "Orders whose reason has gone leave by themselves"
+    ],
+    "costs": [
+     "Somebody has to look every day, or customers wait",
+     "Releasing is easy to do from habit",
+     "Needs invoices, orders and payments that are up to date"
+    ]
+   },
+   "seenIn": [
+    "Microsoft Dynamics 365 Finance",
+    "Oracle Order Management"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "How many orders are on hold and their sum, with “Check again”",
+     "List: customer, amount, the reason in one line, how long it has waited, the day it was promised",
+     "Beside it the chosen order: a bar with unpaid invoices, orders not billed and this order against the limit, the same as figures, how much is late",
+     "Two lines of history: how the customer pays, how many orders so far",
+     "Four ways: release this order once, raise the limit, ask for the missing sum first, refuse",
+     "One field for the way chosen, and one button that says what happens"
+    ],
+    "flow": [
+     "The first order is open when you arrive",
+     "Read why it stopped and how the customer pays",
+     "Choose a way. The field below changes with it: a reason, a new limit, or a message",
+     "Press the button. The order leaves the list, the next one opens, and Undo stays for ten seconds",
+     "Asked for money: the order stays, marked with the day, and goes out by itself when it is paid"
+    ],
+    "behaviour": [
+     "Three reasons to stop: over the limit, an invoice too many days late, or a limit that ran out",
+     "Over the limit counts unpaid invoices, orders not billed yet, and this order",
+     "Sorted by the day the goods were promised. Orders without a day come last",
+     "Release once leaves the limit alone and needs a reason, kept with the order",
+     "Raise the limit suggests the next full thousand that fits, and refuses less than this order needs",
+     "A late debt cannot be solved with a higher limit, so that way is not offered",
+     "Orders above your own limit go to somebody who may, and the button says so",
+     "“Check again” looks at every order anew and lets go of those whose reason has gone",
+     "What is typed for one way is kept when another is looked at",
+     "The customer hears about a refusal, not about the hold itself"
+    ],
+    "states": [
+     "Default: four orders, the first is over the limit",
+     "Late debts: nothing over the limit, but an old invoice",
+     "Above your limit: ask Malik",
+     "Asked for money: marked in the list",
+     "Released by itself: a note says why",
+     "None: every order may go out"
+    ],
+    "keyboard": [
+     "Up, Down in the list: next order, shown at once",
+     "Tab: from the list to the ways, the field and the button",
+     "Enter in the field: the button"
+    ],
+    "phone": "The list alone. Pressing an order opens it as its own page with a way back. After a decision the list is back.",
+    "a11y": [
+     "The list items are buttons, the open one is marked as current",
+     "The bar has a text with the sum and the limit",
+     "The reason to stop is written out, not only red",
+     "After a decision the focus goes to the next order"
+    ],
+    "copy": [
+     "“$720 over the limit”, “$2,640 is 64 days late”",
+     "“Release this order once”, not “Override”",
+     "“Why is it all right?”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "A notice for each new hold: customer, how much over, release or ask for money"
+    },
+    {
+     "formFactor": "email",
+     "ref": "",
+     "how": "One message a day with the orders on hold and the day they were promised"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "List and order side by side in landscape"
+    }
+   ],
+   "alternatives": [
+    "credit-limit-gauge",
+    "approvals/approvals-inbox",
+    "order-entry",
+    "getting-paid"
+   ],
+   "states": [
+    "default",
+    "late-debts",
+    "above-your-limit",
+    "asked-for-money",
+    "released-by-itself",
+    "none"
+   ],
+   "height": 920,
+   "width": "full",
+   "apps": [
+    "accounting",
+    "commerce",
+    "logistics"
+   ],
+   "linkedFrom": [],
+   "path": "web/accounting/customer-credit/orders-on-hold.html",
+   "preview": "web/accounting/customer-credit/previews/orders-on-hold.jpg",
+   "previewSize": [
+    1020,
+    782
+   ],
+   "previewPhone": "web/accounting/customer-credit/previews/orders-on-hold-phone.jpg"
   },
   {
    "id": "retainer-with-top-up",

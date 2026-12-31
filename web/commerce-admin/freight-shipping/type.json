@@ -3,7 +3,7 @@
   "name": "Freight quotes and load tracking",
   "section": "commerce-admin",
   "job": "Get a price for moving goods, choose a carrier, and follow the load until it arrives.",
-  "summary": "Freight quote form, carrier comparison, cheaper-carrier tip, bids, load detail and tracking map, side by side.",
+  "summary": "Freight quotes, carrier comparison, cheaper-carrier tip, bids, load detail, tracking map and customs clearance.",
   "usefulness": 31,
   "aka": [
     "freight quote",
@@ -22,7 +22,16 @@
     "where is my truck",
     "transport management",
     "TMS",
-    "spot quote"
+    "spot quote",
+    "customs clearance",
+    "import clearance",
+    "customs status",
+    "held at customs",
+    "customs hold",
+    "customs documents",
+    "demurrage",
+    "import entry",
+    "customs broker"
   ],
   "tags": [
     "freight",
@@ -31,7 +40,8 @@
     "pallet",
     "map",
     "logistics",
-    "price"
+    "price",
+    "customs"
   ],
   "decide": [
     {
@@ -63,6 +73,11 @@
       "if": "The only question is where the truck is and when it comes",
       "use": "shipment-tracking-map",
       "because": "The arrival is the largest thing, and the map shows why."
+    },
+    {
+      "if": "Goods cross a border and wait at the port or airport",
+      "use": "customs-clearance",
+      "because": "It names the missing paper, who must send it, and what each day of waiting costs."
     }
   ],
   "compare": {
@@ -115,6 +130,13 @@
         "On the road",
         "Already chosen",
         "High: live positions"
+      ],
+      "customs-clearance": [
+        "Why does it not move?",
+        "At once",
+        "Between arrival and collection",
+        "Already chosen",
+        "Medium: a broker's updates"
       ]
     }
   },
@@ -125,7 +147,8 @@
     "Price per kilometre or per pallet as a second figure",
     "Traffic, weather or satellite layers on the map",
     "Extra services such as insurance, temperature or dangerous goods as more boxes",
-    "A list of all loads on the way before the map of one"
+    "A list of all loads on the way before the map of one",
+    "Free days and storage as a table of days, or as one running total"
   ],
   "pitfalls": [
     "Asking for name and phone before showing a price. People leave, or type a false number.",
@@ -134,7 +157,8 @@
     "Metres typed into a field for centimetres. Ask at once, or the carrier weighs again and charges more.",
     "A dot on the map without its age. An old position shown as live is worse than none.",
     "An arrival time that ignores rest hours and the booked dock slot.",
-    "Paying the invoice without the agreed rate beside it."
+    "Paying the invoice without the agreed rate beside it.",
+    "\"Held by customs\" with nothing else. Say which paper is missing, who must send it, and what each day costs."
   ],
   "usedIn": [
     "logistics-screen",
@@ -145,7 +169,9 @@
     "shipments",
     "maps",
     "status-trackers",
-    "address-fields"
+    "address-fields",
+    "shipments/duties-at-checkout",
+    "uploads"
   ],
   "sources": [
     {
@@ -193,6 +219,30 @@
       "url": "https://www.samsara.com/uk/products/telematics/routing",
       "publisher": "Samsara",
       "howUsed": "Route progress, late and missed stops, planned against actual.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Import customs clearance process, step by step",
+      "url": "https://triplicatedocs.com/trade-notes/import-customs-clearance-process/",
+      "publisher": "Triplicate",
+      "howUsed": "The order of steps from papers to release, and that holds and inspections are charged to the importer",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Import customs clearance guide",
+      "url": "https://www.track-ora.com/blog/import-customs-clearance-process",
+      "publisher": "Trackora",
+      "howUsed": "Which steps an importer goes through and which papers are asked for",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Customs exams: what to expect",
+      "url": "https://cn.flexport.com/help/30-customs-exams-impact",
+      "publisher": "Flexport",
+      "howUsed": "Customers are told when customs holds or examines a load, and that containers are picked at random",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -791,6 +841,114 @@
       "apps": [
         "commerce",
         "logistics"
+      ]
+    },
+    {
+      "origin": "sourced",
+      "id": "customs-clearance",
+      "name": "Customs clearance status",
+      "usefulness": 26,
+      "idea": "Says why a load is held: which paper is missing, who must act, and what each day costs.",
+      "bestFor": "Businesses that import by sea or air and answer for the papers themselves or with a broker.",
+      "avoidWhen": "Loads stay in one country, or the carrier settles customs without you.",
+      "tradeoffs": {
+        "gains": [
+          "The one missing paper stands on top",
+          "The cost of waiting is known before it starts",
+          "You see when nothing is yours to do"
+        ],
+        "costs": [
+          "The broker has to report each step",
+          "Free days and fees must be entered per port"
+        ]
+      },
+      "seenIn": [
+        "Flexport"
+      ],
+      "spec": {
+        "anatomy": [
+          "Load number and goods, then the state as the title: \"Held: 1 paper is missing\", with one line that says why",
+          "Five steps: Arrived, Papers, Customs check, Duty and tax, Released",
+          "Papers: the missing or refused one on top in red with its two buttons, the others below with number and Open",
+          "What waiting costs: free until when, then the sum for each day of collection",
+          "Customs broker with entry number and call button"
+        ],
+        "flow": [
+          "Open the load from a list, a message or the tracking page",
+          "Read the title: held, with customs, to pay or cleared",
+          "Missing paper: \"Upload\" opens a dialog that offers the file found in the supplier's mail, or another file",
+          "\"Ask the supplier\" sends a mail with an upload link; the line under the title says when that was",
+          "After sending, the title says \"With customs, nothing to do\"",
+          "When customs approves, pay duty and tax with one button. Then the load is ready to collect"
+        ],
+        "behaviour": [
+          "Only what waits for you has a filled button. If customs or the broker has to act, there is none",
+          "A paper has four states: missing, sent back, fine, not needed. Sent back names both numbers that differ",
+          "The cost list starts at the last free day and adds the daily fee, weekends included",
+          "A step is red only while the load is held there",
+          "Released by customs and free to collect are two different things: the title says ready only when the port or carrier agrees too",
+          "A paper sent to the broker can be taken back from the message at the bottom",
+          "Free days, fees and the papers asked for come from the port, the goods and the country, never from a fixed list"
+        ],
+        "states": [
+          "Paper missing: what it is, who signs it, upload or ask",
+          "Sent back: which two papers differ and by how much",
+          "With customs: when it was sent and how long it usually takes",
+          "Inspection: day and time, nothing to do, what it will cost at best",
+          "To pay: the sum in the title and on the button, its two parts beside it",
+          "Cleared: when it was released, collect until when"
+        ],
+        "keyboard": [
+          "Tab: papers from the top, first the two buttons of the missing one",
+          "Enter on Upload opens the dialog; Escape closes it and goes back",
+          "After sending, the focus is on the new title"
+        ],
+        "phone": "One column: title, the present step only, papers, cost, broker. The two buttons fill the width under the missing paper; the dialog comes from below.",
+        "a11y": [
+          "Steps are an ordered list with the present one marked",
+          "Missing and sent back are written out, not only red",
+          "Each Open button names its paper"
+        ],
+        "copy": [
+          "\"Held: 1 paper is missing\", not \"Status: on hold\"",
+          "\"With customs, nothing to do\" tells people to stop looking"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same page in one column, upload with the camera"
+        },
+        {
+          "formFactor": "email",
+          "ref": "transactional-emails",
+          "how": "One mail when a paper is missing, with an upload link and the last free day"
+        },
+        {
+          "formFactor": "supplier's page",
+          "ref": "",
+          "how": "The supplier opens a link and adds only the paper that is missing"
+        }
+      ],
+      "alternatives": [
+        "freight-shipping/shipment-tracking-map",
+        "freight-shipping/load-detail",
+        "shipments/duties-at-checkout"
+      ],
+      "states": [
+        "default",
+        "sent-back",
+        "with-customs",
+        "inspection",
+        "to-pay",
+        "cleared"
+      ],
+      "height": 800,
+      "width": "full",
+      "apps": [
+        "commerce",
+        "any"
       ]
     }
   ],

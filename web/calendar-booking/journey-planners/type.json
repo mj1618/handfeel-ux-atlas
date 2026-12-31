@@ -3,7 +3,7 @@
   "name": "Journey and trip planners",
   "section": "calendar-booking",
   "job": "Find the way from A to B, or put places into days.",
-  "summary": "Routes as time bars, steps, a map or a live get-off alert, and trips as day plan, ideas board, draft or vote.",
+  "summary": "Routes as time bars, steps, a map, your preferences or a get-off alert; trips as day plan, ideas, draft or vote.",
   "usefulness": 39,
   "aka": [
     "journey planner",
@@ -46,7 +46,15 @@
     "draft to adjust",
     "plan together and vote",
     "trip poll",
-    "group trip planner"
+    "group trip planner",
+    "route preferences",
+    "route options",
+    "avoid tolls",
+    "avoid ferries",
+    "avoid motorways",
+    "step-free route",
+    "accessible route",
+    "wheelchair accessible route"
   ],
   "tags": [
     "travel",
@@ -54,7 +62,10 @@
     "map",
     "route",
     "itinerary",
-    "timetable"
+    "timetable",
+    "accessibility",
+    "step-free",
+    "tolls"
   ],
   "decide": [
     {
@@ -71,6 +82,11 @@
       "if": "Where the way runs matters, or people compare car, bike, foot and transit",
       "use": "map-with-route-sheet",
       "because": "The other ways are on the map with their minutes. Press one to take it."
+    },
+    {
+      "if": "Some people cannot use stairs, or will not pay tolls",
+      "use": "avoid-stairs-or-tolls",
+      "because": "They say it once, every route keeps to it, and they see what it costs in minutes."
     },
     {
       "if": "People are on the way and do not know the stops",
@@ -171,6 +187,14 @@
         "Needs a connection",
         "Very good",
         "Medium: people, rules, reminders"
+      ],
+      "avoid-stairs-or-tolls": [
+        "Which way can I take?",
+        "Arrival, and what it costs",
+        "One switch, kept for good",
+        "Needs a new search",
+        "Good, settings below the ways",
+        "High: lifts, steps, tolls per way"
       ]
     }
   },
@@ -195,7 +219,9 @@
     "A better order applied without asking. Offer it with the minutes it saves, and undo.",
     "Dragging as the only way to move a place. Give a menu too, for fingers and keyboards.",
     "A new draft that throws away what people already liked. What is kept must stay.",
-    "Counting a missing vote as a no."
+    "Counting a missing vote as a no.",
+    "Leaving out ways without a word. Say how many, why, and let people take one anyway.",
+    "“Accessible” as one switch. Stairs, long walks and changes are different needs."
   ],
   "usedIn": [
     "my-bookings-pages",
@@ -247,6 +273,22 @@
       "url": "https://blog.google/products-and-platforms/products/gemini/how-gemini-plans-trips/",
       "publisher": "Google",
       "howUsed": "A draft made from wishes, places that lie near each other, and travel times. Basis for suggested-itinerary.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Avoid toll roads, ferries, and freeways",
+      "url": "https://support.google.com/waze/answer/6262566",
+      "publisher": "Waze",
+      "howUsed": "Toll roads, ferries and freeways to avoid, kept for later drives, and still used at times when there is no other way. Basis for avoid-stairs-or-tolls.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Get wheelchair accessible transit directions",
+      "url": "https://support.google.com/maps/answer/6396990?hl=en",
+      "publisher": "Google Maps",
+      "howUsed": "Wheelchair accessible as a route option for transit, behind Options. Basis for avoid-stairs-or-tolls.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1091,6 +1133,121 @@
         "all-voted",
         "one-vote-in",
         "closed"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
+        "any",
+        "booking"
+      ]
+    },
+    {
+      "id": "avoid-stairs-or-tolls",
+      "name": "Route preferences",
+      "usefulness": 50,
+      "origin": "sourced",
+      "idea": "Switch off stairs, long walks, tolls or ferries once. Every route follows, with the minutes it costs.",
+      "bestFor": "Transit and map apps, city and venue sites, and anybody with a pram, a wheelchair or heavy bags.",
+      "avoidWhen": "There is one way only, or your data does not know about lifts, steps and tolls.",
+      "tradeoffs": {
+        "gains": [
+          "Said once, right on every journey",
+          "The price of each wish is known before you choose",
+          "Honest when nothing fits"
+        ],
+        "costs": [
+          "Needs data on steps, lifts and tolls that is kept up to date",
+          "More to look at than a plain list of ways"
+        ]
+      },
+      "seenIn": [
+        "Waze: avoid toll roads, ferries, freeways",
+        "Google Maps: wheelchair accessible routes"
+      ],
+      "spec": {
+        "anatomy": [
+          "What I avoid: switches in two groups. Tram, bus and train: stairs and escalators, walks over 10 minutes, changing lines. Car: toll roads, ferries, motorways",
+          "Beside each switch what it costs on this journey: “+3 min”, “no difference” or “no way left”",
+          "From, to and time, and a switch between tram, bus, train and car",
+          "Headline “There at 9:56 am”, below it what is avoided and how much later than the fastest way",
+          "Ways: times, lines, minutes, and how each keeps to it: “Lift at Central Station”, “No toll”",
+          "“2 ways left out”, closed: each with the reason and “Take it anyway”"
+        ],
+        "flow": [
+          "Switch on “Stairs and escalators”: the ways, the headline and the costs of the other switches follow at once",
+          "Press Directions on a way",
+          "In a hurry: “Turn off for this journey”. The settings stay, and “Use them again” brings them back",
+          "Open “2 ways left out” to see why, and take one in spite of it"
+        ],
+        "behaviour": [
+          "Settings are kept for every later journey and on every device; the exception is for this one journey only",
+          "Cost = arrival with this switch on, minus arrival with it off, the other switches as they are",
+          "A switch of the other kind of travel also changes the view to it",
+          "Earliest arrival first, three ways at most",
+          "When no way is left, the headline says so and lists the three that come closest, with what is in the way in red. Never loosen a setting without saying it",
+          "A lift that is out of order counts as stairs. A note says since when",
+          "Driving also says what is saved in money"
+        ],
+        "states": [
+          "Default: no stairs, 3 minutes later",
+          "By car: no tolls, later but cheaper",
+          "Left out: the ways that do not fit, with reasons",
+          "No way left: the closest three",
+          "Lift out of order: a note, and other ways",
+          "Off for this journey",
+          "Nothing avoided: the fastest way"
+        ],
+        "keyboard": [
+          "Tab: switches, kind of travel, ways",
+          "Space on a switch: on or off",
+          "Enter on “ways left out”: open or close"
+        ],
+        "phone": "The ways come first, with “Change what I avoid” above them that goes to the switches below the list.",
+        "a11y": [
+          "Switches are named by what is avoided; their cost is tied to them",
+          "The headline is read out when it changes",
+          "“Take it anyway” names its times"
+        ],
+        "copy": [
+          "“Without stairs and escalators. 3 min later than the fastest way.”",
+          "“No way fits all 3 settings”, then which ones",
+          "“24 steps at Town Hall”, not “not accessible”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same switches in the account, and as a button above the ways"
+        },
+        {
+          "formFactor": "car",
+          "ref": "",
+          "how": "Toll roads, ferries and motorways as switches in the navigation, asked before setting off"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "Only the way that fits; “lift out of order” as a tap"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "“Take me there without stairs”"
+        }
+      ],
+      "alternatives": [
+        "journey-planners/route-list-with-time-bars",
+        "journey-planners/map-with-route-sheet"
+      ],
+      "states": [
+        "default",
+        "by-car",
+        "left-out",
+        "no-way-left",
+        "lift-out-of-order",
+        "off-this-journey",
+        "nothing-avoided"
       ],
       "height": 760,
       "width": "full",

@@ -3,7 +3,7 @@
 
 No account: type the booking number and last name, and that one booking opens.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Trains, hotels, restaurants, parcels of travel and events that people book as guests
@@ -88,6 +88,7 @@ The two fields side by side, Find under them. Then title and day, the place and 
 - [Next booking first](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages/next-booking-first.md): The next booking fills the top with time, place and buttons. Later ones are short rows.
 - [Magic link sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in/link-by-email.md) in Sign-in: No password: we email a link and a code that sign you in.
 - [What happens next page](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-confirmation-pages/what-happens-next.md) in Order confirmation and thank-you pages: A dated list shows every step after the order, and marks the ones you have to do.
+- Alternative to [Bookings from your mail](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages/bookings-from-your-mail.md): Forward a confirmation or connect your mail, check what was read, and it is in your trip.
 
 ## Tested by agents, not by people
 

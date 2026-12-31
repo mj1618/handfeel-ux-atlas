@@ -3,7 +3,7 @@
 
 Each booking is a ticket with a large code, one per person, ready to scan.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Trains, events, museums, cinemas and gyms: anything that is scanned at a door

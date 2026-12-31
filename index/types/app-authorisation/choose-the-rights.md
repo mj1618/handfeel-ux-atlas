@@ -3,7 +3,7 @@
 
 Needed rights are fixed; each extra is a switch that says what stops without it.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Apps with one core job and extras, and products whose users are careful with their data

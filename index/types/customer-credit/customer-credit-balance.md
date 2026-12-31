@@ -3,7 +3,7 @@
 
 One figure for what they can still use, and a list of the deposits and credits behind it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-credit.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-credit.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The page of a customer in accounting, shops, agencies, schools and clinics that take deposits

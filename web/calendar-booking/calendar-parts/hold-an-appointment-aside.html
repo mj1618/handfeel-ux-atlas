@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hold an appointment aside</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- an event, in every option of this type ---- */
+  body { background: var(--surface); }
+  .is-meet { --k: var(--c1); } .is-job { --k: var(--c3); } .is-away { --k: var(--c6); }
+  .e { position: relative; display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 0; min-width: 0; overflow: hidden; padding: 4px 8px; border: 1px solid transparent; border-radius: 6px; background: color-mix(in oklab, var(--k) 18%, var(--surface)); color: var(--text); font-size: var(--fs-13); line-height: 17px; text-align: left; cursor: pointer; }
+  .e:hover { background: color-mix(in oklab, var(--k) 28%, var(--surface)); } .e:focus-visible { z-index: 3; outline-offset: 0; }
+  .e b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--l, 1); flex: none; overflow: hidden; font-weight: var(--fw-medium); overflow-wrap: anywhere; } .e time, .e small { display: block; flex: none; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: var(--fs-12); line-height: 16px; font-variant-numeric: tabular-nums; }
+  .e .ui-icon { flex: none; width: 13px; height: 13px; display: inline-block; vertical-align: -2px; margin-right: 4px; }
+  .e.is-short { flex-direction: row; align-items: center; gap: 6px; padding-block: 0; } .e.is-short b { display: block; flex: 0 1 auto; min-width: 0; white-space: nowrap; text-overflow: ellipsis; } .e.is-thin { font-size: var(--fs-12); line-height: 14px; } .e.is-thin time, .e.is-narrow time { display: none; }
+  .e.is-wait { background: var(--surface); border: 1.5px dashed color-mix(in oklab, var(--k) 80%, var(--text)); } .e.is-wait:hover { background: color-mix(in oklab, var(--k) 10%, var(--surface)); }
+  .e.is-maybe { background: repeating-linear-gradient(135deg, color-mix(in oklab, var(--k) 24%, var(--surface)) 0 5px, color-mix(in oklab, var(--k) 9%, var(--surface)) 5px 10px); }
+  .e.is-off, .e.is-no { background: var(--surface); border-color: var(--line-press); color: var(--text-muted); } .e.is-off b, .e.is-no b { text-decoration: line-through; } .e.is-off:hover, .e.is-no:hover { background: var(--wash-1); }
+  .e.is-past { background: color-mix(in oklab, var(--k) 9%, var(--surface)); color: var(--text-muted); }
+  .e.is-on { z-index: 4; color: var(--text); border-color: var(--k); box-shadow: 0 0 0 1px var(--k); background: color-mix(in oklab, var(--k) 30%, var(--surface)); }
+  /* ---- a few days by the hour ---- */
+  .bar { display: flex; align-items: center; gap: var(--sp-3); min-height: 36px; } .bar h1 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .bar__end { margin-left: auto; }
+  .g { --gut: 54px; position: relative; display: grid; grid-template-columns: var(--gut) repeat(var(--n), minmax(0, 1fr)); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: clip; background: var(--surface); }
+  .g__hd { display: flex; align-items: center; gap: 6px; height: 44px; padding-left: 8px; border-bottom: 1px solid var(--line-press); color: var(--text-muted); font-size: var(--fs-13); } .g__hd b { display: grid; place-items: center; min-width: 28px; height: 28px; border-radius: 14px; color: var(--text); font-size: var(--fs-16); font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; } .g__hd[aria-current] b { background: var(--primary); color: var(--on-primary); }
+  .g__gut { position: relative; } .g__gut span { position: absolute; right: 8px; translate: 0 -50%; color: var(--text-muted); font-size: var(--fs-12); line-height: 16px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .g__col { position: relative; height: calc(var(--hours) * var(--hour)); border-left: 1px solid var(--line); background: repeating-linear-gradient(to bottom, transparent 0 calc(var(--hour) - 1px), var(--line) calc(var(--hour) - 1px) var(--hour)); }
+  .g__col > .e { position: absolute; margin: 1px 3px; }
+  .g__now { position: absolute; z-index: 2; left: 0; right: 0; height: 2px; margin-top: -1px; background: var(--bad); pointer-events: none; } .g__now::before { content: ""; position: absolute; left: -4px; top: -3px; width: 8px; height: 8px; border-radius: 50%; background: inherit; }
+  .g__shut { position: absolute; inset: 0; display: grid; place-items: start center; padding-top: 16px; background: var(--bg); color: var(--text-muted); font-size: var(--fs-13); text-align: center; }
+  @media (max-width: 640px) { .g { --gut: 46px; } .g__gut span { right: 6px; } .g__hd { height: 48px; } }
+  .wrap { display: grid; gap: var(--sp-4); max-width: 1240px; margin: 0 auto; padding: var(--sp-5) var(--sp-8) 96px; }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 256px; gap: var(--sp-6); align-items: start; }
+  .g { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; } .g__col > .e { cursor: grab; touch-action: pan-y; } .g__col > .e > * { pointer-events: none; } .e.is-theirs { cursor: pointer; }
+  .g .e.is-held { background: transparent; border: 1.5px dashed var(--line-field); color: var(--text-muted); } .g.is-arm .g__col { cursor: copy; } .g.is-arm .g__col > .e { pointer-events: none; }
+  .ghost { position: absolute; z-index: 8; left: 0; width: calc(100% - 6px); margin: 1px 3px; pointer-events: none; background: color-mix(in oklab, var(--k) 34%, var(--surface)) !important; border: 1px solid var(--k) !important; box-shadow: 0 0 0 1px var(--k), var(--shadow); }
+  /* the tray */
+  .tray { position: sticky; top: 16px; display: grid; gap: var(--sp-3); padding: var(--sp-4); border-radius: var(--r-lg); background: var(--surface-2); min-width: 0; } .tray h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .tray p { margin: 0; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .tray ul { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--sp-2); }
+  .drop { display: grid; place-items: center; gap: 4px; min-height: 88px; padding: var(--sp-3); border: 1.5px dashed var(--line-field); border-radius: var(--r-md); text-align: center; } .tray.is-over { outline: 2px solid var(--accent); } .tray.is-over .drop { border-color: var(--accent); background: var(--wash-accent); }
+  .card { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; background: color-mix(in oklab, var(--k) 18%, var(--surface)); border: 1px solid transparent; border-radius: var(--r-md); } .card__m { display: grid; gap: 1px; min-width: 0; padding: var(--sp-2) var(--sp-3); border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: grab; touch-action: pan-y; } .card__m:hover { background: var(--wash-1); } .card__m > * { pointer-events: none; } .card b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .card small { font-size: var(--fs-13); line-height: 18px; font-variant-numeric: tabular-nums; } .card.is-arm { border-color: var(--k); box-shadow: 0 0 0 1px var(--k); } .card .ui-btn { align-self: center; margin-right: 4px; }
+  .fly { position: fixed; z-index: 60; top: 0; left: 0; width: 190px; pointer-events: none; box-shadow: var(--shadow); } .fly.e { padding: 8px 10px; border-color: var(--k); }
+  .put { position: fixed; z-index: 20; left: 50%; bottom: 16px; translate: -50% 0; display: flex; align-items: center; gap: var(--sp-4); width: max-content; max-width: calc(100vw - 24px); padding: var(--sp-3) var(--sp-4); border-radius: var(--r-lg); background: var(--surface-float); box-shadow: 0 0 0 1px var(--line-press), var(--shadow); } .put[hidden] { display: none; } .put p { margin: 0; min-width: 210px; } .put p b { display: block; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .put p span { font-size: var(--fs-13); font-variant-numeric: tabular-nums; } .put .bad { color: var(--warn); } .r { display: flex; gap: var(--sp-2); }
+  #act { width: 270px; } #act:popover-open { display: grid; gap: var(--sp-3); } #act h2 { margin: 0; font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } #act p { margin: 2px 0 0; color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 900px) { .cols { grid-template-columns: minmax(0, 1fr); } .tray { order: -1; position: static; } .drop { min-height: 0; } }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-3) var(--sp-3) 190px; } .tray { padding: var(--sp-3); } .put { width: calc(100vw - 24px); flex-wrap: wrap; gap: var(--sp-2); } .put p { flex: 1 0 100%; } .put .r { flex: 1 0 100%; } .put .r .ui-btn { flex: 1; } #act { width: 100vw; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="bar"><h1 id="title" aria-live="polite"></h1><div class="bar__end ui-row"><button class="ui-btn" id="now">Today</button><span class="ui-btn-group" role="group" aria-label="Move"><button class="ui-btn ui-btn--icon" data-go="-1" aria-label="Earlier"><i data-ui-icon="chevron-left"></i></button><button class="ui-btn ui-btn--icon" data-go="1" aria-label="Later"><i data-ui-icon="chevron-right"></i></button></span></div></header>
+  <div class="cols"><div id="g"></div><aside class="tray" id="tray" aria-labelledby="tray-t"><h2 id="tray-t">Set aside</h2><ul id="list"></ul><div class="drop" id="drop"><p id="drop-t"></p></div></aside></div>
+</main>
+<div class="put" id="put" role="group" aria-label="Place the appointment" data-ui-foot hidden><p><b id="put-t"></b><span id="put-w"></span></p><div class="r"><button class="ui-btn" id="put-x">Cancel</button><button class="ui-btn" id="put-n">Next free time</button><button class="ui-btn ui-btn--primary" id="put-ok">Place it here</button></div></div>
+<div class="ui-popover ui-popover--sheet" id="act" popover aria-labelledby="act-t"><div><h2 id="act-t"></h2><p id="act-w"></p></div><div class="r" id="act-b"></div></div>
+<script>
+{
+  /* ---- the same small calendar in every option of this type ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], D = ui.date, esc = ui.escape;
+  const NOW = 10 * 60 + 40, TODAY = '2026-12-28';
+  const hm = (m) => `${(Math.floor(m / 60) + 11) % 12 + 1}${m % 60 ? `:${String(m % 60).padStart(2, '0')}` : ''}`, half = (m) => (m % 1440 < 720 ? 'am' : 'pm'), at = (m) => `${hm(m)} ${half(m)}`;
+  const span = (a, b) => (half(a) === half(b) ? `${hm(a)} – ${at(b)}` : `${at(a)} – ${at(b)}`);
+  const dayName = (d, long) => { const x = D.fromIso(d), n = D.DAYS[x.getDay()]; return `${long ? n : n.slice(0, 3)} ${x.getDate()} ${long ? D.MONTHS[x.getMonth()] : D.MONTHS[x.getMonth()].slice(0, 3)}`; };
+  const KIND = { meet: 'Meetings', job: 'Client work', away: 'Time off' };
+  let EV = [
+    { id: 'team', d: '2026-12-28', a: 540, b: 570, t: 'Team meeting', k: 'meet', st: 'yes', host: 'me', rep: 'Every Monday', where: 'Meeting room 2', people: [['Malik Osei', 'yes'], ['Priya Raghunathan', 'yes'], ['Dele Adeyemi', 'no']] },
+    { id: 'site', d: '2026-12-28', a: 660, b: 750, t: 'Site visit, Shearwater Clinic', k: 'job', st: 'yes', host: 'me', where: '14 Alma Road, St Kilda', people: [['Rosa Marchetti', 'yes']], note: 'Bring the floor plan and the sample board. Parking is behind the building.' },
+    { id: 'inv', d: '2026-12-28', a: 840, b: 885, t: 'Invoice review', k: 'meet', st: 'yes', host: 'me', where: 'My desk', people: [] },
+    { id: 'rev', d: '2026-12-29', a: 600, b: 690, t: 'Project review with Bellbird Primary School', k: 'job', st: 'wait', host: 'Priya Raghunathan', video: true, where: 'Video call', people: [['Priya Raghunathan', 'yes'], ['Malik Osei', 'yes'], ['Joanna Whitcombe-Harrington', 'maybe'], ['Dele Adeyemi', 'none']], note: 'We go through the open points before the holidays: the delivery date for the library shelves, the two change requests, and who is on site in January.', files: [['Open points.pdf', '84 KB'], ['Change requests.xlsx', '31 KB']] },
+    { id: 'lunch', d: '2026-12-29', a: 750, b: 810, t: 'Lunch with Rosa', k: 'meet', st: 'yes', host: 'me', where: 'Corner Cafe', people: [['Rosa Marchetti', 'yes']] },
+    { id: 'bud', d: '2026-12-29', a: 870, b: 960, t: 'Budget planning 2027', k: 'meet', st: 'yes', host: 'Malik Osei', where: 'Meeting room 1', people: [['Malik Osei', 'yes'], ['Priya Raghunathan', 'maybe']] },
+    { id: 'int', d: '2026-12-30', a: 570, b: 630, t: 'Private', k: 'meet', st: 'yes', host: 'Dele Adeyemi', priv: true, people: [] },
+    { id: 'sup', d: '2026-12-30', a: 660, b: 720, t: 'Supplier call, Okafor and Daughters', k: 'job', st: 'off', host: 'Malik Osei', video: true, where: 'Video call', people: [['Malik Osei', 'yes']], off: 'Cancelled by Malik Osei, today 9:12 am', note: 'Moved to January, new date to come.' },
+    { id: 'des', d: '2026-12-30', a: 810, b: 900, t: 'Design review', k: 'job', st: 'maybe', host: 'Priya Raghunathan', rep: 'Every second Wednesday', video: true, where: 'Video call', people: [['Priya Raghunathan', 'yes'], ['Joanna Whitcombe-Harrington', 'yes']] },
+    { id: 'stock', d: '2026-12-31', a: 540, b: 690, t: 'Stocktake', k: 'job', st: 'yes', host: 'me', where: 'Warehouse', people: [['Dele Adeyemi', 'yes'], ['Malik Osei', 'none']] },
+    { id: 'call', d: '2026-12-31', a: 780, b: 810, t: 'Call with the bank', k: 'meet', st: 'yes', host: 'me', where: 'Phone', people: [] },
+  ];
+  const ev = (id) => EV.find((e) => e.id === id);
+  const STATE = { wait: 'waiting for your answer', maybe: 'you answered maybe', no: 'you declined', off: 'cancelled' };
+  /** The class names of a block from its length, its width and its state. */
+  const look = (e, px, wide) => `e is-${e.k} ${e.st !== 'yes' ? `is-${e.st}` : ''} ${px < 20 ? 'is-short is-thin' : px < 40 ? 'is-short' : ''} ${wide < 70 ? 'is-narrow' : ''}`;
+  const says = (e) => `${e.t}, ${dayName(e.d, true)}, ${span(e.a, e.b)}${STATE[e.st] ? `, ${STATE[e.st]}` : ''}${e.rep ? ', repeats' : ''}`;
+  const inside = (e, px, narrow) => `<b style="--l:${Math.max(1, Math.floor((px - 26) / 17))}">${e.priv ? ui.icon('lock', 'sm') : ''}${esc(e.t)}</b><time>${e.rep && !narrow ? ui.icon('refresh', 'sm') : ''}${px < 40 ? at(e.a) : span(e.a, e.b)}</time>`;
+  /** Events that touch share the width of the day. */
+  function lanes(list) {
+    const out = new Map(); let group = [], end = -1;
+    const close = () => { const n = Math.max(1, ...group.map((g) => g.lane + 1)); group.forEach((g) => out.set(g.e.id, [g.lane / n, 1 / n])); group = []; };
+    for (const e of [...list].sort((x, y) => x.a - y.a || y.b - x.b)) {
+      if (e.a >= end) { close(); end = -1; }
+      let lane = 0; while (group.some((g) => g.lane === lane && g.e.b > e.a)) lane++;
+      group.push({ e, lane }); end = Math.max(end, e.b);
+    }
+    close(); return out;
+  }
+  function drawGrid(el, days, { from = 8, to = 17, hour = 56, tab } = {}) {
+    Object.assign(el.dataset, { from, hour }); el.className = 'g'; el.style.cssText = `--n:${days.length};--hours:${to - from};--hour:${hour}px`;
+    const keep = document.activeElement?.closest?.('.e')?.dataset.e;
+    el.innerHTML = `<div class="g__hd"></div>${days.map((d) => `<div class="g__hd"${d === TODAY ? ' aria-current="date"' : ''}>${D.DAYS[D.fromIso(d).getDay()].slice(0, 3)} <b>${D.fromIso(d).getDate()}</b></div>`).join('')}
+      <div class="g__gut" aria-hidden="true">${Array.from({ length: to - from - 1 }, (_, i) => `<span style="top:${(i + 1) * hour}px">${at((from + i + 1) * 60)}</span>`).join('')}</div>
+      ${days.map((d) => { const list = EV.filter((e) => e.d === d).sort((x, y) => x.a - y.a), l = lanes(list);
+        return `<div class="g__col" data-d="${d}" role="group" aria-label="${dayName(d, true)}">${d === '2027-01-01' ? '<div class="g__shut">New Year’s Day<br>Office closed</div>' : ''}${list.map((e) => { const px = (e.b - e.a) / 60 * hour - 2, [x, w] = l.get(e.id);
+          return `<button type="button" class="${look(e, px, w * 160)}" data-e="${e.id}" tabindex="-1" aria-label="${esc(says(e))}" style="top:${(e.a / 60 - from) * hour}px;height:${px}px;left:${x * 100}%;width:calc(${w * 100}% - 6px)">${inside(e, px, w < 1)}</button>`; }).join('')}${d === TODAY ? `<div class="g__now" style="top:${(NOW / 60 - from) * hour}px"></div>` : ''}</div>`; }).join('')}`;
+    const all = $$('.e', el), first = all.find((b) => b.dataset.e === (tab ?? keep)) ?? all[0]; if (first) first.tabIndex = 0;
+    if (keep) $(`[data-e="${keep}"]`, el)?.focus({ preventScroll: true });
+  }
+  /** Arrow keys between events: up and down in a day, left and right to the nearest one in the next day that has any. */
+  function walk(el, key) {
+    const b = document.activeElement.closest('.e'); if (!b || !el.contains(b)) return null;
+    const col = b.closest('.g__col'), list = $$('.e', col), i = list.indexOf(b); let to;
+    if (key === 'ArrowDown') to = list[i + 1]; if (key === 'ArrowUp') to = list[i - 1];
+    if (key === 'ArrowRight' || key === 'ArrowLeft') { let c = col; do c = key === 'ArrowRight' ? c.nextElementSibling : c.previousElementSibling; while (c && !$('.e', c)); if (c) to = $$('.e', c).sort((x, y) => Math.abs(x.offsetTop - b.offsetTop) - Math.abs(y.offsetTop - b.offsetTop))[0]; }
+    if (!to) return null; $$('.e', el).forEach((x) => { x.tabIndex = x === to ? 0 : -1; }); to.focus(); return to.dataset.e;
+  }
+  const WEEK = ['2026-12-28', '2026-12-29', '2026-12-30', '2026-12-31', '2027-01-01'];
+  const spanDays = (list) => { const a = D.fromIso(list[0]), b = D.fromIso(list.at(-1)), m = (x) => D.MONTHS[x.getMonth()].slice(0, 3); return list.length < 2 ? dayName(list[0], true) : a.getMonth() === b.getMonth() ? `${a.getDate()} – ${b.getDate()} ${m(b)} ${b.getFullYear()}` : `${a.getDate()} ${m(a)}${a.getFullYear() === b.getFullYear() ? '' : ` ${a.getFullYear()}`} – ${b.getDate()} ${m(b)} ${b.getFullYear()}`; };
+  /* ---- later weeks, so that there is somewhere to go ---- */
+  const more = (id, d, a, b, t, k = 'meet', host = 'me') => EV.push({ id, d, a, b, t, k, st: 'yes', host, people: [], where: '' });
+  more('t2', '2027-01-04', 540, 570, 'Team meeting'); more('w1', '2027-01-04', 600, 720, 'Showroom day', 'job'); more('w2', '2027-01-05', 540, 720, 'Fitting, Harlow Cross', 'job'); more('w3', '2027-01-05', 780, 840, 'Lunch with Malik'); more('w4', '2027-01-06', 570, 660, 'Design review', 'job', 'Priya Raghunathan'); more('w5', '2027-01-06', 780, 930, 'Quarter planning'); more('w6', '2027-01-07', 540, 1020, 'Leave, Imogen', 'away'); more('w7', '2027-01-08', 630, 690, 'Call with Bellbird Primary School', 'job');
+  more('t3', '2027-01-11', 540, 570, 'Team meeting'); more('x1', '2027-01-12', 600, 690, 'Site visit, Millbrook Library', 'job'); more('x2', '2027-01-13', 540, 660, 'Stocktake follow-up', 'job'); more('x3', '2027-01-15', 840, 900, 'Tax adviser');
+  const MON = ['2026-12-28', '2027-01-04', '2027-01-11'], ALL = MON.flatMap((m) => [0, 1, 2, 3, 4].map((i) => D.iso(D.addDays(D.fromIso(m), i))));
+  const g = $('#g'), FROM = 8, TO = 17, STEP = 15; let n = 5, from = 0, HOUR = 60, held = [], arm = null, spot = null;
+  const mine = (e) => e.host === 'me', shut = (d) => d === '2027-01-01', days = () => ALL.slice(from, from + n), col = (d) => $(`[data-d="${d}"]`, g), long = (l) => (l < 60 ? `${l} min` : `${Math.floor(l / 60)} h${l % 60 ? ` ${l % 60}` : ''}`), when = (d, a, b) => `${dayName(d)}, ${span(a, b)}`;
+  const clash = (e, d, a) => EV.find((o) => o !== e && !held.includes(o.id) && o.d === d && o.a < a + e.b - e.a && a < o.b && o.st !== 'off');
+  const past = (d, a) => d < TODAY || (d === TODAY && a < NOW);
+  function draw() {
+    n = innerWidth < 640 ? 2 : innerWidth < 760 ? 3 : 5; HOUR = innerWidth < 640 ? 56 : 60; if (n === 5) from = Math.floor(from / 5) * 5; from = Math.max(0, Math.min(from, ALL.length - n)); drawGrid(g, days(), { hour: HOUR }); g.classList.toggle('is-arm', !!arm); $('#title').textContent = spanDays(days());
+    $('[data-go="-1"]').setAttribute('aria-disabled', from === 0); $('[data-go="1"]').setAttribute('aria-disabled', from >= ALL.length - n);
+    $$('.e', g).forEach((b) => { const e = ev(b.dataset.e); b.setAttribute('aria-haspopup', 'dialog'); if (!mine(e)) b.classList.add('is-theirs'); if (held.includes(e.id)) { b.classList.add('is-held'); if ((e.b - e.a) >= 45) b.insertAdjacentHTML('beforeend', '<small>Set aside</small>'); b.setAttribute('aria-label', `${says(e)}, set aside, still booked`); } }); ghost();
+  }
+  function tray() {
+    $('#list').innerHTML = held.map((id) => { const e = ev(id); return `<li class="card is-${e.k} ${arm?.id === id ? 'is-arm' : ''}"><button class="card__m" type="button" data-card="${id}" aria-pressed="${arm?.id === id}"><b>${esc(e.t)}</b><small>${long(e.b - e.a)}</small><small>Still ${when(e.d, e.a, e.b)}</small></button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-back="${id}" data-ui-tip="Leave it where it was" aria-label="Leave ${esc(e.t)} where it was">${ui.icon('x', 'sm')}</button></li>`; }).join('');
+    $('#list').hidden = !held.length; const touch = matchMedia('(pointer: coarse)').matches; $('#drop-t').textContent = held.length ? (touch ? 'Press it, then press a free time in any week.' : 'Turn to another week, then drag it out. Or press it, then a free time.') : touch ? 'Press an appointment and choose “Set aside”.' : 'Drop an appointment here to look for another week.';
+  }
+  /* ---- the block that shows where it would go ---- */
+  function ghost() { $$('.ghost', g).forEach((x) => x.remove()); const e = arm || drag?.e; if (!e || !spot || !col(spot.d)) return; const l = e.b - e.a, px = l / 60 * HOUR - 2; col(spot.d).insertAdjacentHTML('beforeend', `<div class="ghost ${look({ ...e, st: 'yes' }, px, 200)}" aria-hidden="true" style="top:${(spot.a / 60 - FROM) * HOUR}px;height:${px}px">${inside({ ...e, ...spot, b: spot.a + l }, px)}</div>`); }
+  function info2() { if (!arm) return; $('#put-t').textContent = arm.t; const w = $('#put-w'); if (!spot) { w.textContent = 'Press a free time in any week'; return; } const c = clash(arm, spot.d, spot.a); w.innerHTML = `${when(spot.d, spot.a, spot.a + arm.b - arm.a)}${c ? `<br><span class="bad">At the same time as ${esc(c.priv ? 'a private event' : c.t)}</span>` : ''}`; }
+  function set(d, a) { const l = arm ? arm.b - arm.a : drag.e.b - drag.e.a; if (shut(d)) return false; a = Math.max(FROM * 60, Math.min(TO * 60 - l, Math.round(a / STEP) * STEP)); if (past(d, a)) return false; if (spot && spot.d === d && spot.a === a) return true; spot = { d, a }; ghost(); info2(); return true; }
+  function firstFree(e, d0, a0) { for (const d of ALL.slice(ALL.indexOf(d0))) { if (shut(d)) continue; for (let a = d === d0 ? a0 : 9 * 60; a <= TO * 60 - (e.b - e.a); a += 30) if (!past(d, a) && !clash(e, d, a)) return { d, a }; } return null; }
+  function take(id) { arm = ev(id); spot = null; $('#put').hidden = false; const f = firstFree(arm, days()[0] < TODAY ? TODAY : days()[0], 9 * 60); tray(); draw(); if (f && days().includes(f.d)) set(f.d, f.a); info2(); ui.say(`Placing ${arm.t}. Arrow keys move it, Page down turns the week, Enter places it, Escape stops`); $(`[data-card="${id}"]`).focus({ preventScroll: true }); }
+  function drop0() { const id = arm?.id; arm = spot = null; $('#put').hidden = true; tray(); draw(); if (id) $(`[data-card="${id}"]`)?.focus({ preventScroll: true }); }
+  function aside(id) { if (!held.includes(id)) held.push(id); ui.hide($('#act')); tray(); draw(); $(`[data-card="${id}"]`).focus({ preventScroll: true }); ui.say(`${ev(id).t} is set aside. It keeps its time until you place it`); }
+  function move(e, d, a) {
+    const old = { d: e.d, a: e.a, b: e.b }, h = [...held]; e.b = a + e.b - e.a; e.d = d; e.a = a; held = held.filter((x) => x !== e.id); arm = spot = null; $('#put').hidden = true; tray(); draw(); $(`[data-e="${e.id}"]`, g)?.focus({ preventScroll: true });
+    ui.toast(`${e.t} is now ${when(e.d, e.a, e.b)}`, { action: 'Undo', ms: 10000, onAction() { Object.assign(e, old); held = h; tray(); draw(); } });
+  }
+  function info(b) { const e = ev(b.dataset.e), h = held.includes(e.id); $('#act-t').textContent = e.t; $('#act-w').textContent = `${dayName(e.d, true)}, ${span(e.a, e.b)}${mine(e) ? '' : `. Only ${e.host} can move this`}`; $('#act-b').innerHTML = mine(e) ? (h ? `<button class="ui-btn" data-back="${e.id}">Leave it here</button>` : `<button class="ui-btn ui-btn--primary" data-aside="${e.id}">${ui.icon('pin')}Set aside</button>`) : ''; ui.show($('#act'), b, { side: 'right' }); }
+  /* ---- pointer: drag to the tray, out of the tray, or straight to a time ---- */
+  let drag = null, quiet = 0;
+  const under = (x, y) => $$('.g__col', g).find((c) => { const r = c.getBoundingClientRect(); return x >= r.left && x < r.right && y >= r.top && y < r.bottom; }), minute = (c, y) => FROM * 60 + (y - c.getBoundingClientRect().top) / HOUR * 60, over = (x, y) => { const r = $('#tray').getBoundingClientRect(); return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom; };
+  document.addEventListener('pointerdown', (p) => { if (p.button || arm) return; const b = p.target.closest('.g__col > .e, .card__m'); if (!b) return; const e = ev(b.dataset.e || b.dataset.card); if (!mine(e)) return; drag = { id: p.pointerId, x: p.clientX, y: p.clientY, lx: p.clientX, ly: p.clientY, e, touch: p.pointerType !== 'mouse', out: !!b.dataset.card, grab: b.dataset.e ? minute(b.parentElement, p.clientY) - e.a : (e.b - e.a) / 2 }; if (drag.touch) drag.t = setTimeout(begin, 350); });
+  function begin() { if (!drag) return; drag.on = true; ui.hide($('#act')); const f = document.createElement('div'); f.className = `fly e is-${drag.e.k}`; f.innerHTML = `<b>${esc(drag.e.t)}</b><time>${long(drag.e.b - drag.e.a)}</time>`; document.body.append(f); drag.f = f; $$(`[data-e="${drag.e.id}"]`, g).forEach((x) => x.classList.add('is-held')); go(drag.lx, drag.ly); }
+  function go(x, y) { const c = under(x, y); $('#tray').classList.toggle('is-over', over(x, y)); let ok = false; if (c) { ok = set(c.dataset.d, minute(c, y) - drag.grab); } if (!ok) { spot = null; ghost(); } drag.f.hidden = ok; drag.f.style.display = ok ? 'none' : ''; drag.f.style.translate = `${Math.min(x + 12, innerWidth - 200)}px ${y + 10}px`; const s = x > g.getBoundingClientRect().right - 26 && c ? 1 : x < g.getBoundingClientRect().left + 40 ? -1 : 0; if (s !== drag.s) { clearTimeout(drag.turn); drag.s = s; if (s) drag.turn = setTimeout(() => { if (drag?.on) turn(s); }, 700); } }
+  addEventListener('pointermove', (p) => { if (drag && p.pointerId === drag.id) { drag.lx = p.clientX; drag.ly = p.clientY; if (!drag.on) { if (Math.hypot(p.clientX - drag.x, p.clientY - drag.y) > (drag.touch ? 10 : 5)) { if (drag.touch) { clearTimeout(drag.t); drag = null; } else begin(); } return; } go(p.clientX, p.clientY); return; } if (arm && p.pointerType === 'mouse') { const c = under(p.clientX, p.clientY); if (c) set(c.dataset.d, minute(c, p.clientY) - 15); } });
+  function end(ok) { const q = drag; if (!q) return; clearTimeout(q.t); clearTimeout(q.turn); drag = null; $('#tray').classList.remove('is-over'); if (!q.on) return; q.f.remove(); quiet = Date.now() + 350; const s = spot; spot = null; if (ok && over(q.lx, q.ly) && !q.out) return aside(q.e.id); if (ok && s && (s.d !== q.e.d || s.a !== q.e.a)) return move(q.e, s.d, s.a); draw(); }
+  addEventListener('pointerup', (p) => { if (drag?.id === p.pointerId) end(true); }); addEventListener('pointercancel', () => end(false)); document.addEventListener('touchmove', (t) => { if (drag?.on) t.preventDefault(); }, { passive: false }); document.addEventListener('contextmenu', (c) => { if (drag) c.preventDefault(); });
+  const turn = (s) => { const to = from + s * n; if (to < 0 || (from >= ALL.length - n && s > 0)) return; from = to; draw(); };
+  /* turning the week while something waits to be placed takes the block along */
+  const page = (s) => { const old = from; turn(s); if (arm && from !== old) { spot = null; const f = firstFree(arm, days().find((d) => d >= TODAY), 9 * 60); if (f && days().includes(f.d)) set(f.d, f.a); else ghost(); info2(); } };
+  $$('[data-go]').forEach((b) => { b.onclick = () => page(+b.dataset.go); }); $('#now').onclick = () => { from = 0; draw(); };
+  document.addEventListener('click', (c) => { if (Date.now() < quiet) return; const t = c.target, b = t.closest('[data-back]'), a = t.closest('[data-aside]'), k = t.closest('[data-card]');
+    if (b) { const id = b.dataset.back; held = held.filter((x) => x !== id); ui.hide($('#act')); if (arm?.id === id) { arm = spot = null; $('#put').hidden = true; } tray(); draw(); ui.toast(`${ev(id).t} stays on ${dayName(ev(id).d)}, ${at(ev(id).a)}`); return; } if (a) return aside(a.dataset.aside); if (k) return arm?.id === k.dataset.card ? drop0() : take(k.dataset.card);
+    if (arm) { const cl = under(c.clientX, c.clientY); if (cl && set(cl.dataset.d, minute(cl, c.clientY) - 15) && !matchMedia('(pointer: coarse)').matches) move(arm, spot.d, spot.a); else if (cl && shut(cl.dataset.d)) ui.say('The office is closed'); return; }
+    const e = t.closest('.g .e'); if (e) info(e); });
+  $('#put-x').onclick = drop0; $('#put-ok').onclick = () => { if (arm && spot) move(arm, spot.d, spot.a); }; $('#put-n').onclick = () => { const f = firstFree(arm, spot?.d ?? days()[0], (spot?.a ?? 510) + 30); if (!f) return ui.toast('No free time in the next three weeks'); if (!days().includes(f.d)) { from = Math.floor(ALL.indexOf(f.d) / n) * n; draw(); } set(f.d, f.a); };
+  document.addEventListener('keydown', (k) => {
+    if (k.key === 'Escape') { if (drag?.on) { end(false); k.preventDefault(); } else if (arm) { drop0(); k.preventDefault(); } return; }
+    if (arm && spot && !k.target.closest('.put, .bar')) { const m = { ArrowUp: [0, -STEP], ArrowDown: [0, STEP], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }[k.key]; if (m) { k.preventDefault(); let i = ALL.indexOf(spot.d) + m[0]; while (ALL[i] && shut(ALL[i])) i += m[0]; if (ALL[i]) { if (!days().includes(ALL[i])) { from = Math.max(0, from + m[0] * n); draw(); } set(ALL[i], spot.a + m[1]); ui.say(when(spot.d, spot.a, spot.a + arm.b - arm.a)); } } if (k.key === 'PageDown' || k.key === 'PageUp') { k.preventDefault(); page(k.key === 'PageDown' ? 1 : -1); } if (k.key === 'Enter') { k.preventDefault(); move(arm, spot.d, spot.a); } return; }
+    if (!g.contains(document.activeElement)) return; const b = document.activeElement.closest('.e'); if (b && k.key.toLowerCase() === 'x' && !k.metaKey && !k.ctrlKey && mine(ev(b.dataset.e))) { k.preventDefault(); aside(b.dataset.e); } else if (k.key.startsWith('Arrow') && walk(g, k.key)) k.preventDefault();
+  });
+  let w = innerWidth; addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; draw(); } });
+  const s = ui.state; held = s === 'nothing-aside' ? [] : s === 'several' ? ['stock', 'lunch', 'call'] : ['stock']; if (innerWidth < 640 && s === 'default') from = 2; if (s === 'another-week' || s === 'placing') from = 5; tray(); draw(); if (s === 'placing') take('stock');
+}
+</script>
+</body>
+</html>

@@ -2,7 +2,7 @@
   "id": "returns-refunds",
   "name": "Returns and refunds",
   "section": "commerce-admin",
-  "job": "Take something back and return the right amount of money.",
+  "job": "Take something back, send a new one, or return the right amount of money.",
   "summary": "Refund by item, amount or agreement, handle returns and exchanges, check what comes back, and track the money.",
   "usefulness": 63,
   "aka": [
@@ -28,7 +28,18 @@
     "partial refund offer",
     "refund proposal",
     "return by order number and email",
-    "settlement offer"
+    "settlement offer",
+    "replacement order",
+    "reship",
+    "free replacement",
+    "no-charge order",
+    "resend lost order",
+    "advance replacement",
+    "advanced exchange",
+    "instant exchange",
+    "cross-shipping",
+    "exchange now, return later",
+    "card hold"
   ],
   "tags": [
     "orders",
@@ -82,6 +93,16 @@
       "if": "The buyer may keep a faulty thing for less, but has to agree",
       "use": "part-refund-the-buyer-accepts",
       "because": "The offer has an end date, and money moves only after a yes."
+    },
+    {
+      "if": "Something was lost or broken and the customer wants it again, not the money",
+      "use": "send-a-new-one-free",
+      "because": "Only those lines go out again at no charge, with the reason and who pays for it."
+    },
+    {
+      "if": "People should not wait for an exchange, and the item is worth protecting",
+      "use": "new-one-before-the-old-is-back",
+      "because": "The new one leaves today, and a hold on the card covers you if the old one never comes."
     }
   ],
   "compare": {
@@ -165,6 +186,22 @@
         "Small faults, late work",
         "Very good, two buttons",
         "Medium: two sides, end date"
+      ],
+      "send-a-new-one-free": [
+        "Shop staff",
+        "The items of one order",
+        "Yes, new ones go out",
+        "Lost, broken or wrong parcels",
+        "Good, long page",
+        "Medium: claims, linked orders"
+      ],
+      "new-one-before-the-old-is-back": [
+        "The customer, and staff",
+        "One item to exchange",
+        "Yes, at once",
+        "Exchanges that cannot wait",
+        "Very good, one decision",
+        "High: card holds, reminders"
       ]
     }
   },
@@ -191,7 +228,9 @@
     "A refund to a closed card that fails silently. Say that no money has arrived and offer another way.",
     "An empty field where the bank reference should be. It can come 7 working days later, so say when, and what to do until then.",
     "Telling a stranger that the number is right but the email is wrong. Say only that the two do not belong together.",
-    "Paying a part refund before the customer agreed. Many see it as a first step, not as the end."
+    "Paying a part refund before the customer agreed. Many see it as a first step, not as the end.",
+    "Sending something again without a link to the first order. Nobody sees that it is the third time.",
+    "A hold on a card that runs out before the last day to return. Ask your payment service how long it stands, and renew it or shorten the time."
   ],
   "usedIn": [
     "shop-orders-screen",
@@ -209,7 +248,8 @@
     "customer-profiles",
     "policy-pages",
     "multi-step-forms",
-    "order-detail-pages"
+    "order-detail-pages",
+    "shipments"
   ],
   "sources": [
     {
@@ -369,6 +409,22 @@
       "url": "https://www.paypal.com/sb/cshelp/article/how-do-i-accept-or-deny-a-partial-refund-help179",
       "publisher": "PayPal",
       "howUsed": "The seller offers a part, the buyer accepts or names another amount, and the offer ends after 10 days. Basis for part-refund-the-buyer-accepts.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Instant exchange",
+      "url": "https://support.returngo.ai/instant-exchange",
+      "publisher": "ReturnGO",
+      "howUsed": "The full price plus fees is held, price differences are taken from it when the return moves, the rest is released, and the full amount is charged when nothing comes back. Basis for new-one-before-the-old-is-back.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "How to create a replacement order in Shopify",
+      "url": "https://www.eesel.ai/blog/en/shopify-replacement-order.md",
+      "publisher": "eesel",
+      "howUsed": "A copy of the order with everything taken off, checking the address and earlier losses first, and what it does to the stock count. Basis for send-a-new-one-free.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1424,6 +1480,238 @@
       ],
       "height": 680,
       "width": "container",
+      "apps": [
+        "commerce"
+      ]
+    },
+    {
+      "id": "send-a-new-one-free",
+      "name": "Replacement order (send it again free)",
+      "usefulness": 50,
+      "idea": "Pick the items that go out again at no charge, say what went wrong and who pays for it.",
+      "bestFor": "Parcels that were lost, broken, incomplete or wrong, when the customer still wants the goods.",
+      "avoidWhen": "The customer wants the money, or another size because it does not fit. Use a refund or an exchange.",
+      "tradeoffs": {
+        "gains": [
+          "The customer has it days sooner than with a refund and a new order",
+          "The cost goes to the courier or supplier who caused it",
+          "The first order shows every time something was sent again"
+        ],
+        "costs": [
+          "Somebody has to follow the claim",
+          "Can be abused if nobody sees earlier replacements",
+          "Takes stock that other orders may need"
+        ]
+      },
+      "seenIn": [
+        "Shopify"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "\"Send items from order 6214 again\", with who and when it was delivered",
+          "A warning when this order was sent again before",
+          "\"What went wrong?\": arrived damaged, never arrived, wrong item sent, missing from the parcel",
+          "The items of the order with a stepper and what is on the shelf",
+          "A sold-out item gets one more choice: something close to it, or wait for it",
+          "\"Who pays for it?\": the courier, the supplier, or us",
+          "Beside them: number 6214-A, $0.00 to pay, what it costs and who that goes to, address and day, and the button"
+        ],
+        "flow": [
+          "Open it from the order",
+          "Choose what went wrong. It proposes who pays; \"Never arrived\" also chooses all items",
+          "Set how many of each go out again",
+          "Check the address and the day",
+          "Press \"Send 2 items free\". The page shows the new number, the reason, the claim and what happens to the old goods"
+        ],
+        "behaviour": [
+          "Never more than were bought",
+          "The replacement has its own number tied to the first: 6214-A, then 6214-B",
+          "Damaged and lost go to the courier, wrong and missing to us. Whoever changes it by hand keeps that choice",
+          "The cost is what you paid for the goods plus postage, not the shop price",
+          "A lost parcel needs a tick that the address is right. An order that was sent again before needs a tick that somebody looked",
+          "An item that is sold out never blocks the page. Waiting moves the day for the whole parcel, and says so",
+          "The customer pays nothing and gets an email with the new day",
+          "It can be cancelled until it is packed"
+        ],
+        "states": [
+          "Default: two items, broken",
+          "Nothing chosen: the button is off and says \"Choose what to send\"",
+          "Lost parcel: everything chosen, address to confirm",
+          "Sold out: a substitute or the day it comes in",
+          "Sent before: warning, number 6214-B, one more tick",
+          "Done: everything about the replacement on one page"
+        ],
+        "keyboard": [
+          "Left and right: what went wrong",
+          "Up and down in a quantity: one more, one fewer",
+          "Space: the tick box",
+          "Enter on the button: sends, or goes to the tick box that is missing"
+        ],
+        "phone": "One column. Reasons two by two, the stepper under the name, the button fixed at the bottom.",
+        "a11y": [
+          "Reasons and payers are radio groups with their question as name",
+          "Each stepper is named after its item",
+          "After sending, the focus goes to the title of the result"
+        ],
+        "copy": [
+          "\"Send 2 items free\", never \"Create order\"",
+          "\"Claim from the courier $76.30\"",
+          "\"If they turn up, she can send them back free\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same page in one column; the photo of the damage comes from the customer's message"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "At the packing table: scan the broken item and print the new label"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "Only for asking: \"Has order 6214 been sent again?\""
+        }
+      ],
+      "alternatives": [
+        "item-by-item-refund",
+        "refund-exchange-or-store-credit",
+        "new-one-before-the-old-is-back",
+        "shipments/refused-at-the-door"
+      ],
+      "states": [
+        "default",
+        "nothing-chosen",
+        "lost-parcel",
+        "sold-out",
+        "sent-before",
+        "done"
+      ],
+      "height": 820,
+      "width": "full",
+      "apps": [
+        "commerce",
+        "support"
+      ]
+    },
+    {
+      "id": "new-one-before-the-old-is-back",
+      "name": "Advance exchange with a card hold",
+      "usefulness": 40,
+      "idea": "The new one leaves today; a hold on the card is charged only if the old one does not come back.",
+      "bestFor": "Wrong sizes, faulty devices and anything people need every day, from shops that can hold money on a card.",
+      "avoidWhen": "The item is cheap enough to send without a hold, or your payment service cannot hold money long enough.",
+      "tradeoffs": {
+        "gains": [
+          "No week without the thing",
+          "The sale stays, and the size is not sold out meanwhile",
+          "You are covered when nothing comes back"
+        ],
+        "costs": [
+          "A hold frightens people: it has to be explained",
+          "The hold takes room on the card",
+          "Needs reminders and somebody who can give more days"
+        ]
+      },
+      "seenIn": [
+        "ReturnGO"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "\"Get size 40 now, send size 39 back later\", with both items side by side",
+          "Two ways: today with a hold, or when the old pair is back without one",
+          "\"What happens\": leaves today, last day to drop off, the hold goes away",
+          "Beside it \"Held, not charged\", the amount and the card, then the last day and the day it would be charged",
+          "A tick box to agree, and \"Hold $134.10 and send it\"",
+          "Afterwards a page with the days left, the return code, and what is on hold"
+        ],
+        "flow": [
+          "The customer has chosen the exchange and the new size",
+          "Choose today or later. Amount, days and button change",
+          "Agree and press the button. The bank is asked for the hold; only when it says yes is the new one sent",
+          "The page shows how many days are left and the code for the parcel shop",
+          "The parcel shop scans the old one. The hold is released at once, before it reaches the shop",
+          "Not scanned by the last day: the amount is charged the day after, and the page says how to get it back"
+        ],
+        "behaviour": [
+          "The hold is the price of the new item. For a dearer one, only the difference is charged when the old one is scanned, and the rest is released",
+          "The last day is a date, 14 days from today, and stands on every page and message",
+          "Dropping off counts, not arriving: the customer cannot speed up the courier",
+          "Seven more days can be asked for once, without a reason",
+          "Reminders go out a week and two days before the last day",
+          "When the bank refuses, nothing is held and nothing is sent. Another card or the ordinary exchange stay open",
+          "After a charge the old one can still come back for 14 days, and the money is returned",
+          "The shop sees all open holds, the most urgent first, and can give days or release a hold. A release waits 10 seconds for Undo",
+          "Ask the payment service how long a hold may stand, and renew it when the last day is later"
+        ],
+        "states": [
+          "Default: the hold is explained, nothing agreed yet",
+          "Dearer item: hold for the new price, and what is charged of it",
+          "Wait instead: $0.00 and no hold",
+          "Card refused: nothing held, nothing sent",
+          "New one sent: 14 days left and the code",
+          "Two days left: the same in the warning colour",
+          "Hold released: what was held and what was charged",
+          "Charged: how to get the money back",
+          "Shop view: all open exchanges with amount and last day"
+        ],
+        "keyboard": [
+          "Up and down: now or later",
+          "Space: agree",
+          "Enter on the button: holds and sends, or goes to the tick box"
+        ],
+        "phone": "One column: items, choice, steps, amount. The button with the amount stays at the bottom. The code is large enough to scan from the screen.",
+        "a11y": [
+          "The two ways are a radio group",
+          "The amount, the last day and the charge day are plain text next to the tick box",
+          "The bar of days left has its number in words above it"
+        ],
+        "copy": [
+          "\"Held, not charged\"",
+          "\"Size 39 not on its way by Monday 11 January? Then $134.10 is charged on Tue 12 Jan.\"",
+          "Never only \"authorisation\" or \"pre-auth\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same page; the return code opens from the wallet or the reminder"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "The return code to scan, and \"2 days left\""
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "Reminders with the date in the subject and the code inside"
+        }
+      ],
+      "alternatives": [
+        "refund-exchange-or-store-credit",
+        "self-service-return-request",
+        "send-a-new-one-free"
+      ],
+      "states": [
+        "default",
+        "dearer-item",
+        "wait-instead",
+        "card-refused",
+        "new-one-sent",
+        "two-days-left",
+        "hold-released",
+        "charged",
+        "shop-view"
+      ],
+      "height": 800,
+      "width": "full",
       "apps": [
         "commerce"
       ]

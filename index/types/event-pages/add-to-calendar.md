@@ -3,7 +3,7 @@
 
 One button opens a short menu: your web calendar, a calendar file, or follow all dates.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Everything with a date that people have booked or want to remember: events, appointments, webinars, deadlines, deliveries.
@@ -84,7 +84,6 @@ The button is as wide as the screen and the menu comes up from the bottom with r
 - watch: No adding there: the entry arrives with the calendar of the phone.
 - voice: "Put it in my calendar", answered with day and hour.
 - tv: A code to scan, which opens the same menu on the phone.
-- Equivalent to [Artist page with tour dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-libraries/tour-dates.md) in Music libraries and playlists: The concert nearest to you comes first, then all dates with tickets, then the news.
 
 ## Also consider
 
@@ -93,3 +92,4 @@ The button is as wide as the screen and the menu comes up from the bottom with r
 - [Full event form](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors/full-event-form.md) in Event forms and repeats: One page with every field: title, time, repeat, place and notes, with the people beside it.
 - Alternative to [My own programme for the day](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages/my-programme.md): Your marked talks as one day: how far to walk between rooms, what overlaps, and what fits in the gaps.
 - Alternative to [Form closed page with the next date](https://mj1618.github.io/handfeel-ux-atlas/index/types/closed-or-not-eligible-pages/form-closed-with-next-date.md) in Closed, full or not eligible: Says that applications are closed, and shows the day they open again, large.
+- Alternative to [Save the date](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages/save-the-date.md): Months ahead: the day, a button that puts it in the calendar, and where to send the invitation.

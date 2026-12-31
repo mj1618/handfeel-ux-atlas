@@ -4,7 +4,7 @@
 Find the way from A to B, or put places into days.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 39 of 100, which is how likely a normal product needs this. Also called: journey planner, route planner, public transport planner, transit planner, directions, timetable search, trip planner, itinerary builder, day planner, holiday planner, travel planner, trip builder, day trip planner, leave now or arrive by, transit route results, connection list, line by line steps, trip details, journey details, itinerary steps, map with sheet, directions map, alternative routes, route on a map, step off alert, GO mode, turn by turn for transit, live navigation, days beside the map, day plan with map route, trip board, add from a link, bucket list planner, trip wishlist, draft made for you, AI trip planner, itinerary generator, draft to adjust, plan together and vote, trip poll, group trip planner.
+9 options, most useful first. Usefulness 39 of 100, which is how likely a normal product needs this. Also called: journey planner, route planner, public transport planner, transit planner, directions, timetable search, trip planner, itinerary builder, day planner, holiday planner, travel planner, trip builder, day trip planner, leave now or arrive by, transit route results, connection list, line by line steps, trip details, journey details, itinerary steps, map with sheet, directions map, alternative routes, route on a map, step off alert, GO mode, turn by turn for transit, live navigation, days beside the map, day plan with map route, trip board, add from a link, bucket list planner, trip wishlist, draft made for you, AI trip planner, itinerary generator, draft to adjust, plan together and vote, trip poll, group trip planner, route preferences, route options, avoid tolls, avoid ferries, avoid motorways, step-free route, accessible route, wheelchair accessible route.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -12,6 +12,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people ask "when do I leave, and which way?": **Route list with time bars** (`route-list-with-time-bars`). Bars on one time axis show waiting, walking and changes without reading.
 - If the way is chosen, and people need to follow or print it: **Step-by-step directions** (`step-by-step-directions`). Each stop, platform and change stands in the order it happens.
 - If where the way runs matters, or people compare car, bike, foot and transit: **Map with route alternatives** (`map-with-route-sheet`). The other ways are on the map with their minutes. Press one to take it.
+- If some people cannot use stairs, or will not pay tolls: **Route preferences** (`avoid-stairs-or-tolls`). They say it once, every route keeps to it, and they see what it costs in minutes.
 - If people are on the way and do not know the stops: **Live directions with a get-off alert** (`get-off-alert`). It shows one thing at a time and calls before the stop.
 - If the places are known and the question is whether a day works: **Day plan beside a map** (`day-plan-beside-map`). Times, ways between and closed doors are worked out from the order.
 - If people are still collecting, from links and tips: **Ideas first, then days** (`ideas-first-trip-board`). An idea needs no date. Days fill up later, and show how full they are.
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Map with route alternatives | Where does it run, and how else? | Lines on a map | Two places | Weak without saved maps | Good, with a sheet | High: map, routes, sheet |
 | Day plan beside a map | Does this day work? | List of times, route on map | Places must be chosen | List works, map does not | Good, list or map | High: hours, travel times, order |
 | Step-by-step directions | What do I do, in order? | One line with stops | None, the way is chosen | Good: saved or printed | Very good | Low, given the journey |
+| Route preferences | Which way can I take? | Arrival, and what it costs | One switch, kept for good | Needs a new search | Good, settings below the ways | High: lifts, steps, tolls per way |
 | Suggested itinerary to adjust | What is a good plan here? | Three full days | Two answers | Needs a connection | Good, days below each other | High: good place data |
 | Live directions with a get-off alert | What now? | One order in large type | One press | Counts by the timetable | Made for it | High: position, alerts, recovery |
 | Ideas first, then days | What could we do? | Ideas beside empty days | One link or name | List works | Fair: one column at once | Medium: dragging, reading links |
@@ -53,22 +55,27 @@ The day as a list of times, its route on the map. Drag a place and all times fol
 One journey as a vertical line: each stop, platform, walk and change in order. Best for: Following a chosen journey, sending it to somebody, or printing it for a visit. Avoid when: People still compare ways, or need to be told at the right moment.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners/step-by-step-directions.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/journey-planners/previews/step-by-step-directions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/journey-planners/previews/step-by-step-directions-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/journey-planners/step-by-step-directions.html)
 
-### 5. Suggested itinerary to adjust (`suggested-itinerary`)
+### 5. Route preferences (`avoid-stairs-or-tolls`)
+
+Switch off stairs, long walks, tolls or ferries once. Every route follows, with the minutes it costs. Best for: Transit and map apps, city and venue sites, and anybody with a pram, a wheelchair or heavy bags. Avoid when: There is one way only, or your data does not know about lifts, steps and tolls.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners/avoid-stairs-or-tolls.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/journey-planners/previews/avoid-stairs-or-tolls.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/journey-planners/previews/avoid-stairs-or-tolls-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/journey-planners/avoid-stairs-or-tolls.html)
+
+### 6. Suggested itinerary to adjust (`suggested-itinerary`)
 
 You get three planned days at once. Keep what you like and swap the rest. Best for: People who do not know the place, short trips, city and hotel sites. Avoid when: People have a fixed list, or the data on places is thin.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners/suggested-itinerary.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/journey-planners/previews/suggested-itinerary.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/journey-planners/previews/suggested-itinerary-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/journey-planners/suggested-itinerary.html)
 
-### 6. Live directions with a get-off alert (`get-off-alert`)
+### 7. Live directions with a get-off alert (`get-off-alert`)
 
 One instruction at a time. It counts the stops and calls you before yours. Best for: Travellers in a city they do not know, long rides, people who read or sleep on the way. Avoid when: The product cannot know the position or the timetable.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners/get-off-alert.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/journey-planners/previews/get-off-alert.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/journey-planners/previews/get-off-alert-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/journey-planners/get-off-alert.html)
 
-### 7. Ideas first, then days (`ideas-first-trip-board`)
+### 8. Ideas first, then days (`ideas-first-trip-board`)
 
 Collect places from links in one column. Drag them to a day when you are ready. Best for: Early planning, and people who collect from articles, videos and friends. Avoid when: The order and the hours matter more than the choice.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners/ideas-first-trip-board.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/journey-planners/previews/ideas-first-trip-board.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/journey-planners/previews/ideas-first-trip-board-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/journey-planners/ideas-first-trip-board.html)
 
-### 8. Group vote on places (`group-vote-on-places`)
+### 9. Group vote on places (`group-vote-on-places`)
 
 Everybody says yes or no to each place. What most people want goes in. Best for: Friends, families and teams of 3 to 8 who plan together. Avoid when: One person decides, or the group has fewer than three people.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners/group-vote-on-places.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/journey-planners/previews/group-vote-on-places.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/journey-planners/previews/group-vote-on-places-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/journey-planners/group-vote-on-places.html)
@@ -86,6 +93,8 @@ Everybody says yes or no to each place. What most people want goes in. Best for:
 - Dragging as the only way to move a place. Give a menu too, for fingers and keyboards.
 - A new draft that throws away what people already liked. What is kept must stay.
 - Counting a missing vote as a no.
+- Leaving out ways without a word. Say how many, why, and let people take one anyway.
+- “Accessible” as one switch. Stairs, long walks and changes are different needs.
 
 ## Often used with it
 

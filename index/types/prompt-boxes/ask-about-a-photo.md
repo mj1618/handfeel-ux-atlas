@@ -3,7 +3,7 @@
 
 Take or drop a photo, press the spot you mean and ask. The answer marks its places in the photo.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Things that are hard to name: damage, parts, shelves, plants, labels, error lights.
@@ -81,3 +81,4 @@ The photo sticks to the top, answers scroll below it. Take a photo opens the cam
 - [Prompt with attached context](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes/choose-what-it-reads.md): Type @ to add customers, reports or files to the question, and see how much still fits.
 - [Voice input](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes/talk-to-it.md): Press Speak, see your words appear, fix the doubtful one, then send.
 - [Ask about selected text](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers/ask-about-selected-text.md) in AI answers and sources: Select words in an answer and ask about them beside it. The main chat stays as it is.
+- Alternative to [Show it live](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes/show-it-live.md): Point the camera or share the screen and ask aloud. Freeze the picture to press a spot.

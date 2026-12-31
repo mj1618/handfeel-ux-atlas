@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play through time</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { max-width: 1040px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .head { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .head h1 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .head p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); } .tools .ui-segment button { white-space: nowrap; } .tools label { color: var(--text-muted); font-size: var(--fs-13); }
+  .plot { position: relative; height: 320px; border-radius: var(--r-sm); touch-action: pan-y; user-select: none; -webkit-user-select: none; } .plot > svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; }
+  .halo { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; } .mark { font: var(--fw-medium) 13px var(--font-ui); fill: var(--text); } .cross { stroke: var(--text); shape-rendering: crispEdges; } .is-now { fill: var(--text); font-weight: 600; }
+  .ui-chart__tip { z-index: 3; max-width: calc(100% - 8px); } .ui-chart__tip p { margin: 2px 0 0; color: var(--text-muted); }
+  .foot { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .foot b { color: var(--text); font-weight: var(--fw-medium); }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-6); } .plot { height: 260px; } }
+
+  /* this option */
+  .plot { height: 400px; touch-action: auto; } .year { font: 400 72px/1 var(--font-display); letter-spacing: -.03em; fill: var(--line-field); font-variant-numeric: tabular-nums; }
+  .bub { fill: color-mix(in oklab, var(--c1) 34%, var(--surface)); stroke: var(--c1); stroke-width: 1.5; } .bub.is-in { fill: var(--c2); stroke: var(--text); } .trail { fill: none; stroke: var(--c2); stroke-width: 2; } .step { fill: var(--c2); stroke: var(--surface); stroke-width: 1.5; } .nm { font: var(--fw-medium) 13px var(--font-ui); fill: var(--text); pointer-events: none; } .is-out { fill: var(--text-muted); font-weight: 400; } .ax { font: 13px var(--font-ui); fill: var(--text-muted); }
+  .hit { position: absolute; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; transform: translate(-50%, -50%); } .hit:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .hit:hover { box-shadow: 0 0 0 2px var(--text); }
+  .player { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 12px 16px; border: 1px solid var(--line); border-radius: var(--r-lg); } .player .ui-btn--xl { width: 48px; padding: 0; } .slide { display: grid; gap: 2px; min-width: 0; } .slide .ui-range { width: 100%; margin: 0; } .marks { display: flex; justify-content: space-between; padding-inline: 0; } .marks span { width: 20px; text-align: center; font-size: 12px; line-height: 16px; color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; display: flex; justify-content: center; } .marks .is-now { color: var(--text); font-weight: 600; }
+  @media (max-width: 640px) { .plot { height: 350px; } .year { font-size: 48px; } .player { grid-template-columns: auto minmax(0, 1fr); padding: 12px; gap: 12px; } .player .ui-segment { grid-column: 1 / -1; } .player .ui-segment button { flex: 1; } .marks span:nth-child(odd) { visibility: hidden; } .marks span:last-child, .marks span:first-child { visibility: visible; } .marks span:nth-child(2) { visibility: hidden; } .tools, .tools .ui-select { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <header class="head"><div><h1>Orders and average order, by product group</h1><p>2015 to 2026. A larger circle means more net sales.</p></div><div class="tools"><span class="ui-select"><select id="who" aria-label="Follow a product group"></select></span></div></header>
+  <div class="plot" id="plot"><svg aria-hidden="true"></svg><div id="hits"></div></div>
+  <div class="player" role="group" aria-label="Play through the years"><button class="ui-btn ui-btn--primary ui-btn--xl" type="button" id="play"></button><div class="slide"><input class="ui-range" type="range" id="at" min="0" max="11" step="1" aria-label="Year"><div class="marks" id="marks" aria-hidden="true"></div></div><span class="ui-segment" role="group" aria-label="Speed" id="speed"><button aria-pressed="false" data-value="0.5">Slow</button><button aria-pressed="true" data-value="1">Normal</button><button aria-pressed="false" data-value="2">Fast</button></span></div>
+  <p class="foot" id="foot"></p>
+</main>
+
+<script>
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+  const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n)), sum = (a) => a.reduce((t, v) => t + v, 0);
+  const whole = (n) => Math.abs(Math.round(n)).toLocaleString('en-AU'), dollars = (n) => `${Math.round(n) < 0 ? '−' : ''}$${whole(n)}`;
+  const tick = (n) => `${n < 0 ? '−' : ''}$${Math.abs(n) >= 1000 ? `${+(Math.abs(n) / 1000).toFixed(1)}k` : Math.abs(n)}`;
+  const MON = ui.date.MONTHS, M3 = MON.map((m) => m.slice(0, 3)), DAY1 = ui.date.fromIso('2025-01-01');
+  const dateOf = (i) => ui.date.addDays(DAY1, i), dayNo = (iso) => { const [y, m, d] = iso.split('-').map(Number); return Math.round((Date.UTC(y, m - 1, d) - Date.UTC(2025, 0, 1)) / 864e5); };
+  const LAST = dayNo('2026-12-28'), short = (i, year) => { const d = dateOf(i); return `${d.getDate()} ${M3[d.getMonth()]}${year ? ` ${d.getFullYear()}` : ''}`; };
+  function dice(seed) { return () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  /* Round steps for the scale: 1, 2, 2.5 or 5 times a power of ten. */
+  function scale(lo, hi, parts = 4) { const raw = Math.max(1e-9, hi - lo) / parts, m = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].find((k) => k * m >= raw * .82) * m, r = (v) => +v.toFixed(6); return { step, bottom: r(Math.floor(lo / step + .001) * step), top: r(Math.ceil(hi / step - .001) * step) }; }
+  const path = (p) => (p.length ? `M${p.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join('L')}` : '');
+  /* Scale, grid and dates. Every option draws its own marks on top. */
+  function frame(plot, { n, lo = 0, hi, label, bold = () => false, now = null, fmt = tick, parts = 4, L = 48, R = 8, T = 16, B = 30, axis = true }) {
+    const W = plot.clientWidth, H = plot.clientHeight, { step, bottom, top } = scale(lo, hi, parts), slot = (W - L - R) / n, x = (i) => L + slot * (i + .5), y = (v) => T + (H - T - B) * (1 - (v - bottom) / (top - bottom)); let s = '';
+    if (axis) for (let v = bottom; v <= top + step / 9; v += step) { const z = Math.abs(v) < step / 9; s += `<line class="${z || bottom > 0 && v === bottom ? 'ui-chart__base' : 'ui-chart__grid'}" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text class="ui-chart__tick" x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${fmt(z ? 0 : +v.toFixed(6))}</text>`; }
+    const names = [...Array(n)].map((_, i) => label(i)), wide = Math.max(...names.map((t) => t.length)) * 6.6 + 14, every = [1, 2, 3, 4, 6, 7, 14, 28, 56].find((k) => k * slot >= wide) ?? n;
+    s += names.map((t, i) => (i === now || (n - 1 - i) % every === 0 && (now === null || Math.abs(now - i) >= every) ? `<text class="ui-chart__tick${i === now || bold(i) ? ' is-now' : ''}" x="${clamp(x(i), L + 4, W - R - t.length * 2)}" y="${H - 8}" text-anchor="middle">${t}</text>` : '')).join('');
+    return { W, H, L, R, T, B, x, y, slot, bottom, top, step, s, at: (px) => clamp(Math.floor((px - L) / slot), 0, n - 1) };
+  }
+  const paint = (plot, g, s) => { const el = $('svg', plot); el.setAttribute('viewBox', `0 0 ${g.W} ${g.H}`); el.innerHTML = s; };
+  const bar = (x, w, y0, y1, cls, more = '') => { const h = Math.max(0, y0 - y1), r = Math.min(3, h, w / 2); return `<path class="${cls}" d="M${x - w / 2} ${y0}v${r - h}q0-${r} ${r}-${r}h${w - 2 * r}q${r} 0 ${r} ${r}v${h - r}z" ${more}/>`; };
+  function placeTip(tip, x, W, html, top = 4) { tip.hidden = false; tip.innerHTML = html; tip.style.top = `${top}px`; const w = tip.offsetWidth; tip.style.left = `${clamp(x > W / 2 ? x - w - 12 : x + 12, 0, Math.max(0, W - w))}px`; }
+  /* Reading a point: mouse, finger and arrow keys all go through here. */
+  function reader(el, { count, at, read, press, page = 3 }) {
+    el.setAttribute('role', 'slider'); el.tabIndex = 0; el.setAttribute('aria-valuemin', 1);
+    let i = null; const go = (v) => { if (v !== i) { i = v; read(i); } }, from = (e) => clamp(at(e.clientX - el.getBoundingClientRect().left), 0, count() - 1), own = (e) => !e.target.closest('button');
+    el.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' && own(e)) go(from(e)); });
+    el.addEventListener('pointermove', (e) => { if (own(e)) go(from(e)); else if (e.pointerType === 'mouse') go(null); });
+    el.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') go(null); });
+    document.addEventListener('pointerdown', (e) => { if (i !== null && !e.composedPath().includes(el)) go(null); });
+    if (press) el.addEventListener('click', (e) => { if (own(e)) press(from(e), e); });
+    el.addEventListener('focus', () => { if (el.matches(':focus-visible')) go(i ?? count() - 1); });
+    el.addEventListener('blur', () => go(null));
+    el.addEventListener('keydown', (e) => {
+      if (e.target !== el) return; const k = i ?? count() - 1, to = { ArrowLeft: k - 1, ArrowDown: k - 1, ArrowRight: k + 1, ArrowUp: k + 1, PageDown: k - page, PageUp: k + page, Home: 0, End: count() - 1 }[e.key];
+      if (to !== undefined) { e.preventDefault(); go(clamp(to, 0, count() - 1)); } else if (e.key === 'Escape' && i !== null) { e.preventDefault(); go(null); } else if (press && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); press(k, e); }
+    });
+    return { get i() { return i; }, go };
+  }
+  const says = (el, name, i, n, text) => { el.setAttribute('aria-label', name); el.setAttribute('aria-valuemax', n); el.setAttribute('aria-valuenow', i + 1); el.setAttribute('aria-valuetext', text); };
+  const pick = (id, value) => $$(`#${id} button`).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === value)));
+  /* A homewares business. Every order from 1 January 2025 to 28 December 2026, made by rule. Each figure in each option is added up from these. */
+  const CHANNEL = [['Online store', .52], ['City shop', .26], ['Marketplace', .14], ['Wholesale', .08]], GROUP = [['Bedding', .22, 148], ['Lighting', .19, 126], ['Tableware', .24, 64], ['Rugs', .1, 232], ['Storage', .14, 52], ['Candles and gifts', .11, 31]];
+  const COUNTRY = [['Australia', .6], ['New Zealand', .17], ['United Kingdom', .1], ['United States', .07], ['Singapore', .03], ['Germany', .02], ['Japan', .01]], DEVICE = [['Phone', .57], ['Computer', .36], ['Tablet', .07]];
+  const FIRST = ['Amelia', 'Noah', 'Priya', 'Tomas', 'Grace', 'Hugo', 'Mei', 'Oscar', 'Leila', 'Daniel', 'Ines', 'Kofi', 'Ruth', 'Samir', 'Bernadette', 'Yuki'], FAMILY = ['Clarke', 'Nguyen', 'Raghunathan', 'Novak', 'Oyelaran', 'Whitfield', 'Tan', 'Costa', 'Haddad', 'McAllister', 'Berg', 'Mensah', 'Petrov', 'Sato', 'Okafor-Lindqvist'];
+  const ORDERS = (() => {
+    const r = dice(20261228), from = (list) => { let k = r(); return list.find((e) => (k -= e[1]) < 0) ?? list[0]; }, out = [], SEASON = [.84, .8, .88, .92, 1, .93, .9, .95, 1, 1.06, 1.3, 1.32], WEEK = [.9, 1.04, .96, .98, 1, 1.1, 1.08];
+    const fri = { 2025: dayNo('2025-11-28'), 2026: dayNo('2026-11-27') }, out1 = dayNo('2026-10-14'), out2 = dayNo('2026-10-16'), sale1 = dayNo('2026-09-01'), sale2 = dayNo('2026-09-14');
+    for (let i = 0; i <= LAST; i++) {
+      const d = dateOf(i), m = d.getMonth(), dd = d.getDate(), f = fri[d.getFullYear()]; let n = 8.2 * SEASON[m] * WEEK[d.getDay()] * (1 + .2 * i / 365) * (.8 + r() * .4);
+      if (i >= f - 4 && i <= f + 3) n *= i === f ? 2.7 : 1.7; if (i >= sale1 && i <= sale2) n *= 1.55; if (m === 11 && dd === 25) n = 1.2; if (m === 11 && dd > 25) n *= .8; if (i === LAST) n *= .95;
+      for (let k = Math.round(n); k > 0; k--) {
+        const c = from(CHANNEL)[0], g = from(GROUP), h = 7 + Math.floor((r() + r()) * 7.5); if (c === 'Online store' && i >= out1 && i <= out2) continue;
+        out.push({ day: i, hour: i === LAST ? Math.min(h, 14) : h, min: Math.floor(r() * (i === LAST ? 40 : 60)), who: `${FIRST[Math.floor(r() * FIRST.length)]} ${FAMILY[Math.floor(r() * FAMILY.length)]}`, channel: c, group: g[0], country: c === 'City shop' ? 'Australia' : from(COUNTRY)[0], device: c === 'City shop' || c === 'Wholesale' ? 'Not online' : from(DEVICE)[0], total: Math.round(g[2] * (.5 + r() * 1.1) * (c === 'Wholesale' ? 3.2 : 1) * 20) / 20 });
+      }
+    }
+    out.sort((a, b) => a.day - b.day || a.hour - b.hour || a.min - b.min).forEach((o, k) => { o.no = 1001 + k; });
+    return out;
+  })();
+  const perDay = (test = () => true) => { const a = Array(LAST + 1).fill(0); ORDERS.forEach((o) => { if (test(o)) a[o.day] += o.total; }); return a; };
+  const perMonth = (year, test = () => true) => { const a = Array(12).fill(0); ORDERS.forEach((o) => { const d = dateOf(o.day); if (d.getFullYear() === year && test(o)) a[d.getMonth()] += o.total; }); return a; };
+  /* 2025 and 2026 are added up from the orders. The years before are the first ten years of the same shop, by group: share of the orders of 2025, share of its average order. */
+  const S = ui.state ?? 'default', NAMES = GROUP.map((x) => x[0]), YEARS = [...Array(12)].map((_, i) => 2015 + i), FROM = { Bedding: [.06, .62], Lighting: [.03, 1.18], Tableware: [.3, .8], Rugs: [.02, .52], Storage: [.02, .9], 'Candles and gifts': [.2, .74] }, WAVE = { Bedding: [0, .02, .05, .03, 0, -.04, .02, .05, .02, 0], Lighting: [0, 0, -.02, .04, .12, .2, .16, .08, .03, 0], Tableware: [0, .06, .14, .2, .18, .02, -.12, -.06, 0, 0], Rugs: [0, 0, 0, -.02, -.02, .02, .08, .14, .09, 0], Storage: [0, 0, .02, .04, .1, .32, .3, .16, .05, 0], 'Candles and gifts': [0, .04, .08, .08, .06, .02, 0, -.04, -.02, 0] };
+  const real = (n, y) => { const l = ORDERS.filter((o) => o.group === n && dateOf(o.day).getFullYear() === y); return [l.length, sum(l.map((o) => o.total)) / l.length]; };
+  const DATA = NAMES.map((name) => { const a = real(name, 2025), b = real(name, 2026), [q, p] = FROM[name], pts = YEARS.map((y, i) => { if (y === 2026) return b; if (y === 2025) return a; const t = i / 10, w = WAVE[name][i]; return [Math.round(a[0] * (q + (1 - q) * t ** 1.4 + w)), a[1] * (p + (1 - p) * t + w * .25)]; }); return { name, pts }; });
+  const plot = $('#plot'), svg = $('svg', plot), hits = $('#hits'), calm = matchMedia('(prefers-reduced-motion: reduce)'), N = 12;
+  let pos = { 'at-the-start': 0, 'at-the-end': 11, 'nothing-followed': 6 }[S] ?? 7, who = S === 'nothing-followed' || S === 'at-the-start' ? '' : 'Rugs', going = false, speed = 1, last = 0, raf = 0;
+  const mix = (d, t) => { const i = Math.min(N - 1, Math.floor(t)), f = t - i, a = d.pts[i], b = d.pts[Math.min(N - 1, i + 1)]; return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]; }, now = () => Math.round(pos);
+  const X = scale(0, Math.max(...DATA.flatMap((d) => d.pts.map((p) => p[0]))) * 1.06), Yy = scale(0, Math.max(...DATA.flatMap((d) => d.pts.map((p) => p[1]))) * 1.06), BIG = Math.max(...DATA.flatMap((d) => d.pts.map((p) => p[0] * p[1])));
+  /* The scales are fixed for all years, so that every movement is a real one. */
+  function draw() {
+    const W = plot.clientWidth, H = plot.clientHeight; if (!W) return; const L = 48, R = 16, T = 28, B = 48, x = (v) => L + (W - L - R) * v / X.top, y = (v) => T + (H - T - B) * (1 - v / Yy.top), rad = (p) => Math.max(5, Math.sqrt(p[0] * p[1] / BIG) * (W < 560 ? 26 : 40)); let s = `<text class="year" x="${W - R - 4}" y="${T + (W < 560 ? 58 : 84)}" text-anchor="end">${YEARS[now()]}</text>`;
+    for (let v = 0; v <= Yy.top + 1e-6; v += Yy.step) s += `<line class="${v ? 'ui-chart__grid' : 'ui-chart__base'}" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text class="ui-chart__tick" x="${L - 8}" y="${y(v) + 4}" text-anchor="end">$${v}</text>`;
+    for (let v = 0; v <= X.top + 1e-6; v += X.step * (W < 560 ? 2 : 1)) s += `<text class="ui-chart__tick" x="${x(v)}" y="${H - 28}" text-anchor="middle">${whole(v)}</text>`;
+    s += `<text class="ax" x="0" y="12">Average order</text><text class="ax" x="${W - R}" y="${H - 6}" text-anchor="end">Orders in the year</text>`;
+    const list = DATA.map((d) => ({ d, p: mix(d, pos), on: d.name === who })).sort((a, b) => a.on - b.on || b.p[0] * b.p[1] - a.p[0] * a.p[1]);
+    if (who) { const d = DATA.find((e) => e.name === who), done = d.pts.slice(0, Math.floor(pos) + 1), p = [...done, mix(d, pos)]; s += `<path class="trail" d="${path(p.map((q) => [x(q[0]), y(q[1])]))}"/>`; }
+    s += list.map(({ p, on }) => `<circle class="bub${on ? ' is-in' : ''}" cx="${x(p[0])}" cy="${y(p[1])}" r="${rad(p)}"/>`).join('');
+    if (who) { const d = DATA.find((e) => e.name === who); s += d.pts.slice(0, Math.floor(pos) + (pos % 1 ? 1 : 0)).map((q, i) => `<circle class="step" cx="${x(q[0])}" cy="${y(q[1])}" r="4"/>${i === 0 && pos > 1 ? `<text class="ui-chart__tick halo" x="${x(q[0]) + 8}" y="${y(q[1]) + 16}">${YEARS[i]}</text>` : ''}`).join(''); }
+    /* Names keep clear of each other: the followed one first, then the largest. */
+    const taken = [], rings = list.map(({ d, p }) => ({ d, x: x(p[0]), y: y(p[1]), r: rad(p) })); s += [...list].reverse().sort((a, b) => b.on - a.on).map(({ d, p, on }) => { const w = d.name.length * 7 + 8, r = rad(p), cx = x(p[0]), cy = y(p[1]); const spots = [[cx + r + 6, cy + 4, 'start'], [cx - r - 6, cy + 4, 'end'], [cx, cy - r - 7, 'middle'], [cx, cy + r + 16, 'middle']]; for (const [k, [tx, ty, a]] of [...spots, ...spots].entries()) { const x0 = a === 'start' ? tx : a === 'end' ? tx - w : tx - w / 2; if (x0 < L || x0 + w > W || ty < 30 || ty > H - B - 2 || taken.some((q) => x0 < q[2] && x0 + w > q[0] && ty - 13 < q[3] && ty + 4 > q[1]) || k < 4 && rings.some((q) => q.d !== d && x0 < q.x + q.r && x0 + w > q.x - q.r && ty - 11 < q.y + q.r && ty + 2 > q.y - q.r)) continue; taken.push([x0, ty - 13, x0 + w, ty + 4]); return `<text class="nm halo${who && !on ? ' is-out' : ''}" x="${tx}" y="${ty}" text-anchor="${a}">${d.name}</text>`; } return ''; }).join('');
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = s;
+    DATA.forEach((d, i) => { let b = hits.children[i]; if (!b) { b = document.createElement('button'); b.type = 'button'; b.className = 'hit'; b.dataset.n = d.name; hits.append(b); } const p = mix(d, pos), r = Math.max(16, rad(p)); b.style.cssText = `left:${x(p[0])}px;top:${y(p[1])}px;width:${r * 2}px;height:${r * 2}px;z-index:${100 - Math.round(r)}`; b.setAttribute('aria-pressed', d.name === who); if (!going) b.setAttribute('aria-label', `Follow ${d.name}. ${YEARS[now()]}: ${whole(p[0])} orders, ${dollars(p[1])} on average`); });
+  }
+  const at = $('#at'), text = () => { const d = DATA.find((e) => e.name === who), p = d?.pts[now()]; return d ? `${d.name} in ${YEARS[now()]}: ${whole(p[0])} orders, ${dollars(p[1])} on average, ${dollars(p[0] * p[1])} in all.` : 'Press a circle to follow it. Its way through the years is drawn.'; };
+  function sync(say) {
+    const y = YEARS[now()], end = pos >= N - 1; at.value = now(); at.setAttribute('aria-valuetext', `${y}${who ? `. ${text()}` : ''}`); $('#who').value = who; $$('#marks span').forEach((m, i) => m.classList.toggle('is-now', i === now()));
+    const name = going ? 'Pause' : end ? 'Play again from 2015' : 'Play', key = going ? 'pause' : end ? 'refresh' : 'play', b = $('#play'); if (b.dataset.k !== key) { b.dataset.k = key; b.innerHTML = ui.icon(key); b.setAttribute('aria-label', name); b.title = name; }
+    $('#foot').innerHTML = who ? `<b>${esc(text().split(':')[0])}:</b>${esc(text().split(':')[1])}` : text(); if (say) ui.say(`${y}. ${who ? text() : ''}`); draw();
+  }
+  /* One year takes 0.9 seconds. With reduced motion the chart steps from year to year instead of gliding. */
+  let hold = 0; function tickOn(t) { if (!going) return; const dt = Math.min(64, t - last); last = t; if (!window.hf?.paused) { if (calm.matches) { hold += dt * speed; if (hold > 1200) { hold = 0; pos = Math.min(N - 1, now() + 1); } } else pos = Math.min(N - 1, pos + dt / 900 * speed); } if (pos >= N - 1) stop(true); else { sync(); raf = requestAnimationFrame(tickOn); } }
+  function stop(end) { going = false; cancelAnimationFrame(raf); pos = end ? N - 1 : now(); sync(true); }
+  function play() { if (pos >= N - 1) pos = 0; going = true; hold = 0; last = performance.now(); sync(); raf = requestAnimationFrame(tickOn); }
+  $('#who').innerHTML = `<option value="">Follow nothing</option>${NAMES.map((n) => `<option value="${n}">Follow ${n.toLowerCase()}</option>`).join('')}`; $('#marks').innerHTML = YEARS.map((y) => `<span>${y}</span>`).join('');
+  $('#play').onclick = () => (going ? stop() : play()); at.addEventListener('input', () => { going = false; cancelAnimationFrame(raf); pos = +at.value; sync(); });
+  $('#speed').addEventListener('ui:change', (e) => { speed = +e.detail.value; }); $('#who').addEventListener('change', (e) => { who = e.target.value; sync(); });
+  hits.addEventListener('click', (e) => { const b = e.target.closest('.hit'); if (!b) return; who = who === b.dataset.n ? '' : b.dataset.n; sync(true); });
+  sync(); if (S === 'playing') { pos = 2; play(); } new ResizeObserver(draw).observe(plot);
+</script>
+</body>
+</html>

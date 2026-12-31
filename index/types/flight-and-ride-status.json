@@ -3,7 +3,7 @@
  "name": "Flight and ride status",
  "section": "calendar-booking",
  "job": "See where your flight or car is now, whether it is late, and what to do next.",
- "summary": "Flight status, driver on the way, every stop of a train, inbound plane, connections, shared trip, lock screen card.",
+ "summary": "Flight status, driver on the way, stops of a train, school bus, inbound plane, connections, shared trip, lock screen.",
  "usefulness": 35,
  "aka": [
   "flight tracker",
@@ -26,7 +26,15 @@
   "route stops",
   "train stops",
   "bus stops on the way",
-  "where is my train"
+  "where is my train",
+  "school bus tracker",
+  "school bus app",
+  "bus for parents",
+  "student scan",
+  "rider check-on",
+  "child on the bus",
+  "school bus route map",
+  "not riding today"
  ],
  "tags": [
   "flight",
@@ -37,7 +45,9 @@
   "map",
   "train",
   "bus",
-  "stops"
+  "stops",
+  "school",
+  "children"
  ],
  "decide": [
   {
@@ -69,6 +79,11 @@
    "if": "Somebody else waits: a pick-up, a parent, a host",
    "use": "shared-trip-page",
    "because": "It says when they have to leave home, not only when the plane lands."
+  },
+  {
+   "if": "Parents wait for a school bus, or want to know their child is on it",
+   "use": "child-on-the-school-bus",
+   "because": "It follows the child, not only the bus: on, off, or not there."
   },
   {
    "if": "Frequent flyers want to know before the airline says so",
@@ -133,6 +148,13 @@
     "Passenger on the way",
     "0",
     "Medium: times per stop"
+   ],
+   "child-on-the-school-bus": [
+    "Is my child on it?",
+    "Minutes, then each child",
+    "Parent, twice a day",
+    "0",
+    "High: scans, position, drivers"
    ]
   }
  },
@@ -156,11 +178,13 @@
   "A safety button behind a menu, or one that calls at once without showing where you are.",
   "Counting down to landing when the person waiting needs the time to leave home.",
   "A shared link that goes on after arrival.",
-  "Offering a new flight without saying what happens to the bag and what it costs."
+  "Offering a new flight without saying what happens to the bag and what it costs.",
+  "Saying “the bus left” when the news is that a child is not on it. Name the child first, and give a number to call."
  ],
  "usedIn": [
   "my-bookings-pages",
-  "ride-booking"
+  "ride-booking",
+  "parent-portals"
  ],
  "goesWith": [
   "status-trackers",
@@ -169,7 +193,8 @@
   "journey-planners",
   "maps",
   "notification-centres",
-  "mobile-tickets"
+  "mobile-tickets",
+  "parent-portals"
  ],
  "sources": [
   {
@@ -233,6 +258,22 @@
    "url": "https://tickets.railforums.co.uk/blog/check-live-status-across-trainsplit",
    "publisher": "RailUK Tickets",
    "howUsed": "Live time and platform for each stop of a journey.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Here Comes the Bus",
+   "url": "https://apps.apple.com/us/app/id981902595",
+   "publisher": "Apple App Store",
+   "howUsed": "Bus on a map, a message near the stop and when a child gets on or off with place and time, and cancelling a ride for a day. Basis for child-on-the-school-bus.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Ridership tracking",
+   "url": "https://www.schools.nyc.gov/school-life/transportation/nyc-school-bus-app/ridership-tracking",
+   "publisher": "New York City Public Schools",
+   "howUsed": "Children scan a pass getting on and off, and caregivers see both in the app. Basis for child-on-the-school-bus.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -506,7 +547,12 @@
     "safety",
     "arrived"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "flight-and-ride-status/child-on-the-school-bus",
+     "as": "alternative"
+    }
+   ],
    "path": "web/calendar-booking/flight-and-ride-status/ride-in-progress.html",
    "preview": "web/calendar-booking/flight-and-ride-status/previews/ride-in-progress.jpg",
    "previewSize": [
@@ -632,6 +678,10 @@
    "linkedFrom": [
     {
      "ref": "airline-train-and-bus-websites/transit-website-line-status-first",
+     "as": "alternative"
+    },
+    {
+     "ref": "flight-and-ride-status/child-on-the-school-bus",
      "as": "alternative"
     }
    ],
@@ -1140,9 +1190,132 @@
     760
    ],
    "previewPhone": "web/calendar-booking/flight-and-ride-status/previews/inbound-plane-tracker-phone.jpg"
+  },
+  {
+   "id": "child-on-the-school-bus",
+   "name": "School bus with child on or off",
+   "usefulness": 31,
+   "origin": "sourced",
+   "idea": "Minutes to your stop, each child as on or off the bus, and a button for “Not riding today”.",
+   "bestFor": "Schools, bus companies, day care and holiday camps that carry children.",
+   "avoidWhen": "Grown-ups ride by themselves: show the stops or the vehicle instead.",
+   "tradeoffs": {
+    "gains": [
+     "Answers “is my child on it?” without a call",
+     "One press tells the driver not to wait",
+     "A child who is missing is the headline, not a detail"
+    ],
+    "costs": [
+     "Every child has to scan, every time",
+     "Needs the position of the bus and a school that answers the phone"
+    ]
+   },
+   "seenIn": [
+    "Here Comes the Bus",
+    "NYC School Bus App"
+   ],
+   "spec": {
+    "anatomy": [
+     "Headline: minutes to your stop, or where the children are. Below: stop, time, minutes late",
+     "A row for each of your children: first name, sign and words (“Not on the bus yet”, “On the bus since 8:07 am”), and “Not riding today”",
+     "Map: the bus with its minutes, your stop, the way between; the school once they ride",
+     "Today: what happened and what comes, with times",
+     "Messages: 5 minutes away, on or off. “A child is not on the bus” is always sent"
+    ],
+    "flow": [
+     "Morning: open it, read the minutes, go to the stop",
+     "The bus is there, the children scan their card: “Noor and Theo got on, 8:07 am”, and the headline turns to the way to school",
+     "They get off at school: a second message, and the times stay in Today",
+     "“Not riding today”: choose this morning, this afternoon or all day, and press “Tell the driver”. The row says so and offers “Riding after all”"
+    ],
+    "behaviour": [
+     "Parents see only their own children and their own stop, never names of others",
+     "On and off come from the scan, never from the position of the bus",
+     "A child who is expected and has not scanned when the bus leaves school is the headline in red, with the time last seen, “Call the school” and “I know where he is”. The same for a child who gets off at another stop",
+     "“I know where he is” is told to the school and the driver, and can be undone",
+     "If nobody of the family rides, the bus does not stop, and the page says so",
+     "The minutes count down while the page is open; the time is a guess when the bus was not heard from for 3 minutes, and then the page gives an hour to be at the stop",
+     "“Not riding” closes when the bus is at the stop"
+    ],
+    "states": [
+     "Default: the bus is 6 minutes away",
+     "Not riding: one child stays at home",
+     "On the bus: both are on it",
+     "At school: both got off",
+     "Not on the bus: one child did not get on in the afternoon",
+     "Wrong stop: one child got off somewhere else",
+     "No signal: a guess, and when the bus was last heard"
+    ],
+    "keyboard": [
+     "Tab: buttons of each child, map, messages",
+     "Arrow keys, plus and minus on the map: move and zoom",
+     "Escape: close “When is Theo not riding?”"
+    ],
+    "phone": "Headline and children first, the map below them at 300 px, then Today and the messages. “Not riding” opens as a sheet. The page scrolls with one finger over the map.",
+    "a11y": [
+     "Everything on the map is also in words",
+     "A child’s state has a sign and words, never only a colour",
+     "Messages are read out as they arrive"
+    ],
+    "copy": [
+     "“Bus 14 is at your stop in 6 min”",
+     "“Theo is not on the bus”, then when the bus left and where he was last seen",
+     "“Theo is not riding this morning. The driver knows”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "A message for “5 minutes away”, “got on” and “got off”, without opening the app"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "A tap on the wrist when the bus is 5 minutes away"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "For the driver: the list of children at the next stop, with who is not riding"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "“Is Theo on the bus?” answered with the time he got on"
+    }
+   ],
+   "alternatives": [
+    "parent-portals/report-an-absence",
+    "flight-and-ride-status/ride-in-progress",
+    "flight-and-ride-status/every-stop-with-live-position"
+   ],
+   "states": [
+    "default",
+    "not-riding",
+    "on-the-bus",
+    "at-school",
+    "not-on-the-bus",
+    "wrong-stop",
+    "no-signal"
+   ],
+   "height": 760,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/calendar-booking/flight-and-ride-status/child-on-the-school-bus.html",
+   "preview": "web/calendar-booking/flight-and-ride-status/previews/child-on-the-school-bus.jpg",
+   "previewSize": [
+    1200,
+    760
+   ],
+   "previewPhone": "web/calendar-booking/flight-and-ride-status/previews/child-on-the-school-bus-phone.jpg"
   }
  ],
  "linkedFrom": [
+  "availability-results-pages",
   "car-hire-and-taxi-websites",
   "location-sharing",
   "airline-train-and-bus-websites"

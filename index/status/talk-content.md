@@ -486,7 +486,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Parent portal `school-parent-portal` | screen | 27 | built | `parent-portals` | 4 of 4 | News, dates, marks and permission in one place |
 | Tag people in a photo `social-photo-tagging` | component | 27 | mapped |  | 0 of 2 | Say who is in the picture |
 | Endless mix from one song `song-radio` | component | 27 | built | `play-queue` | 2 of 3 | Starts from a song, artist or list and keeps adding music like it |
-| Send us your story `testimonial-form` | flow | 27 | mapped |  | 0 of 2 | Collect praise and stories with consent |
+| Send us your story `testimonial-form` | flow | 27 | built | `feedback-forms` | 1 of 2 | Collect praise and stories with consent |
 | Edit sound by its text `transcript-editor` | screen | 27 | built | `video-editors` | 1 of 3 | Delete words and the sound goes too |
 | Watch or listen together `watch-together` | flow | 27 | mapped |  | 0 of 3 | Play the same thing in sync with friends elsewhere |
 | WordArt `word-art` | component | 27 | built | `text-on-photos` | 1 of 3 | Ready shaped and styled lettering for a title in a document or slide |
@@ -539,7 +539,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Subpages block `subpages-list-block` | component | 25 | mapped |  | 0 of 2 | A block in a page that lists the pages under it and stays up to date by itself |
 | Term base beside the text `term-base` | component | 25 | mapped |  | 0 of 3 | Shows agreed, untranslatable and forbidden terms found in the text at hand |
 | Account standing `account-standing-page` | page | 24 | mapped |  | 0 of 2 | Shows a member their strikes, limits now in force, when they end and how to object |
-| Calls outside opening hours `calls-outside-hours` | component | 24 | mapped |  | 0 of 2 | Says where calls go when closed: a message, voicemail, another number or the person on duty |
+| Calls outside opening hours `calls-outside-hours` | component | 24 | built | `call-centre` | 1 of 2 | Says where calls go when closed: a message, voicemail, another number or the person on duty |
 | Introduce yourself `community-introductions` | flow | 24 | mapped |  | 0 of 0 | Help new members say hello and meet others |
 | Cross-reference `cross-reference-picker` | component | 24 | mapped |  | 0 of 3 | Point to a heading, figure or note by number, kept right when things move |
 | Hidden email address maker `hidden-email-address` | component | 24 | mapped |  | 0 of 0 | Give a site a throw-away address that forwards to you |
@@ -548,11 +548,11 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Language exercise `language-exercise` | screen | 24 | mapped |  | 0 of 2 | Listen, read, say and write in small steps |
 | Hidden or locked chats `locked-chats` | screen | 24 | mapped |  | 0 of 2 | Keep some talks behind an extra lock |
 | Mark as watched `mark-as-watched` | component | 24 | mapped |  | 0 of 3 | Set an episode, a season or a whole show as seen or not seen by hand |
-| Membership tier editor `membership-tier-editor` | screen | 24 | mapped |  | 0 of 2 | A creator sets monthly levels with perks, picture, price and number of places |
+| Membership tier editor `membership-tier-editor` | screen | 24 | built | `price-setup` | 1 of 2 | A creator sets monthly levels with perks, picture, price and number of places |
 | My mistakes `mistakes-review` | screen | 24 | built | `quizzes` | 1 of 1 | Practise only what went wrong before |
 | Opinion list `opinion-column` | section | 24 | mapped |  | 0 of 0 | Tell opinion apart from news |
 | Parental rating and content warnings `parental-rating-and-content-warnings` | component | 24 | mapped |  | 0 of 2 | What a title contains |
-| Personal spelling dictionary `personal-spelling-dictionary` | component | 24 | mapped |  | 0 of 6 | Look after your own list of words that spelling should accept or always flag |
+| Personal spelling dictionary `personal-spelling-dictionary` | component | 24 | built | `writing-help` | 1 of 7 | Look after your own list of words that spelling should accept or always flag |
 | Remote control request `remote-control-request` | component | 24 | built | `support-access` | 1 of 1 | Let another person use your mouse and keys |
 | Text messages: stop and start by reply `sms-opt-back-in` | flow | 24 | mapped |  | 0 of 1 | Someone who stopped texts gets them again by replying with a set word such as START |
 | Sort into groups `sort-into-groups` | component | 24 | mapped |  | 0 of 2 | Put each item in the right box |

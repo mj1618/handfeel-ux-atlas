@@ -3,7 +3,7 @@
 
 Each step is a box; draw lines from its answers to what the bot says next.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chatbot-builders.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chatbot-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Bots with many branches that come together again, built by someone who does it often.
@@ -82,3 +82,4 @@ The canvas scrolls by finger, boxes move by their head, and the panel comes up o
 - [Script as a list of steps](https://mj1618.github.io/handfeel-ux-atlas/index/types/chatbot-builders/step-list.md): The bot says the steps from top to bottom; a step can wait for a certain answer.
 - [AI agent with fixed steps](https://mj1618.github.io/handfeel-ux-atlas/index/types/chatbot-builders/ai-with-fixed-steps.md): The AI answers by itself, and you fix the steps only for topics that must go one way.
 - [Vertical step builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders/steps-downwards.md) in Automation builders: Steps in one line from top to bottom; press a plus to add one, press a step to change it.
+- Alternative to [Topics with examples](https://mj1618.github.io/handfeel-ux-atlas/index/types/chatbot-builders/topics-with-examples.md): A list of what people come for, each with sentences they write and what the bot does.

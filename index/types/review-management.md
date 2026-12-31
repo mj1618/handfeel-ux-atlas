@@ -4,7 +4,7 @@
 Get honest reviews, answer them well in public, and learn from them.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 50 of 100, which is how likely a normal product needs this. Also called: review management, reputation management, reply to reviews, respond to reviews, customer reviews inbox, review requests, review invitations, feedback management, ratings management, seller reviews.
+8 options, most useful first. Usefulness 50 of 100, which is how likely a normal product needs this. Also called: review management, reputation management, reply to reviews, respond to reviews, customer reviews inbox, review requests, review invitations, feedback management, ratings management, seller reviews, product questions, Q&A moderation, questions and answers, customer questions, answer product questions.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If both sides rate each other: guests and hosts, buyers and sellers: **Double-blind reviews** (`double-blind-reviews`). Nobody can answer a bad review with a worse one.
 - If you want to know what to repair, not what to answer: **Review themes over time** (`review-themes-over-time`). It shows what is said more often than before, and whether a repair helped.
 - If a review is fake or breaks a rule: **Dispute a review** (`dispute-a-review`). It tells early which complaints have a chance, and collects the proof.
+- If people ask on the product page before they buy: **Product questions to answer** (`buyer-questions-to-answer`). Unanswered ones are on top, each with an answer from your own facts, and one press shows it to everybody.
 
 ## Compare
 
@@ -24,6 +25,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Review inbox | Read, look up, answer | Every day | 1 to 10 a week | The same answer everywhere | Very good: list, then review | Medium |
 | Automatic review requests | Set a rule once | Once, then rarely | Any | Asking too often | Good: preview at the end | Medium |
 | Public reply preview | Write in the public page | For each hard review | A few a month | Slow for many | Good: checks below | Low to medium |
+| Product questions to answer | Check a draft, show it | Every day | 1 to 20 a week | A wrong fact on the page | Very good: list, then question | Medium to high: needs facts |
 | Drafted replies to approve | Check, change, post together | Once or twice a week | 10 or more a week | Posting what is not true | Good: draft under review | High: drafts need facts |
 | Review themes over time | Look what got worse | Once a month | From 20 with words | Wrongly sorted sentences | Good: list, then theme | High: sort by meaning |
 | Dispute a review | Name the rule, add proof | Rarely | One at a time | Used against honest critics | Good: one column | Medium |
@@ -46,22 +48,27 @@ Set how many days after a stay or delivery everybody is asked, and see the messa
 You write the answer inside the public page, and a check finds private details. Best for: Difficult reviews, and people who seldom write in public. Avoid when: Many short thank-yous one after another.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/review-management/public-reply-preview.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/review-management/previews/public-reply-preview.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/review-management/previews/public-reply-preview-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/review-management/public-reply-preview.html)
 
-### 4. Drafted replies to approve (`drafted-replies`)
+### 4. Product questions to answer (`buyer-questions-to-answer`)
+
+Questions from before the purchase, oldest first, each with an answer drafted from the facts. Best for: Shops, rentals and hotels whose pages let people ask before they buy or book. Avoid when: Questions are mostly about orders already placed. Those belong in the support inbox.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/review-management/buyer-questions-to-answer.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/review-management/previews/buyer-questions-to-answer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/review-management/previews/buyer-questions-to-answer-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/review-management/buyer-questions-to-answer.html)
+
+### 5. Drafted replies to approve (`drafted-replies`)
 
 Each review already has a draft; change what you want and post the ticked ones. Best for: Ten or more reviews a week, most of them kind. Avoid when: You have no booking or order data. The drafts would say nothing.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/review-management/drafted-replies.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/review-management/previews/drafted-replies.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/review-management/previews/drafted-replies-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/review-management/drafted-replies.html)
 
-### 5. Review themes over time (`review-themes-over-time`)
+### 6. Review themes over time (`review-themes-over-time`)
 
 Reviews sorted by theme: praise and complaints, what got worse, and the sentences. Best for: From about 20 reviews with words. Monthly meetings on what to repair. Avoid when: A handful of reviews. Read them.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/review-management/review-themes-over-time.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/review-management/previews/review-themes-over-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/review-management/previews/review-themes-over-time-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/review-management/review-themes-over-time.html)
 
-### 6. Dispute a review (`dispute-a-review`)
+### 7. Dispute a review (`dispute-a-review`)
 
 Choose the rule the review breaks, add proof, and follow the decision. Best for: Review platforms and markets where a business can ask for a removal. Avoid when: Reviews on your own page that you could delete yourself. Do not: answer them.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/review-management/dispute-a-review.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/review-management/previews/dispute-a-review.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/review-management/previews/dispute-a-review-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/review-management/dispute-a-review.html)
 
-### 7. Double-blind reviews (`double-blind-reviews`)
+### 8. Double-blind reviews (`double-blind-reviews`)
 
 Both sides review each other; neither sees the other’s until both are in or time is up. Best for: Markets where both sides choose each other: stays, rides, freelancers, second-hand. Avoid when: Only one side is reviewed, as in a shop.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/review-management/double-blind-reviews.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/review-management/previews/double-blind-reviews.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/review-management/previews/double-blind-reviews-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/review-management/double-blind-reviews.html)
@@ -78,9 +85,10 @@ Both sides review each other; neither sees the other’s until both are in or ti
 - Themes without the sentences behind them. Nobody believes “Service −12”.
 - Asking for a review while the customer waits for a repair or a refund.
 - Drafts that invent a repair. A draft must say where each fact comes from, or leave a gap.
+- A question with a booking or order number in it goes on the public page. Look for numbers and names, and answer it privately.
 
 ## Often used with it
 
-[Ratings and reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings.md), [Seller pages in a marketplace](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages.md), [Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md), [Help desk pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen.md), [CRM screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen.md), [Work queues and triage](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md), [Transactional emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md), [Email campaigns and sequences](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md), [Analytics report pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages.md), [Job board and careers pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages.md), [Business profiles and listings](https://mj1618.github.io/handfeel-ux-atlas/index/types/business-profiles.md), [Checks for AI-made text and pictures](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-content-checks.md), [Follow-up on feedback](https://mj1618.github.io/handfeel-ux-atlas/index/types/feedback-follow-up.md)
+[Ratings and reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings.md), [Seller pages in a marketplace](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages.md), [Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md), [Help desk pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen.md), [CRM screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen.md), [Work queues and triage](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md), [Transactional emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md), [Email campaigns and sequences](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md), [Analytics report pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages.md), [Subscribe, offer, bid, name a price and ask on a product](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices.md), [FAQ pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/faq-pages.md), [Job board and careers pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages.md), [Business profiles and listings](https://mj1618.github.io/handfeel-ux-atlas/index/types/business-profiles.md), [Checks for AI-made text and pictures](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-content-checks.md), [Follow-up on feedback](https://mj1618.github.io/handfeel-ux-atlas/index/types/feedback-follow-up.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=review-management. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/review-management.json

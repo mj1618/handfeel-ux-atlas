@@ -3,7 +3,7 @@
 
 Details stand in a small window you can move. It stays open while you press other events.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-parts.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-parts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Desktop calendars used all day, and comparing two or three events before you move something

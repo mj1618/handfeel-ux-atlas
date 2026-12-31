@@ -3,7 +3,7 @@
 
 Fetch items for 20 orders in one walk; the screen says which box gets how many.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling.md
 Rebuild it with the product's own components. 
 
 - Best for: Stock rooms with numbered shelves where most orders share a few popular products.

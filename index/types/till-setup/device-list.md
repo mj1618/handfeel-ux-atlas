@@ -3,7 +3,7 @@
 
 Every printer, reader and scanner with its status. What is broken stands on top with its fix.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/till-setup.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/till-setup.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The home of all hardware in a shop, a warehouse or an office, after the first setup.

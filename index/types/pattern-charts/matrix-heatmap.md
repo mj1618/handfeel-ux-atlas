@@ -3,7 +3,7 @@
 
 One list down, one across, a number in each cell, shaded by how strong the pair is.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Product and region, page and device, reason and team: finding pairs worth acting on

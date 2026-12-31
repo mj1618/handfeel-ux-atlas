@@ -3,7 +3,7 @@
   "name": "Event pages",
   "section": "calendar-booking",
   "job": "Decide whether to go to an event, and get a place.",
-  "summary": "Ticket box, sign-up, invitation, household page, programme, my own day, dates, calendar button, after the event.",
+  "summary": "Ticket box, sign-up, save the date, invitation, household page, programme, my day, dates, calendar, after the event.",
   "usefulness": 57,
   "aka": [
     "event details page",
@@ -46,7 +46,12 @@
     "my schedule",
     "favourite sessions",
     "starred talks",
-    "conference planner"
+    "conference planner",
+    "save the date card",
+    "announcement card",
+    "pre-invitation",
+    "collect guest addresses",
+    "address collection"
   ],
   "tags": [
     "event",
@@ -62,7 +67,8 @@
     "wedding",
     "household",
     "recordings",
-    "photos"
+    "photos",
+    "save the date"
   ],
   "decide": [
     {
@@ -99,6 +105,11 @@
       "if": "The event is over",
       "use": "after-the-event",
       "because": "Recordings, slides and photos stay at the old address, with the next date."
+    },
+    {
+      "if": "The day is fixed, but hours, place or guest details are still open",
+      "use": "save-the-date",
+      "because": "People keep the day free and send their address. The question “are you coming?” waits for the invitation."
     },
     {
       "if": "Visitors marked many talks in several rooms",
@@ -197,6 +208,14 @@
         "Only your own",
         "Your day, with the ways",
         "Very good: one line down"
+      ],
+      "save-the-date": [
+        "Names, day, add to calendar",
+        "None: no answer asked yet",
+        "Post or email, and their address",
+        "No",
+        "The invitation, at the same address",
+        "Very good: date, then the form"
       ]
     }
   },
@@ -227,7 +246,8 @@
     "Building entry, steps, parking and food needs hidden in a PDF.",
     "A calendar entry with the wrong hour, because the file has no time zone.",
     "A calendar entry added by link or file keeps the old date for ever. When the date moves, say so on the page and in an email, and offer the new one.",
-    "A dinner that only some are invited to, on a page everybody reads. Show each household only its own parts."
+    "A dinner that only some are invited to, on a page everybody reads. Show each household only its own parts.",
+    "A save the date that already asks who is coming. People cannot know yet; ask for the address only."
   ],
   "usedIn": [
     "booking-screen",
@@ -247,7 +267,8 @@
     "menus",
     "gift-registries",
     "group-bookings",
-    "online-events"
+    "online-events",
+    "address-fields"
   ],
   "sources": [
     {
@@ -447,6 +468,22 @@
       "url": "https://conf-docs.readthedocs.io/en/latest/source/conference/program.html",
       "publisher": "conf.researchr.org",
       "howUsed": "Stars on talks, and a warning when a personal schedule is too tight.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "How you can plan your whole wedding",
+      "url": "https://www.zola.com/expert-advice/how-you-yes-you-can-plan-your-whole-wedding",
+      "publisher": "Zola",
+      "howUsed": "Save the dates go out 8 to 10 months before, and one link collects the addresses for the later invitation. Basis for save-the-date.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Save the dates",
+      "url": "https://www.paperlesspost.com/cards/group/save-the-dates?page=5",
+      "publisher": "Paperless Post",
+      "howUsed": "A save the date card that asks guests for their mailing address and links to a site. Basis for save-the-date.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1581,6 +1618,120 @@
         "education",
         "booking",
         "content"
+      ]
+    },
+    {
+      "id": "save-the-date",
+      "name": "Save the date",
+      "usefulness": 41,
+      "origin": "sourced",
+      "idea": "Months ahead: the day, a button that puts it in the calendar, and where to send the invitation.",
+      "bestFor": "Weddings, anniversaries, company days and conferences where people travel or need leave.",
+      "avoidWhen": "Hours, place and guest list are settled. Then send the invitation at once.",
+      "tradeoffs": {
+        "gains": [
+          "People keep the day free before others ask",
+          "Addresses are collected by the guests themselves",
+          "Nothing to decide, so it takes a minute"
+        ],
+        "costs": [
+          "A second message has to follow",
+          "Tells you nothing about who is coming",
+          "A day that moves has to be said to everybody"
+        ]
+      },
+      "seenIn": [
+        "Zola: one link that collects addresses",
+        "Paperless Post: save the date with address request"
+      ],
+      "spec": {
+        "anatomy": [
+          "Card: “Save the date”, who and what, the day with weekday and year, the town",
+          "Main button “Add to calendar” with a menu: web calendars and a calendar file. Below it: “Goes in as a whole day”",
+          "One line: no answer needed yet, and when the invitation follows",
+          "Beside the card: “Where should your invitation go?” with By post or By email",
+          "By post: names on the envelope (filled in from the guest list), street, suburb, state, postcode. By email: names and email",
+          "Button “Send our address” and who sees it"
+        ],
+        "flow": [
+          "Open the personal link from a message or the code on a paper card. No sign-in",
+          "Press Add to calendar, choose a calendar. The button turns into “Opened in Postbox Calendar. Press Save there” with “Add it again”",
+          "Fill in the address and send. The form turns into a thank-you with the address as it will stand on the envelope, and “Change it”",
+          "Months later the same link opens the invitation with its question"
+        ],
+        "behaviour": [
+          "Never ask Yes, No or Maybe here, and say so",
+          "The entry is a whole-day entry with name, town and link, no hours. Its id stays the same, so the invitation can update it",
+          "The two parts do not depend on each other: either one alone is fine",
+          "Changing between post and email keeps what was typed",
+          "A field is checked on leaving it when something is in it, and all of them on sending; the first wrong one gets the focus",
+          "The address can be changed until the invitations are printed",
+          "When the day moves: a note on top, the old day struck out, the button says “Add the new date”",
+          "When the invitation is out, this page leads to it, and the calendar button is no longer the main one"
+        ],
+        "states": [
+          "Default: nothing done yet",
+          "Date added: the line says where, with “Add it again”",
+          "By email: names and email only",
+          "Something missing: house number and postcode with their hints",
+          "Address sent: the envelope and “Change it”",
+          "Date moved: old and new day",
+          "Invitation out: one button to it"
+        ],
+        "keyboard": [
+          "Tab: calendar button, post or email, fields, send",
+          "Enter or Down on the calendar button: open the menu; arrows move, Escape closes",
+          "Enter in a field: send"
+        ],
+        "phone": "The card fills the first screen with the calendar button in the middle. The address form follows below, State and Postcode side by side. The calendar menu comes up as a sheet.",
+        "a11y": [
+          "The names are the only main heading, the day is text and not a picture",
+          "Errors are tied to their field",
+          "After sending, the focus goes to the thank-you heading",
+          "The struck day has “Old date” for screen readers"
+        ],
+        "copy": [
+          "“You do not need to answer yet. The invitation follows in November.”",
+          "“Names on the envelope”, not “Full name”",
+          "“Goes in as a whole day. The hours come with the invitation.”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The link in a message; the calendar app opens by itself"
+        },
+        {
+          "formFactor": "paper",
+          "ref": "",
+          "how": "A card with the day in large type and a code that opens this page"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "The card as a picture with the day also as text, and links instead of the menu"
+        }
+      ],
+      "alternatives": [
+        "event-pages/event-invitation-page",
+        "event-pages/page-for-each-guest",
+        "event-pages/add-to-calendar"
+      ],
+      "states": [
+        "default",
+        "date-added",
+        "by-email",
+        "something-missing",
+        "address-sent",
+        "date-moved",
+        "invitation-out"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
+        "any",
+        "booking"
       ]
     }
   ]

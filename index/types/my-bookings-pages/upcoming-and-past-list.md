@@ -3,7 +3,7 @@
 
 Tabs for coming up, past and cancelled. One row per booking, grouped by date.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Any product where people have several bookings: travel, clinics, studios, rentals, classes

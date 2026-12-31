@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fare rules in plain words</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; } body { background: var(--surface); } h1:focus, h2:focus { outline: 0; }
+.ui-page { max-width: 920px; margin-inline: auto; padding-bottom: 56px; } .ui-page > * { min-width: 0; }
+.pickrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.short { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; text-wrap: balance; }
+.rules { width: 100%; border-collapse: collapse; table-layout: fixed; } .rules col.q { width: 27%; }
+.rules th, .rules td { padding: 16px 20px 16px 0; text-align: left; vertical-align: top; font-weight: var(--fw-regular); border-top: 1px solid var(--line); } .rules thead th { padding-block: 0 12px; border: 0; } .rules thead b { display: block; font-weight: var(--fw-strong); } .rules thead small, .rules td small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+.rules tbody th b { display: block; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .rules tbody tr:last-child > * { border-bottom: 1px solid var(--line); }
+.ans { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 2px 10px; } .ans .ui-icon { margin-top: 2px; } .ans b { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .ans small { grid-column: 2; } .ans.no .ui-icon { color: var(--bad); } .ans.no b { font-weight: var(--fw-medium); }
+.side { display: none; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); margin-bottom: 4px; }
+.rules .was { color: var(--text-muted); } .rules .was .ui-icon { color: inherit; }
+.full { display: grid; gap: 0; } .full summary { cursor: pointer; } .exact { margin-top: 6px; }
+.exact p { max-width: 70ch; } .code { font-family: var(--font-mono); font-size: var(--fs-13); color: var(--text-muted); }
+.hit { background: var(--wash-accent); border-radius: var(--r-md); }
+.full details > div { padding: 0 12px 16px; display: grid; gap: 8px; max-width: 74ch; }
+.fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+@media (max-width: 700px) {
+  .pickrow .ui-segment { width: 100%; } .pickrow .ui-segment button { flex: 1; height: auto; padding-block: 6px; } .pr { display: block; } .short { font-size: 22px; line-height: 30px; }
+  .rules, .rules tbody, .rules tr, .rules td, .rules tbody th { display: block; } .rules colgroup, .rules thead { display: none; } .rules tbody tr { padding: 16px 0; border-top: 1px solid var(--line); } .rules tbody tr:last-child { border-bottom: 1px solid var(--line); } .rules tbody tr > *, .rules tbody tr:last-child > * { border: 0; padding: 0; } .rules tbody th { display: flex; justify-content: space-between; align-items: center; gap: 12px; } .rules td { margin-top: 10px; } .side { display: block; }
+}
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Can I change or cancel?</h1></div><p class="ui-pagehead__lead" id="lead"></p></header>
+  <div class="pickrow"><span class="ui-segment" role="group" aria-label="Fare" id="fare"><button type="button" data-value="light"><span>Light <span class="pr">$318</span></span></button><button type="button" data-value="standard"><span>Standard <span class="pr">$386</span></span></button><button type="button" data-value="flex"><span>Flex <span class="pr">$524</span></span></button></span></div>
+  <p class="short" id="short" role="status"></p>
+  <table class="rules" id="rules"></table>
+  <section class="ui-stack" aria-labelledby="full-h"><div class="ui-heading"><h2 id="full-h" tabindex="-1">The full rules</h2><button class="ui-btn ui-btn--sm" id="all" type="button">Open all</button></div><p class="ui-muted" id="full-p"></p><div class="ui-accordion full" id="full"></div></section>
+  <p class="fine">Changes and cancelling are free for 24 hours after you book, with every fare, when you book at least 7 days ahead.</p>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, ic = ui.icon;
+/* The same trip and the same three fares as in the columns: Melbourne to Wellington, 12 to 15 February, three people. */
+/* An answer: [yes or no, the answer, a line more, cost for one person] */
+const N = 3, GO = 'Fri 12 Feb, 8:55 am';
+const R = {
+  light: { n: 'Light', code: 'QLXAU', short: 'No changes, and no money back.',
+    change: [[0, 'No', 'Only a new ticket gets you another date'], [0, 'No', '']], cancel: [[0, 'No money back', 'You can cancel, but nothing is returned'], [0, 'No money back', '']], miss: [0, 'The ticket is lost, and so is the way back', 'It does not help to call. The return flight is cancelled 30 minutes after take-off.'], name: [[1, 'Yes, for $20', 'Spelling and new surnames', 20], [0, 'No', 'Too late once you have flown']] },
+  standard: { n: 'Standard', code: 'MSTAU', short: 'Change it for $60. Cancel it, and you get travel credit.',
+    change: [[1, 'Yes, for $60', 'Plus any difference in price', 60], [1, 'The way back, for $60', 'Plus any difference in price', 60]], cancel: [[1, 'Travel credit, no fee', 'The full $386, valid for 12 months'], [0, 'Nothing back', 'Also not for the flight you have not used']], miss: [0, 'The ticket is lost, and so is the way back', 'Change it before 8:55 am on the day, and you keep both.'], name: [[1, 'Yes, free', 'Spelling and new surnames'], [0, 'No', 'Too late once you have flown']] },
+  flex: { n: 'Flex', code: 'YFLAU', short: 'Change it free. Cancel it by 11 February, and the money comes back.',
+    change: [[1, 'Yes, free', 'Plus any difference in price'], [1, 'The way back, free', 'Plus any difference in price']], cancel: [[1, 'Money back to your card', 'Until Thu 11 Feb, 9:40 am. After that, travel credit'], [1, 'Travel credit for the way back', 'Valid for 12 months']], miss: [1, 'You keep the way back', 'The flight you missed is lost. For the way back you do not have to do anything.'], name: [[1, 'Yes, free', 'Spelling and new surnames'], [0, 'No', 'Too late once you have flown']] } };
+const Q = [['change', 'Can I change the date?', '16.1'], ['cancel', 'Can I cancel?', '16.2'], ['miss', 'What if I do not turn up?', '16.3'], ['name', 'Can I correct a name?', '16.4']];
+const money = (n) => '$' + n;
+const chapters = (f) => [
+  ['16.1', 'Changes', { light: 'Changes are not permitted at any time.', standard: 'Before departure of the first flight: changes permitted at AUD 60.00 per passenger per change. After departure: changes to unused flights permitted at AUD 60.00 per passenger. If the new fare is higher, the difference is collected. If it is lower, no refund is made.', flex: 'Changes permitted at any time without charge, before and after departure. If the new fare is higher, the difference is collected.' }[f]],
+  ['16.2', 'Cancellations and refunds', { light: 'Ticket is non-refundable before and after departure.', standard: 'Before departure: cancellation permitted without charge; the value is issued as travel credit in the name of the passenger, valid 12 months from the date of issue. After departure of the first flight: ticket is non-refundable.', flex: 'Up to 24 hours before departure of the first flight: full refund to the original form of payment. Less than 24 hours before departure: travel credit, valid 12 months. After departure: unused flights are credited at the fare paid.' }[f]],
+  ['16.3', 'No-show', { light: 'A passenger who has not checked in 45 minutes before departure is a no-show. All remaining flights on the ticket are cancelled without refund.', standard: 'A passenger who has not checked in 45 minutes before departure, and has not changed or cancelled, is a no-show. All remaining flights on the ticket are cancelled without refund.', flex: 'A no-show forfeits the value of the flight not taken. Remaining flights stay valid.' }[f]],
+  ['16.4', 'Name corrections', { light: 'Corrections of up to three letters, or a legal change of name, permitted before departure at AUD 20.00 per passenger. Transfer to another person is not permitted.' }[f] || 'Corrections of up to three letters, or a legal change of name, permitted before departure without charge. Transfer to another person is not permitted.'],
+  ['5', 'Booking and ticketing', 'Tickets must be issued within 24 hours of the reservation. Within 24 hours of issue the ticket may be cancelled for a full refund, if departure is at least 7 days away.'],
+  ['8', 'Stopovers and combinations', 'Stopovers are not permitted. This fare may be combined with other fares of the same airline; the most restrictive rule applies to the whole ticket.'],
+  ['19', 'Children', 'Children from 2 to 11 years pay the fare shown. A child under 12 must travel with a passenger of 16 or older on the same booking.']];
+let f, left;
+const ans = (a, side) => `<span class="side">${side}</span><span class="ans ${a[0] ? '' : 'no'}">${ic(a[0] ? 'check' : 'x')}<b>${a[1]}</b>${a[2] ? `<small>${a[2]}</small>` : ''}${a[3] ? `<small>${money(a[3] * N)} for all ${N} people</small>` : ''}</span>`;
+function draw() {
+  const r = R[f]; $('#lead').textContent = `Melbourne to Wellington and back, 12 to 15 February, ${N} people`; $$('#fare button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === f));
+  $('#short').textContent = left ? { light: 'You have left. Nothing can be changed any more.', standard: 'You have left. The way back can still be changed for $60.', flex: 'You have left. The way back can still be changed free.' }[f] : r.short;
+  const was = left ? 'was' : '', heads = [['Before you leave', left ? 'This time is over' : `Until check-in closes, ${GO}`], ['After you have left', left ? 'This counts now' : `From ${GO}`]];
+  $('#rules').innerHTML = `<caption class="ui-sr">What you can do with the fare ${r.n}, before and after you leave</caption><colgroup><col class="q"><col><col></colgroup><thead><tr><td style="padding:0;border:0"></td>${heads.map(([a, b]) => `<th scope="col"><b>${a}</b><small>${b}</small></th>`).join('')}</tr></thead><tbody>${Q.map(([k, q, c]) => `<tr><th scope="row"><b>${q}</b><button class="ui-btn ui-btn--link ui-small" type="button" data-rule="${c}" aria-label="Exact rule: ${q}">Exact rule</button></th>${k === 'miss' ? `<td colspan="2">${ans(r.miss, 'On the day')}</td>` : `<td class="${was}">${ans(r[k][0], heads[0].join('. '))}</td><td>${ans(r[k][1], heads[1].join('. '))}</td>`}</tr>`).join('')}</tbody>`;
+  $('#full-p').innerHTML = `Fare ${r.n}, code <span class="code">${r.code}</span>. These words count if the short answers above leave something open.`;
+  const open = $$('#full details[open]').map((d) => d.dataset.c); $('#full').innerHTML = chapters(f).map(([c, n, t]) => `<details data-c="${c}"${open.includes(c) ? ' open' : ''}><summary>${n}</summary><div><p>${t}</p><span class="code">Rule ${c}</span></div></details>`).join(''); label();
+}
+const label = () => { const d = $$('#full details'); $('#all').textContent = d.every((x) => x.open) ? 'Close all' : 'Open all'; };
+const show = (c, focus = true) => { const d = $(`#full [data-c="${c}"]`); $$('#full .hit').forEach((x) => x.classList.remove('hit')); d.open = true; d.classList.add('hit'); label(); if (focus) $('summary', d).focus({ preventScroll: true }); d.scrollIntoView({ block: 'center', behavior: focus && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto' }); };
+$('#fare').addEventListener('ui:change', (e) => { f = e.detail.value; draw(); });
+$('#rules').addEventListener('click', (e) => { const b = e.target.closest('[data-rule]'); if (b) show(b.dataset.rule); });
+$('#full').addEventListener('toggle', label, true); $('#all').onclick = () => { const d = $$('#full details'), to = !d.every((x) => x.open); d.forEach((x) => { x.open = to; }); label(); };
+document.addEventListener('ui:state', () => { const s = ui.state; f = s === 'light' ? 'light' : s === 'flex' ? 'flex' : 'standard'; left = s === 'already-left'; $('#full').innerHTML = ''; draw(); if (s === 'exact-rule') requestAnimationFrame(() => show('16.2', false)); if (s === 'full-rules') { $('#all').click(); requestAnimationFrame(() => $('#full-h').scrollIntoView()); } });
+</script>
+</body>
+</html>

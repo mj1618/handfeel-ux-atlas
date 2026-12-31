@@ -3,8 +3,8 @@
 
 Get every order packed, sent and settled on time, and notice the few that need a decision.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: order-handling/change-the-state-in-the-list, order-handling/look-in-without-leaving-the-list, order-handling/change-goods-after-the-sale, order-handling/take-the-reserved-money.
-11 options, most useful first. Usefulness 68 of 100, which is how likely a normal product needs this. Also called: order management, OMS, fulfilment, fulfillment, order fulfilment, orders admin, order dashboard, pick and pack, pick, pack and ship, dispatch, shipping labels, packing station, picking list, wave picking, click and collect, warehouse packing, order queue, order fulfilment queue, pick list, cut-off time, packing slip, expandable order row, order preview, quick view of an order, change order status, bulk status change, order status dropdown, edit order, add product to an order, change an order after payment, row details, mark as shipped in bulk, supplementary invoice, order amendment, capture payment, manual capture, authorise and capture, authorize and capture, authorised payments, partial capture, card hold, void authorisation.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: order-handling/change-the-state-in-the-list, order-handling/look-in-without-leaving-the-list, order-handling/change-goods-after-the-sale, order-handling/same-buyer-one-parcel, order-handling/rules-choose-who-sends, order-handling/take-the-reserved-money, order-handling/serial-number-per-piece.
+14 options, most useful first. Usefulness 68 of 100, which is how likely a normal product needs this. Also called: order management, OMS, fulfilment, fulfillment, order fulfilment, orders admin, order dashboard, pick and pack, pick, pack and ship, dispatch, shipping labels, packing station, picking list, wave picking, click and collect, warehouse packing, order queue, order fulfilment queue, pick list, cut-off time, packing slip, expandable order row, order preview, quick view of an order, change order status, bulk status change, order status dropdown, edit order, add product to an order, change an order after payment, row details, mark as shipped in bulk, supplementary invoice, order amendment, capture payment, manual capture, authorise and capture, authorize and capture, authorised payments, partial capture, card hold, void authorisation, order routing, order routing rules, sourcing rules, distributed order management, fulfilment location rules, combine orders, merge orders, combined shipping, group shipments, serial number capture, serial number scan, lot number at packing, batch number capture.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -20,6 +20,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If orders go back and forth between your own statuses: **Order list with a status menu** (`change-the-state-in-the-list`). Every status is in the menu of the row, and ticked orders change together.
 - If customers add or drop items after paying, and each sale has an invoice: **Edit order with invoice choice** (`change-goods-after-the-sale`). It shows which papers and which sum come out before you save.
 - If cards are only reserved at checkout and charged when you send: **Card holds to capture** (`take-the-reserved-money`). It shows which hold ends first, and takes all of it, a part or nothing.
+- If several shops or stores could send an order: **Order routing rules** (`rules-choose-who-sends`). Rules by region, product and stock decide, and a test shows which one won.
+- If the same people often order twice before the first parcel leaves: **Combine orders into one parcel** (`same-buyer-one-parcel`). It finds them by itself, sends one box and pays the extra postage back.
+- If you must know who got which piece or batch, for guarantees or recalls: **Serial number for each piece** (`serial-number-per-piece`). Each number is tied to the order, and the label waits for the last one.
 
 ## Compare
 
@@ -34,8 +37,11 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Live order board | All open orders, as tickets | Several people packing together | 10 to 100 | Live updates on every screen | Good, one column | High: live and shared |
 | Bulk shipping labels | A chosen batch | Buying labels in one go | 20 to 250 per batch | Product weights, courier account | Works, better at a desk | High: courier errors |
 | Batch picking list | 10 to 30 orders together | Less walking | 30 or more | Shelf codes, cart with boxes | Made for it | Medium |
+| Combine orders into one parcel | Orders of the same buyer | One box instead of two | Any, with regular buyers | Clean addresses, postage paid | Good, one column | Medium: refunds and addresses |
 | Packing queue with cut-off line | Today's packing queue | Knowing who misses the van | 20 to 150 | Time per order, pick-up time | Good | Medium: a fair estimate |
+| Order routing rules | Every new order, before packing | Choosing the place that sends | 20 or more, several places | True stock figures per place | Good, better at a desk | High: rules and stock |
 | Card holds to capture | Orders with a card hold | Charging when it is sent | 5 to 100 | A payment provider with holds | Good, one card each | Medium: refusals and ends |
+| Serial number for each piece | Each piece in one order | Knowing who got which piece | 5 to 100 | Numbers on goods, a scanner | Works with the camera | Medium: number records |
 
 ## Options
 
@@ -84,15 +90,30 @@ Buy and print all labels at once; only orders with a problem ask you something. 
 Fetch items for 20 orders in one walk; the screen says which box gets how many. Best for: Stock rooms with numbered shelves where most orders share a few popular products. Avoid when: Fewer than ten orders wait, items are large, or every order has different products: then the walk saves nothing. In the test: One shelf, one number, one button. Easy to use while walking, and easy to go back.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/batch-picking.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-handling/previews/batch-picking.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-handling/previews/batch-picking-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-handling/batch-picking.html)
 
-### 10. Packing queue with cut-off line (`courier-cut-off-line`)
+### 10. Combine orders into one parcel (`same-buyer-one-parcel`)
+
+Finds open orders of one buyer to one address, joins them and pays extra postage back. Best for: Shops with regulars who order again within days: collectables, craft supplies, live sales. Avoid when: Orders leave within the hour, or nearly nobody orders twice in a week.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/same-buyer-one-parcel.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-handling/previews/same-buyer-one-parcel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-handling/previews/same-buyer-one-parcel-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-handling/same-buyer-one-parcel.html)
+
+### 11. Packing queue with cut-off line (`courier-cut-off-line`)
 
 New idea, not seen in a product yet. A line in the packing queue shows which orders will still make today's van. Best for: Small teams with a fixed collection time and more orders on busy days than they can always pack. Avoid when: The courier comes several times a day, or orders take very different times to pack: the line would jump about. In the test: The only one that answers the question everybody has at noon. The line needs no explanation.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/courier-cut-off-line.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-handling/previews/courier-cut-off-line.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-handling/previews/courier-cut-off-line-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-handling/courier-cut-off-line.html)
 
-### 11. Card holds to capture (`take-the-reserved-money`)
+### 12. Order routing rules (`rules-choose-who-sends`)
+
+Rules in order decide which shop or store sends each order. Try one to see which rule won. Best for: Shops that send from two or more places and pick by region, product or speed. Avoid when: Everything leaves from one place, or one fixed order of places is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/rules-choose-who-sends.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-handling/previews/rules-choose-who-sends.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-handling/previews/rules-choose-who-sends-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-handling/rules-choose-who-sends.html)
+
+### 13. Card holds to capture (`take-the-reserved-money`)
 
 Money reserved on cards, sorted by when the hold ends, to take in full, in part or not at all. Best for: Shops that charge when the parcel leaves: made to order, back orders, goods that may turn out missing. Avoid when: The card is charged at checkout. Then there is nothing to take later.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/take-the-reserved-money.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-handling/previews/take-the-reserved-money.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-handling/previews/take-the-reserved-money-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-handling/take-the-reserved-money.html)
+
+### 14. Serial number for each piece (`serial-number-per-piece`)
+
+Scan the number on every piece, or type a range. The label waits until none is missing. Best for: Electronics, tools, medical goods, food and cosmetics: anything with a guarantee or a recall. Avoid when: Pieces have no number of their own. Checking the product is enough then.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/serial-number-per-piece.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-handling/previews/serial-number-per-piece.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-handling/previews/serial-number-per-piece-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-handling/serial-number-per-piece.html)
 
 ## Pitfalls
 
@@ -109,6 +130,9 @@ Money reserved on cards, sorted by when the hold ends, to take in full, in part 
 - Undo that is gone after a few seconds and nothing behind it. A parcel ticked off by mistake is noticed minutes later, so a sent order needs its own way back.
 - A changed order without a word about the invoice. Say which paper changes, before saving.
 - Money that is only reserved shown as paid. The hold ends after some days, so show until when.
+- Rules for sending that nobody can try. One wrong order of rules sends a week of parcels from the wrong place.
+- Joining two orders because the name is the same. Compare the address too, and let a person decide when it is written differently.
+- Asking for serial numbers after the box is closed.
 
 ## Test results
 

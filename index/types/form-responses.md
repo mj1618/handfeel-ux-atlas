@@ -4,7 +4,7 @@
 Read what people answered, all together or one by one, see what needs a reply and who is still missing.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 58 of 100, which is how likely a normal product needs this. Also called: survey results, survey responses, form submissions, form entries, questionnaire results, feedback results, response summary, response viewer, NPS results, poll results, crosstab, text analysis, submission inbox, CSAT report, customer satisfaction report, satisfaction score by agent, missing submissions, who has not filled it in, who has not responded, incomplete registers, unopened registers, chase colleagues, send reminders.
+9 options, most useful first. Usefulness 58 of 100, which is how likely a normal product needs this. Also called: survey results, survey responses, form submissions, form entries, questionnaire results, feedback results, response summary, response viewer, NPS results, poll results, crosstab, text analysis, submission inbox, CSAT report, customer satisfaction report, satisfaction score by agent, missing submissions, who has not filled it in, who has not responded, incomplete registers, unopened registers, chase colleagues, send reminders, engagement survey heat map, pulse results, employee survey results, scores by department, survey heatmap, engagement results.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If somebody must answer or act on what arrives: **Response inbox with status and owner** (`response-inbox`). A state and an owner stop two people from replying, or nobody.
 - If the same question is asked after every conversation, and you follow the score: **Satisfaction by agent and week** (`scores-by-agent-and-week`). Weeks across and people or topics down show where it fell, and one press opens the words behind it.
 - If everybody on a list must answer, and some have not: **Who has not answered yet** (`who-is-still-missing`). Not opened and half done stand apart, and one press reminds all of them.
+- If a survey went to many teams, and you ask where it is worst: **Survey heat map by team** (`heat-map-by-team`). All teams and all questions stand in one grid, coloured by the distance from the company. Small teams stay hidden.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Response table | Who said what? | 20 to thousands | One line, full at the side | Sort, filter, export | None | Cards, sort in a list |
 | Single response with next and previous | What did this person say? | 1 to about 100 | In full, in its place | Next, print, write, delete | None | Very good |
 | Response inbox with status and owner | Which ones need a reply? | A steady trickle | Large, before all else | Take, reply, mark as done | People, and a rule | Very good |
+| Survey heat map by team | Which team, which question? | 60 or more, 5 per team | Behind a figure, from 10 answers | Plan something with the team | A team on each answer | Good, one team at a time |
 | Comments grouped by theme | What do comments ask for? | 20 to 2,000 comments | The whole point | Move, rename, add a theme | Sort once, then correct | Good, list then comments |
 | Satisfaction by agent and week | Where did the score fall? | 100 or more a month | Behind each figure, unhappy first | Open the conversations | Person and topic on each answer | Good, weeks under each name |
 | Who has not answered yet | Who has not answered? | A known list of people | Not shown | Remind, or fill it in | A list of who must answer | Very good, button at the bottom |
@@ -53,22 +55,27 @@ One person’s whole form, as they filled it in, with arrows to the next person.
 New answers wait in a list until somebody takes them, replies and marks them as done. Best for: Contact, feedback, quote and sign-up forms where people expect an answer. Avoid when: The form is anonymous, or nobody will ever reply.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses/response-inbox.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/form-responses/previews/response-inbox.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/form-responses/previews/response-inbox-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/form-responses/response-inbox.html)
 
-### 5. Comments grouped by theme (`text-themes`)
+### 5. Survey heat map by team (`heat-map-by-team`)
+
+Teams across, questions down, coloured by how far each score is from the company. Best for: Staff surveys, and any survey answered by 4 to 15 teams, shops or schools. Avoid when: Most groups have fewer than 5 answers, or there is only one question to follow over time.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses/heat-map-by-team.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/form-responses/previews/heat-map-by-team.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/form-responses/previews/heat-map-by-team-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/form-responses/heat-map-by-team.html)
+
+### 6. Comments grouped by theme (`text-themes`)
 
 Comments are sorted into themes with counts; open one to read the words, move what is wrong. Best for: An open question with more than about 20 comments, asked again every few months. Avoid when: There are only a few comments: read them all.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses/text-themes.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/form-responses/previews/text-themes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/form-responses/previews/text-themes-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/form-responses/text-themes.html)
 
-### 6. Satisfaction by agent and week (`scores-by-agent-and-week`)
+### 7. Satisfaction by agent and week (`scores-by-agent-and-week`)
 
 One score in a grid: weeks across, people or topics down. Press a low one to read why. Best for: Support teams that ask “How was our help?” after each conversation. Avoid when: A survey with many questions, or a team so small that every week has a handful of answers.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses/scores-by-agent-and-week.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/form-responses/previews/scores-by-agent-and-week.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/form-responses/previews/scores-by-agent-and-week-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/form-responses/scores-by-agent-and-week.html)
 
-### 7. Who has not answered yet (`who-is-still-missing`)
+### 8. Who has not answered yet (`who-is-still-missing`)
 
 Two lists, not opened and half done. Remind all ticked people at once, or fill it in for them. Best for: Time sheets, registers, checks and forms that every person on a list must fill in by a day. Avoid when: Anybody may answer and nobody has to: there is no list to compare with.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses/who-is-still-missing.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/form-responses/previews/who-is-still-missing.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/form-responses/previews/who-is-still-missing-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/form-responses/who-is-still-missing.html)
 
-### 8. Two groups compared (`compare-groups`)
+### 9. Two groups compared (`compare-groups`)
 
 Choose two groups; every answer shows both shares and whether the difference is clear. Best for: Asking whether customers on one plan, role or month answered differently from another. Avoid when: A group has fewer than about 20 people.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses/compare-groups.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/form-responses/previews/compare-groups.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/form-responses/previews/compare-groups-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/form-responses/compare-groups.html)
@@ -88,9 +95,10 @@ Choose two groups; every answer shows both shares and whether the difference is 
 - A reply box on an answer from somebody who said no to contact
 - Judging a colleague by three ratings, or by a week in which everybody got the same broken topic
 - One reminder text for all. Somebody who is half done thinks it is not meant for them
+- Only the small team is hidden, and its answers can be worked out from the total. Hide the next smallest too, or put them together.
 
 ## Often used with it
 
-[Analytics report pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md), [Hiring and performance reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/hiring.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Form and field builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders.md), [Ratings and reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings.md), [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md), [Bar and share charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md), [Saved views and columns](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views.md), [Attendance and staff activity](https://mj1618.github.io/handfeel-ux-atlas/index/types/attendance.md), [Time tracking and timesheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking.md), [Feedback widgets and forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/feedback-forms.md), [Surveys](https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys.md), [Radar, Sankey, Venn, diverging and state charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts.md), [Slope, dumbbell and group comparison charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/slope-and-dumbbell-charts.md), [Sorting notes into groups](https://mj1618.github.io/handfeel-ux-atlas/index/types/affinity-maps.md)
+[Analytics report pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md), [Hiring and performance reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/hiring.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Form and field builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders.md), [Ratings and reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings.md), [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md), [Bar and share charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md), [Saved views and columns](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views.md), [Attendance and staff activity](https://mj1618.github.io/handfeel-ux-atlas/index/types/attendance.md), [Time tracking and timesheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking.md), [Heat maps, scatter plots, histograms and risk matrix](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts.md), [Surveys](https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys.md), [Goals and project progress](https://mj1618.github.io/handfeel-ux-atlas/index/types/goals-pages.md), [Feedback widgets and forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/feedback-forms.md), [Radar, Sankey, Venn, diverging and state charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts.md), [Slope, dumbbell and group comparison charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/slope-and-dumbbell-charts.md), [Sorting notes into groups](https://mj1618.github.io/handfeel-ux-atlas/index/types/affinity-maps.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=form-responses. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses.json

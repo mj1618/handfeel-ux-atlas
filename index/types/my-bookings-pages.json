@@ -3,7 +3,7 @@
  "name": "My bookings and trips pages",
  "section": "calendar-booking",
  "job": "See what I have booked, get there, and change it if I must.",
- "summary": "All bookings in a list, the next one first, one by its number, a trip by day, tickets, or a calendar.",
+ "summary": "All bookings in a list, the next one first, one by its number, a trip by day, tickets, a calendar, or from your mail.",
  "usefulness": 57,
  "aka": [
   "my appointments",
@@ -17,7 +17,13 @@
   "manage my booking",
   "upcoming appointments",
   "my schedule",
-  "boarding pass page"
+  "boarding pass page",
+  "import bookings from email",
+  "forward confirmation",
+  "email parsing",
+  "bring in bookings",
+  "add a booking by number",
+  "inbox sync"
  ],
  "tags": [
   "bookings",
@@ -27,7 +33,9 @@
   "reschedule",
   "cancel",
   "itinerary",
-  "customer"
+  "customer",
+  "import",
+  "mail"
  ],
  "decide": [
   {
@@ -59,6 +67,11 @@
    "if": "People come several times a week: classes, lessons, courts",
    "use": "bookings-calendar",
    "because": "Free days and overlaps are seen, not read. Old bookings took the most presses, so keep a list as the second view."
+  },
+  {
+   "if": "People book in many places and want it all in one trip",
+   "use": "bookings-from-your-mail",
+   "because": "They forward a mail or connect it, check what was read, and it lands on the right day. Add it to one of the pages above."
   }
  ],
  "compare": {
@@ -118,6 +131,14 @@
     "Good: free days, no hours",
     "Weakest: step back by weeks",
     "Several a week"
+   ],
+   "bookings-from-your-mail": [
+    "Your address, and what came in",
+    "No: add it first",
+    "Only the time, when mails change",
+    "None: the trip shows them",
+    "No: only what is new",
+    "2 to 20 from elsewhere"
    ]
   }
  },
@@ -146,7 +167,8 @@
   "Offering a new time that no longer leaves room to walk from the booking before. Compare the hour to be there, not only the start.",
   "A moved booking that loses its \"be there by\" hour. Work it out again from the new time.",
   "A list of small tickets that opens the large one out of sight, further up. Keep the open one in view.",
-  "A clash that is named without a way to move either booking."
+  "A clash that is named without a way to move either booking.",
+  "Adding what was read from a mail without a check. Show the mail beside it, and mark what is missing."
  ],
  "usedIn": [
   "customer-account-pages",
@@ -164,7 +186,8 @@
   "stacked-lists",
   "tabs",
   "drawers",
-  "status-trackers"
+  "status-trackers",
+  "integrations"
  ],
  "sources": [
   {
@@ -261,6 +284,22 @@
    "publisher": "Booking.com",
    "howUsed": "Free cancellation until a set time, a fee after it, date changes where the property allows them, and the confirmation mail as the way in.",
    "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Adding travel plans to TripIt",
+   "url": "https://help.tripit.com/en/support/solutions/articles/103000063275-adding-travel-plans-to-tripit",
+   "publisher": "TripIt",
+   "howUsed": "Three ways in: forward the mail, connect the inbox, or enter it by hand. Basis for bookings-from-your-mail.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Problem with a forwarded mail",
+   "url": "https://help.tripit.com/en/support/solutions/articles/103000063327",
+   "publisher": "TripIt",
+   "howUsed": "Why a mail cannot be read, and what people can do then. Basis for the state “Could not be read”.",
+   "accessed": "2026-12-31",
    "verified": true
   }
  ],
@@ -660,7 +699,12 @@
    "origin": "sourced",
    "height": 900,
    "width": "full",
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "my-bookings-pages/bookings-from-your-mail",
+     "as": "alternative"
+    }
+   ],
    "path": "web/calendar-booking/my-bookings-pages/find-by-reference.html",
    "preview": "web/calendar-booking/my-bookings-pages/previews/find-by-reference.jpg",
    "previewSize": [
@@ -959,6 +1003,125 @@
     765
    ],
    "previewPhone": "web/calendar-booking/my-bookings-pages/previews/ticket-wallet-phone.jpg"
+  },
+  {
+   "id": "bookings-from-your-mail",
+   "name": "Bookings from your mail",
+   "usefulness": 47,
+   "origin": "sourced",
+   "idea": "Forward a confirmation or connect your mail, check what was read, and it is in your trip.",
+   "bestFor": "Trip and expense apps, family calendars, and travel sites that want the whole trip in one place.",
+   "avoidWhen": "Everything is booked with you. Then the bookings are there already.",
+   "tradeoffs": {
+    "gains": [
+     "Bookings from anywhere in one trip",
+     "No typing: day, time and number are read",
+     "The mail stands beside it, so mistakes are seen"
+    ],
+    "costs": [
+     "Some mails cannot be read",
+     "Connecting a mailbox asks for a lot of trust",
+     "Every new kind of mail needs work on your side"
+    ]
+   },
+   "seenIn": [
+    "TripIt"
+   ],
+   "spec": {
+    "anatomy": [
+     "Your own address to forward to, with Copy. Beside it “Connect your mail” and “Add by number”",
+     "List: what is to check, each with day and time, or what is wrong: “The time is missing”, “Could not be read”",
+     "Check: booking, day, time, where, booking number and the trip it goes into, all editable",
+     "The mail beside it. The words that were read are marked; the word of the field you are in is marked strongly",
+     "Main button “Add to trip”, second “Not a booking”"
+    ],
+    "flow": [
+     "Copy the address, forward the confirmation. Within a minute it stands in the list",
+     "Compare it with the mail, press “Add to trip”. It says where it went, with Undo, and the next one opens",
+     "Connect your mail: choose the mailbox, read what is looked at and what is not, allow it there. Then progress with a count, and bookings appear as they are found",
+     "Add by number: company, booking number, last name. It goes through the same check"
+    ],
+    "behaviour": [
+     "Nothing goes into the trip unchecked",
+     "The trip is chosen by the day; “No trip” is possible",
+     "What was not in the mail stays empty and is asked for. It is never guessed",
+     "A mail about a booking that is there already does not make a second one: it shows the old and the new time and offers “Change the time” or “Keep the old time”",
+     "A mail that cannot be read stays, with an empty form beside it, and the advice to forward the original",
+     "The mail stays kept with the booking, so it can be looked up",
+     "Only mails from the address of the account are taken; others are asked about",
+     "Disconnecting stops the search and leaves the added bookings"
+    ],
+    "states": [
+     "Default: three to check",
+     "Detail missing: the time is asked for",
+     "Not read: a picture, to fill in by hand",
+     "Booking changed: old and new time",
+     "Looking: progress through the mailbox",
+     "Nothing yet: the three ways in, each with a line",
+     "All added"
+    ],
+    "keyboard": [
+     "Tab: address, ways, list, fields, buttons",
+     "Enter on a mail in the list: open its check",
+     "Enter in a field: add to trip"
+    ],
+    "phone": "One column: address, list, check. The mail is folded under the fields. Pressing a line in the list goes to its check.",
+    "a11y": [
+     "The next check gets the focus on its heading",
+     "Marked words are also in the fields, so the colour carries nothing alone",
+     "Progress is a status"
+    ],
+    "copy": [
+     "“3 to check”",
+     "“The mail only says ‘morning session’. When do you want to be there?”",
+     "“We do not open anything else, and nothing is added before you check it.”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Share a mail, a file or a screenshot to the app from the share sheet"
+    },
+    {
+     "formFactor": "email",
+     "ref": "",
+     "how": "An answer to the forwarded mail: added, or what is missing"
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "",
+     "how": "Drop a confirmation file on the trip"
+    }
+   ],
+   "alternatives": [
+    "my-bookings-pages/trip-itinerary-by-day",
+    "my-bookings-pages/find-by-reference",
+    "integrations/address-that-makes-records"
+   ],
+   "states": [
+    "default",
+    "detail-missing",
+    "not-read",
+    "booking-changed",
+    "looking",
+    "nothing-yet",
+    "all-added"
+   ],
+   "height": 860,
+   "width": "full",
+   "apps": [
+    "booking",
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/calendar-booking/my-bookings-pages/bookings-from-your-mail.html",
+   "preview": "web/calendar-booking/my-bookings-pages/previews/bookings-from-your-mail.jpg",
+   "previewSize": [
+    1020,
+    731
+   ],
+   "previewPhone": "web/calendar-booking/my-bookings-pages/previews/bookings-from-your-mail-phone.jpg"
   },
   {
    "id": "bookings-calendar",

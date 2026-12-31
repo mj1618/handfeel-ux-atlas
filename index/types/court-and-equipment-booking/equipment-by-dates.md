@@ -3,7 +3,7 @@
 
 Choose the item, the day you pick it up and the day you bring it back; the calendar shows how many are free.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/court-and-equipment-booking.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/court-and-equipment-booking.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Loans over days: projectors, cameras, tools, tents, tables, in offices, schools, libraries and hire shops.

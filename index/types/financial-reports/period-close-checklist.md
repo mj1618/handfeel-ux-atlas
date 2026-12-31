@@ -3,7 +3,7 @@
 
 A list of checks with proof under each, and a lock on the month when all are done.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports.md
 Rebuild it with the product's own components. 
 
 - Best for: Teams that finish every month or quarter, share the work, and hand figures to somebody else

@@ -3,7 +3,7 @@
   "name": "AI assistant pages",
   "section": "ai",
   "job": "Ask an AI for something, follow the answer, and find it again later.",
-  "summary": "The page around an AI: chat with history, outline of a long chat, several people, document, side panel, project, table.",
+  "summary": "The page around an AI: chat with history, outline, agreed points, several people, document, panel, project, table.",
   "usefulness": 63,
   "aka": [
     "AI chat interface",
@@ -35,7 +35,15 @@
     "scroll marks",
     "table of contents for a chat",
     "jump to message",
-    "long chat navigation"
+    "long chat navigation",
+    "conversation state",
+    "goal tracker",
+    "conversation goals",
+    "memory canvas for a chat",
+    "decisions in a chat",
+    "agreed points",
+    "notes beside a chat",
+    "chat summary cards"
   ],
   "tags": [
     "ai",
@@ -84,6 +92,11 @@
       "if": "Single chats get long, and people scroll up and down to find one answer again",
       "use": "jump-between-questions",
       "because": "Their own questions are the list. One press leads there, one more leads back."
+    },
+    {
+      "if": "A long talk builds one thing, and early decisions must hold to the end",
+      "use": "agreed-so-far",
+      "because": "Points stand beside the chat as cards, every answer follows them, and a wrong one is corrected in one place."
     }
   ],
   "compare": {
@@ -159,6 +172,14 @@
         "Best inside one chat",
         "Good, “5 of 12” with arrows",
         "Small"
+      ],
+      "agreed-so-far": [
+        "In the chat",
+        "Points agreed in this chat",
+        "Correct a card, write again",
+        "By card, then its message",
+        "Good, cards replace the chat",
+        "Large: noticing points well"
       ]
     }
   },
@@ -192,7 +213,8 @@
     "Filling 500 rows with a question that nobody tried on three.",
     "A shared chat that quietly makes a copy when somebody else writes. Say it, or let them write in the same one.",
     "Several people ask at once and the answers mix. Answer one at a time, and show who is next.",
-    "A jump without a way back. People lose the place where they were reading."
+    "A jump without a way back. People lose the place where they were reading.",
+    "Notes the assistant takes about the talk without showing them. People then correct the answer again and again instead of the wrong note."
   ],
   "usedIn": [
     "ai-screen",
@@ -307,6 +329,15 @@
       "url": "https://www.assistant-ui.com/elements/conversation-map",
       "publisher": "assistant-ui",
       "howUsed": "One tick for each turn in the order of the chat, the present one solid, a preview when you point, press to jump. Basis for jump-between-questions.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "OnGoal: Tracking and Visualizing Conversational Goals in Multi-Turn Dialogue with Large Language Models",
+      "url": "https://arxiv.org/abs/2508.21061",
+      "product": "OnGoal",
+      "publisher": "Paper for UIST 2025",
+      "howUsed": "A chat that shows how each goal is doing. In a study with 20 people they reached their goals with less time and effort than in a chat without it. Basis for agreed-so-far.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1308,6 +1339,112 @@
       "width": "full",
       "apps": [
         "any"
+      ]
+    },
+    {
+      "id": "agreed-so-far",
+      "name": "Agreed so far",
+      "usefulness": 38,
+      "idea": "Cards beside the chat hold what was agreed, what is open and how far you are.",
+      "bestFor": "Long talks that build one thing over days, where early decisions must hold to the end",
+      "avoidWhen": "Short questions with one answer: the cards would stay empty and take the width",
+      "tradeoffs": {
+        "gains": [
+          "You see what the assistant goes by, and correct it in one place",
+          "A decision from yesterday is found without scrolling",
+          "Open questions do not get lost under new messages"
+        ],
+        "costs": [
+          "Takes about a third of the width",
+          "The assistant must notice points well: wrong cards are more work than none",
+          "Text written before a correction stays old until it is written again"
+        ]
+      },
+      "seenIn": [
+        "OnGoal (research: goals tracked beside a chat)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "The chat at the left, with its box",
+          "At the right a side titled “What we agreed” with one sentence on what it does",
+          "Still open: a question with Yes, No and Something else",
+          "Agreed: one sentence per card, with a menu",
+          "What we are working on: the aim, a bar and “4 of 6 sentences”",
+          "“Add a point” under the agreed ones"
+        ],
+        "flow": [
+          "Talk as in any chat",
+          "When you say something that should hold from now on, it appears as a new card with “Yes, agreed” and “No”",
+          "Correct a card: menu, “Correct it”, change the sentence, Enter",
+          "The chat says what changed and whether an earlier text still has the old wording, with “Write it again”",
+          "Answers say how many agreed points they follow"
+        ],
+        "behaviour": [
+          "Every answer follows the cards. A correction holds from the next answer on and never changes older text silently",
+          "A new point counts only after a yes",
+          "“Show where we said it” scrolls to the message and marks it for a moment",
+          "Taking a card off offers Undo",
+          "“Not settled yet” moves a point back to the open ones",
+          "Progress is counted in things people can check: sentences, questions. Never a percentage of its own",
+          "Typing “45 days instead” in the chat changes the card as well: chat and cards are never of two opinions"
+        ],
+        "states": [
+          "Several points agreed, one open",
+          "Nothing agreed yet: says what will appear here",
+          "Correcting a card",
+          "Corrected, with an older text that no longer fits",
+          "A new point that waits for a yes",
+          "Cards on a phone, in place of the chat"
+        ],
+        "keyboard": [
+          "Tab: chat, box, then the cards from top to bottom",
+          "Enter on the menu button: correct, not settled, show where, take off",
+          "Enter in a card: save. Shift and Enter: new line. Escape: leave it as it was"
+        ],
+        "phone": "The cards take the place of the chat. A button in the top bar says “Agreed 4, 1 open” and switches between the two, so the count is seen without opening it.",
+        "a11y": [
+          "Cards are lists under headings, so they can be jumped to",
+          "Each menu button names its card",
+          "“Corrected. The next answer uses it.” is read out",
+          "The bar has its count in words"
+        ],
+        "copy": [
+          "Whole sentences that still make sense in a week: “Money back within 5 working days”, not “Refund: 5”",
+          "“Still open” for questions, never “Pending”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The cards are a second view, one press away in the top bar"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "“What did we agree?” reads the points one by one, each can be changed"
+        }
+      ],
+      "alternatives": [
+        "jump-between-questions",
+        "chat-with-document-canvas",
+        "ai-project-workspace"
+      ],
+      "states": [
+        "default",
+        "nothing-yet",
+        "correcting",
+        "corrected",
+        "new-point",
+        "cards-on-a-phone"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
+        "any",
+        "content",
+        "projects"
       ]
     }
   ],

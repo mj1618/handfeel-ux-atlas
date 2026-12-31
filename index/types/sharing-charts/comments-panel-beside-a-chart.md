@@ -3,7 +3,7 @@
 
 All comments in a list at the side. Each one can bring back the view it was written about.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sharing-charts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sharing-charts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Charts with filters that several people discuss over days.
@@ -74,3 +74,4 @@ Chart on top, comments under it, the text box stays at the bottom. “Show” sc
 - [Comment on a data point](https://mj1618.github.io/handfeel-ux-atlas/index/types/sharing-charts/comment-on-a-data-point.md): Press a point on the line and write. A pin stays there with the number of comments.
 - [Comments beside the text](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments/margin-comments.md) in Comments and mentions: Select words and comment. The comment stands beside them in the margin.
 - [Comment thread](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments/under-the-record.md) in Comments and mentions: A list of comments under the page, oldest first, with one level of replies.
+- Alternative to [Frozen copy of a dashboard (snapshot)](https://mj1618.github.io/handfeel-ux-atlas/index/types/sharing-charts/frozen-copy-with-end-date.md): A link opens the board as it was on one day; you can still filter it, until the link ends.

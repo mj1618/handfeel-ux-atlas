@@ -3,7 +3,7 @@
 
 The panel folds to a thin bar of icons; press one to open that part.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/side-panels.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/side-panels.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Editors, maps, documents and mail, where the main thing needs the width and settings are used now and then.
@@ -83,3 +83,4 @@ The bar lies along the bottom with the five words. A part opens above it at 46% 
 - [Push side panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawers/beside-the-page.md) in Drawers and sheets: Pushes the page aside. The list stays usable and the panel follows your clicks.
 - [Resizable split panes](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail/dividers-you-can-move.md) in List with detail and split views: Drag the line between two panes to make one wider; hide what you do not need.
 - Alternative to [Tabs in the panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/side-panels/tabs-in-the-panel.md): Settings are split over three tabs: Content, Design and Advanced.
+- Alternative to [Adjust the last action](https://mj1618.github.io/handfeel-ux-atlas/index/types/side-panels/adjust-the-last-step.md): After you duplicate or move something, a small panel lets you change its numbers without undoing.

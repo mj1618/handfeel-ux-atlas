@@ -3,7 +3,7 @@
  "name": "Point of sale and till screens",
  "section": "commerce-admin",
  "job": "Ring up a sale for the person at the counter, take the money, and close the cash drawer.",
- "summary": "Till screens: tiles, barcodes, keypad, open sales, customers, accounts, discounts, bills, payment, offline, closing.",
+ "summary": "Till screens: tiles, barcodes, keypad, appointments, customer display, stock lookup, bills, payment, offline, closing.",
  "usefulness": 50,
  "aka": [
   "POS",
@@ -51,7 +51,22 @@
   "manager approval",
   "manager PIN",
   "manual discount",
-  "till discount"
+  "till discount",
+  "appointment checkout",
+  "salon till",
+  "salon POS",
+  "checkout for services",
+  "tip per person",
+  "customer display",
+  "customer-facing display",
+  "second screen",
+  "pole display",
+  "cart display",
+  "clienteling",
+  "assisted selling",
+  "endless aisle",
+  "stock lookup in store",
+  "ship from store to home"
  ],
  "tags": [
   "touch",
@@ -65,7 +80,11 @@
   "offline",
   "shift",
   "discount",
-  "credit"
+  "credit",
+  "tip",
+  "appointment",
+  "second screen",
+  "stock"
  ],
  "decide": [
   {
@@ -127,6 +146,21 @@
    "if": "Staff give discounts and somebody has to answer for them",
    "use": "discount-with-reason-and-yes",
    "because": "Every discount has a reason, and large ones a manager’s name."
+  },
+  {
+   "if": "People pay after an appointment, and staff get tips",
+   "use": "services-goods-and-tip",
+   "because": "The bill starts from the calendar, and each tip goes to the person who did the work."
+  },
+  {
+   "if": "The buyer should check the lines, choose a tip or type an email",
+   "use": "screen-facing-the-customer",
+   "because": "They do it themselves on their own screen, and staff do not have to ask."
+  },
+  {
+   "if": "Staff on the floor are asked for another size or colour",
+   "use": "find-it-for-the-customer",
+   "because": "One scan shows every size in every shop, and it can be sent home at once."
   }
  ],
  "compare": {
@@ -247,6 +281,33 @@
     "Discounts by reason and person",
     "Good, button stays in reach",
     "No, needs the payment screen"
+   ],
+   "services-goods-and-tip": [
+    "After an appointment",
+    "None, services are filled in",
+    "Calendar, prices, staff",
+    "Easy: one page, top down",
+    "Service, goods, tip per person",
+    "Good, Pay stays in reach",
+    "No, needs the payment screen"
+   ],
+   "screen-facing-the-customer": [
+    "What the buyer sees",
+    "None, it follows the till",
+    "A second screen",
+    "Nothing to learn",
+    "Tips, receipts by mail",
+    "Works as the small display",
+    "No, follows the till"
+   ],
+   "find-it-for-the-customer": [
+    "Before the till",
+    "Two: size, then place",
+    "Stock per shop, addresses",
+    "Easy: scan and read",
+    "Sales saved, by place",
+    "Made for it",
+    "No, hands over to till"
    ]
   }
  },
@@ -254,15 +315,15 @@
   "Photos, drawings or plain colour on the tiles, and how large the tiles are",
   "Cart on the left or on the right, for left-handed counters",
   "A PIN or a badge when staff change, instead of only choosing the name",
-  "Tips as three buttons on the customer side, before the card is tapped",
-  "A second screen that shows the lines and the total to the customer",
   "Sounds for a good scan and a failed one",
   "Digits that fill from the right (700 is $7.00) or a typed decimal point",
   "Coins counted by weight on a scale, or by the roll",
   "Discount for the whole sale or from a code, beside the one per line",
   "Open sales as a list with name and time behind a Hold button, as in the product tiles, or as tabs on top",
   "A badge, a card or a yes on the manager’s own phone instead of the code",
-  "Reasons with their own limits, such as 100 percent for a spoiled coffee"
+  "Reasons with their own limits, such as 100 percent for a spoiled coffee",
+  "Adverts between customers, or only the name of the shop",
+  "Tip amounts in percent, in money, or in money for small sales"
  ],
  "pitfalls": [
   "A total that is small or out of sight. Cashier and customer both look for it all the time.",
@@ -278,7 +339,9 @@
   "A set-aside sale without a name. Three times \"11:42 am\" helps nobody when the customer comes back.",
   "A card taken offline and shown as paid. It is only read: say that it is charged later, on the screen and on the receipt.",
   "A discount without a reason or a name. At the end of the month nobody knows what it was for.",
-  "Showing the credit limit only after the refusal. Show it with the sale already in it."
+  "Showing the credit limit only after the refusal. Show it with the sale already in it.",
+  "A tip screen where \"No tip\" is small or grey. People feel tricked, and staff hear about it.",
+  "Telling a customer \"we do not have it\" when another shop does."
  ],
  "usedIn": [
   "shop-orders-screen",
@@ -294,7 +357,10 @@
   "customer-profiles",
   "toasts",
   "getting-paid",
-  "customer-credit"
+  "customer-credit",
+  "treatment-bookings",
+  "paying-in-person",
+  "stock-control/counts-by-place"
  ],
  "sources": [
   {
@@ -519,6 +585,38 @@
    "howUsed": "A limit in percent and in money, a manager above it, and a reason for each discount",
    "accessed": "2026-12-31",
    "verified": true
+  },
+  {
+   "title": "Salon POS software guide",
+   "url": "https://www.zenoti.com/thecheckin/salon/salon-pos-software-guide",
+   "publisher": "Zenoti",
+   "howUsed": "The finished appointment becomes the ticket with services and people, goods are added, and tips are split",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Display cart details",
+   "url": "https://docs.stripe.com/terminal/features/display",
+   "publisher": "Stripe",
+   "howUsed": "The reader facing the buyer shows lines and total while the sale is rung up",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Collect on-reader tips",
+   "url": "https://docs.stripe.com/terminal/features/collecting-tips/on-reader",
+   "publisher": "Stripe",
+   "howUsed": "Three suggested tips in percent or money before the card is tapped",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "What is endless aisle",
+   "url": "https://www.shopify.com/blog/endless-aisle",
+   "publisher": "Shopify",
+   "howUsed": "Staff find another size in other places, take payment in the shop, and send it home or to a shop",
+   "accessed": "2026-12-31",
+   "verified": true
   }
  ],
  "variants": [
@@ -649,11 +747,11 @@
      "as": "alternative"
     },
     {
-     "ref": "till-and-table/accept-online-orders",
+     "ref": "point-of-sale/services-goods-and-tip",
      "as": "alternative"
     },
     {
-     "ref": "point-of-sale/sell-without-internet",
+     "ref": "till-and-table/accept-online-orders",
      "as": "alternative"
     }
    ],
@@ -791,15 +889,15 @@
    ],
    "linkedFrom": [
     {
+     "ref": "point-of-sale/screen-facing-the-customer",
+     "as": "alternative"
+    },
+    {
      "ref": "point-of-sale/amount-keypad",
      "as": "alternative"
     },
     {
      "ref": "point-of-sale/table-plan-with-open-bills",
-     "as": "alternative"
-    },
-    {
-     "ref": "point-of-sale/sell-without-internet",
      "as": "alternative"
     }
    ],
@@ -930,6 +1028,10 @@
     {
      "ref": "medicines-and-interactions/scan-medicine-label",
      "as": "alternative"
+    },
+    {
+     "ref": "order-handling/serial-number-per-piece",
+     "as": "equivalent"
     }
    ],
    "path": "web/commerce-admin/point-of-sale/barcode-first-till.html",
@@ -939,6 +1041,127 @@
     680
    ],
    "previewPhone": "web/commerce-admin/point-of-sale/previews/barcode-first-till-phone.jpg"
+  },
+  {
+   "origin": "sourced",
+   "id": "screen-facing-the-customer",
+   "name": "Customer-facing display",
+   "usefulness": 42,
+   "idea": "A second screen for the buyer: lines and total, then tip, payment and receipt.",
+   "bestFor": "Counters where people wait and watch: cafes, food shops, markets, salons.",
+   "avoidWhen": "The card reader has its own screen that shows the lines, or there is no room on the counter.",
+   "tradeoffs": {
+    "gains": [
+     "Mistakes are seen before paying",
+     "People choose tip and receipt themselves",
+     "Email addresses are typed by their owner"
+    ],
+    "costs": [
+     "A second device on the counter",
+     "Both screens must always agree"
+    ]
+   },
+   "seenIn": [
+    "Stripe Terminal"
+   ],
+   "spec": {
+    "anatomy": [
+     "Between sales: a greeting or one product, full screen",
+     "While ringing up: lines at the left, the total very large at the right, the newest line in bold",
+     "Tip: three amounts with their sums and a \"No tip\" as wide as all three",
+     "Pay: sum with tip, \"Tap your card or phone\", or a code to scan",
+     "Receipt: Email, Text, Print, \"No, thanks\" in the same size"
+    ],
+    "flow": [
+     "The first item appears as soon as the cashier rings it up",
+     "The cashier presses Pay: the screen asks for the tip",
+     "The buyer chooses, then taps the card or scans the code",
+     "After payment the buyer chooses the receipt and types an address if needed",
+     "\"Thank you\" for 8 seconds, then the greeting"
+    ],
+    "behaviour": [
+     "The buyer cannot change the sale, only tip, way to pay and receipt",
+     "The cashier can take the screen back to the sale at any time; the tip is then forgotten",
+     "No amount is chosen beforehand, and \"No tip\" is a full button",
+     "A refused card says that nothing was charged and keeps the sum",
+     "The code to pay is dark on white in every theme, or phones cannot read it",
+     "An open receipt question ends after 30 seconds or with the next sale",
+     "Addresses are used for this receipt only and never stay on the screen",
+     "Greeting and products change every 8 seconds, without movement when the system asks for less"
+    ],
+    "states": [
+     "Lines: 1 to about 8, then the newest stay in sight",
+     "Between sales",
+     "Tip",
+     "Pay by card, pay with a code",
+     "Refused",
+     "Receipt, address, thank you"
+    ],
+    "keyboard": [
+     "Touch first. With keys: Tab moves between the choices, Enter chooses",
+     "In the address field Enter sends"
+    ],
+    "phone": "On a small display or a phone turned round: lines above, total below. Questions fill the whole screen without the lines.",
+    "a11y": [
+     "Text from 16 px, total 56 to 88 px, readable from a metre",
+     "New lines are read out",
+     "Buttons are at least 72 px high"
+    ],
+    "copy": [
+     "\"Add a tip?\", \"No tip\"",
+     "\"Nothing was charged. Try again or use another card.\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "card terminal",
+     "ref": "paying-in-person/pay-at-reader",
+     "how": "The reader shows lines, tip and sum on its own screen"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "The till itself is turned round for tip and receipt"
+    },
+    {
+     "formFactor": "phone",
+     "ref": "paying-in-person/qr-code-on-screen",
+     "how": "The buyer scans the code and sees the same sum on their phone"
+    }
+   ],
+   "alternatives": [
+    "point-of-sale/payment-with-change",
+    "paying-in-person/pay-at-reader",
+    "basket-extras/tip-picker"
+   ],
+   "states": [
+    "default",
+    "between-sales",
+    "tip",
+    "pay",
+    "pay-with-code",
+    "refused",
+    "receipt"
+   ],
+   "height": 800,
+   "width": "full",
+   "apps": [
+    "commerce",
+    "booking"
+   ],
+   "linkedFrom": [
+    {
+     "ref": "point-of-sale/services-goods-and-tip",
+     "as": "equivalent"
+    }
+   ],
+   "path": "web/commerce-admin/point-of-sale/screen-facing-the-customer.html",
+   "preview": "web/commerce-admin/point-of-sale/previews/screen-facing-the-customer.jpg",
+   "previewSize": [
+    1200,
+    800
+   ],
+   "previewPhone": "web/commerce-admin/point-of-sale/previews/screen-facing-the-customer-phone.jpg"
   },
   {
    "id": "amount-keypad",
@@ -1178,6 +1401,121 @@
     800
    ],
    "previewPhone": "web/commerce-admin/point-of-sale/previews/discount-with-reason-and-yes-phone.jpg"
+  },
+  {
+   "origin": "sourced",
+   "id": "services-goods-and-tip",
+   "name": "Appointment checkout",
+   "usefulness": 39,
+   "idea": "Starts from the finished appointment: services are filled in. Add goods, tip and next visit.",
+   "bestFor": "Salons, spas, clinics, garages and trainers: work done by a person, with a few goods beside it.",
+   "avoidWhen": "People buy things from a shelf. An empty till is faster.",
+   "tradeoffs": {
+    "gains": [
+     "Nothing is typed twice",
+     "Every tip has a name on it",
+     "The next visit is booked while the person is there"
+    ],
+    "costs": [
+     "Needs the calendar in the same product",
+     "More to look at than a plain till"
+    ]
+   },
+   "seenIn": [
+    "Zenoti"
+   ],
+   "spec": {
+    "anatomy": [
+     "Name of the customer and the time of the appointment",
+     "Services with the person who did each and a price that can be changed",
+     "Goods: products used today or bought before as buttons, and a search for others",
+     "Tip on the services: No tip, 10%, 15%, 20%, Other, each with its sum. Below, one field per person",
+     "Next visit: three free times at the usual distance, or none",
+     "Right: the bill, deposit taken off, the sum and Pay"
+    ],
+    "flow": [
+     "Press \"Check out\" on a finished appointment",
+     "Look at the services, change a price if the work took more",
+     "Press the goods the customer takes",
+     "Choose the tip, or let the customer choose it on their screen",
+     "Choose the next visit",
+     "Press \"Pay $193.75\". The result shows what each person earned and the next visit"
+    ],
+    "behaviour": [
+     "The tip counts on the services, not on goods, and is worked out again when a price changes",
+     "It is shared by the price of what each person did. Typing one share gives the rest to the other",
+     "Used today comes from the notes of the appointment, bought before from past sales",
+     "A product moves from the buttons into the list when pressed",
+     "The deposit is a line of its own with its day",
+     "The next visit is booked only when the payment worked; the customer gets a text",
+     "No tip and no visit are the start values: nothing is chosen for the customer"
+    ],
+    "states": [
+     "Start: services only, no tip",
+     "Filled: goods, tip and next visit chosen",
+     "Own split: one share typed",
+     "Paid: earnings per person, next visit, receipt, undo",
+     "Appointments: ready to pay on top, others not done"
+    ],
+    "keyboard": [
+     "Tab from services to Pay in reading order",
+     "Arrows and Enter choose another product",
+     "Prices and shares are plain fields; leaving one adds the cents"
+    ],
+    "phone": "One column. The sum and Pay stay at the bottom, the bill comes last.",
+    "a11y": [
+     "Tip and next visit are named groups of pressed buttons",
+     "The sum is a live region",
+     "Price fields name the service"
+    ],
+    "copy": [
+     "\"Used today\" and \"Bought in October\" say why a product is offered",
+     "\"Mei gets\", \"Tom gets\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The person who did the work checks out at the chair"
+    },
+    {
+     "formFactor": "customer display",
+     "ref": "point-of-sale/screen-facing-the-customer",
+     "how": "The customer sees the bill and chooses the tip"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "At the desk, turned round for the tip and the signature"
+    }
+   ],
+   "alternatives": [
+    "point-of-sale/product-tiles-with-cart",
+    "treatment-bookings/use-a-prepaid-visit",
+    "basket-extras/tip-picker"
+   ],
+   "states": [
+    "default",
+    "start",
+    "own-split",
+    "paid",
+    "appointments"
+   ],
+   "height": 800,
+   "width": "full",
+   "apps": [
+    "booking",
+    "commerce"
+   ],
+   "linkedFrom": [],
+   "path": "web/commerce-admin/point-of-sale/services-goods-and-tip.html",
+   "preview": "web/commerce-admin/point-of-sale/previews/services-goods-and-tip.jpg",
+   "previewSize": [
+    1200,
+    800
+   ],
+   "previewPhone": "web/commerce-admin/point-of-sale/previews/services-goods-and-tip-phone.jpg"
   },
   {
    "id": "table-plan-with-open-bills",
@@ -1547,7 +1885,12 @@
    "apps": [
     "commerce"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "order-entry/hold-for-a-buyer",
+     "as": "alternative"
+    }
+   ],
    "path": "web/commerce-admin/point-of-sale/put-a-sale-aside.html",
    "preview": "web/commerce-admin/point-of-sale/previews/put-a-sale-aside.jpg",
    "previewSize": [
@@ -1664,6 +2007,10 @@
    "linkedFrom": [
     {
      "ref": "point-of-sale/on-the-customers-account",
+     "as": "alternative"
+    },
+    {
+     "ref": "point-of-sale/find-it-for-the-customer",
      "as": "alternative"
     }
    ],
@@ -2049,6 +2396,122 @@
     800
    ],
    "previewPhone": "web/commerce-admin/point-of-sale/previews/one-pad-for-the-line-phone.jpg"
+  },
+  {
+   "origin": "sourced",
+   "id": "find-it-for-the-customer",
+   "name": "Stock lookup on the shop floor",
+   "usefulness": 31,
+   "idea": "Scan one, see every size here and in other shops, then hold it or send it home.",
+   "bestFor": "Clothes, shoes and furniture in several shops, with staff who walk around.",
+   "avoidWhen": "There is one shop and everything in stock is on the shelf.",
+   "tradeoffs": {
+    "gains": [
+     "\"We do not have it\" becomes a sale",
+     "No walk to the store room for nothing",
+     "Past purchases help with the size"
+    ],
+    "costs": [
+     "Stock must be right to the piece",
+     "Two shops share one sale"
+    ]
+   },
+   "seenIn": [
+    "Shopify POS"
+   ],
+   "spec": {
+    "anatomy": [
+     "Scan field on top",
+     "Product with picture, colour and price",
+     "Sizes as buttons, each with \"2 here\", \"Elsewhere\" or \"Sold out\"",
+     "The answer in one line: \"No M here, but we can get it\"",
+     "Places that have it: name, how far or when, how many, one button",
+     "The customer with past purchases, if known"
+    ],
+    "flow": [
+     "Scan the label of the piece in hand. Its size is chosen",
+     "If it is not here, the online store room stands on top with \"Send it home\"",
+     "Send it home: check the address, add to the sale, pay at the till now",
+     "Or \"Hold it there\": the other shop puts it aside until 5 pm and the customer gets the address",
+     "Sold out everywhere: tell the customer when it is back",
+     "\"Send to till 1\" hands the whole sale over"
+    ],
+    "behaviour": [
+     "Here comes first with the rack; then the online store room, then shops by distance",
+     "Only places that have the size are listed",
+     "The filled button is \"Send it home\" only when the size is not here",
+     "A hold takes the piece out of that shop's stock until the evening",
+     "One sale can hold pieces taken along and pieces sent",
+     "Another colour keeps the size",
+     "Holding and adding can be undone"
+    ],
+    "states": [
+     "Not here: other places with buttons",
+     "Here: rack, \"Add to the sale\"",
+     "Held: \"Held until 5 pm\" in place of the button",
+     "Send home: address, day and sum",
+     "Sold out everywhere: when it comes back, \"Tell her\"",
+     "Unknown code"
+    ],
+    "keyboard": [
+     "Scan or type, Enter searches and marks the text for the next one",
+     "Tab: sizes, places, customer",
+     "After an action the focus is on the answer"
+    ],
+    "phone": "Made for it: small picture beside the name, sizes in two rows of three, a full-width button under each place. Address comes from below.",
+    "a11y": [
+     "Sizes are pressed buttons that say their stock",
+     "The answer is a live region",
+     "Sold out is written, not only dashed"
+    ],
+    "copy": [
+     "\"No M here, but we can get it\" before any list",
+     "\"She pays here and carries nothing\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "kiosk",
+     "ref": "",
+     "how": "Customers look up sizes themselves and call staff"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "Picture beside the sizes, to show the customer another colour"
+    },
+    {
+     "formFactor": "customer's phone",
+     "ref": "store-finders",
+     "how": "The product page shows which shop has the size"
+    }
+   ],
+   "alternatives": [
+    "stock-control/counts-by-place",
+    "point-of-sale/customer-on-the-sale",
+    "stock-delivery-messages"
+   ],
+   "states": [
+    "default",
+    "it-is-here",
+    "on-hold",
+    "send-it-home",
+    "sold-out-everywhere",
+    "unknown-code"
+   ],
+   "height": 800,
+   "width": "full",
+   "apps": [
+    "commerce"
+   ],
+   "linkedFrom": [],
+   "path": "web/commerce-admin/point-of-sale/find-it-for-the-customer.html",
+   "preview": "web/commerce-admin/point-of-sale/previews/find-it-for-the-customer.jpg",
+   "previewSize": [
+    1200,
+    800
+   ],
+   "previewPhone": "web/commerce-admin/point-of-sale/previews/find-it-for-the-customer-phone.jpg"
   }
  ],
  "created": "2026-12-28",

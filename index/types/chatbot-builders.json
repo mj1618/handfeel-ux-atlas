@@ -3,7 +3,7 @@
  "name": "Building a chatbot",
  "section": "ai",
  "job": "Decide what a chatbot says, how it sounds and what it refuses, then put it on your site.",
- "summary": "Flow canvas, step list, AI with fixed steps, tone, guardrails and ways to install, side by side.",
+ "summary": "Flow canvas, step list, topics, fixed steps, tone, guardrails, phone agent and ways to install, side by side.",
  "usefulness": 34,
  "aka": [
   "chatbot flow builder",
@@ -22,7 +22,24 @@
   "content filters",
   "embed chatbot",
   "chat widget installation",
-  "bot setup"
+  "bot setup",
+  "intent list",
+  "training phrases",
+  "intents",
+  "utterances",
+  "use case list",
+  "contact reasons",
+  "topic detection",
+  "intent suggestions",
+  "AI phone agent",
+  "voice agent builder",
+  "voice agent console",
+  "phone bot",
+  "IVR with AI",
+  "AI receptionist",
+  "test call",
+  "call simulator",
+  "turn-taking settings"
  ],
  "tags": [
   "ai",
@@ -76,6 +93,16 @@
    "if": "The site runs on a builder you support",
    "use": "one-click-install",
    "because": "One press, and one to take it off."
+  },
+  {
+   "if": "You do not know yet what people come for, or it treats two wishes as the same",
+   "use": "topics-with-examples",
+   "because": "Topics come from past chats with numbers, and a wrong guess becomes an example."
+  },
+  {
+   "if": "It has to answer the phone, not a chat",
+   "use": "phone-agent-with-test-call",
+   "because": "Waiting and talking over each other decide on the phone, and only a test call shows them."
   }
  ],
  "compare": {
@@ -149,6 +176,20 @@
     "Seen on the home page",
     "Very low",
     "Good"
+   ],
+   "topics-with-examples": [
+    "What people come for",
+    "List, sentences for each",
+    "Try one sentence",
+    "Low",
+    "Good, list then topic"
+   ],
+   "phone-agent-with-test-call": [
+    "Voice and turn-taking",
+    "Fields, then a call",
+    "Ring it, read the words",
+    "Medium",
+    "Good, two views"
    ]
   }
  },
@@ -165,7 +206,8 @@
   "Showing tone as adjectives without a sample answer",
   "Refusing without saying what to do instead",
   "Strict filters that stop ordinary complaints, with nobody noticing",
-  "Saying installed before the chat was seen on the site"
+  "Saying installed before the chat was seen on the site",
+  "A phone agent that hides that it is a computer, or has no way to a person."
  ],
  "usedIn": [
   "assistant-setup",
@@ -175,7 +217,8 @@
   "assistant-setup",
   "chat-widgets",
   "ai-settings",
-  "automation-builders"
+  "automation-builders",
+  "call-centre"
  ],
  "sources": [
   {
@@ -225,9 +268,158 @@
    "howUsed": "Copy one script, paste it before the end of the body, open the site to verify. Basis of the setup with code.",
    "accessed": "2026-12-31",
    "verified": true
+  },
+  {
+   "title": "Training phrases",
+   "url": "https://docs.cloud.google.com/dialogflow/es/docs/intents-training-phrases",
+   "product": "Dialogflow ES",
+   "publisher": "Google Cloud",
+   "howUsed": "Example sentences for each intent, at least 10 to 20 of them depending on how hard it is. Basis for topics-with-examples.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Use the Topics Explorer to see what’s driving volume",
+   "url": "https://www.intercom.com/help/en/articles/11390087-use-the-topics-explorer-to-see-what-s-driving-volume",
+   "product": "Intercom",
+   "publisher": "Intercom",
+   "howUsed": "Topics are found in the conversations of the past 90 days and shown with their volume. Basis for the missing topics in topics-with-examples.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Conversation flow",
+   "url": "https://elevenlabs.io/docs/agents-platform/customization/conversation-flow",
+   "product": "ElevenLabs Agents",
+   "publisher": "ElevenLabs",
+   "howUsed": "How long it waits in silence, how eagerly it takes its turn, whether it can be interrupted, and short words that do not count as an interruption. Basis for the turn-taking in phone-agent-with-test-call.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Test overview",
+   "url": "https://docs.retellai.com/test/test-overview",
+   "product": "Retell AI",
+   "publisher": "Retell AI",
+   "howUsed": "A draft is tried with a call in the browser. A real phone call is needed to test passing a call on. Basis for the test call in phone-agent-with-test-call.",
+   "accessed": "2026-12-31",
+   "verified": true
   }
  ],
  "variants": [
+  {
+   "id": "topics-with-examples",
+   "name": "Topics with examples",
+   "usefulness": 40,
+   "idea": "A list of what people come for, each with sentences they write and what the bot does.",
+   "bestFor": "Shops and help desks where a few reasons make up most of the chats",
+   "avoidWhen": "The AI answers freely from your pages and nobody needs to know the reason for a chat",
+   "tradeoffs": {
+    "gains": [
+     "Shows what people really ask, with numbers",
+     "Anybody can add a sentence, no flow to draw",
+     "Missing topics come from past chats, not from guesses"
+    ],
+    "costs": [
+     "Two topics that sound alike get mixed up",
+     "Each needs a handful of real sentences",
+     "One message with two wishes fits only one topic"
+    ]
+   },
+   "seenIn": [
+    "Dialogflow (intents with training phrases)",
+    "Intercom (topics found in past conversations)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "“Try a sentence” on top, with the topic it would choose",
+     "List of topics: name, what the bot does, chats this month, number of examples",
+     "Under it “Missing topics”, found in chats that fitted none",
+     "The open topic: example sentences and what the bot does: answer from the pages, always the same answer, fixed steps or a person"
+    ],
+    "flow": [
+     "Look at the biggest topics first",
+     "Read the examples, add what customers wrote, take off what does not belong",
+     "Choose what the bot does",
+     "Open a missing topic, untick wrong sentences, add it",
+     "Try a sentence. If the topic is wrong, say which one is right"
+    ],
+    "behaviour": [
+     "“Wrong topic” puts the sentence into the right topic as an example",
+     "A sentence that stands in two topics says so under it",
+     "With fewer than five examples the topic says how many are missing",
+     "When two topics are close, both are named and the bot asks which one is meant",
+     "What fits no topic is not guessed: the bot asks again",
+     "A new topic goes to a person until somebody chooses otherwise",
+     "“Not a topic” is not suggested again. Deleting offers Undo"
+    ],
+    "states": [
+     "Topics with one open",
+     "A missing topic from past chats",
+     "Only one topic",
+     "No topic missing",
+     "Two topics fit",
+     "The same sentence in two topics"
+    ],
+    "keyboard": [
+     "Enter in “Try a sentence”: shows the topic",
+     "Tab: topics, then the open one",
+     "Enter in the last field of the examples: adds it and stays there"
+    ],
+    "phone": "The list first. A topic opens on its own page with “All topics” to go back, and the focus returns to its row.",
+    "a11y": [
+     "The result of a try is read out",
+     "The open topic is marked in the list for screen readers too",
+     "Remove buttons name their sentence",
+     "“Only 2 examples” is words, not only a colour"
+    ],
+    "copy": [
+     "“Topic” and “example sentence”, not intent and utterance",
+     "Name a topic as a customer would: “Where is my order”",
+     "Examples as people write them, with their mistakes"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "List and topic as two pages"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "phone-agent-with-test-call",
+     "how": "The same topics serve a phone agent"
+    }
+   ],
+   "alternatives": [
+    "ai-with-fixed-steps",
+    "flow-canvas",
+    "guardrail-rules-with-test"
+   ],
+   "states": [
+    "default",
+    "missing-topic",
+    "one-topic",
+    "nothing-missing",
+    "two-fit",
+    "same-sentence"
+   ],
+   "height": 780,
+   "width": "full",
+   "apps": [
+    "support",
+    "commerce"
+   ],
+   "linkedFrom": [],
+   "path": "web/ai/chatbot-builders/topics-with-examples.html",
+   "preview": "web/ai/chatbot-builders/previews/topics-with-examples.jpg",
+   "previewSize": [
+    1020,
+    663
+   ],
+   "previewPhone": "web/ai/chatbot-builders/previews/topics-with-examples-phone.jpg"
+  },
   {
    "id": "widget-setup-with-preview",
    "name": "Chat widget setup with preview",
@@ -427,7 +619,15 @@
    ],
    "linkedFrom": [
     {
+     "ref": "chatbot-builders/topics-with-examples",
+     "as": "alternative"
+    },
+    {
      "ref": "chatbot-builders/flow-canvas",
+     "as": "alternative"
+    },
+    {
+     "ref": "chatbot-builders/phone-agent-with-test-call",
      "as": "alternative"
     }
    ],
@@ -541,7 +741,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "chatbot-builders/topics-with-examples",
+     "as": "alternative"
+    }
+   ],
    "path": "web/ai/chatbot-builders/flow-canvas.html",
    "preview": "web/ai/chatbot-builders/previews/flow-canvas.jpg",
    "previewSize": [
@@ -739,7 +944,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "chatbot-builders/phone-agent-with-test-call",
+     "as": "alternative"
+    }
+   ],
    "path": "web/ai/chatbot-builders/tone-presets-and-sliders.html",
    "preview": "web/ai/chatbot-builders/previews/tone-presets-and-sliders.jpg",
    "previewSize": [
@@ -842,7 +1052,16 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "chatbot-builders/topics-with-examples",
+     "as": "alternative"
+    },
+    {
+     "ref": "chatbot-builders/phone-agent-with-test-call",
+     "as": "alternative"
+    }
+   ],
    "path": "web/ai/chatbot-builders/guardrail-rules-with-test.html",
    "preview": "web/ai/chatbot-builders/previews/guardrail-rules-with-test.jpg",
    "previewSize": [
@@ -850,6 +1069,123 @@
     760
    ],
    "previewPhone": "web/ai/chatbot-builders/previews/guardrail-rules-with-test-phone.jpg"
+  },
+  {
+   "id": "phone-agent-with-test-call",
+   "name": "Phone agent with a test call",
+   "usefulness": 33,
+   "idea": "Set voice, first sentence and turn-taking, then ring it and read every word.",
+   "bestFor": "Phone lines where the same questions come all day and nobody picks up at night",
+   "avoidWhen": "Callers are upset or old, or most calls need a person anyway",
+   "tradeoffs": {
+    "gains": [
+     "You hear it before customers do",
+     "Words, waits and cut-offs are seen, not guessed",
+     "The way to a person is always there"
+    ],
+    "costs": [
+     "Slow answers and talking over people are felt at once on the phone",
+     "Noise and accents are not tested from a quiet desk",
+     "Rules on computer voices and recording differ by country"
+    ]
+   },
+   "seenIn": [
+    "ElevenLabs (turn-taking and interruptions)",
+    "Retell AI (test call in the browser)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Voice: four cards with a word on the manner, each can be heard",
+     "First sentence, which says that it is a computer",
+     "Taking turns: when it stops if the caller talks over it, and how long it waits after the caller stops",
+     "When it passes the call on, to whom, and what that person hears first",
+     "At the right the test call: who talks, every word, the seconds before each answer, what was cut off"
+    ],
+    "flow": [
+     "Choose a voice and hear it",
+     "Write the first sentence",
+     "Press “Call it now” and talk as a customer would",
+     "Talk over it, stay silent, ask for a person",
+     "Hang up and read the average wait and the cut-offs",
+     "Change one setting and call again"
+    ],
+    "behaviour": [
+     "Words appear while they are spoken. Words nobody heard are struck through, with “Cut off after 9 words”",
+     "A short “yes” does not stop it, unless it stops at once",
+     "Every wait is written under the answer: “Answered after 1.2 seconds”",
+     "Asking for a person always works and cannot be switched off",
+     "The person hears one sentence about the call before the caller is put through",
+     "With nobody there, it takes a number and promises a call back",
+     "The text of a call that ended stays until the next call",
+     "The test costs nothing and no customer hears it. A number with a code allows a test from a real phone"
+    ],
+    "states": [
+     "A call that ended, with its words",
+     "Not called yet",
+     "In a call",
+     "Passed to a person"
+    ],
+    "keyboard": [
+     "Arrow keys: voices, and the seconds of the pause",
+     "Enter on “Call it now”: calls and goes to the things to say",
+     "Enter in “Say something else”: says it",
+     "Tab: Mute and Hang up stand before the words"
+    ],
+    "phone": "Two views, Settings and Test call, with a switch on top. In a call the words are in the middle and what to say is at the thumb.",
+    "a11y": [
+     "The words are a log that is read out",
+     "Struck words have a line that says where it was cut off",
+     "Speaking can be replaced by typing, so the test works without a microphone",
+     "With reduced motion a sentence appears whole"
+    ],
+    "copy": [
+     "Say what a value does: “Quick, but it breaks in when people think”, not “eagerness: high”",
+     "“Waits after the caller stops”, not endpointing or silence threshold"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Settings and call as two views; or ring the number itself"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "This is the voice form of the other options"
+    }
+   ],
+   "alternatives": [
+    "ai-with-fixed-steps",
+    "tone-presets-and-sliders",
+    "guardrail-rules-with-test"
+   ],
+   "states": [
+    "default",
+    "not-called-yet",
+    "in-a-call",
+    "passed-to-a-person"
+   ],
+   "height": 820,
+   "width": "full",
+   "apps": [
+    "support",
+    "commerce"
+   ],
+   "linkedFrom": [
+    {
+     "ref": "chatbot-builders/topics-with-examples",
+     "as": "equivalent"
+    }
+   ],
+   "path": "web/ai/chatbot-builders/phone-agent-with-test-call.html",
+   "preview": "web/ai/chatbot-builders/previews/phone-agent-with-test-call.jpg",
+   "previewSize": [
+    1020,
+    697
+   ],
+   "previewPhone": "web/ai/chatbot-builders/previews/phone-agent-with-test-call-phone.jpg"
   },
   {
    "id": "one-click-install",

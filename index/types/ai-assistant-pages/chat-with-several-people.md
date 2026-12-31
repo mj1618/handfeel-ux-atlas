@@ -3,7 +3,7 @@
 
 Colleagues ask in the same chat, with a name on every request. One person owns it and pays.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A text, plan or analysis that two to ten people work out together in a day or a week.

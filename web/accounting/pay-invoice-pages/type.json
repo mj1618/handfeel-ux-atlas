@@ -30,7 +30,16 @@
     "scan to pay",
     "QR code on an invoice",
     "code on a paper bill",
-    "EPC QR code"
+    "EPC QR code",
+    "school fees",
+    "tuition fees",
+    "fee schedule",
+    "tuition plan",
+    "fee collection",
+    "fee statement",
+    "sibling discount",
+    "family account",
+    "childcare fees"
   ],
   "tags": [
     "payment",
@@ -88,6 +97,11 @@
       "if": "Bills go out on paper, or as a PDF that people print",
       "use": "code-on-the-paper-bill",
       "because": "The code fills in the customer’s own bank app. There is no page to build, and nothing to type."
+    },
+    {
+      "if": "A family pays for several children over the year",
+      "use": "fees-for-each-child",
+      "because": "It adds the children up by term, shows the discount, and lets the parents choose the parts."
     }
   ],
   "compare": {
@@ -163,6 +177,14 @@
         "Best: the phone reads the code",
         "In 1 to 2 days",
         "Low: print a code"
+      ],
+      "fees-for-each-child": [
+        "What the family still owes",
+        "Good: open a child",
+        "One, with the saved card",
+        "Good, sum due comes first",
+        "In parts, over the year",
+        "High: fees, discounts, plans"
       ]
     }
   },
@@ -426,6 +448,30 @@
       "url": "https://en.wikipedia.org/wiki/EPC_QR_code",
       "publisher": "Wikipedia",
       "howUsed": "What a transfer code holds, and its names in Europe",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Fee structure",
+      "url": "https://docs.frappe.io/education/fee-structure",
+      "publisher": "Frappe Education",
+      "howUsed": "A fee is made of parts for each class, year and term",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Fee schedule",
+      "url": "https://docs.frappe.io/education/fee-schedule",
+      "publisher": "Frappe Education",
+      "howUsed": "Dates for the fees of a whole group, with an invoice for each pupil",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Fee management for K-12 schools",
+      "url": "https://openeducat.org/solutions/fee-management-for-k12-schools/",
+      "publisher": "OpenEduCat",
+      "howUsed": "Bills by term, sibling discount shown to the parents, and instalments",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1470,6 +1516,122 @@
       "width": "full",
       "apps": [
         "any"
+      ]
+    },
+    {
+      "id": "fees-for-each-child",
+      "name": "School fees for each child",
+      "usefulness": 35,
+      "idea": "One page for the family: each child by term, the family discount, and the parts to pay by date.",
+      "bestFor": "Schools, childcare and clubs that bill one family for several children over a year.",
+      "avoidWhen": "One-off bills for one person. An invoice with a payment panel is shorter.",
+      "tradeoffs": {
+        "gains": [
+          "Parents see the whole year, not one surprise a term",
+          "One payment covers all children",
+          "The discount is seen where it is taken off"
+        ],
+        "costs": [
+          "Fees, discounts and plans have to be set up for each year",
+          "Families who share the cost need a page each"
+        ]
+      },
+      "seenIn": [
+        "Frappe Education",
+        "OpenEduCat"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "School name and phone number",
+          "Title: what is left to pay for the year. Under it the family, what is paid, and what the family discount saves",
+          "Table: one row per child, one column per term with its date, and the year. The term due now is tinted. The last row adds all children",
+          "A child unfolds to its fees: tuition, discount, books, camp, lessons, care",
+          "Panel: next sum and date, the way to pay, one button with the sum",
+          "Under it how you pay: each term, each month or all at once, with every date and sum, and a switch to pay by itself"
+        ],
+        "flow": [
+          "Read what is due next and until when",
+          "Open a child to see what it is made of",
+          "Choose each term, each month or all at once; dates and next sum change at once",
+          "Press \"Pay $3,785.00\"",
+          "The receipt names each child. The next part moves up"
+        ],
+        "behaviour": [
+          "The table shows what the fees are for; the panel shows when they are paid. The year is the same sum in both",
+          "The discount for brothers and sisters is taken off tuition only, from the second child on, and is a line of its own",
+          "Each month: ten equal parts from February. Cents that are left go on the first part",
+          "All at once has a discount, and the panel says how much it saves",
+          "The plan can be changed until the first part is paid. After that the school does it",
+          "Pay by itself takes each part on its day, after an email 5 days before",
+          "A late part comes first, with its date and the days, in words",
+          "Extra fees added later go on the next part, with an email"
+        ],
+        "states": [
+          "Default: three children, term 1 due",
+          "Child open: the fees of one child",
+          "Each month: ten parts",
+          "All at once: one part, less 2%",
+          "Term paid: receipt, and the next part",
+          "Overdue: which day, and how long ago",
+          "One child: no family discount",
+          "All paid"
+        ],
+        "keyboard": [
+          "Tab: children, then the panel",
+          "Enter: open or close a child",
+          "Left and right: change the plan"
+        ],
+        "phone": "The panel comes first. The table becomes a list of children with the sum of the term due now; a child opens to its fees.",
+        "a11y": [
+          "A real table with row and column heads",
+          "The child is a button with aria-expanded",
+          "After paying, the focus is on \"$3,785.00 paid\"",
+          "A new plan is read aloud with the next sum and date"
+        ],
+        "copy": [
+          "\"Left to pay for 2027\", not \"Outstanding balance\"",
+          "\"Second child, 10% off tuition\"",
+          "\"Too much at once?\" with the way to the school office, also before anything is late"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "A notice 5 days before, and two presses to pay"
+        },
+        {
+          "formFactor": "print",
+          "ref": "",
+          "how": "One page for the year, with the dates to cut out"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "\"What do we owe the school?\" gives sum and date"
+        }
+      ],
+      "alternatives": [
+        "pay-invoice-pages/statement-pick-invoices",
+        "pay-invoice-pages/part-payment-schedule"
+      ],
+      "states": [
+        "default",
+        "child-open",
+        "each-month",
+        "all-at-once",
+        "term-paid",
+        "overdue",
+        "one-child",
+        "all-paid"
+      ],
+      "height": 860,
+      "width": "full",
+      "apps": [
+        "education",
+        "accounting",
+        "booking"
       ]
     }
   ],

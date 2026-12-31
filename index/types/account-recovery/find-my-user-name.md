@@ -3,7 +3,7 @@
 
 Give your email or mobile number; the user names that belong to it are sent there.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/account-recovery.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/account-recovery.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Accounts with a user name or customer number, or people who may have signed up with several email addresses
@@ -88,3 +88,4 @@ One column. The code from the text message is offered above the keyboard. In the
 - [Account chooser](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in/pick-your-account.md) in Sign-in: Pick your name from the accounts on this device, then enter your password or PIN.
 - [Email-first sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in/email-first.md) in Sign-in: Type your email first, then get the right next step: password, SSO or sign-up.
 - [Phone number and code](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in/phone-number-and-code.md) in Sign-in: Type your mobile number, then the six digits we text you.
+- Alternative to [Trusted recovery contacts](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-recovery/people-who-vouch-for-you.md): When password, email and phone are gone, two people you chose read you a code to get back in.

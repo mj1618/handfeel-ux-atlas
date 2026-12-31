@@ -3,7 +3,7 @@
 
 Parties without a seat on the left, tables with free seats on the right. Press one, then the other.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Weddings, gala dinners and training days with tables or rooms.
@@ -81,3 +81,4 @@ No dragging. The line with the chosen party stays on top while you scroll to the
 - [Guest list with RSVP counts](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings/guest-list-with-counts.md): Large counts for coming, maybe, no answer and not coming. Press one to see and write to them.
 - [Seat map picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/place-on-a-plan.md) in Booking pages and time slots: Pick a numbered seat, table or desk on a plan of the room, or from a list.
 - Alternative to [Floor plan with the arrivals list](https://mj1618.github.io/handfeel-ux-atlas/index/types/guest-check-in/floor-plan-with-arrivals.md) in Checking guests in: Choose a party on the left. The tables that fit are outlined, and the best one is filled.
+- Alternative to [Seating plan with who sits together](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings/who-should-sit-together.md): Say who sits together and who must not. It suggests the tables and marks every clash.

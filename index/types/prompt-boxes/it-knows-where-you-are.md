@@ -3,7 +3,7 @@
 
 A chip in the box names the record you are looking at; remove it to ask about everything.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes.md
 Rebuild it with the product's own components. 
 
 - Best for: An assistant beside records: customers, orders, tickets, documents
@@ -86,6 +86,7 @@ The box is fixed at the bottom of the record page and the conversation is writte
 - [Assistant side panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages/assistant-side-panel.md) in AI assistant pages: A chat panel beside your app knows the open record and can change it.
 - [AI command bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/ask-bar.md) in Launchers and command menus: Type what you want in plain words, check the proposed changes, confirm.
 - [Prompt box](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes/standard-prompt-box.md): A box that grows as you type, takes files, and swaps Send for Stop while it works.
+- Alternative to [Show it live](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes/show-it-live.md): Point the camera or share the screen and ask aloud. Freeze the picture to press a spot.
 - Alternative to [Assistant over the page](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-shopping/ask-about-this-page.md) in AI shopping and picture search: A small bar over the page answers questions about it and lights up where the answer stands.
 
 ## Tested by agents, not by people

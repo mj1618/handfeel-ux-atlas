@@ -3,8 +3,8 @@
 
 Know what is in stock and where, keep the counts right, and order in time.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: stock-control/which-place-sends-first, stock-control/share-out-what-arrived, stock-control/state-first-then-scan.
-10 options, most useful first. Usefulness 58 of 100, which is how likely a normal product needs this. Also called: inventory management, inventory, stock levels, stock adjustment, stocktake, stock take, cycle count, purchase order, goods receipt, receiving, reorder point, replenishment, warehouse, stock ledger, stock movements, stock transfer, order routing, location priority, fulfilment locations, backorders, backorder list, order allocation, allocate stock, scan to set status, batch scan, bin locations.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: stock-control/which-place-sends-first, stock-control/share-out-what-arrived, stock-control/spread-freight-and-duty, stock-control/state-first-then-scan.
+11 options, most useful first. Usefulness 58 of 100, which is how likely a normal product needs this. Also called: inventory management, inventory, stock levels, stock adjustment, stocktake, stock take, cycle count, purchase order, goods receipt, receiving, reorder point, replenishment, warehouse, stock ledger, stock movements, stock transfer, order routing, location priority, fulfilment locations, backorders, backorder list, order allocation, allocate stock, scan to set status, batch scan, bin locations, landed cost, landed cost split, freight on goods, freight allocation, cost allocation, true cost.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -19,6 +19,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If online orders can go out from several places: **Locations in shipping order** (`which-place-sends-first`). The order of the list is the rule, and a test order shows what it does.
 - If goods come in and more people wait than you can serve: **Backorder allocation** (`share-out-what-arrived`). It shares by a rule you can see, and lets you change it for the one who needs it by Monday.
 - If many single items get the same new state or place: **Scan to set a status** (`state-first-then-scan`). You choose once and then only scan. A wrong one is taken back in one press.
+- If goods come with freight, duty or handling, and prices depend on what they really cost: **Landed cost split (freight and duty)** (`spread-freight-and-duty`). It shares each bill out by value, weight or number, and shows the margin before you save.
 
 ## Compare
 
@@ -33,6 +34,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Locations in shipping order | All places | Deciding who sends | Set once, seldom changed | Two or more places | Good, drag or menu | Medium: the choosing rule |
 | Backorder allocation | One missing product | Fair shares when short | After each delivery | Open orders with dates | Good, product first | Medium |
 | Stock difference finder | All differences of a count | Repairing the real cause | After each stocktake | Orders, deliveries, moves linked | Good, one card each | High: finding fits |
+| Landed cost split (freight and duty) | One delivery that arrived | Real cost and margin | Each delivery with freight | Bills, weights, prices | Good, one card each | Medium: rounding to the cent |
 | Scan to set a status | Single items, one by one | Many items, same new state | When a pile is sorted | States, barcodes, a scanner | Made for it | Low to medium |
 
 ## Options
@@ -82,7 +84,12 @@ Pick a missing product, see who waits since when, and share out what came in. Be
 New idea, not seen in a product yet. For each count that differs it names the likely cause, and one press repairs it. Best for: After a stocktake, when orders, deliveries and moves are all recorded in the same system. Avoid when: Sales or deliveries are kept elsewhere: then there is nothing to compare with. In the test: A detective who shows the evidence and then waits for your yes.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/find-the-difference.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/previews/find-the-difference.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/previews/find-the-difference-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/find-the-difference.html)
 
-### 10. Scan to set a status (`state-first-then-scan`)
+### 10. Landed cost split (freight and duty) (`spread-freight-and-duty`)
+
+Share freight and duty over the goods by value, weight or number, and see what each really costs. Best for: Shops and wholesalers that import, or buy heavy, cheap goods with a separate freight bill. Avoid when: Suppliers deliver free, or freight is so small that nobody would change a price for it.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/spread-freight-and-duty.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/previews/spread-freight-and-duty.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/previews/spread-freight-and-duty-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/spread-freight-and-duty.html)
+
+### 11. Scan to set a status (`state-first-then-scan`)
 
 Choose a state or a place once; every scan then changes one item at once. Best for: Sorting a pile: damaged goods, returns, display pieces, moves to a shop, equipment in repair. Avoid when: You want to know how many there are. That is a stocktake.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/state-first-then-scan.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/previews/state-first-then-scan.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/previews/state-first-then-scan-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/state-first-then-scan.html)
@@ -102,6 +109,8 @@ Choose a state or a place once; every scan then changes one item at once. Best f
 - Giving scarce goods to whoever ordered last because that order is on top. Show since when each one waits.
 - Scanning on in the wrong state. Keep the state large beside the field, and show it with every item.
 - A list of places whose order means nothing. If it decides who sends, number it and say so.
+- Sharing freight by value only. Heavy, cheap goods then look better than they are.
+- Rounding each share, so that the parts do not add up to the bill.
 
 ## Test results
 

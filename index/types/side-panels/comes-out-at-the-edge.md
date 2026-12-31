@@ -3,7 +3,7 @@
 
 Hidden until the pointer touches the edge of the window. Back on the page, it goes away.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/side-panels.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/side-panels.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Full-screen work with a mouse, where every pixel counts: drawing, maps, reading, slides, video.
@@ -79,4 +79,5 @@ There is no pointer and no edge: a swipe from the edge already means back. The S
 - [Hover-to-expand sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars/opens-while-you-point.md) in Sidebars: A strip of icons. Rest the pointer on it and the full menu opens over the page.
 - [Properties panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/side-panels/properties-panel.md): A panel at the side shows the settings of whatever you select.
 - [Push side panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawers/beside-the-page.md) in Drawers and sheets: Pushes the page aside. The list stays usable and the panel follows your clicks.
+- Alternative to [Floating mini panel (HUD)](https://mj1618.github.io/handfeel-ux-atlas/index/types/side-panels/small-panel-at-the-thing.md): The four or five settings you change most float beside the selected thing, and can be pinned.
 - Alternative to [Dockable panels](https://mj1618.github.io/handfeel-ux-atlas/index/types/windows-and-panels/dockable-panels.md) in Windows and movable panels: Drag any panel by its name; shaded places show where it will dock, stack as a tab or float.

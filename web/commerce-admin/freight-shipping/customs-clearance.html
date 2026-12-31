@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customs clearance status</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .ui-page :is(h1, h2, h3, p, ol, ul, dl, dd) { margin: 0; }
+  .top h1 { font-size: 32px; line-height: 40px; letter-spacing: -.02em; }
+  .top p + p, .top h1 + p { margin-top: 4px; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--sp-8) var(--sp-12); align-items: start; }
+  .sec { display: grid; gap: var(--sp-2); } .col { display: grid; gap: var(--sp-8); min-width: 0; }
+  .pap { list-style: none; padding: 0; border-top: 1px solid var(--line); }
+  .pap li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; min-height: 56px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .pap li > .ui-icon { color: var(--text-muted); } .pap .is-bad > .ui-icon { color: var(--bad); } .pap .is-bad { padding: 16px 0; align-items: start; } .pap .is-bad b { color: var(--bad); }
+  .pap small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .pap .ui-row { justify-content: end; }
+  .cost { list-style: none; padding: 0; } .cost li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); } .cost .is-now { font-weight: var(--fw-strong); }
+  .big { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.01em; }
+  .sug { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  @media (max-width: 859px) { .two { grid-template-columns: minmax(0, 1fr); } .top h1 { font-size: var(--fs-24); line-height: 32px; } }
+  @media (max-width: 560px) { .pap .is-bad .ui-row { grid-column: 1 / -1; } .pap .is-bad .ui-row .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="top"><p class="ui-muted">Load 48190, desk frames from Ningbo, 1 container</p><h1 id="h" tabindex="-1"></h1><p id="lead"></p></header>
+  <ol class="ui-steps" id="steps" aria-label="Customs clearance"></ol>
+  <div class="two">
+    <div class="col"><section class="sec"><div class="ui-heading"><h2>Papers</h2><span class="ui-small ui-muted" id="cnt"></span></div><ul class="pap" id="pap"></ul></section></div>
+    <div class="col">
+      <section class="sec"><div class="ui-heading"><h2 id="ct"></h2></div><p class="big" id="cb"></p><p class="ui-small ui-muted" id="cs"></p><ul class="cost" id="cl"></ul></section>
+      <section class="sec"><div class="ui-heading"><h2>Customs broker</h2></div><div class="ui-row"><span class="ui-two" style="flex:1"><span>Leila Haddad</span><small>Southgate Customs Brokers, entry EN-7731</small></span><a class="ui-btn ui-btn--icon" href="#call" id="call" aria-label="Call Leila Haddad"><i data-ui-icon="phone"></i></a></div></section>
+    </div>
+  </div>
+  <p class="ui-small ui-muted">Example data, not customs advice. Papers, fees and free days differ by country, port and goods.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="add" aria-labelledby="addT"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="addT"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><p id="addP"></p><div><p class="ui-strong">Found in the mail from the supplier</p><div class="sug"><i data-ui-icon="file"></i><span class="ui-two ui-two--wrap"><span id="sugN"></span><small>From Ningbo Hanlin Furniture, today, 9:12 am</small></span><button class="ui-btn ui-btn--primary" type="button" id="use">Send this</button></div></div>
+  <label class="ui-drop ui-drop--sm" id="drop"><i data-ui-icon="upload"></i><b>Choose another file</b><span>PDF or photo, up to 20 MB</span><input type="file" accept=".pdf,image/*" aria-label="Choose another file"></label></div></dialog>
+<script>
+const $ = (id) => document.getElementById(id), ic = ui.icon, FEE = 165;
+let st, asked, paid, now;
+const PAPERS = ['Commercial invoice', 'Packing list', 'Bill of lading', 'Packing declaration', 'Certificate of origin'];
+const INFO = { 'Commercial invoice': 'HF-20931, $38,640.00', 'Packing list': '96 cartons, 5,280 kg', 'Bill of lading': 'NGB-440217', 'Packing declaration': 'Wood treatment, signed by the supplier', 'Certificate of origin': 'Made in China' };
+const V = {
+  default: { h: 'Held: 1 paper is missing', lead: 'Customs cannot start until the packing declaration is there.', at: 1, bad: 'Packing declaration' },
+  'sent-back': { h: 'Held: 1 paper was sent back', lead: 'Two papers do not say the same. Customs waits for a corrected one.', at: 2, bad: 'Commercial invoice' },
+  'with-customs': { h: 'With customs, nothing to do', lead: 'All papers were sent today at 11:20 am. An answer usually comes within a day.', at: 2 },
+  inspection: { h: 'Held: customs opens the container', lead: 'It was picked for an inspection on Wed 30 Dec, 8 am. You cannot speed it up. The broker is there.', at: 2 },
+  'to-pay': { h: 'Approved: pay $6,214.80 to release it', lead: 'Duty and import tax. Released about an hour after payment.', at: 3 },
+  cleared: { h: 'Cleared, ready to collect', lead: 'Released today at 2:05 pm. The truck is booked for tomorrow, 9 am.', at: 5 } };
+function draw() {
+  const v = V[st] || V.default, hold = !!v.bad || st === 'inspection';
+  $('h').textContent = v.h; $('lead').textContent = asked && v.bad ? `The supplier was asked today at 11:20 am. ${v.lead}` : v.lead;
+  $('steps').innerHTML = ['Arrived', 'Papers', 'Customs check', 'Duty and tax', 'Released'].map((s, i) => `<li class="${i < v.at ? 'is-done' : i === v.at && hold ? 'is-bad' : ''}"${i === Math.min(v.at, 4) ? ' aria-current="step"' : ''}>${s}</li>`).join('');
+  const list = [...PAPERS].sort((a, b) => (b === v.bad) - (a === v.bad)); $('cnt').textContent = v.bad ? '4 of 5 fine' : 'All 5 fine';
+  $('pap').innerHTML = (st === 'to-pay' ? `<li class="is-pay">${ic('receipt')}<span><b>Duty and import tax</b><small>Duty $1,932.00, import tax $4,282.80</small></span><button class="ui-btn ui-btn--primary" type="button" id="pay">Pay $6,214.80</button></li>` : '') + list.map((p) => p === v.bad
+    ? `<li class="is-bad">${ic('alert')}<span><b>${p} ${st === 'sent-back' ? 'sent back' : 'missing'}</b><small>${st === 'sent-back' ? 'It says 92 cartons, the packing list says 96. The supplier has to correct one.' : 'The supplier signs it. It says how the wood in the pallets was treated.'}</small></span><span class="ui-row"><button class="ui-btn" type="button" id="ask"${asked ? ' disabled' : ''}>${asked ? 'Supplier asked' : 'Ask the supplier'}</button><button class="ui-btn ui-btn--primary" type="button" id="up">${st === 'sent-back' ? 'Upload new one' : 'Upload'}</button></span></li>`
+    : `<li>${ic('check')}<span>${p}<small>${INFO[p]}</small></span><button class="ui-btn ui-btn--ghost" type="button" data-doc="${p}" aria-label="Open ${p}">Open</button></li>`).join('');
+  const done = st === 'cleared';
+  $('ct').textContent = done ? 'Storage' : 'What waiting costs'; $('cb').textContent = done ? 'No charge' : st === 'inspection' ? `${ui.money(FEE)} at best` : 'Free until tomorrow';
+  $('cs').textContent = done ? 'Collect it by tomorrow, 5 pm. After that it is $165 a day.' : 'Then the port charges $165 for each day the container stays.';
+  const from = st === 'inspection' ? 1 : 0, D = [['Tue 29 Dec', 0], ['Wed 30 Dec', 1], ['Thu 31 Dec', 2], ['Mon 4 Jan', 6]].slice(from);
+  $('cl').hidden = done; $('cl').innerHTML = D.map(([d, n], i) => `<li class="${i ? '' : 'is-now'}"><span>Collected ${d}</span><span class="ui-num">${n ? ui.money(n * FEE) : 'Free'}</span></li>`).join('');
+}
+const go = (s) => { st = s; asked = false; draw(); $('h').focus({ preventScroll: true }); };
+function sent(file) { const was = st; ui.close('add'); setTimeout(() => { go('with-customs'); ui.toast(`${file} sent to the broker`, { action: 'Undo', onAction() { go(was); } }); }, 30); }
+document.addEventListener('click', (e) => { const b = e.target.closest('button, a'); if (!b) return;
+  if (b.id === 'up') { now = V[st].bad; $('addT').textContent = now; $('addP').textContent = 'The broker checks it and passes it on to customs.'; $('sugN').textContent = st === 'sent-back' ? 'Invoice-HF-20931-corrected.pdf' : 'Packing-declaration-HF-20931.pdf'; ui.open('add', b); }
+  if (b.id === 'use') sent(now);
+  if (b.id === 'ask') { asked = true; draw(); $('up').focus(); ui.toast('Ningbo Hanlin Furniture gets a mail with an upload link'); }
+  if (b.id === 'pay') { go('cleared'); ui.toast('$6,214.80 paid'); }
+  if (b.dataset.doc) ui.toast(`${b.dataset.doc} opened`); if (b.id === 'call') { e.preventDefault(); ui.toast('Calling Leila Haddad'); } });
+$('drop').addEventListener('ui:files', () => sent(now));
+document.addEventListener('ui:state', () => { st = V[ui.state] ? ui.state : 'default'; asked = false; draw(); });
+</script>
+</body>
+</html>

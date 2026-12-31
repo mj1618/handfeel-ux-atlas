@@ -208,14 +208,14 @@ Generated from `map/navigation-layout.json` and the files. Mapped: we know it ex
 | Window `window` | component | 28 | built | `windows-and-panels` | 1 of 4 | Frame of a desktop app |
 | Ribbon `ribbon` | component | 27 | reviewed | `toolbars` | 1 of 3 | Large named tools in groups, behind tabs |
 | Mode switch of a large tool `app-modes` | component | 26 | built | `windows-and-panels` | 1 of 4 | Moves between stages of work in one app, such as edit, colour and deliver |
-| Companion apps at the side `companion-apps-rail` | component | 26 | mapped |  | 1 of 2 | Icons at the edge that open calendar, tasks or notes |
+| Companion apps at the side `companion-apps-rail` | component | 26 | reviewed | `app-shells` | 2 of 2 | Icons at the edge that open calendar, tasks or notes |
 | Shown only to some people or times `conditional-display` | component | 26 | built | `page-builders` | 1 of 4 | Shows a part by role, date or answer |
 | Next article loads by itself `endless-next-article` | flow | 26 | mapped |  | 0 of 3 | At the end of one piece the next one follows |
 | Floating bubble `floating-bubble` | component | 26 | mapped |  | 0 of 1 | A small button people can drag around the screen edge |
 | Two pages that scroll together `linked-scroll` | layout | 26 | mapped |  | 0 of 5 | Compares or translates two texts side by side at the same place |
 | Pop-up of a menu bar or tray app `menu-app` | screen | 26 | mapped |  | 0 of 3 | A small window from an icon by the clock for one quick job |
 | Two apps at once `multitasking` | layout | 26 | reviewed | `offscreen-app-canvas` | 0 of 4 | Two apps share a screen, or one floats over the other |
-| New tab page `new-tab-page` | page | 26 | mapped |  | 0 of 3 | Start page with search and the sites used most |
+| New tab page `new-tab-page` | page | 26 | built | `app-home-pages` | 1 of 4 | Start page with search and the sites used most |
 | Power menu `power-menu` | component | 26 | mapped |  | 0 of 3 | Lock, sleep, restart and shut down |
 | Start menu `start-menu` | screen | 26 | mapped |  | 0 of 3 | Opens apps, search and power on a computer |
 | Symbol search `symbol-search` | component | 26 | mapped |  | 0 of 2 | Finds a share or coin by name or code, with its market |

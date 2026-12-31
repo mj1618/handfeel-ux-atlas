@@ -3,7 +3,7 @@
 
 Set the least and most per order and per product, and try them in a basket beside it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkout-and-return-rules.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkout-and-return-rules.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops with a smallest order, goods sold in sets, or scarce items people buy up.
@@ -74,3 +74,4 @@ A switch shows Limits or Try a basket. The three numbers stand side by side unde
 
 - [Number stepper](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/step-or-type.md) in Number, money and slider fields: Minus and plus buttons around a number you can also type.
 - [Rate tester](https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-zones/try-one-case.md) in Shipping zones and tax rates: Type one order and see what it costs, which rule decided, and why the others did not.
+- Alternative to [Extra fees by rule](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkout-and-return-rules/extra-fees-by-rule.md): List each fee, when it applies and on which channel, and see it as its own line on a test order.

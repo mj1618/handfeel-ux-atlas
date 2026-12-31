@@ -3,7 +3,7 @@
 
 Money that came in without a clear invoice, each with our best guess and one button.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-credit.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-credit.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Businesses paid by bank transfer, where people leave out the invoice number or pay several at once

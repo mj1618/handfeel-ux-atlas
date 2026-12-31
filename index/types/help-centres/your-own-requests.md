@@ -3,7 +3,7 @@
 
 Everything you asked support, sorted by whose turn it is, with the thing they need on top.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md
 Rebuild it with the product's own components. 
 
 - Best for: Matters that take days: repairs, refunds, claims, account changes, business customers.

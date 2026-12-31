@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ticket tied to a bug</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  [hidden] { display: none !important; }
+  body { min-width: 0; } h1, h2, h3, p { margin: 0; } p { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; }
+  .app { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; background: var(--surface); }
+  .ui-navbar, .ui-topbar { flex: none; }
+  .two { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 480px; } .two:not(.is-open) { grid-template-columns: minmax(0, 1fr); }
+  .two > * { min-width: 0; min-height: 0; }
+
+  .talk { display: flex; flex-direction: column; }
+  .talkhead { display: flex; flex-wrap: wrap; align-items: center; gap: 8px var(--sp-3); padding: var(--sp-4) var(--sp-6); border-bottom: 1px solid var(--line); } .talkhead h1 { font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); overflow-wrap: anywhere; outline: 0; }
+  .talkhead > div { flex: 1 1 260px; min-width: 0; } .talkhead p { color: var(--text-muted); font-size: var(--fs-13); margin-top: 2px; }
+  .talkbody { flex: 1; overflow-y: auto; padding: var(--sp-6); } .talkbody:focus-visible { outline-offset: -3px; }
+  .thread { display: grid; gap: var(--sp-5); max-width: 720px; align-content: start; }
+  .msg { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 2px 12px; } .msg > .ui-avatar { grid-row: span 2; }
+  .msg header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; min-height: 22px; } .msg header b { font-weight: var(--fw-strong); } .msg header time, .msg header span { color: var(--text-muted); font-size: var(--fs-13); }
+  .msg__text { overflow-wrap: anywhere; white-space: pre-line; } .msg--ours .msg__text, .msg--note .msg__text { padding: 10px 14px; border-radius: var(--r-lg); background: var(--surface-2); margin-top: 4px; }
+  .msg--note .msg__text { border: 1px dashed color-mix(in oklab, var(--warn) 50%, var(--surface)); background: color-mix(in oklab, var(--warn) 10%, var(--surface)); }
+  .msg--note header .notetag { color: var(--text); font-weight: var(--fw-medium); display: inline-flex; gap: 4px; align-items: center; }
+  .event { margin-left: 44px; color: var(--text-muted); font-size: var(--fs-13); }
+  .talkfoot { padding: var(--sp-3) var(--sp-6) var(--sp-4); }
+  .cmp { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 8px; max-width: 720px; padding: 8px; border: 1px solid var(--line-field); border-radius: var(--r-lg); } .cmp:focus-within { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .cmp textarea { min-height: 44px; max-height: 160px; field-sizing: content; padding: 11px 8px; border: 0; background: none; color: var(--text); font: inherit; resize: none; outline: 0; } .cmp textarea::placeholder { color: var(--text-muted); opacity: 1; }
+  @media (max-width: 860px) {
+    .talkhead { padding: 12px var(--sp-4); } .talkbody { padding: var(--sp-4); } .talkfoot { padding: 8px var(--sp-3) calc(var(--sp-3) + env(safe-area-inset-bottom)); } .cmp textarea { font-size: 16px; }
+    .msg { grid-template-columns: 28px minmax(0, 1fr); gap: 2px 10px; } .msg > .ui-avatar { width: 28px; height: 28px; } .event { margin-left: 38px; }
+    .two, .two:not(.is-open) { grid-template-columns: minmax(0, 1fr); }
+  }
+  /* the bug */
+  .bug { border-left: 1px solid var(--line-press); display: flex; flex-direction: column; background: var(--surface); } .bug__in { flex: 1; min-height: 0; overflow-y: auto; padding: var(--sp-4) var(--sp-5) var(--sp-6); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); align-content: start; } .bug h2, .bug h3 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .bug h3 { font-size: var(--fs-14); }
+  .bug__top { display: grid; gap: 6px; } .bug__top .l1 { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; justify-content: space-between; } .bug__top .l1 a { font-family: var(--font-mono); font-size: var(--fs-13); }
+  .hits { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px var(--sp-5); align-items: end; padding: var(--sp-4) 0; border-block: 1px solid var(--line); } .hits b { font-size: var(--fs-32); line-height: 36px; font-variant-numeric: tabular-nums; letter-spacing: -.02em; display: block; } .hits svg { width: 100%; height: 56px; display: block; } .hits rect { fill: var(--c1); } .hits p { color: var(--text-muted); font-size: var(--fs-13); }
+  .way { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; } .way li { flex: 1; padding-top: 8px; border-top: 4px solid var(--surface-2); font-size: var(--fs-13); color: var(--text-muted); } .way .on { border-color: var(--accent); color: var(--text); } .way .now { font-weight: var(--fw-strong); }
+  .tell { display: grid; gap: 8px; } .tell .ui-textarea { min-height: 132px; field-sizing: content; } .names { list-style: none; margin: 0; padding: 0; } .names li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); } .names small { color: var(--text-muted); font-size: var(--fs-13); } .names span:first-child { min-width: 0; overflow-wrap: anywhere; } .names + button { justify-self: start; }
+  .found { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; } .found li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; padding: 12px; } .found li + li { border-top: 1px solid var(--line); } .found small { color: var(--text-muted); font-size: var(--fs-13); }
+  .bug__foot { flex: none; padding: var(--sp-3) var(--sp-5) var(--sp-4); border-top: 1px solid var(--line); } .to-bug { display: none; }
+  #dev .ui-dl { margin-top: var(--sp-3); }
+  @media (max-width: 860px) { .two.is-open .talk { display: flex; } .two .bug { display: none; border: 0; } .two[data-at="bug"] .talk { display: none !important; } .two[data-at="bug"] .bug { display: flex; } .to-bug { display: inline-flex; } .bug__in { padding: var(--sp-4); } }
+</style>
+</head>
+<body>
+<div class="app">
+<header class="ui-navbar">
+  <a class="ui-navbar__brand" href="#home"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">F</span>Fernbank Home</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#tickets" aria-current="page">Tickets</a><a class="ui-tab" href="#customers">Customers</a><a class="ui-tab" href="#orders">Orders</a><a class="ui-tab" href="#answers">Help articles</a></nav>
+  <div class="ui-navbar__end"><span class="ui-avatar ui-avatar--sm" id="me" role="img"></span></div>
+</header>
+<div class="ui-topbar"><a class="ui-btn ui-btn--ghost ui-btn--icon" href="#tickets" aria-label="Back to tickets"><i data-ui-icon="arrow-left"></i></a><span class="ui-truncate">Samuel Adeyemi</span></div>
+<main class="two is-open" id="two" data-at="talk">
+  <section class="talk" aria-label="Conversation with the customer">
+    <header class="talkhead"><div><h1 id="title" tabindex="-1">Gift card code does not work</h1><p id="where"></p></div><button class="ui-btn to-bug" type="button" id="gobug"></button></header>
+    <div class="talkbody" id="body" tabindex="0" role="region" aria-label="Messages"><div class="thread" id="thread"></div></div>
+    <div class="talkfoot"><form class="cmp" id="cust"><textarea id="msg" rows="1" aria-label="Write to Samuel" placeholder="Write to Samuel"></textarea><button class="ui-btn">Send</button></form></div>
+  </section>
+  <aside class="bug" id="bug" aria-label="Bug behind this ticket"></aside>
+</main>
+</div>
+<dialog class="ui-dialog" id="dev" aria-labelledby="dev-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dev-t">WEB-482 in the web team’s tracker</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="devbody"></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Close</button><button class="ui-btn ui-btn--primary" id="fix" data-ui-close="fixed">Mark as fixed</button></div></dialog>
+<div class="ui-menu ui-menu--sheet" id="more" popover aria-label="More"><button class="ui-menu__item" type="button" id="off"><i data-ui-icon="link"></i><span>Take this ticket off the bug</span></button></div>
+<script>
+/* Fernbank Home, the same help desk as in the other options. Ticket #4828 is one of many about the same fault in the shop. */
+const $ = (s, r = document) => r.querySelector(s), esc = ui.escape, ic = ui.icon;
+const BUGS = [{ id: 'WEB-482', t: 'Gift cards from 2026 are refused at checkout', n: 13, s: 'Being fixed' }, { id: 'WEB-455', t: 'Gift card balance shows $0.00 after a refund', n: 2, s: 'Reported' }, { id: 'WEB-471', t: 'Checkout is slow on old phones', n: 6, s: 'Reported' }];
+const WHO = [['Samuel Adeyemi', '#4828', '9:20 am'], ['Ines Carvalho', '#4825', '8:58 am'], ['Rohan Pillai', '#4819', '8:12 am'], ['Margaret Oyelowo-Fitzgerald', '#4811', '7:40 am'], ['Dylan Shaw', '#4802', 'Sunday'], ['Mei Tanaka', '#4799', 'Sunday'], ['Owen Fletcher', '#4797', 'Sunday'], ['Leila Haddad', '#4790', 'Sunday'], ['Peter Kowalski', '#4788', 'Sunday'], ['Amara Nwosu', '#4781', 'Saturday'], ['Jonas Berg', '#4777', 'Saturday'], ['Sinead Walsh', '#4774', 'Saturday'], ['Theo Papas', '#4770', 'Saturday'], ['Grace Lim', '#4766', 'Saturday']];
+const DAY = [0, 0, 0, 0, 5, 5, 4], DAYS = ['Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun', 'Mon'];
+const talk = [['c', '9:20 am', 'I got a gift card for Christmas and the checkout says the code is not valid. It starts with FBH-7 and I have tried it three times.']];
+let step = 'open', q = 'gift card', allNames = false, text = 'Hello {first name},\n\nyour gift card works now. The checkout refused all cards from 2026, and that is repaired. The full amount is still on it.\n\nPlease try again. If anything is odd, just answer this email.\n\nPriya, Fernbank Home';
+const STEPS = ['Reported', 'Being fixed', 'Fixed', 'Customers told'];
+const at = () => ({ open: 1, lost: 1, fixed: 2, told: 3 })[step];
+const linked = () => step !== 'loose';
+function thread() { $('#where').textContent = `#4828, email from Samuel Adeyemi${{ open: '. Sleeps until the bug is fixed', lost: '. Sleeps until the bug is fixed', fixed: '. Open again: the bug is fixed', told: '. Solved' }[step] || ''}`;
+  $('#thread').innerHTML = talk.map(([w, a, t]) => (w === 'e' ? `<p class="event">${esc(t)}, ${a}</p>` : `<article class="msg ${w === 'c' ? '' : 'msg--ours'}"><span class="ui-avatar ui-avatar--${w === 'c' ? 2 : 3}" aria-hidden="true">${w === 'c' ? 'SA' : 'PN'}</span><header><b>${w === 'c' ? 'Samuel Adeyemi' : 'Priya Nair'}</b><time>${a}</time></header><div class="msg__text">${esc(t)}</div></article>`)).join('');
+  $('#gobug').innerHTML = linked() ? `${ic('link')}WEB-482, ${STEPS[at()].toLowerCase()}` : `${ic('link')}Tie to a bug`; requestAnimationFrame(() => { $('#body').scrollTop = 1e5; }); }
+const back = `<button class="ui-btn ui-btn--ghost to-bug" type="button" data-talk style="justify-self:start;margin-left:-10px">${ic('arrow-left')}Ticket</button>`;
+const found = () => { const l = BUGS.filter((b) => ui.matches(`${b.id} ${b.t}`, q)); return l.length ? l.map((b) => `<li><span class="ui-two ui-two--wrap"><span>${ui.mark(b.t, q)}</span><small>${b.id}, ${b.s.toLowerCase()}, ${b.n} tickets</small></span><button class="ui-btn ${b.id === 'WEB-482' ? 'ui-btn--primary' : ''}" type="button" data-tie="${b.id}">Tie to it</button></li>`).join('') : `<li><span class="ui-muted">No open bug about “${esc(q)}”</span></li>`; };
+function bug() { const n = WHO.length, b = $('#bug');
+  if (!linked()) { b.innerHTML = `<div class="bug__in">${back}<div class="bug__top"><h2 id="bh" tabindex="-1">Is this a known bug?</h2><p class="ui-muted">Tie the ticket to it, and Samuel hears from you when it is fixed.</p></div><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" aria-label="Search open bugs" value="${esc(q)}"></div><ul class="found" id="found">${found()}</ul><p><button class="ui-btn" type="button" id="report">${ic('plus')}Report a new bug</button></p></div>`; $('#q').oninput = (e) => { q = e.target.value.trim(); $('#found').innerHTML = found(); }; return; }
+  const max = Math.max(...DAY), bars = DAY.map((v, i) => `<rect x="${i * 30 + 2}" y="${50 - v / max * 46}" width="24" height="${Math.max(v / max * 46, 1.5)}" rx="2"/>`).join('');
+  b.innerHTML = `<div class="bug__in">${back}<header class="bug__top"><div class="l1"><button class="ui-link" type="button" data-ui-dialog="dev" style="font-family:var(--font-mono);font-size:var(--fs-13);min-height:28px;padding-block:4px">WEB-482</button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-ui-menu="more" data-ui-align="end" aria-label="More">${ic('more')}</button></div><h2 id="bh" tabindex="-1">Gift cards from 2026 are refused at checkout</h2><p class="ui-small ui-muted">Web team, Jonas Lindqvist. ${step === 'lost' ? 'Last heard from at 7:15 am' : step === 'open' ? 'Today, 9:05 am: “Found it. Out this afternoon.”' : 'Released today, 2:10 pm'}</p></header>
+    ${step === 'lost' ? `<div class="ui-alert ui-alert--warn">${ic('offline')}<div class="ui-alert__body"><p class="ui-alert__title">The tracker does not answer</p><p>The bug may have moved on since 7:15 am. Tickets stay tied and nobody is told by mistake.</p></div><button class="ui-btn ui-btn--sm" type="button" id="again">Try again</button></div>` : ''}
+    <ol class="way" aria-label="How far it is">${STEPS.map((s, i) => `<li class="${i <= at() ? 'on' : ''} ${i === at() ? 'now' : ''}" ${i === at() ? 'aria-current="step"' : ''}>${s}</li>`).join('')}</ol>
+    <div class="hits"><div><b>${n}</b><span>customers wrote</span></div><div><svg viewBox="0 0 210 52" preserveAspectRatio="none" role="img" aria-label="New tickets per day: ${DAYS.map((d, i) => `${d} ${DAY[i]}`).join(', ')}">${bars}</svg></div><p>$1,640 on their cards</p><p style="display:flex;justify-content:space-between"><span>Tue</span><span>New per day</span><span>Today</span></p></div>
+    <section class="tell">${step === 'told' ? `<h3>Sent to ${n} customers today, 2:24 pm</h3><p class="ui-muted">Their tickets are solved. An answer opens only that ticket again.</p>` : `<div class="ui-field"><label class="ui-label" for="txt">${step === 'fixed' ? `Message to all ${n}` : 'Message when it is fixed'} <span class="ui-label__hint">${step === 'fixed' ? 'Read it once more' : 'Not sent yet'}</span></label><textarea class="ui-textarea" id="txt"></textarea><p class="ui-error" id="te" hidden>${ic('alert', 'sm')}<span></span></p></div>`}</section>
+    <section class="tell"><h3>Tickets tied to it</h3><ul class="names">${WHO.slice(0, allNames ? 99 : 4).map(([w, no, t], i) => `<li><span>${w} <small>${no}</small>${i || step === 'told' ? '' : ' <small>this one</small>'}</span><small>${step === 'told' ? 'Solved' : step === 'fixed' ? 'Open again' : t}</small></li>`).join('')}</ul>${allNames ? '' : `<button class="ui-btn ui-btn--sm" type="button" id="names">Show all ${n}</button>`}</section></div>
+    ${step === 'fixed' ? `<div class="bug__foot" data-ui-foot><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="button" id="send">Send to ${n} and solve</button></div>` : ''}`;
+  if ($('#txt')) { $('#txt').value = text; $('#txt').oninput = (e) => { text = e.target.value; $('#te').hidden = true; }; }
+  $('#devbody').innerHTML = `<p>Gift cards from 2026 are refused at checkout. The code check still expects the letters of 2025.</p><dl class="ui-dl ui-dl--rows"><div><dt>Status</dt><dd>${step === 'fixed' || step === 'told' ? 'Fixed' : 'Being fixed'}</dd></div><div><dt>From the help desk</dt><dd><b>${n} customers</b>, 4 new today</dd></div><div><dt>Newest words</dt><dd>“The checkout says the code is not valid.”</dd></div></dl><p class="ui-small ui-muted" style="margin-top:12px">Engineers see how many customers wait, without opening the help desk.</p>`; $('#fix').hidden = step === 'fixed' || step === 'told'; }
+const both = () => { bug(); thread(); };
+function fixed() { step = 'fixed'; talk.push(['e', '2:10 pm', 'WEB-482 is fixed. This ticket is open again']); both(); ui.settle($('.bug__foot')); }
+$('#dev').addEventListener('close', () => { if ($('#dev').returnValue === 'fixed') { fixed(); setTimeout(() => $('#bh').focus()); ui.toast(`WEB-482 is fixed. ${WHO.length} tickets are open again.`); } $('#dev').returnValue = ''; });
+document.addEventListener('click', (e) => { const x = (s) => e.target.closest(s); if (x('a[href^="#"]')) e.preventDefault();
+  if (x('#gobug')) { $('#two').dataset.at = 'bug'; $('#bh').focus(); } if (x('[data-talk]')) { $('#two').dataset.at = 'talk'; $('#gobug').focus(); }
+  if (x('#names')) { allNames = true; const y = $('.bug__in').scrollTop; bug(); $('.bug__in').scrollTop = y; }
+  if (x('[data-tie]')) { const id = x('[data-tie]').dataset.tie; if (id !== 'WEB-482') return ui.toast(`${id} opens here`); step = 'open'; talk.push(['e', '10:22 am', 'You tied this ticket to WEB-482']); both(); ui.settle($('.bug__in')); $('#bh').focus(); ui.toast('Tied to WEB-482, with 13 other tickets', { action: 'Undo', onAction() { talk.pop(); step = 'loose'; both(); $('#bh').focus(); } }); }
+  if (x('#report')) ui.toast('A report opens with the customer’s words filled in'); if (x('#again')) { step = 'open'; both(); $('#bh').focus(); ui.toast('Connected again'); }
+  if (x('#off')) { ui.hide($('#more')); const was = step; step = 'loose'; both(); $('#bh').focus(); ui.toast('Taken off the bug', { action: 'Undo', onAction() { step = was; both(); $('#bh').focus(); } }); }
+  if (x('#send')) { const odd = [...text.matchAll(/\{([^}]*)\}/g)].find((m) => m[1] !== 'first name'); if (odd || !text.trim()) { $('#te').hidden = false; $('#te span').textContent = odd ? `Nothing to fill in for ${odd[0]}. Use {first name}.` : 'Write the message first'; $('#txt').focus(); return; } talk.push(['me', '2:24 pm', text.replaceAll('{first name}', 'Samuel')], ['e', '2:24 pm', 'Sent to 14 customers. Solved']); step = 'told'; both(); $('#bh').focus(); ui.toast('Sent to 14 customers', { ms: 10000, action: 'Undo', onAction() { talk.splice(-2); step = 'fixed'; both(); $('#send').focus(); } }); } });
+$('#cust').addEventListener('submit', (e) => { e.preventDefault(); const t = $('#msg'), v = t.value.trim(); if (!v) return t.focus(); talk.push(['me', '10:24 am', v]); t.value = ''; thread(); });
+$('#msg').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('#cust').requestSubmit(); } });
+$('#me').className += ' ui-avatar--3'; $('#me').textContent = 'PN'; $('#me').setAttribute('aria-label', 'Priya Nair, you');
+document.addEventListener('ui:state', () => { const s = ui.state; const SORRY = ['me', '9:31 am', 'Hello Samuel, I am sorry. Your card is good. Our checkout refuses all cards from 2026 at the moment, and the web team is on it. I write to you as soon as it works.'];
+  if (s !== 'not-tied') talk.push(SORRY, ['e', '9:31 am', 'You tied this ticket to WEB-482']); step = { 'not-tied': 'loose', 'tracker-silent': 'lost' }[s] || 'open'; if (s !== 'default') $('#two').dataset.at = 'bug'; both();
+  if (s === 'fixed' || s === 'customers-told') fixed(); if (s === 'customers-told') $('#send').click(); if (s === 'seen-by-engineers') requestAnimationFrame(() => ui.open('dev')); });
+</script>
+</body>
+</html>

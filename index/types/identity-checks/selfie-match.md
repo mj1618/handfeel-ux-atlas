@@ -3,7 +3,7 @@
 
 Look into an oval and turn your head once. It compares you with your ID photo.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Payouts, bank accounts, rentals: where a stolen ID would do harm.

@@ -3,7 +3,7 @@
 
 Start from a plan of the room; press a table to see its bill, add to it, split it or take payment.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md
 Rebuild it with the product's own components. 
 
 - Best for: Restaurants, bars and cafes with table service, where a bill stays open for an hour.

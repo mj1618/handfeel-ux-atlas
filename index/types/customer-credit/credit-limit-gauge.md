@@ -3,7 +3,7 @@
 
 A half circle shows used and free credit, and whether the new order still fits.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-credit.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-credit.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Wholesale, trade and any business that delivers first and is paid later
@@ -77,3 +77,4 @@ The gauge comes first, at most 420 px wide, then the list, the field and the ans
 - [Meters and gauges](https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges.md): Show how full, how far or how healthy something is against a limit or a goal.
 - [Usage and limits](https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits.md): See how much of a plan is used, and act before a limit or a high bill hits.
 - [Order entry by staff](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-entry.md): Take an order for somebody else quickly and without mistakes.
+- Alternative to [Orders on credit hold (release or refuse)](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-credit/orders-on-hold.md): A list of the orders stopped by the credit check, each with debt, history and a way on.

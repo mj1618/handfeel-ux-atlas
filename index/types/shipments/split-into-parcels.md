@@ -3,7 +3,7 @@
 
 Drag the items into parcels. Each shows its weight and gets its own label.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shipments.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shipments.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Big, heavy or fragile orders that need more than one box.
@@ -80,3 +80,4 @@ The columns stand under each other. The menu is the usual way; dragging by the g
 - [Partial fulfilment (send part of an order)](https://mj1618.github.io/handfeel-ux-atlas/index/types/shipments/partial-fulfilment.md): Say how many of each go out now. The rest stays on the order with a date.
 - [Suggested shipping plan (split by location)](https://mj1618.github.io/handfeel-ux-atlas/index/types/shipments/suggested-split.md): Pick an arrival day and a price. Each plan already says which place sends what.
 - [Scan-to-pack station](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/scan-to-pack.md) in Orders and dispatch: Scan each item as it goes in the box; a wrong or extra item is caught at once.
+- Alternative to [Combine orders into one parcel](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/same-buyer-one-parcel.md) in Orders and dispatch: Finds open orders of one buyer to one address, joins them and pays extra postage back.

@@ -3,7 +3,7 @@
 
 Turn a ring to set the time. After paying, the same ring runs down, and turning it adds more.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Apps people open often to pay, check the time left and add to it.

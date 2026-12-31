@@ -3,7 +3,7 @@
   "name": "Case files and case intake",
   "section": "crm-support",
   "job": "Decide whether to take a case on, then keep its facts and next date in view until it is decided.",
-  "summary": "Case page, matter list by next date, board by stage, legal intake form, and a take-or-decline review.",
+  "summary": "Case page, list by next date, board, intake form, take or decline, cases with shared facts, and team workload.",
   "usefulness": 31,
   "aka": [
     "case management",
@@ -23,7 +23,19 @@
     "client intake",
     "free consultation form",
     "free case review",
-    "conflict check"
+    "conflict check",
+    "similar cases",
+    "similar alerts",
+    "related cases",
+    "linked by shared facts",
+    "common observables",
+    "case matching",
+    "caseload dashboard",
+    "case dashboard",
+    "workload by worker",
+    "team caseload",
+    "reassign cases",
+    "supervisor view"
   ],
   "tags": [
     "legal",
@@ -32,7 +44,9 @@
     "intake",
     "timeline",
     "board",
-    "eligibility"
+    "eligibility",
+    "workload",
+    "matching"
   ],
   "decide": [
     {
@@ -59,6 +73,16 @@
       "if": "Staff answer new enquiries and have to say yes or no",
       "use": "take-or-decline-review",
       "because": "Time limit, conflict and fit are checked and shown beside the two buttons."
+    },
+    {
+      "if": "The same address, number or person may turn up in several cases",
+      "use": "cases-that-share-facts",
+      "because": "It names the facts that match, so you see in seconds whether it is a link or chance."
+    },
+    {
+      "if": "A head of team has to spread the work and nothing may run late",
+      "use": "late-cases-by-worker",
+      "because": "Late cases and free room stand side by side, and moving a case takes three presses."
     }
   ],
   "compare": {
@@ -104,6 +128,20 @@
         "Verdict, then checks",
         "One at a time",
         "Verdict trusted blindly"
+      ],
+      "late-cases-by-worker": [
+        "Who has too much?",
+        "Head of the team",
+        "Late cases, then the bars",
+        "A team’s, about 30 to 500",
+        "People reduced to numbers"
+      ],
+      "cases-that-share-facts": [
+        "Is it linked to others?",
+        "Caseworker, investigator",
+        "Number of equal facts",
+        "One against all",
+        "Chance taken for a link"
       ]
     }
   },
@@ -127,7 +165,10 @@
     "Telling a declined person why there is a conflict. That gives away who your client is.",
     "Checking for conflicts after the first long talk instead of before it.",
     "Moving a card on the board and keeping the date of the old stage.",
-    "Using the timeline as a to-do list. It is for what happened."
+    "Using the timeline as a to-do list. It is for what happened.",
+    "Matching on a fact that hundreds of cases have, such as a switchboard number. Say how common it is and let people leave it out.",
+    "Showing the name of a private case because one fact matches. Show the fact and whom to ask.",
+    "Counting cases without saying how many are too many. Give each worker a full load to compare with."
   ],
   "usedIn": [
     "client-portal-pages",
@@ -141,7 +182,8 @@
     "multi-step-forms",
     "enquiry-forms",
     "contracts",
-    "closed-or-not-eligible-pages"
+    "closed-or-not-eligible-pages",
+    "team-schedulers"
   ],
   "sources": [
     {
@@ -205,6 +247,30 @@
       "url": "https://www.legalaid.nsw.gov.au/my-problem-is-about/my-job/termination-of-employment/unfair-dismissal/can-you-apply",
       "publisher": "Legal Aid NSW",
       "howUsed": "21 days from the dismissal, 6 months of service, or 1 year with fewer than 15 employees. The rules in the intake form and the dates in the demos.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Find similar alerts or cases",
+      "url": "https://docs.strangebee.com/thehive/user-guides/analyst-corner/cases/find-similar-alerts-cases/",
+      "publisher": "StrangeBee",
+      "howUsed": "A tab with similar cases, a column of matches, and the list of common facts.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Exclude an observable from similarity checks",
+      "url": "https://docs.strangebee.com/thehive/user-guides/analyst-corner/cases/observables/exclude-an-observable-from-similarity-checks/",
+      "publisher": "StrangeBee",
+      "howUsed": "Leaving out a fact that says little, such as the company’s own domain.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Dashboard",
+      "url": "https://design.alberta.ca/examples/workspace/dashboard",
+      "publisher": "Government of Alberta",
+      "howUsed": "Counts, workload and assigned work for staff, limited to two or three things on arrival.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -641,6 +707,113 @@
       ]
     },
     {
+      "id": "late-cases-by-worker",
+      "name": "Case overview by worker",
+      "usefulness": 30,
+      "idea": "Each worker with open cases, late ones and room left; tick cases and move them to somebody else.",
+      "bestFor": "Heads of teams with about 4 to 30 workers and dates that must not be missed.",
+      "avoidWhen": "People pick their own cases, or one person has them all. The list by next date does more.",
+      "tradeoffs": {
+        "gains": [
+          "Who has too much and who has room is one look",
+          "Late cases stand on top, also when their worker is away",
+          "Moving happens on the same page, with Undo"
+        ],
+        "costs": [
+          "Numbers do not say how hard a case is",
+          "Can feel like being watched",
+          "Needs a full load per person that somebody keeps right"
+        ]
+      },
+      "seenIn": [
+        "Alberta Design System"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title \"Team workload\"",
+          "Four figures: open cases, late, due in the next 7 days, not assigned",
+          "A table of workers: name with a note such as \"Away until Mon 11 Jan\", a bar of open cases with a line at the full load, late, next 7 days, room",
+          "At the side the cases of the chosen worker with check boxes, late first, and \"Move to\" at the foot",
+          "A last row for cases without a worker"
+        ],
+        "flow": [
+          "The page opens on the worker with most late cases",
+          "Press another worker: the side shows their cases",
+          "Tick one or more cases, press \"Move to\"",
+          "The menu lists the others, most room first, each with \"room for 4\", \"full\" or \"2 too many\"",
+          "Choose: the cases move, all bars change, a message says who has them now and offers Undo for 10 seconds"
+        ],
+        "behaviour": [
+          "Order of workers: most late, then least room. Not assigned comes last",
+          "Late means past the legal date. Only late is red",
+          "The late part of the bar is red and comes first",
+          "Somebody who is away cannot be chosen, and says so",
+          "A full person can still be chosen. The message then says how many are too many",
+          "The new worker gets a message, the old one sees it in the case"
+        ],
+        "states": [
+          "Default: one worker with 3 late cases and 3 too many",
+          "Cases ticked: the count and an active \"Move to\"",
+          "Not assigned: \"Give to\" instead of \"Move to\"",
+          "Nobody late: the red goes, order by room",
+          "Nobody has room: the menu says how many too many each has"
+        ],
+        "keyboard": [
+          "Tab to a worker, Enter shows the cases",
+          "Space ticks a case",
+          "Enter opens \"Move to\", arrow keys choose, Escape closes it"
+        ],
+        "phone": "Workers as rows with the bar under the name. A press opens the cases as their own view with \"All workers\" to go back, and \"Move to\" stays at the bottom.",
+        "a11y": [
+          "A real table with headings",
+          "The bar is repeated as text: \"15 of 12\"",
+          "The number of ticked cases is read out"
+        ],
+        "copy": [
+          "\"Room for 4\", \"Full\", \"3 too many\"",
+          "\"6 days late\", then dates",
+          "\"2 cases moved to Lena Vasquez. Lena gets a message.\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The rows with bars, then one worker’s cases"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "Monday morning: who has late cases, with a link to each"
+        },
+        {
+          "formFactor": "wall screen",
+          "ref": "",
+          "how": "The four figures and the bars, without client names"
+        }
+      ],
+      "alternatives": [
+        "case-list-by-next-date",
+        "case-board-by-stage",
+        "team-schedulers"
+      ],
+      "states": [
+        "default",
+        "cases-ticked",
+        "not-assigned",
+        "nobody-late",
+        "nobody-has-room"
+      ],
+      "height": 820,
+      "width": "full",
+      "apps": [
+        "support",
+        "crm",
+        "projects"
+      ]
+    },
+    {
       "id": "take-or-decline-review",
       "name": "Case evaluation: take or decline",
       "usefulness": 27,
@@ -742,6 +915,112 @@
         "crm",
         "support",
         "any"
+      ]
+    },
+    {
+      "id": "cases-that-share-facts",
+      "name": "Cases that share the same facts",
+      "usefulness": 25,
+      "idea": "Other cases with the same address, number or name, each showing which facts match.",
+      "bestFor": "Housing, fraud, complaints, security and insurance, where one landlord, account or number is behind many cases.",
+      "avoidWhen": "Facts are kept only as free text. There is nothing to compare until address, number and name have fields.",
+      "tradeoffs": {
+        "gains": [
+          "Finds the pattern nobody remembers",
+          "Shows why it thinks so, fact by fact",
+          "Chance matches go away with one press"
+        ],
+        "costs": [
+          "Only as good as the facts typed in",
+          "Can show that a private case exists",
+          "Different spelling is not found without extra work"
+        ]
+      },
+      "seenIn": [
+        "TheHive"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "The case with its tabs. \"Similar cases\" carries the count",
+          "At the left the facts of this case, each with a check box, its value and how many other cases have it",
+          "At the right the other cases, most shared facts first: the number of equal facts in a box, name, kind, state and worker, and the matching facts as labels",
+          "\"All\" or \"Open only\" above the list",
+          "\"Compare\" on each row"
+        ],
+        "flow": [
+          "Open the tab: the cases with most in common stand on top",
+          "A fact in more than 20 cases says \"So common that it says little\"",
+          "Untick it: the list and the counts shrink at once, with Undo",
+          "Press Compare: both cases side by side, equal facts first and marked",
+          "\"Link the two cases\": the row says Linked, and both cases show it under People"
+        ],
+        "behaviour": [
+          "Every ticked fact counts one. Three or more give the box a strong border",
+          "Cases left with no ticked fact in common disappear",
+          "A fact that is left out stays out for everybody, and says since when",
+          "The first six cases are shown, the rest behind \"Show 29 more\"",
+          "A private case shows only its number of matches, which fact, and whom to ask. Never the name",
+          "New cases are checked when they come in"
+        ],
+        "states": [
+          "Default: 35 cases, most of them only through the switchboard number",
+          "Common fact left out: 6 cases",
+          "Compare: the two cases side by side",
+          "Linked: rows that say Linked",
+          "Nothing in common: says that new cases will be checked"
+        ],
+        "keyboard": [
+          "Tab: facts, then the cases",
+          "Space: tick or untick a fact, the focus stays",
+          "Enter on a name or on Compare opens the comparison, Escape closes it"
+        ],
+        "phone": "Facts first, cases below. The button goes under the labels, and the comparison fills the width with three narrow columns.",
+        "a11y": [
+          "The number of cases is a heading that is read out when it changes",
+          "Matching facts have words beside their icons",
+          "In the comparison the row says \"Same\", not only a colour"
+        ],
+        "copy": [
+          "\"35 other cases with the same facts\"",
+          "\"Left out for everybody, since today\"",
+          "\"A private case. Looked after by Priya Raghunathan, who can tell you more\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The list alone, facts behind a button"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "A note when a new case matches three facts or more"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "form-validation/duplicate-check",
+          "how": "The same look while a new case is typed in"
+        }
+      ],
+      "alternatives": [
+        "case-page-with-timeline",
+        "take-or-decline-review",
+        "form-validation/duplicate-check"
+      ],
+      "states": [
+        "default",
+        "common-fact-left-out",
+        "compare",
+        "linked",
+        "nothing-in-common"
+      ],
+      "height": 900,
+      "width": "full",
+      "apps": [
+        "support",
+        "crm"
       ]
     }
   ],

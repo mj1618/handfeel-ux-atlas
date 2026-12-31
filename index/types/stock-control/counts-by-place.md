@@ -3,7 +3,7 @@
 
 Every product shows what can be sold; open it to see where it is and what is promised.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md
 Rebuild it with the product's own components. 
 
 - Best for: Any shop or warehouse with stock, and above all with two or more places.

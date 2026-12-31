@@ -3,7 +3,7 @@
   "name": "Stock and receiving",
   "section": "commerce-admin",
   "job": "Know what is in stock and where, keep the counts right, and order in time.",
-  "summary": "Stock by place, corrections, receiving, stocktakes, reordering, tracing, states by scan, and who sends or gets what.",
+  "summary": "Stock by place, corrections, receiving, real cost, stocktakes, reordering, tracing, scanning, and sharing out.",
   "usefulness": 58,
   "aka": [
     "inventory management",
@@ -31,7 +31,13 @@
     "allocate stock",
     "scan to set status",
     "batch scan",
-    "bin locations"
+    "bin locations",
+    "landed cost",
+    "landed cost split",
+    "freight on goods",
+    "freight allocation",
+    "cost allocation",
+    "true cost"
   ],
   "tags": [
     "inventory",
@@ -94,6 +100,11 @@
       "if": "Many single items get the same new state or place",
       "use": "state-first-then-scan",
       "because": "You choose once and then only scan. A wrong one is taken back in one press."
+    },
+    {
+      "if": "Goods come with freight, duty or handling, and prices depend on what they really cost",
+      "use": "spread-freight-and-duty",
+      "because": "It shares each bill out by value, weight or number, and shows the margin before you save."
     }
   ],
   "compare": {
@@ -185,6 +196,14 @@
         "Open orders with dates",
         "Good, product first",
         "Medium"
+      ],
+      "spread-freight-and-duty": [
+        "One delivery that arrived",
+        "Real cost and margin",
+        "Each delivery with freight",
+        "Bills, weights, prices",
+        "Good, one card each",
+        "Medium: rounding to the cent"
       ]
     }
   },
@@ -198,7 +217,8 @@
     "Count with the expected number shown, for small shops that prefer speed",
     "Sound or vibration for each scan",
     "Places in groups with the same rank, where the nearest one sends",
-    "A different reason or note for each state, such as what is broken"
+    "A different reason or note for each state, such as what is broken",
+    "Freight and duty also by volume, or the same for each product line"
   ],
   "pitfalls": [
     "One number called \"stock\". In stock, promised, set aside, for sale and on the way are different figures. Say which one it is.",
@@ -213,7 +233,9 @@
     "Changing or deleting old entries. Add a correcting entry and link the two.",
     "Giving scarce goods to whoever ordered last because that order is on top. Show since when each one waits.",
     "Scanning on in the wrong state. Keep the state large beside the field, and show it with every item.",
-    "A list of places whose order means nothing. If it decides who sends, number it and say so."
+    "A list of places whose order means nothing. If it decides who sends, number it and say so.",
+    "Sharing freight by value only. Heavy, cheap goods then look better than they are.",
+    "Rounding each share, so that the parts do not add up to the bill."
   ],
   "usedIn": [
     "logistics-screen",
@@ -377,6 +399,14 @@
       "url": "https://www.odoo.com/documentation/19.0/applications/inventory_and_mrp/manufacturing/reporting/allocation.html",
       "publisher": "Odoo",
       "howUsed": "New goods assigned to waiting orders, each with its delivery date, and taken back again",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Landed costs",
+      "url": "https://www.odoo.com/documentation/18.0/applications/inventory_and_mrp/inventory/product_management/inventory_valuation/landed_costs.html",
+      "publisher": "Odoo",
+      "howUsed": "Split equally, by quantity, by current cost, by weight or by volume, and a view with old value, added cost and new value. Basis for spread-freight-and-duty.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1494,6 +1524,114 @@
       "apps": [
         "commerce",
         "logistics"
+      ]
+    },
+    {
+      "id": "spread-freight-and-duty",
+      "name": "Landed cost split (freight and duty)",
+      "usefulness": 36,
+      "idea": "Share freight and duty over the goods by value, weight or number, and see what each really costs.",
+      "bestFor": "Shops and wholesalers that import, or buy heavy, cheap goods with a separate freight bill.",
+      "avoidWhen": "Suppliers deliver free, or freight is so small that nobody would change a price for it.",
+      "tradeoffs": {
+        "gains": [
+          "Shows which product hardly earns anything",
+          "Each bill can be shared in its own way",
+          "The parts add up to the bill to the cent"
+        ],
+        "costs": [
+          "Needs a weight for each product",
+          "Bills often come later than the goods",
+          "People have to agree on the way to share"
+        ]
+      },
+      "seenIn": [
+        "Odoo"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "\"What these goods really cost\", with the purchase order, the supplier and the number of pieces",
+          "Costs to share out: name and bill, amount, and By value, By weight, By number",
+          "\"Add a cost\"",
+          "One row per product: pieces, paid for one, share for one with its parts, real cost, selling price, and what you keep before and after",
+          "At the bottom how much is shared out on how much of goods, a warning, and \"Save the new costs\""
+        ],
+        "flow": [
+          "Open it from a purchase order that was received",
+          "Type the freight bill and choose how it is shared. Every row changes at once",
+          "Add duty and other costs, each with its own way",
+          "Look at the last column: products that keep too little are marked",
+          "Save. The new cost counts for the pieces of this delivery"
+        ],
+        "behaviour": [
+          "Freight starts by weight, duty by value, handling by number",
+          "Only pieces that arrived count",
+          "Shares are whole cents. What rounding leaves goes to the lines that lost most by it, so the sum is always the bill",
+          "The margin is worked out without tax, from the selling price. Below your own limit, here 40%, it is marked",
+          "A product without a weight gets a field in its row, and only then can a cost by weight be saved",
+          "An amount that cannot be read counts as nothing and stops the saving",
+          "Removing a cost and saving have Undo",
+          "A bill that comes later opens the same page again"
+        ],
+        "states": [
+          "Default: three costs, three ways, one product below the limit",
+          "All by value: the heavy product looks fine",
+          "Weight missing: the field in the row, the save goes to it",
+          "No costs yet: paid and real cost are the same",
+          "Saved"
+        ],
+        "keyboard": [
+          "Tab: amount, way, remove, next cost",
+          "Left and right or Tab in the three ways, Enter chooses",
+          "Enter on Save: saves, or goes to what is missing"
+        ],
+        "phone": "Each cost has its three ways below it in full width. Products become cards: real cost large, \"$14.00 paid, + $1.76\" and the margin below. Save stays at the bottom.",
+        "a11y": [
+          "Each group of ways is named after its cost",
+          "The total and the warning are a polite live region",
+          "The low margin is in the words at the bottom, not only in colour"
+        ],
+        "copy": [
+          "\"What these goods really cost\", with \"landed cost\" only in help and search",
+          "\"$268.80 shared out on $1,016.00 of goods\"",
+          "\"You keep 68% → 39%\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same page with cards; enough to enter a freight bill on the way"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "At the receiving table: weigh one piece when the weight is missing"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "A freight bill that is forwarded opens the right delivery with the amount filled in"
+        }
+      ],
+      "alternatives": [
+        "what-arrived",
+        "shipments/duties-at-checkout"
+      ],
+      "states": [
+        "default",
+        "all-by-value",
+        "weight-missing",
+        "no-costs",
+        "saved"
+      ],
+      "height": 860,
+      "width": "full",
+      "apps": [
+        "commerce",
+        "logistics",
+        "accounting"
       ]
     }
   ],

@@ -3,7 +3,7 @@
 
 From here to there, how many of each. The other side counts and checks it in.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shipments.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shipments.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Two or more shops, or a shop and a warehouse, with one stock count each.

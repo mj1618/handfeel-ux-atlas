@@ -3,7 +3,7 @@
 
 By hour, day, week or month; Automatic picks a step that fits the period.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-controls.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-controls.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every chart over time where the period can be changed
@@ -77,3 +77,5 @@ Period and step share a row. The menu comes up from below.
 - [Unfinished period marker](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-parts/unfinished-period.md) in Chart axes, gaps, limits and marked periods: The bar of the week that is still running is hatched, with a dashed outline of its likely end.
 - [Date ranges and periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges.md): Let someone say which days they mean, from one date to another.
 - Alternative to [Rolling average over daily values](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/smooth-line-over-daily-values.md) in Line charts and trends: A smooth line runs over pale daily bars, and you choose how many days it averages.
+- Alternative to [Time zone and week start of a report](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-controls/time-zone-and-week-start.md): Under the title: where the day ends and when the week starts. Change it and see what moves.
+- Alternative to [Play through time](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-controls/play-through-the-years.md): Press play or drag through the years. The whole chart moves, and one item leaves a trail.

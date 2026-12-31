@@ -201,15 +201,15 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 | Book a set-up call `kickoff-call-step` | flow | 26 | reviewed | `calls-to-action` | 1 of 4 | Offer help from a person during set-up |
 | What changed since last time `previous-answer-compare` | component | 26 | mapped |  | 1 of 2 | Show last answers beside the new ones in a yearly or repeated form |
 | One question at a time over weeks `progressive-profiling` | component | 26 | mapped |  | 0 of 2 | Ask for a detail only when it is of use, not at sign-up |
-| Trusted recovery contacts `recovery-contact` | flow | 26 | mapped |  | 0 of 3 | Name people who can help you back in or take over later |
+| Trusted recovery contacts `recovery-contact` | flow | 26 | built | `account-recovery` | 1 of 4 | Name people who can help you back in or take over later |
 | Call script with form `scripted-call-form` | screen | 26 | built | `call-centre` | 1 of 4 | Say the right words and note the answers during a call |
-| Prove your profile photo is you `selfie-badge` | flow | 26 | mapped |  | 0 of 4 | Copy a pose to earn a verified mark on a profile |
+| Prove your profile photo is you `selfie-badge` | flow | 26 | built | `identity-checks` | 1 of 4 | Copy a pose to earn a verified mark on a profile |
 | Take back a sent form `recall-submitted-form` | flow | 25 | mapped |  | 0 of 1 | Recall what was sent while the other side has not received it yet, to change and send again |
-| Connect a crypto wallet `wallet-connect` | flow | 25 | mapped |  | 0 of 3 | Sign in or act with a wallet, and see to what it is linked |
+| Connect a crypto wallet `wallet-connect` | flow | 25 | built | `sign-in` | 1 of 3 | Sign in or act with a wallet, and see to what it is linked |
 | Register a business `company-registration` | flow | 24 | mapped |  | 2 of 3 | Check a name, give owners and address, found a firm |
 | Withdraw from a contract `contract-withdrawal` | flow | 24 | mapped |  | 0 of 2 | Undo an online order or contract within the legal time |
 | Personal data request `data-rights-request` | flow | 24 | reviewed | `privacy-choices` | 2 of 3 | Ask to see, correct or delete personal data |
-| Try it with a demo account `demo-sign-in` | flow | 24 | mapped |  | 1 of 3 | Look at a real product without signing up |
+| Try it with a demo account `demo-sign-in` | flow | 24 | reviewed | `sign-in` `first-run` | 2 of 3 | Look at a real product without signing up |
 | New device set-up `device-setup-assistant` | flow | 24 | mapped |  | 0 of 4 | Language, network, account and choices when a device is first switched on |
 | NFC tap prompt `nfc-tap-prompt` | component | 24 | mapped |  | 0 of 0 | Hold the phone near a tag |
 | This or that question `pairwise-question` | component | 24 | built | `ratings` | 1 of 7 | Show two at a time to find out what people prefer |

@@ -3,7 +3,7 @@
 
 Choose a till to copy from. Only what differs is listed, now and after, ready to tick.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/till-setup.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/till-setup.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A new till, a second shop, or one till that has drifted from the others.

@@ -3,7 +3,7 @@
 
 After you send a job, it asks two or three short questions with answers to press.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes.md
 Rebuild it with the product's own components. 
 
 - Best for: Jobs with many results or a long run, where one missing decision changes everything: letters to many customers, reports, set-ups

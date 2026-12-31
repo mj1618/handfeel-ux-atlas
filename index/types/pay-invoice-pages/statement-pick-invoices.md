@@ -3,7 +3,7 @@
 
 All open invoices with tick boxes. Pay one, some or all of them in one payment.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Regular customers with several open invoices: wholesale, trades, agencies, schools, property.
@@ -92,6 +92,7 @@ Each row becomes a card: tick and number, what for, due, what is left, and the a
 - [Quotes and invoices to approve and pay](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages/approve-and-pay-portal.md) in Client portal pages: Open quotes and invoices with their lines, total and button on one page.
 - [Batch bill payment](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses/batch-bill-payment.md) in Bills, receipts and expense claims: Tick the bills to pay and see what is left in the account before you send.
 - Alternative to [Allocate a payment to invoices](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid/allocate-payment-to-invoices.md) in Payments in and reminders: One payment is spread over open invoices, oldest first. You correct the amounts.
+- Alternative to [School fees for each child](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages/fees-for-each-child.md): One page for the family: each child by term, the family discount, and the parts to pay by date.
 
 ## Tested by agents, not by people
 

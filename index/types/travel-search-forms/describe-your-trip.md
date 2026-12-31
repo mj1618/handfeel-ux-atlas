@@ -3,7 +3,7 @@
 
 Type or dictate one sentence. It shows the place, dates, people and wishes it understood.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-search-forms.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-search-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People with several wishes at once, and beginners who do not know the filters.

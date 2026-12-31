@@ -3,7 +3,7 @@
 
 Type the size of your bag and see it drawn over the limits, with a plain yes or no.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/fare-choices.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/fare-choices.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Airlines and travel sites with strict cabin bag rules, and help pages about baggage.

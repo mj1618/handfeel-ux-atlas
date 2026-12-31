@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phone agent with a test call</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1,h2,h3,p,ul,ol{margin:0}ul,ol{padding:0;list-style:none}[hidden]{display:none!important}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:var(--sp-10);align-items:start}.two>*{min-width:0}.b{position:sticky;top:var(--sp-6)}
+.a{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-8)}.g{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-4)}.g>h2{font-size:var(--fs-16);line-height:24px}
+.vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:var(--sp-2)}
+.v{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:var(--sp-2);align-items:center;padding:8px 8px 8px 12px;border:1px solid var(--line-press);border-radius:var(--r-md);cursor:pointer;line-height:20px}.v:has(:checked){background:var(--wash-accent);border-color:var(--accent)}.v small{display:block;font-size:var(--fs-13);color:var(--text-muted)}.v b{font-weight:var(--fw-medium)}
+.ph{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:min(660px,calc(100vh - 48px));min-height:460px}
+.ph__h{display:flex;align-items:center;gap:var(--sp-3);padding:var(--sp-3) var(--sp-4);border-bottom:1px solid var(--line);line-height:20px}.ph__h>div{flex:1;min-width:0}.ph__h p{font-size:var(--fs-13);color:var(--text-muted);font-variant-numeric:tabular-nums}.dot{width:10px;height:10px;border-radius:50%;background:var(--line-field);flex:none}.is-live .dot{background:var(--good)}
+.ph__b{overflow:auto;padding:var(--sp-4);display:grid;align-content:start;grid-template-columns:minmax(0,1fr);gap:var(--sp-3)}.ph__b:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+.ln{display:grid;grid-template-columns:52px minmax(0,1fr);gap:0 var(--sp-3);line-height:21px}.ln>span{font-size:var(--fs-13);color:var(--text-muted)}.ln p{overflow-wrap:anywhere}.ln small{grid-column:2;font-size:var(--fs-13);line-height:20px;color:var(--text-muted)}.ln.me p{color:var(--text)}.ln .rest{color:var(--text-muted);text-decoration:line-through}.ev{font-size:var(--fs-13);line-height:20px;padding:8px 12px;border-radius:var(--r-md);background:var(--surface-2)}
+.ph__f{border-top:1px solid var(--line);padding:var(--sp-3) var(--sp-4);display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-2)}.says{display:flex;flex-wrap:wrap;gap:6px}.fm{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--sp-2)}.idle{align-content:center;justify-items:center;text-align:center;gap:var(--sp-2);padding:var(--sp-8) var(--sp-5)}
+.swap{display:none}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}.b{position:static}.swap{display:flex}.swap button{flex:1}.two[data-show=a]>.b,.two[data-show=b]>.a{display:none}.ph{height:calc(100vh - 170px)}}
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+<header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Phone agent</h1></div><p class="ui-pagehead__lead">Answers 03 5550 0142 when nobody at Larkfield picks up. Ring it before customers do.</p></header>
+<div class="ui-segment swap" role="group" aria-label="View" id="swap"><button aria-pressed="true" data-value="a">Settings</button><button aria-pressed="false" data-value="b">Test call</button></div>
+<div class="two" id="two" data-show="a"><div class="a">
+<section class="g"><h2>Voice</h2><div class="vs" role="radiogroup" aria-label="Voice" id="vs"></div><div class="ui-field"><label class="ui-label" for="hi">First sentence</label><textarea class="ui-textarea" id="hi" rows="2">Hello, this is the Larkfield assistant. I am a computer voice. How can I help?</textarea></div></section>
+<section class="g"><h2>Taking turns</h2><div class="ui-field"><span class="ui-label" id="il">When the caller talks over it, it stops</span><span class="ui-segment" role="group" aria-labelledby="il" id="cut"><button data-value="now" aria-pressed="false">At once</button><button data-value="words" aria-pressed="true">After 2 words</button><button data-value="end" aria-pressed="false">Never</button></span><p class="ui-help" id="ih"></p></div>
+<div class="ui-field"><label class="ui-label" for="ps">Waits after the caller stops <output for="ps" class="ui-label__hint" data-text="{} seconds"></output></label><input class="ui-range" type="range" id="ps" min="0.4" max="3" step="0.2" value="0.8"><p class="ui-help" id="ph"></p></div></section>
+<section class="g"><h2>Passes the call to a person</h2><fieldset class="ui-choices"><legend class="ui-sr">When</legend><label class="ui-choice"><input class="ui-check" type="checkbox" checked disabled><span class="ui-choice__text"><span>When the caller asks for a person</span><span class="ui-small ui-muted">Always on</span></span></label><label class="ui-choice"><input class="ui-check" type="checkbox" id="h1" checked><span>When it did not understand twice</span></label><label class="ui-choice"><input class="ui-check" type="checkbox" id="h2" checked><span>When something arrived broken</span></label></fieldset>
+<div class="ui-field"><label class="ui-label" for="who">To</label><span class="ui-select"><select id="who"><option>Shop team, 03 5550 0110</option><option>Priya Raghunathan, mobile</option><option>Nobody: take a message</option></select></span><p class="ui-help">They hear one sentence about the call before the caller is put through.</p></div></section></div>
+<aside class="b"><section class="ph" id="pn" aria-label="Test call"><header class="ph__h"><span class="dot" aria-hidden="true"></span><div><h2 class="ui-strong" style="font-size:var(--fs-14)" id="st">Test call</h2><p id="tm"></p></div><button class="ui-btn ui-btn--sm" id="mu" aria-pressed="false" hidden><i data-ui-icon="mic sm"></i>Mute</button><button class="ui-btn ui-btn--sm ui-btn--danger" id="up" hidden>Hang up</button></header><div class="ph__b" id="lg" role="log" tabindex="0" aria-label="Words of the call"></div><div class="ph__f" id="ft"></div></section></aside></div>
+</main>
+<script>
+/* Larkfield, a home and furniture shop, as in every option of this type */
+const $=i=>document.getElementById(i),esc=ui.escape,calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const V=[['Nora','Calm, a little slow',250],['Tom','Friendly, quick',185],['Alice','Bright, clear',210],['James','Low, relaxed',240]];
+$('vs').innerHTML=V.map((v,i)=>`<label class="v"><input class="ui-radio" type="radio" name="v" value="${i}"${i?'':' checked'}><span><b>${v[0]}</b><small>${v[1]}</small></span><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-hear="${i}" aria-label="Hear ${v[0]}">${ui.icon('play','sm')}</button></label>`).join('');
+const S={cut:'words',pause:.8};let L=[],on=false,sec=0,tick=0,talk=0,wait=0,miss=0,gaps=[],cur=null,ended='',muted=false,held=false;
+const mmss=n=>`${Math.floor(n/60)}:${String(n%60).padStart(2,'0')}`,voice=()=>V[+document.querySelector('[name=v]:checked').value];
+const help=()=>{$('ih').textContent={now:'Even a cough or “yes” stops it.',words:'A short “yes” or “okay” does not stop it.',end:'Good for a legal notice. Callers find it rude.'}[S.cut];$('ph').textContent=S.pause<.7?'Quick, but it breaks in when people think.':S.pause>1.6?'Patient, but callers ask “Are you there?”':'Fits most callers.';$('cut').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.value===S.cut))};
+const SAY=['Where is my order?','It is 4182','My lamp arrived broken','I want to speak to a person','Yes, okay'];
+function draw(){const st=$('pn');st.classList.toggle('is-live',on);$('up').hidden=$('mu').hidden=!on;$('st').textContent=on?`On the phone with ${voice()[0]}`:ended?'Call ended':'Test call';$('tm').textContent=on||ended?mmss(sec)+(ended?`, ${ended}`:''):'Free, and no customer hears it';
+if(!on&&!L.length){$('lg').className='ph__b idle';$('lg').innerHTML=`${ui.icon('phone')}<b>Talk to it as a customer would</b><p class="ui-muted">You read every word while you speak, and see where it waited or was cut off.</p>`}else{$('lg').className='ph__b';$('lg').innerHTML=L.map(l=>l.ev?`<p class="ev">${esc(l.ev)}</p>`:`<div class="ln ${l.me?'me':''}"><span>${l.me?'You':voice()[0]}</span><p>${esc(l.said??l.t)}${l.rest?` <span class="rest">${esc(l.rest)}</span>`:''}</p>${l.note?`<small>${esc(l.note)}</small>`:''}</div>`).join('');if(!held)$('lg').scrollTop=1e6}}
+function foot(){$('ft').innerHTML=on?`<div class="says" role="group" aria-label="Say">${SAY.map(s=>`<button class="ui-btn ui-btn--sm" data-say="${s}">“${s}”</button>`).join('')}</div><form class="fm" id="fm"><input class="ui-input" id="in" aria-label="Say something else" placeholder="Say something else" autocomplete="off"><button class="ui-btn ui-btn--lg">Say it</button></form><p class="ui-small ui-muted">The demo makes no sound and your microphone stays off.</p>`:`${ended?`<div class="ui-row ui-row--wrap"><span class="ui-small" style="flex:1 1 200px">${sumup()}</span></div>`:''}<button class="ui-btn ui-btn--primary ui-btn--block" id="call">${ui.icon('phone')}${ended?'Call again':'Call it now'}</button><button class="ui-btn ui-btn--ghost ui-btn--block" data-ui-copy="03 5550 0142">Or ring 03 5550 0142 from your phone, code 7315</button>`}
+const sumup=()=>{const g=gaps.length?(gaps.reduce((a,b)=>a+b)/gaps.length).toFixed(1):0,c=L.filter(l=>l.rest).length;return`Answered after ${g} seconds on average. ${c?`You cut it off ${c===1?'once':`${c} times`}.`:'You never cut it off.'}`};
+/* it speaks word by word; a caller who talks over it stops it as the setting says */
+function speak(t,note,after){const w=t.split(' '),l={said:'',t,note};L.push(l);let n=0;cur={l,w,get n(){return n},after};clearInterval(talk);const step=()=>{l.said=w.slice(0,++n).join(' ');draw();if(n>=w.length){clearInterval(talk);cur=null;ui.say(t);after?.()}};if(calm){n=w.length-1;step();return}talk=setInterval(step,voice()[2]);step()}
+function answer(q){const l=q.toLowerCase(),yes=/^(yes|okay|ok|mm|yes, okay)\b/.test(l);
+if(/person|human|somebody|someone/.test(l))return pass('The caller asked for a person.');
+if(/broken|damaged|crack|smashed/.test(l)&&$('h2').checked)return pass('Something arrived broken.');
+if(/broken|damaged/.test(l))return['I am sorry about that. Please send us a photo by email, and we will send a new one.'];
+if(/where|parcel|track|arriv/.test(l))return['I can look that up. What is your order number?'];
+if(/\d{3,}/.test(l))return[`Order ${l.match(/\d{3,}/)[0].split('').join(' ')} left us this morning. It should be with you on Wednesday. Is there anything else?`];
+if(/return|back|refund/.test(l))return['You can send it back within 30 days. Shall I email you the label?'];
+if(/open|hours/.test(l))return['The shop is open from 9 to 5, Monday to Saturday.'];if(yes)return['Good. Is there anything else I can do?'];
+miss++;if(miss>=2&&$('h1').checked)return pass('It did not understand twice.');return[miss>1?'I am sorry, I still do not understand.':'Sorry, I did not get that. Is it about an order, a delivery or a return?']}
+function pass(why){const who=$('who').value;if(/^Nobody/.test(who))return['Nobody is free right now. Tell me your number, and somebody rings you back today.',why];return['Of course. I am putting you through, please stay on the line.',why,()=>{L.push({ev:`${who.split(',')[0]} hears first: “${why.replace('It did','I did')} ${L.some(l=>l.me&&/\d{3,}/.test(l.t))?'The order is '+L.filter(l=>l.me).map(l=>l.t.match(/\d{3,}/)?.[0]).filter(Boolean).at(-1)+'.':'No order number yet.'}”`});draw();wait=setTimeout(()=>end('passed to a person'),calm?100:1600)}]}
+function say(q){if(!on||muted){if(muted)ui.toast('You are muted. It hears nothing.');return}clearTimeout(wait);
+if(cur){const n=q.split(/\s+/).length,c=cur;if(S.cut==='end'||(S.cut==='words'&&/^(yes|okay|ok|mm|yes, okay)\W*$/i.test(q))){L.push({me:1,t:q,note:S.cut==='end'?'Said while it was talking. It goes on.':'A short yes. It goes on.'});draw();if(S.cut==='end'){const old=c.after;c.after=null;const h=setInterval(()=>{if(!cur){clearInterval(h);reply(q)}},120)}return}
+clearInterval(talk);c.l.rest=c.w.slice(c.n).join(' ');c.l.note=`Cut off after ${c.n} words`;cur=null}
+L.push({me:1,t:q});draw();reply(q)}
+function reply(q){const gap=+(S.pause+.4).toFixed(1);wait=setTimeout(()=>{if(!on)return;const[a,note,after]=answer(q);gaps.push(gap);speak(a,[`Answered after ${gap} seconds`,note].filter(Boolean).join('. '),after)},calm?50:gap*1000)}
+function call(){L=[];gaps=[];sec=0;miss=0;ended='';on=true;muted=false;held=false;$('mu').setAttribute('aria-pressed','false');draw();foot();clearInterval(tick);tick=setInterval(()=>{sec++;$('tm').textContent=mmss(sec)},1000);wait=setTimeout(()=>speak($('hi').value.trim()||'Hello?',''),calm?50:700);$('ft').querySelector('button').focus()}
+function end(why){on=false;cur=null;clearInterval(tick);clearInterval(talk);clearTimeout(wait);L=L.map(l=>l.said!==undefined&&l.said!==l.t&&!l.rest?{...l,rest:l.t.slice(l.said.length+1)}:l);ended=why;draw();foot();ui.settle($('ft'));$('call').focus({preventScroll:true})}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='call')call();if(b.id==='up')end('you hung up');if(b.dataset.say)say(b.dataset.say);if(b.id==='mu'){muted=!muted;b.setAttribute('aria-pressed',muted);ui.say(muted?'Muted':'Not muted')}
+if(b.dataset.hear){e.preventDefault();const v=V[b.dataset.hear];b.innerHTML=ui.icon('pause','sm');setTimeout(()=>b.innerHTML=ui.icon('play','sm'),1800);ui.toast(`${v[0]}: “Your parcel is on its way.” The demo makes no sound.`,{replace:true})}});
+document.addEventListener('submit',e=>{if(e.target.id!=='fm')return;e.preventDefault();const v=$('in').value.trim();if(v){$('in').value='';say(v)}});
+$('cut').addEventListener('ui:change',e=>{S.cut=e.detail.value;help()});$('ps').oninput=()=>{S.pause=+$('ps').value;help()};$('swap').addEventListener('ui:change',e=>$('two').dataset.show=e.detail.value);
+$('lg').addEventListener('scroll',()=>{const g=$('lg');held=g.scrollHeight-g.scrollTop-g.clientHeight>60});
+document.addEventListener('ui:state',()=>{const s=ui.state;clearInterval(tick);clearInterval(talk);clearTimeout(wait);on=false;ended='';L=[];cur=null;miss=0;gaps=[];S.cut='words';const hi={t:$('hi').value};
+const tab=s==='in-a-call'||s==='passed-to-a-person'?'b':'a';$('two').dataset.show=tab;$('swap').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.value===tab));
+if(s!=='not-called-yet'){L=[{t:'Hello, this is the Larkfield assistant. I am a computer voice. How can I help?',said:'Hello, this is the Larkfield assistant. I am a',rest:'computer voice. How can I help?',note:'Cut off after 9 words'},{me:1,t:'Where is my order?'},{t:'I can look that up. What is your order number?',note:'Answered after 1.2 seconds'},{me:1,t:'It is 4182'},{t:'Order 4 1 8 2 left us this morning. It should be with you on Wednesday. Is there anything else?',note:'Answered after 1.2 seconds'}];gaps=[1.2,1.2];sec=34;on=s==='in-a-call';if(s!=='in-a-call')ended='you hung up';if(s==='passed-to-a-person'){sec=52;ended='passed to a person';L.push({me:1,t:'I want to speak to a person'},{t:'Of course. I am putting you through, please stay on the line.',note:'Answered after 1.2 seconds. The caller asked for a person.'},{ev:'Shop team hears first: “The caller asked for a person. The order is 4182.”'})}if(on)tick=setInterval(()=>{sec++;$('tm').textContent=mmss(sec)},1000)}help();draw();foot()});
+</script>
+</body>
+</html>

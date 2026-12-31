@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Partly refused delivery</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; }
+.wrap { max-width: 1120px; margin-inline: auto; width: 100%; }
+h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; text-wrap: balance; } h2 { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); } h1:focus, h2:focus { outline: none; }
+.head { display: grid; gap: 4px; } .head p, .mute { color: var(--text-muted); } .small { font-size: var(--fs-13); line-height: var(--lh-13); } .warn { color: var(--warn); } .bad { color: var(--bad); }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 48px; align-items: start; } .cols > * { min-width: 0; }
+.blk { display: grid; gap: 12px; } .blk > * { min-width: 0; } .blk + .blk { margin-top: 32px; } .blk[hidden] { display: none; }
+.side { display: grid; gap: 16px; padding: 20px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); position: sticky; top: 24px; } .side .ui-totals { width: 100%; }
+.big { font: var(--fw-strong) 28px/34px var(--font-display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.after { display: grid; gap: 24px; max-width: 640px; }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: 28px; } .side { position: static; } }
+@media (max-width: 640px) { h1 { font-size: 22px; line-height: 28px; } main:has(.go) { padding-bottom: 104px; } .go { position: fixed; z-index: 4; inset: auto 0 0; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line-press); background: var(--surface); } }
+
+body { background: var(--bg); } .wrap { max-width: 1080px; } .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 20px; min-width: 0; } .panel h2 { margin-bottom: 8px; } .side { padding: 20px; border-color: var(--line); } .cols { gap: 24px; }
+.ln { padding: 14px 0; border-top: 1px solid var(--line); } .ln:first-of-type { border-top: 0; } .top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 20px; align-items: center; } .top b { font-weight: var(--fw-medium); } .top .ui-stepper { width: 124px; } .q { display: flex; align-items: center; gap: 10px; } .q .of { min-width: 34px; color: var(--text-muted); }
+.no { margin-top: 12px; padding: 14px; border-radius: var(--r-md); background: var(--surface-2); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; align-items: end; } .no[hidden] { display: none; } .no .ui-error, .no .goes { grid-column: 1 / -1; } .shot { display: flex; align-items: center; gap: 10px; } .shot img, .shot svg.ph { width: 56px; height: 40px; border-radius: var(--r-sm); object-fit: cover; background: var(--surface); border: 1px solid var(--line-press); } .ph path { fill: none; stroke: var(--text-muted); stroke-width: 1.6; stroke-linejoin: round; } .shot .ui-btn:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } .list li { display: flex; justify-content: space-between; gap: 16px; padding: 6px 0; } .list li > span:last-child { text-align: right; } .wide { max-width: 860px; }
+@media (max-width: 640px) { .panel { padding: 16px; } .top { grid-template-columns: minmax(0, 1fr); } .no { grid-template-columns: minmax(0, 1fr); } .two { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main class="ui-page wrap"><header class="head"><h1 id="h" tabindex="-1"></h1><p id="lead"></p></header>
+  <form class="cols" id="form" novalidate><section class="panel" aria-labelledby="t"><div class="ui-spread"><h2 id="t">How many does Margaux take?</h2><button type="button" class="ui-btn ui-btn--sm" id="none">Refuses everything</button></div><div id="lines"></div></section>
+    <aside class="side" aria-labelledby="bh"><h2 id="bh">Bill</h2><dl class="ui-totals" id="bill" aria-live="polite"></dl><p class="mute" id="stock"></p><div class="ui-field"><label class="ui-label" for="who" id="whol">Who took it in?</label><input class="ui-input" id="who" autocomplete="off" value="Margaux Oyelaran" aria-describedby="whoe"><p class="ui-error" id="whoe" hidden><i data-ui-icon="alert sm"></i><span>Type the name of the person at the door</span></p></div><div class="go" data-ui-foot><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="go"></button></div></aside></form>
+  <div class="ui-stack wide" id="after" hidden></div></main>
+<script>
+{
+  /* Order #4182, the same order as in Partial fulfilment, now at the customer's door */
+  const L = [['lamp', 'Desk lamp, brass', 1, 189], ['wool', 'Wool throw, charcoal', 2, 119], ['cush', 'Linen cushion cover, 50 × 50 cm', 4, 34], ['dish', 'Dinner set, 16 pieces', 2, 265]].map(([k, n, q, price]) => ({ k, n, q, price })), SHIP = 25, FULL = 1118;
+  const WHY = { broken: ['Broken or damaged', 'Goes to checking, not on sale', true], wrong: ['Not what was ordered', 'Back on the shelf', true], late: ['Came too late', 'Back on the shelf', false], mind: ['Does not want it any more', 'Back on the shelf', false] };
+  const by = (id) => document.getElementById(id), some = (n, a) => `${n} ${n === 1 ? a : a + 's'}`, money = (n) => ui.money(n); let S;
+  const PHOTO = '<svg class="ph" viewBox="0 0 56 40" role="img" aria-label="Photo of a broken plate"><path d="M28 5a15 15 0 0 0-9 27l5-9 3 3 4-10 5 3 3-10A15 15 0 0 0 28 5zM42 14a15 15 0 0 1-17 20l5-6 3 2 4-9 3 1z"/></svg>';
+  const no = (l) => l.q - S[l.k].take, refused = () => L.filter((l) => no(l) > 0), all = () => L.every((l) => !S[l.k].take), back = () => refused().reduce((a, l) => a + no(l) * l.price, 0) + (all() ? SHIP : 0), pieces = (f) => L.reduce((a, l) => a + f(l), 0);
+  const lack = (l) => { const s = S[l.k]; return !s.why ? 'why' : WHY[s.why][2] && !s.pic ? 'pic' : ''; };
+  function lines() { by('lines').innerHTML = L.map((l) => `<div class="ln" data-k="${l.k}"><div class="top"><div><b>${l.n}</b><br><small class="mute small">${money(l.price)}${l.q > 1 ? ' each' : ''}</small></div><div class="q"><span class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer ${l.n}">${ui.icon('minus', 'sm')}</button><input class="ui-input" id="q-${l.k}" type="number" min="0" max="${l.q}" value="${S[l.k].take}" aria-label="${l.n}, taken"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more ${l.n}">${ui.icon('plus', 'sm')}</button></span><span class="of">of ${l.q}</span></div></div>
+    <div class="no" hidden><div class="ui-field"><label class="ui-label" for="w-${l.k}"></label><span class="ui-select"><select id="w-${l.k}"><option value="">Choose a reason</option>${Object.entries(WHY).map(([k, [n]]) => `<option value="${k}" ${S[l.k].why === k ? 'selected' : ''}>${n}</option>`).join('')}</select></span></div><div class="shot"><span class="see"></span><label class="ui-btn">${ui.icon('image', 'sm')}<span class="pl"></span><input class="ui-sr" type="file" accept="image/*" capture="environment" id="p-${l.k}"></label></div><p class="ui-error" hidden>${ui.icon('alert', 'sm')}<span></span></p><p class="goes small mute"></p></div></div>`).join(''); update(); }
+  function update() {
+    L.forEach((l) => { const s = S[l.k], d = document.querySelector(`[data-k="${l.k}"]`), n = no(l), box = d.querySelector('.no'); box.hidden = !n; box.querySelector('.ui-label').textContent = `Why ${n > 1 ? 'are' : 'is'} ${n} refused?`; const see = box.querySelector('.see'); if (see.dataset.is !== s.pic) { see.dataset.is = s.pic; see.innerHTML = s.pic === 'demo' ? PHOTO : s.pic ? `<img src="${s.pic}" alt="Photo of ${ui.escape(l.n)}">` : ''; } box.querySelector('.pl').textContent = s.pic ? 'Take another' : 'Take a photo'; box.querySelector('.goes').textContent = s.why ? WHY[s.why][1] : ''; const m = s.tried && n ? lack(l) : '', e = box.querySelector('.ui-error'); e.hidden = !m; e.lastElementChild.textContent = m === 'why' ? 'Choose a reason' : 'Add a photo, so the courier can be asked to pay'; box.querySelector('select').setAttribute('aria-invalid', m === 'why'); });
+    const b = back(), r = pieces(no); by('bill').innerHTML = `<dt>Delivered</dt><dd>${money(FULL)}</dd>${b ? `<dt>${some(r, 'item')} refused${all() ? ' and postage' : ''}</dt><dd>${money(-b)}</dd>` : ''}<div class="ui-totals__sum"><dt>New total</dt><dd>${money(FULL - b)}</dd></div>`;
+    by('stock').textContent = b ? `${money(b)} goes back to the Visa ending 4417. ${some(r, 'item')} ${r === 1 ? 'goes' : 'go'} back on the van.` : 'Everything is taken. Nothing changes on the bill.';
+    by('whol').textContent = all() ? 'Who did you speak to?' : 'Who took it in?'; by('none').textContent = all() ? 'Takes everything' : 'Refuses everything'; const w = !r ? 'Record: all taken' : all() ? 'Record: all refused' : `Record: ${r} refused`; if (by('go').textContent !== w) by('go').textContent = w; }
+  function after() { const r = refused(), b = back(), t = pieces((l) => S[l.k].take); by('form').hidden = true; by('after').hidden = false; by('h').textContent = !r.length ? 'Order #4182 is delivered' : all() ? 'Order #4182 was refused' : `Delivered, ${some(pieces(no), 'item')} refused`; by('lead').textContent = `Order #4182, ${all() ? 'spoke to' : 'taken in by'} ${by('who').value.trim()} today at 11:20 am`;
+    const chk = r.filter((l) => S[l.k].why === 'broken'), shelf = r.filter((l) => S[l.k].why !== 'broken'), row = (a, c) => `<li><span>${a}</span><span class="ui-num">${c}</span></li>`;
+    by('after').innerHTML = `${r.length ? `<section class="panel"><h2>Refused</h2><ul class="list">${r.map((l) => row(`${no(l)} × ${l.n}<br><small class="mute">${WHY[S[l.k].why][0]}${S[l.k].pic ? ', with a photo' : ''}</small>`, money(no(l) * l.price))).join('')}</ul></section>` : ''}<div class="two"><section class="panel"><h2>Bill and credit</h2><ul class="list">${row('Bill before', money(FULL))}${b ? row('Credit note CN-0142', money(-b)) : ''}${row('<b>She pays</b>', `<b>${money(FULL - b)}</b>`)}</ul>${b ? '<p class="mute small">On her Visa by Tuesday 5 January</p>' : ''}</section><section class="panel"><h2>Stock</h2><ul class="list">${t ? row('Sold and gone', t) : ''}${shelf.length ? row('Back on the shelf', pieces((l) => (shelf.includes(l) ? no(l) : 0))) : ''}${chk.length ? row('To check, not on sale', pieces((l) => (chk.includes(l) ? no(l) : 0))) : ''}</ul>${r.length ? '<p class="mute small">Counted when the van is back</p>' : ''}</section></div><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--lg" id="edit">Correct this</button><span class="mute small">Until the van is back</span></div>`;
+    by('edit').onclick = () => { form(); by('h').focus(); }; }
+  function form() { by('form').hidden = false; by('after').hidden = true; by('h').textContent = 'Hand over order #4182'; by('lead').textContent = 'Margaux Oyelaran, 9 items in 2 parcels, paid $1,118.00'; lines(); }
+  by('form').addEventListener('input', (e) => { const d = e.target.closest('.ln'); if (d && e.target.type === 'number') { const l = L.find((x) => x.k === d.dataset.k); S[l.k].take = Math.max(0, Math.min(l.q, Math.floor(+e.target.value) || 0)); update(); } if (e.target.id === 'who' && e.target.value.trim()) { by('whoe').hidden = true; e.target.removeAttribute('aria-invalid'); } });
+  by('form').addEventListener('change', (e) => { const d = e.target.closest('.ln'); if (!d) return; const s = S[d.dataset.k]; if (e.target.type === 'number') ui.write(e.target, String(s.take)); if (e.target.tagName === 'SELECT') { s.why = e.target.value; update(); } if (e.target.type === 'file' && e.target.files[0]) { s.pic = URL.createObjectURL(e.target.files[0]); update(); } });
+  by('none').onclick = () => { const a = all(); L.forEach((l) => { S[l.k].take = a ? l.q : 0; by('q-' + l.k).value = S[l.k].take; if (!a && !S[l.k].why) S[l.k].why = 'mind'; }); update(); };
+  by('form').addEventListener('submit', (e) => { e.preventDefault(); const g = by('go'); if (g.getAttribute('aria-busy') === 'true') return; refused().forEach((l) => { S[l.k].tried = true; }); update(); const m = refused().find(lack); if (m) return by((lack(m) === 'why' ? 'w-' : 'p-') + m.k).focus(); if (!by('who').value.trim()) { by('whoe').hidden = false; by('who').setAttribute('aria-invalid', 'true'); return by('who').focus(); } g.setAttribute('aria-busy', 'true'); setTimeout(() => { g.removeAttribute('aria-busy'); after(); by('h').focus(); ui.settle(by('after')); }, 600); });
+  function show() { const s = ui.state; S = Object.fromEntries(L.map((l) => [l.k, { take: l.q, why: '', pic: '', tried: false }])); by('who').value = 'Margaux Oyelaran';
+    if (s !== 'all-taken' && s !== 'everything-refused') S.dish = { take: 1, why: 'broken', pic: 'demo', tried: false }; if (s === 'reason-missing') { S.dish = { take: 1, why: 'broken', pic: '', tried: true }; S.wool = { take: 1, why: '', pic: '', tried: true }; } if (s === 'everything-refused') L.forEach((l) => { S[l.k] = { take: 0, why: 'late', pic: '', tried: false }; }); form(); if (s === 'recorded') { S.cush = { take: 2, why: 'mind', pic: '', tried: false }; after(); } }
+  show(); document.addEventListener('ui:state', show);
+}
+</script>
+</body>
+</html>

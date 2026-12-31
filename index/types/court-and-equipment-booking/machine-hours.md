@@ -3,7 +3,7 @@
 
 One machine, a week of hours; drag over the free ones and see how many you have left.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/court-and-equipment-booking.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/court-and-equipment-booking.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One popular machine that people use in turns: laser cutter, microscope, studio, washing machine.
@@ -76,3 +76,4 @@ One day at a time: days in a row on top, hours as wide rows under them. A press 
 - [Booking for trained people only](https://mj1618.github.io/handfeel-ux-atlas/index/types/court-and-equipment-booking/training-first.md): Each machine says whether you may book it; if not, book the training right there and hold your first hour.
 - [Equipment booking by dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/court-and-equipment-booking/equipment-by-dates.md): Choose the item, the day you pick it up and the day you bring it back; the calendar shows how many are free.
 - [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md): See what is on which day, find a gap, and move things.
+- Alternative to [Shared rooms for residents](https://mj1618.github.io/handfeel-ux-atlas/index/types/court-and-equipment-booking/shared-rooms-for-residents.md): All shared rooms with their next free time, and how many bookings your home has left in each.

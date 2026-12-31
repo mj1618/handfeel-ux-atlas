@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search test for the sources</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); overflow-wrap: break-word; } h1, h2, h3, h4, p, dl, dd, ul, ol, blockquote { margin: 0; } ul, ol { padding: 0; list-style: none; } [hidden] { display: none !important; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); text-wrap: balance; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } h1:focus, h2:focus { outline: 0; }
+.fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; } .btns { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+@media (max-width: 640px) { h1 { font-size: 22px; line-height: 28px; } }
+/* ---- this option ---- */
+main { max-width: 1120px; margin: 0 auto; padding: 24px 32px 56px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+.ask { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; } .try { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.set { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: end; } .set .ui-field { min-width: 0; }
+.say { display: flex; gap: 10px; padding: 12px 14px; border: 1px solid var(--line-press); border-radius: var(--r-md); line-height: 20px; } .say .ui-icon { flex: none; } .say.is-bad .ui-icon { color: var(--bad); } .say.is-good .ui-icon { color: var(--good); }
+.hits { display: grid; } .hit { display: grid; grid-template-columns: 28px 92px minmax(0, 1fr) auto; gap: 4px 16px; padding: 14px 0; border-top: 1px solid var(--line); align-items: start; line-height: 21px; } .no { color: var(--text-muted); font-variant-numeric: tabular-nums; } .sc { display: grid; gap: 6px; font-variant-numeric: tabular-nums; font-weight: var(--fw-strong); } .sc i { display: block; height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--accent) var(--v), var(--line) var(--v)); } .hit mark { font-weight: var(--fw-medium); } .hit .fine button { font-size: inherit; } .hit.is-off { color: var(--text-muted); } .hit.is-off .sc i { background: linear-gradient(90deg, var(--line-field) var(--v), var(--line) var(--v)); }
+.cut { display: flex; align-items: center; gap: 12px; padding: 6px 0; border-top: 2px solid var(--strong); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); } .cut + .hit { border-top: 0; }
+.file { display: grid; gap: 0; border: 1px solid var(--line); border-radius: var(--r-lg); } .piece { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 4px 20px; padding: 14px 18px; line-height: 22px; } .piece + .piece { border-top: 1px dashed var(--line-field); } .piece.is-bad > :first-child { color: var(--bad); } .piece .twice { background: color-mix(in oklab, var(--accent) 14%, var(--surface)); border-radius: 3px; } .piece b { font-weight: var(--fw-strong); } .piece.is-lit { background: var(--wash-accent); }
+@media (max-width: 760px) { main { padding: 16px 16px 40px; } .hit { grid-template-columns: 20px minmax(0, 1fr) auto; } .hit > div:nth-of-type(2) { grid-column: 1 / -1; grid-row: 2; } .hit > .ui-btn { grid-column: 3; grid-row: 1; } .piece { grid-template-columns: minmax(0, 1fr); padding: 12px 14px; } .set > * { flex: 1 1 140px; } .set .is-wide { flex: 1 1 100%; } .set .ui-segment { display: flex; } .set .ui-segment button { flex: 1; } }
+  .hit .ui-link { display: inline-block; padding-block: 3px; }
+</style>
+</head>
+<body>
+<main>
+  <header><h1 id="h" tabindex="-1">Search test</h1><p class="ui-muted">See which passages the assistant finds before it writes an answer.</p></header>
+  <div class="ui-tabs" role="tablist" aria-label="Search test"><button class="ui-tab" role="tab" aria-controls="t1" data-value="ask" id="tab1">Ask a question</button><button class="ui-tab" role="tab" aria-controls="t2" data-value="file" id="tab2">How files are cut up</button></div>
+  <section id="t1" class="ui-stack ui-stack--lg"><div><form class="ask" id="f"><input class="ui-input" id="q" aria-label="Question of a customer" placeholder="Type a question as a customer would" autocomplete="off"><button class="ui-btn ui-btn--primary ui-btn--lg">Search</button></form><div class="try" id="try"></div></div>
+    <div id="say" class="say" role="status" hidden></div>
+    <div class="set" id="limits"><div class="ui-field"><label class="ui-label" for="n">Passages it may use</label><span class="ui-select"><select id="n"><option>1</option><option>2</option><option selected>3</option><option>5</option></select></span></div><div class="ui-field"><label class="ui-label" for="min">Lowest score</label><span class="ui-select"><select id="min"><option value=".2">0.20</option><option value=".35" selected>0.35</option><option value=".5">0.50</option><option value=".65">0.65</option></select></span></div><p class="fine" style="flex:1 1 240px">Tried here only. Customers get the change when you publish it.</p></div>
+    <div class="hits" id="hits"></div></section>
+  <section id="t2" class="ui-stack ui-stack--lg" hidden><div class="set"><div class="ui-field is-wide"><label class="ui-label" for="file">File</label><span class="ui-select"><select id="file"></select></span></div><div class="ui-field is-wide"><span class="ui-label" id="cl">Cut</span><span class="ui-segment" role="group" aria-labelledby="cl" id="how"><button data-value="size" aria-pressed="true">After so many words</button><button data-value="head" aria-pressed="false">At each heading</button></span></div><div class="ui-field sz"><label class="ui-label" for="size">Words</label><span class="ui-select"><select id="size"><option>20</option><option selected>30</option><option>60</option></select></span></div><div class="ui-field sz"><label class="ui-label" for="lap">Repeated words</label><span class="ui-select"><select id="lap"><option selected>0</option><option>5</option><option>10</option></select></span></div></div><p id="sum" role="status"></p><div class="file" id="pieces"></div><p class="fine">Repeated words stand at the end of one passage and at the start of the next. They are shaded.</p></section>
+</main>
+<script>
+/* ---- the business: Brightwell Supplies, an online office shop, as in every option of this type. Its help assistant answers customers. ---- */
+const $ = (i) => document.getElementById(i), { escape: esc, icon } = ui;
+const FILES = { 'Returns and refunds': ['Help article', [['How long you have', 'You can return items within 30 days of delivery, also when you have opened them. The day of delivery does not count.'], ['What it costs', 'Return delivery is free. We send you a label by email, and you drop the parcel at any post office.'], ['When you get your money', 'We refund the card you paid with 3 to 5 working days after the parcel reaches us.'], ['What cannot come back', 'Printed items with your name or logo cannot be returned, unless they arrive damaged.']]],
+  'Returns policy 2024.pdf': ['File', [['Returns', 'Items may be returned within 14 days of delivery. They must be unopened and in the original box.'], ['Cost', 'The customer pays for sending items back.']]],
+  'Delivery times and costs': ['Help article', [['Standard delivery', 'Standard delivery takes 2 to 4 working days. It is free over $80 and costs $9.50 below that.'], ['Express', 'Express arrives the next working day and costs $14. Order before 2 pm.'], ['Large furniture', 'Desks and cabinets come by van. The driver calls you the day before and carries them to the room you choose.'], ['Tasmania', 'Delivery to Tasmania takes 4 to 6 working days.']]],
+  'Invoices and payment': ['Help article', [['Copy of an invoice', 'Open Your orders, choose the order and press Download invoice. We also email it when the order leaves us.'], ['Paying later', 'Trade customers have 30 days to pay. All others pay by card when they order.'], ['Charged twice', 'If you see the same amount twice, one is a reservation and goes away within 3 days.']]],
+  'Chair warranty': ['Help article', [['How long', 'The frame of our chairs is covered for 5 years and the fabric for 2 years.'], ['How to claim', 'Send us a photo of the damage and your order number. We send a new part or a new chair.']]] };
+const SAME = { return: 'return', returned: 'return', returns: 'return', returning: 'return', sending: 'return', opened: 'open', open: 'open', unopened: 'open', chair: 'chair', chairs: 'chair', costs: 'cost', cost: 'cost', pays: 'pay', pay: 'pay', paid: 'pay', price: 'cost', free: 'cost', refund: 'refund', money: 'refund', refunds: 'refund', delivery: 'deliver', deliver: 'deliver', delivered: 'deliver', shipping: 'deliver', arrive: 'deliver', arrives: 'deliver', covered: 'warranty', warranty: 'warranty', guarantee: 'warranty', long: 'time', days: 'time', day: 'time', when: 'time', years: 'time', invoice: 'invoice', invoices: 'invoice', receipt: 'invoice', broken: 'damage', damaged: 'damage', damage: 'damage', twice: 'twice', desk: 'desk', desks: 'desk', express: 'express', tomorrow: 'express', tasmania: 'tasmania', logo: 'logo', name: 'logo', printed: 'logo', trade: 'trade', back: 'return', card: 'card', label: 'label', months: 'time', later: 'later', fabric: 'fabric' };
+const W = { time: .45, cost: .7, deliver: .75, pay: .7, return: 1, open: 1.1, chair: .8 }, key = (w) => SAME[w.toLowerCase().replace(/[^a-z]/g, '')], keys = (t) => new Set(t.split(/\s+/).map(key).filter(Boolean)), wt = (k) => W[k] || 1.15;
+const S = { how: 'size', size: 30, lap: 0, good: null, asked: '' };
+/* cuts the real words of a file, so that everything below follows from the setting */
+function pieces(name) {
+  const [kind, parts] = FILES[name], out = [];
+  if (S.how === 'head') return parts.map(([h, t], i) => ({ name, kind, i, head: h, words: `${h}. ${t}`.split(' '), lap: 0, h: h.split(' ').length }));
+  const all = parts.flatMap(([h, t]) => [...h.split(' ').map((w, j, a) => ({ w: j === a.length - 1 ? `${w}.` : w, h: 1 })), ...t.split(' ').map((w) => ({ w }))]);
+  for (let a = 0, i = 0; a < all.length; a += S.size - S.lap, i++) { const x = all.slice(a, a + S.size); out.push({ name, kind, i, words: x.map((y) => y.w), lap: i ? S.lap : 0, end: a + S.size >= all.length }); if (a + S.size >= all.length) break; }
+  return out;
+}
+const broken = (p) => S.how === 'size' && !p.end && !/[.]$/.test(p.words.at(-1)), all = () => Object.keys(FILES).filter((n) => n !== S.off).flatMap(pieces), id = (p) => `${p.name}|${p.i}`;
+function search(q) { const k = [...keys(q)], sum = k.reduce((n, x) => n + wt(x), 0); return all().map((p) => { const have = keys(p.words.join(' ')), hit = k.filter((x) => have.has(x)).reduce((n, x) => n + wt(x), 0), title = k.filter((x) => keys(p.name).has(x)).reduce((n, x) => n + wt(x), 0); return { p, s: sum ? Math.min(.97, (hit * .84 + title * .12) / sum + (broken(p) ? 0 : .04) * (hit > 0)) : 0 }; }).filter((x) => x.s > .12).sort((a, b) => b.s - a.s).slice(0, 7); }
+const lit = (p, q) => { const k = keys(q); return p.words.map((w) => k.has(key(w)) ? `<mark>${esc(w)}</mark>` : esc(w)).join(' '); };
+function hits() {
+  const q = S.asked, n = +$('n').value, min = +$('min').value; $('limits').hidden = !q; if (!q) { $('hits').innerHTML = `<div class="ui-empty"><i data-ui-icon="search"></i><h3>Ask something customers ask</h3><p>You see every passage it finds, best first. No answer is written yet.</p></div>`; $('say').hidden = true; return; }
+  const r = search(q), used = r.filter((x, i) => i < n && x.s >= min).length; let h = '';
+  r.forEach((x, i) => { if (i === used) h += `<div class="cut">${used ? 'Below this line nothing reaches the assistant' : 'Nothing reaches the assistant'}</div>`; const g = S.good === id(x.p); h += `<div class="hit${i >= used ? ' is-off' : ''}"><span class="no">${i + 1}</span><div class="sc"><span>${x.s.toFixed(2)}</span><i style="--v:${x.s * 100}%"></i></div><div><p>${x.p.i && S.how === 'size' ? '… ' : ''}${lit(x.p, q)}${broken(x.p) ? ' …' : ''}</p><p class="fine">${esc(x.p.name)}, passage ${x.p.i + 1}. <button class="ui-link" data-see="${esc(id(x.p))}">See it in the file</button></p></div><button class="ui-btn ui-btn--sm ui-btn--toggle" data-good="${esc(id(x.p))}" aria-pressed="${g}">Answers it</button></div>`; });
+  $('hits').innerHTML = h || `<div class="ui-empty"><i data-ui-icon="search"></i><h3>Nothing found</h3><p>No source says anything about this. Add a source, the wording of the answer is not the problem.</p></div>`; verdict(r, used);
+}
+function verdict(r, used) {
+  const at = r.findIndex((x) => id(x.p) === S.good), b = $('say'), put = (c, i, t) => { b.className = `say ${c}`; b.innerHTML = `${icon(i)}<span>${t}</span>`; b.hidden = false; };
+  if (!r.length) return void (b.hidden = true); if (S.good && at < 0) S.good = null;
+  if (S.good && at < used) { const old = r.slice(0, used).some((x, i) => i !== at && /2024/.test(x.p.name)); return broken(r[at].p) ? put('is-bad', 'alert', 'The source is at fault. The passage is found, but it stops in the middle of a sentence. <button class="ui-link" data-see="' + esc(S.good) + '">Change how files are cut up</button>') : old ? put('is-bad', 'alert', 'The sources are at fault. The right passage is found, but the old policy from 2024 is found too and says something else. <button class="ui-link" data-off>Try it without that file</button>') : put('is-good', 'check-circle', S.off ? `Without “${S.off}” it gets only the right passage. Switch that file off in the sources.` : 'The sources are fine: it gets this passage. If the answer is still wrong, change the instructions.'); }
+  if (S.good) return put('is-bad', 'alert', `The search is at fault. The right passage is number ${at + 1}, below the line. Allow more passages or a lower score.`);
+  put('', 'info', `${used} of ${all().length} passages reach the assistant. Mark the one that answers the question, and this says where the fault is.`);
+}
+function file(see) {
+  const n = $('file').value, p = pieces(n), bad = p.filter(broken).length; document.querySelectorAll('.sz').forEach((x) => { x.hidden = S.how === 'head'; }); $('how').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === S.how));
+  $('sum').textContent = `${p.length} ${p.length === 1 ? 'passage' : 'passages'}${bad ? `, ${bad} ${bad === 1 ? 'stops' : 'stop'} in the middle of a sentence` : ', every sentence is whole'}. The setting holds for all ${Object.keys(FILES).length} files.`;
+  $('pieces').innerHTML = p.map((x) => `<div class="piece${broken(x) ? ' is-bad' : ''}${see === id(x) ? ' is-lit' : ''}" ${see === id(x) ? 'tabindex="-1" id="lit"' : ''}><span class="fine">Passage ${x.i + 1}<br>${x.words.length} words${broken(x) ? '<br>Sentence cut' : ''}</span><p>${x.lap ? `<span class="twice">${esc(x.words.slice(0, x.lap).join(' '))}</span> ${esc(x.words.slice(x.lap).join(' '))}` : x.head ? `<b>${esc(x.words.slice(0, x.h).join(' '))}</b> ${esc(x.words.slice(x.h).join(' '))}` : esc(x.words.join(' '))}</p></div>`).join('');
+}
+const ask = (q) => { S.asked = q; S.good = S.off = null; $('q').value = q; hits(); }, TRY = ['Can I return a chair I have opened?', 'Who pays for sending a desk back?', 'How long is the warranty on fabric?', 'Do you gift wrap?'];
+$('try').innerHTML = TRY.map((t) => `<button class="ui-btn ui-btn--sm" type="button">${t}</button>`).join(''); $('try').onclick = (e) => { const b = e.target.closest('button'); if (b) ask(b.textContent); };
+$('file').innerHTML = Object.keys(FILES).map((f) => `<option>${esc(f)}</option>`).join('');
+$('f').onsubmit = (e) => { e.preventDefault(); const v = $('q').value.trim(); if (v) ask(v); else $('q').focus(); };
+$('n').onchange = $('min').onchange = hits; $('file').onchange = () => file(); $('how').addEventListener('ui:change', (e) => { S.how = e.detail.value; S.good = null; file(); hits(); }); for (const k of ['size', 'lap']) $(k).onchange = () => { S[k] = +$(k).value; S.good = null; file(); hits(); };
+$('t1').addEventListener('click', (e) => { if (e.target.closest('[data-off]')) { S.off = 'Returns policy 2024.pdf'; hits(); $('q').focus(); return; } const g = e.target.closest('[data-good]'), s = e.target.closest('[data-see]'); if (g) { S.good = S.good === g.dataset.good ? null : g.dataset.good; const k = g.dataset.good; hits(); [...document.querySelectorAll('[data-good]')].find((b) => b.dataset.good === k)?.focus(); } if (s) { $('file').value = s.dataset.see.split('|')[0]; file(s.dataset.see); $('tab2').click(); setTimeout(() => { $('lit')?.focus({ preventScroll: true }); $('lit')?.scrollIntoView({ block: 'center' }); }, 30); } });
+document.addEventListener('ui:state', () => { const s = ui.state; Object.assign(S, { how: 'size', size: 30, lap: 0, good: null, off: null, asked: TRY[0] }); $('q').value = TRY[0]; if (s === 'nothing-asked') { S.asked = ''; $('q').value = ''; } if (s === 'nothing-found') ask(TRY[3]); if (s === 'cut-at-headings') S.how = 'head'; file(); hits(); if (s === 'fault-found' || s === 'cut-at-headings') { S.good = 'Returns and refunds|0'; hits(); } if (s === 'file-cut-up') queueMicrotask(() => $('tab2').click()); });
+</script>
+</body>
+</html>

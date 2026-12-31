@@ -4,7 +4,7 @@
 Decide whether another app may use your account, and for what.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-9 options, most useful first. Usefulness 57 of 100, which is how likely a normal product needs this. Also called: OAuth consent screen, authorize app, authorise application, app permissions, connect app, grant access, third-party access, scopes, granular consent, device code, device authorization, admin consent, app approval, incremental authorization, Sign in with, install app, web authentication broker, system browser sign-in, OAuth window for apps, continue in your browser, desktop app sign-in, loopback redirect, deep link sign-in, open banking consent, bank data sharing, link a bank, bank feed consent, consent renewal, consumer data right, account information consent, data sharing until a date, manage consents.
+10 options, most useful first. Usefulness 57 of 100, which is how likely a normal product needs this. Also called: OAuth consent screen, authorize app, authorise application, app permissions, connect app, grant access, third-party access, scopes, granular consent, device code, device authorization, admin consent, app approval, incremental authorization, Sign in with, install app, web authentication broker, system browser sign-in, OAuth window for apps, continue in your browser, desktop app sign-in, loopback redirect, deep link sign-in, open banking consent, bank data sharing, link a bank, bank feed consent, consent renewal, consumer data right, account information consent, data sharing until a date, manage consents, sign transaction request, signature request, wallet confirmation, transaction preview, transaction simulation, token approval, spending cap, clear signing, crypto wallet.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,6 +18,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If an app that is connected already gets a new feature that needs more: **Incremental consent: one more right later** (`more-rights-later`). The question comes when its reason is on the screen. The first connection can then ask for little.
 - If your own desktop or phone app needs people to sign in to their web account: **Sign in through the browser** (`sign-in-through-the-browser`). Everything the browser remembers works. Build the waiting screen with Open again and Copy link, because the way back fails for some.
 - If an app reads bank, energy or health data, and the law or good sense sets an end: **Open banking consent with an end date** (`bank-data-until-a-date`). The end date stands in the question, the bank asks for the yes, and people renew or let it end. Nothing runs on forgotten.
+- If one press moves money or tokens out of a wallet, and nobody can bring them back: **Sign a wallet transaction, in plain words** (`transaction-in-plain-words`). It shows the result of a test run instead of code, and sets a limit where the app asked for none.
 
 ## Compare
 
@@ -32,6 +33,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Consent with a preview of your data | All, after a look | 1 to 4 | Private records, email addresses | Gaps in the data | Fair, sections unfold |
 | Device code: type a code from a TV or terminal | Whether it is their device | 8 letters, 2 presses | Only what was not asked | Waiting, codes that run out | Very good, made for it |
 | Open banking consent with an end date | Which accounts, until when | 4, on two sites | Accounts not ticked, all payments out | An end date, and renewals | Very good, bank app opens |
+| Sign a wallet transaction, in plain words | One act, and its limit | 1, or 2 with a limit | All but the sum named | A no, or a lower limit | Very good, face or finger |
 
 ## Options
 
@@ -80,6 +82,11 @@ The TV shows a short code; type it here, compare, then allow. Best for: TVs, con
 Names the data and an end date, sends you to your bank to agree, and asks before it ends. Best for: Accounting, budgeting, lending and tax products that read bank accounts. Avoid when: The app needs a harmless right for good, such as posting to a calendar.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation/bank-data-until-a-date.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/app-authorisation/previews/bank-data-until-a-date.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/app-authorisation/previews/bank-data-until-a-date-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/auth/app-authorisation/bank-data-until-a-date.html)
 
+### 10. Sign a wallet transaction, in plain words (`transaction-in-plain-words`)
+
+Says what leaves your wallet and what comes in, after a test run, before you sign. Best for: Wallets for digital money and tokens, and any one press that moves money and cannot be undone. Avoid when: An app only wants to read data. Then a consent screen is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation/transaction-in-plain-words.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/app-authorisation/previews/transaction-in-plain-words.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/app-authorisation/previews/transaction-in-plain-words-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/auth/app-authorisation/transaction-in-plain-words.html)
+
 ## Pitfalls
 
 - Rights in the words of the programming interface: "read:org", "Full access to resources".
@@ -95,9 +102,10 @@ Names the data and an end date, sends you to your bank to agree, and asks before
 - A dead end for members: "Contact your administrator" without a button.
 - A waiting screen with only a spinner. When the wrong browser opened, people have no way on: offer the link.
 - A consent that ends without a word. The report is simply empty one day. Remind two weeks before, and say what stops.
+- A signature shown as code, or as “Contract interaction”. If the wallet cannot say what it does, that is the message.
 
 ## Often used with it
 
-[Sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md), [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Connecting and verifying domains, banks and email](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify.md), [Roles and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md), [AI approvals and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions.md), [Second factor and extra checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks.md), [Download pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages.md), [Apps and people with access](https://mj1618.github.io/handfeel-ux-atlas/index/types/connected-app-access.md), [First-run questions and templates](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.md), [Sign-in messages: link sent, expired, locked, failed](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-messages.md), [Developer apps and service accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/developer-apps.md)
+[Sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md), [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Connecting and verifying domains, banks and email](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify.md), [Roles and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md), [AI approvals and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions.md), [Second factor and extra checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks.md), [Download pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages.md), [Apps and people with access](https://mj1618.github.io/handfeel-ux-atlas/index/types/connected-app-access.md), [Sending and asking for money](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money.md), [First-run questions and templates](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.md), [Sign-in messages: link sent, expired, locked, failed](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-messages.md), [Developer apps and service accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/developer-apps.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=app-authorisation. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation.json

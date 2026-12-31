@@ -3,7 +3,7 @@
 
 The next booking fills the top with time, place and buttons. Later ones are short rows.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Clinics, salons, lessons, home services and trips: people open the page to check one time or address

@@ -3,7 +3,7 @@
 
 Jobs down, hours across, and how many hands are still needed. Pick one, leave your name.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: School fairs, club dinners, food banks and moving days with several jobs over a few hours.

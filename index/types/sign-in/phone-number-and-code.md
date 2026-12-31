@@ -3,7 +3,7 @@
 
 Type your mobile number, then the six digits we text you.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in.md
+One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products used on phones by everybody: delivery, bookings, local services, and countries where few people read email.

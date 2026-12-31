@@ -3,8 +3,8 @@
 
 See what I have booked, get there, and change it if I must.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-6 options, most useful first. Usefulness 57 of 100, which is how likely a normal product needs this. Also called: my appointments, reservations page, my reservations, my trips, itinerary page, trip planner, my tickets, manage booking, manage my booking, upcoming appointments, my schedule, boarding pass page.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: my-bookings-pages/bookings-from-your-mail.
+7 options, most useful first. Usefulness 57 of 100, which is how likely a normal product needs this. Also called: my appointments, reservations page, my reservations, my trips, itinerary page, trip planner, my tickets, manage booking, manage my booking, upcoming appointments, my schedule, boarding pass page, import bookings from email, forward confirmation, email parsing, bring in bookings, add a booking by number, inbox sync.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If several bookings make one journey and depend on each other: **Trip itinerary by day** (`trip-itinerary-by-day`). It alone shows the way between two things, the free hours, and what a delay does to the rest.
 - If something is scanned or shown at a door: **Ticket wallet** (`ticket-wallet`). The code is up at once, person after person, without a signal. Add it to one of the pages above, it does not replace them.
 - If people come several times a week: classes, lessons, courts: **Bookings on a calendar** (`bookings-calendar`). Free days and overlaps are seen, not read. Old bookings took the most presses, so keep a list as the second view.
+- If people book in many places and want it all in one trip: **Bookings from your mail** (`bookings-from-your-mail`). They forward a mail or connect it, check what was read, and it lands on the right day. Add it to one of the pages above.
 
 ## Compare
 
@@ -25,6 +26,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Find one booking by its number | A form, then one booking | One press | Best once found, with cost | None: knows one booking only | Only with its number | 1 |
 | Trip itinerary by day | The first day by hour | One press | Open the booking first | Best: ways, free time, delays | Fair: one list, no search | 4 to 20 in one trip |
 | Ticket wallet | The code | Best: no press | Slower: details come first | Clashes named, no gaps | Weak: folded away | 1 to 10 |
+| Bookings from your mail | Your address, and what came in | No: add it first | Only the time, when mails change | None: the trip shows them | No: only what is new | 2 to 20 from elsewhere |
 | Bookings on a calendar | Five weeks, one day open | One press after the day | Slower: day, then booking | Good: free days, no hours | Weakest: step back by weeks | Several a week |
 
 ## Options
@@ -54,7 +56,12 @@ One trip, day by day and hour by hour, with the ways between and the free time. 
 Each booking is a ticket with a large code, one per person, ready to scan. Best for: Trains, events, museums, cinemas and gyms: anything that is scanned at a door. Avoid when: Nothing is checked at the door, such as salons, clinics and home visits. In the test: Made for the queue: code up, name, next. Everything else goes through Details and changes.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages/ticket-wallet.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/my-bookings-pages/previews/ticket-wallet.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/my-bookings-pages/previews/ticket-wallet-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/my-bookings-pages/ticket-wallet.html)
 
-### 6. Bookings on a calendar (`bookings-calendar`)
+### 6. Bookings from your mail (`bookings-from-your-mail`)
+
+Forward a confirmation or connect your mail, check what was read, and it is in your trip. Best for: Trip and expense apps, family calendars, and travel sites that want the whole trip in one place. Avoid when: Everything is booked with you. Then the bookings are there already.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages/bookings-from-your-mail.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/my-bookings-pages/previews/bookings-from-your-mail.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/my-bookings-pages/previews/bookings-from-your-mail-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/my-bookings-pages/bookings-from-your-mail.html)
+
+### 7. Bookings on a calendar (`bookings-calendar`)
 
 Five weeks as a calendar with your bookings in it. Press a day to see them beside it. Best for: Classes, lessons, courts, desks and care visits: several bookings a week, many of them alike. Avoid when: People have two or three bookings a year. The grid is then almost empty. In the test: The week explains itself in a glance. Far from today it is a lot of white squares.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages/bookings-calendar.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/my-bookings-pages/previews/bookings-calendar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/my-bookings-pages/previews/bookings-calendar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/my-bookings-pages/bookings-calendar.html)
@@ -76,6 +83,7 @@ Five weeks as a calendar with your bookings in it. Press a day to see them besid
 - A moved booking that loses its "be there by" hour. Work it out again from the new time.
 - A list of small tickets that opens the large one out of sight, further up. Keep the open one in view.
 - A clash that is named without a way to move either booking.
+- Adding what was read from a mail without a check. Show the mail beside it, and mark what is missing.
 
 ## Test results
 
@@ -106,6 +114,6 @@ Goals:
 
 ## Often used with it
 
-[My account pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages.md), [Appointment booking pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-screen.md), [Client portal pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md), [Order confirmation and thank-you pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-confirmation-pages.md), [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md), [Event forms and repeats](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors.md), [Event pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages.md), [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md), [Empty states](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states.md), [Lists and feeds](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists.md), [Tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs.md), [Drawers and sheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawers.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md), [Sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in.md), [Main action on a phone](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-main-actions.md), [Device permission prompts](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-permission-prompts.md), [Reminders and appointment reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders.md), [Booking details forms and widgets](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-forms.md), [Travel search forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-search-forms.md)
+[My account pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages.md), [Appointment booking pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-screen.md), [Client portal pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md), [Order confirmation and thank-you pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-confirmation-pages.md), [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md), [Event forms and repeats](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors.md), [Event pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages.md), [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md), [Empty states](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states.md), [Lists and feeds](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists.md), [Tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs.md), [Drawers and sheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawers.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md), [Sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in.md), [Main action on a phone](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-main-actions.md), [Device permission prompts](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-permission-prompts.md), [Reminders and appointment reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders.md), [Booking details forms and widgets](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-forms.md), [Travel search forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-search-forms.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=my-bookings-pages. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages.json

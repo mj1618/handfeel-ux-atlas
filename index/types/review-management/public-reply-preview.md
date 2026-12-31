@@ -3,7 +3,7 @@
 
 You write the answer inside the public page, and a check finds private details.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/review-management.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/review-management.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Difficult reviews, and people who seldom write in public.

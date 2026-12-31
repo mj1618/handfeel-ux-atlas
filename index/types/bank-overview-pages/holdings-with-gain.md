@@ -3,7 +3,7 @@
 
 Every fund and share with what you paid, what it is worth, its gain and its share of the whole.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Banks, brokers and money apps whose customers hold a handful to a hundred funds, shares or deposits.
@@ -84,4 +84,6 @@ Total, then the chart, then the list: name with units and share under it, worth 
 - [Accounts list page](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages/accounts-list-page.md): The total, then every account with its balance, in groups. Press one for its payments.
 - [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md): See how a number changes over time, and read any point exactly.
 - [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
+- Alternative to [Portfolio allocation against target](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages/spread-against-target.md): The mix by kind, country, sector or currency, beside the mix you wanted, with drift marked.
 - Alternative to [Price watchlist](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages/prices-you-follow.md): Shares, funds and gold you follow, in your own groups, with price, today's change and a small line.
+- Alternative to [Vesting schedule (shares earned by staying)](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages/shares-earned-over-time.md): How many company shares you have earned, the next date, and what you would lose by leaving.

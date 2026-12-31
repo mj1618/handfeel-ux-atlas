@@ -6,11 +6,11 @@ For somebody starting a product. These types have options made for that kind of 
 ## Shop: products, orders, stock, checkout
 
 - Screens: product-listings, product-pages, baskets, shop-category-pages, point-of-sale, buying-choices, selling-forms, campaign-pages
-- Parts: price-displays, product-option-pickers, promotion-sections, product-zoom, basket-extras, pickup-dropoff, product-personalisers, virtual-try-on
+- Parts: price-displays, product-option-pickers, product-editors, promotion-sections, product-zoom, basket-extras, pickup-dropoff, product-personalisers
 
 ## Accounting: invoices, bills, bank, reports
 
-- Screens: approvals, accounting-screen, transaction-history-pages, banking-screen, bank-overview-pages, pay-runs, automation-runs, stock-dashboards
+- Screens: approvals, accounting-screen, transaction-history-pages, banking-screen, bank-overview-pages, pay-runs, stock-dashboards, working-with-suppliers
 - Parts: invoice-editors, bank-reconciliation, chart-of-accounts, tax-returns, closing-the-books, correct-transactions, recurring-journals, supplier-returns
 
 ## CRM: contacts, deals, quotes
@@ -25,13 +25,13 @@ For somebody starting a product. These types have options made for that kind of 
 
 ## Projects: tasks, boards, plans
 
-- Screens: app-home-pages, task-lists, project-home-pages, approvals, quotes, projects-screen, template-gallery-pages, discussion-pages
+- Screens: app-home-pages, task-lists, project-home-pages, approvals, quotes, client-portal-pages, projects-screen, template-gallery-pages
 - Parts: gantt, project-settings, job-sheets, sales-targets, prioritise-ideas, job-costing, release-planning, project-responsibilities
 
 ## Booking: appointments, reservations, calendars
 
 - Screens: baskets, local-business-pages, my-bookings-pages, page-builders, point-of-sale, rewards-referrals, availability-results-pages, booking-reports
-- Parts: payouts, travel-search-forms, traveller-details, queues-check-in, court-and-equipment-booking, guest-check-in, place-facts-and-photos, treatment-bookings
+- Parts: travel-search-forms, ticket-pickers, traveller-details, queues-check-in, court-and-equipment-booking, guest-check-in, place-facts-and-photos, treatment-bookings
 
 ## Banking: accounts, payments, cards
 
@@ -46,7 +46,7 @@ For somebody starting a product. These types have options made for that kind of 
 ## Analytics: reports, charts, metrics
 
 - Screens: dashboards, dashboard-designs, docs-pages, analytics-report-pages, report-library-pages, analytics-screen, social-dashboards, daily-operations-dashboards
-- Parts: data-tables, share-dialogs, pipelines, funnel-retention-charts, session-replays, customer-paths, dashboard-filters, ad-spending
+- Parts: data-tables, trend-charts, share-dialogs, funnel-retention-charts, session-replays, customer-paths, dashboard-filters, ad-spending
 
 ## Content: articles, pages, media
 
@@ -61,7 +61,7 @@ For somebody starting a product. These types have options made for that kind of 
 ## Education: courses, lessons, students
 
 - Screens: social-feeds, event-pages, page-builders, hiring, education-screen, course-home-pages, lesson-pages, encyclopedia-pages
-- Parts: share-dialogs, content-moderation, campaigns, media-players, quizzes, door-check-in, student-records, parent-portals
+- Parts: share-dialogs, getting-paid, content-moderation, campaigns, media-players, quizzes, student-records, parent-portals
 
 ## Property: listings, tenants, viewings
 
@@ -70,5 +70,5 @@ For somebody starting a product. These types have options made for that kind of 
 
 ## Logistics: shipments, routes, warehouse
 
-- Screens: product-pages, order-handling, shop-orders-screen, my-bookings-pages, availability-results-pages, hr-screen, stock-dashboards, logistics-screen
-- Parts: stock-control, purchase-requests, inspections, working-with-suppliers, parcel-tracking, sending-parcels, freight-shipping, production-orders
+- Screens: product-pages, order-handling, shop-orders-screen, my-bookings-pages, availability-results-pages, stock-dashboards, logistics-screen, working-with-suppliers
+- Parts: address-fields, stock-control, purchase-requests, inspections, parcel-tracking, sending-parcels, freight-shipping, production-orders

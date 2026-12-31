@@ -3,7 +3,7 @@
 
 Press start when you park and stop when you leave. You pay for the minutes between.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Places that charge by the minute, and visits nobody can plan.
@@ -76,3 +76,5 @@ The same, with the button as wide as the screen. It suits one hand on the way to
 
 - [Zone, plate and time form](https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging/zone-plate-and-time.md): Zone number, number plate, and six times that each say when they end and what they cost.
 - [Time tracking and timesheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking.md): Record how long work took, correct it easily, and get it approved.
+- Alternative to [My number plates](https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging/my-number-plates.md): The cars of a household in a list; one is used for parking, and paying for the wrong one is caught.
+- Alternative to [Where I parked](https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging/where-i-parked.md): Keeps the spot with level, space and photo, and leads you back to the car on foot.

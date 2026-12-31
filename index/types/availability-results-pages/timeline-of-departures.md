@@ -3,7 +3,7 @@
 
 Each journey is a bar on the hours of the day; a line marks when you must be there.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-results-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-results-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Work trips, connections and events with a fixed hour, and days with many changes of plane
@@ -92,6 +92,7 @@ The search folds into one row, “Sydney to Hobart, Thu 18 Feb, 2 travellers, Ch
 - [Results list with Best, Cheapest, Fastest](https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-results-pages/results-list-with-best-cheapest-fastest.md): Three tiles name the best, cheapest and fastest; press one to reorder the list.
 - [Staff day timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers/people-across-the-day.md) in Team and resource planners: A row per person, hours across, and waiting jobs on top. Choose a job and every gap it fits lights up.
 - [Gantt chart with dependencies](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt/bars-and-links.md) in Gantt charts, roadmaps and goals: Tasks as bars on a calendar, joined by lines. Move one and see what it does to the end date.
+- Alternative to [Layover details between flights](https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-results-pages/change-between-flights.md): Between two flights stands how long you have, which terminal, what your bags do, and if it is short.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 All jobs on one page: those that need you on top, then those at work, then the finished ones.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who hand over three or more jobs a day, and teams that share one assistant.
@@ -92,6 +92,6 @@ The same three groups, edge to edge. Bars and times go away, the count stays in 
 - [Task assigned to an agent](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work/agent-as-assignee.md): Pick the assistant as the assignee of a task. It reports and asks in the task’s comments.
 - [Kanban boards](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban.md): Let a team see work by status, spot what is stuck, and move it on.
 - [Agent task dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-screen/agent-task-dashboard.md) in AI product pages: All tasks you handed over in one list, the ones that wait for you on top, with proof beside each question.
+- Alternative to [Choose where it works](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work/choose-where-it-works.md): Before the start: a fresh copy, a branch, your own files or a job that already runs.
 - Alternative to [Watch a job, then take it over](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work/watch-then-take-over.md): Jobs you started on another device are in the list too. Read along, or take one over to steer it here.
 - Alternative to [Job list with pause and stop](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-controls/job-list-with-controls.md) in Controls for AI agents: All jobs in one list, each with its own Pause and Stop. One button pauses them all.
-- Alternative to [Queued messages above the prompt box](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-run-traces/message-queue.md) in AI run traces: Keep writing while the AI is busy. Messages wait in a list you can sort, edit, or send at once.

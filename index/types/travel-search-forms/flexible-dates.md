@@ -3,7 +3,7 @@
 
 Say a weekend in March or a week in May. You get the cheapest dates, not a calendar.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-search-forms.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-search-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Leisure trips where the price decides: holidays, city breaks, visits to family.
@@ -84,4 +84,5 @@ Lengths two in a row, months three in a row. The button is under the sentence ov
 - [Where, when, who search bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-search-forms/where-when-who-bar.md): Three parts in one bar. Finish one and the next opens. It shrinks to one line above the results.
 - [Preferred days and times first](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/your-times-first.md) in Booking pages and time slots: Tick the days and hours that suit you; only free times that fit are listed, soonest first.
 - Alternative to [Start with the kind of trip](https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-search-forms/trips-by-theme.md): Choose walking, food or with children, a month and a budget, and see ready trips with dates.
+- Alternative to [Where can I go map](https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-search-forms/map-with-prices.md): Give your airport, month and budget. A map shows the price to every place you can reach.
 - Alternative to [Several airports in one field](https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details/several-airports-field.md) in Traveller details and places: Tick all airports within a distance. Each shows how far it is and what it usually saves.

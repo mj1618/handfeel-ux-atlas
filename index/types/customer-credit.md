@@ -4,7 +4,7 @@
 See what a customer has paid ahead or still owes, and settle what is left.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 35 of 100, which is how likely a normal product needs this. Also called: deposits, prepayment balance, customer credit balance, retainer, credit limit, credit exposure, unapplied payments, unallocated cash, write off, bad debt write-off, waive balance, forgive a debt, small balance write-off, store credit.
+8 options, most useful first. Usefulness 35 of 100, which is how likely a normal product needs this. Also called: deposits, prepayment balance, customer credit balance, retainer, credit limit, credit exposure, unapplied payments, unallocated cash, write off, bad debt write-off, waive balance, forgive a debt, small balance write-off, store credit, credit hold, credit hold release, blocked orders, orders on hold, order release, credit check, stop supply.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If customers order now and pay later: **Credit limit gauge** (`credit-limit-gauge`). It answers whether this order still fits, before it is accepted.
 - If a fixed sum is paid ahead and used up by the hour: **Retainer with a top-up level** (`retainer-with-top-up`). The level says when to ask for more, before the work outruns the money.
 - If dozens of invoices are open by a few cents: **Write off small balances** (`write-off-small-balances`). A limit and an age find them all, and one press closes them.
+- If several orders a day are stopped by the credit check: **Orders on credit hold (release or refuse)** (`orders-on-hold`). One person works through them with debt and history in view. The gauge only judges one order.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Unapplied payments list | What is this money for | All payments | Daily or weekly | Matched to the wrong invoice | Good, rows become cards | High: finding matches |
 | Write off a balance | What does giving up cost | One invoice | Now and then | Written off too early | Good | Medium |
 | Credit limit gauge | Does this order fit | A customer or order | With every order | Orders not billed are left out | Good, gauge on top | Low |
+| Orders on credit hold (release or refuse) | Which stopped orders may go | All stopped orders | Daily | Released from habit | Good, list then order | Medium: rules, fresh payments |
 | Retainer with a top-up level | When to ask for more | An agreement | Weekly | Work goes on without money | Good | Medium |
 | Write off small balances | Which leftovers can go | A limit and an age | Once a month | An argued invoice slips in | Good, bar at the foot | Medium |
 
@@ -56,12 +58,17 @@ Give up all or part of one debt, with a reason, and see what it does to the book
 A half circle shows used and free credit, and whether the new order still fits. Best for: Wholesale, trade and any business that delivers first and is paid later. Avoid when: Customers pay by card at once, or no limits are set.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-credit/credit-limit-gauge.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/customer-credit/previews/credit-limit-gauge.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/customer-credit/previews/credit-limit-gauge-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/customer-credit/credit-limit-gauge.html)
 
-### 6. Retainer with a top-up level (`retainer-with-top-up`)
+### 6. Orders on credit hold (release or refuse) (`orders-on-hold`)
+
+A list of the orders stopped by the credit check, each with debt, history and a way on. Best for: Wholesale and trade with many customers on account, where one person decides which stopped orders may go out. Avoid when: Orders are paid at once, or a stop is so rare that a message to the owner does.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-credit/orders-on-hold.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/customer-credit/previews/orders-on-hold.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/customer-credit/previews/orders-on-hold-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/customer-credit/orders-on-hold.html)
+
+### 7. Retainer with a top-up level (`retainer-with-top-up`)
 
 A sum paid ahead runs down as you work. Below the agreed level you ask for more. Best for: Lawyers, agencies, IT support and advisers who are paid ahead and work by the hour. Avoid when: A deposit pays for one order: use the credit balance.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-credit/retainer-with-top-up.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/customer-credit/previews/retainer-with-top-up.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/customer-credit/previews/retainer-with-top-up-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/customer-credit/retainer-with-top-up.html)
 
-### 7. Write off small balances (`write-off-small-balances`)
+### 8. Write off small balances (`write-off-small-balances`)
 
 Set a limit and an age, untick what should stay, and close all the leftovers at once. Best for: Cleaning up cents and bank fees at the end of a month, with many customers. Avoid when: Fewer than about ten a month: write them off one by one.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-credit/write-off-small-balances.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/customer-credit/previews/write-off-small-balances.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/customer-credit/previews/write-off-small-balances-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/customer-credit/write-off-small-balances.html)
@@ -77,6 +84,7 @@ Set a limit and an age, untick what should stay, and close all the leftovers at 
 - Deleting an invoice instead of writing it off. It has to stay in the books, with the tax put right.
 - Reminders that go on after a write-off, or stop although a part is still open.
 - Keeping unused deposits for good. They belong to the customer until they are earned.
+- Holding an order without telling sales. The promised day passes and nobody knows why.
 
 ## Often used with it
 

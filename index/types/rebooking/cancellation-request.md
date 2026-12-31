@@ -3,7 +3,7 @@
 
 One side asks to cancel. The other agrees, refuses, or corrects the reason in time.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rebooking.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rebooking.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Marketplaces, freelance work, tutors, private hosts and guides: bookings between two people.
@@ -81,4 +81,5 @@ The same column, buttons of full width.
 ## Also consider
 
 - ["Free cancellation until" line](https://mj1618.github.io/handfeel-ux-atlas/index/types/rebooking/free-cancellation-line.md): One line by the price says until when it is free. Press it for the steps after that.
-- [Returns and refunds](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md): Take something back and return the right amount of money.
+- [Returns and refunds](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md): Take something back, send a new one, or return the right amount of money.
+- Alternative to [Change the name on a booking](https://mj1618.github.io/handfeel-ux-atlas/index/types/rebooking/change-the-name.md): Fix the spelling for free at once, or give the seat to somebody else with fee and last day shown first.

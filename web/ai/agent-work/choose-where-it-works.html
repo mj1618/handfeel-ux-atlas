@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choose where the agent works</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p, ul, dl, dd { margin: 0; } ul { padding: 0; list-style: none; } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  .stage { max-width: 824px; margin: 0 auto; padding: 32px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); }
+  .box { border: 1px solid var(--line-field); border-radius: 14px; background: var(--surface); min-width: 0; } .box:has(textarea:focus) { outline: 2px solid var(--accent); outline-offset: -1px; }
+  .box textarea { display: block; width: 100%; min-height: 76px; padding: 16px 18px 8px; border: 0; outline: 0; background: none; color: var(--text); font: inherit; font-size: var(--fs-16); line-height: 24px; resize: none; field-sizing: content; }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 12px 12px; } .foot .place { flex: 0 1 auto; min-width: 0; max-width: 100%; height: auto; min-height: var(--h-md); padding-block: 5px; white-space: normal; text-align: left; } .place span { min-width: 0; overflow-wrap: anywhere; } .place b { font-weight: var(--fw-strong); } .foot .go { margin-left: auto; } .only { padding: 6px; color: var(--text-muted); }
+  .where { border-top: 1px solid var(--line); padding: 16px 18px 18px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; } .where .ui-segment { justify-self: start; }
+  .opt { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 0 12px; align-items: start; padding: 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); cursor: pointer; line-height: 20px; } .opt + .opt { margin-top: 8px; } .opt:hover { background: var(--wash-1); } .opt:has(> input:checked) { background: var(--wash-accent); border-color: var(--accent); } .opt b { font-weight: var(--fw-strong); } .opt p { color: var(--text-muted); } .opt input { margin-top: 2px; } .opt .end { color: var(--text-muted); font-size: var(--fs-13); text-align: right; }
+  .sub { grid-column: 2 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 10px; } .sub .ui-select { min-width: 0; max-width: 100%; } .sub label { color: var(--text-muted); font-size: var(--fs-13); } .warn { display: flex; gap: 8px; align-items: flex-start; } .warn .ui-icon { color: var(--warn); flex: none; margin-top: 2px; }
+  .run { border: 1px solid var(--line); border-radius: var(--r-lg); min-width: 0; } .run > * { padding: 16px 20px; } .run > * + * { border-top: 1px solid var(--line); } .run h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .run header p { color: var(--text-muted); } .at { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0 10px; background: var(--surface-2); } .at small { grid-column: 2; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); overflow-wrap: anywhere; }
+  .log { display: grid; gap: 10px; } .log li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; align-items: start; } .log .ui-icon, .log .ui-spinner { margin-top: 1px; color: var(--text-muted); } .btns { display: flex; flex-wrap: wrap; gap: 8px; }
+  .try { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 640px) { .stage { padding: 16px; } .where { padding: 14px 12px; } .where .ui-segment { justify-self: stretch; } .where .ui-segment button { flex: 1; } .opt { grid-template-columns: 24px minmax(0, 1fr); } .opt .end { grid-column: 2; text-align: left; } .foot .go { flex: 1 1 100%; } .foot .place { flex: 1 1 100%; justify-content: flex-start; } }
+</style>
+</head>
+<body>
+<main class="stage">
+  <section id="draft"><h1 id="title" tabindex="-1" style="margin-bottom:14px">New job for the agent</h1>
+    <form class="box" id="f"><textarea id="job" aria-label="What should it do?" placeholder="What should it do?"></textarea>
+      <div class="foot"><button class="ui-btn place ui-btn--fold" type="button" id="chip" aria-expanded="true" aria-controls="where"></button><p class="only" id="only" hidden>Works in the folder Price lists. There is no other place.</p><button class="ui-btn ui-btn--primary go" id="go">Start</button></div>
+      <div class="where" id="where" role="group" aria-label="Where it works"><span class="ui-segment" role="group" aria-label="New or running job" id="kind"><button type="button" data-value="new" aria-pressed="true">New job</button><button type="button" data-value="old" aria-pressed="false">Give it to a running job</button></span><div id="opts" role="radiogroup" aria-label="Place"></div></div>
+    </form></section>
+  <section class="run" id="run" aria-live="polite" hidden></section>
+  <div class="try">Try it: <button class="ui-btn ui-btn--sm" data-s="default">Start over</button><button class="ui-btn ui-btn--sm" data-s="nothing-to-choose">A folder without a choice</button></div>
+</main>
+<script>
+/* ---- the business: Northgate Home, an online shop for kitchen and table, as in every option of this type. The job changes files of its shop website. ---- */
+const el = (i) => document.getElementById(i), { icon, escape: esc } = ui, JOB = 'Put the 2027 delivery prices on the delivery page and in the basket';
+const BRANCH = [['delivery-2027', '4 changes, last by Mei Tan on 22 December'], ['autumn-sale', '11 changes, last by you on 2 December'], ['faster-search', '2 changes, last by Priya Iyer on 18 December']];
+const RUNNING = [{ id: 'r1', name: 'Check all links on the website', at: 'Fresh copy, agent/check-links', now: 'Working, 140 of 312 pages', how: 'It reads your job after the page it is on.' }, { id: 'r2', name: 'Shorten the delivery page', at: 'Branch delivery-2027', now: 'Done at 8:40 am', how: 'It still knows the delivery page, and starts at once.' }, { id: 'r3', name: 'Make product pictures smaller', at: 'Your files', now: 'Waits for your answer', how: 'Answer its question first. Then it reads your job.' }];
+const S = { kind: 'new', at: 'copy', from: 'main', take: false, branch: 'delivery-2027', run: 'r2', open: true, one: false }; let timer = 0;
+const place = () => S.kind === 'old' ? { icon: 'refresh', t: 'Running job', n: RUNNING.find((r) => r.id === S.run).name } : { mine: { icon: 'folder', t: 'Your files', n: 'shop-website, main' }, branch: { icon: 'arrow-right', t: 'Branch', n: S.branch }, copy: { icon: 'copy', t: 'Fresh copy', n: `from ${S.from}${S.take ? ', with your 3 open changes' : ''}` } }[S.at];
+const chip = () => { const p = place(); el('chip').innerHTML = `${icon(p.icon)}<span><b>${p.t}</b> ${esc(p.n)}</span>${icon(S.open ? 'chevron-up' : 'chevron-down', 'sm')}`; el('chip').setAttribute('aria-expanded', S.open); el('chip').setAttribute('aria-label', `Where it works: ${p.t}, ${p.n}`); el('where').hidden = !S.open || S.one; el('chip').hidden = S.one; el('only').hidden = !S.one; };
+const opt = (v, on, name, text, end = '', sub = '') => `<label class="opt"><input class="ui-radio" type="radio" name="at" value="${v}"${on ? ' checked' : ''}><span><b>${name}</b><p>${text}</p></span><span class="end">${end}</span>${on && sub ? `<span class="sub">${sub}</span>` : ''}</label>`;
+function opts(focus) {
+  el('kind').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === S.kind));
+  el('opts').innerHTML = S.kind === 'old' ? RUNNING.map((r) => opt(r.id, S.run === r.id, esc(r.name), `${r.at}. ${r.how}`, r.now)).join('') :
+    opt('copy', S.at === 'copy', 'Fresh copy', 'Works beside your files. You look at the changes, then take them or throw them away.', 'Suggested', `<label for="from">Starts from</label><span class="ui-select ui-select--sm"><select id="from">${['main', ...BRANCH.map((b) => b[0])].map((b) => `<option${b === S.from ? ' selected' : ''}>${b}</option>`).join('')}</select></span><label class="ui-choice" style="color:var(--text)"><input class="ui-check" type="checkbox" id="take"${S.take ? ' checked' : ''}><span>Take my 3 open changes along</span></label>`)
+    + opt('branch', S.at === 'branch', 'A branch', 'Goes on with changes that are already there. Everybody on that branch gets them.', '', `<label for="br">Branch</label><span class="ui-select ui-select--sm"><select id="br">${BRANCH.map((b) => `<option${b[0] === S.branch ? ' selected' : ''}>${b[0]}</option>`).join('')}</select></span><span class="ui-small ui-muted">${BRANCH.find((b) => b[0] === S.branch)[1]}</span>`)
+    + opt('mine', S.at === 'mine', 'Your files', 'Changes the files you have open, at once.', '', `<span class="warn">${icon('alert', 'sm')}<span>3 files have changes of yours that are not saved as a version: prices.json, basket.html, delivery.html.</span></span>`);
+  chip(); if (focus) el(focus)?.focus() ?? document.querySelector(`#opts input[value="${focus}"]`)?.focus();
+}
+el('chip').onclick = () => { S.open = !S.open; chip(); if (S.open) document.querySelector('#opts input:checked').focus(); };
+el('kind').addEventListener('ui:change', (e) => { S.kind = e.detail.value; opts(); });
+el('opts').onchange = (e) => { const t = e.target; if (t.name === 'at') { S[S.kind === 'old' ? 'run' : 'at'] = t.value; return opts(t.value); } if (t.id === 'from') S.from = t.value; if (t.id === 'take') S.take = t.checked; if (t.id === 'br') S.branch = t.value; opts(t.id); };
+el('where').onkeydown = (e) => { if (e.key === 'Escape') { S.open = false; chip(); el('chip').focus(); } };
+el('job').onkeydown = (e) => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); el('f').requestSubmit(); } };
+const STEPS = ['Found the delivery prices in prices.json', 'Changed the table on the delivery page', 'Changed the delivery line in the basket', 'Checked both pages: the prices agree'];
+function told() { const p = place(); if (S.one) return ['folder', 'In the folder Price lists', 'It changes the files there at once.', 'main']; if (S.kind === 'old') { const r = RUNNING.find((x) => x.id === S.run); return ['refresh', `Given to “${esc(r.name)}”`, `${r.at}. ${r.how}`]; }
+  return { copy: ['copy', `In a fresh copy, branch agent/delivery-prices`, `From ${S.from}${S.take ? ', with your 3 open changes' : '. Your 3 open changes are not in it'}. Your own files stay as they are.`], branch: ['arrow-right', `On the branch ${S.branch}`, 'Your open files are on main and stay as they are.'], mine: ['folder', 'In your files, on main', 'A version was saved before the first change, so you can go back.'] }[S.at]; }
+function draw(n) {
+  const [ic, a, b] = told(), done = n >= STEPS.length, wait = S.kind === 'old' && S.run === 'r3' && !S.one, copy = !S.one && S.kind === 'new' && S.at === 'copy';
+  el('run').innerHTML = `<header><h2 id="rt" tabindex="-1">${esc(el('job').value)}</h2><p>${wait ? 'Waits until you have answered its question' : done ? 'Done, 3 files changed' : `Working, step ${n + 1} of ${STEPS.length}`}</p></header><div class="at">${icon(ic)}<span>${a}</span><small>${b}</small></div>${wait ? '' : `<ul class="log">${STEPS.slice(0, n + 1).map((s, i) => `<li>${i < n ? icon('check') : '<span class="ui-spinner ui-spinner--sm" aria-hidden="true"></span>'}<span>${s}</span></li>`).join('')}</ul>`}<div class="btns">${done ? copy ? '<button class="ui-btn ui-btn--primary" data-end="Taken over into main. The copy is gone.">Take the changes over</button><button class="ui-btn" data-end="The copy is thrown away. Your files are as before.">Throw the copy away</button>' : '<button class="ui-btn ui-btn--primary" data-end="The 3 changes stay.">Keep the changes</button><button class="ui-btn" data-end="All 3 files are as they were before the job.">Go back to before</button>' : '<button class="ui-btn" data-back>Stop and choose another place</button>'}</div>`;
+}
+function start(n = 0, hold) { el('draft').hidden = true; el('run').hidden = false; draw(n); if (hold) return; el('rt').focus(); clearInterval(timer); if (S.kind === 'old' && S.run === 'r3' && !S.one) return; timer = setInterval(() => { draw(++n); if (n >= STEPS.length) { clearInterval(timer); ui.settle(el('run')); } }, 1100); }
+el('f').onsubmit = (e) => { e.preventDefault(); if (!el('job').value.trim()) { el('job').focus(); return ui.toast('Write what it should do first'); } start(); };
+el('run').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; clearInterval(timer); if (b.dataset.end) ui.toast(b.dataset.end); else ui.toast('Stopped. Nothing it did was kept.'); show('default', !b.dataset.end); el('title').focus(); };
+function show(s, keep) { clearInterval(timer); if (!keep) Object.assign(S, { kind: 'new', at: 'copy', from: 'main', take: false, branch: 'delivery-2027', run: 'r2' }); S.open = true; S.one = s === 'nothing-to-choose'; if (!keep) el('job').value = S.one ? 'Put the 2027 prices into the price list for trade customers' : JOB; el('draft').hidden = false; el('run').hidden = true;
+  if (s === 'running-job') S.kind = 'old'; if (s === 'your-files') S.at = 'mine'; if (s === 'closed') S.open = false; opts(); if (s === 'working') start(1, true); if (s === 'finished') start(4, true); }
+document.querySelector('.try').onclick = (e) => { const b = e.target.closest('[data-s]'); if (b) show(b.dataset.s); };
+document.addEventListener('ui:state', () => show(ui.state || 'default'));
+</script>
+</body>
+</html>

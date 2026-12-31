@@ -3,7 +3,7 @@
 
 Three levels of cover side by side. One slider moves all three prices.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/insurance-and-loans.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/insurance-and-loans.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Two to four levels of cover, and people who do not know which one they need
@@ -76,4 +76,5 @@ The row name stands on its own line above three narrow cells. Names, prices and 
 - [Feature comparison table](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers/everything-compared.md) in Pricing and plan pickers: Every feature on its own row, with plan names and buttons that stay on top.
 - [Pricing cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers/three-cards.md) in Pricing and plan pickers: Two to four plans side by side, each with price, limits and a button.
 - Alternative to [Insurance landing page: covered or not](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-and-insurance-websites/insurance-landing-page-covered-or-not.md) in Bank and insurance websites: Press a mishap in the picture and read yes or no; the price stands beside it.
+- Alternative to [Loan offers side by side](https://mj1618.github.io/handfeel-ux-atlas/index/types/insurance-and-loans/loan-offers-side-by-side.md): All offers for the same sum and years. Change either, and costs, fees and the cheapest move with it.
 - Alternative to [Compare health plans side by side](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-plan-choice/compare-health-plans.md) in Choosing a health plan and benefits: Three plans in columns. Your own doctors and medicine are the first lines.

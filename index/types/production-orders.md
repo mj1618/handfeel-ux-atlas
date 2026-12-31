@@ -4,7 +4,7 @@
 Know which parts go into a product, and get the right number of it made.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 30 of 100, which is how likely a normal product needs this. Also called: bill of materials, BOM, BOM tree, parts tree, parts list, recipe, recipe tree, sub-assembly, multilevel BOM, exploded view, production order, manufacturing order, work order, build order, MRP, shop floor control, spare parts catalogue.
+8 options, most useful first. Usefulness 30 of 100, which is how likely a normal product needs this. Also called: bill of materials, BOM, BOM tree, parts tree, parts list, recipe, recipe tree, sub-assembly, multilevel BOM, exploded view, production order, manufacturing order, work order, build order, MRP, shop floor control, spare parts catalogue, temperature profile, ramp and hold editor, ramp soak program, step programme, mash profile, oven program, process recipe, heat curve.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If an office person starts, follows and closes one batch: **Production order** (`production-order-page`). How many are made, what is missing and the next action are on one page.
 - If several orders need the same scarce parts: **Production order queue** (`production-order-queue`). The order of the list decides who gets the parts, and shows who will be late.
 - If the person building it stands at a workbench: **Step-by-step work order** (`shop-floor-work-order`). One step, one picture and one large button, for busy or gloved hands.
+- If a machine or oven runs through temperatures and times: **Temperature and time steps (ramp and hold)** (`temperature-and-time-steps`). The table gives exact numbers and the curve shows a wrong one at once.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Exploded view with parts list | Which part is this? | Repair, service, new staff | Per product | Good, picture stays on top | High: a drawing per product |
 | Step-by-step work order | What do I do now? | The person at the bench | Per piece | Good, made for tablets | Medium |
 | Parts by version (BOM matrix) | How do the versions differ? | Product people | Per version | Fair, scrolls sideways | Medium |
+| Temperature and time steps (ramp and hold) | What does the machine run through? | Process people, operators | Not shown, only time and heat | Good, small curve, step cards | Medium: draggable curve |
 
 ## Options
 
@@ -66,6 +68,11 @@ One step fills the screen: picture, three lines, and a large button for each pie
 Parts down, product versions across: every difference stands out in one grid. Best for: A product in colours, sizes or models that share most parts. Avoid when: Versions that have little in common, or more than about ten of them.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/production-orders/bom-variant-matrix.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/production-orders/previews/bom-variant-matrix.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/production-orders/previews/bom-variant-matrix-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/production-orders/bom-variant-matrix.html)
 
+### 8. Temperature and time steps (ramp and hold) (`temperature-and-time-steps`)
+
+Set each step in a table or drag it on the curve; both always show the same program. Best for: Ovens, kilns, brewing, drying and curing: a machine that goes through several temperatures. Avoid when: There is one temperature and one time. Two fields on the production order do that.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/production-orders/temperature-and-time-steps.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/production-orders/previews/temperature-and-time-steps.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/production-orders/previews/temperature-and-time-steps-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/production-orders/temperature-and-time-steps.html)
+
 ## Pitfalls
 
 - The same part in three groups, and nobody adds it up. The buyer orders for one of them.
@@ -77,6 +84,7 @@ Parts down, product versions across: every difference stands out in one grid. Be
 - Two orders that both count the same parts in stock as theirs.
 - A workshop screen with the office table on it. At the bench people need the step, the picture and a counter.
 - Starting an order that cannot be finished without saying for how many the parts are enough.
+- A program the oven cannot follow. Check each step against how fast it can heat and cool, and offer the number that works.
 
 ## Often used with it
 

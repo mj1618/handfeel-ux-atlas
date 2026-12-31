@@ -3,7 +3,7 @@
 
 A date in large type. Slide the monthly amount and see the day you get there move.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Goals with a date that matters: a trip, a wedding, a deposit, a tax bill

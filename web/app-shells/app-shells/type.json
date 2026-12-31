@@ -3,7 +3,7 @@
   "name": "App shells",
   "section": "app-shells",
   "job": "Move around the product and still have room for the work.",
-  "summary": "Whole-page layouts for web apps: sidebar, top bar, side panel, ongoing bar, focus mode, extension popup, quick exit.",
+  "summary": "Page layouts: sidebar, top bar, side panel, app rail, ongoing bar, focus mode, browser extensions, quick exit.",
   "usefulness": 94,
   "aka": [
     "layout",
@@ -37,7 +37,19 @@
     "add-on popup",
     "chrome extension UI",
     "extension window",
-    "browser action popup"
+    "browser action popup",
+    "companion bar",
+    "companion apps",
+    "side rail apps",
+    "right rail",
+    "app dock at the side",
+    "add-ons sidebar",
+    "calendar beside the page",
+    "side panel of an extension",
+    "extension side panel",
+    "sidebar extension",
+    "browser sidebar",
+    "chrome side panel"
   ],
   "tags": [
     "layout",
@@ -99,6 +111,16 @@
       "if": "People need your product while they look at somebody else’s website",
       "use": "browser-button-popup",
       "because": "It knows the page they are on and offers the one thing to do with it. Nobody has to copy a price into another tab."
+    },
+    {
+      "if": "People keep a calendar, a task list or notes open in a second tab while they work in your product",
+      "use": "small-apps-at-the-side",
+      "because": "The tool stays open while the pages change. If it should show facts about the page instead, take the right side panel."
+    },
+    {
+      "if": "The job on other people’s websites runs over several pages, with a list or a form that grows",
+      "use": "browser-side-panel",
+      "because": "It stays open and keeps what was typed while people change tabs. A popup closes at the first press outside."
     }
   ],
   "compare": {
@@ -179,6 +201,20 @@
         "Sheet, from the browser’s menu",
         "Opens the product in a tab",
         "Reopen it, entries are kept"
+      ],
+      "small-apps-at-the-side": [
+        "As the layout, plus 3 to 6 apps",
+        "1023 px, 707 with an app",
+        "Apps list, opens as a sheet",
+        "One press, the app stays open",
+        "With Back, the app untouched"
+      ],
+      "browser-side-panel": [
+        "None, one job",
+        "360 px beside another page",
+        "Rare; lower half of the screen",
+        "It stays and follows the page",
+        "Never closed, nothing lost"
       ]
     }
   },
@@ -192,7 +228,8 @@
     "A footer with version and help, or none",
     "Compact rows for experts",
     "The strip or rail with names under the icons, or icons only",
-    "The extension’s button with a number, a tick or only its colour"
+    "The extension’s button with a number, a tick or only its colour",
+    "The strip at the side with three apps or six, with or without a way to add more"
   ],
   "pitfalls": [
     "Two or three areas that scroll. The wheel then moves the wrong one. Let the page scroll with the window and keep everything else still.",
@@ -211,7 +248,9 @@
     "A fold button that jumps to another spot when the sidebar folds. A second press in the same place then hits something else.",
     "Hiding navigation in a task without saying how to leave and what happens to the work.",
     "A quick exit that a cookie notice, a chat bubble or a dialog can cover, or that asks if you are sure.",
-    "An extension window that forgets what was typed. It closes at any press outside, so write down every change at once."
+    "An extension window that forgets what was typed. It closes at any press outside, so write down every change at once.",
+    "Small apps at the side that load again on every page. The point is that they stay.",
+    "A browser side panel that swaps everything when the tab changes. Only the part about the page may change."
   ],
   "usedIn": [
     "app-home-pages",
@@ -231,7 +270,10 @@
     "call-screens",
     "time-tracking",
     "uploads",
-    "save-from-the-web"
+    "save-from-the-web",
+    "calendars",
+    "task-lists",
+    "integrations"
   ],
   "sources": [
     {
@@ -391,6 +433,22 @@
       "url": "https://developer.chrome.com/docs/extensions/develop/ui/add-popup",
       "publisher": "Chrome for Developers",
       "howUsed": "A popup closes as soon as the person presses elsewhere, and it cannot be kept open. The button can have a different popup, or none.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Use Google products side by side",
+      "url": "https://support.google.com/mail/answer/7542474?hl=en",
+      "publisher": "Google",
+      "howUsed": "A strip at the right opens Calendar, Keep, Tasks and Contacts beside mail, files and documents. More can be added, and the strip can be hidden. Basis for small-apps-at-the-side.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "sidePanel",
+      "url": "https://developer.chrome.com/docs/extensions/reference/api/sidePanel",
+      "publisher": "Chrome for Developers",
+      "howUsed": "A panel beside the page that can stay open between tabs, or be tied to certain sites: hidden on others and shown again on return. Basis for browser-side-panel.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1608,6 +1666,235 @@
         "commerce",
         "crm",
         "projects",
+        "any"
+      ]
+    },
+    {
+      "id": "small-apps-at-the-side",
+      "name": "Side app rail (calendar, tasks, notes)",
+      "usefulness": 43,
+      "idea": "A strip of icons opens a calendar, tasks or notes beside the page, and it stays while you move on.",
+      "bestFor": "Tools people have open all day, who otherwise keep a second tab for their calendar or list.",
+      "avoidWhen": "The panel should show facts about the record on the page. That is the layout with a right side panel.",
+      "tradeoffs": {
+        "gains": [
+          "A date, a task or a note without leaving the page",
+          "The open app and what you typed survive every change of page",
+          "People choose their own apps, so the product stays small for everybody else"
+        ],
+        "costs": [
+          "A second strip of icons, 57 px wide at all times",
+          "With an app open the page loses about 370 px",
+          "Each small app is a product of its own to keep up"
+        ]
+      },
+      "seenIn": [
+        "Gmail, Google Calendar, Drive and Docs (side panel with Calendar, Keep, Tasks and add-ons)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Sidebar of the product at the left, the page in the middle, as in every other layout",
+          "At the far right a strip of 57 px: one icon of 40 px per app, a line, Add an app, and at the bottom Hide the strip",
+          "A number on the icon only for what waits: open tasks",
+          "The open app stands between page and strip, 316 px, full height: name, menu, close, its content, and its one field for something new at the bottom",
+          "Menu of an app: Move up, Move down, Take off the strip",
+          "Add an app: a dialog with every app, one line on what it does and a switch"
+        ],
+        "flow": [
+          "Press the calendar icon. The day opens beside the orders, and the page gets narrower",
+          "Open an order. The calendar stays where it was, at the same day",
+          "Press Tasks: it takes the place of the calendar. Type a task, tick “With a link to Order 4182”, Add",
+          "Go to another page and press the link in the task: back at the order",
+          "Press the marked icon again, or the cross, and the page has its width back",
+          "Press the plus and switch on Calculator: its icon is on the strip at once"
+        ],
+        "behaviour": [
+          "One app at a time. Another icon swaps it, the same icon closes it",
+          "Apps never react to the page by themselves. The link to the page is offered, never added without asking",
+          "Half-typed words are kept per app, also when the app is closed or swapped",
+          "Which app is open, the order of the strip and what is in it are remembered per person, on every computer",
+          "Taking an app off the strip deletes nothing in it, and can be undone",
+          "An app that does not answer says so inside its own panel, with Try again. The page never waits for it",
+          "Under 1120 px the app lies over the right of the page instead of pushing it",
+          "Hiding the strip leaves a small tab at the edge that brings it back"
+        ],
+        "states": [
+          "Calendar open",
+          "Tasks",
+          "Notes, saved while typing",
+          "Another page, same app",
+          "Closed: only the strip",
+          "Add an app",
+          "An app does not answer"
+        ],
+        "keyboard": [
+          "Alt + 1 to 9: open or close the app at that place",
+          "Escape in an app: close it, focus back on its icon",
+          "Tab order: product, page, app, strip"
+        ],
+        "phone": "No room for a strip. A button Apps in the top bar opens a list of the same apps; the chosen one comes up as a sheet over the lower 62% of the screen and stays while the page above changes. While a field has the cursor it takes the whole height.",
+        "a11y": [
+          "The strip is a region named Small apps; each icon is a button with its name and aria-expanded",
+          "The number is part of the name: Tasks, 3 to do",
+          "Opening moves the focus to the heading of the app, closing back to the icon"
+        ],
+        "copy": [
+          "Names of what it is: Calendar, Tasks. No brand names of modules",
+          "Calculator is off the strip. What is in it stays.",
+          "Courier does not answer. The rest of Fernhill works as usual."
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "A list of the same apps from the top bar, each as a sheet over the page"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "In landscape as on a computer, in portrait the app lies over the page"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "Widgets or a second small window beside the main one"
+        }
+      ],
+      "alternatives": [
+        "with-a-side-helper",
+        "browser-side-panel",
+        "ongoing-activity-bar",
+        "sidebars/rail-and-panel"
+      ],
+      "states": [
+        "default",
+        "tasks",
+        "notes",
+        "another-page",
+        "closed",
+        "add-an-app",
+        "app-does-not-answer"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
+        "any",
+        "crm",
+        "projects"
+      ]
+    },
+    {
+      "id": "browser-side-panel",
+      "name": "Browser extension side panel",
+      "usefulness": 33,
+      "idea": "Your tool stands beside every website, follows the page you are on, and keeps what you typed.",
+      "bestFor": "Jobs that go over several websites: comparing suppliers, collecting contacts, research, answering from a script.",
+      "avoidWhen": "One quick act per page. A popup is quicker and takes no room.",
+      "tradeoffs": {
+        "gains": [
+          "Stays open while people press on the page and change tabs",
+          "Room for a list, a form and a total",
+          "Can follow the page, or stay on one thing"
+        ],
+        "costs": [
+          "Takes 360 px from every website; some get cramped",
+          "Has to be installed, and asks for a right to read pages",
+          "People must see at once which page it is talking about"
+        ]
+      },
+      "seenIn": [
+        "Chrome extensions with a side panel"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "The product’s button in the browser bar, marked while the panel is open",
+          "Panel at the right of the page, full height, 360 px, 320 to 520 by dragging its edge. Head: product, close",
+          "Top part, On this page: the item recognised, shop, price here, paid last time, in stock, quantity and the one main button",
+          "Above it a switch Stay on this",
+          "Lower part, the same on every page: To buy this week with a line per item, quantity, sum and remove; a note",
+          "Foot that stays: total and Review list"
+        ],
+        "flow": [
+          "Press the product’s button on a supplier’s page. The panel opens and the page moves over",
+          "Press Add for $718.00. The item joins the list below, tinted for a moment",
+          "Go to another shop in the next tab. The top part changes to its item, list and note stay",
+          "To compare, press Stay on this, then look at other pages. The top part keeps the first item and offers Go to this item",
+          "Press Review list when done. It opens in a tab, the panel stays"
+        ],
+        "behaviour": [
+          "Following changes only the top part, about a quarter of a second after the page, with grey bars in between. Fields below keep cursor and text",
+          "A quantity typed for an item is kept with that item, whichever tab is in front",
+          "Staying is per person and lasts until it is switched off. It says Staying on instead of On this page",
+          "A press on the page never closes it. Only its cross or the button does",
+          "A page without an item: one line says so, the list stays",
+          "A page it may not read: says why, with Allow on this site. It reads only the sites allowed",
+          "An item that is on the list shows On the list and Take off instead of a second Add",
+          "Its side and width belong to the browser and are kept by it",
+          "Opened in every tab of the window, or only on sites where it is of use: then it goes away on others and comes back"
+        ],
+        "states": [
+          "Item recognised",
+          "Stays on one thing while another page is in front",
+          "No item on this page",
+          "Not allowed on this site",
+          "Nothing added yet",
+          "Closed"
+        ],
+        "keyboard": [
+          "Alt, Shift and F opens and closes; people can change it in the browser",
+          "Left, Right on the edge: width in steps of 20 px",
+          "F6 goes between page and panel in most browsers"
+        ],
+        "phone": "Phone browsers have no side panel, and most have no extensions. Where it must exist it takes the lower 58% under the page and folds down to its head. Usually the share menu into your app is the better answer.",
+        "a11y": [
+          "A region with the product’s name beside the page, not a dialog: the page stays reachable",
+          "What the panel is about is announced after a change of tab: Standing desk, on this page",
+          "Focus never jumps to the panel when it follows"
+        ],
+        "copy": [
+          "On this page, and Staying on",
+          "You allowed it on supplier sites only. Your list below is safe.",
+          "The main button says the sum: Add for $718.00"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "save-from-the-web/share-to-app-form",
+          "how": "The share menu sends the page to the app"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "Your app beside the browser on a split screen"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "A narrow window of its own that stays on top"
+        }
+      ],
+      "alternatives": [
+        "browser-button-popup",
+        "small-apps-at-the-side",
+        "save-from-the-web/web-clipper-popup"
+      ],
+      "states": [
+        "default",
+        "stays-on-one-thing",
+        "nothing-here",
+        "not-allowed",
+        "nothing-added",
+        "closed"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
+        "commerce",
+        "crm",
         "any"
       ]
     }

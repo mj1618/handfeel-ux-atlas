@@ -3,7 +3,7 @@
 
 A slim bar keeps a call, timer or upload in reach on every page.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Anything that goes on while people work elsewhere in the product: calls, time tracking, players, recordings, long uploads.
@@ -90,5 +90,6 @@ The bar stands at the bottom, directly above the tab bar, 56 px high, with the n
 - [Sidebar layout](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells/sidebar-and-page.md): All places in a list at the left, the page at the right.
 - [Background upload queue](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/background-upload-queue.md) in File uploads: Uploads run in a small corner panel while you keep working on other pages.
 - [Layout with right side panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells/with-a-side-helper.md): Notes, customer and history beside the page, in a panel you open and close.
+- Alternative to [Side app rail (calendar, tasks, notes)](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells/small-apps-at-the-side.md): A strip of icons opens a calendar, tasks or notes beside the page, and it stays while you move on.
 - Alternative to [Browser extension popup](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells/browser-button-popup.md): A button in the browser opens a small window that knows the page and offers one action.
 - Alternative to [Controls on the lock screen and keys](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players/controls-outside-the-page.md) in Audio and video players: The song also shows on the lock screen and in the browser, and the play keys and headphones move it.

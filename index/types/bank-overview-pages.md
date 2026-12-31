@@ -3,8 +3,8 @@
 
 See how much money there is, what came in or went out, and what is coming.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: bank-overview-pages/holdings-with-gain, bank-overview-pages/prices-you-follow.
-8 options, most useful first. Usefulness 50 of 100, which is how likely a normal product needs this. Also called: online banking home, accounts page, balance page, bank dashboard, money dashboard, account summary, cash flow dashboard, net worth page, safe to spend, left to spend, wallet home, treasury overview, investment portfolio, portfolio overview, holdings, positions table, portfolio dashboard, stocks dashboard, crypto dashboard, asset allocation, stock watchlist, watch list, quotes list, market watch, ticker list, price watchlist, price alert.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: bank-overview-pages/holdings-with-gain, bank-overview-pages/spread-against-target, bank-overview-pages/prices-you-follow, bank-overview-pages/shares-earned-over-time.
+10 options, most useful first. Usefulness 50 of 100, which is how likely a normal product needs this. Also called: online banking home, accounts page, balance page, bank dashboard, money dashboard, account summary, cash flow dashboard, net worth page, safe to spend, left to spend, wallet home, treasury overview, investment portfolio, portfolio overview, holdings, positions table, portfolio dashboard, stocks dashboard, crypto dashboard, asset allocation, stock watchlist, watch list, quotes list, market watch, ticker list, price watchlist, price alert, portfolio allocation, asset allocation chart, allocation vs target, holdings breakdown, rebalancing, portfolio drift, diversification report, sector breakdown, treemap of holdings, vesting schedule, option vesting, equity vesting, employee shares, stock options, RSU, cliff, share grant.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people ask if they are better off than last year, debts taken off, about once a month: **Net worth overview** (`net-worth-overview`). Only here do debts, invoices and other banks add up to one figure over time.
 - If people have funds or shares and ask how each one did: **Investments with gain and share** (`holdings-with-gain`). Every holding shows what was paid, what it is worth and its share of the whole.
 - If people follow prices of things they do not own yet, such as shares, funds or gold: **Price watchlist** (`prices-you-follow`). A list of their own, in their own groups, with today's change and one message when a price is reached.
+- If people want to know if too much money is in one kind, country or sector: **Portfolio allocation against target** (`spread-against-target`). It shows the mix beside the one they wanted, and marks what has drifted too far.
+- If staff earn company shares or options by staying: **Vesting schedule (shares earned by staying)** (`shares-earned-over-time`). Earned, next and lost on leaving are three different figures, and only this shows them apart.
 
 ## Compare
 
@@ -29,7 +31,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Safe to spend overview | What is free to spend | Last five, further down | Yes or no, until one day | Only the main account counts | Known bills and a payday | Good: one figure, then why |
 | Investments with gain and share | Worth now, and the gain | Not here | No: says how it did | Good: grouped by account | Holdings, purchases, daily prices | Good: names, worth and gain |
 | Net worth overview | One total and its history | Two presses, after scrolling | No: only inside an account | Good: folded by kind | Other banks, debts, own values | Fair: a long page |
+| Portfolio allocation against target | What is off target | Not here | No: says how it is spread | Good: all in one mix | Holdings, their make-up, a target | Good: a bar per part |
 | Price watchlist | Prices now, and today's change | Not here | No: says what it costs now | Not here: follows prices, not accounts | A price feed | Good: name, price, change |
+| Vesting schedule (shares earned by staying) | Shares earned so far | Not here | No: says what is still to come | Not here: follows share grants | Grants, dates, a share price | Good: ring, curve, cards |
 
 ## Options
 
@@ -68,10 +72,20 @@ Every fund and share with what you paid, what it is worth, its gain and its shar
 Everything you have less everything you owe, month by month, with each part below. Best for: Savers, families and owners with money, loans and things in several places, who look once a month. Avoid when: People come to pay or to check a payment: nothing here is about today. In the test: Good to look at once a month. For daily money it shows the wrong figure first.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages/net-worth-overview.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-overview-pages/previews/net-worth-overview.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-overview-pages/previews/net-worth-overview-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-overview-pages/net-worth-overview.html)
 
-### 8. Price watchlist (`prices-you-follow`)
+### 8. Portfolio allocation against target (`spread-against-target`)
+
+The mix by kind, country, sector or currency, beside the mix you wanted, with drift marked. Best for: People who set themselves a mix, such as 70% shares and 30% bonds, and look a few times a year if it still holds. Avoid when: People ask how one fund did. That is the list with gain. With one or two funds there is no mix to look at.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages/spread-against-target.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-overview-pages/previews/spread-against-target.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-overview-pages/previews/spread-against-target-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-overview-pages/spread-against-target.html)
+
+### 9. Price watchlist (`prices-you-follow`)
 
 Shares, funds and gold you follow, in your own groups, with price, today's change and a small line. Best for: People who look at prices every day and wait for the right one before they buy or sell. Avoid when: The question is how their own money did: then what was paid counts, not today's move.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages/prices-you-follow.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-overview-pages/previews/prices-you-follow.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-overview-pages/previews/prices-you-follow-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-overview-pages/prices-you-follow.html)
+
+### 10. Vesting schedule (shares earned by staying) (`shares-earned-over-time`)
+
+How many company shares you have earned, the next date, and what you would lose by leaving. Best for: Staff of companies that pay partly in shares or options, in a share plan, payroll or bank app. Avoid when: The shares are already yours to sell. Then they are ordinary holdings with a gain.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages/shares-earned-over-time.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-overview-pages/previews/shares-earned-over-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-overview-pages/previews/shares-earned-over-time-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-overview-pages/shares-earned-over-time.html)
 
 ## Pitfalls
 
@@ -89,6 +103,8 @@ Shares, funds and gold you follow, in your own groups, with price, today's chang
 - Hiding amounts in the page but not in the menu, the chart scale or the message after a transfer.
 - A gain that mixes price, payouts and money paid in. Money added is not a gain: show what was paid beside what it is worth.
 - An old price that looks like today’s. Put its day on the holding.
+- A mix without the wanted mix beside it. “49.9% shares” says nothing until the target stands next to it.
+- Counting shares that are not earned yet as wealth. Keep them out of every total.
 
 ## Test results
 

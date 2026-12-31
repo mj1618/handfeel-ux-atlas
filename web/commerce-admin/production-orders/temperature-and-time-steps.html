@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Temperature and time steps</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; }
+.wrap { max-width: 1120px; margin-inline: auto; width: 100%; }
+h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; text-wrap: balance; } h2 { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); } h1:focus, h2:focus { outline: none; }
+.head { display: grid; gap: 4px; } .head p, .mute { color: var(--text-muted); } .small { font-size: var(--fs-13); line-height: var(--lh-13); } .warn { color: var(--warn); } .bad { color: var(--bad); }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 48px; align-items: start; } .cols > * { min-width: 0; }
+.blk { display: grid; gap: 12px; } .blk > * { min-width: 0; } .blk + .blk { margin-top: 32px; } .blk[hidden] { display: none; }
+.side { display: grid; gap: 16px; padding: 20px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); position: sticky; top: 24px; } .side .ui-totals { width: 100%; }
+.big { font: var(--fw-strong) 28px/34px var(--font-display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.after { display: grid; gap: 24px; max-width: 640px; }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: 28px; } .side { position: static; } }
+@media (max-width: 640px) { h1 { font-size: 22px; line-height: 28px; } main:has(.go) { padding-bottom: 104px; } .go { position: fixed; z-index: 4; inset: auto 0 0; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line-press); background: var(--surface); } }
+
+.bar { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px; } .bar .ui-field { width: 300px; max-width: 100%; }
+.plot { position: relative; user-select: none; -webkit-user-select: none; } .plot svg { display: block; width: 100%; height: 300px; overflow: visible; }
+.seg { fill: transparent; } .seg.is-on { fill: var(--wash-accent); } .curve { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; } .under { fill: color-mix(in oklab, var(--accent) 8%, transparent); }
+.lim { stroke: var(--text-muted); stroke-dasharray: 4 4; } .nm { fill: var(--text); font: var(--fw-medium) 13px/1 var(--font-ui); text-anchor: middle; }
+.pt { fill: var(--surface); stroke: var(--accent); stroke-width: 2.5; } .pt.is-end { fill: var(--accent); } .grab { fill: transparent; cursor: move; touch-action: none; } .grab.is-end { cursor: ew-resize; } .grab:focus { outline: none; } .grab:focus-visible + .pt { stroke: var(--text); stroke-width: 4; } .is-locked .grab { pointer-events: none; } .nowl { stroke: var(--text); stroke-width: 1.5; }
+.tip { position: absolute; z-index: 2; padding: 4px 8px; border-radius: var(--r-sm); background: var(--strong); color: var(--on-strong); font-size: var(--fs-13); line-height: 18px; white-space: nowrap; pointer-events: none; transform: translate(-50%, -100%); } .tip[hidden] { display: none; }
+.steps { border-top: 1px solid var(--line-press); } .step, .cap { display: grid; grid-template-columns: 24px minmax(140px, 1fr) repeat(4, 116px) 76px; gap: 0 16px; align-items: center; } .cap { padding-bottom: 8px; color: var(--text-muted); font-size: var(--fs-13); } .step { padding: 8px 0; border-bottom: 1px solid var(--line); } .step .ui-label { display: none; } .step > .n { color: var(--text-muted); text-align: right; font-variant-numeric: tabular-nums; } .step:focus-within { background: var(--wash-1); }
+.step .ui-error { grid-column: 2 / -1; padding-top: 6px; align-items: center; } .acts { display: flex; } .acts .ui-btn[disabled] { visibility: hidden; }
+@media (max-width: 860px) { .cap { display: none; } .step { grid-template-columns: repeat(4, minmax(0, 1fr)) auto; gap: 8px; padding: 14px 0; } .step > .n { display: none; } .step .nam { grid-column: 1 / 5; } .step .nam input { font-weight: var(--fw-medium); } .step .acts { grid-row: 1; grid-column: 5; } .step .acts [data-up] { display: none; } .step .num { grid-row: 2; } .step .num:last-of-type { grid-column: auto; } .step .ui-label { display: block; font-size: var(--fs-12); font-weight: var(--fw-regular); color: var(--text-muted); margin-bottom: 2px; } .step .ui-control__affix { display: none; } .step .ui-error { grid-column: 1 / -1; } }
+</style>
+</head>
+<body>
+<main class="ui-page wrap">
+  <header class="ui-spread"><div class="head"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#orders">Production orders</a></li><li>MO-1042</li></ol></nav><h1 id="h" tabindex="-1">Oven program</h1><p id="lead">For 40 lamp shades and base plates, black powder coat</p></div><div class="go" data-ui-foot><button class="ui-btn ui-btn--primary ui-btn--lg" id="save" style="width:100%">Save program</button></div></header>
+  <div class="bar"><div class="ui-field" id="pf"><label class="ui-label" for="prof">Start from</label><span class="ui-select"><select id="prof"><option value="coat">Powder coat, one layer</option><option value="thick">Powder coat, thick metal</option><option value="dry">Dry after washing</option><option value="none">Empty program</option></select></span></div><p id="sum" aria-live="polite"></p></div>
+  <div class="plot" id="plot"><svg id="svg" role="group" aria-label="Temperature over time"></svg><div class="tip" id="tip" hidden></div></div>
+  <section aria-label="Steps"><div class="cap" aria-hidden="true"><span></span><span>Step</span><span>Temperature</span><span>Get there in</span><span>Hold for</span><span>Fan speed</span><span></span></div><ol class="steps" id="steps"></ol><p style="margin-top:12px" id="addp"><button class="ui-btn" id="add"><i data-ui-icon="plus"></i>Add a step</button></p></section>
+  <p class="small mute">Example data, not a curing instruction.</p>
+</main>
+<script>
+{
+  const by = (id) => document.getElementById(id), svg = by('svg'), MAX = 230, UP = 10, DOWN = 5, ROOM = 20, KEYS = ['temp', 'ramp', 'hold', 'fan'];
+  const NAME = { temp: 'Temperature', ramp: 'Get there', hold: 'Hold', fan: 'Fan' }, UNIT = { temp: '°C', ramp: 'min', hold: 'min', fan: '%' };
+  const step = (name, temp, ramp, hold, fan) => ({ name, temp, ramp, hold, fan });
+  const PROF = { coat: () => [step('Dry', 120, 15, 10, 80), step('Melt', 160, 8, 7, 40), step('Cure', 190, 6, 20, 60), step('Cool down', 60, 30, 0, 100)], thick: () => [step('Dry', 120, 20, 15, 80), step('Melt', 160, 12, 10, 40), step('Cure', 200, 10, 30, 60), step('Cool down', 60, 35, 0, 100)], dry: () => [step('Dry', 110, 12, 25, 100), step('Cool down', 50, 15, 0, 100)], none: () => [] };
+  let S, prof = 'coat', locked = false, now = 0, on = -1, W = 800, span = 120, drag = null;
+  const PX = { l: 44, r: 12, t: 26, b: 28, h: 300 }, x = (m) => PX.l + m / span * (W - PX.l - PX.r), y = (t) => PX.t + (1 - t / 250) * (PX.h - PX.t - PX.b);
+  const total = () => S.reduce((a, s) => a + s.ramp + s.hold, 0), dur = (m) => (m >= 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m} min`), clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const from = (i) => (i ? S[i - 1].temp : ROOM), need = (i) => { const d = S[i].temp - from(i); return Math.ceil(d > 0 ? d / UP : -d / DOWN); };
+  const wrong = (i) => { const s = S[i]; if (s.bad) return ['Type a whole number']; if (s.temp > MAX) return [`This oven goes up to ${MAX} °C.`, `Use ${MAX} °C`, () => { s.temp = MAX; }]; if (s.ramp < need(i)) return [`The oven ${s.temp > from(i) ? 'heats' : 'cools'} ${s.temp > from(i) ? UP : DOWN} °C a minute at most.`, `Use ${need(i)} min`, () => { s.ramp = need(i); }]; };
+  const scale = () => { span = Math.max(30, Math.ceil(total() * 1.04 / 15) * 15); };
+  /* The handles stay the same elements while you drag or press keys; only their place changes. */
+  function build() {
+    svg.innerHTML = `<g id="grid"></g><g id="segs"></g><path class="under" id="under"/><path class="curve" id="curve"/><g id="nowg"></g>${S.map((s, i) => ['', ' is-end'].map((e) => `<g data-i="${i}" data-e="${e ? 1 : ''}"><circle class="grab${e}" r="20" tabindex="${locked ? -1 : 0}" role="slider"></circle><circle class="pt${e}" r="${e ? 5 : 7}" pointer-events="none"/></g>`).join('')).join('')}`;
+    by('steps').innerHTML = S.map((s, i) => `<li class="step" data-i="${i}"><span class="n">${i + 1}</span><div class="nam"><input class="ui-input ui-input--sm" value="${ui.escape(s.name)}" aria-label="Name of step ${i + 1}" ${locked ? 'readonly' : ''}></div>${KEYS.map((k) => `<div class="num"><label class="ui-label" for="${k}${i}">${NAME[k]}</label><div class="ui-control ui-control--sm"><input class="ui-input ui-input--num" id="${k}${i}" data-k="${k}" inputmode="numeric" autocomplete="off" value="${s[k]}" aria-label="${NAME[k]} of step ${i + 1}, ${UNIT[k]}" ${locked ? 'readonly' : ''}><span class="ui-control__affix">${UNIT[k]}</span></div></div>`).join('')}<div class="acts">${locked ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-up aria-label="Move step ${i + 1} up" ${i ? '' : 'disabled'}>${ui.icon('arrow-up', 'sm')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-del aria-label="Remove step ${i + 1}">${ui.icon('x', 'sm')}</button>`}</div><p class="ui-error" hidden>${ui.icon('alert', 'sm')}<span></span><button class="ui-btn ui-btn--sm" data-fix></button></p></li>`).join('');
+    by('addp').hidden = by('pf').hidden = locked; by('plot').classList.toggle('is-locked', locked); scale(); paint(); }
+  function paint() {
+    W = by('plot').clientWidth || 800; svg.setAttribute('viewBox', `0 0 ${W} ${PX.h}`); const tick = [5, 10, 15, 30, 60].find((n) => (W - 60) / (span / n) > 52);
+    let g = ''; [0, 50, 100, 150, 200, 250].forEach((t) => { g += `<line class="ui-chart__grid" x1="${PX.l}" x2="${W - PX.r}" y1="${y(t)}" y2="${y(t)}"/><text class="ui-chart__label" x="${PX.l - 8}" y="${y(t) + 4}" text-anchor="end">${t}${t === 250 ? ' °C' : ''}</text>`; }); for (let m = 0; m <= span; m += tick) g += `<text class="ui-chart__label" x="${x(m)}" y="${PX.h - 6}" text-anchor="middle">${m}${m + tick > span ? ' min' : ''}</text>`;
+    by('grid').innerHTML = g + `<line class="lim" x1="${PX.l}" x2="${W - PX.r}" y1="${y(MAX)}" y2="${y(MAX)}"/><text class="ui-chart__label" x="${PX.l + 6}" y="${y(MAX) - 6}">Oven limit ${MAX} °C</text>`;
+    let m = 0, d = `M${x(0)} ${y(ROOM)}`, segs = ''; S.forEach((s, i) => { const a = m + s.ramp, b = a + s.hold; d += `L${x(a)} ${y(s.temp)}L${x(b)} ${y(s.temp)}`; const w = x(b) - x(m); segs += `<rect class="seg ${on === i ? 'is-on' : ''}" data-i="${i}" x="${x(m)}" y="${PX.t}" width="${Math.max(0, w)}" height="${PX.h - PX.t - PX.b}"/>${w > s.name.length * 7.4 + 6 ? `<text class="nm" x="${(x(m) + x(b)) / 2}" y="14">${ui.escape(s.name)}</text>` : ''}`;
+      svg.querySelectorAll(`g[data-i="${i}"]`).forEach((h) => { const end = h.dataset.e, c = h.children; h.setAttribute('transform', `translate(${x(end ? b : a)} ${y(Math.min(250, s.temp))})`); h.style.display = end && !s.hold && !drag ? 'none' : ''; c[0].setAttribute('aria-label', end ? `${s.name}, end of hold` : `${s.name}, temperature`); c[0].setAttribute('aria-valuemin', 0); c[0].setAttribute('aria-valuemax', end ? 240 : MAX); c[0].setAttribute('aria-valuenow', end ? s.hold : s.temp); c[0].setAttribute('aria-valuetext', end ? `Hold ${s.hold} minutes` : `${s.temp} degrees in ${s.ramp} minutes`); }); m = b; });
+    by('segs').innerHTML = segs; by('curve').setAttribute('d', d); by('under').setAttribute('d', `${d}L${x(m)} ${y(0)}L${x(0)} ${y(0)}Z`);
+    by('nowg').innerHTML = locked ? `<line class="nowl" x1="${x(now)}" x2="${x(now)}" y1="${PX.t}" y2="${PX.h - PX.b}"/><text class="nm" x="${x(now)}" y="${PX.h - PX.b - 8}" ${x(now) > W - 60 ? '' : 'dx="26"'}>Now</text>` : '';
+    document.querySelectorAll('.step').forEach((li, i) => { const e = wrong(i), p = li.querySelector('.ui-error'), key = !e ? '' : S[i].bad || (S[i].temp > MAX ? 'temp' : 'ramp'); p.hidden = !e; li.querySelectorAll('[data-k]').forEach((f) => f.setAttribute('aria-invalid', f.dataset.k === key)); if (e) { p.children[1].textContent = e[0]; p.children[2].textContent = e[1] ?? ''; p.children[2].hidden = !e[1]; } });
+    by('sum').innerHTML = S.length ? `<b>${dur(total())}</b> <span class="mute">in all, ${Math.max(...S.map((s) => s.temp))} °C at the hottest</span>` : '<span class="mute">No steps yet. Add the first one.</span>'; }
+  const fields = (i) => KEYS.forEach((k) => { const f = by(k + i); if (f && document.activeElement !== f) f.value = S[i][k]; });
+  const tip = (i, end) => { const s = S[i], t = by('tip'), a = S.slice(0, i).reduce((n, q) => n + q.ramp + q.hold, 0) + s.ramp + (end ? s.hold : 0); t.hidden = false; t.textContent = end ? `Hold ${s.hold} min` : `${s.temp} °C in ${s.ramp} min`; t.style.left = `${clamp(x(a), 70, W - 70)}px`; t.style.top = `${y(s.temp) - 14}px`; };
+  const change = () => { by('save').textContent = 'Save program'; by('save').disabled = false; };
+  svg.addEventListener('pointerdown', (e) => { const g = e.target.closest('.grab')?.parentNode; if (!g || locked) return; const i = +g.dataset.i; drag = { i, end: !!g.dataset.e, x: e.clientX, y: e.clientY, was: { ...S[i] } }; on = i; e.target.setPointerCapture(e.pointerId); e.target.focus({ preventScroll: true }); e.preventDefault(); paint(); tip(i, drag.end); });
+  svg.addEventListener('pointermove', (e) => { if (!drag) return; const s = S[drag.i], dm = Math.round((e.clientX - drag.x) / (x(1) - x(0))); if (drag.end) s.hold = clamp(drag.was.hold + dm, 0, 240); else { s.temp = clamp(Math.round((drag.was.temp - (e.clientY - drag.y) / (y(0) - y(1))) / 5) * 5, 20, MAX); s.ramp = clamp(drag.was.ramp + dm, 1, 240); } s.bad = ''; fields(drag.i); change(); paint(); tip(drag.i, drag.end); });
+  const drop = () => { if (!drag) return; drag = null; by('tip').hidden = true; scale(); paint(); }; svg.addEventListener('pointerup', drop); svg.addEventListener('pointercancel', drop);
+  svg.addEventListener('keydown', (e) => { const g = e.target.closest('.grab')?.parentNode; if (!g || locked) return; const i = +g.dataset.i, s = S[i], end = g.dataset.e, big = e.shiftKey ? 5 : 1, dx = { ArrowLeft: -1, ArrowRight: 1 }[e.key], dy = { ArrowUp: 1, ArrowDown: -1 }[e.key]; if (!dx && !dy) return; e.preventDefault(); if (end) s.hold = clamp(s.hold + (dx ?? dy) * big, 1, 240); else if (dx) s.ramp = clamp(s.ramp + dx * big, 1, 240); else s.temp = clamp(s.temp + dy * big * 5, 20, MAX); fields(i); change(); scale(); paint(); tip(i, end); });
+  svg.addEventListener('focusin', (e) => { const g = e.target.closest('.grab')?.parentNode; if (g && !drag) { on = +g.dataset.i; paint(); tip(on, g.dataset.e); } }); svg.addEventListener('focusout', () => { by('tip').hidden = true; });
+  by('steps').addEventListener('focusin', (e) => { on = +e.target.closest('.step').dataset.i; paint(); });
+  by('steps').addEventListener('input', (e) => { const i = +e.target.closest('.step').dataset.i, k = e.target.dataset.k; if (!k) S[i].name = e.target.value; else if (/^\d{1,3}$/.test(e.target.value.trim())) { S[i][k] = k === 'fan' ? Math.min(100, +e.target.value) : +e.target.value; S[i].bad = ''; } else S[i].bad = k; change(); scale(); paint(); });
+  by('steps').addEventListener('change', (e) => { const i = +e.target.closest('.step').dataset.i; if (e.target.dataset.k === 'fan' && !S[i].bad) ui.write(e.target, String(S[i].fan)); });
+  by('steps').addEventListener('click', (e) => { const li = e.target.closest('.step'); if (!li) return; const i = +li.dataset.i, was = S.map((s) => ({ ...s })); if (e.target.closest('[data-fix]')) { wrong(i)[2](); fields(i); change(); scale(); paint(); by('ramp' + i).focus(); } if (e.target.closest('[data-up]')) { S.splice(i - 1, 0, ...S.splice(i, 1)); change(); build(); (document.querySelector(`.step[data-i="${i - 1}"] [data-up]:not([disabled])`) ?? by('temp' + (i - 1))).focus(); } if (e.target.closest('[data-del]')) { S.splice(i, 1); on = -1; change(); build(); (by('temp' + Math.min(i, S.length - 1)) ?? by('add')).focus(); ui.toast(`${was[i].name || 'Step'} removed`, { action: 'Undo', onAction() { S = was; build(); } }); } });
+  by('add').onclick = () => { const l = S.at(-1); S.push(step(`Step ${S.length + 1}`, l ? l.temp : 100, l ? 5 : 10, 10, l ? l.fan : 60)); on = S.length - 1; change(); build(); const f = document.querySelector('.step:last-child .nam input'); f.focus(); f.select(); };
+  by('prof').onchange = (e) => { const was = S, old = prof; prof = e.target.value; S = PROF[prof](); on = -1; change(); build(); ui.toast('Program replaced', { action: 'Undo', onAction() { S = was; prof = by('prof').value = old; build(); } }); };
+  by('save').onclick = () => { if (locked) return; const i = S.findIndex((s, n) => wrong(n)); if (i >= 0) { const k = S[i].bad || (S[i].temp > MAX ? 'temp' : 'ramp'); return by(k + i).focus(); } if (!S.length) return by('add').focus(); by('save').textContent = 'Saved'; by('save').disabled = true; ui.toast('Saved. The oven uses it for MO-1042.'); };
+  function show() { const s = ui.state; locked = s === 'running'; on = -1; prof = s === 'thick-metal' ? 'thick' : s === 'empty' ? 'none' : 'coat'; by('prof').value = prof; S = PROF[prof](); if (s === 'too-fast') { S[2].ramp = 2; on = 2; } if (s === 'too-hot') { S[2].temp = 245; S[2].ramp = 12; S[3].ramp = 40; on = 2; } if (s === 'default') on = 2; now = 52; by('save').hidden = locked; by('save').parentNode.hidden = locked; by('lead').innerHTML = locked ? 'Running since 9:10 am. <b>Cure, 188 °C, 14 min left in this step</b>' : 'For 40 lamp shades and base plates, black powder coat'; build(); }
+  show(); document.addEventListener('ui:state', show); new ResizeObserver(() => { if (!drag) paint(); }).observe(by('plot'));
+}
+</script>
+</body>
+</html>

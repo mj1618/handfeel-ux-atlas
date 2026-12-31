@@ -3,7 +3,7 @@
 
 Import charges are a line in the total, so the price at checkout is the final price.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shipments.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shipments.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops that sell abroad with a courier who pays customs for them.
@@ -78,3 +78,5 @@ Address first, then the order with the total and Pay. The line is never hidden b
 - [Pay duties now or on delivery](https://mj1618.github.io/handfeel-ux-atlas/index/types/shipments/choose-when-to-pay-duties.md): The buyer chooses: pay import charges now, or pay the courier more at the door.
 - [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md): Pay for an order with as few questions as possible, and be sure it worked.
 - [Stock and delivery date messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-delivery-messages.md): Tell shoppers whether they can have it, and which day it arrives.
+- Alternative to [Landed cost split (freight and duty)](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/spread-freight-and-duty.md) in Stock and receiving: Share freight and duty over the goods by value, weight or number, and see what each really costs.
+- Alternative to [Customs clearance status](https://mj1618.github.io/handfeel-ux-atlas/index/types/freight-shipping/customs-clearance.md) in Freight quotes and load tracking: Says why a load is held: which paper is missing, who must act, and what each day costs.

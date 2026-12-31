@@ -3,7 +3,7 @@
 
 Set a limit and an age, untick what should stay, and close all the leftovers at once.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-credit.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-credit.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Cleaning up cents and bank fees at the end of a month, with many customers

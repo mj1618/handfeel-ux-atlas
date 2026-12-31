@@ -4,7 +4,7 @@
 Make the ruler, limits, gaps and special days of a chart honest and easy to read.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 47 of 100, which is how likely a normal product needs this. Also called: chart axis, axis labels, grid lines, chart axes, start at zero, zero line, log scale, logarithmic axis, missing data chart, line with gaps, data gap, partial data, incomplete period, plot band, highlighted period, reference region, working hours shading, threshold line colour, above and below zero line, profit and loss line, chart alt text, text summary of a chart, smart narrative, insight sentence, chart description.
+8 options, most useful first. Usefulness 47 of 100, which is how likely a normal product needs this. Also called: chart axis, axis labels, grid lines, chart axes, start at zero, zero line, log scale, logarithmic axis, missing data chart, line with gaps, data gap, partial data, incomplete period, plot band, highlighted period, reference region, working hours shading, threshold line colour, above and below zero line, profit and loss line, chart alt text, text summary of a chart, smart narrative, insight sentence, chart description, error bars, whiskers, confidence interval, confidence band, error band, margin of error, statistical significance, significance marks.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people ask "was that the sale or the outage?": **Shaded periods on a chart** (`shaded-periods`). The band shows how long it lasted, and the list says what it did to the average day.
 - If what matters is how long and how often a value was on the wrong side: **Threshold coloured line** (`threshold-coloured-line`). The colour changes exactly at the crossing, so the bad stretches stand out before any number is read.
 - If many readers never study the chart, or it goes to an email or a screen reader: **Chart summary in words** (`chart-summary-in-words`). Two sentences carry the finding, and each figure in them shows where it is in the chart.
+- If the figures come from a survey, a test or another sample: **Margin of error on a chart** (`margin-of-error`). It shows how sure each value is and says if a difference is real.
 
 ## Compare
 
@@ -27,6 +28,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Gap for missing data | Can I trust this stretch? | Hatched gap with a reason | Lines and bars over time | A gap that looks like zero | How many days are missing |
 | Shaded periods on a chart | What was going on then? | Named bands and a list | Time charts, up to six bands | Bands hide the line | Names, dates, effect |
 | Threshold coloured line | How long was it too low? | Second colour, limit line | One line, one limit | Colour as the only sign | Days below, lowest value |
+| Margin of error on a chart | Is the difference real? | Thin lines or a band | Samples, not full counts | Overlap read as “no difference” | Which one is really higher |
 | Log scale switch | Which grows fastest? | Steps of ten times | Lines with very different sizes | Heights read as amounts | Growth, rough values |
 
 ## Options
@@ -61,7 +63,12 @@ Named bands behind the line mark sales, outages or weekends; drag to mark one yo
 The line changes colour exactly where it goes past a limit, or below zero. Best for: Bank balance, stock, temperature, response time, profit and loss: one line with one clear limit. Avoid when: Several lines at once, or a limit nobody has agreed on.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-parts/threshold-coloured-line.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-parts/previews/threshold-coloured-line.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-parts/previews/threshold-coloured-line-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-parts/threshold-coloured-line.html)
 
-### 7. Log scale switch (`log-scale`)
+### 7. Margin of error on a chart (`margin-of-error`)
+
+Thin lines on bars, or a band on a line, show how sure each value is. Compare two in words. Best for: Surveys, tests and samples: anything measured on some people and said about all. Avoid when: Every order or visit is counted. A full count has no margin of error.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-parts/margin-of-error.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-parts/previews/margin-of-error.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-parts/previews/margin-of-error-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-parts/margin-of-error.html)
+
+### 8. Log scale switch (`log-scale`)
 
 A switch makes each step ten times the last, so small and large lines can be compared. Best for: Values from tens to tens of thousands in one chart, and growth rates. Avoid when: Bars, areas and readers who have never seen one. Small charts or an index from 0% are easier.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-parts/log-scale.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-parts/previews/log-scale.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-parts/previews/log-scale-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/chart-parts/log-scale.html)

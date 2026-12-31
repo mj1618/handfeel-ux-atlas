@@ -3,7 +3,7 @@
 
 All ways drawn on the map with their minutes. Press a grey one to choose it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Driving, cycling and walking, and cities people know by their map.
@@ -80,3 +80,4 @@ Fields on top, map behind, list in a sheet with three heights. No zoom buttons: 
 - [Split list and map](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps/list-with-map.md) in Maps and locations: The same places as a list and as pins. Point at one and it lights up in the other.
 - [Location card with directions](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps/one-place.md) in Maps and locations: Address, opening hours and the way in as text, with one place on a map beside it.
 - [Route list with time bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners/route-list-with-time-bars.md): Ways from A to B as coloured bars on one time axis. The first line says when to leave.
+- Alternative to [Route preferences](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners/avoid-stairs-or-tolls.md): Switch off stairs, long walks, tolls or ferries once. Every route follows, with the minutes it costs.

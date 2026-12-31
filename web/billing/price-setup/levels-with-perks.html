@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Membership levels with perks</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, h3, p, ul, fieldset { margin: 0; } ul { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; }
+body { background: var(--surface); }
+.page { max-width: 1180px; margin: 0 auto; padding: 28px 32px 0; display: grid; gap: 24px; } .split { margin-bottom: 48px; } .page > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; } .head h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-ui); } .head p { flex-basis: 100%; color: var(--text-muted); } .head .ui-btn { margin-left: auto; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) 348px; gap: 32px; align-items: start; } .split > * { min-width: 0; }
+/* a level, as fans see it */
+.levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; align-items: stretch; }
+.lv { position: relative; display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); overflow: hidden; } .lv:hover { border-color: var(--line-field); }
+.lv.is-on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.lv > :is(svg, img) { display: block; width: 100%; height: 118px; object-fit: cover; } .lv__b { display: flex; flex-direction: column; gap: 10px; flex: 1; padding: 14px 16px 16px; }
+.lv h2 { font: var(--fw-strong) var(--fs-16)/22px var(--font-ui); overflow-wrap: anywhere; } .lv h2 button { border: 0; padding: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .lv h2 button::before { content: ""; position: absolute; inset: 0; border-radius: var(--r-lg); } .lv h2 button:focus-visible { outline: 0; } .lv h2 button:focus-visible::before { outline: 2px solid var(--accent); outline-offset: -4px; }
+.lv .cost { font-variant-numeric: tabular-nums; } .lv .cost b { font-size: var(--fs-24); line-height: 30px; font-weight: var(--fw-strong); } .lv .cost span, .lv .say { color: var(--text-muted); } .lv .say { overflow-wrap: anywhere; }
+.lv ul { display: grid; gap: 6px; } .lv li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 8px; overflow-wrap: anywhere; } .lv li .ui-icon { margin-top: 2px; } .lv li.all { display: block; font-weight: var(--fw-medium); }
+.lv__f { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--line); font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .lv__f .few { color: var(--warn); font-weight: var(--fw-medium); }
+/* the form for the chosen level */
+.ed { display: grid; gap: 20px; padding: 20px; border-radius: var(--r-lg); background: var(--surface-2); } .ed__h { display: flex; align-items: center; gap: 8px; } .ed__h h2 { flex: 1; min-width: 0; font: var(--fw-strong) var(--fs-16)/24px var(--font-ui); overflow-wrap: anywhere; }
+.pics { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin-top: 6px; } .pics label { position: relative; display: block; cursor: pointer; } .pics input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; } .pics svg { display: block; width: 100%; height: 40px; border-radius: 6px; } .pics input:checked + svg { outline: 2px solid var(--accent); outline-offset: 1px; } .pics input:focus-visible + svg { outline: 3px solid var(--accent); outline-offset: 2px; }
+.perks { display: grid; gap: 2px; margin-top: 4px; } .pk { display: flex; align-items: flex-start; gap: 4px; } .pk label { flex: 1; min-width: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; padding: 7px 0; cursor: pointer; } .pk small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .pk span { overflow-wrap: anywhere; }
+.own { position: relative; margin-top: 10px; } .own input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 0; } .own:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.add { display: flex; gap: 8px; margin-top: 8px; } .add .ui-input { flex: 1; min-width: 0; }
+.lim { display: grid; gap: 10px; } .lim .ui-input { max-width: 120px; }
+#which { display: none; } .first { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; width: 100%; max-width: 720px; text-align: left; } .first button { display: grid; gap: 4px; align-content: start; padding: 14px 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: inherit; font: inherit; text-align: left; cursor: pointer; } .first button:hover { background: var(--wash-1); } .first span { color: var(--text-muted); }
+.warnline { color: var(--warn); }
+@media (max-width: 1080px) { .split { grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; } }
+@media (max-width: 860px) { .page { padding: 20px 16px 0; gap: 16px; } .split { grid-template-columns: minmax(0, 1fr); } #which { display: flex; overflow-x: auto; } #which button { flex: 1 0 auto; } .levels { grid-template-columns: minmax(0, 1fr); } .lv:not(.is-on) { display: none; } .ed { padding: 16px; } .first { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .head h1 { font-size: 22px; } .pk label { padding: 11px 0; } .pics { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .pics svg { height: 52px; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="head"><h1>Membership levels</h1><button class="ui-btn" type="button" id="plus"><i data-ui-icon="plus"></i>Add a level</button><p id="lead">Monthly support for Rosa’s Kitchen. The cards are what your fans see.</p></header>
+  <span class="ui-segment" role="group" aria-label="Level" id="which"></span>
+  <div class="split" id="split"><div class="levels" id="levels"></div><form class="ed" id="ed" novalidate aria-labelledby="ed-t"></form></div>
+  <div id="none" hidden><div class="ui-empty"><i data-ui-art="people"></i><h3>No levels yet</h3><p>Start from one of these. You can change everything.</p><div class="first" id="first"></div></div></div>
+  <div class="ui-savebar" id="bar" hidden><p id="bar-t" role="status"></p><button class="ui-btn" type="button" id="drop">Discard</button><button class="ui-btn ui-btn--primary" type="button" id="pub">Publish</button></div>
+</main>
+<div class="ui-popover" id="ren" popover aria-label="Change this perk"><form class="ui-stack" id="ren-f"><div class="ui-field"><label class="ui-label" for="rn">Perk</label><input class="ui-input" id="rn"><p class="ui-help" id="rn-h"></p></div><div class="ui-row"><button class="ui-btn">Rename</button><button class="ui-btn ui-btn--danger-quiet" type="button" id="rn-x">Delete perk</button></div></form></div>
+<script>
+const by = (id) => document.getElementById(id), all = (q, el = document) => [...el.querySelectorAll(q)], esc = ui.escape, copy = (o) => JSON.parse(JSON.stringify(o));
+const some = (n, one, many = `${one}s`) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`, cash = (n) => ui.money(n || 0).replace(/\.00$/, '');
+const put = (el, html) => { if (el.uiHtml !== html) { el.innerHTML = html; el.uiHtml = html; } }; // writes only what changed
+/* drawn pictures: id, name, colour, shapes on 240 by 120 */
+const PICS = [['cup', 'A cup', 4, '<path d="M92 50h48v26a18 18 0 0 1-18 18h-12a18 18 0 0 1-18-18z"/><path class="l" d="M140 56h8a10 10 0 0 1 0 20h-8M106 40c-5-7 5-9 0-16M124 40c-5-7 5-9 0-16"/>'],
+  ['bowl', 'A bowl', 3, '<path d="M66 56h108a54 42 0 0 1-108 0z"/><path class="l" d="M150 50l30-30M160 54l30-26M88 48c10-14 40-14 52 0"/>'], ['table', 'A covered dish', 1, '<path d="M64 80a56 46 0 0 1 112 0z"/><circle cx="120" cy="28" r="7"/><path class="l" d="M52 90h136M84 72a38 32 0 0 1 20-24"/>'],
+  ['loaf', 'A loaf', 2, '<path d="M66 88V62c-10-22 20-34 54-34s64 12 54 34v26z"/><path class="l" d="M96 40l10 18M118 38l10 18M140 40l10 18"/>'], ['herbs', 'Herbs', 5, '<path d="M94 66h52l-7 34h-38z"/><path class="l" d="M120 64V24M120 46c-18 0-24-10-24-18 14 0 24 6 24 18zM120 54c18 0 26-10 26-20-16 0-26 8-26 20z"/>'], ['book', 'A recipe book', 6, '<path d="M120 34c-14-8-34-8-50-4v60c16-4 36-4 50 4 14-8 34-8 50-4V30c-16-4-36-4-50 4z"/><path class="l" d="M120 34v60M84 48h22M84 60h22M134 48h22M134 60h16"/>']];
+const pic = (id, own) => { if (id === 'own') return `<img src="${own}" alt="">`; const p = PICS.find((x) => x[0] === id) || PICS[0], k = `var(--c${p[2]})`; return `<svg viewBox="0 0 240 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true" style="background:color-mix(in oklab, ${k} 20%, var(--surface))"><g fill="color-mix(in oklab, ${k} 72%, var(--surface))">${p[3].replaceAll('class="l"', `fill="none" stroke="color-mix(in oklab, ${k} 80%, var(--text))" stroke-width="3.500" stroke-linecap="round"`).replaceAll('class="w"', 'fill="var(--surface)"')}</g></svg>`; };
+const START = { perks: [['new', 'New recipes a week early'], ['archive', 'All 214 recipes to print'], ['thanks', 'Your name in the credits'], ['vote', 'Vote on the next dish'], ['live', 'Live cooking on the first Sunday'], ['ask', 'Ask Rosa, answers within two days'], ['box', 'A spice box by post, four times a year']].map(([id, t]) => ({ id, t })),
+  levels: [{ id: 'l1', name: 'Friend', price: 4, say: 'You like it and want it to go on.', pic: 'cup', perks: ['new', 'thanks'], limit: null, n: 186 }, { id: 'l2', name: 'Home cook', price: 12, say: 'Cook along every week.', pic: 'bowl', perks: ['new', 'thanks', 'archive', 'vote', 'live'], limit: null, n: 73 }, { id: 'l3', name: 'At the table', price: 45, say: 'A small circle with time for each of you.', pic: 'table', perks: ['new', 'thanks', 'archive', 'vote', 'live', 'ask', 'box'], limit: 20, n: 16 }] };
+let live = copy(START), now = copy(START), on = 'l2', seq = 9;
+const lv = (id = on) => now.levels.find((l) => l.id === id), was = (id) => live.levels.find((l) => l.id === id), order = () => now.levels.sort((a, b) => (a.price || 0) - (b.price || 0));
+/* a card says "Everything in Friend, and" when it holds all perks of the level before it */
+function card(l, i, list) {
+  const low = list[i - 1], over = low && low.perks.length > 1 && low.perks.every((p) => l.perks.includes(p)), own = now.perks.filter((p) => l.perks.includes(p.id) && !(over && low.perks.includes(p.id))), left = l.limit === null ? null : l.limit - l.n;
+  return `<article class="lv ${l.id === on ? 'is-on' : ''}" data-l="${l.id}">${pic(l.pic, l.own)}<div class="lv__b"><h2><button type="button" data-pick="${l.id}" aria-pressed="${l.id === on}">${esc(l.name || 'New level')}</button></h2><p class="cost"><b>${cash(l.price)}</b> <span>a month</span></p>${l.say ? `<p class="say">${esc(l.say)}</p>` : ''}<ul>${over ? `<li class="all">Everything in ${esc(low.name)}${own.length ? ', and' : ''}</li>` : ''}${own.map((p) => `<li>${ui.icon('check', 'sm')}<span>${esc(p.t)}</span></li>`).join('')}</ul>${own.length || over ? '' : '<p class="say">No perks yet</p>'}<p class="lv__f">${l.closed ? 'Closed to new members' : left === null ? 'Open to everyone' : left <= 0 ? '<span class="few">Full.</span> Fans can join the wait list' : `<span class="${left < 5 ? 'few' : ''}">${left} of ${some(l.limit, 'place')} left</span>`}</p></div></article>`;
+}
+function changes() {
+  const out = []; let lose = 0;
+  now.levels.forEach((l) => { const o = was(l.id); if (!o) { out.push('new'); return; } ['name', 'price', 'say', 'pic', 'limit', 'closed'].forEach((k) => { if ((o[k] ?? null) !== (l[k] ?? null)) out.push(k); }); const gone = o.perks.filter((p) => !l.perks.includes(p)); if (gone.length) lose += o.n; out.push(...gone, ...l.perks.filter((p) => !o.perks.includes(p))); });
+  live.levels.forEach((o) => { if (!lv(o.id)) out.push('gone'); }); now.perks.forEach((p) => { const o = live.perks.find((x) => x.id === p.id); if (o && o.t !== p.t) out.push('perk'); }); return { n: out.length, lose };
+}
+function draw() {
+  const list = [...now.levels]; put(by('levels'), list.map(card).join('')); put(by('which'), list.map((l) => `<button type="button" data-pick="${l.id}" data-value="${l.id}" aria-pressed="${l.id === on}">${esc(l.name || 'New level')}</button>`).join(''));
+  by('split').hidden = !list.length; by('none').hidden = !!list.length; by('which').hidden = !list.length; by('plus').hidden = !list.length; const c = changes(); by('bar').hidden = !c.n; put(by('bar-t'), c.n ? `${some(c.n, 'change')} not published yet.${c.lose ? ` <span class="warnline">${some(c.lose, 'member')} would lose a perk.</span>` : ''}` : '');
+}
+/* the form is drawn only when another level is chosen: typing never loses its place */
+function form() {
+  const l = lv(); if (!l) return by('ed').replaceChildren();
+  by('ed').innerHTML = `<div class="ed__h"><h2 id="ed-t">Edit this level</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-menu="lm" data-ui-align="end" aria-label="More for this level">${ui.icon('more')}</button></div>
+    <div class="ui-field"><label class="ui-label" for="f-n">Name</label><input class="ui-input" id="f-n" value="${esc(l.name)}" maxlength="40" autocomplete="off" aria-describedby="n-e"><p class="ui-error" id="n-e" hidden>${ui.icon('alert', 'sm')}<span>Give the level a name</span></p></div>
+    <div class="ui-field"><label class="ui-label" for="f-p">Price a month</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input" id="f-p" inputmode="decimal" value="${l.price ?? ''}" aria-describedby="p-h p-e"></div><p class="ui-help" id="p-h" hidden></p><p class="ui-error" id="p-e" hidden>${ui.icon('alert', 'sm')}<span>Type a price of at least $1</span></p></div>
+    <div class="lim"><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="f-l" ${l.limit === null ? '' : 'checked'}><span class="ui-choice__text"><span>Limit the places</span><span class="ui-small ui-muted">For perks that take your time</span></span></label><div class="ui-field" id="lim-f" ${l.limit === null ? 'hidden' : ''}><label class="ui-label" for="f-m">Places</label><input class="ui-input ui-input--num" id="f-m" inputmode="numeric" value="${l.limit ?? 20}" aria-describedby="m-h m-e"><p class="ui-help" id="m-h">${l.n ? `${some(l.n, 'member')} now` : 'Nobody has joined yet'}</p><p class="ui-error" id="m-e" hidden>${ui.icon('alert', 'sm')}<span></span></p></div></div>
+    <div class="ui-field"><label class="ui-label" for="f-s">One sentence <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="f-s" value="${esc(l.say)}" maxlength="80" autocomplete="off"></div>
+    <fieldset><legend class="ui-label">Picture</legend><div class="pics">${PICS.map((p) => `<label><input type="radio" name="pic" value="${p[0]}" aria-label="${p[1]}" ${p[0] === l.pic ? 'checked' : ''}>${pic(p[0])}</label>`).join('')}</div><label class="ui-btn ui-btn--sm own">${ui.icon('upload', 'sm')}<span id="own-t">${l.pic === 'own' ? 'Change your picture' : 'Use my own picture'}</span><input type="file" id="own" accept="image/*" aria-label="Use my own picture"></label></fieldset>
+    <fieldset><legend class="ui-label">Perks</legend><p class="ui-help">One list for all levels. Tick what this one gets.</p><div class="perks" id="perks"></div><div class="add"><input class="ui-input" id="np" aria-label="New perk" placeholder="New perk" maxlength="60" autocomplete="off"><button class="ui-btn ui-btn--lg" type="button" id="np-ok">Add</button></div></fieldset>`;
+  perks(); note();
+}
+function perks() { const l = lv(); put(by('perks'), now.perks.map((p) => { const o = now.levels.filter((x) => x.id !== l.id && x.perks.includes(p.id)).map((x) => x.name || 'New level'); return `<div class="pk"><label><input class="ui-check" type="checkbox" data-perk="${p.id}" ${l.perks.includes(p.id) ? 'checked' : ''}><span>${esc(p.t)}<small>${o.length ? `Also in ${esc(o.join(' and '))}` : 'In no other level'}</small></span></label><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ren="${p.id}" aria-label="Change “${esc(p.t)}”">${ui.icon('edit', 'sm')}</button></div>`; }).join('')); by('perks').querySelectorAll('input').forEach((i) => { i.checked = l.perks.includes(i.dataset.perk); }); }
+function note() { const l = lv(), o = was(l.id), h = by('p-h'), diff = o && o.n && l.price && l.price !== o.price; h.hidden = !diff; h.textContent = diff ? `${some(o.n, 'member')} keep paying ${cash(o.price)}. The new price is for people who join from now on.` : ''; }
+function pick(id, focus) { on = id; form(); draw(); if (focus) by('f-n').focus(); }
+function bad(input, err, text) { const e = by(err); e.hidden = !text; if (text) { e.querySelector('span').textContent = text; input.setAttribute('aria-invalid', 'true'); } else input.removeAttribute('aria-invalid'); }
+const limitText = (l) => (l.limit < Math.max(1, l.n) ? (l.n ? `${l.n} people have joined, so ${l.n} is the lowest` : 'At least 1 place') : '');
+by('ed').addEventListener('input', (e) => { const l = lv(), t = e.target; if (t.id === 'f-n') { l.name = t.value.trimStart(); if (l.name) bad(t, 'n-e', ''); } if (t.id === 'f-s') l.say = t.value; if (t.id === 'f-p') { const v = parseFloat(t.value.replace(/[$,\s]/g, '')); l.price = isFinite(v) ? Math.round(v * 100) / 100 : null; if (l.price >= 1) bad(t, 'p-e', ''); note(); } if (t.id === 'f-m') { l.limit = parseInt(t.value, 10) || 0; if (!limitText(l)) bad(t, 'm-e', ''); } draw(); });
+by('ed').addEventListener('change', (e) => { const l = lv(), t = e.target;
+  if (t.id === 'own' && t.files[0]) { const f = new FileReader(); f.onload = () => { l.own = f.result; l.pic = 'own'; all('.pics input').forEach((i) => { i.checked = false; }); by('own-t').textContent = 'Change your picture'; draw(); }; f.readAsDataURL(t.files[0]); }
+  if (t.name === 'pic') l.pic = t.value; if (t.dataset.perk) { l.perks = now.perks.map((p) => p.id).filter((p) => (p === t.dataset.perk ? t.checked : l.perks.includes(p))); }
+  if (t.id === 'f-l') { l.limit = t.checked ? Math.max(20, l.n) : null; by('lim-f').hidden = !t.checked; if (t.checked) by('f-m').value = l.limit; bad(by('f-m'), 'm-e', ''); }
+  if (t.id === 'f-n') bad(t, 'n-e', l.name.trim() ? '' : 'Give the level a name'); if (t.id === 'f-p') { bad(t, 'p-e', l.price >= 1 ? '' : 'Type a price of at least $1'); if (l.price >= 1) order(); } if (t.id === 'f-m') bad(t, 'm-e', limitText(l)); draw(); });
+const addPerk = () => { const i = by('np'), t = i.value.trim(); if (!t) return i.focus(); let p = now.perks.find((x) => x.t.toLowerCase() === t.toLowerCase()); if (!p) { p = { id: `p${++seq}`, t }; now.perks.push(p); } if (!lv().perks.includes(p.id)) lv().perks.push(p.id); i.value = ''; perks(); draw(); i.focus(); ui.say(`${t} added to ${lv().name}`); };
+by('ed').addEventListener('submit', (e) => { e.preventDefault(); if (document.activeElement?.id === 'np') addPerk(); });
+let perk = null;
+by('ed').addEventListener('click', (e) => { if (e.target.closest('#np-ok')) addPerk(); const r = e.target.closest('[data-ren]'); if (r) { perk = r.dataset.ren; const p = now.perks.find((x) => x.id === perk), n = now.levels.filter((l) => l.perks.includes(perk)).length; by('rn').value = p.t; by('rn-h').textContent = n > 1 ? `Changes in ${n} levels at once` : ''; ui.show(by('ren'), r, { align: 'end' }); by('rn').focus(); } });
+by('ren-f').onsubmit = (e) => { e.preventDefault(); const t = by('rn').value.trim(); if (!t) return; now.perks.find((x) => x.id === perk).t = t; ui.hide(by('ren')); perks(); draw(); };
+const undo = (text, old) => ui.toast(text, { action: 'Undo', onAction() { now = old; if (!lv()) on = now.levels[0]?.id; form(); draw(); } });
+by('rn-x').onclick = () => { const old = copy(now), p = now.perks.find((x) => x.id === perk); now.perks = now.perks.filter((x) => x !== p); now.levels.forEach((l) => { l.perks = l.perks.filter((x) => x !== p.id); }); ui.hide(by('ren')); perks(); draw(); undo(`“${p.t}” deleted from every level`, old); by('np').focus(); };
+document.addEventListener('click', (e) => { const p = e.target.closest('[data-pick]'); if (p) { const again = p.closest('.lv'); pick(p.dataset.pick); if (again) all(`.lv [data-pick="${on}"]`)[0].focus({ preventScroll: true }); else all(`#which [data-pick="${on}"]`)[0].focus(); }
+  const m = e.target.closest('[data-do]'); if (m) { const l = lv(), old = copy(now); ui.hide(by('lm')); if (m.dataset.do === 'close') { l.closed = !l.closed; draw(); undo(l.closed ? `${l.name} takes no new members. ${some(l.n, 'member')} stay` : `${l.name} is open again`, old); } if (m.dataset.do === 'copy') { const c = { ...copy(l), id: `n${++seq}`, name: `${l.name} plus`, price: (l.price || 0) + 5, n: 0 }; now.levels.push(c); order(); pick(c.id, true); } if (m.dataset.do === 'del') { if (l.n) { ui.toast(`${some(l.n, 'member')} pay for ${l.name}. Close it to new members instead.`, { kind: 'warn' }); return; } now.levels = now.levels.filter((x) => x !== l); on = now.levels[0]?.id; form(); draw(); undo(`${l.name || 'New level'} deleted`, old); } } });
+const add = () => { const top = now.levels.at(-1), l = { id: `n${++seq}`, name: '', price: top ? (top.price || 0) + 10 : 5, say: '', pic: PICS[now.levels.length % 6][0], perks: top ? [...top.perks] : [], limit: null, n: 0 }; now.levels.push(l); pick(l.id, true); };
+by('plus').onclick = add;
+by('drop').onclick = () => { const old = copy(now); now = copy(live); if (!lv()) on = now.levels[0]?.id; form(); draw(); undo('Changes discarded', old); };
+by('pub').onclick = () => { const wrong = now.levels.find((l) => !l.name.trim() || !(l.price >= 1) || (l.limit !== null && limitText(l))); if (wrong) { pick(wrong.id); const l = wrong, f = !l.name.trim() ? ['f-n', 'n-e', 'Give the level a name'] : !(l.price >= 1) ? ['f-p', 'p-e', 'Type a price of at least $1'] : ['f-m', 'm-e', limitText(l)]; bad(by(f[0]), f[1], f[2]); by(f[0]).focus(); return; } const old = live; live = copy(now); note(); draw(); by('levels').querySelector('.is-on [data-pick]').focus({ preventScroll: true }); ui.toast('Published. Fans see the new levels now', { action: 'Undo', onAction() { live = old; note(); draw(); } }); };
+by('first').innerHTML = [['One level', '$5 a month, thanks and early access', 1], ['Two levels', 'Early access, and one that adds a live session', 2], ['Three levels', 'As above, and one with few places and your time', 3]].map(([t, s, n]) => `<button type="button" data-n="${n}"><b>${t}</b><span>${s}</span></button>`).join('');
+by('first').onclick = (e) => { const b = e.target.closest('[data-n]'); if (!b) return; now.levels = copy(START.levels).slice(0, +b.dataset.n).map((l) => ({ ...l, n: 0 })); pick(now.levels[0].id, true); ui.settle(by('levels')); };
+document.body.insertAdjacentHTML('beforeend', `<div class="ui-menu" id="lm" popover><button class="ui-menu__item" data-do="copy">${ui.icon('copy')}<span>Copy this level</span></button><button class="ui-menu__item" data-do="close">${ui.icon('lock')}<span id="lm-c">Close to new members</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-do="del">${ui.icon('trash')}<span>Delete level</span></button></div>`);
+by('lm').addEventListener('beforetoggle', () => { by('lm-c').textContent = lv()?.closed ? 'Open to new members' : 'Close to new members'; });
+const st = ui.state;
+if (st === 'changed') { const l = lv('l2'); l.price = 14; l.perks = l.perks.filter((p) => p !== 'live'); l.pic = 'herbs'; } if (st === 'full') { live.levels[2].n = now.levels[2].n = 20; on = 'l3'; }
+if (st === 'no-levels') { live.levels = []; now.levels = []; on = null; }
+if (st === 'new-level') { const l = { id: 'n1', name: '', price: 55, say: '', pic: 'loaf', perks: [...lv('l3').perks], limit: null, n: 0 }; now.levels.push(l); on = 'n1'; }
+form(); draw();
+</script>
+</body>
+</html>

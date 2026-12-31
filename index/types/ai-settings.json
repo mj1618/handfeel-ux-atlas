@@ -3,7 +3,7 @@
  "name": "AI settings",
  "section": "ai",
  "job": "Decide what an AI may use, remember and do, and see it again later.",
- "summary": "Settings page, team access, memory, instructions, rules, skills, where it runs, training consent and connected apps.",
+ "summary": "Settings page, team access, memory, instructions, rules, skills, where it runs, training, apps and signed-in sites.",
  "usefulness": 49,
  "aka": [
   "AI configuration",
@@ -36,7 +36,14 @@
   "on-device or cloud AI",
   "local, mixed or cloud",
   "process only on this device",
-  "AI privacy mode"
+  "AI privacy mode",
+  "agent browser cookies",
+  "cookie manager for an agent",
+  "logged-in sites of an agent",
+  "saved sign-ins",
+  "browser sessions of an assistant",
+  "cloud browser sign-in",
+  "agent logins"
  ],
  "tags": [
   "ai",
@@ -99,6 +106,11 @@
    "if": "People ask what leaves their computer, or some work must never leave it",
    "use": "where-the-ai-runs",
    "because": "Three places with what each one sends, how fast it is and what it costs, and a stricter one for a single project or call."
+  },
+  {
+   "if": "The assistant works in a browser of its own, on sites that need a sign-in",
+   "use": "sites-it-is-signed-in-to",
+   "because": "You sign in yourself, see where it can act as you, and end it with one press."
   }
  ],
  "compare": {
@@ -179,6 +191,13 @@
     "Once, then per project",
     "One press, or a download",
     "“Private” that still sends something"
+   ],
+   "sites-it-is-signed-in-to": [
+    "Where it is signed in",
+    "Each person",
+    "When a job needs a site",
+    "A minute per site",
+    "Signed in means everything"
    ]
   }
  },
@@ -209,7 +228,8 @@
   "Showing a saved API key again. Show its last four characters and offer Replace.",
   "Settings that a company has locked shown as if they were broken. Say who decided.",
   "“Private mode” that still sends some jobs to a cloud. Say for each job where it runs.",
-  "A skill without a line on when to use it. It is never opened, and nobody finds out why."
+  "A skill without a line on when to use it. It is never opened, and nobody finds out why.",
+  "Asking for a password in the chat. The person types it on the site’s own page, and the assistant does not look."
  ],
  "usedIn": [
   "settings-pages",
@@ -346,6 +366,24 @@
    "url": "https://9to5google.com/2025/02/20/how-to-turn-on-galaxy-ai-on-device-processing/",
    "publisher": "9to5Google",
    "howUsed": "One switch keeps the work on the phone, and which functions stop working because of it.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Using cloud browser in ChatGPT",
+   "url": "https://help.openai.com/en/articles/20001280-using-cloud-browser-in-chatgpt",
+   "product": "ChatGPT",
+   "publisher": "OpenAI",
+   "howUsed": "The person takes over to sign in. Sign-ins are kept until they expire and can be cleared for one site or for all, and a password manager can be connected. Basis for sites-it-is-signed-in-to.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Cookie settings (source code)",
+   "url": "https://github.com/eigent-ai/eigent/tree/main/src/components/Settings/Cookies",
+   "product": "Eigent",
+   "publisher": "Eigent",
+   "howUsed": "A button opens the browser to sign in. Saved cookies are listed by site and deleted one by one or all together. Basis for the list in sites-it-is-signed-in-to.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -485,7 +523,7 @@
      "as": "equivalent"
     },
     {
-     "ref": "ai-settings/where-the-ai-runs",
+     "ref": "ai-settings/sites-it-is-signed-in-to",
      "as": "alternative"
     }
    ],
@@ -743,6 +781,10 @@
    "linkedFrom": [
     {
      "ref": "integrations/connect-an-ai-assistant",
+     "as": "alternative"
+    },
+    {
+     "ref": "ai-settings/sites-it-is-signed-in-to",
      "as": "alternative"
     }
    ],
@@ -1241,7 +1283,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "ai-settings/sites-it-is-signed-in-to",
+     "as": "alternative"
+    }
+   ],
    "path": "web/ai/ai-settings/connect-in-chat.html",
    "preview": "web/ai/ai-settings/previews/connect-in-chat.jpg",
    "previewSize": [
@@ -1499,6 +1546,124 @@
     793
    ],
    "previewPhone": "web/ai/ai-settings/previews/ai-rules-list-phone.jpg"
+  },
+  {
+   "id": "sites-it-is-signed-in-to",
+   "name": "Sites it is signed in to",
+   "usefulness": 37,
+   "idea": "A list of the sites its browser is signed in to, with one press to sign out.",
+   "bestFor": "Assistants that work in a browser of their own on sites without a connection",
+   "avoidWhen": "The other system can be connected properly: a connection says exactly what it may do",
+   "tradeoffs": {
+    "gains": [
+     "Works with any site, also those without a connection",
+     "The password is never given to the assistant",
+     "You see at a glance where it can act as you"
+    ],
+    "costs": [
+     "Signed in means it can do everything you can do there",
+     "Sites sign it out after a while, and the job waits",
+     "Some sites do not allow it"
+    ]
+   },
+   "seenIn": [
+    "ChatGPT (cloud browser, sign-ins kept and cleared by site)",
+    "Eigent (list of saved cookies by site)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title, one sentence, and “Sign in to a site”",
+     "One row per site: address, as whom, what it was last used for",
+     "At the right “Use when needed” or “Ask me each time”, and sign out",
+     "A site that signed it out stands first, in red, with “Sign in again” and what waits for it",
+     "“Sign out everywhere” below the list",
+     "The window to sign in: address, the page of the site, “Fill in from your password manager”",
+     "In the chat: a card that asks for a sign-in when a job needs one"
+    ],
+    "flow": [
+     "A job needs a site: the chat asks, with Sign in and Not now",
+     "A browser window opens. You sign in yourself, the assistant waits",
+     "Choose “Keep it for later jobs” or “Only for this job”",
+     "The job goes on by itself",
+     "Later: look through the list, sign out where it is no longer needed"
+    ],
+    "behaviour": [
+     "While you sign in, the assistant sees nothing, and the window says so",
+     "The address is always shown in full, so that a false site is noticed",
+     "Signing out offers Undo for 10 seconds",
+     "Sites with money start on “Ask me each time”",
+     "“Only for this job” signs out when the job is done",
+     "“Not now” in the chat: it says what it can do without the site",
+     "Sign out everywhere asks first and says that your own browser stays signed in",
+     "From nine sites on there is a field to search"
+    ],
+    "states": [
+     "A few sites, one signed out",
+     "No site yet",
+     "Many, with search",
+     "Signing in",
+     "Signed in: keep it or not",
+     "Sign out everywhere, asked"
+    ],
+    "keyboard": [
+     "Tab: row by row, choice then sign out",
+     "Enter in the address: goes on to the site",
+     "Enter in the sign-in: next, or sign in",
+     "Escape: closes the window, nothing is kept"
+    ],
+    "phone": "Choice and sign out stand under each address. The window to sign in fills the screen, with the address on top.",
+    "a11y": [
+     "Buttons name the site: “Sign out of orders.pellpaper.example”",
+     "The signed-out state is a sentence, not only red",
+     "After a sign-out the focus goes to the title, after Undo back to the row",
+     "The focus starts in the first field of the sign-in"
+    ],
+    "copy": [
+     "“Sites it is signed in to”, not cookies or sessions",
+     "“You sign in once yourself. It then uses the site as you, and never sees your password.”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same list; the sign-in opens over the full screen"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "Lists the sites and signs out by name. Signing in needs a screen"
+    }
+   ],
+   "alternatives": [
+    "ai-connectors-list",
+    "connect-in-chat",
+    "ai-settings-page"
+   ],
+   "states": [
+    "default",
+    "nothing-yet",
+    "many",
+    "signing-in",
+    "signed-in",
+    "sign-out-everywhere"
+   ],
+   "height": 780,
+   "width": "container",
+   "apps": [
+    "any",
+    "commerce",
+    "accounting"
+   ],
+   "linkedFrom": [],
+   "path": "web/ai/ai-settings/sites-it-is-signed-in-to.html",
+   "preview": "web/ai/ai-settings/previews/sites-it-is-signed-in-to.jpg",
+   "previewSize": [
+    1144,
+    558
+   ],
+   "previewPhone": "web/ai/ai-settings/previews/sites-it-is-signed-in-to-phone.jpg"
   },
   {
    "id": "where-the-ai-runs",

@@ -3,7 +3,7 @@
 
 The client marks favourites with a heart, sees how many are included, and sends the choice.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Photographers and studios who finish only the pictures the client picks.

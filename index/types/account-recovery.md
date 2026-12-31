@@ -3,8 +3,8 @@
 
 Get back in after forgetting your password or being signed out.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: account-recovery/find-my-user-name.
-6 options, most useful first. Usefulness 80 of 100, which is how likely a normal product needs this. Also called: forgot password, reset password, password recovery, reset link, reset code, session timeout, session expired, idle timeout, auto sign-out, re-authentication, sign in again, lock screen, PIN lock, switch user, forgot username, forgotten user name, find my account, recover username, which email did I use, sign-in help, masked email hint.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: account-recovery/find-my-user-name, account-recovery/people-who-vouch-for-you.
+7 options, most useful first. Usefulness 80 of 100, which is how likely a normal product needs this. Also called: forgot password, reset password, password recovery, reset link, reset code, session timeout, session expired, idle timeout, auto sign-out, re-authentication, sign in again, lock screen, PIN lock, switch user, forgot username, forgotten user name, find my account, recover username, which email did I use, sign-in help, masked email hint, recovery contact, trusted contacts, trusted person, legacy contact, social recovery, emergency access, account recovery contact, lost phone and email, inactive account.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the page shows money, health or addresses on shared computers: **Session timeout warning** (`about-to-sign-out`). An open page is the risk, so quiet time has to end it. The warning and the saved draft make that bearable.
 - If several people take turns at one till or counter: **Screen lock with PIN** (`quick-lock`). Four digits are quick enough that people really lock, and everybody works under their own name.
 - If people sign in with a user name or number, or do not know which email they used: **Find your user name** (`find-my-user-name`). A password reset does not help them. Send the names to the address or phone, and show none on the page before that is proven.
+- If losing the account would hurt for years, and people may lose mailbox and phone together: **Trusted recovery contacts** (`people-who-vouch-for-you`). Two people who know their voice can do what a mail cannot. Ask for it at a quiet moment, long before it is needed.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Session timeout warning | After 13 quiet minutes | Only if you do not answer | One press, or your password | Saved, hidden, then restored | Interrupts people who sit and read | Fair, phones lock themselves |
 | Find your user name | You press Forgot user name | For the email; not by text | Access to email or phone | Not kept, nothing open yet | No help without either | Very good, code is offered |
 | Screen lock with PIN | Lock button, or 2 quiet minutes | It is hidden, not closed | Four digits or a fingerprint | Everybody keeps their own | PINs get shared | Fair, made for shared screens |
+| Trusted recovery contacts | Email and phone are lost too | Yes, and you call people | Codes from two people | Not kept, a fresh start | Must be set up long before | Good, codes read out loud |
 
 ## Options
 
@@ -59,6 +61,11 @@ Give your email or mobile number; the user names that belong to it are sent ther
 Lock a shared screen, and unlock it or switch person with four digits. Best for: Tills, front desks, wards and workshops, where several people share one signed-in computer. Avoid when: Everybody has a device of their own. The system's lock does this already. In the test: The fastest of the five. Four digits and the half-done refund is there again.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-recovery/quick-lock.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/account-recovery/previews/quick-lock.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/account-recovery/previews/quick-lock-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/auth/account-recovery/quick-lock.html)
 
+### 7. Trusted recovery contacts (`people-who-vouch-for-you`)
+
+When password, email and phone are gone, two people you chose read you a code to get back in. Best for: Accounts that matter for years: mail, photos, money, a shop run by one person. Avoid when: Company accounts, where an administrator can let people back in, and accounts nobody would miss.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-recovery/people-who-vouch-for-you.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/account-recovery/previews/people-who-vouch-for-you.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/account-recovery/previews/people-who-vouch-for-you-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/auth/account-recovery/people-who-vouch-for-you.html)
+
 ## Pitfalls
 
 - Saying "No account with that email" on the page. It tells strangers who your customers are. Say the same thing every time, and put the truth in the email itself.
@@ -75,6 +82,8 @@ Lock a shared screen, and unlock it or switch person with four digits. Best for:
 - Keeping the draft only in the browser of a shared computer. The next person can open it.
 - A timeout on a product that holds nothing private. It only teaches people to resent you.
 - Showing a user name in answer to a name and a phone number. Anybody can look those up.
+- Showing on the open page who somebody’s trusted people are. A stranger then knows whom to call.
+- A helper’s screen with only Approve. Ask first whether they really spoke to the person.
 
 ## Test results
 

@@ -3,7 +3,7 @@
 
 A sum paid ahead runs down as you work. Below the agreed level you ask for more.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-credit.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-credit.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Lawyers, agencies, IT support and advisers who are paid ahead and work by the hour

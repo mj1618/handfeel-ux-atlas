@@ -3,7 +3,7 @@
 
 Plans are columns, features are rows; tick or type what each plan gets.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/price-setup.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/price-setup.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Two to four plans that share most features and differ in limits.
@@ -84,3 +84,4 @@ A row of plan names on top. One plan shows at a time, with the feature on the le
 - [Feature comparison table](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers/everything-compared.md) in Pricing and plan pickers: Every feature on its own row, with plan names and buttons that stay on top.
 - [Matrix table](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/matrix-table.md) in Data tables: One list down, another across, and a number or tick where they cross. Both headings stay in view.
 - [Inline cell editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/cell-by-cell.md) in Editable tables: Looks like a normal table. Click a value to change it, and it saves itself.
+- Alternative to [Membership levels with perks](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-setup/levels-with-perks.md): Monthly levels as cards, as fans will see them; tick perks from one list and limit the places.

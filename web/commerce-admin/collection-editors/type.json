@@ -2,8 +2,8 @@
   "id": "collection-editors",
   "name": "Collection editors",
   "section": "commerce-admin",
-  "job": "Choose which products show together, and in what order.",
-  "summary": "Drag tiles, type positions, write rules, pin the first few, or plan versions by date.",
+  "job": "Choose which products show together, in a category or for a search word, and in what order.",
+  "summary": "Drag tiles, type positions, write rules, pin the first few, plan versions by date, or tune one search word.",
   "usefulness": 42,
   "aka": [
     "collection editor",
@@ -15,7 +15,16 @@
     "sort products",
     "category products",
     "product grid order",
-    "pin products"
+    "pin products",
+    "search merchandising",
+    "search tuning",
+    "shop search tuning",
+    "search synonyms",
+    "searches with no results",
+    "zero results searches",
+    "product boosts",
+    "boost and bury",
+    "search curation"
   ],
   "tags": [
     "shop",
@@ -24,7 +33,10 @@
     "rules",
     "drag and drop",
     "schedule",
-    "sorting"
+    "sorting",
+    "search",
+    "synonyms",
+    "boost"
   ],
   "decide": [
     {
@@ -51,6 +63,11 @@
       "if": "The page changes with the season or a campaign",
       "use": "scheduled-collection-versions",
       "because": "Prepare the next version now. It starts and ends by itself."
+    },
+    {
+      "if": "Shoppers search and find the wrong things, or nothing",
+      "use": "results-for-a-search-word",
+      "because": "You see what they typed and what they got, and mend one word at a time."
     }
   ],
   "compare": {
@@ -102,6 +119,14 @@
         "Good, per version",
         "List instead of bars",
         "High: dates and versions"
+      ],
+      "results-for-a-search-word": [
+        "The search, then you",
+        "Any number, word by word",
+        "Minutes, from the top searches",
+        "Yes, as search results",
+        "Good: words, then results",
+        "High: search log and ranking"
       ]
     }
   },
@@ -124,7 +149,8 @@
     "Rules that match nothing and empty the page without a warning.",
     "Sorting a column and thereby changing the shop. Looking and changing are two things.",
     "Pinning twenty products. Then nothing moves any more.",
-    "A season page that nobody takes down. Every version needs a last day."
+    "A season page that nobody takes down. Every version needs a last day.",
+    "Tuning hundreds of search words by hand. Start with the most typed and the ones that found nothing"
   ],
   "usedIn": [
     "shop-orders-screen"
@@ -136,7 +162,9 @@
     "stock-control",
     "trees-reordering",
     "rule-builders",
-    "discounts"
+    "discounts",
+    "search-results-pages",
+    "search-boxes"
   ],
   "sources": [
     {
@@ -184,6 +212,22 @@
       "url": "https://docs.abtasty.com/commerce/rules/creating-rules-boost-and-bury.md",
       "publisher": "AB Tasty",
       "howUsed": "Rules with start and end dates. A pin wins over a boost.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Customizing online store search results",
+      "url": "https://help.shopify.com/en/manual/online-store/search-and-discovery/search",
+      "publisher": "Shopify",
+      "howUsed": "Boosts for a few products per search term, sold out products last, preview before and after.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Promote results with rules",
+      "url": "https://www.algolia.com/doc/guides/managing-results/rules/merchandising-and-promoting/how-to/promote-hits",
+      "publisher": "Algolia",
+      "howUsed": "Type the search, pin items to it, review and publish.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -710,6 +754,115 @@
         "only-usual"
       ],
       "height": 860,
+      "width": "full",
+      "apps": [
+        "commerce"
+      ]
+    },
+    {
+      "id": "results-for-a-search-word",
+      "name": "Results for a search word",
+      "usefulness": 44,
+      "idea": "Type what shoppers type, then pin, lift or hide results and add words that mean the same.",
+      "bestFor": "Shops with their own search and more than about 100 products",
+      "avoidWhen": "Hardly anybody searches, or names and labels are wrong: mend those first",
+      "tradeoffs": {
+        "gains": [
+          "Starts from what people really typed",
+          "Searches that found nothing become a short to-do list",
+          "Changes one word and leaves the rest of the shop alone"
+        ],
+        "costs": [
+          "Works word by word",
+          "Old pins stay when the season changes",
+          "Needs a count of searches"
+        ]
+      },
+      "seenIn": [
+        "Shopify Search & Discovery (product boosts for search terms)",
+        "Algolia (rules that pin items for a query)",
+        "AB Tasty (boost and bury)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Left, 320 px: a search box (“Type what shoppers type”), Most searched or Found nothing with a number, then the words: word, searches in 30 days, how many products it finds. Red only for Nothing, “changed” where somebody has worked on it",
+          "Right: the word as a title, searches and products found",
+          "Also finds: words that mean the same, as tokens in one field",
+          "The results as in the shop, numbered. Below each picture three buttons: pin, lift, hide. Then name, price and why it stands there: pinned, lifted or how many were sold",
+          "Below: Hidden for this word, each with Show",
+          "When nothing is found, four ways instead of results: the word it probably means, another word, choose products, we do not sell this"
+        ],
+        "flow": [
+          "Press a word, or type any word and see its results at once",
+          "Press the pin: the product goes to the top and stays there. The arrow on a pinned one moves it a place earlier",
+          "Press the arrow up to lift a product over the others that are not pinned",
+          "Press the crossed eye: it leaves the results of this word and moves to the list below",
+          "Type “cup” into Also finds of “mug”: cups join the results",
+          "Open Found nothing, press blanket, then Show “throw” results. The number at the tab goes down"
+        ],
+        "behaviour": [
+          "Order: pinned as placed, then lifted, then hits in the name before hits in the kind, then most sold. Sold out goes last unless it is pinned",
+          "A word finds the start of words in name and kind, and its plural",
+          "Also finds works from this word only: mug finds cups, cup does not find mugs",
+          "Pin, lift and hide count for this word only. The product stays in every other list",
+          "Every change is live at once, moves in 180 ms and has Undo",
+          "A new pin goes behind the pins that are there",
+          "Products chosen by hand are pinned in the order they were ticked",
+          "A word left out as “we do not sell this” is gone from the list. Its searches are still counted",
+          "A word nobody has typed can be prepared too, and says “Not searched yet”"
+        ],
+        "states": [
+          "Default: table, with one pinned, one lifted and one hidden",
+          "same-meaning: mug also finds cup",
+          "nothing-changed: vase, as the shop sorts it",
+          "found-nothing: blanket, with four ways to mend it",
+          "all-found: the list of empty searches is done"
+        ],
+        "keyboard": [
+          "Tab: search box, lists, words, Also finds, then three buttons per product",
+          "Enter in the search box: opens that word",
+          "Enter or Backspace in Also finds: adds a word, takes the last one off",
+          "After a press the focus stays on the same product"
+        ],
+        "phone": "First the list of words, then the results as a page of their own with “All searches” on top. Two products in a row, 44 px buttons.",
+        "a11y": [
+          "Every button reads what it does and to which product",
+          "Pinned and lifted are written out, not only marked by colour",
+          "Pin and lift say whether they are on"
+        ],
+        "copy": [
+          "“Also finds”, not “synonyms”",
+          "“Lift” and “Hide for this word”, not “boost” and “bury”",
+          "“Found nothing”, not “null results”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The list first, the results as their own page"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "List and results side by side in landscape, one after the other in portrait"
+        }
+      ],
+      "alternatives": [
+        "pinned-products-then-sorted",
+        "rule-based-collection",
+        "search-results-pages",
+        "empty-states/nothing-matches"
+      ],
+      "states": [
+        "default",
+        "same-meaning",
+        "nothing-changed",
+        "found-nothing",
+        "all-found"
+      ],
+      "height": 900,
       "width": "full",
       "apps": [
         "commerce"

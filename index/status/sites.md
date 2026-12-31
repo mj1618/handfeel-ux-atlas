@@ -459,7 +459,7 @@ Generated from `map/sites.json` and the files. Mapped: we know it exists. Built:
 | Radio and TV station website `radio-tv-website` | page | 24 | mapped |  | 0 of 2 | Whole site: listen live, shows, hosts, schedule |
 | Research group and lab website `science-lab-website` | page | 24 | mapped |  | 0 of 2 | People, papers, projects and open places |
 | Security firm website `security-firm-website` | page | 24 | reviewed | `landing-pages` | 1 of 2 | Whole site: guards, alarms, quote |
-| Tag cloud `tag-cloud` | component | 24 | mapped |  | 0 of 6 | Words sized by how often they are used |
+| Tag cloud `tag-cloud` | component | 24 | built | `pattern-charts` | 1 of 7 | Words sized by how often they are used |
 | Diversity and inclusion page `diversity-page` | page | 23 | mapped |  | 0 of 2 | How a firm includes people, with figures |
 | Funeral home website `funeral-home-website` | page | 23 | mapped |  | 0 of 3 | Whole site: help now, services, costs, notices |
 | Hostel website `hostel-website` | page | 23 | mapped |  | 0 of 2 | Whole site: beds, kitchen, events, booking |

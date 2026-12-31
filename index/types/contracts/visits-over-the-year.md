@@ -3,7 +3,7 @@
 
 A row of twelve months per contract: visits done, planned, late or without a job.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/contracts.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/contracts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Cleaning, maintenance and inspection firms with agreed visits every month, quarter or half year.

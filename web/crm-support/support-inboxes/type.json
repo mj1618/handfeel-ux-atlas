@@ -3,7 +3,7 @@
   "name": "Support inboxes and tickets",
   "section": "crm-support",
   "job": "Let a support team answer the right customer next, with the order and history at hand.",
-  "summary": "Three panes, table, tabs, next ticket by itself, macros, one answer for many, hand-over, routing, reply times.",
+  "summary": "Three panes, table, tabs, next ticket, macros, incidents, bugs, side conversations, hand-over, routing, reply times.",
   "usefulness": 64,
   "aka": [
     "help desk",
@@ -46,7 +46,18 @@
     "macro builder",
     "bulk ticket actions",
     "canned actions",
-    "quick actions"
+    "quick actions",
+    "side conversation",
+    "side thread",
+    "linked email",
+    "ask a supplier from a ticket",
+    "child ticket",
+    "internal thread",
+    "link a ticket to a bug",
+    "ticket to issue link",
+    "bug tracker link",
+    "tracker ticket",
+    "notify customers when fixed"
   ],
   "tags": [
     "support",
@@ -66,7 +77,9 @@
     "workload",
     "targets",
     "working hours",
-    "one-click actions"
+    "one-click actions",
+    "side conversation",
+    "bug"
   ],
   "decide": [
     {
@@ -87,7 +100,7 @@
     {
       "if": "Many tickets arrive for the same fault, such as an outage or a wrong bill",
       "use": "linked-incident-tickets",
-      "because": "One answer goes to everybody with their own name, order and amount. The others can only answer one by one. Add it to any inbox."
+      "because": "One answer goes to everybody at once, with their own name, order and amount, before anything is repaired. Add it to any inbox."
     },
     {
       "if": "Large team, similar tickets, and easy ones get picked first",
@@ -118,6 +131,16 @@
       "if": "Agents do the same four things on many tickets: reply, tag, pass on, close",
       "use": "one-press-several-steps",
       "because": "One named press does them all, and the steps can be read first. Add it to any inbox."
+    },
+    {
+      "if": "A supplier, courier or colleague has the answer, and the ticket stays yours",
+      "use": "side-conversation",
+      "because": "You write to them from inside the ticket and the answer lands beside it. The customer never sees it. Add it to any inbox."
+    },
+    {
+      "if": "Many tickets wait for a repair that another team makes in another tool",
+      "use": "ticket-tied-to-a-bug",
+      "because": "The bug shows how many customers it hits, and all of them are told once it is fixed."
     }
   ],
   "compare": {
@@ -209,6 +232,22 @@
         "One at a time",
         "Can pass on as a step",
         "Whole screen, one wide button"
+      ],
+      "side-conversation": [
+        "Used inside another inbox",
+        "One, with others asked beside it",
+        "With the supplier’s answer at hand",
+        "Does not apply",
+        "Asks others, keeps the ticket",
+        "Two views, a count between them"
+      ],
+      "ticket-tied-to-a-bug": [
+        "The bug wakes them when fixed",
+        "One, with the bug beside it",
+        "Later, with all the others",
+        "All tied ones, once it is fixed",
+        "Work goes to another tool",
+        "Two views, status on the button"
       ]
     }
   },
@@ -236,7 +275,9 @@
     "Handing over without a note. The colleague reads forty messages, or asks the customer again.",
     "A rule that sends tickets to somebody on holiday. Pass over who is away, and say what happens when nobody is left.",
     "A target that nobody tried. Work out how many of last month’s tickets would have missed it before you promise it.",
-    "A macro that runs before anybody saw its steps. Show the reply filled in, and hold the email for some seconds."
+    "A macro that runs before anybody saw its steps. Show the reply filled in, and hold the email for some seconds.",
+    "A side question that takes the customer’s name and address with it. Send only what the supplier needs.",
+    "A bug is repaired and nobody tells the people who reported it. Keep them tied to it until they have heard."
   ],
   "usedIn": [
     "record-pages",
@@ -260,7 +301,10 @@
     "countdowns",
     "status-trackers",
     "message-templates",
-    "automation-builders"
+    "automation-builders",
+    "error-tracking",
+    "releases",
+    "problem-reports"
   ],
   "sources": [
     {
@@ -420,6 +464,22 @@
       "url": "https://support.zendesk.com/hc/en-us/articles/4408844187034",
       "publisher": "Zendesk",
       "howUsed": "A macro is a prepared reply and a list of changes that an agent applies by hand; personal or for everybody. Informed one-press-several-steps.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Creating side conversations with Zendesk APIs",
+      "url": "https://developer.zendesk.com/documentation/ticketing/managing-tickets/side-conversations/",
+      "publisher": "Zendesk",
+      "howUsed": "Agents write by email or chat to people outside the ticket, and the messages stay organised inside it. Informed side-conversation.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Jira for Tickets app",
+      "url": "https://www.intercom.com/help/en/articles/7918909-jira-for-tickets-app",
+      "publisher": "Intercom",
+      "howUsed": "Create or link an issue from a ticket, and get status changes and notes back; the status of the customer’s ticket does not change by itself. Informed ticket-tied-to-a-bug.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1612,6 +1672,241 @@
         "support",
         "crm",
         "commerce"
+      ]
+    },
+    {
+      "id": "side-conversation",
+      "name": "Side conversation in a ticket",
+      "usefulness": 48,
+      "origin": "sourced",
+      "idea": "Ask a supplier or colleague from inside the ticket. The customer does not see it.",
+      "bestFor": "Shops, property and travel, where the answer often lies with a supplier, a courier or another department",
+      "avoidWhen": "Somebody else should finish the ticket. Then hand it over",
+      "tradeoffs": {
+        "gains": [
+          "Question, answer and ticket stand together",
+          "The ticket has one owner all the time",
+          "The supplier needs no account, only email",
+          "The answer goes into the reply with one press"
+        ],
+        "costs": [
+          "Two places to write in, side by side",
+          "A ticket can hang on somebody who never answers",
+          "Easy to send more about the customer than needed"
+        ]
+      },
+      "seenIn": [
+        "Zendesk (side conversations)"
+      ],
+      "spec": {
+        "anatomy": [
+          "Left: the ticket as usual, with the reply to the customer at the bottom",
+          "Right, 480 px, on a grey ground: the side conversation. On top “All 2”, “Mark as done”, the subject, with whom, and “Hannah does not see this” with a crossed-out eye",
+          "Its messages, with attached files, and under each answer “Use in the answer”",
+          "Its own reply field, “Write to Northgate Joinery”, with a plain Send. The filled button belongs to the customer",
+          "The list: one row for each, with New answer, Waiting for an answer, Read or Done, and New",
+          "A new one: To (supplier, courier or colleague), Subject, Your question with the facts of the order filled in, and what to send along"
+        ],
+        "flow": [
+          "Press New, type a few letters of the name, choose",
+          "Add your question to the sentence that is there. The photos are ticked, the name and address are not",
+          "Send. It says to which address it went, and above the reply to the customer stands “Waiting for Northgate Joinery”",
+          "The answer lands beside the ticket with a mark, wherever you are in the inbox",
+          "Press “Use in the answer”: a reply for the customer is written from it. Read it, then send",
+          "Mark the side conversation as done"
+        ],
+        "behaviour": [
+          "Suppliers get an ordinary email and answer from their own mail. Colleagues get a message in the help desk",
+          "A ticket can have several at once, each with one subject",
+          "“Use in the answer” never sends. It adds to what is already in the field and can be undone",
+          "What the supplier wrote is put in words for the customer: no prices, no names from inside",
+          "Name and address go along only if you tick them",
+          "A new answer opens a ticket that was set to wait",
+          "Solving a ticket with an open side conversation asks whether to leave it open",
+          "No answer after a day: offer a reminder with the same words"
+        ],
+        "states": [
+          "default: an answer from the supplier is there",
+          "answer-used: the reply to the customer is written from it",
+          "list: two side conversations, one new, one done",
+          "ask: a new one, with facts filled in",
+          "waiting: sent, no answer yet",
+          "none: what it is for, and Ask somebody"
+        ],
+        "keyboard": [
+          "Enter in the side field: send. Shift and Enter: new line",
+          "Cmd or Ctrl and Enter: send to the customer, so that it never happens by a slip",
+          "Tab: from the ticket into the side conversation"
+        ],
+        "phone": "Two views. A button under the title, “Side conversations 1”, leads over, and an arrow back. “Use in the answer” jumps to the reply.",
+        "a11y": [
+          "The two fields have different names: “Write to Hannah” and “Write to Northgate Joinery”",
+          "A new answer is read out and does not move the focus",
+          "“Hannah does not see this” is text, not only an icon"
+        ],
+        "copy": [
+          "Always name the reader in the field: “Write to Northgate Joinery”",
+          "“Hannah does not see this” is clearer than “Internal”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The answer comes as a message; read it and go on to the reply"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "For the supplier it is an ordinary email with a ticket number in the subject"
+        },
+        {
+          "formFactor": "chat",
+          "ref": "",
+          "how": "A colleague is asked in the team’s chat, and the answer comes back to the ticket"
+        }
+      ],
+      "alternatives": [
+        "hand-over-a-conversation",
+        "question-by-question-reply",
+        "message-threads"
+      ],
+      "states": [
+        "default",
+        "answer-used",
+        "list",
+        "ask",
+        "waiting",
+        "none"
+      ],
+      "height": 800,
+      "width": "full",
+      "apps": [
+        "support",
+        "commerce",
+        "property",
+        "crm"
+      ]
+    },
+    {
+      "id": "ticket-tied-to-a-bug",
+      "name": "Ticket linked to a bug",
+      "usefulness": 43,
+      "origin": "sourced",
+      "idea": "Tie many tickets to one bug of the engineers, and tell all customers once it is fixed.",
+      "bestFor": "Software and online shops where support and engineers work in different tools",
+      "avoidWhen": "The fault is over in an hour. Then one answer to all linked tickets is enough",
+      "tradeoffs": {
+        "gains": [
+          "Engineers see how many customers wait",
+          "Nobody is forgotten when it is fixed",
+          "The ticket sleeps and does not count as late",
+          "Support reads the status without asking"
+        ],
+        "costs": [
+          "Two tools have to stay in step",
+          "A wrongly tied ticket hears about the wrong thing",
+          "Customers may wait for weeks and need a word in between"
+        ]
+      },
+      "seenIn": [
+        "Intercom (Jira for Tickets)"
+      ],
+      "spec": {
+        "anatomy": [
+          "Left: the ticket. Under the title: “Sleeps until the bug is fixed”",
+          "Right, 480 px: number of the bug as a link, its title, the team and its last word: “Today, 9:05 am: Found it. Out this afternoon.”",
+          "Four steps: Reported, Being fixed, Fixed, Customers told",
+          "How many customers wrote, in large type, what it is worth, and small bars of new tickets per day",
+          "“Message when it is fixed”, written now and marked “Not sent yet”",
+          "The tickets tied to it, four and then all",
+          "Not tied yet: a search through open bugs, filled in from the ticket, each with its number of tickets, and “Report a new bug”"
+        ],
+        "flow": [
+          "Open the ticket. The search already shows bugs with the same words",
+          "Press “Tie to it”. The ticket goes to sleep, and the number in the engineers’ tool goes up",
+          "Answer the customer that it is known, and write the later message while you have it in your head",
+          "An engineer marks the bug as fixed in their own tool",
+          "All 14 tickets open again, with the message ready. Read it once more, then “Send to 14 and solve”",
+          "Each customer gets their own email. An answer opens only that ticket"
+        ],
+        "behaviour": [
+          "Nothing goes out by itself when the bug is fixed. A person sends it, because “fixed” is not always true for everybody",
+          "A ticket is tied to one bug. A bug has any number of tickets",
+          "The engineers see the number of customers, how many are new today and the newest words, not the names",
+          "Tying, taking off and sending can be undone, sending for 10 seconds",
+          "A place in the message that cannot be filled in stops the sending",
+          "If the bug is opened again, the tickets that were told get a mark, and nobody is written to",
+          "If the other tool does not answer, the last status stays with its time, and nothing is sent",
+          "After two weeks without a fix, suggest a word to the customers"
+        ],
+        "states": [
+          "default: tied, being fixed, message prepared",
+          "not-tied: bugs with the same words",
+          "seen-by-engineers: the bug in the other tool, with the number of customers",
+          "fixed: tickets open again, message to all 14",
+          "customers-told: sent and solved",
+          "tracker-silent: no connection, last heard from at 7:15 am"
+        ],
+        "keyboard": [
+          "Tab: search, results, or number of the bug, message, tickets, send",
+          "Enter on the number: how the engineers see it",
+          "Escape: close it"
+        ],
+        "phone": "Two views. A button under the title shows the bug and its status, “WEB-482, being fixed”. Send stands at the bottom over the full width.",
+        "a11y": [
+          "The steps are a list, and the present one has aria-current=\"step\"",
+          "The bars have a sentence with the number for each day",
+          "After sending, the focus is on the title of the bug"
+        ],
+        "copy": [
+          "Tell customers what was wrong, that it works again, and what they can do now. No number of the bug",
+          "The button has the number of people in it"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "“WEB-482 is fixed. 14 customers wait for a word”, with Read and send"
+        },
+        {
+          "formFactor": "chat",
+          "ref": "",
+          "how": "The same message in the channel of the support team"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "What the customer gets: one personal email, no ticket language"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "Only “fixed”, with Later"
+        }
+      ],
+      "alternatives": [
+        "linked-incident-tickets",
+        "error-tracking",
+        "problem-reports",
+        "releases"
+      ],
+      "states": [
+        "default",
+        "not-tied",
+        "seen-by-engineers",
+        "fixed",
+        "customers-told",
+        "tracker-silent"
+      ],
+      "height": 800,
+      "width": "full",
+      "apps": [
+        "support",
+        "commerce",
+        "projects",
+        "any"
       ]
     }
   ],

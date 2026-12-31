@@ -3,7 +3,7 @@
 
 Puts one large search field in the middle, with recent items under it.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Thousands of records and people who arrive with a name, a number or a word
@@ -88,6 +88,7 @@ The title stands at the left and the field takes the full width. The keyboard do
 - [Global search in the top bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.
 - [Grouped global search](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes/everything-by-kind.md) in Search and results: One search over customers, orders, items and suppliers, grouped by kind.
 - [AI assistant pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages.md): Ask an AI for something, follow the answer, and find it again later.
+- Alternative to [New tab page](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages/new-tab-page.md): Opens with every new tab: one search field, the sites you use most and your own links.
 
 ## Tested by agents, not by people
 

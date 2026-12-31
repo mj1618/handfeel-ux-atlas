@@ -97,8 +97,8 @@ The player stays at the top, the search field sticks under it, and the text scro
 - [Recording with chapters](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages/chaptered-recording-page.md): The recording is a list of named parts with pictures. Press one to play only that.
 - [Player with timed comments](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages/player-with-timed-comments.md): Comments hang at their second: faces on the time line, the talk beside the video.
 - [Audio player with transcript](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/sound-with-its-words.md) in File viewers, galleries and players: The words light up as they are spoken; press a word to hear it, search to jump there.
+- Alternative to [Video tutorials by topic](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres/short-films-by-topic.md) in Help centres, articles and portals: Short videos, one job each, sorted by topic, with the steps beside them as text.
 - Alternative to [Video with chapters beside it](https://mj1618.github.io/handfeel-ux-atlas/index/types/videos-in-pages/video-beside-chapters.md) in Videos inside a page: The parts of the film stand beside it with name and time; press one to start there.
-- Alternative to [Subtitles and captions with a style panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players/subtitles-and-captions.md) in Audio and video players: Speech and sounds as words on the video. Choose language, size and background beside it.
 
 ## Tested by agents, not by people
 

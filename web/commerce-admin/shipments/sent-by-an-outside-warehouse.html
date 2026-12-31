@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orders sent by an outside warehouse</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; }
+.wrap { max-width: 1120px; margin-inline: auto; width: 100%; }
+h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; text-wrap: balance; } h2 { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); } h1:focus, h2:focus { outline: none; }
+.head { display: grid; gap: 4px; } .head p, .mute { color: var(--text-muted); } .small { font-size: var(--fs-13); line-height: var(--lh-13); } .warn { color: var(--warn); } .bad { color: var(--bad); }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 48px; align-items: start; } .cols > * { min-width: 0; }
+.blk { display: grid; gap: 12px; } .blk > * { min-width: 0; } .blk + .blk { margin-top: 32px; } .blk[hidden] { display: none; }
+.side { display: grid; gap: 16px; padding: 20px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); position: sticky; top: 24px; } .side .ui-totals { width: 100%; }
+.big { font: var(--fw-strong) 28px/34px var(--font-display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.after { display: grid; gap: 24px; max-width: 640px; }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: 28px; } .side { position: static; } }
+@media (max-width: 640px) { h1 { font-size: 22px; line-height: 28px; } main:has(.go) { padding-bottom: 104px; } .go { position: fixed; z-index: 4; inset: auto 0 0; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line-press); background: var(--surface); } }
+
+body { background: var(--bg); } .wrap { max-width: 1080px; } .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 4px 20px; min-width: 0; } .panel .ui-tablewrap { margin: 0; }
+.lab { display: none; } .why { display: block; color: var(--bad); font-size: var(--fs-13); line-height: 18px; white-space: normal; } .acts { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; } td .ui-status { white-space: nowrap; } .conn { display: inline-flex; align-items: center; gap: 6px; } .conn .ui-icon { color: var(--good); } .conn.is-off .ui-icon { color: var(--bad); }
+@media (max-width: 640px) { .lab { display: inline; } .panel { padding: 0 16px; } .acts { justify-content: flex-start; } }
+</style>
+</head>
+<body>
+<main class="ui-page wrap">
+  <header class="ui-spread"><div class="head"><h1 id="h" tabindex="-1">Northgate Storage</h1><p class="conn" id="conn"></p></div><div class="go" data-ui-foot><button class="ui-btn ui-btn--primary ui-btn--lg" id="hand" style="width:100%"></button></div></header>
+  <div id="off" hidden><div class="ui-alert ui-alert--bad"><i data-ui-icon="offline"></i><div class="ui-alert__body"><p class="ui-alert__title">No answer from Northgate since 9:05 am</p><p>What you hand over now waits here and goes out when they answer. What you see below may be old.</p></div><button class="ui-btn ui-btn--sm" id="retry">Try again</button></div></div>
+  <div class="ui-tabs" role="tablist" aria-label="Northgate Storage"><button class="ui-tab" role="tab" id="to" aria-controls="orders" data-value="orders">Orders</button><button class="ui-tab" role="tab" id="ts" aria-controls="stock" data-value="stock">Stock count <span class="ui-tab__n" id="dn"></span></button></div>
+  <div id="orders" class="ui-stack"><div class="ui-figs" role="tablist" aria-label="Orders by state" id="figs"></div><section class="panel" id="op" role="tabpanel" aria-label="Orders"><div class="ui-tablewrap"><table class="ui-table ui-table--reflow ui-table--roomy" id="ot"><thead><tr><th>Order</th><th>Items</th><th>State</th><th></th></tr></thead><tbody id="rows"></tbody></table></div><div class="ui-empty" id="none" hidden></div></section></div>
+  <div id="stock" class="ui-stack" hidden><p class="mute" id="when"></p><section class="panel"><div class="ui-tablewrap"><table class="ui-table ui-table--reflow ui-table--roomy"><thead><tr><th>Product</th><th class="is-num">You say</th><th class="is-num">They say</th><th>Difference</th><th></th></tr></thead><tbody id="srows"></tbody></table></div></section></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="fix" aria-labelledby="fixt"><button class="ui-sheet__grip" type="button"></button><form id="ff" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="fixt">Correct the address</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><p class="mute" id="fixp"></p><div class="ui-field"><label class="ui-label" for="ad">Street and number</label><input class="ui-input" id="ad" autocomplete="off" autofocus aria-describedby="ade"><p class="ui-error" id="ade" hidden><i data-ui-icon="alert sm"></i><span>Add the house number</span></p></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Hand over again</button></div></form></dialog>
+<script>
+{
+  /* The same shop as in the other options. Northgate Storage packs and ships for it. */
+  const by = (id) => document.getElementById(id), esc = ui.escape, some = (n, a, b = a + 's') => `${n} ${n === 1 ? a : b}`;
+  const ST = { new: ['To hand over', ''], asked: ['Handed over', ''], taken: ['Being packed', 'ui-status--part'], sent: ['Sent', 'ui-status--done'], refused: ['Refused', 'ui-status--stopped ui-status--bad'] }, ORDER = ['refused', 'new', 'asked', 'taken', 'sent'];
+  const O0 = [['4171', 'Priya Raman', '1 dinner set', 'refused', 'The address has no house number', 'address'], ['4168', 'Kiln Lane Guesthouse', '6 dinner sets', 'refused', 'They have only 4', 'stock'], ['4182', 'Margaux Oyelaran', '4 products, 9 items', 'new', 'Placed yesterday'], ['4183', 'Tom Abara', '1 desk lamp', 'new', 'Placed today'], ['4185', 'Bellbird Primary School', '12 cushion covers', 'new', 'Placed today'], ['4180', 'Ailsa McKinnon', '2 wool throws', 'asked', 'Handed over 8:40 am'], ['4179', 'Jonas Weller', '1 desk lamp', 'taken', 'Leaves today'], ['4176', 'Grace Okonkwo', '3 cushion covers', 'taken', 'Leaves today'], ['4174', 'Elena Marsh', '1 wool throw', 'sent', 'Tracking NG 5520 118'], ['4173', 'Harbour View Holiday Apartments', '2 dinner sets, 8 cushion covers', 'sent', 'Tracking NG 5520 104'], ['4170', 'Sam Whitlock', '1 desk lamp', 'sent', 'Tracking NG 5519 987']];
+  const S0 = [['Desk lamp, brass', 24, 24, '', 0], ['Wool throw, charcoal', 9, 8, 'sent this morning', 1], ['Linen cushion cover, 50 × 50 cm', 30, 27, 'no reason found', 0], ['Dinner set, 16 pieces', 6, 4, 'no reason found', 0]];
+  let O, S, only, off, timer, target;
+  const n = (st) => O.filter((o) => o.st === st).length, unclear = () => S.filter((s) => s.a !== s.b && !s.ok).length;
+  const acts = (o) => ({ refused: o.fix === 'address' ? `<button class="ui-btn ui-btn--sm" data-do="fix">Correct the address</button>` : `<button class="ui-btn ui-btn--sm" data-do="own">Send it ourselves</button>`, asked: '<button class="ui-btn ui-btn--sm" data-do="back">Take back</button>', taken: o.stop ? '' : '<button class="ui-btn ui-btn--sm" data-do="stop">Ask to stop it</button>' }[o.st] ?? '');
+  function draw() {
+    const a = document.activeElement?.closest?.('[data-id]')?.dataset.id;
+    by('conn').className = `conn${off ? ' is-off' : ''}`; by('conn').innerHTML = off ? `${ui.icon('x-circle', 'sm')}Not connected` : `${ui.icon('check-circle', 'sm')}Connected, last answer 2 minutes ago`; by('off').hidden = !off;
+    by('figs').innerHTML = [['all', O.length, 'All'], ...ORDER.map((k) => [k, n(k), ST[k][0]])].map(([k, c, l]) => `<button class="ui-fig ${k === 'refused' && c ? 'ui-fig--bad' : ''}" role="tab" data-value="${k}" aria-controls="op" aria-selected="${only === k}"><b>${c}</b><span>${l}</span></button>`).join(''); rows();
+    const h = n('new'); by('hand').disabled = !h; by('hand').textContent = h ? `Hand over ${some(h, 'order')}` : O.length ? 'All handed over' : 'Nothing to hand over';
+    by('dn').textContent = unclear() || ''; by('dn').hidden = !unclear(); by('when').textContent = off ? 'Both counts are from 6:00 am yesterday. Theirs may be old.' : 'Both counts are from 6:00 am today, so they can be compared.';
+    by('srows').innerHTML = S.map((s, i) => { const d = s.b - s.a; return `<tr data-id="s${i}"><td data-m="title">${s.n}</td><td class="is-num" data-m="meta"><span class="lab">You </span>${s.a}</td><td class="is-num" data-m="end"><span class="lab">They </span>${s.b}</td><td data-m="status">${!d ? '<span class="mute">Same</span>' : s.ok ? `<span class="mute">${Math.abs(d)} ${d < 0 ? 'fewer' : 'more'}, ${s.why}</span>` : `<span class="warn">${Math.abs(d)} ${d < 0 ? 'fewer' : 'more'}, ${s.why}</span>`}</td><td data-m="status-end">${!d || s.ok ? '' : `<span class="acts"><button class="ui-btn ui-btn--sm" data-use="${i}" aria-label="Use ${s.b} for ${esc(s.n)}">Use ${s.b}</button>${s.asked ? '<span class="mute small">Asked to count again</span>' : `<button class="ui-btn ui-btn--sm" data-ask="${i}" aria-label="Ask them to count ${esc(s.n)}">Ask to count</button>`}</span>`}</td></tr>`; }).join('');
+    if (a) document.querySelector(`[data-id="${a}"] button`)?.focus(); }
+  function rows() { const r = ORDER.flatMap((k) => O.filter((o) => o.st === k)).filter((o) => only === 'all' || o.st === only); by('ot').hidden = !r.length; by('none').hidden = !!r.length; by('none').innerHTML = O.length ? `<h3>No orders here</h3><p>Nothing is in “${ST[only]?.[0] ?? ''}” now.</p>` : '<h3>No orders for Northgate yet</h3><p>Orders with products that lie there show up here by themselves.</p>';
+    by('rows').innerHTML = r.map((o) => `<tr data-id="${o.id}"><td data-m="title"><span class="ui-two ui-two--wrap"><span>${esc(o.who)}</span><small>#${o.id}</small></span></td><td data-m="meta">${o.what}</td><td data-m="status"><span class="ui-status ${ST[o.st][1]}">${o.stop ? 'Asked to stop' : ST[o.st][0]}</span><span class="${o.st === 'refused' ? 'why' : 'small mute'}" style="display:block">${o.note}</span></td><td data-m="status-end"><span class="acts">${acts(o)}</span></td></tr>`).join(''); }
+  function hand(list) { list.forEach((o) => { o.was = [o.st, o.note]; o.st = 'asked'; o.note = off ? 'Waits for the connection' : 'Handed over just now'; }); if (only !== 'all') only = 'asked'; draw(); ui.toast(`${some(list.length, 'order')} handed over`, { action: 'Undo', onAction() { clearTimeout(timer); list.forEach((o) => { [o.st, o.note] = o.was; }); draw(); } });
+    clearTimeout(timer); if (!off) timer = setTimeout(() => { list.forEach((o) => { if (o.st === 'asked') { o.st = 'taken'; o.note = 'Leaves tomorrow'; } }); if (only === 'asked') only = 'taken'; draw(); ui.say('Northgate took the orders'); }, 7000); }
+  document.addEventListener('ui:change', (e) => { if (e.target.closest('#figs')) { only = e.detail.value; rows(); } });
+  document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const o = O.find((x) => x.id === b.closest('tr')?.dataset.id);
+    if (b.id === 'hand') hand(O.filter((x) => x.st === 'new'));
+    if (b.id === 'retry') { b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); off = false; draw(); by('h').focus(); ui.toast('Northgate answers again', { kind: 'good' }); }, 900); }
+    if (b.dataset.do === 'fix') { target = o; by('fixp').textContent = `Order #${o.id}, ${o.who}. Northgate wrote: “${o.note}”`; by('ad').value = 'Station Street, Fairfield'; by('ade').hidden = true; by('ad').removeAttribute('aria-invalid'); ui.open('fix', b); }
+    if (b.dataset.do === 'own') { const at = O.indexOf(o); O.splice(at, 1); draw(); by('h').focus(); ui.toast(`#${o.id} is in your own packing list now`, { action: 'Undo', onAction() { O.splice(at, 0, o); draw(); } }); }
+    if (b.dataset.do === 'back') { const was = [o.st, o.note]; o.st = 'new'; o.note = 'Taken back'; draw(); ui.toast(`#${o.id} is taken back`, { action: 'Undo', onAction() { [o.st, o.note] = was; draw(); } }); }
+    if (b.dataset.do === 'stop') { o.stop = true; o.note = 'They can still say no'; draw(); by('h').focus(); ui.toast(`Northgate is asked to stop #${o.id}`); }
+    if (b.dataset.use) { const s = S[+b.dataset.use], was = s.a; s.a = s.b; draw(); by('ts').focus(); ui.toast(`Your count is ${s.b} now`, { action: 'Undo', onAction() { s.a = was; draw(); } }); }
+    if (b.dataset.ask) { S[+b.dataset.ask].asked = true; draw(); ui.toast('Northgate is asked to count again'); } });
+  by('ff').addEventListener('submit', (e) => { e.preventDefault(); if (!/\d/.test(by('ad').value)) { by('ade').hidden = false; by('ad').setAttribute('aria-invalid', 'true'); return by('ad').focus(); } ui.close('fix'); hand([target]); by('h').focus(); });
+  function show() { clearTimeout(timer); const s = ui.state; O = O0.map(([id, who, what, st, note, fix]) => ({ id, who, what, st, note, fix })); S = S0.map(([n, a, b, why, ok]) => ({ n, a, b, why, ok })); only = 'all'; off = s === 'no-answer'; if (s === 'refused') only = 'refused'; if (s === 'no-orders') O = []; if (s === 'counts-match') S.forEach((x) => { x.a = x.b; }); draw(); if (s === 'stock-count' || s === 'counts-match') queueMicrotask(() => by('ts').click()); }
+  document.addEventListener('ui:state', show); show(); addEventListener('load', () => { if (['stock-count', 'counts-match'].includes(ui.state)) by('ts').click(); });
+}
+</script>
+</body>
+</html>

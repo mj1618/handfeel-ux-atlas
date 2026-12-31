@@ -4,7 +4,7 @@
 Decide what an AI may use, remember and do, and see it again later.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-10 options, most useful first. Usefulness 49 of 100, which is how likely a normal product needs this. Also called: AI configuration, AI preferences, AI privacy, AI feature controls, AI admin controls, turn AI off, bring your own key, BYOK, own API key, model settings, AI memory, system prompt, personalisation, connectors, MCP servers, model training opt-out, local or cloud AI, on-device AI, process data only on device, private or cloud mode, AI processing location, agent skills, AI skills library, AI plug-ins, skill library, AI know-how documents, save a job as a skill, on-device or cloud AI, local, mixed or cloud, process only on this device, AI privacy mode.
+11 options, most useful first. Usefulness 49 of 100, which is how likely a normal product needs this. Also called: AI configuration, AI preferences, AI privacy, AI feature controls, AI admin controls, turn AI off, bring your own key, BYOK, own API key, model settings, AI memory, system prompt, personalisation, connectors, MCP servers, model training opt-out, local or cloud AI, on-device AI, process data only on device, private or cloud mode, AI processing location, agent skills, AI skills library, AI plug-ins, skill library, AI know-how documents, save a job as a skill, on-device or cloud AI, local, mixed or cloud, process only on this device, AI privacy mode, agent browser cookies, cookie manager for an agent, logged-in sites of an agent, saved sign-ins, browser sessions of an assistant, cloud browser sign-in, agent logins.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -19,6 +19,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people try the assistant before they set anything up: **Connect an app in the chat** (`connect-in-chat`). It asks for one app at the moment it is needed, and the reason is the question they just typed.
 - If a whole kind of job has to be done the same way each time: a letter, a check, a report: **Skills the AI can load** (`skills-it-can-load`). The know-how is one document that opens by itself when it fits. Rules hold single wishes, and saved prompts have to be started by hand.
 - If people ask what leaves their computer, or some work must never leave it: **Choose where the AI runs** (`where-the-ai-runs`). Three places with what each one sends, how fast it is and what it costs, and a stricter one for a single project or call.
+- If the assistant works in a browser of its own, on sites that need a sign-in: **Sites it is signed in to** (`sites-it-is-signed-in-to`). You sign in yourself, see where it can act as you, and end it with one press.
 
 ## Compare
 
@@ -33,6 +34,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Connect an app in the chat | One app, for this question | Each person | In the middle of work | Two presses | Asking before showing worth |
 | AI training consent | May chats train the AI | Each person, or the company | At first use | One press | Yes made easier than no |
 | AI rules list | Single wishes, per task | Person and company | After a repeated mistake | Seconds per rule | Rules that contradict |
+| Sites it is signed in to | Where it is signed in | Each person | When a job needs a site | A minute per site | Signed in means everything |
 | Choose where the AI runs | What leaves the computer | Each person, or the company | Once, then per project | One press, or a download | “Private” that still sends something |
 
 ## Options
@@ -82,7 +84,12 @@ Asked once, at first use: may your chats improve the AI? Two equal answers, chan
 Standing wishes as single rules, each with a switch and the task it is for. Best for: Teams and heavy users with more than about five wishes, or different wishes per task. Avoid when: Someone only wants shorter answers; two text fields are quicker.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings/ai-rules-list.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-settings/previews/ai-rules-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-settings/previews/ai-rules-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-settings/ai-rules-list.html)
 
-### 10. Choose where the AI runs (`where-the-ai-runs`)
+### 10. Sites it is signed in to (`sites-it-is-signed-in-to`)
+
+A list of the sites its browser is signed in to, with one press to sign out. Best for: Assistants that work in a browser of their own on sites without a connection. Avoid when: The other system can be connected properly: a connection says exactly what it may do.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings/sites-it-is-signed-in-to.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-settings/previews/sites-it-is-signed-in-to.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-settings/previews/sites-it-is-signed-in-to-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-settings/sites-it-is-signed-in-to.html)
+
+### 11. Choose where the AI runs (`where-the-ai-runs`)
 
 On this computer, mixed or cloud: three cards with what leaves, how fast and what it costs. Best for: Products that can work with a model on the device: notes, calls, email, writing, health, law. Avoid when: Everything runs in your cloud anyway. Then a card with one choice is only an advert.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings/where-the-ai-runs.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-settings/previews/where-the-ai-runs.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-settings/previews/where-the-ai-runs-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-settings/where-the-ai-runs.html)
@@ -103,6 +110,7 @@ On this computer, mixed or cloud: three cards with what leaves, how fast and wha
 - Settings that a company has locked shown as if they were broken. Say who decided.
 - “Private mode” that still sends some jobs to a cloud. Say for each job where it runs.
 - A skill without a line on when to use it. It is never opened, and nobody finds out why.
+- Asking for a password in the chat. The person types it on the site’s own page, and the assistant does not look.
 
 ## Often used with it
 

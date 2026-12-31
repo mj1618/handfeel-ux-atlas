@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo account by role</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* The form is the page: one card in the middle */
+  .door { --h-lg: 44px; min-height: 100dvh; display: grid; justify-items: center; align-content: start; padding: 56px 20px 24px; }
+  .door__side { width: 100%; max-width: 432px; display: flex; flex-direction: column; }
+  body { background: var(--bg); }
+  .box { padding: 32px; border: 1px solid var(--line); border-radius: calc(var(--r-lg) + 4px); background: var(--surface); }
+  .brand { white-space: nowrap; display: flex; align-items: center; gap: 10px; font-size: var(--fs-16); font-weight: var(--fw-strong); letter-spacing: -.01em; }
+  .brand svg { width: 28px; height: 28px; flex: none; border-radius: 7px; background: var(--primary); color: var(--on-primary); }
+  .step { display: grid; gap: 20px; margin-top: 24px; }
+  .step :is(.ui-input, .ui-control):not(.ui-input--code) { font-size: var(--fs-16); } .step .ui-btn--lg { font-size: 15px; }
+  .step h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; outline: 0; }
+  .step h1 + p { margin: 6px 0 0; color: var(--text-muted); text-wrap: pretty; }
+  .step form { display: grid; gap: 16px; }
+  .step p { margin: 0; text-wrap: pretty; }
+  .step .ui-error, .slot { min-height: 18px; }
+  .slot { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .slot--warn { color: var(--warn); }
+  .step .ui-field:has(> .slot:empty) { margin-bottom: -4px; } /* the empty message line is not extra air */
+  .between { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  form > .between { margin-top: -4px; }
+  .foot { color: var(--text-muted); }
+  .textbtn { position: relative; padding: 0; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; }
+  .textbtn::before { content: ""; position: absolute; inset: -4px -2px; }
+  @media (max-width: 640px) { .textbtn::before { inset: -12px -4px; } }
+  .long { overflow-wrap: anywhere; }
+  .ui-btn[aria-busy="true"] { color: transparent; }
+  .you { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 12px; border-radius: var(--r-md); background: var(--bg); }
+  .you > .ui-icon { color: var(--text-muted); }
+  .you > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .try { padding-top: 12px; display: flex; justify-content: center; color: var(--text-muted); font-size: var(--fs-13); }
+  .try .ui-btn { color: var(--text-muted); }
+  #tries { max-width: min(340px, calc(100vw - 32px)); }
+  @media (max-width: 480px) { .door { padding: 0; background: var(--surface); } .door__side { min-height: 100dvh; } .box { padding: 24px 20px; border: 0; border-radius: 0; } .try { margin-top: auto; padding-bottom: 12px; } }
+
+  /* Inside: the page that was asked for */
+  .in { min-height: 100dvh; background: var(--surface); }
+  .in .ui-navbar { display: flex; }
+  .in main { max-width: 760px; margin: 0 auto; padding: 40px 24px 56px; display: grid; gap: 28px; }
+  .in h1 { margin: 0; font-size: var(--fs-32); line-height: 40px; letter-spacing: -.022em; font-weight: var(--fw-strong); outline: 0; }
+  .in h1 + p { margin: 4px 0 0; color: var(--text-muted); }
+  .in__ok { display: flex; gap: 8px; margin: 0; } .in__ok .ui-icon { color: var(--good); }
+  .in__table { overflow-x: auto; }
+  @media (max-width: 640px) { .in .ui-navbar { padding: 0 16px; } .in .ui-navbar__links { display: none; } .in main { padding: 24px 16px 40px; gap: 24px; } .in h1 { font-size: var(--fs-24); line-height: 32px; } }
+
+  .bill { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; } .bill > div { flex: 1 1 260px; min-width: 0; }
+  .in .ui-table :is(th, td):not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; } .in tfoot :is(th, td) { font-weight: var(--fw-strong); border-bottom: 0; } .in tfoot th { text-align: left; }
+  @media (max-width: 480px) { .in .ui-table :is(th, td):nth-child(2) { display: none; } }
+
+  /* Stand-in for somebody else's site: another address, another look */
+  .away { min-height: 100dvh; display: grid; grid-template-rows: auto 1fr; background: var(--bg); }
+  .away__bar { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-bottom: 1px solid var(--line); background: var(--surface-2); font-size: var(--fs-13); }
+  .away__card { width: min(400px, calc(100% - 32px)); margin: 48px auto; align-self: start; padding: 28px; display: grid; gap: 20px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+  .away__card h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; outline: 0; } .away__card p { margin: 0; } .away__card ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+  .away__card .ui-btn { --_h: 40px; } .away__acts { display: grid; gap: 8px; }
+  @media (max-width: 640px) { .away__card { margin-top: 24px; padding: 20px; } .away__card .ui-btn { --_h: 44px; } }
+  /* this option: one button for each role, and a bar that says you are in the demo */
+  .door__side { max-width: 480px; } .roles { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; } .roles button { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 68px; padding: 10px 16px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; text-align: left; cursor: pointer; } .roles button:hover { background: var(--wash-1); } .roles button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .roles .ui-two { flex: 1; min-width: 0; } .roles b { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-medium); } .roles button > .ui-icon:last-child { color: var(--text-muted); } .roles [aria-busy=true] { color: var(--text-muted); }
+  .wipe { display: flex; gap: 8px; } .wipe .ui-icon { flex: none; color: var(--text-muted); }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 8px 24px; background: var(--strong); color: var(--on-strong); line-height: 20px; } .bar p { margin: 0; flex: 1 1 260px; } .bar .ui-btn { --_h: 32px; } .bar .ui-row { gap: 8px; flex-wrap: wrap; }
+  .in main { gap: 24px; } .bills { display: grid; } .bills li { list-style: none; } ul.bills { margin: 0; padding: 0; border-top: 1px solid var(--line); } .bills li { display: grid; grid-template-columns: minmax(0, 1fr) auto 124px; gap: 4px 16px; align-items: center; min-height: 60px; padding: 8px 0; border-bottom: 1px solid var(--line); } .bills .ui-btn { justify-self: end; } .till { display: grid; gap: 20px; max-width: 360px; } .till .ui-control .ui-input { font-size: 32px; height: 64px; }
+  @media (max-width: 640px) { .bar { padding: 10px 16px; } .bar .ui-btn { --_h: 40px; } .bills li { grid-template-columns: minmax(0, 1fr) auto; } .bills li > :nth-child(3) { grid-column: 1 / -1; justify-self: start; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<div class="door" id="door">
+  <div class="door__side">
+    <div class="box"><div class="brand"><span id="mark" style="display: contents"></span>Plainbook</div><main class="step" id="step"></main></div>
+    <div class="try"><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-menu="tries">Things to try in this demo</button><div class="ui-menu" id="tries" popover></div></div>
+  </div>
+</div>
+<div class="in" id="inside" hidden></div>
+<div class="away" id="away" hidden></div>
+<div id="extra"></div>
+<!-- handfeel:component:end -->
+<script>
+  const $ = (s, at = document) => at.querySelector(s), esc = ui.escape, I = ui.icon;
+  const LOGO = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 10h9M9 16h14M9 22h11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>';
+  const known = { 'anna@keller.example': { name: 'Anna Keller', password: 'quarterly-report' }, 'ben@postbox.example': { name: 'Ben Okafor' }, 'anna@northfield.example': { name: 'Anna Keller' } };
+  const nameOf = (email) => known[email]?.name ?? email.split('@')[0].split(/[._-]+/).filter(Boolean).map((w) => w[0].toUpperCase() + w.slice(1)).join(' ');
+  const letters = (name) => name.split(' ').map((w) => w[0].toUpperCase()).slice(0, 2).join('');
+  const now = { email: '', wrong: 0 }; // what this visit remembers
+  const views = {}, acts = {};
+  let timers = [];
+  const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+  const every = (fn, ms) => { const t = setInterval(() => fn(() => clearInterval(t)), ms); timers.push(t); };
+  const calm = () => { timers.forEach((t) => { clearTimeout(t); clearInterval(t); }); timers = []; $('#extra').replaceChildren(); };
+
+  /** Puts a step on the page. Focus goes to the field to fill in, otherwise to the title. */
+  function show(name, data = {}) {
+    calm(); deeper(name); Object.assign(now, data); now.view = name;
+    $('#inside').hidden = true; $('#away').hidden = true; $('#door').hidden = false;
+    $('#step').innerHTML = views[name](); land($('#step'));
+  }
+  let first = true, deep = false;
+  /** Back in the browser goes to the first step, instead of off the page halfway. */
+  function deeper(name) { if (first || deep || name === START || name === 'one') return; deep = true; history.pushState({ step: 1 }, ''); }
+  window.addEventListener('popstate', () => { deep = false; if (!$('#inside').hidden) return; if (typeof stepBack === 'function') stepBack(); else if (typeof leaving === 'function') leaving(); else show(START); });
+  function land(at) {
+    window.scrollTo(0, 0);
+    if (first && window.parent !== window) { first = false; return; } // never take focus from the page around the demo
+    first = false; const to = $('[data-focus]', at) ?? $('h1', at); if (!to) return;
+    if (to.matches('h1')) to.tabIndex = -1; to.focus({ preventScroll: true });
+    if (to.matches('input') && to.value) to.select(); // a remembered address is replaced by typing
+  }
+  const title = (h, p) => `<header><h1>${h}</h1>${p ? `<p>${p}</p>` : ''}</header>`;
+  const PLACE = 'To see invoice INV-1042';
+
+  const emailField = ({ label = 'Email', focus = false, auto = 'username' } = {}) => `<div class="ui-field"><label class="ui-label" for="email">${label}</label><input class="ui-input" id="email" name="email" type="email" autocomplete="${auto}" autocapitalize="none" spellcheck="false" value="${esc(now.email)}"${focus ? ' data-focus' : ''}></div>`;
+  const passwordField = ({ label = 'Password', focus = false, auto = 'current-password', hint = '' } = {}) => `<div class="ui-field"><label class="ui-label" for="password">${label}</label><div class="ui-control"><input class="ui-input" id="password" name="password" type="password" autocomplete="${auto}" aria-describedby="slot"${focus ? ' data-focus' : ''}><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-reveal="password" aria-label="Show password">${I('eye')}</button></div><p class="slot" id="slot" data-hint="${esc(hint)}">${hint}</p></div>`;
+  const you = (icon = 'mail') => `<div class="you">${I(icon)}<span>${esc(now.email)}</span><button type="button" class="textbtn ui-link" data-do="change">Change<span class="ui-sr"> the address</span></button></div>`;
+
+  /** One message per field, under it, in a line that is always there so the button below does not jump. */
+  function complain(input, text) {
+    const f = input.closest('.ui-field'); $('.ui-error', f)?.remove(); const slot = $('.slot', f); if (slot) slot.hidden = true;
+    f.insertAdjacentHTML('beforeend', `<p class="ui-error" id="${input.id}-error">${I('alert', 'sm')}<span>${text}</span></p>`);
+    input.setAttribute('aria-invalid', true); input.setAttribute('aria-describedby', `${input.id}-error`); input.focus(); window.hf?.announce(text);
+  }
+  function clear(input) {
+    if (!input.hasAttribute('aria-invalid')) return; const f = input.closest('.ui-field'); $('.ui-error', f)?.remove();
+    const slot = $('.slot', f); if (slot) slot.hidden = false; input.removeAttribute('aria-invalid'); if (slot) input.setAttribute('aria-describedby', 'slot'); else input.removeAttribute('aria-describedby');
+  }
+  function readEmail(input) {
+    const v = input.value.trim(); input.value = v;
+    if (!v) { complain(input, 'Enter your email address.'); return null; }
+    if (v.split('@').length > 2) { complain(input, 'There are two addresses here. Keep one.'); return null; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { complain(input, 'This needs an @ and an ending, like name@postbox.example.'); return null; }
+    return (now.email = v.toLowerCase());
+  }
+  /** The button turns while we wait, and nothing can be sent twice. */
+  function work(button, then, ms = 900) {
+    button.setAttribute('aria-busy', true); button.closest('form')?.querySelectorAll('input').forEach((i) => { i.readOnly = true; });
+    window.hf?.announce('One moment'); if (then) later(then, ms);
+  }
+  document.addEventListener('submit', (e) => { e.preventDefault(); const b = $('[type=submit]', e.target); if (b.getAttribute('aria-busy') === 'true' || b.getAttribute('aria-disabled') === 'true') return; acts[e.target.dataset.do](e.target, b); });
+  document.addEventListener('click', (e) => { const b = e.target.closest('button[data-do], a[data-do]'); if (!b || b.getAttribute('aria-busy') === 'true') return; e.preventDefault(); acts[b.dataset.do](b, b); });
+  document.addEventListener('input', (e) => e.target.matches('.step input, #mobile') && clear(e.target));
+  document.addEventListener('keyup', (e) => {
+    const s = $('#slot'); if (e.target.id !== 'password' || !s || !e.getModifierState) return; const on = e.getModifierState('CapsLock');
+    s.textContent = on ? 'Caps Lock is on.' : s.dataset.hint; s.classList.toggle('slot--warn', on);
+  });
+  acts.joinpage = () => ui.toast('Creating an account is its own page: see Sign-up in this index.', { kind: 'info' });
+
+  /** Signed in: straight to the page that was asked for. */
+  function arrive(o = {}) {
+    calm(); $('#door').hidden = true; $('#away').hidden = true; const at = $('#inside'); at.hidden = false;
+    const p = { email: now.email || 'anna@keller.example', note: '', ...o }; p.name ??= nameOf(p.email); 
+    at.innerHTML = `<header class="ui-navbar"><span class="brand">${LOGO}Plainbook</span><div class="ui-navbar__end"><button type="button" class="ui-btn ui-btn--ghost" data-ui-menu="me"><span class="ui-avatar ui-avatar--sm ui-avatar--${p.colour ?? 1}">${letters(p.name)}</span><span class="ui-truncate" style="max-width: min(150px, 32vw)">${esc(p.name)}</span>${I('chevron-down', 'sm')}</button></div></header>
+      <div class="ui-menu" id="me" popover><div class="ui-menu__label long">${esc(p.email)}</div><button class="ui-menu__item" data-do="leave">${I('logout')}<span>Sign out</span></button></div>
+      <main><p class="in__ok">${I('check-circle')}<span>Signed in as ${esc(p.name)}.${p.note ? ` ${p.note}` : ''}</span></p>${invoice()}</main>`;
+    window.hf?.announce(`Signed in as ${p.name}`); land(at);
+  }
+  acts.leave = () => { $('#inside').replaceChildren(); window.hf?.announce('Signed out'); if (typeof leaving === 'function') leaving(); else { now.wrong = 0; show(START); } };
+
+  /** "Things to try" under the form: fills in what a person would have typed. */
+  function tries(list) {
+    $('#tries').innerHTML = list.map(([label, hint], i) => `<button class="ui-menu__item" data-try="${i}"><span class="ui-two ui-two--wrap"><span>${label}</span><small>${hint}</small></span></button>`).join('');
+    $('#tries').addEventListener('click', (e) => { const b = e.target.closest('[data-try]'); if (b) setTimeout(list[b.dataset.try][2], 60); });
+  }
+  const fill = (id, v) => { const i = $(`#${id}`); if (i) { i.value = v; clear(i); } };
+
+  let paid = false;
+  const mark = () => (paid ? '<span class="ui-badge ui-badge--good">Paid today</span>' : '<span class="ui-badge ui-badge--warn">Due in 4 days</span>');
+  const invoice = () => `<div class="bill"><div><h1>Invoice INV-1042</h1><p>Bright Dental Studio, due 1 January 2027 <span id="state">${mark()}</span></p></div><button type="button" class="ui-btn ui-btn--primary ui-btn--lg" data-do="paid">${paid ? 'Undo' : 'Mark as paid'}</button></div>
+      <div class="in__table"><table class="ui-table"><thead><tr><th scope="col">Item</th><th scope="col">Quantity</th><th scope="col">Amount</th></tr></thead><tbody><tr><td>Website design</td><td>1</td><td>$2,400.00</td></tr><tr><td>Hosting, 12 months</td><td>12</td><td>$360.00</td></tr><tr><td>Support, hours</td><td>5</td><td>$475.00</td></tr></tbody><tfoot><tr><th scope="row">Total</th><td></td><td>$3,235.00</td></tr></tfoot></table></div>`;
+  acts.paid = (b) => { paid = !paid; b.textContent = paid ? 'Undo' : 'Mark as paid'; $('#state').innerHTML = mark(); window.hf?.announce(paid ? 'Marked as paid' : 'Not paid'); };
+
+  /** Somebody else's page, with its own address. `then` gets the answer that was pressed there. */
+  function away({ site, card, then }) {
+    calm(); deeper('away'); $('#door').hidden = true; $('#inside').hidden = true; const at = $('#away'); at.hidden = false;
+    at.innerHTML = `<div class="away__bar">${I('lock', 'sm')}<span class="ui-truncate">${site}</span></div><main class="away__card">${card}</main>`;
+    at.onclick = (e) => { const b = e.target.closest('[data-answer]'); if (!b || b.getAttribute('aria-busy')) return; work(b, () => then(b.dataset.answer), 500); }; land(at);
+  }
+  const START = 'roles';
+  const R = { owner: { name: 'Owner', say: 'Sees everything, also profit and the team', icon: 'briefcase' }, books: { name: 'Bookkeeper', say: 'Invoices, bills and the bank, no team', icon: 'receipt' }, till: { name: 'Cashier', say: 'Only takes payments', icon: 'cash' }, tax: { name: 'Tax adviser', say: 'Reads everything, changes nothing', icon: 'eye' } };
+  const FRESH = () => [{ id: 'INV-1042', who: 'Bright Dental Studio', sum: 3235, paid: false }, { id: 'INV-1041', who: 'Kerr and Sons Joinery', sum: 860, paid: false }, { id: 'INV-1039', who: 'Okafor Physiotherapy and Sports Rehabilitation', sum: 1420, paid: true }];
+  let bills = FRESH(), role = 'owner'; now.note = '';
+  views.roles = () => `${title('Try it with a demo account', 'Pick a role and you are in. No email, no password.')}${now.note}
+    <ul class="roles">${Object.entries(R).map(([k, r], i) => `<li><button type="button" data-do="enter" data-r="${k}"${i ? '' : ' data-focus'}>${I(r.icon)}<span class="ui-two ui-two--wrap"><b>${r.name}</b><small>${r.say}</small></span>${I('arrow-right', 'sm')}</button></li>`).join('')}</ul>
+    <p class="wipe ui-small foot">${I('refresh', 'sm')}<span>Everybody shares this example. It is wiped every night at 2:00 am, so do not type anything real.</span></p>
+    <p class="ui-small foot">Ready to work? <button type="button" class="textbtn ui-link" data-do="own">Start your own</button> or <button type="button" class="textbtn ui-link" data-do="signin">sign in</button></p>`;
+  const roles = (n = '') => { now.note = n; show('roles'); now.note = ''; }, leaving = () => roles();
+  const say = (kind, icon, h, p) => `<div class="ui-alert${kind ? ` ui-alert--${kind}` : ''}" role="status">${I(icon)}<div class="ui-alert__body"><p class="ui-alert__title">${h}</p><p>${p}</p></div></div>`;
+  acts.own = () => ui.toast('Creating an account is its own page: see Sign-up in this index.', { kind: 'info' }); acts.signin = () => ui.toast('Your own account: see Email and password sign-in in this index.', { kind: 'info' });
+  acts.enter = (b) => { if (now.wiping) return; b.setAttribute('aria-busy', 'true'); window.hf?.announce('One moment'); later(() => enter(b.dataset.r), 350); };
+  const total = () => bills.filter((b) => !b.paid).reduce((a, b) => a + b.sum, 0), can = () => role === 'owner' || role === 'books';
+
+  function enter(r, stay) {
+    role = r; calm(); if (!stay) deeper('in'); $('#door').hidden = true; const at = $('#inside'); at.hidden = false;
+    at.innerHTML = `<div class="bar" role="region" aria-label="Demo"><p><b>Demo as ${R[r].name.toLowerCase()}.</b> Wiped at 2:00 am, in 9 hours.</p><div class="ui-row"><button type="button" class="ui-btn" data-ui-menu="roleMenu" id="rm">Change role${I('chevron-down', 'sm')}</button><button type="button" class="ui-btn" data-do="own">Start your own</button></div></div>
+      <div class="ui-menu ui-menu--sheet" id="roleMenu" popover>${Object.entries(R).map(([k, x]) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${k === r}" data-role="${k}">${I('check')}<span class="ui-two ui-two--wrap"><span>${x.name}</span><small>${x.say}</small></span></button>`).join('')}<div class="ui-menu__sep"></div><button class="ui-menu__item" data-role="fresh">${I('refresh')}<span>Start again with clean data</span></button><button class="ui-menu__item" data-role="out">${I('logout')}<span>Leave the demo</span></button></div>
+      <header class="ui-navbar"><span class="brand">${LOGO}Plainbook</span><nav class="ui-navbar__links" aria-label="Main">${(r === 'till' ? ['Take a payment'] : r === 'owner' ? ['Invoices', 'Bills', 'Bank', 'Team', 'Profit'] : r === 'tax' ? ['Invoices', 'Bills', 'Bank', 'Profit'] : ['Invoices', 'Bills', 'Bank']).map((t, i) => `<a class="ui-tab" href="#x" ${i ? 'data-other' : 'aria-current="page"'}>${t}</a>`).join('')}</nav></header>
+      <main>${r === 'till' ? till() : page()}</main>`;
+    ui.enhance(at); land(at); window.hf?.announce(`In the demo as ${R[r].name}`);
+  }
+  const page = () => `<div class="bill"><div><h1>Invoices</h1><p><span id="sum">${ui.money(total())}</span> still to come in${role === 'owner' ? ', profit this month $8,410.00' : ''}</p></div>${can() ? '<button type="button" class="ui-btn ui-btn--primary ui-btn--lg" data-do="send">Send a reminder</button>' : '<span class="ui-badge">Read only</span>'}</div>
+    <ul class="bills">${bills.map((b, i) => `<li><span class="ui-two ui-two--wrap"><span>${b.who}</span><small>${b.id}</small></span><span class="ui-num">${ui.money(b.sum)}</span>${b.paid ? '<span class="ui-status ui-status--done" style="justify-self:end">Paid</span>' : can() ? `<button type="button" class="ui-btn ui-btn--sm" data-do="pay" data-i="${i}" aria-label="Mark ${b.id} as paid">Mark as paid</button>` : '<span class="ui-status" style="justify-self:end">Open</span>'}</li>`).join('')}</ul>`;
+  const till = () => `<div><h1>Take a payment</h1><p>That is all a cashier sees.</p></div><form class="till" novalidate data-do="take"><div class="ui-field"><label class="ui-label" for="amount">Amount</label><div class="ui-control" style="height:68px"><span class="ui-control__affix">$</span><input class="ui-input" id="amount" inputmode="decimal" autocomplete="off" value="48.50"></div></div><button type="submit" class="ui-btn ui-btn--primary ui-btn--xl">Take payment</button></form>`;
+  const redo = (f) => { $('#inside main').innerHTML = role === 'till' ? till() : page(); f && $(f)?.focus({ preventScroll: true }); };
+  acts.pay = (b) => { const i = +b.dataset.i; bills[i].paid = true; redo('#inside main .ui-btn--primary'); ui.toast(`${bills[i].id} is paid`, { action: 'Undo', onAction() { bills[i].paid = false; redo(); } }); };
+  acts.send = () => ui.toast('Nothing was sent. The demo writes no emails.', { kind: 'info' });
+  acts.take = (f, b) => { const n = parseFloat($('#amount').value.replace(/[^\d.]/g, '')); if (!(n > 0)) { complain($('#amount'), 'Type an amount, such as 48.50'); return; } work(b, () => { b.removeAttribute('aria-busy'); $('#amount').readOnly = false; ui.toast(`${ui.money(n)} taken. No card was charged.`, { kind: 'good' }); }, 500); };
+  document.addEventListener('input', (e) => e.target.id === 'amount' && clear(e.target));
+  document.addEventListener('click', (e) => { const o = e.target.closest('[data-other]'); if (o) { e.preventDefault(); ui.toast(`${o.textContent} is not part of this demo.`); } else if (e.target.closest('.ui-navbar a')) e.preventDefault(); const m = e.target.closest('[data-role]'); if (!m) return; ui.hide($('#roleMenu')); const r = m.dataset.role;
+    if (r === 'out') { $('#inside').replaceChildren(); roles(); } else if (r === 'fresh') { const was = bills; bills = FRESH(); enter(role, true); ui.toast('Clean data again, only for you', { action: 'Undo', onAction() { bills = was; enter(role, true); } }); } else { enter(r, true); $('#rm').focus({ preventScroll: true }); } });
+
+  const wiped = () => { bills = FRESH(); roles(say('', 'refresh', 'The example was wiped at 2:00 am', 'What you typed is gone. Pick a role to go on with clean data.')); };
+  const cleaning = () => { roles(say('warn', 'clock', 'Cleaning up, ready in 1 minute', 'The buttons work again by themselves.')); now.wiping = true; document.querySelectorAll('.roles button').forEach((b) => { b.disabled = true; }); later(() => { now.wiping = false; roles(); window.hf?.announce('The demo is ready'); }, 9000); };
+  tries([['Be the cashier', 'Sees one page only', () => enter('till')], ['It was wiped while you were away', 'At 2:00 am', wiped], ['Come during the cleaning', 'The buttons wait', cleaning]]);
+  $('#mark').innerHTML = LOGO;
+  const starts = { roles: () => roles(), owner: () => enter('owner'), cashier: () => enter('till'), 'read-only': () => enter('tax'), 'was-wiped': wiped, 'being-cleaned': cleaning };
+  (starts[ui.state] ?? starts.roles)();
+</script>
+</body>
+</html>

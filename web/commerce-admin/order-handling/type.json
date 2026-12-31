@@ -3,7 +3,7 @@
   "name": "Orders and dispatch",
   "section": "commerce-admin",
   "job": "Get every order packed, sent and settled on time, and notice the few that need a decision.",
-  "summary": "Work through new orders: take reserved money, pack, label, send, change, and sort out the ones that are stuck.",
+  "summary": "Work through new orders: reserved money, who sends, combining, packing, serial numbers, labels, changes and stuck ones.",
   "usefulness": 68,
   "aka": [
     "order management",
@@ -47,7 +47,20 @@
     "authorised payments",
     "partial capture",
     "card hold",
-    "void authorisation"
+    "void authorisation",
+    "order routing",
+    "order routing rules",
+    "sourcing rules",
+    "distributed order management",
+    "fulfilment location rules",
+    "combine orders",
+    "merge orders",
+    "combined shipping",
+    "group shipments",
+    "serial number capture",
+    "serial number scan",
+    "lot number at packing",
+    "batch number capture"
   ],
   "tags": [
     "orders",
@@ -57,7 +70,9 @@
     "courier",
     "e-commerce",
     "labels",
-    "packing"
+    "packing",
+    "routing",
+    "serial numbers"
   ],
   "decide": [
     {
@@ -114,6 +129,21 @@
       "if": "Cards are only reserved at checkout and charged when you send",
       "use": "take-the-reserved-money",
       "because": "It shows which hold ends first, and takes all of it, a part or nothing."
+    },
+    {
+      "if": "Several shops or stores could send an order",
+      "use": "rules-choose-who-sends",
+      "because": "Rules by region, product and stock decide, and a test shows which one won."
+    },
+    {
+      "if": "The same people often order twice before the first parcel leaves",
+      "use": "same-buyer-one-parcel",
+      "because": "It finds them by itself, sends one box and pays the extra postage back."
+    },
+    {
+      "if": "You must know who got which piece or batch, for guarantees or recalls",
+      "use": "serial-number-per-piece",
+      "because": "Each number is tied to the order, and the label waits for the last one."
     }
   ],
   "compare": {
@@ -213,6 +243,30 @@
         "A payment provider with holds",
         "Good, one card each",
         "Medium: refusals and ends"
+      ],
+      "rules-choose-who-sends": [
+        "Every new order, before packing",
+        "Choosing the place that sends",
+        "20 or more, several places",
+        "True stock figures per place",
+        "Good, better at a desk",
+        "High: rules and stock"
+      ],
+      "same-buyer-one-parcel": [
+        "Orders of the same buyer",
+        "One box instead of two",
+        "Any, with regular buyers",
+        "Clean addresses, postage paid",
+        "Good, one column",
+        "Medium: refunds and addresses"
+      ],
+      "serial-number-per-piece": [
+        "Each piece in one order",
+        "Knowing who got which piece",
+        "5 to 100",
+        "Numbers on goods, a scanner",
+        "Works with the camera",
+        "Medium: number records"
       ]
     }
   },
@@ -226,7 +280,9 @@
     "Label printed when the last item is in, or for the whole batch before packing",
     "Columns of the board: three for a small team, four with a counter, five with quality control",
     "Preview of an order under its row, or in a small window from an eye icon",
-    "Taking reserved money from the order page, from the list, or by itself when the parcel leaves"
+    "Taking reserved money from the order page, from the list, or by itself when the parcel leaves",
+    "Rules moved with arrows, by dragging, or with a number to type",
+    "Combining offered in its own page, or as a hint in the row of an order"
   ],
   "pitfalls": [
     "One status for everything. Payment, parcels and returns change on their own, so an order can be paid, half sent and part refunded.",
@@ -241,7 +297,10 @@
     "An email to the customer that nobody knew would go out. Say it beside the button.",
     "Undo that is gone after a few seconds and nothing behind it. A parcel ticked off by mistake is noticed minutes later, so a sent order needs its own way back.",
     "A changed order without a word about the invoice. Say which paper changes, before saving.",
-    "Money that is only reserved shown as paid. The hold ends after some days, so show until when."
+    "Money that is only reserved shown as paid. The hold ends after some days, so show until when.",
+    "Rules for sending that nobody can try. One wrong order of rules sends a week of parcels from the wrong place.",
+    "Joining two orders because the name is the same. Compare the address too, and let a person decide when it is written differently.",
+    "Asking for serial numbers after the box is closed."
   ],
   "usedIn": [
     "logistics-screen",
@@ -258,7 +317,9 @@
     "customer-profiles",
     "toasts",
     "drawers",
-    "line-items"
+    "line-items",
+    "stock-control/which-place-sends-first",
+    "shipments/suggested-split"
   ],
   "sources": [
     {
@@ -475,6 +536,62 @@
       "url": "https://woocommerce.com/document/woopayments/settings-guide/authorize-and-capture/",
       "publisher": "WooCommerce",
       "howUsed": "Manual capture is a setting, holds last 7 days, and cancelling frees the money.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "How order routing works",
+      "url": "https://help.shopify.com/en/manual/fulfillment/setup/order-routing/understanding-order-routing",
+      "publisher": "Shopify",
+      "howUsed": "Rules applied in order, such as fewest parcels and closest location, rank the places for each order",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Setting up order routing",
+      "url": "https://help.shopify.com/en/manual/fulfillment/setup/order-routing/setting-up-order-routing",
+      "publisher": "Shopify",
+      "howUsed": "Rules are dragged into order; the older place wins a tie",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Why two orders to the same address do not always get combined",
+      "url": "https://www.meetstring.com/blog/why-two-orders-to-the-same-address-dont-always-get-combined-in-shipstation/",
+      "publisher": "String",
+      "howUsed": "The alert for combining matches buyer and postcode; address matches should be checked by a person",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Combine orders automatically",
+      "url": "https://community.shipstation.com/ideas/combine-orders-automatically-3674/index7.html",
+      "publisher": "ShipStation Community",
+      "howUsed": "Sellers ask for automatic combining, others object when postage was paid twice",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Using outbound serialization",
+      "url": "https://help.extensiv.com/outbound-operations/using-outbound-serialization",
+      "publisher": "Extensiv",
+      "howUsed": "Serial numbers are scanned at packing and their count can be made to match the pieces",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Track serial numbers via barcode scanning",
+      "url": "https://support.ordoro.com/?p=10552",
+      "publisher": "Ordoro",
+      "howUsed": "After the product code the packer is asked for the serial number, which is saved per order line",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Packing items that ship individually",
+      "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_27093732538.html",
+      "publisher": "Oracle NetSuite",
+      "howUsed": "The number of serial numbers must equal the quantity packed; lots are scanned or chosen",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1707,6 +1824,319 @@
       "apps": [
         "commerce",
         "any"
+      ]
+    },
+    {
+      "origin": "sourced",
+      "id": "rules-choose-who-sends",
+      "name": "Order routing rules",
+      "usefulness": 37,
+      "idea": "Rules in order decide which shop or store sends each order. Try one to see which rule won.",
+      "bestFor": "Shops that send from two or more places and pick by region, product or speed.",
+      "avoidWhen": "Everything leaves from one place, or one fixed order of places is enough.",
+      "tradeoffs": {
+        "gains": [
+          "The same case is decided the same way every time",
+          "A test shows why, before a real order is affected",
+          "You see how many orders each place would get"
+        ],
+        "costs": [
+          "Order matters, which is easy to overlook",
+          "Wrong stock figures lead to wrong places"
+        ]
+      },
+      "seenIn": [
+        "Shopify"
+      ],
+      "spec": {
+        "anatomy": [
+          "Rules as a numbered list: condition, then arrow and place, then up, down, Edit and an on/off switch",
+          "The last rule is \"Any other order\" and cannot move or be turned off",
+          "Below: what happens when no single place has everything, and how the last 90 orders would be shared out",
+          "Right: \"Try an order\" with the answer in large type and one line per rule that says fits, does not fit or not looked at"
+        ],
+        "flow": [
+          "Read the rules from the top",
+          "Choose an order on the right. The rule that decides is marked in the list",
+          "Move a rule, turn it off or edit it: the answer and the shares change at once",
+          "\"New rule\": choose a condition and a place, see how many recent orders it fits, add it as rule 1"
+        ],
+        "behaviour": [
+          "Rules are read from the top. The first that fits and whose place has every item decides",
+          "A rule that fits but lacks an item is passed over, and the test names the missing item",
+          "If no rule works, any place that has everything sends it",
+          "If no place has everything: send in 2 parcels, or leave it for a person under \"Need you\"",
+          "A rule that is off keeps its place in the list",
+          "Changes count for new orders only; sent orders stay as they were",
+          "Deleting a rule can be undone"
+        ],
+        "states": [
+          "Default: rule 3 decides, two others did not fit",
+          "Passed on: a rule fits, but its place lacks an item",
+          "Nobody has all: 2 parcels, or a person decides",
+          "Rule off: grey, still numbered",
+          "New rule: condition, place, number of orders it fits"
+        ],
+        "keyboard": [
+          "Tab: up, down, Edit, switch of each rule",
+          "Enter on an arrow moves the rule; the focus goes with it and the new number is said",
+          "Arrow keys change the order to try"
+        ],
+        "phone": "Rules first, each with its buttons in a row of their own, then the shares, then \"Try an order\". A new rule comes from below.",
+        "a11y": [
+          "Rules are an ordered list; buttons name the rule number",
+          "The answer is a live region",
+          "Which rule decides is written, not only coloured"
+        ],
+        "copy": [
+          "\"Fits, but Sydney store has no oak tray\"",
+          "\"Not looked at\" for rules after the one that decided"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Turn a rule off or try an order; build rules at a desk"
+        },
+        {
+          "formFactor": "API",
+          "ref": "",
+          "how": "Send an order and get the place and the rule that chose it"
+        },
+        {
+          "formFactor": "order page",
+          "ref": "order-handling/order-detail-page",
+          "how": "One line: \"Sydney store, by rule 3\", with a way to change it"
+        }
+      ],
+      "alternatives": [
+        "stock-control/which-place-sends-first",
+        "shipments/suggested-split"
+      ],
+      "states": [
+        "default",
+        "passed-on",
+        "nobody-has-all",
+        "ask-a-person",
+        "rule-off",
+        "new-rule"
+      ],
+      "height": 800,
+      "width": "full",
+      "apps": [
+        "commerce",
+        "logistics"
+      ]
+    },
+    {
+      "origin": "sourced",
+      "id": "same-buyer-one-parcel",
+      "name": "Combine orders into one parcel",
+      "usefulness": 39,
+      "idea": "Finds open orders of one buyer to one address, joins them and pays extra postage back.",
+      "bestFor": "Shops with regulars who order again within days: collectables, craft supplies, live sales.",
+      "avoidWhen": "Orders leave within the hour, or nearly nobody orders twice in a week.",
+      "tradeoffs": {
+        "gains": [
+          "One box and one label instead of two",
+          "Buyers are pleased about the money back",
+          "Found without searching"
+        ],
+        "costs": [
+          "An order may wait for the other",
+          "Money back has to match the invoice"
+        ]
+      },
+      "seenIn": [
+        "ShipStation"
+      ],
+      "spec": {
+        "anatomy": [
+          "Title with the number of buyers who have more than one open order",
+          "Tabs: Found, Waiting for more, Choose yourself",
+          "One block per buyer: name and address, orders with a tick, contents and small pictures",
+          "Beside it: weight of one parcel, postage paid, postage needed, pay back, a tick for paying it back, \"Combine 2 orders\" and \"Wait for more\""
+        ],
+        "flow": [
+          "Open the page, or press the hint on an order",
+          "Look at the contents, take a tick off if one order must go alone",
+          "Press \"Combine 2 orders\". The block goes away and the message says how much goes back",
+          "Or press \"Wait for more\": the parcel stays open until Thursday, and new orders join by themselves",
+          "\"Choose yourself\": search, tick orders and combine them"
+        ],
+        "behaviour": [
+          "Found means: same name and address, paid, not sent and no label yet",
+          "An address written differently is shown and has to be confirmed: \"Same address, combine 2\"",
+          "Postage needed is the highest one paid, not the sum. The rest is paid back unless the tick is off",
+          "With fewer than 2 ticks nothing can be combined",
+          "By hand, orders to different addresses cannot be joined; the bar says why",
+          "Order numbers and invoices stay separate. Only the parcel, label and tracking are shared",
+          "A waiting parcel closes at the pick-up on Thursday and goes to packing by itself",
+          "Undo for 8 seconds; after that split the parcel on the order page"
+        ],
+        "states": [
+          "Found: blocks, the oldest order first",
+          "One left out: sum and button follow the ticks",
+          "Waiting: closing day, \"Send now\"",
+          "Choose yourself: table with search",
+          "Different addresses: reason in the bar, no button",
+          "Nothing to combine"
+        ],
+        "keyboard": [
+          "Tab: ticks, pay back, the two buttons of each block",
+          "Space sets a tick",
+          "After combining, the focus goes to the next buyer"
+        ],
+        "phone": "One column per buyer: orders, sums, buttons. Small pictures are left out. The bar for ticked orders stands at the bottom.",
+        "a11y": [
+          "Each block is a region named after the buyer",
+          "Money going back is part of the message that is read out"
+        ],
+        "copy": [
+          "\"Grace gets $9.50 back\", not \"Refund processed\"",
+          "\"Written differently: 3 Orchard Ln\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same blocks in one column"
+        },
+        {
+          "formFactor": "email",
+          "ref": "transactional-emails",
+          "how": "The buyer reads that both orders come together and what is paid back"
+        },
+        {
+          "formFactor": "shop page",
+          "ref": "order-history-pages",
+          "how": "The buyer adds to an open parcel until it closes"
+        }
+      ],
+      "alternatives": [
+        "order-handling/batch-picking",
+        "shipments/split-into-parcels"
+      ],
+      "states": [
+        "default",
+        "one-left-out",
+        "waiting",
+        "choose-yourself",
+        "different-addresses",
+        "nothing-to-combine"
+      ],
+      "height": 800,
+      "width": "full",
+      "apps": [
+        "commerce",
+        "any"
+      ]
+    },
+    {
+      "origin": "sourced",
+      "id": "serial-number-per-piece",
+      "name": "Serial number for each piece",
+      "usefulness": 32,
+      "idea": "Scan the number on every piece, or type a range. The label waits until none is missing.",
+      "bestFor": "Electronics, tools, medical goods, food and cosmetics: anything with a guarantee or a recall.",
+      "avoidWhen": "Pieces have no number of their own. Checking the product is enough then.",
+      "tradeoffs": {
+        "gains": [
+          "You know who has which piece",
+          "A recall reaches the right people only",
+          "Swapped returns are noticed"
+        ],
+        "costs": [
+          "One more scan for every piece",
+          "A missing sticker stops the parcel"
+        ]
+      },
+      "seenIn": [
+        "Ordoro",
+        "Extensiv",
+        "NetSuite",
+        "Odoo"
+      ],
+      "spec": {
+        "anatomy": [
+          "Top bar: order number and \"Find a piece\"",
+          "Left: customer and items. A product with serial numbers has one place per piece, one with a batch has a single place, others say \"no number needed\"",
+          "Right: scan field, the answer to the last scan in large type, \"Type a range\", the button for the label"
+        ],
+        "flow": [
+          "Scan the number on a piece. It fills the next free place",
+          "For a sealed box: \"Type a range\", first and last number, \"Add 4 numbers\"",
+          "Candles: one scan of the batch number counts for all of that line",
+          "When nothing is missing, \"4 serial numbers and batch missing\" turns into \"Print label\"",
+          "Later: \"Find a piece\" says who has a number, or lists all buyers of a batch"
+        ],
+        "behaviour": [
+          "The scan field keeps the focus and empties itself after each number",
+          "Refused, with the reason: scanned already, sold to somebody else, not in stock, one too many",
+          "A range is taken only if every number in it is free. Otherwise nothing is added",
+          "After a press on \"Type a range\" the first number after the last one is filled in",
+          "A number can be taken out and put back with Undo",
+          "The label is locked until every number is there",
+          "Numbers are saved with the order when the label is printed"
+        ],
+        "states": [
+          "Some in: 2 of 6, free places dashed",
+          "Sold already: to whom and in which order",
+          "Range: count on the button before adding",
+          "All in: the label button is on",
+          "Find a piece: buyer, order and day"
+        ],
+        "keyboard": [
+          "Type or scan, Enter adds",
+          "Enter in the range adds all",
+          "Escape closes \"Find a piece\" and goes back"
+        ],
+        "phone": "Scan field and answer on top, items below with two numbers per row. The camera reads the code.",
+        "a11y": [
+          "The answer to each scan is a status that is read out",
+          "Take out buttons name the number",
+          "Errors are in words as well as red"
+        ],
+        "copy": [
+          "\"RL-20398 was sold. To Bayside Dental Rooms, order 4712\"",
+          "\"4 serial numbers and batch missing\" on the locked button"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Camera as the scanner, a buzz for good and for refused"
+        },
+        {
+          "formFactor": "till",
+          "ref": "point-of-sale/barcode-first-till",
+          "how": "The till asks for the number when the product is added"
+        },
+        {
+          "formFactor": "wrist scanner",
+          "ref": "",
+          "how": "Says the count aloud, both hands stay free"
+        }
+      ],
+      "alternatives": [
+        "order-handling/scan-to-pack",
+        "field-helpers/serial-number-field"
+      ],
+      "states": [
+        "default",
+        "range",
+        "already-sold",
+        "all-in",
+        "find-a-piece"
+      ],
+      "height": 800,
+      "width": "full",
+      "apps": [
+        "commerce",
+        "health"
       ]
     }
   ],

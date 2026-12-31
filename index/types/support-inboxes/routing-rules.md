@@ -3,7 +3,7 @@
 
 A list of rules decides who gets each new ticket: the first one that fits wins.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams of about four to forty people with different skills, where tickets, leads or orders arrive all day

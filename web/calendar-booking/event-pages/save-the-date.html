@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-08-17">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Save the date</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); } h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; } h1:focus, h2:focus { outline: 0; } [hidden] { display: none !important; }
+  .page { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); width: min(1040px, 100% - 64px); margin: 48px auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: hidden; }
+  .card { position: relative; display: grid; align-content: center; justify-items: center; gap: 10px; padding: 96px 36px 48px; text-align: center; border-right: 1px solid var(--line); }
+  .card > svg { position: absolute; inset: 0 0 auto; width: 100%; height: 72px; color: var(--accent); }
+  .card__k { font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); } .card h1 { font: var(--fw-strong) 40px/46px var(--font-display); letter-spacing: -.024em; text-wrap: balance; }
+  .date { margin-top: 14px; font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.014em; text-wrap: balance; } .date s { display: block; font: var(--fw-regular) var(--fs-16)/24px var(--font-ui); color: var(--text-muted); }
+  .card__do { display: grid; justify-items: center; gap: 8px; margin-top: 20px; } .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; }
+  .got { display: flex; gap: 6px; align-items: center; } .got .ui-icon { flex: none; }
+  .next { max-width: 34ch; margin-top: 20px; color: var(--text-muted); text-wrap: pretty; }
+  .post { display: grid; align-content: center; gap: 20px; padding: 40px 40px 44px; } .post h2 { font: var(--fw-strong) var(--fs-20)/28px var(--font-display); letter-spacing: -.012em; } .post form { display: grid; gap: 20px; } .post .ui-fields { gap: 16px; }
+  .ui-segment { justify-self: start; }
+  .sent { display: grid; gap: 16px; justify-items: start; } .sent address { font-style: normal; font-size: var(--fs-16); line-height: 24px; padding: 14px 18px; border: 1px solid var(--line); border-radius: var(--r-md); min-width: min(280px, 100%); overflow-wrap: anywhere; }
+  .moved { width: min(1040px, 100% - 64px); margin: 24px auto -24px; }
+  @media (max-width: 859px) { body { background: var(--surface); } .page { grid-template-columns: minmax(0, 1fr); width: 100%; margin: 0; border: 0; border-radius: 0; } .card { padding: 84px 20px 32px; border: 0; border-bottom: 1px solid var(--line); } .card h1 { font-size: 34px; line-height: 40px; } .date { font-size: 22px; line-height: 30px; } .card__do { width: 100%; } .post { padding: 28px 16px 40px; } .post .ui-segment { justify-self: stretch; } .post .ui-segment button { flex: 1; } .moved { width: calc(100% - 32px); margin: 16px auto; } }
+</style>
+</head>
+<body>
+<div class="ui-alert ui-alert--warn moved" id="moved" hidden><i data-ui-icon="calendar"></i><div class="ui-alert__body"><p class="ui-alert__title">The day has moved by one week</p><p>If you added the old date to your calendar, take it out and add the new one.</p></div></div>
+<main class="page">
+  <section class="card" aria-labelledby="who">
+    <svg viewBox="0 0 520 72" preserveAspectRatio="xMidYMin slice" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-width="1.5" d="M0 8Q65 68 130 8Q195 68 260 8Q325 68 390 8Q455 68 520 8"/><g fill="currentColor" id="bulbs"></g></svg>
+    <p class="card__k">Save the date</p>
+    <h1 id="who">Priya and Tomasz are getting married</h1>
+    <p class="date" id="date"></p>
+    <p>Brunswick, Melbourne</p>
+    <div class="card__do" id="cal"></div>
+    <p class="next" id="next"></p>
+  </section>
+  <section class="post" id="post" aria-labelledby="post-h"></section>
+</main>
+<div class="ui-menu ui-menu--sheet" id="cals" popover aria-label="Which calendar?">
+  <button class="ui-menu__item" data-cal="Postbox Calendar"><i data-ui-icon="mail"></i><span class="ui-two"><span>Postbox Calendar</span><small>Opens in a new tab</small></span></button>
+  <button class="ui-menu__item" data-cal="Cobalt Work"><i data-ui-icon="globe"></i><span class="ui-two"><span>Cobalt Work</span><small>Opens in a new tab</small></span></button>
+  <button class="ui-menu__item" data-cal="file"><i data-ui-icon="calendar"></i><span class="ui-two"><span>Calendar app on this device</span><small>Saves a calendar file (.ics)</small></span></button>
+</div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, ic = ui.icon;
+$('#bulbs').innerHTML = [0, 1, 2, 3].map((k) => [.2, .5, .8].map((t) => `<circle cx="${130 * (k + t)}" cy="${(8 + 120 * t * (1 - t) + 5).toFixed(1)}" r="4"/>`).join('')).join('');
+const DAY = { d: '20270220', e: '20270221', say: 'Saturday 20 February 2027' }, NEW = { d: '20270227', e: '20270228', say: 'Saturday 27 February 2027' };
+let S;
+const start = () => ({ day: DAY, cal: '', way: 'post', sent: false, out: false, a: { names: 'Dana, Callum and Noor Reid', street: '', suburb: '', state: 'VIC', code: '', mail: 'dana@reid.example' } });
+const FULL = { street: '14 Marlow Street', suburb: 'Coburg North', state: 'VIC', code: '3058' };
+function card() {
+  $('#date').innerHTML = `${S.day === NEW ? `<s><span class="ui-sr">Old date: </span>${DAY.say}</s>` : ''}${S.day.say}`; $('#moved').hidden = S.day !== NEW;
+  $('#cal').innerHTML = S.cal ? `<p class="got">${ic('check', 'sm')}<span>${S.cal === 'file' ? 'Calendar file saved. Open it to finish' : `Opened in ${S.cal}. Press Save there`}</span></p><button class="ui-btn ui-btn--link" id="add" data-ui-menu="cals">Add it again</button>`
+    : `<button class="ui-btn ${S.out ? '' : 'ui-btn--primary'} ui-btn--lg" id="add" data-ui-menu="cals">${ic('calendar')}${S.day === NEW ? 'Add the new date' : 'Add to calendar'}${ic('chevron-down', 'sm')}</button><p class="fine">Goes in as a whole day. The hours come with the invitation.</p>`;
+  $('#next').textContent = S.out ? '' : 'You do not need to answer yet. The invitation follows in November.';
+}
+const field = (id, label, more = '', cls = '', hint = '') => `<div class="ui-field ${cls}"><label class="ui-label" for="${id}">${label}${hint ? ` <span class="ui-label__hint">${hint}</span>` : ''}</label><input class="ui-input" id="${id}" value="${esc(S.a[id])}" ${more}></div>`;
+const STATES = ['ACT', 'NSW', 'NT', 'QLD', 'SA', 'TAS', 'VIC', 'WA'];
+function post() {
+  const a = S.a, p = $('#post');
+  if (S.out) { p.innerHTML = `<h2 id="post-h" tabindex="-1">Your invitation is here</h2><p>It has the hours, the place and the question we did not ask yet: are you coming?</p><div><button class="ui-btn ui-btn--primary ui-btn--lg" id="open">Open our invitation</button></div><p class="fine">A paper copy went to ${esc(a.street)}, ${esc(a.suburb)}.</p>`; return; }
+  if (S.sent) { p.innerHTML = `<div class="sent"><h2 id="post-h" tabindex="-1">Thank you, we have your address</h2><p>Your invitation goes ${S.way === 'post' ? 'by post' : 'by email'} to:</p><address>${S.way === 'post' ? `${esc(a.names)}<br>${esc(a.street)}<br>${esc(a.suburb)} ${esc(a.state)} ${esc(a.code)}` : `${esc(a.names)}<br>${esc(a.mail)}`}</address><button class="ui-btn" id="edit">Change it</button><p class="fine">Moving house before November? Come back to this link and change it.</p></div>`; return; }
+  p.innerHTML = `<div class="ui-stack ui-stack--sm"><h2 id="post-h" tabindex="-1">Where should your invitation go?</h2><p class="ui-muted">This is all we need for now.</p></div>
+    <span class="ui-segment" role="group" aria-label="How to send the invitation" id="way"><button type="button" data-value="post" aria-pressed="${S.way === 'post'}">By post</button><button type="button" data-value="mail" aria-pressed="${S.way === 'mail'}">By email</button></span>
+    <form id="f" novalidate><div class="ui-fields">${field('names', S.way === 'post' ? 'Names on the envelope' : 'Names on the invitation')}${S.way === 'post' ? field('street', 'Street and number', 'autocomplete="address-line1"') + field('suburb', 'Suburb', 'autocomplete="address-level2"') + `<div class="ui-field is-half is-keep"><label class="ui-label" for="state">State</label><span class="ui-select"><select id="state" autocomplete="address-level1">${STATES.map((x) => `<option${x === a.state ? ' selected' : ''}>${x}</option>`).join('')}</select></span></div>` + field('code', 'Postcode', 'inputmode="numeric" maxlength="4" autocomplete="postal-code"', 'is-half is-keep') : field('mail', 'Email', 'type="email" autocomplete="email"')}</div>
+    <div class="ui-stack ui-stack--sm"><div><button class="ui-btn ui-btn--lg" id="send">${S.way === 'post' ? 'Send our address' : 'Send our email address'}</button></div><p class="fine">Only Priya and Tomasz see it. It is used for the invitation and the thank-you card.</p></div></form>`;
+}
+const RULE = { names: (v) => v ? '' : 'Write the names as they should stand on it', street: (v) => !v ? 'Enter the street and number' : /\d/.test(v) ? '' : 'Add the house number', suburb: (v) => v ? '' : 'Enter the suburb', code: (v) => /^\d{4}$/.test(v) ? '' : 'A postcode has 4 digits', mail: (v) => /^\S+@\S+\.\S+$/.test(v) ? '' : 'Enter an address such as name@company.example' };
+function test(i) { if (!RULE[i.id]) return true; const t = RULE[i.id](i.value.trim()), f = i.closest('.ui-field'); $('.ui-error', f)?.remove(); if (t) { i.setAttribute('aria-invalid', 'true'); i.setAttribute('aria-describedby', `${i.id}-e`); f.insertAdjacentHTML('beforeend', `<p class="ui-error" id="${i.id}-e">${ic('alert', 'sm')}<span>${t}</span></p>`); } else { i.removeAttribute('aria-invalid'); i.removeAttribute('aria-describedby'); } return !t; }
+const keep = () => $$('#f input, #f select').forEach((i) => { S.a[i.id] = i.value.trim(); });
+$('#post').addEventListener('ui:change', (e) => { if (!e.target.closest('#way')) return; keep(); S.way = e.detail.value; post(); $(`#way [data-value=${S.way}]`).focus(); });
+$('#post').addEventListener('focusout', (e) => { const i = e.target; if (i.matches?.('#f input') && (i.value.trim() || i.hasAttribute('aria-invalid'))) test(i); });
+$('#post').addEventListener('submit', (e) => { e.preventDefault(); keep(); const bad = $$('#f input').filter((i) => !test(i)); if (bad.length) { bad[0].focus(); return; }
+  const b = $('#send'); if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true'); const me = S; setTimeout(() => { if (me !== S) return; S.sent = true; post(); $('#post-h').focus(); ui.say('Address sent'); }, 600); });
+$('#post').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b?.id === 'edit') { S.sent = false; post(); $('#f input')?.focus(); } if (b?.id === 'open') ui.toast('The invitation opens here, with Yes and No for each person'); });
+function file() { const t = (s) => s.replace(/[,;]/g, '\\$&'), txt = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Priya and Tomasz//Save the date//EN', 'BEGIN:VEVENT', 'UID:priya-tomasz-2027@our-day.example', `SEQUENCE:${S.day === NEW ? 1 : 0}`, 'DTSTAMP:20260817T000000Z', `DTSTART;VALUE=DATE:${S.day.d}`, `DTEND;VALUE=DATE:${S.day.e}`, 'SUMMARY:Wedding of Priya and Tomasz', `LOCATION:${t('Brunswick, Melbourne')}`, `DESCRIPTION:${t('The invitation follows in November. https://our-day.example/priya-tomasz')}`, 'END:VEVENT', 'END:VCALENDAR', ''].join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'text/calendar' })); a.download = 'priya-and-tomasz.ics'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); }
+$('#cals').addEventListener('click', (e) => { const b = e.target.closest('[data-cal]'); if (!b) return; if (b.dataset.cal === 'file') file(); S.cal = b.dataset.cal; ui.hide($('#cals')); card(); $('#add').focus(); ui.say('The date is on its way to your calendar'); });
+document.addEventListener('ui:state', () => { const s = ui.state; S = start(); if (s === 'date-added') S.cal = 'Postbox Calendar'; if (s === 'by-email') S.way = 'mail'; if (['address-sent', 'invitation-out'].includes(s)) { Object.assign(S.a, FULL); S.sent = true; S.cal = 'Postbox Calendar'; } if (s === 'date-moved') { S.day = NEW; Object.assign(S.a, FULL); S.sent = true; } if (s === 'invitation-out') S.out = true; card(); post(); if (s === 'something-missing') { Object.assign(S.a, { street: 'Marlow Street', code: '305' }); post(); $$('#f input').forEach(test); } });
+</script>
+</body>
+</html>

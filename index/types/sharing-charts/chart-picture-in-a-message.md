@@ -3,7 +3,7 @@
 
 A still picture of the chart in an email or chat, with the day it was taken.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sharing-charts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sharing-charts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Customers, owners, board members and anybody who reads it in a mailbox.
@@ -76,3 +76,4 @@ One column. “Send picture” over the full width. The picture shows fewer figu
 - [Live chart card in chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/sharing-charts/live-chart-card.md): Paste a chart link in the chat and it unfolds into a live chart with a button to open it.
 - [Weekly or monthly email digest](https://mj1618.github.io/handfeel-ux-atlas/index/types/digests/weekly-email-digest.md) in Digests and briefings: One figure, a few changes and one button, sent to your inbox on a fixed day.
 - [Export a chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-cards/export-the-chart.md) in Chart cards: A dialog shows the picture as it will be saved, with a choice of picture, PDF or data.
+- Alternative to [Frozen copy of a dashboard (snapshot)](https://mj1618.github.io/handfeel-ux-atlas/index/types/sharing-charts/frozen-copy-with-end-date.md): A link opens the board as it was on one day; you can still filter it, until the link ends.

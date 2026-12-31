@@ -3,7 +3,7 @@
 
 Jobs you started on another device are in the list too. Read along, or take one over to steer it here.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Assistants that people use in several places: computer, phone, terminal, a tablet in the warehouse.
@@ -85,5 +85,6 @@ The list first, a job fills the screen. The bar stays at the bottom with both bu
 - [Agent task list](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work/all-that-is-running.md): All jobs on one page: those that need you on top, then those at work, then the finished ones.
 - [Agent step log](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work/steps-in-plain-words.md): A list of steps in plain words: done, running now and still to come. Open one to see the work.
 - [Background task tray](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/goes-to-the-tray.md) in Progress and long jobs: A button in the top bar lists every running job, on whichever page you are.
+- Alternative to [Choose where it works](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work/choose-where-it-works.md): Before the start: a fresh copy, a branch, your own files or a job that already runs.
 - Alternative to [Rewind and re-run from a step](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-run-traces/rewind-and-rerun.md) in AI run traces: Go back to one step, change it, and run on from there. Old and new answer stand side by side.
 - Alternative to [Assistant that points at the screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-shopping/points-at-the-screen.md) in AI shopping and picture search: Ask how to do something; a second pointer shows where to press, step by step.

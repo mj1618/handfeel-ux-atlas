@@ -83,3 +83,4 @@ The address stands above its two buttons. The email stands over the record with 
 
 - [Webhook delivery log](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/what-was-sent.md): Every message sent to another system: open it, read the answer, send it again.
 - [Email code verification](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify/email-code.md) in Connecting and verifying domains, banks and email: We email a 6-digit code to the address, and you type it here.
+- Alternative to [Bookings from your mail](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages/bookings-from-your-mail.md) in My bookings and trips pages: Forward a confirmation or connect your mail, check what was read, and it is in your trip.

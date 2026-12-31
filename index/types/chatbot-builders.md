@@ -4,7 +4,7 @@
 Decide what a chatbot says, how it sounds and what it refuses, then put it on your site.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-9 options, most useful first. Usefulness 34 of 100, which is how likely a normal product needs this. Also called: chatbot flow builder, bot builder, conversation designer, dialog flow, bot flow builder, chatbot script, assistant tone settings, brand voice, persona, persona switch, tone of voice, guardrail settings, blocked topics, content filters, embed chatbot, chat widget installation, bot setup.
+11 options, most useful first. Usefulness 34 of 100, which is how likely a normal product needs this. Also called: chatbot flow builder, bot builder, conversation designer, dialog flow, bot flow builder, chatbot script, assistant tone settings, brand voice, persona, persona switch, tone of voice, guardrail settings, blocked topics, content filters, embed chatbot, chat widget installation, bot setup, intent list, training phrases, intents, utterances, use case list, contact reasons, topic detection, intent suggestions, AI phone agent, voice agent builder, voice agent console, phone bot, IVR with AI, AI receptionist, test call, call simulator, turn-taking settings.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,64 +18,78 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If strangers can write anything to it: **Content filter strength per kind** (`content-filter-strength`). It stops abuse nobody could list.
 - If somebody can paste code into the site: **Chat widget setup with preview** (`widget-setup-with-preview`). One line works everywhere, and the look is set beside it.
 - If the site runs on a builder you support: **One-click install** (`one-click-install`). One press, and one to take it off.
+- If you do not know yet what people come for, or it treats two wishes as the same: **Topics with examples** (`topics-with-examples`). Topics come from past chats with numbers, and a wrong guess becomes an example.
+- If it has to answer the phone, not a chat: **Phone agent with a test call** (`phone-agent-with-test-call`). Waiting and talking over each other decide on the phone, and only a test call shows them.
 
 ## Compare
 
 | Option | What it sets | Way of working | How you check it | Effort at the start | On a phone |
 |---|---|---|---|---|---|
+| Topics with examples | What people come for | List, sentences for each | Try one sentence | Low | Good, list then topic |
 | Chat widget setup with preview | Look and place on site | Form, then paste code | Preview, then site check | Medium, needs site access | Setup yes, pasting no |
 | AI agent with fixed steps | Who answers which topic | Choice per topic | Test chat names the source | Low | Good |
 | Flow canvas with boxes and lines | What it says next | Boxes and lines | Test chat, box ringed | High | Poor |
 | Script as a list of steps | What it says next | List with conditions | Test chat beside it | Medium | Good |
 | Tone presets with sliders | How it sounds | Voice cards and sliders | Answer changes as you move | Very low | Good |
 | Guardrail rules with a test question | Topics it refuses | List of rules | Try a question | Medium | Good |
+| Phone agent with a test call | Voice and turn-taking | Fields, then a call | Ring it, read the words | Medium | Good, two views |
 | One-click install | Place on site | One press | Seen on the home page | Very low | Good |
 | Voice learned from your texts | How it sounds | Paste texts, untick traits | Quotes and a sample answer | Needs good texts | Good |
 | Content filter strength per kind | Abuse it stops | Four steps per kind | Messages above and below line | Very low | Good |
 
 ## Options
 
-### 1. Chat widget setup with preview (`widget-setup-with-preview`)
+### 1. Topics with examples (`topics-with-examples`)
+
+A list of what people come for, each with sentences they write and what the bot does. Best for: Shops and help desks where a few reasons make up most of the chats. Avoid when: The AI answers freely from your pages and nobody needs to know the reason for a chat.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/chatbot-builders/topics-with-examples.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/chatbot-builders/previews/topics-with-examples.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/chatbot-builders/previews/topics-with-examples-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/chatbot-builders/topics-with-examples.html)
+
+### 2. Chat widget setup with preview (`widget-setup-with-preview`)
 
 Set name, greeting and colour beside a live preview, then copy one line of code. Best for: Any site where somebody can paste a line of code. Avoid when: The site runs on a known builder that can add it by itself.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/chatbot-builders/widget-setup-with-preview.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/chatbot-builders/previews/widget-setup-with-preview.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/chatbot-builders/previews/widget-setup-with-preview-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/chatbot-builders/widget-setup-with-preview.html)
 
-### 2. AI agent with fixed steps (`ai-with-fixed-steps`)
+### 3. AI agent with fixed steps (`ai-with-fixed-steps`)
 
 The AI answers by itself, and you fix the steps only for topics that must go one way. Best for: Most new support bots: many questions, a few of them with money or promises. Avoid when: Every word must be approved: then use a script or a list of steps.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/chatbot-builders/ai-with-fixed-steps.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/chatbot-builders/previews/ai-with-fixed-steps.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/chatbot-builders/previews/ai-with-fixed-steps-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/chatbot-builders/ai-with-fixed-steps.html)
 
-### 3. Flow canvas with boxes and lines (`flow-canvas`)
+### 4. Flow canvas with boxes and lines (`flow-canvas`)
 
 Each step is a box; draw lines from its answers to what the bot says next. Best for: Bots with many branches that come together again, built by someone who does it often. Avoid when: The script is short or straight, or it is built on a phone: a list is faster.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/chatbot-builders/flow-canvas.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/chatbot-builders/previews/flow-canvas.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/chatbot-builders/previews/flow-canvas-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/chatbot-builders/flow-canvas.html)
 
-### 4. Script as a list of steps (`step-list`)
+### 5. Script as a list of steps (`step-list`)
 
 The bot says the steps from top to bottom; a step can wait for a certain answer. Best for: Short scripts of up to 20 steps, first bots, and building on a phone. Avoid when: Paths cross or go back: conditions in a list then become hard to follow.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/chatbot-builders/step-list.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/chatbot-builders/previews/step-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/chatbot-builders/previews/step-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/chatbot-builders/step-list.html)
 
-### 5. Tone presets with sliders (`tone-presets-and-sliders`)
+### 6. Tone presets with sliders (`tone-presets-and-sliders`)
 
 Pick a named voice, move three sliders, and read a real answer change. Best for: Nearly every assistant: people know what they like when they read it. Avoid when: You have a strong voice of your own in hundreds of old replies.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/chatbot-builders/tone-presets-and-sliders.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/chatbot-builders/previews/tone-presets-and-sliders.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/chatbot-builders/previews/tone-presets-and-sliders-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/chatbot-builders/tone-presets-and-sliders.html)
 
-### 6. Guardrail rules with a test question (`guardrail-rules-with-test`)
+### 7. Guardrail rules with a test question (`guardrail-rules-with-test`)
 
 A list of topics it must not touch, what it says instead, and a box to try a question. Best for: Any public assistant: health, law, prices of others and promises about money. Avoid when: You want to stop insults and abuse in general: use filter strength.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/chatbot-builders/guardrail-rules-with-test.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/chatbot-builders/previews/guardrail-rules-with-test.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/chatbot-builders/previews/guardrail-rules-with-test-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/chatbot-builders/guardrail-rules-with-test.html)
 
-### 7. One-click install (`one-click-install`)
+### 8. Phone agent with a test call (`phone-agent-with-test-call`)
+
+Set voice, first sentence and turn-taking, then ring it and read every word. Best for: Phone lines where the same questions come all day and nobody picks up at night. Avoid when: Callers are upset or old, or most calls need a person anyway.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/chatbot-builders/phone-agent-with-test-call.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/chatbot-builders/previews/phone-agent-with-test-call.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/chatbot-builders/previews/phone-agent-with-test-call-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/chatbot-builders/phone-agent-with-test-call.html)
+
+### 9. One-click install (`one-click-install`)
 
 It finds out what your site runs on and adds the chat with one press, no code. Best for: Shop and site builders with an app store, and people who never saw code. Avoid when: The site is hand-made or behind strict rules: give them the line of code.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/chatbot-builders/one-click-install.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/chatbot-builders/previews/one-click-install.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/chatbot-builders/previews/one-click-install-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/chatbot-builders/one-click-install.html)
 
-### 8. Voice learned from your texts (`voice-from-your-texts`)
+### 10. Voice learned from your texts (`voice-from-your-texts`)
 
 Paste replies that sound right; it lists what it learned, with your own words as proof. Best for: Teams with a known voice and good replies to copy from. Avoid when: There is nothing written yet, or the old texts are not how you want to sound.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/chatbot-builders/voice-from-your-texts.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/chatbot-builders/previews/voice-from-your-texts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/chatbot-builders/previews/voice-from-your-texts-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/chatbot-builders/voice-from-your-texts.html)
 
-### 9. Content filter strength per kind (`content-filter-strength`)
+### 11. Content filter strength per kind (`content-filter-strength`)
 
 Set insults, threats and the like to off, low, medium or high, and see which messages stop. Best for: Open chats where strangers write anything, and platforms with many assistants. Avoid when: Your worry is a topic, such as health advice: write a rule for it.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/chatbot-builders/content-filter-strength.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/chatbot-builders/previews/content-filter-strength.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/chatbot-builders/previews/content-filter-strength-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/chatbot-builders/content-filter-strength.html)
@@ -87,9 +101,10 @@ Set insults, threats and the like to off, low, medium or high, and see which mes
 - Refusing without saying what to do instead
 - Strict filters that stop ordinary complaints, with nobody noticing
 - Saying installed before the chat was seen on the site
+- A phone agent that hides that it is a computer, or has no way to a person.
 
 ## Often used with it
 
-[AI assistant setup](https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-setup.md), [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Chat widgets and live chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-widgets.md), [AI settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings.md), [Automation builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders.md), [AI assistant reports](https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-reports.md)
+[AI assistant setup](https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-setup.md), [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Chat widgets and live chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-widgets.md), [AI settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings.md), [Automation builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders.md), [Call centre tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre.md), [AI assistant reports](https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-reports.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=chatbot-builders. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/chatbot-builders.json

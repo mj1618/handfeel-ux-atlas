@@ -3,7 +3,7 @@
 
 The total, then every account with its balance, in groups. Press one for its payments.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Two to twenty accounts, and people who come for different ones: online banking, accounting products, treasury

@@ -3,7 +3,7 @@
 
 Scan items one after another; the newest shows large on top and the list fills the screen.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md
 Rebuild it with the product's own components. 
 
 - Best for: Shops with hundreds or thousands of labelled goods: grocery, books, hardware, pharmacy, gifts.
@@ -83,6 +83,7 @@ Name, quantity and amount in one row per item. Taking one off at quantity 1 remo
 - phone: The camera reads codes in a strip on top and keeps going, with a buzz for each. See [Barcode and code lookup field](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes/paste-or-scan-to-find.md) in Search and pick fields: Scan, paste or type a code and the record opens at once, with no list.
 - kiosk: Self-checkout: the customer scans, one item at a time in large type, with a button that calls staff.
 - watch: A scanner ring or glove, and the watch shows only the last name and price.
+- Equivalent to [Serial number for each piece](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/serial-number-per-piece.md) in Orders and dispatch: Scan the number on every piece, or type a range. The label waits until none is missing.
 
 ## Also consider
 

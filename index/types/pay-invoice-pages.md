@@ -3,8 +3,8 @@
 
 Let a customer see what they owe, trust it, and pay it from a link.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: pay-invoice-pages/code-on-the-paper-bill.
-8 options, most useful first. Usefulness 67 of 100, which is how likely a normal product needs this. Also called: pay now page, invoice payment page, payment link, hosted invoice, hosted invoice page, online invoice, bill payment, pay by link, payment page, payment request, pay a bill online, customer payment portal, short payment, short pay, invoice dispute, dispute a charge, pay the undisputed amount, QR bill, QR-bill, GiroCode, payment slip, scan to pay, QR code on an invoice, code on a paper bill, EPC QR code.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: pay-invoice-pages/code-on-the-paper-bill, pay-invoice-pages/fees-for-each-child.
+9 options, most useful first. Usefulness 67 of 100, which is how likely a normal product needs this. Also called: pay now page, invoice payment page, payment link, hosted invoice, hosted invoice page, online invoice, bill payment, pay by link, payment page, payment request, pay a bill online, customer payment portal, short payment, short pay, invoice dispute, dispute a charge, pay the undisputed amount, QR bill, QR-bill, GiroCode, payment slip, scan to pay, QR code on an invoice, code on a paper bill, EPC QR code, school fees, tuition fees, fee schedule, tuition plan, fee collection, fee statement, sibling discount, family account, childcare fees.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If customers pay from their bank, not by card: **Bank transfer with details to copy** (`bank-transfer-first`). Every detail is in view at once with its own Copy, and the page explains the days of waiting.
 - If one person checks the invoice and another pays: **Forward to the person who pays** (`approve-then-pay`). One press sends it on, and the approval and the note travel with it.
 - If bills go out on paper, or as a PDF that people print: **QR code on a paper bill** (`code-on-the-paper-bill`). The code fills in the customer’s own bank app. There is no page to build, and nothing to type.
+- If a family pays for several children over the year: **School fees for each child** (`fees-for-each-child`). It adds the children up by term, shows the discount, and lets the parents choose the parts.
 
 ## Compare
 
@@ -30,6 +31,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Bank transfer with details to copy | Account details | One press, over the page | Two, in a dialog | Good, without the code | In 1 to 2 days | Medium: match by reference |
 | Forward to the person who pays | The invoice, and who pays | Best: it is the first step | Four if you pay yourself | Good, two bars to press | After the second person | High: two pages, messages |
 | QR code on a paper bill | The printed bill | On the same sheet | None: scan, then approve | Best: the phone reads the code | In 1 to 2 days | Low: print a code |
+| School fees for each child | What the family still owes | Good: open a child | One, with the saved card | Good, sum due comes first | In parts, over the year | High: fees, discounts, plans |
 
 ## Options
 
@@ -72,6 +74,11 @@ New idea, not seen in a product yet. Check the invoice, add a note, and send it 
 
 Scan the code on the printed bill, and your own bank app opens with everything filled in. Best for: Bills that arrive by post or are handed over: trades, clinics, councils, clubs. Countries where bank apps read a common payment code. Avoid when: Bank apps in your country do not read such a code, or money has to be there at once. Then print a short link to a payment page.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages/code-on-the-paper-bill.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/pay-invoice-pages/previews/code-on-the-paper-bill.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/pay-invoice-pages/previews/code-on-the-paper-bill-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/pay-invoice-pages/code-on-the-paper-bill.html)
+
+### 9. School fees for each child (`fees-for-each-child`)
+
+One page for the family: each child by term, the family discount, and the parts to pay by date. Best for: Schools, childcare and clubs that bill one family for several children over a year. Avoid when: One-off bills for one person. An invoice with a payment panel is shorter.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages/fees-for-each-child.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/pay-invoice-pages/previews/fees-for-each-child.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/pay-invoice-pages/previews/fees-for-each-child-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/pay-invoice-pages/fees-for-each-child.html)
 
 ## Pitfalls
 

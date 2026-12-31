@@ -3,7 +3,7 @@
 
 When a question needs an app, a card in the chat asks to connect it, then answers.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: New users, and apps that only some people need.
@@ -85,3 +85,4 @@ The card fills the width, both buttons share a row. The sign-in opens as a full 
 - [Incremental consent: one more right later](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation/more-rights-later.md) in Allow an app to use your account (OAuth consent): Switch on a feature, and a small window asks only for the one right it needs.
 - [Allow once or always](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions/allow-once-or-always.md) in AI approvals and permissions: A small question in the chat: allow this action once, always, or not at all.
 - [Just-in-time consent](https://mj1618.github.io/handfeel-ux-atlas/index/types/terms-consent/just-in-time-consent.md) in Terms and consent checkboxes: Nothing is asked at sign-up. The question comes when you first use the feature it is for.
+- Alternative to [Sites it is signed in to](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings/sites-it-is-signed-in-to.md): A list of the sites its browser is signed in to, with one press to sign out.

@@ -3,7 +3,7 @@
 
 One line in the chat for each tool the AI used. Open it to see what it sent and what came back.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Assistants in a chat that look things up or change records, with 1 to about 20 calls per answer

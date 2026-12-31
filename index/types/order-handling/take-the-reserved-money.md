@@ -3,7 +3,7 @@
 
 Money reserved on cards, sorted by when the hold ends, to take in full, in part or not at all.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops that charge when the parcel leaves: made to order, back orders, goods that may turn out missing.
@@ -81,4 +81,4 @@ Each order is a card with the amount at the top right and the button below. The 
 ## Also consider
 
 - [Order detail page](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/order-detail-page.md): One order on one page, with the next step in a box on top.
-- [Returns and refunds](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md): Take something back and return the right amount of money.
+- [Returns and refunds](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md): Take something back, send a new one, or return the right amount of money.

@@ -67,6 +67,7 @@ First the tree with the search above it. A folder opens its papers as cards, wit
 - tablet: Tree and paper side by side, the table left out. See [Record page on a tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/record-pages-on-tablet/component.json): Mark the fault on the photo with the pencil, then hand the tablet over: the customer sees the price and signs. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/record-pages-on-tablet/)
 - phone: A message when papers are added, which opens the list of new ones.
 - desktop: A drive in the file manager that keeps the numbers in the names.
+- Equivalent to [Deal room](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages/deal-room.md) in Client portal pages: One shared page before the sale: dated steps for both sides, price, papers and who decides.
 
 ## Also consider
 

@@ -3,7 +3,7 @@
 
 Choose walking, food or with children, a month and a budget, and see ready trips with dates.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-search-forms.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-search-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Travel agencies and tour operators that sell ready trips with fixed departures.
@@ -84,3 +84,4 @@ Kinds in two columns with a small drawing, month and budget side by side, a wide
 - [Describe your trip in a sentence](https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-search-forms/describe-your-trip.md): Type or dictate one sentence. It shows the place, dates, people and wishes it understood.
 - [Search hero](https://mj1618.github.io/handfeel-ux-atlas/index/types/heroes/search-hero.md) in Hero sections: A large search bar under the headline; its button says how many results are waiting.
 - [Dates list for a repeating event](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages/dates-list-for-a-repeating-event.md) in Event pages: One description and a row for every date, each with places left and its own button.
+- Alternative to [Where can I go map](https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-search-forms/map-with-prices.md): Give your airport, month and budget. A map shows the price to every place you can reach.

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word cloud of product reviews</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { max-width: 1040px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .head { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .head > div:first-child { flex: 1 1 340px; min-width: 0; }
+  .head h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; } .head p { margin: 2px 0 0; color: var(--text-muted); }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); } .tools .ui-segment button { white-space: nowrap; }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-3); margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .cloud { position: relative; height: 360px; } .cloud ul, .same { margin: 0; padding: 0; list-style: none; }
+  .w { margin: 0; border: 0; background: none; color: var(--text); font: var(--fw-strong) 16px var(--font-ui); letter-spacing: -.01em; white-space: nowrap; cursor: pointer; border-radius: var(--r-sm); }
+  .cloud .w { position: absolute; left: 0; top: 0; padding: 0; text-align: center; } .cloud .w.is-small { font-weight: var(--fw-medium); color: var(--text-muted); } .w:hover { color: var(--accent); background: var(--wash-1); } .w:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; } .w[aria-pressed="true"], .w[aria-pressed="true"]:hover { background: var(--primary); color: var(--on-primary); }
+  .same { display: flex; flex-wrap: wrap; gap: var(--sp-2); } .same .w { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 12px; border: 1px solid var(--line-press); border-radius: 16px; font-size: var(--fs-14); font-weight: var(--fw-regular); letter-spacing: 0; } .same .w b { font-weight: var(--fw-strong); font-size: var(--fs-13); font-variant-numeric: tabular-nums; }
+  .rows td { height: 36px; } .rows .bar { width: 46%; } .bar i { display: block; height: 14px; min-width: 2px; border-radius: 2px; background: var(--c1); } .rows .w { font-size: var(--fs-14); font-weight: var(--fw-medium); letter-spacing: 0; padding: 4px 6px; margin-left: -6px; min-height: 28px; }
+  .read { display: grid; gap: var(--sp-3); border-top: 1px solid var(--line); padding-top: var(--sp-5); scroll-margin-top: 12px; } .read[hidden] { display: none; } .read__h { display: flex; align-items: start; gap: var(--sp-2); } .read__h > div { flex: 1; min-width: 0; } .read h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .read h2 + p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); }
+  .said { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--sp-4) var(--sp-8); } .said p { margin: 0 0 2px; overflow-wrap: anywhere; } .said small { color: var(--text-muted); font-size: var(--fs-13); } .said mark { font-weight: var(--fw-medium); }
+  .tip { position: absolute; z-index: 3; pointer-events: none; padding: 6px 10px; border-radius: var(--r-sm); background: var(--strong); color: var(--on-strong); font-size: var(--fs-13); line-height: 18px; white-space: nowrap; }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-6); } .cloud { height: 420px; } .same .w { min-height: 44px; border-radius: 22px; } .rows .bar { width: 30%; } .rows .w { min-height: 44px; } .head .tools, .head .tools .ui-select { width: 100%; } .head .ui-segment { flex: 1; } .head .ui-segment button { flex: 1; } .said { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <header class="head"><div><h1 id="t"></h1><p id="sub"></p></div>
+    <div class="tools"><span class="ui-select ui-select--sm"><select id="who" aria-label="Which reviews"><option value="all">All reviews</option><option value="low">1 and 2 stars</option><option value="high">4 and 5 stars</option></select></span>
+      <span class="ui-segment" id="how" role="group" aria-label="Show as"><button type="button" data-value="cloud" aria-pressed="true">Cloud</button><button type="button" data-value="same" aria-pressed="false">Counts</button><button type="button" data-value="list" aria-pressed="false">List</button></span></div></header>
+  <div id="view"></div>
+  <p class="foot" id="foot"></p>
+  <section class="read" id="read" aria-live="polite" hidden></section>
+</main>
+<script>
+  /* The invented homewares shop of this type. Its product reviews of 2026, put together from sentences customers write: how often, stars, words. Every count below comes from counting the words in these reviews. */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, num = (n) => n.toLocaleString('en-AU');
+  const SAID = [[9, 5, 'Lovely quality for the price.'], [8, 5, 'The colour is even better than in the photo.'], [7, 2, 'The colour is darker than in the photo.'], [9, 4, 'Quick delivery, well packed.'], [8, 1, 'Delivery took three weeks and nobody answered.'], [5, 2, 'Delivery was late and the box was damaged.'], [6, 5, 'So soft, we sleep much better now.'], [5, 4, 'Soft after the first wash.'], [5, 2, 'It shrank in the wash.'], [4, 2, 'The colour faded in the wash.'],
+    [6, 5, 'Good size for a small kitchen.'], [6, 2, 'The size is smaller than it says.'], [4, 3, 'Check the size before you order.'], [5, 1, 'One plate arrived broken.'], [4, 1, 'The glass was broken when I opened the box.'], [4, 4, 'The broken one was replaced within two days.'], [6, 5, 'A gift for my sister and she loves it.'], [4, 5, 'Perfect wedding gift.'], [5, 5, 'Beautiful light in the evening.'], [3, 3, 'The light is a little too bright for a bedroom.'],
+    [5, 4, 'Heavy, solid and made to last.'], [3, 2, 'Too heavy to lift with one hand.'], [5, 5, 'Easy to clean.'], [4, 4, 'Easy to put together, ten minutes.'], [4, 1, 'The instructions make no sense and a screw was missing.'], [3, 2, 'A screw was missing from the box.'], [5, 5, 'Great quality, feels expensive.'], [4, 2, 'Poor quality, the handle came off.'], [3, 2, 'The handle gets hot.'], [4, 4, 'Good price compared with other shops.'],
+    [3, 3, 'The price went up a week later.'], [4, 5, 'The candle smells wonderful, not too strong.'], [3, 2, 'The smell is far too strong for me.'], [3, 3, 'Smaller table than expected but it fits the balcony.'], [4, 5, 'Fits the table perfectly.'], [3, 1, 'The return was slow and I paid the postage.'], [3, 4, 'Easy return, money back in four days.'], [3, 5, 'The photo does not do it justice.'], [3, 4, 'Nice packaging without plastic.'], [3, 5, 'Bought a second one for the bedroom.'],
+    [2, 2, 'Scratches on the table when it arrived.'], [2, 3, 'Scratches easily, use a cloth.'], [3, 5, 'The linen feels cool in summer.'], [2, 4, 'The linen creases, but that is linen.'], [2, 5, 'Friendly service on the phone.'], [2, 1, 'No service at all when something goes wrong.'], [2, 4, 'Sturdy basket for towels.'], [2, 5, 'The rug makes the room warm.'], [2, 2, 'The rug loses a lot of wool.'], [1, 3, 'Works as described.']];
+  const SMALL = new Set('a about after again all also am an and another any are as at back be because been before better both but by came can compared did do does easily even expected far feels first fits for four from get gets goes good had has have he her how i if in is it its just later little lot loves made make makes me money more much my no nobody not nothing now of off on once one opened or order other our out over paid put says second she so some something ten than that the their them there these they this three to together too took two up us use very was we week weeks well went were what when which will with within without works wrong you your nice great lovely perfect perfectly wonderful beautiful days day minutes sense sister hand last loses justice evening answered bought come compared described cool summer sleep replaced phone shops cloth lift postage expensive friendly ten wool'.split(' '));
+  const SAME = { smells: 'smell', scratches: 'scratches', smaller: 'small', packed: 'packaging', instructions: 'instructions', colours: 'colour', arrived: 'arrived' };
+  const REV = (() => { let s = 20261; const r = () => (s = (s * 16807) % 2147483647) / 2147483647, pool = SAID.flatMap((x) => Array(x[0]).fill(x)), FIRST = 'Margaux,Teodor,Aroha,Lachlan,Simone,Vikram,Petra,Gus,Halina,Omar,Bronte,Keiko,Ruben,Sadie,Winnie,Ilya,Noemi'.split(','), LETTER = 'OBNFCMHPZAW';
+    return Array.from({ length: 420 }, (_, i) => { const a = pool[Math.floor(r() * pool.length)], near = pool.filter((x) => Math.abs(x[1] - a[1]) < 2 && x !== a && !x[2].split(' ').some((w) => w.length > 4 && a[2].includes(w))), b = r() < .55 ? near[Math.floor(r() * near.length)] : null; return { i, text: b ? `${a[2]} ${b[2]}` : a[2], stars: b ? Math.min(a[1], b[1]) : a[1], who: `${FIRST[Math.floor(r() * 17)]} ${LETTER[Math.floor(r() * 11)]}.`, on: ui.date.addDays(ui.date.fromIso('2026-12-27'), -Math.floor(i * .86)) }; }); })();
+  const base = (w) => { const k = w.toLowerCase(); return SAME[k] ?? k; }, tokens = (t) => new Set((t.match(/[\p{L}’-]+/gu) ?? []).map(base).filter((w) => !SMALL.has(w)));
+  REV.forEach((r) => { r.has = tokens(r.text); });
+  const plural = (n, one) => `${num(n)} ${one}${n === 1 ? '' : 's'}`, cap = (w) => w[0].toUpperCase() + w.slice(1), narrow = matchMedia('(max-width: 640px)');
+  let how = 'cloud', who = 'all', on = null, out = [], few = false, n = 6, WORDS = [], set = [];
+  function count() {
+    set = few ? REV.slice(0, 8) : REV.filter((r) => (who === 'low' ? r.stars < 3 : who === 'high' ? r.stars > 3 : true)); const c = new Map(); set.forEach((r) => r.has.forEach((w) => { const x = c.get(w) ?? { w, n: 0, s: 0 }; x.n++; x.s += r.stars; c.set(w, x); }));
+    WORDS = [...c.values()].filter((x) => !out.includes(x.w) && x.n > 1).sort((a, b) => b.n - a.n || a.w.localeCompare(b.w)).slice(0, 40);
+  }
+  const btn = (x, inner, extra = '') => `<button class="w${extra}" type="button" data-w="${esc(x.w)}" aria-pressed="${x.w === on}" aria-label="${esc(x.w)}, in ${plural(x.n, 'review')}">${inner}</button>`;
+  /* The cloud: the largest word in the middle, each next one on the first free place along a spiral. Always level, never turned, so it can be read. */
+  function cloud(box) {
+    const W = box.clientWidth, H = box.clientHeight, small = narrow.matches, list = WORDS.slice(0, small ? 24 : 40), hi = list[0].n, lo = list.at(-1).n, big = small ? 44 : 68, ctx = document.createElement('canvas').getContext('2d'), font = getComputedStyle(document.body).fontFamily, put = [];
+    list.forEach((x, k) => {
+      let f = 14 + (big - 14) * ((x.n - lo) / Math.max(1, hi - lo)) ** .9; if (k > 8 && small) f = Math.min(f, 24);
+      ctx.font = `600 ${f}px ${font}`; const w = ctx.measureText(x.w).width * 1.02 + (f > 30 ? 16 : 14), h = Math.max(f * 1.12, small ? 36 : 26);
+      for (let t = 0; t < 900; t++) { const a = t * .35, r = t * .42, cx = W / 2 + Math.cos(a) * r * Math.min(2.1, W / H), cy = H / 2 + Math.sin(a) * r, q = { x: cx - w / 2, y: cy - h / 2, w, h, f, d: x }; if (q.x < 0 || q.y < 0 || q.x + w > W || q.y + h > H) continue; if (put.some((p) => q.x < p.x + p.w && q.x + w > p.x && q.y < p.y + p.h && q.y + h > p.y)) continue; put.push(q); break; }
+    });
+    box.innerHTML = `<ul aria-label="Words, most used first">${put.map((p) => `<li>${btn(p.d, esc(p.d.w), p.f < 24 ? ' is-small' : '').replace('<button ', `<button style="font-size:${p.f.toFixed(1)}px;width:${p.w.toFixed(1)}px;height:${p.h.toFixed(1)}px;line-height:${p.h.toFixed(1)}px;transform:translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px)" `)}</li>`).join('')}</ul><div class="tip" hidden></div>`;
+  }
+  function draw() {
+    count(); const view = $('#view'), top = WORDS[0]; $$('#how button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === how)); $('#who').value = who; $('.head .tools').hidden = few;
+    $('#sub').textContent = `${few ? '' : who === 'low' ? 'Words in reviews with 1 or 2 stars' : who === 'high' ? 'Words in reviews with 4 or 5 stars' : 'Words in product reviews'}${few ? 'Product reviews' : ''}, 1 January to 27 December 2026`;
+    if (few) { $('#t').textContent = 'Eight reviews: read them instead'; view.innerHTML = `<ul class="said">${set.map((r) => item(r)).join('')}</ul>`; $('#foot').textContent = 'Words are counted from 30 reviews on. Below that a cloud makes two mentions look like a trend.'; return; }
+    $('#t').textContent = `“${cap(top.w)}” comes up most, in ${top.n} of ${set.length} reviews`;
+    if (how === 'cloud') { view.innerHTML = '<div class="cloud"></div>'; cloud($('.cloud')); }
+    else if (how === 'same') view.innerHTML = `<ul class="same">${WORDS.map((x) => `<li>${btn(x, `${esc(x.w)}<b>${x.n}</b>`)}</li>`).join('')}</ul>`;
+    else view.innerHTML = `<div class="ui-tablewrap"><table class="ui-table ui-table--compact rows"><thead><tr><th scope="col">Word</th><th scope="col" class="is-num">Reviews</th><th scope="col" class="bar"><span class="ui-sr">As a bar</span></th><th scope="col" class="is-num">Stars</th></tr></thead><tbody>${WORDS.slice(0, 20).map((x) => `<tr><td>${btn(x, esc(x.w))}</td><td class="is-num">${x.n}</td><td class="bar"><i style="width:${x.n / top.n * 100}%"></i></td><td class="is-num">${(x.s / x.n).toFixed(1)}</td></tr>`).join('')}</tbody></table></div>`;
+    $('#foot').innerHTML = `<span>${how === 'cloud' ? 'The larger a word, the more reviews have it. ' : how === 'list' ? 'The first 20 words. Stars are the average of the reviews with this word. ' : ''}Small words such as “the” and “very” are left out${out.length ? `, and ${out.map((w) => `“${esc(w)}”`).join(', ')}` : ''}.</span>${out.length ? '<button class="ui-btn ui-btn--sm" type="button" id="back">Put back</button>' : ''}`;
+    read();
+  }
+  const mark = (text) => text.replace(/[\p{L}’-]+/gu, (w) => (on && base(w) === on ? `<mark>${esc(w)}</mark>` : esc(w)));
+  const item = (r) => `<li><p>${mark(r.text)}</p><small>${plural(r.stars, 'star')}, ${esc(r.who)}, ${r.on.getDate()} ${ui.date.MONTHS[r.on.getMonth()].slice(0, 3)}</small></li>`;
+  function read() {
+    const box = $('#read'), seen = new Set(), all = on ? set.filter((r) => r.has.has(on)) : [], hits = [...all.filter((r) => !seen.has(r.text) && seen.add(r.text))]; hits.push(...all.filter((r) => !hits.includes(r))); box.hidden = !hits.length; if (!hits.length) return; const avg = hits.reduce((t, r) => t + r.stars, 0) / hits.length;
+    box.innerHTML = `<div class="read__h"><div><h2>${plural(hits.length, 'review')} with “${esc(on)}”</h2><p>${avg.toFixed(1)} stars on average, all reviews ${(REV.reduce((t, r) => t + r.stars, 0) / REV.length).toFixed(1)}</p></div><button class="ui-btn ui-btn--sm" type="button" id="drop">Leave word out</button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" id="shut" aria-label="Close">${ui.icon('x', 'sm')}</button></div><ul class="said">${hits.slice(0, n).map(item).join('')}</ul>${hits.length > n ? `<div><button class="ui-btn ui-btn--sm" type="button" id="more">Show ${Math.min(12, hits.length - n)} more of ${hits.length}</button></div>` : ''}`;
+  }
+  const press = () => $$('.w').forEach((b) => b.setAttribute('aria-pressed', b.dataset.w === on)), focusWord = (w) => $$('.w').find((b) => b.dataset.w === w)?.focus({ preventScroll: true });
+  $('#view').addEventListener('click', (e) => { const b = e.target.closest('.w'); if (!b) return; on = on === b.dataset.w ? null : b.dataset.w; n = 6; press(); read(); if (on && $('#read').getBoundingClientRect().top > innerHeight - 160) $('#read').scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
+  /* The number behind a word: pointing or moving there with Tab shows it. */
+  const tip = (b) => { const t = $('.tip'); if (!t) return; if (!b) { t.hidden = true; return; } const x = WORDS.find((q) => q.w === b.dataset.w), c = $('.cloud').getBoundingClientRect(), r = b.getBoundingClientRect(); t.textContent = `${plural(x.n, 'review')}, ${(x.s / x.n).toFixed(1)} stars`; t.hidden = false; const y = r.top - c.top - 34; t.style.left = `${Math.max(0, Math.min(c.width - t.offsetWidth, r.left - c.left + r.width / 2 - t.offsetWidth / 2))}px`; t.style.top = `${y < -30 ? r.bottom - c.top + 4 : y}px`; };
+  $('#view').addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse') tip(e.target.closest('.cloud .w')); }); $('#view').addEventListener('pointerleave', () => tip(null)); $('#view').addEventListener('focusin', (e) => { if (e.target.matches('.cloud .w:focus-visible')) tip(e.target); }); $('#view').addEventListener('focusout', () => tip(null));
+  $('#read').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const w = on; if (b.id === 'shut') { on = null; press(); read(); focusWord(w); } else if (b.id === 'more') { const at = n; n += 12; read(); $$('.said li', $('#read'))[at].scrollIntoView({ block: 'nearest' }); $('#more')?.focus({ preventScroll: true }); } else { out.push(w); on = null; draw(); $('.w').focus({ preventScroll: true }); ui.toast(`“${w}” is left out`, { action: 'Undo', onAction() { out = out.filter((o) => o !== w); on = w; draw(); } }); } });
+  $('#foot').addEventListener('click', (e) => { if (e.target.id === 'back') { out = []; draw(); $('.w').focus({ preventScroll: true }); } });
+  $('#read').addEventListener('keydown', (e) => { if (e.key === 'Escape') $('#shut').click(); });
+  $('#how').addEventListener('ui:change', (e) => { how = e.detail.value; draw(); }); $('#who').addEventListener('change', (e) => { who = e.target.value; on = null; draw(); ui.say($('#t').textContent); });
+  let wide = 0; new ResizeObserver(() => { const w = $('#view').clientWidth; if (w !== wide) { wide = w; if (how === 'cloud' && WORDS.length && !few) cloud($('.cloud')); } }).observe($('#view'));
+  document.addEventListener('ui:state', () => { const s = ui.state; few = s === 'too-few'; how = s === 'same-size-with-counts' ? 'same' : s === 'list-by-count' ? 'list' : 'cloud'; who = s === 'low-stars' ? 'low' : 'all'; on = s === 'word-open' ? 'delivery' : null; out = []; draw(); });
+</script>
+</body>
+</html>

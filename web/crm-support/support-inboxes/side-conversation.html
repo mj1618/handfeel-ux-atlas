@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Side conversation in a ticket</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  [hidden] { display: none !important; }
+  body { min-width: 0; } h1, h2, h3, p { margin: 0; } p { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; }
+  .app { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; background: var(--surface); }
+  .ui-navbar, .ui-topbar { flex: none; }
+  .two { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 480px; } .two:not(.is-open) { grid-template-columns: minmax(0, 1fr); }
+  .two > * { min-width: 0; min-height: 0; }
+
+  .talk { display: flex; flex-direction: column; }
+  .talkhead { display: flex; flex-wrap: wrap; align-items: center; gap: 8px var(--sp-3); padding: var(--sp-4) var(--sp-6); border-bottom: 1px solid var(--line); } .talkhead h1 { font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); overflow-wrap: anywhere; outline: 0; }
+  .talkhead > div { flex: 1 1 260px; min-width: 0; } .talkhead p { color: var(--text-muted); font-size: var(--fs-13); margin-top: 2px; }
+  .talkbody { flex: 1; overflow-y: auto; padding: var(--sp-6); } .talkbody:focus-visible { outline-offset: -3px; }
+  .thread { display: grid; gap: var(--sp-5); max-width: 720px; align-content: start; }
+  .msg { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 2px 12px; } .msg > .ui-avatar { grid-row: span 2; }
+  .msg header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; min-height: 22px; } .msg header b { font-weight: var(--fw-strong); } .msg header time, .msg header span { color: var(--text-muted); font-size: var(--fs-13); }
+  .msg__text { overflow-wrap: anywhere; white-space: pre-line; } .msg--ours .msg__text, .msg--note .msg__text { padding: 10px 14px; border-radius: var(--r-lg); background: var(--surface-2); margin-top: 4px; }
+  .msg--note .msg__text { border: 1px dashed color-mix(in oklab, var(--warn) 50%, var(--surface)); background: color-mix(in oklab, var(--warn) 10%, var(--surface)); }
+  .msg--note header .notetag { color: var(--text); font-weight: var(--fw-medium); display: inline-flex; gap: 4px; align-items: center; }
+  .event { margin-left: 44px; color: var(--text-muted); font-size: var(--fs-13); }
+  .talkfoot { padding: var(--sp-3) var(--sp-6) var(--sp-4); }
+  .cmp { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 8px; max-width: 720px; padding: 8px; border: 1px solid var(--line-field); border-radius: var(--r-lg); } .cmp:focus-within { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .cmp textarea { min-height: 44px; max-height: 160px; field-sizing: content; padding: 11px 8px; border: 0; background: none; color: var(--text); font: inherit; resize: none; outline: 0; } .cmp textarea::placeholder { color: var(--text-muted); opacity: 1; }
+  @media (max-width: 860px) {
+    .talkhead { padding: 12px var(--sp-4); } .talkbody { padding: var(--sp-4); } .talkfoot { padding: 8px var(--sp-3) calc(var(--sp-3) + env(safe-area-inset-bottom)); } .cmp textarea { font-size: 16px; }
+    .msg { grid-template-columns: 28px minmax(0, 1fr); gap: 2px 10px; } .msg > .ui-avatar { width: 28px; height: 28px; } .event { margin-left: 38px; }
+    .two, .two:not(.is-open) { grid-template-columns: minmax(0, 1fr); }
+  }
+  /* the side conversation */
+  .side { border-left: 1px solid var(--line-press); display: flex; flex-direction: column; background: var(--bg); } .side > * { flex: none; } .side h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  .side__head { display: grid; gap: 4px; padding: var(--sp-4) var(--sp-5); border-bottom: 1px solid var(--line); background: var(--surface); } .side__head .l1 { display: flex; align-items: center; gap: 8px; justify-content: space-between; } .unseen { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-13); color: var(--text-muted); }
+  .side__list { list-style: none; margin: 0; padding: var(--sp-3); display: grid; gap: 4px; align-content: start; flex: 1; overflow-y: auto; } .side__list button { width: 100%; display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 2px 12px; align-items: center; padding: 12px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .side__list button:hover { background: var(--wash-1); } .side__list small { color: var(--text-muted); font-size: var(--fs-13); }
+  .side__body { flex: 1 1 0 !important; min-height: 0; overflow-y: auto; padding: var(--sp-4) var(--sp-5); display: grid; gap: var(--sp-4); align-content: start; } .side__body .msg--ours .msg__text { background: var(--surface); border: 1px solid var(--line); } .side__foot { padding: var(--sp-3) var(--sp-4) var(--sp-4); display: grid; gap: 8px; } .side .cmp { background: var(--surface); }
+  .use { grid-column: 2; margin-top: 8px; display: flex; flex-wrap: wrap; gap: 8px; } .new { display: grid; gap: var(--sp-4); } .talkfoot .to { display: flex; gap: 8px; justify-content: space-between; font-size: var(--fs-13); color: var(--text-muted); max-width: 720px; margin-bottom: 6px; } .cmp--big textarea { min-height: 72px; max-height: 240px; }
+  .shots { display: flex; gap: 8px; margin-top: 8px; } .shots svg { width: 96px; height: 72px; border-radius: var(--r-md); background: var(--surface-2); color: var(--text); } .attach { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .to-side { display: none; }
+  @media (max-width: 860px) { .two.is-open .talk { display: flex; } .two .side { display: none; border: 0; } .two[data-at="side"] .talk { display: none !important; } .two[data-at="side"] .side { display: flex; } .to-side { display: inline-flex; } .side__head { padding: 12px var(--sp-4); } .side__body { padding: var(--sp-4); } }
+</style>
+</head>
+<body>
+<div class="app">
+<header class="ui-navbar">
+  <a class="ui-navbar__brand" href="#home"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">F</span>Fernbank Home</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#tickets" aria-current="page">Tickets</a><a class="ui-tab" href="#customers">Customers</a><a class="ui-tab" href="#orders">Orders</a><a class="ui-tab" href="#answers">Help articles</a></nav>
+  <div class="ui-navbar__end"><span class="ui-avatar ui-avatar--sm" id="me" role="img"></span></div>
+</header>
+<div class="ui-topbar"><a class="ui-btn ui-btn--ghost ui-btn--icon" href="#tickets" aria-label="Back to tickets"><i data-ui-icon="arrow-left"></i></a><span class="ui-truncate">Hannah Whitfield</span></div>
+<main class="two is-open" id="two" data-at="talk">
+  <section class="talk" aria-label="Conversation with the customer">
+    <header class="talkhead"><div><h1 id="title" tabindex="-1">Dining table arrived with a cracked leg</h1><p>#4821, email from Hannah Whitfield, order #20418</p></div><button class="ui-btn to-side" type="button" id="goside"></button></header>
+    <div class="talkbody" id="body" tabindex="0" role="region" aria-label="Messages with Hannah"><div class="thread" id="thread"></div></div>
+    <div class="talkfoot"><p class="to"><span>To Hannah Whitfield</span><span id="hint"></span></p><form class="cmp cmp--big" id="cust"><textarea id="msg" rows="3" aria-label="Write to Hannah" placeholder="Write to Hannah"></textarea><button class="ui-btn ui-btn--primary">Send</button></form></div>
+  </section>
+  <aside class="side" id="side" aria-label="Side conversations"></aside>
+</main>
+</div>
+<script>
+/* Fernbank Home, the same help desk as in the other options. Priya keeps ticket #4821 and asks the table maker from inside it. */
+const $ = (s, r = document) => r.querySelector(s), esc = ui.escape, ic = ui.icon;
+const FACE = { hw: ['Hannah Whitfield', 'HW', 6], pn: ['Priya Nair', 'PN', 3], gr: ['Gudrun Reiter', 'GR', 1], mo: ['Malik Osei', 'MO', 4], cb: ['Cobden Couriers', 'CC', 5] };
+const PEOPLE = [['Northgate Joinery', 'gudrun@northgate.example', 'Makes the oak tables', 'gr'], ['Cobden Couriers', 'claims@cobden.example', 'Delivered this order', 'cb'], ['Malik Osei', 'Colleague, deliveries', 'Free now', 'mo'], ['Elena Rossi', 'Colleague, payments', '2 chats', 'pn']];
+const leg = (d) => `<svg viewBox="0 0 96 72" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" role="img" aria-label="Photo of the cracked leg"><path d="M8 14h80v8H8zM38 22h20l-4 50H42z"/><path d="${d}" stroke-width="2"/></svg>`;
+const main = [['hw', 'Today, 6:43 am', 'The table came this morning and one leg has a crack from the top down to the middle. We have eight people coming for dinner on New Year’s Eve.\n\nCan you send a new leg before Thursday, or should I return the whole table?', 1]];
+const MAKER = { id: 'maker', with: 'Northgate Joinery', mail: 'gudrun@northgate.example', face: 'gr', title: 'Spare leg for an oak table, 200 cm', state: 'new', msgs: [['pn', '8:52 am', 'Hello Gudrun, one of your oak tables (200 cm, made in November) reached a customer with a cracked leg. Do you have a single leg, and can it reach Geelong by Wednesday? Photos attached.', 0, ['leg-crack-1.jpg', 'leg-crack-2.jpg']], ['gr', '9:41 am', 'Hello Priya, sorry about that. We have three legs here. One can go out today with the 2 pm van and be in Geelong on Tuesday 29th before noon. It screws on with four bolts, the key is in the box. No charge. She can throw the old leg away.']] };
+const COURIER = { id: 'courier', with: 'Cobden Couriers', mail: 'claims@cobden.example', face: 'cb', title: 'Was the box damaged at delivery?', state: 'done', msgs: [['pn', '8:55 am', 'Was the box of order #20418 damaged when you delivered it?'], ['cb', '9:10 am', 'No, signed for without a note. The photo at the door shows a whole box.']] };
+let sides = [MAKER, COURIER], cur = 'maker', timer;
+const by = (id) => sides.find((x) => x.id === id), face = (k) => `<span class="ui-avatar ui-avatar--${FACE[k][2]}" aria-hidden="true">${FACE[k][1]}</span>`;
+const msg = ([k, at, text, photos, files], i, side) => `<article class="msg ${k === 'pn' ? 'msg--ours' : ''}">${face(k)}<header><b>${FACE[k][0]}</b><time>${at}</time></header><div class="msg__text">${esc(text)}${files ? `<div class="attach">${files.map((f) => `<span class="ui-badge">${ic('paperclip', 'sm')}${f}</span>`).join('')}</div>` : ''}</div>${photos ? `<div class="use shots">${leg('M50 24l-3 9 4 8-3 8 3 7')}${leg('M46 23l4 7-4 9 5 8-2 5')}</div>` : ''}${side && k !== 'pn' ? `<div class="use"><button class="ui-btn ui-btn--sm" type="button" data-use="${i}">Use in the answer</button></div>` : ''}</article>`;
+const state = { wait: ['Waiting for an answer', 'ui-status'], new: ['New answer', 'ui-badge ui-badge--accent'], open: ['Read', 'ui-status ui-status--part'], done: ['Done', 'ui-status ui-status--done'] };
+const mark = (x) => `<span class="${state[x.state][1]}">${state[x.state][0]}</span>`;
+function thread() { $('#thread').innerHTML = main.map((m, i) => msg(m, i)).join(''); const n = sides.filter((x) => x.state === 'new').length, open = sides.filter((x) => x.state !== 'done').length; $('#goside').innerHTML = `${ic('users')}Side conversations${n ? ` <span class="ui-count ui-count--accent">${n}</span>` : ''}`; $('#hint').textContent = open && sides.some((x) => x.state === 'wait') ? `Waiting for ${sides.find((x) => x.state === 'wait').with}` : ''; requestAnimationFrame(() => { $('#body').scrollTop = 1e5; }); }
+const eye = (who) => `<span class="unseen">${ic('eye-off', 'sm')}Hannah does not see this</span>`, close = `<button class="ui-btn ui-btn--ghost ui-btn--icon to-side" type="button" data-talk aria-label="Back to the ticket">${ic('arrow-left')}</button>`;
+function side() { const s = $('#side'), x = by(cur);
+  if (cur === 'write') { s.innerHTML = `<header class="side__head"><div class="l1">${close}<h2 id="sh" tabindex="-1" style="flex:1">New side conversation</h2><button class="ui-btn ui-btn--ghost" type="button" data-list>Cancel</button></div>${eye()}</header>
+    <form class="side__body" id="new" novalidate><div class="new"><div class="ui-field"><label class="ui-label" for="to">To</label><div class="ui-combo" data-ui-combo id="tobox"><div class="ui-control"><input class="ui-input" id="to" placeholder="Supplier, courier or colleague"></div><div class="ui-listbox" role="listbox" aria-label="People">${PEOPLE.map(([n, m, w], i) => `<div class="ui-option" role="option" data-value="${i}" data-label="${n}"><span class="ui-two"><span>${n}</span><small>${m}</small></span><span class="ui-option__end">${w}</span></div>`).join('')}</div></div><p class="ui-error" id="toe" hidden>${ic('alert', 'sm')}<span>Choose who you ask</span></p></div>
+    <div class="ui-field"><label class="ui-label" for="sub">Subject</label><input class="ui-input" id="sub" value="Oak table, 200 cm: cracked leg"></div><div class="ui-field"><label class="ui-label" for="q">Your question</label><textarea class="ui-textarea" id="q" rows="5">An oak table (200 cm, order #20418) arrived with a cracked leg. </textarea></div>
+    <fieldset class="ui-choices"><legend>Send along</legend><label class="ui-choice"><input class="ui-check" type="checkbox" checked id="ph"><span>2 photos of the leg</span></label><label class="ui-choice"><input class="ui-check" type="checkbox" id="ad"><span class="ui-choice__text"><span>Hannah’s name and address</span><span class="ui-small ui-muted">Only if they have to deliver something</span></span></label></fieldset></div>
+    <button class="ui-btn ui-btn--primary ui-btn--lg">Send question</button></form>`; return; }
+  if (!x) { const l = sides; s.innerHTML = `<header class="side__head"><div class="l1">${close}<h2 id="sh" tabindex="-1" style="flex:1">Side conversations</h2>${l.length ? '<button class="ui-btn ui-btn--sm" type="button" data-write>New</button>' : ''}</div>${eye()}</header>${l.length ? `<ul class="side__list">${l.map((y) => `<li><button type="button" data-open="${y.id}">${face(y.face)}<span class="ui-two"><span>${y.with}</span><small>${esc(y.title)}</small></span>${mark(y)}</button></li>`).join('')}</ul>` : `<div class="ui-empty">${ui.art('chat')}<h3>Ask somebody without leaving the ticket</h3><p>A supplier or courier gets an email, a colleague a message. The answer comes back here.</p><div class="ui-empty__actions"><button class="ui-btn" type="button" data-write>Ask somebody</button></div></div>`}`; return; }
+  s.innerHTML = `<header class="side__head"><div class="l1">${close}<button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-list style="margin-left:-8px">${ic('chevron-left', 'sm')}All ${sides.length}</button><span style="flex:1"></span><button class="ui-btn ui-btn--sm" type="button" data-done>${x.state === 'done' ? 'Open again' : 'Mark as done'}</button></div><h2 id="sh" tabindex="-1">${esc(x.title)}</h2><div class="l1" style="flex-wrap:wrap"><span class="ui-small ui-muted">With ${x.with}</span>${eye()}</div></header>
+    <div class="side__body" tabindex="0" role="region" aria-label="Messages with ${x.with}">${x.msgs.map((m, i) => msg(m, i, true)).join('')}${x.state === 'wait' ? `<p class="ui-small ui-muted" role="status">Sent by email to ${x.mail}. You get a mark here when they answer.</p>` : ''}</div>
+    <div class="side__foot"><form class="cmp" id="reply"><textarea id="rep" rows="1" aria-label="Write to ${x.with}" placeholder="Write to ${x.with}"></textarea><button class="ui-btn">Send</button></form></div>`;
+  requestAnimationFrame(() => { const b = $('.side__body'); if (b) b.scrollTop = 1e5; }); }
+const go = (id, focus = true) => { cur = id; const x = by(id); if (x?.state === 'new' && focus) x.state = 'open'; side(); thread(); if (focus) (id === 'write' ? $('#to') : $('#sh')).focus(); };
+function answer(x, text) { clearTimeout(timer); timer = setTimeout(() => { x.msgs.push([x.face, '10:26 am', text]); x.state = 'new'; const b = $('.side__body'), inView = cur === x.id && $('#side').offsetParent; if (cur === x.id && b) { b.querySelector('[role="status"]')?.remove(); b.insertAdjacentHTML('beforeend', msg(x.msgs.at(-1), x.msgs.length - 1, true)); b.scrollTop = 1e5; } else if (cur === null) side(); thread(); if (inView) { x.state = 'open'; thread(); ui.say(`${x.with} answered`); } else ui.toast(`${x.with} answered`, { action: 'Read', onAction() { $('#two').dataset.at = 'side'; go(x.id); } }); }, 5000); }
+document.addEventListener('click', (e) => { const x = (s) => e.target.closest(s), c = by(cur); if (x('a[href^="#"]')) e.preventDefault();
+  if (x('#goside')) { $('#two').dataset.at = 'side'; $('#sh').focus(); } if (x('[data-talk]')) { $('#two').dataset.at = 'talk'; $('#goside').focus(); }
+  if (x('[data-open]')) go(x('[data-open]').dataset.open); if (x('[data-list]')) go(null); if (x('[data-write]')) go('write');
+  if (x('[data-done]')) { const was = c.state; c.state = was === 'done' ? 'open' : 'done'; if (c.state === 'done') { go(null); ui.toast('Marked as done', { action: 'Undo', onAction() { c.state = was; go(c.id); } }); } else { side(); thread(); $('[data-done]').focus(); } }
+  if (x('[data-use]')) { const m = c.msgs[+x('[data-use]').dataset.use], t = $('#msg'), had = t.value, words = c.id === 'maker' ? 'Hello Hannah, I am sorry about the leg. A new one leaves today and reaches you on Tuesday 29 December before noon, in time for your dinner. It screws on with four bolts, and the key is in the box. It costs you nothing, and you can throw the old leg away.\n\nPriya, Fernbank Home' : m[2];
+    ui.write(t, had.trim() ? `${had.trim()}\n\n${words}` : words); $('#two').dataset.at = 'talk'; t.focus(); $('#hint').textContent = `Written from the answer of ${c.with}. Read it before you send.`; } });
+document.addEventListener('submit', (e) => { e.preventDefault(); const c = by(cur);
+  if (e.target.id === 'cust') { const t = $('#msg'), v = t.value.trim(); if (!v) return t.focus(); main.push(['pn', '10:22 am', v]); t.value = ''; thread(); ui.toast('Sent to Hannah'); }
+  if (e.target.id === 'reply') { const v = $('#rep').value.trim(); if (!v) return $('#rep').focus(); c.msgs.push(['pn', '10:22 am', v]); c.state = 'wait'; side(); thread(); $('#rep').focus(); answer(c, 'Yes, that is fine. I will see to it today.'); }
+  if (e.target.id === 'new') { const i = $('#tobox').uiValue, v = $('#q').value.trim(); if (i === '' || i == null) { $('#toe').hidden = false; $('#to').focus(); return; } const [n, m, , k] = PEOPLE[i], id = 's' + sides.length, y = { id, with: n, mail: m.includes('@') ? m : n, face: k, title: $('#sub').value.trim() || 'No subject', state: 'wait', msgs: [['pn', '10:22 am', v, 0, $('#ph').checked ? ['leg-crack-1.jpg', 'leg-crack-2.jpg'] : null]] }; if (k === 'pn') y.face = 'mo'; sides.unshift(y); go(id); ui.say(`Sent to ${n}`); answer(y, 'Thank you for asking. I will look and tell you within the hour.'); } });
+document.addEventListener('ui:change', (e) => { if (e.target.id === 'tobox') $('#toe').hidden = true; });
+document.addEventListener('keydown', (e) => { if (e.target.id === 'rep' && e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('#reply').requestSubmit(); } if (ui.isKey(e, 'mod+enter') && e.target.id === 'msg') { e.preventDefault(); $('#cust').requestSubmit(); } });
+$('#me').className += ' ui-avatar--3'; $('#me').textContent = 'PN'; $('#me').setAttribute('aria-label', 'Priya Nair, you');
+document.addEventListener('ui:state', () => { const s = ui.state; if (s === 'none') { sides = []; cur = null; } if (s === 'ask') { sides = [COURIER]; cur = 'write'; } if (s === 'waiting') { MAKER.msgs.pop(); MAKER.state = 'wait'; } if (s === 'list') cur = null; if (s === 'answer-used') { side(); thread(); $('[data-use]').click(); document.activeElement.blur(); return; } if (s !== 'default') $('#two').dataset.at = 'side'; side(); thread(); });
+</script>
+</body>
+</html>

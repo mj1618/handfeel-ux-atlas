@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Results for a search word</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* Drawn products: one colour each, with a darker and a lighter part made from it */
+  .art { display: block; width: 100%; aspect-ratio: 1; border-radius: var(--r-md); background: color-mix(in oklab, var(--c4) 7%, var(--surface-2)); }
+  .art .a { fill: var(--k); } .art .d { fill: color-mix(in oklab, var(--k) 76%, var(--text)); } .art .l { fill: color-mix(in oklab, var(--k) 62%, var(--surface)); }
+  .art .s { fill: none; stroke: color-mix(in oklab, var(--k) 76%, var(--text)); stroke-width: 5; stroke-linecap: round; } .art .t { stroke-width: 1.6; }
+  .art .g { fill: color-mix(in oklab, var(--text) 13%, transparent); }
+  .k-sand { --k: color-mix(in oklab, var(--c4) 38%, var(--surface)); } .k-clay { --k: color-mix(in oklab, var(--c2) 62%, var(--surface)); } .k-sage { --k: color-mix(in oklab, var(--c6) 48%, var(--surface)); }
+  .k-sea { --k: color-mix(in oklab, var(--c1) 58%, var(--surface)); } .k-plum { --k: color-mix(in oklab, var(--c5) 52%, var(--surface)); } .k-ink { --k: color-mix(in oklab, var(--c3) 52%, var(--text)); }
+  .k-chalk { --k: color-mix(in oklab, var(--c4) 9%, var(--surface)); } .k-oak { --k: color-mix(in oklab, color-mix(in oklab, var(--c4) 60%, var(--c2)) 66%, var(--surface)); }
+
+.panes{display:grid;grid-template-columns:320px minmax(0,1fr);min-height:100dvh}
+.left{border-right:1px solid var(--line);background:var(--surface);padding:var(--sp-6) var(--sp-4);display:grid;gap:var(--sp-3);align-content:start}.left h1{margin:0 var(--sp-2);font-size:var(--fs-20);line-height:28px}.left .ui-segment{width:100%}.left .ui-segment button{flex:1}
+.words{margin:0;padding:0;list-style:none}.word{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 var(--sp-3);width:100%;margin:0;padding:8px;border:0;border-radius:var(--r-md);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.word:hover{background:var(--wash-1)}.word[aria-current=true]{background:var(--wash-2)}.word:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}.word b{font-weight:var(--fw-medium);overflow-wrap:anywhere}.word small{color:var(--text-muted);font-size:var(--fs-13);font-variant-numeric:tabular-nums}.word .n{text-align:right}.word .none{color:var(--bad)}
+.right{padding:var(--sp-6) var(--sp-8) var(--sp-10);display:grid;gap:var(--sp-5);align-content:start;min-width:0;grid-template-columns:minmax(0,1fr)}
+.hd h2{margin:0;font-size:var(--fs-24);line-height:32px;overflow-wrap:anywhere}.hd p{margin:0;color:var(--text-muted)}.back{display:none}
+.also{display:grid;grid-template-columns:auto minmax(0,420px);justify-content:start;gap:var(--sp-3);align-items:center}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(164px,1fr));gap:var(--sp-6) var(--sp-4);margin:0;padding:0;list-style:none;position:relative}
+.tile{position:relative;display:grid;align-content:start;gap:2px;min-width:0}.tile .name{font-weight:var(--fw-medium);overflow-wrap:anywhere}.tile small{color:var(--text-muted);font-size:var(--fs-13);line-height:var(--lh-13)}.tile .why{color:var(--accent);font-weight:var(--fw-medium)}.tile .soldout{color:var(--warn)}
+.num{position:absolute;top:6px;left:6px;display:grid;place-items:center;min-width:24px;height:24px;padding-inline:6px;border-radius:12px;background:var(--surface);font-size:var(--fs-13);font-weight:var(--fw-strong)}
+.acts{display:flex;gap:2px;margin:4px 0 4px -6px}.acts .ui-btn[aria-pressed=true]{color:var(--accent);background:var(--wash-accent)}.acts .ui-btn[aria-pressed=true] svg{stroke-width:2.2}
+.off{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:var(--sp-2) var(--sp-6)}.off li{display:flex;align-items:center;gap:var(--sp-3)}.off .pic,.pickrows .pic{flex:none;width:44px}.off .nm,.pickrows .nm{flex:1;min-width:0;overflow-wrap:anywhere}.sub{margin:0 0 var(--sp-3);font-size:var(--fs-16);line-height:24px}
+.ways{display:grid;gap:0;max-width:620px}.way1{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--sp-2) var(--sp-5);align-items:center;padding:var(--sp-4) 0;border-top:1px solid var(--line)}.way1:last-child{border-bottom:1px solid var(--line)}.way1 p{margin:0}.way1 p+p{color:var(--text-muted);font-size:var(--fs-13)}
+.pickrows{display:grid;max-height:46vh;overflow:auto}.pickrows label{display:flex;align-items:center;gap:var(--sp-3);padding:var(--sp-2) 0;min-height:56px;cursor:pointer}.pickrows label[hidden]{display:none}
+@media(max-width:860px){.panes{grid-template-columns:minmax(0,1fr)}.left{border:0;min-height:100dvh}.right{padding:var(--sp-4) var(--sp-4) var(--sp-10)}.back{display:inline-flex;justify-self:start;margin-left:-8px}.panes[data-show=list]>.right,.panes[data-show=word]>.left{display:none}}
+.acts .ui-btn{flex:none}@media(max-width:640px){.acts{margin-left:-12px}.acts .ui-btn{width:44px;height:44px}.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-5) var(--sp-3)}.also{grid-template-columns:minmax(0,1fr);gap:var(--sp-1)}.way1{grid-template-columns:minmax(0,1fr)}.way1 .ui-btn{justify-self:start}}
+</style>
+</head>
+<body>
+<main class="panes" id="panes" data-show="list">
+<section class="left" aria-label="Searches"><h1>Shop search</h1>
+<div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="find" aria-label="Type what shoppers type" placeholder="Type what shoppers type" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
+<div class="ui-segment" id="tab" role="group" aria-label="Which searches"><button type="button" data-value="top" aria-pressed="true">Most searched</button><button type="button" data-value="none" aria-pressed="false">Found nothing <span class="ui-count" id="nn"></span></button></div>
+<ul class="words" id="words" aria-label="Searches in the last 30 days"></ul></section>
+<section class="right" aria-labelledby="w"><button class="ui-btn ui-btn--ghost back" type="button" id="back"><i data-ui-icon="arrow-left sm"></i>All searches</button>
+<header class="hd"><h2 id="w"></h2><p id="sub"></p></header>
+<div class="also" id="also"><label class="ui-label" for="syn">Also finds</label><div class="ui-combo" id="same" data-ui-combo data-ui-multi data-ui-create="Add “{}”"><div class="ui-control"><input class="ui-input" id="syn" placeholder="Add a word that means the same"></div><div class="ui-listbox" role="listbox" aria-label="Words in the shop"></div></div></div>
+<div id="res"></div></section></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="add"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="add-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+<div class="ui-dialog__body ui-stack"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="add-find" aria-label="Find a product" placeholder="Find a product"></div><div class="pickrows" id="add-list"></div></div>
+<div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="add-go">Pin</button></div></dialog>
+<script>
+/* A homeware shop. name, picture, colour, kind, price, sold in 30 days, in stock, days since it was added, label */
+const P = [
+  ['Stoneware mug, sage', 'mug', 'sage', 'Tableware', 24, 148, 86, 210, 'summer'], ['Linen throw, sand', 'throw', 'sand', 'Textiles', 89, 96, 41, 300, ''],
+  ['Water jug, sea', 'jug', 'sea', 'Tableware', 58, 91, 23, 34, 'summer'], ['Serving bowl, chalk', 'bowl', 'chalk', 'Tableware', 64, 84, 37, 150, 'summer'],
+  ['Oak serving board', 'board', 'oak', 'Tableware', 72, 77, 18, 400, 'summer'], ['Dinner plate, clay', 'plate', 'clay', 'Tableware', 32, 73, 120, 95, 'summer'],
+  ['Beach basket, oak', 'basket', 'oak', 'Storage', 79, 66, 12, 21, 'summer'], ['Tumbler, sea, set of 4', 'glass', 'sea', 'Tableware', 46, 61, 54, 28, 'summer'],
+  ['Citronella candle', 'candle', 'chalk', 'Candles', 29, 58, 0, 40, 'summer'], ['Cushion, plum', 'cushion', 'plum', 'Textiles', 49, 52, 33, 260, ''],
+  ['Table lamp, clay', 'lamp', 'clay', 'Lighting', 139, 47, 9, 180, ''], ['Bud vase, sage', 'vase', 'sage', 'Decoration', 34, 45, 48, 60, 'summer'],
+  ['Teapot, ink', 'teapot', 'ink', 'Tableware', 82, 39, 15, 330, ''], ['Beach towel, sea stripe', 'towel', 'sea', 'Textiles', 55, 38, 62, 16, 'summer'],
+  ['Pasta bowl, sage', 'bowl', 'sage', 'Tableware', 36, 36, 71, 88, 'summer'], ['Side plate, chalk', 'plate', 'chalk', 'Tableware', 22, 35, 140, 95, ''],
+  ['Cushion, sand', 'cushion', 'sand', 'Textiles', 49, 33, 29, 260, ''], ['Espresso cup, ink', 'mug', 'ink', 'Tableware', 18, 31, 64, 210, ''],
+  ['Tall vase, clay', 'vase', 'clay', 'Decoration', 76, 29, 11, 75, ''], ['Hand towel, plum', 'towel', 'plum', 'Textiles', 26, 27, 80, 120, ''],
+  ['Fig candle', 'candle', 'plum', 'Candles', 38, 26, 44, 190, ''], ['Picnic basket with lid and carrying handle, large', 'basket', 'sand', 'Storage', 119, 24, 6, 12, 'summer'],
+  ['Milk jug, chalk', 'jug', 'chalk', 'Tableware', 28, 22, 39, 150, ''], ['Wool throw, ink', 'throw', 'ink', 'Textiles', 159, 21, 17, 240, 'autumn'],
+  ['Bedside lamp, sage', 'lamp', 'sage', 'Lighting', 98, 19, 0, 180, ''], ['Tumbler, plum, set of 4', 'glass', 'plum', 'Tableware', 46, 18, 32, 28, 'summer'],
+  ['Teapot, clay', 'teapot', 'clay', 'Tableware', 82, 17, 13, 330, 'autumn'], ['Bread board, oak', 'board', 'oak', 'Tableware', 48, 16, 26, 400, ''],
+  ['Wool cushion, clay', 'cushion', 'clay', 'Textiles', 69, 14, 22, 45, 'autumn'], ['Soup bowl, clay', 'bowl', 'clay', 'Tableware', 34, 13, 90, 45, 'autumn'],
+  ['Cedar candle', 'candle', 'oak', 'Candles', 38, 12, 57, 45, 'autumn'], ['Storage basket, plum', 'basket', 'plum', 'Storage', 64, 11, 19, 110, ''],
+].map(([name, pic, k, kind, price, sold, stock, days, label], i) => ({ id: 'p' + i, name, pic, k, kind, price, sold, stock, days, label }));
+const G = (rx, y = 84) => `<ellipse class="g" cx="50" cy="${y}" rx="${rx}" ry="3.5"/>`;
+const PIC = {
+  mug: G(24) + '<path class="s" d="M66 45h5a9 9 0 0 1 9 9v2a10 10 0 0 1-10 10h-4"/><path class="a" d="M29 36h38v38a9 9 0 0 1-9 9H38a9 9 0 0 1-9-9z"/><ellipse class="d" cx="48" cy="36" rx="19" ry="4.5"/>',
+  bowl: G(20) + '<path class="a" d="M16 44h68c0 24-14 39-34 39S16 68 16 44z"/><ellipse class="d" cx="50" cy="44" rx="34" ry="7"/>',
+  plate: '<circle class="g" cx="51" cy="53" r="35"/><circle class="a" cx="50" cy="50" r="35"/><circle class="l" cx="50" cy="50" r="24"/>',
+  jug: G(22) + '<path class="s" d="M66 34c14-3 18 6 15 16-2 8-7 12-14 14"/><path class="a" d="M32 24l-5-6h36l3 8c0 14 4 20 4 34 0 16-6 23-21 23S28 76 28 60c0-14 4-20 4-36z"/><path class="d" d="M27 18h36l1.500 4H30.500z"/>',
+  vase: G(17) + '<path class="a" d="M42 20h16l-2 17c12 5 17 14 17 24 0 14-8 22-23 22s-23-8-23-22c0-10 5-19 17-24z"/><ellipse class="d" cx="50" cy="20" rx="8" ry="2.500"/>',
+  glass: G(17) + '<path class="l" d="M30 26h40l-5 57H35z"/><path class="a" d="M31.700 45h36.600L65 83H35z"/><ellipse class="d" cx="50" cy="45" rx="18.300" ry="3"/>',
+  cushion: G(30, 82) + '<path class="a" d="M20 24c18 5 42 5 60 0-4 18-4 38 0 56-18-4-42-4-60 0 4-18 4-38 0-56z"/><path class="s t" d="M27 32c14 3 32 3 46 0-3 14-3 28 0 41-14-3-32-3-46 0 3-13 3-27 0-41z"/>',
+  throw: G(32) + '<rect class="d" x="18" y="64" width="64" height="19" rx="9"/><rect class="a" x="18" y="48" width="64" height="19" rx="9"/><rect class="l" x="18" y="32" width="64" height="19" rx="9"/><path class="s t" d="M66 33v17M71 33v17M66 49v17M71 49v17"/>',
+  candle: G(20) + '<path class="s t" d="M50 42v-8"/><path class="l" d="M50 16c6 8 7 11 7 14a7 7 0 0 1-14 0c0-3 1-6 7-14z"/><rect class="a" x="31" y="42" width="38" height="41" rx="5"/><rect class="l" x="37" y="54" width="26" height="16" rx="2"/>',
+  basket: G(28) + '<path class="s" d="M30 46c0-32 40-32 40 0"/><path class="a" d="M18 44h64l-7 34a6 6 0 0 1-6 5H31a6 6 0 0 1-6-5z"/><path class="s t" d="M21 55h58M23 66h54M36 45l3 37M50 45v37M64 45l-3 37"/>',
+  lamp: G(17) + '<path class="s" d="M50 54v26"/><rect class="d" x="35" y="78" width="30" height="5" rx="2.500"/><path class="a" d="M35 18h30l12 37H23z"/>',
+  board: G(24, 87) + '<path class="a" d="M43 14h14v14h8a7 7 0 0 1 7 7v44a7 7 0 0 1-7 7H35a7 7 0 0 1-7-7V35a7 7 0 0 1 7-7h8z"/><circle class="d" cx="50" cy="21" r="2.600"/><path class="s t" d="M38 40v36M50 36v44M61 42v32"/>',
+  teapot: G(24) + '<path class="s" d="M27 48c-14-2-16 20 3 21"/><path class="a" d="M70 66c9-2 8-18 17-21l-4-3c-9 2-9 8-16 9z"/><path class="a" d="M50 36c18 0 26 11 26 25 0 12-7 22-26 22s-26-10-26-22c0-14 8-25 26-25z"/><path class="d" d="M35 39c4-6 26-6 30 0-6 3-24 3-30 0z"/><circle class="d" cx="50" cy="30" r="4"/>',
+  towel: '<path class="s" d="M18 20h64"/><path class="a" d="M28 20h44v62H28z"/><path class="l" d="M28 56h44v5H28zM28 65h44v5H28z"/><path class="d" d="M28 20h44v4H28z"/>',
+};
+const art = (p) => `<svg class="art k-${p.k}" viewBox="0 0 100 100" aria-hidden="true">${PIC[p.pic]}</svg>`;
+
+const $=i=>document.getElementById(i),esc=ui.escape,many=(n,one,more=one+'s')=>`${n.toLocaleString('en-AU')} ${n===1?one:more}`,prod=id=>P.find(p=>p.id===id),money=n=>ui.money(n).replace('.00',''),still=matchMedia('(prefers-reduced-motion: reduce)');
+/* What shoppers typed in 30 days, and how often. Whether a word finds something is worked out from the products, never stored. */
+const TYPED=[['mug',412],['table',368],['vase',287],['basket',243],['candle',231],['cushion',198],['lamp',176],['plate',154],['blanket',118],['gift',96],['towel',91],['beaker',64],['carafe',37],['bed frame',22]];
+const NEAR={blanket:'throw',beaker:'tumbler',carafe:'jug'},SHOP=['mug','cup','throw','tumbler','jug','teapot','bowl','plate','board','basket','candle','cushion','lamp','vase','towel'];
+let R={},gone=[],word='table',tab='top',typed='',show='list';
+const FIRST=()=>({table:{pins:['p5'],lift:['p4'],hide:['p10'],same:[]},mug:{pins:[],lift:[],hide:[],same:['cup']}}),of=w=>R[w]??={pins:[],lift:[],hide:[],same:[]},touched=w=>R[w]&&Object.values(R[w]).some(a=>a.length);
+const starts=(text,q)=>text.toLowerCase().split(/[\s,]+/).some(t=>t.startsWith(q)||q===t+'s'),hit=(p,w)=>{const q=w.toLowerCase().trim().split(/\s+/);return q.every(x=>starts(p.name,x))?2:q.every(x=>starts(`${p.name} ${p.kind}`,x))?1:0};
+/* Order: pinned as placed, then lifted, then name before kind, then most sold. Sold out goes last unless pinned. Hidden never shows. */
+function results(w){const r=R[w]??{pins:[],lift:[],hide:[],same:[]},all=P.map(p=>({p,s:Math.max(hit(p,w),...r.same.map(x=>hit(p,x)))})).filter(x=>x.s&&!r.pins.includes(x.p.id)&&!r.hide.includes(x.p.id)).sort((a,b)=>!a.p.stock-!b.p.stock||r.lift.includes(b.p.id)-r.lift.includes(a.p.id)||b.s-a.s||b.p.sold-a.p.sold);return[...r.pins.map(prod),...all.map(x=>x.p)]}
+const searches=w=>TYPED.find(t=>t[0]===w)?.[1];
+function list(){const q=typed.trim().toLowerCase(),rows=TYPED.filter(([w])=>!gone.includes(w)&&(q?w.startsWith(q):tab==='top'||!results(w).length)),none=TYPED.filter(([w])=>!gone.includes(w)&&!results(w).length).length;$('nn').textContent=none;$('tab').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.value===tab));$('tab').hidden=!!q;
+const own=q&&!rows.some(r=>r[0]===q)?[[q,0]]:[];$('words').innerHTML=[...own,...rows].map(([w,n])=>{const c=results(w).length;return`<li><button class="word" type="button" data-w="${esc(w)}" aria-current="${w===word}"><b>${esc(w)}</b><small class="n${c?'':' none'}">${c?`${c} found`:'Nothing'}</small><small>${n?many(n,'search','searches'):'Not searched yet'}${touched(w)?', changed':''}</small></button></li>`}).join('')||'<li class="ui-muted" style="padding:8px">Every search finds something.</li>'}
+function slide(grid,change){const at=x=>[x.offsetLeft,x.offsetTop],was=new Map([...(grid?.children??[])].map(x=>[x.dataset.id,at(x)]));const now=change();if(still.matches||!now)return;for(const x of now.children){const a=was.get(x.dataset.id),b=at(x);if(a&&(a[0]!==b[0]||a[1]!==b[1]))x.animate([{transform:`translate(${a[0]-b[0]}px,${a[1]-b[1]}px)`},{transform:'none'}],{duration:180,easing:'cubic-bezier(.2,.8,.2,1)'})}}
+const btn=(a,p,icon,label,on)=>`<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-a="${a}" data-id="${p.id}" ${on===undefined?'':`aria-pressed="${on}"`} aria-label="${label}: ${esc(p.name)}" data-ui-tip="${label}">${ui.icon(icon,'sm')}</button>`;
+function tile(p,i,r){const pin=r.pins.includes(p.id),up=r.lift.includes(p.id);return`<li class="tile" data-id="${p.id}">${art(p)}<span class="num">${i+1}</span><div class="acts">${btn('pin',p,'pin',pin?'Unpin':'Pin to the top',pin)}${pin?(r.pins[0]===p.id?'':btn('early',p,'arrow-left','One place earlier')):btn('lift',p,'arrow-up',up?'Stop lifting':'Lift',up)}${btn('hide',p,'eye-off','Hide for this word')}</div><span class="name">${esc(p.name)}</span><small>${p.stock?money(p.price):'<span class="soldout">Sold out</span>'}, ${pin?'<span class="why">pinned</span>':up?'<span class="why">lifted</span>':`${p.sold} sold`}</small></li>`}
+function draw(){const r=of(word),L=results(word),n=searches(word);$('panes').dataset.show=show;$('w').textContent=`“${word}”`;$('sub').textContent=`${n?`${many(n,'search','searches')} in 30 days`:'Nobody typed this in the last 30 days'}, ${L.length?many(L.length,'product')+' found':'nothing found'}`;$('also').hidden=!L.length&&!r.same.length;
+const box=$('same'),want=`${word}:${r.same.join('|')}`;if(box.uiSet&&box.dataset.has!==want){setSame(r.same);box.dataset.has=want}
+const near=NEAR[word];slide($('res').querySelector('.tiles'),()=>{$('res').innerHTML=L.length?`<ol class="tiles" aria-label="Results, first to last">${L.map((p,i)=>tile(p,i,r)).join('')}</ol>`:`<div class="ways">${near?`<div class="way1"><div><p class="ui-strong">It means the same as “${near}”</p><p>Shows ${many(results(near).length,'product')} from then on.</p></div><button class="ui-btn ui-btn--primary" type="button" data-n="${near}">Show “${near}” results</button></div>`:''}<div class="way1"><div><p class="ui-strong">Another word means the same</p><p>Type it, and its results show here.</p></div><button class="ui-btn" type="button" data-n="">Add a word</button></div><div class="way1"><div><p class="ui-strong">Choose the products yourself</p><p>They stand in the order you pick them.</p></div><button class="ui-btn" type="button" data-n="pick">Choose products</button></div><div class="way1"><div><p class="ui-strong">We do not sell this</p><p>Takes the word off this list.</p></div><button class="ui-btn" type="button" data-n="gone">Leave out</button></div></div>`;
+if(r.hide.length)$('res').insertAdjacentHTML('beforeend',`<h3 class="sub" style="margin-top:var(--sp-8)">Hidden for “${esc(word)}”</h3><ul class="off">${r.hide.map(id=>`<li><span class="pic">${art(prod(id))}</span><span class="nm">${esc(prod(id).name)}</span><button class="ui-btn ui-btn--sm" type="button" data-a="back" data-id="${id}" aria-label="Show ${esc(prod(id).name)} again">Show</button></li>`).join('')}</ul>`);return $('res').querySelector('.tiles')});list()}
+/* Every change counts at once, with Undo. */
+const act=(text,change)=>{const w=word,was=structuredClone(of(w)),off=gone.slice();change(of(w));draw();ui.toast(text,{action:'Undo',onAction(){R[w]=was;gone=off;word=w;draw()}})};
+$('res').onclick=e=>{const g=e.target.closest('[data-n]');if(g){const v=g.dataset.n;if(v==='pick')return picker();if(v==='gone'){const w=word;act(`“${w}” is off the list`,()=>gone.push(w));const next=$('words').querySelector('.word');if(next){word=next.dataset.w;show='list';draw()}return}if(v)return act(`“${word}” now shows “${v}” results`,r=>r.same.push(v));$('also').hidden=false;$('syn').focus();return}
+const b=e.target.closest('[data-a]');if(!b)return;const id=b.dataset.id,a=b.dataset.a,n=prod(id).name,r=of(word),drop=k=>r=>{r[k]=r[k].filter(x=>x!==id)};
+if(a==='pin')r.pins.includes(id)?act(`${n} is no longer pinned`,drop('pins')):act(`${n} is pinned as number ${r.pins.length+1}`,r=>{drop('lift')(r);r.pins.push(id)});
+if(a==='lift')r.lift.includes(id)?act(`${n} is no longer lifted`,drop('lift')):act(`${n} is lifted`,r=>r.lift.push(id));
+if(a==='early')act(`${n} moved one place up`,r=>{const i=r.pins.indexOf(id);r.pins.splice(i,1);r.pins.splice(i-1,0,id)});
+if(a==='hide')act(`${n} is hidden for “${word}”`,r=>{drop('pins')(r);drop('lift')(r);r.hide.push(id)});if(a==='back')act(`${n} shows again`,drop('hide'));
+($('res').querySelector(`[data-a="${a}"][data-id="${id}"]`)||$('res').querySelector(`[data-id="${id}"] button`)||$('res').querySelector('button'))?.focus({preventScroll:true})};
+let quiet=false;function setSame(v){const box=$('same'),lb=box.querySelector('.ui-listbox');quiet=true;lb.innerHTML=[...new Set([...SHOP,...v])].filter(w=>w!==word).map(w=>`<div class="ui-option" role="option" data-value="${esc(w)}" aria-selected="${v.includes(w)}"><span>${esc(w)}</span></div>`).join('');box.uiRefresh?.();box.uiSet?.(v);quiet=false}
+$('same').addEventListener('ui:change',e=>{if(quiet)return;const v=(e.detail.chosen??[]).map(c=>c.value.toLowerCase()),old=of(word).same;if(v.join()===old.join())return;const more=v.find(x=>!old.includes(x));act(more?`“${word}” also finds “${more}”`:'Word taken out',r=>{r.same=v});});
+function picker(){const on=[],box=$('add-list');$('add-t').textContent=`Products for “${word}”`;box.innerHTML=P.map(p=>`<label data-t="${esc(p.name+' '+p.kind)}"><input class="ui-check" type="checkbox" value="${p.id}"><span class="pic">${art(p)}</span><span class="nm">${esc(p.name)}</span><span class="ui-num">${money(p.price)}</span></label>`).join('')+'<p id="add-none" hidden>Nothing by that name</p>';const say=()=>{$('add-go').textContent=on.length?`Pin ${many(on.length,'product')}`:'Pin';$('add-go').disabled=!on.length};say();$('add-find').value='';box.onchange=e=>{const v=e.target.value;e.target.checked?on.push(v):on.splice(on.indexOf(v),1);say()};$('add-find').oninput=()=>{let n=0;box.querySelectorAll('label').forEach(l=>{l.hidden=!ui.matches(l.dataset.t,$('add-find').value);n+=!l.hidden});$('add-none').hidden=!!n};$('add-go').onclick=()=>{ui.close('add');act(`“${word}” shows ${many(on.length,'product')}`,r=>{r.pins=on.slice()})};ui.open('add')}
+const go=w=>{word=w;show='word';draw();if(innerWidth<=860){scrollTo(0,0);$('back').focus({preventScroll:true})}};
+$('words').onclick=e=>{const b=e.target.closest('.word');if(b){const w=b.dataset.w;go(w);if(innerWidth>860)[...$('words').querySelectorAll('.word')].find(x=>x.dataset.w===w)?.focus({preventScroll:true})}};
+$('find').addEventListener('input',()=>{typed=$('find').value;const q=typed.trim().toLowerCase();if(q&&innerWidth>860){word=q;draw()}else list()});$('find').addEventListener('keydown',e=>{if(e.key==='Enter'&&typed.trim()){e.preventDefault();go(typed.trim().toLowerCase())}});
+$('tab').addEventListener('ui:change',e=>{tab=e.detail.value;list()});$('back').onclick=()=>{show='list';draw();$('words').querySelector('[aria-current=true]')?.focus()};
+document.addEventListener('ui:state',()=>{const s=ui.state;R=FIRST();gone=[];typed='';tab=s==='found-nothing'?'none':'top';word=s==='found-nothing'?'blanket':s==='same-meaning'?'mug':s==='nothing-changed'?'vase':'table';show=s==='default'?'list':'word';if(s==='all-found'){tab='none';word='table';show='list';gone=['gift','bed frame'];R.blanket={pins:[],lift:[],hide:[],same:['throw']};R.beaker={pins:[],lift:[],hide:[],same:['tumbler']};R.carafe={pins:[],lift:[],hide:[],same:['jug']}}queueMicrotask(draw)});
+</script>
+</body>
+</html>

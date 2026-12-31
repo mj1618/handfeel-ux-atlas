@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Change the name on a booking</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } [hidden] { display: none !important; }
+  .cn { display: grid; gap: var(--sp-6); width: 100%; max-width: 720px; margin: 0 auto; padding: var(--sp-8) var(--sp-5) 64px; } .cn :is(h1, h2, p, dl, dd, ul) { margin: 0; } h1 { font-size: var(--fs-24); line-height: 32px; } h1:focus { outline: 0; }
+  .ways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); border: 0; margin: 0; padding: 0; min-width: 0; } .way { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px var(--sp-3); align-content: start; padding: var(--sp-4); border: 1px solid var(--line-press); border-radius: var(--r-lg); cursor: pointer; } .way:hover { background: var(--wash-1); } .way:has(:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); } .way:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; } .way > :not(input) { grid-column: 2; } .way > input { grid-row: 1; } .way b { font-size: var(--fs-16); line-height: 22px; } .way .c { font-size: 28px; line-height: 38px; font-weight: 600; letter-spacing: -.02em; } .way .c small { font-size: var(--fs-14); font-weight: 400; letter-spacing: 0; } .way span:last-child { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .way:has(:disabled) { cursor: not-allowed; background: var(--surface-2); color: var(--text-muted); }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4) var(--sp-3); } .was { display: block; margin-top: 4px; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .diff { display: grid; gap: 4px; padding: var(--sp-4); border-radius: var(--r-lg); background: var(--surface-2); } .diff div { display: grid; grid-template-columns: 48px minmax(0, 1fr); align-items: baseline; gap: var(--sp-2); } .diff div span:first-child { color: var(--text-muted); font-size: var(--fs-13); } .diff b { font-size: var(--fs-20); line-height: 28px; font-weight: 500; overflow-wrap: anywhere; } .diff ins { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; font-weight: 600; color: var(--accent); } .diff del { font-weight: 600; text-decoration-thickness: 2px; }
+  .end { display: grid; gap: var(--sp-3); justify-items: start; } .part { display: grid; gap: var(--sp-5); } .move { padding-left: 20px; display: grid; gap: 4px; }
+  .tk { display: grid; gap: var(--sp-1); padding: var(--sp-5); border: 1px solid var(--line); border-radius: var(--r-lg); } .tk b { font-size: 28px; line-height: 36px; letter-spacing: -.02em; overflow-wrap: anywhere; }
+  @media (max-width: 640px) { .cn { padding: var(--sp-5) var(--sp-4) 48px; gap: var(--sp-5); } .ways { grid-template-columns: minmax(0, 1fr); } .way .c { font-size: 24px; line-height: 32px; } .two { grid-template-columns: minmax(0, 1fr); } .end, .end .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="cn" id="pick">
+  <header class="ui-stack ui-stack--sm"><h1>Change a name</h1><p class="ui-muted">Melbourne to Brisbane and back, Fri 15 to Tue 19 Jan</p></header>
+  <div class="ui-field"><span class="ui-label" id="w-l">Whose name?</span><span class="ui-segment" role="group" aria-labelledby="w-l" id="who" style="justify-self:start;align-self:start"><button type="button" aria-pressed="true" data-value="0">Katherin Brookes</button><button type="button" aria-pressed="false" data-value="1">Daniel Brookes</button></span></div>
+  <fieldset class="ways" id="ways"><legend class="ui-label" style="margin-bottom:var(--sp-2)">What is wrong?</legend>
+    <label class="way"><input class="ui-radio ui-radio--lg" type="radio" name="w" value="fix" checked><b>The spelling</b><span class="c">Free</span><span>Up to 3 letters in each name. Done at once, until check-in.</span></label>
+    <label class="way"><input class="ui-radio ui-radio--lg" type="radio" name="w" value="other" id="w-o"><b>Somebody else travels</b><span class="c">$120.00 <small>for both flights</small></span><span id="w-u">Until Wed 13 Jan, 8:10 am. The seat stays the same.</span></label></fieldset>
+  <form class="part" id="fix" novalidate>
+    <div class="two"><div class="ui-field"><label class="ui-label" for="f1">First name, as in the passport</label><input class="ui-input ui-input--xl" id="f1" autocomplete="off" spellcheck="false" maxlength="40"></div><div class="ui-field"><label class="ui-label" for="f2">Last name, as in the passport</label><input class="ui-input ui-input--xl" id="f2" autocomplete="off" spellcheck="false" maxlength="40"></div></div>
+    <div id="res" aria-live="polite"></div>
+    <div class="end" id="fixend"><button class="ui-btn ui-btn--primary ui-btn--lg" id="fgo">Correct the name</button></div>
+  </form>
+  <form class="part" id="other" novalidate hidden>
+    <div class="two"><div class="ui-field"><label class="ui-label" for="o1">First name, as in the passport</label><input class="ui-input ui-input--xl" id="o1" autocomplete="off" maxlength="40"></div><div class="ui-field"><label class="ui-label" for="o2">Last name, as in the passport</label><input class="ui-input ui-input--xl" id="o2" autocomplete="off" maxlength="40"></div><div class="ui-field"><label class="ui-label" for="o3">Email for the boarding pass</label><input class="ui-input ui-input--xl" id="o3" type="email" autocomplete="off" aria-describedby="o3e"><p class="ui-error" id="o3e" hidden><i data-ui-icon="alert sm"></i><span>Write it like name@company.example</span></p></div></div>
+    <p class="ui-error" id="oe" hidden><i data-ui-icon="alert sm"></i><span>Write the first and the last name</span></p>
+    <div class="ui-stack ui-stack--sm"><p>The new traveller takes over seat 14B and the checked bag. Katherin&rsquo;s points and her meal wish do not move.</p></div>
+    <dl class="ui-totals"><dt>To Brisbane, Fri 15 Jan</dt><dd>60.00</dd><dt>To Melbourne, Tue 19 Jan</dt><dd>60.00</dd><div class="ui-totals__sum"><dt>To pay</dt><dd>$120.00</dd></div></dl>
+    <div class="end"><button class="ui-btn ui-btn--primary ui-btn--lg" id="ogo">Pay $120.00 and change the traveller</button><p class="ui-small ui-muted">Visa ending 4471. You cannot get this back.</p></div>
+  </form>
+</main>
+<main class="cn" id="done" hidden></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], ic = ui.icon, esc = ui.escape, st = ui.state, MAX = 3;
+const N = [['Katherin', 'Brookes'], ['Daniel', 'Brookes']], SEAT = ['14B', '14A']; let who = 0;
+const tidy = (s) => s.trim().replace(/\s+/g, ' ');
+/* which letters stay, go and come: the shortest way from one word to the other */
+function steps(a, b) { const A = a.toLowerCase(), B = b.toLowerCase(), m = Array.from({ length: a.length + 1 }, (_, i) => [i]); for (let j = 0; j <= b.length; j++) m[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) m[i][j] = Math.min(m[i - 1][j] + 1, m[i][j - 1] + 1, m[i - 1][j - 1] + (A[i - 1] === B[j - 1] ? 0 : 1));
+  const x = [], y = []; let i = a.length, j = b.length; while (i || j) { if (i && j && m[i][j] === m[i - 1][j - 1] + (A[i - 1] === B[j - 1] ? 0 : 1)) { const same = A[i - 1] === B[j - 1]; x.unshift(same ? esc(a[i - 1]) : `<del>${esc(a[i - 1])}</del>`); y.unshift(same ? esc(b[j - 1]) : `<ins>${esc(b[j - 1])}</ins>`); i--; j--; } else if (j && m[i][j] === m[i][j - 1] + 1) y.unshift(`<ins>${esc(b[--j])}</ins>`); else x.unshift(`<del>${esc(a[--i])}</del>`); }
+  return { n: m[a.length][b.length], x: x.join(''), y: y.join('') }; }
+function look() {
+  const v = [tidy($('#f1').value), tidy($('#f2').value)], d = v.map((s, i) => steps(N[who][i], s)), over = d.some((x) => x.n > MAX), none = !v[0] || !v[1], same = v.join(' ') === N[who].join(' '), b = $('#fgo');
+  $('#fixend').hidden = over || none; b.disabled = same; b.textContent = 'Correct the name, free';
+  $('#res').innerHTML = none ? '<p class="ui-muted">Both names are needed.</p>' : over ? `<div class="ui-alert ui-alert--warn">${ic('alert')}<div class="ui-alert__body"><p class="ui-alert__title">That is more than a spelling mistake</p><p>Up to ${MAX} letters in each name can be corrected for free. This changes ${Math.max(...d.map((x) => x.n))}.</p><div class="ui-row ui-row--wrap" style="margin-top:var(--sp-3)"><button class="ui-btn" type="button" id="to-o">Somebody else travels, $120.00</button><button class="ui-btn" type="button" id="to-m">The same person, new name</button></div></div></div>`
+    : same ? '<p class="ui-muted">Change what is wrong. You see the difference here.</p>' : `<div class="diff"><div><span>Now</span><b>${d[0].x} ${d[1].x}</b></div><div><span>New</span><b>${d[0].y} ${d[1].y}</b></div></div>`;
+}
+const way = (w) => { $$('[name=w]').forEach((r) => { r.checked = r.value === w; }); $('#fix').hidden = w !== 'fix'; $('#other').hidden = w !== 'other'; };
+function person(n) { who = n; $$('#who button').forEach((b, i) => b.setAttribute('aria-pressed', i === n)); $('#f1').value = N[n][0]; $('#f2').value = N[n][1]; $('#other .ui-stack p').textContent = `The new traveller takes over seat ${SEAT[n]} and the checked bag. ${N[n][0]}\u2019s points and meal wish do not move.`; look(); }
+$('#who').addEventListener('ui:change', (e) => person(+e.detail.value)); $('#ways').addEventListener('change', (e) => way(e.target.value)); $('#fix').addEventListener('input', look);
+$('#res').addEventListener('click', (e) => { if (e.target.closest('#to-o')) { $('#o1').value = $('#f1').value; $('#o2').value = $('#f2').value; way('other'); $('#o3').focus(); } if (e.target.closest('#to-m')) end('paper'); });
+function end(kind, first, last) {
+  const old = N[who].join(' '), now = `${first} ${last}`, D = { fix: ['The name is corrected', `<div class="tk"><span class="ui-muted">Seat ${SEAT[who]}, Fri 15 and Tue 19 Jan</span><b>${esc(now)}</b><span class="ui-small ui-muted">Was ${esc(old)}</span></div><p>Nothing to pay. The new confirmation is on its way to daniel@brookes.example.</p>`], other: [`${esc(first)} travels now`, `<div class="tk"><span class="ui-muted">Seat ${SEAT[who]}, Fri 15 and Tue 19 Jan</span><b>${esc(now)}</b><span class="ui-small ui-muted">Instead of ${esc(old)}</span></div><p>$120.00 paid. ${esc(first)} gets an email to check in, and ${esc(N[who][0])} gets one that the seat is given up.</p>`],
+    paper: ['Send us one paper', '<p>After a wedding or another change of name, the same person keeps the booking for free. We need the paper that shows both names, by Wed 13 Jan.</p><label class="ui-drop"><i data-ui-icon="upload"></i><b>Add the paper</b><span>A photo is enough, up to 20 MB</span><input type="file" accept="image/*,.pdf" aria-label="Add the paper"></label><p id="got" class="ui-strong" role="status"></p>'] }[kind];
+  $('#pick').hidden = true; $('#done').hidden = false; $('#done').innerHTML = `<h1 tabindex="-1">${D[0]}</h1>${D[1]}<div><button class="ui-btn" type="button" id="again">${kind === 'paper' ? 'Back' : 'Back to the booking'}</button></div>`; $('#done h1').focus({ preventScroll: true }); ui.settle($('#done')); if (kind !== 'paper') N[who] = [first, last];
+}
+$('#done').addEventListener('click', (e) => { if (!e.target.closest('#again')) return; $('#done').hidden = true; $('#pick').hidden = false; $$('#who button').forEach((b, i) => { b.textContent = N[i].join(' '); }); way('fix'); person(who); $('#pick h1').tabIndex = -1; $('#pick h1').focus(); });
+$('#done').addEventListener('ui:files', (e) => { $('#got').textContent = `${e.detail.files[0].name} received. We answer within a day.`; });
+const busy = (b, fn) => { b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); fn(); }, 700); };
+$('#fix').addEventListener('submit', (e) => { e.preventDefault(); if ($('#fgo').disabled || $('#fixend').hidden) return; busy($('#fgo'), () => end('fix', tidy($('#f1').value), tidy($('#f2').value))); });
+const mailBad = () => !/^\S+@\S+\.\S+$/.test($('#o3').value.trim()); const mail = () => { const b = mailBad(); $('#o3e').hidden = !b; if (b) $('#o3').setAttribute('aria-invalid', 'true'); else $('#o3').removeAttribute('aria-invalid'); return b; }; $('#o3').onblur = () => { if ($('#o3').value) mail(); };
+$('#other').addEventListener('submit', (e) => { e.preventDefault(); const no = !tidy($('#o1').value) || !tidy($('#o2').value); $('#oe').hidden = !no; if (no) { (tidy($('#o1').value) ? $('#o2') : $('#o1')).focus(); return; } if (mail()) { $('#o3').focus(); return; } busy($('#ogo'), () => end('other', tidy($('#o1').value), tidy($('#o2').value))); });
+person(0); if (st === 'corrected-letters') { $('#f1').value = 'Katherine'; look(); } if (st === 'too-many-letters') { $('#f1').value = 'Priya'; look(); }
+if (st === 'another-person') { way('other'); $('#o1').value = 'Priya'; $('#o2').value = 'Raghunathan'; $('#o3').value = 'priya@brookes.example'; }
+if (st === 'too-late') { $('#w-o').disabled = true; $('#w-u').textContent = 'Closed since Wed 13 Jan, 8:10 am. You can still correct the spelling.'; } if (st === 'done') end('fix', 'Katherine', 'Brookes'); if (st === 'new-traveller') end('other', 'Priya', 'Raghunathan'); if (st === 'send-a-paper') end('paper');
+</script>
+</body>
+</html>

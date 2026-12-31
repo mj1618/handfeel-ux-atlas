@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Season pass or single tickets</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, p, ul { margin: 0; } h1:focus, h2:focus { outline: 0; } [hidden] { display: none !important; }
+  .page { width: min(1000px, 100% - 48px); margin-inline: auto; padding-block: 32px 48px; } .event { margin-bottom: 20px; } .event h1 { font: var(--fw-strong) 26px/34px var(--font-display); letter-spacing: -.018em; } .event p { color: var(--text-muted); } h2 { font: var(--fw-strong) 16px/24px var(--font-display); }
+  .sides { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 40px; align-items: start; } .sides > * { min-width: 0; }
+  .who { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-bottom: 24px; } .who > div { display: flex; align-items: center; gap: 12px; } .who b { font-weight: var(--fw-medium); } .who small { display: block; font-size: var(--fs-13); color: var(--text-muted); font-weight: 400; }
+  .often { margin: 0; padding: 0; border: 0; min-width: 0; } .often legend { padding: 0; font: var(--fw-strong) 16px/24px var(--font-display); }
+  /* The bars are the choice: each one is a number of visits, as high as its single tickets cost. */
+  .steps { position: relative; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; margin-top: 12px; } .st { position: relative; display: grid; grid-template-rows: 176px auto; justify-items: center; border-radius: var(--r-md); cursor: pointer; } .st:hover { background: var(--wash-1); } .st input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; z-index: 2; } .st i { align-self: end; width: 62%; min-height: 3px; border-radius: 3px 3px 0 0; background: color-mix(in oklab, var(--text-muted) 32%, var(--surface)); } .st span { display: grid; place-items: center; width: calc(100% - 4px); min-height: 40px; margin: 6px 0 2px; border: 1px solid var(--line-press); border-radius: var(--r-md); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .st:has(:checked) span { background: var(--primary); border-color: var(--primary); color: var(--on-primary); } .st:has(:checked) i { background: var(--text-muted); } .st:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .flat { position: absolute; inset-inline: 0; border-top: 2px solid var(--accent); pointer-events: none; z-index: 1; } .flat b { position: absolute; left: 0; bottom: 4px; padding: 0 4px; background: var(--surface); color: var(--accent); font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-medium); } .axis { display: flex; justify-content: space-between; gap: 16px; margin-top: 4px; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .from { margin-top: 16px; font-size: var(--fs-16); line-height: 24px; } .from b { font-weight: var(--fw-strong); }
+  .ways { display: grid; gap: 8px; } .way { position: relative; display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 2px 12px; padding: 14px 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); cursor: pointer; } .way:hover { background: var(--wash-1); } .way .ui-radio { margin-top: 2px; } .way b { font-weight: var(--fw-medium); font-size: var(--fs-16); line-height: 24px; } .way > b:last-of-type { font-weight: var(--fw-strong); text-align: right; font-variant-numeric: tabular-nums; } .way small { grid-column: 2 / -1; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .way:has(:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); } .way .ui-badge { grid-column: 2 / -1; justify-self: start; margin-top: 4px; }
+  .buy { margin-top: 16px; } .fine { margin-top: 10px; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .slim { max-width: 560px; margin: 24px auto; display: grid; gap: 16px; } .slim > h2, .slim h1 { font: var(--fw-strong) 24px/32px var(--font-display); } .slim ul { padding: 0; list-style: none; } .lines li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; min-height: 48px; padding: 8px 0; border-top: 1px solid var(--line); } .do { display: flex; flex-wrap: wrap; gap: 8px 12px; }
+  .pass { padding: 20px; border: 1px solid var(--line-press); border-radius: var(--r-lg); display: grid; gap: 14px; } .pass__h { display: flex; justify-content: space-between; gap: 12px; } .left { font: var(--fw-strong) 34px/42px var(--font-display); letter-spacing: -.02em; } .holes { display: grid; grid-template-columns: repeat(5, minmax(0, 60px)); gap: 8px; } .holes li { display: grid; justify-items: center; gap: 4px; font-size: 12px; line-height: 16px; color: var(--text-muted); } .holes i { display: grid; place-items: center; width: 44px; height: 44px; border: 2px solid var(--accent); border-radius: 50%; color: var(--on-primary); } .holes .is-used i { background: var(--primary); border-color: var(--primary); } .holes .is-plan i { border-style: dashed; color: var(--accent); }
+  @media (max-width: 800px) { .page { width: calc(100% - 32px); padding-block: 20px 32px; } .event h1 { font-size: 22px; line-height: 30px; } .sides { grid-template-columns: minmax(0, 1fr); gap: 24px; } .st { grid-template-rows: 120px auto; } .st span { min-height: 44px; } .steps { gap: 2px; } .slim { margin-block: 0; } .do .ui-btn { flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <div id="pick"><header class="event"><h1>Harbour Food Fair</h1><p>Open every day from 9 to 24 January. Come once, or as often as you like.</p></header>
+    <div class="sides"><section>
+      <div class="who" id="who"></div>
+      <fieldset class="often"><legend>How often will you come?</legend><div class="steps" id="steps"></div><div class="axis"><span>Visits</span><span>Bars: single tickets</span></div></fieldset>
+      <p class="from" id="from" aria-live="polite"></p></section>
+      <section aria-labelledby="wh"><h2 id="wh" style="margin-bottom:12px"></h2><div class="ways" id="ways" role="radiogroup" aria-labelledby="wh"></div><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block buy" type="button" id="buy"></button><p class="fine" id="fine"></p></section></div></div>
+  <section class="slim" id="held" hidden></section>
+  <section class="slim" id="mine" hidden></section>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], D = ui.date, S = ui.state ?? 'default', many = (n, one) => `${n} ${one}${n === 1 ? '' : 's'}`, cash = (n) => (Number.isInteger(n) ? `$${n}` : ui.money(n)), nth = (n) => ['', '1st', '2nd', '3rd'][n] ?? `${n}th`;
+const PRICE = { adult: 38, child: 15 }, PASS = { adult: 84, child: 32 }, CARD = 150, HOLES = 5, MAX = 8;
+const n = { adult: 1, child: 0 }; let visits = 3, way = null, now = '2026-12-28', card = null;
+const counter = (id, name, min) => `<div><b>${name[0]}<small>${name[1]}</small></b><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer: ${name[0]}"><i data-ui-icon="minus sm"></i></button><input class="ui-input" type="number" data-n="${id}" min="${min}" max="6" value="${n[id]}" aria-label="${name[0]}, how many"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more: ${name[0]}"><i data-ui-icon="plus sm"></i></button></div></div>`;
+/* What each way costs for all visits. The card holds adult entries; children pay their own price each time. */
+const single = (v = visits) => (n.adult * PRICE.adult + n.child * PRICE.child) * v, pass = () => n.adult * PASS.adult + n.child * PASS.child, cards = (v = visits) => Math.ceil(n.adult * v / HOLES), shared = (v = visits) => cards(v) * CARD + n.child * PRICE.child * v;
+const costs = () => ({ single: single(), card: shared(), pass: pass() }), best = () => { const c = costs(); return ['single', 'card', 'pass'].reduce((a, b) => (c[b] < c[a] ? b : a)); }, turn = () => { for (let v = 1; v <= MAX; v++) if (pass() < single(v)) return v; };
+function setUp() {
+  $('#who').innerHTML = counter('adult', ['Adults', '16 and over'], 1) + counter('child', ['Children', '5 to 15'], 0);
+  $('#steps').innerHTML = [...Array(MAX)].map((_, i) => `<label class="st"><input type="radio" name="v" value="${i + 1}"><i></i><span aria-hidden="true">${i + 1}${i + 1 === MAX ? '+' : ''}</span></label>`).join('') + '<div class="flat" id="flat"><b></b></div>';
+  $('#ways').innerHTML = ['single', 'card', 'pass'].map((k) => `<label class="way"><input class="ui-radio" type="radio" name="way" value="${k}"><b></b><b></b><small></small><span class="ui-badge ui-badge--accent" hidden></span></label>`).join('');
+}
+function draw() {
+  const c = costs(), b = best(), pick = way ?? b, top = Math.max(single(MAX), pass()) * 1.04, small = innerWidth <= 800 ? 120 : 176, v1 = turn();
+  $$('.st').forEach((s, i) => { const v = i + 1, p = single(v), r = $('input', s); r.checked = v === visits; r.setAttribute('aria-label', `${v === MAX ? '8 or more' : v} ${v === 1 ? 'visit' : 'visits'}: single tickets ${cash(p)}`); $('i', s).style.height = `${p / top * small}px`; });
+  $('#flat').style.top = `${small - pass() / top * small}px`; $('#flat b').textContent = `Fair pass ${cash(pass())}`; const gap = Math.abs(c.pass - c.single);
+  $('#from').innerHTML = `<b>The pass pays off from the ${nth(v1)} visit.</b> ${visits >= v1 ? `With ${visits === MAX ? '8' : many(visits, 'visit')} you save ${cash(gap)}${visits === MAX ? ' or more' : ''}.` : `With ${many(visits, 'visit')}, single tickets cost ${cash(gap)} less than the pass.`}`;
+  $('#wh').textContent = `For ${visits === MAX ? '8 or more visits' : many(visits, 'visit')}`;
+  const people = n.adult + n.child, txt = { single: [many(people * visits, 'single ticket'), `${cash(single(1))} a visit. Choose the days later, or buy as you go.`], card: [`${cards() > 1 ? `${cards()} × ` : ''}5-visit card`, `${cash(CARD / HOLES)} for each adult entry, for whoever comes along. ${n.child ? `Children pay ${cash(PRICE.child)} each time. ` : ''}${cards() * HOLES - n.adult * visits ? `${many(cards() * HOLES - n.adult * visits, 'entry').replace('entrys', 'entries')} left over.` : 'All entries used.'}`], pass: [people > 1 ? `${people} fair passes` : 'Fair pass', `Every day until 24 January, in ${people > 1 ? 'each person’s' : 'your'} name. ${cash(Math.round(c.pass / visits * 100) / 100)} a visit.`] };
+  $$('.way').forEach((w) => { const k = $('input', w).value; $('input', w).checked = k === pick; const [a, p] = $$('b', w); a.textContent = txt[k][0]; p.textContent = cash(c[k]); $('small', w).textContent = txt[k][1]; const g = $('.ui-badge', w); g.hidden = k !== b; g.textContent = 'Cheapest'; });
+  $('#buy').textContent = { single: `Take ${people * visits > 1 ? 'these tickets' : 'this ticket'}`, card: `Take the card${cards() > 1 ? 's' : ''}`, pass: `Take the pass${people > 1 ? 'es' : ''}` }[pick]; $('#fine').textContent = pick === 'single' ? 'Not sure? What you paid for one ticket comes off a pass until the end of the fair.' : pick === 'card' ? 'Good until 24 January. No need to choose days now.' : 'No need to choose days now. Just come.';
+  $$('[data-n]').forEach((i) => { const k = i.dataset.n; if (+i.value !== n[k] && document.activeElement !== i) i.value = n[k]; $$('[data-ui-step]', i.parentNode).forEach((x) => x.setAttribute('aria-disabled', +x.dataset.uiStep > 0 ? n[k] >= 6 : n[k] <= +i.min)); });
+}
+const show = (id) => { ['pick', 'held', 'mine'].forEach((k) => { $(`#${k}`).hidden = k !== id; }); ui.toast.clear(); scrollTo(0, 0); if (id !== 'pick') { ui.settle($(`#${id}`)); $('h1, h2', $(`#${id}`))?.focus(); } };
+function held() {
+  const k = way ?? best(), total = costs()[k], p = n.adult + n.child, t = [k === 'single' ? many(p * visits, 'single ticket') : k === 'card' ? `${cards() > 1 ? `${cards()} × ` : ''}5-visit card${n.child ? ` and ${many(n.child * visits, 'child ticket')}` : ''}` : p > 1 ? `${p} fair passes` : 'Fair pass'];
+  $('#held').innerHTML = `<h2 tabindex="-1">Held for you until 9:52 am</h2><ul class="lines"><li><span>${t}</span><b class="ui-num">${ui.money(total)}</b></li><li><span>Days</span><span class="ui-muted">Choose later, or just come</span></li></ul><div class="do"><button class="ui-btn ui-btn--primary ui-btn--xl" type="button" id="pay">Pay ${ui.money(total)}</button><button class="ui-btn ui-btn--xl" type="button" id="again">Change</button></div>`; show('held');
+  $('#again').onclick = () => { show('pick'); $('#buy').focus(); }; $('#pay').onclick = () => { now = '2026-12-28'; card = { kind: k, total, holes: k === 'card' ? cards() * HOLES : k === 'single' ? n.adult * visits : 0, used: [], plan: [], each: n.adult, one: single(1) }; mine(); };
+}
+/* After buying: what is left, what is planned, and how far the pass is from paying off. */
+const wday = (iso) => `${['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][D.fromIso(iso).getDay()]} `, day = (iso) => D.text(D.fromIso(iso), false);
+function mine() {
+  const c = card, used = c.used.length, left = c.holes - used, open = left - c.plan.length * (c.kind === 'pass' ? 0 : c.each), paid = c.kind === 'pass' ? Math.ceil((c.total + .01) / c.one) : 0;
+  const head = c.kind === 'pass' ? (used >= paid ? `Paid off, ${cash(used * c.one - c.total)} saved` : used ? `${many(paid - used, 'more visit')} and it has paid off` : `Pays off from the ${nth(paid)} visit`) : left ? `${left} of ${c.holes} ${c.kind === 'card' ? 'entries' : 'tickets'} left` : `All ${c.holes} entries used`;
+  $('#mine').innerHTML = `<h1 tabindex="-1">${{ pass: 'Your fair pass', card: c.holes > HOLES ? `Your ${c.holes / HOLES} visit cards` : 'Your 5-visit card', single: 'Your tickets' }[c.kind]}</h1><div class="pass"><div class="pass__h"><span class="ui-muted">Dana Whitlock</span><span class="ui-muted">Until 24 January</span></div><p class="left">${head}</p>${c.holes ? `<ul class="holes">${[...Array(c.holes)].map((_, i) => { const p = c.plan.flatMap((d) => Array(c.each).fill(d))[i - used]; return `<li class="${i < used ? 'is-used' : p ? 'is-plan' : ''}"><i>${i < used ? ui.icon('check') : p ? ui.icon('calendar', 'sm') : ''}</i>${i < used ? day(c.used[i]) : p ? day(p) : 'Free'}</li>`; }).join('')}</ul>` : `<p class="ui-muted">${used ? `${many(used, 'visit')} so far: ${c.used.map(day).join(', ')}. Single tickets would have been ${cash(used * c.one)}.` : `You paid ${cash(c.total)}. Single tickets are ${cash(c.one)} a visit.`}</p>`}</div>
+  ${left || c.kind === 'pass' ? `<h2>Your days</h2><ul class="lines">${c.plan.map((d) => `<li><span>${wday(d)}${day(d)}${c.kind !== 'pass' && c.each > 1 ? `, ${c.each} entries` : ''}</span><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-off="${d}" aria-label="Remove ${day(d)}">Remove</button></li>`).join('') || '<li class="ui-muted">None chosen. You can also just come.</li>'}</ul><div class="do"><button class="ui-btn ui-btn--lg" type="button" data-ui-popover="cal" ${c.kind !== 'pass' && open < c.each ? 'aria-disabled="true"' : ''}>${ui.icon('calendar')}Choose a day</button></div>` : `<p>The fair runs until 24 January. Coming again?</p><div class="do"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="more">Buy more visits</button></div>`}`;
+  /* The days of the fair, without those already chosen. */
+  const from = now > '2027-01-09' ? D.iso(D.addDays(D.fromIso(now), 1)) : '2027-01-09'; $('#calIn').innerHTML = `<div class="ui-cal" data-ui-calendar data-month="2027-01" data-min="${from}" data-max="2027-01-24" data-disabled="${c.plan.join(' ')}"></div>`;
+  show('mine'); $$('[data-off]').forEach((b) => { b.onclick = () => { const old = [...c.plan]; c.plan = c.plan.filter((d) => d !== b.dataset.off); mine(); ui.toast(`${day(b.dataset.off)} removed`, { action: 'Undo', onAction() { c.plan = old; mine(); } }); }; }); if ($('#more')) $('#more').onclick = () => { visits = 1; way = null; draw(); show('pick'); $('#steps input').focus(); };
+}
+document.body.insertAdjacentHTML('beforeend', '<div class="ui-popover ui-popover--sheet" id="cal" popover aria-label="Choose a day"><div id="calIn"></div></div>');
+$('#cal').addEventListener('ui:change', (e) => { const v = e.detail.value; if (!v || typeof v !== 'string' || card.plan.includes(v)) return; ui.hide($('#cal')); card.plan = [...card.plan, v].sort(); mine(); ui.toast(`${day(v)} is planned. You can still change it.`); });
+$('#cal').addEventListener('toggle', (e) => { if (e.newState === 'open') $('#calIn [data-day][tabindex="0"]')?.focus(); });
+setUp(); $('#steps').addEventListener('change', (e) => { visits = +e.target.value; way = null; draw(); }); $('#ways').addEventListener('change', (e) => { way = e.target.value; draw(); });
+$('#who').addEventListener('input', (e) => { const i = e.target; if (i.value === '') return; n[i.dataset.n] = Math.max(+i.min, Math.min(6, Math.floor(+i.value))); way = null; draw(); }); $('#who').addEventListener('change', (e) => { const i = e.target; if (+i.value !== n[i.dataset.n]) i.value = n[i.dataset.n]; });
+$('#buy').onclick = held; addEventListener('resize', draw);
+document.addEventListener('ui:state', () => queueMicrotask(() => {
+  if (S === 'two-visits') visits = 2; if (S === 'shared-card') { visits = 2; n.adult = 2; $('[data-n=adult]').value = 2; } draw(); if (S === 'held') held();
+  if (S === 'visits-left') { now = '2027-01-14'; card = { kind: 'card', total: 150, holes: 5, used: ['2027-01-09', '2027-01-13'], plan: ['2027-01-16'], each: 1, one: 38 }; mine(); }
+  if (S === 'pass-in-use') { now = '2027-01-14'; card = { kind: 'pass', total: 84, holes: 0, used: ['2027-01-09', '2027-01-13'], plan: ['2027-01-20'], each: 1, one: 38 }; mine(); }
+  if (S === 'used-up') { now = '2027-01-19'; card = { kind: 'card', total: 150, holes: 5, used: ['2027-01-09', '2027-01-10', '2027-01-13', '2027-01-16', '2027-01-18'], plan: [], each: 1, one: 38 }; mine(); } }), { once: true });
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 
 Pictures in rows, one row for each kind of event, with tiles to open a whole kind.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/event-discovery-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/event-discovery-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Ticket sites and city guides with many events, good pictures and visitors who only know they want to go out

@@ -3,7 +3,7 @@
 
 Day-long events lie in a row above the hours, a red line marks now, closed time is shaded.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-parts.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-parts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every day and week view with hours: team calendars, bookings, staff plans.
@@ -99,3 +99,4 @@ Three days instead of seven, and the arrows move by three. Bars are 32 px high. 
 - [Special hours and holidays](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours/days-that-differ.md) in Opening hours and booking rules: A list of single days that differ from the week, with the visits already booked on them.
 - [Room and resource timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers/stays-across-weeks.md) in Team and resource planners: Rooms or vehicles as rows and days across. Each booking is a bar from the day it starts to the day it ends.
 - [Calendar toolbar](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-parts/calendar-toolbar.md): One row: before, after, Today, the name of the period, and day, week or month.
+- Alternative to [Second time zone beside the hours](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-parts/second-time-zone.md): A second column of hours beside your own: always, only while you point, or only on trips.

@@ -3,7 +3,7 @@
 
 Each review already has a draft; change what you want and post the ticked ones.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/review-management.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/review-management.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Ten or more reviews a week, most of them kind.
@@ -80,3 +80,4 @@ Review, then draft below it. The button to post stays at the bottom across the f
 - [Review inbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/review-management/review-inbox.md): Reviews in a list, low and unanswered first; open one, see the booking, answer.
 - [One-at-a-time review](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
 - [Batch similar items (grouped approval)](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/alike-ones-together.md) in Bulk actions: Similar requests are grouped for one decision; unusual ones are listed separately.
+- Alternative to [Product questions to answer](https://mj1618.github.io/handfeel-ux-atlas/index/types/review-management/buyer-questions-to-answer.md): Questions from before the purchase, oldest first, each with an answer drafted from the facts.

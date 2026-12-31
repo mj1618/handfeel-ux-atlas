@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calls outside opening hours</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1, h2, h3, p, ul { margin: 0; } p { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; } [hidden] { display: none !important; }
+  .page { max-width: 1080px; margin-inline: auto; width: 100%; } .page > * { min-width: 0; } h2 { font-size: var(--fs-16); line-height: 24px; }
+  /* now, and the switch for today */
+  .now { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 14px 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .now > .ui-two { flex: 1 1 260px; } .now .ui-two > span { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .lamp { width: 12px; height: 12px; border-radius: 50%; background: var(--good); flex: none; } .now.is-shut .lamp { background: none; border: 3px solid var(--text-muted); } .now.is-hand { border-color: var(--accent); }
+  /* the week */
+  .week { display: grid; gap: 6px; } .hrs, .d { display: grid; grid-template-columns: 148px minmax(0, 1fr); gap: 12px; align-items: center; }
+  .hrs span { display: flex; justify-content: space-between; font-size: var(--fs-12); color: var(--text-muted); } .hrs span i { font-style: normal; width: 0; white-space: nowrap; display: flex; justify-content: center; } .hrs span i:first-child { justify-content: flex-start; } .hrs span i:last-child { justify-content: flex-end; }
+  .dayb { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 40px; padding: 2px 8px; border: 1px solid transparent; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .dayb:hover { background: var(--wash-1); border-color: var(--line); } .dayb .ui-icon { color: var(--text-muted); } .dayb small { display: block; color: var(--text-muted); font-size: var(--fs-12); line-height: 16px; } .is-today .dayb span { font-weight: var(--fw-strong); } .is-today .dayb small { font-weight: var(--fw-regular); }
+  .bar { position: relative; display: flex; height: 40px; border-radius: var(--r-md); overflow: hidden; border: 1px solid var(--line-press); cursor: crosshair; }
+  .bar span { display: flex; align-items: center; justify-content: center; gap: 6px; min-width: 0; overflow: hidden; white-space: nowrap; font-size: var(--fs-13); } .bar span + span { border-left: 1px solid var(--line-press); }
+  .bar .open { justify-content: flex-start; padding-left: 10px; } .open .s { display: none; } .open { background: color-mix(in oklab, var(--accent) 20%, var(--surface)); font-weight: var(--fw-medium); } .night { background: var(--surface-2); color: var(--text-muted); } .end { background: repeating-linear-gradient(135deg, var(--surface) 0 7px, var(--surface-2) 7px 14px); } .end em { font-style: normal; background: var(--surface); padding: 1px 8px; border-radius: 10px; }
+  .hand { background: var(--surface-2); outline: 2px solid var(--accent); outline-offset: -2px; } .pin { position: absolute; z-index: 2; top: -1px; bottom: -1px; width: 2px; background: var(--text); pointer-events: none; } .pin.is-ask { background: var(--accent); width: 3px; }
+  .ask { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; padding: 12px 16px; border-radius: var(--r-lg); background: var(--surface-2); } .ask .ui-select, .ask .ui-combo { width: auto; } .ask p { flex: 1 1 320px; } .ask > span:first-child { font-weight: var(--fw-medium); }
+  .rules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 48px; } .rules fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 4px; align-content: start; } .rules legend { padding: 0 0 8px; font-weight: var(--fw-strong); display: flex; align-items: center; gap: 8px; } .key { width: 18px; height: 18px; border-radius: 4px; border: 1px solid var(--line-press); }
+  .more { display: grid; gap: 12px; padding: 4px 0 14px 28px; } .more textarea { min-height: 88px; }
+  .duty { list-style: none; padding: 0; } .duty li { display: flex; gap: 10px; align-items: center; min-height: 40px; } .duty .ui-two { flex: 1; } .duty li { padding: 4px 0; } .duty li > span:nth-child(2) { width: 76px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } #dayp { width: min(320px, calc(100vw - 32px)); }
+  @media (max-width: 760px) { .rules { grid-template-columns: minmax(0, 1fr); } .hrs, .d { grid-template-columns: 104px minmax(0, 1fr); gap: 8px; } .dayb { min-height: 44px; padding: 2px 4px; } .dayb .ui-icon { display: none; } .bar { height: 44px; } .bar .night em, .bar .end em, .open .l { display: none; } .bar .open { padding-left: 6px; font-size: var(--fs-12); } .open .s { display: inline; } .hrs span i:nth-child(even) { visibility: hidden; } .more { padding-left: 0; } .now .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Calls when closed</h1></div><p class="ui-pagehead__lead">Corrigan Coffee Machines, (03) 5550 0177</p></header>
+  <section class="now" id="now" aria-label="Right now"><span class="lamp"></span><span class="ui-two ui-two--wrap"><span id="now-t" role="status"></span><small id="now-s"></small></span><button class="ui-btn" id="sw" data-ui-menu="until"></button><button class="ui-btn" id="back" hidden>Back to the plan</button></section>
+  <section class="ui-stack" aria-labelledby="h-w"><h2 id="h-w">This week</h2><div class="week" id="week"></div>
+    <div class="ask"><span id="ask-l">If somebody calls on</span><div class="ui-row"><span class="ui-select"><select id="ad" aria-label="Day"></select></span><span class="ui-select"><select id="ah" aria-label="Time"></select></span></div><p id="ans" role="status"></p></div></section>
+  <section class="ui-stack" aria-labelledby="h-r"><h2 id="h-r">Where calls go when closed</h2><form class="rules" id="rules" novalidate></form></section>
+  <p class="ui-small ui-muted" id="saved">Changes work at once.</p>
+</main>
+<div class="ui-menu" id="until" popover></div>
+<div class="ui-popover ui-popover--sheet" id="dayp" popover aria-labelledby="dp-t"><form id="df" class="ui-stack" novalidate><h2 id="dp-t"></h2><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="d-on"><span>Open on this day</span></label><div class="pair" id="d-p"><div class="ui-field"><label class="ui-label" for="d-a">From</label><span class="ui-select"><select id="d-a"></select></span></div><div class="ui-field"><label class="ui-label" for="d-z">Until</label><span class="ui-select"><select id="d-z"></select></span></div></div><p class="ui-error" id="d-e" hidden><i data-ui-icon="alert sm"></i><span>Choose an end after the start</span></p><button class="ui-btn">Set hours</button></form></div>
+<script>
+/* The coffee machine service whose agents use the other options of this type. Monday 28 December 2026, 2:40 pm. */
+const $ = (id) => document.getElementById(id), E = ui.escape, icon = ui.icon, NOW = 14 + 40 / 60;
+const time = (t) => { const h = Math.floor(t) % 24, m = Math.round((t % 1) * 60); return `${((h + 11) % 12) + 1}${m ? ':' + String(m).padStart(2, '0') : ''} ${h < 12 ? 'am' : 'pm'}`; };
+const DAYS = [['Monday', '28 Dec'], ['Tuesday', '29 Dec'], ['Wednesday', '30 Dec'], ['Thursday', '31 Dec'], ['Friday', '1 Jan', 'New Year’s Day'], ['Saturday', '2 Jan'], ['Sunday', '3 Jan']];
+const WAYS = { say: ['Play a message', 'Then the call ends'], mail: ['Voicemail', 'The caller can leave a message'], num: ['Another number', 'An answering service, or a mobile'], duty: ['Person on duty', 'Rings their mobile, then voicemail'] };
+const TEXT = 'Thank you for calling Corrigan Coffee Machines. We are closed and open again on {next opening}.';
+const PEOPLE = { KA: ['Kofi Asante', 1], LM: ['Leo Marchetti', 2], PR: ['Priya Raghunathan', 5], '': ['Nobody yet', 0] };
+let W, R, hand, askAt;
+const kind = (i) => i > 4 || DAYS[i][2] ? 'end' : 'night', openAt = (i, t) => { const d = W[i]; return !!d && t >= d[0] && t < d[1]; };
+/* the next opening after day i, time t, in words */
+function opening(i, t) { for (let k = 0; k < 8; k++) { const j = (i + k) % 7, d = W[j]; if (d && (k || t < d[0])) return `${k === 0 ? 'today' : DAYS[j][0]} at ${time(d[0])}`; } return 'a day we will announce'; }
+const shutNow = () => hand ? hand.shut : !openAt(0, NOW), ruleAt = (i, t) => kind(t < 6 ? (i + 6) % 7 : i) === 'end' && kind(i) === 'end' ? 'end' : kind(i);
+const goes = (r) => ({ say: 'Message', mail: 'Voicemail', num: r.num ? r.num : 'Number missing', duty: 'Person on duty' })[r.way];
+function answer(i, t) {
+  const byHand = hand && i === 0 && t >= NOW && t < hand.until; if (byHand ? !hand.shut : openAt(i, t)) return '<b>We are open.</b> The team’s phones ring.';
+  const r = R[ruleAt(i, t)], who = r.duty[i] ?? r.duty[0];
+  const then = { say: 'Then the call ends.', mail: 'Then they can leave a message. It goes to service@corrigan.example.', num: r.num ? `Then it rings at ${E(r.num)}.` : 'Then nothing: the number is missing.', duty: who ? `Then ${PEOPLE[who][0]}’s mobile rings. After 25 seconds, voicemail.` : 'Nobody is on duty, so it goes to voicemail.' }[r.way];
+  return `<b>We are closed.</b> They hear “${E(r.text.replace('{next opening}', opening(i, t)))}” ${then}`;
+}
+function drawNow() {
+  const s = shutNow(), r = R[ruleAt(0, NOW)]; $('now').classList.toggle('is-shut', s); $('now').classList.toggle('is-hand', !!hand); $('now-t').textContent = s ? 'Closed now' : 'Open now';
+  $('now-s').textContent = hand ? `${s ? 'Closed' : 'Kept open'} by hand until ${time(hand.until)}, then the plan again${s ? `. Calls go to: ${goes(r).toLowerCase()}` : ''}` : s ? `Calls go to: ${goes(r).toLowerCase()}. Open ${opening(0, NOW)}` : `The team’s phones ring until ${time(W[0]?.[1] ?? 24)}`;
+  $('sw').innerHTML = `${s ? 'Open now' : 'Close now'}${icon('chevron-down', 'sm')}`; $('sw').hidden = !!hand; $('back').hidden = !hand;
+  $('until').innerHTML = `<div class="ui-menu__label">${s ? 'Take calls' : 'Send calls away'}</div>${(s ? [[NOW + 1, 'For an hour'], [21, 'Until 9 pm']] : [[NOW + 1, 'For an hour'], [NOW + 2, 'For two hours'], [W[0]?.[1] || 24, 'For the rest of today']]).map(([u, t]) => `<button class="ui-menu__item" data-u="${u}"><span>${t}</span></button>`).join('')}`;
+}
+function drawWeek() {
+  const seg = (a, z, c, t) => z > a ? `<span class="${c}" style="flex:${z - a} 1 0"><em style="font-style:normal">${t}</em></span>` : '';
+  $('week').innerHTML = `<div class="hrs" aria-hidden="true"><b></b><span>${[0, 6, 12, 18, 24].map((t) => `<i>${t === 12 ? 'noon' : t % 24 ? time(t) : 'midnight'}</i>`).join('')}</span></div>` + DAYS.map(([n, date, hol], i) => {
+    const d = W[i], k = kind(i), l = E(R[k].way === 'duty' && !(R[k].duty[i] ?? R[k].duty[0]) ? 'Nobody on duty' : goes(R[k])); let bar = d ? seg(0, d[0], k, d[0] > 5 ? l : '') + seg(d[0], d[1], 'open', `<i class="l" style="font-style:normal">Open ${time(d[0])} to ${time(d[1])}</i><i class="s" style="font-style:normal">${time(d[0]).replace(/ .m/, '')} to ${time(d[1]).replace(/ .m/, '')}</i>`) + seg(d[1], 24, k, 24 - d[1] > 4 ? l : '') : seg(0, 24, k, `Closed, ${l.toLowerCase()}`);
+    if (hand && i === 0) { const o = d || [0, 0], u = hand.until; bar = hand.shut ? seg(0, o[0], k, l) + seg(o[0], NOW, 'open', 'Open') + seg(NOW, u, 'hand', 'Closed') + (u < o[1] ? seg(u, o[1], 'open', 'Open') : '') + seg(Math.max(u, o[1]), 24, k, l) : seg(0, NOW, k, l) + seg(NOW, u, 'open', 'Open by hand') + seg(u, 24, k, l); }
+    return `<div class="d${i ? '' : ' is-today'}"><button class="dayb" data-d="${i}" data-ui-popover="dayp" aria-label="${n} ${date}, ${d ? `open ${time(d[0])} to ${time(d[1])}` : 'closed'}. Change hours"><span>${n}<small>${hol || (i ? date : 'Today')}</small></span>${icon('edit', 'sm')}</button><div class="bar" data-b="${i}">${bar}${i ? '' : `<span class="pin" style="left:${NOW / 24 * 100}%"></span>`}${askAt.i === i ? `<span class="pin is-ask" style="left:${askAt.t / 24 * 100}%"></span>` : ''}</div></div>`; }).join('');
+  $('ad').value = askAt.i; $('ah').value = askAt.t; $('ans').innerHTML = answer(askAt.i, askAt.t);
+}
+function drawRules() {
+  $('rules').innerHTML = [['night', 'Evenings and nights'], ['end', 'Weekends and public holidays']].map(([k, name]) => { const r = R[k]; return `<fieldset data-r="${k}"><legend><span class="key ${k}"></span>${name}</legend>${Object.entries(WAYS).map(([w, [t, s]]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="w-${k}" value="${w}"${r.way === w ? ' checked' : ''}><span class="ui-choice__text"><span>${t}</span><span class="ui-small ui-muted">${s}</span></span></label>${r.way === w ? `<div class="more">${more(k, r)}</div>` : ''}`).join('')}</fieldset>`; }).join('');
+}
+const more = (k, r) => (r.way === 'num' ? `<div class="ui-field"><label class="ui-label" for="n-${k}">Number</label><input class="ui-input" type="tel" id="n-${k}" data-num value="${E(r.num)}" placeholder="0491 570 156" autocomplete="off" aria-describedby="ne-${k}"><p class="ui-error" id="ne-${k}" ${r.num ? 'hidden' : ''}>${icon('alert', 'sm')}<span>Write the number, or calls end here</span></p></div>` : r.way === 'duty' ? `<ul class="duty" aria-label="On duty">${(k === 'end' ? [4, 5, 6] : [0]).map((i) => { const p = r.duty[i] || ''; return `<li><span class="ui-avatar ui-avatar--sm ${p ? `ui-avatar--${PEOPLE[p][1]}` : 'ui-avatar--none'}" aria-hidden="true">${p || icon('user', 'sm')}</span><span>${k === 'end' ? DAYS[i][0] : 'This week'}</span><span class="ui-select" style="flex:1"><select data-duty="${i}" aria-label="On duty ${DAYS[i][0]}"${p ? '' : ' aria-invalid="true"'}>${Object.entries(PEOPLE).map(([x, [n]]) => `<option value="${x}"${x === p ? ' selected' : ''}>${n}</option>`).join('')}</select></span></li>`; }).join('')}</ul>${(k === 'end' ? [4, 5, 6] : [0]).some((i) => !r.duty[i]) ? `<p class="ui-error">${icon('alert', 'sm')}<span>Without a person, calls go to voicemail on that day</span></p>` : ''}` : '') + `<div class="ui-field"><label class="ui-label" for="t-${k}">What the caller hears first</label><textarea class="ui-textarea" id="t-${k}" data-text>${E(r.text)}</textarea><p class="ui-help">{next opening} is filled in for you.</p></div>`;
+const draw = () => { drawNow(); drawWeek(); }, keep = () => { $('saved').textContent = 'Saved. Changes work at once.'; };
+const rule = (el) => R[el.closest('[data-r]').dataset.r];
+$('rules').addEventListener('change', (e) => { const r = rule(e.target), k = e.target.closest('[data-r]').dataset.r; if (e.target.type === 'radio') { r.way = e.target.value; drawRules(); document.querySelector(`[name=w-${k}][value=${r.way}]`).focus(); } if (e.target.dataset.duty) { r.duty[e.target.dataset.duty] = e.target.value; const i = e.target.dataset.duty; drawRules(); document.querySelector(`[data-r=${k}] [data-duty="${i}"]`).focus(); } draw(); keep(); });
+$('rules').addEventListener('input', (e) => { const r = rule(e.target); if ('text' in e.target.dataset) { r.text = e.target.value; $('ans').innerHTML = answer(askAt.i, askAt.t); } if ('num' in e.target.dataset) { r.num = e.target.value.trim(); $(e.target.id.replace('n-', 'ne-')).hidden = !!r.num; draw(); } });
+$('rules').addEventListener('submit', (e) => e.preventDefault());
+$('until').addEventListener('click', (e) => { const b = e.target.closest('[data-u]'); if (!b) return; hand = { shut: !shutNow(), until: +b.dataset.u }; askAt = { i: 0, t: 15 }; draw(); $('back').focus(); });
+$('back').addEventListener('click', () => { hand = null; draw(); $('sw').focus(); });
+$('week').addEventListener('click', (e) => { const b = e.target.closest('[data-b]'); if (!b) return; const r = b.getBoundingClientRect(); askAt = { i: +b.dataset.b, t: Math.min(23.5, Math.max(0, Math.round((e.clientX - r.left) / r.width * 48) / 2)) }; drawWeek(); });
+$('ad').innerHTML = DAYS.map(([n], i) => `<option value="${i}">${n}</option>`).join(''); const half = Array.from({ length: 48 }, (_, i) => i / 2), opts = (l) => l.map((t) => `<option value="${t}">${t === 24 ? 'midnight' : time(t)}</option>`).join('');
+$('ah').innerHTML = opts(half); $('d-a').innerHTML = opts(half); $('d-z').innerHTML = opts([...half.slice(1), 24]);
+$('ad').addEventListener('change', () => { askAt.i = +$('ad').value; drawWeek(); }); $('ah').addEventListener('change', () => { askAt.t = +$('ah').value; drawWeek(); });
+let day = 0; document.addEventListener('click', (e) => { const b = e.target.closest('[data-d]'); if (b) prep(+b.dataset.d); }, true);
+function prep(i) { day = i; const d = W[i]; $('dp-t').textContent = `${DAYS[i][0]} ${DAYS[i][1]}${DAYS[i][2] ? `, ${DAYS[i][2]}` : ''}`; $('d-on').checked = !!d; $('d-p').hidden = !d; $('d-a').value = d?.[0] ?? 9; $('d-z').value = d?.[1] ?? 17; $('d-e').hidden = true; }
+$('d-on').addEventListener('change', () => { $('d-p').hidden = !$('d-on').checked; });
+$('df').addEventListener('submit', (e) => { e.preventDefault(); const a = +$('d-a').value, z = +$('d-z').value, on = $('d-on').checked; if (on && z <= a) { $('d-e').hidden = false; return; } const was = W[day], i = day; W[i] = on ? [a, z] : null; ui.hide($('dayp')); draw(); document.querySelector(`[data-d="${i}"]`).focus(); ui.toast(`${DAYS[i][0]}: ${on ? `open ${time(a)} to ${time(z)}` : 'closed all day'}`, { action: 'Undo', onAction() { W[i] = was; draw(); } }); });
+document.addEventListener('ui:state', () => {
+  const s = ui.state; W = [[8, 17.5], [8, 17.5], [8, 17.5], [8, 15], null, [9, 13], null]; hand = null; askAt = { i: 1, t: 19.5 };
+  R = { night: { way: 'mail', num: '', duty: { 0: 'KA' }, text: TEXT }, end: { way: 'duty', num: '', duty: { 4: 'KA', 5: 'LM', 6: 'KA' }, text: TEXT } };
+  if (s === 'closed-by-hand') { hand = { shut: true, until: 17.5 }; askAt = { i: 0, t: 15 }; } if (s === 'nobody-on-duty') { R.end.duty[6] = ''; askAt = { i: 6, t: 11 }; } if (s === 'another-number') { R.night.way = 'num'; R.night.num = '0491 570 156'; } if (s === 'number-missing') R.night.way = 'num'; if (s === 'holiday') askAt = { i: 4, t: 10 };
+  drawRules(); draw(); if (s === 'change-a-day') setTimeout(() => document.querySelector('[data-d="3"]').click(), 80);
+});
+</script>
+</body>
+</html>

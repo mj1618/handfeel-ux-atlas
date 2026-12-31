@@ -3,7 +3,7 @@
 
 A card asks for half an hour, says what you get, asks two questions and lets you book a time.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/feedback-forms.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/feedback-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams about to change something that people do every week, who need to watch five to eight of them and not count votes.

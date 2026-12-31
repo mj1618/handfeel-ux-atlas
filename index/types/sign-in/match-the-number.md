@@ -3,7 +3,7 @@
 
 The page shows a number. Press the same one in the mail, on any device, and you are signed in.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in.md
+One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who sign in on a computer and read their mail on the phone, or on a screen where typing is a nuisance.

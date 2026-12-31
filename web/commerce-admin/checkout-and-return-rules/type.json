@@ -2,8 +2,8 @@
   "id": "checkout-and-return-rules",
   "name": "Checkout and return rules",
   "section": "commerce-admin",
-  "job": "Set what checkout asks, how much one may buy, which offers add up and what may come back.",
-  "summary": "Settings for checkout fields, returns, discount stacking and order limits, each with a live example.",
+  "job": "Set what checkout asks, what it adds, how much one may buy, which offers add up and what may come back.",
+  "summary": "Settings for checkout fields, extra fees, returns, discount stacking and order limits, each with a live example.",
   "usefulness": 35,
   "aka": [
     "checkout settings",
@@ -20,7 +20,17 @@
     "order limits",
     "minimum order",
     "maximum quantity",
-    "minimum order quantity"
+    "minimum order quantity",
+    "extra fees",
+    "order fees",
+    "bag fee",
+    "packaging fee",
+    "packing fee",
+    "small order fee",
+    "handling fee",
+    "service charge on an order",
+    "surcharge rules",
+    "extra charges"
   ],
   "tags": [
     "shop admin",
@@ -28,7 +38,10 @@
     "checkout",
     "returns",
     "discounts",
-    "limits"
+    "limits",
+    "fees",
+    "surcharge",
+    "channels"
   ],
   "decide": [
     {
@@ -65,6 +78,11 @@
       "if": "There is a smallest order, sets, or a most per person",
       "use": "order-limits",
       "because": "Impossible limits are caught, and a basket shows the effect."
+    },
+    {
+      "if": "An order may cost more: a bag, packing, a small order, a bulky item",
+      "use": "extra-fees-by-rule",
+      "because": "Each fee says when and where it applies, and a test order shows it on its own line."
     }
   ],
   "compare": {
@@ -124,6 +142,13 @@
         "Basket to try",
         "Yes, per product",
         "On Save"
+      ],
+      "extra-fees-by-rule": [
+        "Bag, packing, small order fee",
+        "List of fees, form for each",
+        "Lines on a test order, with reasons",
+        "Yes, per group and channel",
+        "At once, new orders"
       ]
     }
   },
@@ -139,7 +164,8 @@
     "A required phone or company field that quietly removes wallet buttons",
     "Leaving out what happens when two rules fit one product",
     "A discount that vanishes at checkout without a word",
-    "Limits nobody can meet, such as sets of 6 with at most 5"
+    "Limits nobody can meet, such as sets of 6 with at most 5",
+    "A fee that first appears at the last step, or hides inside the delivery price. Give it its own line with a plain name, as early as the basket"
   ],
   "usedIn": [
     "settings-pages",
@@ -150,7 +176,9 @@
     "checkouts",
     "discounts",
     "returns-refunds",
-    "rates-zones"
+    "rates-zones",
+    "till-setup",
+    "order-entry"
   ],
   "sources": [
     {
@@ -182,6 +210,22 @@
       "url": "https://woocommerce.com/document/minmax-quantities/",
       "publisher": "WooCommerce",
       "howUsed": "Minimum, maximum and group-of per product, and least and most per order by value. Basis of order limits.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Service charge overview",
+      "url": "https://doc.toasttab.com/doc/platformguide/adminServiceChargeOverview.html",
+      "publisher": "Toast",
+      "howUsed": "Charges added by themselves over a threshold or by hand on the till.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Send Bag Fees to Your POS",
+      "url": "https://help.deliverect.com/en/articles/9479616-send-bag-fees-to-your-pos",
+      "publisher": "Deliverect",
+      "howUsed": "Bag fees as a separate line instead of hidden in the order.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -837,6 +881,115 @@
       "height": 760,
       "width": "full",
       "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "extra-fees-by-rule",
+      "name": "Extra fees by rule",
+      "usefulness": 31,
+      "idea": "List each fee, when it applies and on which channel, and see it as its own line on a test order.",
+      "bestFor": "Shops and restaurants that charge for bags, packing, small orders, bulky goods or wrapping",
+      "avoidWhen": "The cost can sit in the prices: every extra line is one more reason to leave",
+      "tradeoffs": {
+        "gains": [
+          "One place for all fees and channels",
+          "Says why a fee is added, and why not",
+          "Staff can add some by hand, with the right amount ready"
+        ],
+        "costs": [
+          "Many small fees annoy customers",
+          "Rules that overlap add up",
+          "Has to be kept the same in the till and the web shop"
+        ]
+      },
+      "seenIn": [
+        "Toast (service charges added automatically over a threshold, or by hand on the till)",
+        "Deliverect (bag fees shown as their own line on the till)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title Extra fees, and Add fee",
+          "A row for each fee: name, one line that says when and where (“Orders under $50.00, online and phone”), amount, a switch, Change",
+          "“from $0.25” when the amount differs between channels",
+          "At the right a test order that stays in view: ordered through (Online, Phone, In the shop), goes out by (Delivery, Pickup), three products with plus and minus",
+          "Buttons for the fees that staff add by hand on this channel",
+          "The bill: goods, a line for each fee, delivery, total",
+          "One sentence on how to save the small order fee, then a quiet line for each fee that is not added, with the reason",
+          "Form: name on the receipt, by rule or by hand, when, goes out by, and a tick with an amount for each channel"
+        ],
+        "flow": [
+          "Press Add fee and name it as customers will read it",
+          "Choose By rule and when: every order, orders under an amount, or each item from a group",
+          "Tick the channels. The amount of the first is taken over for the next and can be changed",
+          "Press Save fee: the row appears and the test order works it out again",
+          "Change the channel or the goods in the test order and watch the lines come and go",
+          "Switch a fee off without losing it"
+        ],
+        "behaviour": [
+          "A fee is added when the channel, the way out and the condition all fit",
+          "The order value is the goods after discounts, without delivery and other fees, so fees never set each other off",
+          "“Orders under $50” ends at exactly $50",
+          "Per item: the amount times the number of items, written as 2 × $25.00",
+          "A fee by hand is never added by itself. Staff press it, press again to take it off",
+          "In the shop there is no choice of delivery",
+          "Changes count for new orders. Orders already placed keep their lines",
+          "Saving and deleting have Undo. The switch works at once"
+        ],
+        "states": [
+          "Default: small online order with two fees",
+          "large-order: no small order fee, handling for two chairs",
+          "in-the-shop: other bag amount, gift wrapping by hand",
+          "changing: form with a different amount per channel",
+          "no-fees: empty list, plain bill"
+        ],
+        "keyboard": [
+          "Tab: Add fee, then switch and Change of each row, then the test order",
+          "Space: switches a fee or a hand-added one on and off",
+          "Enter in the form: saves. Escape: closes"
+        ],
+        "phone": "A switch on top shows Fees or Test order. In a row the amount stands beside the name, switch and Change below. The form is a sheet from the bottom.",
+        "a11y": [
+          "Each switch and Change button carries the name of its fee",
+          "The sentence about the small order fee is announced",
+          "Errors stand at the field: a missing name, no channel, no amount"
+        ],
+        "copy": [
+          "Names a customer understands: Paper bag, not Surcharge 2",
+          "“Add $13.00 more to save the small order fee.”",
+          "Reasons in a few words: only for pickup, not for the shop"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Fees and test order behind a switch at the top"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "List and test order side by side in landscape, a switch in portrait"
+        }
+      ],
+      "alternatives": [
+        "order-limits",
+        "till-setup",
+        "rates-zones/try-one-case",
+        "order-entry"
+      ],
+      "states": [
+        "default",
+        "large-order",
+        "in-the-shop",
+        "changing",
+        "no-fees"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
+        "commerce",
         "any"
       ]
     }

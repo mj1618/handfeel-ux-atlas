@@ -3,7 +3,7 @@
 
 One dot per product, two numbers as its place, and a name for each corner.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Choosing what to change among 10 to 500 products, customers, pages or suppliers
@@ -81,5 +81,5 @@ The corners become four buttons below the plot. Five names at most, and a tap ta
 - [Ranked bar chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/ranked-bars.md) in Bar and share charts: One bar per thing, longest first, with its name and figure on the same row.
 - [Sortable table with sticky header](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/sort-and-compare.md) in Data tables: Click a column header to sort. Header, first column and totals stay in view.
 - Alternative to [Risk matrix with drag to move](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/risk-matrix.md): Named risks stand on a grid of how likely and how bad; drag one and see where it stood before.
+- Alternative to [Cycle time chart (days each item took)](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/days-each-item-took.md): Each finished item is a dot by its end day and the days it took, with a line that most stay under.
 - Alternative to [Scatter plot with trend line](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/line-through-the-dots.md): A line through the dots says what one step more brings, with a shaded range and a box to ask about any value.
-- Alternative to [Fit and interest matrix](https://mj1618.github.io/handfeel-ux-atlas/index/types/target-accounts/fit-interest-matrix.md) in Target companies and buying signs: Each company is a dot: higher fits better, further right is more interested. Four corners say what to do.

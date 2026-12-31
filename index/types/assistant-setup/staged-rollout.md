@@ -3,7 +3,7 @@
 
 Release to the team, then 10% of chats, then all, with a limit that stops it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-setup.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-setup.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Assistants that answer many customers, where a mistake is repeated hundreds of times.

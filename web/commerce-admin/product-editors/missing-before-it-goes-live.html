@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product completeness by channel</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; }
+.wrap { max-width: 1120px; margin-inline: auto; width: 100%; }
+h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; text-wrap: balance; } h2 { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); } h1:focus, h2:focus { outline: none; }
+.head { display: grid; gap: 4px; } .head p, .mute { color: var(--text-muted); } .small { font-size: var(--fs-13); line-height: var(--lh-13); } .warn { color: var(--warn); } .bad { color: var(--bad); }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 48px; align-items: start; } .cols > * { min-width: 0; }
+.blk { display: grid; gap: 12px; } .blk > * { min-width: 0; } .blk + .blk { margin-top: 32px; } .blk[hidden] { display: none; }
+.side { display: grid; gap: 16px; padding: 20px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); position: sticky; top: 24px; } .side .ui-totals { width: 100%; }
+.big { font: var(--fw-strong) 28px/34px var(--font-display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.after { display: grid; gap: 24px; max-width: 640px; }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: 28px; } .side { position: static; } }
+@media (max-width: 640px) { h1 { font-size: 22px; line-height: 28px; } main:has(.go) { padding-bottom: 104px; } .go { position: fixed; z-index: 4; inset: auto 0 0; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line-press); background: var(--surface); } }
+
+  :root { --ink: var(--text); --paper: var(--surface); --tile: color-mix(in oklab, var(--c4) 5%, var(--surface-2)); }
+  :root[data-dark] { --ink: var(--bg); --paper: color-mix(in oklab, var(--text) 92%, var(--bg)); --tile: color-mix(in oklab, var(--text) 30%, var(--bg)); }
+  :root { --g-white: color-mix(in oklab, var(--paper) 98%, var(--ink)); --g-black: color-mix(in oklab, var(--ink) 86%, var(--paper)); --g-grey: color-mix(in oklab, var(--ink) 32%, var(--paper));
+    --g-navy: color-mix(in oklab, color-mix(in oklab, var(--c1) 40%, var(--c3)) 46%, var(--ink)); --g-sky: color-mix(in oklab, var(--c1) 42%, var(--paper)); --g-forest: color-mix(in oklab, var(--c6) 52%, var(--ink));
+    --g-sage: color-mix(in oklab, color-mix(in oklab, var(--c6) 66%, var(--ink)) 48%, var(--paper)); --g-rust: color-mix(in oklab, var(--c2) 82%, var(--ink)); --g-mustard: color-mix(in oklab, var(--c4) 82%, var(--paper));
+    --g-burgundy: color-mix(in oklab, color-mix(in oklab, var(--c2) 48%, var(--c5)) 54%, var(--ink)); --g-sand: color-mix(in oklab, color-mix(in oklab, var(--c4) 68%, var(--c2)) 30%, var(--paper)); --g-plum: color-mix(in oklab, color-mix(in oklab, var(--c3) 46%, var(--c5)) 58%, var(--ink)); }
+  .pic { display: block; width: 100%; height: 100%; background: var(--tile); } .pic .b { fill: var(--g); } .pic .d { fill: color-mix(in oklab, var(--g) 84%, var(--ink)); } .pic .dd { fill: color-mix(in oklab, var(--g) 66%, var(--ink)); } .pic .s { fill: color-mix(in oklab, var(--ink) 12%, var(--tile)); } .pic .p { fill: var(--g-white); } .pic .k { fill: color-mix(in oklab, var(--c4) 34%, color-mix(in oklab, var(--c2) 40%, var(--paper))); } .pic .h { fill: color-mix(in oklab, var(--c2) 26%, var(--ink)); }
+  .pic .l { fill: none; stroke: color-mix(in oklab, var(--g) 70%, var(--ink)); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; } .pic .e { stroke: color-mix(in oklab, var(--g) 80%, var(--ink)); stroke-width: 1; stroke-linejoin: round; } .pic text { fill: var(--ink); font: 600 11px/1 var(--font-ui); text-anchor: middle; }
+  .pic .w { fill: none; stroke: color-mix(in oklab, var(--g) 90%, var(--ink)); stroke-width: 1; }
+  .thumb { display: block; flex: none; width: 40px; height: 40px; border-radius: 6px; overflow: hidden; } .thumb--none { display: grid; place-items: center; background: var(--surface-2); color: var(--text-muted); }
+.list { border-top: 1px solid var(--line-press); } .row, .cap { display: grid; grid-template-columns: minmax(0, 1fr) 104px repeat(3, 132px); gap: 0 16px; align-items: center; } .cap { padding: 0 0 8px; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+.list > li { border-bottom: 1px solid var(--line); } .list > li[hidden] { display: none; } .row { min-height: 60px; padding: 8px 0; } .prod { display: flex; align-items: center; gap: 12px; min-width: 0; } .prod button { min-width: 0; min-height: 28px; padding: 4px 0; border: 0; background: none; color: inherit; font: var(--fw-medium) var(--fs-14)/20px var(--font-ui); text-align: left; cursor: pointer; border-radius: 4px; } .prod button:hover { text-decoration: underline; } .prod button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cell .lab, .live { display: none; } .cell .ok { display: inline-flex; align-items: center; gap: 6px; } .cell .ok.is-new { color: var(--good); font-weight: var(--fw-medium); } .cell .ui-btn { margin-left: -10px; color: var(--warn); font-weight: var(--fw-medium); } .cell .ui-btn[aria-expanded=true] { background: var(--wash-2); }
+.fill { padding: 4px 0 24px 52px; display: grid; gap: 16px; max-width: 700px; } .fill .ui-fields { gap: 16px 20px; } .fill .ui-label__hint { font-weight: var(--fw-regular); } .addpic { display: flex; align-items: center; gap: 12px; } .addpic .thumb { width: 64px; height: 64px; }
+.note { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 4px 12px; }
+@media (max-width: 860px) { .cap { display: none; } .row { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; padding: 14px 0; } .cell { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; padding-left: 52px; min-height: 28px; } .cell.is-live { display: none; } .live { display: block; grid-column: 1 / -1; padding-left: 52px; } .cell .lab { display: inline; color: var(--text-muted); } .cell .ui-btn { margin: 0 -10px 0 0; } .fill { padding-left: 0; } .fig4 { overflow-x: auto; } }
+</style>
+</head>
+<body>
+<main class="ui-page wrap">
+  <header class="ui-spread"><div class="head"><h1>What is missing</h1><p>What each product still needs before a channel can sell it</p></div><button class="ui-btn ui-btn--primary" id="sell"></button></header>
+  <div class="ui-figs fig4" role="tablist" aria-label="Channel" id="figs"></div>
+  <div id="panel" role="tabpanel" aria-label="Products"><div class="cap" aria-hidden="true"><span>Product</span><span>Filled in</span><span>Online shop</span><span>Fitzroy store</span><span>Marketplace</span></div><ul class="list" id="list"></ul><div class="ui-empty" id="none" hidden><h3>Nothing is missing here</h3><p>Every product has what this channel asks for.</p></div></div>
+</main>
+<script>
+{
+/* Alder Road, an online clothing shop: the same products as in the other options */
+  const ART = {
+    tee: '<ellipse class="s" cx="100" cy="174" rx="54" ry="5"/><path class="b e" d="M74 38C82 50 118 50 126 38L150 46L180 84L157 99L147 87V167C130 171 70 171 53 167V87L43 99L20 84L50 46Z"/><path class="d" d="M74 38C80 59 120 59 126 38L120 36C113 50 87 50 80 36Z"/><path class="l" d="M147 87L144 66M53 87L56 66M55 161C72 165 128 165 145 161M25 81L46 94M175 81L154 94"/>',
+    long: '<ellipse class="s" cx="100" cy="174" rx="54" ry="5"/><path class="b e" d="M74 38C82 50 118 50 126 38L150 46C160 51 164 60 167 74L184 160L164 165L147 94V167C130 171 70 171 53 167V94L36 165L16 160L33 74C36 60 40 51 50 46Z"/><path class="d" d="M74 38C80 59 120 59 126 38L120 36C113 50 87 50 80 36Z"/><path class="l" d="M147 94L144 66M53 94L56 66M55 161C72 165 128 165 145 161M18 151L38 156M182 151L162 156"/>',
+    hoodie: '<ellipse class="s" cx="100" cy="176" rx="56" ry="5"/><path class="b e" d="M66 58C54 8 146 8 134 58L100 84Z"/><path class="dd" d="M78 56C72 22 128 22 122 56C114 68 86 68 78 56Z"/><path class="b e" d="M66 47C76 66 90 70 100 74C110 70 124 66 134 47L152 53C162 57 166 66 168 78L184 156L163 161L148 98V160H52V98L37 161L16 156L32 78C34 66 38 57 48 53Z"/><path class="d" d="M52 158H148V170H52ZM16 154L37 159L35 169L14 164ZM184 154L163 159L165 169L186 164Z"/><path class="d" d="M74 118H126L136 146H64Z"/><path class="l" d="M74 118H126L136 146H64ZM148 98L144 74M52 98L56 74"/><path class="l" style="stroke:var(--g-white);stroke-width:2.4" d="M92 69L90 98M108 69L110 94"/><path class="p" d="M91 44H109V56H91Z"/><path style="fill:none;stroke:color-mix(in oklab,var(--ink) 60%,var(--paper));stroke-width:1" d="M94 48H106M94 52H102"/>',
+    tote: '<ellipse class="s" cx="100" cy="178" rx="56" ry="5"/><path class="l" style="stroke-width:7;stroke:color-mix(in oklab,var(--g) 84%,var(--ink))" d="M74 76C74 14 126 14 126 76"/><path class="b e" d="M48 70H152L158 172C130 176 70 176 42 172Z"/><path class="l" d="M49 80H151M70 70V84H79V70M121 70V84H130V70"/><path class="dd" d="M100 104L118 138H82ZM97 138H103V150H97Z"/>',
+    beanie: '<ellipse class="s" cx="100" cy="164" rx="58" ry="6"/><path class="b e" d="M44 126C40 66 68 40 100 40C132 40 160 66 156 126Z"/><path class="l" d="M70 116C68 86 76 60 90 44M130 116C132 86 124 60 110 44M100 116V42"/><path class="d" d="M40 114C40 110 44 108 48 108H152C156 108 160 110 160 114V148C160 152 156 154 152 154H48C44 154 40 152 40 148Z"/><path class="l" d="M56 110V152M72 110V152M88 110V152M104 110V152M120 110V152M136 110V152M150 110V152"/>',
+    mug: '<ellipse class="s" cx="96" cy="162" rx="54" ry="6"/><path class="l" style="stroke-width:11;stroke:color-mix(in oklab,var(--g) 84%,var(--ink))" d="M136 78C176 72 176 130 134 126"/><path class="b e" d="M52 54H140V146C140 156 134 160 126 160H66C58 160 52 156 52 146Z"/><ellipse class="dd" cx="96" cy="54" rx="44" ry="8"/><path class="l" d="M54 132H138"/>'
+  };
+  const g = (id) => `--g:var(--g-${id},var(--surface-2))`;
+  const pic = (kind, colour, { alt = '', box = '0 0 200 200', fit = 'slice' } = {}) => `<svg class="pic" style="${g(colour)}" viewBox="${box}" preserveAspectRatio="xMidYMid ${fit}" ${alt ? `role="img" aria-label="${esc(alt)}"` : 'aria-hidden="true"'}>${ART[kind]}</svg>`;
+  const tone = () => document.documentElement.toggleAttribute('data-dark', getComputedStyle(document.documentElement).colorScheme.includes('dark')); tone(); hf.on('theme', tone);
+
+  const by = (id) => document.getElementById(id), esc = ui.escape;
+  const CH = { online: ['Online shop', ['pic', 'desc', 'weight']], store: ['Fitzroy store', ['barcode']], market: ['Marketplace', ['pic', 'desc', 'weight', 'barcode', 'material', 'origin']] };
+  const FIELD = { pic: 'Picture', desc: 'Description', weight: 'Weight', barcode: 'Barcode', material: 'Material', origin: 'Made in' }, KEYS = Object.keys(FIELD);
+  const TEXT = { mug: 'A white enamel mug that holds 350 ml. Light, hard to break and fine on a camp stove. Wash it by hand.', pocket: 'A heavyweight cotton T-shirt with a chest pocket and stitching in a second colour. Regular fit. A limited run.' };
+  const P0 = [['tee', 'Organic cotton T-shirt', 'tee', 'navy', [], ['online', 'store', 'market']], ['long', 'Organic cotton long-sleeve top', 'long', 'forest', ['origin'], ['online', 'store']], ['hoodie', 'Brushed cotton hoodie', 'hoodie', 'burgundy', ['weight', 'material'], ['store']], ['tote', 'Canvas tote bag', 'tote', 'sand', ['barcode', 'material'], ['online']], ['beanie', 'Ribbed beanie', 'beanie', 'rust', [], ['online', 'store']], ['mug', 'Enamel mug', 'mug', 'white', ['desc', 'barcode', 'origin'], []], ['pocket', 'Heavyweight pocket T-shirt with contrast stitching, limited run', 'tee', 'black', ['pic', 'desc', 'weight', 'barcode', 'material', 'origin'], []]];
+  let P, only, open; // open: [product, channel or '']
+  const some = (n, a, b = a + 's') => `${n} ${n === 1 ? a : b}`, gaps = (p, c) => (c ? CH[c][1] : KEYS).filter((k) => p.miss.has(k));
+  const ready = () => P.flatMap((p) => Object.keys(CH).filter((c) => !p.live.has(c) && !gaps(p, c).length).map((c) => [p, c]));
+  const cell = (p, c) => { const n = gaps(p, c).length, isOpen = open?.[0] === p.id && open[1] === c; return `<div class="cell ${!n && p.live.has(c) ? 'is-live' : ''}"><span class="lab">${CH[c][0]}</span>${n ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-open="${p.id}" data-ch="${c}" aria-expanded="${isOpen}" aria-label="${n} missing for ${CH[c][0]}: ${esc(p.name)}">${n} missing</button>` : p.live.has(c) ? '<span class="ok mute">On sale</span>' : `<span class="ok is-new">${ui.icon('check', 'sm')}Ready</span>`}</div>`; };
+  const onsale = (p) => { const l = Object.keys(CH).filter((c) => p.live.has(c) && !gaps(p, c).length).map((c) => CH[c][0]); return l.length ? `<p class="live small mute">On sale: ${l.join(', ')}</p>` : ''; };
+  const field = (p, k) => { const who = Object.values(CH).filter((c) => c[1].includes(k)).map((c) => c[0]).join(', '), id = 'f-' + k, lab = `<label class="ui-label" for="${id}">${FIELD[k]} <span class="ui-label__hint">${who}</span></label>`;
+    if (k === 'pic') return `<div class="ui-field"><span class="ui-label">Picture <span class="ui-label__hint">${who}</span></span><div class="addpic"><span class="thumb thumb--none" id="shot">${ui.icon('image')}</span><label class="ui-btn">Add a picture<input class="ui-sr" type="file" accept="image/*" id="f-pic"></label></div></div>`;
+    if (k === 'desc') return `<div class="ui-field">${lab}<textarea class="ui-textarea" id="${id}" rows="3" aria-describedby="sug"></textarea><div class="note"><p class="ui-help" id="sug">Say what it is, what it is made of and how to care for it.</p><button class="ui-btn ui-btn--sm" type="button" id="write">${ui.icon('sparkle', 'sm')}Suggest a text</button></div></div>`;
+    if (k === 'weight') return `<div class="ui-field is-half">${lab}<div class="ui-control"><input class="ui-input ui-input--num" id="${id}" inputmode="numeric"><span class="ui-control__affix">g</span></div></div>`;
+    if (k === 'origin') return `<div class="ui-field is-half">${lab}<span class="ui-select"><select id="${id}"><option value="">Choose a country</option><option>Australia</option><option>India</option><option>Portugal</option><option>Turkey</option></select></span></div>`;
+    return `<div class="ui-field is-half">${lab}<input class="ui-input" id="${id}" ${k === 'barcode' ? 'inputmode="numeric" placeholder="13 digits" aria-describedby="bar-e"' : 'placeholder="100% cotton"'} autocomplete="off">${k === 'barcode' ? `<p class="ui-error" id="bar-e" hidden>${ui.icon('alert', 'sm')}<span></span></p>` : ''}</div>`; };
+  const form = (p, c) => { const g = gaps(p, c); return `<form class="fill" id="fill" novalidate aria-label="${esc(p.name)}"><p class="mute">${c ? `${CH[c][0]} still needs ${some(g.length, 'thing')}. You can save a part.` : `${some(g.length, 'thing')} missing. You can save a part.`}</p><div class="ui-fields">${g.map((k) => field(p, k)).join('')}</div><div class="ui-row"><button class="ui-btn ui-btn--soft">Save</button><button class="ui-btn ui-btn--ghost" type="button" id="shut">Close</button></div></form>`; };
+  function draw() {
+    const v = only; by('figs').innerHTML = [['', P.length, 'All products'], ...Object.entries(CH).map(([k, [n]]) => [k, P.filter((p) => gaps(p, k).length).length, `Not ready: ${n}`])].map(([k, n, l]) => `<button class="ui-fig" role="tab" data-value="${k || 'all'}" aria-controls="panel" aria-selected="${v === k}"><b>${n}</b><span>${l}</span></button>`).join('');
+    list(); }
+  function list() {
+    const rows = P.filter((p) => !only || gaps(p, only).length || open?.[0] === p.id); by('none').hidden = !!rows.length; by('list').hidden = !rows.length;
+    by('list').innerHTML = rows.map((p) => `<li data-id="${p.id}"><div class="row"><div class="prod"><span class="thumb">${pic(...p.art)}</span><button type="button" ${p.miss.size ? `data-open="${p.id}" data-ch="" aria-expanded="${open?.[0] === p.id && !open[1]}"` : 'data-full'}>${esc(p.name)}</button></div><span class="ui-num ${p.miss.size ? '' : 'mute'}">${KEYS.length - p.miss.size} of ${KEYS.length}</span>${Object.keys(CH).map((c) => cell(p, c)).join('')}${onsale(p)}</div>${open?.[0] === p.id && gaps(p, open[1]).length ? form(p, open[1]) : ''}</li>`).join('');
+    const n = ready().length; by('sell').disabled = !n; by('sell').textContent = n ? `Put ${n} ready on sale` : 'Nothing new to put on sale'; if (n) by('sell').dataset.uiTip = ready().map(([p, c]) => `${p.name.slice(0, 32)}: ${CH[c][0]}`).slice(0, 4).join('. '); else delete by('sell').dataset.uiTip; }
+  const again = (id, c) => (document.querySelector(`[data-open="${id}"][data-ch="${c}"]`) ?? document.querySelector(`li[data-id="${id}"] .prod button`) ?? by('sell')).focus();
+  document.addEventListener('ui:change', (e) => { if (e.target.closest('#figs')) { only = e.detail.value === 'all' ? '' : e.detail.value; open = null; list(); } });
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-open]'), t = e.target.closest('button');
+    if (b) { const same = open?.[0] === b.dataset.open && open[1] === b.dataset.ch; open = same ? null : [b.dataset.open, b.dataset.ch]; list(); if (same) again(b.dataset.open, b.dataset.ch); else by('fill').querySelector('input, textarea, select').focus(); }
+    if (t?.id === 'shut') { const o = open; open = null; list(); again(...o); }
+    if (t?.id === 'write') { ui.write(by('f-desc'), TEXT[open[0]]); by('sug').textContent = 'Suggested from the facts we have. Read it before you save.'; by('f-desc').focus(); }
+    if (t?.hasAttribute('data-full')) ui.toast('Nothing is missing for this product');
+    if (t?.id === 'sell') { const r = ready(); r.forEach(([p, c]) => p.live.add(c)); list(); ui.toast(r.length === 1 ? `${r[0][0].name} is on sale in ${CH[r[0][1]][0]}` : `${r.length} put on sale`, { action: 'Undo', onAction() { r.forEach(([p, c]) => p.live.delete(c)); list(); } }); } });
+  document.addEventListener('change', (e) => { if (e.target.id === 'f-pic' && e.target.files.length) { const p = P.find((x) => x.id === open[0]); by('shot').className = 'thumb'; by('shot').innerHTML = pic(...p.art); by('shot').dataset.ok = 1; } });
+  const badcode = () => { const i = by('f-barcode'), n = i.value.replace(/\D/g, '').length, no = i.value.trim() && n !== 13; by('bar-e').hidden = !no; by('bar-e').lastElementChild.textContent = `This has ${some(n, 'digit')}. A barcode has 13.`; i.setAttribute('aria-invalid', !!no); return no; };
+  document.addEventListener('focusout', (e) => { if (e.target.id === 'f-barcode') badcode(); });
+  document.addEventListener('submit', (e) => { e.preventDefault(); const p = P.find((x) => x.id === open[0]), c = open[1], before = ready().length; if (by('f-barcode') && badcode()) return by('f-barcode').focus();
+    const got = gaps(p, c).filter((k) => (k === 'pic' ? by('shot').dataset.ok : by('f-' + k).value.trim())); if (!got.length) return by('fill').querySelector('input, textarea, select').focus();
+    got.forEach((k) => p.miss.delete(k)); const all = !gaps(p, c).length; if (all) open = null; draw(); if (all) again(p.id, c); else by('fill').querySelector('input, textarea, select').focus();
+    const now = ready().length - before; ui.say(`${got.map((k) => FIELD[k]).join(', ')} saved`); if (now) ui.toast(`Ready for ${Object.keys(CH).filter((x) => !p.live.has(x) && !gaps(p, x).length).map((x) => CH[x][0]).join(' and ')}`, { kind: 'good' }); });
+  function show() { const s = ui.state; P = P0.map(([id, name, a, b, miss, live]) => ({ id, name, art: [a, b], miss: new Set(miss), live: new Set(live) })); only = ''; open = ['tote', 'market'];
+    if (s === 'one-channel') { only = 'store'; open = null; } if (s === 'suggested-text') open = ['mug', 'online']; if (s === 'wrong-barcode') open = ['tote', 'store']; if (s === 'everything-missing') open = ['pocket', '']; if (s === 'nothing-missing') { P.forEach((p) => { p.miss.clear(); Object.keys(CH).forEach((c) => p.live.add(c)); }); open = null; }
+    draw(); if (s === 'suggested-text') { by('f-desc').value = TEXT.mug; by('sug').textContent = 'Suggested from the facts we have. Read it before you save.'; } if (s === 'wrong-barcode') { by('f-barcode').value = '93500210112'; badcode(); } }
+  show(); document.addEventListener('ui:state', show);
+}
+</script>
+</body>
+</html>

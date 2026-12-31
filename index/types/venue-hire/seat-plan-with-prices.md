@@ -3,7 +3,7 @@
 
 Choose a price and paint seats or whole rows with it. The income adds up beside it.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Theatres, halls and stadium stands with numbered seats.
@@ -78,4 +78,5 @@ The prices stay on top while the plan scrolls. Row letters are 44 px high and do
 - [Ticket types as rows with limits](https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire/ticket-rows-with-limits.md): One row for each kind of ticket with price, number and sale dates. Open a row to change it.
 - [Seat map](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps/seat-map.md) in Seat, desk and room finders: All seats on one plan; press the free ones you want.
 - [Area first, then seats](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps/area-then-seats.md) in Seat, desk and room finders: Pick a part of the venue by price and view, then seats or a table in it.
+- Alternative to [Event floor plan with tables and chairs](https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire/place-tables-and-chairs.md): Drag tables, rows and a stage into the room. Seats and the way between them are counted.
 - Alternative to [Box office report](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-reports/box-office-report.md) in Booking and ticket sales reports: One row for each date: sold, seats left and takings with a running total. Open it for each price.

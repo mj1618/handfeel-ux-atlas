@@ -3,7 +3,7 @@
  "name": "Password reset and session timeout",
  "section": "auth",
  "job": "Get back in after forgetting your password or being signed out.",
- "summary": "Reset by email link or code, find a user name, session expired and timeout dialogs, and a PIN lock screen.",
+ "summary": "Reset by email link or code, find a user name, trusted contacts, session expired and timeout dialogs, PIN lock screen.",
  "usefulness": 80,
  "aka": [
   "forgot password",
@@ -26,7 +26,16 @@
   "recover username",
   "which email did I use",
   "sign-in help",
-  "masked email hint"
+  "masked email hint",
+  "recovery contact",
+  "trusted contacts",
+  "trusted person",
+  "legacy contact",
+  "social recovery",
+  "emergency access",
+  "account recovery contact",
+  "lost phone and email",
+  "inactive account"
  ],
  "tags": [
   "account",
@@ -66,6 +75,11 @@
    "if": "People sign in with a user name or number, or do not know which email they used",
    "because": "A password reset does not help them. Send the names to the address or phone, and show none on the page before that is proven.",
    "use": "find-my-user-name"
+  },
+  {
+   "if": "Losing the account would hurt for years, and people may lose mailbox and phone together",
+   "use": "people-who-vouch-for-you",
+   "because": "Two people who know their voice can do what a mail cannot. Ask for it at a quiet moment, long before it is needed."
   }
  ],
  "compare": {
@@ -125,6 +139,14 @@
     "Not kept, nothing open yet",
     "No help without either",
     "Very good, code is offered"
+   ],
+   "people-who-vouch-for-you": [
+    "Email and phone are lost too",
+    "Yes, and you call people",
+    "Codes from two people",
+    "Not kept, a fresh start",
+    "Must be set up long before",
+    "Good, codes read out loud"
    ]
   }
  },
@@ -136,7 +158,8 @@
   "Sign out of other devices: always, or a ticked box beside the new password",
   "A countdown in figures, in words, or as a thin bar",
   "On the lock screen, a PIN alone that finds the person, without choosing a name first",
-  "With or without a picture beside the form"
+  "With or without a picture beside the form",
+  "One trusted person or several, and a waiting time of a week or three months"
  ],
  "pitfalls": [
   "Saying \"No account with that email\" on the page. It tells strangers who your customers are. Say the same thing every time, and put the truth in the email itself.",
@@ -152,7 +175,9 @@
   "Leaving the last person's email or half-typed password in the form after they sign out or press \"Someone else\".",
   "Keeping the draft only in the browser of a shared computer. The next person can open it.",
   "A timeout on a product that holds nothing private. It only teaches people to resent you.",
-  "Showing a user name in answer to a name and a phone number. Anybody can look those up."
+  "Showing a user name in answer to a name and a phone number. Anybody can look those up.",
+  "Showing on the open page who somebody’s trusted people are. A stranger then knows whom to call.",
+  "A helper’s screen with only Approve. Ask first whether they really spoke to the person."
  ],
  "usedIn": [
   "checkouts",
@@ -292,6 +317,38 @@
    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html",
    "publisher": "OWASP",
    "howUsed": "The same answer in the same time whether or not an account exists.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Set up a recovery contact for your Apple Account",
+   "url": "https://support.apple.com/en-us/102641",
+   "publisher": "Apple",
+   "howUsed": "Up to five people who can get a code for you but have no access themselves. Those outside the family have to accept, and people must remember whom they chose. Basis for people-who-vouch-for-you.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Add, manage and use recovery contacts",
+   "url": "https://support.google.com/accounts/answer/16590793?hl=en",
+   "publisher": "Google",
+   "howUsed": "Requests to become a contact last 7 days, and a contact should be able to answer within 15 minutes.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "About Inactive Account Manager",
+   "url": "https://support.google.com/accounts/answer/3036546",
+   "publisher": "Google",
+   "howUsed": "Named people get chosen data after a time without activity that the owner sets. Basis for access that passes on.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "How to add a Legacy Contact for your Apple Account",
+   "url": "https://support.apple.com/en-us/102631",
+   "publisher": "Apple",
+   "howUsed": "A person who may see certain data after a death, and what stays closed: payment details and passwords.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -945,7 +1002,12 @@
     "masked-hint"
    ],
    "height": 760,
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "account-recovery/people-who-vouch-for-you",
+     "as": "alternative"
+    }
+   ],
    "path": "web/auth/account-recovery/find-my-user-name.html",
    "preview": "web/auth/account-recovery/previews/find-my-user-name.jpg",
    "previewSize": [
@@ -1096,6 +1158,136 @@
     760
    ],
    "previewPhone": "web/auth/account-recovery/previews/quick-lock-phone.jpg"
+  },
+  {
+   "id": "people-who-vouch-for-you",
+   "name": "Trusted recovery contacts",
+   "usefulness": 34,
+   "idea": "When password, email and phone are gone, two people you chose read you a code to get back in.",
+   "bestFor": "Accounts that matter for years: mail, photos, money, a shop run by one person.",
+   "avoidWhen": "Company accounts, where an administrator can let people back in, and accounts nobody would miss.",
+   "tradeoffs": {
+    "gains": [
+     "Works when mailbox and phone are lost too",
+     "Nobody needs to send a passport to support",
+     "The same people can take over when somebody is ill or has died"
+    ],
+    "costs": [
+     "Has to be set up before, and most people do not",
+     "Two people must answer at the right moment",
+     "People can be fooled: the warning on their screen carries the weight"
+    ]
+   },
+   "seenIn": [
+    "Apple Account (recovery contact, legacy contact)",
+    "Google Account (recovery contacts, Inactive Account Manager)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Beforehand, Trusted people: name, Said yes on or Invited, remove; add by email; How many must agree 1, 2, 3; Pass access on if I do not answer: never, 7, 30, 90 days",
+     "Locked out: two email fields for the people who can help. The page never lists who they are",
+     "Codes: one field per person, and how many have agreed",
+     "On the helper’s phone: who asks, call her first, then I spoke to her, show the code, or It is not her",
+     "New password, and an email address to use from now on, because the old one may be lost",
+     "Access passes on: the day it opens, what they will get and will not get, take the request back. The owner sees the same request with I am here, say no"
+    ],
+    "flow": [
+     "In settings add two or three people. Each gets an invitation and has to say yes",
+     "Everything lost: on the reset page choose I have neither, and type the emails of two of them",
+     "Call the first. She presses I spoke to her and reads out six digits",
+     "Type them. The row turns to Agreed, and the cursor goes to the second",
+     "After the second code choose a new password. All other devices are signed out",
+     "If nobody can reach the owner: a trusted person asks for access. The owner is told every week, and after 30 days without an answer it opens"
+    ],
+    "behaviour": [
+     "The page answers the same whether or not the people named are contacts. Only a right code shows a name",
+     "A code is six digits, for one person and one request, and works for 30 minutes. Five wrong tries end the request",
+     "The helper has to say that they spoke to the person before the code is shown. It is never sent in a message",
+     "One It is not her stops everything and tells the owner",
+     "Any order of the codes. As many as the owner has set, two at the start",
+     "Fewer people said yes than must agree: the settings say that it does not work yet",
+     "Invitations last 7 days",
+     "After getting back in, payments and trusted people are locked for 7 days, and the old address is told",
+     "Trusted people never see anything of the account while helping. After the waiting time they get only what was named beforehand, never the password",
+     "The owner can say no at any time of the wait, with one press and without signing in to more than that message"
+    ],
+    "states": [
+     "Codes: none yet, one agreed, wrong code",
+     "The helper is asked",
+     "Naming the people",
+     "New password",
+     "Back in",
+     "Stopped by a helper",
+     "Settings with people, and with nobody",
+     "Access passes on after a waiting time"
+    ],
+    "keyboard": [
+     "A code field takes digits and spaces, and goes on by itself after the sixth",
+     "Enter sends a form",
+     "After a step the focus is on the new heading"
+    ],
+    "phone": "One column. The helper’s side is a page of its own on their phone, opened from a notice. In the demo it stands below.",
+    "a11y": [
+     "Each code field is named after the person: Code from malik@ramancole.example",
+     "Agreed is announced and written, not only green",
+     "Big digits in groups of three, read as single digits"
+    ],
+    "copy": [
+     "Call her on the number you know. Anybody can write a message in her name.",
+     "I spoke to her, show the code. Not Approve",
+     "They never see your account.",
+     "I am here, say no"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "A notice with the same two choices and a code to read out"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "The helper reads the code aloud; an assistant must not read it out by itself"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "Only the notice that somebody asks for help, the code is shown on the phone"
+    }
+   ],
+   "alternatives": [
+    "find-my-user-name",
+    "link-in-the-mail",
+    "extra-checks/recovery-codes"
+   ],
+   "states": [
+    "default",
+    "helper-is-asked",
+    "one-agreed",
+    "wrong-code",
+    "who",
+    "new-password",
+    "back-in",
+    "stopped",
+    "setup",
+    "nobody-chosen",
+    "passes-on"
+   ],
+   "height": 760,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/auth/account-recovery/people-who-vouch-for-you.html",
+   "preview": "web/auth/account-recovery/previews/people-who-vouch-for-you.jpg",
+   "previewSize": [
+    1200,
+    760
+   ],
+   "previewPhone": "web/auth/account-recovery/previews/people-who-vouch-for-you-phone.jpg"
   }
  ],
  "created": "2026-12-28",

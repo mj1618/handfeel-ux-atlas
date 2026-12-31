@@ -3,7 +3,7 @@
  "name": "Shipments and transfers",
  "section": "commerce-admin",
  "job": "Send goods to a customer or to another shop, in one or more parcels.",
- "summary": "Shipping label, partial fulfilment, parcels, stock transfer, stock request, and duties at checkout.",
+ "summary": "Shipping label, partial fulfilment, parcels, transfers, duties, refusals at the door, and an outside warehouse.",
  "usefulness": 37,
  "aka": [
   "create shipment",
@@ -21,7 +21,18 @@
   "delivered duty paid",
   "import duties",
   "DDP",
-  "DAP"
+  "DAP",
+  "rejected items",
+  "partial rejection",
+  "refused delivery",
+  "refused at delivery",
+  "proof of delivery",
+  "3PL",
+  "third-party logistics",
+  "fulfilment partner",
+  "fulfilment service",
+  "warehouse partner",
+  "outsourced fulfilment"
  ],
  "tags": [
   "shipping",
@@ -77,6 +88,16 @@
    "if": "Buyers abroad complain about the total, and both ways are possible",
    "use": "choose-when-to-pay-duties",
    "because": "Both prices stand side by side, with the wait and the courier’s fee."
+  },
+  {
+   "if": "A partner stores and sends your goods",
+   "use": "sent-by-an-outside-warehouse",
+   "because": "You see what they took, sent or refused, and where their count differs from yours."
+  },
+  {
+   "if": "Customers check the goods at the door and may refuse some",
+   "use": "refused-at-the-door",
+   "because": "Reason and photo are taken on the spot, and bill, credit and stock follow."
   }
  ],
  "compare": {
@@ -150,6 +171,20 @@
     "None or one",
     "Both kinds of courier service",
     "Good"
+   ],
+   "sent-by-an-outside-warehouse": [
+    "Which orders to hand over",
+    "The partner's answers",
+    "One for all",
+    "A connected partner",
+    "Good, cards"
+   ],
+   "refused-at-the-door": [
+    "What was taken, and why not",
+    "The customer at the door",
+    "One",
+    "Phone with a camera",
+    "Made for it"
    ]
   }
  },
@@ -174,7 +209,10 @@
   "Hiding import charges in small text. A buyer who finds out at the door sends the parcel back.",
   "Calling an estimate final. Say \"about\" unless you pay the difference yourself.",
   "Offering a service that cannot take the parcel. Show it switched off with the limit.",
-  "Dragging as the only way. Every item needs a Move button too."
+  "Dragging as the only way. Every item needs a Move button too.",
+  "Putting refused goods straight back on sale. Broken ones go to checking first.",
+  "Comparing your count with the partner's from another hour. Compare both at the same time of day.",
+  "\"Handed over\" shown as \"sent\". The partner can still refuse."
  ],
  "usedIn": [
   "shop-orders-screen",
@@ -246,6 +284,38 @@
    "url": "https://zonos.com/docs/supply-chain/prepay/get-started-with-prepay",
    "publisher": "Zonos",
    "howUsed": "Duties paid before the parcel leaves, with the proof on the label, and what happens to unpaid parcels.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Auto-handling of transfers with rejections",
+   "url": "https://help.distru.com/en/articles/3773191-auto-handling-of-transfers-with-rejections",
+   "publisher": "Distru",
+   "howUsed": "Refused packages come back into stock, but the invoice keeps its old total until somebody edits it. Basis for refused-at-the-door, which changes both together.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Fulfilling orders using a fulfillment service with an app",
+   "url": "https://help.shopify.com/en/manual/fulfillment/fulfilling-orders/app-fulfillment",
+   "publisher": "Shopify",
+   "howUsed": "The service accepts or declines a request with a note, and a cancellation has to be asked for. Basis for sent-by-an-outside-warehouse.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Build for fulfillment services",
+   "url": "https://shopify.dev/docs/apps/fulfillment/fulfillment-service-apps/manage-fulfillments",
+   "publisher": "Shopify",
+   "howUsed": "The states of a request between shop and warehouse: asked, accepted, rejected, cancellation asked.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "NetSuite 3PL inventory reconciliation controls",
+   "url": "https://www.houseblend.io/articles/netsuite-3pl-inventory-reconciliation-controls",
+   "publisher": "Houseblend",
+   "howUsed": "Compare both counts at the same cutoff, and explain a difference before correcting it.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -354,7 +424,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "shipments/sent-by-an-outside-warehouse",
+     "as": "alternative"
+    }
+   ],
    "path": "web/commerce-admin/shipments/create-shipment.html",
    "preview": "web/commerce-admin/shipments/previews/create-shipment.jpg",
    "previewSize": [
@@ -471,6 +546,10 @@
     {
      "ref": "checkouts/delivery-per-shipment",
      "as": "alternative"
+    },
+    {
+     "ref": "shipments/refused-at-the-door",
+     "as": "alternative"
     }
    ],
    "path": "web/commerce-admin/shipments/partial-fulfilment.html",
@@ -579,7 +658,16 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "stock-control/spread-freight-and-duty",
+     "as": "alternative"
+    },
+    {
+     "ref": "freight-shipping/customs-clearance",
+     "as": "alternative"
+    }
+   ],
    "path": "web/commerce-admin/shipments/duties-at-checkout.html",
    "preview": "web/commerce-admin/shipments/previews/duties-at-checkout.jpg",
    "previewSize": [
@@ -805,7 +893,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "order-handling/same-buyer-one-parcel",
+     "as": "alternative"
+    }
+   ],
    "path": "web/commerce-admin/shipments/split-into-parcels.html",
    "preview": "web/commerce-admin/shipments/previews/split-into-parcels.jpg",
    "previewSize": [
@@ -813,6 +906,127 @@
     529
    ],
    "previewPhone": "web/commerce-admin/shipments/previews/split-into-parcels-phone.jpg"
+  },
+  {
+   "id": "sent-by-an-outside-warehouse",
+   "name": "Outside warehouse (3PL) orders",
+   "usefulness": 32,
+   "idea": "Hand orders to a partner, see which they took, sent or refused, and compare stock counts.",
+   "bestFor": "Shops whose goods lie with a logistics partner that packs and ships for them.",
+   "avoidWhen": "You pack yourself. Then the order list with labels is enough.",
+   "tradeoffs": {
+    "gains": [
+     "One place for everything the partner does",
+     "A refusal shows its reason and the way out",
+     "Differences in the count show before you sell what is not there"
+    ],
+    "costs": [
+     "Only as true as the last answer of the partner",
+     "Once they pack, you can only ask to stop",
+     "Depends on the states their system sends"
+    ]
+   },
+   "seenIn": [
+    "Shopify"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Name of the partner, whether it is connected, and when it last answered",
+     "Main button \"Hand over 3 orders\"",
+     "Two tabs: Orders, and Stock count with the number of differences nobody has explained",
+     "Figures that filter: all, refused, to hand over, handed over, being packed, sent",
+     "One row per order: customer and number, items, state with a line under it, and one action",
+     "Stock count: product, you say, they say, the difference with its reason, and two actions"
+    ],
+    "flow": [
+     "New orders for goods that lie there gather under \"To hand over\"",
+     "Press the button: all of them go over",
+     "The partner takes each one or refuses it with a reason",
+     "Refused: correct the address and hand it over again, or send it yourself",
+     "Sent orders have their tracking number",
+     "Open Stock count, take over their number or ask them to count again"
+    ],
+    "behaviour": [
+     "Refused orders are always on top, then the ones that wait for you",
+     "Before the partner takes an order you can take it back at once. While it is being packed you can only ask to stop it, and they may say no",
+     "The reason is shown in the words of the partner",
+     "An address without a number is not sent again",
+     "\"Send it ourselves\" moves the order to your own packing list",
+     "Both counts are from the same hour. What was sent since then explains a difference and needs no action",
+     "Using their number changes your count, with Undo",
+     "When the partner does not answer, a message says since when. Orders can still be handed over and wait",
+     "Handing over has Undo until the partner answers"
+    ],
+    "states": [
+     "Default: all orders, two refused",
+     "Refused only",
+     "Stock count: one difference explained, two not",
+     "Counts match: every line says \"Same\"",
+     "No answer: message with the time and \"Try again\"",
+     "No orders yet"
+    ],
+    "keyboard": [
+     "Left and right: tabs and figures",
+     "Tab: the action of each row",
+     "Enter in the address: hands over again"
+    ],
+    "phone": "Rows become cards with the action beside the state. \"Hand over\" stays at the bottom. The two counts stand as \"You 30\" and \"They 27\".",
+    "a11y": [
+     "States are words with a mark, the reason is text",
+     "Actions in the count name the product",
+     "When the partner has taken orders it is read out"
+    ],
+    "copy": [
+     "\"Handed over\", \"Being packed\", \"Sent\", \"Refused\"",
+     "\"3 fewer, no reason found\"",
+     "\"They can still say no\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same as cards; useful for refused orders on the way"
+    },
+    {
+     "formFactor": "email",
+     "ref": "",
+     "how": "One mail a day with what was refused and why"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "At the partner: the other side of it, a list of new orders with Take and Refuse"
+    }
+   ],
+   "alternatives": [
+    "create-shipment",
+    "suggested-split",
+    "stock-control/find-the-difference"
+   ],
+   "states": [
+    "default",
+    "refused",
+    "stock-count",
+    "counts-match",
+    "no-answer",
+    "no-orders"
+   ],
+   "height": 820,
+   "width": "full",
+   "apps": [
+    "commerce",
+    "logistics"
+   ],
+   "linkedFrom": [],
+   "path": "web/commerce-admin/shipments/sent-by-an-outside-warehouse.html",
+   "preview": "web/commerce-admin/shipments/previews/sent-by-an-outside-warehouse.jpg",
+   "previewSize": [
+    1200,
+    820
+   ],
+   "previewPhone": "web/commerce-admin/shipments/previews/sent-by-an-outside-warehouse-phone.jpg"
   },
   {
    "id": "stock-request",
@@ -1024,7 +1238,16 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "order-handling/rules-choose-who-sends",
+     "as": "alternative"
+    },
+    {
+     "ref": "shipments/sent-by-an-outside-warehouse",
+     "as": "alternative"
+    }
+   ],
    "path": "web/commerce-admin/shipments/suggested-split.html",
    "preview": "web/commerce-admin/shipments/previews/suggested-split.jpg",
    "previewSize": [
@@ -1236,6 +1459,122 @@
     674
    ],
    "previewPhone": "web/commerce-admin/shipments/previews/choose-when-to-pay-duties-phone.jpg"
+  },
+  {
+   "id": "refused-at-the-door",
+   "name": "Partly refused delivery",
+   "usefulness": 26,
+   "idea": "Count what the customer takes at the door; the rest gets a reason, a photo and a credit.",
+   "bestFor": "Own drivers and deliveries that are checked at the door: furniture, food, building supplies, wholesale.",
+   "avoidWhen": "Couriers leave parcels without a check. Then it is a return.",
+   "tradeoffs": {
+    "gains": [
+     "No argument later about what was refused",
+     "Bill, credit and stock change together",
+     "A photo at once for the claim"
+    ],
+    "costs": [
+     "The driver needs a phone and a minute",
+     "The customer has to open the parcels",
+     "Reasons have to be few and clear"
+    ]
+   },
+   "seenIn": [
+    "Distru"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "\"Hand over order #4182\" with name, number of items and what was paid",
+     "One row per product with a stepper, set to everything",
+     "Under a row with fewer: \"Why is 1 refused?\", a photo, and where the item goes",
+     "\"Refuses everything\" at the top of the list",
+     "Beside it the bill: delivered, refused, new total, and where the money goes back",
+     "\"Who took it in?\" and the button, which says how many are refused"
+    ],
+    "flow": [
+     "Everything taken: one press",
+     "Press minus at what is refused. The row opens",
+     "Choose the reason and take the photo",
+     "Check the new total together",
+     "Record. The page shows the refused items, bill and credit, and what happens in stock"
+    ],
+    "behaviour": [
+     "The amounts start at what was sent and cannot go above it",
+     "Broken and wrong items need a photo, the other reasons do not",
+     "The reason decides the place: broken goes to checking and is not on sale, everything else back on the shelf",
+     "When everything is refused the postage is credited too, and the name is of the person you spoke to",
+     "The credit note is made with the record, never by hand",
+     "Stock counts again only when the van is back",
+     "It can be corrected until then"
+    ],
+    "states": [
+     "Default: one of two dinner sets broken, with a photo",
+     "All taken: nothing changes on the bill",
+     "Reason missing: the row says what it needs",
+     "Everything refused: new total $0.00",
+     "Recorded: refused, bill and credit, stock"
+    ],
+    "keyboard": [
+     "Up and down in a quantity",
+     "Tab: reason, photo, next product",
+     "Enter in the name: records"
+    ],
+    "phone": "This is where it is used: one column, large steppers, the camera opens from the photo button, \"Record: 1 refused\" stays at the bottom.",
+    "a11y": [
+     "Each stepper is named after its product",
+     "The reason names how many it is about",
+     "The bill is a polite live region"
+    ],
+    "copy": [
+     "\"Record: 1 refused\" or \"Record: all taken\"",
+     "\"Goes to checking, not on sale\"",
+     "\"She pays\", with the new total"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same page in the hand of the driver, also without a connection: it is sent when there is one"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "At a loading dock: the receiver signs on the glass"
+    },
+    {
+     "formFactor": "email",
+     "ref": "",
+     "how": "The customer gets the new bill and the credit note at once"
+    }
+   ],
+   "alternatives": [
+    "partial-fulfilment",
+    "returns-refunds/return-inspection",
+    "returns-refunds/send-a-new-one-free"
+   ],
+   "states": [
+    "default",
+    "all-taken",
+    "reason-missing",
+    "everything-refused",
+    "recorded"
+   ],
+   "height": 760,
+   "width": "full",
+   "apps": [
+    "commerce",
+    "logistics"
+   ],
+   "linkedFrom": [],
+   "path": "web/commerce-admin/shipments/refused-at-the-door.html",
+   "preview": "web/commerce-admin/shipments/previews/refused-at-the-door.jpg",
+   "previewSize": [
+    1200,
+    760
+   ],
+   "previewPhone": "web/commerce-admin/shipments/previews/refused-at-the-door-phone.jpg"
   }
  ],
  "created": "2026-12-31",

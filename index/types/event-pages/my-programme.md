@@ -3,7 +3,7 @@
 
 Your marked talks as one day: how far to walk between rooms, what overlaps, and what fits in the gaps.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Conferences and festivals with several rooms, for people who marked more than three things.

@@ -3,7 +3,7 @@
   "name": "Order entry by staff",
   "section": "commerce-admin",
   "job": "Take an order for somebody else quickly and without mistakes.",
-  "summary": "New order form, order sheet, repeat order, paste a message, product picker and sales orders list.",
+  "summary": "New order form, order sheet, repeat order, pasted message, product picker, sales orders list and hold for a buyer.",
   "usefulness": 46,
   "aka": [
     "draft order",
@@ -46,7 +46,15 @@
     "custom order form",
     "made to order form",
     "embedded order form",
-    "one product"
+    "one product",
+    "reserve an item",
+    "hold an item",
+    "hold with deposit",
+    "reserved until",
+    "reserve a vehicle",
+    "put aside for a customer",
+    "layaway deposit",
+    "reserve stock"
   ],
   "tags": [
     "orders",
@@ -55,7 +63,9 @@
     "wholesale",
     "quantity",
     "payment link",
-    "barcode"
+    "barcode",
+    "deposit",
+    "reservation"
   ],
   "decide": [
     {
@@ -92,6 +102,11 @@
       "if": "You sell one thing with choices, such as a printed apron",
       "use": "single-product-form",
       "because": "All choices, the price and the address fit one form that you can also send as a link."
+    },
+    {
+      "if": "There is only one of it, and somebody wants to think or get the money first",
+      "use": "hold-for-a-buyer",
+      "because": "It is off sale until a set day, and back on sale by itself if nobody buys."
     }
   ],
   "compare": {
@@ -159,6 +174,14 @@
         "Yes, as a link",
         "Good",
         "Low"
+      ],
+      "hold-for-a-buyer": [
+        "One single item",
+        "Keeping it for somebody",
+        "A hold nobody ends",
+        "No, staff only",
+        "Good",
+        "Medium: ends by itself"
       ]
     }
   },
@@ -170,7 +193,8 @@
     "Tags, a purchase order number or the name of the seller",
     "Discount for the order or for one line",
     "How the order came in: phone, email, counter",
-    "Reserving stock for a number of days while the payment is open"
+    "Reserving stock for a number of days while the payment is open",
+    "Length of a hold as ready buttons, a date, or hours for goods that sell fast"
   ],
   "pitfalls": [
     "Hiding products that are out of stock. Staff need to say when they come back, so show them with the date.",
@@ -182,7 +206,8 @@
     "Turning a message into an order without showing which words led to which product.",
     "A button that says Save. Say what happens: create the order, send the link, charge the card.",
     "Treating an unpaid link as an order to pack.",
-    "Counting an order as done when it is delivered but not invoiced."
+    "Counting an order as done when it is delivered but not invoiced.",
+    "A hold without an end. Nobody dares to sell the item, and the buyer has long forgotten it."
   ],
   "usedIn": [
     "shop-orders-screen",
@@ -197,7 +222,8 @@
     "stock-control",
     "quotes",
     "invoice-editors",
-    "comboboxes"
+    "comboboxes",
+    "vehicle-listings"
   ],
   "sources": [
     {
@@ -270,6 +296,14 @@
       "product": "Common Ninja",
       "howUsed": "An order form placed in any page, with product, amount, price and versions, and payment on sending. Informed single-product-form.",
       "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Reservation deposit terms",
+      "url": "https://cargurus.helpscoutdocs.com/article/557-reservation-deposit-consumer-terms-and-conditions",
+      "publisher": "CarGurus",
+      "howUsed": "A car is held up to 72 hours once the dealer confirms, with a refundable deposit that is taken off the price",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -1026,6 +1060,112 @@
       "apps": [
         "commerce",
         "content"
+      ]
+    },
+    {
+      "origin": "sourced",
+      "id": "hold-for-a-buyer",
+      "name": "Hold an item for a buyer",
+      "usefulness": 31,
+      "idea": "Take one item off sale for a named buyer until a day, with or without a deposit.",
+      "bestFor": "Single things that cannot be reordered: cars, machines, furniture, art, used goods, plots.",
+      "avoidWhen": "There are plenty more in stock. A normal order with a later delivery day does the job.",
+      "tradeoffs": {
+        "gains": [
+          "Nobody sells it twice",
+          "It comes back on sale without anybody thinking of it",
+          "A small deposit shows who is serious"
+        ],
+        "costs": [
+          "The item earns nothing while it waits",
+          "Rules for the deposit must be said beforehand"
+        ]
+      },
+      "seenIn": [
+        "CarGurus",
+        "Shopify"
+      ],
+      "spec": {
+        "anatomy": [
+          "Left: picture, name, number, price, and a line that says if it is for sale, on hold or sold. Below, other items on hold",
+          "Right: buyer, how long, until which day, deposit, what happens to the deposit, one large button",
+          "Once held, the right side shows buyer, end, deposit, what is left to pay, what happens at the end, and the actions"
+        ],
+        "flow": [
+          "Choose the buyer or add a new one by typing",
+          "Press 1 day, 3 days, 1 week or 2 weeks, or type another day",
+          "Choose no deposit, a fixed sum, 10% or another sum, and if it goes back or is kept",
+          "Press \"Hold until Thu 31 Dec, 5 pm\". The item is off sale at once and the buyer gets the payment link",
+          "Later: sell it with the deposit taken off, give more days, end the hold, or note the next buyer"
+        ],
+        "behaviour": [
+          "The button repeats the day, and the line under it says what the buyer gets",
+          "3 days and 1 week set the date field; typing a date releases the buttons",
+          "A deposit must be smaller than the price",
+          "Until the deposit is paid the hold lasts one day. Paid at the counter counts too",
+          "At the end the item goes back on sale by itself. If somebody is next in line, that person is asked first",
+          "The buyer is reminded the day before. On the last day staff see the hours left",
+          "While on hold it cannot be put in another order; shop and website say \"On hold\"",
+          "Holding, ending and more days can be undone"
+        ],
+        "states": [
+          "Form: for sale, buyer and days to choose",
+          "Held: end day in large type, deposit paid or link sent",
+          "Ends today: hours left in the warning colour",
+          "Next in line: who is asked first at the end",
+          "Back on sale: who did not buy it and what happened to the deposit",
+          "Sold: what is left to pay"
+        ],
+        "keyboard": [
+          "Tab: buyer, days, date, deposit, button",
+          "Arrows and Enter choose a buyer",
+          "The date field takes \"fri\", \"+14\" or \"3 feb\""
+        ],
+        "phone": "Item on top with a small picture, then the form in one column with 44 px buttons. The list of other holds is left out.",
+        "a11y": [
+          "Days and deposit are groups of pressed buttons with a legend",
+          "After holding, the focus is on \"Until Thu 31 Dec, 5 pm\"",
+          "A missing buyer is said under the field, and the focus goes there"
+        ],
+        "copy": [
+          "\"Hold until Thu 31 Dec, 5 pm\", not \"Reserve\"",
+          "\"Goes back on sale by itself\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same form beside the item, buyer chosen from contacts"
+        },
+        {
+          "formFactor": "paper",
+          "ref": "",
+          "how": "A tag on the item with \"On hold until\" and the day, without the name"
+        },
+        {
+          "formFactor": "website",
+          "ref": "vehicle-listings",
+          "how": "The listing stays visible, says \"On hold\" and offers to be told when it is free"
+        }
+      ],
+      "alternatives": [
+        "order-entry/new-order-form",
+        "point-of-sale/put-a-sale-aside",
+        "quotes"
+      ],
+      "states": [
+        "default",
+        "held",
+        "ends-today",
+        "next-in-line",
+        "back-on-sale"
+      ],
+      "height": 840,
+      "width": "full",
+      "apps": [
+        "commerce",
+        "crm"
       ]
     }
   ],

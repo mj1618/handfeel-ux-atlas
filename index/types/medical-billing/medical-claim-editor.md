@@ -3,7 +3,7 @@
 
 Diagnoses, treatments and charges in plain rows, with a list of what is still wrong.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Clinics that write their own claims with staff who are not trained billers
@@ -76,3 +76,4 @@ Things to fix come first, then one column. Each treatment is a block with units 
 - [Claim form look-alike with numbered boxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing/claim-form-look-alike.md): The paper form on the screen. Type into the numbered boxes and jump to the empty ones.
 - [Line item grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items/keyboard-grid.md) in Repeating rows and line items: A table you type straight into; Enter starts the next line.
 - [Diagnosis code search](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagnosis-lists/code-search.md) in Diagnoses and medical codes: Type an everyday word such as "heart attack" and the right code comes up.
+- Alternative to [Refused and unpaid claims](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing/denied-claims-worklist.md): Claims that came back, grouped by reason, with their worth, last day and one next step in each row.

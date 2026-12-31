@@ -3,7 +3,7 @@
 
 A table of real questions, each with the answer you want, and who still has to agree.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-setup.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-setup.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams that test an assistant more than once and want to compare like with like.
@@ -87,3 +87,4 @@ Each row is a card: question, wanted answer, state. The panel fills the screen, 
 - [Batch test with past questions](https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-setup/batch-test.md): Run old customer questions, mark each answer good or poor, change, run again.
 - [Fix from a wrong answer](https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-setup/fix-from-wrong-answer.md): Open a bad answer, see which text or rule caused it, and repair that.
 - [Question bank with random draw](https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-builders/question-bank.md) in Quiz builders and training lists: All questions by topic. Say how many each person gets from each topic.
+- Alternative to [What it finds in the sources](https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-setup/what-it-finds-in-the-sources.md): Type a question and see the passages it finds, with scores, before any answer is written.

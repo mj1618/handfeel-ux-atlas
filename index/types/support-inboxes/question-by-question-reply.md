@@ -3,7 +3,7 @@
 
 A long message is split into its questions, and each one gets its own answer.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md
 Rebuild it with the product's own components. 
 
 A new idea of this atlas, not seen in a product yet. Inboxes treat a message as one thing to answer, so the third question is forgotten and the customer writes again. Splitting a ticket makes several tickets, and AI review checks a finished draft on request. Here each question is a row with its own answer, colleague or date, and the ticket stays open until all are done. It fails if the questions are found wrongly, so people can remove, add and mark them, and with one question it is an ordinary reply.
@@ -85,6 +85,7 @@ Everything in one column: message with the numbers on top, "Customer and order" 
 - [Three-pane support inbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes/three-pane-support-inbox.md): Waiting tickets at the left, the conversation in the middle, customer and order at the right.
 - [Message composers](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md): Let someone write a message to the right person and send it without regret.
 - [Conversations and threads](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md): Let people follow what was said, see what is new, and answer.
+- Alternative to [Side conversation in a ticket](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes/side-conversation.md): Ask a supplier or colleague from inside the ticket. The customer does not see it.
 - Alternative to [Hand over a conversation](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes/hand-over-a-conversation.md): Pass an open chat to a colleague or team, with a note on what is known and what to do.
 
 ## Tested by agents, not by people

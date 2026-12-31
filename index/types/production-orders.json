@@ -3,7 +3,7 @@
  "name": "Parts lists and production orders",
  "section": "commerce-admin",
  "job": "Know which parts go into a product, and get the right number of it made.",
- "summary": "Bill of materials as tree, flat list, picture or grid, and work orders from planning to the workbench.",
+ "summary": "Bill of materials as tree, flat list, picture or grid, work orders from planning to the bench, and oven programs.",
  "usefulness": 30,
  "aka": [
   "bill of materials",
@@ -22,7 +22,15 @@
   "build order",
   "MRP",
   "shop floor control",
-  "spare parts catalogue"
+  "spare parts catalogue",
+  "temperature profile",
+  "ramp and hold editor",
+  "ramp soak program",
+  "step programme",
+  "mash profile",
+  "oven program",
+  "process recipe",
+  "heat curve"
  ],
  "tags": [
   "manufacturing",
@@ -67,6 +75,11 @@
    "if": "The person building it stands at a workbench",
    "use": "shop-floor-work-order",
    "because": "One step, one picture and one large button, for busy or gloved hands."
+  },
+  {
+   "if": "A machine or oven runs through temperatures and times",
+   "use": "temperature-and-time-steps",
+   "because": "The table gives exact numbers and the curve shows a wrong one at once."
   }
  ],
  "compare": {
@@ -126,6 +139,13 @@
     "Per piece",
     "Good, made for tablets",
     "Medium"
+   ],
+   "temperature-and-time-steps": [
+    "What does the machine run through?",
+    "Process people, operators",
+    "Not shown, only time and heat",
+    "Good, small curve, step cards",
+    "Medium: draggable curve"
    ]
   }
  },
@@ -136,7 +156,8 @@
   "Order numbers with a prefix, a barcode or a QR code",
   "Steps with or without planned minutes",
   "Recipes: the same tree with grams and litres and a batch size",
-  "A coloured dot beside the words for part status"
+  "A coloured dot beside the words for part status",
+  "For a machine program: speed, pressure or humidity in place of the fan, and °F in place of °C"
  ],
  "pitfalls": [
   "The same part in three groups, and nobody adds it up. The buyer orders for one of them.",
@@ -147,7 +168,8 @@
   "Only \"done\" or \"not done\". Fewer pieces than planned is the normal case: record good and spoiled ones and ask about the rest.",
   "Two orders that both count the same parts in stock as theirs.",
   "A workshop screen with the office table on it. At the bench people need the step, the picture and a counter.",
-  "Starting an order that cannot be finished without saying for how many the parts are enough."
+  "Starting an order that cannot be finished without saying for how many the parts are enough.",
+  "A program the oven cannot follow. Check each step against how fast it can heat and cool, and offer the number that works."
  ],
  "usedIn": [
   "logistics-screen",
@@ -233,6 +255,14 @@
    "product": "Business Central",
    "publisher": "Microsoft",
    "howUsed": "A report on how many can be made when, and one on where a part is used. Informed the headline of flat-parts-list.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Mash profiles",
+   "url": "https://docs.brewfather.app/profiles/mash",
+   "publisher": "Brewfather",
+   "howUsed": "Named steps with temperature, hold time and optional ramp time, saved as a profile and chosen in a recipe. Basis for temperature-and-time-steps.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -565,7 +595,12 @@
     "commerce",
     "logistics"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "production-orders/temperature-and-time-steps",
+     "as": "alternative"
+    }
+   ],
    "path": "web/commerce-admin/production-orders/production-order-page.html",
    "preview": "web/commerce-admin/production-orders/previews/production-order-page.jpg",
    "previewSize": [
@@ -879,7 +914,12 @@
     "logistics",
     "commerce"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "production-orders/temperature-and-time-steps",
+     "as": "alternative"
+    }
+   ],
    "path": "web/commerce-admin/production-orders/shop-floor-work-order.html",
    "preview": "web/commerce-admin/production-orders/previews/shop-floor-work-order.jpg",
    "previewSize": [
@@ -989,6 +1029,126 @@
     840
    ],
    "previewPhone": "web/commerce-admin/production-orders/previews/bom-variant-matrix-phone.jpg"
+  },
+  {
+   "id": "temperature-and-time-steps",
+   "name": "Temperature and time steps (ramp and hold)",
+   "usefulness": 22,
+   "idea": "Set each step in a table or drag it on the curve; both always show the same program.",
+   "bestFor": "Ovens, kilns, brewing, drying and curing: a machine that goes through several temperatures.",
+   "avoidWhen": "There is one temperature and one time. Two fields on the production order do that.",
+   "tradeoffs": {
+    "gains": [
+     "Exact numbers and the whole shape together",
+     "A step the oven cannot follow shows before it runs",
+     "Ready programs save typing"
+    ],
+    "costs": [
+     "Two views to keep in step",
+     "Fine dragging is hard on a phone, so the fields matter there",
+     "Needs the limits of the machine"
+    ]
+   },
+   "seenIn": [
+    "Brewfather"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title with the order it is for, and \"Save program\"",
+     "\"Start from\": ready programs and an empty one. Beside it the total time and the hottest point",
+     "The curve: temperature up, minutes across, step names above, and a dashed line for the limit of the oven",
+     "On the curve each step has an open dot where it arrives and a filled dot where the hold ends",
+     "The table: number, name, temperature, get there in, hold for, fan speed, move up, remove",
+     "\"Add a step\" below"
+    ],
+    "flow": [
+     "Choose a ready program close to what you need",
+     "Type a number, or drag a dot. The other view follows at once",
+     "Work in a row: its part of the curve is shaded",
+     "Fix what is marked. \"Use 4 min\" puts in the number that works",
+     "Save. The order uses the program"
+    ],
+    "behaviour": [
+     "Drag the open dot up and down for the temperature, in steps of 5 °C, and sideways for the time to get there. Drag the filled dot sideways for the hold",
+     "While dragging, a label shows \"190 °C in 6 min\", and the time scale stands still. It fits itself when you let go",
+     "Each step starts where the one before ended, the first at room temperature",
+     "Every change checks the step: not above the limit of the oven, and not faster than it heats or cools",
+     "A text that is no number is marked and the last good number stays on the curve",
+     "Fan speed is a percentage and stops at 100",
+     "A new step takes the temperature and the fan of the last one, with the name marked for typing",
+     "Remove and change of program have Undo",
+     "A program with a marked step cannot be saved: the button goes to the wrong field",
+     "While it runs everything is read-only and a line shows where it is"
+    ],
+    "states": [
+     "Default: four steps, one chosen",
+     "Too fast: the step is marked, with the shortest time that works",
+     "Too hot: above the line, \"Use 230 °C\"",
+     "Another ready program",
+     "Empty: axes, the limit and \"Add a step\"",
+     "Running: locked, with \"Now\" on the curve and the minutes left"
+    ],
+    "keyboard": [
+     "Tab: through the dots, then the fields row by row",
+     "On an open dot, up and down: 5 °C, left and right: 1 minute. With Shift five times as much",
+     "On a filled dot, left and right: hold 1 minute less or more",
+     "Tab in the table: next number"
+    ],
+    "phone": "The curve stays on top in full width. Each step is a block: name, then four small fields with their labels above. Steps move only on a larger screen. Save stays at the bottom.",
+    "a11y": [
+     "Each dot is a slider with a value in words: \"190 degrees in 6 minutes\"",
+     "The table holds everything the curve shows",
+     "Faults are text under the step, not only a colour"
+    ],
+    "copy": [
+     "\"Get there in\" and \"Hold for\", not \"ramp\" and \"soak\"",
+     "\"The oven heats 10 °C a minute at most. Use 4 min\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The curve to look at, the four numbers of a step to change"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "On the machine: the running curve large, with one button to go to the next step"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "A tap when a step ends: \"Cure done, cooling down, 30 min\""
+    }
+   ],
+   "alternatives": [
+    "shop-floor-work-order",
+    "production-order-page"
+   ],
+   "states": [
+    "default",
+    "too-fast",
+    "too-hot",
+    "thick-metal",
+    "empty",
+    "running"
+   ],
+   "height": 860,
+   "width": "full",
+   "apps": [
+    "commerce",
+    "logistics"
+   ],
+   "linkedFrom": [],
+   "path": "web/commerce-admin/production-orders/temperature-and-time-steps.html",
+   "preview": "web/commerce-admin/production-orders/previews/temperature-and-time-steps.jpg",
+   "previewSize": [
+    1200,
+    860
+   ],
+   "previewPhone": "web/commerce-admin/production-orders/previews/temperature-and-time-steps-phone.jpg"
   }
  ],
  "created": "2026-12-31",

@@ -3,7 +3,7 @@
 
 Goals on top, cost beside sales for every channel, then what became of each email.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Small teams and owners who run ads, emails and referrals and decide each month where the money goes.
@@ -93,3 +93,4 @@ Goals two by two. A channel is three lines: name and cost each, the two bars, th
 - [One-page overview](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages/one-page-overview.md) in Analytics report pages: Figures, one chart and four ranked lists. Press a row and the whole page follows.
 - [Filterable analytics overview](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-screen/filterable-analytics-overview.md) in Analytics screens: Four figures, one chart and four lists; press any row to narrow the whole page.
 - [Campaign calendar](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns/campaign-calendar.md) in Email campaigns and sequences: All campaigns on a month; drag to move them, and see how many emails one person gets.
+- Alternative to [Donations dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards/donations-and-lapsed-givers.md): Gifts as dots over the years for each giver, who has lapsed, and whom to thank or write to.

@@ -3,7 +3,7 @@
 
 Give up all or part of one debt, with a reason, and see what it does to the books.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-credit.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-credit.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A customer who cannot pay, a price agreed later, a fee you waive
@@ -78,5 +78,5 @@ One column: the questions, the button, then what it changes. The amount is also 
 ## Also consider
 
 - [Write off small balances](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-credit/write-off-small-balances.md): Set a limit and an age, untick what should stay, and close all the leftovers at once.
-- [Returns and refunds](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md): Take something back and return the right amount of money.
+- [Returns and refunds](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md): Take something back, send a new one, or return the right amount of money.
 - [Collections call list](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid/collections-call-list.md) in Payments in and reminders: Whom to call today and why. Note what they said, and they come back on the promised day.

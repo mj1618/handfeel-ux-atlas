@@ -3,7 +3,7 @@
 
 Say who is coming, their ages and how many days. It finds the cheapest set of tickets.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ticket-pickers.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ticket-pickers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Zoos, pools, fairs, trains and ski lifts with family, group, age and season prices.
@@ -83,3 +83,4 @@ Questions first, the answer in a box under them. Ages stand three in a row.
 - [Guest and passenger picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/guest-picker.md) in Number, money and slider fields: One field reads "2 adults, 1 child"; press it for a plus and minus per kind.
 - [Checkers and calculators](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md): Let someone put in their own facts and get an answer: may I, does it fit, how much, what if.
 - Alternative to [Best seats together](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps/best-seats-together.md) in Seat, desk and room finders: Say how many people and what you pay; get three groups of seats to choose from.
+- Alternative to [Season pass or single tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/ticket-pickers/single-or-season-pass.md): Say how often you will come. A line shows from which visit the pass is cheaper.

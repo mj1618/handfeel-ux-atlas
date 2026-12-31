@@ -3,7 +3,7 @@
 
 Right after signing in, one offer: replace password and code with one touch next time.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in.md
+One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products where most people still sign in with a password and you want fewer forgotten passwords and codes.

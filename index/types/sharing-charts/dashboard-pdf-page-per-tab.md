@@ -3,7 +3,7 @@
 
 Each tab of the dashboard becomes its own page. Long tables carry on over the next one.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sharing-charts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sharing-charts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Monthly reports, board packs and files that are kept.
@@ -72,3 +72,4 @@ Settings first, pages below, the button stays at the bottom.
 
 - [One-page dashboard print](https://mj1618.github.io/handfeel-ux-atlas/index/types/sharing-charts/one-page-dashboard-print.md): Tick what goes on the sheet. It is laid out again for paper and always fits on one page.
 - [Many invoices in one PDF](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen/many-invoices-in-one-pdf.md) in Accounting screens: Choose dates or a state, look through the pages, and download or print one PDF.
+- Alternative to [Frozen copy of a dashboard (snapshot)](https://mj1618.github.io/handfeel-ux-atlas/index/types/sharing-charts/frozen-copy-with-end-date.md): A link opens the board as it was on one day; you can still filter it, until the link ends.

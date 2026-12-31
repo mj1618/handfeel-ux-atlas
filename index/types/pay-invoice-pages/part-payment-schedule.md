@@ -3,7 +3,7 @@
 
 The price as a list of dated payments. The one due now is open, ready to pay.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Large jobs paid in steps: building, joinery, events, travel, treatment plans, custom orders.
@@ -90,6 +90,7 @@ One column. The bar with the shares stays on top, the list follows, and what the
 - [Project timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages/project-timeline-portal.md) in Client portal pages: All steps from start to finish, with dates, photos, today, and what each step needs.
 - [Timeline with upcoming events](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines/next-above-past.md) in Activity and timelines: Planned events stand above a Now line and move below it when done.
 - [Dispute a line and pay the rest](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages/dispute-line-pay-rest.md): Mark the line that is wrong, say why, and pay the rest now.
+- Alternative to [School fees for each child](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages/fees-for-each-child.md): One page for the family: each child by term, the family discount, and the parts to pay by date.
 
 ## Tested by agents, not by people
 

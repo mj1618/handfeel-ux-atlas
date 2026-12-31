@@ -4,7 +4,7 @@
 Let people tell the makers what is good, wrong or missing, in a few seconds.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 63 of 100, which is how likely a normal product needs this. Also called: feedback widget, feedback form, feedback button, send feedback, give feedback, bug report form, report a problem, suggestion box, feature request, feature voting, user feedback, visual feedback, idea board, emoji feedback, edit this page, suggest an edit, suggest an edit or report, suggest a correction, report a mistake, report a typo, flag, flag listing, report abuse, was this wrong, research invitation, research banner, user interview invite, survey banner, invite to user research, participant recruiting.
+9 options, most useful first. Usefulness 63 of 100, which is how likely a normal product needs this. Also called: feedback widget, feedback form, feedback button, send feedback, give feedback, bug report form, report a problem, suggestion box, feature request, feature voting, user feedback, visual feedback, idea board, emoji feedback, edit this page, suggest an edit, suggest an edit or report, suggest a correction, report a mistake, report a typo, flag, flag listing, report abuse, was this wrong, research invitation, research banner, user interview invite, survey banner, invite to user research, participant recruiting, testimonial form, collect testimonials, testimonial submission, testimonials admin, customer story form, video testimonial, share your story, consent to publish.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people say that feedback disappears into a hole: **My feedback, with status and replies** (`my-feedback-list`). Each message keeps its status and the answer, also when it is no. Add it to one of the others.
 - If readers find mistakes in your help pages or listings: **Suggest a correction on the page** (`correct-this-page`). They send the right sentence instead of a complaint, and you accept it with one press.
 - If you want to watch people work before you change something: **Invitation to a user interview** (`invitation-to-an-interview`). It finds the right ones with two questions and books half an hour on the spot.
+- If you want praise that you may show to others: **Testimonial form with consent** (`story-with-consent`). Three questions bring out something worth reading, and what may be shown where is settled at once.
 
 ## Compare
 
@@ -27,6 +28,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Feedback with a marked screenshot | One press on the picture | Exactly which part | Yes, with a date | Only the team | Private data in the picture |
 | Feature request board with votes | Search, then one vote | What most people want | At every change of status | Every customer | Votes read as promises |
 | Emoji faces, then a comment | One press | A mood, sometimes a reason | No, and it says so | Only the team | Little to act on |
+| Testimonial form with consent | Three questions, five choices | A story they may show | Yes, before it appears | Everybody, if allowed | Shown without a clear yes |
 | My feedback, with status and replies | None, it is for reading | Replies to their answers | Yes, kept in one place | The person and the team | Empty if nobody answers |
 | Suggest a correction on the page | Mark, then write | The corrected sentence | Yes, with a date | Only the team | Nobody looks at them |
 | Invitation to a user interview | Two questions, then 30 minutes | A talk with the right person | Yes, face to face | Only the research team | Few say yes |
@@ -58,17 +60,22 @@ Type what you miss and see who asked before. Vote for it, or post it as a new id
 Press one of five faces. That counts as an answer, and a comment field opens under it. Best for: One new feature or one finished task, when you want many quick answers. Avoid when: You need to know what exactly is wrong, or the subject is serious: a refusal, a bill, a complaint.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/feedback-forms/faces-then-words.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/feedback-forms/previews/faces-then-words.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/feedback-forms/previews/faces-then-words-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/feedback-forms/faces-then-words.html)
 
-### 6. My feedback, with status and replies (`my-feedback-list`)
+### 6. Testimonial form with consent (`story-with-consent`)
+
+Three helping questions, in text or a short film, then what name, picture and places are allowed. Best for: Businesses with happy customers and a page that shows them: software, trades, courses, clinics. Avoid when: You want to know what is wrong. People who are asked for praise do not tell you.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/feedback-forms/story-with-consent.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/feedback-forms/previews/story-with-consent.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/feedback-forms/previews/story-with-consent-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/feedback-forms/story-with-consent.html)
+
+### 7. My feedback, with status and replies (`my-feedback-list`)
 
 A list of all you sent, each with Received, Planned, Done or Not now and the answer. Best for: Products with regular customers who write more than once, and trial groups. Avoid when: Nobody will keep the statuses true: a list full of Received is worse than none.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/feedback-forms/my-feedback-list.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/feedback-forms/previews/my-feedback-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/feedback-forms/previews/my-feedback-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/feedback-forms/my-feedback-list.html)
 
-### 7. Suggest a correction on the page (`correct-this-page`)
+### 8. Suggest a correction on the page (`correct-this-page`)
 
 Mark the wrong sentence, write it right and send it. The owner accepts it with one press. Best for: Help pages, listings and handbooks, where readers spot mistakes before the owner does. Avoid when: Everybody may edit the page. Then let them edit it.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/feedback-forms/correct-this-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/feedback-forms/previews/correct-this-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/feedback-forms/previews/correct-this-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/feedback-forms/correct-this-page.html)
 
-### 8. Invitation to a user interview (`invitation-to-an-interview`)
+### 9. Invitation to a user interview (`invitation-to-an-interview`)
 
 A card asks for half an hour, says what you get, asks two questions and lets you book a time. Best for: Teams about to change something that people do every week, who need to watch five to eight of them and not count votes. Avoid when: You need numbers, or an answer today. And never in the middle of a task.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/feedback-forms/invitation-to-an-interview.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/feedback-forms/previews/invitation-to-an-interview.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/feedback-forms/previews/invitation-to-an-interview-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/feedback-forms/invitation-to-an-interview.html)
@@ -87,9 +94,11 @@ A card asks for half an hour, says what you get, asks two questions and lets you
 - Closing an idea without a reason. “Not now, because” is better received than silence.
 - Drawing tools that work only with a mouse. Offer the parts of the page as a list too.
 - Asking for an interview in the middle of a form. Wait until the task is done.
+- One tick for "you may use this". Ask for name, picture and each place on its own, and tick nothing in advance.
+- Showing a shortened story without asking again. Send the final words first.
 
 ## Often used with it
 
-[App shells](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md), [Documentation pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md), [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md), [Changelog and release pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages.md), [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Ratings and reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Surveys](https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys.md), [Form and survey responses](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses.md), [Notification centres](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres.md), [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md), [Screenshots and drawing on the screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/screenshot-tools.md), [Follow-up on feedback](https://mj1618.github.io/handfeel-ux-atlas/index/types/feedback-follow-up.md), [Map corrections](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-corrections.md), [Testing a new version by hand and by picture](https://mj1618.github.io/handfeel-ux-atlas/index/types/software-testing.md)
+[App shells](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md), [Documentation pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md), [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md), [Changelog and release pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages.md), [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Ratings and reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Surveys](https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys.md), [Form and survey responses](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses.md), [Notification centres](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres.md), [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md), [Testimonials and social proof](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md), [Screenshots and drawing on the screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/screenshot-tools.md), [Follow-up on feedback](https://mj1618.github.io/handfeel-ux-atlas/index/types/feedback-follow-up.md), [Map corrections](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-corrections.md), [Testing a new version by hand and by picture](https://mj1618.github.io/handfeel-ux-atlas/index/types/software-testing.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=feedback-forms. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/feedback-forms.json

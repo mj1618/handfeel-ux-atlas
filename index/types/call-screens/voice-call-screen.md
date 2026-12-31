@@ -82,7 +82,7 @@ It is the phone form: full height, buttons in the lower half for the thumb. The 
 - watch: Answer by turning the edge, then mute and hang up only. See [Bezel Twist to Answer](https://mj1618.github.io/handfeel-ux-atlas/components/watch/bezel-twist-call-answer/component.json): Twist the edge clockwise to answer a call or anticlockwise to reject it, without aiming at a button. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/bezel-twist-call-answer/)
 - phone: Sound only with an assistant, with mute and hold as two clear states. See [Voice Barge-In Live](https://mj1618.github.io/handfeel-ux-atlas/components/phone/voice-barge-in-live/component.json): Talk with an assistant that yields the moment you cut in, with mute and hold as two clearly different states. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/voice-barge-in-live/)
 - car: Choose who to call by voice or from three names; keypad only when parked. See [Choosing who to call in a car](https://mj1618.github.io/handfeel-ux-atlas/components/car/comboboxes-on-car/component.json): Say a name. If two people fit, it asks which one, then waits three seconds before it rings. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/car/comboboxes-on-car/)
-- Equivalent to [Blind transfer with quick connects](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre/blind-transfer.md) in Call centre tools for agents: Saved teams, people and numbers with their wait; one press sends the caller on.
+- Equivalent to [Blind transfer with quick connects](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre/blind-transfer.md) in Call centre tools: Saved teams, people and numbers with their wait; one press sends the caller on.
 
 ## Also consider
 

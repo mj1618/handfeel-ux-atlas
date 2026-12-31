@@ -3,7 +3,7 @@
 
 Choose how you charge; only the fields for that show, beside an example bill.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/price-setup.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/price-setup.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The one page where a price is made: software, memberships, services, anything billed again and again.
@@ -85,3 +85,4 @@ The kinds become a list with the curve on the left. Fields fill the width, two b
 - [Price list for a customer group](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-lists/customer-group-price-list.md) in Price lists: One percentage for the whole list, and your own price where a product differs.
 - Alternative to [Price change for existing customers](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-setup/price-change-migration.md): Set the new price, then choose who keeps the old one and who moves, and when.
 - Alternative to [Prices per currency](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-setup/prices-per-currency.md): One home price fills in every currency; type over the ones you want to fix.
+- Alternative to [Membership levels with perks](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-setup/levels-with-perks.md): Monthly levels as cards, as fans will see them; tick perks from one list and limit the places.

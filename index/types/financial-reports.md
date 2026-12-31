@@ -3,8 +3,8 @@
 
 Read how the business did, check any figure, and close the month.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: financial-reports/income-spread-over-months.
-7 options, most useful first. Usefulness 58 of 100, which is how likely a normal product needs this. Also called: profit and loss, P&L, income statement, balance sheet, general ledger, account transactions, trial balance, journal entry, manual journal, month end close, period close, lock date, flux analysis, variance analysis, budget vs actual, management report, deferred revenue, deferred revenue schedule, revenue recognition, revenue recognition waterfall, unearned income, income in advance.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: financial-reports/monthly-report-pack, financial-reports/income-spread-over-months.
+8 options, most useful first. Usefulness 58 of 100, which is how likely a normal product needs this. Also called: profit and loss, P&L, income statement, balance sheet, general ledger, account transactions, trial balance, journal entry, manual journal, month end close, period close, lock date, flux analysis, variance analysis, budget vs actual, management report, deferred revenue, deferred revenue schedule, revenue recognition, revenue recognition waterfall, unearned income, income in advance, financial report pack, report pack, management accounts, management report pack, board report, board report pack, board pack, monthly reporting, investor update.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If an accountant books something that has no bill or invoice: **Journal entry form** (`journal-entry-form`). It says all the time how much is missing on which side. Hide it from everybody else.
 - If an owner, lender or board wants reasons, not only figures: **Variance review (flux analysis)** (`variance-review`). It ranks the changes in profit and collects one written cause for each large one.
 - If customers pay up front for a year, a course or a season: **Income spread over months** (`income-spread-over-months`). Each month gets its share, and the page shows how much of the money is not earned yet.
+- If an owner, bank or board gets the same set of reports every month: **Monthly report pack (management accounts)** (`monthly-report-pack`). Order, notes, approval and people are kept, so each month only the words are new.
 
 ## Compare
 
@@ -24,6 +25,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Expandable financial statement | How did we do? | Opens in place, line by line | Good, in plain names | Nothing, reading only | Good: same lines, one figure | Medium |
 | Comparative statement | What changed? | By customer or supplier only | Good with the summary sentence | What gets marked | Good for two, fair for twelve | Medium |
 | General ledger account view | What is in this account? | It is the entries | Poor: debit and credit | Move an entry, remove a double | Good: entries become two-line rows | Medium: long lists |
+| Monthly report pack (management accounts) | What do the others need to read? | None: figures are fixed | Best: notes beside the figures | Notes, pages and their order | Good for reading and approving | Medium: PDF, approval, sending |
 | Period close checklist | Is the month finished? | Proof under each check | Good | Checks and the lock | Good | High: real checks and locks |
 | Journal entry form | How do I correct the books? | You write the entry | Poor, for accountants | New entries only | Fair: one card per line | Medium to high |
 | Variance review (flux analysis) | Why did profit change? | Who made the difference | Best: bars and words | The explanations | Good: list, then one line | High: figures by who |
@@ -46,22 +48,27 @@ The statement with last year, last month or the plan beside it, and large change
 One account at a time: every entry in date order, with the balance after it. Best for: Bookkeepers and accountants who look for a wrong, double or missing entry, or answer a question about one. Avoid when: Someone wants an overview, or does not know debit and credit. For a bank account seen by its owner use a transaction list. In the test: Dense but orderly. The mark in the row does the searching, and the drawer settles it. Needs a head for debit and credit.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports/general-ledger-account-view.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/financial-reports/previews/general-ledger-account-view.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/financial-reports/previews/general-ledger-account-view-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/financial-reports/general-ledger-account-view.html)
 
-### 4. Period close checklist (`period-close-checklist`)
+### 4. Monthly report pack (management accounts) (`monthly-report-pack`)
+
+Statements, charts and written notes in a fixed order, approved, then sent to the same people. Best for: Bookkeepers and finance teams who send an owner, a bank or a board the same set every month. Avoid when: Readers want to open figures and ask on. Give them the live statement. For one report, print it.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports/monthly-report-pack.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/financial-reports/previews/monthly-report-pack.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/financial-reports/previews/monthly-report-pack-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/financial-reports/monthly-report-pack.html)
+
+### 5. Period close checklist (`period-close-checklist`)
 
 A list of checks with proof under each, and a lock on the month when all are done. Best for: Teams that finish every month or quarter, share the work, and hand figures to somebody else. Avoid when: One person keeps the books and closes once a year: a lock date in the settings is enough. In the test: You always know what is left. Pressing Close too early helps instead of scolding, and the end feels final.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports/period-close-checklist.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/financial-reports/previews/period-close-checklist.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/financial-reports/previews/period-close-checklist-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/financial-reports/period-close-checklist.html)
 
-### 5. Journal entry form (`journal-entry-form`)
+### 6. Journal entry form (`journal-entry-form`)
 
 Lines with debit and credit that must come out equal; what is missing is always shown. Best for: Accountants who book month end entries, corrections, depreciation and payments in advance. Avoid when: There is a bill, invoice or bank line for it: use that screen, and nobody has to know debit from credit. In the test: Strict but fair: it says what is missing and on which side. Still a form for people who know their accounts.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports/journal-entry-form.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/financial-reports/previews/journal-entry-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/financial-reports/previews/journal-entry-form-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/financial-reports/journal-entry-form.html)
 
-### 6. Variance review (flux analysis) (`variance-review`)
+### 7. Variance review (flux analysis) (`variance-review`)
 
 Bars lead from last year’s profit to this one; you write why each large change happened. Best for: Month ends where an owner, board, bank or auditor asks for reasons, and outside bookkeepers who report to clients. Avoid when: Nobody reads the explanations, or the books are too young to have something to compare with. In the test: The bars tell the story before any figure is read. Writing reasons one after another has a good pace.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports/variance-review.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/financial-reports/previews/variance-review.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/financial-reports/previews/variance-review-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/financial-reports/variance-review.html)
 
-### 7. Income spread over months (`income-spread-over-months`)
+### 8. Income spread over months (`income-spread-over-months`)
 
 Money paid up front, one row per sale and one column per month: earned so far, next, still to come. Best for: Businesses that sell plans, subscriptions, courses or seasons that are paid in advance. Avoid when: Everything is delivered in the month in which it is paid.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports/income-spread-over-months.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/financial-reports/previews/income-spread-over-months.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/financial-reports/previews/income-spread-over-months-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/financial-reports/income-spread-over-months.html)
@@ -78,6 +85,7 @@ Money paid up front, one row per sale and one column per month: earned so far, n
 - A lock message that only says no. Name the closed month, who can open it, and the first date that works.
 - The difference in a journal that changes with every digit typed, so nobody can read off what is still missing.
 - Entries that slip into a closed month without anybody being told. List them against the figures of the closing.
+- A pack that changes after somebody approved it. Take the approval away and say which figure moved.
 
 ## Test results
 

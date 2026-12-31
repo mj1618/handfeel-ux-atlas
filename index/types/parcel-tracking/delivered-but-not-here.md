@@ -78,5 +78,5 @@ Photo, then places, then the two buttons across the full width.
 ## Also consider
 
 - [Delay notice with choices](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/it-is-late.md) in Progress and status trackers: The new date is on top, with the reason, and you choose to wait, move or cancel.
-- [Returns and refunds](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md): Take something back and return the right amount of money.
+- [Returns and refunds](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md): Take something back, send a new one, or return the right amount of money.
 - [Missing parcel: only the sender can search](https://mj1618.github.io/handfeel-ux-atlas/index/types/parcel-tracking/only-the-sender-can-search.md): Says that the shop has to act, hands you a finished message, then shows whose turn it is.

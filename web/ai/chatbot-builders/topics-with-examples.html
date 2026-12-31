@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topics with example sentences</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}[hidden]{display:none!important}h2[tabindex]:focus{outline:0}
+.try{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--sp-2);max-width:760px}
+.res{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-3);line-height:20px;min-height:32px;margin-top:var(--sp-2)}.res>span{flex:0 1 auto;max-width:calc(100% - 40px)}
+.two{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:var(--sp-10);align-items:start}.two>*{min-width:0}
+.lst{border-top:1px solid var(--line)}
+.r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 var(--sp-3);width:100%;padding:10px var(--sp-3);border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:inherit;line-height:20px;text-align:left;cursor:pointer}
+.r:hover{background:var(--wash-1)}.r[aria-current]{background:var(--wash-accent)}.r:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.r b{font-weight:var(--fw-medium);overflow-wrap:anywhere}.r small{font-size:var(--fs-13);color:var(--text-muted)}.r .n{font-variant-numeric:tabular-nums;text-align:right}.r .few{color:var(--warn)}
+.det{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);padding:var(--sp-5) var(--sp-6);display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-5)}
+.det h2{font-size:var(--fs-20);line-height:28px}.det h3{font-size:var(--fs-14);line-height:20px;margin-bottom:var(--sp-2)}
+.ex li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--sp-2);align-items:center;min-height:36px;border-bottom:1px solid var(--line);line-height:20px;overflow-wrap:anywhere}.ex .also{display:block;font-size:var(--fs-13);color:var(--text-muted)}
+.addx{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--sp-2);margin-top:var(--sp-2)}
+.sug{margin-top:var(--sp-6)}.pick{display:grid;gap:var(--sp-1)}
+.back{display:none}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}.two>.d{display:none}.is-in .two>.l,.is-in #top{display:none}.is-in .two>.d{display:block}.back{display:inline-flex;margin:0 0 var(--sp-2) -10px}.det{padding:var(--sp-4)}.r{min-height:56px}}
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide" id="pg">
+<div id="top" class="ui-stack ui-stack--lg"><header class="ui-pagehead"><div class="ui-pagehead__title"><h1>What people come for</h1></div><div class="ui-pagehead__actions"><button class="ui-btn" data-ui-popover="np"><i data-ui-icon="plus"></i>New topic</button></div><p class="ui-pagehead__lead">The bot compares each message with the example sentences, then does what the topic says.</p></header>
+<section aria-label="Try a sentence"><form class="try" id="tf"><input class="ui-input" id="ti" aria-label="Try a sentence" placeholder="Try a sentence, such as: my parcel is not here yet" autocomplete="off"><button class="ui-btn ui-btn--lg">Try it</button></form><div class="res" id="res" role="status" hidden></div></section></div>
+<div class="two"><div class="l"><div class="lst" id="ls"></div><section class="sug" id="sug" aria-labelledby="sh"><div class="ui-heading"><h2 id="sh">Missing topics</h2></div><p class="ui-small ui-muted" style="margin-bottom:8px">From 214 December chats that fitted no topic</p><div class="lst" id="ss"></div></section></div>
+<div class="d"><button class="ui-btn ui-btn--ghost ui-btn--sm back" id="bk"><i data-ui-icon="arrow-left sm"></i>All topics</button><section class="det" id="dt" aria-labelledby="dn"></section></div></div>
+</main>
+<div class="ui-popover ui-popover--sheet" id="np" popover><form class="ui-stack" id="nf"><div class="ui-field"><label class="ui-label" for="nn">Name of the topic</label><input class="ui-input" id="nn" maxlength="50" placeholder="Opening hours"></div><button class="ui-btn">Add topic</button></form></div>
+<div class="ui-menu ui-menu--sheet" id="mv" popover aria-label="Right topic"></div>
+<script>
+/* Larkfield, a home and furniture shop, as in every option of this type */
+const $=i=>document.getElementById(i),esc=ui.escape;
+const DO={help:'Answer from the help pages',text:'Always the same answer',steps:'Go through fixed steps',person:'Pass to a person'};
+const START=()=>({T:[
+{n:'Where is my order',c:612,d:'steps',a:'Ask for the order number, then show where the parcel is',x:['Where is my parcel?','My order has not arrived','When does my delivery come?','Can I track my package?','It should have been here yesterday','Has my order been sent yet?']},
+{n:'Return something',c:348,d:'steps',a:'Ask for the order number, check the 30 days, send a label',x:['I want to return a vase','How do I send something back?','Can I get a refund?','It does not fit, can I swap it?','I changed my mind about the lamp']},
+{n:'Something arrived broken',c:187,d:'person',a:'The shop team, with the order number and a photo',x:['My lamp arrived broken','There is a crack in the bowl','The table is scratched','One glass was smashed in the box']},
+{n:'Delivery times and cost',c:164,d:'help',a:'Delivery times and costs',x:['How long is delivery?','What does shipping cost?','Do you deliver to Tasmania?','Is delivery free?']},
+{n:'Cancel an order',c:91,d:'steps',a:'Ask for the order number, check it has not been sent, ask before cancelling',x:['I want to cancel my order','Please stop my order','Can I still cancel?']},
+{n:'Care and washing',c:58,d:'help',a:'Looking after your things',x:['Can I wash the linen throw?','How do I clean oak?']}],
+G:[{n:'Gift wrapping',c:46,x:['Do you wrap presents?','Can you put a card in with it?','It is a gift, please leave out the price','Is there gift wrapping?']},{n:'Change the delivery address',c:39,x:['I moved, can you send it somewhere else?','Wrong address on my order','Can you deliver it to my work instead?']},{n:'Discount code does not work',c:22,x:['The code says invalid','My voucher is not accepted','Where do I type the discount code?']}]});
+let T,G,sel=0,sg=-1,last=null;
+const SY={parcel:'order',package:'order',delivery:'deliver',shipping:'deliver',delivered:'deliver',arrived:'arrive',come:'arrive',here:'arrive',sent:'send',broken:'broken',crack:'broken',cracked:'broken',smashed:'broken',scratched:'broken',damaged:'broken',return:'return',back:'return',refund:'return',swap:'return',exchange:'return',cost:'cost',price:'cost',free:'cost',cancel:'cancel',stop:'cancel',wash:'wash',clean:'wash',gift:'gift',present:'gift',presents:'gift',wrap:'gift',wrapping:'gift',address:'address',code:'code',voucher:'code',discount:'code',track:'track',where:'where',yet:'arrive',long:'long'};
+const STOP=new Set('get or i a an the my is it to do does can you of in on for and me please want how what with has have been not was be there one that this still when'.split(' '));
+const words=s=>new Set(s.toLowerCase().replace(/[^a-z0-9 ]/g,'').split(/\s+/).filter(w=>w&&!STOP.has(w)).map(w=>SY[w]||w));
+function guess(s){const q=words(s);return T.map((t,i)=>{let m=0;for(const x of t.x){const w=words(x);let n=0;q.forEach(k=>{if(w.has(k))n++});m=Math.max(m,n/Math.sqrt((q.size||1)*(w.size||1)))}const all=new Set(t.x.flatMap(x=>[...words(x)]));let c=0;q.forEach(k=>{if(all.has(k))c++});return{i,s:m*.7+(q.size?c/q.size:0)*.3}}).sort((a,b)=>b.s-a.s)}
+const verb=n=>n===1?'1 example':`${n} examples`;
+function list(){$('ls').innerHTML=T.map((t,i)=>`<button class="r" data-t="${i}" ${sg<0&&sel===i?'aria-current="true"':''}><b>${esc(t.n)}</b><span class="n">${t.c?`${t.c} chats`:'New'}</span><small>${DO[t.d]}</small><small class="n ${t.x.length<3?'few':''}">${t.x.length<3?'Only ':''}${verb(t.x.length)}</small></button>`).join('');
+$('sug').hidden=!G.length;$('ss').innerHTML=G.map((g,i)=>`<button class="r" data-g="${i}" ${sg===i?'aria-current="true"':''}><b>${esc(g.n)}</b><span class="n">${g.c} chats</span><small>Such as “${esc(g.x[0])}”</small></button>`).join('')}
+/* the same sentence, or nearly the same, in another topic */
+const twin=(s,me)=>T.find((t,i)=>i!==me&&t.x.some(x=>{const a=words(x),b=words(s);return a.size&&a.size===b.size&&[...a].every(w=>b.has(w))}));
+function det(focus){
+if(sg>=0){const g=G[sg];$('dt').innerHTML=`<div><h2 id="dn" tabindex="-1">${esc(g.n)}</h2><p class="ui-muted">${g.c} chats in December fitted no topic and look alike. The bot passed most of them to a person.</p></div><fieldset class="ui-choices"><legend>What people wrote. Untick what does not belong</legend>${g.x.map((x,i)=>`<label class="ui-choice"><input class="ui-check" type="checkbox" checked data-p="${i}"><span>${esc(x)}</span></label>`).join('')}</fieldset><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" id="take">Add as a topic</button><button class="ui-btn" id="nope">Not a topic</button></div>`}
+else{const t=T[sel];$('dt').innerHTML=`<div class="ui-spread"><h2 id="dn" tabindex="-1">${esc(t.n)}</h2><button class="ui-btn ui-btn--danger-quiet ui-btn--sm" id="del">Delete topic</button></div><div><h3 id="xh">Example sentences <span class="ui-count">${t.x.length}</span></h3><ul class="ex" aria-labelledby="xh">${t.x.map((x,i)=>{const w=twin(x,sel);return`<li><span>${esc(x)}${w?`<span class="also">Also in “${esc(w.n)}”. Keep it in one of them.</span>`:''}</span><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-rx="${i}" aria-label="Remove: ${esc(x)}">${ui.icon('x','sm')}</button></li>`}).join('')}</ul><form class="addx" id="xf"><input class="ui-input" id="xi" aria-label="New example sentence" placeholder="Write it the way a customer would" autocomplete="off"><button class="ui-btn ui-btn--lg">Add</button></form>${t.x.length<5?`<p class="ui-help">Add ${5-t.x.length} more. With fewer than 5 it often misses this topic.</p>`:''}</div><div class="ui-field"><label class="ui-label" for="dd">What the bot does</label><span class="ui-select"><select id="dd">${Object.entries(DO).map(([k,v])=>`<option value="${k}"${t.d===k?' selected':''}>${v}</option>`).join('')}</select></span></div><div class="ui-field"><label class="ui-label" for="da">${{help:'Help page it reads',text:'What it says',steps:'Steps',person:'Who gets it, and with what'}[t.d]}</label><textarea class="ui-textarea" id="da" rows="2">${esc(t.a)}</textarea></div>`}
+if(focus)$(focus)?.focus()}
+const draw=f=>{list();det(f)},go=on=>$('pg').classList.toggle('is-in',on);
+function tried(s){last=s;const r=guess(s),a=r[0],b=r[1],R=$('res');R.hidden=false;if(!a||a.s<.3){R.innerHTML=`${ui.icon('help')}<span><b>Fits no topic.</b> The bot asks: “Can you say it in other words?”</span><button class="ui-btn ui-btn--sm" data-ui-menu="mv">Put it in a topic</button>`}
+else{const near=b&&a.s-b.s<.12&&b.s>.3;R.innerHTML=`${ui.icon(near?'alert':'check-circle')}<span><b>${esc(T[a.i].n)}.</b> ${near?`Close to “${esc(T[b.i].n)}”, so the bot asks which one is meant.`:DO[T[a.i].d]+'.'}</span><button class="ui-btn ui-btn--sm" data-ui-menu="mv">Wrong topic</button>`}
+$('mv').innerHTML=`<div class="ui-menu__label">It belongs to</div>${T.map((t,i)=>`<button class="ui-menu__item" data-to="${i}"><span>${esc(t.n)}</span></button>`).join('')}`}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.t){sel=+d.t;sg=-1;draw();go(true);if(innerWidth<861)$('dn').focus();else document.querySelector(`[data-t="${sel}"]`).focus()}
+if(d.g){sg=+d.g;draw();go(true);if(innerWidth<861)$('dn').focus();else document.querySelector(`[data-g="${sg}"]`).focus()}
+if(d.rx){const t=T[sel],i=+d.rx,x=t.x.splice(i,1)[0];draw('xi');ui.toast('Sentence removed',{action:'Undo',onAction(){t.x.splice(i,0,x);draw()}})}
+if(d.to){const t=T[+d.to];ui.hide($('mv'));T.forEach(o=>{if(o!==t)o.x=o.x.filter(x=>x!==last)});if(!t.x.includes(last))t.x.push(last);sel=+d.to;sg=-1;draw();tried(last);ui.toast(`Added to “${t.n}” as an example`,{kind:'good'})}
+if(b.id==='take'){const g=G[sg],x=g.x.filter((_,i)=>document.querySelector(`[data-p="${i}"]`).checked);if(!x.length){ui.toast('Keep at least one sentence');return}G.splice(sg,1);T.push({n:g.n,c:g.c,d:'person',a:'The shop team',x});sg=-1;sel=T.length-1;draw('dn');ui.settle($('dt'));ui.toast(`“${g.n}” is a topic now. Until you choose, a person answers it.`,{kind:'good'})}
+if(b.id==='nope'){const i=sg,g=G.splice(i,1)[0];sg=-1;draw('dn');go(false);ui.toast('Not suggested again',{action:'Undo',onAction(){G.splice(i,0,g);draw()}})}
+if(b.id==='del'){const i=sel,t=T.splice(i,1)[0];sel=Math.max(0,i-1);if(!T.length){T.push(t);sel=0;ui.toast('Keep at least one topic');return}draw('dn');go(false);ui.toast(`“${t.n}” deleted`,{action:'Undo',onAction(){T.splice(i,0,t);sel=i;draw()}})}
+if(b.id==='bk'){go(false);document.querySelector('[aria-current]')?.focus()}});
+document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='tf'){const v=$('ti').value.trim();v?tried(v):$('ti').focus()}
+if(e.target.id==='xf'){const v=$('xi').value.trim(),t=T[sel];if(!v)return;if(t.x.some(x=>x.toLowerCase()===v.toLowerCase())){ui.toast('That sentence is already there');return}t.x.push(v);draw('xi')}
+if(e.target.id==='nf'){const v=$('nn').value.trim();if(!v){$('nn').focus();return}$('nn').value='';ui.hide($('np'));T.push({n:v,c:0,d:'person',a:'The shop team',x:[]});sg=-1;sel=T.length-1;go(true);draw();setTimeout(()=>$('xi').focus(),40)}});
+document.addEventListener('change',e=>{if(e.target.id==='dd'){const t=T[sel];t.d=e.target.value;t.a={help:'Delivery times and costs',text:'',steps:'Ask for the order number',person:'The shop team'}[t.d];draw('dd')}});
+document.addEventListener('input',e=>{if(e.target.id==='da')T[sel].a=e.target.value});
+document.addEventListener('ui:state',()=>{const s=ui.state;({T,G}=START());sel=0;sg=s==='missing-topic'?0:-1;go(s==='missing-topic'||s==='one-topic');$('res').hidden=true;$('ti').value='';if(s==='one-topic')sel=5;if(s==='nothing-missing')G=[];if(s==='two-fit'){$('ti').value='Can I cancel and get a refund?';draw();tried($('ti').value)}if(s==='same-sentence'){T[4].x.push('Has my order been sent yet?');sel=4;go(true)}draw()});
+</script>
+</body>
+</html>

@@ -3,14 +3,15 @@
 
 Find an event to go to, on a day that suits you and near enough.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: event-discovery-pages/upcoming-events-section.
-7 options, most useful first. Usefulness 42 of 100, which is how likely a normal product needs this. Also called: what’s on pages, event listings, events page, event calendar page, what’s on, things to do, events near me, event directory, gig guide, city guide, community calendar, upcoming events, browse events, event search, discover events, upcoming events section, events section, next events, events widget, event teaser.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: event-discovery-pages/upcoming-events-section, event-discovery-pages/one-organiser.
+8 options, most useful first. Usefulness 42 of 100, which is how likely a normal product needs this. Also called: what’s on pages, event listings, events page, event calendar page, what’s on, things to do, events near me, event directory, gig guide, city guide, community calendar, upcoming events, browse events, event search, discover events, upcoming events section, events section, next events, events widget, event teaser, event organiser page, organiser profile, organizer page, host page, promoter page, follow an organiser.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
 
 - If people come with a day in mind, or you are not sure: **Event list by day** (`events-list-by-day`). Most plans start with “what is on Saturday?”: one press on the day, then its events in order of time. Holds five events or five hundred and needs no pictures. Start here when in doubt.
 - If events are one part of your site, and the home page should mention them: **Upcoming events section** (`upcoming-events-section`). Three rows are enough to show that something is on. Link them to one of the full listings here.
+- If many hosts sell on your site, or one host wants a link to everything: **Organiser page with all events** (`one-organiser`). Coming events, past ones as proof and Follow stand together. The listings here forget who runs an event.
 - If people are open about the day and good pictures exist for every event: **Event cards by category** (`event-cards-by-category`). Pictures and kinds help people who know what they like. One evening is slower here than in the list, because its events are spread over the kinds.
 - If one venue, club or school with up to about three events a day: **Month calendar of events** (`month-calendar-of-events`). The whole month fits, gaps show before you press, and a day weeks away is one press. On a phone only numbers are left in the days.
 - If events are spread over a region and the way there decides: **Events map with a list** (`events-map-with-list`). You see at once what is close and what is close to each other.
@@ -24,6 +25,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Event list by day | What is on that day? | About 8, plus 14 day counts | 5 to 500 events | Tempting people who have no plan | Start and end times | Best: same list, days swipe |
 | Upcoming events section | Is something on soon? | 3, plus a link to all | 1 to 30 events | Choosing between many | A calendar that feeds it | Good: three rows, one column |
 | Event cards by category | What would I like? | 4, plus 8 categories | 30 to 1,000 events | One evening: spread over kinds | A good picture for each | Good: rows swipe sideways |
+| Organiser page with all events | What else do they do? | 5 coming, 3 past below | 3 to 50 events a year | Choosing by day or place | Pictures and quotes afterwards | Good: one column, wide Follow |
 | Month calendar of events | When is something on? | About 100 names, 4 in full | Up to 3 a day | Busy days, long names | Dates known weeks ahead | Fair: counts only, day below |
 | Events map with a list | What is near? | About 10, plus all places | 10 to 200 in a region | Online events, one venue | An exact place for each | Good: map above, list below |
 | Editor’s weekend picks | What is worth it? | 3, with reasons | Any number behind it | Any day but this weekend | An editor, every week | Good: one column to read |
@@ -46,22 +48,27 @@ The next three events as rows on your home page, with place, ticket button and a
 Pictures in rows, one row for each kind of event, with tiles to open a whole kind. Best for: Ticket sites and city guides with many events, good pictures and visitors who only know they want to go out. Avoid when: You have no pictures, fewer than about 30 events, or people always come for a certain day. In the test: Lively and inviting, and a kind is one press away. For one evening you hunt through cards that are not in order of time.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-discovery-pages/event-cards-by-category.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/event-discovery-pages/previews/event-cards-by-category.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/event-discovery-pages/previews/event-cards-by-category-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/event-discovery-pages/event-cards-by-category.html)
 
-### 4. Month calendar of events (`month-calendar-of-events`)
+### 4. Organiser page with all events (`one-organiser`)
+
+One host on one page: coming events first, past ones as proof, and Follow to hear of the next. Best for: Ticket sites and communities with many hosts, and hosts who send people one link to everything they do. Avoid when: People look for something to do on a day, whoever runs it. Give them the list by day.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-discovery-pages/one-organiser.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/event-discovery-pages/previews/one-organiser.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/event-discovery-pages/previews/one-organiser-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/event-discovery-pages/one-organiser.html)
+
+### 5. Month calendar of events (`month-calendar-of-events`)
 
 A whole month with event names in each day, and the chosen day in full beside it. Best for: One venue, club, school or library with up to about three events a day and regular visitors. Avoid when: Ten events a day are normal, names are long, or most visitors use a phone and want tonight. In the test: The clearest view of when things happen, and the day beside it fills the gaps. On a phone it is a number grid with a list below.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-discovery-pages/month-calendar-of-events.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/event-discovery-pages/previews/month-calendar-of-events.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/event-discovery-pages/previews/month-calendar-of-events-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/event-discovery-pages/month-calendar-of-events.html)
 
-### 5. Events map with a list (`events-map-with-list`)
+### 6. Events map with a list (`events-map-with-list`)
 
 A map with the number of events at each place, and beside it a list of what the map shows. Best for: Regions, festivals over a whole city, markets, open studios: when the way there decides. Avoid when: Everything is in one building or online, or places are only known as “Sydney”. In the test: Shows at once what is in your own town and what is far. Finding a day further away is slower than in the list or the month.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-discovery-pages/events-map-with-list.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/event-discovery-pages/previews/events-map-with-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/event-discovery-pages/previews/events-map-with-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/event-discovery-pages/events-map-with-list.html)
 
-### 6. Editor’s weekend picks (`editor-s-weekend-picks`)
+### 7. Editor’s weekend picks (`editor-s-weekend-picks`)
 
 Ten events chosen by a named person, each with a reason to go, new every week. Best for: City magazines, tourist offices, newsletters, venues with a wide programme and somebody who knows it. Avoid when: Nobody will write it every week, or people come to find one certain event. In the test: The quickest way to a good weekend: few choices, each with a reason. For any other day it is the wrong page.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-discovery-pages/editor-s-weekend-picks.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/event-discovery-pages/previews/editor-s-weekend-picks.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/event-discovery-pages/previews/editor-s-weekend-picks-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/event-discovery-pages/editor-s-weekend-picks.html)
 
-### 7. Search by free time (`search-by-free-time`)
+### 8. Search by free time (`search-by-free-time`)
 
 Say when you are free and see only the events you can reach and be back from in time. Best for: Parents, shift workers, travellers with a gap: a certain day, a certain window, several towns. Avoid when: Events have no end time, or people plan weeks ahead without a fixed window. In the test: Like a helpful friend: when to leave and when you are back. But every question starts with setting a day and hours.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-discovery-pages/search-by-free-time.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/event-discovery-pages/previews/search-by-free-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/event-discovery-pages/previews/search-by-free-time-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/event-discovery-pages/search-by-free-time.html)
@@ -80,6 +87,7 @@ Say when you are free and see only the events you can reach and be back from in 
 - Only the venue’s name. Add the town or the distance; visitors do not know “The Bell Room”.
 - “2 places left” on every Saturday of a class. Count places for each date, and let people change the date in the opened event.
 - Three past events on the home page. A list that somebody must clear by hand is wrong within a week: take it from the calendar.
+- An organiser page that is empty between two events. Keep the past ones and offer Follow.
 
 ## Test results
 

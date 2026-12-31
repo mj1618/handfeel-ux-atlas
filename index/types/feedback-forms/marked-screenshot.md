@@ -3,7 +3,7 @@
 
 Press or draw on a picture of the page to show what is wrong, and cover what is private.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/feedback-forms.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/feedback-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Reports about how something looks or a wrong figure, trial versions, and work with agencies

@@ -3,7 +3,7 @@
 
 For your team: ID, selfie and typed details side by side, with differences marked.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams that decide doubtful cases themselves, from a few to some hundred a day.
@@ -84,3 +84,4 @@ The queue is a row to swipe above the case. The table becomes blocks with both v
 - [Approvals inbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/approvals-inbox.md) in Approvals: All requests in a list, the open one beside it. Answer, and the next one opens.
 - [Application review queue](https://mj1618.github.io/handfeel-ux-atlas/index/types/hiring/application-review-queue.md) in Hiring and performance reviews: One application at a time beside the same few points. Decide, and the next one opens.
 - [Duplicate review list](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/duplicate-review-list.md) in Customer profiles and duplicates: All suspected duplicates in one list: merge the certain ones together, check the rest.
+- Alternative to [Company check with owners and list matches](https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks/company-owners-and-matches.md): For your team: who owns the company, each match on a list to clear, then a decision with a risk level.

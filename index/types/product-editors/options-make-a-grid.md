@@ -3,7 +3,7 @@
 
 Sizes across, colours down. Type one number in every version you selected.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors.md
 Rebuild it with the product's own components. 
 
 - Best for: Clothes, shoes and anything with two options and more than about 15 versions, when prices or stock change.

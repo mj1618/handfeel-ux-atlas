@@ -3,7 +3,7 @@
 
 Type the size of a room, choose the work, and quantities, hours and materials follow.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/job-costing.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/job-costing.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Trades that do the same kinds of work in different sizes: tilers, painters, kitchens, floors
@@ -80,3 +80,4 @@ The price comes first, then the rooms. Each piece of work has two rows: name, th
 
 - [Line-by-line estimate](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-costing/line-by-line-estimate.md): Type item, quantity, unit cost and markup per line, grouped by trade or by room.
 - [Estimate while you answer](https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms/estimate-while-you-answer.md) in Enquiry and quote request forms: A price range narrows with each answer. Your email comes last, only to keep it.
+- Alternative to [Cost catalogue with current prices](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-costing/cost-catalogue.md): One list of items with unit, price and date. A new price shows which open estimates it changes.

@@ -3,7 +3,7 @@
 
 Choose a job and get a short ranked list: this person, at this time, for these reasons.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Support desks, clinics and field teams where skills and deadlines decide, and for finding cover on the day.
@@ -101,4 +101,4 @@ Two screens: the list, then one job with “All jobs” to go back. Each suggest
 - [Queue with reasons](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/why-its-here.md) in Work queues and triage: One list of everything waiting. Each row says why it is here and when it is due.
 - Alternative to [Overbooking warnings with a list to solve](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers/warns-when-too-much.md): Take a job and days turn red where it is too much, green where it fits best. A list keeps the conflicts.
 - Alternative to [Dispatch map with routes](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers/map-and-rounds.md): Each van’s visits as a numbered line on a map, with its list beside it. New work shows its extra driving.
-- Alternative to [Time zone planner](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers/hour-that-suits-all-zones.md): Everyone’s day as a bar of 24 hours, stacked. One handle moves all clocks to find an hour that suits.
+- Alternative to [Ask for people for a project](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers/ask-for-people.md): A project asks for a skill and some weeks, not a name; the team lead answers with somebody free.

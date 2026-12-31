@@ -3,7 +3,7 @@
 
 For each count that differs it names the likely cause, and one press repairs it.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md
 Rebuild it with the product's own components. 
 
 A new idea of this atlas, not seen in a product yet. Stock apps ask for a reason, so people press Lost and the real mistake stays: an order never marked as sent, a delivery entered twice. This searches recent changes for one that fits the difference, and repairs it there. The closest things found are variance reviews and advice to check sales, moves and receiving by hand. It can fail when a number fits by chance or nobody reads, so it shows its proof, never repairs by itself, and always offers Not this.
@@ -87,6 +87,7 @@ One card after the other, the sum in one row, date above each entry. Settled car
 - [Barcode stocktake](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/count-with-a-scanner.md): Scan item after item along the shelf; only at the end you see which counts differ.
 - [Suggested matches side by side](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation/suggested-matches.md) in Bank reconciliation: Each bank line sits beside its likely match, and one press on OK accepts it.
 - Alternative to [Cash drawer closing](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale/cash-drawer-closing.md) in Point of sale and till screens: Count notes and coins, then see if the drawer is short or over, and what goes to the bank.
+- Alternative to [Outside warehouse (3PL) orders](https://mj1618.github.io/handfeel-ux-atlas/index/types/shipments/sent-by-an-outside-warehouse.md) in Shipments and transfers: Hand orders to a partner, see which they took, sent or refused, and compare stock counts.
 
 ## Tested by agents, not by people
 

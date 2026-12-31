@@ -4,7 +4,7 @@
 Let someone prove who they are, know what happens to their data, and carry on.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 50 of 100, which is how likely a normal product needs this. Also called: identity verification, KYC, know your customer, ID check, verify your identity, proof of identity, ID scan, document capture, liveness check, face match, ID upload, onboarding check, seller verification, age verification.
+10 options, most useful first. Usefulness 50 of 100, which is how likely a normal product needs this. Also called: identity verification, KYC, know your customer, ID check, verify your identity, proof of identity, ID scan, document capture, liveness check, face match, ID upload, onboarding check, seller verification, age verification, KYB, know your business, business verification, company check, beneficial owners, UBO check, sanctions screening, PEP check, KYC case review, KYC review queue, analyst case, onboarding case, photo verification, verified badge, verified profile photo, video selfie, pose selfie, selfie badge.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a document or face was not accepted: **ID rejected, try again** (`id-rejected-retry`). It names the one thing to change, and another way.
 - If your users have a digital licence or a national ID app: **Share from a digital ID** (`digital-id-wallet`). You get checked facts, and they share less.
 - If your own team decides the doubtful cases: **Manual ID review** (`manual-id-review`). Everything needed for one decision is on one screen.
+- If a company wants an account, and you must know who stands behind it: **Company check with owners and list matches** (`company-owners-and-matches`). Owners, list matches and papers are one case, and it cannot be approved while something is open.
+- If people only need to trust that a profile photo is real: **Copy a pose for a verified photo** (`copy-a-pose`). No ID is shown and it takes ten seconds. It says nothing about the name.
 
 ## Compare
 
@@ -30,6 +32,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | ID rejected, try again | The person | A better photo or other proof | 1 to 3 minutes | As the new proof | Giving up | Low |
 | Share from a digital ID | The person | Only the facts asked for | 20 seconds | Very high | Not everybody has one | Medium: a standard |
 | Manual ID review | Your team | Nothing new | About a minute per case | High, with training | Tired or uneven decisions | Medium |
+| Company check with owners and list matches | Your team | Owners and papers of the company | None, a team works 10 minutes | High, if owners are complete | Clearing a real match by habit | High: register and list data |
+| Copy a pose for a verified photo | The person | One selfie in a pose | 10 seconds | Only that the photo is them | Taken for a check of the name | Medium: a face service |
 
 ## Options
 
@@ -73,6 +77,16 @@ Your ID app sends only the facts asked for, after you agree with face or PIN. Be
 For your team: ID, selfie and typed details side by side, with differences marked. Best for: Teams that decide doubtful cases themselves, from a few to some hundred a day. Avoid when: A service decides everything, and appeals go there too.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks/manual-id-review.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/identity-checks/previews/manual-id-review.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/identity-checks/previews/manual-id-review-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/auth/identity-checks/manual-id-review.html)
 
+### 9. Company check with owners and list matches (`company-owners-and-matches`)
+
+For your team: who owns the company, each match on a list to clear, then a decision with a risk level. Best for: Marketplaces, banks, payment and business services that must know the people behind a company. Avoid when: Customers are private people, or a service decides every case for you.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks/company-owners-and-matches.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/identity-checks/previews/company-owners-and-matches.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/identity-checks/previews/company-owners-and-matches-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/auth/identity-checks/company-owners-and-matches.html)
+
+### 10. Copy a pose for a verified photo (`copy-a-pose`)
+
+Copy the pose you are shown. It proves you are the person in your profile photo, without an ID. Best for: Dating, marketplaces, rides, room sharing and communities: strangers meet, and false photos are the worry. Avoid when: You must know the legal name or the age: that needs an ID.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks/copy-a-pose.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/identity-checks/previews/copy-a-pose.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/identity-checks/previews/copy-a-pose-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/auth/identity-checks/copy-a-pose.html)
+
 ## Pitfalls
 
 - Asking for an ID at sign-up when it is only needed for payouts. Ask when it matters, and say why.
@@ -86,9 +100,12 @@ For your team: ID, selfie and typed details side by side, with differences marke
 - Names compared letter by letter. Accents, middle names and order differ every day.
 - Unlimited tries, or a limit that is told only after the last one.
 - Showing the full ID to every colleague. Limit it to reviewers and record who looked.
+- A mark on a photo that people read as "ID checked". Say in the mark itself what was checked and what was not.
+- Clearing a list match by its name alone. Compare birth date, place and number, and keep the reason.
+- Stopping at the first company in the chain. Multiply the shares until you reach people.
 
 ## Often used with it
 
-[Sign-up and joining](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up.md), [Setup checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists.md), [Client portal pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Second factor and extra checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks.md), [Device permission prompts](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-permission-prompts.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Privacy settings and data requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md), [Sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in.md), [Pricing and plan pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md), [Selling something](https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms.md), [Choices before you enter](https://mj1618.github.io/handfeel-ux-atlas/index/types/entry-gates.md), [ID, tax, PIN, expiry date and number plate fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/id-number-fields.md), [Sending and asking for money](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money.md)
+[Sign-up and joining](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up.md), [Setup checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists.md), [Client portal pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Second factor and extra checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks.md), [Device permission prompts](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-permission-prompts.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Privacy settings and data requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md), [Feed controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/feed-controls.md), [Sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in.md), [Pricing and plan pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md), [Selling something](https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms.md), [Choices before you enter](https://mj1618.github.io/handfeel-ux-atlas/index/types/entry-gates.md), [ID, tax, PIN, expiry date and number plate fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/id-number-fields.md), [Sending and asking for money](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=identity-checks. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks.json

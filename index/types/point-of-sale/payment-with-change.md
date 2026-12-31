@@ -3,7 +3,7 @@
 
 Card is one button; cash has one button per likely note, each showing the change to give.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md
 Rebuild it with the product's own components. 
 
 - Best for: The last step of any till, and anywhere staff take cash, cards and mixed payments in person.
@@ -93,9 +93,9 @@ One column in the same order, notes two by two. Once a part is paid, the list of
 - [Preset amounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/common-amounts.md) in Number, money and slider fields: A few ready amounts to press, and Other to type your own.
 - [One-page checkout](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts/one-page-checkout.md) in Checkouts: Contact, address, delivery and payment on one page, with one Pay button.
 - [Product tiles with cart](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale/product-tiles-with-cart.md): Press a product tile to add it; the cart grows beside the tiles, with Pay and the total below.
+- Alternative to [Customer-facing display](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale/screen-facing-the-customer.md): A second screen for the buyer: lines and total, then tip, payment and receipt.
 - Alternative to [Amount keypad](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale/amount-keypad.md): Type each price on a large number pad and charge the sum; no product list needed.
 - Alternative to [Table plan with open bills](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale/table-plan-with-open-bills.md): Start from a plan of the room; press a table to see its bill, add to it, split it or take payment.
-- Alternative to [Offline mode at the till](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale/sell-without-internet.md): With no internet the till says what still works, keeps each sale and sends it later.
 
 ## Tested by agents, not by people
 

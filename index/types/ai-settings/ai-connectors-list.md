@@ -3,7 +3,7 @@
 
 All apps the assistant may use, each with a switch, its sign-in and what it may do there.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Assistants that read and act in other apps, or take MCP servers.
@@ -88,3 +88,4 @@ The switch and “What it may do” go under the name. Dialogs fill the width.
 - [Granular consent: choose the rights](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation/choose-the-rights.md) in Allow an app to use your account (OAuth consent): Needed rights are fixed; each extra is a switch that says what stops without it.
 - [Allow once or always](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions/allow-once-or-always.md) in AI approvals and permissions: A small question in the chat: allow this action once, always, or not at all.
 - Alternative to [Connect an AI assistant (MCP)](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/connect-an-ai-assistant.md) in Integrations, API keys and webhooks: Copy an address into your AI assistant; choose here what it may look up and change.
+- Alternative to [Sites it is signed in to](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings/sites-it-is-signed-in-to.md): A list of the sites its browser is signed in to, with one press to sign out.

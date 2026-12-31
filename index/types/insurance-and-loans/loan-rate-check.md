@@ -3,7 +3,7 @@
 
 Amount, name and income show real rates at once. The full credit check comes only with yes.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/insurance-and-loans.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/insurance-and-loans.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Personal loans, car loans and cards, where people compare lenders and fear for their credit score
@@ -82,3 +82,4 @@ Offers stand below each other, the amount slider above them. Fields fill the wid
 - [Calculator with live result](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/calculator-with-live-result.md) in Checkers and calculators: Fields start with typical values; the answer beside them changes as you type or drag.
 - [Eligibility checker](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/eligibility-checker.md) in Checkers and calculators: Answer one question per page, then read yes or no, why, and what to do now.
 - Alternative to [Rate for my amount](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-and-insurance-websites/rate-for-my-amount.md) in Bank and insurance websites: Type an amount; every account or loan shows what it means in dollars, best one first.
+- Alternative to [Loan offers side by side](https://mj1618.github.io/handfeel-ux-atlas/index/types/insurance-and-loans/loan-offers-side-by-side.md): All offers for the same sum and years. Change either, and costs, fees and the cheapest move with it.

@@ -3,7 +3,7 @@
 
 One tab per till. Change what it prints, asks and shows, and see the receipt change beside it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/till-setup.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/till-setup.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops with one to five tills that differ a little: a counter, a gift desk, a market stall.
@@ -80,3 +80,4 @@ One column. "See receipt" at the top opens the receipt as a sheet. The tabs scro
 
 - [Copy settings from another till](https://mj1618.github.io/handfeel-ux-atlas/index/types/till-setup/copy-from-till.md): Choose a till to copy from. Only what differs is listed, now and after, ready to tick.
 - [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md): Let someone find a setting, change it, and see that it was saved.
+- Alternative to [Till button layout editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/till-setup/drag-buttons-into-place.md): Drag product buttons into place, set colour and size, and let another page open by the hour.

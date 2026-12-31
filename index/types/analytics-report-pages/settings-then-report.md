@@ -3,7 +3,7 @@
 
 Choose dates, limits, columns and layout in a form. The report runs when you press Run.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Reports that are printed, sent to an accountant or slow to count, and are run with the same settings every month

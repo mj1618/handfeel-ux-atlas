@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stock lookup on the shop floor</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  p, h1, h2, h3, ul, dl { margin: 0; } ul { padding: 0; list-style: none; }
+  .bar { display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 4px 16px 4px 20px; border-bottom: 1px solid var(--line); background: var(--surface); } .bar h1 { font-size: var(--fs-14); line-height: 20px; } .bar h1 span { font-weight: var(--fw-regular); color: var(--text-muted); margin-left: 6px; } .bar .ui-btn { margin-left: auto; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 20px 24px 40px; display: grid; gap: 20px; } .two { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 24px 48px; align-items: start; } .two > * { min-width: 0; }
+  .art { display: grid; place-items: center; height: 280px; border-radius: var(--r-lg); background: var(--surface-2); } .art svg { width: 210px; height: 210px; stroke: var(--text); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; } .c-navy { fill: color-mix(in oklab, var(--c1) 55%, var(--surface)); } .c-slate { fill: color-mix(in oklab, var(--text) 34%, var(--surface)); }
+  .nm { display: flex; justify-content: space-between; gap: 16px; margin-top: 14px; } .nm h2, .nm b { font-size: var(--fs-20); line-height: 28px; } .sec { display: grid; gap: 10px; } .sec h3 { font-size: var(--fs-16); line-height: 24px; } .r { display: grid; gap: 24px; }
+  .sz { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; } .sz button { min-height: 64px; padding: 4px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: inherit; font: inherit; font-size: var(--fs-16); font-weight: var(--fw-strong); cursor: pointer; } .sz small { display: block; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); } .sz button:hover { background: var(--wash-1); } .sz button[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); } .sz button[aria-pressed="true"] small { color: inherit; } .sz .no { border-style: dashed; color: var(--text-muted); }
+  .ans { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.01em; } .ans:focus { outline: none; }
+  .pl { border-top: 1px solid var(--line); } .pl li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 4px 20px; align-items: center; min-height: 64px; padding: 8px 0; border-bottom: 1px solid var(--line); } .pl .n { font-variant-numeric: tabular-nums; } .pl .n b { font-size: var(--fs-16); } .pl .ui-btn { min-width: 148px; }
+  .cust { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: var(--r-md); background: var(--surface-2); } .cust .ui-two { flex: 1; } .demo { border-top: 1px dashed var(--line-press); padding-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  @media (max-width: 860px) { .wrap { padding: 12px 16px 32px; gap: 16px; } .two { grid-template-columns: minmax(0, 1fr); gap: 16px; } .pr { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 12px; align-items: center; } .art { height: 88px; } .art svg { width: 72px; height: 72px; } .nm { margin: 0; display: grid; gap: 0; } .r { gap: 20px; } } @media (max-width: 560px) { .sz { grid-template-columns: repeat(3, minmax(0, 1fr)); } .pl li { grid-template-columns: minmax(0, 1fr) auto; } .pl .ui-btn { grid-column: 1 / -1; } .cust { flex-wrap: wrap; } }
+</style>
+</head>
+<body>
+<header class="bar"><h1>Linden Street<span>Shop floor</span></h1><button class="ui-btn ui-btn--ghost ui-btn--lg" type="button" id="cartB"><i data-ui-icon="cart"></i>Sale <span class="ui-count" id="cartN">0</span></button></header>
+<main class="wrap">
+  <div class="ui-control ui-control--xl"><i data-ui-icon="barcode"></i><input class="ui-input" id="scan" aria-label="Scan a label or type a name" placeholder="Scan a label or type a name" autocomplete="off"></div>
+  <div class="two" id="prod"><div class="pr"><div class="art"><svg viewBox="0 0 100 100" aria-hidden="true" id="art"><path d="M38 14c4 6 20 6 24 0l18 9 10 40-13 4-5-18v39H28V49l-5 18-13-4 10-40z"/><path d="M50 18v70M34 62h10M56 62h10M38 14c-3 6-1 10 12 14 13-4 15-8 12-14" fill="none"/></svg></div><div><div class="nm"><h2>Rain jacket</h2><b class="ui-num">$189</b></div><p class="ui-muted" id="col"></p></div></div>
+    <div class="r"><section class="sec"><h3 id="szL">Size</h3><div class="sz" id="sz" role="group" aria-labelledby="szL"></div></section>
+      <section class="sec"><p class="ans" id="ans" tabindex="-1" aria-live="polite"></p><ul class="pl" id="pl"></ul></section>
+      <div class="cust"><span class="ui-avatar ui-avatar--1">GO</span><span class="ui-two ui-two--wrap"><span>Grace Okonkwo</span><small>Bought this jacket in Slate, M, in March</small></span><button class="ui-btn" type="button" id="slate"></button></div></div></div>
+  <div class="ui-empty" id="none" hidden><h3 id="noneT"></h3><p>Check the label, or type the name of the product.</p></div>
+  <div class="demo"><span class="ui-small ui-muted">No scanner in this demo:</span><button class="ui-btn" type="button" data-scan="jacket">Rain jacket, Navy, M</button><button class="ui-btn" type="button" data-scan="9300000000000">A code nobody knows</button></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="home" aria-labelledby="homeT"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="homeT">Send it home</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><p id="homeP"></p><div class="ui-field"><label class="ui-label" for="ad">Address</label><input class="ui-input" id="ad" value="14 Wattle Avenue, Fitzroy North VIC 3068" autocomplete="off"></div><dl class="ui-totals"><dt>Rain jacket</dt><dd>189.00</dd><dt>Delivery, Wed 30 Dec</dt><dd>Free</dd><div class="ui-totals__sum"><dt>To pay here</dt><dd>$189.00</dd></div></dl></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="button" id="homeGo">Add to the sale</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="cart" aria-labelledby="cartT"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="cartT">Sale for Grace Okonkwo</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="cartL"></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" type="button" id="toTill">Send to till 1</button></div></dialog>
+<script>
+const $ = (id) => document.getElementById(id), SIZES = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
+// Pieces per size: here, two other shops, and the online store room.
+const STOCK = { Navy: { here: [1, 2, 0, 1, 0, 0], new: [0, 1, 2, 0, 1, 0], pad: [1, 0, 1, 0, 0, 0], web: [6, 9, 14, 8, 3, 0] }, Slate: { here: [0, 1, 1, 0, 2, 0], new: [1, 0, 0, 2, 0, 1], pad: [0, 0, 3, 1, 0, 0], web: [4, 5, 0, 7, 0, 0] } };
+const PLACE = { here: ['Here', 'Rack 4, by the window. 1 more in the back room.'], new: ['Newtown shop', '12 min by tram, open until 6 pm'], pad: ['Paddington shop', '25 min by tram, open until 5 pm'], web: ['Online store room', 'At her door on Wed 30 Dec, free'] };
+let col, size, held, cart, homeFrom;
+const n = (p, s = size) => STOCK[col][p][s], total = (s) => Object.keys(PLACE).reduce((t, p) => t + n(p, s), 0), what = () => `Rain jacket, ${col}, ${SIZES[size]}`;
+function draw() { $('art').setAttribute('class', `c-${col.toLowerCase()}`); $('col').textContent = `${col}, waterproof`; $('slate').textContent = `See ${col === 'Navy' ? 'Slate' : 'Navy'}`;
+  $('sz').innerHTML = SIZES.map((s, i) => `<button type="button" data-s="${i}" class="${total(i) ? '' : 'no'}" aria-pressed="${i === size}">${s}<small>${n('here', i) ? `${n('here', i)} here` : total(i) ? 'Elsewhere' : 'Sold out'}</small></button>`).join('');
+  const here = n('here'), any = total(size); $('ans').textContent = here ? `${SIZES[size]} is here, ${here} left` : any ? `No ${SIZES[size]} here, but we can get it` : `${SIZES[size]} is sold out everywhere`;
+  const act = (p) => held[p + col + size] ? '<span class="ui-muted">Held until 5 pm</span>' : p === 'here' ? '<button class="ui-btn" type="button" data-k="add">Add to the sale</button>' : p === 'web' ? `<button class="ui-btn ${here ? '' : 'ui-btn--primary'}" type="button" data-k="home">Send it home</button>` : `<button class="ui-btn" type="button" data-k="hold" data-p="${p}">Hold it there</button>`;
+  const order = Object.keys(PLACE).filter((p) => n(p)).sort((a, b) => (b === 'here') - (a === 'here') || (b === 'web') - (a === 'web')); $('pl').innerHTML = order.length ? order.map((p) => `<li><span class="ui-two ui-two--wrap"><span>${PLACE[p][0]}</span><small>${p === 'here' && n(p) < 2 ? 'Rack 4, by the window' : p === 'here' ? PLACE.here[1] : PLACE[p][1]}</small></span><span class="n"><b>${n(p)}</b> left</span>${act(p)}</li>`).join('') : `<li><span class="ui-two ui-two--wrap"><span>${col} in ${SIZES[size]} comes back around 18 January</span><small>Grace gets a text when it is here</small></span><span></span>${held['tell' + col + size] ? '<span class="ui-muted">She will be told</span>' : '<button class="ui-btn ui-btn--primary" type="button" data-k="tell">Tell her</button>'}</li>`; $('cartN').textContent = cart.length; }
+const again = (sel) => (document.querySelector(sel) || $('ans')).focus({ preventScroll: true });
+const put = (t) => { cart.push(t); draw(); again('#ans'); ui.toast(`${t[0]} is in the sale`, { action: 'Undo', onAction() { cart = cart.filter((x) => x !== t); draw(); } }); };
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.s) { size = +d.s; draw(); again(`[data-s="${d.s}"]`); } if (d.scan) { $('scan').value = d.scan === 'jacket' ? '' : d.scan; find(d.scan); }
+  if (d.k === 'add') put([what(), 'Taken along now']); if (d.k === 'home') { $('homeP').textContent = `${what()}, for Grace Okonkwo. She pays here and carries nothing.`; ui.open('home', b); }
+  if (d.k === 'hold' || d.k === 'tell') { const id = (d.p || 'tell') + col + size; held[id] = true; draw(); again('#ans'); ui.toast(d.k === 'tell' ? 'Grace gets a text when it is back' : `${PLACE[d.p][0]} puts it aside until 5 pm. Grace gets the address by text.`, { action: 'Undo', onAction() { delete held[id]; draw(); } }); } });
+$('homeGo').onclick = () => { if (!$('ad').value.trim()) { $('ad').setAttribute('aria-invalid', 'true'); $('ad').focus(); return; } $('ad').removeAttribute('aria-invalid'); ui.close('home'); setTimeout(() => put([what(), `Sent home, Wed 30 Dec. ${$('ad').value.trim()}`]), 30); };
+$('slate').onclick = () => { col = col === 'Navy' ? 'Slate' : 'Navy'; draw(); };
+$('cartB').onclick = (e) => { $('cartL').innerHTML = cart.length ? `<ul class="pl">${cart.map((c) => `<li><span class="ui-two ui-two--wrap"><span>${c[0]}</span><small>${ui.escape(c[1])}</small></span><span></span><span class="ui-num">$189.00</span></li>`).join('')}</ul>` : '<p class="ui-muted">Nothing in it yet.</p>'; $('toTill').disabled = !cart.length; ui.open('cart', e.currentTarget); };
+$('toTill').onclick = () => { ui.close('cart'); cart = []; draw(); ui.toast('The sale is on till 1, ready to pay'); };
+function find(q) { const ok = /^(jacket|rain.*|9300675020411)$/i.test(q.trim()); $('prod').hidden = !ok; $('none').hidden = ok; if (ok) { col = 'Navy'; size = 2; draw(); again('#ans'); } else $('noneT').textContent = `Nothing found for ${q.trim()}`; }
+$('scan').addEventListener('keydown', (e) => { if (e.key === 'Enter' && $('scan').value.trim()) { find($('scan').value); $('scan').select(); } });
+document.addEventListener('ui:state', () => { const k = ui.state; col = 'Navy'; size = 2; held = {}; cart = []; if (k === 'it-is-here') size = 1; if (k === 'sold-out-everywhere') size = 5; if (k === 'on-hold') held.newNavy2 = true; draw(); if (k === 'unknown-code') { $('scan').value = '9300000000000'; find('9300000000000'); } if (k === 'send-it-home') setTimeout(() => document.querySelector('[data-k="home"]').click(), 60); });
+</script>
+</body>
+</html>

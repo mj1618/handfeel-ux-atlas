@@ -3,7 +3,7 @@
 
 One block per question, in the order of the form, each with a chart and who skipped it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The first view of any form or survey with closed questions
@@ -83,6 +83,6 @@ One column. The question stands above its chart, and each bar has its own line u
 - [Response table](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses/response-table.md): One row per person and one column per question, to sort, filter and export.
 - [Two groups compared](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses/compare-groups.md): Choose two groups; every answer shows both shares and whether the difference is clear.
 - [One-page overview](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages/one-page-overview.md) in Analytics report pages: Figures, one chart and four ranked lists. Press a row and the whole page follows.
+- Alternative to [Survey heat map by team](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses/heat-map-by-team.md): Teams across, questions down, coloured by how far each score is from the company.
 - Alternative to [Comments grouped by theme](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses/text-themes.md): Comments are sorted into themes with counts; open one to read the words, move what is wrong.
 - Alternative to [Satisfaction by agent and week](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses/scores-by-agent-and-week.md): One score in a grid: weeks across, people or topics down. Press a low one to read why.
-- Alternative to [Agree or disagree bars (Likert chart)](https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts/agree-or-disagree-bars.md) in Radar, Sankey, Venn, diverging and state charts: Each question is one bar: agreement grows to the right of neutral, disagreement to the left.

@@ -3,8 +3,8 @@
 
 Let a business see who owes it money, record what came in, and ask for the rest.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: getting-paid/payments-received, getting-paid/late-fee-and-interest.
-8 options, most useful first. Usefulness 66 of 100, which is how likely a normal product needs this. Also called: accounts receivable, aged debtors, aged receivables, AR aging, debtors, record payment, receive payment, mark as paid, payment allocation, cash application, apply payment, dunning, invoice reminders, payment reminders, credit control, collections, overdue invoices, promise to pay, payments received, payments list, payment history, payments overview, payment status, failed payments, declined card, payment details, transactions, late fee, late fees, late payment interest, penalty settings, late fee rules, statutory interest calculator, interest calculator, finance charge.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: getting-paid/payments-received, getting-paid/customer-paid-less, getting-paid/cash-and-cheques-in-one-deposit, getting-paid/bounced-payment, getting-paid/late-fee-and-interest.
+11 options, most useful first. Usefulness 66 of 100, which is how likely a normal product needs this. Also called: accounts receivable, aged debtors, aged receivables, AR aging, debtors, record payment, receive payment, mark as paid, payment allocation, cash application, apply payment, dunning, invoice reminders, payment reminders, credit control, collections, overdue invoices, promise to pay, payments received, payments list, payment history, payments overview, payment status, failed payments, declined card, payment details, transactions, late fee, late fees, late payment interest, penalty settings, late fee rules, statutory interest calculator, interest calculator, finance charge, short payment, short pay, underpayment, deduction management, customer deduction, payment claim, chargeback to customer, write off, bounced cheque, bounced check, NSF check, returned payment, returned cheque, failed direct debit, dishonoured payment, returned check fee, bank deposit, make deposit, deposit slip, paying-in slip, undeposited funds, cash up, banking cash and cheques.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If payments are matched by hand, a day or two after they arrive: **Reminder check before sending** (`reminder-check-before-sending`). It holds back reminders to people whose money is already in the bank.
 - If emails no longer help and somebody has to call: **Collections call list** (`collections-call-list`). It says who is next, why, and brings people back on the day they promised.
 - If your terms allow a charge for late payment, and somebody has to work it out: **Late fee and interest** (`late-fee-and-interest`). It counts days and interest for each invoice, shows the sum, and a person adds or waives it.
+- If a customer paid less than the invoice and you do not know what to do with the rest: **Short payment case: why a customer paid less** (`customer-paid-less`). It keeps the reason, the proof and the decision in one place, and ends in a credit, a new request or a write-off.
+- If a cheque or direct debit was counted as paid and the bank took it back: **Bounced cheque or returned debit** (`bounced-payment`). It undoes the payment on the invoice, passes on the fee and plans the next try in one step.
+- If cash and cheques are taken to the bank together, and the statement shows one sum: **Bank deposit slip for cash and cheques** (`cash-and-cheques-in-one-deposit`). It puts the payments on one slip whose total equals that line.
 
 ## Compare
 
@@ -28,7 +31,10 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Payment reminder schedule | The due date | When we ask, with which words | None after set-up | High if matching lags | Good, one long column | Medium |
 | Allocate a payment to invoices | One payment | What did they pay | A minute per payment | Low once saved | Works, much scrolling | High: credits, other payers |
 | Reminder check before sending | The emails due today | Is it right to ask them | A minute a day | Lowest: checks the bank | Good | High: needs bank lines |
+| Short payment case: why a customer paid less | A payment that is too low | Why less, and who is right | Five minutes per case | Low: paused while open | Good, list then case | Medium: credit notes, a limit |
 | Collections call list | The next customer | Whom to call, what they said | Five minutes per call | Low: a person decides | Good, call with one tap | Medium |
+| Bank deposit slip for cash and cheques | Cash and cheques in the drawer | What goes to the bank | Five minutes per trip | Low: already paid | Good, list then slip | Low, more with bank lines |
+| Bounced cheque or returned debit | A line on the bank statement | Which invoice is open again | A minute per return | Low: paused until the new try | Good, one long column | High: needs bank lines |
 | Late fee and interest | A late invoice | What they owe on top | A press per late invoice | Low: checks terms, free days | Good, list then the working | Medium: days and part payments |
 
 ## Options
@@ -63,12 +69,27 @@ One payment is spread over open invoices, oldest first. You correct the amounts.
 New idea, not seen in a product yet. Today's reminders in one list. Those to people who seem to have paid are held back, with the proof. Best for: Small teams who match payments every few days and care about not annoying good customers. Avoid when: There is no bank feed, or payments come by card and are recorded at once. In the test: Reassuring. The proof stands beside each decision, so pressing Send feels safe.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid/reminder-check-before-sending.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/getting-paid/previews/reminder-check-before-sending.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/getting-paid/previews/reminder-check-before-sending-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/getting-paid/reminder-check-before-sending.html)
 
-### 7. Collections call list (`collections-call-list`)
+### 7. Short payment case: why a customer paid less (`customer-paid-less`)
+
+The missing sum becomes a case: their reason, the proof, then credit it, ask again or write it off. Best for: Businesses whose customers hold back part of an invoice and give a reason, or none. Avoid when: Short payments are rare. Then leave the rest open on the invoice and call.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid/customer-paid-less.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/getting-paid/previews/customer-paid-less.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/getting-paid/previews/customer-paid-less-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/getting-paid/customer-paid-less.html)
+
+### 8. Collections call list (`collections-call-list`)
 
 Whom to call today and why. Note what they said, and they come back on the promised day. Best for: Somebody who spends an hour a week, or a whole job, on late payers. Avoid when: Emails bring the money in. Then the schedule alone is enough. In the test: Like a good colleague: it says whom to call, why, and when to come back to it.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid/collections-call-list.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/getting-paid/previews/collections-call-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/getting-paid/previews/collections-call-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/getting-paid/collections-call-list.html)
 
-### 8. Late fee and interest (`late-fee-and-interest`)
+### 9. Bank deposit slip for cash and cheques (`cash-and-cheques-in-one-deposit`)
+
+Tick the cash and cheques you take to the bank. The slip adds them up to the one line the bank shows. Best for: Shops, schools, clubs and trades that carry cash and cheques to the bank. Avoid when: All money arrives by card or transfer, one line for each payment.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid/cash-and-cheques-in-one-deposit.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/getting-paid/previews/cash-and-cheques-in-one-deposit.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/getting-paid/previews/cash-and-cheques-in-one-deposit-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/getting-paid/cash-and-cheques-in-one-deposit.html)
+
+### 10. Bounced cheque or returned debit (`bounced-payment`)
+
+Open the bank line that came back: the invoice opens again, with the fee and a day for the next try. Best for: Businesses that take cheques or direct debits. Avoid when: Everybody pays by card or transfer. A refused card belongs in the list of payments.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid/bounced-payment.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/getting-paid/previews/bounced-payment.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/getting-paid/previews/bounced-payment-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/getting-paid/bounced-payment.html)
+
+### 11. Late fee and interest (`late-fee-and-interest`)
 
 Late invoices with fee and interest worked out by day. Add it or waive it; the rule stands beside. Best for: Businesses, landlords and clubs whose terms say that late payers are charged. Avoid when: The terms say nothing about it, or the law does not allow it for these customers.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid/late-fee-and-interest.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/getting-paid/previews/late-fee-and-interest.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/getting-paid/previews/late-fee-and-interest-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/getting-paid/late-fee-and-interest.html)
@@ -88,6 +109,8 @@ Late invoices with fee and interest worked out by day. Add it or waive it; the r
 - Dates that fall on a weekend: move them, and show the real day.
 - “Payment failed” without the reason. An expired card needs a new card; an empty account needs a few days. Say which, and offer the step that can work.
 - Counting money that is still on the way as received.
+- Deleting a payment that bounced. Book the return against it, so the bank statement and the history still fit.
+- Recording six cheques as six bank lines, when the bank shows one.
 
 ## Test results
 

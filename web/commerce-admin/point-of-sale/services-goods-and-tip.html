@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appointment checkout</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  p, h1, h2, h3, ul, dl { margin: 0; } ul { padding: 0; list-style: none; }
+  .bar { display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 4px 16px 4px 20px; border-bottom: 1px solid var(--line); background: var(--surface); } .bar h1 { font-size: var(--fs-14); line-height: 20px; } .bar h1 span { font-weight: var(--fw-regular); color: var(--text-muted); margin-left: 6px; } .bar .ui-btn { margin-left: auto; }
+  .till { display: grid; grid-template-columns: minmax(0, 1fr) 380px; height: calc(100dvh - 53px); min-height: 480px; } .l { overflow: auto; padding: 20px 32px 32px; min-width: 0; display: grid; gap: 24px; align-content: start; } .r { min-height: 0; border-left: 1px solid var(--line); background: var(--surface); display: flex; flex-direction: column; padding: 20px; gap: 16px; min-width: 0; }
+  .who h2 { font-size: 28px; line-height: 36px; letter-spacing: -.01em; } .sec { display: grid; gap: 10px; min-width: 0; } .sec h3 { font-size: var(--fs-16); line-height: 24px; }
+  .rows { border-top: 1px solid var(--line); } .rows li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 4px 12px; align-items: center; min-height: 56px; padding: 6px 0; border-bottom: 1px solid var(--line); } .rows .ui-control { width: 112px; }
+  .ch { display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 8px; } .ch button { min-height: 56px; padding: 4px 8px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: inherit; font: inherit; font-weight: var(--fw-strong); cursor: pointer; } .ch button small { display: block; font-weight: var(--fw-regular); font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .ch button:hover { background: var(--wash-1); } .ch button[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); } .ch button[aria-pressed="true"] small { color: inherit; }
+  .share { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .bill { flex: 1; min-height: 0; overflow: auto; } .bill dl { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; } .bill dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; } .bill small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .bill .q { color: var(--text-muted); }
+  .foot { border-top: 1px solid var(--line); padding-top: 12px; display: grid; gap: 12px; } .sum { display: flex; justify-content: space-between; align-items: end; } .sum b { font-size: 28px; line-height: 34px; letter-spacing: -.01em; font-variant-numeric: tabular-nums; } .pay { min-height: 60px; --_h: 60px; font-size: var(--fs-20); font-weight: var(--fw-strong); }
+  .one { max-width: 640px; margin: 0 auto; padding: 32px 20px; display: grid; gap: 16px; } .one h2 { font-size: var(--fs-24); line-height: 32px; } .one h2:focus { outline: none; }
+  @media (max-width: 860px) { .till { grid-template-columns: minmax(0, 1fr); height: auto; min-height: 0; } .l { overflow: visible; padding: 16px 16px 24px; gap: 24px; } #nx { grid-template-columns: 1fr 1fr; } .r { border-left: 0; border-top: 1px solid var(--line-press); padding: 16px 16px 144px; } .foot { position: fixed; z-index: 5; inset: auto 0 0; background: var(--surface); padding: 8px 16px 12px; gap: 8px; } html { --bar-bottom: 136px; } .who h2 { font-size: 22px; line-height: 28px; } }
+</style>
+</head>
+<body>
+<header class="bar"><h1>Linden Street Salon<span>Till 1</span></h1><button class="ui-btn ui-btn--ghost ui-btn--lg" type="button" id="list">Appointments</button></header>
+<main>
+  <div class="till" id="till"><div class="l">
+    <div class="who"><p class="ui-muted">Appointment done, 10:00 to 11:40 am</p><h2>Grace Okonkwo</h2></div>
+    <section class="sec"><h3>Services</h3><ul class="rows" id="sv"></ul></section>
+    <section class="sec"><h3>Goods</h3><ul class="rows" id="gd" hidden></ul><div class="ch" id="add"></div><div class="ui-combo" data-ui-combo id="other"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="otherI" aria-label="Another product" placeholder="Another product, name or scan"></div><div class="ui-listbox" role="listbox" aria-label="Products" id="opts"></div></div></section>
+    <section class="sec"><h3 id="tipL">Tip on the services</h3><div class="ch" id="tip" role="group" aria-labelledby="tipL"></div><div class="ui-control" id="tipO" hidden><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="tipI" inputmode="decimal" aria-label="Tip in dollars"></div>
+      <div class="share" id="share" hidden><div class="ui-field"><label class="ui-label" for="t0">Mei gets</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="t0" inputmode="decimal"></div></div><div class="ui-field"><label class="ui-label" for="t1">Tom gets</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="t1" inputmode="decimal"></div></div></div></section>
+    <section class="sec"><h3 id="nxL">Next visit</h3><div class="ch" id="nx" role="group" aria-labelledby="nxL"></div></section>
+  </div>
+  <aside class="r" aria-label="Bill"><div class="bill"><dl id="bill"></dl></div><div class="foot" data-ui-foot><div class="sum"><span>To pay</span><b id="sum" aria-live="polite"></b></div><button class="ui-btn ui-btn--primary pay" type="button" id="pay"></button></div></aside></div>
+  <div class="one" id="done" hidden><h2 id="doneT" tabindex="-1"></h2><ul class="rows" id="doneL"></ul><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="next">Next appointment</button><button class="ui-btn ui-btn--lg" type="button" id="rec">Send receipt</button><button class="ui-btn ui-btn--ghost ui-btn--lg" type="button" id="undo">Undo payment</button></div></div>
+  <div class="one" id="apps" hidden><h2 id="appsT" tabindex="-1">Ready to pay</h2><ul class="rows" id="appsL"></ul></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape, money = ui.money, num = (s) => { const n = parseFloat(String(s).replace(/[^\d.]/g, '')); return Number.isFinite(n) ? Math.round(n * 100) / 100 : 0; };
+const GOODS = { shampoo: ['Smoothing shampoo 250 ml', 34, 'Used today'], spray: ['Heat spray 150 ml', 29, 'Used today'], mask: ['Repair mask 200 ml', 38, 'Bought in October'], cond: ['Conditioner 250 ml', 36], brush: ['Paddle brush', 24], oil: ['Hair oil 50 ml', 42] };
+const NEXT = [['', 'No visit', 'Not now'], ['4', 'Mon 25 Jan', '10:00 am, 4 weeks'], ['6', 'Mon 8 Feb', '10:00 am, 6 weeks'], ['8', 'Mon 22 Feb', '11:30 am, 8 weeks']];
+let S, paidDone = false; const DEP = 30;
+const fresh = () => ({ sv: [['Cut and finish', 'Mei', 95], ['Colour gloss', 'Tom', 70]], goods: {}, tip: 0, x: false, own: null, nx: '' });
+const serv = () => S.sv.reduce((t, s) => t + s[2], 0), goods = () => Object.entries(S.goods).reduce((t, [k, n]) => t + n * GOODS[k][1], 0);
+const tip = () => S.x ? num($('tipI').value) : Math.round(serv() * S.tip) / 100;
+// The tip follows the price of what each person did, until somebody types another share.
+const parts = () => { const t = tip(); if (S.own !== null) { const a = Math.min(S.own, t); return [a, Math.round((t - a) * 100) / 100]; } const a = serv() ? Math.round(t * S.sv[0][2] / serv() * 100) / 100 : 0; return [a, Math.round((t - a) * 100) / 100]; };
+const total = () => serv() + goods() + tip() - DEP;
+function bill(skip) { const g = Object.entries(S.goods), t = tip(), p = parts();
+  $('bill').innerHTML = S.sv.map((s) => `<dt>${s[0]}<small>${s[1]}</small></dt><dd>${money(s[2], '')}</dd>`).join('') + g.map(([k, n]) => `<dt>${n > 1 ? `${n} × ` : ''}${GOODS[k][0]}</dt><dd>${money(n * GOODS[k][1], '')}</dd>`).join('') + (t ? `<dt>Tip<small>Mei ${money(p[0])}, Tom ${money(p[1])}</small></dt><dd>${money(t, '')}</dd>` : '') + `<dt class="q">Deposit paid on 14 Dec</dt><dd class="q">${money(-DEP, '')}</dd>`;
+  $('sum').textContent = money(total()); $('pay').textContent = `Pay ${money(total())}`; $('share').hidden = !t; [0, 1].forEach((i) => { if (skip !== `t${i}`) $(`t${i}`).value = p[i].toFixed(2); });
+  $('tip').querySelectorAll('small').forEach((el) => { const v = el.parentElement.dataset.t; if (+v) el.textContent = money(serv() * v / 100); }); }
+const pressed = (box, key, v) => $(box).querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset[key] === v));
+function drawGoods() { const l = Object.entries(S.goods); $('gd').hidden = !l.length; $('gd').innerHTML = l.map(([k, n]) => `<li><span>${GOODS[k][0]}</span><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-g="${k}" data-d="-1" aria-label="One fewer ${GOODS[k][0]}"><i data-ui-icon="minus sm"></i></button><b class="ui-num" style="min-width:28px;text-align:center;align-self:center">${n}</b><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-g="${k}" data-d="1" aria-label="One more ${GOODS[k][0]}"><i data-ui-icon="plus sm"></i></button></div><span class="ui-num">${money(n * GOODS[k][1], '')}</span></li>`).join('');
+  $('add').innerHTML = Object.entries(GOODS).filter(([k, g]) => g[2] && !S.goods[k]).map(([k, g]) => `<button type="button" data-g="${k}" data-d="1">${g[0]}<small>${g[2]}, ${money(g[1])}</small></button>`).join(''); $('add').hidden = !$('add').children.length; bill(); }
+const put = (k, d) => { S.goods[k] = (S.goods[k] || 0) + d; if (S.goods[k] <= 0) delete S.goods[k]; drawGoods(); };
+function draw() { $('sv').innerHTML = S.sv.map((s, i) => `<li><span class="ui-two"><span>${s[0]}</span><small>${s[1]}</small></span><span></span><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" data-s="${i}" inputmode="decimal" value="${s[2].toFixed(2)}" aria-label="Price of ${s[0]}"></div></li>`).join('');
+  $('tip').innerHTML = [['0', 'No tip', ''], ['10', '10%', ' '], ['15', '15%', ' '], ['20', '20%', ' '], ['x', 'Other', '']].map(([v, t, s]) => `<button type="button" data-t="${v}">${t}${s ? '<small></small>' : ''}</button>`).join(''); $('nx').innerHTML = NEXT.map(([v, a, b]) => `<button type="button" data-n="${v}">${a}<small>${b}</small></button>`).join('');
+  pressed('tip', 't', S.x ? 'x' : String(S.tip)); pressed('nx', 'n', S.nx); $('tipO').hidden = !S.x; drawGoods(); }
+const view = (v) => { $('till').hidden = v !== 'till'; $('done').hidden = v !== 'done'; $('apps').hidden = v !== 'apps'; $('list').hidden = v === 'apps'; };
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.g) { const next = b.closest('#add') ? null : `[data-g="${d.g}"][data-d="${d.d}"]`; put(d.g, +d.d); (next && document.querySelector(`#gd ${next}`) || $('add').querySelector('button') || $('otherI')).focus({ preventScroll: true }); }
+  if (d.t) { S.x = d.t === 'x'; S.tip = +d.t || 0; S.own = null; $('tipO').hidden = !S.x; pressed('tip', 't', d.t); bill(); if (S.x) $('tipI').focus(); }
+  if (d.n !== undefined && b.closest('#nx')) { S.nx = d.n; pressed('nx', 'n', d.n); }
+  if (d.open !== undefined) { S = fresh(); draw(); view('till'); $('pay').focus({ preventScroll: true }); } });
+$('sv').addEventListener('input', (e) => { S.sv[e.target.dataset.s][2] = num(e.target.value); bill(); }); $('sv').addEventListener('change', (e) => ui.write(e.target, S.sv[e.target.dataset.s][2].toFixed(2)));
+$('tipI').oninput = () => { S.own = null; bill(); };
+[0, 1].forEach((i) => { $(`t${i}`).oninput = () => { const v = Math.min(num($(`t${i}`).value), tip()); S.own = i ? Math.round((tip() - v) * 100) / 100 : v; bill(`t${i}`); }; $(`t${i}`).onchange = () => bill(); });
+$('opts').innerHTML = Object.entries(GOODS).map(([k, g]) => `<div class="ui-option" role="option" data-value="${k}"><span class="ui-option__text">${g[0]}</span><span class="ui-option__end">${money(g[1])}</span></div>`).join('');
+$('other').addEventListener('ui:change', (e) => { const v = e.detail.value; if (GOODS[v]) { put(v, 1); queueMicrotask(() => $('other').uiSet('')); } });
+function done() { paidDone = true; const p = parts(), n = NEXT.find((x) => x[0] === S.nx); $('doneT').textContent = `${money(total())} paid by card`; $('doneL').innerHTML = [['Mei', `${money(S.sv[0][2])} service${tip() ? `, ${money(p[0])} tip` : ''}`], ['Tom', `${money(S.sv[1][2])} service${tip() ? `, ${money(p[1])} tip` : ''}`], ...(goods() ? [['Goods', money(goods())]] : []), ['Next visit', n[0] ? `${n[1]}, ${n[2].split(',')[0]}. Grace gets a text.` : 'None']].map(([a, b]) => `<li><span>${a}</span><span></span><span>${b}</span></li>`).join(''); $('rec').disabled = false; view('done'); }
+$('pay').onclick = () => { $('pay').setAttribute('aria-busy', 'true'); setTimeout(() => { $('pay').removeAttribute('aria-busy'); done(); ui.settle($('done')); $('doneT').focus({ preventScroll: true }); }, 1200); };
+$('undo').onclick = () => { paidDone = false; view('till'); $('pay').focus({ preventScroll: true }); ui.toast('The card gets its money back'); }; $('rec').onclick = () => { $('rec').disabled = true; ui.toast('Receipt sent to grace@okonkwo.example'); };
+function apps() { $('appsL').innerHTML = [...(paidDone ? [] : [['Grace Okonkwo', '10:00 am, Mei and Tom', '$165.00', 1]]), ['Hugo Vogel', 'In the chair until 12:15 pm', '$48.00', 0], ['Farah Aziz', 'In the chair until 12:30 pm', '$130.00', 0]].map(([n, t, m, o]) => `<li><span class="ui-two"><span>${n}</span><small>${t}</small></span><span class="ui-num">${m}</span>${o ? '<button class="ui-btn ui-btn--primary ui-btn--lg" type="button" data-open>Check out</button>' : '<span class="ui-muted">Not done</span>'}</li>`).join(''); $('appsT').textContent = paidDone ? 'Nobody is ready to pay' : 'Ready to pay'; view('apps'); $('appsT').focus({ preventScroll: true }); }
+$('list').onclick = apps; $('next').onclick = apps;
+document.addEventListener('ui:state', () => { const k = ui.state; S = fresh(); paidDone = false; S.goods = { shampoo: 1 }; S.tip = 15; S.nx = '6'; if (k === 'start') { S = fresh(); } if (k === 'own-split') S.own = 20; draw(); view('till'); if (k === 'paid') done(); if (k === 'appointments') apps(); });
+</script>
+</body>
+</html>

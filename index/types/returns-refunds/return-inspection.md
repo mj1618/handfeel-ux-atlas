@@ -3,7 +3,7 @@
 
 Check each item as it arrives. Its condition sets the refund and the shelf.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md
 Rebuild it with the product's own components. 
 
 - Best for: A returns desk or stock room where parcels are opened and somebody decides what they are worth.
@@ -88,6 +88,7 @@ One column. The conditions stand two by two, 44 px high, without the number keys
 - [Receive purchase order](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/what-arrived.md) in Stock and receiving: The order is the checklist: press All here, and type only what is missing or damaged.
 - [Scan-to-pack station](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/scan-to-pack.md) in Orders and dispatch: Scan each item as it goes in the box; a wrong or extra item is caught at once.
 - [Item-by-item refund](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds/item-by-item-refund.md): Set how many of each item come back, and the refund adds itself up beside them.
+- Alternative to [Partly refused delivery](https://mj1618.github.io/handfeel-ux-atlas/index/types/shipments/refused-at-the-door.md) in Shipments and transfers: Count what the customer takes at the door; the rest gets a reason, a photo and a credit.
 
 ## Tested by agents, not by people
 

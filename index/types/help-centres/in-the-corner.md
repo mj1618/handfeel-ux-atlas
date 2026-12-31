@@ -3,7 +3,7 @@
 
 A Help button in the corner opens answers for this page, and a person if they fail.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md
 Rebuild it with the product's own components. 
 
 - Best for: Products and shops where questions come up in the middle of something, with staff to answer.

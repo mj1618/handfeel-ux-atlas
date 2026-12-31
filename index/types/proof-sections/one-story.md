@@ -77,6 +77,7 @@ One column: who, result, quote, then the two weeks side by side at half width, t
 - email: Heading, one picture with both weeks, the quote and a link.
 - print: Half a page in a brochure: both weeks, the quote, the three parts.
 - tv: One slide for a talk: the two weeks and the two numbers, nothing else.
+- Equivalent to [Testimonial form with consent](https://mj1618.github.io/handfeel-ux-atlas/index/types/feedback-forms/story-with-consent.md) in Feedback widgets and forms: Three helping questions, in text or a short film, then what name, picture and places are allowed.
 
 ## Also consider
 

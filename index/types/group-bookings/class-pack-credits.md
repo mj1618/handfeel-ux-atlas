@@ -3,7 +3,7 @@
 
 Credits left as a bar on top. Tick the classes you want and book them together.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Members who buy 5 or 10 classes and plan their week in one sitting.

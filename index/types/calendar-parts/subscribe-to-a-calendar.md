@@ -3,7 +3,7 @@
 
 Connect another calendar so it blocks your time, or copy a private address that shows this one elsewhere.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-parts.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-parts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Booking tools, CRM, HR and team calendars whose people already live in another calendar.
@@ -93,3 +93,4 @@ One column: calendars in first, then the feed. The address takes the full width,
 - [DNS record verification](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify/copy-and-check.md) in Connecting and verifying domains, banks and email: Copy the records to your domain host, and each is checked and compared on its own.
 - [Apps and people with access](https://mj1618.github.io/handfeel-ux-atlas/index/types/connected-app-access.md): See who and what can get into an account, how far, and stop it.
 - [Meeting time finder](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors/find-a-time-for-all.md) in Event forms and repeats: Add people and a length. It offers the best times and shows everybody’s day side by side.
+- Alternative to [Import a calendar file](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-parts/import-a-calendar-file.md): Bring in a file or a photo of a plan once, check what was found, and undo the whole import later.

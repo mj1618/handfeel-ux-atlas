@@ -3,7 +3,7 @@
 
 The amount in large figures, who asks for it, and one button to pay. Details are folded.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Phones, consumers and small or expected sums: a repair, a lesson, a booking, a link sent by text message.

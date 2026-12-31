@@ -3,7 +3,7 @@
 
 Pick an arrival day and a price. Each plan already says which place sends what.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shipments.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shipments.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops with several places and an honest stock count in each.
@@ -76,3 +76,5 @@ Plans first, then the chosen plan by place, then the button.
 - [Partial fulfilment (send part of an order)](https://mj1618.github.io/handfeel-ux-atlas/index/types/shipments/partial-fulfilment.md): Say how many of each go out now. The rest stays on the order with a date.
 - [Split shipment into parcels](https://mj1618.github.io/handfeel-ux-atlas/index/types/shipments/split-into-parcels.md): Drag the items into parcels. Each shows its weight and gets its own label.
 - [Order detail page](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/order-detail-page.md) in Orders and dispatch: One order on one page, with the next step in a box on top.
+- Alternative to [Order routing rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/rules-choose-who-sends.md) in Orders and dispatch: Rules in order decide which shop or store sends each order. Try one to see which rule won.
+- Alternative to [Outside warehouse (3PL) orders](https://mj1618.github.io/handfeel-ux-atlas/index/types/shipments/sent-by-an-outside-warehouse.md): Hand orders to a partner, see which they took, sent or refused, and compare stock counts.

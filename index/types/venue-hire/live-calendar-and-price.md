@@ -3,7 +3,7 @@
 
 Drag your event on the rooms’ day. Set-up time and the exact price follow, then book.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Meeting rooms, studios and pitches with fixed prices and few rules.

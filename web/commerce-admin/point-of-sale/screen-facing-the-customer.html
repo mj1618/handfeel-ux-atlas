@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer-facing display</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  p, h1, h2, ul { margin: 0; } ul { padding: 0; list-style: none; } body { background: var(--surface); }
+  .all { min-height: 100vh; min-height: 100dvh; display: grid; grid-template-rows: minmax(0, 1fr) auto; } .scr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-width: 0; } .scr[hidden] { display: none; }
+  .ls { padding: 40px 48px; min-width: 0; } .ls h1 { font-size: var(--fs-20); line-height: 28px; margin-bottom: 12px; } .ls li { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 8px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: var(--fs-20); line-height: 28px; font-variant-numeric: tabular-nums; } .ls li small { display: block; font-size: var(--fs-16); line-height: 22px; color: var(--text-muted); } .ls .q { color: var(--text-muted); } .ls .new { font-weight: var(--fw-strong); } .ls .minus { text-decoration: line-through; }
+  .rt { background: var(--surface-2); padding: 40px 48px; display: grid; align-content: center; justify-items: center; gap: 24px; text-align: center; min-width: 0; } .rt > * { max-width: 480px; } .rt h2:focus { outline: none; }
+  .tot { font-size: 88px; line-height: 96px; letter-spacing: -.03em; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .lead { font-size: var(--fs-24); line-height: 32px; } .rt h2 { font-size: 32px; line-height: 40px; letter-spacing: -.01em; }
+  .big { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } .big.two { grid-template-columns: 1fr 1fr; } .big button { min-height: 88px; padding: 8px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: inherit; font: inherit; font-size: var(--fs-24); line-height: 30px; font-weight: var(--fw-strong); cursor: pointer; } .big button small { display: block; font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-regular); color: var(--text-muted); } .big button:hover { border-color: var(--accent); } .big .w { grid-column: 1 / -1; min-height: 72px; }
+  .qr { box-sizing: border-box; width: 200px; height: 200px; padding: 12px; } .tap { width: 96px; height: 96px; } .fm { width: 100%; display: grid; gap: 12px; text-align: left; }
+  .ad { grid-column: 1 / -1; display: grid; align-content: center; justify-items: center; gap: 24px; text-align: center; padding: 40px 24px; background: var(--surface-2); } .ad h1 { font-size: 56px; line-height: 64px; letter-spacing: -.02em; } .ad p { font-size: var(--fs-24); line-height: 32px; } .ad svg { width: 220px; height: 220px; }
+  .cash { border-top: 1px dashed var(--line-press); padding: 10px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; background: var(--bg); } .cash p { margin-right: auto; } 
+  @media (max-width: 860px) { .scr { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); } .ls { padding: 16px; } .ls h1 { font-size: var(--fs-16); margin-bottom: 4px; } .ls li { font-size: var(--fs-16); line-height: 22px; padding: 8px 0; } .ls li small { font-size: var(--fs-14); line-height: 20px; } .rt { padding: 24px 16px; gap: 16px; } .tot { font-size: 56px; line-height: 64px; } .rt h2 { font-size: var(--fs-24); line-height: 32px; } .lead { font-size: var(--fs-16); line-height: 24px; } .scr.asks { grid-template-rows: minmax(0, 1fr); } .scr.asks .ls { display: none; } .ad h1 { font-size: 36px; line-height: 44px; } .ad p { font-size: var(--fs-20); } .big button { font-size: var(--fs-20); min-height: 76px; } .cash { padding: 8px 16px; } .cash p { width: 100%; } .cash .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="all">
+  <div class="scr" id="scr"><section class="ls" id="ls" aria-label="Your sale"><h1>Your sale</h1><ul id="lines" aria-live="polite"></ul></section><section class="rt" id="rt"></section><section class="ad" id="ad" hidden></section></div>
+  <aside class="cash" aria-label="Till side"><p class="ui-small ui-muted">What the cashier does, only in this demo</p><span id="acts" class="ui-row ui-row--wrap" style="flex:1 1 auto;justify-content:flex-end"></span></aside>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), money = (c) => ui.money(c / 100), ic = ui.icon;
+const ALL = [[2, 'Flat white', 'Large, oat', 1400], [1, 'Banana bread', 'Toasted', 650], [1, 'House blend beans 250 g', '', 1798], [1, 'Choc chip cookie', '', 450]];
+const ADS = [['Good morning', 'Order whenever you are ready.', 'M50 70h100v36a40 40 0 0 1-40 40H90a40 40 0 0 1-40-40zM150 82h12a18 18 0 0 1 0 40h-14M40 168h120M80 50c-8-10 8-16 0-28M116 50c-8-10 8-16 0-28'], ['House blend, 250 g', '$17.98 a bag. We grind it for you.', 'M62 44h76v122H62zM62 44l10-18h56l10 18M62 62h76M80 84h40v42H80zM90 100h20M90 110h20']];
+let L, step, tip, way, ad = 0, timer;
+const sum = () => L.reduce((t, l) => t + l[3], 0), due = () => sum() + tip;
+// A picture of a code for the demo. It is drawn from a fixed pattern and opens nothing.
+const QR = (() => { let s = 7, r = ''; const eye = (x, y) => (x < 7 && y < 7) || (x > 13 && y < 7) || (x < 7 && y > 13); for (let y = 0; y < 21; y++) for (let x = 0; x < 21; x++) { s = (s * 48271) % 2147483647; if (!eye(x, y) && !((x === 7 || x === 13) && (y < 8 || y > 12)) && !((y === 7 || y === 13) && (x < 8)) && s % 2) r += `M${x} ${y}h1v1h-1z`; } for (const [x, y] of [[0, 0], [14, 0], [0, 14]]) r += `M${x} ${y}h7v7h-7zM${x + 1} ${y + 1}v5h5v-5zM${x + 2} ${y + 2}h3v3h-3z`; return `<svg class="qr ui-paper" viewBox="0 0 21 21" role="img" aria-label="Code to pay with your phone"><path fill="currentColor" fill-rule="evenodd" d="${r}"/></svg>`; })();
+const TAP = '<svg class="tap" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="34" width="52" height="36" rx="5"/><path d="M8 46h52M66 40c6 7 6 17 0 24M75 32c10 12 10 28 0 40M84 24c14 17 14 39 0 56"/></svg>';
+const RIGHT = {
+  lines: () => `<p class="lead">Total</p><p class="tot" id="tot">${money(sum())}</p>`,
+  tip: () => `<h2 tabindex="-1">Add a tip?</h2><p class="lead">For the team, on ${money(sum())}</p><div class="big">${[5, 10, 15].map((p) => `<button type="button" data-tip="${Math.round(sum() * p / 100)}">${p}%<small>${money(Math.round(sum() * p / 100))}</small></button>`).join('')}<button type="button" class="w" data-tip="0">No tip</button></div>`,
+  pay: () => `<p class="lead">${tip ? `With ${money(tip)} tip` : 'To pay'}</p><p class="tot">${money(due())}</p>${way === 'code' ? `${QR}<h2 tabindex="-1">Scan with your phone</h2><button class="ui-btn ui-btn--xl" type="button" data-way="card">Pay by card instead</button>` : `${TAP}<h2 tabindex="-1">Tap your card or phone</h2><button class="ui-btn ui-btn--xl" type="button" data-way="code">Pay with a code instead</button>`}`,
+  refused: () => `<h2 tabindex="-1">The card did not work</h2><p class="lead">Nothing was charged. Try again or use another card.</p><p class="tot">${money(due())}</p>${TAP}`,
+  receipt: () => `<h2 tabindex="-1">${money(due())} paid. Receipt?</h2><div class="big two"><button type="button" data-r="mail">Email</button><button type="button" data-r="text">Text</button><button type="button" data-r="print">Print</button><button type="button" data-r="none">No, thanks</button></div>`,
+  mail: () => `<form class="fm" novalidate><h2 tabindex="-1" id="fmT"></h2><div class="ui-field"><label class="ui-label" for="to" id="toL"></label><input class="ui-input ui-input--xl" id="to" autocomplete="off" aria-describedby="toE"><p class="ui-error" id="toE" hidden>${ic('alert', 'sm')}<span></span></p></div><div class="ui-row"><button class="ui-btn ui-btn--xl" type="button" data-r="back">Back</button><button class="ui-btn ui-btn--primary ui-btn--xl" style="flex:1">Send receipt</button></div><p class="ui-small ui-muted">Used for this receipt only.</p></form>`,
+  thanks: () => `<h2 tabindex="-1">Thank you</h2><p class="lead">${way2}</p>` };
+let way2 = '', kind = 'mail';
+function acts() { const A = { idle: [['add', 'Ring up the first item']], lines: [['take', 'Remove last'], ['add', 'Add an item'], ['ask', `Take ${money(sum())}`]], tip: [['cancel', 'Back to the sale']], pay: [['cancel', 'Back to the sale'], ['no', 'Card refused'], ['ok', 'Card tapped']], refused: [['cancel', 'Back to the sale'], ['ok', 'Card tapped']], receipt: [['new', 'New sale']], mail: [['new', 'New sale']], thanks: [['new', 'New sale']] }[step]; $('acts').innerHTML = A.map(([k, t]) => `<button class="ui-btn" type="button" data-a="${k}" ${k === 'take' && !L.length || k === 'ask' && !L.length || k === 'add' && L.length >= ALL.length ? 'disabled' : ''}>${t}</button>`).join(''); }
+const lines = () => { $('lines').innerHTML = L.map((l, i) => `<li class="${step === 'lines' && i === L.length - 1 ? 'new' : ''}"><span class="q">${l[0]}</span><span>${l[1]}${l[2] ? `<small>${l[2]}</small>` : ''}</span><span>${money(l[3])}</span></li>`).join('') + (tip ? `<li><span></span><span>Tip</span><span>${money(tip)}</span></li>` : ''); };
+function go(s, focus = true) { step = s; clearTimeout(timer); const idle = s === 'idle'; $('ls').hidden = $('rt').hidden = idle; $('ad').hidden = !idle; $('scr').classList.toggle('asks', !['lines', 'idle'].includes(s)); 
+  if (idle) { drawAd(); } else { lines(); $('rt').innerHTML = RIGHT[s](); if (s === 'mail') { const m = kind === 'mail'; $('fmT').textContent = m ? 'Where shall we send it?' : 'Which mobile number?'; $('toL').textContent = m ? 'Email' : 'Mobile'; $('to').type = m ? 'email' : 'tel'; $('to').placeholder = m ? 'name@mail.example' : '0491 570 156'; } if (s !== 'lines') { ui.settle($('rt')); if (focus) (s === 'mail' ? $('to') : $('rt').querySelector('h2'))?.focus({ preventScroll: true }); } }
+  acts(); if (s === 'thanks') timer = setTimeout(reset, 8000); if (s === 'receipt' && focus) timer = setTimeout(reset, 30000); }
+function drawAd() { const a = ADS[ad]; $('ad').innerHTML = `<svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${a[2]}"/></svg><h1>${a[0]}</h1><p>${a[1]}</p>`; timer = setTimeout(() => { ad = 1 - ad; drawAd(); }, 8000); }
+const reset = () => { L = []; tip = 0; way = 'card'; go('idle'); };
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.a) { if (d.a === 'add') { L.push(ALL[L.length]); go('lines'); } if (d.a === 'take') { L.pop(); L.length ? go('lines') : go('idle'); } if (d.a === 'ask') { tip = 0; way = 'card'; go('tip'); } if (d.a === 'cancel') { tip = 0; go('lines'); } if (d.a === 'no') go('refused'); if (d.a === 'ok') go('receipt'); if (d.a === 'new') reset(); if (!document.activeElement || document.activeElement === document.body) $('acts').querySelector(`[data-a="${d.a}"]:not(:disabled)`)?.focus(); }
+  if (d.tip !== undefined) { tip = +d.tip; go('pay'); } if (d.way) { way = d.way; go('pay'); }
+  if (d.r === 'mail' || d.r === 'text') { kind = d.r; go('mail'); } else if (d.r === 'back') go('receipt'); else if (d.r) { way2 = d.r === 'print' ? 'Your receipt is printing.' : 'Have a good day.'; go('thanks'); } });
+document.addEventListener('submit', (e) => { e.preventDefault(); const v = $('to').value.trim(), ok = kind === 'mail' ? /^\S+@\S+\.\S+$/.test(v) : v.replace(/\D/g, '').length >= 8; if (!ok) { $('toE').hidden = false; $('toE').querySelector('span').textContent = kind === 'mail' ? 'Write it like name@mail.example' : 'Write the whole number, with the area code'; $('to').setAttribute('aria-invalid', 'true'); $('to').focus(); return; } way2 = `The receipt is on its way to ${ui.escape(v)}.`; go('thanks'); });
+document.addEventListener('ui:state', () => { const k = ui.state; L = ALL.slice(0, 3); tip = 0; way = 'card'; if (k === 'between-sales') { L = []; go('idle', false); } else if (k === 'tip') go('tip', false); else if (k === 'pay' || k === 'pay-with-code') { tip = 385; way = k === 'pay' ? 'card' : 'code'; go('pay', false); } else if (k === 'refused') go('refused', false); else if (k === 'receipt') { tip = 385; go('receipt', false); } else go('lines', false); });
+</script>
+</body>
+</html>

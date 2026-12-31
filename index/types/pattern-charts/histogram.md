@@ -3,7 +3,7 @@
 
 Columns count how many values fall in each range, with the middle one marked.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Order values, delivery times, ages, response times: what is usual, and how long is the tail
@@ -77,4 +77,6 @@ Fewer names on the scale and columns no narrower than $20. A tap chooses one col
 - [Box plot by group](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/box-plot.md): One bar per group from low to high, the middle marked, so ranges can be compared.
 - [Ranked bar chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/ranked-bars.md) in Bar and share charts: One bar per thing, longest first, with its name and figure on the same row.
 - [Reviews with rating breakdown](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings/reviews-with-spread.md) in Ratings and reviews: The average, a bar for each star, and the reviews. Press a bar to read only those.
+- Alternative to [Benchmark report](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages/you-against-others.md) in Analytics report pages: Your figures beside a group of similar firms, the costliest gap first.
+- Alternative to [Cycle time chart (days each item took)](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/days-each-item-took.md): Each finished item is a dot by its end day and the days it took, with a line that most stay under.
 - Alternative to [Slow stock and stock ageing](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-dashboards/slow-stock-ageing.md) in Stock dashboards: Stock by how long it has been there, with a decision to take for each old product.

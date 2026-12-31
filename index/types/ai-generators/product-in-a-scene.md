@@ -3,7 +3,7 @@
 
 Start with a photo of your item and choose or describe a scene. Only what is around it changes.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops and marketplaces with plain photos of many items
@@ -84,4 +84,5 @@ One column: photo, scenes in three columns, text box, then the picture. After a 
 - [Background remover](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/background-remover.md) in Image editors: One press cuts the product out. Brush what went wrong, then choose a new background.
 - [Image generator with style pictures](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators/image-style-picker.md): Nine pictures of the same scene show the styles. Press one, choose the shape, and make.
 - [Edit with a prompt](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/ai-edit-prompt.md) in Image editors: Write what should change. Three new versions appear beside the original.
+- Alternative to [Copy from a picture](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators/copy-from-a-picture.md): Give up to four pictures and say of each: copy its look, its person or its pose.
 - Alternative to [First and last frame](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-video-and-music/first-and-last-frame.md) in AI video and music makers: Choose the first and the last picture. The clip in between is made for you.

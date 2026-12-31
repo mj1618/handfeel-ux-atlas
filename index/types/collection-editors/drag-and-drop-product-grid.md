@@ -3,7 +3,7 @@
 
 The page as shoppers see it. Drag products to where they should stand.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/collection-editors.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/collection-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Small collections where the look counts: home pages, gift guides, new season.

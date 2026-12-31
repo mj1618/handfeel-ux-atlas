@@ -2,8 +2,8 @@
   "id": "till-setup",
   "name": "Till, printer and card reader setup",
   "section": "commerce-admin",
-  "job": "Get a till, its printer and its card reader working, and decide what it prints, asks and shows.",
-  "summary": "Till settings, adding a printer, test prints with help, pairing a card reader and copying a till.",
+  "job": "Get a till, its printer and its card reader working, and decide what it prints, asks and shows on its buttons.",
+  "summary": "Till settings, till buttons, adding a printer, test prints with help, pairing a card reader and copying a till.",
   "usefulness": 32,
   "aka": [
     "point of sale settings",
@@ -20,7 +20,15 @@
     "fingerprint and card reader setup",
     "print queue",
     "hardware setup",
-    "point-of-sale receipt printing setup"
+    "point-of-sale receipt printing setup",
+    "till layout designer",
+    "till button layout",
+    "POS button grid",
+    "quick keys editor",
+    "quick keys",
+    "smart grid editor",
+    "POS screen layout",
+    "menu pages by time of day"
   ],
   "tags": [
     "till",
@@ -28,7 +36,10 @@
     "hardware",
     "receipt",
     "devices",
-    "setup"
+    "setup",
+    "layout",
+    "buttons",
+    "drag"
   ],
   "decide": [
     {
@@ -65,6 +76,11 @@
       "if": "The printer is wired, on another part of the network, or not found",
       "use": "add-by-address",
       "because": "It works where searching cannot reach. Offer it as the way out of the search."
+    },
+    {
+      "if": "Staff sell by pressing products and look for them too long",
+      "use": "drag-buttons-into-place",
+      "because": "What sells most becomes large and near, and the morning page opens by itself."
     }
   ],
   "compare": {
@@ -124,6 +140,13 @@
         "Says which part is wrong",
         "Rarely",
         "Medium: clear network errors"
+      ],
+      "drag-buttons-into-place": [
+        "Arrange the product buttons",
+        "What sells most",
+        "Undo before saving",
+        "Each season or new menu",
+        "High: dragging with fixed places"
       ]
     }
   },
@@ -133,7 +156,8 @@
     "Other devices in the same flows: fingerprint reader, customer display, scales, kitchen printer",
     "Darker or lighter print, cut or tear, one or two copies",
     "Scanning a QR code on the reader instead of typing its digits",
-    "A preview of the label or the kitchen ticket instead of the receipt"
+    "A preview of the label or the kitchen ticket instead of the receipt",
+    "Pictures on the till buttons instead of colours, and more or fewer places on a page"
   ],
   "pitfalls": [
     "Saying \"Printed\" when the job was only sent. Only a person can see the paper, so ask.",
@@ -141,7 +165,9 @@
     "Two identical printers with the same name in the list. Let each one print its name.",
     "Losing receipts and labels while the paper is out. Keep them waiting, and offer another printer.",
     "Changing a till in the middle of a sale. Apply new settings when the sale is finished.",
-    "Letting copied settings overwrite what belongs to the hardware there, such as the paper width."
+    "Letting copied settings overwrite what belongs to the hardware there, such as the paper width.",
+    "Closing every gap by itself when a till button is taken off. Hands know where a button is, so the others stay.",
+    "A page that changes by the clock in the middle of a sale. Wait until the sale is paid."
   ],
   "usedIn": [
     "point-of-sale",
@@ -151,7 +177,8 @@
     "point-of-sale",
     "settings-pages",
     "connect-and-verify",
-    "printed-documents"
+    "printed-documents",
+    "trees-reordering"
   ],
   "sources": [
     {
@@ -199,6 +226,22 @@
       "url": "https://dreamspos.dreamstechnologies.com/retail-pos/html/pos-settings.html",
       "publisher": "DreamsPOS",
       "howUsed": "What a small till settings page holds today: printer size, ways to pay and a sound switch.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "POS user interface visual configurations",
+      "url": "https://learn.microsoft.com/en-us/dynamics365/commerce/pos-screen-layouts",
+      "publisher": "Microsoft",
+      "howUsed": "Button grids as part of a till layout, per layout size.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Set menu availability",
+      "url": "https://support.toasttab.com/en/article/Settings-Menu-Availability",
+      "publisher": "Toast",
+      "howUsed": "Menus that appear on the till only at certain hours, set for the whole menu and not for one item.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -510,6 +553,120 @@
         "commerce",
         "logistics",
         "any"
+      ]
+    },
+    {
+      "id": "drag-buttons-into-place",
+      "name": "Till button layout editor",
+      "usefulness": 29,
+      "idea": "Drag product buttons into place, set colour and size, and let another page open by the hour.",
+      "bestFor": "Cafes, bakeries, kiosks and shops where most sales come from about twenty products without a barcode.",
+      "avoidWhen": "Nearly everything is scanned. Then a search box and a short list of favourites are enough.",
+      "tradeoffs": {
+        "gains": [
+          "You see the till exactly as staff will",
+          "The other buttons stay where hands expect them",
+          "The right page is open at the right hour"
+        ],
+        "costs": [
+          "Somebody has to look after it when products change",
+          "Too many colours soon mean nothing",
+          "Staff have to learn a new place after each change"
+        ]
+      },
+      "seenIn": [
+        "Shopify POS",
+        "Microsoft Dynamics 365 Commerce",
+        "Toast"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title \"Till buttons\", the till it is for, Undo, and Save as the one filled button",
+          "Tabs for the pages of this till, each with its hours in grey, and \"Page\" to add one",
+          "A line: \"Opens by itself 7:00 am to 11:00 am, on the till now\", with \"Change times\"",
+          "The till: 4 places across, 5 down. Buttons in their colour with name and price, empty places as dashed boxes",
+          "At the side: products to add, with a search. With a button chosen, its words, colour, size and \"Take off this page\" instead"
+        ],
+        "flow": [
+          "Drag a button: the place where it lands is marked in the accent colour while you move",
+          "Let go: it stays there. A button that was in the way takes the place that came free, or the first empty one",
+          "Press a button: choose its words, one of 6 colours, and Small (1 by 1), Wide (2 by 1) or Large (2 by 2)",
+          "Press a product to add it in the first empty place, or drag it to the place you want",
+          "\"Change times\": switch on \"Opens by itself\", choose from and until",
+          "Save: the till changes after the sale in progress"
+        ],
+        "behaviour": [
+          "Places are fixed. Nothing closes up, and nothing else moves when there is no need",
+          "A product is on a page once. In the list it says \"On this page\" and pressing it chooses its button",
+          "A move that does not fit is marked red and goes back",
+          "Two pages cannot open at the same hour: the message names the other page and its hours",
+          "One page always stays for all other times",
+          "Undo goes back step by step until you save. Taking a button off also offers Undo in a message",
+          "Each till has its own pages. Unsaved changes wait when you look at another till"
+        ],
+        "states": [
+          "Default: the morning page, nothing chosen",
+          "Button chosen: its settings at the side",
+          "Evening page: other products, opens 5 pm to 9 pm",
+          "Times open: the small form for the hours",
+          "Empty page: 20 dashed places and the product list",
+          "Full page: adding says that there is no room and what to do"
+        ],
+        "keyboard": [
+          "Arrow keys: to the next button in that direction",
+          "Space: pick up, arrow keys move it, Space puts it down, Escape puts it back",
+          "Enter: choose the button",
+          "Delete: take it off the page",
+          "Ctrl or Cmd+Z: undo",
+          "Left and right in the tabs: other page"
+        ],
+        "phone": "The same 4 by 5 places, smaller, with the settings or the products under them. A first press chooses a button, then a finger can drag it, so scrolling still works.",
+        "a11y": [
+          "Each button is read with name, price, row and place",
+          "Picking up, moving and putting down are announced with row and place",
+          "Colours are radio buttons with a tick, so the choice is not colour alone"
+        ],
+        "copy": [
+          "\"Opens when no other page is due\" for the page without hours",
+          "\"It does not fit there\"",
+          "\"Saved. Front counter changes after the sale in progress\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "tablet",
+          "ref": "point-of-sale/product-tiles-with-cart",
+          "how": "Where the result is used: the product tiles beside the sale"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "On the till itself: hold a button until all loosen, drag, press Save"
+        },
+        {
+          "formFactor": "phone",
+          "ref": "trees-reordering",
+          "how": "A plain list to put in order, when places do not matter"
+        }
+      ],
+      "alternatives": [
+        "settings-per-till",
+        "point-of-sale/product-tiles-with-cart",
+        "trees-reordering"
+      ],
+      "states": [
+        "default",
+        "button-chosen",
+        "evening-page",
+        "times-open",
+        "empty-page",
+        "full-page"
+      ],
+      "height": 800,
+      "width": "full",
+      "apps": [
+        "commerce"
       ]
     },
     {

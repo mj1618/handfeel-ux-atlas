@@ -3,7 +3,7 @@
 
 Set insults, threats and the like to off, low, medium or high, and see which messages stop.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chatbot-builders.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chatbot-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Open chats where strangers write anything, and platforms with many assistants.

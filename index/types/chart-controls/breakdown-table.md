@@ -3,7 +3,7 @@
 
 A table under the chart lists every part with a bar; unfold it further and tick rows to draw them.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-controls.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-controls.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Analysts and owners who compare many parts, or go two or three levels deep
